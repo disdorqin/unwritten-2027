@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r4-legacy-mouth-mine.shell.recall-post",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        10.8,
+        0.0,
+        -7.925
+      ],
+      "max": [
+        11.2,
+        1.2,
+        -7.475
+      ]
+    }
+  ]
+}

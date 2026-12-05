@@ -1,0 +1,152 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 216,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 1620,
+    "byType": {
+      "support": 324,
+      "headroom": 324,
+      "sweep": 972
+    },
+    "failed": 0
+  },
+  "regions": {
+    "floor": [
+      "uw.c.native-fusion.r4-legacy-bridge-palace-0.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r4-legacy-bridge-palace-0.shell.lamps.i00"
+    ],
+    "ribs": [
+      "uw.c.native-fusion.r4-legacy-bridge-palace-0.shell.ribs.i00"
+    ],
+    "roof": [
+      "uw.c.native-fusion.r4-legacy-bridge-palace-0.shell.roof.i00"
+    ],
+    "walls": [
+      "uw.c.native-fusion.r4-legacy-bridge-palace-0.shell.walls.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/floor-lod0-7e8ab87b7353.glb",
+          "file": "floor-lod0-7e8ab87b7353.glb",
+          "sha256": "7e8ab87b7353eb3e9bf8df04e7acc7c615cfbb1a9dd38649f1c0d2858615cb34",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/floor-lod0-7e8ab87b7353.glb",
+          "file": "floor-lod0-7e8ab87b7353.glb",
+          "sha256": "7e8ab87b7353eb3e9bf8df04e7acc7c615cfbb1a9dd38649f1c0d2858615cb34",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/lamps-lod0-a9b28ed2966f.glb",
+          "file": "lamps-lod0-a9b28ed2966f.glb",
+          "sha256": "a9b28ed2966fa1e241d6bef3da19a12cdea4e0348a7dcef470198e5bab4ebdfc",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 7180
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/lamps-lod1-41acecaea4d1.glb",
+          "file": "lamps-lod1-41acecaea4d1.glb",
+          "sha256": "41acecaea4d134f97d9233c9c2d835bad7a7d8a3f2c968d9ebfd2e42a63c57bd",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 3796
+        }
+      ]
+    },
+    {
+      "region": "ribs",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/ribs-lod0-8a5ff16905eb.glb",
+          "file": "ribs-lod0-8a5ff16905eb.glb",
+          "sha256": "8a5ff16905eb46f856f32496469006fa1d9a14b20daf17e742ecce58fdb20c93",
+          "triangles": 120,
+          "materials": 2,
+          "bytes": 15116
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/ribs-lod0-8a5ff16905eb.glb",
+          "file": "ribs-lod0-8a5ff16905eb.glb",
+          "sha256": "8a5ff16905eb46f856f32496469006fa1d9a14b20daf17e742ecce58fdb20c93",
+          "triangles": 120,
+          "materials": 2,
+          "bytes": 15116
+        }
+      ]
+    },
+    {
+      "region": "roof",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/roof-lod0-cc0ffd9b67a7.glb",
+          "file": "roof-lod0-cc0ffd9b67a7.glb",
+          "sha256": "cc0ffd9b67a7debbae6856dc41380d4ec104b64ac0ab1b6a7cef339063ceb3ef",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/roof-lod0-cc0ffd9b67a7.glb",
+          "file": "roof-lod0-cc0ffd9b67a7.glb",
+          "sha256": "cc0ffd9b67a7debbae6856dc41380d4ec104b64ac0ab1b6a7cef339063ceb3ef",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "walls",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/walls-lod0-a8d26d811d35.glb",
+          "file": "walls-lod0-a8d26d811d35.glb",
+          "sha256": "a8d26d811d35cc63063e41b30b897ef6a19387a4b178dd0a339222d409b0632b",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4472
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/walls-lod0-a8d26d811d35.glb",
+          "file": "walls-lod0-a8d26d811d35.glb",
+          "sha256": "a8d26d811d35cc63063e41b30b897ef6a19387a4b178dd0a339222d409b0632b",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4472
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}
