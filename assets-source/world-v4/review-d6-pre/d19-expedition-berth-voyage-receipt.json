@@ -1,0 +1,41 @@
+{
+  "role": "expedition",
+  "site": "candidate-x01",
+  "sourceFiles": 241,
+  "tick": 154284,
+  "freeTicks": 149274,
+  "freeChecks": 149274,
+  "constraintTicks": 3480,
+  "alignmentTicks": 40,
+  "gearTicks": 160,
+  "rampTicks": 200,
+  "foldTicks": 120,
+  "contactTicks": 80,
+  "boardingWalkTicks": 930,
+  "remainingFuel": 111.70825387440375,
+  "stationEnvelopeM": 384.03592675853446,
+  "stats": {
+    "outer": 143338,
+    "near": 5936,
+    "denied": 0
+  },
+  "sameExactBerth": true,
+  "actualGeometryBound": true,
+  "groundWalkingLive": false,
+  "authorityFixtureOnly": true,
+  "admittedPlanetGeometryConditional": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "Single offline 20Hz timeline, actual selected station/planet source certificates, fixed-datum kinematic constrained berth and contact segments, actual fold pose transforms and measured central foot point replay; no host, live walking, occupancy authority, dynamic station or physical contact-force certification.",
+  "verification": [
+    "node --import tsx --test tests/world-v4/space/d19-expedition-berth-voyage.test.ts: 1/1",
+    "targeted strict TypeScript: pass"
+  ],
+  "dependencies": {
+    "c17Geometry": "ce5bbaa05",
+    "abProvider": "b7e0deda1",
+    "stationEnvelope": "d19-station-transit-envelope-receipt.json",
+    "footPaths": "d19-x01-measured-foot-paths.json",
+    "contact": "d19-x01-contact-motion-receipt.json"
+  }
+}

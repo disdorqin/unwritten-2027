@@ -41,8 +41,9 @@ for dn in [.10,.50]:
     q=rp.copy();q[1]-=dn;q[2]=ground(q.reshape(1,3))[0];route.append(q)
 meshes=ship+[('gear',gear),('ramp',ramp)]+[(id,m) for id,m,s in scene]
 total=heads=sweeps=0;maxStep=maxError=0.
+measuredPaths=[]
 for direction in [route,route[::-1]]:
-    prev=None
+    prev=None;measured=[]
     for a,b in zip(direction,direction[1:]):
         v=b-a;L=np.linalg.norm(v[:2]);side=np.array([-v[1],v[0],0.])/L
         n=max(1,math.ceil(L/.05));pts=np.array([a+v*i/n for i in range(n+1)])
@@ -51,6 +52,7 @@ for direction in [route,route[::-1]]:
         for id,m in meshes:z=np.minimum(z,ray(m,o,np.tile([0.,0.,-1.],(len(o),1)),.42))
         assert np.isfinite(z).all(),('support',a.tolist(),b.tolist(),o[~np.isfinite(z)][:5].tolist())
         foot=o.copy();foot[:,2]-=z
+        measured.extend(foot[n+1:2*(n+1)].round(7).tolist())
         h=foot[:,2].reshape(3,-1);maxError=max(maxError,float(np.max(abs(z-.21))))
         assert np.max(abs(z-.21))<=.18
         steps=np.max(abs(np.diff(h,axis=1)));maxStep=max(maxStep,float(steps));assert steps<=.18
@@ -69,6 +71,9 @@ for direction in [route,route[::-1]]:
         for id,m in meshes:
             hit=ray(m,O,V,D);assert not np.isfinite(hit).any(),('sweep',id,O[np.isfinite(hit)][:5].tolist())
         total+=len(foot);heads+=len(foot);sweeps+=len(O)
+    measuredPaths.append(measured)
+if '--foot-paths' in __import__('sys').argv:
+    print('D19_FOOT_PATHS '+json.dumps(measuredPaths,separators=(',',':')))
 a=np.array(source['approachAssemblyENH'])-stationOrigin+root;b=np.array(source['insideAssemblyENH'])-stationOrigin+root
 v=b-a;L=np.linalg.norm(v);v/=L
 O=np.array([a+[x,0,h] for x in [-.28,-.14,0,.14,.28] for h in [.35,.95,1.65]])
