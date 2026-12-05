@@ -19,11 +19,15 @@
  * position comes from the local walk sim and the server's own frames.
  */
 import { test, expect } from '@playwright/test';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 const EVIDENCE = resolve(process.env.JA02_EVIDENCE_DIR ?? '.evidence/ja02-formal-dual-client');
 const presenceUrl = /\/presence$/;
+const q1TavernAnchors = JSON.parse(await readFile(resolve('assets-source/world-v4/legacy/q1/tavern/tavern-anchors.json'), 'utf8')) as {
+  anchors: { door: { pointENH: [number, number, number]; outwardNormalENH: [number, number, number] };
+    interior: { pointENH: [number, number, number] } };
+};
 
 type WsRoute = { close(): void };
 
@@ -261,12 +265,14 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
       verifiedAt: new Date().toISOString(), status: 'blocked-no-support-at-captured-tavern-site', landmarkAudit,
     }, null, 2));
   } else {
-  const walkToPoint = async (target: { east: number; north: number }, label: string) => {
+  const walkToPoint = async (target: { east: number; north: number }, label: string, arrivalRadius = 5) => {
     const legs: Array<{ before: { east: number; north: number }; after: { east: number; north: number }; keys: string[] }> = [];
-    const endAt = Date.now() + 80000;
+    const endAt = Date.now() + 35000;
+    let stagnantFrames = 0;
     while (Date.now() < endAt) {
       const before = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
-      if (Math.hypot(before.east - target.east, before.north - target.north) < 5) return legs;
+      const distance = Math.hypot(before.east - target.east, before.north - target.north);
+      if (distance < arrivalRadius) return legs;
       const bearing = Math.atan2(target.east - before.east, target.north - before.north);
       let rel = bearing - before.yaw;
       while (rel > Math.PI) rel -= 2 * Math.PI;
@@ -278,12 +284,13 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
       };
       const keys = keyMap[octant] ?? ['w'];
       for (const key of keys) await pageA.keyboard.down(key);
-      await pageA.waitForTimeout(850);
+      await pageA.waitForTimeout(Math.max(160, Math.min(700, distance / 7.5 * 700)));
       for (const key of keys) await pageA.keyboard.up(key);
       await pageA.waitForTimeout(100);
       const after = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
       legs.push({ before, after, keys });
-      if (Math.hypot(after.east - before.east, after.north - before.north) < 0.2) continue;
+      if (Math.hypot(after.east - before.east, after.north - before.north) < 0.2) { if (++stagnantFrames >= 5) break; continue; }
+      stagnantFrames = 0;
     }
     const end = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
     const diagnostics = await pageA.evaluate(() => {
@@ -318,7 +325,8 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
         const east=p.east+de*.2,north=p.north+dn*.2;
         const support=s.support.query({east,north,heightH:p.height+.89,maxDrop:4,domainId:s.presence.currentDomain});
         const landing=support?.topH;
-        return {de,dn,landing,blocked:s.support.bodyBlocked({east,north,radius:.27,standH:p.height,supportHeight:landing,domainId:s.presence.currentDomain})};
+        const q={east,north,radius:.27,standH:p.height,supportHeight:landing,domainId:s.presence.currentDomain};
+        return {de,dn,landing,blocked:s.support.bodyBlocked(q), blockers:s.support.bodyBlockingColliders(q).map((b:any)=>b.id), gates:s.support.bodyBlockingTraversalGates(q).map((g:any)=>g.id)};
       });
       return { localDirections, stepSweep };
     });
@@ -330,15 +338,28 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
     const s = (window as any).__uw4Slice;
     return { pose: { ...s.sim.pose }, support: s.support.query({ east: s.sim.pose.east, north: s.sim.pose.north, heightH: s.sim.pose.height + 0.5, maxDrop: 1 })?.canonicalId };
   });
-  const tavernLegs = await walkToPoint(tavernTarget!, 'plaza→tavern');
+  const door = q1TavernAnchors.anchors.door.pointENH;
+  const inside = [door[0], door[1] + 2.5] as const; // interior landing just beyond the actual door threshold
+  const route = [
+    { east: door[0] + 6, north: door[1] - 6 }, // reach the south/low end beyond the captured exterior stair footprint
+    { east: door[0], north: door[1] - 6 }, // move across the stair frontage while still on clear ground
+    { east: inside[0], north: inside[1] }, // ascend the captured treads and cross the real door gap
+  ];
+  const tavernLegs = [];
+  for (let i = 0; i < route.length; i++) tavernLegs.push(...await walkToPoint(route[i], `Q1 tavern waypoint ${i + 1}`, i < route.length - 1 ? 1 : 0.9));
   const tavernAt = await pageA.evaluate(() => {
     const s = (window as any).__uw4Slice;
     return { pose: { ...s.sim.pose }, support: s.support.query({ east: s.sim.pose.east, north: s.sim.pose.north, heightH: s.sim.pose.height + 0.5, maxDrop: 1 })?.canonicalId };
   });
   expect(tavernAt.pose.grounded).toBe(true);
   expect(tavernAt.support).toBeTruthy();
+  expect(tavernAt.support).toContain('tavern-captured');
+  expect(tavernAt.pose.north).toBeGreaterThan(q1TavernAnchors.anchors.door.pointENH[1] + 1.5);
   expect(Math.hypot(tavernAt.pose.east - plazaBeforeTavern.pose.east, tavernAt.pose.north - plazaBeforeTavern.pose.north)).toBeGreaterThan(50);
-  const returnLegs = await walkToPoint({ east: plazaBeforeTavern.pose.east, north: plazaBeforeTavern.pose.north }, 'tavern→plaza');
+  const returnLegs = [];
+  returnLegs.push(...await walkToPoint({ east: door[0], north: door[1] - 6 }, 'Q1 tavern stair descent', 1));
+  returnLegs.push(...await walkToPoint({ east: door[0] + 6, north: door[1] - 6 }, 'Q1 tavern south stair exit', 1));
+  returnLegs.push(...await walkToPoint({ east: plazaBeforeTavern.pose.east, north: plazaBeforeTavern.pose.north }, 'tavern→plaza'));
   const plazaReturned = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
   expect(plazaReturned.grounded).toBe(true);
   expect(Math.hypot(plazaReturned.east - plazaBeforeTavern.pose.east, plazaReturned.north - plazaBeforeTavern.pose.north)).toBeLessThan(5);
