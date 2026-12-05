@@ -13,7 +13,11 @@ test('G1 tavern stalled capsule diagnostic at observed real route pose', async (
   const context = await browser.newContext();
   const page = await context.newPage();
   const errors: string[] = [];
+  const assetRequests: string[] = [];
+  const assetResponses: Array<{ url: string; status: number }> = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => { if (/\.glb(?:\?|#|$)/i.test(request.url())) assetRequests.push(request.url()); });
+  page.on('response', response => { if (/\.glb(?:\?|#|$)/i.test(response.url())) assetResponses.push({ url: response.url(), status: response.status() }); });
   await page.goto('/?name=G1%E9%85%92%E9%A6%86%E8%AF%8A%E6%96%AD', { waitUntil: 'domcontentloaded' });
   await expect.poll(() => page.evaluate(() => (window as any).__uw4Slice?.presence.currentStatus), { timeout: 30000 }).toBe('connected');
   await expect.poll(() => page.evaluate(() => (window as any).__uw4Slice?.loader.report()?.chunks.some((c: any) => c.chunkId === 'town-core' && c.state === 'mounted')), { timeout: 30000 }).toBe(true);
@@ -55,7 +59,7 @@ test('G1 tavern stalled capsule diagnostic at observed real route pose', async (
     return { observed, currentDomain: s.presence.currentDomain, mounted: s.loader.report()?.chunks
       .filter((c: any) => c.state === 'mounted').map((c: any) => c.chunkId), west };
   });
-  await writeFile(resolve(evidenceDir, 'observed-pose-west-sweep.json'), JSON.stringify({ result, errors }, null, 2));
+  await writeFile(resolve(evidenceDir, 'observed-pose-west-sweep.json'), JSON.stringify({ result, errors, assetRequests, assetResponses }, null, 2));
   expect(errors).toEqual([]);
   expect(result.currentDomain).toBe('town');
   await context.close();
