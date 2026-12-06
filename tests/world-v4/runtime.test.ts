@@ -64,6 +64,7 @@ test('A13 source BSP convex cell provides exact transformed floor and body clip 
     cell: [0, 0, -1], assembly: { translationENH: [10, 20, 5], yawRadians: Math.PI / 2 } });
   const index = new SupportIndex();
   const release = index.registerSurface(surface);
+  assert.deepEqual(index.diagnostics, { colliders: 0, walkableColliders: 0, blockers: 0, analyticSurfaces: 1, traversalGates: 0 });
   const floor = index.query({ east: 9.5, north: 20.5, heightH: 5.2, maxDrop: 0.5, domainId: 'ship' });
   assert.equal(floor?.surfaceId, 'source-bsp:test-cell');
   assert.ok(Math.abs(floor!.topH - 5) < 1e-6);
@@ -75,6 +76,7 @@ test('A13 source BSP convex cell provides exact transformed floor and body clip 
   assert.equal(index.bodyBlocked({ east: 9.5, north: 21.5, radius: 0.27, standH: 4, bodyHeight: 1.8, domainId: 'ship' }), false,
     'the transformed outside point stays clear; no expanded AABB is substituted');
   release();
+  assert.equal(index.diagnostics.analyticSurfaces, 0, 'releasing an S-only provider is observable');
   assert.equal(index.query({ east: 9.5, north: 20.5, heightH: 5.2, maxDrop: 0.5, domainId: 'ship' }), null);
   assert.equal(index.bodyBlockingSurfaces({ east: 9.5, north: 20.5, radius: 0.27, standH: 4, domainId: 'ship' }).length, 0);
   assert.throws(() => parseSourceBspCollision({ ...collision, space: 'THREE source data' }), /frame/);

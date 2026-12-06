@@ -412,6 +412,7 @@ async function main(): Promise<void> {
     (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = state;
     (window as unknown as { __uw4Perf?: { summary: () => PerfSummary & { streaming: typeof state.streaming.frameBudgetSummary;
       residency: ContainerRegistry['residencyDiagnostics'];
+      support: SupportIndex['diagnostics'];
       world: { chunks: number; mounted: number; blocked: number; failed: number; sceneEntities: number; colliders: number; blockers: number };
       shaderWarmup: ShaderWarmupResult | null;
       network: FormalPresenceClient['networkDiagnostics'] }; reset: () => void } }).__uw4Perf = {
@@ -420,6 +421,7 @@ async function main(): Promise<void> {
         return { ...sampler.summarize(host.backend, render.software),
           streaming: state.streaming.frameBudgetSummary,
           residency: containers.residencyDiagnostics,
+          support: support.diagnostics,
           world: { chunks: world.structural.chunks, mounted: world.runtime.chunks,
             blocked: world.chunks.filter((chunk) => chunk.state === 'blocked').length,
             failed: world.chunks.filter((chunk) => chunk.state === 'failed').length,

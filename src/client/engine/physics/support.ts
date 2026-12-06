@@ -220,6 +220,14 @@ export interface TraversalGate {
   bottomH: number; topH: number;
 }
 
+export interface SupportDiagnostics {
+  colliders: number;
+  walkableColliders: number;
+  blockers: number;
+  analyticSurfaces: number;
+  traversalGates: number;
+}
+
 /**
  * Client-side support index. Insert colliders from the asset sidecar (not from
  * the rendered mesh); query returns the highest walkable surface at/below the
@@ -302,6 +310,14 @@ export class SupportIndex {
     return this.index.remove(id);
   }
   get size(): number { return this.index.size; }
+  /** Exact logical counts for local diagnostics; no geometry or player data is exposed. */
+  get diagnostics(): SupportDiagnostics {
+    let walkableColliders = 0;
+    for (const collider of this.byCanonical.values()) if (collider.walkable) walkableColliders++;
+    return { colliders: this.index.size, walkableColliders,
+      blockers: this.index.size - walkableColliders, analyticSurfaces: this.surfaces.size,
+      traversalGates: this.traversalGates.size };
+  }
 
   /** Register a source-backed continuous S surface. The returned idempotent
    * lease removes only this provider, so stale unloads cannot remove a newer
