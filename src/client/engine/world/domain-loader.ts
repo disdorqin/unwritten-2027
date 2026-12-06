@@ -70,6 +70,7 @@ export type ChunkState = 'indexed' | 'loading' | 'mounted' | 'blocked' | 'failed
 
 export interface ChunkRuntime {
   chunkId: string;
+  domainId: string;
   state: ChunkState;
   /** Structural counts come from the manifest; runtime counts are real scene facts. */
   structural: { assets: number; instances: number };
@@ -808,6 +809,7 @@ export class DomainLoader {
     const m = slot.mounted;
     return {
       chunkId: slot.chunk.chunkId,
+      domainId: slot.chunk.domainId,
       state: slot.state,
       structural: { assets: slot.chunk.assets.length, instances: slot.chunk.instances.length },
       runtime: {

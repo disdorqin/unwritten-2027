@@ -49,11 +49,13 @@ test('A42 performs a real one-shot PlayCanvas render after first streamed visual
   expect(result.support.blockers).toBeGreaterThan(0);
   expect(result.world.mounted).toBeGreaterThan(0);
   expect(result.world.sceneEntities).toBeGreaterThan(0);
+  expect(result.world.chunkStates.length).toBe(result.world.chunks);
+  expect(result.world.chunkStates.some((chunk: { state: string }) => chunk.state === 'mounted')).toBe(true);
   expect(result.q2.frameCount).toBeGreaterThan(0);
   expect(result.q2.activeFrames).toBeGreaterThan(0);
   expect(result.q2.stageRecords).toBeGreaterThan(0);
   expect(result.q2.pairedGpu.matched, 'async GPU values stay unpaired without a proven frame id').toBe(0);
   expect(pageErrors).toEqual([]);
-  await writeFile(resolve(EVIDENCE, 'a42-live-render.json'), JSON.stringify({ result, pageErrors }, null, 2));
+  await writeFile(resolve(EVIDENCE, 'a42-live-render.json'), JSON.stringify({ capturedAt: new Date().toISOString(), result, pageErrors }, null, 2));
   await page.screenshot({ path: resolve(EVIDENCE, 'a42-live-render.png') });
 });

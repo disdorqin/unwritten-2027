@@ -414,7 +414,8 @@ async function main(): Promise<void> {
       residency: ContainerRegistry['residencyDiagnostics'];
       assetLoad: ContainerRegistry['assetLoadDiagnostics'];
       support: SupportIndex['diagnostics'];
-      world: { chunks: number; mounted: number; blocked: number; failed: number; sceneEntities: number; colliders: number; blockers: number };
+      world: { chunks: number; mounted: number; blocked: number; failed: number; sceneEntities: number; colliders: number; blockers: number;
+        chunkStates: Array<{ chunkId: string; domainId: string; state: string; lod: number; sceneEntities: number; colliders: number; blockers: number }> };
       shaderWarmup: ShaderWarmupResult | null;
       network: FormalPresenceClient['networkDiagnostics'] }; reset: () => void } }).__uw4Perf = {
       summary: () => {
@@ -428,7 +429,11 @@ async function main(): Promise<void> {
             blocked: world.chunks.filter((chunk) => chunk.state === 'blocked').length,
             failed: world.chunks.filter((chunk) => chunk.state === 'failed').length,
             sceneEntities: world.runtime.sceneEntities, colliders: world.runtime.colliders,
-            blockers: world.chunks.reduce((count, chunk) => count + chunk.runtime.blockers, 0) },
+            blockers: world.chunks.reduce((count, chunk) => count + chunk.runtime.blockers, 0),
+            chunkStates: world.chunks.map((chunk) => ({ chunkId: chunk.chunkId,
+              domainId: chunk.domainId, state: chunk.state,
+              lod: chunk.runtime.lod, sceneEntities: chunk.runtime.sceneEntities,
+              colliders: chunk.runtime.colliders, blockers: chunk.runtime.blockers })) },
           shaderWarmup: state.shaderWarmup, network: presence.networkDiagnostics };
       },
       reset: () => { sampler.reset(); streaming.resetDiagnostics(); },
