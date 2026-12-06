@@ -275,6 +275,10 @@ export class SupportIndex {
       // owner's support or blocker.
       throw new Error(`support collider identity conflict: ${collider.id}`);
     }
+    const canonicalOwner = this.byCanonical.get(collider.canonicalId);
+    if (canonicalOwner && canonicalOwner.id !== collider.id) {
+      throw new Error(`support canonical identity conflict: ${collider.canonicalId}`);
+    }
     this.remove(collider.id);
     this.byCanonical.set(collider.canonicalId, collider);
     if (collider.sourceCanonicalId) {

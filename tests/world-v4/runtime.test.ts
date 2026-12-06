@@ -1328,6 +1328,9 @@ test('A15 support collider IDs reject cross-owner replacement but allow same-pla
   assert.throws(() => support.insert({ ...original, domainId: 'town', chunkId: 'town-core',
     instanceId: 'unrelated-placement', topH: 99 }), /support collider identity conflict/,
   'an unrelated domain/placement cannot steal an existing collider lease by reusing its ID');
+  assert.throws(() => support.insert({ ...original, id: 'second-collider-id', topH: 99 }),
+    /support canonical identity conflict/,
+  'a second collider cannot shadow the canonical lookup of an existing placement');
   assert.equal(support.bodyBlocked({ east: 0.5, north: 0.5, radius: 0.1, standH: 0, domainId: 'sky' }), true,
     'rejected collision leaves the original blocker queryable');
   support.insert({ ...original, footprint: { west: 2, east: 3, south: 2, north: 3 } });
