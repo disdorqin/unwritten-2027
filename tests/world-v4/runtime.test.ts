@@ -1847,6 +1847,40 @@ test('R02 missing sidecar file => blocked, not silently skipped', async () => {
   assert.equal(r.runtime.colliders, 0);
 });
 
+test('A15 parsed sidecar cache is bounded and evicts least-recently-used resolved entries', async () => {
+  let fetches = 0;
+  const assetIds = new Map<string, string>();
+  const d = makeDeps({ fetchSidecar: async (_uri, _baseUrl) => {
+    fetches++;
+    return { ...pinewoodSidecar, assetId: assetIds.get(_uri) };
+  } });
+  const resolveSupport = (d.loader as unknown as { resolveSupport: (
+    asset: CompiledAsset, instanceId: string, transform: CompiledRegistry['chunks'][number]['instances'][number]['transform'],
+    scope?: { domainId?: string; roomId?: string; layerId?: string }, baseUrl?: string,
+  ) => Promise<unknown> }).resolveSupport.bind(d.loader);
+  const cache = (d.loader as unknown as { sidecarCache: Map<string, { settled: boolean }> }).sidecarCache;
+  const base = miniRegistry({ collisionUri: 'collision/cache-0.json' }).chunks[0]!.assets![0]!;
+  const transform = miniRegistry({ collisionUri: 'collision/cache-0.json' }).chunks[0]!.instances[0]!.transform;
+  for (let i = 0; i < 70; i++) {
+    const asset = structuredClone(base);
+    asset.assetId = `uw.test.cache.asset-${i}`;
+    asset.collision.uri = `collision/cache-${i}.json`;
+    assetIds.set(asset.collision.uri, asset.assetId);
+    await resolveSupport(asset, `uw.test.cache.instance-${i}`, transform, { domainId: 'town' });
+  }
+  assert.equal(fetches, 70);
+  assert.equal(cache.size, 64, 'resolved parsed sidecars are retained only within the fixed cache budget');
+  assert.equal([...cache.values()].every((entry) => entry.settled), true);
+
+  const first = structuredClone(base);
+  first.assetId = 'uw.test.cache.asset-0';
+  first.collision.uri = 'collision/cache-0.json';
+  assetIds.set(first.collision.uri, first.assetId);
+  await resolveSupport(first, 'uw.test.cache.instance-0-revisit', transform, { domainId: 'town' });
+  assert.equal(fetches, 71, 'least-recently-used resolved sidecar was evicted and is fetched again');
+  assert.equal(cache.size, 64);
+});
+
 test('A16 each indexed registry retains its own sidecar resource root', async () => {
   const calls: Array<{ uri: string; baseUrl?: string }> = [];
   const d = makeDeps({ fetchSidecar: async (uri, baseUrl) => {

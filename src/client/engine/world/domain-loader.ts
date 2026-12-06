@@ -130,6 +130,14 @@ interface StagedTier {
   loads: Array<{ key: Parameters<ContainerRegistry['load']>[0]; entry: LoadedContainer; visual: Entity }>;
 }
 
+interface SidecarCacheEntry {
+  promise: Promise<CollisionSidecar>;
+  /** Pending fetches are never evicted; the cap applies once values are reusable. */
+  settled: boolean;
+}
+
+const MAX_RESOLVED_SIDECAR_CACHE_ENTRIES = 64;
+
 interface ChunkSlot {
   chunk: CompiledChunk & { assets: CompiledAsset[] };
   state: ChunkState;
@@ -188,7 +196,7 @@ export class DomainLoader {
   private readonly maxLod: number;
   private readonly maxInstancesPerFrame: number;
   private readonly fetchSidecar: (uri: string, baseUrl?: string) => Promise<unknown>;
-  private readonly sidecarCache = new Map<string, Promise<CollisionSidecar>>();
+  private readonly sidecarCache = new Map<string, SidecarCacheEntry>();
   private readonly defaultSidecarBaseUrl: string;
   private readonly sceneRoot: Entity;
   /** Only gates owned by this loader may be replaced/removed by a stream tick. */
@@ -587,14 +595,44 @@ export class DomainLoader {
   private async resolveSupport(asset: CompiledAsset, instanceId: string, transform: Transform,
     scope: Readonly<{ domainId?: string; roomId?: string; layerId?: string }> = {}, baseUrl = this.defaultSidecarBaseUrl): Promise<ResolvedSupport> {
     const cacheKey = JSON.stringify([asset.assetId, asset.revision, asset.collision.uri, baseUrl]);
-    let pending = this.sidecarCache.get(cacheKey);
-    if (!pending) {
-      pending = this.fetchSidecar(asset.collision.uri, baseUrl).then((raw) => parseCollisionSidecar(raw, asset.assetId));
-      this.sidecarCache.set(cacheKey, pending);
-      void pending.catch(() => { if (this.sidecarCache.get(cacheKey) === pending) this.sidecarCache.delete(cacheKey); });
+    let entry = this.sidecarCache.get(cacheKey);
+    if (entry) {
+      // Map insertion order is the small LRU: hot sidecars stay reusable while
+      // traversing many domains does not retain every parsed collision forever.
+      this.sidecarCache.delete(cacheKey);
+      this.sidecarCache.set(cacheKey, entry);
+    } else {
+      let created!: SidecarCacheEntry;
+      const promise = this.fetchSidecar(asset.collision.uri, baseUrl)
+        .then((raw) => parseCollisionSidecar(raw, asset.assetId))
+        .then((sidecar) => {
+          created.settled = true;
+          if (this.sidecarCache.get(cacheKey) === created) {
+            this.sidecarCache.delete(cacheKey);
+            this.sidecarCache.set(cacheKey, created);
+            this.pruneSidecarCache();
+          }
+          return sidecar;
+        }, (error: unknown) => {
+          if (this.sidecarCache.get(cacheKey) === created) this.sidecarCache.delete(cacheKey);
+          throw error;
+        });
+      created = { settled: false, promise };
+      entry = created;
+      this.sidecarCache.set(cacheKey, created);
     }
-    const sidecar = await pending;
+    const sidecar = await entry.promise;
     return toSupportColliders(sidecar, instanceId, transform, { domainId: scope.domainId, roomId: scope.roomId, layerId: scope.layerId });
+  }
+
+  private pruneSidecarCache(): void {
+    while (this.sidecarCache.size > MAX_RESOLVED_SIDECAR_CACHE_ENTRIES) {
+      const oldestResolved = [...this.sidecarCache].find(([, entry]) => entry.settled);
+      // A burst of in-flight requests may temporarily exceed the cap. Their
+      // completion path calls this method again; pending shared loads survive.
+      if (!oldestResolved) return;
+      this.sidecarCache.delete(oldestResolved[0]);
+    }
   }
 
   private applyTransform(root: Entity, t: Transform): void {
