@@ -1,0 +1,53 @@
+{
+  "_note": "SYNTHETIC-FIXTURE-NOT-REAL-BAKE — declared manifest facts only; no real lightmap texture, GPU or first-load evidence",
+  "bindings": [
+    {
+      "assetId": "uw.underground.u1.camp.bunk.01",
+      "kind": "fixed-static",
+      "encoding": "external-sidecar",
+      "uv2Present": true,
+      "lightmapUri": "u1-camp.lightmap.ktx2",
+      "sidecarApproved": true,
+      "batched": true
+    },
+    {
+      "assetId": "uw.sky.house.wall.02",
+      "kind": "fixed-static",
+      "encoding": "external-sidecar",
+      "uv2Present": true,
+      "lightmapUri": "sky-house.lightmap.png",
+      "sidecarApproved": true
+    },
+    {
+      "assetId": "uw.legacy.tavern.lamp.03",
+      "kind": "dynamic-interactive",
+      "encoding": "external-sidecar",
+      "uv2Present": true,
+      "lightmapUri": "tavern-lamp.lightmap.png",
+      "sidecarApproved": true,
+      "bakedStateLocked": true
+    }
+  ],
+  "doubleLighting": [
+    { "assetId": "uw.sky.house.wall.02", "lightmapBound": true, "lightmapAsAo": true },
+    { "assetId": "uw.underground.u1.camp.bunk.01", "lightmapBound": false, "lightmapInAlbedo": true }
+  ],
+  "compression": [
+    {
+      "assetId": "uw.underground.u1.camp.bunk.01",
+      "role": "color",
+      "availability": { "meshoptDecoderAvailable": true, "meshoptVersionPinned": true, "ktx2ToolAvailable": true }
+    },
+    {
+      "assetId": "uw.legacy.tavern.sign.01",
+      "role": "pixel-art",
+      "availability": { "meshoptDecoderAvailable": true, "meshoptVersionPinned": true, "ktx2ToolAvailable": true, "deviceDecodeVerified": true },
+      "measuredBenefit": true
+    }
+  ],
+  "textures": [
+    { "textureId": "oak-diffuse-a", "contentHash": "sha256:oak", "uri": "oak-a.png", "bytes": 4096, "registryShared": true },
+    { "textureId": "oak-diffuse-b", "contentHash": "sha256:oak", "uri": "oak-b.png", "bytes": 4096, "registryShared": true },
+    { "textureId": "custom-water", "contentHash": null, "uri": "water.png", "bytes": 2048 }
+  ]
+}
