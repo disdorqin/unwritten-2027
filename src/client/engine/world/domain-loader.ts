@@ -211,6 +211,7 @@ export class DomainLoader {
       for (const asset of slot.chunk.assets) indexedAssets.set(asset.assetId, asset);
     }
     const additions: Array<CompiledChunk & { assets: CompiledAsset[] }> = [];
+    const seenChunkIds = new Set<string>();
     const incomingDigests = new Map(Object.entries(registry.sharedAssetDigests ?? {}));
     for (const [assetId, digest] of incomingDigests) {
       if (!/^[a-f\d]{64}$/i.test(digest)) throw new Error(`invalid shared asset digest ${assetId}`);
@@ -218,6 +219,8 @@ export class DomainLoader {
       if (prior && prior !== digest) throw new Error(`conflicting indexed dependency digest ${assetId}`);
     }
     for (const rawChunk of registry.chunks) {
+      if (seenChunkIds.has(rawChunk.chunkId)) throw new Error(`duplicate chunk id in registry ${rawChunk.chunkId}`);
+      seenChunkIds.add(rawChunk.chunkId);
       for (const asset of rawChunk.assets ?? []) {
         const prior = shared.get(asset.assetId);
         if (prior && stableRecord(prior) !== stableRecord(asset)) throw new Error(`conflicting shared asset ${asset.assetId}`);

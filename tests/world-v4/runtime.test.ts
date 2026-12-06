@@ -1051,6 +1051,11 @@ test('A16 DomainLoader accepts exact registry re-index but rejects chunk identit
   assert.throws(() => d.loader.index({ ...original, chunks: [newChunk] }), /conflicting planner chunk identity/,
     'a shared planner collision is found before any loader slot is registered');
   assert.equal(d.loader.getSlot('would-be-partial-addition'), undefined);
+
+  const duplicateId = structuredClone(newChunk);
+  assert.throws(() => d.loader.index({ ...original, chunks: [newChunk, duplicateId] }), /duplicate chunk id in registry/,
+    'duplicate chunk IDs inside one candidate registry fail before either copy is installed');
+  assert.equal(d.loader.getSlot('would-be-partial-addition'), undefined);
 });
 
 test('A11 visual-only mounted chunk is not traversal-ready without independent scoped support', async () => {
