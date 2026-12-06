@@ -1,0 +1,2643 @@
+{
+  "schema": "uw.d.df2.fixed-donor-closure.v2",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceCommit": "347130b692850a2eddbf96604f6b12193d0b8faf",
+  "pinnedC": "ed9d4107d7a8d1e8da638a06188e998c8a13f4d6",
+  "geometryCommit": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+  "independentCCommit": "a2963b21e58ca833351014ad975e54e940698fb5",
+  "independentCReceiptOriginalCommit": "7ab3f6ce5",
+  "previousRevision": "df2-hinge-solid-v1",
+  "originalRetained": true,
+  "revision": "df2-hinge-solid-v2-closure",
+  "frame": "C city assembly local ENH; apply C outerTransformOnly once",
+  "licenseNotice": "assets-source/world-v4/sky/three-source-v1/notices/ircss-houses-MIT.txt; original town-MIT, ircss-MIT, ircss-parts-MIT and vki-CC0 notices retained; added hardware/backer project-authored",
+  "sources": [
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/README.md",
+      "sha256": "fc069c0f76ee3aadcffe718ba3aca11d27d2c9bc1acaae5aacc32f7e18802e1f",
+      "bytes": 4162
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-220/assembly.json",
+      "sha256": "3b2714b3ec1717ca295094da80c312e7db377ea4d09008e2e64e861d73e579cd",
+      "bytes": 9212
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-220/building.json",
+      "sha256": "4233f9ada0d375e4531e8889be4abaa3c98bb85a47d423f9b160179962cd3222",
+      "bytes": 986
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-220/door-0.json",
+      "sha256": "c0da407267f4fcbc3cfce5542e98a9332f43077b9a57ac05cbdf3a6b5da3af15",
+      "bytes": 407
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-220/dwelling.json",
+      "sha256": "f82fd8e69f9df33270936cb57d7a2b5f96b2f27834dd79ba0bba34542604d047",
+      "bytes": 15408
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-220/openings.json",
+      "sha256": "8e30b93aee6252bf919bddce570c86489feab8aefb2a3e00bdf2407aed5fc7ec",
+      "bytes": 6257
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-220/plan.svg",
+      "sha256": "510b70999a352f1e0b980f061b50734b932c425e84ae0ca2723c9c6274ea69a2",
+      "bytes": 11334
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-220/support.json",
+      "sha256": "8b90dea033299e629b74e4eb35d541545641a0bf889101c77ade88cf9d8d9042",
+      "bytes": 36194
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-246/assembly.json",
+      "sha256": "bf4e7ddc470ab74cb5f77da30768dd7196385e3d813c11cda9f4c3cd88842355",
+      "bytes": 15230
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-246/building.json",
+      "sha256": "e408f47bf6503b31b52bc0a2ad640aa0cb8f91e07d5a18ac2da4b48cff3fd5d1",
+      "bytes": 988
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-246/door-0.json",
+      "sha256": "5544d9b17dddd194421b791cc5e7c53cb560cd8b3fa75a045c30ab6f84f38b3e",
+      "bytes": 406
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-246/door-1.json",
+      "sha256": "61b5af48ecd0eb73e377027cd55f884ce32969ecf2f9985179d11ab290662943",
+      "bytes": 408
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-246/door-2.json",
+      "sha256": "24ccfd63d2a99db9bd6499d4f5d634564fb5747514b5ad9f93a034d89b706ab2",
+      "bytes": 410
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-246/door-3.json",
+      "sha256": "afaec631cf57974ae73e92fb9f2d105ba7425a5fbbab66a6f74a72fe20843c67",
+      "bytes": 409
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-246/door-4.json",
+      "sha256": "174b0b69fb17cdb147561f21e48e341383e52457806ae4a31e6191fd4edc8951",
+      "bytes": 410
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-246/dwelling.json",
+      "sha256": "f18ed74451268d7b9151b88bc50c9690dc59f812067478c2a4b80895a3be0a20",
+      "bytes": 22820
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-246/openings.json",
+      "sha256": "e419b962ae2e1eba801ca50883913703c0797b0d9733f75538cf3ac22813335a",
+      "bytes": 9467
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-246/plan.svg",
+      "sha256": "0b1d642865e6b1847b2005e165139957c0fdcf3132b34f16b4f5c8cc39dbbe67",
+      "bytes": 18255
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/house-246/support.json",
+      "sha256": "536fdde3aa9eb4f9b6e5cf0f8206f45b7f88f55602ea3698122a0055cde66a04",
+      "bytes": 48491
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-MIT.txt",
+      "sha256": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f",
+      "bytes": 1074
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-houses-MIT.txt",
+      "sha256": "3e9686e2938db822191dafbb6ee6be8c73e1eabfbe8dce06b286ce6a5aaf049c",
+      "bytes": 1538
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-parts-MIT.txt",
+      "sha256": "6c75f0d96dd7e5d4856d57385e41141412346908acd1d5877ff176f04483a35c",
+      "bytes": 1537
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/town-MIT.txt",
+      "sha256": "fd6b950ba911434aa021ac489ca45b066226be1768acdfa06879ffc4587fa123",
+      "bytes": 1065
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/vki-CC0.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
+      "bytes": 7048
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/parts/casement_01.json",
+      "sha256": "96ad67d483ae9235168b8ba83294aff6060d7d0135b458bb7993d4f7a153af82",
+      "bytes": 591
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/props/Barrel.json",
+      "sha256": "7b5c3c7e44169460c2256a186d9834aa0a934d8a59c1093bd69ef6a5c9d6adfc",
+      "bytes": 465
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/props/Bed_Box.json",
+      "sha256": "a96dd6e6c7e982d6501fc310e3166c7083eeae8e17b542b67b7ea2b34e9c8682",
+      "bytes": 483
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/props/Chest.json",
+      "sha256": "d08930db97c8a23f432c8247fa697cc219f8520e5c70c2eba9eebf3b28a43fe9",
+      "bytes": 477
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/props/Crate.json",
+      "sha256": "8e9e8f548c2fffa39df9ced5c712c4c1b2320dcdf94e3acf1443819c1f4876de",
+      "bytes": 426
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/props/Form_150.json",
+      "sha256": "c50dbb649ca3d977f538e2e39742cee88bca920764a119c15dbc0928edb7a0a6",
+      "bytes": 487
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "assets-source/world-v4/sky/three-source-v1/props/Table_Small.json",
+      "sha256": "f05778a287a5761cd42a0c6dbe23dc5aaf896b974d953249649539098abb1410",
+      "bytes": 462
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/house-220/door-0.glb",
+      "sha256": "8f9b0c5e8b5602fb83e5ccf49907838c2c9bfd1a6f9fc8a7fc39808e79a23dd8",
+      "bytes": 37068
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/house-220/lod1.glb",
+      "sha256": "f05f2c8653fef3d93bcefecfa6a304394a4377d780c129a81abe4674ab0bf20b",
+      "bytes": 2288476
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/house-220/static.glb",
+      "sha256": "c2cd4030fc0e39fb2dfc2b3bc4a7ce79cc7fd6fab55b9e870901944684ae69f2",
+      "bytes": 2315076
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/house-246/door-0.glb",
+      "sha256": "7e76b897751ed198f049dfe79d3a253f5e5cde13c17c68e4be6b0d009d172ba2",
+      "bytes": 23520
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/house-246/door-1.glb",
+      "sha256": "3af4804432c6c109fd5e9fc27cfa5a57abc507a40849c54aab15656372063f50",
+      "bytes": 25152
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/house-246/door-2.glb",
+      "sha256": "25ffcd5282f91dcbf542d691491f075f83f83fda41e33882e96bde954d7c1b0c",
+      "bytes": 26780
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/house-246/door-3.glb",
+      "sha256": "156b3ee184e99f600221648f79fb1f3b164c919f0918bbeb1e41fd19d5f0621c",
+      "bytes": 25152
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/house-246/door-4.glb",
+      "sha256": "76a8f3807cf012f2daaca9e7e5519623bc65e0968652441cdf38ab4a75b77646",
+      "bytes": 23520
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/house-246/lod1.glb",
+      "sha256": "518f838067091fec49b1fadea8e252ba64d5a8b585f26a758679cd4220ba24bc",
+      "bytes": 1743928
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/house-246/static.glb",
+      "sha256": "a2fc98faa21c88b29dabc2a4c9d8f2c83493d220c0f3e01f73870137ec2c99d2",
+      "bytes": 1895920
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/parts/casement_01.glb",
+      "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b",
+      "bytes": 5544
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Barrel.glb",
+      "sha256": "7f6e096b5e40c6ca9b7f513babfe2ee853b71914c930eb0da2fbdc80e30ead35",
+      "bytes": 64832
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Bed_Box.glb",
+      "sha256": "dce6e86df5e36b791ab08de92172464448bed11bac31528b772c8b278db55e88",
+      "bytes": 113484
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Chest.glb",
+      "sha256": "45eeee1210698bc5dc492c1b9bf43c08c4ddb8fa22eb0ed6cef89080c270ce95",
+      "bytes": 83148
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Crate.glb",
+      "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b",
+      "bytes": 50444
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Form_150.glb",
+      "sha256": "ab671f697cb25556412d53ac92bc1607d1eb4b630d9dfa6421ff33101a95faa4",
+      "bytes": 25816
+    },
+    {
+      "gitRef": "347130b692850a2eddbf96604f6b12193d0b8faf",
+      "path": "public/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Table_Small.glb",
+      "sha256": "00ac9a693837ae60874b7b0ceabaf7e2ec1121a24b86cd050571b56c695fee8a",
+      "bytes": 61668
+    },
+    {
+      "gitRef": "a2963b21e58ca833351014ad975e54e940698fb5",
+      "path": "assets-source/world-v4/underground/c6-pre/f1-donor-retest.json",
+      "sha256": "cd9591ef7dd45c61f41ab2374902fed27bb738f86df4865bcf1e2fe910d2a44d",
+      "bytes": 4542
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "assets-source/world-v4/review-d6-pre/df2-c-annex-house-220-door-0.json",
+      "sha256": "293a77a0b630944ab1165ca5982b1c5a508e5aee0299e05dc0465f96109f75e7",
+      "bytes": 2825
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "assets-source/world-v4/review-d6-pre/df2-c-annex-house-246-door-0.json",
+      "sha256": "0c8aa9ca626e56f267439b2ed3c69fc3c017f8ea89d67f90978cf3fd4b392ead",
+      "bytes": 2823
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "assets-source/world-v4/review-d6-pre/df2-c-annex-house-246-door-1.json",
+      "sha256": "59c3e1f900e2fed7a8f0c0d9aaa37eb85b2e28bd55e33ca13dbac4fca3b5a6c1",
+      "bytes": 2821
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "assets-source/world-v4/review-d6-pre/df2-c-annex-house-246-door-2.json",
+      "sha256": "ec2d4a5b438e975b4adb86785b4d855fb2c1bc87304856fa5f5606176bec0a57",
+      "bytes": 2816
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "assets-source/world-v4/review-d6-pre/df2-c-annex-house-246-door-3.json",
+      "sha256": "68ba60d844a1638302bd460d162ff5ec129d4284e13041c596e0c18744e55e1f",
+      "bytes": 2854
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "assets-source/world-v4/review-d6-pre/df2-c-annex-house-246-door-4.json",
+      "sha256": "4e16ecb26fa9a20d78bf51dbdef2d9523c7011a72636067d799349fe7da33cb1",
+      "bytes": 2857
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "assets-source/world-v4/review-d6-pre/df2-fixed-donor-doors.json",
+      "sha256": "6392750c95a7d83cff685e3af111cf7e57c0c77c78a7b3d91d9955768fc525aa",
+      "bytes": 24128
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "public/models/world-v4/sky/df2-fixed-donor/c-annex-house-220-door-0-jamb.glb",
+      "sha256": "1f8de7164dec85a5a72037d66e4ea38ded290fe2c0908b0ee8752d88999f1087",
+      "bytes": 11508
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "public/models/world-v4/sky/df2-fixed-donor/c-annex-house-220-door-0-leaf.glb",
+      "sha256": "8afd5acc2dcb18b40392d0e0305b0b9cc30ff2bcd4875ffd92b72ab3c423d644",
+      "bytes": 39228
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "public/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-0-jamb.glb",
+      "sha256": "649f6906d7ff5d612c43c774626fa726f1b8e35b97d95fca4a0685eb935673b1",
+      "bytes": 11516
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "public/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-0-leaf.glb",
+      "sha256": "a38cafb53503e509aea759d9fb80ee51890de28b643f5b664fe497121f2af08a",
+      "bytes": 28108
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "public/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-1-jamb.glb",
+      "sha256": "2f1e87fa8e6003fb723ff0ea4acc2e715ba3ac396d254260ffa36a2b0fa4aa62",
+      "bytes": 11520
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "public/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-1-leaf.glb",
+      "sha256": "211a4a3cba931009b2b68efe4f564fcdec1ca2174c11336213c42b29998795d5",
+      "bytes": 29384
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "public/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-2-jamb.glb",
+      "sha256": "d7fd58b15a997667b7de1e8b5d0b3862d7de02844b79a6f7f8af3aa883984815",
+      "bytes": 11516
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "public/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-2-leaf.glb",
+      "sha256": "a33956b1cd1d20f8400547888565dd8be69ec8d81168156e42eec4953ee3fb8d",
+      "bytes": 30648
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "public/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-3-jamb.glb",
+      "sha256": "1c2342d07f893d642dac768db366b4214f6b9dff10c072cc5807539ce5b363e7",
+      "bytes": 11508
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "public/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-3-leaf.glb",
+      "sha256": "6f75e26b41bebc94f535a54791a95ffe78b1d63196fe7fa939dcd1c2f3836cd9",
+      "bytes": 29384
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "public/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-4-jamb.glb",
+      "sha256": "649f6906d7ff5d612c43c774626fa726f1b8e35b97d95fca4a0685eb935673b1",
+      "bytes": 11516
+    },
+    {
+      "gitRef": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+      "path": "public/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-4-leaf.glb",
+      "sha256": "84f018bae51703ec6a96c367515714b99d4208e4efbb08a36949f7eb301d0b13",
+      "bytes": 28112
+    },
+    {
+      "gitRef": "ed9d4107d7a8d1e8da638a06188e998c8a13f4d6",
+      "path": "assets-source/world-v4/underground/c6-pre/donor-fixed-receipt.json",
+      "sha256": "cf989fb5e7865795918eb1a6b080d89401d567db4d0c1eb908b7fb5ec3fc9579",
+      "bytes": 42106
+    },
+    {
+      "gitRef": "ed9d4107d7a8d1e8da638a06188e998c8a13f4d6",
+      "path": "assets-source/world-v4/underground/c6-pre/donor-leaf-sweep.json",
+      "sha256": "1ab98fc01c0770048656495ad2fb2c6196a0c79ead2c01d8ba5e81364e824bf5",
+      "bytes": 56365
+    },
+    {
+      "gitRef": "ed9d4107d7a8d1e8da638a06188e998c8a13f4d6",
+      "path": "assets-source/world-v4/underground/c6-pre/registry-candidate.json",
+      "sha256": "0e0996eed7c713b7cc46a39944cac965ed976cf560bccc58be890d84c050d7c7",
+      "bytes": 7676521
+    },
+    {
+      "gitRef": "ed9d4107d7a8d1e8da638a06188e998c8a13f4d6",
+      "path": "public/models/world-v4/underground/c6-pre/collision/9c40ec48a109e37294d25de1dbff147fb9ed50c58307a6d23b32610efe2b5002.json",
+      "sha256": "9c40ec48a109e37294d25de1dbff147fb9ed50c58307a6d23b32610efe2b5002",
+      "bytes": 9793
+    },
+    {
+      "gitRef": "ed9d4107d7a8d1e8da638a06188e998c8a13f4d6",
+      "path": "public/models/world-v4/underground/c6-pre/collision/f934b0311b043af09ac20091f202d3d327b64cc86a144afefc723c3c32a5a258.json",
+      "sha256": "f934b0311b043af09ac20091f202d3d327b64cc86a144afefc723c3c32a5a258",
+      "bytes": 11938
+    }
+  ],
+  "doors": [
+    {
+      "id": "c-annex-house-220-door-0",
+      "home": "house-220",
+      "leafSha256": "8afd5acc2dcb18b40392d0e0305b0b9cc30ff2bcd4875ffd92b72ab3c423d644",
+      "jambSha256": "1f8de7164dec85a5a72037d66e4ea38ded290fe2c0908b0ee8752d88999f1087",
+      "wallIntervalsExisting": 180,
+      "CIndependentAngles": 91,
+      "closedBlocked": 60,
+      "openClear": 60,
+      "continuousFurnitureWindowChecks": 3060,
+      "sweepPaddingM": 0.005128846123612354,
+      "sweepHits": [],
+      "openRouteHardwareFurnitureHits": [],
+      "fixedJambPartBounds": [
+        {
+          "part": "jamb-bracket-0",
+          "min": [
+            -0.006514863111078739,
+            -0.03423112630844116,
+            0.23749999701976776
+          ],
+          "max": [
+            0.0015856316313147545,
+            -0.002709111664444208,
+            0.26249998807907104
+          ]
+        },
+        {
+          "part": "jamb-bracket-1",
+          "min": [
+            -0.006514863111078739,
+            -0.03423112630844116,
+            1.037500023841858
+          ],
+          "max": [
+            0.0015856316313147545,
+            -0.002709111664444208,
+            1.0625
+          ]
+        },
+        {
+          "part": "jamb-bracket-2",
+          "min": [
+            -0.006514863111078739,
+            -0.03423112630844116,
+            1.837499976158142
+          ],
+          "max": [
+            0.0015856316313147545,
+            -0.002709111664444208,
+            1.8624999523162842
+          ]
+        },
+        {
+          "part": "jamb-knuckle-0",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            0.23499999940395355
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            0.25999999046325684
+          ]
+        },
+        {
+          "part": "jamb-knuckle-1",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            1.034999966621399
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            1.059999942779541
+          ]
+        },
+        {
+          "part": "jamb-knuckle-2",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            1.8350000381469727
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            1.8600000143051147
+          ]
+        },
+        {
+          "part": "jamb-pin-0",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            0.23199999332427979
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            0.32499998807907104
+          ]
+        },
+        {
+          "part": "jamb-pin-1",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            1.031999945640564
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            1.125
+          ]
+        },
+        {
+          "part": "jamb-pin-2",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            1.8320000171661377
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            1.9249999523162842
+          ]
+        }
+      ],
+      "leafCollision": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.220.door-0.df2-solid-hinge-v1",
+        "source": "original envelope retained, actual solid leaf; closed by default",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              0.003000000026070919,
+              -0.06499999761581457,
+              0
+            ],
+            "max": [
+              1.1777826547622756,
+              0.06499999761581404,
+              2.190000057220459
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              0.2639999985694885
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              0.3199999928474426
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              1.0640000104904175
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              1.1200000047683716
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              1.8639999628067017
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              1.9199999570846558
+            ]
+          }
+        ]
+      },
+      "fixedJambCollision": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.220.door-0.df2-jamb-v1",
+        "source": "committed fixed jamb GLB component bounds; no support",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              -0.006514863111078739,
+              -0.03423112630844116,
+              0.23749999701976776
+            ],
+            "max": [
+              0.0015856316313147545,
+              -0.002709111664444208,
+              0.26249998807907104
+            ]
+          },
+          {
+            "min": [
+              -0.006514863111078739,
+              -0.03423112630844116,
+              1.037500023841858
+            ],
+            "max": [
+              0.0015856316313147545,
+              -0.002709111664444208,
+              1.0625
+            ]
+          },
+          {
+            "min": [
+              -0.006514863111078739,
+              -0.03423112630844116,
+              1.837499976158142
+            ],
+            "max": [
+              0.0015856316313147545,
+              -0.002709111664444208,
+              1.8624999523162842
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              0.23499999940395355
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              0.25999999046325684
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              1.034999966621399
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              1.059999942779541
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              1.8350000381469727
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              1.8600000143051147
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              0.23199999332427979
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              0.32499998807907104
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              1.031999945640564
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              1.125
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              1.8320000171661377
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              1.9249999523162842
+            ]
+          }
+        ]
+      },
+      "closedTransform": {
+        "position": [
+          77.16431029799952,
+          8.720001344852239,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.9999999999999467,
+          -3.2668661470447447e-7
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "openDeltaRadians": 1.5707963267948966,
+      "leafVisual": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-220-door-0-leaf.glb",
+        "sha256": "8afd5acc2dcb18b40392d0e0305b0b9cc30ff2bcd4875ffd92b72ab3c423d644",
+        "bytes": 39228,
+        "lod": 0
+      },
+      "fixedJambVisual": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-220-door-0-jamb.glb",
+        "sha256": "1f8de7164dec85a5a72037d66e4ea38ded290fe2c0908b0ee8752d88999f1087",
+        "bytes": 11508,
+        "lod": 0
+      },
+      "fixedJambTransform": {
+        "position": [
+          77.16431029799952,
+          8.720001344852239,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.9999999999999467,
+          -3.2668661470447447e-7
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "replaces": "uw.sky.dwelling.220.door-0",
+      "originalReceipt": "df2-c-annex-house-220-door-0.json"
+    },
+    {
+      "id": "c-annex-house-246-door-0",
+      "home": "house-246",
+      "leafSha256": "a38cafb53503e509aea759d9fb80ee51890de28b643f5b664fe497121f2af08a",
+      "jambSha256": "649f6906d7ff5d612c43c774626fa726f1b8e35b97d95fca4a0685eb935673b1",
+      "wallIntervalsExisting": 180,
+      "CIndependentAngles": 91,
+      "closedBlocked": 60,
+      "openClear": 60,
+      "continuousFurnitureWindowChecks": 4680,
+      "sweepPaddingM": 0.004012539863060681,
+      "sweepHits": [],
+      "openRouteHardwareFurnitureHits": [],
+      "fixedJambPartBounds": [
+        {
+          "part": "jamb-bracket-0",
+          "min": [
+            -0.006750904489308596,
+            -0.024315135553479195,
+            0.23749999701976776
+          ],
+          "max": [
+            0.0013720985734835267,
+            -0.0025489635299891233,
+            0.26249998807907104
+          ]
+        },
+        {
+          "part": "jamb-bracket-1",
+          "min": [
+            -0.006750904489308596,
+            -0.024315135553479195,
+            1.037500023841858
+          ],
+          "max": [
+            0.0013720985734835267,
+            -0.0025489635299891233,
+            1.0625
+          ]
+        },
+        {
+          "part": "jamb-bracket-2",
+          "min": [
+            -0.006750904489308596,
+            -0.024315135553479195,
+            1.837499976158142
+          ],
+          "max": [
+            0.0013720985734835267,
+            -0.0025489635299891233,
+            1.8624999523162842
+          ]
+        },
+        {
+          "part": "jamb-knuckle-0",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            0.23499999940395355
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            0.25999999046325684
+          ]
+        },
+        {
+          "part": "jamb-knuckle-1",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            1.034999966621399
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            1.059999942779541
+          ]
+        },
+        {
+          "part": "jamb-knuckle-2",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            1.8350000381469727
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            1.8600000143051147
+          ]
+        },
+        {
+          "part": "jamb-pin-0",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            0.23199999332427979
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            0.32499998807907104
+          ]
+        },
+        {
+          "part": "jamb-pin-1",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            1.031999945640564
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            1.125
+          ]
+        },
+        {
+          "part": "jamb-pin-2",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            1.8320000171661377
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            1.9249999523162842
+          ]
+        }
+      ],
+      "leafCollision": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.246.door-0.df2-solid-hinge-v1",
+        "source": "original envelope retained, actual solid leaf; closed by default",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              0.003000000026074177,
+              -0.05499999970197664,
+              0
+            ],
+            "max": [
+              0.9222139716148376,
+              0.0549999997019773,
+              2.0899999141693115
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              0.2639999985694885
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              0.3199999928474426
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              1.0640000104904175
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              1.1200000047683716
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              1.8639999628067017
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              1.9199999570846558
+            ]
+          }
+        ]
+      },
+      "fixedJambCollision": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.246.door-0.df2-jamb-v1",
+        "source": "committed fixed jamb GLB component bounds; no support",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              -0.006750904489308596,
+              -0.024315135553479195,
+              0.23749999701976776
+            ],
+            "max": [
+              0.0013720985734835267,
+              -0.0025489635299891233,
+              0.26249998807907104
+            ]
+          },
+          {
+            "min": [
+              -0.006750904489308596,
+              -0.024315135553479195,
+              1.037500023841858
+            ],
+            "max": [
+              0.0013720985734835267,
+              -0.0025489635299891233,
+              1.0625
+            ]
+          },
+          {
+            "min": [
+              -0.006750904489308596,
+              -0.024315135553479195,
+              1.837499976158142
+            ],
+            "max": [
+              0.0013720985734835267,
+              -0.0025489635299891233,
+              1.8624999523162842
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              0.23499999940395355
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              0.25999999046325684
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              1.034999966621399
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              1.059999942779541
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              1.8350000381469727
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              1.8600000143051147
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              0.23199999332427979
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              0.32499998807907104
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              1.031999945640564
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              1.125
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              1.8320000171661377
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              1.9249999523162842
+            ]
+          }
+        ]
+      },
+      "closedTransform": {
+        "position": [
+          97.76689992855744,
+          14.640303396876718,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.000003802345848180622,
+          0.9999999999927711
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "openDeltaRadians": 1.5707963267948966,
+      "leafVisual": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-0-leaf.glb",
+        "sha256": "a38cafb53503e509aea759d9fb80ee51890de28b643f5b664fe497121f2af08a",
+        "bytes": 28108,
+        "lod": 0
+      },
+      "fixedJambVisual": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-0-jamb.glb",
+        "sha256": "649f6906d7ff5d612c43c774626fa726f1b8e35b97d95fca4a0685eb935673b1",
+        "bytes": 11516,
+        "lod": 0
+      },
+      "fixedJambTransform": {
+        "position": [
+          97.76689992855744,
+          14.640303396876718,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.000003802345848180622,
+          0.9999999999927711
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "replaces": "uw.sky.dwelling.246.door-0",
+      "originalReceipt": "df2-c-annex-house-246-door-0.json"
+    },
+    {
+      "id": "c-annex-house-246-door-1",
+      "home": "house-246",
+      "leafSha256": "211a4a3cba931009b2b68efe4f564fcdec1ca2174c11336213c42b29998795d5",
+      "jambSha256": "2f1e87fa8e6003fb723ff0ea4acc2e715ba3ac396d254260ffa36a2b0fa4aa62",
+      "wallIntervalsExisting": 180,
+      "CIndependentAngles": 91,
+      "closedBlocked": 60,
+      "openClear": 60,
+      "continuousFurnitureWindowChecks": 4680,
+      "sweepPaddingM": 0.004285807599312794,
+      "sweepHits": [],
+      "openRouteHardwareFurnitureHits": [],
+      "fixedJambPartBounds": [
+        {
+          "part": "jamb-bracket-0",
+          "min": [
+            -0.006740823853760958,
+            0.002550086472183466,
+            0.23749999701976776
+          ],
+          "max": [
+            0.0013735672691836953,
+            0.024317806586623192,
+            0.26249998807907104
+          ]
+        },
+        {
+          "part": "jamb-bracket-1",
+          "min": [
+            -0.006740823853760958,
+            0.002550086472183466,
+            1.037500023841858
+          ],
+          "max": [
+            0.0013735672691836953,
+            0.024317806586623192,
+            1.0625
+          ]
+        },
+        {
+          "part": "jamb-bracket-2",
+          "min": [
+            -0.006740823853760958,
+            0.002550086472183466,
+            1.837499976158142
+          ],
+          "max": [
+            0.0013735672691836953,
+            0.024317806586623192,
+            1.8624999523162842
+          ]
+        },
+        {
+          "part": "jamb-knuckle-0",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            0.23499999940395355
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            0.25999999046325684
+          ]
+        },
+        {
+          "part": "jamb-knuckle-1",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            1.034999966621399
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            1.059999942779541
+          ]
+        },
+        {
+          "part": "jamb-knuckle-2",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            1.8350000381469727
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            1.8600000143051147
+          ]
+        },
+        {
+          "part": "jamb-pin-0",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            0.23199999332427979
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            0.32499998807907104
+          ]
+        },
+        {
+          "part": "jamb-pin-1",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            1.031999945640564
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            1.125
+          ]
+        },
+        {
+          "part": "jamb-pin-2",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            1.8320000171661377
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            1.9249999523162842
+          ]
+        }
+      ],
+      "leafCollision": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.246.door-1.df2-solid-hinge-v1",
+        "source": "original envelope retained, actual solid leaf; closed by default",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              0.003000000026076385,
+              -0.054999999701977824,
+              0
+            ],
+            "max": [
+              0.9848237633705146,
+              0.05499999970198039,
+              2.0899999141693115
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              0.2639999985694885
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              0.3199999928474426
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              1.0640000104904175
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              1.1200000047683716
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              1.8639999628067017
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              1.9199999570846558
+            ]
+          }
+        ]
+      },
+      "fixedJambCollision": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.246.door-1.df2-jamb-v1",
+        "source": "committed fixed jamb GLB component bounds; no support",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              -0.006740823853760958,
+              0.002550086472183466,
+              0.23749999701976776
+            ],
+            "max": [
+              0.0013735672691836953,
+              0.024317806586623192,
+              0.26249998807907104
+            ]
+          },
+          {
+            "min": [
+              -0.006740823853760958,
+              0.002550086472183466,
+              1.037500023841858
+            ],
+            "max": [
+              0.0013735672691836953,
+              0.024317806586623192,
+              1.0625
+            ]
+          },
+          {
+            "min": [
+              -0.006740823853760958,
+              0.002550086472183466,
+              1.837499976158142
+            ],
+            "max": [
+              0.0013735672691836953,
+              0.024317806586623192,
+              1.8624999523162842
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              0.23499999940395355
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              0.25999999046325684
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              1.034999966621399
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              1.059999942779541
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              1.8350000381469727
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              1.8600000143051147
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              0.23199999332427979
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              0.32499998807907104
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              1.031999945640564
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              1.125
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              1.8320000171661377
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              1.9249999523162842
+            ]
+          }
+        ]
+      },
+      "closedTransform": {
+        "position": [
+          97.03156937307524,
+          17.215850409185624,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071098646203052,
+          0.7071036977393443
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "openDeltaRadians": -1.5707963267948966,
+      "leafVisual": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-1-leaf.glb",
+        "sha256": "211a4a3cba931009b2b68efe4f564fcdec1ca2174c11336213c42b29998795d5",
+        "bytes": 29384,
+        "lod": 0
+      },
+      "fixedJambVisual": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-1-jamb.glb",
+        "sha256": "2f1e87fa8e6003fb723ff0ea4acc2e715ba3ac396d254260ffa36a2b0fa4aa62",
+        "bytes": 11520,
+        "lod": 0
+      },
+      "fixedJambTransform": {
+        "position": [
+          97.03156937307524,
+          17.215850409185624,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071098646203052,
+          0.7071036977393443
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "replaces": "uw.sky.dwelling.246.door-1",
+      "originalReceipt": "df2-c-annex-house-246-door-1.json"
+    },
+    {
+      "id": "c-annex-house-246-door-2",
+      "home": "house-246",
+      "leafSha256": "a33956b1cd1d20f8400547888565dd8be69ec8d81168156e42eec4953ee3fb8d",
+      "jambSha256": "d7fd58b15a997667b7de1e8b5d0b3862d7de02844b79a6f7f8af3aa883984815",
+      "wallIntervalsExisting": 180,
+      "CIndependentAngles": 91,
+      "closedBlocked": 60,
+      "openClear": 60,
+      "continuousFurnitureWindowChecks": 4680,
+      "sweepPaddingM": 0.005127185832498393,
+      "sweepHits": [],
+      "openRouteHardwareFurnitureHits": [],
+      "fixedJambPartBounds": [
+        {
+          "part": "jamb-bracket-0",
+          "min": [
+            -0.028047464787960052,
+            0.00109385559335351,
+            0.23749999701976776
+          ],
+          "max": [
+            -0.000311679148580879,
+            0.0343686006963253,
+            0.26249998807907104
+          ]
+        },
+        {
+          "part": "jamb-bracket-1",
+          "min": [
+            -0.006309955846518278,
+            0.0028310532215982676,
+            1.037500023841858
+          ],
+          "max": [
+            0.0017545330338180065,
+            0.054143164306879044,
+            1.0625
+          ]
+        },
+        {
+          "part": "jamb-bracket-2",
+          "min": [
+            -0.006309955846518278,
+            0.0028310532215982676,
+            1.837499976158142
+          ],
+          "max": [
+            0.0017545330338180065,
+            0.054143164306879044,
+            1.8624999523162842
+          ]
+        },
+        {
+          "part": "jamb-knuckle-0",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            0.23499999940395355
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            0.25999999046325684
+          ]
+        },
+        {
+          "part": "jamb-knuckle-1",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            1.034999966621399
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            1.059999942779541
+          ]
+        },
+        {
+          "part": "jamb-knuckle-2",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            1.8350000381469727
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            1.8600000143051147
+          ]
+        },
+        {
+          "part": "jamb-pin-0",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            0.23199999332427979
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            0.32499998807907104
+          ]
+        },
+        {
+          "part": "jamb-pin-1",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            1.031999945640564
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            1.125
+          ]
+        },
+        {
+          "part": "jamb-pin-2",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            1.8320000171661377
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            1.9249999523162842
+          ]
+        }
+      ],
+      "leafCollision": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.246.door-2.df2-solid-hinge-v1",
+        "source": "original envelope retained, actual solid leaf; closed by default",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              0.003000000026071873,
+              -0.0649999976158151,
+              0
+            ],
+            "max": [
+              1.1774421930313161,
+              0.0649999976158141,
+              2.190000057220459
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              0.2639999985694885
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              0.3199999928474426
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              1.0640000104904175
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              1.1200000047683716
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              1.8639999628067017
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              1.9199999570846558
+            ]
+          }
+        ]
+      },
+      "fixedJambCollision": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.246.door-2.df2-jamb-v1",
+        "source": "committed fixed jamb GLB component bounds; no support",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              -0.028047464787960052,
+              0.00109385559335351,
+              0.23749999701976776
+            ],
+            "max": [
+              -0.000311679148580879,
+              0.0343686006963253,
+              0.26249998807907104
+            ]
+          },
+          {
+            "min": [
+              -0.006309955846518278,
+              0.0028310532215982676,
+              1.037500023841858
+            ],
+            "max": [
+              0.0017545330338180065,
+              0.054143164306879044,
+              1.0625
+            ]
+          },
+          {
+            "min": [
+              -0.006309955846518278,
+              0.0028310532215982676,
+              1.837499976158142
+            ],
+            "max": [
+              0.0017545330338180065,
+              0.054143164306879044,
+              1.8624999523162842
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              0.23499999940395355
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              0.25999999046325684
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              1.034999966621399
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              1.059999942779541
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              1.8350000381469727
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              1.8600000143051147
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              0.23199999332427979
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              0.32499998807907104
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              1.031999945640564
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              1.125
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              1.8320000171661377
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              1.9249999523162842
+            ]
+          }
+        ]
+      },
+      "closedTransform": {
+        "position": [
+          94.81208759512045,
+          8.720008549512913,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.000004338787651159138,
+          0.9999999999905876
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "openDeltaRadians": -1.5707963267948966,
+      "leafVisual": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-2-leaf.glb",
+        "sha256": "a33956b1cd1d20f8400547888565dd8be69ec8d81168156e42eec4953ee3fb8d",
+        "bytes": 30648,
+        "lod": 0
+      },
+      "fixedJambVisual": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-2-jamb.glb",
+        "sha256": "d7fd58b15a997667b7de1e8b5d0b3862d7de02844b79a6f7f8af3aa883984815",
+        "bytes": 11516,
+        "lod": 0
+      },
+      "fixedJambTransform": {
+        "position": [
+          94.81208759512045,
+          8.720008549512913,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.000004338787651159138,
+          0.9999999999905876
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "replaces": "uw.sky.dwelling.246.door-2",
+      "originalReceipt": "df2-c-annex-house-246-door-2.json"
+    },
+    {
+      "id": "c-annex-house-246-door-3",
+      "home": "house-246",
+      "leafSha256": "6f75e26b41bebc94f535a54791a95ffe78b1d63196fe7fa939dcd1c2f3836cd9",
+      "jambSha256": "1c2342d07f893d642dac768db366b4214f6b9dff10c072cc5807539ce5b363e7",
+      "wallIntervalsExisting": 180,
+      "CIndependentAngles": 91,
+      "closedBlocked": 60,
+      "openClear": 60,
+      "continuousFurnitureWindowChecks": 4680,
+      "sweepPaddingM": 0.004141883393558739,
+      "sweepHits": [],
+      "openRouteHardwareFurnitureHits": [],
+      "fixedJambPartBounds": [
+        {
+          "part": "jamb-bracket-0",
+          "min": [
+            -0.006749866530299187,
+            -0.02431143820285797,
+            0.23749999701976776
+          ],
+          "max": [
+            0.0013721397845074534,
+            -0.0025489949621260166,
+            0.26249998807907104
+          ]
+        },
+        {
+          "part": "jamb-bracket-1",
+          "min": [
+            -0.006749866530299187,
+            -0.02431143820285797,
+            1.037500023841858
+          ],
+          "max": [
+            0.0013721397845074534,
+            -0.0025489949621260166,
+            1.0625
+          ]
+        },
+        {
+          "part": "jamb-bracket-2",
+          "min": [
+            -0.006749866530299187,
+            -0.02431143820285797,
+            1.837499976158142
+          ],
+          "max": [
+            0.0013721397845074534,
+            -0.0025489949621260166,
+            1.8624999523162842
+          ]
+        },
+        {
+          "part": "jamb-knuckle-0",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            0.23499999940395355
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            0.25999999046325684
+          ]
+        },
+        {
+          "part": "jamb-knuckle-1",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            1.034999966621399
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            1.059999942779541
+          ]
+        },
+        {
+          "part": "jamb-knuckle-2",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            1.8350000381469727
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            1.8600000143051147
+          ]
+        },
+        {
+          "part": "jamb-pin-0",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            0.23199999332427979
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            0.32499998807907104
+          ]
+        },
+        {
+          "part": "jamb-pin-1",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            1.031999945640564
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            1.125
+          ]
+        },
+        {
+          "part": "jamb-pin-2",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            1.8320000171661377
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            1.9249999523162842
+          ]
+        }
+      ],
+      "leafCollision": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.246.door-3.df2-solid-hinge-v1",
+        "source": "original envelope retained, actual solid leaf; closed by default",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              0.003000000026074159,
+              -0.05499999970197689,
+              0
+            ],
+            "max": [
+              0.95186638832093,
+              0.0549999997019773,
+              2.0899999141693115
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              0.2639999985694885
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              0.3199999928474426
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              1.0640000104904175
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              1.1200000047683716
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              1.8639999628067017
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              1.9199999570846558
+            ]
+          }
+        ]
+      },
+      "fixedJambCollision": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.246.door-3.df2-jamb-v1",
+        "source": "committed fixed jamb GLB component bounds; no support",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              -0.006749866530299187,
+              -0.02431143820285797,
+              0.23749999701976776
+            ],
+            "max": [
+              0.0013721397845074534,
+              -0.0025489949621260166,
+              0.26249998807907104
+            ]
+          },
+          {
+            "min": [
+              -0.006749866530299187,
+              -0.02431143820285797,
+              1.037500023841858
+            ],
+            "max": [
+              0.0013721397845074534,
+              -0.0025489949621260166,
+              1.0625
+            ]
+          },
+          {
+            "min": [
+              -0.006749866530299187,
+              -0.02431143820285797,
+              1.837499976158142
+            ],
+            "max": [
+              0.0013721397845074534,
+              -0.0025489949621260166,
+              1.8624999523162842
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              0.23499999940395355
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              0.25999999046325684
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              1.034999966621399
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              1.059999942779541
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              1.8350000381469727
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              1.8600000143051147
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              0.23199999332427979
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              0.32499998807907104
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              1.031999945640564
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              1.125
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              1.8320000171661377
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              1.9249999523162842
+            ]
+          }
+        ]
+      },
+      "closedTransform": {
+        "position": [
+          97.70786540278263,
+          12.432174529628313,
+          3
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.000003802345848180622,
+          0.9999999999927711
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "openDeltaRadians": 1.5707963267948966,
+      "leafVisual": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-3-leaf.glb",
+        "sha256": "6f75e26b41bebc94f535a54791a95ffe78b1d63196fe7fa939dcd1c2f3836cd9",
+        "bytes": 29384,
+        "lod": 0
+      },
+      "fixedJambVisual": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-3-jamb.glb",
+        "sha256": "1c2342d07f893d642dac768db366b4214f6b9dff10c072cc5807539ce5b363e7",
+        "bytes": 11508,
+        "lod": 0
+      },
+      "fixedJambTransform": {
+        "position": [
+          97.70786540278263,
+          12.432174529628313,
+          3
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.000003802345848180622,
+          0.9999999999927711
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "replaces": "uw.sky.dwelling.246.door-3",
+      "originalReceipt": "df2-c-annex-house-246-door-3.json"
+    },
+    {
+      "id": "c-annex-house-246-door-4",
+      "home": "house-246",
+      "leafSha256": "84f018bae51703ec6a96c367515714b99d4208e4efbb08a36949f7eb301d0b13",
+      "jambSha256": "649f6906d7ff5d612c43c774626fa726f1b8e35b97d95fca4a0685eb935673b1",
+      "wallIntervalsExisting": 180,
+      "CIndependentAngles": 91,
+      "closedBlocked": 60,
+      "openClear": 60,
+      "continuousFurnitureWindowChecks": 4680,
+      "sweepPaddingM": 0.003956119675235412,
+      "sweepHits": [],
+      "openRouteHardwareFurnitureHits": [],
+      "fixedJambPartBounds": [
+        {
+          "part": "jamb-bracket-0",
+          "min": [
+            -0.006750904489308596,
+            -0.024315135553479195,
+            0.23749999701976776
+          ],
+          "max": [
+            0.0013720985734835267,
+            -0.0025489635299891233,
+            0.26249998807907104
+          ]
+        },
+        {
+          "part": "jamb-bracket-1",
+          "min": [
+            -0.006750904489308596,
+            -0.024315135553479195,
+            1.037500023841858
+          ],
+          "max": [
+            0.0013720985734835267,
+            -0.0025489635299891233,
+            1.0625
+          ]
+        },
+        {
+          "part": "jamb-bracket-2",
+          "min": [
+            -0.006750904489308596,
+            -0.024315135553479195,
+            1.837499976158142
+          ],
+          "max": [
+            0.0013720985734835267,
+            -0.0025489635299891233,
+            1.8624999523162842
+          ]
+        },
+        {
+          "part": "jamb-knuckle-0",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            0.23499999940395355
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            0.25999999046325684
+          ]
+        },
+        {
+          "part": "jamb-knuckle-1",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            1.034999966621399
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            1.059999942779541
+          ]
+        },
+        {
+          "part": "jamb-knuckle-2",
+          "min": [
+            -0.00800000037997961,
+            -0.00800000037997961,
+            1.8350000381469727
+          ],
+          "max": [
+            0.00800000037997961,
+            0.00800000037997961,
+            1.8600000143051147
+          ]
+        },
+        {
+          "part": "jamb-pin-0",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            0.23199999332427979
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            0.32499998807907104
+          ]
+        },
+        {
+          "part": "jamb-pin-1",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            1.031999945640564
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            1.125
+          ]
+        },
+        {
+          "part": "jamb-pin-2",
+          "min": [
+            -0.0024999999441206455,
+            -0.0024999999441206455,
+            1.8320000171661377
+          ],
+          "max": [
+            0.0024999999441206455,
+            0.0024999999441206455,
+            1.9249999523162842
+          ]
+        }
+      ],
+      "leafCollision": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.246.door-4.df2-solid-hinge-v1",
+        "source": "original envelope retained, actual solid leaf; closed by default",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              0.0030000000260753225,
+              -0.05499999970197762,
+              0
+            ],
+            "max": [
+              0.909209191799162,
+              0.0549999997019773,
+              2.0899999141693115
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              0.2639999985694885
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              0.3199999928474426
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              1.0640000104904175
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              1.1200000047683716
+            ]
+          },
+          {
+            "min": [
+              -0.013000000268220901,
+              -0.013000000268220901,
+              1.8639999628067017
+            ],
+            "max": [
+              0.013000000268220901,
+              0.013000000268220901,
+              1.9199999570846558
+            ]
+          }
+        ]
+      },
+      "fixedJambCollision": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.246.door-4.df2-jamb-v1",
+        "source": "committed fixed jamb GLB component bounds; no support",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              -0.006750904489308596,
+              -0.024315135553479195,
+              0.23749999701976776
+            ],
+            "max": [
+              0.0013720985734835267,
+              -0.0025489635299891233,
+              0.26249998807907104
+            ]
+          },
+          {
+            "min": [
+              -0.006750904489308596,
+              -0.024315135553479195,
+              1.037500023841858
+            ],
+            "max": [
+              0.0013720985734835267,
+              -0.0025489635299891233,
+              1.0625
+            ]
+          },
+          {
+            "min": [
+              -0.006750904489308596,
+              -0.024315135553479195,
+              1.837499976158142
+            ],
+            "max": [
+              0.0013720985734835267,
+              -0.0025489635299891233,
+              1.8624999523162842
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              0.23499999940395355
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              0.25999999046325684
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              1.034999966621399
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              1.059999942779541
+            ]
+          },
+          {
+            "min": [
+              -0.00800000037997961,
+              -0.00800000037997961,
+              1.8350000381469727
+            ],
+            "max": [
+              0.00800000037997961,
+              0.00800000037997961,
+              1.8600000143051147
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              0.23199999332427979
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              0.32499998807907104
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              1.031999945640564
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              1.125
+            ]
+          },
+          {
+            "min": [
+              -0.0024999999441206455,
+              -0.0024999999441206455,
+              1.8320000171661377
+            ],
+            "max": [
+              0.0024999999441206455,
+              0.0024999999441206455,
+              1.9249999523162842
+            ]
+          }
+        ]
+      },
+      "closedTransform": {
+        "position": [
+          97.82734004512237,
+          14.640303647726574,
+          3
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.000003802345848180622,
+          0.9999999999927711
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "openDeltaRadians": 1.5707963267948966,
+      "leafVisual": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-4-leaf.glb",
+        "sha256": "84f018bae51703ec6a96c367515714b99d4208e4efbb08a36949f7eb301d0b13",
+        "bytes": 28112,
+        "lod": 0
+      },
+      "fixedJambVisual": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-4-jamb.glb",
+        "sha256": "649f6906d7ff5d612c43c774626fa726f1b8e35b97d95fca4a0685eb935673b1",
+        "bytes": 11516,
+        "lod": 0
+      },
+      "fixedJambTransform": {
+        "position": [
+          97.82734004512237,
+          14.640303647726574,
+          3
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.000003802345848180622,
+          0.9999999999927711
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "replaces": "uw.sky.dwelling.246.door-4",
+      "originalReceipt": "df2-c-annex-house-246-door-4.json"
+    }
+  ],
+  "scope": "Same verified twelve GLB bytes; new complete stationary hardware S and continuous conservative furniture/window clearance closure. No shell replacement, no live dynamics or occupancy authorization.",
+  "selectionDigest": "36120769551bc0137ad246c64663bb5295af65ed23248e692bcae73858c8fb71"
+}

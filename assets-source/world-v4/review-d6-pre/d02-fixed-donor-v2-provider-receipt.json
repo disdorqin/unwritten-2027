@@ -1,0 +1,76 @@
+{
+  "AB": "54f8be10f3454387cbd2aaf87a2a87f5ffc92873",
+  "C": "ed9d4107d7a8d1e8da638a06188e998c8a13f4d6",
+  "selectionDigest": "36120769551bc0137ad246c64663bb5295af65ed23248e692bcae73858c8fb71",
+  "providerHashes": {
+    "src/client/engine/physics/support.ts": "d6e4498381b7de52cfd57637ef0314b82843dc5348b6fe2edbcaff0be48e8e9a",
+    "src/client/engine/physics/collision-sidecar.ts": "bba9be7dada7a5827a647232d10f5afe13bf2564c4aece59ab2797629453fe86"
+  },
+  "colliders": 232,
+  "rows": [
+    {
+      "id": "c-annex-house-220-door-0",
+      "closedCenter": true,
+      "closedBlocked": 27,
+      "openClear": 53,
+      "supports": 53,
+      "openBlocked": [],
+      "fixedBoxes": 9,
+      "movingBoxes": 4
+    },
+    {
+      "id": "c-annex-house-246-door-0",
+      "closedCenter": true,
+      "closedBlocked": 25,
+      "openClear": 53,
+      "supports": 53,
+      "openBlocked": [],
+      "fixedBoxes": 9,
+      "movingBoxes": 4
+    },
+    {
+      "id": "c-annex-house-246-door-1",
+      "closedCenter": true,
+      "closedBlocked": 25,
+      "openClear": 53,
+      "supports": 53,
+      "openBlocked": [],
+      "fixedBoxes": 9,
+      "movingBoxes": 4
+    },
+    {
+      "id": "c-annex-house-246-door-2",
+      "closedCenter": true,
+      "closedBlocked": 27,
+      "openClear": 53,
+      "supports": 53,
+      "openBlocked": [],
+      "fixedBoxes": 9,
+      "movingBoxes": 4
+    },
+    {
+      "id": "c-annex-house-246-door-3",
+      "closedCenter": true,
+      "closedBlocked": 25,
+      "openClear": 53,
+      "supports": 53,
+      "openBlocked": [],
+      "fixedBoxes": 9,
+      "movingBoxes": 4
+    },
+    {
+      "id": "c-annex-house-246-door-4",
+      "closedCenter": true,
+      "closedBlocked": 25,
+      "openClear": 53,
+      "supports": 53,
+      "openBlocked": [],
+      "fixedBoxes": 9,
+      "movingBoxes": 4
+    }
+  ],
+  "zeroResidual": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "actual AB parser and index, all original C shell/annex/furniture blockers plus 6 new leaves and fixed hardware; no host or state authorization"
+}
