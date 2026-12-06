@@ -112,7 +112,10 @@ export function rootFrame(): FrameDefinition {
 }
 
 /**
- * The frame tree, plus a one-tick pose cache.
+ * The frame tree, plus a bounded three-time pose cache (UW D19).
+ * Guidance and swept collision alternate current/next frame evaluations;
+ * retaining three exact time keys avoids repeated orbital solves. No time
+ * quantization, extrapolation or independent simulation clock.
  *
  * Resolution walks to the root and composes, which is O(depth) — depth is 4-6
  * in practice. The cache exists because a tick resolves the same handful of
@@ -121,8 +124,9 @@ export function rootFrame(): FrameDefinition {
  */
 export class FrameGraph {
   readonly #frames = new Map<FrameId, FrameDefinition>()
-  readonly #cache = new Map<FrameId, FramePose>()
-  #cacheTime: Seconds | null = null
+  readonly #cache = new Map<Seconds, Map<FrameId, FramePose>>()
+  #recentTime: Seconds | null = null
+  #recentCache: Map<FrameId, FramePose> | null = null
 
   constructor() {
     this.#frames.set(ROOT_FRAME, rootFrame())
@@ -161,7 +165,7 @@ export class FrameGraph {
       }
     }
     this.#frames.set(definition.id, definition)
-    this.#cache.clear()
+    this.invalidate()
   }
 
   remove(id: FrameId): void {
@@ -170,7 +174,7 @@ export class FrameGraph {
       invariant(frame.parent !== id, `Frame ${id} still has child ${frame.id}`)
     }
     this.#frames.delete(id)
-    this.#cache.clear()
+    this.invalidate()
   }
 
   has(id: FrameId): boolean {
@@ -200,11 +204,16 @@ export class FrameGraph {
 
   /** Resolve `id` to universe coordinates at simulation time `t`. */
   pose(id: FrameId, t: Seconds): FramePose {
-    if (this.#cacheTime !== t) {
-      this.#cache.clear()
-      this.#cacheTime = t
+    let cache = this.#recentTime === t ? this.#recentCache : null
+    if (!cache) {
+      cache = this.#cache.get(t) ?? new Map<FrameId, FramePose>()
+      this.#cache.delete(t)
+      this.#cache.set(t, cache)
+      if (this.#cache.size > 3) this.#cache.delete(this.#cache.keys().next().value!)
+      this.#recentTime = t
+      this.#recentCache = cache
     }
-    const cached = this.#cache.get(id)
+    const cached = cache.get(id)
     if (cached !== undefined) return cached
 
     const definition = this.get(id)
@@ -233,14 +242,15 @@ export class FrameGraph {
         break
       }
     }
-    this.#cache.set(id, pose)
+    cache.set(id, pose)
     return pose
   }
 
   /** Drop cached poses. Call after mutating a dynamic frame's closure state. */
   invalidate(): void {
     this.#cache.clear()
-    this.#cacheTime = null
+    this.#recentTime = null
+    this.#recentCache = null
   }
 }
 

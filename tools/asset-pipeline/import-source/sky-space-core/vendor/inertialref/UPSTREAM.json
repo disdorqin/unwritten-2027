@@ -30,7 +30,7 @@
     "shared/index.ts small local export facade",
     "regions.ts excludes terrain-dependent drainage and sea helpers",
     "spatial/origin.ts: snap and threshold in rotated render axes; canonical state unchanged",
-    "spatial/frame.ts: reject malformed root and reference cycles before mutation",
+    "spatial/frame.ts: reject malformed root and reference cycles before mutation; bounded three-exact-time pose cache to reuse current/next orbital evaluations; invalidate all on graph mutation",
     "no upstream runtime imported"
   ],
   "candidateOnly": true,
