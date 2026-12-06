@@ -1123,6 +1123,7 @@ class FakeContainers {
 
 function makeDeps(opts: {
   sidecars?: Map<string, unknown>;
+  fetchSidecar?: (uri: string, baseUrl?: string) => Promise<unknown>;
   containers?: FakeContainers;
   maxLod?: number;
   maxInstancesPerFrame?: number;
@@ -1140,10 +1141,10 @@ function makeDeps(opts: {
     assetBaseUrl: 'http://localhost/legacy', maxLod: opts.maxLod,
     maxInstancesPerFrame: opts.maxInstancesPerFrame, yieldFrame: opts.yieldFrame,
     resourceIdentity: opts.resourceIdentity,
-    fetchSidecar: async (uri) => {
+    fetchSidecar: opts.fetchSidecar ?? (async (uri) => {
       if (sidecars.has(uri)) return sidecars.get(uri);
       throw new Error(`sidecar ${uri} not found`);
-    },
+    }),
   });
   return { loader, planner, support, containers, resources };
 }
@@ -1685,6 +1686,46 @@ test('R02 missing sidecar file => blocked, not silently skipped', async () => {
   assert.equal(r.state, 'blocked');
   assert.ok(r.blocked.some((b) => b.includes('not found')));
   assert.equal(r.runtime.colliders, 0);
+});
+
+test('A16 each indexed registry retains its own sidecar resource root', async () => {
+  const calls: Array<{ uri: string; baseUrl?: string }> = [];
+  const d = makeDeps({ fetchSidecar: async (uri, baseUrl) => {
+    calls.push({ uri, baseUrl });
+    const assetId = uri.includes('crater')
+      ? 'uw.crater.fixture.crater-floor'
+      : 'uw.town.town-core.town-fill-pinewood.01';
+    return { ...pinewoodSidecar, assetId };
+  } });
+  const town = miniRegistry({ collisionUri: 'collision/town.json' });
+  town.sidecarBaseUrl = 'https://assets.example.test/town';
+  const crater = structuredClone(town);
+  crater.domainId = 'crater';
+  crater.sidecarBaseUrl = 'https://assets.example.test/crater';
+  const chunk = crater.chunks[0]!;
+  const originalAssetId = chunk.assets![0]!.assetId;
+  const craterAssetId = 'uw.crater.fixture.crater-floor';
+  chunk.domainId = 'crater';
+  chunk.chunkId = 'crater-core';
+  chunk.assets![0]!.assetId = craterAssetId;
+  chunk.assets![0]!.collision.uri = 'collision/crater.json';
+  chunk.instances[0]!.domainId = 'crater';
+  chunk.instances[0]!.chunkId = 'crater-core';
+  chunk.instances[0]!.instanceId = 'uw.crater.fixture.crater-floor.i01';
+  chunk.instances[0]!.assetId = craterAssetId;
+  assert.notEqual(originalAssetId, craterAssetId);
+
+  d.loader.index(town);
+  d.loader.index(crater);
+  assert.equal((await d.loader.mountChunk('town-core')).state, 'mounted');
+  assert.equal((await d.loader.mountChunk('crater-core')).state, 'mounted');
+  assert.deepEqual(calls, [
+    { uri: 'collision/town.json', baseUrl: 'https://assets.example.test/town' },
+    { uri: 'collision/crater.json', baseUrl: 'https://assets.example.test/crater' },
+  ], 'indexing a later package must not redirect earlier collision resources');
+  assert.equal(d.loader.unmountChunk('town-core'), true);
+  assert.equal(d.loader.unmountChunk('crater-core'), true);
+  assert.equal(d.support.size, 0, 'both package S leases are released independently');
 });
 
 test('R02 hot-swap keeps old tier until new is ready, then atomically replaces', async () => {

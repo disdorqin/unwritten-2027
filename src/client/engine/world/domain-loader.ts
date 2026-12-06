@@ -46,6 +46,8 @@ export interface CompiledInstance {
 export interface CompiledChunk {
   chunkId: string;
   domainId: string;
+  /** Registry-local collision resource root, retained per indexed chunk. */
+  sidecarBaseUrl?: string | null;
   bounds: Bounds;
   frameId?: string;
   roomId?: string;
@@ -96,7 +98,7 @@ export interface DomainLoaderDeps {
   /** Optional independent relative URI base for collision/S resources. */
   sidecarBaseUrl?: string;
   /** Fetch a sidecar by manifest URI; injected for tests / custom transports. */
-  fetchSidecar?: (uri: string) => Promise<unknown>;
+  fetchSidecar?: (uri: string, baseUrl?: string) => Promise<unknown>;
   /** Highest visual LOD level we are willing to build (default 2). */
   maxLod?: number;
   /** Yield when staging a large chunk so scene commits are bounded per frame. */
@@ -185,9 +187,9 @@ export class DomainLoader {
   private readonly indexedAssetDigests = new Map<string, string>();
   private readonly maxLod: number;
   private readonly maxInstancesPerFrame: number;
-  private readonly fetchSidecar: (uri: string) => Promise<unknown>;
+  private readonly fetchSidecar: (uri: string, baseUrl?: string) => Promise<unknown>;
   private readonly sidecarCache = new Map<string, Promise<CollisionSidecar>>();
-  private sidecarBaseUrl: string;
+  private readonly defaultSidecarBaseUrl: string;
   private readonly sceneRoot: Entity;
   /** Only gates owned by this loader may be replaced/removed by a stream tick. */
   private readonly traversalGateIds = new Set<string>();
@@ -198,9 +200,9 @@ export class DomainLoader {
     this.maxLod = deps.maxLod ?? 2;
     this.maxInstancesPerFrame = Math.max(1, Math.floor(deps.maxInstancesPerFrame ?? 4));
     this.sceneRoot = deps.app.root;
-    this.sidecarBaseUrl = deps.sidecarBaseUrl ?? deps.assetBaseUrl;
-    this.fetchSidecar = deps.fetchSidecar ?? (async (uri) => {
-      const res = await fetch(joinUrl(this.sidecarBaseUrl, uri));
+    this.defaultSidecarBaseUrl = deps.sidecarBaseUrl ?? deps.assetBaseUrl;
+    this.fetchSidecar = deps.fetchSidecar ?? (async (uri, baseUrl) => {
+      const res = await fetch(joinUrl(baseUrl ?? this.defaultSidecarBaseUrl, uri));
       if (!res.ok) throw new Error(`sidecar fetch ${uri} -> HTTP ${res.status}`);
       return res.json();
     });
@@ -240,7 +242,8 @@ export class DomainLoader {
           return asset;
         })
         : rawChunk.assets ?? [];
-      const chunk = { ...rawChunk, assets };
+      const chunk = { ...rawChunk, assets,
+        sidecarBaseUrl: registry.sidecarBaseUrl ?? this.deps.sidecarBaseUrl ?? this.deps.assetBaseUrl };
       for (const portal of chunk.portals ?? []) {
         const ownerChunkId = indexedPortalOwners.get(portal.id);
         if (ownerChunkId && ownerChunkId !== chunk.chunkId) {
@@ -283,7 +286,6 @@ export class DomainLoader {
 
     // Do not mutate planner/slots until every duplicate ID and shared
     // definition in this registry has passed the identity preflight.
-    this.sidecarBaseUrl = registry.sidecarBaseUrl ?? this.deps.sidecarBaseUrl ?? this.deps.assetBaseUrl;
     for (const chunk of additions) {
       this.deps.planner.register({
         owner: chunk.domainId,
@@ -524,7 +526,7 @@ export class DomainLoader {
         try {
           const support = await this.resolveSupport(asset, inst.instanceId, inst.transform, {
             domainId: chunk.domainId, roomId: inst.roomId ?? chunk.roomId, layerId: inst.layerId ?? chunk.layerId,
-          });
+          }, chunk.sidecarBaseUrl ?? this.defaultSidecarBaseUrl);
           staged.supportSurfaces.push(...support.surfaces);
           staged.colliders.push(...support.floors, ...support.blockers.map((collider) => ({
             ...collider, domainId: chunk.domainId, chunkId: chunk.chunkId, instanceId: inst.instanceId,
@@ -572,11 +574,11 @@ export class DomainLoader {
   }
 
   private async resolveSupport(asset: CompiledAsset, instanceId: string, transform: Transform,
-    scope: Readonly<{ domainId?: string; roomId?: string; layerId?: string }> = {}): Promise<ResolvedSupport> {
-    const cacheKey = JSON.stringify([asset.assetId, asset.revision, asset.collision.uri]);
+    scope: Readonly<{ domainId?: string; roomId?: string; layerId?: string }> = {}, baseUrl = this.defaultSidecarBaseUrl): Promise<ResolvedSupport> {
+    const cacheKey = JSON.stringify([asset.assetId, asset.revision, asset.collision.uri, baseUrl]);
     let pending = this.sidecarCache.get(cacheKey);
     if (!pending) {
-      pending = this.fetchSidecar(asset.collision.uri).then((raw) => parseCollisionSidecar(raw, asset.assetId));
+      pending = this.fetchSidecar(asset.collision.uri, baseUrl).then((raw) => parseCollisionSidecar(raw, asset.assetId));
       this.sidecarCache.set(cacheKey, pending);
       void pending.catch(() => { if (this.sidecarCache.get(cacheKey) === pending) this.sidecarCache.delete(cacheKey); });
     }
