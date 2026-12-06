@@ -7,6 +7,10 @@ export interface DomainFoot2D {
   east: number;
   north: number;
   height?: number;
+  /** Preserve planner scope through speculative and accepted workset copies. */
+  frameId?: string;
+  roomId?: string;
+  layerId?: string;
 }
 
 export interface AcceptedDomainTransition {
@@ -19,6 +23,11 @@ export interface DomainTransferPreflight {
   targetDomain: string;
   /** Explicit portal/anchor prediction only; never a server-accepted landing. */
   targetFoot: DomainFoot2D;
+}
+
+function isFiniteFoot(foot: DomainFoot2D): boolean {
+  return Number.isFinite(foot.east) && Number.isFinite(foot.north)
+    && (foot.height === undefined || Number.isFinite(foot.height));
 }
 
 export class DomainTransitionWorksets {
@@ -39,7 +48,7 @@ export class DomainTransitionWorksets {
   /** Prewarm only from an explicit portal target; this is not permission or a landing decision. */
   prepareTarget(currentDomain: string, value: DomainTransferPreflight): boolean {
     if (this.transition || this.preflight || !currentDomain || !value.targetDomain || value.targetDomain === currentDomain
-      || !Number.isFinite(value.targetFoot.east) || !Number.isFinite(value.targetFoot.north)) return false;
+      || !isFiniteFoot(value.targetFoot)) return false;
     this.preflight = { ...value, targetFoot: { ...value.targetFoot } };
     return true;
   }
@@ -54,7 +63,7 @@ export class DomainTransitionWorksets {
   /** Start only from a server-accepted domain change; duplicates are rejected. */
   accept(value: AcceptedDomainTransition): boolean {
     if (!value.sourceDomain || !value.targetDomain || value.sourceDomain === value.targetDomain || this.transition) return false;
-    if (!Number.isFinite(value.sourceFoot.east) || !Number.isFinite(value.sourceFoot.north)) return false;
+    if (!isFiniteFoot(value.sourceFoot)) return false;
     this.transition = { ...value, sourceFoot: { ...value.sourceFoot } };
     // Server landing is now authoritative. Drop the speculative portal pose;
     // the caller's next stream pump uses the accepted target foot instead.

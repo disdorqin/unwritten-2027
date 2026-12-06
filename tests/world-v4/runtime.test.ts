@@ -167,11 +167,17 @@ test('A14 BSP motion path accepts only authored piecewise-linear translation and
 
 test('A22 speculative target workset prewarms explicit portal scope and rejection cancels without changing authority', () => {
   const worksets = new DomainTransitionWorksets();
-  assert.equal(worksets.prepareTarget('town', { targetDomain: 'sky', targetFoot: { east: 12, north: 34 } }), true);
+  assert.equal(worksets.prepareTarget('town', { targetDomain: 'sky', targetFoot: { east: 12, north: 34, height: Number.NaN } }), false,
+    'a malformed optional 3D coordinate cannot enter the predictive workset');
+  assert.equal(worksets.prepareTarget('town', { targetDomain: 'sky',
+    targetFoot: { east: 12, north: 34, height: 15, frameId: 'sky-frame', roomId: 'east-wing', layerId: 'upper' } }), true);
   assert.deepEqual([...worksets.activeDomains('town')].sort(), ['sky', 'town']);
-  assert.deepEqual(worksets.domainFeet('town', { east: 1, north: 2 }).get('sky'), { east: 12, north: 34 });
+  assert.deepEqual(worksets.domainFeet('town', { east: 1, north: 2 }).get('sky'),
+    { east: 12, north: 34, height: 15, frameId: 'sky-frame', roomId: 'east-wing', layerId: 'upper' });
   const exposed = worksets.preparedTarget!; exposed.targetFoot.east = -999;
-  assert.deepEqual(worksets.preparedTarget?.targetFoot, { east: 12, north: 34 }, 'readers cannot mutate the staged portal anchor');
+  assert.deepEqual(worksets.preparedTarget?.targetFoot,
+    { east: 12, north: 34, height: 15, frameId: 'sky-frame', roomId: 'east-wing', layerId: 'upper' },
+    'readers cannot mutate the staged portal anchor or drop its 3D scope');
   assert.equal(worksets.cancelPreparedTarget('underground'), false);
   assert.equal(worksets.cancelPreparedTarget('sky'), true);
   assert.deepEqual([...worksets.activeDomains('town')], ['town']);
@@ -181,9 +187,11 @@ test('A22 speculative target workset prewarms explicit portal scope and rejectio
 test('A22 accepted transfer replaces speculative foot with server landing and retains source until certified target S', () => {
   const worksets = new DomainTransitionWorksets();
   assert.equal(worksets.prepareTarget('town', { targetDomain: 'sky', targetFoot: { east: 12, north: 34 } }), true);
-  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: 5, north: 6, height: 7 }, targetDomain: 'sky' }), true);
+  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: 5, north: 6, height: 7,
+    frameId: 'town-frame', roomId: 'plaza', layerId: 'ground' }, targetDomain: 'sky' }), true);
   assert.equal(worksets.preparedTarget, undefined);
-  assert.deepEqual(worksets.domainFeet('sky', { east: 90, north: 91 }).get('town'), { east: 5, north: 6, height: 7 });
+  assert.deepEqual(worksets.domainFeet('sky', { east: 90, north: 91 }).get('town'),
+    { east: 5, north: 6, height: 7, frameId: 'town-frame', roomId: 'plaza', layerId: 'ground' });
   assert.deepEqual(worksets.domainFeet('sky', { east: 90, north: 91 }).get('sky'), { east: 90, north: 91 });
   assert.equal(worksets.completeWhenTargetReady('sky', false), undefined);
   assert.deepEqual([...worksets.activeDomains('sky')].sort(), ['sky', 'town']);
@@ -199,6 +207,8 @@ test('A22 duplicate or invalid accepted events cannot partially commit a domain 
     'a second accepted event cannot replace the currently prepared transaction');
   assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: Number.NaN, north: 6 }, targetDomain: 'underground' }), false,
     'non-finite server coordinates cannot create a transaction');
+  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: 5, north: 6, height: Number.POSITIVE_INFINITY }, targetDomain: 'underground' }), false,
+    'non-finite 3D source height cannot pin a corrupt source workset');
   assert.deepEqual(worksets.pending, before);
   assert.deepEqual([...worksets.activeDomains('sky')].sort(), ['sky', 'town']);
   assert.deepEqual([...worksets.activeDomains('underground')], ['underground']);
