@@ -39,6 +39,8 @@ import { AdaptiveStreamingBudget, ChunkStreamPlanner, predictStreamFoot, Streami
 import { initialPerfPolicy } from '../../tools/voxel-tavern/town-blockout/engine-perf/residency';
 import { ContainerRegistry, LoadCancelledError, loadKeyOf, type LoadedContainer } from '../../src/client/engine/assets/registry';
 import { CleanupScope } from '../../src/client/engine/lifecycle';
+import { detectPcCapabilities, inventoryFromScene, PcShaderCompilePort } from '../../src/client/engine/rendering/q2/pc-shader-adapter';
+import { createWarmupSession, planWarmup, stepWarmup } from '../../src/client/engine/rendering/q2/shader-warmup';
 
 const B_LEGACY = resolve('D:/computer learning/game_exe/kuanian/.worktrees/window-b/assets-source/world-v4/legacy');
 const realTownRegistry = JSON.parse(readFileSync(`${B_LEGACY}/town.registry.json`, 'utf8')) as CompiledRegistry;
@@ -50,6 +52,42 @@ const realLegacyWorldRegistry = {
     assets: chunk.assets ?? chunk.assetIds?.map((assetId) => rawLegacyWorldRegistry.sharedAssets?.[assetId] as CompiledAsset) ?? [],
   })),
 } as CompiledRegistry;
+
+test('Q2 fixed-SHA PlayCanvas compile port requires backend-specific first-hand evidence', () => {
+  const gl = { getExtension: (name: string) => name === 'KHR_parallel_shader_compile' ? { COMPLETION_STATUS_KHR: 7 } : null };
+  const caps = detectPcCapabilities({ isWebGL2: true, isWebGPU: false, gl } as never,
+    { shaderChunksVersion: '2.24', hasGlslChunks: true, hasWgslChunks: true, renderer: 'NVIDIA GeForce RTX 4060' });
+  assert.equal(caps.backend, 'webgl2');
+  assert.equal(caps.parallelCompileAvailable, true);
+  assert.equal(caps.software, false);
+  let complete = false;
+  const port = new PcShaderCompilePort({ backend: caps.backend,
+    parallelCompileAvailable: caps.parallelCompileAvailable,
+    createProbe: () => ({ isComplete: () => complete,
+      evidence: () => ({ linkStatus: true, submitted: false, source: 'webgl2-link-status', error: null }) }),
+  });
+  const inventory = inventoryFromScene([{ materialId: 'real-material:floor', pass: 'forward', alpha: 'opaque',
+    lightCount: 1, shadows: false, vertexFeatures: ['uv2'], textureSlots: ['diffuse'] }], caps);
+  const plan = planWarmup(inventory, port, { maxAttemptsPerStep: 1 });
+  let session = createWarmupSession(plan);
+  session = stepWarmup(session, plan, port, { remainingAttempts: 1 });
+  assert.equal(session.records[0]?.status, 'pending');
+  assert.equal(session.realReady, false, 'dispatch alone is never compile evidence');
+  complete = true;
+  session = stepWarmup(session, plan, port, { remainingAttempts: 1 });
+  assert.equal(session.records[0]?.verdict, 'ready');
+  assert.equal(session.realReady, true);
+
+  const noSubmit = new PcShaderCompilePort({ backend: 'webgpu', parallelCompileAvailable: false,
+    createProbe: () => ({ isComplete: () => true,
+      evidence: () => ({ linkStatus: null, submitted: false, source: 'webgpu-pipeline-submit', error: null }) }),
+  });
+  const webgpuPlan = planWarmup(inventory, noSubmit);
+  let webgpu = stepWarmup(createWarmupSession(webgpuPlan), webgpuPlan, noSubmit, { remainingAttempts: 1 });
+  webgpu = stepWarmup(webgpu, webgpuPlan, noSubmit, { remainingAttempts: 1 });
+  assert.equal(webgpu.records[0]?.verdict, 'unverifiable', 'WebGPU without a real submit never flips ready');
+  assert.equal(webgpu.realReady, false);
+});
 
 test('A13 source BSP convex cell provides exact transformed floor and body clip through the shared SupportIndex', () => {
   const collision = parseSourceBspCollision({
