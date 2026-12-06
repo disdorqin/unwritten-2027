@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "license": "project-original",
+  "repositoryLicense": {
+    "path": "LICENSE",
+    "sha256LF": "4347806d35c6ad16b24bc6dd141fc601a9f0b63cdcc7fdd4a21fccd0590dd9c5"
+  },
+  "adapter": {
+    "path": "src/client/world-v4/legacy/q1/underground-instance-art.ts",
+    "sha256LF": "d1858e54b1e8c95a2681754ac357e2a933fea0b7c06eb760d42e24ac96f70b51"
+  },
+  "use": "Original visual prototypes in native object-local Three XYZ. Parent them to the accepted cart or encounter root, then apply the instance TRS from the adapter once. Idle prototypes do not draw. Cart pose and rail-wheel travel come from the accepted U19 route; keep brakes, combat and inventory in their original owners.",
+  "registration": {
+    "owner": "createTownD2R30SummitFacilities",
+    "nativeField": "sampleTownD2R30Height",
+    "arrivalHeight": 347,
+    "windGround": {
+      "id": "wind-ground",
+      "kind": "building",
+      "east": 62.5,
+      "north": 975,
+      "height": 800,
+      "ground": 800,
+      "delta": 0,
+      "status": "grounded"
+    },
+    "neutralTrace": {
+      "probeNorth": 935,
+      "probeHeight": 781.6106017872529,
+      "launched": true,
+      "steps": 36000,
+      "firstOutside": {
+        "step": 4011,
+        "east": 62.5,
+        "north": -10.083333333333371
+      },
+      "finalPhase": "glide",
+      "touchdown": null
+    },
+    "mounted": false,
+    "target": null,
+    "productionApproval": false,
+    "reason": "native facility returned no surveyed practice target"
+  },
+  "assets": {
+    "ore": {
+      "file": "public/models/world-v4/legacy/q1/builders/ore-instance-prototype.glb",
+      "sha256": "cf2cbf2acca497ffd3b6eee83456d7d08d47a9af7b163d95a6c431f215cd2969",
+      "bytes": 3304,
+      "source": "tools/voxel-tavern/town-blockout/town-c-r30-mainline-cargo-art.ts",
+      "sourceSha256LF": "aa1817427c70bd8260492d74b61afdc95bbd0af29b0d7fa4398500625ef51e4a",
+      "lod": 0,
+      "images": 1,
+      "meshCount": 1,
+      "chain": [
+        "Group",
+        "r30-ore-bin-visual"
+      ],
+      "parentMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "rootMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "meshes": 1,
+      "hasTexture": true,
+      "mountedSource": [
+        "underground-domain-host",
+        "u19-certified-120m-mainline",
+        "u19-shared-full-line-cart",
+        "r30-accepted-cart-cargo",
+        "r30-ore-bin-visual"
+      ],
+      "initialCount": 0,
+      "capacity": 36
+    },
+    "fragments": {
+      "file": "public/models/world-v4/legacy/q1/builders/fragment-instance-prototype.glb",
+      "sha256": "ef77495d9cdccdf26af55fc7006b056fbde0af57f1e4d9b6676631993a3ebd51",
+      "bytes": 1976,
+      "source": "tools/voxel-tavern/town-blockout/town-c-r30-creature-fragments.ts",
+      "sourceSha256LF": "d709a0dc010c83b85a36798e6a5aa8405334e3d163f948547f3eec1dece1f859",
+      "lod": 0,
+      "images": 0,
+      "meshCount": 1,
+      "chain": [
+        "Group",
+        "r30-noncollectible-defeat-fragments"
+      ],
+      "parentMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "rootMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "meshes": 1,
+      "hasTexture": false,
+      "mountedSource": [
+        "underground-domain-host",
+        "underground-mine-domain:underground/mine",
+        "r30-accepted-mine-creatures",
+        "r30-noncollectible-defeat-fragments"
+      ],
+      "initialCount": 0,
+      "capacity": 224
+    },
+    "cart": {
+      "file": "public/models/world-v4/legacy/q1/builders/mainline-cart-body.glb",
+      "sha256": "09be57380c9ce61fca23238d17f92277bd0454beb86d1a340c5d68d3c462ef4c",
+      "bytes": 15828,
+      "source": "tools/voxel-tavern/town-blockout/underground-mine-cart-model.ts",
+      "sourceSha256LF": "01340bd7d597bf1d8637df61d0df9ecc321d62e3ce12f08ae4e63f71de2a8cc7",
+      "lod": 0,
+      "images": 1,
+      "meshCount": 5,
+      "chain": [
+        "Group",
+        "u19-shared-full-line-cart"
+      ],
+      "parentMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "rootMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "meshes": 6,
+      "hasTexture": true,
+      "mountedSource": [
+        "underground-domain-host",
+        "u19-certified-120m-mainline",
+        "u19-shared-full-line-cart"
+      ],
+      "initialVisible": false
+    }
+  }
+}

@@ -19,6 +19,16 @@
       "sha256": "4a9b0ab37b3c8dd5764ffb2037739d4c131a809e8aebb70ec847bf5ce68a4a1b",
       "bytes": 6597
     },
+    "undergroundGeometry": {
+      "path": "assets-source/world-v4/legacy/q1/q1-underground-geometry.json",
+      "sha256": "a448be980a89e6647036f0d09c23594ffa5e21375aa35ca60a393c7c4e464fa4",
+      "bytes": 5212
+    },
+    "undergroundInstanceArt": {
+      "path": "src/client/world-v4/legacy/q1/underground-instance-art.ts",
+      "sha256": "d1858e54b1e8c95a2681754ac357e2a933fea0b7c06eb760d42e24ac96f70b51",
+      "bytes": 3347
+    },
     "activityPorts": {
       "path": "assets-source/world-v4/legacy/q1/activities/q1-native-activity-ports.json",
       "sha256": "1907fad9130a6193233ef2465b7331c22c4e727dcbcb0ae1c35964288a5b3af6",
@@ -80,6 +90,21 @@
       "path": "public/models/world-v4/legacy/q1/builders/mine-pool-wreck.glb",
       "sha256": "6b0bc39435cfecb335a35ec86584c343c5a6d3c4152dd201df42635ff896ea3d",
       "bytes": 10564
+    },
+    "ore": {
+      "path": "public/models/world-v4/legacy/q1/builders/ore-instance-prototype.glb",
+      "sha256": "cf2cbf2acca497ffd3b6eee83456d7d08d47a9af7b163d95a6c431f215cd2969",
+      "bytes": 3304
+    },
+    "fragments": {
+      "path": "public/models/world-v4/legacy/q1/builders/fragment-instance-prototype.glb",
+      "sha256": "ef77495d9cdccdf26af55fc7006b056fbde0af57f1e4d9b6676631993a3ebd51",
+      "bytes": 1976
+    },
+    "cart": {
+      "path": "public/models/world-v4/legacy/q1/builders/mainline-cart-body.glb",
+      "sha256": "09be57380c9ce61fca23238d17f92277bd0454beb86d1a340c5d68d3c462ef4c",
+      "bytes": 15828
     }
   },
   "pending": [

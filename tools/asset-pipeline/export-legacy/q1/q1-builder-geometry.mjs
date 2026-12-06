@@ -4,40 +4,14 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build } from 'esbuild';
-import { chromium } from 'playwright';
+import { runGeometryHost } from './q1-run-geometry-host.mjs';
 import { glbDocument } from './q1-resource-closure.mjs';
 
 const root=fileURLToPath(new URL('../../../../',import.meta.url));
 const entry='tools/asset-pipeline/export-legacy/q1/q1-builder-geometry-host.mjs';
 const output='public/models/world-v4/legacy/q1/builders';
 const detail='assets-source/world-v4/legacy/q1/q1-builder-geometry.json';
-const bundle=await build({entryPoints:[resolve(root,entry)],bundle:true,write:false,format:'esm',platform:'browser',
-  target:'chrome120',logLevel:'silent'});
-const opts={channel:process.env.Q1_BROWSER_CHANNEL??'chrome',headless:true};
-console.log('Bundled native builders, launching Chromium');
-const browser=await chromium.launch({...opts,timeout:30000});
-let captures;
-try {
-  const page=await browser.newPage();
-  const errors=[];
-  page.on('console', msg=>{if(msg.text().startsWith('Q1 geometry:'))console.log(msg.text());});
-  page.on('pageerror',e=>errors.push(e.message));
-  await page.route('**/*',route=>{
-    const url=route.request().url();
-    if(url==='http://q1.invalid/')return route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8">'});
-    if(url==='http://q1.invalid/host.js')return route.fulfill({contentType:'application/javascript',body:Buffer.from(bundle.outputFiles[0].contents)});
-    return route.abort();
-  });
-  await page.goto('http://q1.invalid/');
-  console.log('Loaded isolated document');
-  let deadline;
-  try {
-    captures=await Promise.race([page.evaluate(async()=> (await import('/host.js')).captureBuilders()),
-      new Promise((_,reject)=>{deadline=setTimeout(()=>reject(Error('Builder export timed out')),90000);})]);
-  } finally {clearTimeout(deadline);}
-  assert.deepEqual(errors,[]);
-} finally {await browser.close();}
+const captures=await runGeometryHost(resolve(root,entry),'captureBuilders');
 
 const nativeDir='tools/voxel-tavern/town-blockout/';
 const recipes={

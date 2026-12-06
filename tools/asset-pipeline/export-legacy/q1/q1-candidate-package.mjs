@@ -9,6 +9,8 @@ const files = {
   resourceClosure: 'assets-source/world-v4/legacy/q1/q1-resource-closure.json',
   builderAdapters: 'assets-source/world-v4/legacy/q1/q1-builder-adapters.json',
   builderGeometry: 'assets-source/world-v4/legacy/q1/q1-builder-geometry.json',
+  undergroundGeometry: 'assets-source/world-v4/legacy/q1/q1-underground-geometry.json',
+  undergroundInstanceArt: 'src/client/world-v4/legacy/q1/underground-instance-art.ts',
   activityPorts: 'assets-source/world-v4/legacy/q1/activities/q1-native-activity-ports.json',
   activityAdapter: 'src/client/world-v4/legacy/q1/activity-adapter.ts',
   returnShaft: 'assets-source/world-v4/legacy/q1/q1-return-shaft-route.json',
@@ -24,13 +26,14 @@ function digest(path) {
   return { path, sha256: createHash('sha256').update(normalized).digest('hex'), bytes: normalized.length };
 }
 const geometry = JSON.parse(readFileSync(resolve(root, files.builderGeometry), 'utf8'));
+const underground = JSON.parse(readFileSync(resolve(root, files.undergroundGeometry), 'utf8'));
 const candidate = {
   schemaVersion: 1,
   candidateOnly: true,
   mountAllowed: false,
   status: 'partial',
   components: Object.fromEntries(Object.entries(files).map(([key, path]) => [key, digest(path)])),
-  visualAssets: Object.fromEntries(Object.entries(geometry.assets).map(([key, value]) => [key, digest(value.file)])),
+  visualAssets: Object.fromEntries(Object.entries({ ...geometry.assets, ...underground.assets }).map(([key, value]) => [key, digest(value.file)])),
   pending: ['collision owner and precision review', 'remaining builder geometry and host integration',
     'authoritative activity and portal integration', 'six-domain traversal and return acceptance'],
 };
@@ -40,4 +43,4 @@ if (process.argv.includes('--write')) writeFileSync(resolve(root, output), expec
 else if (readFileSync(resolve(root, output), 'utf8').replaceAll('\r\n', '\n') !== expected) {
   throw Error('Q1 candidate package contents changed; regenerate and review the package');
 }
-console.log(`Q1 partial package: ${Object.keys(files).length} components, ${Object.keys(geometry.assets).length} visual assets`);
+console.log(`Q1 partial package: ${Object.keys(files).length} components, ${Object.keys(candidate.visualAssets).length} visual assets`);

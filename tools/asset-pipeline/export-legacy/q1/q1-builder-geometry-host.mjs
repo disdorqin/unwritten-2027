@@ -8,7 +8,7 @@ import { createTerrainGrid, worldBounds } from '../../../voxel-tavern/town-block
 import { mountWestCraterRoad } from '../../../voxel-tavern/town-blockout/town-za22-crater-road.ts';
 import { mountUndergroundDomainHost } from '../../../voxel-tavern/town-blockout/underground-domain-host.ts';
 
-async function exportNode(root) {
+export async function exportNode(root) {
   console.log('Q1 geometry: exporting '+root.name);
   root.updateWorldMatrix(true,true);
   const chain=[];
