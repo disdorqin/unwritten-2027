@@ -371,11 +371,11 @@ export class DomainLoader {
    * Mount (or hot-swap) one chunk at the requested LOD. Returns the resulting
    * runtime state; callers that need to observe rejection await this promise.
    */
-  async mountChunk(chunkId: string, options: { lod?: number; signal?: AbortSignal } = {}): Promise<ChunkRuntime> {
+  async mountChunk(chunkId: string, options: { lod?: number; signal?: AbortSignal; forceReload?: boolean } = {}): Promise<ChunkRuntime> {
     const slot = this.slots.get(chunkId);
     if (!slot) throw new Error(`chunk ${chunkId} not indexed`);
     const lod = Math.min(options.lod ?? 0, this.maxLod);
-    if (slot.state === 'mounted' && slot.lastLod === lod) return this.reportChunk(slot);
+    if (!options.forceReload && slot.state === 'mounted' && slot.lastLod === lod) return this.reportChunk(slot);
 
     // Cancel a stale in-flight attempt for this chunk only.
     slot.inFlight?.abort();
@@ -429,6 +429,20 @@ export class DomainLoader {
     }
   }
 
+  /** Rebuild currently mounted V tiers against the latest device/resource identity.
+   * Serial staging limits recovery pressure; each chunk keeps its previous V/S
+   * until its replacement commits, and a failed rebuild leaves that tier live. */
+  async refreshMountedResources(): Promise<ChunkRuntime[]> {
+    const mounted = [...this.slots.values()]
+      .filter((slot) => !!slot.mounted)
+      .map((slot) => ({ chunkId: slot.chunk.chunkId, lod: slot.lastLod }));
+    const reports: ChunkRuntime[] = [];
+    for (const entry of mounted) {
+      reports.push(await this.mountChunk(entry.chunkId, { lod: entry.lod, forceReload: true }));
+    }
+    return reports;
+  }
+
   /** Build everything off-scene. Any failure aborts the whole tier. */
   private async buildTier(slot: ChunkSlot, staged: StagedTier, signal: AbortSignal, generation: number): Promise<void> {
     const { chunk } = slot;
@@ -460,6 +474,7 @@ export class DomainLoader {
       try {
         container = await containerPromise;
       } catch (err) {
+        if (slot.mounted) throw err;
         slot.blocked.push(`${asset.assetId}: ${String(err)}`);
         continue;
       }

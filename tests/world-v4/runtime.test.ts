@@ -1038,6 +1038,7 @@ function makeDeps(opts: {
   maxLod?: number;
   maxInstancesPerFrame?: number;
   yieldFrame?: () => Promise<void>;
+  resourceIdentity?: () => { decoderGeneration?: string; backendGeneration?: string; deviceGeneration?: number };
 } = {}) {
   const { app } = makeFakeApp();
   const planner = new ChunkStreamPlanner({ ...initialPerfPolicy, near: 1e9, middle: 2e9, far: 3e9 });
@@ -1049,6 +1050,7 @@ function makeDeps(opts: {
     app, planner, support, containers: containers as never,
     assetBaseUrl: 'http://localhost/legacy', maxLod: opts.maxLod,
     maxInstancesPerFrame: opts.maxInstancesPerFrame, yieldFrame: opts.yieldFrame,
+    resourceIdentity: opts.resourceIdentity,
     fetchSidecar: async (uri) => {
       if (sidecars.has(uri)) return sidecars.get(uri);
       throw new Error(`sidecar ${uri} not found`);
@@ -1304,6 +1306,35 @@ test('R02 real sidecar => mounted with real scene entities and support colliders
   assert.equal(r.runtime.blockers, 32);
   assert.equal(d.support.size, 33);
   assert.equal(d.support.query({ east: 230, north: 470, heightH: 6, maxDrop: 2 })?.topH, 5.72);
+});
+
+test('A34 mounted visual recovery stages the new device generation without duplicating or dropping S', async () => {
+  let deviceGeneration = 0;
+  const uri = 'collision/uw.town.town-core.town-fill-pinewood.01.collision.json';
+  const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]),
+    resourceIdentity: () => ({ decoderGeneration: 'decoder-r1', backendGeneration: 'webgl2', deviceGeneration }) });
+  d.loader.index(miniRegistry({ collisionUri: uri }));
+  const first = await d.loader.mountChunk('town-core');
+  assert.equal(first.state, 'mounted');
+  const originalSupportSize = d.support.size;
+  const originalResourceKey = d.containers.calls[0];
+
+  deviceGeneration = 1;
+  const recovered = await d.loader.refreshMountedResources();
+  assert.equal(recovered.length, 1);
+  assert.equal(recovered[0]!.state, 'mounted');
+  assert.notEqual(d.containers.calls[1], originalResourceKey,
+    'a restored graphics device cannot reuse a container keyed to the lost device generation');
+  assert.equal(d.support.size, originalSupportSize, 'atomic V rebuild retains the original independently leased S');
+  assert.equal(d.containers.acquireCount, d.containers.releaseCount + 1,
+    'the replacement V is held once and the previous generation lease is released once');
+
+  deviceGeneration = 2;
+  d.containers.load = async () => { throw new Error('restored-generation fetch failure'); };
+  const failed = (await d.loader.refreshMountedResources())[0]!;
+  assert.equal(failed.state, 'mounted', 'failed generation rebuild retains the prior ready V tier');
+  assert.equal(failed.runtime.sceneEntities, recovered[0]!.runtime.sceneEntities);
+  assert.equal(d.support.size, originalSupportSize, 'failed generation rebuild leaves source S registered');
 });
 
 test('K06 DomainLoader applies manifest placement room/layer scope to legacy sidecar support', async () => {

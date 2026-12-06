@@ -171,9 +171,7 @@ async function main(): Promise<void> {
     const containers = new ContainerRegistry(host.app, 12, 64 * 1024 * 1024,
       (task) => streaming.scheduleFrameTask(task));
     let deviceGeneration = 0;
-    const onDeviceLost = () => { deviceGeneration++; };
-    host.device.on('devicelost', onDeviceLost);
-    host.deferCleanup(() => host.device.off('devicelost', onDeviceLost));
+    let deviceWasLost = false;
     const materials = new MaterialFamilyRegistry(host.app);
     const render = new RenderPipeline(host.app, {
       clusteredLighting: true, shadows: true, dayNight: false, weather: 'none', backend: host.backend,
@@ -308,6 +306,20 @@ async function main(): Promise<void> {
       domainWorksets: new DomainTransitionWorksets(),
       streaming, shaderWarmup: null,
     };
+    const onDeviceLost = () => { deviceWasLost = true; deviceGeneration++; };
+    const onDeviceRestored = () => {
+      if (!deviceWasLost) return;
+      deviceWasLost = false;
+      void loader.refreshMountedResources().then((chunks) => {
+        const failed = chunks.filter((chunk) => !!chunk.error || chunk.state === 'failed').length;
+        const rebuilt = chunks.length - failed;
+        say(state, `GPU恢复：资源代际=${deviceGeneration}，重建=${rebuilt}/${chunks.length}，旧V/S回退=${failed}`);
+      }).catch((error) => say(state, `GPU恢复重建异常：${String(error)}`));
+    };
+    host.device.on('devicelost', onDeviceLost);
+    host.device.on('devicerestored', onDeviceRestored);
+    host.deferCleanup(() => host.device.off('devicelost', onDeviceLost));
+    host.deferCleanup(() => host.device.off('devicerestored', onDeviceRestored));
     // The saved/resumed authoritative domain replaces this initial spawn value
     // in onSelfJoin before the client can issue a transfer.
     let streamedDomain = 'town';
