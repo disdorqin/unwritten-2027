@@ -1,0 +1,57 @@
+{
+  "D": "f4b950ad775aa6ea344c955b19d8d05ffc83c7b5",
+  "AB": "91e4f7cb97cb9e6121bf62475b80d157a2b0201d",
+  "C": "097d1bbc4a68a30032d5e17a9dab931d422c5a91",
+  "refs": {
+    "d02-fixed-donor-closure-v2.json": "e831ecc7badf000d38d1d7f0688dea2831b05fc8f985958e7b2b2aebf65edb34",
+    "d02-fixed-donor-v2-provider-receipt.json": "b758267838f2639eb7fd8eba919687900809a48bdbc8fd4daf53cb4b8c881127",
+    "d19-frame-cache-receipt.json": "e84d85ca2cc612a0c5358475c2d6c2fdbfb24ae722c175e54a37635d4f8c9e93",
+    "d19-expedition-berth-voyage-receipt.json": "51f0520da8729cc04a8b6d6040f0043e94e4376d9dad200e677b5964b27d61c7",
+    "d19-expedition-interlocks-receipt.json": "0f7e313119125534adf7921b5cb2a244af934c722879d6795aa4e1f78b119d4a",
+    "d19-x01-ramp-walk-ab-receipt.json": "e4f7892ce419c135c9678516c1105a5c81c352811a567ff49cf8e8834efb3c58",
+    "d20-combat-equivalence-receipt.json": "693f04673544a19d08dde4ee915109af93869f103c1d457681a29c218f999637",
+    "d22-mission-berth-receipt.json": "272ba3783c5a26d4ad938d6b14517409b4509411e9c3dae7307847a32afd6316",
+    "d22-combat-events-receipt.json": "1571ade354125f2fd16641fa1867d1c2ddaf245b5a6525aa2372759320aea3c1",
+    "d-firstpiece-entry-contract.json": "cf26ba4b73557e9c4c60516a28c76cecf8b60334ac942ba64d00195f414c7fa6",
+    "d06-entry-closure-receipt.json": "999f95f22b0a6d4063a85f9c40bf709e306a6412c8110df09a24b7e4e29fa590",
+    "d10-stable-station-base.json": "0b7ce229881eb44cb679d2a40265e8c1dd47ee9aa8e943073869532ee70de90c",
+    "d10-stable-station-core.json": "635e0aa176dd11e8ca3dde7b0e5046cd0ecac0c35a7e694f02e4c8e0abdb6f11",
+    "d10-stable-station-boundary.json": "9986952be490ccf60383f057a88a221cc33ebac87591592be5f3d8a8e4820da4",
+    "d10-stable-station-portals.json": "956cc99a46f17e280f8b94f43232449cc9baf4758a947144de64db549100104f"
+  },
+  "compilerIdentityVerified": true,
+  "compilerSourceHashes": {
+    "tools/asset-pipeline/export-legacy/compile-legacy-world.mjs": "533143ebccc1b4f0609c98c4c63a23766654d778350aefca1e0f3b4b3e9be01b",
+    "src/shared/world-v4/schema.ts": "5aa16ce6a38e2b135b8be815c86fec69e19e0c912c4086fa2c9fd3e12e7eb008",
+    "src/shared/world-v4/coordinates.ts": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16",
+    "src/shared/world-v4/validate.ts": "b64cfae1845429e0517f1257ff7d2418d83d0ec71a8b8ea316afff4c312c72bc"
+  },
+  "C17RouteLockSha256": "b5ddb1310936d6111265ed0f07f6e565ed1ddba6ba62499578dcb4e183e349d7",
+  "C17RouteLockUnchanged": true,
+  "C17LatestBrowserReceiptSha256": "133c40cf42bbeab02c81a8d202401fa02d886b07d5c7d18bf996c0eabbae34a4",
+  "doorRevision": "df2-hinge-solid-v2-closure",
+  "doorSelectionDigest": "36120769551bc0137ad246c64663bb5295af65ed23248e692bcae73858c8fb71",
+  "P01": {
+    "chunks": 8,
+    "placements": 174,
+    "assets": 45,
+    "compiler": {
+      "AB": "1d424274238e7630531b0fc7ecc82af69378640e",
+      "chunks": 8,
+      "placements": 174,
+      "uniqueAssets": 45,
+      "digest": "be00d761d0f46f0459c511247aea221bb24fd9931dcfea63164977289da017b1",
+      "selectionDigest": "bb2fc321e7f713b58204ba24e98aac913c19e0e1a3acffe36b6ce73482d91eaa",
+      "mountAllowed": false
+    },
+    "entry": "d-firstpiece-entry-contract.json#/sky"
+  },
+  "P02": {
+    "corePlacements": 38,
+    "boundaryClosedPlacements": 7,
+    "entry": "d-firstpiece-entry-contract.json#/station"
+  },
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "Five-line technical closeout intake identity; no public core modification, no real host acceptance"
+}
