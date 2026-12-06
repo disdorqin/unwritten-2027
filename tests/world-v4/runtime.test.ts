@@ -329,6 +329,28 @@ test('A39 hidden-page queue pause retains pending jobs and resumes within the ne
   streaming.clear();
 });
 
+test('A46 diagnostic reset clears frame history while preserving queued work and resource leases', async () => {
+  const streaming = new StreamingResources<unknown>({ cacheBytes: 1024, frameBudget: { ms: 2, bytes: 64 }, clock: { now: () => 0 } });
+  const key = 'pinned-resource';
+  assert.equal(streaming.put(key, { value: {}, bytes: 16, dispose: () => undefined }), true);
+  const lease = streaming.acquire(key);
+  assert.ok(lease);
+  const sampled = streaming.scheduleFrameTask({ id: 'sampled', priority: 1, bytes: 1, estimatedMs: 0, run: () => undefined });
+  streaming.drainFrame();
+  await sampled;
+  assert.equal(streaming.frameBudgetSummary.samples, 1);
+  const queued = streaming.scheduleFrameTask({ id: 'retained', priority: 1, bytes: 1, estimatedMs: 0, run: () => undefined });
+  const settled = queued.catch(() => undefined);
+  streaming.resetDiagnostics();
+  assert.deepEqual(streaming.frameBudgetSummary, { samples: 0, completed: 0, failed: 0, p95DrainMs: 0, p95OvershootMs: 0 });
+  assert.equal(streaming.pending, 1, 'reset is observational and does not cancel scheduled work');
+  assert.equal(streaming.cache.bytes, 16);
+  assert.equal(lease.bytes, 16, 'existing resource lease remains valid across diagnostic reset');
+  lease.release();
+  streaming.clear();
+  await settled;
+});
+
 test('A31 residency observations do not mutate hysteresis until one merged plan is committed', () => {
   const planner = new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 384, far: 1536, hysteresis: 32 });
   planner.register({ owner: 'domain-a', id: 'stacked', revision: 'r1', west: 0, east: 64, south: 0, north: 64,

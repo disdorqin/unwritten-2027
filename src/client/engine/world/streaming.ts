@@ -267,6 +267,8 @@ export class StreamingResources<T> {
       p95OvershootMs: percentile(this.frameHistory.map(sample => sample.overshootMs)),
     };
   }
+  /** Reset sampled scheduler diagnostics without cancelling queued work or evicting resources. */
+  resetDiagnostics(): void { this.lastDrainResult = null; this.frameHistory.length = 0; }
   clear(): void { this.queue.clear(); this.cache.clear(); this.lastDrainResult = null; this.frameHistory.length = 0; }
 }
 

@@ -429,7 +429,7 @@ async function main(): Promise<void> {
             blockers: world.chunks.reduce((count, chunk) => count + chunk.runtime.blockers, 0) },
           shaderWarmup: state.shaderWarmup, network: presence.networkDiagnostics };
       },
-      reset: () => sampler.reset(),
+      reset: () => { sampler.reset(); streaming.resetDiagnostics(); },
     };
     const requestPortalTransfer = (portal: DomainPortalBinding) => {
       if (pendingTransferDomain || state.domainWorksets.pending) {
