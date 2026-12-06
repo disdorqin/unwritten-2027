@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "status": "partial",
+  "components": {
+    "resourceClosure": {
+      "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
+      "sha256": "0323e3731778c8846002412b4ba7c03cc0cb6452658b3a0229d4271a7fc4ffbe",
+      "bytes": 55449
+    },
+    "builderAdapters": {
+      "path": "assets-source/world-v4/legacy/q1/q1-builder-adapters.json",
+      "sha256": "517924d4a5c7f5efeeeda12c5fec6591fa6c0bca5770bb7ebf0fd15612324c5c",
+      "bytes": 29777
+    },
+    "builderGeometry": {
+      "path": "assets-source/world-v4/legacy/q1/q1-builder-geometry.json",
+      "sha256": "4a9b0ab37b3c8dd5764ffb2037739d4c131a809e8aebb70ec847bf5ce68a4a1b",
+      "bytes": 6597
+    },
+    "activityPorts": {
+      "path": "assets-source/world-v4/legacy/q1/activities/q1-native-activity-ports.json",
+      "sha256": "1907fad9130a6193233ef2465b7331c22c4e727dcbcb0ae1c35964288a5b3af6",
+      "bytes": 17810
+    },
+    "activityAdapter": {
+      "path": "src/client/world-v4/legacy/q1/activity-adapter.ts",
+      "sha256": "3e5be813316a91cc67c7febecd42a5d0f89b54875a4c474288bb02844ceef3df",
+      "bytes": 4409
+    },
+    "returnShaft": {
+      "path": "assets-source/world-v4/legacy/q1/q1-return-shaft-route.json",
+      "sha256": "031db2123121b26ab7b10a8747c3a9807062ccd5cc4ef51b4c87d20037ef1841",
+      "bytes": 2723
+    },
+    "collisionProjections": {
+      "path": "assets-source/world-v4/legacy/q1/collision/q1-isolated-projections.json",
+      "sha256": "33a3507eb308e053ff90450c0d1a63c2af51b6473c4ee33903b87abecc5b00a4",
+      "bytes": 2285072
+    },
+    "craterCollision": {
+      "path": "assets-source/world-v4/legacy/q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json",
+      "sha256": "fc580c5c4b2a6cfa663d0dd78228058cc74061026879678c0cbab345cee3391e",
+      "bytes": 5659
+    },
+    "forgeCollision": {
+      "path": "assets-source/world-v4/legacy/q1/collision/uw.underground.underground-crystal.warrior-forge-dressing.01.collision.json",
+      "sha256": "30539ce5717670194782a88407259f227bb7f07ad306aeedea05b63857b4825c",
+      "bytes": 2027
+    }
+  },
+  "visualAssets": {
+    "starport-staging": {
+      "path": "public/models/world-v4/legacy/q1/builders/starport-staging.glb",
+      "sha256": "9f23db92772393bc53a8ce58b11714e7533e100058998a8c839292929464a90a",
+      "bytes": 44376
+    },
+    "starport-rack-empty": {
+      "path": "public/models/world-v4/legacy/q1/builders/starport-rack-empty.glb",
+      "sha256": "60ee97f3d443c65279caa840423973456eee40d9baa891c6c7fffe6bc9f1195a",
+      "bytes": 97736
+    },
+    "starport-rack-fitted": {
+      "path": "public/models/world-v4/legacy/q1/builders/starport-rack-fitted.glb",
+      "sha256": "10b4de8a1e0b04a10a20d2b12e2f872f5ce1844a75cebf7ff8c499d1b4f56875",
+      "bytes": 114844
+    },
+    "mine-pool-wreck": {
+      "path": "public/models/world-v4/legacy/q1/builders/mine-pool-wreck.glb",
+      "sha256": "6b0bc39435cfecb335a35ec86584c343c5a6d3c4152dd201df42635ff896ea3d",
+      "bytes": 10564
+    }
+  },
+  "pending": [
+    "collision owner and precision review",
+    "remaining builder geometry and host integration",
+    "authoritative activity and portal integration",
+    "six-domain traversal and return acceptance"
+  ]
+}
