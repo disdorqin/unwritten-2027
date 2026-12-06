@@ -1019,8 +1019,18 @@ test('K05-4 compiled legacy-world registry indexes all current domains in one ho
 test('A16 DomainLoader accepts exact registry re-index but rejects chunk identity drift atomically', () => {
   const d = makeDeps();
   const original = miniRegistry({ collisionUri: 'collision/original.json' });
+  original.sharedAssetDigests = { [original.chunks[0]!.assets![0]!.assetId]: 'a'.repeat(64) };
   d.loader.index(original);
   assert.doesNotThrow(() => d.loader.index(structuredClone(original)), 'byte-equivalent metadata re-index is idempotent');
+
+  const changedDependencyClosure = structuredClone(original);
+  changedDependencyClosure.sharedAssetDigests![original.chunks[0]!.assets![0]!.assetId] = 'b'.repeat(64);
+  assert.throws(() => d.loader.index(changedDependencyClosure), /conflicting indexed dependency digest/,
+    'same direct asset metadata cannot silently alias a different transitive dependency closure');
+  const digestDowngrade = structuredClone(original);
+  delete digestDowngrade.sharedAssetDigests;
+  assert.throws(() => d.loader.index(digestDowngrade), /missing indexed dependency digest/,
+    'a later registry cannot silently downgrade an indexed immutable asset to unknown dependencies');
 
   const newChunk = structuredClone(original.chunks[0]!);
   newChunk.chunkId = 'would-be-partial-addition';

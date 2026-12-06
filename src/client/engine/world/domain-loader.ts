@@ -177,6 +177,7 @@ function tierToLod(tier: ResidencyPlan['tier'], maxLod: number): number {
  */
 export class DomainLoader {
   private readonly slots = new Map<string, ChunkSlot>();
+  private readonly indexedAssetDigests = new Map<string, string>();
   private readonly maxLod: number;
   private readonly maxInstancesPerFrame: number;
   private readonly fetchSidecar: (uri: string) => Promise<unknown>;
@@ -210,6 +211,12 @@ export class DomainLoader {
       for (const asset of slot.chunk.assets) indexedAssets.set(asset.assetId, asset);
     }
     const additions: Array<CompiledChunk & { assets: CompiledAsset[] }> = [];
+    const incomingDigests = new Map(Object.entries(registry.sharedAssetDigests ?? {}));
+    for (const [assetId, digest] of incomingDigests) {
+      if (!/^[a-f\d]{64}$/i.test(digest)) throw new Error(`invalid shared asset digest ${assetId}`);
+      const prior = this.indexedAssetDigests.get(assetId);
+      if (prior && prior !== digest) throw new Error(`conflicting indexed dependency digest ${assetId}`);
+    }
     for (const rawChunk of registry.chunks) {
       for (const asset of rawChunk.assets ?? []) {
         const prior = shared.get(asset.assetId);
@@ -230,6 +237,10 @@ export class DomainLoader {
           throw new Error(`conflicting indexed asset ${asset.assetId}`);
         }
         indexedAssets.set(asset.assetId, asset);
+        const indexedDigest = this.indexedAssetDigests.get(asset.assetId);
+        if (indexedDigest && !incomingDigests.has(asset.assetId)) {
+          throw new Error(`missing indexed dependency digest ${asset.assetId}`);
+        }
       }
       const existing = this.slots.get(chunk.chunkId);
       if (existing) {
@@ -261,6 +272,7 @@ export class DomainLoader {
         chunk, state: 'indexed', generation: 0, blocked: [], lastLod: -1, retryAfterMs: 0,
       });
     }
+    for (const [assetId, digest] of incomingDigests) this.indexedAssetDigests.set(assetId, digest);
   }
 
   getSlot(chunkId: string): ChunkSlot | undefined { return this.slots.get(chunkId); }
