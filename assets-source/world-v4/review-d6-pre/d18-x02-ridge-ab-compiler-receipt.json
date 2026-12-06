@@ -1,0 +1,152 @@
+{
+  "schema": "uw.d18.x02.ridge-compiler.v1",
+  "AB": "e27bf2600969478284f836ed1b270f9c739dfa95",
+  "abHashes": {
+    "src/shared/world-v4/schema.ts": "bcddecdf03d8d1c3061940cac6b8139281f279c9952fa506a1a8b56f1a2ff324",
+    "src/shared/world-v4/coordinates.ts": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16",
+    "src/shared/world-v4/validate.ts": "73e8e31b81243f303516f1f9225dd2f16470663157fadfffb285dc7d712a19a1",
+    "tools/asset-pipeline/export-legacy/compile-legacy-world.mjs": "759c7907dd9f72f3ed0cb5356d1cc4e9158cf596025ce21550cb8830d21f0080"
+  },
+  "sourceHashes": {
+    "assets-source/world-v4/space/d18-x02-ridge-walkway-v1/variant.json": "0ff595a5bf6414420e51517d818d366cf0b412c79e9725063aa15c2cd991e223",
+    "public/models/world-v4/space/d18-x02-ridge-walkway-v1/walkway.gltf": "9f9818f63741bce1ee7f56acef7188b090553344652869130c0b53cb5f92863e",
+    "assets-source/world-v4/space/d18-x02-ridge-walkway-v1/walkway.support.json": "3236204e1703edcf64ba7339178cb4c1127bf140a5788992445e9cc3e213f858",
+    "assets-source/world-v4/space/d18-x02-ridge-walkway-v1/design.json": "f0868cc474aeeb56e9b82ca9a9cd0c553185e12e2f97171312cafce25344607f"
+  },
+  "definition": {
+    "schemaVersion": 1,
+    "assetId": "uw.space.d18-x02-ridge-walkway-v1",
+    "owner": "D",
+    "revision": "9f9818f63741bce1",
+    "kind": "fixed-static",
+    "source": {
+      "path": "/models/world-v4/space/d18-x02-ridge-walkway-v1/walkway.gltf",
+      "licenseId": "Project-authored",
+      "sourceRevision": "9f9818f63741bce1"
+    },
+    "visual": {
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/space/d18-x02-ridge-walkway-v1/walkway.gltf"
+        }
+      ],
+      "bounds": {
+        "min": [
+          2.0999999046325684,
+          -0.9096658229827881,
+          -12.699999809265137
+        ],
+        "max": [
+          124,
+          66,
+          13.899999618530273
+        ]
+      },
+      "materialFamily": "alien-industrial"
+    },
+    "collision": {
+      "uri": "assets-source/world-v4/space/d18-x02-ridge-walkway-v1/walkway.support.json",
+      "supportRequired": true
+    },
+    "anchors": [],
+    "dependencies": []
+  },
+  "chunk": {
+    "schemaVersion": 1,
+    "chunkId": "d18-x02-ridge-walkway-v1-candidate",
+    "domainId": "candidate-x02",
+    "bounds": {
+      "min": [
+        384.09999990463257,
+        255.0903341770172,
+        18.300000190734863
+      ],
+      "max": [
+        506,
+        322,
+        44.89999961853027
+      ]
+    },
+    "assets": [
+      {
+        "schemaVersion": 1,
+        "assetId": "uw.space.d18-x02-ridge-walkway-v1",
+        "owner": "D",
+        "revision": "9f9818f63741bce1",
+        "kind": "fixed-static",
+        "source": {
+          "path": "/models/world-v4/space/d18-x02-ridge-walkway-v1/walkway.gltf",
+          "licenseId": "Project-authored",
+          "sourceRevision": "9f9818f63741bce1"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/d18-x02-ridge-walkway-v1/walkway.gltf"
+            }
+          ],
+          "bounds": {
+            "min": [
+              2.0999999046325684,
+              -0.9096658229827881,
+              -12.699999809265137
+            ],
+            "max": [
+              124,
+              66,
+              13.899999618530273
+            ]
+          },
+          "materialFamily": "alien-industrial"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/space/d18-x02-ridge-walkway-v1/walkway.support.json",
+          "supportRequired": true
+        },
+        "anchors": [],
+        "dependencies": []
+      }
+    ],
+    "instances": [
+      {
+        "instanceId": "d18-x02-ridge-walkway-v1",
+        "assetId": "uw.space.d18-x02-ridge-walkway-v1",
+        "domainId": "candidate-x02",
+        "chunkId": "d18-x02-ridge-walkway-v1-candidate",
+        "transform": {
+          "position": [
+            382,
+            256,
+            31
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ]
+  },
+  "compiledDigest": "1d1a6970e326a368e434859d5a0f01f9d1d4c86795c97656cf0dbfbca5694b8c",
+  "sharedAssetDigests": {
+    "uw.space.d18-x02-ridge-walkway-v1": "aa45917fd9cfe4e1df5897510e1e00e0de0f736fbf8ed205f036acbee2226130"
+  },
+  "sourceGeometryReceiptSha256": "e400c32dab37a99764d68a1024f9d576362ed09cff33b9d7d739e6e7f793b060",
+  "oldRegistrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "oldSelectionUnchanged": true,
+  "duplicateRejected": true,
+  "conflictRejected": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "defaultSelection": null,
+  "liveHost": false
+}
