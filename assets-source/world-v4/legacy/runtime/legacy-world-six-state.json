@@ -475,5 +475,154 @@
       "registryScale676": "not tested",
       "hardwareFps": "not measured"
     }
+  },
+  "latestRuntimeSample": {
+    "sampledAt": "2026-12-06T05:07:17.321Z",
+    "sampledAtSource": "evidence file modification time (UTC)",
+    "candidateSha": "fc8d543c7",
+    "evidence": ".evidence/a46-chunk-states/a42-live-render.json",
+    "browserTest": "tests/browser/a42-shader-warmup.spec.ts",
+    "isolatedHost": "127.0.0.1:8095; stopped and port verified closed",
+    "backend": "webgpu",
+    "softwareRendering": null,
+    "activeDomains": [
+      "town"
+    ],
+    "scope": "single headless visitor; candidate import/stream/support residency snapshot only; no traversal, authority, cross-domain, mobile, or physical GPU acceptance. Chunks outside the active domain are indexed, not classified blocked.",
+    "runtime": {
+      "chunks": 12,
+      "mounted": 3,
+      "indexed": 9,
+      "blocked": 0,
+      "failed": 0,
+      "sceneEntities": 18,
+      "walkableSupport": 36217,
+      "blockers": 124,
+      "analyticSurfaces": 2,
+      "supportIndexColliders": 36341,
+      "traversalGates": 0,
+      "loadedContainers": 18,
+      "liveInstances": 18,
+      "encodedManifestBytes": 49432840,
+      "assetLoad": {
+        "samples": 18,
+        "succeeded": 18,
+        "failed": 0,
+        "cancelled": 0,
+        "p50Ms": 6.299999998882413,
+        "p95Ms": 240.5,
+        "maxMs": 240.5
+      }
+    },
+    "chunks": [
+      {
+        "chunkId": "front-ridge",
+        "domainId": "mountain",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "ice-palace",
+        "domainId": "mirror-lake",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "main-summit",
+        "domainId": "mountain",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "meteor-crater",
+        "domainId": "crater",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "mirror-lake-core",
+        "domainId": "mirror-lake",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "north-ridge",
+        "domainId": "mountain",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "starport",
+        "domainId": "starport",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "town-core",
+        "domainId": "town",
+        "state": "mounted",
+        "lod": 0,
+        "sceneEntities": 14,
+        "colliders": 28838,
+        "blockers": 124
+      },
+      {
+        "chunkId": "town-landmark",
+        "domainId": "town",
+        "state": "mounted",
+        "lod": 1,
+        "sceneEntities": 2,
+        "colliders": 95,
+        "blockers": 0
+      },
+      {
+        "chunkId": "town-street",
+        "domainId": "town",
+        "state": "mounted",
+        "lod": 0,
+        "sceneEntities": 2,
+        "colliders": 7284,
+        "blockers": 0
+      },
+      {
+        "chunkId": "underground-crystal",
+        "domainId": "underground",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "underground-mine",
+        "domainId": "underground",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      }
+    ]
   }
 }
