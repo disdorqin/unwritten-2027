@@ -1,0 +1,16 @@
+{
+  "site": "candidate-x02",
+  "feetSha256": "ec775f41f787ba02a5f272ebf2ff6f033fbb109b7a1bf0500bbe66443b6b713e",
+  "controllerReceiptSha256": "ed122439367b8cd92179bdd8ddeaaba01d351d9a59df3b71adc73b4734a0f9e9",
+  "status": "PASS",
+  "poses": 1132,
+  "fiveProbeChecks": 5660,
+  "headChecks": 10188,
+  "sweepChecks": 30510,
+  "maxSupportResidualM": 4.452817456979119e-7,
+  "maxVerticalStepM": 0.1491289999999985,
+  "failures": [],
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "actual accepted walkway foot samples and full selected original and added source meshes; native and indoor separately verified, no production host"
+}

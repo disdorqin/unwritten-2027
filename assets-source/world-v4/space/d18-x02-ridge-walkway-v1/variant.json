@@ -1,0 +1,36 @@
+{
+  "schema": "uw.d18.x02.ridge-walkway.v1",
+  "site": "candidate-x02",
+  "assetId": "uw.space.d18-x02-ridge-walkway-v1",
+  "uri": "/models/world-v4/space/d18-x02-ridge-walkway-v1/walkway.gltf",
+  "sha256": "9f9818f63741bce1ee7f56acef7188b090553344652869130c0b53cb5f92863e",
+  "sidecar": "assets-source/world-v4/space/d18-x02-ridge-walkway-v1/walkway.support.json",
+  "sidecarSha256": "3236204e1703edcf64ba7339178cb4c1127bf140a5788992445e9cc3e213f858",
+  "design": "assets-source/world-v4/space/d18-x02-ridge-walkway-v1/design.json",
+  "designSha256": "f0868cc474aeeb56e9b82ca9a9cd0c553185e12e2f97171312cafce25344607f",
+  "transform": {
+    "position": [
+      382,
+      256,
+      31
+    ],
+    "rotation": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "sourceD": "d936e878c9bf36b7cee321a5afdef12099645fcd",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "defaultSelection": null,
+  "requiresTotalControlAndCReview": true,
+  "originalPoiPreserved": true,
+  "originalGridPreserved": true
+}

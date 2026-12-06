@@ -96,3 +96,6 @@
 
 ## 2026-12-06 D22 新阈值舰体连续飞行—战斗—实际返泊
 - `mission-flight-handoff.ts`复用原mission/flight reducer，安全DOCK 50km standoff原精确约束后，固定不旋转平移参考将实际舰体位置/速度/姿态绑定原战斗player，逐20Hz tick消耗同舰fuel、实际world body转换并强制station+stowed terrain外部扫掠，终态直接交还原飞行integrator，不重置位置/速度/姿态；战斗仍为原脚本局部动力学（不冒充N-body或实际舰体对敌接触）。实际threshold-v2全航程154908tick，149273自由飞行+609战斗外部hull check、5936近地、926真实控制器脚位回放、247源SHA、零拒绝，护航胜609tick/502唯一事件/32命中/372伤害，真实原泊位[18,-6,-188]捕获并实际journal恢复，错误tick/拒绝hull/终态续写/重复意图负例。d22-threshold-continuous-voyage-receipt.json，严格TS通过。宿主占用/捕获读回为离线夹具，非生产权限；无实际GPU、多人或战斗对手舰体精细碰撞，mountAllowed=false。
+
+## 2026-12-06 D18 X02 原山脊阻塞独立实体步道候选
+- 原1m搜索HOLD保留；不削地形、不移动旧POI/入口/环带锁，原道路中心E382不占。独立 `d18-x02-ridge-walkway-v1` 工业步道候选：6实心deck段、34实心pier、93连续guard，共133闭合组件1596实际三角，6精确S面和127原组件保守/精确AABB挡盒；新V/S固定SHA，设计坡16.1566°、36907原grid采样顶面最小高于4cm，全部原非地形包络无交，89原资源SHA。独立实际GLB/glTF路210.959787m、19017支撑/净空各、114048双向扫掠、最大脚宽高差0.172544m。实际AB同一LocalWalkSim+原D12 V2 S/门+唯一C17 chart/transition/native+新步道真实租约：室内→原生→原室内4340帧/1484.907844m、19664地形查询，正常0缺、211原地形陡坡不供S、最大步差0.149129m、闭门既有证据、错域/撤租拒绝、0通行阻挡/0残留。室内原脚位逐值一致；新实际外口往返1132脚位/5660五点支撑/10188净空/30510扫掠零失败，最大支撑残差4.46e-7m。d18-x02-ridge-{walkway-geometry,controller,controller-geometry}-receipt。原D13及五站冻结摘要不改；新步道非结构工程承载证明，未正式挂载、需总控/C独立复核与AB compiler/container，defaultSelection=null，mountAllowed=false。
