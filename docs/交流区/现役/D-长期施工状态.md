@@ -93,3 +93,6 @@
 
 ## 2026-12-06 D12/D19 PlayCanvas真实容器解析与生命周期
 - AB 943c5030868457b19b97196e4844251b863b219f实际ContainerRegistry SHA锁，PlayCanvas 2.24.3真实NullGraphicsDevice/Application/容器parser，三份新自含glTF以精确源文件字节作本地transport（仅替换fetchArrayBuffer，非mock mesh/scene），三资源分别72/120/24实际三角，合计216；每件两次并发coalesce单加载、pin拒绝unload、销毁释放、重新加载/实例化/释放，0 residual，陈旧generation和缺资源拒绝。两次独立复现，d12-d19-null-container-receipt。无浏览器/GPU像素/设备性能，不争抢串行GPU资源；正式GPU与AB host仍待，mountAllowed=false。
+
+## 2026-12-06 D22 新阈值舰体连续飞行—战斗—实际返泊
+- `mission-flight-handoff.ts`复用原mission/flight reducer，安全DOCK 50km standoff原精确约束后，固定不旋转平移参考将实际舰体位置/速度/姿态绑定原战斗player，逐20Hz tick消耗同舰fuel、实际world body转换并强制station+stowed terrain外部扫掠，终态直接交还原飞行integrator，不重置位置/速度/姿态；战斗仍为原脚本局部动力学（不冒充N-body或实际舰体对敌接触）。实际threshold-v2全航程154908tick，149273自由飞行+609战斗外部hull check、5936近地、926真实控制器脚位回放、247源SHA、零拒绝，护航胜609tick/502唯一事件/32命中/372伤害，真实原泊位[18,-6,-188]捕获并实际journal恢复，错误tick/拒绝hull/终态续写/重复意图负例。d22-threshold-continuous-voyage-receipt.json，严格TS通过。宿主占用/捕获读回为离线夹具，非生产权限；无实际GPU、多人或战斗对手舰体精细碰撞，mountAllowed=false。
