@@ -1045,6 +1045,12 @@ test('A16 DomainLoader accepts exact registry re-index but rejects chunk identit
     'all duplicate identities preflight before planner or slot registration mutates');
   assert.equal(d.loader.getSlot('town-core')!.chunk.bounds.max[0], original.chunks[0]!.bounds.max[0],
     'the first indexed registry remains untouched after a conflicting re-index');
+
+  d.planner.register({ owner: 'town', id: 'would-be-partial-addition', revision: 'foreign-seed',
+    west: 1, east: 2, south: 1, north: 2, bottomH: 0, topH: 1, staticGeometry: true, coverageRequired: false });
+  assert.throws(() => d.loader.index({ ...original, chunks: [newChunk] }), /conflicting planner chunk identity/,
+    'a shared planner collision is found before any loader slot is registered');
+  assert.equal(d.loader.getSlot('would-be-partial-addition'), undefined);
 });
 
 test('A11 visual-only mounted chunk is not traversal-ready without independent scoped support', async () => {

@@ -252,6 +252,18 @@ export class DomainLoader {
       additions.push(chunk);
     }
 
+    const plannerIds = new Set(this.deps.planner.list().map((chunk) => JSON.stringify([chunk.owner, chunk.id])));
+    for (const chunk of additions) {
+      if (!chunk.domainId || !chunk.chunkId) throw new Error('compiled chunk requires domainId/chunkId');
+      // DomainLoader owns planner entries for its chunks. Detect a collision
+      // before registering any part of a batch; ChunkRegistry.register is
+      // intentionally strict and would otherwise throw after earlier entries
+      // had already mutated the shared planner.
+      if (plannerIds.has(JSON.stringify([chunk.domainId, chunk.chunkId]))) {
+        throw new Error(`conflicting planner chunk identity ${chunk.domainId}/${chunk.chunkId}`);
+      }
+    }
+
     // Do not mutate planner/slots until every duplicate ID and shared
     // definition in this registry has passed the identity preflight.
     this.sidecarBaseUrl = registry.sidecarBaseUrl ?? this.deps.sidecarBaseUrl ?? this.deps.assetBaseUrl;
