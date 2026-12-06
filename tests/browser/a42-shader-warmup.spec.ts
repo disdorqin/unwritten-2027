@@ -26,6 +26,8 @@ test('A42 performs a real one-shot PlayCanvas render after first streamed visual
       draws: summary.draws,
       triangles: summary.triangles,
       vramBytes: summary.vramBytes,
+      residency: summary.residency,
+      world: summary.world,
       q2: { frameCount: summary.q2.frame.frames, activeFrames: summary.q2.frame.phases.active,
         loadingFrames: summary.q2.frame.phases.loading, pairedGpu: summary.q2.frame.gpu,
         stageRecords: summary.q2.stage.records, staging: summary.q2.stage.stages.staging ?? null,
@@ -35,6 +37,11 @@ test('A42 performs a real one-shot PlayCanvas render after first streamed visual
   expect(result.shaderWarmup.cameraCount).toBeGreaterThan(0);
   expect(result.shaderWarmup.renderCpuMs).not.toBeNull();
   expect(result.postWarmupFrames).toBeGreaterThan(0);
+  expect(result.residency.loadedContainers).toBeGreaterThan(0);
+  expect(result.residency.liveInstances).toBeGreaterThan(0);
+  expect(result.residency.encodedResourceBytes).toBeGreaterThan(0);
+  expect(result.world.mounted).toBeGreaterThan(0);
+  expect(result.world.sceneEntities).toBeGreaterThan(0);
   expect(result.q2.frameCount).toBeGreaterThan(0);
   expect(result.q2.activeFrames).toBeGreaterThan(0);
   expect(result.q2.stageRecords).toBeGreaterThan(0);
