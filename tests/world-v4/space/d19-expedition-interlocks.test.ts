@@ -29,10 +29,12 @@ test('actual D19 first-piece datum and host-bound interlock proposals; no side e
    for(const bad of [{hatch:'closed'},{pressureEqualized:false},{supportedWalkRoute:false},{controlOwner:b.actorId},{rampFraction:0},{gearFraction:0},{occupants:[{id:b.actorId,place:h.occupants[0].place,acceptedFootENH:[0,0,0]}]}])
     reject(()=>checkExpeditionOperation(c,b,op,()=>({...h,...bad} as ExpeditionHostReadback)));
   }else{
-   for(const bad of [{hatch:'open'},{controlOwner:null},{occupants:[...h.occupants,{id:'other',place:'ground',acceptedFootENH:c.groundFootENH}]}])
+   for(const bad of [{hatch:'open'},{controlOwner:null},{occupants:[{...h.occupants[0],acceptedFootENH:null}]},{occupants:[...h.occupants,{id:'other',place:'cabin',acceptedFootENH:null}]},{occupants:[...h.occupants,{id:'other',place:'ground',acceptedFootENH:c.groundFootENH}]}])
     reject(()=>checkExpeditionOperation(c,b,op,()=>({...h,...bad} as ExpeditionHostReadback)));
   }
  }
+ // Binding facts are copied before host readback, not after it.
+ const mutable={...b,kind:'injected',unexpected:true};const intent=checkExpeditionOperation(c,mutable,'depart',binding=>{assert(Object.isFrozen(binding));mutable.actorId='other';mutable.revision++;return base;});assert.equal(intent.actorId,b.actorId);assert.equal(intent.revision,b.revision);assert.equal(intent.kind,'expedition-operation-intent-only');assert(!('unexpected' in intent));
  reject(()=>checkExpeditionOperation(c,b,'depart',()=>null));reject(()=>checkExpeditionOperation(c,{...b,tick:NaN},'depart',()=>base));reject(()=>checkExpeditionOperation(c,b,'depart',()=>({...base,foldFraction:0})));
  console.log('D19_INTERLOCK '+JSON.stringify({positive,negative,selectionDigest,sourceFiles:names,actualDatum:true,candidateOnly:true,mountAllowed:false,requiresAuthority:true,liveHost:false}));
 });

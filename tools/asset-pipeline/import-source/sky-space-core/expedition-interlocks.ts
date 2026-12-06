@@ -39,18 +39,21 @@ export function createExpeditionInterlockCatalog(c:ExpeditionCatalog){
 export function checkExpeditionOperation(c:ExpeditionCatalog,b:ExpeditionBinding,op:ExpeditionOperation,readHost:(binding:Readonly<ExpeditionBinding>)=>ExpeditionHostReadback|null){
  if(!operations.includes(op)||![b.shipId,b.actorId,b.graphRevision].every(id)||b.graphRevision!==c.graphRevision||b.selectionDigest!==c.selectionDigest||
  ![b.tick,b.generation,b.revision].every(n=>Number.isSafeInteger(n)&&n>=0)||b.generation===0)throw Error('invalid operation binding');
- const h=readHost(Object.freeze({...b}));
- if(!h||Object.keys(b).some(k=>h[k as keyof ExpeditionHostReadback]!==b[k as keyof ExpeditionBinding])||h.role!=='expedition'||h.site!=='candidate-x01'||
+ // Snapshot the seven contract fields explicitly before invoking the host.
+ // Extra fields and caller mutations cannot change the returned intent.
+ const binding=Object.freeze({shipId:b.shipId,actorId:b.actorId,tick:b.tick,generation:b.generation,revision:b.revision,graphRevision:b.graphRevision,selectionDigest:b.selectionDigest});
+ const h=readHost(binding);
+ if(!h||Object.keys(binding).some(k=>h[k as keyof ExpeditionHostReadback]!==binding[k as keyof ExpeditionBinding])||h.role!=='expedition'||h.site!=='candidate-x01'||
  !['berth','free-air-top','hover','contact'].includes(h.stance)||!finite(h.localDatum)||!['closed','open','moving'].includes(h.hatch)||
  ![h.gearFraction,h.rampFraction,h.foldFraction].every(n=>n===0||n===1)||h.moving!==false||h.selectedShipLeaseReady!==true||h.exactPoseVerified!==true||h.sweptHullClear!==true||
  !Array.isArray(h.occupants)||h.occupants.length===0||h.occupants.length>64||new Set(h.occupants.map(o=>o.id)).size!==h.occupants.length||
  h.occupants.some(o=>!id(o.id)||!['cockpit','cabin','ground','sweep','station'].includes(o.place)||(o.acceptedFootENH!==null&&!finite(o.acceptedFootENH))))throw Error('invalid or stale host readback');
  const datum={berth:c.berthENH,'free-air-top':c.freeAirTopENH,hover:c.hoverENH,contact:c.contactENH}[h.stance];
  if(!near(h.localDatum,datum,1e-8))throw Error('not at exact certified datum');
- const actor=h.occupants.find(o=>o.id===b.actorId);
+ const actor=h.occupants.find(o=>o.id===binding.actorId);
  if(!actor)throw Error('actor not in authoritative occupancy');
  const [g,r,f]=[h.gearFraction,h.rampFraction,h.foldFraction],closed=h.hatch==='closed',clear=h.sweepClear===true&&!h.occupants.some(o=>o.place==='sweep'),
- onboard=h.occupants.every(o=>o.place==='cockpit'||o.place==='cabin'),pilot=h.controlOwner===b.actorId&&actor.place==='cockpit';
+ onboard=h.occupants.every(o=>(o.place==='cockpit'||o.place==='cabin')&&o.acceptedFootENH!==null),pilot=h.controlOwner===binding.actorId&&actor.place==='cockpit';
  const safeMotion=closed&&clear&&onboard&&pilot;
  let ok=false;
  switch(op){
@@ -63,5 +66,5 @@ export function checkExpeditionOperation(c:ExpeditionCatalog,b:ExpeditionBinding
   case 'walk-out':case 'walk-in':ok=clear&&h.stance==='contact'&&g===1&&r===1&&f===0&&h.hatch==='open'&&h.pressureEqualized===true&&h.supportedWalkRoute===true&&h.controlOwner===null&&actor.acceptedFootENH!==null&&actor.place===(op==='walk-out'?'cockpit':'ground')&&near(actor.acceptedFootENH,op==='walk-out'?c.cockpitFootENH:c.groundFootENH,.15);break;
  }
  if(!ok)throw Error('operation interlock denied');
- return Object.freeze({kind:'expedition-operation-intent-only' as const,...b,operation:op,requiresAuthority:true as const,mountAllowed:false as const});
+ return Object.freeze({kind:'expedition-operation-intent-only' as const,...binding,operation:op,requiresAuthority:true as const,mountAllowed:false as const});
 }
