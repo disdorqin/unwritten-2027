@@ -477,18 +477,18 @@
     }
   },
   "latestRuntimeSample": {
-    "sampledAt": "2026-12-06T05:07:17.321Z",
-    "sampledAtSource": "evidence file modification time (UTC)",
-    "candidateSha": "fc8d543c7",
-    "evidence": ".evidence/a46-chunk-states/a42-live-render.json",
+    "sampledAt": "2026-12-06T14:14:47.77Z",
+    "sampledAtSource": "A42 isolated candidate browser evidence capturedAt (UTC)",
+    "candidateSha": "e4716dc6c22d44ae1bff516462fef4e480917435",
+    "evidence": ".evidence/a35-network-live/a42-live-render.json",
     "browserTest": "tests/browser/a42-shader-warmup.spec.ts",
-    "isolatedHost": "127.0.0.1:8095; stopped and port verified closed",
+    "isolatedHost": "127.0.0.1:8126; isolated Presence; service stopped and port verified closed",
     "backend": "webgpu",
     "softwareRendering": null,
     "activeDomains": [
       "town"
     ],
-    "scope": "single headless visitor; candidate import/stream/support residency snapshot only; no traversal, authority, cross-domain, mobile, or physical GPU acceptance. Chunks outside the active domain are indexed, not classified blocked.",
+    "scope": "single headless visitor; candidate registry import/stream/support and primary GLB Resource Timing only; no traversal/authority/cross-domain/mobile/physical GPU acceptance. Chunks outside the active domain are indexed, not classified blocked.",
     "runtime": {
       "chunks": 12,
       "mounted": 3,
@@ -498,7 +498,6 @@
       "sceneEntities": 18,
       "walkableSupport": 36217,
       "blockers": 124,
-      "analyticSurfaces": 2,
       "supportIndexColliders": 36341,
       "traversalGates": 0,
       "loadedContainers": 18,
@@ -509,10 +508,21 @@
         "succeeded": 18,
         "failed": 0,
         "cancelled": 0,
-        "p50Ms": 6.299999998882413,
-        "p95Ms": 240.5,
-        "maxMs": 240.5
-      }
+        "p50Ms": 6.600000001490116,
+        "p95Ms": 294.20000000298023,
+        "maxMs": 294.20000000298023
+      },
+      "assetNetwork": {
+        "samples": 18,
+        "sizeOpaque": 0,
+        "p50Ms": 3.2000000029802322,
+        "p95Ms": 85.29999999701977,
+        "transferBytes": 49438240,
+        "encodedBodyBytes": 49432840,
+        "decodedBodyBytes": 49432840
+      },
+      "residencyEvents": 36,
+      "analyticSurfaces": 2
     },
     "chunks": [
       {
