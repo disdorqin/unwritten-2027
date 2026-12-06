@@ -480,6 +480,9 @@ test('A33 shared container load lets one consumer cancel without aborting anothe
   const loaded = await second;
   assert.equal(loaded.assetId, key.assetId);
   assert.equal(registry.loadedCount, 1);
+  assert.equal(registry.assetLoadDiagnostics.samples, 1, 'shared physical load is sampled once, not once per consumer');
+  assert.equal(registry.assetLoadDiagnostics.succeeded, 1);
+  assert.equal(Number.isFinite(registry.assetLoadDiagnostics.p95Ms), true);
 });
 
 test('A34 identical physical GLBs share one container across logical IDs but isolate runtime generations', async () => {

@@ -100,6 +100,16 @@ export interface ContainerResidencyDiagnostics {
   unknownSizeContainers: number;
 }
 
+export interface AssetLoadDiagnostics {
+  samples: number;
+  succeeded: number;
+  failed: number;
+  cancelled: number;
+  p50Ms: number;
+  p95Ms: number;
+  maxMs: number;
+}
+
 interface PendingLoad {
   promise: Promise<LoadedContainer>;
   generation: number;
@@ -123,6 +133,7 @@ export class ContainerRegistry {
   private readonly leases = new Map<string, number>();
   private readonly instances = new Map<string, Set<Entity>>();
   private readonly lastUsed = new Map<string, number>();
+  private readonly assetLoadSamples: Array<{ outcome: 'succeeded' | 'failed' | 'cancelled'; elapsedMs: number }> = [];
   private useStamp = 0;
   private generation = 0;
 
@@ -178,10 +189,19 @@ export class ContainerRegistry {
       const promise = new Promise<LoadedContainer>((resolve, reject) => {
       const asset = new Asset(id, 'container', { url: key.uri });
       let settled = false;
+      let loadStartedAt: number | undefined;
+      const recordOutcome = (outcome: 'succeeded' | 'failed' | 'cancelled') => {
+        if (loadStartedAt === undefined) return;
+        const elapsedMs = Math.max(0, (typeof performance !== 'undefined' ? performance.now() : Date.now()) - loadStartedAt);
+        this.assetLoadSamples.push({ outcome, elapsedMs });
+        if (this.assetLoadSamples.length > 120) this.assetLoadSamples.shift();
+        loadStartedAt = undefined;
+      };
       const disposeAsset = () => { this.app.assets.remove(asset); asset.unload(); };
       const cancel = (reason: string) => {
         if (settled) return;
         settled = true;
+        recordOutcome('cancelled');
         record.settled = true;
         controller.signal.removeEventListener('abort', onAbort);
         disposeAsset();
@@ -194,7 +214,7 @@ export class ContainerRegistry {
         if (settled) return;
         const resource = asset.resource as { instantiateRenderEntity(options: object): Entity } | undefined;
         if (captured !== this.generation) { cancel(`load ${key.assetId} superseded by generation ${this.generation}`); return; }
-        if (!resource) { settled = true; record.settled = true; controller.signal.removeEventListener('abort', onAbort); disposeAsset(); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
+        if (!resource) { settled = true; record.settled = true; recordOutcome('failed'); controller.signal.removeEventListener('abort', onAbort); disposeAsset(); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
         const entry: LoadedContainer = {
           assetId: key.assetId,
           revision: key.revision ?? '',
@@ -217,6 +237,7 @@ export class ContainerRegistry {
         this.lastUsed.set(id, ++this.useStamp);
         settled = true;
         record.settled = true;
+        recordOutcome('succeeded');
         controller.signal.removeEventListener('abort', onAbort);
         resolve(entry);
       });
@@ -224,6 +245,7 @@ export class ContainerRegistry {
         if (settled) return;
         settled = true;
         record.settled = true;
+        recordOutcome('failed');
         controller.signal.removeEventListener('abort', onAbort);
         disposeAsset();
         reject(new Error(`asset ${key.assetId} failed: ${String(err)}`));
@@ -231,7 +253,11 @@ export class ContainerRegistry {
       // PlayCanvas requires the asset to be registered BEFORE load(), otherwise
       // its internal `registry` is null and the loader lookup throws. (A-R05 fix)
       this.app.assets.add(asset);
-      const startLoad = () => this.app.assets.load(asset);
+      const startLoad = () => {
+        if (settled || controller.signal.aborted) return;
+        loadStartedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        this.app.assets.load(asset);
+      };
       if (this.scheduleAssetLoad) {
         void this.scheduleAssetLoad({
           id: `asset-load:${captured}:${id}`,
@@ -326,6 +352,18 @@ export class ContainerRegistry {
       encodedResourceBytes: this.loadedResourceBytes,
       unknownSizeContainers: this.unknownResourceSizeCount,
     };
+  }
+
+  /** Bounded dispatch-to-terminal PlayCanvas Asset load duration; aggregate only, not a network/decode/GPU split. */
+  get assetLoadDiagnostics(): AssetLoadDiagnostics {
+    const samples = this.assetLoadSamples;
+    const times = samples.map(sample => sample.elapsedMs).sort((a, b) => a - b);
+    const percentile = (p: number) => times.length ? times[Math.max(0, Math.ceil(times.length * p) - 1)]! : 0;
+    return { samples: samples.length,
+      succeeded: samples.filter(sample => sample.outcome === 'succeeded').length,
+      failed: samples.filter(sample => sample.outcome === 'failed').length,
+      cancelled: samples.filter(sample => sample.outcome === 'cancelled').length,
+      p50Ms: percentile(0.5), p95Ms: percentile(0.95), maxMs: times.at(-1) ?? 0 };
   }
 
   /** Pin a loaded container; pinned assets cannot be unloaded while in use. */
