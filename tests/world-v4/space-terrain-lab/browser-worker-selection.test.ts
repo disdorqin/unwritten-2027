@@ -11,6 +11,8 @@ import {createTerrainLab} from '../../../tools/asset-pipeline/import-source/spac
 import {digest,digestAsync,concatBytes} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/byte-hash.ts';
 import {createSiteComposition} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/site-composition.ts';
 import {createTerrainSelection,type NativeResource,type SiteResource} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/terrain-selection.ts';
+import {createTerrainProvider} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/terrain-provider.ts';
+import {direction} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/cosmos-core.ts';
 import {bindSelectedSiteSurface,RING_LOCK_SHA256} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/selected-site-surface.ts';
 import {sharedNativeEdge} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/native-lod-seam.ts';
 import {stitchEdges,hashPatch,type Patch} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/patch.ts';
@@ -56,7 +58,7 @@ test('browser bundle transfers actual fixed Cosmos mesh and atomic V/S owner swi
  await assert.rejects(bindSelectedSiteSurface(sel,site,badGrid,lock),/grid\/frame/);
  await assert.rejects(bindSelectedSiteSurface(sel,{...site,tileRefs:site.tileRefs.map((t,i)=>i===0?{...t,supportSha256:'0'.repeat(64)}:t)},input.grid,lock),/grid\/frame/);
  await assert.rejects(bindSelectedSiteSurface(sel,site,input.grid,new Uint8Array([1])),/route lock/);
- const local=await bindSelectedSiteSurface(sel,site,input.grid,lock);assert.equal(local.sampleWalk(local.pointAt(.5)),undefined);
+ const local=await bindSelectedSiteSurface(sel,site,input.grid,lock);const provider=createTerrainProvider(sel);await provider.bindSite(site,input.grid,lock);assert.equal(provider.query(input.up as any),undefined);assert.equal(local.sampleWalk(local.pointAt(.5)),undefined);
  await assert.rejects(sel.verifySite({...site,mesh:{...site.mesh,origin:new Float64Array(site.mesh.origin.map(v=>v+1))}}),/hash\/shape/);
  const k=(r:Region)=>[r.face,r.level,r.i,r.j].join('/'),parentOf=(r:Region)=>({face:r.face,level:r.level-1,i:r.i>>1,j:r.j>>1}),children=(r:Region)=>[0,1].flatMap(i=>[0,1].map(j=>({face:r.face,level:r.level+1,i:r.i*2+i,j:r.j*2+j}))),covered=new Set<string>(site.coverage.coveredRegions.map(k));
  const partial=site.coverage.coveredRegions.map(parentOf).find(r=>children(r).some(c=>!covered.has(k(c))))!;assert(partial);
@@ -69,7 +71,7 @@ test('browser bundle transfers actual fixed Cosmos mesh and atomic V/S owner swi
   else{records.set(id,n);initial.push(n);}
  }
  sel.installNativeBatch(initial);
- sel.stageSite(site,0);assert.equal(sel.supportOwner(site.coverage.coveredRegions[0]),undefined);assert.equal(sel.siteQueryState(site.site),undefined);assert.equal(sel.sampleNative(site.coverage.coveredRegions[0],.5,.5),undefined);
+ sel.stageSite(site,0);assert.equal(provider.query(input.up as any),undefined);assert.equal(sel.supportOwner(site.coverage.coveredRegions[0]),undefined);assert.equal(sel.siteQueryState(site.site),undefined);assert.equal(sel.sampleNative(site.coverage.coveredRegions[0],.5,.5),undefined);
  assert.equal(local.sampleWalk(local.pointAt(.5)),undefined);assert(sel.snapshot().native.some(n=>k(n.resource.patch.region)===k(partial)&&n.visual));assert(sel.snapshot().sites.every(s=>!s.visual&&!s.support));
  const childRes=[];for(const r of split){const n=await resource(r,2);records.set(k(r),n);childRes.push(n);}
  const before=sel.snapshot().revision;assert.throws(()=>sel.replaceParent(partial,childRes.slice(0,3)),/parent retained/);assert.equal(sel.snapshot().revision,before);
@@ -79,10 +81,10 @@ test('browser bundle transfers actual fixed Cosmos mesh and atomic V/S owner swi
  sel.replaceParent(partial,childRes,restitch);for(const n of restitch)records.set(k(n.patch.region),n);const evidence=makeEvidence();
  const pendingRevision=sel.snapshot().revision;assert.throws(()=>sel.activateSite(site.site,3,{...evidence,transition:{...evidence.transition,support:null}}),/V\/S/);assert.throws(()=>sel.activateSite(site.site,3,{...evidence,border:evidence.border.slice(1)}),/border/);assert.equal(sel.snapshot().revision,pendingRevision);
  const active=sel.activateSite(site.site,3,evidence);assert.equal(active.revision,pendingRevision+1);assert(active.sites[0].visual&&active.sites[0].support);assert(active.native.every(n=>!covered.has(k(n.resource.patch.region))));assert(site.coverage.coveredRegions.every(r=>sel.supportOwner(r)?.kind==='site'));assert(site.coverage.borderRegions.every(r=>sel.supportOwner(r)?.kind==='native'));
- const committedState=sel.siteQueryState(site.site);assert(committedState);
+ const committedState=sel.siteQueryState(site.site);assert(committedState);const chart=provider.query(input.up as any);assert(chart&&chart.kind==='chart'&&chart.identity.meshHash===site.meshHash&&chart.selectionRevision===active.revision);assert(provider.sampleWalk(site,local.pointAt(.5)));assert.equal(provider.query([NaN,0,0]),undefined);assert.equal(provider.query([0,0,0]),undefined);
  const mesh=site.mesh,ids=Array.from(mesh.indices.slice(0,3)),centroid=[0,1,2].map(i=>mesh.origin[i]+ids.reduce((v,k)=>v+mesh.positions[k*3+i]/3,0)),d=centroid.map(v=>v/Math.hypot(...centroid));
  const hit=await request({...base,op:'sample-site',stream:'query',generation:3,siteId:site.site,selectionKey:site.selectionKey,direction:d,readyState:committedState});assert(hit.ok&&hit.hit);assert.equal(hit.hit.kind,'transition');assert(Math.hypot(...hit.hit.bodyFixed.map((v:number,i:number)=>v-centroid[i]))<.002);
- const localHit=local.sampleTerrain(d as any);assert(localHit);assert.equal(localHit.triangle,hit.hit.triangle);assert.deepEqual(localHit.bodyFixed,hit.hit.bodyFixed);
+ const localHit=local.sampleTerrain(d as any);assert(localHit);const unified=provider.query(d as any);assert(unified&&unified.kind==='transition');assert.deepEqual(unified.bodyFixed,localHit.bodyFixed);assert.equal(unified.identity.meshHash,site.meshHash);assert.equal(localHit.triangle,hit.hit.triangle);assert.deepEqual(localHit.bodyFixed,hit.hit.bodyFixed);
  const kinds=new Set<string>();let maxSlope=0,maxStep=0,queries=0;const start=performance.now();
  // New selected-provider crossing: use actual selected native borders and frozen
  // ring triangles, not the old D generator-backed survey. 2m bounded segments.
@@ -91,6 +93,8 @@ test('browser bundle transfers actual fixed Cosmos mesh and atomic V/S owner swi
  console.log('C17_SELECTED_ROUTE '+JSON.stringify({site:local.site,lengthProjectedM:local.lengthProjectedM,queries,maxSlopeDegrees:maxSlope,maxStepM:maxStep,localMs,meanCallMs:localMs/queries,actualSelectedNative:true,workerRPC:false,mountAllowed:false}));
  const border=site.coverage.borderRegions[0],nativeHit=sel.sampleNative(border,.5,.5);assert(nativeHit&&nativeHit.key===records.get(k(border))!.patch.key);
  assert.throws(()=>sel.deactivateSite(site.site,3,1),/occupied/);const rollback=sel.deactivateSite(site.site,3,0);assert.equal(rollback.sites.length,0);assert.equal(sel.siteQueryState(site.site),undefined);assert.equal(local.sampleWalk(local.pointAt(.5)),undefined);local.dispose();assert(site.coverage.coveredRegions.every(r=>sel.supportOwner(r)?.kind==='native'));
+ assert.equal(provider.sampleWalk(site,local.pointAt(.5)),undefined);const back=provider.query(input.up as any);assert(back&&back.kind==='native'&&back.selectionRevision===rollback.revision&&back.identity.meshHash!==site.meshHash);provider.dispose();assert.equal(provider.query(input.up as any),undefined);
+ const fine=await resource({face:0,level:13,i:4000,j:4000},4),fineSelection=createTerrainSelection(base.domainId,fine.patch.family);await fineSelection.verifyNative(fine);fineSelection.installNative(fine);const fineProvider=createTerrainProvider(fineSelection),fd=direction(fine.patch.region,.31,.62),fh=fineProvider.query([fd.x,fd.y,fd.z]);assert(fh&&fh.identity.key===fine.patch.key&&fh.kind==='native');const far=direction({face:1,level:13,i:4000,j:4000},.5,.5);assert.equal(fineProvider.query([far.x,far.y,far.z]),undefined);fineProvider.dispose();assert.throws(()=>createTerrainSelection('alien-red-landing',fine.patch.family));console.log('C17_PROVIDER_V1 '+JSON.stringify({chart:chart.kind,transition:unified.kind,rollback:back.kind,fineLevel:13,revision:active.revision,rollbackRevision:rollback.revision,oldScopeDenied:true,mountAllowed:false}));
  const release=await request({...base,op:'release',stream:'lifecycle',generation:4});assert(release.ok&&release.released);assert.equal((await request({...base,op:'patch',generation:5,region:r})).ok,false);
  console.log('C17_BROWSER_BUNDLE '+JSON.stringify({bundleBytes:bundle.outputFiles[0].contents.length,actualPatchHash:x.meshHash,siteMeshHash:s.meshHash,sourceDigest:s.sourceDigest,coveredCells:site.coverage.coveredRegions.length,borderCells:site.coverage.borderRegions.length,parentSplit:split.length,restitchNeighbors:restitch.length,atomicCommitRevision:active.revision,rollbackRevision:rollback.revision,oldScopeRejected:true,workerThreadAdapter:true,mountAllowed:false}));
  }finally{api.dispose();await w.terminate();}
