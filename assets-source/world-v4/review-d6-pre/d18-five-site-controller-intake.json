@@ -1,0 +1,73 @@
+{
+  "schema": "uw.d18.five-site-controller-intake.v1",
+  "AB": "b70200cb6d65540d70b9381c9a07fc1f5405dd3b",
+  "C": "c8531bf1c1537cbef12c19dbd521e3327c1fca2d",
+  "sourceD": "8e20762a26b0bb46809676f8b339db8ed4bde82a",
+  "totals": {
+    "sites": 5,
+    "frames": 19448,
+    "travelM": 7023.141195430639,
+    "queries": 97295,
+    "deniedQueries": 50,
+    "positiveRouteMisses": 0,
+    "maxStepM": 0.11298965165229902,
+    "maxHorizontalErrorM": 9.998582314345007e-7,
+    "geometrySupport": 80658,
+    "geometryHead": 80658,
+    "geometrySweeps": 483678,
+    "spurLengthM": 894.9617161562186
+  },
+  "rows": [
+    {
+      "site": "candidate-x01",
+      "frames": 3846,
+      "travelM": 1440.5145884344338,
+      "maxStepM": 0.06799999996336581,
+      "traceSha256": "3d42821ef6e1c32e3fc71d17e024c435acfa2eee86ff6d28140776dbe6fdda20",
+      "receipt": "d18-x01-facility-ring-controller-v2-receipt.json"
+    },
+    {
+      "site": "candidate-x03",
+      "frames": 3742,
+      "travelM": 1401.0425226475775,
+      "maxStepM": 0.06799999994146688,
+      "traceSha256": "f7553517d6a088e9281560a0f6e0e4d632a44d0ff0b35d4d270b01dba96104c9",
+      "receipt": "d18-x03-facility-ring-controller-v2-receipt.json"
+    },
+    {
+      "site": "candidate-x04",
+      "frames": 3730,
+      "travelM": 1396.563457458244,
+      "maxStepM": 0.08089633577716882,
+      "traceSha256": "7affa9de1b08e7cd202e15144a491b294cd066c76906cd3b102150fb85125b52",
+      "receipt": "d18-x04-facility-ring-controller-v2-receipt.json"
+    },
+    {
+      "site": "candidate-x05",
+      "frames": 3744,
+      "travelM": 1400.5459212417247,
+      "maxStepM": 0.06799999996552586,
+      "traceSha256": "45016b3142ccec92b0001273c9b88d4493485b5b39345120503e6426d71df666",
+      "receipt": "d18-x05-facility-ring-controller-v2-receipt.json"
+    },
+    {
+      "site": "candidate-x06",
+      "frames": 4386,
+      "travelM": 1384.47470564866,
+      "maxStepM": 0.11298965165229902,
+      "traceSha256": "5403dd5a260cfd609ccef95562d69a9f7589300fa3279a9b3b280e790d28bb18",
+      "receipt": "d18-x06-facility-ring-controller-v2-receipt.json"
+    }
+  ],
+  "holds": [
+    {
+      "site": "candidate-x02",
+      "receipt": "d18-x02-facility-ring-spur-receipt.json",
+      "reason": "no conservative original-road-to-ring route found; no site changes or admission"
+    }
+  ],
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "liveHost": false,
+  "scope": "five real AB local controller round trips over same C17 selected provider, independent source geometry, not live whole-world collision host or production authorization"
+}

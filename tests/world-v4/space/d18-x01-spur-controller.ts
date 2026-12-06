@@ -10,25 +10,25 @@ import assert from 'node:assert/strict';
 import type {bindSelectedTerrain,SelectedSiteRef} from '../../../tools/asset-pipeline/import-source/sky-space-core/selected-terrain-bridge.ts';
 import type {ENH} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 type XY=[number,number];
-const AB='ee7c71a83752e2ece245f4fb4067a165f65c88ae',B='assets-source/world-v4/review-d6-pre/',ab=resolve('../window-b');
+const AB='b70200cb6d65540d70b9381c9a07fc1f5405dd3b',B='assets-source/world-v4/review-d6-pre/',ab=resolve('../window-b');
 const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex'),read=(p:string)=>JSON.parse(fs.readFileSync(p,'utf8'));
 const sourceFiles=['src/client/engine/physics/support.ts','src/client/engine/player/walk-sim.ts','tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts'];
 const dot2=(a:XY,b:XY)=>a[0]*b[0]+a[1]*b[1];
 function distance(p:XY,a:XY,b:XY){const v:XY=[b[0]-a[0],b[1]-a[1]],q:XY=[p[0]-a[0],p[1]-a[1]],t=Math.max(0,Math.min(1,dot2(q,v)/dot2(v,v)));return Math.hypot(q[0]-t*v[0],q[1]-t*v[1]);}
-export async function walkX01Spur(bridge:ReturnType<typeof bindSelectedTerrain<SelectedSiteRef>>,ring:ENH[],revoke:(b:boolean)=>void){
+export async function walkFacilitySpur(bridge:ReturnType<typeof bindSelectedTerrain<SelectedSiteRef>>,ring:ENH[],revoke:(b:boolean)=>void,site:string,sitePackage:string){
  const sourceHashes:Record<string,string>={};
  for(const f of sourceFiles){const bytes=execFileSync('git',['show',AB+':'+f]);assert.equal(fs.readFileSync(resolve(ab,f),'utf8').replace(/\r\n/g,'\n'),bytes.toString('utf8'));sourceHashes[f]=sha(bytes);}
  const imp=(f:string)=>import(pathToFileURL(resolve(ab,f)).href);
  const [{SupportIndex,createWorldTriangleSurfaceProvider},{LocalWalkSim,WALK_METRES_PER_SECOND}]=await Promise.all(sourceFiles.slice(0,2).map(imp));
- const spur=read(B+'d18-x01-facility-ring-spur-receipt.json'),R=read(B+'registry-candidate.json'),domainId='candidate-x01';
- assert(spur.candidateOnly&&!spur.mountAllowed&&ring.length>2);
+ const spur=read(B+'d18-'+site.slice(-3)+'-facility-ring-spur-receipt.json'),R=read(B+'registry-candidate.json'),domainId=site;
+ assert(spur.site===site&&spur.candidateOnly&&!spur.mountAllowed&&ring.length>2&&(site==='candidate-x01'||spur.status==='PASS_GEOMETRY'));
  assert(Math.hypot(...ring[0].map((v,i)=>v-spur.ringStartENH[i]))<.00001);
- assert(spur.rejectedRoutes.some((p:any)=>p.id==='direct'&&p.hits.length));
+ if(site==='candidate-x01')assert(spur.rejectedRoutes.some((p:any)=>p.id==='direct'&&p.hits.length));
  const ix=new SupportIndex(),spurPoints=spur.waypointsEN as XY[],ringPoints=ring.map(p=>p.slice(0,2) as XY),waypoints=[...spurPoints,...ringPoints.slice(1)],last=ringPoints.at(-1)!;
  const segments=[...spurPoints.slice(1).map((p,i)=>[spurPoints[i],p] as [XY,XY]),[ringPoints[0],last] as [XY,XY]];
  let hint=spur.startFootENH[2],queries=0,misses=0,maxHorizontalError=0,minH=Infinity,maxH=-Infinity,maxSlope=0;
  const owners=new Set<string>(),cache=new Map<string,any>();
- const releaseTerrain=ix.registerSurface({id:'d18-c17-selected-same-epoch',domainId,bounds:{west:380,east:1041,south:254,north:321,bottomH:-100,topH:150},
+ const releaseTerrain=ix.registerSurface({id:'d18-c17-selected-same-epoch',domainId,bounds:{west:Math.min(...waypoints.map(p=>p[0]))-1,east:Math.max(...waypoints.map(p=>p[0]))+1,south:Math.min(...waypoints.map(p=>p[1]))-1,north:Math.max(...waypoints.map(p=>p[1]))+1,bottomH:-100,topH:150},
   sample(east:number,north:number){
    if(!segments.some(([a,b])=>distance([east,north],a,b)<=.45))return null;
    const key=east+','+north;if(cache.has(key))return cache.get(key);
@@ -41,7 +41,7 @@ export async function walkX01Spur(bridge:ReturnType<typeof bindSelectedTerrain<S
   }});
  // Preserve the physical authored entry platform above chart, as an
  // independently named S lease; do not bake it into C's terrain.
- const p=R.placements['alien/x01-red-canyon-mining:facility-9-entry-landing'],a=R.assetDefinitions[p.assetId],side=read(a.collision.uri),s=side.lowSupport;
+ const p=R.placements[sitePackage+':facility-9-entry-landing'],a=R.assetDefinitions[p.assetId],side=read(a.collision.uri),s=side.lowSupport;
  assert.equal(sha(fs.readFileSync(a.collision.uri)),R.sidecarIndex[p.assetId].source.sha256);assert.equal(sha(fs.readFileSync('public'+side.geometryUri)),s.sourceSha256);
  assert.deepEqual(p.compiledTransform.rotation,[0,0,0,1]);assert.deepEqual(p.compiledTransform.scale,[1,1,1]);
  const triangles=s.triangles.map((f:number[])=>f.map(i=>s.verticesENH[i].map((x:number,j:number)=>x+p.compiledTransform.position[j])));
@@ -84,6 +84,6 @@ export async function walkX01Spur(bridge:ReturnType<typeof bindSelectedTerrain<S
   assert(Math.hypot(sim.pose.east-spurPoints[0][0],sim.pose.north-spurPoints[0][1])<.00001);
   assert(Math.abs(sim.pose.height-start.topH)<.002);assert.equal(misses,deniedQueries);
  }finally{revoke(false);cache.clear();releasePlatform();releaseTerrain();}
- assert.equal(ix.size,0);assert.equal(ix.query({east:382,north:318.95,heightH:23,maxDrop:1,domainId}),null);
- return {AB,sourceHashes,frames,travelM,legs,owners:[...owners],queries,misses,positiveRouteMisses:misses-deniedQueries,deniedQueries,maxHorizontalErrorM:maxHorizontalError,maxTerrainSlopeDegrees:maxSlope,maxVerticalStepM:maxStep,ringJoinErrorM:ringJoinError,heightRangeM:[minH,maxH],poseTraceSha256:trace.digest('hex'),leaseWithdrawalDenied:true,wrongDomainDenied:true,zeroResidual:true,candidateOnly:true,mountAllowed:false,scope:'actual AB LocalWalkSim plus one C17 selected provider, source-certified exterior and ring route, no live body collider registration or host'};
+ assert.equal(ix.size,0);assert.equal(ix.query({east:spurPoints[0][0],north:spurPoints[0][1],heightH:start.topH+.5,maxDrop:1,domainId}),null);
+ return {site,sitePackage,AB,sourceHashes,frames,travelM,legs,owners:[...owners],queries,misses,positiveRouteMisses:misses-deniedQueries,deniedQueries,maxHorizontalErrorM:maxHorizontalError,maxTerrainSlopeDegrees:maxSlope,maxVerticalStepM:maxStep,ringJoinErrorM:ringJoinError,heightRangeM:[minH,maxH],poseTraceSha256:trace.digest('hex'),leaseWithdrawalDenied:true,wrongDomainDenied:true,zeroResidual:true,candidateOnly:true,mountAllowed:false,scope:'actual AB LocalWalkSim plus one C17 selected provider, source-certified exterior and ring route, no live body collider registration or host'};
 }
