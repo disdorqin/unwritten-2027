@@ -6,7 +6,7 @@
 |TaskID|status|实物/证据|下一步、依赖、owner|
 |---|---|---|---|
 |D01|RESTORED|原704唯一选择、D6回执、真实分支与 C/AB SHA|D 自行滚动恢复，禁止重做已收件成果|
-|D02|DOORS + OFFSET GEOMETRY PASS / ROTATED TREAD CONTROLLER HOLD|acf8e3ef7/be299f985：6叶+6铰链GLB，闭/开射线360/360各；C 7ab3f6ce5 独立复核六门通过；ca16b9134真实偏移楼梯路线、两户门洞闭双向阻挡/开双向通过、上下层路线几何通过|C06 c06-donor-controller.json两户full仍fail（191/225帧）；c06-tread-minimal.json已隔离AB旋转踏步近邻查询，AB公共控制器修订后定向复验。另一D未提交梯口variant不覆盖；原347130b6保留|
+|D02|DOORS + OFFSET GEOMETRY PASS / ROTATED TREAD CONTROLLER HOLD|acf8e3ef7/be299f985：6叶+6铰链GLB，闭/开射线360/360各；C 7ab3f6ce5 独立复核六门通过；ca16b9134真实偏移楼梯路线、两户门洞闭双向阻挡/开双向通过、上下层路线几何通过|2026-12-06 五线技术收尾令：复用唯一df2-hinge-solid-v1（be299f9859），原48份源文件SHA逐一核验含5许可，C 7ab3f6ce5独立复验SHA一致；新增全门叶含五金外包络/固定铰座与真实家具投影连续扫掠，1080区间、15124高度重合三角、最小净空0.254756m、0重叠；d02-furniture-continuous-sweep-receipt。C06 c06-donor-controller.json两户full仍fail（191/225帧）；c06-tread-minimal.json已隔离AB旋转踏步近邻查询，AB公共控制器修订后定向复验。另一D未提交梯口variant不覆盖；原347130b6保留|
 |D03|CORE LINK OFFLINE PASS / FULL PARTIAL|d03-core-link-receipt.json：原落地跑道→旧核心→实体桥→新主环，同场景LOD0/1各5838支撑、5838净空、17406双向扫掠，最大台阶0.1800001m；原栏杆仍阻挡、唯一星台保留|完整区域地基/功能房差额D04、实际host待准入；D|
 |D04|OFFLINE FUNCTION ROUTES + DOOR VARIANT PASS / HOST PENDING|原20栋R5保留；新增18/18功能路线，88152支撑/净空、262206双向扫掠；学院两门内移12cm、实心背板/搭接条、固定门框，4579/4579闭门、51/51开放、362顺序姿态、7/7学院定向复验；AB实际provider 14障碍、旧新分片互斥|正式状态绑定、占用联锁、真实控制器/加载验收待AB及准入；装饰壳不推断可入；D|
 |D05|OFFLINE FRAME CONTRACT PASS / AB BINDING PENDING|47条已证路线、24226坐标点，ENH[-690,-250,750]–[432,308,796]；旧帧拒绝10041点，新西东候选帧覆盖全部，195重叠点双帧一致，12-byte原编解码最大误差5mm|原sky帧与锚点冻结；AB负责同逻辑域的显式版本/帧身份、原子切换与防陈旧包，不新增游戏域或授予通行；D/AB|
