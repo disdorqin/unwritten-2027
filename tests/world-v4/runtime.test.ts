@@ -702,6 +702,19 @@ test('A35 caps concurrent PlayCanvas asset pipelines and releases slots on succe
   succeed(started[3]!, 'fifth');
   assert.equal((await fifth).assetId, 'cap-fifth');
   registry.clear();
+
+  const generationStarted: Asset[] = [];
+  const generationRegistry = new ContainerRegistry({ assets: {
+    add: () => undefined, load: (asset: Asset) => { generationStarted.push(asset); }, remove: () => undefined,
+  } } as unknown as Application, 12, 1024, undefined, 1);
+  const staleA = generationRegistry.load({ assetId: 'generation-a', revision: 'r1', level: 0, uri: '/models/generation-a.glb' });
+  const staleB = generationRegistry.load({ assetId: 'generation-b', revision: 'r1', level: 0, uri: '/models/generation-b.glb' });
+  assert.equal(generationStarted.length, 1);
+  generationRegistry.nextGeneration();
+  await assert.rejects(staleA, /aborted/);
+  await assert.rejects(staleB, /aborted/);
+  assert.equal(generationStarted.length, 1, 'generation teardown does not dispatch a stale waiter while aborting peers');
+  generationRegistry.clear();
 });
 
 test('A33 final shared-load consumer cancellation aborts and removes the pending asset', async () => {

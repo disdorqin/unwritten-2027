@@ -146,6 +146,7 @@ export class ContainerRegistry {
   private readonly assetLoadSamples: Array<{ outcome: 'succeeded' | 'failed' | 'cancelled'; elapsedMs: number }> = [];
   private readonly assetDispatchQueue: PendingAssetDispatch[] = [];
   private activeAssetLoads = 0;
+  private resettingGeneration = false;
   private useStamp = 0;
   private generation = 0;
 
@@ -196,6 +197,7 @@ export class ContainerRegistry {
   }
 
   private pumpAssetDispatchQueue(): void {
+    if (this.resettingGeneration) return;
     while (this.activeAssetLoads < this.maxConcurrentAssetLoads && this.assetDispatchQueue.length > 0) {
       const next = this.assetDispatchQueue.shift()!;
       if (next.cancelled || next.signal.aborted) continue;
@@ -206,10 +208,16 @@ export class ContainerRegistry {
   /** Advance the generation and cancel all shared loads owned by the old one. */
   nextGeneration(): number {
     this.generation++;
-    for (const [id, pending] of this.pending) {
-      this.pending.delete(id);
-      pending.controller.abort();
+    this.resettingGeneration = true;
+    try {
+      for (const [id, pending] of this.pending) {
+        this.pending.delete(id);
+        pending.controller.abort();
+      }
+    } finally {
+      this.resettingGeneration = false;
     }
+    this.pumpAssetDispatchQueue();
     return this.generation;
   }
   get currentGeneration(): number { return this.generation; }
