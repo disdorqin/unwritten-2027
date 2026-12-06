@@ -39,6 +39,9 @@ export function createWorldDomainTransferClient(
     if (!/^[a-z0-9][a-z0-9-]*(?:\/[a-z0-9][a-z0-9-]*)*$/.test(targetDomain) || targetDomain.length > 64) {
       return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'invalid-target' });
     }
+    if (pending.size > 0) {
+      return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'transfer-in-flight' });
+    }
     const requestId = makeId();
     if (!/^[\w:.-]{8,128}$/.test(requestId) || pending.has(requestId)) {
       return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'invalid-request-id' });
