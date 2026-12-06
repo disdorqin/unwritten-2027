@@ -1496,6 +1496,21 @@ test('R02 unmount + re-entry has no scene/support leak', async () => {
   }
 });
 
+test('A15 external mount cancellation listener is detached after a successful transaction', async () => {
+  const uri = 'collision/external-abort-lease.json';
+  const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]) });
+  d.loader.index(miniRegistry({ collisionUri: uri }));
+  const listeners = new Set<EventListenerOrEventListenerObject>();
+  const signal = {
+    aborted: false,
+    addEventListener(_type: string, listener: EventListenerOrEventListenerObject) { listeners.add(listener); },
+    removeEventListener(_type: string, listener: EventListenerOrEventListenerObject) { listeners.delete(listener); },
+  } as unknown as AbortSignal;
+  assert.equal((await d.loader.mountChunk('town-core', { signal })).state, 'mounted');
+  assert.equal(listeners.size, 0, 'settled mount must not retain a listener on a caller-owned long-lived signal');
+  d.loader.unmountChunk('town-core');
+});
+
 test('R02 cancel a load before sidecar resolves keeps old tier and restores neutral residency', async () => {
   const uri = `collision/uw.town.town-core.town-fill-pinewood.01.collision.json`;
   let releaseSidecar: (() => void) | undefined;

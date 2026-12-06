@@ -267,9 +267,11 @@ export class DomainLoader {
     slot.state = 'loading';
     slot.blocked = slot.mounted ? [...previousBlocked] : [];
     slot.error = undefined;
-    if (options.signal) {
-      if (options.signal.aborted) controller.abort();
-      else options.signal.addEventListener('abort', () => controller.abort(), { once: true });
+    const externalSignal = options.signal;
+    const forwardAbort = () => controller.abort();
+    if (externalSignal) {
+      if (externalSignal.aborted) controller.abort();
+      else externalSignal.addEventListener('abort', forwardAbort, { once: true });
     }
 
     const staged: StagedTier = {
@@ -302,6 +304,7 @@ export class DomainLoader {
       else if (!slot.mounted) slot.retryAfterMs = Date.now() + 3_000;
       return this.reportChunk(slot);
     } finally {
+      externalSignal?.removeEventListener('abort', forwardAbort);
       if (slot.inFlight === controller) slot.inFlight = undefined;
     }
   }
