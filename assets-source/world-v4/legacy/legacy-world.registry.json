@@ -36,8 +36,8 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.floor-worklight.01",
-        "supportRequired": true
+        "uri": "q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json",
+        "supportRequired": false
       },
       "anchors": [],
       "dependencies": []
@@ -1293,8 +1293,8 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.warrior-forge-dressing.01",
-        "supportRequired": true
+        "uri": "q1/collision/uw.underground.underground-crystal.warrior-forge-dressing.01.collision.json",
+        "supportRequired": false
       },
       "anchors": [],
       "dependencies": []
@@ -1581,7 +1581,7 @@
     }
   },
   "sharedAssetDigests": {
-    "uw.crater.meteor-crater.floor-worklight.01": "0129e2204a835b5a119319f7445509ac18e2b06edabaebd96ba6961175f9f6cb",
+    "uw.crater.meteor-crater.floor-worklight.01": "9dbe75441d41e109d0c01ca6040da4d51f61cf2a494eeb2dbb3dce48e6f198fc",
     "uw.crater.meteor-crater.interior-dressing.01": "6584d365f313f6e13f70837771b8310f857f0a0e7239de045e276edea836d979",
     "uw.mirror-lake.ice-palace.forecourt.01": "2f8059cc9a9f1124c3627748f65fe003413a1c1d957954171aa77e0bc49749c2",
     "uw.mirror-lake.ice-palace.ice-slide.01": "a9a38a2aef6a3e591b0426312c0d24f49cf24b2d1125523fd101803c661fd5b1",
@@ -1589,7 +1589,7 @@
     "uw.mountain.front-ridge.ridge-proxy.01": "25b0521adc4fc06ac87e44a7fd487efa28ebb1ed4d09d9e627c65c31be6c2f0b",
     "uw.mountain.main-summit.cloud-terrace-art.01": "d4a80e0ceb04748939423d1106c1cb698e6cd6cb33200f76ff38fa9c5e49c065",
     "uw.mountain.main-summit.wing-rack.01": "dddc81bcb141155ff34f5a1e1c8900b89af057392ba547ee7bc4727be03fb620",
-    "uw.mountain.north-ridge.middle-station.01": "8c6804b763aa909003fb22fff72477f39277e93b927a3ba4b0fe66dfa7731c9e",
+    "uw.mountain.north-ridge.middle-station.01": "450f0170d819bf62d5d042702cd06339c7fbcd05162ed99b1f06ce7d00866189",
     "uw.starport.starport.carry-formation.01": "2ebdafd324e5d943b05e06e9ff1c1631696be04061052f03a6ec84c81bb1b826",
     "uw.starport.starport.flight-site.01": "8eaaefe106dd1a76f1d8a66dc9f2988705ca3754c729f522fcb613bae9c5ebf8",
     "uw.town.town-core.tavern-captured.01": "b2d20c5d86b26c4698fd1b06cf98be0c52849afcfb3c7f475819a8a5035f10ab",
@@ -1612,7 +1612,7 @@
     "uw.town.town-street.street-props.01": "ecf8b998c75fbfe79c43652dc59d7366a35603885e39505ea31223607c09b2e9",
     "uw.underground.underground-crystal.crystal-vault.01": "00edf74897f88527f82dd5ef59fc92d9b329915b7c32032a98078d4641146a85",
     "uw.underground.underground-crystal.palace-dressing.01": "d43c28b6d991f59fba0c500270ff902c68dd5e449725a27e1fb623b225719496",
-    "uw.underground.underground-crystal.warrior-forge-dressing.01": "ef2b277050a81655dead02cef93f774d28deaacb49701ec877191a06f96fffab",
+    "uw.underground.underground-crystal.warrior-forge-dressing.01": "cb8d31287c7f58ec92001f3f3b3ae4c7b0149ec472d8adff630ba0f4291912d5",
     "uw.underground.underground-mine.crystal-endcaps.01": "85884379810221b6d1e824a75466d77b7609e8c4cc439ef88a73babaa1955e90",
     "uw.underground.underground-mine.crystal-side-art.01": "7655091069e0836a426ecc5538f1cf72e3d61bf28452d321aef56b18965f7fae",
     "uw.underground.underground-mine.crystal-support.01": "d88b218dceba4d9044c1749bb0edac6fcd811b8a461a0d05d30d8083d40f0783",

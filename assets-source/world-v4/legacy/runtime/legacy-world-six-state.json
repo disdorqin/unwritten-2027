@@ -626,20 +626,26 @@
     ]
   },
   "registryScan": {
-    "sampledAt": "2026-12-06T05:15:42.654Z",
+    "sampledAt": "2026-12-06T05:21:50.235Z",
     "registry": "assets-source/world-v4/legacy/legacy-world.registry.json",
-    "registrySha256": "07fafebece7fe0d0d561b77ea960cc8f34dee70f8f1898a186879896cee5b94c",
+    "registrySha256": "84FD827CE43BF8E8C15AAE59B244C808D3C0987A7629C5FD3AF7A564FCBA234A",
+    "sourceEvidence": ".evidence/world-v4/legacy/compiled-source-a02-20261206.json",
+    "compiledChunks": 12,
+    "sharedAssets": 39,
+    "placements": 39,
+    "domains": 6,
     "checkedRoots": [
       "assets-source/world-v4/legacy/collision",
       "assets-source/world-v4/legacy/runtime",
       "assets-source/world-v4/legacy"
     ],
-    "unresolvedCollisionAssets": 16,
-    "requiredSupportUnresolved": 16,
+    "unresolvedCollisionAssets": 14,
+    "requiredSupportUnresolved": 14,
     "unresolved": [
       {
         "chunkId": "main-summit",
         "assetId": "uw.mountain.main-summit.cloud-terrace-art.01",
+        "instanceId": "uw.mountain.main-summit.cloud-terrace-art.01.i01",
         "uri": "unresolved://legacy-collision/uw.mountain.main-summit.cloud-terrace-art.01",
         "supportRequired": true,
         "localFileMatches": []
@@ -647,20 +653,15 @@
       {
         "chunkId": "main-summit",
         "assetId": "uw.mountain.main-summit.wing-rack.01",
+        "instanceId": "uw.mountain.main-summit.wing-rack.01.i01",
         "uri": "unresolved://legacy-collision/uw.mountain.main-summit.wing-rack.01",
         "supportRequired": true,
         "localFileMatches": []
       },
       {
         "chunkId": "meteor-crater",
-        "assetId": "uw.crater.meteor-crater.floor-worklight.01",
-        "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.floor-worklight.01",
-        "supportRequired": true,
-        "localFileMatches": []
-      },
-      {
-        "chunkId": "meteor-crater",
         "assetId": "uw.crater.meteor-crater.interior-dressing.01",
+        "instanceId": "uw.crater.meteor-crater.interior-dressing.01.i01",
         "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.interior-dressing.01",
         "supportRequired": true,
         "localFileMatches": []
@@ -668,6 +669,7 @@
       {
         "chunkId": "starport",
         "assetId": "uw.starport.starport.carry-formation.01",
+        "instanceId": "uw.starport.starport.carry-formation.01.i01",
         "uri": "unresolved://legacy-collision/uw.starport.starport.carry-formation.01",
         "supportRequired": true,
         "localFileMatches": []
@@ -675,6 +677,7 @@
       {
         "chunkId": "starport",
         "assetId": "uw.starport.starport.flight-site.01",
+        "instanceId": "uw.starport.starport.flight-site.01.i01",
         "uri": "unresolved://legacy-collision/uw.starport.starport.flight-site.01",
         "supportRequired": true,
         "localFileMatches": []
@@ -682,6 +685,7 @@
       {
         "chunkId": "underground-crystal",
         "assetId": "uw.underground.underground-crystal.crystal-vault.01",
+        "instanceId": "uw.underground.underground-crystal.crystal-vault.01.i01",
         "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.crystal-vault.01",
         "supportRequired": true,
         "localFileMatches": []
@@ -689,20 +693,15 @@
       {
         "chunkId": "underground-crystal",
         "assetId": "uw.underground.underground-crystal.palace-dressing.01",
+        "instanceId": "uw.underground.underground-crystal.palace-dressing.01.i01",
         "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.palace-dressing.01",
-        "supportRequired": true,
-        "localFileMatches": []
-      },
-      {
-        "chunkId": "underground-crystal",
-        "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
-        "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.warrior-forge-dressing.01",
         "supportRequired": true,
         "localFileMatches": []
       },
       {
         "chunkId": "underground-mine",
         "assetId": "uw.underground.underground-mine.crystal-endcaps.01",
+        "instanceId": "uw.underground.underground-mine.crystal-endcaps.01.i01",
         "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-endcaps.01",
         "supportRequired": true,
         "localFileMatches": []
@@ -710,6 +709,7 @@
       {
         "chunkId": "underground-mine",
         "assetId": "uw.underground.underground-mine.crystal-side-art.01",
+        "instanceId": "uw.underground.underground-mine.crystal-side-art.01.i01",
         "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-side-art.01",
         "supportRequired": true,
         "localFileMatches": []
@@ -717,6 +717,7 @@
       {
         "chunkId": "underground-mine",
         "assetId": "uw.underground.underground-mine.crystal-support.01",
+        "instanceId": "uw.underground.underground-mine.crystal-support.01.i01",
         "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-support.01",
         "supportRequired": true,
         "localFileMatches": []
@@ -724,6 +725,7 @@
       {
         "chunkId": "underground-mine",
         "assetId": "uw.underground.underground-mine.crystal-vestibule.01",
+        "instanceId": "uw.underground.underground-mine.crystal-vestibule.01.i01",
         "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-vestibule.01",
         "supportRequired": true,
         "localFileMatches": []
@@ -731,6 +733,7 @@
       {
         "chunkId": "underground-mine",
         "assetId": "uw.underground.underground-mine.first-mine-deep-works.01",
+        "instanceId": "uw.underground.underground-mine.first-mine-deep-works.01.i01",
         "uri": "unresolved://legacy-collision/uw.underground.underground-mine.first-mine-deep-works.01",
         "supportRequired": true,
         "localFileMatches": []
@@ -738,6 +741,7 @@
       {
         "chunkId": "underground-mine",
         "assetId": "uw.underground.underground-mine.interlayer-lift.01",
+        "instanceId": "uw.underground.underground-mine.interlayer-lift.01.i01",
         "uri": "unresolved://legacy-collision/uw.underground.underground-mine.interlayer-lift.01",
         "supportRequired": true,
         "localFileMatches": []
@@ -745,11 +749,28 @@
       {
         "chunkId": "underground-mine",
         "assetId": "uw.underground.underground-mine.return-relocation-candidate.01",
+        "instanceId": "uw.underground.underground-mine.return-relocation-candidate.01.i01",
         "uri": "unresolved://legacy-collision/uw.underground.underground-mine.return-relocation-candidate.01",
         "supportRequired": true,
         "localFileMatches": []
       }
     ],
-    "scope": "read-only registry/source-tree scan; does not indicate runtime loaded/blocked state and does not replace an approved capture receipt"
+    "resolvedFromPreviouslyStaleMaterialization": [
+      {
+        "assetId": "uw.crater.meteor-crater.floor-worklight.01",
+        "sidecar": "assets-source/world-v4/legacy/q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json",
+        "sha256": "fc580c5c4b2a6cfa663d0dd78228058cc74061026879678c0cbab345cee3391e",
+        "colliders": 18,
+        "floors": 0
+      },
+      {
+        "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
+        "sidecar": "assets-source/world-v4/legacy/q1/collision/uw.underground.underground-crystal.warrior-forge-dressing.01.collision.json",
+        "sha256": "30539ce5717670194782a88407259f227bb7f07ad306aeedea05b63857b4825c",
+        "colliders": 2,
+        "floors": 0
+      }
+    ],
+    "scope": "deterministic compiler materialization from current source chunks; not a fresh capture, live runtime mount, traversal, or authority receipt"
   }
 }
