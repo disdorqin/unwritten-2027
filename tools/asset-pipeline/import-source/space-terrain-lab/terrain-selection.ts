@@ -82,6 +82,17 @@ export function createTerrainSelection(domainId:string,family:string){
   // publishing any V/S changes. No missing seam is hidden by a skirt.
   assertSeams(next,changed.values());return commit(next,new Map(sites));
  }
+ /** Reverse a split using a freshly staged parent and exact neighbor
+  * replacements. Caller retains leases until this commit succeeds. */
+ function restoreParent(parent:NativeResource,restitch:NativeResource[]=[],occupants:number){
+  assertNative(parent);if(occupants!==0||!readyNative(parent,true))throw Error('occupied or unprepared parent rollback');
+  const p=parent.patch.region,k=key(p),children=[0,1].flatMap(i=>[0,1].map(j=>native.get(key({face:p.face,level:p.level+1,i:p.i*2+i,j:p.j*2+j}))));
+  if(children.some(c=>!c||c.generation>=parent.generation)||native.has(k))throw Error('missing or stale rollback children');
+  if([...sites.values()].some(s=>s.status==='active'&&(relation(p,s.resource)!=='outside'||s.resource.coverage.borderRegions.some(r=>contains(p,r)))))throw Error('active site retains fixed coverage');
+  const next=new Map(native);for(const c of children)next.delete(key(c!.patch.region));next.set(k,parent);
+  const changed=new Map([[k,parent]]);for(const n of restitch){assertNative(n);const id=key(n.patch.region),old=next.get(id);if(!old||changed.has(id)||n.generation<=old.generation||!readyNative(n,true)||[...sites.values()].some(s=>s.status==='active'&&(relation(n.patch.region,s.resource)!=='outside'||s.resource.coverage.borderRegions.some(r=>key(r)===id))))throw Error('invalid rollback neighbor');next.set(id,n);changed.set(id,n);}
+  assertSeams(next,changed.values());return commit(next,new Map(sites));
+ }
  function stageSite(s:SiteResource,occupants:number){
   if(!verifiedSite.has(s)||occupants!==0||sites.has(s.site)||[...sites.values()].some(x=>x.resource.coverage.coveredRegions.some(r=>relation(r,s)!=='outside')))throw Error('site unavailable/overlapping/occupied');
   const next=new Map(sites);next.set(s.site,{resource:s,oldNative:[],status:'pending',covered:new Set(s.coverage.coveredRegions.map(key))});return commit(new Map(native),next);
@@ -120,5 +131,5 @@ export function createTerrainSelection(domainId:string,family:string){
   const p=owner.resource.patch,r=p.region,d=2**(region.level-r.level),a=(region.i+u)/d-r.i,b=(region.j+v)/d-r.j;
   return {key:p.key,...meshSurfaceAt(p,a,b)};
  }
- return {snapshot,currentRevision:()=>revision,isSiteActive:(s:SiteResource)=>sites.get(s.site)?.status==='active'&&sites.get(s.site)?.resource===s,verifyNative,verifyStitchedNative,verifySite,installNative,installNativeBatch,replaceParent,stageSite,activateSite,deactivateSite,supportOwner,siteQueryState,sampleNative};
+ return {snapshot,currentRevision:()=>revision,isSiteActive:(s:SiteResource)=>sites.get(s.site)?.status==='active'&&sites.get(s.site)?.resource===s,verifyNative,verifyStitchedNative,verifySite,installNative,installNativeBatch,replaceParent,restoreParent,stageSite,activateSite,deactivateSite,supportOwner,siteQueryState,sampleNative};
 }

@@ -1,9 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {createServer} from 'node:http';
+import {build} from 'esbuild';
+import {chromium} from 'playwright';
 import {createTerrainLab} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/candidate.ts';
 import {createTerrainSelection,type NativeResource} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/terrain-selection.ts';
 import {nativeSeamProof,sharedNativeEdge} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/native-lod-seam.ts';
-import {stitchEdges,hashPatch,meshEdgeSurfaceAt,edgeIndex,vertex,type Patch} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/patch.ts';
+import {stitchEdges,hashPatch,meshEdgeSurfaceAt,edgeIndex,type Patch} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/patch.ts';
 import type {Region} from '../../../tools/asset-pipeline/import-source/space-terrain-lab/cosmos-core.ts';
 const children=(r:Region)=>[0,1].flatMap(i=>[0,1].map(j=>({face:r.face,level:r.level+1,i:r.i*2+i,j:r.j*2+j})));
 const resource=(patch:Patch,generation:number):NativeResource=>{const meshHash=hashPatch(patch),id={key:patch.key,meshHash,generation};return {patch,meshHash,generation,ready:{visual:id,support:id}};};
@@ -42,4 +46,21 @@ test('actual mixed LOD native V/S transaction rejects raw seams and stale coarse
  const next=sel.replaceParent(east,eastChildren,restitch);assert.equal(next.revision,rev+1);assert(!next.native.some(x=>x.resource===e));assert(restitch.every(x=>next.native.some(y=>y.resource===x&&y.support)));
  console.log('C17_LOD_TRANSACTION '+JSON.stringify({rawGapM:Math.max(...mixed.map(x=>x!.maxGapM)),stitchedGapM:Math.max(...after.map(x=>x!.maxGapM)),edges:after.length,samples:after.reduce((s,x)=>s+x!.samples,0),crossFace:true,mixedSameFace:true,firstCommitRevision:committed.revision,restitchCommitRevision:next.revision,restitchNeighbors:restitch.length,mountAllowed:false}));
  }finally{api.dispose();}
+});
+test('R6 actual Chrome Web Worker mixed LOD, rollback and cache benchmark',{skip:process.env.UW_C17_CHROME!=='1'},async()=>{
+ const p='tools/asset-pipeline/import-source/space-terrain-lab/',exe=process.env.UW_C17_CHROME_PATH??'C:/Program Files/Google/Chrome/Application/chrome.exe';assert(fs.existsSync(exe));
+ const opts={bundle:true,write:false,platform:'browser' as const,format:'iife' as const,tsconfig:p+'tsconfig.json',metafile:true};
+ const [worker,harness]=await Promise.all([build({...opts,entryPoints:[p+'browser-worker.ts']}),build({...opts,entryPoints:['tests/world-v4/space-terrain-lab/native-lod-browser-harness.ts']})]);
+ assert(Object.values(worker.metafile!.outputs).every(x=>x.imports.length===0));assert(Object.values(harness.metafile!.outputs).every(x=>x.imports.length===0));
+ const server=createServer((req,res)=>{if(req.url==='/worker.js'||req.url==='/harness.js'){res.setHeader('Content-Type','application/javascript');res.end((req.url==='/worker.js'?worker:harness).outputFiles[0].text);}else if(req.url==='/'){res.setHeader('Content-Type','text/html');res.end('<!doctype html><title>isolated C17 R6 CPU Worker</title><script src="/harness.js"></script>');}else{res.statusCode=404;res.end();}});
+ await new Promise<void>((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});let browser;
+ try{
+ browser=await chromium.launch({executablePath:exe,headless:true,args:['--disable-gpu','--no-first-run','--disable-background-networking']});
+ const page=await browser.newPage();await page.goto('http://127.0.0.1:'+((server.address() as any).port));
+ const wasm=Buffer.concat([0,1,2].map(i=>Buffer.from(fs.readFileSync(p+'vendor/cosmos-terrain/pkg/wasm-part-'+i+'.b64','utf8').trim(),'base64'))).toString('base64');
+ const out=await page.evaluate(wasm=>(globalThis as any).runC17NativeLOD(wasm),wasm);
+ assert(out.secureContext&&out.stitchedGapM<=.002&&out.rawGapM>.002&&out.edgeSamples===516&&out.rollbackRevision>out.eastSplitRevision&&out.release.ownedCacheBytes===0&&out.staleDenied);
+ console.log('C17_R6_CHROME '+JSON.stringify({...out,measurements:undefined,workerBundleBytes:worker.outputFiles[0].contents.length,hostBundleBytes:harness.outputFiles[0].contents.length}));
+ if(process.env.UW_C17_RAW_BENCH==='1')console.log('C17_R6_RAW '+JSON.stringify(out.measurements));
+ }finally{await browser?.close();await new Promise<void>(r=>server.close(()=>r()));}
 });

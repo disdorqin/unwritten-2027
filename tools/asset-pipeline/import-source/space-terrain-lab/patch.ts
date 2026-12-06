@@ -59,9 +59,9 @@ export function meshSurfaceAt(p:Patch,u:number,v:number):{height:number,normal:[
 }
 export function meshHeightAt(p:Patch,u:number,v:number){return meshSurfaceAt(p,u,v).height;}
 export class PatchCache{
- readonly map=new Map<string,Patch>();bytes=0;hits=0;misses=0;
+ readonly map=new Map<string,Patch>();bytes=0;hits=0;misses=0;evictions=0;
  constructor(readonly limit=8*1024*1024){}
- get(e:Engine,r:Region,res=RES){const k=cacheKey(e,r,res),old=this.map.get(k);if(old){this.hits++;this.map.delete(k);this.map.set(k,old);return old;}this.misses++;const p=build(e,r,res);while(this.bytes+p.bytes>this.limit&&this.map.size){const [key,q]=this.map.entries().next().value!;this.map.delete(key);this.bytes-=q.bytes;}if(p.bytes<=this.limit){this.map.set(k,p);this.bytes+=p.bytes;}return p;}
+ get(e:Engine,r:Region,res=RES){const k=cacheKey(e,r,res),old=this.map.get(k);if(old){this.hits++;this.map.delete(k);this.map.set(k,old);return old;}this.misses++;const p=build(e,r,res);while(this.bytes+p.bytes>this.limit&&this.map.size){const [key,q]=this.map.entries().next().value!;this.map.delete(key);this.bytes-=q.bytes;this.evictions++;}if(p.bytes<=this.limit){this.map.set(k,p);this.bytes+=p.bytes;}return p;}
 }
 export function canReplaceParent(parent:Region,children:readonly {region:Region,ready:boolean,supportReady:boolean}[]){const required=new Set([0,1].flatMap(x=>[0,1].map(y=>[parent.face,parent.level+1,parent.i*2+x,parent.j*2+y].join('/'))));return children.length===4&&children.every(c=>c.ready&&c.supportReady&&required.delete([c.region.face,c.region.level,c.region.i,c.region.j].join('/')))&&required.size===0;}
 // Transfer copies, not cached buffers; detachment cannot corrupt the cache.

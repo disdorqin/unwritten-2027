@@ -39,11 +39,15 @@ export function createBrowserTerrainWorker(send:Send){
    if(latest.size>=512&&!prior)throw Error('stream budget; release domain');
    latest.set(key,{generation:q.generation,cancelled:q.op==='cancel'});
    if(q.op==='cancel'){reply(q,{ok:false,cancelled:true});return;}
-   if(q.op==='release'){if(retiredDomains.size>=512)throw Error('retired domain budget; recreate worker');retiredDomains.add(q.domainId);tail=tail.then(()=>{release(q.domainId);reply(q,{ok:true,released:true});});return;}
+   if(q.op==='release'){if(retiredDomains.size>=512)throw Error('retired domain budget; recreate worker');retiredDomains.add(q.domainId);tail=tail.then(()=>{const before=domains.get(q.domainId)?.api.cacheStats();release(q.domainId);reply(q,{ok:true,released:true,cacheBefore:before,contexts:domains.size,ownedCacheBytes:[...domains.values()].reduce((n,d)=>n+d.api.cacheStats().bytes,0)});});return;}
    tail=tail.then(async()=>{try{
     if(!isCurrent(q)){reply(q,{ok:false,cancelled:true});return;}
     if(!ready)throw Error('verified WASM required');
-    if(q.op==='patch'){const d=context(q),p=d.api.patch(q.region,q.res??65),h=await patchHash(p),{data,transfer}=d.api.workerData(p,q.generation);if(!isCurrent(q)){reply(q,{ok:false,cancelled:true});return;}reply(q,{ok:true,kind:'patch',meshHash:h,patch:data,mountAllowed:false,authority:'none'},transfer as ArrayBuffer[]);return;}
+    if(q.op==='patch'){
+     const d=context(q),before=d.api.cacheStats(),t0=performance.now(),p=d.api.patch(q.region,q.res??65),t1=performance.now(),h=await patchHash(p),t2=performance.now(),{data,transfer}=d.api.workerData(p,q.generation),t3=performance.now(),after=d.api.cacheStats();
+     if(!isCurrent(q)){reply(q,{ok:false,cancelled:true});return;}
+     reply(q,{ok:true,kind:'patch',meshHash:h,patch:data,metrics:{cacheHit:after.hits>before.hits,cache:after,generationMs:t1-t0,hashMs:t2-t1,copyMs:t3-t2,transferBytes:transfer.reduce((n,b)=>n+b.byteLength,0),workerElapsedMs:t3-t0},mountAllowed:false,authority:'none'},transfer as ArrayBuffer[]);return;
+    }
     if(q.op==='site'){const d=context(q);if(q.input.planetId!==q.planetId||q.input.sourceDigest!==q.expectedSourceDigest||!validHash(q.expectedMeshHash)||!validHash(q.expectedSourceDigest))throw Error('untrusted site identity');
      if(d.sites.has(q.input.id))throw Error('site already staged; use a new generation-scoped domain to preserve old selection');if(d.sites.size>=maxSites)throw Error('site budget; release first');
      if(q.canonicalMesh&&q.canonicalMesh.meshHash!==q.expectedMeshHash)throw Error('canonical packet not selected');

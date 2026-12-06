@@ -1,0 +1,100 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "actual isolated CPU-only HeadlessChrome 158 + Web Worker, GPU disabled; page heap counters not Worker process RSS/GPU memory; timings one serial run with nearest rank quantiles; warm zero means below browser timer resolution",
+  "command": "UW_C17_CHROME=1 TSX_TSCONFIG_PATH=tools/asset-pipeline/import-source/space-terrain-lab/tsconfig.json node --import tsx --test tests/world-v4/space-terrain-lab/native-lod-selection.test.ts",
+  "tests": {
+    "pass": 2,
+    "fail": 0,
+    "skip": 0
+  },
+  "browser": "HeadlessChrome/158.0.0.0 Windows",
+  "initMs": 114.6,
+  "rawGapM": 3.1185718563501723,
+  "stitchedGapM": 0.00025862857000902295,
+  "edgeSamples": 516,
+  "splitRevision": 2,
+  "eastSplitRevision": 3,
+  "rollbackRevision": 4,
+  "retainedMeshHash": "e6b7c26ac15d65d0f64dfcdf47c2adca472c45d6b67b249721765e38fb51f524",
+  "cache": {
+    "bytes": 8373800,
+    "hits": 9,
+    "misses": 72,
+    "evictions": 22,
+    "entries": 50,
+    "limit": 8388608
+  },
+  "transferBytesPerPatch": 167476,
+  "cold": {
+    "n": 60,
+    "generationMs": {
+      "p50": 6.7,
+      "p95": 7.6,
+      "max": 8.5
+    },
+    "hashMs": {
+      "p50": 0.2,
+      "p95": 0.3,
+      "max": 0.4
+    },
+    "copyMs": {
+      "p50": 0.1,
+      "p95": 0.2,
+      "max": 0.2
+    },
+    "roundTripMs": {
+      "p50": 7.1,
+      "p95": 8,
+      "max": 9.1
+    }
+  },
+  "warm": {
+    "n": 8,
+    "generationMs": {
+      "p50": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "hashMs": {
+      "p50": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "copyMs": {
+      "p50": 0.1,
+      "p95": 0.1,
+      "max": 0.1
+    },
+    "roundTripMs": {
+      "p50": 0.1,
+      "p95": 0.3,
+      "max": 0.3
+    }
+  },
+  "evicted": {
+    "cacheHit": false,
+    "generationMs": 6.8,
+    "hashMs": 0.2,
+    "copyMs": 0,
+    "roundTripMs": 7.1
+  },
+  "heapBefore": {
+    "usedJSHeapSize": 13588961,
+    "totalJSHeapSize": 16534045
+  },
+  "heapAfter": {
+    "usedJSHeapSize": 49298452,
+    "totalJSHeapSize": 51703004
+  },
+  "release": {
+    "contexts": 0,
+    "ownedCacheBytes": 0,
+    "evictionsBefore": 23
+  },
+  "previousRequestCancelled": false,
+  "staleDenied": true,
+  "workerBundleBytes": 96962,
+  "hostBundleBytes": 71615,
+  "gpu": false
+}
