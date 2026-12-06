@@ -1,0 +1,83 @@
+{
+  "site": "candidate-x01",
+  "route": "detour-258",
+  "waypointsEN": [
+    [
+      382,
+      318.95
+    ],
+    [
+      382,
+      256
+    ],
+    [
+      420,
+      258
+    ],
+    [
+      480,
+      258
+    ],
+    [
+      510.00010087760893,
+      256.0055873843457
+    ]
+  ],
+  "lengthM": 191.06891744264402,
+  "originalFacilityExteriorAnchorEN": [
+    382,
+    318.95
+  ],
+  "ringStartENH": [
+    510.00010087760893,
+    256.0055873843457,
+    22.937841073993525
+  ],
+  "supportSamples": 17217,
+  "headChecks": 17217,
+  "sweepChecks": 103248,
+  "maxStepM": 0.06800000369548798,
+  "maxFootprintReliefM": 0.10993105177384876,
+  "startFootENH": [
+    382,
+    318.95,
+    22.068000003695488
+  ],
+  "endFootENH": [
+    510.00010087760893,
+    256.0055873843457,
+    22.967769786559046
+  ],
+  "nearActualMeshes": 15,
+  "allAuthoredMeshes": 125,
+  "nonTerrainMeshes": 61,
+  "rejectedRoutes": [
+    {
+      "id": "direct",
+      "hits": [
+        "alien/x01-red-canyon-mining:rock-31"
+      ]
+    },
+    {
+      "id": "detour-254",
+      "hits": [
+        "alien/x01-red-canyon-mining:rock-31"
+      ]
+    },
+    {
+      "id": "detour-266",
+      "hits": [
+        "alien/x01-red-canyon-mining:rock-28",
+        "alien/x01-red-canyon-mining:rock-30"
+      ]
+    }
+  ],
+  "resourceCount": 88,
+  "resourceHashesDigest": "9de370d779b1d22312d8112d3d7c1425384d1cbf6da0895b12cff44d13606b15",
+  "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+  "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+  "sourceIndexSha256": "3dc546f95120939f347f2cdb6a7edbb5aff527f86d31005a96013193e8964333",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "actual authored exterior facility approach and chart spur to exact C17 ring anchor; no live host or room traversal"
+}

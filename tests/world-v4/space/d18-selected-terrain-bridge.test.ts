@@ -8,6 +8,7 @@ import {createHash} from 'node:crypto';
 import {bindSelectedTerrain} from '../../../tools/asset-pipeline/import-source/sky-space-core/selected-terrain-bridge.ts';
 import {verifyRadialMesh} from '../../../tools/asset-pipeline/import-source/sky-space-core/planet-envelope.ts';
 import type {ENH} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
+import {walkX01Spur} from './d18-x01-spur-controller.ts';
 const C='c8531bf1c1537cbef12c19dbd521e3327c1fca2d',D='262cf899895266e726eea5d9a34136a9751b0cae',P='tools/asset-pipeline/import-source/space-terrain-lab',B='assets-source/world-v4/',root=resolve('../window-c');
 const sha=(b:Buffer|Uint8Array)=>createHash('sha256').update(b).digest('hex'),git=(r:string,p:string)=>execFileSync('git',['show',r+':'+p],{maxBuffer:32*1024*1024}),json=(b:Buffer)=>JSON.parse(b.toString('utf8'));
 function blobs(paths:string[]){const raw=execFileSync('git',['cat-file','--batch'],{input:paths.map(p=>D+':'+p).join('\n')+'\n',maxBuffer:64*1024*1024});let at=0;return paths.map(p=>{const end=raw.indexOf(10,at),h=raw.toString('ascii',at,end).split(' ');assert.equal(h[1],'blob',p);const n=Number(h[2]),b=raw.subarray(end+1,end+1+n);at=end+2+n;return b;});}
@@ -44,12 +45,16 @@ test('actual C17 selected X01 terrain consumed by D on one immutable lease epoch
   const pad=bridge.queryChart([64,64,index.landingCandidateENH[2]]);assert(pad&&pad.kind==='chart');assert(Math.abs(pad.enh[2]-grid[32*257+32])<.002);const padFacilityOffsetM=index.landingCandidateENH[2]-pad.enh[2];assert(Math.abs(padFacilityOffsetM-.07)<.002,'authored pad surface must remain separate from terrain');
   const feet=json(fs.readFileSync(B+'review-d6-pre/d19-x01-measured-foot-paths.json')).pathsENH[0];
   const ground=feet.at(-1) as ENH,groundHit=bridge.queryChart(ground);assert(groundHit&&groundHit.kind==='chart');assert(Math.abs(groundHit.enh[2]-ground[2])<.002);
-  const kinds=new Set<string>();let n=0,maxStep=0,maxSlope=0;const count=Math.ceil(local.lengthProjectedM/1.5);
-  for(let i=0;i<=count;i++){const p=local.pointAt(i/count),h=bridge.query(p);assert(h);kinds.add(h.kind);if(i){const r=bridge.probeCorridor(local.pointAt((i-1)/count),p);assert(r&&r.terrainOnly&&r.requiresBodyClearance);n+=r.samples;maxStep=Math.max(maxStep,r.maxStepM);maxSlope=Math.max(maxSlope,r.maxSlopeDegrees);}}
+  const kinds=new Set<string>();let n=0,maxStep=0,maxSlope=0;const count=Math.ceil(local.lengthProjectedM/1.5),ring:ENH[]=[];
+  for(let i=0;i<=count;i++){const p=local.pointAt(i/count),h=bridge.query(p);assert(h);ring.push(h.enh);kinds.add(h.kind);if(i){const r=bridge.probeCorridor(local.pointAt((i-1)/count),p);assert(r&&r.terrainOnly&&r.requiresBodyClearance);n+=r.samples;maxStep=Math.max(maxStep,r.maxStepM);maxSlope=Math.max(maxSlope,r.maxSlopeDegrees);}}
   assert.deepEqual([...kinds].sort(),['chart','native','transition']);
   assert.equal(bridge.probeCorridor(local.pointAt(0),local.pointAt(1)),undefined);
   assert.equal(bridge.probeCorridor(local.pointAt(.5),local.pointAt(.5,.2)),undefined);
-  allow=false;assert.equal(bridge.queryChart(ground),undefined);allow=true;
+  const exact=bridge.queryLocal(510,256,-100);assert(exact&&Math.hypot(exact.enh[0]-510,exact.enh[1]-256)<1e-6);
+  assert.equal(bridge.queryLocal(NaN,256),undefined);
+  const controller=await walkX01Spur(bridge,ring,b=>{allow=!b;});
+  console.log('D18_X01_SPUR_CONTROLLER '+JSON.stringify(controller));
+  allow=false;assert.equal(bridge.queryChart(ground),undefined);assert.equal(bridge.queryLocal(510,256),undefined);allow=true;
   // The actual C segment runs, then its endpoint leases are withdrawn
   // without changing the epoch. The D bridge must reject that result.
   const from=local.pointAt(.1),to=local.pointAt(.101);assert(bridge.probeCorridor(from,to));let segmentRan=false;
@@ -58,6 +63,7 @@ test('actual C17 selected X01 terrain consumed by D on one immutable lease epoch
   const oldGeneration=site.generation;site.generation++;assert.equal(bridge.queryChart(ground),undefined);assert.equal(bridge.probeCorridor(local.pointAt(.1),local.pointAt(.101)),undefined);site.generation=oldGeneration;
   assert(bridge.queryChart(ground));
   readRevision++;assert.equal(bridge.queryChart(ground),undefined);readRevision--;
+  const epochChanged=bindSelectedTerrain(provider,binding,()=>({...read(),ownerReady:()=>{readRevision++;return true;}}));assert.equal(epochChanged.queryChart(ground),undefined);readRevision=active.revision;assert(bridge.queryLocal(510,256));
   assert.throws(()=>bindSelectedTerrain(provider,{...binding,radiusM:4200},read));assert.throws(()=>bindSelectedTerrain(provider,{...binding,anchor:input.anchor.map((x:number)=>x+1)},read));
   const rollback=sel.deactivateSite(site.site,3,0);assert.equal(provider.query(input.up)?.kind,'native');assert.equal(bridge.queryChart(ground),undefined);assert.equal(bridge.probeCorridor(local.pointAt(.1),local.pointAt(.101)),undefined);
   console.log('D18_SELECTED_BRIDGE '+JSON.stringify({C,D,site:site.site,sourceDigest:site.sourceDigest,meshHash:site.meshHash,lockSha256:sha(lock),nativeMeshes:native.length,padENH:pad.enh,padFacilityOffsetM,groundENH:groundHit.enh,maxGroundErrorM:Math.abs(groundHit.enh[2]-ground[2]),routeKinds:[...kinds],segmentCount:count,segmentSamples:n,maxStepM:maxStep,maxSlopeDegrees:maxSlope,revision:active.revision,rollbackRevision:rollback.revision,staleAndUnreadyDenied:true,oldSiteFallbackDenied:true,terrainOnly:true,hostLeaseFixture:true,candidateOnly:true,mountAllowed:false}));

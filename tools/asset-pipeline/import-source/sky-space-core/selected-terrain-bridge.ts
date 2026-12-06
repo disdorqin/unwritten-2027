@@ -50,12 +50,29 @@ export function bindSelectedTerrain<S extends SelectedSiteRef>(provider:Selected
   Math.abs(len(h.bodyFixed)-radius-h.height)>1e-4||dot(unit(h.bodyFixed),d)<1-1e-10||
   !hash(h.identity.meshHash)||!Number.isSafeInteger(h.identity.generation)||h.identity.generation<0||!l.ownerReady(h.identity))return;
   if(h.kind!=='native'&&(h.identity.key!==siteKey||h.identity.meshHash!==siteHash||h.identity.generation!==siteGeneration))return;
+  if(!read())return; // ownerReady is an external readback; recheck epoch after it.
   const rel=h.bodyFixed.map((v,i)=>v-anchor[i]),enh:ENH=[dot(rel,east)+64,dot(rel,north)+64,dot(rel,up)];
   return {kind:h.kind,bodyFixed:[...h.bodyFixed] as V,enh,normal:[...h.normal] as V,slopeDegrees:Math.acos(Math.max(-1,Math.min(1,dot(d,h.normal))))*180/Math.PI,
    radialHeightM:h.height,identity:{...h.identity},selectionRevision:epoch,mountAllowed:false as const};
  }
  return {query,
   queryChart(p:ENH){if(!finite(p))return;return query(chartPoint(p));},
+  /** Exact local E/N support for an AB-style planar foot query. A radial
+   *  ray from an approximate height generally lands at a different E/N.
+   *  Iterate only the ray origin, never interpolate or regenerate terrain.
+   *  At an owner discontinuity or failed convergence return no support. */
+  queryLocal(e:number,n:number,heightHint=0){
+   if(![e,n,heightHint].every(Number.isFinite))return;
+   let height=heightHint;
+   for(let i=0;i<5;i++){
+    const h=query(chartPoint([e,n,height]));if(!h)return;
+    if(Math.hypot(h.enh[0]-e,h.enh[1]-n)<=1e-6){
+     const normal:V=[dot(h.normal,east),dot(h.normal,north),dot(h.normal,up)];
+     return {...h,localNormal:normal};
+    }
+    height=h.enh[2];
+   }
+  },
   probeCorridor(from:V,to:V){
    const a=query(from),z=query(to);if(!a||!z)return;
    const r=provider.probeSegment(site,from,to),lease=read();
