@@ -42,12 +42,22 @@ test('D22 actual D19 berth readback; shared 20Hz host tick, recovery and idempot
    reject(()=>confirmBerthMission(c,s,b,()=>({...readback,...patch}),permit));
   }
   reject(()=>confirmBerthMission(c,s,{...b,hostTick:h.departureFlightTick+s.battle.tick},read,permit));
+  // Caller mutation during readback cannot change capture fields or add
+  // arbitrary journal metadata.
+  const mutable={...b,unexpected:'injected'};
+  const guarded=confirmBerthMission(c,s,mutable,frozen=>{assert(Object.isFrozen(frozen));mutable.eventId='forged';mutable.hostTick++;return readback;},permit);
+  assert.deepEqual(guarded.journal.capture,b);assert(!('unexpected' in guarded.journal.capture!));
   const r=confirmBerthMission(c,s,b,read,permit);
   const restored=recoverBerthMission(c,h,JSON.parse(JSON.stringify(r.journal)),read,permit);
   assert.deepEqual(restored.battle,r.battle);
   const proposal=proposeBerthCampaign(c,h,r.journal,read,campaign,permit);
   if(mode==='escort')assert.equal(proposal.intent,null);
   else {assert.equal(proposal.intent?.idempotencyKey,'guest-a:candidate:weiyang-pve-complete');assert.equal(proposal.intent?.captureEventId,b.eventId);assert.equal(proposal.intent?.authority,null);}
+  if(mode==='defense'){
+   const mutated=JSON.parse(JSON.stringify(r.journal));
+   const guardedProposal=proposeBerthCampaign(c,h,mutated,()=>{mutated.capture.eventId='forged';mutated.capture.hostTick++;return readback;},campaign,permit);
+   assert.equal(guardedProposal.intent?.captureEventId,b.eventId);assert.equal(guardedProposal.intent?.hostTick,b.hostTick);
+  }
   campaign=proposal.campaign;
   assert.equal(proposeBerthCampaign(c,h,r.journal,read,campaign,permit).intent,null);
   reject(()=>recoverBerthMission({...c,selectionDigest:'0'.repeat(64)},h,r.journal,read,permit));

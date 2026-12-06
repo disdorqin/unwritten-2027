@@ -69,18 +69,20 @@ function validateCapture(c:BerthMissionCatalog,s:MissionSession,b:BerthCaptureBi
  b.graphRevision!==c.graphRevision||b.selectionDigest!==c.selectionDigest||
  ![b.hostTick,b.generation,b.revision].every(v=>Number.isSafeInteger(v)&&v>=0)||b.generation===0||
  !Number.isSafeInteger(h.departureFlightTick+s.battle.tick)||b.hostTick<=h.departureFlightTick+s.battle.tick)throw Error('capture binding mismatch');
- const r=readHost(Object.freeze({...b}));
- if(!r||Object.keys(b).some(k=>r[k as keyof BerthCaptureReadback]!==b[k as keyof BerthCaptureBinding])||
+ // Snapshot only canonical contract fields before any host callback.
+ const binding=Object.freeze({eventId:b.eventId,missionId:b.missionId,owner:b.owner,shipId:b.shipId,hostTick:b.hostTick,generation:b.generation,revision:b.revision,graphRevision:b.graphRevision,selectionDigest:b.selectionDigest});
+ const r=readHost(binding);
+ if(!r||Object.keys(binding).some(k=>r[k as keyof BerthCaptureReadback]!==binding[k as keyof BerthCaptureBinding])||
  r.berthLeaseReady!==true||r.exactHullCapture!==true||r.hatchClosed!==true||r.pressureSafe!==true||r.allOccupantsOnboard!==true)throw Error('capture not confirmed by host');
  const f=r.flight;
- if(f.role!==h.role||f.tick!==b.hostTick||f.phase!=='docked'||f.foot!==null||f.site!==null||!exactBerth(f.body,c))throw Error('not captured at real berth');
- return r;
+ if(f.role!==h.role||f.tick!==binding.hostTick||f.phase!=='docked'||f.foot!==null||f.site!==null||!exactBerth(f.body,c))throw Error('not captured at real berth');
+ return binding;
 }
 /** Return record is separate from the legacy origin-dock journal. */
 export function confirmBerthMission(c:BerthMissionCatalog,s:MissionSession,b:BerthCaptureBinding,readHost:(b:Readonly<BerthCaptureBinding>)=>BerthCaptureReadback|null,p:OfflinePermit){
  if(!allowed(p)||s.returned||!['victory','defeat'].includes(s.battle.outcome))throw Error('return denied');
- validateCapture(c,s,b,readHost);
- const journal:BerthMissionJournal={revision:BERTH_MISSION_REV,graphRevision:c.graphRevision,selectionDigest:c.selectionDigest,combat:checkpoint(s),capture:clone(b)};
+ const capture=validateCapture(c,s,b,readHost);
+ const journal:BerthMissionJournal={revision:BERTH_MISSION_REV,graphRevision:capture.graphRevision,selectionDigest:capture.selectionDigest,combat:checkpoint(s),capture:clone(capture)};
  return {battle:returnToPort(s.battle,p,true),journal};
 }
 export function recoverBerthMission(c:BerthMissionCatalog,h:MissionHeader,j:BerthMissionJournal,readHost:(b:Readonly<BerthCaptureBinding>)=>BerthCaptureReadback|null,p:OfflinePermit){
@@ -93,7 +95,8 @@ export function recoverBerthMission(c:BerthMissionCatalog,h:MissionHeader,j:Bert
  * against its trusted ledger, not accept a caller-supplied campaign. */
 export function proposeBerthCampaign(c:BerthMissionCatalog,h:MissionHeader,j:BerthMissionJournal,readHost:(b:Readonly<BerthCaptureBinding>)=>BerthCaptureReadback|null,campaign:Campaign,p:OfflinePermit){
  const r=recoverBerthMission(c,h,j,readHost,p);
- if(!j.capture||r.battle.outcome!=='returned')throw Error('not returned');
+ const capture=r.journal.capture;
+ if(!capture||r.battle.outcome!=='returned')throw Error('not returned');
  const proposed=campaignReceipt(campaign,r.battle);
- return {campaign:proposed.campaign,intent:proposed.unlockIntent?Object.freeze({action:proposed.unlockIntent,owner:h.owner,missionId:h.missionId,shipId:h.shipId,captureEventId:j.capture.eventId,hostTick:j.capture.hostTick,idempotencyKey:h.owner+':'+proposed.unlockIntent,authority:null,mountAllowed:false as const}):null};
+ return {campaign:proposed.campaign,intent:proposed.unlockIntent?Object.freeze({action:proposed.unlockIntent,owner:h.owner,missionId:h.missionId,shipId:h.shipId,captureEventId:capture.eventId,hostTick:capture.hostTick,idempotencyKey:h.owner+':'+proposed.unlockIntent,authority:null,mountAllowed:false as const}):null};
 }
