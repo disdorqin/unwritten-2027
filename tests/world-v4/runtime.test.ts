@@ -33,6 +33,7 @@ import { sampleNorthRidge350 } from '../../tools/voxel-tavern/town-blockout/nort
 import { mountNorthRidgeMiddleStation } from '../../tools/voxel-tavern/town-blockout/north-ridge-middle-station';
 import { SupportResourceRegistry } from '../../src/client/engine/physics/support-resource-registry';
 import { DomainTransitionWorksets } from '../../src/client/engine/world/domain-transition-worksets';
+import { requestPreparedPortalTransfer, type DomainPortalBinding } from '../../src/client/engine/world/domain-portal-transfer';
 import { DomainLoader, type CompiledAsset, type CompiledRegistry } from '../../src/client/engine/world/domain-loader';
 import { ChunkStreamPlanner, predictStreamFoot, StreamingResources } from '../../src/client/engine/world/streaming';
 import { initialPerfPolicy } from '../../tools/voxel-tavern/town-blockout/engine-perf/residency';
@@ -212,6 +213,52 @@ test('A22 duplicate or invalid accepted events cannot partially commit a domain 
   assert.deepEqual(worksets.pending, before);
   assert.deepEqual([...worksets.activeDomains('sky')].sort(), ['sky', 'town']);
   assert.deepEqual([...worksets.activeDomains('underground')], ['underground']);
+});
+
+test('A23 portal request prewarms only at a ready authored source and preserves server commit ownership', async () => {
+  const worksets = new DomainTransitionWorksets();
+  const portal: DomainPortalBinding = { portalId: 'town-to-sky', fromDomain: 'town', toDomain: 'sky', radius: 1.5,
+    sourceAnchor: { east: 10, north: 20, height: 3, frameId: 'town-frame', roomId: 'plaza', layerId: 'ground' },
+    targetFoot: { east: 200, north: 300, height: 40, frameId: 'sky-frame', roomId: 'entry', layerId: 'upper' } };
+  let requested = '';
+  const notAtPortal = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: { east: 50, north: 50, height: 3 }, sourceReady: true, portal,
+    request: async domain => { requested = domain; return { kind: 'rejected', requestId: 'r1', reason: 'too-far' }; } });
+  assert.equal(notAtPortal.kind, 'rejected');
+  assert.equal(requested, '', 'a remote target is rejected before any server transfer request');
+  assert.equal(worksets.preparedTarget, undefined);
+
+  const unready = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: false, portal,
+    request: async domain => { requested = domain; return { kind: 'rejected', requestId: 'r2', reason: 'unused' }; } });
+  assert.equal(unready.kind, 'rejected');
+  assert.equal(requested, '', 'missing certified source support cannot initiate transfer');
+
+  const rejected = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: true, portal,
+    request: async domain => { requested = domain; return { kind: 'rejected', requestId: 'r3', reason: 'locked' }; } });
+  assert.equal(requested, 'sky');
+  assert.equal(rejected.kind, 'rejected');
+  assert.equal(worksets.preparedTarget, undefined, 'server rejection releases only speculative target residency');
+  assert.equal(worksets.pending, undefined, 'a rejected request never creates an accepted transition');
+
+  const accepted = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: true, portal,
+    request: async domain => ({ kind: 'accepted', requestId: 'r4', domain, revision: 7,
+      landing: { east: 201, north: 301, height: 41, yaw: 0 } }) });
+  assert.equal(accepted.kind, 'accepted');
+  const preparedAfterAcceptance = () => worksets.preparedTarget;
+  assert.deepEqual(preparedAfterAcceptance()?.targetFoot, portal.targetFoot,
+    'preflight predicts authored anchor but does not commit a server landing');
+  assert.equal(worksets.pending, undefined);
+  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: portal.sourceAnchor, targetDomain: 'sky' }), true,
+    'only the normal server-accepted callback creates the transition transaction');
+  assert.equal(worksets.preparedTarget, undefined);
+  assert.deepEqual(worksets.domainFeet('sky', accepted.kind === 'accepted' ? accepted.landing : portal.targetFoot).get('town'),
+    portal.sourceAnchor, 'accepted transition retains the source workset until target support commits');
+  assert.equal(worksets.completeWhenTargetReady('sky', false), undefined);
+  assert.ok(worksets.pending, 'target support miss does not retire source residency');
+  assert.equal(worksets.completeWhenTargetReady('sky', true)?.sourceDomain, 'town');
 });
 
 test('A32 predicted streaming foot uses actual elapsed time and fails closed on invalid intervals', () => {

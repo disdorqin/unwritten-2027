@@ -29,6 +29,7 @@ import { FormalPresenceClient, type RemoteActor } from './network/formal-presenc
 import { DomainLoader, type CompiledRegistry, type DomainLoadReport } from './world/domain-loader';
 import { predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
+import { requestPreparedPortalTransfer, type DomainPortalBinding } from './world/domain-portal-transfer';
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
@@ -387,17 +388,26 @@ async function main(): Promise<void> {
         streaming: state.streaming.frameBudgetSummary, shaderWarmup: state.shaderWarmup, network: presence.networkDiagnostics }),
       reset: () => sampler.reset(),
     };
-    (window as unknown as { __uw4Presence?: { chat: (t: string) => boolean; fireworks: () => boolean; bell: () => boolean; transfer: (d: string) => Promise<unknown> } }).__uw4Presence = {
+    const requestPortalTransfer = (portal: DomainPortalBinding) => {
+      if (pendingTransferDomain || state.domainWorksets.pending) {
+        return Promise.resolve({ kind: 'rejected' as const, requestId: '', reason: 'transition-in-progress' });
+      }
+      pendingTransferDomain = portal.toDomain;
+      return requestPreparedPortalTransfer({
+        worksets: state.domainWorksets,
+        currentDomain: presence.currentDomain,
+        currentFoot: { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height },
+        sourceReady: loader.hasTraversableChunkAt(presence.currentDomain, sim.pose.east, sim.pose.north, sim.pose.height + 2),
+        portal,
+        request: domain => presence.requestWorldDomainTransfer(domain),
+      }).finally(() => { pendingTransferDomain = undefined; });
+    };
+    (window as unknown as { __uw4Presence?: { chat: (t: string) => boolean; fireworks: () => boolean;
+      bell: () => boolean; transfer: (portal: DomainPortalBinding) => Promise<unknown> } }).__uw4Presence = {
       chat: text => presence.sendChat(text),
       fireworks: () => presence.requestFireworks(),
       bell: () => presence.requestBellStart(),
-      transfer: domain => {
-        if (pendingTransferDomain || state.domainWorksets.pending) {
-          return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'transition-in-progress' });
-        }
-        pendingTransferDomain = domain;
-        return presence.requestWorldDomainTransfer(domain).finally(() => { pendingTransferDomain = undefined; });
-      },
+      transfer: requestPortalTransfer,
     };
     host.deferCleanup(() => {
       const globals = window as unknown as Record<string, unknown>;
