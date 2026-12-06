@@ -1105,6 +1105,23 @@ test('A16 DomainLoader accepts exact registry re-index but rejects chunk identit
   assert.equal(d.loader.getSlot('would-be-partial-addition'), undefined);
 });
 
+test('A23 DomainLoader exposes only immutable authored portal metadata', () => {
+  const d = makeDeps();
+  const registry = miniRegistry({ collisionUri: 'collision/portal.json' });
+  registry.chunks[0]!.portals = [{ id: 'town-to-sky', toDomain: 'sky', radius: 1.5,
+    source: { position: [200, 476, 24], frameId: 'town-frame', roomId: 'plaza', layerId: 'ground' },
+    target: { position: [10, 20, 30], frameId: 'sky-frame', roomId: 'landing', layerId: 'upper' } }];
+  d.loader.index(registry);
+  const portals = d.loader.getPortals('town');
+  assert.equal(portals.length, 1);
+  assert.deepEqual(portals[0], { portalId: 'town-to-sky', fromDomain: 'town', toDomain: 'sky', radius: 1.5,
+    sourceAnchor: { east: 200, north: 476, height: 24, frameId: 'town-frame', roomId: 'plaza', layerId: 'ground' },
+    targetFoot: { east: 10, north: 20, height: 30, frameId: 'sky-frame', roomId: 'landing', layerId: 'upper' } });
+  portals[0]!.targetFoot.east = 999;
+  assert.equal(d.loader.getPortals('town')[0]!.targetFoot.east, 10, 'portal callers cannot mutate indexed metadata');
+  assert.deepEqual(d.loader.getPortals('sky'), []);
+});
+
 test('A11 visual-only mounted chunk is not traversal-ready without independent scoped support', async () => {
   const id = 'uw.fixture.visual-only-shell';
   const sidecarUri = 'collision/visual-only-shell.json';

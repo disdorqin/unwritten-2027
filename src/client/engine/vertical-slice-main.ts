@@ -402,12 +402,17 @@ async function main(): Promise<void> {
         request: domain => presence.requestWorldDomainTransfer(domain),
       }).finally(() => { pendingTransferDomain = undefined; });
     };
+    const requestPortalById = (portalId: string) => {
+      const portal = loader.getPortals(presence.currentDomain).find(candidate => candidate.portalId === portalId);
+      if (!portal) return Promise.resolve({ kind: 'rejected' as const, requestId: '', reason: 'unknown-authored-portal' });
+      return requestPortalTransfer(portal);
+    };
     (window as unknown as { __uw4Presence?: { chat: (t: string) => boolean; fireworks: () => boolean;
-      bell: () => boolean; transfer: (portal: DomainPortalBinding) => Promise<unknown> } }).__uw4Presence = {
+      bell: () => boolean; transfer: (portalId: string) => Promise<unknown> } }).__uw4Presence = {
       chat: text => presence.sendChat(text),
       fireworks: () => presence.requestFireworks(),
       bell: () => presence.requestBellStart(),
-      transfer: requestPortalTransfer,
+      transfer: requestPortalById,
     };
     host.deferCleanup(() => {
       const globals = window as unknown as Record<string, unknown>;

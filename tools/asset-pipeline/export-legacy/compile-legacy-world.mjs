@@ -87,6 +87,7 @@ export function buildCompiledRegistry(chunksIn, options) {
       ...(raw.frameId ? { frameId: raw.frameId } : {}),
       ...(raw.roomId ? { roomId: raw.roomId } : {}),
       ...(raw.layerId ? { layerId: raw.layerId } : {}),
+      ...(raw.portals?.length ? { portals: raw.portals } : {}),
       assetIds: assets.map((asset) => asset.assetId), instances: raw.instances });
   }
 

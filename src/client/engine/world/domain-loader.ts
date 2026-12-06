@@ -16,12 +16,13 @@
  */
 import { Entity, type Application } from 'playcanvas';
 import { chunkBoundsToFootprint, enToRender, quatToRender } from '../../../shared/world-v4/coordinates';
-import type { Bounds, Quat, Transform, Vec3 } from '../../../shared/world-v4/schema';
+import type { Bounds, DomainPortalSpec, Quat, Transform, Vec3 } from '../../../shared/world-v4/schema';
 import { ChunkStreamPlanner, type ResidencyPlan } from './streaming';
 import { SupportIndex, type SupportCollider, type SupportSurfaceProvider } from '../physics/support';
 import { isUnresolvedUri, parseCollisionSidecar, toSupportColliders, type CollisionSidecar, type ResolvedSupport } from '../physics/collision-sidecar';
 import { ContainerRegistry, createSemanticRoot, LoadCancelledError, loadKeyOf,
   type LoadedContainer, type LoadKey } from '../assets/registry';
+import type { DomainPortalBinding } from './domain-portal-transfer';
 
 export interface CompiledAsset {
   assetId: string;
@@ -49,6 +50,7 @@ export interface CompiledChunk {
   frameId?: string;
   roomId?: string;
   layerId?: string;
+  portals?: DomainPortalSpec[];
   assets?: CompiledAsset[];
   assetIds?: string[];
   instances: CompiledInstance[];
@@ -291,6 +293,28 @@ export class DomainLoader {
   }
 
   getSlot(chunkId: string): ChunkSlot | undefined { return this.slots.get(chunkId); }
+
+  /** Read-only normalized portals from authored registry metadata. Returning
+   * copies prevents a UI/test caller from mutating the indexed contract. */
+  getPortals(fromDomain: string): DomainPortalBinding[] {
+    const portals: DomainPortalBinding[] = [];
+    for (const slot of this.slots.values()) {
+      if (slot.chunk.domainId !== fromDomain) continue;
+      for (const portal of slot.chunk.portals ?? []) {
+        portals.push({
+          portalId: portal.id,
+          fromDomain,
+          toDomain: portal.toDomain,
+          radius: portal.radius,
+          sourceAnchor: { east: portal.source.position[0], north: portal.source.position[1], height: portal.source.position[2],
+            frameId: portal.source.frameId, roomId: portal.source.roomId, layerId: portal.source.layerId },
+          targetFoot: { east: portal.target.position[0], north: portal.target.position[1], height: portal.target.position[2],
+            frameId: portal.target.frameId, roomId: portal.target.roomId, layerId: portal.target.layerId },
+        });
+      }
+    }
+    return portals.map(portal => ({ ...portal, sourceAnchor: { ...portal.sourceAnchor }, targetFoot: { ...portal.targetFoot } }));
+  }
 
   /** True only when a mounted chunk covers this point and the shared S index
    * provides a real, clear landing in the same domain. Visual-only coverage
