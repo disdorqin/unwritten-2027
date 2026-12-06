@@ -120,6 +120,36 @@ export interface AssetLoadDiagnostics {
   maxMs: number;
 }
 
+export interface AssetNetworkSample {
+  durationMs: number;
+  /** null means opaque/unreported by the browser, not zero bytes. */
+  transferBytes: number | null;
+  encodedBodyBytes: number | null;
+  decodedBodyBytes: number | null;
+}
+export interface AssetNetworkDiagnostics {
+  samples: number;
+  sizeOpaque: number;
+  p50Ms: number;
+  p95Ms: number;
+  transferBytes: number | null;
+  encodedBodyBytes: number | null;
+  decodedBodyBytes: number | null;
+}
+
+/** Match only the requested GLB's own Resource Timing entry; dependencies and decode/upload are not inferred. */
+export function matchAssetResourceTiming(uri: string, startedAt: number, endedAt: number,
+  entries: readonly PerformanceResourceTiming[], baseUri = 'http://localhost/'): AssetNetworkSample | undefined {
+  let requested: string;
+  try { requested = new URL(uri, baseUri).href; } catch { return undefined; }
+  const entry = [...entries].reverse().find((candidate) => candidate.name === requested
+    && candidate.startTime >= startedAt - 1 && candidate.startTime <= endedAt + 1);
+  if (!entry) return undefined;
+  const bytes = (value: number) => Number.isFinite(value) && value > 0 ? value : null;
+  return { durationMs: Math.max(0, entry.duration), transferBytes: bytes(entry.transferSize),
+    encodedBodyBytes: bytes(entry.encodedBodySize), decodedBodyBytes: bytes(entry.decodedBodySize) };
+}
+
 interface PendingLoad {
   promise: Promise<LoadedContainer>;
   generation: number;
@@ -154,6 +184,7 @@ export class ContainerRegistry {
   private readonly instances = new Map<string, Set<Entity>>();
   private readonly lastUsed = new Map<string, number>();
   private readonly assetLoadSamples: Array<{ outcome: 'succeeded' | 'failed' | 'cancelled'; elapsedMs: number }> = [];
+  private readonly assetNetworkSamples: AssetNetworkSample[] = [];
   private readonly residencyEvents: ContainerResidencyEvent[] = [];
   private readonly assetDispatchQueue: PendingAssetDispatch[] = [];
   private activeAssetLoads = 0;
@@ -283,9 +314,19 @@ export class ContainerRegistry {
       let dispatch: PendingAssetDispatch | undefined;
       const recordOutcome = (outcome: 'succeeded' | 'failed' | 'cancelled') => {
         if (loadStartedAt === undefined) return;
-        const elapsedMs = Math.max(0, (typeof performance !== 'undefined' ? performance.now() : Date.now()) - loadStartedAt);
+        const endedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        const elapsedMs = Math.max(0, endedAt - loadStartedAt);
         this.assetLoadSamples.push({ outcome, elapsedMs });
         if (this.assetLoadSamples.length > 120) this.assetLoadSamples.shift();
+        if (typeof performance !== 'undefined') {
+          const baseUri = typeof document !== 'undefined' ? document.baseURI : 'http://localhost/';
+          const sample = matchAssetResourceTiming(key.uri, loadStartedAt, endedAt,
+            performance.getEntriesByType('resource') as PerformanceResourceTiming[], baseUri);
+          if (sample) {
+            this.assetNetworkSamples.push(sample);
+            if (this.assetNetworkSamples.length > 120) this.assetNetworkSamples.shift();
+          }
+        }
         loadStartedAt = undefined;
       };
       const disposeAsset = () => { this.app.assets.remove(asset); asset.unload(); };
@@ -450,6 +491,20 @@ export class ContainerRegistry {
       failed: samples.filter(sample => sample.outcome === 'failed').length,
       cancelled: samples.filter(sample => sample.outcome === 'cancelled').length,
       p50Ms: percentile(0.5), p95Ms: percentile(0.95), maxMs: times.at(-1) ?? 0 };
+  }
+
+  /** Browser timing for the primary GLB request only; it does not attribute decode, dependencies or GPU upload. */
+  get assetNetworkDiagnostics(): AssetNetworkDiagnostics {
+    const samples = this.assetNetworkSamples;
+    const times = samples.map((sample) => sample.durationMs).sort((a, b) => a - b);
+    const percentile = (p: number) => times.length ? times[Math.max(0, Math.ceil(times.length * p) - 1)]! : 0;
+    const sum = (field: 'transferBytes' | 'encodedBodyBytes' | 'decodedBodyBytes') => {
+      const reported = samples.map((sample) => sample[field]).filter((value): value is number => value !== null);
+      return reported.length ? reported.reduce((a, b) => a + b, 0) : null;
+    };
+    return { samples: samples.length, sizeOpaque: samples.filter((sample) => sample.transferBytes === null).length,
+      p50Ms: percentile(0.5), p95Ms: percentile(0.95), transferBytes: sum('transferBytes'),
+      encodedBodyBytes: sum('encodedBodyBytes'), decodedBodyBytes: sum('decodedBodyBytes') };
   }
 
   /** Pin a loaded container; pinned assets cannot be unloaded while in use. */

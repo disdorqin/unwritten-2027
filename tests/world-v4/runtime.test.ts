@@ -37,7 +37,7 @@ import { requestPreparedPortalTransfer, type DomainPortalBinding } from '../../s
 import { DomainLoader, type CompiledAsset, type CompiledRegistry } from '../../src/client/engine/world/domain-loader';
 import { AdaptiveStreamingBudget, ChunkStreamPlanner, predictStreamFoot, StreamingResources } from '../../src/client/engine/world/streaming';
 import { initialPerfPolicy } from '../../tools/voxel-tavern/town-blockout/engine-perf/residency';
-import { ContainerRegistry, LoadCancelledError, loadKeyOf, type LoadedContainer } from '../../src/client/engine/assets/registry';
+import { ContainerRegistry, LoadCancelledError, loadKeyOf, matchAssetResourceTiming, type LoadedContainer } from '../../src/client/engine/assets/registry';
 import { CleanupScope } from '../../src/client/engine/lifecycle';
 import { detectPcCapabilities, inventoryFromScene, PcShaderCompilePort } from '../../src/client/engine/rendering/q2/pc-shader-adapter';
 import { createWarmupSession, planWarmup, stepWarmup } from '../../src/client/engine/rendering/q2/shader-warmup';
@@ -501,6 +501,19 @@ test('A33 ContainerRegistry.clear force-releases its own active leases, instance
     asset: { unload: () => { unloaded++; } } as unknown as Asset,
     instantiate: () => entity,
   };
+
+test('A35 Resource Timing records only the exact primary asset request and preserves opaque byte sizes', () => {
+  const entries = [
+    { name: 'http://localhost/models/a.glb', startTime: 11, duration: 18, transferSize: 140, encodedBodySize: 100, decodedBodySize: 120 },
+    { name: 'http://localhost/models/a.bin', startTime: 12, duration: 55, transferSize: 0, encodedBodySize: 0, decodedBodySize: 0 },
+  ] as PerformanceResourceTiming[];
+  assert.deepEqual(matchAssetResourceTiming('/models/a.glb', 10, 40, entries),
+    { durationMs: 18, transferBytes: 140, encodedBodyBytes: 100, decodedBodyBytes: 120 });
+  assert.deepEqual(matchAssetResourceTiming('/models/a.bin', 10, 40, entries),
+    { durationMs: 55, transferBytes: null, encodedBodyBytes: null, decodedBodyBytes: null });
+  assert.equal(matchAssetResourceTiming('/models/a.glb', 50, 70, entries), undefined,
+    'stale unrelated Resource Timing entries cannot be attributed to a later load');
+});
   const internals = registry as unknown as {
     loaded: Map<string, LoadedContainer>;
     leases: Map<string, number>;

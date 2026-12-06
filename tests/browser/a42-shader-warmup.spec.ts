@@ -32,6 +32,7 @@ test('A42 performs a real one-shot PlayCanvas render after first streamed visual
       residency: summary.residency,
       residencyHistory: summary.residencyHistory,
       assetLoad: summary.assetLoad,
+      assetNetwork: summary.assetNetwork,
       support: summary.support,
       world: summary.world,
       q2: { frameCount: summary.q2.frame.frames, activeFrames: summary.q2.frame.phases.active,
@@ -66,6 +67,9 @@ test('A42 performs a real one-shot PlayCanvas render after first streamed visual
   expect(result.assetLoad.samples).toBeGreaterThan(0);
   expect(result.assetLoad.succeeded).toBeGreaterThan(0);
   expect(result.assetLoad.p95Ms).toBeGreaterThanOrEqual(0);
+  expect(result.assetNetwork.samples).toBeGreaterThanOrEqual(0);
+  expect(result.assetNetwork.p95Ms).toBeGreaterThanOrEqual(0);
+  expect(result.assetNetwork.sizeOpaque).toBeLessThanOrEqual(result.assetNetwork.samples);
   expect(result.support.colliders).toBeGreaterThan(0);
   expect(result.support.blockers).toBeGreaterThan(0);
   expect(result.world.mounted).toBeGreaterThan(0);

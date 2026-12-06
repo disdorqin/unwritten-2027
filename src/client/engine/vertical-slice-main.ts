@@ -422,6 +422,7 @@ async function main(): Promise<void> {
       residency: ContainerRegistry['residencyDiagnostics'];
       residencyHistory: ContainerRegistry['residencyHistory'];
       assetLoad: ContainerRegistry['assetLoadDiagnostics'];
+      assetNetwork: ContainerRegistry['assetNetworkDiagnostics'];
       support: SupportIndex['diagnostics'];
       world: { chunks: number; mounted: number; blocked: number; failed: number; sceneEntities: number; colliders: number; blockers: number;
         chunkStates: Array<{ chunkId: string; domainId: string; state: string; lod: number; sceneEntities: number; colliders: number; blockers: number }> };
@@ -434,6 +435,7 @@ async function main(): Promise<void> {
           residency: containers.residencyDiagnostics,
           residencyHistory: containers.residencyHistory,
           assetLoad: containers.assetLoadDiagnostics,
+          assetNetwork: containers.assetNetworkDiagnostics,
           support: support.diagnostics,
           world: { chunks: world.structural.chunks, mounted: world.runtime.chunks,
             blocked: world.chunks.filter((chunk) => chunk.state === 'blocked').length,
