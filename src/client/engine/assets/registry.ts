@@ -100,6 +100,16 @@ export interface ContainerResidencyDiagnostics {
   unknownSizeContainers: number;
 }
 
+export type ContainerResidencyEventKind = 'loaded' | 'lease-acquired' | 'lease-released' | 'instance-disposed' | 'unloaded';
+export interface ContainerResidencyEvent {
+  kind: ContainerResidencyEventKind;
+  atMs: number;
+  loadedContainers: number;
+  leaseReferences: number;
+  liveInstances: number;
+  encodedResourceBytes: number;
+}
+
 export interface AssetLoadDiagnostics {
   samples: number;
   succeeded: number;
@@ -144,11 +154,24 @@ export class ContainerRegistry {
   private readonly instances = new Map<string, Set<Entity>>();
   private readonly lastUsed = new Map<string, number>();
   private readonly assetLoadSamples: Array<{ outcome: 'succeeded' | 'failed' | 'cancelled'; elapsedMs: number }> = [];
+  private readonly residencyEvents: ContainerResidencyEvent[] = [];
   private readonly assetDispatchQueue: PendingAssetDispatch[] = [];
   private activeAssetLoads = 0;
   private resettingGeneration = false;
   private useStamp = 0;
   private generation = 0;
+
+  private recordResidencyEvent(kind: ContainerResidencyEventKind): void {
+    const current = this.residencyDiagnostics;
+    this.residencyEvents.push({ kind,
+      atMs: typeof performance !== 'undefined' ? performance.now() : Date.now(),
+      loadedContainers: current.loadedContainers, leaseReferences: current.leaseReferences,
+      liveInstances: current.liveInstances, encodedResourceBytes: current.encodedResourceBytes });
+    if (this.residencyEvents.length > 120) this.residencyEvents.shift();
+  }
+
+  /** Bounded logical residency transitions; byte counts are encoded-source estimates, not CPU/GPU allocations. */
+  get residencyHistory(): readonly ContainerResidencyEvent[] { return this.residencyEvents.map((event) => ({ ...event })); }
 
   constructor(private readonly app: Application, private readonly maxIdleContainers = 12,
     private readonly maxIdleBytes = 64 * 1024 * 1024,
@@ -304,6 +327,7 @@ export class ContainerRegistry {
         this.loaded.set(id, entry);
         this.leases.set(id, 0);
         this.lastUsed.set(id, ++this.useStamp);
+        this.recordResidencyEvent('loaded');
         settled = true;
         record.settled = true;
         recordOutcome('succeeded');
@@ -434,6 +458,7 @@ export class ContainerRegistry {
     if (!this.loaded.has(id)) return false;
     this.leases.set(id, (this.leases.get(id) ?? 0) + 1);
     this.lastUsed.set(id, ++this.useStamp);
+    this.recordResidencyEvent('lease-acquired');
     return true;
   }
 
@@ -444,6 +469,7 @@ export class ContainerRegistry {
     if (n <= 0) return false;
     this.leases.set(id, n - 1);
     this.lastUsed.set(id, ++this.useStamp);
+    this.recordResidencyEvent('lease-released');
     this.trimIdle();
     return true;
   }
@@ -467,7 +493,7 @@ export class ContainerRegistry {
   /** Destroy one instantiated visual entity and forget it. */
   disposeInstance(entry: LoadedContainer, entity: Entity): void {
     const set = this.instances.get(entry.key);
-    if (set?.delete(entity)) entity.destroy();
+    if (set?.delete(entity)) { entity.destroy(); this.recordResidencyEvent('instance-disposed'); }
   }
 
   /** Remove an asset and free its GPU resource. Refused while leased/instanced. */
@@ -485,6 +511,7 @@ export class ContainerRegistry {
     this.leases.delete(id);
     this.lastUsed.delete(id);
     this.pending.delete(id);
+    this.recordResidencyEvent('unloaded');
     return true;
   }
 

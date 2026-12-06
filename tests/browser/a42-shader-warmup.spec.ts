@@ -30,6 +30,7 @@ test('A42 performs a real one-shot PlayCanvas render after first streamed visual
       vramBreakdownEstimatedBytes: summary.vramBreakdownEstimatedBytes,
       gpuSamples: summary.gpuSamples,
       residency: summary.residency,
+      residencyHistory: summary.residencyHistory,
       assetLoad: summary.assetLoad,
       support: summary.support,
       world: summary.world,
@@ -59,6 +60,9 @@ test('A42 performs a real one-shot PlayCanvas render after first streamed visual
   expect(result.residency.loadedContainers).toBeGreaterThan(0);
   expect(result.residency.liveInstances).toBeGreaterThan(0);
   expect(result.residency.encodedResourceBytes).toBeGreaterThan(0);
+  expect(result.residencyHistory.length).toBeGreaterThan(0);
+  expect(result.residencyHistory.length).toBeLessThanOrEqual(120);
+  expect(result.residencyHistory.some((event: { kind: string }) => event.kind === 'loaded')).toBe(true);
   expect(result.assetLoad.samples).toBeGreaterThan(0);
   expect(result.assetLoad.succeeded).toBeGreaterThan(0);
   expect(result.assetLoad.p95Ms).toBeGreaterThanOrEqual(0);

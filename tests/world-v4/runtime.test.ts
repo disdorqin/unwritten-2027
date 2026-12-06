@@ -587,6 +587,13 @@ test('A33 shared container load lets one consumer cancel without aborting anothe
   assert.equal(registry.assetLoadDiagnostics.samples, 1, 'shared physical load is sampled once, not once per consumer');
   assert.equal(registry.assetLoadDiagnostics.succeeded, 1);
   assert.equal(Number.isFinite(registry.assetLoadDiagnostics.p95Ms), true);
+  assert.equal(registry.acquire(key), true);
+  assert.equal(registry.release(key), true);
+  assert.equal(registry.unload(key), true);
+  assert.deepEqual(registry.residencyHistory.map((event) => event.kind),
+    ['loaded', 'lease-acquired', 'lease-released', 'unloaded']);
+  assert.equal(registry.residencyHistory.at(-1)?.loadedContainers, 0);
+  assert.equal(registry.residencyHistory.at(-1)?.encodedResourceBytes, 0);
 });
 
 test('A34 identical physical GLBs share one container across logical IDs but isolate runtime generations', async () => {
