@@ -582,8 +582,24 @@ test('A33 final shared-load consumer cancellation aborts and removes the pending
   await assert.rejects(second, LoadCancelledError);
   assert.equal(removed, 1, 'shared underlying asset is removed after last consumer leaves');
   assert.equal(unloaded, 1);
+  const diagnostics = registry.assetLoadDiagnostics;
+  assert.deepEqual([diagnostics.samples, diagnostics.succeeded, diagnostics.failed, diagnostics.cancelled], [1, 0, 0, 1]);
+  assert.ok(diagnostics.p50Ms >= 0 && diagnostics.p95Ms >= diagnostics.p50Ms && diagnostics.maxMs >= diagnostics.p95Ms);
   asset!.fire('load');
   assert.equal(registry.loadedCount, 0, 'late load event cannot resurrect a cancelled asset');
+});
+
+test('A35 bounded Asset load diagnostics classify real PlayCanvas error events separately', async () => {
+  let asset: Asset | undefined;
+  const app = { assets: { add: (value: Asset) => { asset = value; }, load: () => undefined, remove: () => undefined } } as unknown as Application;
+  const registry = new ContainerRegistry(app);
+  const pending = registry.load({ assetId: 'failed-load', revision: 'r1', level: 0, uri: '/models/fail.glb' });
+  asset!.fire('error', new Error('fixture network failure'));
+  await assert.rejects(pending, /fixture network failure/);
+  const diagnostics = registry.assetLoadDiagnostics;
+  assert.deepEqual([diagnostics.samples, diagnostics.succeeded, diagnostics.failed, diagnostics.cancelled], [1, 0, 1, 0]);
+  assert.ok(diagnostics.p50Ms >= 0 && diagnostics.p95Ms >= diagnostics.p50Ms && diagnostics.maxMs >= diagnostics.p95Ms);
+  registry.clear();
 });
 
 test('R01 chunk bounds read ENH indices 0/1 (NOT index 2 as north)', () => {
