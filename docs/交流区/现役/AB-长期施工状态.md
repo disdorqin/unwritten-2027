@@ -1,5 +1,7 @@
 # AB-长期施工状态
 
+- 2026-12-06 final-pass regression repair: the A03 pagehide browser assertion used a Jest-style second argument to Playwright's `toBe`, which made the repository-wide TypeScript check fail (`tests/browser/a42-shader-warmup.spec.ts:81`). Replaced it with Playwright's supported `expect(actual, message).toBe(false)` form. Compiler/runtime + D-provider + RUM targeted suites pass 93/93; `node tools/run.mjs check` exits 0; production build succeeds with the pre-existing large-chunk and libopus externalization warnings. The actual pagehide browser behavior still rests on the prior isolated 1/1 receipt (`.evidence/a03-pagehide-final/`); this pass repairs type-check compatibility, not a new browser execution. Candidate HEAD is synchronized with origin at `1d1d4937` before this fix; remaining 61-pool items and gates below are still open.
+
 Pool: AB最终总装61项（2026-12-05）；本文件为唯一滚动状态表，任务定义/验收仍以项目根任务池为准。
 
 - Worktree: `.worktrees/window-b`

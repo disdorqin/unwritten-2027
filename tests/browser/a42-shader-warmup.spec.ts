@@ -77,6 +77,6 @@ test('A42 performs a real one-shot PlayCanvas render after first streamed visual
   await page.screenshot({ path: resolve(EVIDENCE, 'a42-live-render.png') });
   await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
   await page.waitForFunction(() => !(window as any).__uw4Perf && !(window as any).__uw4Presence && !(window as any).__uw4Slice);
-  expect(await page.evaluate(() => Boolean((window as any).__uw4Perf || (window as any).__uw4Presence || (window as any).__uw4Slice)))
-    .toBe(false, 'pagehide destroys the candidate host and removes host-owned debug globals');
+  expect(Boolean(await page.evaluate(() => (window as any).__uw4Perf || (window as any).__uw4Presence || (window as any).__uw4Slice)),
+    'pagehide destroys the candidate host and removes host-owned debug globals').toBe(false);
 });
