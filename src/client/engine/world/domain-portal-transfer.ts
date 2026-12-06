@@ -27,6 +27,12 @@ export async function requestPreparedPortalTransfer(input: {
   currentFoot: DomainFoot2D;
   sourceReady: boolean;
   portal: DomainPortalBinding;
+  /** Fully stage target V/S before asking the authority to commit the domain. */
+  prepareTarget?: () => Promise<boolean>;
+  /** Recheck source domain/portal after asynchronous target preparation. */
+  validateSource?: () => boolean;
+  /** Immediately release only the speculative target resources owned by this attempt. */
+  releasePreparedTarget?: () => void;
   request: (domain: string) => Promise<WorldDomainTransferReply>;
 }): Promise<WorldDomainTransferReply> {
   const { worksets, currentDomain, currentFoot, sourceReady, portal } = input;
@@ -43,12 +49,31 @@ export async function requestPreparedPortalTransfer(input: {
   if (!worksets.prepareTarget(currentDomain, { targetDomain: portal.toDomain, targetFoot: portal.targetFoot })) {
     return reject('portal-preflight-busy-or-invalid');
   }
+  const discardPreflight = () => {
+    worksets.cancelPreparedTarget(portal.toDomain);
+    try { input.releasePreparedTarget?.(); } catch { /* source residency and authority remain unchanged */ }
+  };
+  if (input.prepareTarget) {
+    try {
+      if (!await input.prepareTarget()) {
+        discardPreflight();
+        return reject('target-not-ready');
+      }
+    } catch {
+      discardPreflight();
+      return reject('target-prepare-failed');
+    }
+  }
+  if (input.validateSource && !input.validateSource()) {
+    discardPreflight();
+    return reject('source-changed-during-prepare');
+  }
   try {
     const reply = await input.request(portal.toDomain);
-    if (reply.kind !== 'accepted') worksets.cancelPreparedTarget(portal.toDomain);
+    if (reply.kind !== 'accepted') discardPreflight();
     return reply;
   } catch (error) {
-    worksets.cancelPreparedTarget(portal.toDomain);
+    discardPreflight();
     throw error;
   }
 }

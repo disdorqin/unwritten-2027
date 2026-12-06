@@ -275,6 +275,61 @@ test('A23 portal request prewarms only at a ready authored source and preserves 
   assert.equal(worksets.completeWhenTargetReady('sky', true)?.sourceDomain, 'town');
 });
 
+test('A22 target V/S preparation completes before server authority commits a portal transfer', async () => {
+  const portal: DomainPortalBinding = { portalId: 'town-to-sky-ready', fromDomain: 'town', toDomain: 'sky', radius: 2,
+    sourceAnchor: { east: 10, north: 20, height: 3 }, targetFoot: { east: 200, north: 300, height: 40 } };
+  const worksets = new DomainTransitionWorksets();
+  const order: string[] = [];
+  let released = 0;
+  const noSupport = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: true, portal,
+    prepareTarget: async () => { order.push('target-prepared'); return false; },
+    releasePreparedTarget: () => { released++; },
+    request: async () => { order.push('server-request'); return { kind: 'rejected', requestId: 'unused', reason: 'unused' }; },
+  });
+  assert.equal(noSupport.kind, 'rejected');
+  assert.equal(noSupport.kind === 'rejected' && noSupport.reason, 'target-not-ready');
+  assert.deepEqual(order, ['target-prepared'], 'missing target S never asks the server to commit');
+  assert.equal(worksets.preparedTarget, undefined, 'failed target preparation releases only its speculative residency');
+  assert.equal(released, 1, 'failed preparation synchronously releases resources staged by this attempt');
+
+  const changedSource = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: true, portal,
+    prepareTarget: async () => { order.push('target-ready'); return true; },
+    validateSource: () => false,
+    releasePreparedTarget: () => { released++; },
+    request: async () => { order.push('server-request'); return { kind: 'rejected', requestId: 'unused', reason: 'unused' }; },
+  });
+  assert.equal(changedSource.kind, 'rejected');
+  assert.equal(changedSource.kind === 'rejected' && changedSource.reason, 'source-changed-during-prepare');
+  assert.deepEqual(order, ['target-prepared', 'target-ready'], 'source drift is caught before server commit');
+  assert.equal(worksets.preparedTarget, undefined);
+  assert.equal(released, 2, 'source drift releases its speculative resources');
+
+  const serverDenied = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: true, portal,
+    prepareTarget: async () => true,
+    releasePreparedTarget: () => { released++; },
+    request: async () => ({ kind: 'rejected', requestId: 'r-denied', reason: 'permission-denied' }),
+  });
+  assert.equal(serverDenied.kind, 'rejected');
+  assert.equal(serverDenied.kind === 'rejected' && serverDenied.reason, 'permission-denied');
+  assert.equal(released, 3, 'server denial immediately releases only this attempt’s speculative target');
+
+  const accepted = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: true, portal,
+    prepareTarget: async () => { order.push('target-ready'); return true; },
+    validateSource: () => true,
+    releasePreparedTarget: () => { released++; },
+    request: async domain => { order.push('server-commit'); return { kind: 'accepted', requestId: 'r1', domain,
+      revision: 4, landing: { east: 201, north: 301, height: 41, yaw: 0 } }; },
+  });
+  assert.equal(accepted.kind, 'accepted');
+  assert.deepEqual(order, ['target-prepared', 'target-ready', 'target-ready', 'server-commit']);
+  assert.equal(worksets.pending, undefined, 'preparation itself never mutates authority state');
+  assert.equal(released, 3, 'accepted authority keeps prepared resources resident for landing');
+});
+
 test('A32 predicted streaming foot uses actual elapsed time and fails closed on invalid intervals', () => {
   assert.deepEqual(predictStreamFoot({ east: 12, north: 6 }, { east: 0, north: 0 }, 1.2, 1.5),
     { east: 27, north: 13.5 });

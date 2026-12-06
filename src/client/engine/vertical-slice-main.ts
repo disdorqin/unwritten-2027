@@ -440,17 +440,80 @@ async function main(): Promise<void> {
       },
       reset: () => { sampler.reset(); streaming.resetDiagnostics(); },
     };
+    const portalSourceStillReady = (portal: DomainPortalBinding): boolean => {
+      if (presence.currentDomain !== portal.fromDomain || !loader.hasTraversableChunkAt(portal.fromDomain,
+        sim.pose.east, sim.pose.north, sim.pose.height + 2)) return false;
+      const dh = portal.sourceAnchor.height === undefined ? 0 : sim.pose.height - portal.sourceAnchor.height;
+      return Math.hypot(sim.pose.east - portal.sourceAnchor.east,
+        sim.pose.north - portal.sourceAnchor.north, dh) <= portal.radius;
+    };
+    const preparePortalTarget = async (portal: DomainPortalBinding): Promise<boolean> => {
+      if (document.hidden || presence.currentDomain !== portal.fromDomain) return false;
+      const targetScope = loader.getSpatialScopeAt(portal.toDomain,
+        portal.targetFoot.east, portal.targetFoot.north, portal.targetFoot.height ?? 0);
+      if (!targetScope) return false;
+      const targetFoot = { ...portal.targetFoot, ...targetScope };
+      const deadline = performance.now() + 20_000;
+      while (performance.now() < deadline) {
+        if (document.hidden || presence.currentDomain !== portal.fromDomain || !portalSourceStillReady(portal)) return false;
+        if (streamBusy) {
+          await new Promise(resolve => setTimeout(resolve, 16));
+          continue;
+        }
+        streamBusy = true;
+        const endLoading = sampler.beginLoading();
+        let report: DomainLoadReport;
+        try {
+          report = await loader.updateFromFoot(sim.pose, {
+            activeDomains: state.domainWorksets.activeDomains(portal.fromDomain),
+            domainFeet: state.domainWorksets.domainFeet(portal.fromDomain, sim.pose),
+            predictedFeet: [{ domainId: portal.toDomain, ...targetFoot }],
+          });
+        } catch {
+          return false;
+        } finally {
+          endLoading();
+          streamBusy = false;
+        }
+        state.report = report;
+        syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
+        if (loader.hasTraversableChunkAt(portal.toDomain,
+          targetFoot.east, targetFoot.north, (targetFoot.height ?? 0) + 6)) return true;
+        const atLanding = loader.getChunkStatesAt(portal.toDomain,
+          targetFoot.east, targetFoot.north, targetFoot.height ?? 0);
+        if (atLanding.length > 0 && atLanding.every(chunk =>
+          chunk.state === 'blocked' || chunk.state === 'failed' || chunk.state === 'mounted')) return false;
+        await new Promise(resolve => setTimeout(resolve, 16));
+      }
+      return false;
+    };
     const requestPortalTransfer = (portal: DomainPortalBinding) => {
       if (pendingTransferDomain || state.domainWorksets.pending) {
         return Promise.resolve({ kind: 'rejected' as const, requestId: '', reason: 'transition-in-progress' });
       }
       pendingTransferDomain = portal.toDomain;
+      const mountedBefore = new Set(loader.report().chunks
+        .filter(chunk => chunk.domainId === portal.toDomain && chunk.state === 'mounted')
+        .map(chunk => chunk.chunkId));
       return requestPreparedPortalTransfer({
         worksets: state.domainWorksets,
         currentDomain: presence.currentDomain,
         currentFoot: { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height },
-        sourceReady: loader.hasTraversableChunkAt(presence.currentDomain, sim.pose.east, sim.pose.north, sim.pose.height + 2),
+        sourceReady: portalSourceStillReady(portal),
         portal,
+        prepareTarget: () => preparePortalTarget(portal),
+        validateSource: () => portalSourceStillReady(portal),
+        releasePreparedTarget: () => {
+          const mountedAfter = new Set(loader.report().chunks
+            .filter(chunk => chunk.domainId === portal.toDomain && chunk.state === 'mounted')
+            .map(chunk => chunk.chunkId));
+          for (const chunkId of mountedAfter) {
+            if (!mountedBefore.has(chunkId)) loader.unmountChunk(chunkId);
+          }
+          const remaining = new Set(loader.report().chunks
+            .filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId));
+          syncTerrainLeases(remaining);
+        },
         request: domain => presence.requestWorldDomainTransfer(domain),
       }).finally(() => { pendingTransferDomain = undefined; });
     };

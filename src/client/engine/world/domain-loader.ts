@@ -308,6 +308,17 @@ export class DomainLoader {
 
   getSlot(chunkId: string): ChunkSlot | undefined { return this.slots.get(chunkId); }
 
+  /** Runtime state of all chunks that can certify a point in one canonical scope. */
+  getChunkStatesAt(domainId: string, east: number, north: number, height: number): ChunkRuntime[] {
+    const scope = this.getSpatialScopeAt(domainId, east, north, height);
+    if (!scope) return [];
+    return [...this.slots.values()].filter(({ chunk }) => chunk.domainId === domainId
+      && east >= chunk.bounds.min[0] && east <= chunk.bounds.max[0]
+      && north >= chunk.bounds.min[1] && north <= chunk.bounds.max[1]
+      && chunk.frameId === scope.frameId && chunk.roomId === scope.roomId && chunk.layerId === scope.layerId)
+      .map(slot => this.reportChunk(slot));
+  }
+
   /** Read-only normalized portals from authored registry metadata. Returning
    * copies prevents a UI/test caller from mutating the indexed contract. */
   getPortals(fromDomain: string): DomainPortalBinding[] {
