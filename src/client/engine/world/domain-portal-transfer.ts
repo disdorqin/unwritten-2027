@@ -64,9 +64,16 @@ export async function requestPreparedPortalTransfer(input: {
       return reject('target-prepare-failed');
     }
   }
-  if (input.validateSource && !input.validateSource()) {
-    discardPreflight();
-    return reject('source-changed-during-prepare');
+  if (input.validateSource) {
+    try {
+      if (!input.validateSource()) {
+        discardPreflight();
+        return reject('source-changed-during-prepare');
+      }
+    } catch {
+      discardPreflight();
+      return reject('source-validation-failed');
+    }
   }
   try {
     const reply = await input.request(portal.toDomain);

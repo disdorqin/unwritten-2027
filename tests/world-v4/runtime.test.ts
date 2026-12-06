@@ -354,6 +354,17 @@ test('A22 target V/S preparation completes before server authority commits a por
   assert.equal(serverDenied.kind === 'rejected' && serverDenied.reason, 'permission-denied');
   assert.equal(released, 3, 'server denial immediately releases only this attempt’s speculative target');
 
+  const sourceReadFailed = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: true, portal,
+    prepareTarget: async () => true,
+    validateSource: () => { throw new Error('source scope disappeared'); },
+    releasePreparedTarget: () => { released++; },
+    request: async () => { throw new Error('must not reach authority'); },
+  });
+  assert.equal(sourceReadFailed.kind, 'rejected');
+  assert.equal(sourceReadFailed.kind === 'rejected' && sourceReadFailed.reason, 'source-validation-failed');
+  assert.equal(released, 4, 'source revalidation exceptions also roll back speculative target resources');
+
   const accepted = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
     currentFoot: portal.sourceAnchor, sourceReady: true, portal,
     prepareTarget: async () => { order.push('target-ready'); return true; },
@@ -365,7 +376,7 @@ test('A22 target V/S preparation completes before server authority commits a por
   assert.equal(accepted.kind, 'accepted');
   assert.deepEqual(order, ['target-prepared', 'target-ready', 'target-ready', 'server-commit']);
   assert.equal(worksets.pending, undefined, 'preparation itself never mutates authority state');
-  assert.equal(released, 3, 'accepted authority keeps prepared resources resident for landing');
+  assert.equal(released, 4, 'accepted authority keeps prepared resources resident for landing');
 });
 
 test('A32 predicted streaming foot uses actual elapsed time and fails closed on invalid intervals', () => {
