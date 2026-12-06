@@ -415,12 +415,16 @@ test('A34 ContainerRegistry evicts idle containers by encoded-byte LRU without e
   const recent = add('recent-idle', 6, 1, 3);
   assert.equal(registry.loadedResourceBytes, 21);
   assert.equal(registry.unknownResourceSizeCount, 0);
+  assert.deepEqual(registry.residencyDiagnostics, { loadedContainers: 3, pendingLoads: 0,
+    leasedContainers: 3, leaseReferences: 3, liveInstances: 0, encodedResourceBytes: 21, unknownSizeContainers: 0 });
   assert.equal(registry.release(old), true);
   assert.equal(registry.get(old), undefined, 'oldest idle resource is evicted to satisfy the byte budget');
   assert.ok(registry.get(pinned), 'an active lease is never evicted to satisfy idle budget');
   assert.ok(registry.get(recent), 'the newer resource remains warm until its own lease is released');
   assert.deepEqual(removed, [loadKeyOf(old)]);
   assert.equal(registry.loadedResourceBytes, 14, 'diagnostic counts remaining loaded resource bytes, including pinned');
+  assert.deepEqual(registry.residencyDiagnostics, { loadedContainers: 2, pendingLoads: 0,
+    leasedContainers: 2, leaseReferences: 2, liveInstances: 0, encodedResourceBytes: 14, unknownSizeContainers: 0 });
   registry.release(recent);
   assert.equal(registry.get(recent), undefined, 'idle byte cap is enforced when a lease is released');
   assert.ok(registry.get(pinned));

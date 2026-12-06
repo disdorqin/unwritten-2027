@@ -411,10 +411,22 @@ async function main(): Promise<void> {
     host.deferCleanup(() => remotes.clear());
     (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = state;
     (window as unknown as { __uw4Perf?: { summary: () => PerfSummary & { streaming: typeof state.streaming.frameBudgetSummary;
+      residency: ContainerRegistry['residencyDiagnostics'];
+      world: { chunks: number; mounted: number; blocked: number; failed: number; sceneEntities: number; colliders: number; blockers: number };
       shaderWarmup: ShaderWarmupResult | null;
       network: FormalPresenceClient['networkDiagnostics'] }; reset: () => void } }).__uw4Perf = {
-      summary: () => ({ ...sampler.summarize(host.backend, render.software),
-        streaming: state.streaming.frameBudgetSummary, shaderWarmup: state.shaderWarmup, network: presence.networkDiagnostics }),
+      summary: () => {
+        const world = loader.report();
+        return { ...sampler.summarize(host.backend, render.software),
+          streaming: state.streaming.frameBudgetSummary,
+          residency: containers.residencyDiagnostics,
+          world: { chunks: world.structural.chunks, mounted: world.runtime.chunks,
+            blocked: world.chunks.filter((chunk) => chunk.state === 'blocked').length,
+            failed: world.chunks.filter((chunk) => chunk.state === 'failed').length,
+            sceneEntities: world.runtime.sceneEntities, colliders: world.runtime.colliders,
+            blockers: world.chunks.reduce((count, chunk) => count + chunk.runtime.blockers, 0) },
+          shaderWarmup: state.shaderWarmup, network: presence.networkDiagnostics };
+      },
       reset: () => sampler.reset(),
     };
     const requestPortalTransfer = (portal: DomainPortalBinding) => {

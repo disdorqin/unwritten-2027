@@ -90,6 +90,16 @@ export interface LoadedContainer {
   instantiate(name: string): Entity;
 }
 
+export interface ContainerResidencyDiagnostics {
+  loadedContainers: number;
+  pendingLoads: number;
+  leasedContainers: number;
+  leaseReferences: number;
+  liveInstances: number;
+  encodedResourceBytes: number;
+  unknownSizeContainers: number;
+}
+
 interface PendingLoad {
   promise: Promise<LoadedContainer>;
   generation: number;
@@ -295,6 +305,27 @@ export class ContainerRegistry {
     let count = 0;
     for (const entry of this.loaded.values()) if (entry.byteLength === undefined) count++;
     return count;
+  }
+
+  /** Local logical residency counters. Bytes are encoded source estimates, not decoded/GPU memory. */
+  get residencyDiagnostics(): ContainerResidencyDiagnostics {
+    let leasedContainers = 0;
+    let leaseReferences = 0;
+    for (const references of this.leases.values()) {
+      if (references > 0) leasedContainers++;
+      leaseReferences += references;
+    }
+    let liveInstances = 0;
+    for (const instances of this.instances.values()) liveInstances += instances.size;
+    return {
+      loadedContainers: this.loaded.size,
+      pendingLoads: this.pending.size,
+      leasedContainers,
+      leaseReferences,
+      liveInstances,
+      encodedResourceBytes: this.loadedResourceBytes,
+      unknownSizeContainers: this.unknownResourceSizeCount,
+    };
   }
 
   /** Pin a loaded container; pinned assets cannot be unloaded while in use. */
