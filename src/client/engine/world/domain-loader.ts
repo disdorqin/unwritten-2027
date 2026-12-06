@@ -209,8 +209,10 @@ export class DomainLoader {
     const shared = new Map(Object.entries(registry.sharedAssets ?? {}));
     const footprint = (chunk: CompiledChunk) => chunkBoundsToFootprint(chunk.bounds);
     const indexedAssets = new Map<string, CompiledAsset>();
+    const indexedPortalOwners = new Map<string, string>();
     for (const slot of this.slots.values()) {
       for (const asset of slot.chunk.assets) indexedAssets.set(asset.assetId, asset);
+      for (const portal of slot.chunk.portals ?? []) indexedPortalOwners.set(portal.id, slot.chunk.chunkId);
     }
     const additions: Array<CompiledChunk & { assets: CompiledAsset[] }> = [];
     const seenChunkIds = new Set<string>();
@@ -236,6 +238,13 @@ export class DomainLoader {
         })
         : rawChunk.assets ?? [];
       const chunk = { ...rawChunk, assets };
+      for (const portal of chunk.portals ?? []) {
+        const ownerChunkId = indexedPortalOwners.get(portal.id);
+        if (ownerChunkId && ownerChunkId !== chunk.chunkId) {
+          throw new Error(`conflicting indexed portal id ${portal.id}`);
+        }
+        indexedPortalOwners.set(portal.id, chunk.chunkId);
+      }
       for (const asset of assets) {
         const prior = indexedAssets.get(asset.assetId);
         if (prior && stableRecord(prior) !== stableRecord(asset)) {

@@ -1120,6 +1120,14 @@ test('A23 DomainLoader exposes only immutable authored portal metadata', () => {
   portals[0]!.targetFoot.east = 999;
   assert.equal(d.loader.getPortals('town')[0]!.targetFoot.east, 10, 'portal callers cannot mutate indexed metadata');
   assert.deepEqual(d.loader.getPortals('sky'), []);
+
+  const duplicate = structuredClone(registry.chunks[0]!);
+  duplicate.chunkId = 'second-town-chunk';
+  duplicate.instances[0]!.chunkId = duplicate.chunkId;
+  duplicate.instances[0]!.instanceId = 'second-town-chunk/i01';
+  assert.throws(() => d.loader.index({ ...registry, chunks: [duplicate] }), /conflicting indexed portal id/,
+    'a portal ID already owned by another chunk cannot be shadowed during later index calls');
+  assert.equal(d.loader.getSlot('second-town-chunk'), undefined);
 });
 
 test('A11 visual-only mounted chunk is not traversal-ready without independent scoped support', async () => {
