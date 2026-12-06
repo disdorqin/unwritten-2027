@@ -47,6 +47,8 @@ test('A42 performs a real one-shot PlayCanvas render after first streamed visual
     .toBeLessThanOrEqual(result.shaderWarmup.q2.variants);
   expect(result.shaderWarmup.q2.scheduledSteps).toBeGreaterThanOrEqual(0);
   expect(result.shaderWarmup.q2.scheduledSteps).toBeLessThanOrEqual(result.shaderWarmup.q2.variants * 2 + 1);
+  expect(result.shaderWarmup.q2.unknownInputCount).toBeGreaterThanOrEqual(result.shaderWarmup.q2.unknownInputs.length);
+  expect(result.shaderWarmup.q2.unknownInputs.length).toBeLessThanOrEqual(64);
   expect(result.postWarmupFrames).toBeGreaterThan(0);
   expect(result.residency.loadedContainers).toBeGreaterThan(0);
   expect(result.residency.liveInstances).toBeGreaterThan(0);

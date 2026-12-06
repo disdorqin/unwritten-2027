@@ -99,9 +99,13 @@ export interface Q2ShaderEvidenceSummary {
   skipped: number;
   scheduledSteps: number;
   realReady: boolean;
+  unknownInputCount: number;
   unknownInputs: readonly string[];
+  versionMismatchCount: number;
   versionMismatches: readonly string[];
 }
+
+const Q2_DIAGNOSTIC_SAMPLE_LIMIT = 64;
 
 export type ScheduleShaderEvidenceStep = (id: string, run: () => void, signal: AbortSignal) => Promise<void>;
 
@@ -237,7 +241,10 @@ async function verifyRenderedQ2Shaders(app: Application, signal: AbortSignal,
     failed: session.records.filter((record) => record.verdict === 'failed').length,
     unverifiable: session.records.filter((record) => record.verdict === 'unverifiable').length + Math.max(0, plan.totalVariants - session.records.length),
     skipped: plan.skipped.length, scheduledSteps, realReady: session.realReady,
-    unknownInputs: [...inventory.unknownInputs], versionMismatches: [...inventory.versionMismatches] };
+    unknownInputCount: inventory.unknownInputs.length,
+    unknownInputs: inventory.unknownInputs.slice(0, Q2_DIAGNOSTIC_SAMPLE_LIMIT),
+    versionMismatchCount: inventory.versionMismatches.length,
+    versionMismatches: inventory.versionMismatches.slice(0, Q2_DIAGNOSTIC_SAMPLE_LIMIT) };
 }
 
 export function isSoftwareBackend(device: GraphicsDevice): boolean | null {

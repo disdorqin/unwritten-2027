@@ -112,7 +112,8 @@ function renderDiag(s: SliceState): void {
   if (warm?.q2) diag.innerHTML += `\nQ2 shader-port: backend=${warm.q2.backend} renderer=${warm.q2.renderer ?? 'unknown'} `
     + `variants=${warm.q2.variants} ready=${warm.q2.ready} failed=${warm.q2.failed} `
     + `unverifiable=${warm.q2.unverifiable} skipped=${warm.q2.skipped} steps=${warm.q2.scheduledSteps} `
-    + `unknown=${warm.q2.unknownInputs.length} software=${warm.q2.software === null ? 'unknown' : warm.q2.software} `
+    + `unknown=${warm.q2.unknownInputCount} versionMismatch=${warm.q2.versionMismatchCount} `
+    + `software=${warm.q2.software === null ? 'unknown' : warm.q2.software} `
     + `realReady=${warm.q2.realReady}`;
   const q2 = s.sampler.summarize(s.host.backend, s.render.software).q2;
   diag.innerHTML += `\nQ2 local: ${q2.frame.phases.active} active/${q2.frame.phases.loading} loading/${q2.frame.phases.hidden} hidden; `
