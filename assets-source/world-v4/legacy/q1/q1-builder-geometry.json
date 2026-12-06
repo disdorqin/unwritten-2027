@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "space": "Three XYZ metres (X=east, Y=height, Z=-north). GLB keeps native local transform. Multiply by parentMatrix once.",
+  "license": "project-original",
+  "collision": "Original provider only; visual variants grant no support or state.",
+  "assets": {
+    "starport-staging": {
+      "chain": [
+        "world-aligned-starport-candidate",
+        "starport-cooperation-staging"
+      ],
+      "parentMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "rootMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "meshes": 12,
+      "hasTexture": true,
+      "nativeState": "initial staging, no visitors",
+      "lod": 0,
+      "source": "tools/voxel-tavern/town-blockout/starport-cooperation-staging.ts",
+      "sourceSha256LF": "5998fb69702d44782b16e0680c5347d1ac089c6353aa195638f3088fde638023",
+      "file": "public/models/world-v4/legacy/q1/builders/starport-staging.glb",
+      "sha256": "9f23db92772393bc53a8ce58b11714e7533e100058998a8c839292929464a90a",
+      "bytes": 44376,
+      "embeddedImages": 1,
+      "glbMeshes": 10
+    },
+    "starport-rack-empty": {
+      "chain": [
+        "world-aligned-starport-candidate",
+        "starport-assembly-rack"
+      ],
+      "parentMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "rootMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        324,
+        347,
+        -657,
+        1
+      ],
+      "meshes": 24,
+      "hasTexture": true,
+      "nativeState": {
+        "installed": [],
+        "ignited": false
+      },
+      "lod": 0,
+      "source": "tools/voxel-tavern/town-blockout/starport-assembly-site.ts",
+      "sourceSha256LF": "3e9386c328f41757bb4e31c25b439c5158add197d50eda508887a459267ee613",
+      "file": "public/models/world-v4/legacy/q1/builders/starport-rack-empty.glb",
+      "sha256": "60ee97f3d443c65279caa840423973456eee40d9baa891c6c7fffe6bc9f1195a",
+      "bytes": 97736,
+      "embeddedImages": 9,
+      "glbMeshes": 21
+    },
+    "starport-rack-fitted": {
+      "chain": [
+        "world-aligned-starport-candidate",
+        "starport-assembly-rack"
+      ],
+      "parentMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "rootMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        324,
+        347,
+        -657,
+        1
+      ],
+      "meshes": 24,
+      "hasTexture": true,
+      "nativeState": {
+        "installed": [
+          "snow-wing",
+          "booster",
+          "navigation-core"
+        ],
+        "ignited": true
+      },
+      "lod": 0,
+      "source": "tools/voxel-tavern/town-blockout/starport-assembly-site.ts",
+      "sourceSha256LF": "3e9386c328f41757bb4e31c25b439c5158add197d50eda508887a459267ee613",
+      "file": "public/models/world-v4/legacy/q1/builders/starport-rack-fitted.glb",
+      "sha256": "10b4de8a1e0b04a10a20d2b12e2f872f5ce1844a75cebf7ff8c499d1b4f56875",
+      "bytes": 114844,
+      "embeddedImages": 9,
+      "glbMeshes": 23
+    },
+    "mine-pool-wreck": {
+      "chain": [
+        "underground-domain-host",
+        "underground-mine-domain:underground/mine",
+        "r30-fallen-cage-wreck"
+      ],
+      "parentMatrix": [
+        0.20612852522940506,
+        0,
+        -0.9785249261448328,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0.9785249261448328,
+        0,
+        0.20612852522940506,
+        0,
+        -120.95704985228967,
+        0,
+        -189.4122570504588,
+        1
+      ],
+      "rootMatrix": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "meshes": 3,
+      "hasTexture": true,
+      "nativeState": "fixed canonical pool wreck",
+      "lod": 0,
+      "source": "tools/voxel-tavern/town-blockout/town-c-r30-lift-presentation.ts",
+      "sourceSha256LF": "e8073806f2d2b69404cad0f4f4c861e9de1e951ba24d8fe3da8d1f1cbcceb2c2",
+      "file": "public/models/world-v4/legacy/q1/builders/mine-pool-wreck.glb",
+      "sha256": "6b0bc39435cfecb335a35ec86584c343c5a6d3c4152dd201df42635ff896ea3d",
+      "bytes": 10564,
+      "embeddedImages": 2,
+      "glbMeshes": 3
+    }
+  },
+  "rackStateBinding": {
+    "resource": "starport-rack-fitted",
+    "stateOwner": "original starport assembly",
+    "parts": {
+      "snow-wing": {
+        "visibleNode": 14,
+        "socketColor": {
+          "node": 13,
+          "inactive": [
+            0.12743768042608497,
+            0.1844749944900301,
+            0.22322795730611386,
+            1
+          ],
+          "active": [
+            0.3371636150376657,
+            0.6938717612856897,
+            0.623960391667596,
+            1
+          ]
+        }
+      },
+      "booster": {
+        "visibleNode": 22,
+        "socketColor": {
+          "node": 21,
+          "inactive": [
+            0.12743768042608497,
+            0.1844749944900301,
+            0.22322795730611386,
+            1
+          ],
+          "active": [
+            0.3371636150376657,
+            0.6938717612856897,
+            0.623960391667596,
+            1
+          ]
+        }
+      },
+      "navigation-core": {
+        "visibleNode": 31,
+        "socketColor": {
+          "node": 30,
+          "inactive": [
+            0.12743768042608497,
+            0.1844749944900301,
+            0.22322795730611386,
+            1
+          ],
+          "active": [
+            0.3371636150376657,
+            0.6938717612856897,
+            0.623960391667596,
+            1
+          ]
+        }
+      }
+    },
+    "ignitionColor": {
+      "node": 33,
+      "inactive": [
+        0.4793201830913402,
+        0.1912016827303171,
+        0.07818742179702069,
+        1
+      ],
+      "active": [
+        0.35640014413537763,
+        0.6038273388475408,
+        0.21952619971859377,
+        1
+      ]
+    }
+  }
+}
