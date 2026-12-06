@@ -327,15 +327,17 @@ export class DomainLoader {
     return portals.map(portal => ({ ...portal, sourceAnchor: { ...portal.sourceAnchor }, targetFoot: { ...portal.targetFoot } }));
   }
 
-  /** Resolve a server-provided landing to a unique indexed chunk scope. An
-   * overlap with conflicting frame/room/layer labels fails closed instead of
-   * selecting whichever registry entry happened to be first. */
+  /** Resolve a server landing to a unique indexed scope. Prefer chunks whose
+   * authored vertical bounds contain the point; if exact independent S extends
+   * beyond visual chunk height, use the XY candidates only when their scopes
+   * agree. Conflicting overlap never selects by registry order. */
   getSpatialScopeAt(domainId: string, east: number, north: number, height: number): DomainSpatialScope | undefined {
     if (![east, north, height].every(Number.isFinite)) return undefined;
-    const matches = [...this.slots.values()].filter(({ chunk }) => chunk.domainId === domainId
+    const horizontal = [...this.slots.values()].filter(({ chunk }) => chunk.domainId === domainId
       && east >= chunk.bounds.min[0] && east <= chunk.bounds.max[0]
-      && north >= chunk.bounds.min[1] && north <= chunk.bounds.max[1]
-      && height >= chunk.bounds.min[2] && height <= chunk.bounds.max[2]);
+      && north >= chunk.bounds.min[1] && north <= chunk.bounds.max[1]);
+    const vertical = horizontal.filter(({ chunk }) => height >= chunk.bounds.min[2] && height <= chunk.bounds.max[2]);
+    const matches = vertical.length ? vertical : horizontal;
     if (!matches.length) return undefined;
     const key = (chunk: CompiledChunk) => stableRecord({ frameId: chunk.frameId, roomId: chunk.roomId, layerId: chunk.layerId });
     const first = key(matches[0]!.chunk);
@@ -349,14 +351,20 @@ export class DomainLoader {
    * (including an explicitly empty collision sidecar) is never traversal-ready. */
   hasTraversableChunkAt(domainId: string, east: number, north: number, heightH: number): boolean {
     if (![east, north, heightH].every(Number.isFinite)) return false;
+    const scope = this.getSpatialScopeAt(domainId, east, north, heightH);
+    if (!scope) return false;
     const chunkReady = [...this.slots.values()].some((slot) => slot.chunk.domainId === domainId
       && slot.state === 'mounted' && !!slot.mounted
       && east >= slot.chunk.bounds.min[0] && east <= slot.chunk.bounds.max[0]
-      && north >= slot.chunk.bounds.min[1] && north <= slot.chunk.bounds.max[1]);
+      && north >= slot.chunk.bounds.min[1] && north <= slot.chunk.bounds.max[1]
+      && slot.chunk.frameId === scope.frameId && slot.chunk.roomId === scope.roomId
+      && slot.chunk.layerId === scope.layerId);
     if (!chunkReady) return false;
-    const landing = this.deps.support.query({ east, north, heightH, maxDrop: 6, domainId });
+    const landing = this.deps.support.query({ east, north, heightH, maxDrop: 6, domainId,
+      ...(scope.roomId ? { roomId: scope.roomId } : {}), ...(scope.layerId ? { layerId: scope.layerId } : {}) });
     return !!landing && !this.deps.support.bodyBlocked({ east, north, radius: 0.27,
-      standH: landing.topH, supportHeight: landing.topH, domainId });
+      standH: landing.topH, supportHeight: landing.topH, domainId,
+      ...(scope.roomId ? { roomId: scope.roomId } : {}), ...(scope.layerId ? { layerId: scope.layerId } : {}) });
   }
 
   /**

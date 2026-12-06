@@ -1323,6 +1323,41 @@ test('K06 DomainLoader applies manifest placement room/layer scope to legacy sid
   assert.equal(d.support.size, 0, 'placement-scoped support is released with its chunk lease');
 });
 
+test('A23 traversability gate queries certified support in the unique indexed room/layer scope', async () => {
+  const id = 'uw.fixture.scoped-landing';
+  const uri = 'collision/scoped-landing.json';
+  const empty = { schemaVersion: 2, assetId: id, source: 'scope-gate-fixture', frame: { space: 'instance-local', axes: 'ENH' },
+    floors: [], colliders: [] };
+  const d = makeDeps({ sidecars: new Map([[uri, empty]]) });
+  const registry = miniRegistry({ collisionUri: uri });
+  registry.chunks[0]!.roomId = 'atrium';
+  registry.chunks[0]!.layerId = 'L2';
+  registry.chunks[0]!.assets![0]!.assetId = id;
+  registry.chunks[0]!.assets![0]!.collision.supportRequired = false;
+  registry.chunks[0]!.instances[0]!.assetId = id;
+  registry.chunks[0]!.instances[0]!.instanceId = `${id}.i01`;
+  d.loader.index(registry);
+  assert.equal((await d.loader.mountChunk('town-core')).state, 'mounted');
+  d.support.registerSurface({ id: 'atrium-l2-exact-floor', domainId: 'town', roomId: 'atrium', layerId: 'L2',
+    bounds: { west: 199, east: 201, south: 475, north: 477, bottomH: 24, topH: 24 },
+    sample: () => ({ heightH: 24, normal: [0, 0, 1] }) });
+  assert.deepEqual(d.loader.getSpatialScopeAt('town', 200, 476, 24), { roomId: 'atrium', layerId: 'L2' });
+  assert.equal(d.support.query({ east: 200, north: 476, heightH: 24, maxDrop: 6, domainId: 'town', roomId: 'atrium', layerId: 'L2' })?.topH, 24);
+  assert.deepEqual(d.support.bodyBlockingTraversalGates({ east: 200, north: 476, radius: 0.27, standH: 24, domainId: 'town', roomId: 'atrium', layerId: 'L2' }), []);
+  assert.deepEqual(d.support.bodyBlockingColliders({ east: 200, north: 476, radius: 0.27, standH: 24, domainId: 'town', roomId: 'atrium', layerId: 'L2' }), []);
+  assert.equal(d.loader.hasTraversableChunkAt('town', 200, 476, 24), true,
+    'both support and clearance certification use the resolved room/layer rather than another deck');
+  const overlap = structuredClone(registry.chunks[0]!);
+  overlap.chunkId = 'town-conflicting-scope';
+  overlap.roomId = 'annex';
+  overlap.instances[0]!.chunkId = overlap.chunkId;
+  overlap.instances[0]!.instanceId = 'town-conflicting-scope/i01';
+  d.loader.index({ ...registry, chunks: [overlap] });
+  assert.equal(d.loader.hasTraversableChunkAt('town', 200, 476, 24), false,
+    'a conflicting overlapping frame/room/layer scope closes traversal instead of using registry order');
+  assert.equal(d.loader.unmountChunk('town-core'), true);
+});
+
 test('R04 blocker-only sidecar is consumed even when supportRequired=false', async () => {
   const uri = 'collision/wall-only.json', id = 'uw.town.town-core.town-fill-pinewood.01';
   const wall = { schemaVersion: 2, assetId: id, source: 'fixture', frame: { space: 'world', axes: 'ENH' },

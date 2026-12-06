@@ -453,7 +453,11 @@ async function main(): Promise<void> {
       sim.setDomainId(presence.currentDomain);
       if (!worldGroundReady && loader.hasTraversableChunkAt(presence.currentDomain,
         sim.pose.east, sim.pose.north, sim.pose.height + 6)) {
-        const certified = support.query({ east: sim.pose.east, north: sim.pose.north, heightH: sim.pose.height + 6, maxDrop: 12 });
+        const scope = loader.getSpatialScopeAt(presence.currentDomain, sim.pose.east,
+          sim.pose.north, sim.pose.height + 6);
+        const certified = scope && support.query({ east: sim.pose.east, north: sim.pose.north,
+          heightH: sim.pose.height + 6, maxDrop: 12, domainId: presence.currentDomain,
+          ...(scope.roomId ? { roomId: scope.roomId } : {}), ...(scope.layerId ? { layerId: scope.layerId } : {}) });
         if (certified) {
           // Ground only against already-mounted certified S. Hold the server
           // checkpoint in place while its region streams; never fall through
