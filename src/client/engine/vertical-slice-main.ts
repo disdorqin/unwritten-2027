@@ -337,10 +337,14 @@ async function main(): Promise<void> {
       onWorldDomainTransferAccepted: reply => {
         // Server acceptance is the only source of this transition. Keep the
         // source foot/workset resident while the target landing obtains real S.
+        const targetScope = loader.getSpatialScopeAt(reply.domain, reply.landing.east,
+          reply.landing.north, reply.landing.height);
         const accepted = state.domainWorksets.accept({
           sourceDomain: streamedDomain,
           sourceFoot: { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height },
           targetDomain: reply.domain,
+          ...(targetScope ? { targetFoot: { east: reply.landing.east, north: reply.landing.north,
+            height: reply.landing.height, ...targetScope } } : {}),
         });
         // A duplicate, stale, same-domain, or otherwise invalid accepted event
         // must not partially mutate the local authority view. The transfer

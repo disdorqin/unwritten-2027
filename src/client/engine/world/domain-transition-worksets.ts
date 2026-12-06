@@ -17,6 +17,8 @@ export interface AcceptedDomainTransition {
   sourceDomain: string;
   sourceFoot: DomainFoot2D;
   targetDomain: string;
+  /** Server landing plus the canonical spatial scope resolved from the target registry. */
+  targetFoot?: DomainFoot2D;
 }
 
 export interface DomainTransferPreflight {
@@ -38,6 +40,7 @@ export class DomainTransitionWorksets {
     return this.transition && {
       ...this.transition,
       sourceFoot: { ...this.transition.sourceFoot },
+      ...(this.transition.targetFoot ? { targetFoot: { ...this.transition.targetFoot } } : {}),
     };
   }
 
@@ -63,8 +66,9 @@ export class DomainTransitionWorksets {
   /** Start only from a server-accepted domain change; duplicates are rejected. */
   accept(value: AcceptedDomainTransition): boolean {
     if (!value.sourceDomain || !value.targetDomain || value.sourceDomain === value.targetDomain || this.transition) return false;
-    if (!isFiniteFoot(value.sourceFoot)) return false;
-    this.transition = { ...value, sourceFoot: { ...value.sourceFoot } };
+    if (!isFiniteFoot(value.sourceFoot) || (value.targetFoot && !isFiniteFoot(value.targetFoot))) return false;
+    this.transition = { ...value, sourceFoot: { ...value.sourceFoot },
+      ...(value.targetFoot ? { targetFoot: { ...value.targetFoot } } : {}) };
     // Server landing is now authoritative. Drop the speculative portal pose;
     // the caller's next stream pump uses the accepted target foot instead.
     this.preflight = undefined;
@@ -81,6 +85,12 @@ export class DomainTransitionWorksets {
   domainFeet(currentDomain: string, currentFoot: DomainFoot2D): ReadonlyMap<string, DomainFoot2D> {
     const feet = new Map<string, DomainFoot2D>([[currentDomain, { ...currentFoot }]]);
     if (this.transition && this.transition.targetDomain === currentDomain) {
+      if (this.transition.targetFoot) {
+        feet.set(currentDomain, { ...currentFoot,
+          ...(this.transition.targetFoot.frameId ? { frameId: this.transition.targetFoot.frameId } : {}),
+          ...(this.transition.targetFoot.roomId ? { roomId: this.transition.targetFoot.roomId } : {}),
+          ...(this.transition.targetFoot.layerId ? { layerId: this.transition.targetFoot.layerId } : {}) });
+      }
       feet.set(this.transition.sourceDomain, { ...this.transition.sourceFoot });
     }
     if (this.preflight) feet.set(this.preflight.targetDomain, { ...this.preflight.targetFoot });

@@ -64,6 +64,8 @@ export interface CompiledRegistry {
   sidecarBaseUrl?: string | null;
 }
 
+export interface DomainSpatialScope { frameId?: string; roomId?: string; layerId?: string }
+
 export type ChunkState = 'indexed' | 'loading' | 'mounted' | 'blocked' | 'failed' | 'unloaded';
 
 export interface ChunkRuntime {
@@ -323,6 +325,23 @@ export class DomainLoader {
       }
     }
     return portals.map(portal => ({ ...portal, sourceAnchor: { ...portal.sourceAnchor }, targetFoot: { ...portal.targetFoot } }));
+  }
+
+  /** Resolve a server-provided landing to a unique indexed chunk scope. An
+   * overlap with conflicting frame/room/layer labels fails closed instead of
+   * selecting whichever registry entry happened to be first. */
+  getSpatialScopeAt(domainId: string, east: number, north: number, height: number): DomainSpatialScope | undefined {
+    if (![east, north, height].every(Number.isFinite)) return undefined;
+    const matches = [...this.slots.values()].filter(({ chunk }) => chunk.domainId === domainId
+      && east >= chunk.bounds.min[0] && east <= chunk.bounds.max[0]
+      && north >= chunk.bounds.min[1] && north <= chunk.bounds.max[1]
+      && height >= chunk.bounds.min[2] && height <= chunk.bounds.max[2]);
+    if (!matches.length) return undefined;
+    const key = (chunk: CompiledChunk) => stableRecord({ frameId: chunk.frameId, roomId: chunk.roomId, layerId: chunk.layerId });
+    const first = key(matches[0]!.chunk);
+    if (matches.some(({ chunk }) => key(chunk) !== first)) return undefined;
+    const { frameId, roomId, layerId } = matches[0]!.chunk;
+    return { ...(frameId ? { frameId } : {}), ...(roomId ? { roomId } : {}), ...(layerId ? { layerId } : {}) };
   }
 
   /** True only when a mounted chunk covers this point and the shared S index

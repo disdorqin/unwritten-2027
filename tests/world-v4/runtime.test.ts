@@ -200,6 +200,18 @@ test('A22 accepted transfer replaces speculative foot with server landing and re
   assert.deepEqual([...worksets.activeDomains('sky')], ['sky']);
 });
 
+test('A22 accepted target keeps server landing scope while streaming coordinates follow the visitor', () => {
+  const worksets = new DomainTransitionWorksets();
+  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: 5, north: 6, height: 7 }, targetDomain: 'sky',
+    targetFoot: { east: 100, north: 200, height: 30, frameId: 'sky-frame', roomId: 'arrival', layerId: 'upper' } }), true);
+  const exposed = worksets.pending!;
+  exposed.targetFoot!.roomId = 'mutated';
+  assert.equal(worksets.pending?.targetFoot?.roomId, 'arrival', 'pending snapshots do not expose mutable scope');
+  assert.deepEqual(worksets.domainFeet('sky', { east: 101, north: 203, height: 31 }).get('sky'),
+    { east: 101, north: 203, height: 31, frameId: 'sky-frame', roomId: 'arrival', layerId: 'upper' },
+    'server landing selects the target partition, but the target workset follows current movement');
+});
+
 test('A22 duplicate or invalid accepted events cannot partially commit a domain transition', () => {
   const worksets = new DomainTransitionWorksets();
   assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: 5, north: 6, height: 7 }, targetDomain: 'sky' }), true);
@@ -1128,6 +1140,28 @@ test('A23 DomainLoader exposes only immutable authored portal metadata', () => {
   assert.throws(() => d.loader.index({ ...registry, chunks: [duplicate] }), /conflicting indexed portal id/,
     'a portal ID already owned by another chunk cannot be shadowed during later index calls');
   assert.equal(d.loader.getSlot('second-town-chunk'), undefined);
+});
+
+test('A23 DomainLoader resolves a unique spatial scope and fails closed on conflicting overlaps', () => {
+  const d = makeDeps();
+  const registry = miniRegistry({ collisionUri: 'collision/scope-resolve.json' });
+  registry.chunks[0]!.frameId = 'town-frame';
+  registry.chunks[0]!.roomId = 'main';
+  registry.chunks[0]!.layerId = 'ground';
+  d.loader.index(registry);
+  assert.deepEqual(d.loader.getSpatialScopeAt('town', 200, 476, 24),
+    { frameId: 'town-frame', roomId: 'main', layerId: 'ground' });
+  assert.equal(d.loader.getSpatialScopeAt('town', -1, 476, 24), undefined);
+  assert.equal(d.loader.getSpatialScopeAt('town', Number.NaN, 476, 24), undefined);
+
+  const overlap = structuredClone(registry.chunks[0]!);
+  overlap.chunkId = 'town-overlap';
+  overlap.roomId = 'annex';
+  overlap.instances[0]!.chunkId = overlap.chunkId;
+  overlap.instances[0]!.instanceId = 'town-overlap/i01';
+  d.loader.index({ ...registry, chunks: [overlap] });
+  assert.equal(d.loader.getSpatialScopeAt('town', 200, 476, 24), undefined,
+    'overlapping chunks with different canonical scopes cannot select a registry-order winner');
 });
 
 test('A11 visual-only mounted chunk is not traversal-ready without independent scoped support', async () => {
