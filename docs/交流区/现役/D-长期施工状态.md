@@ -72,3 +72,4 @@
 
 ## 2026-12-06 D18 五站真实控制器统一验收
 - AB本轮推进b70200cb6（support.ts增加18行规范身份防别名，walk-sim/collision-index不变），D固定三源blob SHA复验；最终观察c326e91074e72bb9449f3784b5647140b80d83b8三源码与b702完全一致；C固定c8531bf1c，原D冻结源262cf8998、原C锁SHA不变。统一复用同一C17 TerrainProvider、真实AB LocalWalkSim，原各设施entry-landing精确S独立注册，五站X01/03/04/05/06外口→chart→transition→native→原路返全部通过，19448帧/7023.141195m/97295查询（97245正常全部有S、50故意撤销拒绝）、最大步差0.11299m、水平误差<1µm、错域拒绝、释放0残留、全程无teleport；几何独立合计894.961716m接续路线、80658支撑、80658净空、483678双向扫掠。X01轨迹SHA与上轮完全一致，五个独立回执+联合5/5（dot reporter .....）；d18-five-site-controller-intake.json为新增统一索引，原X01 v1不覆盖。X02保持HOLD；仍无正式host/body collider完整租约或室内动态门占用，不能授予通行。D19真实门槛V/S变体仍HOLD；保持原任务域与权威，mountAllowed=false。
+- X02专项精细搜索：原道路31m，环带原锚17.93376m，直接东侧存在高差及陡坡。保留原六站已验脚位/POI，新增独立1m搜索脚本（原2m四站成功脚本逐字节不变），整个原户外道路521可分支、实际原grid三角坡度≤30°、9脚位0.25m、连续实体包络；5914节点、3239边拒绝，HOLD可复现两次，d18-x02-fine-facility-ring-spur-hold.json。不是严格不可达证明；需总控/C决定是否允许新物理坡道或新的经认证路径，不改原地形、权限、环带。
