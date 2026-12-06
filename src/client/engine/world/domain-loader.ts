@@ -155,6 +155,15 @@ function versionedResourceUrl(uri: string, contentHash?: string): string {
   return `${path}?${query.toString()}${fragment}`;
 }
 
+function stableRecord(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stableRecord).join(',')}]`;
+  if (value && typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+    return `{${Object.keys(record).sort().map((key) => `${JSON.stringify(key)}:${stableRecord(record[key])}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
 /** Tier -> desired visual LOD. Near is always full detail. */
 function tierToLod(tier: ResidencyPlan['tier'], maxLod: number): number {
   if (tier === 'near') return 0;
@@ -194,14 +203,17 @@ export class DomainLoader {
   /** Index a compiled registry. NO network, NO scene mutation. */
   index(registry: CompiledRegistry): void {
     if (registry.schemaVersion !== 1) throw new Error(`unsupported registry schema ${registry.schemaVersion}`);
-    this.sidecarBaseUrl = registry.sidecarBaseUrl ?? this.deps.sidecarBaseUrl ?? this.deps.assetBaseUrl;
     const shared = new Map(Object.entries(registry.sharedAssets ?? {}));
     const footprint = (chunk: CompiledChunk) => chunkBoundsToFootprint(chunk.bounds);
+    const indexedAssets = new Map<string, CompiledAsset>();
+    for (const slot of this.slots.values()) {
+      for (const asset of slot.chunk.assets) indexedAssets.set(asset.assetId, asset);
+    }
+    const additions: Array<CompiledChunk & { assets: CompiledAsset[] }> = [];
     for (const rawChunk of registry.chunks) {
-      if (this.slots.has(rawChunk.chunkId)) continue; // idempotent re-index
       for (const asset of rawChunk.assets ?? []) {
         const prior = shared.get(asset.assetId);
-        if (prior && JSON.stringify(prior) !== JSON.stringify(asset)) throw new Error(`conflicting shared asset ${asset.assetId}`);
+        if (prior && stableRecord(prior) !== stableRecord(asset)) throw new Error(`conflicting shared asset ${asset.assetId}`);
         shared.set(asset.assetId, asset);
       }
       const assets = rawChunk.assetIds
@@ -212,6 +224,27 @@ export class DomainLoader {
         })
         : rawChunk.assets ?? [];
       const chunk = { ...rawChunk, assets };
+      for (const asset of assets) {
+        const prior = indexedAssets.get(asset.assetId);
+        if (prior && stableRecord(prior) !== stableRecord(asset)) {
+          throw new Error(`conflicting indexed asset ${asset.assetId}`);
+        }
+        indexedAssets.set(asset.assetId, asset);
+      }
+      const existing = this.slots.get(chunk.chunkId);
+      if (existing) {
+        if (stableRecord(existing.chunk) !== stableRecord(chunk)) {
+          throw new Error(`conflicting indexed chunk id ${chunk.chunkId}`);
+        }
+        continue; // exact re-index is idempotent; changed contents are not.
+      }
+      additions.push(chunk);
+    }
+
+    // Do not mutate planner/slots until every duplicate ID and shared
+    // definition in this registry has passed the identity preflight.
+    this.sidecarBaseUrl = registry.sidecarBaseUrl ?? this.deps.sidecarBaseUrl ?? this.deps.assetBaseUrl;
+    for (const chunk of additions) {
       this.deps.planner.register({
         owner: chunk.domainId,
         id: chunk.chunkId,

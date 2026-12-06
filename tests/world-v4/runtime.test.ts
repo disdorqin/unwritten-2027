@@ -1016,6 +1016,27 @@ test('K05-4 compiled legacy-world registry indexes all current domains in one ho
   assert.ok(report.chunks.every((chunk) => chunk.state === 'indexed'));
 });
 
+test('A16 DomainLoader accepts exact registry re-index but rejects chunk identity drift atomically', () => {
+  const d = makeDeps();
+  const original = miniRegistry({ collisionUri: 'collision/original.json' });
+  d.loader.index(original);
+  assert.doesNotThrow(() => d.loader.index(structuredClone(original)), 'byte-equivalent metadata re-index is idempotent');
+
+  const newChunk = structuredClone(original.chunks[0]!);
+  newChunk.chunkId = 'would-be-partial-addition';
+  newChunk.instances[0]!.chunkId = newChunk.chunkId;
+  newChunk.instances[0]!.instanceId = 'would-be-partial-addition/i01';
+  const conflictingExisting = structuredClone(original.chunks[0]!);
+  conflictingExisting.bounds.max[0] += 1;
+  const registry = { ...original, chunks: [newChunk, conflictingExisting] };
+  assert.throws(() => d.loader.index(registry), /conflicting indexed chunk id town-core/,
+    'reusing a chunk ID for different bounds/placements is an identity conflict, not a stale no-op');
+  assert.equal(d.loader.getSlot('would-be-partial-addition'), undefined,
+    'all duplicate identities preflight before planner or slot registration mutates');
+  assert.equal(d.loader.getSlot('town-core')!.chunk.bounds.max[0], original.chunks[0]!.bounds.max[0],
+    'the first indexed registry remains untouched after a conflicting re-index');
+});
+
 test('A11 visual-only mounted chunk is not traversal-ready without independent scoped support', async () => {
   const id = 'uw.fixture.visual-only-shell';
   const sidecarUri = 'collision/visual-only-shell.json';
