@@ -361,13 +361,10 @@ export class FormalPresenceClient {
 
   private receiveMessage(message: Record<string, unknown>): void {
     if (message.type === 'world-domain-transfer-result') {
-      const result = this.transfer.receive(message);
+      const result = this.transfer.receive(message, reply => validDomainId(reply.domain)
+        && this.knownDomains.has(reply.domain) && reply.revision > this.domainRevision);
       if (result && result.kind === 'accepted') {
         const reply = result;
-        if (!validDomainId(reply.domain) || !this.knownDomains.has(reply.domain) || reply.revision <= this.domainRevision) {
-          this.options.onRejection?.({ kind: 'world-domain-transfer-result', reason: 'unknown-domain-or-stale-revision' });
-          return;
-        }
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
         Object.assign(this.local, reply.landing);
@@ -375,6 +372,8 @@ export class FormalPresenceClient {
         this.remaining = 0;
         this.moving = false;
         this.options.onWorldDomainTransferAccepted?.(reply);
+      } else if (result && result.kind === 'rejected') {
+        this.options.onRejection?.({ kind: 'world-domain-transfer-result', reason: result.reason });
       }
       return;
     }
