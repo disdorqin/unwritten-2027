@@ -13,6 +13,8 @@ const files = {
   activityAdapter: 'src/client/world-v4/legacy/q1/activity-adapter.ts',
   returnShaft: 'assets-source/world-v4/legacy/q1/q1-return-shaft-route.json',
   collisionProjections: 'assets-source/world-v4/legacy/q1/collision/q1-isolated-projections.json',
+  crystalSourceProvider: 'src/client/world-v4/legacy/q1/q1-crystal-source-provider.ts',
+  collisionDisposition: 'assets-source/world-v4/legacy/q1/collision/q1-collision-disposition.json',
   craterCollision: 'assets-source/world-v4/legacy/q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json',
   forgeCollision: 'assets-source/world-v4/legacy/q1/collision/uw.underground.underground-crystal.warrior-forge-dressing.01.collision.json',
 };

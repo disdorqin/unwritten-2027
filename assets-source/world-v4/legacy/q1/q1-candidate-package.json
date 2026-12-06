@@ -39,6 +39,16 @@
       "sha256": "33a3507eb308e053ff90450c0d1a63c2af51b6473c4ee33903b87abecc5b00a4",
       "bytes": 2285072
     },
+    "crystalSourceProvider": {
+      "path": "src/client/world-v4/legacy/q1/q1-crystal-source-provider.ts",
+      "sha256": "1b5bba4bbd436e629d03f066381c079bac0154568eeaf7cf3033d3bcbe7a4ed5",
+      "bytes": 1695
+    },
+    "collisionDisposition": {
+      "path": "assets-source/world-v4/legacy/q1/collision/q1-collision-disposition.json",
+      "sha256": "ba1ae9edc5026c9d23fbe3120cdefe4f74bace9fd8591a65e337e0f4eea9ef67",
+      "bytes": 7207
+    },
     "craterCollision": {
       "path": "assets-source/world-v4/legacy/q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json",
       "sha256": "fc580c5c4b2a6cfa663d0dd78228058cc74061026879678c0cbab345cee3391e",
