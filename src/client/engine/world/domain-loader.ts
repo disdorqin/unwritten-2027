@@ -477,11 +477,18 @@ export class DomainLoader {
         for (const collider of previous.colliders) this.deps.support.remove(collider.id);
         for (const release of previous.surfaceLeases.splice(0)) release();
       }
+      const insertedColliderIds: string[] = [];
       try {
-        for (const collider of staged.colliders) this.deps.support.insert(collider);
+        for (const collider of staged.colliders) {
+          this.deps.support.insert(collider);
+          insertedColliderIds.push(collider.id);
+        }
         for (const surface of staged.supportSurfaces) staged.surfaceLeases.push(this.deps.support.registerSurface(surface));
       } catch (error) {
-        for (const collider of staged.colliders) this.deps.support.remove(collider.id);
+        // A failed insert may mean that this ID belongs to another owner.
+        // Remove only entries this transaction actually installed; blindly
+        // removing every staged ID would erase the conflicting owner's lease.
+        for (const id of insertedColliderIds) this.deps.support.remove(id);
         for (const release of staged.surfaceLeases.splice(0)) release();
         if (previous) {
           for (const collider of previous.colliders) this.deps.support.insert(collider);

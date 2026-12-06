@@ -261,6 +261,20 @@ export class SupportIndex {
 
   insert(collider: SupportCollider): void {
     if (!collider.canonicalId) throw new Error('canonicalId required');
+    const existing = this.index.value(collider.id);
+    if (existing && (existing.canonicalId !== collider.canonicalId
+      || existing.sourceCanonicalId !== collider.sourceCanonicalId
+      || existing.domainId !== collider.domainId
+      || existing.chunkId !== collider.chunkId
+      || existing.instanceId !== collider.instanceId
+      || existing.roomId !== collider.roomId
+      || existing.layerId !== collider.layerId)) {
+      // IDs are lease identities, not last-writer-wins slots. A dynamic state
+      // update may replace geometry only when it is still the same placement
+      // and semantic source; otherwise one domain's unload could erase another
+      // owner's support or blocker.
+      throw new Error(`support collider identity conflict: ${collider.id}`);
+    }
     this.remove(collider.id);
     this.byCanonical.set(collider.canonicalId, collider);
     if (collider.sourceCanonicalId) {

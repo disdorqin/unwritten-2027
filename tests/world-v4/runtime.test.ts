@@ -1319,6 +1319,24 @@ test('R04 repeated placements have unique canonical IDs and independent unmount'
   assert.equal(support.findByCanonical(a.floors[0].sourceCanonicalId!)?.id, b.floors[0].id);
 });
 
+test('A15 support collider IDs reject cross-owner replacement but allow same-placement state updates', () => {
+  const support = new SupportIndex();
+  const original = { id: 'shared-collider-id', canonicalId: 'asset:door-leaf', sourceCanonicalId: 'asset',
+    domainId: 'sky', chunkId: 'sky-east', instanceId: 'door-placement-a', roomId: 'entry', layerId: 'ground',
+    footprint: { west: 0, east: 1, south: 0, north: 1 }, topH: 2, bottomH: 0, walkable: false };
+  support.insert(original);
+  assert.throws(() => support.insert({ ...original, domainId: 'town', chunkId: 'town-core',
+    instanceId: 'unrelated-placement', topH: 99 }), /support collider identity conflict/,
+  'an unrelated domain/placement cannot steal an existing collider lease by reusing its ID');
+  assert.equal(support.bodyBlocked({ east: 0.5, north: 0.5, radius: 0.1, standH: 0, domainId: 'sky' }), true,
+    'rejected collision leaves the original blocker queryable');
+  support.insert({ ...original, footprint: { west: 2, east: 3, south: 2, north: 3 } });
+  assert.equal(support.bodyBlocked({ east: 0.5, north: 0.5, radius: 0.1, standH: 0, domainId: 'sky' }), false,
+    'same canonical placement can still atomically replace a dynamic geometry state');
+  assert.equal(support.bodyBlocked({ east: 2.5, north: 2.5, radius: 0.1, standH: 0, domainId: 'sky' }), true);
+  assert.equal(support.size, 1);
+});
+
 test('K06 room/layer placement scope binds legacy unscoped sidecars without overriding sidecar subscopes', () => {
   const sidecar = parseCollisionSidecar({
     schemaVersion: 2, assetId: 'uw.fixture.house', source: 'room-scope-fixture',
@@ -1430,6 +1448,35 @@ test('A15 failed collision commit restores the mounted source visuals and S', as
   assert.equal(d.support.query({ east: 230, north: 470, heightH: 6, maxDrop: 2 })?.colliderId, beforeFloor?.colliderId,
     'the exact source floor remains queryable');
   externalRelease();
+});
+
+test('A15 collision commit conflict rollback never releases the conflicting owner lease', async () => {
+  const uri = 'collision/atomic-owner-source.json';
+  const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]) });
+  d.loader.index(miniRegistry({ collisionUri: uri }));
+  assert.equal((await d.loader.mountChunk('town-core')).state, 'mounted');
+  const slot = d.loader.getSlot('town-core')! as unknown as { mounted: Record<string, unknown>; state: string };
+  const previous = slot.mounted;
+  const beforeSupport = d.support.size;
+  const external = { id: 'externally-owned-id', canonicalId: 'external:wall', sourceCanonicalId: 'external',
+    domainId: 'sky', chunkId: 'sky-east', instanceId: 'external-placement', roomId: 'hall', layerId: 'ground',
+    footprint: { west: 40, east: 41, south: 40, north: 41 }, topH: 2, bottomH: 0, walkable: false };
+  d.support.insert(external);
+  const stage = { chunkId: 'town-core', lod: 1, roots: [new Entity('conflicting-tier')], entities: [],
+    colliders: [{ ...external, domainId: 'town', chunkId: 'town-core', instanceId: 'town-placement' }],
+    supportSurfaces: [], surfaceLeases: [], loads: [] };
+  const internals = d.loader as unknown as {
+    atomicSwap: (target: unknown, candidate: unknown, generation: number) => void;
+    rollback: (candidate: unknown) => void;
+  };
+  assert.throws(() => internals.atomicSwap(slot, stage, 101), /support collider identity conflict/);
+  internals.rollback(stage);
+  assert.equal(slot.mounted, previous, 'source tier remains the mounted tier');
+  assert.equal(d.support.size, beforeSupport + 1, 'the failed stage leaves only original S plus the independent owner');
+  assert.equal(d.support.bodyBlocked({ east: 40.5, north: 40.5, radius: 0.1, standH: 0, domainId: 'sky' }), true,
+    'failed rollback cannot remove the colliding external owner entry');
+  assert.equal(d.support.bodyBlocked({ east: 230, north: 470, radius: 0.1, standH: 5.5, domainId: 'town' }), true,
+    'restored source S remains queryable');
 });
 
 test('R02 unmount + re-entry has no scene/support leak', async () => {
