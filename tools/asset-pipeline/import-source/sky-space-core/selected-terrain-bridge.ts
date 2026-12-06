@@ -37,8 +37,10 @@ export function bindSelectedTerrain<S extends SelectedSiteRef>(provider:Selected
  if(key[2]!==b.site.site||key[4]!==b.site.sourceDigest||family[0]!=='cosmos'||family[2].radius!==b.radiusM||family[2].id!==({red:'red-gravel',garden:'floating-garden',silent:'silent-signal'}[b.body])||
  JSON.stringify([key[15],key[16],key[17],key[18]])!==JSON.stringify([b.anchor,b.east,b.north,b.up]))throw Error('site frame/identity mismatch');
  const anchor=[...b.anchor] as V,east=[...b.east] as V,north=[...b.north] as V,up=[...b.up] as V;
- const epoch=b.selectionRevision,radius=b.radiusM,site=b.site,siteKey=site.selectionKey,siteHash=site.meshHash,siteGeneration=site.generation;
- const read=()=>{const l=readLease();return l&&l.siteActive===true&&l.selectionRevision===epoch?l:undefined;};
+ const epoch=b.selectionRevision,radius=b.radiusM,site=b.site,siteKey=site.selectionKey,siteHash=site.meshHash,siteGeneration=site.generation,siteId=site.site,siteSource=site.sourceDigest;
+ // The C provider keys bindings by the original site object. Keep that
+ // reference, but fail closed if its identity or the committed lease changes.
+ const read=()=>{if(site.selectionKey!==siteKey||site.meshHash!==siteHash||site.generation!==siteGeneration||site.site!==siteId||site.sourceDigest!==siteSource)return;const l=readLease();return l&&l.siteActive===true&&l.selectionRevision===epoch?l:undefined;};
  const chartPoint=(p:ENH):V=>anchor.map((x,i)=>x+(p[0]-64)*east[i]+(p[1]-64)*north[i]+p[2]*up[i]) as V;
  function query(direction:V){
   if(!finite(direction)||len(direction)<=0||!Number.isFinite(len(direction))||!read())return;
@@ -56,8 +58,11 @@ export function bindSelectedTerrain<S extends SelectedSiteRef>(provider:Selected
   queryChart(p:ENH){if(!finite(p))return;return query(chartPoint(p));},
   probeCorridor(from:V,to:V){
    const a=query(from),z=query(to);if(!a||!z)return;
-   const r=provider.probeSegment(site,from,to);
-   if(!r||!read()||r.selectionRevision!==epoch||r.mountAllowed!==false||!Number.isSafeInteger(r.samples)||r.samples<2||!Number.isFinite(r.maxStepM)||r.maxStepM<0||r.maxStepM>.18||!Number.isFinite(r.maxSlopeDegrees)||r.maxSlopeDegrees<0||r.maxSlopeDegrees>30)return;
+   const r=provider.probeSegment(site,from,to),lease=read();
+   // An endpoint V/S lease may have been withdrawn while a segment was
+   // computed even when the selection revision is unchanged. Never return
+   // a walkable corridor using those stale endpoint witnesses.
+   if(!r||!lease||!lease.ownerReady(a.identity)||!lease.ownerReady(z.identity)||!read()||r.selectionRevision!==epoch||r.mountAllowed!==false||!Number.isSafeInteger(r.samples)||r.samples<2||!Number.isFinite(r.maxStepM)||r.maxStepM<0||r.maxStepM>.18||!Number.isFinite(r.maxSlopeDegrees)||r.maxSlopeDegrees<0||r.maxSlopeDegrees>30)return;
    return {from:a,to:z,...r,terrainOnly:true as const,requiresBodyClearance:true as const};
   },mountAllowed:false as const};
 }

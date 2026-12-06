@@ -50,6 +50,13 @@ test('actual C17 selected X01 terrain consumed by D on one immutable lease epoch
   assert.equal(bridge.probeCorridor(local.pointAt(0),local.pointAt(1)),undefined);
   assert.equal(bridge.probeCorridor(local.pointAt(.5),local.pointAt(.5,.2)),undefined);
   allow=false;assert.equal(bridge.queryChart(ground),undefined);allow=true;
+  // The actual C segment runs, then its endpoint leases are withdrawn
+  // without changing the epoch. The D bridge must reject that result.
+  const from=local.pointAt(.1),to=local.pointAt(.101);assert(bridge.probeCorridor(from,to));let segmentRan=false;
+  const withdrawn=bindSelectedTerrain({...provider,probeSegment:(...args:any[])=>{const r=provider.probeSegment(...args);assert(r);segmentRan=true;allow=false;return r;}},binding,read);
+  assert.equal(withdrawn.probeCorridor(from,to),undefined);assert(segmentRan);allow=true;
+  const oldGeneration=site.generation;site.generation++;assert.equal(bridge.queryChart(ground),undefined);assert.equal(bridge.probeCorridor(local.pointAt(.1),local.pointAt(.101)),undefined);site.generation=oldGeneration;
+  assert(bridge.queryChart(ground));
   readRevision++;assert.equal(bridge.queryChart(ground),undefined);readRevision--;
   assert.throws(()=>bindSelectedTerrain(provider,{...binding,radiusM:4200},read));assert.throws(()=>bindSelectedTerrain(provider,{...binding,anchor:input.anchor.map((x:number)=>x+1)},read));
   const rollback=sel.deactivateSite(site.site,3,0);assert.equal(provider.query(input.up)?.kind,'native');assert.equal(bridge.queryChart(ground),undefined);assert.equal(bridge.probeCorridor(local.pointAt(.1),local.pointAt(.101)),undefined);
