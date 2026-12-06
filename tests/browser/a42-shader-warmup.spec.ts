@@ -27,6 +27,7 @@ test('A42 performs a real one-shot PlayCanvas render after first streamed visual
       triangles: summary.triangles,
       vramBytes: summary.vramBytes,
       vramEstimatedBytes: summary.vramEstimatedBytes,
+      vramBreakdownEstimatedBytes: summary.vramBreakdownEstimatedBytes,
       gpuSamples: summary.gpuSamples,
       residency: summary.residency,
       assetLoad: summary.assetLoad,
@@ -50,6 +51,11 @@ test('A42 performs a real one-shot PlayCanvas render after first streamed visual
   expect(result.shaderWarmup.q2.unknownInputCount).toBeGreaterThanOrEqual(result.shaderWarmup.q2.unknownInputs.length);
   expect(result.shaderWarmup.q2.unknownInputs.length).toBeLessThanOrEqual(64);
   expect(result.postWarmupFrames).toBeGreaterThan(0);
+  expect(Object.keys(result.vramBreakdownEstimatedBytes)).toEqual(
+    ['textures', 'vertexBuffers', 'indexBuffers', 'uniformBuffers', 'storageBuffers']);
+  for (const bytes of Object.values(result.vramBreakdownEstimatedBytes) as Array<number | null>) {
+    if (bytes !== null) expect(bytes).toBeGreaterThanOrEqual(0);
+  }
   expect(result.residency.loadedContainers).toBeGreaterThan(0);
   expect(result.residency.liveInstances).toBeGreaterThan(0);
   expect(result.residency.encodedResourceBytes).toBeGreaterThan(0);

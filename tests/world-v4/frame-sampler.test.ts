@@ -7,7 +7,9 @@ test('A41 samples engine tick/update/render/GPU/memory separately at frameend an
   const listeners = new Map<string, () => void>();
   const stats = {
     frameTime: 16.75, cpuUpdateTime: 4.25, cpuRenderTime: 2.5, gpuFrameTime: 3.125,
-    drawCallCount: 44, primitiveCount: 128_000, vramTotalBytes: 8_192,
+    drawCallCount: 44, primitiveCount: 128_000, vramTotalBytes: 8_192, vramTextureBytes: 4_096,
+    vramVertexBufferBytes: 2_048, vramIndexBufferBytes: 1_024, vramUniformBufferBytes: 768,
+    vramStorageBufferBytes: 256,
   };
   const profiler = { enabled: false };
   const app = {
@@ -34,6 +36,9 @@ test('A41 samples engine tick/update/render/GPU/memory separately at frameend an
   assert.equal(first.triangles, 128_000);
   assert.equal(first.vramBytes, 8_192);
   assert.equal(first.vramEstimatedBytes, 8_192, 'PlayCanvas VRAM stats are estimates, not hardware allocation proofs');
+  assert.deepEqual(first.vramBreakdownEstimatedBytes,
+    { textures: 4_096, vertexBuffers: 2_048, indexBuffers: 1_024, uniformBuffers: 768, storageBuffers: 256 },
+    'exposes PlayCanvas per-resource-class estimates without relabeling them as physical allocation');
   assert.equal(first.targetEvaluable, true);
   assert.equal(first.q2.frame.phases.loading, 1);
   assert.equal(first.q2.frame.gpu.matched, 0, 'asynchronous GPU timing is not assigned to an unproven frame id');

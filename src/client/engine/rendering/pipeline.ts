@@ -50,6 +50,8 @@ export interface FrameSample {
   triangles: number | null;
   /** PlayCanvas GPU-resource estimate, not an OS/device allocation query. */
   vramEstimatedBytes: number | null;
+  vramBreakdownEstimatedBytes: { textures: number | null; vertexBuffers: number | null;
+    indexBuffers: number | null; uniformBuffers: number | null; storageBuffers: number | null };
   /** Backward-compatible alias for vramEstimatedBytes. */
   vramBytes: number | null;
   t: number;
@@ -72,6 +74,7 @@ export interface PerfSummary {
   triangles: number | null;
   /** Last PlayCanvas GPU-resource estimate, not a device allocation query. */
   vramEstimatedBytes: number | null;
+  vramBreakdownEstimatedBytes: FrameSample['vramBreakdownEstimatedBytes'];
   vramBytes: number | null;
   /** True PC 60FPS / mobile 30FPS gate can only be judged on real hardware. */
   targetEvaluable: boolean;
@@ -420,6 +423,8 @@ export class FrameSampler {
     const stats = this.app.stats as unknown as {
       frameTime?: number; cpuUpdateTime?: number; cpuRenderTime?: number; gpuFrameTime?: number;
       drawCallCount?: number; primitiveCount?: number; vramTotalBytes?: number;
+      vramTextureBytes?: number; vramVertexBufferBytes?: number; vramIndexBufferBytes?: number;
+      vramUniformBufferBytes?: number; vramStorageBufferBytes?: number;
     };
     const finite = (value: number | undefined): number | null =>
       typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
@@ -443,6 +448,13 @@ export class FrameSampler {
       draws,
       triangles,
       vramEstimatedBytes: finite(stats.vramTotalBytes),
+      vramBreakdownEstimatedBytes: {
+        textures: finite(stats.vramTextureBytes),
+        vertexBuffers: finite(stats.vramVertexBufferBytes),
+        indexBuffers: finite(stats.vramIndexBufferBytes),
+        uniformBuffers: finite(stats.vramUniformBufferBytes),
+        storageBuffers: finite(stats.vramStorageBufferBytes),
+      },
       vramBytes: finite(stats.vramTotalBytes),
       t: performance.now(),
     });
@@ -511,6 +523,9 @@ export class FrameSampler {
       draws: last?.draws ?? 0,
       triangles: last?.triangles ?? null,
       vramEstimatedBytes: last?.vramEstimatedBytes ?? null,
+      vramBreakdownEstimatedBytes: last?.vramBreakdownEstimatedBytes ?? {
+        textures: null, vertexBuffers: null, indexBuffers: null, uniformBuffers: null, storageBuffers: null,
+      },
       vramBytes: last?.vramEstimatedBytes ?? null,
       targetEvaluable: software === false,
       q2: { frame: frameWindow, stage: stageWindow, capabilities,
