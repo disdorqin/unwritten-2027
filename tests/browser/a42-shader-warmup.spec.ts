@@ -40,6 +40,14 @@ test('A42 performs a real one-shot PlayCanvas render after first streamed visual
   });
   expect(result.shaderWarmup.cameraCount).toBeGreaterThan(0);
   expect(result.shaderWarmup.renderCpuMs).not.toBeNull();
+  expect(result.shaderWarmup.q2).toBeDefined();
+  expect(['webgl2', 'webgpu', 'unknown']).toContain(result.shaderWarmup.q2.backend);
+  expect(result.shaderWarmup.q2.variants).toBeGreaterThanOrEqual(0);
+  expect(result.shaderWarmup.q2.ready + result.shaderWarmup.q2.failed + result.shaderWarmup.q2.unverifiable)
+    .toBeLessThanOrEqual(result.shaderWarmup.q2.variants);
+  expect(result.shaderWarmup.q2.scheduledSteps).toBeGreaterThanOrEqual(0);
+  expect(result.shaderWarmup.q2.scheduledSteps).toBeLessThanOrEqual(result.shaderWarmup.q2.variants * 2 + 1,
+    'one frame-budget step can dispatch a variant and a later step can collect its async completion');
   expect(result.postWarmupFrames).toBeGreaterThan(0);
   expect(result.residency.loadedContainers).toBeGreaterThan(0);
   expect(result.residency.liveInstances).toBeGreaterThan(0);

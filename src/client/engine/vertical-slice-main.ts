@@ -109,6 +109,11 @@ function renderDiag(s: SliceState): void {
     + `last=${queue?.completed ?? 0}/${queue?.failures.length ?? 0}`;
   const warm = s.shaderWarmup;
   diag.innerHTML += `\nshader-warmup: ${warm ? `${warm.status} cameras=${warm.cameraCount} draws=${warm.draws ?? 'n/a'} cpu=${warm.renderCpuMs?.toFixed(2) ?? 'n/a'}ms` : 'pending'}`;
+  if (warm?.q2) diag.innerHTML += `\nQ2 shader-port: backend=${warm.q2.backend} renderer=${warm.q2.renderer ?? 'unknown'} `
+    + `variants=${warm.q2.variants} ready=${warm.q2.ready} failed=${warm.q2.failed} `
+    + `unverifiable=${warm.q2.unverifiable} skipped=${warm.q2.skipped} steps=${warm.q2.scheduledSteps} `
+    + `unknown=${warm.q2.unknownInputs.length} software=${warm.q2.software === null ? 'unknown' : warm.q2.software} `
+    + `realReady=${warm.q2.realReady}`;
   const q2 = s.sampler.summarize(s.host.backend, s.render.software).q2;
   diag.innerHTML += `\nQ2 local: ${q2.frame.phases.active} active/${q2.frame.phases.loading} loading/${q2.frame.phases.hidden} hidden; `
     + `staging n=${q2.stage.stages.staging?.count ?? 0} gpuPaired=${q2.frame.gpu.matched}; ${q2.assessment.kind}`;
@@ -606,7 +611,9 @@ async function main(): Promise<void> {
             // Warm actual loaded scene materials through PlayCanvas' one-shot
             // frame loop before beginning the measured gameplay sample window.
             const endWarmupLoading = sampler.beginLoading();
-            void render.warmShaders([camera]).then(result => {
+            void render.warmShaders([camera], (id, run, signal) => streaming.scheduleFrameTask({
+              id, priority: 5, bytes: 0, estimatedMs: 0.05, signal, run,
+            })).then(result => {
               state.shaderWarmup = result;
               endWarmupLoading();
               sampler.reset();

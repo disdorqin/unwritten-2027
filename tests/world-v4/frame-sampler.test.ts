@@ -98,7 +98,11 @@ test('A42 schedules one real PlayCanvas loop render for shader warmup and restor
   assert.equal(app.autoRender, false);
   assert.equal(app.renderNextFrame, true, 'asks the normal PlayCanvas frame loop for one render');
   listeners.get('frameend')?.();
-  assert.deepEqual(await promise, { status: 'rendered', cameraCount: 1, renderCpuMs: 2.75, draws: 12 });
+  const result = await promise;
+  assert.deepEqual({ status: result.status, cameraCount: result.cameraCount, renderCpuMs: result.renderCpuMs, draws: result.draws },
+    { status: 'rendered', cameraCount: 1, renderCpuMs: 2.75, draws: 12 });
+  assert.equal(result.q2?.backend, 'unknown', 'unknown graphics-device identity is preserved, not guessed');
+  assert.equal(result.q2?.realReady, false);
   assert.equal(app.autoRender, true);
   assert.equal(app.renderNextFrame, false);
   assert.equal(listeners.has('frameend'), false);

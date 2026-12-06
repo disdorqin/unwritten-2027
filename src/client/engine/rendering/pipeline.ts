@@ -13,6 +13,7 @@ import {
   StandardMaterial,
   Color,
   LIGHTTYPE_DIRECTIONAL,
+  SEMANTIC_TEXCOORD1,
   type Application,
   type Entity,
   type GraphicsDevice,
@@ -22,6 +23,10 @@ import { FrameWindow, type SamplePhase } from '../diagnostics/q2/frame-window';
 import { StageWindow } from '../diagnostics/q2/stage-window';
 import { detectTimingCapabilities, type TimingCapabilities } from '../diagnostics/q2/capabilities';
 import { assessBottleneck, formatLocalReport, type BottleneckAssessment } from '../diagnostics/q2/report';
+import { detectPcCapabilities, inventoryFromScene, PcShaderCompilePort, WebglProgramProbe,
+  type PcGraphicsDevicePort, type PcSceneMaterialPort } from './q2/pc-shader-adapter';
+import { createWarmupSession, planWarmup, requestWarmupCancel, stepWarmup,
+  type WarmupSession } from './q2/shader-warmup';
 import type { BatchDescriptor } from '../../../../tools/voxel-tavern/town-blockout/engine-perf/rendering/batching';
 
 export interface RenderProfile {
@@ -80,6 +85,159 @@ export interface ShaderWarmupResult {
   cameraCount: number;
   renderCpuMs: number | null;
   draws: number | null;
+  q2?: Q2ShaderEvidenceSummary;
+}
+
+export interface Q2ShaderEvidenceSummary {
+  backend: 'webgl2' | 'webgpu' | 'unknown';
+  renderer: string | null;
+  software: boolean | null;
+  variants: number;
+  ready: number;
+  failed: number;
+  unverifiable: number;
+  skipped: number;
+  scheduledSteps: number;
+  realReady: boolean;
+  unknownInputs: readonly string[];
+  versionMismatches: readonly string[];
+}
+
+export type ScheduleShaderEvidenceStep = (id: string, run: () => void, signal: AbortSignal) => Promise<void>;
+
+type Q2ShaderPortDevice = PcGraphicsDevicePort & { renderer?: string; gl?: WebGL2RenderingContext | null;
+  extParallelShaderCompile?: { COMPLETION_STATUS_KHR: number } | null };
+
+/** Enumerate only shader programs attached to actual mounted PlayCanvas render/model components. */
+function inspectRenderedMaterials(app: Application): { materials: PcSceneMaterialPort[];
+  programsByMaterial: Map<string, Set<WebGLProgram>>; chunksVersion: string | null;
+  glslCustomChunks: boolean; wgslCustomChunks: boolean } {
+  const root = app.root as unknown as { findComponents?: (type: string) => unknown[] } | undefined;
+  const components = [...(root?.findComponents?.('render') ?? []), ...(root?.findComponents?.('model') ?? [])] as unknown as Array<{
+    meshInstances?: Array<Record<string, any>>;
+    model?: { meshInstances?: Array<Record<string, any>> };
+  }>;
+  const seen = new Set<object>();
+  const materials: PcSceneMaterialPort[] = [];
+  const programsByMaterial = new Map<string, Set<WebGLProgram>>();
+  const customVersions: string[] = [];
+  let customCount = 0;
+  let glslCustomChunks = true;
+  let wgslCustomChunks = true;
+  const sceneLightCount = (app.scene as unknown as { lights?: unknown[] }).lights?.length;
+  for (const component of components) {
+    for (const instance of component.meshInstances ?? component.model?.meshInstances ?? []) {
+      if (!instance || seen.has(instance)) continue;
+      seen.add(instance);
+      const material = instance.material as Record<string, any> | undefined;
+      if (!material) continue;
+      const materialId = `mesh-instance:${String(instance.id ?? materials.length)}:material:${String(material.id ?? material.name ?? 'unnamed')}`;
+      const formatElements = instance.mesh?.vertexBuffer?.format?.elements as Array<{ semantic?: string }> | undefined;
+      const hasUv1 = formatElements?.some((element) => element.semantic === SEMANTIC_TEXCOORD1) === true;
+      const features: string[] = [];
+      if (instance.instancingData) features.push('instancing');
+      if (instance.skinInstance) features.push('skin');
+      if (instance.morphInstance) features.push('morph');
+      if (hasUv1) features.push('uv2');
+      if (material.lightMap) features.push('lightmap');
+      const textureSlots = ['diffuseMap', 'normalMap', 'emissiveMap', 'opacityMap', 'metalnessMap', 'aoMap', 'lightMap']
+        .filter((key) => material[key] != null);
+      const customChunks = material.hasShaderChunks === true;
+      if (customChunks) {
+        customCount++;
+        const version = material.shaderChunksVersion;
+        customVersions.push(typeof version === 'string' ? version : 'unknown');
+        glslCustomChunks &&= (material.shaderChunks?.glsl?.size ?? 0) > 0;
+        wgslCustomChunks &&= (material.shaderChunks?.wgsl?.size ?? 0) > 0;
+      }
+      const alpha = typeof material.alphaTest === 'number' && material.alphaTest > 0
+        ? 'test' : typeof material.blendType === 'number' ? (material.blendType === 0 ? 'opaque' : 'blend') : 'unknown';
+      materials.push({ materialId, pass: 'unknown', alpha,
+        lightCount: Number.isFinite(sceneLightCount) ? sceneLightCount! : 0,
+        shadows: app.scene.lighting?.shadowsEnabled === true,
+        clusteredLighting: app.scene.clusteredLightingEnabled === true,
+        vertexFeatures: features, textureSlots, customChunks,
+      });
+      const programSet = new Set<WebGLProgram>();
+      const shaderCache = instance._shaderCache;
+      if (shaderCache && typeof shaderCache.values === 'function') {
+        for (const cached of shaderCache.values() as Iterable<Record<string, any>>) {
+          const program = cached?.shader?.impl?.glProgram as WebGLProgram | undefined;
+          if (program) programSet.add(program);
+        }
+      }
+      programsByMaterial.set(materialId, programSet);
+    }
+  }
+  const distinctVersions = [...new Set(customVersions)];
+  return { materials, programsByMaterial,
+    chunksVersion: customCount === 0 ? '2.24' : distinctVersions.length === 1 ? distinctVersions[0]! : null,
+    glslCustomChunks: customCount > 0 && glslCustomChunks,
+    wgslCustomChunks: customCount > 0 && wgslCustomChunks };
+}
+
+async function verifyRenderedQ2Shaders(app: Application, signal: AbortSignal,
+  scheduleStep?: ScheduleShaderEvidenceStep): Promise<Q2ShaderEvidenceSummary> {
+  const controller = new AbortController();
+  const abortFromOwner = () => controller.abort();
+  if (signal.aborted) controller.abort();
+  else signal.addEventListener('abort', abortFromOwner, { once: true });
+  const device = app.graphicsDevice as unknown as Q2ShaderPortDevice;
+  const inspected = inspectRenderedMaterials(app);
+  const caps = detectPcCapabilities(device, { shaderChunksVersion: inspected.chunksVersion,
+    hasGlslChunks: inspected.glslCustomChunks, hasWgslChunks: inspected.wgslCustomChunks });
+  const inventory = inventoryFromScene(inspected.materials, caps);
+  const programForVariant = new Map<string, WebGLProgram | null>();
+  for (const variant of inventory.variants) {
+    const programs = new Set<WebGLProgram>();
+    for (const id of variant.sourceMaterialIds) for (const program of inspected.programsByMaterial.get(id) ?? []) programs.add(program);
+    programForVariant.set(variant.key, programs.size === 1 ? [...programs][0]! : null);
+  }
+  const port = new PcShaderCompilePort({ backend: caps.backend,
+    parallelCompileAvailable: caps.parallelCompileAvailable,
+    createProbe: (variant) => {
+      const program = programForVariant.get(variant.key);
+      if (caps.backend === 'webgl2' && device.gl && program) return new WebglProgramProbe(device, program);
+      // There is no exact material→program mapping (or per-variant WebGPU submit
+      // trace). Keep the attempt visible but unverifiable instead of borrowing a
+      // different draw's currently-bound program.
+      return { isComplete: () => true, evidence: () => ({ linkStatus: null, submitted: false,
+        source: null, error: null }) };
+    },
+  });
+  const plan = planWarmup(inventory, port, { maxAttemptsPerStep: 1 });
+  let session: WarmupSession = createWarmupSession(plan);
+  let step = 0;
+  let scheduledSteps = 0;
+  const deadline = performance.now() + 8000;
+  try {
+    while (session.phase !== 'done' && session.phase !== 'cancelled' && !controller.signal.aborted && performance.now() < deadline) {
+      const advance = () => {
+        scheduledSteps += 1;
+        session = stepWarmup(session, plan, port, { remainingAttempts: 1 });
+      };
+      if (scheduleStep) {
+        let timeoutId: ReturnType<typeof setTimeout> | undefined;
+        const timedOut = await Promise.race([
+          scheduleStep(`q2-shader-evidence:${++step}`, advance, controller.signal).then(() => false),
+          new Promise<boolean>((resolve) => { timeoutId = setTimeout(() => resolve(true), Math.max(1, deadline - performance.now())); }),
+        ]);
+        if (timeoutId !== undefined) clearTimeout(timeoutId);
+        if (timedOut) { controller.abort(); break; }
+      }
+      else advance();
+    }
+  } catch { /* queue cancellation/teardown leaves pending variants unverifiable */ }
+  signal.removeEventListener('abort', abortFromOwner);
+  if (session.phase !== 'done' && !controller.signal.aborted) controller.abort();
+  if (session.phase !== 'done') session = requestWarmupCancel(session, port);
+  return { backend: caps.backend, renderer: caps.renderer, software: caps.software,
+    variants: plan.totalVariants,
+    ready: session.records.filter((record) => record.verdict === 'ready').length,
+    failed: session.records.filter((record) => record.verdict === 'failed').length,
+    unverifiable: session.records.filter((record) => record.verdict === 'unverifiable').length + Math.max(0, plan.totalVariants - session.records.length),
+    skipped: plan.skipped.length, scheduledSteps, realReady: session.realReady,
+    unknownInputs: [...inventory.unknownInputs], versionMismatches: [...inventory.versionMismatches] };
 }
 
 export function isSoftwareBackend(device: GraphicsDevice): boolean | null {
@@ -171,7 +329,7 @@ export class RenderPipeline {
    * of the scene before the measured window avoids charging long-frame shader
    * linking to the first gameplay frame. Uses the device's real program cache.
    */
-  warmShaders(cameras: Entity[]): Promise<ShaderWarmupResult> {
+  warmShaders(cameras: Entity[], scheduleEvidenceStep?: ScheduleShaderEvidenceStep): Promise<ShaderWarmupResult> {
     if (this.warmupPromise) return this.warmupPromise;
     const active = cameras.filter((entity) => entity.enabled && entity.camera?.enabled !== false);
     if (active.length === 0) return Promise.resolve({ status: 'skipped', cameraCount: 0, renderCpuMs: null, draws: null });
@@ -181,15 +339,19 @@ export class RenderPipeline {
     // program cache; it never calls app.render() beside the host render loop.
     const wasAutoRender = this.app.autoRender;
     const wasRenderNextFrame = this.app.renderNextFrame;
+    const evidenceAbort = new AbortController();
     this.warmupPromise = new Promise((resolve) => {
       let settled = false;
-      const finish = (result: ShaderWarmupResult) => {
-        if (settled) return;
-        settled = true;
+      const restoreRenderPolicy = (clearCancel = true) => {
         this.app.off('frameend', onFrameEnd);
         this.app.autoRender = wasAutoRender;
         this.app.renderNextFrame = wasRenderNextFrame;
-        this.cancelWarmup = null;
+        if (clearCancel) this.cancelWarmup = null;
+      };
+      const finish = (result: ShaderWarmupResult) => {
+        if (settled) return;
+        settled = true;
+        restoreRenderPolicy(false);
         this.warmupPromise = null;
         resolve(result);
       };
@@ -199,9 +361,15 @@ export class RenderPipeline {
           ? stats.cpuRenderTime : null;
         const draws = typeof stats.drawCallCount === 'number' && Number.isFinite(stats.drawCallCount) && stats.drawCallCount > 0
           ? stats.drawCallCount : null;
-        finish({ status: 'rendered', cameraCount: active.length, renderCpuMs, draws });
+        restoreRenderPolicy();
+        void verifyRenderedQ2Shaders(this.app, evidenceAbort.signal, scheduleEvidenceStep)
+          .then((q2) => finish({ status: 'rendered', cameraCount: active.length, renderCpuMs, draws, q2 }))
+          .catch(() => finish({ status: 'rendered', cameraCount: active.length, renderCpuMs, draws }));
       };
-      this.cancelWarmup = () => finish({ status: 'skipped', cameraCount: active.length, renderCpuMs: null, draws: null });
+      this.cancelWarmup = () => {
+        evidenceAbort.abort();
+        finish({ status: 'skipped', cameraCount: active.length, renderCpuMs: null, draws: null });
+      };
       this.app.on('frameend', onFrameEnd);
       this.app.autoRender = false;
       this.app.renderNextFrame = true;
