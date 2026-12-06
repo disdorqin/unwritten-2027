@@ -351,7 +351,7 @@ export class RenderPipeline {
       const finish = (result: ShaderWarmupResult) => {
         if (settled) return;
         settled = true;
-        restoreRenderPolicy(false);
+        restoreRenderPolicy();
         this.warmupPromise = null;
         resolve(result);
       };
@@ -361,7 +361,9 @@ export class RenderPipeline {
           ? stats.cpuRenderTime : null;
         const draws = typeof stats.drawCallCount === 'number' && Number.isFinite(stats.drawCallCount) && stats.drawCallCount > 0
           ? stats.drawCallCount : null;
-        restoreRenderPolicy();
+        // Keep the cancellation hook alive while Q2 evidence steps are still
+        // queued; destroy() must abort those tasks after the render completes.
+        restoreRenderPolicy(false);
         void verifyRenderedQ2Shaders(this.app, evidenceAbort.signal, scheduleEvidenceStep)
           .then((q2) => finish({ status: 'rendered', cameraCount: active.length, renderCpuMs, draws, q2 }))
           .catch(() => finish({ status: 'rendered', cameraCount: active.length, renderCpuMs, draws }));

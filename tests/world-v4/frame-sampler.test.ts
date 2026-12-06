@@ -108,3 +108,41 @@ test('A42 schedules one real PlayCanvas loop render for shader warmup and restor
   assert.equal(listeners.has('frameend'), false);
   pipeline.destroy();
 });
+
+test('A42 destroy aborts queued Q2 evidence after the one-shot frame and restores host state', async () => {
+  const listeners = new Map<string, () => void>();
+  const app = {
+    autoRender: true,
+    renderNextFrame: false,
+    stats: { cpuRenderTime: 2.75, drawCallCount: 12 },
+    graphicsDevice: { isWebGPU: true, isWebGL2: false, renderer: null },
+    root: { findComponents: (kind: string) => kind === 'render' ? [{ meshInstances: [{ id: 1,
+      material: { id: 1, blendType: 0, alphaTest: 0, hasShaderChunks: false },
+      mesh: { vertexBuffer: { format: { elements: [] } } } }] }] : [] },
+    scene: { clusteredLightingEnabled: false, lighting: { shadowsEnabled: false }, ambientLight: {}, exposure: 1 },
+    on: (event: string, callback: () => void) => { listeners.set(event, callback); },
+    off: (event: string, callback: () => void) => { if (listeners.get(event) === callback) listeners.delete(event); },
+  } as unknown as Application;
+  const pipeline = new RenderPipeline(app, { clusteredLighting: false, shadows: false, dayNight: false, weather: 'none', backend: 'test' });
+  let scheduleCalls = 0;
+  let pendingSignal: AbortSignal | undefined;
+  const promise = pipeline.warmShaders([{ enabled: true, camera: { enabled: true } } as unknown as import('playcanvas').Entity],
+    (_id, run, signal) => {
+      scheduleCalls += 1;
+      if (scheduleCalls === 1) { run(); return Promise.resolve(); }
+      pendingSignal = signal;
+      return new Promise<void>((_resolve, reject) => {
+        signal.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')), { once: true });
+      });
+    });
+  listeners.get('frameend')?.();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(scheduleCalls, 2, 'first queued evidence step dispatches a probe, second waits for its async completion');
+  pipeline.destroy();
+  const result = await promise;
+  assert.equal(result.status, 'skipped');
+  assert.equal(pendingSignal?.aborted, true, 'destroy aborts the remaining frame-budget work');
+  assert.equal(app.autoRender, true);
+  assert.equal(app.renderNextFrame, false);
+  assert.equal(listeners.has('frameend'), false);
+});
