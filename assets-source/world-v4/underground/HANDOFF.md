@@ -1,5 +1,8 @@
 # C 4.0 underground C6-fix offline handoff — 2026-12-05
 
+## 2026-12-06 independent D V2 closure
+D `76798e63` / geometry `be299f985`, AB `de7e5ceb`: C independently checks 73 source blobs, 12 actual GLBs, 18 hinges/wall seats, 54 fixed + 24 moving boxes, 87,120 conservative continuous sweep comparisons, 360 closed + 360 open rays; actual AB provider 264 colliders, 318/318 open support, 6/6 close/reclose, zero residual. Receipts `c6-pre/c06-donor-v2-final.json`, `c06-donor-v2-provider-receipt.txt`. The two real rotated first treads remain blocked 12/12 frames in the latest pinned AB walk simulator. No geometry enlargement or core edits; whole-house live control remains held. Reproduce `python tools/asset-pipeline/import-source/underground-c6-donor-v2-final.py` and `node --import tsx --test tests/world-v4/underground/c06-donor-v2-provider.test.mjs`.
+
 ## C12 final source audit, 2026-12-06
 [c12-final-source-audit.json](c6-pre/c12-final-source-audit.json): actual original detached source builders re-extracted, deep equal frozen selectors (river 18, city 7 including retained record, palace 26, mine 12), AB cd57638c9 source Git bytes unchanged, 36/36 original closed rays, 310 dependency byte checks. Both actual 94-chunk selection packets rebuilt; 90 unchanged, exact four owner replacements; 21 closed door instance poses and corresponding fixed source mesh hashes identical in both. Closed/open digest ae3f62a7.../ac67e631... (historical compiler), 2 targeted tests passed separately. No re-generation, no repeat whole-world route, historical open/door ray receipts not new claims. No old wall or mount changes.
 
