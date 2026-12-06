@@ -88,3 +88,4 @@
 
 ## 2026-12-06 D18 五设施室内—原生地形单控制器闭环
 - AB a04409488f9677871e7025a0762c879e7c9d75cb八源SHA，C c8531bf1c1537cbef12c19dbd521e3327c1fca2d唯一选面；同一个SupportIndex/LocalWalkSim从真实室内末端原接受脚位出发，D12 V2实际开叶/铰链S、原家具与室内S，与C17 chart/transition/native同epoch并存；五站六段连续往返，无重建主控制器/无teleport。21620帧/7131.629421m/97710地形查询（97660正常全部通过、50撤租拒绝）；正常零缺失、最大步差0.112990m、错域拒绝、释放0残留。室内实际脚位0.1µm序列与既有D12 V2几何证据逐值一致，室外全部轨迹SHA与既有D18通过结果逐位一致，5/5联合复验，见d18-five-facility-combined-intake.json。X02保留HOLD；只验证固定开门候选，非正式动态host/完整墙体覆盖/GPU/真机；mountAllowed=false。
+- D19 threshold-v2真实24三角位于原实舰AABB和径向外包内，最小AABB余量2.252m/径向余量11.993m，原19.561353m外包不增，AB编译开/闭快照相同X01实根[64,64,25.82]。d19-threshold-v2-hull-envelope-receipt。独立新图版本d19-real-berth-x01-threshold-v2，以926个真实AB接受脚位（旧930个理想测点不再作新证）回放同20Hz整航程154280tick/149274自由段/5936近段/零拒绝/同精确泊位/247源SHA；d19-threshold-v2-berth-voyage-receipt。保留旧航程证据。新资产外部包络不变不等于内部所有动力学实测；步行轨迹离线回放（原实际控制器150Hz采样，不伪称20Hz实时乘员）、正式host/权限仍无，mountAllowed=false。
