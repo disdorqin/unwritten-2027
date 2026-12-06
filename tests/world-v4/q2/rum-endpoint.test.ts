@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
+import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import { createTelemetryReceiver, validateTelemetryBody } from '../../../src/client/engine/diagnostics/q2/rum-endpoint';
+import { createRollingNdjsonSink, createRumHttpRoute } from '../../../src/server/diagnostics/rum-ndjson-sink';
 
 function envelope(seq = 1, type = 'frame_window', nonce = 'nonce-1'): string {
   return JSON.stringify({
@@ -58,4 +63,67 @@ test('Q2-06 severe incident cap and origin allowlist are enforced without touchi
   receiver.reset();
   assert.equal(receiver.aggregate().length, 0);
   assert.equal(receiver.stats().accepted, 0);
+});
+
+test('A47 local NDJSON sink persists only allowlisted aggregates and rotates bounded files asynchronously', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'uw4-rum-sink-'));
+  try {
+    const filePath = join(directory, 'runtime.ndjson');
+    const receiver = createTelemetryReceiver({ maxAggregateLines: 10 });
+    const sink = createRollingNdjsonSink(receiver, { filePath, maxFileBytes: 256, maxFiles: 2, maxQueuedLines: 4 });
+    for (let seq = 1; seq <= 4; seq++) {
+      assert.equal(sink.handle(req(envelope(seq, 'frame_window', 'local-run'))).status, 204);
+    }
+    await sink.flush();
+    const files = (await readdir(directory)).filter((name) => name.startsWith('runtime.ndjson'));
+    assert.ok(files.length <= 2, 'rotation retains only the active file and one bounded prior file');
+    assert.ok(files.includes('runtime.ndjson'));
+    const rows = (await Promise.all(files.map((name) => readFile(join(directory, name), 'utf8'))))
+      .flatMap((contents) => contents.split(/\r?\n/).filter(Boolean).map((line) => JSON.parse(line) as Record<string, unknown>));
+    assert.ok(rows.length > 0 && rows.length <= 4, 'retained rolling files contain only complete JSONL records');
+    assert.ok(rows.every((row) => row.type === 'frame_window' && row.domainGroup === 'town'));
+    const joined = rows.map((row) => JSON.stringify(row)).join('\n');
+    assert.doesNotMatch(joined, /nonce|exactPos|token|cookie|192\.168|"samples":/,
+      'disk records contain neither identifiers nor raw sample values');
+    assert.deepEqual(sink.stats(), { queued: 0, written: 4, dropped: 0, writeErrors: 0, closed: false });
+    await sink.close();
+    assert.equal(sink.handle(req(envelope(5, 'frame_window', 'local-run'))).status, 503);
+    assert.equal(sink.stats().closed, true);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('A47 composable HTTP route accepts bounded same-origin POSTs and rejects oversized bodies', async () => {
+  const directory = await mkdtemp(join(tmpdir(), 'uw4-rum-http-'));
+  const server = createServer();
+  try {
+    const receiver = createTelemetryReceiver({ allowedOrigins: ['http://127.0.0.1'] });
+    const sink = createRollingNdjsonSink(receiver, { filePath: join(directory, 'runtime.ndjson') });
+    const route = createRumHttpRoute(sink, { maxBodyBytes: 2_048 });
+    server.on('request', (request, response) => {
+      if (route.matches(request)) void route.handle(request, response);
+      else response.writeHead(404).end();
+    });
+    await new Promise<void>((resolve, reject) => {
+      server.once('error', reject);
+      server.listen(0, '127.0.0.1', () => { server.off('error', reject); resolve(); });
+    });
+    const address = server.address();
+    assert.ok(address && typeof address === 'object');
+    const url = `http://127.0.0.1:${address.port}/__uw4/rum`;
+    const accepted = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', origin: 'http://127.0.0.1' }, body: envelope() });
+    assert.equal(accepted.status, 204);
+    const rejected = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ tooLarge: 'x'.repeat(3_000) }) });
+    assert.equal(rejected.status, 413);
+    const method = await fetch(url, { method: 'GET' });
+    assert.equal(method.status, 405);
+    assert.equal(receiver.stats().accepted, 1, 'oversized and wrong-method requests never reach the receiver');
+    await sink.close();
+  } finally {
+    server.closeAllConnections();
+    if (server.listening) await new Promise<void>((resolve) => server.close(() => resolve()));
+    await rm(directory, { recursive: true, force: true });
+  }
 });
