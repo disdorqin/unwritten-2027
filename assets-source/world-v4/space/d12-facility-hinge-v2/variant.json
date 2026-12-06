@@ -1,0 +1,52 @@
+{
+  "schema": "uw.d12.facility-hinge-v2",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "all six original facilities; exclusive revision, do not stack old leaf",
+  "parts": "assets-source/world-v4/space/d12-facility-hinge-v2/parts.json",
+  "partsSha256": "e3d3c6982c029e1abfe610572fa7c905c8049811b56fec421428caecb4e127fd",
+  "assets": [
+    {
+      "key": "fixed-hinge",
+      "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+      "uri": "/models/world-v4/space/d12-facility-hinge-v2/fixed-hinge.gltf",
+      "sha256": "92548593b1aef640178e2573635bb7978813d8d9b7ab8096311ba04ecd9c73d0",
+      "sidecar": "assets-source/world-v4/space/d12-facility-hinge-v2/fixed-hinge.support.json",
+      "sidecarSha256": "d3918bcc6e8b7c872678daed9a1f8c42f1b73d440b9d68fe98e60e566c5e72a4",
+      "placement": "original closed leaf ENH origin, static"
+    },
+    {
+      "key": "moving-hinge",
+      "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+      "uri": "/models/world-v4/space/d12-facility-hinge-v2/moving-hinge.gltf",
+      "sha256": "af6ea6e8ea462ac73a65672ea390dfb09f54c9304f15890c5248a58bbaef69c9",
+      "sidecar": "assets-source/world-v4/space/d12-facility-hinge-v2/moving-hinge.support.json",
+      "sidecarSha256": "5a1d9e79f2de4eb61830f04259170b3be57e6bd96a34b886e14400146962a431",
+      "placement": "same exact transform as revised leaf"
+    }
+  ],
+  "leafSourceSha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+  "closedOffsetENH": [
+    0,
+    -0.18,
+    0
+  ],
+  "openOffsetENH": [
+    -1.3,
+    -1.48,
+    0
+  ],
+  "pivotRelativeOriginalENH": [
+    -1.3,
+    -0.18,
+    0
+  ],
+  "openRotationENH": [
+    0,
+    0,
+    -0.7071067811865476,
+    0.7071067811865476
+  ],
+  "sourceD": "42afbe499f3ae8589d2d5dd123a2da272cdbe9fb",
+  "requiresFormalContainerAndHost": true
+}

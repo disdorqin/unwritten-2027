@@ -1,0 +1,108 @@
+{
+  "site": "candidate-x01",
+  "shiftM": 0.18,
+  "hingeOffsetM": 0.1,
+  "newHingeIncluded": true,
+  "fixedAttachments": 4,
+  "status": "PASS",
+  "poseChecks": 237732,
+  "discreteContacts": 0,
+  "continuousEnvelopeContacts": 0,
+  "maxOverlapM2": 0,
+  "maxEnvelopeOverlapM2": 0,
+  "minimumGapM": 0.0038578643762690506,
+  "worst": null,
+  "components": [
+    {
+      "component": 0,
+      "radiusM": 2.5007199439876606,
+      "continuousPaddingM": 0.002204122832990079,
+      "obstacles": 18
+    },
+    {
+      "component": 1,
+      "radiusM": 2.3816079555662113,
+      "continuousPaddingM": 0.0020991385659742206,
+      "obstacles": 17
+    },
+    {
+      "component": 2,
+      "radiusM": 2.3273697360855508,
+      "continuousPaddingM": 0.0020513334727011996,
+      "obstacles": 7
+    },
+    {
+      "component": 3,
+      "radiusM": 0.05374011537017764,
+      "continuousPaddingM": 0.000047376168657366165,
+      "obstacles": 10
+    },
+    {
+      "component": 4,
+      "radiusM": 0.05374011537017764,
+      "continuousPaddingM": 0.000047376168657366165,
+      "obstacles": 10
+    },
+    {
+      "component": 5,
+      "radiusM": 0.042047592083257285,
+      "continuousPaddingM": 0.00003707048068161124,
+      "obstacles": 10
+    },
+    {
+      "component": 6,
+      "radiusM": 0.042047592083257285,
+      "continuousPaddingM": 0.00003707048068161124,
+      "obstacles": 10
+    },
+    {
+      "component": 7,
+      "radiusM": 0.19085072700935665,
+      "continuousPaddingM": 0.0001682242650899763,
+      "obstacles": 10
+    },
+    {
+      "component": 8,
+      "radiusM": 0.05374011537017764,
+      "continuousPaddingM": 0.000047376168657366165,
+      "obstacles": 8
+    },
+    {
+      "component": 9,
+      "radiusM": 0.05374011537017764,
+      "continuousPaddingM": 0.000047376168657366165,
+      "obstacles": 8
+    },
+    {
+      "component": 10,
+      "radiusM": 0.042047592083257285,
+      "continuousPaddingM": 0.00003707048068161124,
+      "obstacles": 8
+    },
+    {
+      "component": 11,
+      "radiusM": 0.042047592083257285,
+      "continuousPaddingM": 0.00003707048068161124,
+      "obstacles": 8
+    },
+    {
+      "component": 12,
+      "radiusM": 0.19085072700935665,
+      "continuousPaddingM": 0.0001682242650899763,
+      "obstacles": 8
+    }
+  ],
+  "sourceHashes": {
+    "/models/world-v4/space/tls-v1/hab_bay.glb": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+    "/models/world-v4/space/tls-v1/rack.glb": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf",
+    "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516",
+    "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919",
+    "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-4-lod0.glb": "d90bad34fdc4826080ea84c3836125cbcda695c275a1427040e5099484603677",
+    "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-5-lod0.glb": "7a887c5a367462e4936568145efa91c88f0f56a63ac29fb34ca9ad25e78c84af"
+  },
+  "fixedBoxes": 17,
+  "sourceTriangleMeshes": 3,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "continuous conservative angular envelope on exact box components and source triangle slices; no hinge exemption; no live occupancy/host"
+}
