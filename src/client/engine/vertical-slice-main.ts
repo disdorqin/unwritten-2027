@@ -194,8 +194,10 @@ async function main(): Promise<void> {
       resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
         backendGeneration: host.backend, deviceGeneration }),
       assetBaseUrl: sliceBase,
-      fetchSidecar: async (uri) => {
-        const res = await fetch(`${sliceBase.replace(/\/$/, '')}/${uri}`);
+      fetchSidecar: async (uri, baseUrl) => {
+        const resolvedUri = uri.startsWith('/') ? uri
+          : `${(baseUrl ?? sliceBase).replace(/\/$/, '')}/${uri.replace(/^\//, '')}`;
+        const res = await fetch(resolvedUri);
         if (!res.ok) throw new Error(`sidecar ${uri} -> HTTP ${res.status}`);
         return res.json();
       },
