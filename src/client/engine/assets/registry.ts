@@ -204,6 +204,13 @@ export class ContainerRegistry {
   /** Bounded logical residency transitions; byte counts are encoded-source estimates, not CPU/GPU allocations. */
   get residencyHistory(): readonly ContainerResidencyEvent[] { return this.residencyEvents.map((event) => ({ ...event })); }
 
+  /** Clear observation windows only; live assets, leases and in-flight loads remain untouched. */
+  resetDiagnostics(): void {
+    this.assetLoadSamples.length = 0;
+    this.assetNetworkSamples.length = 0;
+    this.residencyEvents.length = 0;
+  }
+
   constructor(private readonly app: Application, private readonly maxIdleContainers = 12,
     private readonly maxIdleBytes = 64 * 1024 * 1024,
     private readonly scheduleAssetLoad?: AssetLoadScheduler,

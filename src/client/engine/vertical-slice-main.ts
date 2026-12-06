@@ -448,7 +448,7 @@ async function main(): Promise<void> {
               colliders: chunk.runtime.colliders, blockers: chunk.runtime.blockers })) },
           shaderWarmup: state.shaderWarmup, network: presence.networkDiagnostics };
       },
-      reset: () => { sampler.reset(); streaming.resetDiagnostics(); },
+      reset: () => { sampler.reset(); streaming.resetDiagnostics(); containers.resetDiagnostics(); },
     };
     const portalSourceStillReady = (portal: DomainPortalBinding): boolean => {
       if (presence.currentDomain !== portal.fromDomain || !loader.hasTraversableChunkAt(portal.fromDomain,
