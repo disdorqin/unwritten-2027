@@ -451,7 +451,17 @@ async function main(): Promise<void> {
       reset: () => { sampler.reset(); streaming.resetDiagnostics(); containers.resetDiagnostics(); },
     };
     const portalSourceStillReady = (portal: DomainPortalBinding): boolean => {
-      if (presence.currentDomain !== portal.fromDomain || !loader.hasTraversableChunkAt(portal.fromDomain,
+      if (presence.currentDomain !== portal.fromDomain) return false;
+      const currentScope = loader.getSpatialScopeAt(portal.fromDomain, sim.pose.east, sim.pose.north, sim.pose.height);
+      const anchorScope = loader.getSpatialScopeAt(portal.fromDomain, portal.sourceAnchor.east,
+        portal.sourceAnchor.north, portal.sourceAnchor.height ?? sim.pose.height);
+      if (!currentScope || !anchorScope) return false;
+      for (const key of ['frameId', 'roomId', 'layerId'] as const) {
+        if (portal.sourceAnchor[key] !== undefined
+          && (portal.sourceAnchor[key] !== currentScope[key] || portal.sourceAnchor[key] !== anchorScope[key])) return false;
+        if (currentScope[key] !== anchorScope[key]) return false;
+      }
+      if (!loader.hasTraversableChunkAt(portal.fromDomain,
         sim.pose.east, sim.pose.north, sim.pose.height + 2)) return false;
       const dh = portal.sourceAnchor.height === undefined ? 0 : sim.pose.height - portal.sourceAnchor.height;
       return Math.hypot(sim.pose.east - portal.sourceAnchor.east,
@@ -502,13 +512,18 @@ async function main(): Promise<void> {
         return Promise.resolve({ kind: 'rejected' as const, requestId: '', reason: 'transition-in-progress' });
       }
       pendingTransferDomain = portal.toDomain;
+      const sourceScope = loader.getSpatialScopeAt(portal.fromDomain,
+        sim.pose.east, sim.pose.north, sim.pose.height);
       const mountedBefore = new Set(loader.report().chunks
         .filter(chunk => chunk.domainId === portal.toDomain && chunk.state === 'mounted')
         .map(chunk => chunk.chunkId));
       return requestPreparedPortalTransfer({
         worksets: state.domainWorksets,
         currentDomain: presence.currentDomain,
-        currentFoot: { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height },
+        currentFoot: { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height,
+          ...(sourceScope?.frameId ? { frameId: sourceScope.frameId } : {}),
+          ...(sourceScope?.roomId ? { roomId: sourceScope.roomId } : {}),
+          ...(sourceScope?.layerId ? { layerId: sourceScope.layerId } : {}) },
         sourceReady: portalSourceStillReady(portal),
         portal,
         prepareTarget: () => preparePortalTarget(portal),

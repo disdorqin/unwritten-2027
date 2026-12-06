@@ -286,6 +286,21 @@ test('A23 portal request prewarms only at a ready authored source and preserves 
   assert.equal(unready.kind, 'rejected');
   assert.equal(requested, '', 'missing certified source support cannot initiate transfer');
 
+  const wrongRoom = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: { ...portal.sourceAnchor, roomId: 'adjacent-room' }, sourceReady: true, portal,
+    request: async domain => { requested = domain; return { kind: 'rejected', requestId: 'wrong-room', reason: 'unused' }; } });
+  assert.equal(wrongRoom.kind, 'rejected');
+  assert.equal(wrongRoom.kind === 'rejected' && wrongRoom.reason, 'portal-source-scope-mismatch');
+  assert.equal(requested, '', 'a same-coordinate portal in another room never reaches authority');
+  assert.equal(worksets.preparedTarget, undefined);
+
+  const missingScope = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: { east: portal.sourceAnchor.east, north: portal.sourceAnchor.north, height: portal.sourceAnchor.height },
+    sourceReady: true, portal,
+    request: async domain => { requested = domain; return { kind: 'rejected', requestId: 'missing-scope', reason: 'unused' }; } });
+  assert.equal(missingScope.kind === 'rejected' && missingScope.reason, 'portal-source-scope-mismatch');
+  assert.equal(requested, '', 'missing canonical scope cannot be treated as a wildcard');
+
   const rejected = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
     currentFoot: portal.sourceAnchor, sourceReady: true, portal,
     request: async domain => { requested = domain; return { kind: 'rejected', requestId: 'r3', reason: 'locked' }; } });

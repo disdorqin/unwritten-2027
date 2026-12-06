@@ -17,6 +17,14 @@ function finiteFoot(foot: DomainFoot2D): boolean {
     && (foot.height === undefined || Number.isFinite(foot.height));
 }
 
+/** A scoped portal must be approached from the same canonical frame/room/layer.
+ * Missing current scope is not treated as a wildcard when the portal authored it. */
+function matchesPortalSourceScope(current: DomainFoot2D, anchor: DomainFoot2D): boolean {
+  return (anchor.frameId === undefined || current.frameId === anchor.frameId)
+    && (anchor.roomId === undefined || current.roomId === anchor.roomId)
+    && (anchor.layerId === undefined || current.layerId === anchor.layerId);
+}
+
 /** Validate an authored portal, prepare its predicted target workset, then
  * request the existing server authority. Rejection/transport failure cancels
  * only this speculative target; acceptance is committed by the normal
@@ -42,6 +50,7 @@ export async function requestPreparedPortalTransfer(input: {
   }
   if (!sourceReady || !finiteFoot(currentFoot) || !finiteFoot(portal.sourceAnchor) || !finiteFoot(portal.targetFoot)
     || !Number.isFinite(portal.radius) || portal.radius <= 0) return reject('portal-not-ready');
+  if (!matchesPortalSourceScope(currentFoot, portal.sourceAnchor)) return reject('portal-source-scope-mismatch');
   const dh = currentFoot.height !== undefined && portal.sourceAnchor.height !== undefined
     ? currentFoot.height - portal.sourceAnchor.height : 0;
   if (Math.hypot(currentFoot.east - portal.sourceAnchor.east,
