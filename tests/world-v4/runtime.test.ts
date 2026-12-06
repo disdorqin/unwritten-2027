@@ -299,6 +299,19 @@ test('A39 adaptive budget reduces on sustained slow frames, recovers with hyster
   assert.ok(recovered.ms <= 2 && recovered.bytes <= 512 * 1024, 'recovery never exceeds the authored baseline');
 });
 
+test('A39 visibility suspension discards a partial adaptation window without resetting the active budget', () => {
+  const adaptive = new AdaptiveStreamingBudget({ ms: 2, bytes: 512 * 1024 }, 16.67);
+  for (let i = 0; i < 29; i++) adaptive.observe(25);
+  const beforeSuspend = adaptive.budget;
+  adaptive.resetWindow();
+  assert.deepEqual(adaptive.budget, beforeSuspend, 'suspension preserves the tuned budget');
+  adaptive.observe(2);
+  assert.deepEqual(adaptive.budget, beforeSuspend, 'a resumed sample cannot complete the stale pre-suspend window');
+  for (let i = 0; i < 28; i++) adaptive.observe(25);
+  assert.deepEqual(adaptive.budget, beforeSuspend, 'the post-resume window must independently reach its threshold');
+  assert.deepEqual(adaptive.observe(25), { ms: 1.6, bytes: Math.round(512 * 1024 * 0.8) });
+});
+
 test('A39 hidden-page queue pause retains pending jobs and resumes within the next frame budget', async () => {
   const streaming = new StreamingResources<unknown>({ cacheBytes: 1024, frameBudget: { ms: 2, bytes: 64 }, clock: { now: () => 0 } });
   let executed = 0;

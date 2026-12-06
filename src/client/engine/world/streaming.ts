@@ -83,6 +83,10 @@ export class AdaptiveStreamingBudget {
 
   get budget(): FrameBudget { return { ...this.current }; }
   reset(): void { this.samples.length = 0; this.current = { ...this.max }; }
+  /** Drop an incomplete observation window without changing the chosen budget.
+   * Use across visibility/device suspension so pre-suspension frames cannot be
+   * combined with unrelated post-resume samples. */
+  resetWindow(): void { this.samples.length = 0; }
 
   observe(frameMs: number, active = true): FrameBudget {
     if (!active || !Number.isFinite(frameMs) || frameMs <= 0) return this.budget;

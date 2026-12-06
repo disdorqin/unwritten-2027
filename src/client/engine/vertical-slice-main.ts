@@ -327,6 +327,7 @@ async function main(): Promise<void> {
     const onVisibilityChange = () => {
       const wasVisible = pageVisible;
       pageVisible = !document.hidden;
+      if (wasVisible !== pageVisible) adaptiveBudget.resetWindow();
       if (!wasVisible && pageVisible) visibilityResumed = true;
       streaming.setPaused(!pageVisible);
     };
