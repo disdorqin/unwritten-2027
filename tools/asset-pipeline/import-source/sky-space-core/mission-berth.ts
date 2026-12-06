@@ -2,7 +2,7 @@
  * Existing combat reducer/journal is reused. No second clock, reward ledger,
  * server, authority or motion owner. The sole host must authenticate readback
  * and atomically consume the returned proposal. */
-import {openMission,advanceMission,checkpoint,recoverMission} from './mission-session.ts';
+import {openMission,advanceMissionDetailed,checkpoint,recoverMission} from './mission-session.ts';
 import type {MissionHeader,MissionSession,MissionJournal,TickPacket} from './mission-session.ts';
 import {returnToPort,campaignReceipt} from './combat.ts';
 import type {Campaign} from './combat.ts';
@@ -56,10 +56,11 @@ export function openBerthMission(c:BerthMissionCatalog,h:MissionHeader,p:Offline
 }
 /** Battle tick remains relative; commands must be accepted on the sole host's
  * actual 20Hz timeline. No independent timer advances the game here. */
-export function advanceBerthMission(s:MissionSession,packet:TickPacket,hostTick:number){
+export function advanceBerthMission(s:MissionSession,packet:TickPacket,hostTick:number){return advanceBerthMissionDetailed(s,packet,hostTick).session;}
+export function advanceBerthMissionDetailed(s:MissionSession,packet:TickPacket,hostTick:number){
  const expected=s.header.departureFlightTick+packet.tick;
  if(!Number.isSafeInteger(expected)||hostTick!==expected)throw Error('shared tick mismatch');
- return advanceMission(s,packet);
+ return advanceMissionDetailed(s,packet);
 }
 function validateCapture(c:BerthMissionCatalog,s:MissionSession,b:BerthCaptureBinding,readHost:(b:Readonly<BerthCaptureBinding>)=>BerthCaptureReadback|null){
  catalog(c);

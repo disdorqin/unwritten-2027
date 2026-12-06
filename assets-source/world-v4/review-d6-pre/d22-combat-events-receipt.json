@@ -1,0 +1,108 @@
+{
+  "rows": [
+    {
+      "role": "interceptor",
+      "mode": "escort",
+      "outcome": "defeat",
+      "ticks": 516,
+      "facts": 433,
+      "bolts": 282,
+      "impacts": 139,
+      "playerHits": 25,
+      "playerDamage": 385,
+      "eventsDigest": "6754b4340a3fd466baf6908e98173f3eefb2de151d096b5373b3745a1bbf9e2d"
+    },
+    {
+      "role": "interceptor",
+      "mode": "defense",
+      "outcome": "victory",
+      "ticks": 598,
+      "facts": 499,
+      "bolts": 338,
+      "impacts": 149,
+      "playerHits": 31,
+      "playerDamage": 502,
+      "eventsDigest": "33e128f3f8116ae470a7440132600ae9c84746ff4bf592dcb7d0d5c7e1bbb383"
+    },
+    {
+      "role": "transport-engineering",
+      "mode": "escort",
+      "outcome": "victory",
+      "ticks": 609,
+      "facts": 450,
+      "bolts": 291,
+      "impacts": 147,
+      "playerHits": 24,
+      "playerDamage": 480,
+      "eventsDigest": "06c011e6788e7b36c7298e8a9268f98e96725864dfe6bec7c7610c0281842719"
+    },
+    {
+      "role": "transport-engineering",
+      "mode": "defense",
+      "outcome": "victory",
+      "ticks": 623,
+      "facts": 477,
+      "bolts": 320,
+      "impacts": 145,
+      "playerHits": 19,
+      "playerDamage": 369,
+      "eventsDigest": "df30b723f47259bae798ad981e669cb734cb0b22dbbd49e98de1153b985598f3"
+    },
+    {
+      "role": "escort",
+      "mode": "escort",
+      "outcome": "victory",
+      "ticks": 609,
+      "facts": 519,
+      "bolts": 341,
+      "impacts": 166,
+      "playerHits": 40,
+      "playerDamage": 520,
+      "eventsDigest": "ff66b82243c9778e4baf7e92a903bb92581c2918b6747d633029c33f63ff3b7a"
+    },
+    {
+      "role": "escort",
+      "mode": "defense",
+      "outcome": "victory",
+      "ticks": 574,
+      "facts": 503,
+      "bolts": 333,
+      "impacts": 158,
+      "playerHits": 39,
+      "playerDamage": 468,
+      "eventsDigest": "aca8a89fb78c864b6044e93737b58f329b476dfcd495c0fafc72bdec9bbad313"
+    },
+    {
+      "role": "expedition",
+      "mode": "escort",
+      "outcome": "victory",
+      "ticks": 609,
+      "facts": 502,
+      "bolts": 321,
+      "impacts": 169,
+      "playerHits": 32,
+      "playerDamage": 372,
+      "eventsDigest": "24ee5dbc55166bfcd5f0364fe6ebacd8cfd1e9c23abb8d6d6e1e20faf111fa1f"
+    },
+    {
+      "role": "expedition",
+      "mode": "defense",
+      "outcome": "victory",
+      "ticks": 624,
+      "facts": 512,
+      "bolts": 336,
+      "impacts": 164,
+      "playerHits": 32,
+      "playerDamage": 376,
+      "eventsDigest": "a9e09a0a803df605b675e5f0d81cf73e9c9abaff915187f32f15ad66cd74e379"
+    }
+  ],
+  "allEightDeterministic": true,
+  "uniqueEventIds": true,
+  "damageAccountingExact": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "Same existing 20Hz combat reducer; host event facts only. No broadcast, reward or actual multiplayer authority.",
+  "relatedRegression": "8/8",
+  "strictTypeScript": "pass"
+}

@@ -3,8 +3,8 @@
  * Only the future sole Presence host can supply trusted headers and dock
  * readbacks. Client packets contain controls, never Battle or Flight state.
  */
-import { createBattle,tickBattle,returnToPort,campaignReceipt } from './combat.ts';
-import type { Battle,Campaign,Mode,Pilot } from './combat.ts';
+import { createBattle,tickBattleDetailed,returnToPort,campaignReceipt } from './combat.ts';
+import type { Battle,Campaign,Mode,Pilot,CombatEvent } from './combat.ts';
 import { SHIPS } from './flight.ts';
 import type { ShipRole,Flight,OfflinePermit } from './flight.ts';
 import { DOCK } from './system.ts';
@@ -67,10 +67,27 @@ export function openMission(h:MissionHeader,p:OfflinePermit):MissionSession {
   const battle={...createBattle(h.mode,h.seed,h.role,candidatePermit),mission:h.missionId};
   return {header:clone(h),battle,commands:[],returned:null};
 }
+export interface MissionEventFact {
+  readonly eventId:string;readonly missionId:string;readonly owner:string;readonly shipId:string;
+  readonly hostTick:number;readonly event:Readonly<CombatEvent>;
+}
 export function advanceMission(s:MissionSession,packet:TickPacket):MissionSession {
+  return advanceMissionDetailed(s,packet).session;
+}
+/** Host-facing deterministic facts from the very same accepted control step.
+ * IDs are scoped to a trusted mission header; the host alone authenticates
+ * input, broadcasts events and commits durable rewards. */
+export function advanceMissionDetailed(s:MissionSession,packet:TickPacket){
   if(s.returned||s.battle.outcome!=='active')throw Error('mission terminal');
   const c=normalizePacket(packet,s.header,s.battle.tick+1);
-  return {...s,battle:tickBattle(s.battle,c.pilot),commands:[...s.commands,c]};
+  const hostTick=s.header.departureFlightTick+c.tick;
+  if(!Number.isSafeInteger(hostTick))throw Error('invalid shared host tick');
+  const r=tickBattleDetailed(s.battle,c.pilot);
+  const events:MissionEventFact[]=r.events.map((event,i)=>Object.freeze({
+    eventId:s.header.missionId+':'+c.tick+':'+i,missionId:s.header.missionId,owner:s.header.owner,shipId:s.header.shipId,
+    hostTick,event:Object.freeze(event)
+  }));
+  return {session:{...s,battle:r.battle,commands:[...s.commands,c]},events:Object.freeze(events)};
 }
 function validDock(s:MissionSession,d:DockReadback) {
   if(!validId(d.eventId)||d.missionId!==s.header.missionId||d.owner!==s.header.owner||d.shipId!==s.header.shipId)throw Error('wrong capture binding');

@@ -15,6 +15,14 @@ export interface Bolt {id:number;owner:string;team:Team;position:Vec3;velocity:V
 export interface Battle {mission:string;mode:Mode;seed:string;tick:number;outcome:Outcome;result:'victory'|'defeat'|null;actors:Actor[];bolts:Bolt[];nextBolt:number;wave:number;playerHits:number;playerDamage:number;unlockIntent:null|string;events:string[]}
 export interface Campaign {wins:Mode[];completed:string[];unlockProposed:boolean}
 export interface Pilot {move:Vec3;turn:Vec3;fire:boolean}
+/** Immutable facts emitted by the existing fixed tick reducer, never grants. */
+export type CombatEvent =
+ | {kind:'fire';tick:number;boltId:number;actorId:string;damage:number;expires:number}
+ | {kind:'impact';tick:number;boltId:number;actorId:string;targetId:string;shieldLost:number;hullLost:number;fraction:number}
+ | {kind:'destroyed';tick:number;actorId:string}
+ | {kind:'wave';tick:number;wave:number}
+ | {kind:'terminal';tick:number;result:'victory'|'defeat'};
+export interface CombatTickResult {battle:Battle;events:readonly CombatEvent[]}
 const v=(x:number,y:number,z:number)=>vec3(x,y,z);
 const permitted=(p:OfflinePermit)=>p.allow&&p.device==='pc'&&p.scope==='offline-candidate';
 const cap=(a:Vec3,m:number)=>Vec.length(a)>m?Vec.scale(a,m/Vec.length(a)):a;
@@ -38,14 +46,19 @@ export function createBattle(mode:Mode,seed:string,role:ShipRole,permit:OfflineP
  return {mission:mode+':'+seed,mode,seed,tick:0,outcome:'active',result:null,actors:[actor('player',role,'allied',v(0,12,18)),actor('wing-escort','escort','allied',v(-15,6,12)),actor('wing-interceptor','interceptor','allied',v(15,6,12)),target,...spawn(seed,1)],bolts:[],nextBolt:0,wave:1,playerHits:0,playerDamage:0,unlockIntent:null,events:['start']};
 }
 function choose(a:Actor,actors:Actor[],target:Actor):Actor|undefined{
- const candidates=actors.filter(b=>b.team!==a.team&&alive(b)).sort((b,c)=>Vec.distance(a.position,b.position)-Vec.distance(a.position,c.position)||b.id.localeCompare(c.id));
- // Raiders prioritize the objective unless a close interceptor forces them
- // to defend themselves. Wing pilots can therefore draw fire off the convoy.
- if(a.team==='hostile'&&alive(target)){
-   const threat=candidates.find(b=>!b.objective&&Vec.distance(a.position,b.position)<65);
-   return threat??target;
+ // Same ordering and objective rule as the original sort, but only one
+ // distance evaluation per eligible actor, with no temporary candidate list.
+ const protect=a.team==='hostile'&&alive(target);
+ let best:Actor|undefined,bestDistance=Infinity;
+ for(const b of actors){
+   if(b.team===a.team||!alive(b)||(protect&&b.objective))continue;
+   const distance=Vec.distance(a.position,b.position);
+   if(protect&&distance>=65)continue;
+   if(!best||distance<bestDistance||(distance===bestDistance&&b.id.localeCompare(best.id)<0)){
+     best=b;bestDistance=distance;
+   }
  }
- return candidates[0];
+ return best??(protect?target:undefined);
 }
 function move(a:Actor,desired:Vec3,orient:Vec3):Actor{
  const p=SHIPS[a.role], target=Vec.normalize(orient);
@@ -66,8 +79,11 @@ function impact(start:Vec3,end:Vec3,r:number){
  return t>=0&&t<=1?t:null;
 }
 const zeroPilot: Pilot={move:Vec.ZERO,turn:Vec.ZERO,fire:false};
-export function tickBattle(s:Battle,input:Pilot=zeroPilot):Battle{
- if(s.outcome!=='active')return s;
+export function tickBattle(s:Battle,input:Pilot=zeroPilot):Battle{return tickBattleDetailed(s,input).battle;}
+/** Same reducer and ordering as the legacy snapshot API; no external calls. */
+export function tickBattleDetailed(s:Battle,input:Pilot=zeroPilot):CombatTickResult{
+ if(s.outcome!=='active')return {battle:s,events:[]};
+ const facts:CombatEvent[]=[];
  if(![...Object.values(input.move),...Object.values(input.turn)].every(Number.isFinite))throw Error('invalid control');
  const tick=s.tick+1, events:string[]=[], target=objective(s);
  const old=new Map(s.actors.map(a=>[a.id,a]));
@@ -96,7 +112,8 @@ export function tickBattle(s:Battle,input:Pilot=zeroPilot):Battle{
    if(dist>p.range||Vec.dot(Vec.normalize(delta),forward)<(a.id==='player'?.90:.94))return a;
    const speed=240;
    // Physical bolt, not immediate damage; collision is continuous over each tick.
-   bolts.push({id:nextBolt++,owner:a.id,team:a.team,position:a.position,velocity:Vec.add(a.velocity,Vec.scale(forward,speed)),damage:a.team==='hostile'?p.damage*.55:p.damage,expires:tick+Math.ceil(p.range/speed/DT)});
+   const bolt={id:nextBolt++,owner:a.id,team:a.team,position:a.position,velocity:Vec.add(a.velocity,Vec.scale(forward,speed)),damage:a.team==='hostile'?p.damage*.55:p.damage,expires:tick+Math.ceil(p.range/speed/DT)};
+   bolts.push(bolt);facts.push({kind:'fire',tick,boltId:bolt.id,actorId:a.id,damage:bolt.damage,expires:bolt.expires});
    return {...a,nextFire:tick+p.cooldown*(a.team==='hostile'?3:1)};
  });
  const byId=new Map(actors.map(a=>[a.id,a]));
@@ -105,15 +122,23 @@ export function tickBattle(s:Battle,input:Pilot=zeroPilot):Battle{
  for(const b of bolts.sort((a,b)=>a.id-b.id)){
    if(b.expires<tick)continue;
    const end=Vec.add(b.position,Vec.scale(b.velocity,DT));
-   const hits=actors.filter(a=>a.team!==b.team&&alive(byId.get(a.id)!)).map(a=>({a,t:impact(Vec.sub(b.position,old.get(a.id)!.position),Vec.sub(end,a.position),radius(a))})).filter(h=>h.t!==null).sort((a,b)=>a.t!-b.t!||a.a.id.localeCompare(b.a.id));
-   if(!hits.length){surviving.push({...b,position:end});continue;}
-   const a=byId.get(hits[0]!.a.id)!;
+   // Earliest continuous contact, with the original deterministic actor-ID
+   // tie-break; retain only the winning hit instead of allocating/sorting all.
+   let first:Actor|undefined,firstT=Infinity;
+   for(const a of actors){
+     if(a.team===b.team||!alive(byId.get(a.id)!))continue;
+     const t=impact(Vec.sub(b.position,old.get(a.id)!.position),Vec.sub(end,a.position),radius(a));
+     if(t!==null&&(!first||t<firstT||(t===firstT&&a.id.localeCompare(first.id)<0))){first=a;firstT=t;}
+   }
+   if(!first){surviving.push({...b,position:end});continue;}
+   const a=byId.get(first.id)!;
    const shield=Math.max(0,a.shield-b.damage),hull=Math.max(0,a.hull-Math.max(0,b.damage-a.shield));
    byId.set(a.id,{...a,shield,hull,lastHit:tick});
    if(b.owner==='player'){
      playerHits++;playerDamage+=(a.shield-shield)+(a.hull-hull);
    }
-   if(hull===0)events.push('destroyed:'+a.id);
+   facts.push({kind:'impact',tick,boltId:b.id,actorId:b.owner,targetId:a.id,shieldLost:a.shield-shield,hullLost:a.hull-hull,fraction:firstT});
+   if(hull===0){events.push('destroyed:'+a.id);facts.push({kind:'destroyed',tick,actorId:a.id});}
  }
  actors=actors.map(a=>{
    const b=byId.get(a.id)!;
@@ -124,11 +149,11 @@ export function tickBattle(s:Battle,input:Pilot=zeroPilot):Battle{
  let wave=s.wave, outcome:Outcome='active';
  if(!alive(goal)||!alive(player)||tick>=6000)outcome='defeat';
  else if(!actors.some(a=>a.team==='hostile'&&alive(a))){
-   if(wave<3){wave++;actors.push(...spawn(s.seed,wave));events.push('wave:'+wave);}
+   if(wave<3){wave++;actors.push(...spawn(s.seed,wave));events.push('wave:'+wave);facts.push({kind:'wave',tick,wave});}
    else if(s.mode==='defense'||goal.position.z<=-150)outcome='victory';
  }
- if(outcome!=='active')events.push(outcome);
- return {...s,tick,actors,bolts:surviving,nextBolt,wave,playerHits,playerDamage,outcome,result:outcome==='active'?null:outcome,events:[...s.events,...events]};
+ if(outcome!=='active'){events.push(outcome);facts.push({kind:'terminal',tick,result:outcome});}
+ return {battle:{...s,tick,actors,bolts:surviving,nextBolt,wave,playerHits,playerDamage,outcome,result:outcome==='active'?null:outcome,events:[...s.events,...events]},events:facts};
 }
 export function returnToPort(s:Battle,p:OfflinePermit,physicalDockCaptured:boolean):Battle{
  if(!permitted(p)||!physicalDockCaptured||!['victory','defeat'].includes(s.outcome))throw Error('return denied');
