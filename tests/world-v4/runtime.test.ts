@@ -35,7 +35,7 @@ import { SupportResourceRegistry } from '../../src/client/engine/physics/support
 import { DomainTransitionWorksets } from '../../src/client/engine/world/domain-transition-worksets';
 import { requestPreparedPortalTransfer, type DomainPortalBinding } from '../../src/client/engine/world/domain-portal-transfer';
 import { DomainLoader, type CompiledAsset, type CompiledRegistry } from '../../src/client/engine/world/domain-loader';
-import { ChunkStreamPlanner, predictStreamFoot, StreamingResources } from '../../src/client/engine/world/streaming';
+import { AdaptiveStreamingBudget, ChunkStreamPlanner, predictStreamFoot, StreamingResources } from '../../src/client/engine/world/streaming';
 import { initialPerfPolicy } from '../../tools/voxel-tavern/town-blockout/engine-perf/residency';
 import { ContainerRegistry, LoadCancelledError, loadKeyOf, type LoadedContainer } from '../../src/client/engine/assets/registry';
 import { CleanupScope } from '../../src/client/engine/lifecycle';
@@ -283,6 +283,35 @@ test('A32 predicted streaming foot uses actual elapsed time and fails closed on 
   assert.deepEqual(predictStreamFoot({ east: 12, north: 6, height: 20, frameId: 'tower' },
     { east: 0, north: 0, height: 8, frameId: 'tower' }, 1, 1.5),
   { east: 30, north: 15, height: 38, frameId: 'tower' });
+});
+
+test('A39 adaptive budget reduces on sustained slow frames, recovers with hysteresis, and ignores inactive samples', () => {
+  const adaptive = new AdaptiveStreamingBudget({ ms: 2, bytes: 512 * 1024 }, 16.67);
+  for (let i = 0; i < 29; i++) adaptive.observe(25);
+  assert.deepEqual(adaptive.budget, { ms: 2, bytes: 512 * 1024 }, 'one incomplete window cannot thrash budget');
+  const reduced = adaptive.observe(25);
+  assert.deepEqual(reduced, { ms: 1.6, bytes: Math.round(512 * 1024 * 0.8) });
+  const paused = adaptive.observe(2, false);
+  assert.deepEqual(paused, reduced, 'hidden/inactive frames do not count toward recovery');
+  let recovered = reduced;
+  for (let i = 0; i < 120; i++) recovered = adaptive.observe(8);
+  assert.ok(recovered.ms > reduced.ms && recovered.bytes > reduced.bytes, 'sustained headroom restores budget gradually');
+  assert.ok(recovered.ms <= 2 && recovered.bytes <= 512 * 1024, 'recovery never exceeds the authored baseline');
+});
+
+test('A39 hidden-page queue pause retains pending jobs and resumes within the next frame budget', async () => {
+  const streaming = new StreamingResources<unknown>({ cacheBytes: 1024, frameBudget: { ms: 2, bytes: 64 }, clock: { now: () => 0 } });
+  let executed = 0;
+  const pending = streaming.scheduleFrameTask({ id: 'visibility-paused', priority: 1, bytes: 8, estimatedMs: 0.1, run: () => ++executed });
+  streaming.setPaused(true);
+  const paused = streaming.drainFrame();
+  assert.equal(executed, 0);
+  assert.equal(paused.pending, 1);
+  streaming.setPaused(false);
+  streaming.drainFrame();
+  assert.equal(await pending, 1);
+  assert.equal(executed, 1);
+  streaming.clear();
 });
 
 test('A31 residency observations do not mutate hysteresis until one merged plan is committed', () => {

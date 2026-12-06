@@ -61,6 +61,49 @@ export interface FrameBudgetSummary {
   p95OvershootMs: number;
 }
 
+/** Windowed, bounded budget controller. It reacts only to caller-supplied
+ * active-frame intervals; hidden/loading frames must be excluded by caller. */
+export class AdaptiveStreamingBudget {
+  private readonly samples: number[] = [];
+  private current: FrameBudget;
+  private readonly max: FrameBudget;
+  private readonly min: FrameBudget;
+  constructor(initial: FrameBudget, private readonly targetFrameMs = 16.67,
+    bounds: { minMs?: number; minBytes?: number; maxMs?: number; maxBytes?: number } = {}) {
+    if (![initial.ms, initial.bytes, targetFrameMs].every(Number.isFinite) || initial.ms <= 0 || initial.bytes < 0 || targetFrameMs <= 0) {
+      throw new RangeError('invalid adaptive streaming budget');
+    }
+    this.min = { ms: bounds.minMs ?? Math.min(0.25, initial.ms), bytes: bounds.minBytes ?? Math.min(64 * 1024, initial.bytes) };
+    this.max = { ms: bounds.maxMs ?? initial.ms, bytes: bounds.maxBytes ?? initial.bytes };
+    if (![this.min.ms, this.min.bytes, this.max.ms, this.max.bytes].every(Number.isFinite)
+      || this.min.ms <= 0 || this.min.bytes < 0 || this.max.ms < initial.ms || this.max.bytes < initial.bytes
+      || this.min.ms > initial.ms || this.min.bytes > initial.bytes) throw new RangeError('invalid adaptive streaming budget bounds');
+    this.current = { ms: initial.ms, bytes: initial.bytes };
+  }
+
+  get budget(): FrameBudget { return { ...this.current }; }
+  reset(): void { this.samples.length = 0; this.current = { ...this.max }; }
+
+  observe(frameMs: number, active = true): FrameBudget {
+    if (!active || !Number.isFinite(frameMs) || frameMs <= 0) return this.budget;
+    this.samples.push(frameMs);
+    if (this.samples.length < 30) return this.budget;
+    const slow = this.samples.filter((sample) => sample > this.targetFrameMs).length;
+    const fast = this.samples.filter((sample) => sample < this.targetFrameMs * 0.65).length;
+    if (slow >= 9) this.scale(0.8);
+    else if (fast >= 27) this.scale(1.05);
+    this.samples.length = 0;
+    return this.budget;
+  }
+
+  private scale(factor: number): void {
+    this.current = {
+      ms: Math.max(this.min.ms, Math.min(this.max.ms, this.current.ms * factor)),
+      bytes: Math.max(this.min.bytes, Math.min(this.max.bytes, Math.round(this.current.bytes * factor))),
+    };
+  }
+}
+
 const wallClock: Clock = { now: () => (typeof performance !== 'undefined' ? performance.now() : Date.now()) };
 
 /**
@@ -122,14 +165,15 @@ export class ChunkStreamPlanner {
 export class StreamingResources<T> {
   readonly cache: ResourceCache<T>;
   readonly queue: BudgetQueue;
-  readonly budget: FrameBudget;
+  private activeBudget: FrameBudget;
+  private paused = false;
   private sequence = 0;
   private lastDrainResult: ReturnType<BudgetQueue['drain']> | null = null;
   private readonly frameHistory: Array<{ elapsedMs: number; overshootMs: number; completed: number; failed: number }> = [];
 
   constructor(options: StreamingWorldOptions) {
     this.cache = new ResourceCache<T>(options.cacheBytes);
-    this.budget = options.frameBudget;
+    this.activeBudget = { ...options.frameBudget };
     this.queue = new BudgetQueue(options.clock ?? wallClock);
   }
 
@@ -138,13 +182,23 @@ export class StreamingResources<T> {
 
   /** Drain cooperative work under this frame's budget; reports real overshoot. */
   drainFrame() {
-    this.lastDrainResult = this.queue.drain(this.budget);
+    if (this.paused) return { completed: 0, bytes: 0, elapsedMs: 0, overshootMs: 0,
+      pending: this.queue.pending, failures: [] as string[] };
+    this.lastDrainResult = this.queue.drain(this.activeBudget);
     this.frameHistory.push({ elapsedMs: this.lastDrainResult.elapsedMs,
       overshootMs: this.lastDrainResult.overshootMs, completed: this.lastDrainResult.completed,
       failed: this.lastDrainResult.failures.length });
     if (this.frameHistory.length > 120) this.frameHistory.shift();
     return this.lastDrainResult;
   }
+
+  setFrameBudget(budget: FrameBudget): void {
+    if (![budget.ms, budget.bytes].every(Number.isFinite) || budget.ms < 0 || budget.bytes < 0) throw new RangeError('invalid frame budget');
+    this.activeBudget = { ms: budget.ms, bytes: budget.bytes };
+  }
+  get budget(): FrameBudget { return { ...this.activeBudget }; }
+  setPaused(paused: boolean): void { this.paused = paused; }
+  get isPaused(): boolean { return this.paused; }
 
   /**
    * Run a synchronous, indivisible engine stage at a frame boundary. Network

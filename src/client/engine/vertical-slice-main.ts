@@ -27,7 +27,7 @@ import { InputBridge } from './player/input';
 import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
 import { DomainLoader, type CompiledRegistry, type DomainLoadReport } from './world/domain-loader';
-import { predictStreamFoot } from './world/streaming';
+import { AdaptiveStreamingBudget, predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
 import { requestPreparedPortalTransfer, type DomainPortalBinding } from './world/domain-portal-transfer';
 import { MaterialFamilyRegistry } from './rendering/materials';
@@ -168,6 +168,7 @@ async function main(): Promise<void> {
     const support = new SupportIndex();
     const streaming = new StreamingResources<unknown>({ cacheBytes: 32 * 1024 * 1024,
       frameBudget: { ms: 2, bytes: 512 * 1024 } });
+    const adaptiveBudget = new AdaptiveStreamingBudget(streaming.budget, 16.67);
     const containers = new ContainerRegistry(host.app, 12, 64 * 1024 * 1024,
       (task) => streaming.scheduleFrameTask(task));
     let deviceGeneration = 0;
@@ -320,6 +321,17 @@ async function main(): Promise<void> {
     host.device.on('devicerestored', onDeviceRestored);
     host.deferCleanup(() => host.device.off('devicelost', onDeviceLost));
     host.deferCleanup(() => host.device.off('devicerestored', onDeviceRestored));
+    let pageVisible = !document.hidden;
+    let visibilityResumed = false;
+    streaming.setPaused(!pageVisible);
+    const onVisibilityChange = () => {
+      const wasVisible = pageVisible;
+      pageVisible = !document.hidden;
+      if (!wasVisible && pageVisible) visibilityResumed = true;
+      streaming.setPaused(!pageVisible);
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    host.deferCleanup(() => document.removeEventListener('visibilitychange', onVisibilityChange));
     // The saved/resumed authoritative domain replaces this initial spawn value
     // in onSelfJoin before the client can issue a transfer.
     let streamedDomain = 'town';
@@ -454,9 +466,16 @@ async function main(): Promise<void> {
     let streamBusy = false;
     const KEY = KeyboardMouseSource.keyCode;
     const onUpdate = (dt: number) => {
-      streamElapsedSeconds += Number.isFinite(dt) && dt > 0 ? dt : 0;
+      if (visibilityResumed) {
+        previousStreamPose = { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height };
+        streamElapsedSeconds = 0;
+        lastStreamFrame = -12;
+        visibilityResumed = false;
+      }
+      if (pageVisible) streamElapsedSeconds += Number.isFinite(dt) && dt > 0 ? dt : 0;
+      if (pageVisible) streaming.setFrameBudget(adaptiveBudget.observe(dt * 1000, true));
       const drain = state.streaming.drainFrame();
-      sampler.recordStreamingFrame({ elapsedMs: drain.elapsedMs, overshootMs: drain.overshootMs,
+      if (pageVisible) sampler.recordStreamingFrame({ elapsedMs: drain.elapsedMs, overshootMs: drain.overshootMs,
         completed: drain.completed, failed: drain.failures.length, pending: state.streaming.pending,
         budget: state.streaming.frameBudgetSummary });
       input.update();
