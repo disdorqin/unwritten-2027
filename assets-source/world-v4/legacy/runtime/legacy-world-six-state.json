@@ -624,5 +624,132 @@
         "blockers": 0
       }
     ]
+  },
+  "registryScan": {
+    "sampledAt": "2026-12-06T05:15:42.654Z",
+    "registry": "assets-source/world-v4/legacy/legacy-world.registry.json",
+    "registrySha256": "07fafebece7fe0d0d561b77ea960cc8f34dee70f8f1898a186879896cee5b94c",
+    "checkedRoots": [
+      "assets-source/world-v4/legacy/collision",
+      "assets-source/world-v4/legacy/runtime",
+      "assets-source/world-v4/legacy"
+    ],
+    "unresolvedCollisionAssets": 16,
+    "requiredSupportUnresolved": 16,
+    "unresolved": [
+      {
+        "chunkId": "main-summit",
+        "assetId": "uw.mountain.main-summit.cloud-terrace-art.01",
+        "uri": "unresolved://legacy-collision/uw.mountain.main-summit.cloud-terrace-art.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "main-summit",
+        "assetId": "uw.mountain.main-summit.wing-rack.01",
+        "uri": "unresolved://legacy-collision/uw.mountain.main-summit.wing-rack.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "meteor-crater",
+        "assetId": "uw.crater.meteor-crater.floor-worklight.01",
+        "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.floor-worklight.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "meteor-crater",
+        "assetId": "uw.crater.meteor-crater.interior-dressing.01",
+        "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.interior-dressing.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "starport",
+        "assetId": "uw.starport.starport.carry-formation.01",
+        "uri": "unresolved://legacy-collision/uw.starport.starport.carry-formation.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "starport",
+        "assetId": "uw.starport.starport.flight-site.01",
+        "uri": "unresolved://legacy-collision/uw.starport.starport.flight-site.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-crystal",
+        "assetId": "uw.underground.underground-crystal.crystal-vault.01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.crystal-vault.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-crystal",
+        "assetId": "uw.underground.underground-crystal.palace-dressing.01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.palace-dressing.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-crystal",
+        "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.warrior-forge-dressing.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-mine",
+        "assetId": "uw.underground.underground-mine.crystal-endcaps.01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-endcaps.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-mine",
+        "assetId": "uw.underground.underground-mine.crystal-side-art.01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-side-art.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-mine",
+        "assetId": "uw.underground.underground-mine.crystal-support.01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-support.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-mine",
+        "assetId": "uw.underground.underground-mine.crystal-vestibule.01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-vestibule.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-mine",
+        "assetId": "uw.underground.underground-mine.first-mine-deep-works.01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.first-mine-deep-works.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-mine",
+        "assetId": "uw.underground.underground-mine.interlayer-lift.01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.interlayer-lift.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-mine",
+        "assetId": "uw.underground.underground-mine.return-relocation-candidate.01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.return-relocation-candidate.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      }
+    ],
+    "scope": "read-only registry/source-tree scan; does not indicate runtime loaded/blocked state and does not replace an approved capture receipt"
   }
 }
