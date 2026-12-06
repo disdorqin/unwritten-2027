@@ -1,0 +1,25 @@
+{
+  "schema": "uw.d12.facility-door-motion.v1",
+  "sourceD": "3f198590d85c68aa12434c54629175c9e8c02406",
+  "frames": 1200,
+  "exactEndpoints": 12,
+  "denied": 282,
+  "occupied": 36,
+  "maxPivotErrorM": 5.684341886080802e-14,
+  "sites": 6,
+  "actualSourceBoxes": 13,
+  "sourceHashes": {
+    "variantSha256": "636ddf7b3f1f244fdb4b437eaeed4db6c5022a4fcdc2cfe1df73c16ebf115ad2",
+    "leafSidecarSha256": "269d5abb2fc2ef9758042a14ca468a8fe9acd066eee00dcdfbec0e968581cd87",
+    "movingSidecarSha256": "5a1d9e79f2de4eb61830f04259170b3be57e6bd96a34b886e14400146962a431",
+    "fixedSidecarSha256": "d3918bcc6e8b7c872678daed9a1f8c42f1b73d440b9d68fe98e60e566c5e72a4",
+    "sweepReceiptSha256": "f0e43bf7c9d19ad8c3b3d3a3417647ee13f7496cf38f7c8ff2f5455b1f0e8e07"
+  },
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "requiresAuthority": true,
+  "scope": "pure 20Hz motion intent and continuous occupancy guard; host must atomically recheck and apply",
+  "strictTypecheck": true,
+  "relatedRegressionPassed": 4,
+  "liveHost": false
+}
