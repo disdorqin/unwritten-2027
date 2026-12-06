@@ -1,0 +1,63 @@
+{
+  "AB": "943c5030868457b19b97196e4844251b863b219f",
+  "abRegistrySha256": "7c7c3296d37233227166e34a7483bdc379d6633fdcad39303759b8f39b60c1a0",
+  "engineVersion": "2.24.3",
+  "backend": "null",
+  "rows": [
+    {
+      "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+      "uri": "/models/world-v4/space/d12-facility-hinge-v2/fixed-hinge.gltf",
+      "sha256": "92548593b1aef640178e2573635bb7978813d8d9b7ab8096311ba04ecd9c73d0",
+      "bytes": 6927,
+      "renderComponents": 1,
+      "meshInstances": 1,
+      "triangleCount": 72,
+      "expectedTriangles": 72,
+      "coalesced": true,
+      "pinnedUnloadDenied": true,
+      "reload": true,
+      "fetches": 2,
+      "zeroResidual": true
+    },
+    {
+      "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+      "uri": "/models/world-v4/space/d12-facility-hinge-v2/moving-hinge.gltf",
+      "sha256": "af6ea6e8ea462ac73a65672ea390dfb09f54c9304f15890c5248a58bbaef69c9",
+      "bytes": 10387,
+      "renderComponents": 1,
+      "meshInstances": 1,
+      "triangleCount": 120,
+      "expectedTriangles": 120,
+      "coalesced": true,
+      "pinnedUnloadDenied": true,
+      "reload": true,
+      "fetches": 2,
+      "zeroResidual": true
+    },
+    {
+      "assetId": "uw.space.d19-threshold-v2.x01-expedition",
+      "uri": "/models/world-v4/space/d19-threshold-v2/threshold-ramps.gltf",
+      "sha256": "50602405e777284da2dbb6289922da803806d5c7df6673407f9214afd5cf5c91",
+      "bytes": 3478,
+      "renderComponents": 1,
+      "meshInstances": 1,
+      "triangleCount": 24,
+      "expectedTriangles": 24,
+      "coalesced": true,
+      "pinnedUnloadDenied": true,
+      "reload": true,
+      "fetches": 2,
+      "zeroResidual": true
+    }
+  ],
+  "baselineAssets": 0,
+  "staleDenied": true,
+  "missingDenied": true,
+  "zeroResidual": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "liveHost": false,
+  "gpuRendered": false,
+  "transport": "exact local source bytes; actual PlayCanvas container parsing, instantiation and AB lifetime",
+  "scope": "NullGraphicsDevice only; no browser/GPU pixels or driver claim"
+}
