@@ -29,9 +29,11 @@ test('A41 samples engine tick/update/render/GPU/memory separately at frameend an
   assert.equal(first.cpuRenderMs.p50, 2.5);
   assert.equal(first.cpuMs.p50, 4.25, 'compatibility alias is explicitly update CPU, not frame duration');
   assert.equal(first.gpuMs?.p50, 3.125);
+  assert.equal(first.gpuSamples, 1, 'GPU timings are reported as asynchronous unpaired samples');
   assert.equal(first.draws, 44);
   assert.equal(first.triangles, 128_000);
   assert.equal(first.vramBytes, 8_192);
+  assert.equal(first.vramEstimatedBytes, 8_192, 'PlayCanvas VRAM stats are estimates, not hardware allocation proofs');
   assert.equal(first.targetEvaluable, true);
   assert.equal(first.q2.frame.phases.loading, 1);
   assert.equal(first.q2.frame.gpu.matched, 0, 'asynchronous GPU timing is not assigned to an unproven frame id');

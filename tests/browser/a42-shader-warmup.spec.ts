@@ -26,6 +26,8 @@ test('A42 performs a real one-shot PlayCanvas render after first streamed visual
       draws: summary.draws,
       triangles: summary.triangles,
       vramBytes: summary.vramBytes,
+      vramEstimatedBytes: summary.vramEstimatedBytes,
+      gpuSamples: summary.gpuSamples,
       residency: summary.residency,
       assetLoad: summary.assetLoad,
       support: summary.support,

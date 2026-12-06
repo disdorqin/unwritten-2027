@@ -39,9 +39,13 @@ export interface FrameSample {
   /** PlayCanvas update and render CPU phases, sampled after frameend. */
   cpuUpdateMs: number;
   cpuRenderMs: number;
+  /** Asynchronous PlayCanvas profiler reading; not paired to this sample's frame id. */
   gpuMs: number | null;
   draws: number;
   triangles: number | null;
+  /** PlayCanvas GPU-resource estimate, not an OS/device allocation query. */
+  vramEstimatedBytes: number | null;
+  /** Backward-compatible alias for vramEstimatedBytes. */
   vramBytes: number | null;
   t: number;
 }
@@ -56,9 +60,13 @@ export interface PerfSummary {
   cpuRenderMs: { p50: number; p95: number; p99: number; max: number };
   /** Backward-compatible alias for CPU update time; not whole-frame time. */
   cpuMs: { p50: number; p95: number; p99: number; max: number };
+  /** Unpaired asynchronous PlayCanvas timer results in the current sample window. */
   gpuMs: { p50: number; p95: number; p99: number; max: number } | null;
+  gpuSamples: number;
   draws: number;
   triangles: number | null;
+  /** Last PlayCanvas GPU-resource estimate, not a device allocation query. */
+  vramEstimatedBytes: number | null;
   vramBytes: number | null;
   /** True PC 60FPS / mobile 30FPS gate can only be judged on real hardware. */
   targetEvaluable: boolean;
@@ -257,6 +265,7 @@ export class FrameSampler {
       gpuMs: gpu !== null && gpu > 0 ? gpu : null,
       draws,
       triangles,
+      vramEstimatedBytes: finite(stats.vramTotalBytes),
       vramBytes: finite(stats.vramTotalBytes),
       t: performance.now(),
     });
@@ -321,9 +330,11 @@ export class FrameSampler {
       frameMs: stats(frames), cpuUpdateMs: stats(updates), cpuRenderMs: stats(renders),
       cpuMs: stats(updates),
       gpuMs: gpus.length > 0 ? stats(gpus) : null,
+      gpuSamples: gpus.length,
       draws: last?.draws ?? 0,
       triangles: last?.triangles ?? null,
-      vramBytes: last?.vramBytes ?? null,
+      vramEstimatedBytes: last?.vramEstimatedBytes ?? null,
+      vramBytes: last?.vramEstimatedBytes ?? null,
       targetEvaluable: software === false,
       q2: { frame: frameWindow, stage: stageWindow, capabilities,
         assessment: assessBottleneck(reportInput), report: formatLocalReport(reportInput) },
