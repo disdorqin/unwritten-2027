@@ -1,0 +1,1279 @@
+{
+  "schema": "uw.d12-d19.variant-ab-compiler.v1",
+  "AB": "a04409488f9677871e7025a0762c879e7c9d75cb",
+  "abHashes": {
+    "src/shared/world-v4/schema.ts": "bcddecdf03d8d1c3061940cac6b8139281f279c9952fa506a1a8b56f1a2ff324",
+    "src/shared/world-v4/coordinates.ts": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16",
+    "src/shared/world-v4/validate.ts": "73e8e31b81243f303516f1f9225dd2f16470663157fadfffb285dc7d712a19a1",
+    "tools/asset-pipeline/export-legacy/compile-legacy-world.mjs": "759c7907dd9f72f3ed0cb5356d1cc4e9158cf596025ce21550cb8830d21f0080"
+  },
+  "sourceHashes": {
+    "public/models/world-v4/space/d12-facility-hinge-v2/fixed-hinge.gltf": "92548593b1aef640178e2573635bb7978813d8d9b7ab8096311ba04ecd9c73d0",
+    "assets-source/world-v4/space/d12-facility-hinge-v2/fixed-hinge.support.json": "d3918bcc6e8b7c872678daed9a1f8c42f1b73d440b9d68fe98e60e566c5e72a4",
+    "public/models/world-v4/space/d12-facility-hinge-v2/moving-hinge.gltf": "af6ea6e8ea462ac73a65672ea390dfb09f54c9304f15890c5248a58bbaef69c9",
+    "assets-source/world-v4/space/d12-facility-hinge-v2/moving-hinge.support.json": "5a1d9e79f2de4eb61830f04259170b3be57e6bd96a34b886e14400146962a431",
+    "public/models/world-v4/space/d19-threshold-v2/threshold-ramps.gltf": "50602405e777284da2dbb6289922da803806d5c7df6673407f9214afd5cf5c91",
+    "assets-source/world-v4/space/d19-threshold-v2/threshold-ramps.support.json": "cdfb66d437881beff2f53639f2ed7ae9d4e8bb0b638d21c48aa401cc1fd772cb",
+    "public/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+    "assets-source/world-v4/space/d12-facility-aperture-v1/entry-leaf.support.json": "269d5abb2fc2ef9758042a14ca468a8fe9acd066eee00dcdfbec0e968581cd87"
+  },
+  "definitions": [
+    {
+      "anchors": [],
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "collision": {
+        "uri": "assets-source/world-v4/space/d12-facility-aperture-v1/entry-leaf.support.json",
+        "supportRequired": false
+      },
+      "dependencies": [],
+      "kind": "dynamic-interactive",
+      "owner": "D",
+      "revision": "269d5abb2fc2ef97",
+      "schemaVersion": 1,
+      "source": {
+        "licenseId": "Project-authored",
+        "path": "TLS interiors-v1 / entry-leaf",
+        "sourceRevision": "interiors-v1"
+      },
+      "visual": {
+        "bounds": {
+          "max": [
+            1.2,
+            0.06,
+            2.33
+          ],
+          "min": [
+            -1.2,
+            -0.105,
+            0.07000000000000006
+          ]
+        },
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial"
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+      "owner": "D",
+      "revision": "92548593b1aef640",
+      "kind": "fixed-static",
+      "source": {
+        "path": "/models/world-v4/space/d12-facility-hinge-v2/fixed-hinge.gltf",
+        "licenseId": "Project-authored",
+        "sourceRevision": "92548593b1aef640"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/d12-facility-hinge-v2/fixed-hinge.gltf"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.409999966621399,
+            -0.2199999988079071,
+            0.2849999964237213
+          ],
+          "max": [
+            -1.2699999809265137,
+            0.03999999910593033,
+            2.015000104904175
+          ]
+        },
+        "materialFamily": "alien-industrial"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/d12-facility-hinge-v2/fixed-hinge.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+      "owner": "D",
+      "revision": "af6ea6e8ea462ac7",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "/models/world-v4/space/d12-facility-hinge-v2/moving-hinge.gltf",
+        "licenseId": "Project-authored",
+        "sourceRevision": "af6ea6e8ea462ac7"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/d12-facility-hinge-v2/moving-hinge.gltf"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.3380000591278076,
+            -0.03799999877810478,
+            0.3240000009536743
+          ],
+          "max": [
+            -1.1100000143051147,
+            0.03799999877810478,
+            1.9759999513626099
+          ]
+        },
+        "materialFamily": "alien-industrial"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/d12-facility-hinge-v2/moving-hinge.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.d19-threshold-v2.x01-expedition",
+      "owner": "D",
+      "revision": "50602405e777284d",
+      "kind": "fixed-static",
+      "source": {
+        "path": "/models/world-v4/space/d19-threshold-v2/threshold-ramps.gltf",
+        "licenseId": "Project-authored",
+        "sourceRevision": "50602405e777284d"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/d19-threshold-v2/threshold-ramps.gltf"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.6499999761581421,
+            -7.539999961853027,
+            0.05999999865889549
+          ],
+          "max": [
+            0.6499999761581421,
+            -6.5320000648498535,
+            0.15000000596046448
+          ]
+        },
+        "materialFamily": "alien-industrial"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/d19-threshold-v2/threshold-ramps.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "snapshotChunks": 7,
+  "snapshotPlacements": 19,
+  "uniqueAssets": 4,
+  "checks": [
+    "closed:old-revision-rejected",
+    "closed:duplicate-chunk-rejected",
+    "open:old-revision-rejected",
+    "open:duplicate-chunk-rejected"
+  ],
+  "snapshots": {
+    "closed": {
+      "digest": "d28c458f91dcf33efbfbe56d3a90ceca0d5822d3a22ee0929d3bde088075d810",
+      "sharedAssetDigests": {
+        "uw.alien.shared-r2.entry-leaf": "a985a81c34aa2134bdc1a7d155fbbf3898d4fe8fb0c3ce031428b8bd619804d0",
+        "uw.space.d12-facility-hinge-v2.fixed-hinge": "79efe1ebbf3b40e956a3cf599335cafa00341324972ffedda82ebb21c7fe738d",
+        "uw.space.d12-facility-hinge-v2.moving-hinge": "97fb4815cf32f82cf3be0156f003e85ca21c1772897477922cc48721b2e6f544",
+        "uw.space.d19-threshold-v2.x01-expedition": "6ab6239ed00899f0ce6ec47dc9f919baa19e47c478a2eae96f0f5b6443d2fd24"
+      },
+      "chunks": [
+        {
+          "chunkId": "d12-x01-hinge-v2-candidate",
+          "domainId": "candidate-x01",
+          "assetIds": [
+            "uw.alien.shared-r2.entry-leaf",
+            "uw.space.d12-facility-hinge-v2.fixed-hinge",
+            "uw.space.d12-facility-hinge-v2.moving-hinge"
+          ],
+          "instances": [
+            {
+              "instanceId": "alien/x01-red-canyon-mining:facility-15-entry-leaf",
+              "assetId": "uw.alien.shared-r2.entry-leaf",
+              "domainId": "candidate-x01",
+              "chunkId": "d12-x01-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  382,
+                  321.02,
+                  22
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x01-red-canyon-mining:facility-15-entry-leaf:fixed-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+              "domainId": "candidate-x01",
+              "chunkId": "d12-x01-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  382,
+                  321.2,
+                  22
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x01-red-canyon-mining:facility-15-entry-leaf:moving-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+              "domainId": "candidate-x01",
+              "chunkId": "d12-x01-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  382,
+                  321.02,
+                  22
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "chunkId": "d12-x02-hinge-v2-candidate",
+          "domainId": "candidate-x02",
+          "assetIds": [
+            "uw.alien.shared-r2.entry-leaf",
+            "uw.space.d12-facility-hinge-v2.fixed-hinge",
+            "uw.space.d12-facility-hinge-v2.moving-hinge"
+          ],
+          "instances": [
+            {
+              "instanceId": "alien/x02-red-plateau-power:facility-15-entry-leaf",
+              "assetId": "uw.alien.shared-r2.entry-leaf",
+              "domainId": "candidate-x02",
+              "chunkId": "d12-x02-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  382,
+                  341.02,
+                  31
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x02-red-plateau-power:facility-15-entry-leaf:fixed-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+              "domainId": "candidate-x02",
+              "chunkId": "d12-x02-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  382,
+                  341.2,
+                  31
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x02-red-plateau-power:facility-15-entry-leaf:moving-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+              "domainId": "candidate-x02",
+              "chunkId": "d12-x02-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  382,
+                  341.02,
+                  31
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "chunkId": "d12-x03-hinge-v2-candidate",
+          "domainId": "candidate-x03",
+          "assetIds": [
+            "uw.alien.shared-r2.entry-leaf",
+            "uw.space.d12-facility-hinge-v2.fixed-hinge",
+            "uw.space.d12-facility-hinge-v2.moving-hinge"
+          ],
+          "instances": [
+            {
+              "instanceId": "alien/x03-garden-lakeside-ecology:facility-14-entry-leaf",
+              "assetId": "uw.alien.shared-r2.entry-leaf",
+              "domainId": "candidate-x03",
+              "chunkId": "d12-x03-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  406,
+                  397.02,
+                  21
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x03-garden-lakeside-ecology:facility-14-entry-leaf:fixed-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+              "domainId": "candidate-x03",
+              "chunkId": "d12-x03-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  406,
+                  397.2,
+                  21
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x03-garden-lakeside-ecology:facility-14-entry-leaf:moving-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+              "domainId": "candidate-x03",
+              "chunkId": "d12-x03-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  406,
+                  397.02,
+                  21
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "chunkId": "d12-x04-hinge-v2-candidate",
+          "domainId": "candidate-x04",
+          "assetIds": [
+            "uw.alien.shared-r2.entry-leaf",
+            "uw.space.d12-facility-hinge-v2.fixed-hinge",
+            "uw.space.d12-facility-hinge-v2.moving-hinge"
+          ],
+          "instances": [
+            {
+              "instanceId": "alien/x04-garden-pillar-sanctuary:facility-15-entry-leaf",
+              "assetId": "uw.alien.shared-r2.entry-leaf",
+              "domainId": "candidate-x04",
+              "chunkId": "d12-x04-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  390,
+                  385.02,
+                  28
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x04-garden-pillar-sanctuary:facility-15-entry-leaf:fixed-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+              "domainId": "candidate-x04",
+              "chunkId": "d12-x04-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  390,
+                  385.2,
+                  28
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x04-garden-pillar-sanctuary:facility-15-entry-leaf:moving-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+              "domainId": "candidate-x04",
+              "chunkId": "d12-x04-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  390,
+                  385.02,
+                  28
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "chunkId": "d12-x05-hinge-v2-candidate",
+          "domainId": "candidate-x05",
+          "assetIds": [
+            "uw.alien.shared-r2.entry-leaf",
+            "uw.space.d12-facility-hinge-v2.fixed-hinge",
+            "uw.space.d12-facility-hinge-v2.moving-hinge"
+          ],
+          "instances": [
+            {
+              "instanceId": "alien/x05-silent-rift-antenna:facility-14-entry-leaf",
+              "assetId": "uw.alien.shared-r2.entry-leaf",
+              "domainId": "candidate-x05",
+              "chunkId": "d12-x05-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  408,
+                  399.02,
+                  26
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x05-silent-rift-antenna:facility-14-entry-leaf:fixed-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+              "domainId": "candidate-x05",
+              "chunkId": "d12-x05-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  408,
+                  399.2,
+                  26
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x05-silent-rift-antenna:facility-14-entry-leaf:moving-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+              "domainId": "candidate-x05",
+              "chunkId": "d12-x05-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  408,
+                  399.02,
+                  26
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "chunkId": "d12-x06-hinge-v2-candidate",
+          "domainId": "candidate-x06",
+          "assetIds": [
+            "uw.alien.shared-r2.entry-leaf",
+            "uw.space.d12-facility-hinge-v2.fixed-hinge",
+            "uw.space.d12-facility-hinge-v2.moving-hinge"
+          ],
+          "instances": [
+            {
+              "instanceId": "alien/x06-silent-crater-archive:facility-14-entry-leaf",
+              "assetId": "uw.alien.shared-r2.entry-leaf",
+              "domainId": "candidate-x06",
+              "chunkId": "d12-x06-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  392,
+                  385.02,
+                  25
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x06-silent-crater-archive:facility-14-entry-leaf:fixed-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+              "domainId": "candidate-x06",
+              "chunkId": "d12-x06-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  392,
+                  385.2,
+                  25
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x06-silent-crater-archive:facility-14-entry-leaf:moving-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+              "domainId": "candidate-x06",
+              "chunkId": "d12-x06-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  392,
+                  385.02,
+                  25
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "chunkId": "d19-x01-threshold-v2-candidate",
+          "domainId": "candidate-x01",
+          "assetIds": [
+            "uw.space.d19-threshold-v2.x01-expedition"
+          ],
+          "instances": [
+            {
+              "instanceId": "d19-x01-expedition:threshold-v2",
+              "assetId": "uw.space.d19-threshold-v2.x01-expedition",
+              "domainId": "candidate-x01",
+              "chunkId": "d19-x01-threshold-v2-candidate",
+              "transform": {
+                "position": [
+                  64,
+                  64,
+                  25.82
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "open": {
+      "digest": "ebdfd8388e7c067c0e3cf4e83d8e48ca206ebd379e82d6749a1936560670c0c7",
+      "sharedAssetDigests": {
+        "uw.alien.shared-r2.entry-leaf": "a985a81c34aa2134bdc1a7d155fbbf3898d4fe8fb0c3ce031428b8bd619804d0",
+        "uw.space.d12-facility-hinge-v2.fixed-hinge": "79efe1ebbf3b40e956a3cf599335cafa00341324972ffedda82ebb21c7fe738d",
+        "uw.space.d12-facility-hinge-v2.moving-hinge": "97fb4815cf32f82cf3be0156f003e85ca21c1772897477922cc48721b2e6f544",
+        "uw.space.d19-threshold-v2.x01-expedition": "6ab6239ed00899f0ce6ec47dc9f919baa19e47c478a2eae96f0f5b6443d2fd24"
+      },
+      "chunks": [
+        {
+          "chunkId": "d12-x01-hinge-v2-candidate",
+          "domainId": "candidate-x01",
+          "assetIds": [
+            "uw.alien.shared-r2.entry-leaf",
+            "uw.space.d12-facility-hinge-v2.fixed-hinge",
+            "uw.space.d12-facility-hinge-v2.moving-hinge"
+          ],
+          "instances": [
+            {
+              "instanceId": "alien/x01-red-canyon-mining:facility-15-entry-leaf",
+              "assetId": "uw.alien.shared-r2.entry-leaf",
+              "domainId": "candidate-x01",
+              "chunkId": "d12-x01-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  380.7,
+                  319.71999999999997,
+                  22
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.7071067811865476,
+                  0.7071067811865476
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x01-red-canyon-mining:facility-15-entry-leaf:fixed-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+              "domainId": "candidate-x01",
+              "chunkId": "d12-x01-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  382,
+                  321.2,
+                  22
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x01-red-canyon-mining:facility-15-entry-leaf:moving-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+              "domainId": "candidate-x01",
+              "chunkId": "d12-x01-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  380.7,
+                  319.71999999999997,
+                  22
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.7071067811865476,
+                  0.7071067811865476
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "chunkId": "d12-x02-hinge-v2-candidate",
+          "domainId": "candidate-x02",
+          "assetIds": [
+            "uw.alien.shared-r2.entry-leaf",
+            "uw.space.d12-facility-hinge-v2.fixed-hinge",
+            "uw.space.d12-facility-hinge-v2.moving-hinge"
+          ],
+          "instances": [
+            {
+              "instanceId": "alien/x02-red-plateau-power:facility-15-entry-leaf",
+              "assetId": "uw.alien.shared-r2.entry-leaf",
+              "domainId": "candidate-x02",
+              "chunkId": "d12-x02-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  380.7,
+                  339.71999999999997,
+                  31
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.7071067811865476,
+                  0.7071067811865476
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x02-red-plateau-power:facility-15-entry-leaf:fixed-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+              "domainId": "candidate-x02",
+              "chunkId": "d12-x02-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  382,
+                  341.2,
+                  31
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x02-red-plateau-power:facility-15-entry-leaf:moving-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+              "domainId": "candidate-x02",
+              "chunkId": "d12-x02-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  380.7,
+                  339.71999999999997,
+                  31
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.7071067811865476,
+                  0.7071067811865476
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "chunkId": "d12-x03-hinge-v2-candidate",
+          "domainId": "candidate-x03",
+          "assetIds": [
+            "uw.alien.shared-r2.entry-leaf",
+            "uw.space.d12-facility-hinge-v2.fixed-hinge",
+            "uw.space.d12-facility-hinge-v2.moving-hinge"
+          ],
+          "instances": [
+            {
+              "instanceId": "alien/x03-garden-lakeside-ecology:facility-14-entry-leaf",
+              "assetId": "uw.alien.shared-r2.entry-leaf",
+              "domainId": "candidate-x03",
+              "chunkId": "d12-x03-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  404.7,
+                  395.71999999999997,
+                  21
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.7071067811865476,
+                  0.7071067811865476
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x03-garden-lakeside-ecology:facility-14-entry-leaf:fixed-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+              "domainId": "candidate-x03",
+              "chunkId": "d12-x03-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  406,
+                  397.2,
+                  21
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x03-garden-lakeside-ecology:facility-14-entry-leaf:moving-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+              "domainId": "candidate-x03",
+              "chunkId": "d12-x03-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  404.7,
+                  395.71999999999997,
+                  21
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.7071067811865476,
+                  0.7071067811865476
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "chunkId": "d12-x04-hinge-v2-candidate",
+          "domainId": "candidate-x04",
+          "assetIds": [
+            "uw.alien.shared-r2.entry-leaf",
+            "uw.space.d12-facility-hinge-v2.fixed-hinge",
+            "uw.space.d12-facility-hinge-v2.moving-hinge"
+          ],
+          "instances": [
+            {
+              "instanceId": "alien/x04-garden-pillar-sanctuary:facility-15-entry-leaf",
+              "assetId": "uw.alien.shared-r2.entry-leaf",
+              "domainId": "candidate-x04",
+              "chunkId": "d12-x04-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  388.7,
+                  383.71999999999997,
+                  28
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.7071067811865476,
+                  0.7071067811865476
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x04-garden-pillar-sanctuary:facility-15-entry-leaf:fixed-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+              "domainId": "candidate-x04",
+              "chunkId": "d12-x04-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  390,
+                  385.2,
+                  28
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x04-garden-pillar-sanctuary:facility-15-entry-leaf:moving-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+              "domainId": "candidate-x04",
+              "chunkId": "d12-x04-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  388.7,
+                  383.71999999999997,
+                  28
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.7071067811865476,
+                  0.7071067811865476
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "chunkId": "d12-x05-hinge-v2-candidate",
+          "domainId": "candidate-x05",
+          "assetIds": [
+            "uw.alien.shared-r2.entry-leaf",
+            "uw.space.d12-facility-hinge-v2.fixed-hinge",
+            "uw.space.d12-facility-hinge-v2.moving-hinge"
+          ],
+          "instances": [
+            {
+              "instanceId": "alien/x05-silent-rift-antenna:facility-14-entry-leaf",
+              "assetId": "uw.alien.shared-r2.entry-leaf",
+              "domainId": "candidate-x05",
+              "chunkId": "d12-x05-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  406.7,
+                  397.71999999999997,
+                  26
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.7071067811865476,
+                  0.7071067811865476
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x05-silent-rift-antenna:facility-14-entry-leaf:fixed-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+              "domainId": "candidate-x05",
+              "chunkId": "d12-x05-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  408,
+                  399.2,
+                  26
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x05-silent-rift-antenna:facility-14-entry-leaf:moving-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+              "domainId": "candidate-x05",
+              "chunkId": "d12-x05-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  406.7,
+                  397.71999999999997,
+                  26
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.7071067811865476,
+                  0.7071067811865476
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "chunkId": "d12-x06-hinge-v2-candidate",
+          "domainId": "candidate-x06",
+          "assetIds": [
+            "uw.alien.shared-r2.entry-leaf",
+            "uw.space.d12-facility-hinge-v2.fixed-hinge",
+            "uw.space.d12-facility-hinge-v2.moving-hinge"
+          ],
+          "instances": [
+            {
+              "instanceId": "alien/x06-silent-crater-archive:facility-14-entry-leaf",
+              "assetId": "uw.alien.shared-r2.entry-leaf",
+              "domainId": "candidate-x06",
+              "chunkId": "d12-x06-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  390.7,
+                  383.71999999999997,
+                  25
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.7071067811865476,
+                  0.7071067811865476
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x06-silent-crater-archive:facility-14-entry-leaf:fixed-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+              "domainId": "candidate-x06",
+              "chunkId": "d12-x06-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  392,
+                  385.2,
+                  25
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "instanceId": "alien/x06-silent-crater-archive:facility-14-entry-leaf:moving-hinge",
+              "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+              "domainId": "candidate-x06",
+              "chunkId": "d12-x06-hinge-v2-candidate",
+              "transform": {
+                "position": [
+                  390.7,
+                  383.71999999999997,
+                  25
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  -0.7071067811865476,
+                  0.7071067811865476
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "chunkId": "d19-x01-threshold-v2-candidate",
+          "domainId": "candidate-x01",
+          "assetIds": [
+            "uw.space.d19-threshold-v2.x01-expedition"
+          ],
+          "instances": [
+            {
+              "instanceId": "d19-x01-expedition:threshold-v2",
+              "assetId": "uw.space.d19-threshold-v2.x01-expedition",
+              "domainId": "candidate-x01",
+              "chunkId": "d19-x01-threshold-v2-candidate",
+              "transform": {
+                "position": [
+                  64,
+                  64,
+                  25.82
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "scale": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "exclusiveAlternatives": true,
+  "defaultSelection": null,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "liveHost": false,
+  "scope": "actual AB compiler; embedded glTF buffers verified; no renderer, host, or full selection admission"
+}
