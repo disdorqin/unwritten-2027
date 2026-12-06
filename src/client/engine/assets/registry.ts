@@ -118,6 +118,16 @@ interface PendingLoad {
   settled: boolean;
 }
 
+interface PendingAssetDispatch {
+  id: string;
+  priority: number;
+  signal: AbortSignal;
+  run: () => void;
+  onScheduleError: (error: unknown) => void;
+  cancelled: boolean;
+  ownsSlot: boolean;
+}
+
 /** Error thrown when a load is cancelled by generation or AbortSignal. */
 export class LoadCancelledError extends Error {
   constructor(message: string) { super(message); this.name = 'LoadCancelledError'; }
@@ -134,14 +144,63 @@ export class ContainerRegistry {
   private readonly instances = new Map<string, Set<Entity>>();
   private readonly lastUsed = new Map<string, number>();
   private readonly assetLoadSamples: Array<{ outcome: 'succeeded' | 'failed' | 'cancelled'; elapsedMs: number }> = [];
+  private readonly assetDispatchQueue: PendingAssetDispatch[] = [];
+  private activeAssetLoads = 0;
   private useStamp = 0;
   private generation = 0;
 
   constructor(private readonly app: Application, private readonly maxIdleContainers = 12,
     private readonly maxIdleBytes = 64 * 1024 * 1024,
-    private readonly scheduleAssetLoad?: AssetLoadScheduler) {
+    private readonly scheduleAssetLoad?: AssetLoadScheduler,
+    private readonly maxConcurrentAssetLoads = 4) {
     if (!Number.isSafeInteger(maxIdleContainers) || maxIdleContainers < 0) throw new RangeError('maxIdleContainers');
     if (!Number.isSafeInteger(maxIdleBytes) || maxIdleBytes < 0) throw new RangeError('maxIdleBytes');
+    if (!Number.isSafeInteger(maxConcurrentAssetLoads) || maxConcurrentAssetLoads < 1) throw new RangeError('maxConcurrentAssetLoads');
+  }
+
+  private releaseAssetLoadSlot(dispatch: PendingAssetDispatch): void {
+    if (!dispatch.ownsSlot) return;
+    dispatch.ownsSlot = false;
+    this.activeAssetLoads = Math.max(0, this.activeAssetLoads - 1);
+    this.pumpAssetDispatchQueue();
+  }
+
+  private cancelAssetDispatch(dispatch: PendingAssetDispatch | undefined): void {
+    if (!dispatch) return;
+    dispatch.cancelled = true;
+    const queued = this.assetDispatchQueue.indexOf(dispatch);
+    if (queued >= 0) this.assetDispatchQueue.splice(queued, 1);
+    this.releaseAssetLoadSlot(dispatch);
+  }
+
+  private enqueueAssetDispatch(dispatch: PendingAssetDispatch): void {
+    if (dispatch.cancelled || dispatch.signal.aborted) return;
+    if (this.activeAssetLoads >= this.maxConcurrentAssetLoads) {
+      this.assetDispatchQueue.push(dispatch);
+      return;
+    }
+    dispatch.ownsSlot = true;
+    this.activeAssetLoads += 1;
+    const run = () => {
+      if (dispatch.cancelled || dispatch.signal.aborted) {
+        this.cancelAssetDispatch(dispatch);
+        return;
+      }
+      try { dispatch.run(); } catch (error) { dispatch.onScheduleError(error); }
+    };
+    if (this.scheduleAssetLoad) {
+      void this.scheduleAssetLoad({ id: dispatch.id, priority: dispatch.priority, bytes: 0,
+        estimatedMs: 0.2, signal: dispatch.signal, run })
+        .catch((error) => dispatch.onScheduleError(error));
+    } else run();
+  }
+
+  private pumpAssetDispatchQueue(): void {
+    while (this.activeAssetLoads < this.maxConcurrentAssetLoads && this.assetDispatchQueue.length > 0) {
+      const next = this.assetDispatchQueue.shift()!;
+      if (next.cancelled || next.signal.aborted) continue;
+      this.enqueueAssetDispatch(next);
+    }
   }
 
   /** Advance the generation and cancel all shared loads owned by the old one. */
@@ -190,6 +249,7 @@ export class ContainerRegistry {
       const asset = new Asset(id, 'container', { url: key.uri });
       let settled = false;
       let loadStartedAt: number | undefined;
+      let dispatch: PendingAssetDispatch | undefined;
       const recordOutcome = (outcome: 'succeeded' | 'failed' | 'cancelled') => {
         if (loadStartedAt === undefined) return;
         const elapsedMs = Math.max(0, (typeof performance !== 'undefined' ? performance.now() : Date.now()) - loadStartedAt);
@@ -203,6 +263,7 @@ export class ContainerRegistry {
         settled = true;
         recordOutcome('cancelled');
         record.settled = true;
+        this.cancelAssetDispatch(dispatch);
         controller.signal.removeEventListener('abort', onAbort);
         disposeAsset();
         reject(new LoadCancelledError(reason));
@@ -214,7 +275,7 @@ export class ContainerRegistry {
         if (settled) return;
         const resource = asset.resource as { instantiateRenderEntity(options: object): Entity } | undefined;
         if (captured !== this.generation) { cancel(`load ${key.assetId} superseded by generation ${this.generation}`); return; }
-        if (!resource) { settled = true; record.settled = true; recordOutcome('failed'); controller.signal.removeEventListener('abort', onAbort); disposeAsset(); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
+        if (!resource) { settled = true; record.settled = true; recordOutcome('failed'); this.releaseAssetLoadSlot(dispatch!); controller.signal.removeEventListener('abort', onAbort); disposeAsset(); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
         const entry: LoadedContainer = {
           assetId: key.assetId,
           revision: key.revision ?? '',
@@ -238,6 +299,7 @@ export class ContainerRegistry {
         settled = true;
         record.settled = true;
         recordOutcome('succeeded');
+        this.releaseAssetLoadSlot(dispatch!);
         controller.signal.removeEventListener('abort', onAbort);
         resolve(entry);
       });
@@ -246,6 +308,7 @@ export class ContainerRegistry {
         settled = true;
         record.settled = true;
         recordOutcome('failed');
+        this.releaseAssetLoadSlot(dispatch!);
         controller.signal.removeEventListener('abort', onAbort);
         disposeAsset();
         reject(new Error(`asset ${key.assetId} failed: ${String(err)}`));
@@ -256,22 +319,13 @@ export class ContainerRegistry {
       const startLoad = () => {
         if (settled || controller.signal.aborted) return;
         loadStartedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
-        this.app.assets.load(asset);
+        try { this.app.assets.load(asset); } catch (error) { cancel(`asset ${key.assetId} load dispatch failed: ${String(error)}`); }
       };
-      if (this.scheduleAssetLoad) {
-        void this.scheduleAssetLoad({
-          id: `asset-load:${captured}:${id}`,
-          priority: (key.level ?? 0) === 0 ? 100 : 10,
-          // This queues the network/decode pipeline's dispatch, not its unknown
-          // wire size or GPU upload. Encoded bytes are accounted separately.
-          bytes: 0,
-          estimatedMs: 0.2,
-          signal: controller.signal,
-          run: startLoad,
-        }).catch((err) => cancel(`asset ${key.assetId} load dispatch failed: ${String(err)}`));
-      } else {
-        try { startLoad(); } catch (err) { cancel(`asset ${key.assetId} load dispatch failed: ${String(err)}`); }
-      }
+      dispatch = { id: `asset-load:${captured}:${id}`, priority: (key.level ?? 0) === 0 ? 100 : 10,
+        signal: controller.signal, run: startLoad,
+        onScheduleError: (error) => cancel(`asset ${key.assetId} load dispatch failed: ${String(error)}`),
+        cancelled: false, ownsSlot: false };
+      this.enqueueAssetDispatch(dispatch);
       });
 
       record.promise = promise;

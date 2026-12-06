@@ -662,6 +662,48 @@ test('A35 PlayCanvas Asset network/decode load is dispatched by the frame queue 
   frame.clear();
 });
 
+test('A35 caps concurrent PlayCanvas asset pipelines and releases slots on success, error and abort', async () => {
+  const registered: Asset[] = [];
+  const started: Asset[] = [];
+  const app = { assets: {
+    add: (asset: Asset) => { registered.push(asset); },
+    load: (asset: Asset) => { started.push(asset); },
+    remove: () => undefined,
+  } } as unknown as Application;
+  const registry = new ContainerRegistry(app, 12, 1024, undefined, 1);
+  const first = registry.load({ assetId: 'cap-first', revision: 'r1', level: 0, uri: '/models/cap-first.glb' });
+  const second = registry.load({ assetId: 'cap-second', revision: 'r1', level: 0, uri: '/models/cap-second.glb' });
+  const aborter = new AbortController();
+  const third = registry.load({ assetId: 'cap-third', revision: 'r1', level: 0, uri: '/models/cap-third.glb' }, { signal: aborter.signal });
+  assert.equal(registered.length, 3);
+  assert.equal(started.length, 1, 'only one underlying PlayCanvas network/decode pipeline is dispatched');
+  aborter.abort();
+  await assert.rejects(third, /aborted/);
+  assert.equal(started.length, 1, 'cancelled queued work is removed before it reaches PlayCanvas');
+
+  const succeed = (asset: Asset, id: string) => {
+    Object.defineProperty(asset, 'resource', { value: { instantiateRenderEntity: () => new Entity(id) }, configurable: true });
+    asset.fire('load');
+  };
+  succeed(started[0]!, 'first');
+  assert.equal((await first).assetId, 'cap-first');
+  assert.equal(started.length, 2, 'success releases exactly one slot for the FIFO waiter');
+  started[1]!.fire('error', new Error('fixture decode failure'));
+  await assert.rejects(second, /fixture decode failure/);
+  assert.equal(started.length, 2, 'failure releases a slot without dispatching the cancelled waiter');
+
+  const fourthAborter = new AbortController();
+  const fourth = registry.load({ assetId: 'cap-fourth', revision: 'r1', level: 0, uri: '/models/cap-fourth.glb' }, { signal: fourthAborter.signal });
+  assert.equal(started.length, 3);
+  fourthAborter.abort();
+  await assert.rejects(fourth, /aborted/);
+  const fifth = registry.load({ assetId: 'cap-fifth', revision: 'r1', level: 0, uri: '/models/cap-fifth.glb' });
+  assert.equal(started.length, 4, 'active abort releases its slot without poisoning later loads');
+  succeed(started[3]!, 'fifth');
+  assert.equal((await fifth).assetId, 'cap-fifth');
+  registry.clear();
+});
+
 test('A33 final shared-load consumer cancellation aborts and removes the pending asset', async () => {
   let removed = 0;
   let unloaded = 0;
