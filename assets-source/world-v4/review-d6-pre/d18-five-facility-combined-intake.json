@@ -1,0 +1,74 @@
+{
+  "schema": "uw.d18.five-facility-combined.v1",
+  "sourceD": "2a18b61f63f28cdd4143b94f2b337d471dbb4731",
+  "AB": "a04409488f9677871e7025a0762c879e7c9d75cb",
+  "C": "c8531bf1c1537cbef12c19dbd521e3327c1fca2d",
+  "totals": {
+    "sites": 5,
+    "frames": 21620,
+    "travelM": 7131.629420529968,
+    "queries": 97710,
+    "denied": 50,
+    "positiveMisses": 0,
+    "maxVerticalStepM": 0.11298965165229902,
+    "maxHorizontalErrorM": 9.998582314345007e-7
+  },
+  "rows": [
+    {
+      "site": "candidate-x01",
+      "frames": 4272,
+      "travelM": 1461.8145884344206,
+      "receipt": "d18-x01-facility-combined-receipt.json",
+      "traceSha256": "14a7f9f74102b96523216c02a25a94ba1c7f1795e5ad05f3dc72ee8e3a9276a9",
+      "indoorFeetExactPriorGeometry": true,
+      "exteriorTraceExactPriorGeometry": true
+    },
+    {
+      "site": "candidate-x03",
+      "frames": 4182,
+      "travelM": 1423.0052643473628,
+      "receipt": "d18-x03-facility-combined-receipt.json",
+      "traceSha256": "dfd90c869fc694d677a0a53c1edeee975ea51d4d20f5a8c95776473ff7e78719",
+      "indoorFeetExactPriorGeometry": true,
+      "exteriorTraceExactPriorGeometry": true
+    },
+    {
+      "site": "candidate-x04",
+      "frames": 4156,
+      "travelM": 1417.8634574582327,
+      "receipt": "d18-x04-facility-combined-receipt.json",
+      "traceSha256": "d15774e1b49494b3b323645cbd2874ff7abc86d812bcc4fdf8631dbca287648f",
+      "indoorFeetExactPriorGeometry": true,
+      "exteriorTraceExactPriorGeometry": true
+    },
+    {
+      "site": "candidate-x05",
+      "frames": 4184,
+      "travelM": 1422.5086629415096,
+      "receipt": "d18-x05-facility-combined-receipt.json",
+      "traceSha256": "521e84b280dfff0ce2de419002de30dc4f2b02a739243c64a5e59d8cd49d27ee",
+      "indoorFeetExactPriorGeometry": true,
+      "exteriorTraceExactPriorGeometry": true
+    },
+    {
+      "site": "candidate-x06",
+      "frames": 4826,
+      "travelM": 1406.4374473484431,
+      "receipt": "d18-x06-facility-combined-receipt.json",
+      "traceSha256": "857ef43f5fbdc06fc4a43aeda4a2d8ceae60a72e12fc6a1818574b7eee6d7b86",
+      "indoorFeetExactPriorGeometry": true,
+      "exteriorTraceExactPriorGeometry": true
+    }
+  ],
+  "jointTestsPassed": 5,
+  "holds": [
+    {
+      "site": "candidate-x02",
+      "reason": "fine conservative source route remains HOLD"
+    }
+  ],
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "liveHost": false,
+  "scope": "one uninterrupted real local controller per site, fixed V2 open hinge, authored indoor S and exact C17 selected terrain; no live authorization or dynamic host"
+}

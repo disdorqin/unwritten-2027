@@ -1,0 +1,196 @@
+{
+  "schema": "uw.d18.facility-combined.v1",
+  "sourceD": "2a18b61f63f28cdd4143b94f2b337d471dbb4731",
+  "controller": {
+    "site": "candidate-x01",
+    "sitePackage": "alien/x01-red-canyon-mining",
+    "AB": "a04409488f9677871e7025a0762c879e7c9d75cb",
+    "sourceHashes": {
+      "src/client/engine/physics/support.ts": "ee6d8501056832a5a82e75297a47f7c96eeafe4dfc2b33cbf07acdf7b8a87c48",
+      "src/client/engine/player/walk-sim.ts": "38affe1c1c85dfb05100be94224e3547b02dbbc369586c310d04240e383fddc7",
+      "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3"
+    },
+    "indoorSourceHashes": {
+      "assets-source/world-v4/alien/shared-r2/hab_bay.support.json": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+      "public/models/world-v4/space/tls-v1/hab_bay.glb": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+      "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json": "b4728f63d87c73803eb6378ac7108f3c2879ecf825c0367604b7d86cf0d7ac6e",
+      "public/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd",
+      "assets-source/world-v4/space/d12-facility-aperture-v1/rear-endcap.support.json": "e972f9e94e01598efa1f948c3d3d70c2ef5c07d97f419274f9db2f17f5a8e2a9",
+      "assets-source/world-v4/alien/shared-r2/rack.support.json": "5393526355f647e605d9802828e9d6303b89530e0c5f26b2baa611a35093142e",
+      "public/models/world-v4/space/tls-v1/rack.glb": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf",
+      "assets-source/world-v4/alien/shared-r2/locker.support.json": "f1199ea45ceb9afe048e15e4d2e89fe7710d39c8cc0a7c6d94a6b17db5edc10d",
+      "public/models/world-v4/space/tls-v1/locker.glb": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5",
+      "assets-source/world-v4/alien/shared-r2/crate_a.support.json": "d45d780b515c5fe3669be058cb46239ae187263af99a8a9b8194f99f44d657f5",
+      "public/models/world-v4/space/tls-v1/crate_a.glb": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5",
+      "assets-source/world-v4/alien/shared-r2/crate_b.support.json": "ce2821915bbd1d77e433dfe8d65749a83feb56e94897738cd3cffd5615f34b3c",
+      "public/models/world-v4/space/tls-v1/crate_b.glb": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db",
+      "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json": "fc1bab60f417874af8f4e900d80440eca9a80aff7624cf7c112dca3959d9db7e",
+      "public/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+      "assets-source/world-v4/space/d12-facility-aperture-v1/entry-leaf.support.json": "269d5abb2fc2ef9758042a14ca468a8fe9acd066eee00dcdfbec0e968581cd87",
+      "assets-source/world-v4/alien/shared-r2/entry-frame.support.json": "b70744ed2bd4663cc724fffc19c039c7988c5aab19a2ba2aee88bdac30ff1e99",
+      "public/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516",
+      "assets-source/world-v4/space/d12-facility-aperture-v1/entry-frame.support.json": "71248d0ccc51f47119b5b91f0758e41db58bae538b105fb0abee6545234ba383",
+      "assets-source/world-v4/alien/shared-r2/entry-landing.support.json": "818f093ad1c63c0ff63a12e549e9390900b1da01b607ccc3ddc2079de531d1a9",
+      "public/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919",
+      "assets-source/world-v4/space/d12-facility-aperture-v1/entry-landing.support.json": "fa7d20ee8e2ab3bb4a560eb07e6c7dd0e9b886d522f48439d99e8f8c99bca27c",
+      "public/models/world-v4/space/d12-facility-hinge-v2/fixed-hinge.gltf": "92548593b1aef640178e2573635bb7978813d8d9b7ab8096311ba04ecd9c73d0",
+      "assets-source/world-v4/space/d12-facility-hinge-v2/fixed-hinge.support.json": "d3918bcc6e8b7c872678daed9a1f8c42f1b73d440b9d68fe98e60e566c5e72a4",
+      "public/models/world-v4/space/d12-facility-hinge-v2/moving-hinge.gltf": "af6ea6e8ea462ac73a65672ea390dfb09f54c9304f15890c5248a58bbaef69c9",
+      "assets-source/world-v4/space/d12-facility-hinge-v2/moving-hinge.support.json": "5a1d9e79f2de4eb61830f04259170b3be57e6bd96a34b886e14400146962a431"
+    },
+    "indoorABHashes": {
+      "src/client/engine/physics/support.ts": "ee6d8501056832a5a82e75297a47f7c96eeafe4dfc2b33cbf07acdf7b8a87c48",
+      "src/client/engine/physics/collision-sidecar.ts": "bba9be7dada7a5827a647232d10f5afe13bf2564c4aece59ab2797629453fe86",
+      "src/client/engine/physics/support-resource-registry.ts": "2b3c4ec3a9498e9648c9a3f1f5c572e33b7a6f6e3b5673a0f645a1e292e56d1c",
+      "src/client/engine/player/walk-sim.ts": "38affe1c1c85dfb05100be94224e3547b02dbbc369586c310d04240e383fddc7",
+      "src/client/engine/physics/source-bsp.ts": "8f6e6ecd0544a479d239ee046a14bd385834d7143df6caa8eb7d3971e5e1de21",
+      "src/shared/world-v4/schema.ts": "bcddecdf03d8d1c3061940cac6b8139281f279c9952fa506a1a8b56f1a2ff324",
+      "src/shared/world-v4/coordinates.ts": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16",
+      "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3"
+    },
+    "indoorFeetExactPriorGeometry": true,
+    "exteriorTraceExactPriorGeometry": true,
+    "exteriorPoseTraceSha256": "3d42821ef6e1c32e3fc71d17e024c435acfa2eee86ff6d28140776dbe6fdda20",
+    "frames": 4272,
+    "travelM": 1461.8145884344206,
+    "legs": [
+      {
+        "name": "interior-to-exterior",
+        "frames": 213,
+        "pose": {
+          "east": 382,
+          "north": 318.95,
+          "height": 22.068000000000005,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      {
+        "name": "facility-exterior-to-ring",
+        "frames": 511,
+        "pose": {
+          "east": 510.00010087760893,
+          "north": 256.0055873843457,
+          "height": 22.967769786686432,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      {
+        "name": "ring-to-native",
+        "frames": 1412,
+        "pose": {
+          "east": 1039.188477296075,
+          "north": 256.02319695904737,
+          "height": 69.13097081773958,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      {
+        "name": "native-to-ring",
+        "frames": 1412,
+        "pose": {
+          "east": 510.0001008775727,
+          "north": 256.00558738436,
+          "height": 22.96776978599243,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      {
+        "name": "ring-to-facility-exterior",
+        "frames": 511,
+        "pose": {
+          "east": 382,
+          "north": 318.95,
+          "height": 22.068000000000005,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      {
+        "name": "exterior-to-interior",
+        "frames": 213,
+        "pose": {
+          "east": 382,
+          "north": 329.6,
+          "height": 22.089915,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      }
+    ],
+    "owners": [
+      "chart",
+      "transition",
+      "native"
+    ],
+    "queries": 19324,
+    "misses": 10,
+    "positiveRouteMisses": 0,
+    "deniedQueries": 10,
+    "maxHorizontalErrorM": 9.98612278918028e-7,
+    "maxTerrainSlopeDegrees": 11.49477800902102,
+    "maxVerticalStepM": 0.06799999996336581,
+    "ringJoinErrorM": 1.2738610166707076e-10,
+    "heightRangeM": [
+      18.613639759863062,
+      69.13376850009803
+    ],
+    "poseTraceSha256": "14a7f9f74102b96523216c02a25a94ba1c7f1795e5ad05f3dc72ee8e3a9276a9",
+    "leaseWithdrawalDenied": true,
+    "wrongDomainDenied": true,
+    "zeroResidual": true,
+    "candidateOnly": true,
+    "mountAllowed": false,
+    "scope": "single actual AB LocalWalkSim, original indoor S and revised open hinge blockers, one C17 selected provider, source-certified exterior and ring route, no production host"
+  },
+  "selectedProvider": {
+    "C": "c8531bf1c1537cbef12c19dbd521e3327c1fca2d",
+    "D": "262cf899895266e726eea5d9a34136a9751b0cae",
+    "site": "candidate-x01",
+    "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+    "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+    "lockSha256": "b5ddb1310936d6111265ed0f07f6e565ed1ddba6ba62499578dcb4e183e349d7",
+    "nativeMeshes": 165,
+    "padENH": [
+      64.00000000000824,
+      64.00000000002116,
+      21.9999999999703
+    ],
+    "padFacilityOffsetM": 0.07000000002970097,
+    "groundENH": [
+      64.000000000005,
+      46.76000000001298,
+      22.08276947017221
+    ],
+    "maxGroundErrorM": 2.982779179205863e-8,
+    "routeKinds": [
+      "chart",
+      "transition",
+      "native"
+    ],
+    "segmentCount": 353,
+    "segmentSamples": 2471,
+    "maxStepM": 0.035279582550214336,
+    "maxSlopeDegrees": 9.9710485073643,
+    "revision": 3,
+    "rollbackRevision": 4,
+    "staleAndUnreadyDenied": true,
+    "oldSiteFallbackDenied": true,
+    "terrainOnly": true,
+    "hostLeaseFixture": true,
+    "candidateOnly": true,
+    "mountAllowed": false
+  },
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "liveHost": false
+}
