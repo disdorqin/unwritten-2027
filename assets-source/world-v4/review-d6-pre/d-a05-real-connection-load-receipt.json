@@ -1,0 +1,152 @@
+{
+  "scope": "D-A05 localhost real mounted Presence server and synthetic protocol clients; not browser/FPS certification",
+  "sourceEvidence": {
+    "run": "run-af3de88b6b774a8bbc124cd51528dd67",
+    "sha256": "b71ec640fba7a825b05f83f42870635d72a4102fe3ebdf094749b1276d0ccd96",
+    "scratchRemoved": true
+  },
+  "fullDurationVerdicts": [
+    {
+      "run": "run-d1eae90f16514803a55bf30352b1d993",
+      "result": "PASS",
+      "exit": 0,
+      "elapsedSeconds": 132.401,
+      "cleanup": "CLOSED"
+    },
+    {
+      "run": "run-c134c4818a5c46a998c9b2a33fd9d9cb",
+      "result": "PASS",
+      "exit": 0,
+      "elapsedSeconds": 134.39,
+      "cleanup": "CLOSED"
+    }
+  ],
+  "fullDurationMetrics": "Not retained after tool response loss; only managed result and cleanup receipts recovered.",
+  "failedCapture": {
+    "run": "run-a9f4fcd628d940eab50160becc04d8a7",
+    "result": "TIMEOUT",
+    "elapsedSeconds": 115.276,
+    "scratchRemoved": false,
+    "cleanup": "EVIDENCE_MANIFEST_MISMATCH; no forced deletion"
+  },
+  "shortWindow": {
+    "stages": [
+      {
+        "online": 2,
+        "ws": 1,
+        "poll": 1,
+        "durationMs": 4044.584299999995,
+        "tiersSeen": [
+          0
+        ],
+        "sent12B": 43,
+        "acceptedPoseEchoes": 43,
+        "snapshots": 14,
+        "snapshotBytes": 182,
+        "wsSnapshotGapP95Ms": 997.6141000000061,
+        "pollSnapshotGapP95Ms": 515.7266000000018,
+        "pollHttpHeadersP95Ms": 11.936000000001513,
+        "serverEgressP95BytesPerSecond": 7709.8,
+        "serverEgressMaxBytesPerSecond": 7709.8,
+        "combinedNodeEventLoopP95Ms": 33.439743,
+        "combinedNodeRssMaxMiB": 966.3203125,
+        "maxVisibleActors": 1,
+        "maxSnapshotRecords": 1
+      },
+      {
+        "online": 8,
+        "ws": 7,
+        "poll": 1,
+        "durationMs": 4079.726800000004,
+        "tiersSeen": [
+          0
+        ],
+        "sent12B": 267,
+        "acceptedPoseEchoes": 267,
+        "snapshots": 274,
+        "snapshotBytes": 23290,
+        "wsSnapshotGapP95Ms": 215.26600000000326,
+        "pollSnapshotGapP95Ms": 520.6457000000009,
+        "pollHttpHeadersP95Ms": 24.577400000001944,
+        "serverEgressP95BytesPerSecond": 42444.4,
+        "serverEgressMaxBytesPerSecond": 42444.4,
+        "combinedNodeEventLoopP95Ms": 33.226751,
+        "combinedNodeRssMaxMiB": 967.359375,
+        "maxVisibleActors": 7,
+        "maxSnapshotRecords": 7
+      },
+      {
+        "online": 16,
+        "ws": 14,
+        "poll": 2,
+        "durationMs": 4059.3268000000025,
+        "tiersSeen": [
+          0
+        ],
+        "sent12B": 533,
+        "acceptedPoseEchoes": 533,
+        "snapshots": 548,
+        "snapshotBytes": 99188,
+        "wsSnapshotGapP95Ms": 195.68250000000262,
+        "pollSnapshotGapP95Ms": 515.5889999999999,
+        "pollHttpHeadersP95Ms": 13.908699999999953,
+        "serverEgressP95BytesPerSecond": 102645.6,
+        "serverEgressMaxBytesPerSecond": 102645.6,
+        "combinedNodeEventLoopP95Ms": 33.226751,
+        "combinedNodeRssMaxMiB": 633.73046875,
+        "maxVisibleActors": 15,
+        "maxSnapshotRecords": 15
+      },
+      {
+        "online": 64,
+        "ws": 56,
+        "poll": 8,
+        "durationMs": 12307.652800000003,
+        "tiersSeen": [
+          2
+        ],
+        "sent12B": 6303,
+        "acceptedPoseEchoes": 6303,
+        "snapshots": 1868,
+        "snapshotBytes": 719180,
+        "wsSnapshotGapP95Ms": 437.76179999999295,
+        "pollSnapshotGapP95Ms": 604.0808000000106,
+        "pollHttpHeadersP95Ms": 85.46120000000519,
+        "serverEgressP95BytesPerSecond": 471958.4,
+        "serverEgressMaxBytesPerSecond": 495199.2,
+        "combinedNodeEventLoopP95Ms": 59.277311,
+        "combinedNodeRssMaxMiB": 687.8828125,
+        "maxVisibleActors": 40,
+        "maxSnapshotRecords": 40
+      }
+    ],
+    "requestedFullDurationMs": 12000,
+    "tiers": [
+      {
+        "minOnline": 0,
+        "radius": 80,
+        "hz": 10
+      },
+      {
+        "minOnline": 25,
+        "radius": 64,
+        "hz": 5
+      },
+      {
+        "minOnline": 49,
+        "radius": 48,
+        "hz": 2.5
+      }
+    ],
+    "capacity65Http": 503,
+    "recoveredPersistentGuest": true,
+    "afterReconnect": 63,
+    "localhost": true,
+    "actualMountedPolicy": true,
+    "syntheticClients": true,
+    "realBrowsers": 0,
+    "serverOnlyCpu": null,
+    "errors": []
+  },
+  "remaining": "64-connection egress P95 471958.4 B/s; source-level diagnosis and production browser/network acceptance pending. Snapshot gap is not RTT; combined Node RSS/loop include synthetic clients; peak visibility includes ramp-up."
+}
