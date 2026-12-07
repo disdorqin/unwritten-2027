@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {WorldPartitionIndex,type PartitionManifest,type PartitionRoom} from '../../../src/client/engine/world/world-partition';
 import type {CompiledRegistry} from '../../../src/client/engine/world/domain-loader';
 const root='public/models/world-v4/underground/runtime/';
@@ -38,6 +39,33 @@ test('UW-WP exact oriented room volume, physical portal hints and domain isolati
  assert.equal(manifest.unresolved.length,67);
  const copy=index.roomsAt(manifest.rooms[0].domainId,...center(manifest.rooms[0]) as [number,number,number]);
  copy[0].id='tampered';assert.ok(!index.roomsAt(manifest.rooms[0].domainId,...center(manifest.rooms[0]) as [number,number,number]).some(r=>r.id==='tampered'));
+});
+test('UW-WP v2 preserves accepted pins and recovers authored placement identities',()=>{
+ const pin=(name:string)=>createHash('sha256').update(readFileSync(root+name)).digest('hex');
+ assert.equal(pin('c-p01-closed.partition.json'),'c910d77f104a1cea5d12364079d017e4de8933af013b823241e7dfd32a59561f');
+ assert.equal(pin('c-full-closed-r2.partition.json'),'a9d707ee1a374d95d28a15bea4f614112bf3352652803b69ae0edc7e7a11189a');
+ const next=read<PartitionManifest>('c-full-closed-r2.partition-v2.json');
+ assert.deepEqual(next.rooms,manifest.rooms);
+ assert.equal(next.portals.length,151);assert.equal(next.unresolved.length,37);
+ for(const p of manifest.portals)assert.deepEqual(next.portals.find(x=>x.id===p.id),p);
+ const added=next.portals.filter(p=>!manifest.portals.some(x=>x.id===p.id));assert.equal(added.length,30);
+ assert.ok(added.every(p=>p.a.domainId===p.b.domainId&&p.transferAllowed===false&&p.prefetchOnly));
+ const index=make();index.attach(next);
+ const cross=added.filter(p=>p.a.chunkId!==p.b.chunkId);assert.equal(cross.length,14);
+ let witnessed=0;
+ for(const p of cross){
+   // A source portal can lie just outside an oriented room, e.g. a porch.
+   // Sample inward from the exact authored point; never invent a landing.
+   const r=next.rooms.find(x=>x.id===p.a.roomId);
+   if(!r)continue;
+   const rel=p.point.map((v,i)=>v-r.origin[i]);
+   const q=r.axes.map((axis,i)=>Math.min(r.size[i]-.0001,Math.max(.0001,axis.reduce((s,v,j)=>s+v*rel[j],0))));
+   const [east,north,height]=r.origin.map((v,i)=>v+r.axes.reduce((s,axis,j)=>s+axis[i]*q[j],0));
+   const hints=index.hints(r.domainId,{east,north,height});
+   assert.ok(hints.current.has(r.chunkId));
+   if(hints.current.has(p.b.chunkId)||hints.adjacent.has(p.b.chunkId))witnessed++;
+ }
+ assert.equal(witnessed,cross.length);
 });
 test('UW-WP rejects an invalid portal before mutating the room index',()=>{
  const index=make(),bad=structuredClone(manifest);
