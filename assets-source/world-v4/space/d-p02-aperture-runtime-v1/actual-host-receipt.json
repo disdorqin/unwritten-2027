@@ -1,0 +1,55 @@
+{
+  "schema": "uw.d.p02.closed-resource-host.v1",
+  "sourceSelectionSha256": "c707efa7a079479461e1999d422fe861214012bc7417b57fe508c827a78b9856",
+  "registrySha256": "383117ef03361be7b9694ea718ec4759e1420b767c5552bf4ae753ef4df77bde",
+  "registryBytes": 36171,
+  "counts": {
+    "chunks": 8,
+    "instances": 33,
+    "assets": 24,
+    "uniqueVisualResources": 32,
+    "uniqueSupportResources": 24,
+    "excludedPlacements": 12
+  },
+  "actualHost": {
+    "backend": "webgpu",
+    "floorColliders": 12,
+    "blockers": 356,
+    "resourceRequests": 48,
+    "residualMountedChunks": 0,
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "initialDomain": "town",
+    "finalDomain": "town",
+    "finalRevision": 0,
+    "ordinaryPortalRequest": "rejected",
+    "entryAllowed": false,
+    "authority": "none",
+    "preparationOnly": true
+  },
+  "mobile": {
+    "emulated": "iPhone 13",
+    "newSpaceRegistryRequests": 0,
+    "newSpaceVisualRequests": 0,
+    "newSpaceSupportRequests": 0,
+    "denial": "pc-only-space-resource-denied",
+    "realPhone": false
+  },
+  "build": {
+    "modules": 1466,
+    "seconds": 4.45
+  },
+  "test": {
+    "pass": 2,
+    "fail": 0,
+    "managedRun": "run-f74c5f5f46b743bd96296288fd5fd052",
+    "scratchRemoved": true,
+    "desktopEvidenceSha256": "2bd1471e3288b4c458a102c4164a6b2cde5ee54497af4dbf5ba88a182d469646",
+    "mobileEvidenceSha256": "59dc9f9ba06f1e33a56a599fa1536d766d8af63108ae7b5fc781b6407cfa3b85"
+  },
+  "limitations": [
+    "partial resource preparation; no station player entry, no portal or simulated traversal",
+    "not proof of full 45-placement body collision or complete original station",
+    "headless WebGPU device; no frame-rate or real-phone claim"
+  ]
+}

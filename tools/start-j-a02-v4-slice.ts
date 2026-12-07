@@ -3,6 +3,7 @@ import { mkdir, stat, realpath } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createDP01ClosedPreparation } from '../src/server/d-p01-closed-preparation.mjs';
+import { createDP02ClosedPreparation } from '../src/server/d-p02-closed-preparation.mjs';
 import { createCP01PinnedJson } from '../src/server/c-p01-pinned-json.mjs';
 import { startPresence } from '../src/presence/start.js';
 import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
@@ -30,6 +31,7 @@ if (preparationOnly && !prepareEnabled) throw Error('Preparation-only requires e
 const projectRoot = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const modelsRoot = prepareEnabled ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
 const dP01 = prepareEnabled ? createDP01ClosedPreparation(projectRoot) : undefined;
+const dP02 = prepareEnabled ? createDP02ClosedPreparation(projectRoot) : undefined;
 const cP01Json = modelsRoot ? createCP01PinnedJson(modelsRoot) : undefined;
 
 const media: Record<string, string> = {
@@ -52,6 +54,10 @@ const server = await startPresence((req, res) => {
     res.end(req.method === 'HEAD' ? undefined : dP01.bytes);
     return;
   }
+  if (pathname === '/__uw4/prepare/d-p02-station' && dP02) {
+    res.writeHead(200, {'content-type':'application/json','cache-control':'no-store','content-length':dP02.bytes.length});
+    res.end(req.method === 'HEAD' ? undefined : dP02.bytes);return;
+  }
   const canonical = cP01Json?.get(pathname);
   if (canonical) {
     res.writeHead(200, {'content-type':'application/json', 'cache-control':'no-store', 'content-length':canonical.length});
@@ -61,9 +67,10 @@ const server = await startPresence((req, res) => {
   const isLegacyAsset = pathname.startsWith('/vertical-slice/');
   const isModel = pathname.startsWith('/models/');
   const isDP01Source = pathname.startsWith('/d-p01-source/');
-  const source = dP01?.sourceFiles.get(pathname);
-  if ((isModel && !modelsRoot) || (isDP01Source && !source)) { res.writeHead(404).end(); return; }
-  const routeRoot = isDP01Source ? projectRoot : isModel ? modelsRoot! : isLegacyAsset ? assetRoot : root;
+  const isDP02Source = pathname.startsWith('/d-p02-source/');
+  const source = dP01?.sourceFiles.get(pathname) ?? dP02?.sourceFiles.get(pathname);
+  if ((isModel && !modelsRoot) || ((isDP01Source || isDP02Source) && !source)) { res.writeHead(404).end(); return; }
+  const routeRoot = isDP01Source || isDP02Source ? projectRoot : isModel ? modelsRoot! : isLegacyAsset ? assetRoot : root;
   const routePath = isModel ? pathname.slice('/models/'.length) : isLegacyAsset ? pathname.slice('/vertical-slice/'.length) : pathname === '/' ? 'v4-slice.html' : pathname.slice(1);
   const path = source ?? resolve(routeRoot, routePath);
   if (!path.startsWith(routeRoot + sep)) { res.writeHead(404).end(); return; }

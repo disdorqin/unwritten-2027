@@ -24,6 +24,7 @@ import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision,
 import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-terrain';
 import { ContainerRegistry } from './assets/registry';
 import { InputBridge } from './player/input';
+import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-device-admission';
 import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
 import { sameProtectedArrival, type ProtectedArrival } from './network/legacy-transport-bridge';
@@ -218,6 +219,9 @@ async function main(): Promise<void> {
     const regRes = await fetch(`${sliceBase.replace(/\/$/, '')}/legacy-world.registry.json`);
     if (!regRes.ok) throw new Error(`registry fetch -> HTTP ${regRes.status}`);
     const registry = await regRes.json() as CompiledRegistry;
+    // Candidate metadata is not a permission. On a mobile viewer never index
+    // new PC-only space chunks or their V/S resource dependencies.
+    if(!browserAllowsNewSpaceResources())registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
     loader.index(registry);
 
     // The exact canonical 1m S grid is a reproducible CPU-derived artifact.

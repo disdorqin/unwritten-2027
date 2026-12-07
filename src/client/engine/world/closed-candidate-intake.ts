@@ -1,21 +1,32 @@
 import type { CompiledRegistry, DomainLoader } from './domain-loader';
 import { loadCandidateRegistry } from './candidate-registry';
+import { browserAllowsNewSpaceResources } from '../player/space-device-admission';
 
 const skyPin = '1f140fe2a938169fe90ff944551b414bf469e5ec77806afd08ef033f27b43ffa';
 const minePin = { envelopeUri: '/models/world-v4/underground/runtime/c-p01-closed.envelope.json',
   envelopeSha256: '5f9194fa48f118aae437fc7df4ba916156abe01c88bb4866e0cc876f776479ce', selectionId:'c-p01-closed' };
-export type ClosedPreparationId = 'd-p01-sky' | 'c-p01-closed';
+const stationPin='383117ef03361be7b9694ea718ec4759e1420b767c5552bf4ae753ef4df77bde';
+export type ClosedPreparationId = 'd-p01-sky' | 'c-p01-closed' | 'd-p02-station';
 export function closedPreparationId(value: string | null): ClosedPreparationId | undefined {
-  return value==='d-p01-sky'||value==='c-p01-closed'?value:undefined;
+  return value==='d-p01-sky'||value==='c-p01-closed'||value==='d-p02-station'?value:undefined;
 }
 export async function loadClosedPreparation(id: ClosedPreparationId, signal?: AbortSignal): Promise<CompiledRegistry> {
   if (id==='c-p01-closed') return (await loadCandidateRegistry(minePin,{signal})).registry;
-  const r=await fetch('/__uw4/prepare/d-p01-sky',{signal,cache:'no-store'});
-  if (!r.ok) throw Error('D-P01 closed preparation unavailable');
+  const station=id==='d-p02-station';
+  if(station&&!browserAllowsNewSpaceResources())throw Error('pc-only-space-resource-denied');
+  const r=await fetch(station?'/__uw4/prepare/d-p02-station':'/__uw4/prepare/d-p01-sky',{signal,cache:'no-store'});
+  if (!r.ok) throw Error(id+' closed preparation unavailable');
   const raw=await r.arrayBuffer();
   const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),b=>b.toString(16).padStart(2,'0')).join('');
-  if(digest!==skyPin||raw.byteLength!==100558) throw Error('D-P01 closed registry pin mismatch');
+  if(digest!==(station?stationPin:skyPin)||raw.byteLength!==(station?36171:100558)) throw Error(id+' closed registry pin mismatch');
   const registry=JSON.parse(new TextDecoder().decode(raw)) as CompiledRegistry;
+  if(station){
+    if(registry.schemaVersion!==1||registry.chunks.length!==8||
+      registry.chunks.some(c=>!['candidate-weiyang-service','candidate-weiyang-tremor'].includes(c.domainId)||c.portals?.length)||
+      registry.chunks.reduce((n,c)=>n+c.instances.length,0)!==33||Object.keys(registry.sharedAssets??{}).length!==24)
+      throw Error('D-P02 partial station selection mismatch');
+    return registry;
+  }
   if(registry.schemaVersion!==1||registry.chunks.length!==8||registry.chunks.some(c=>c.domainId!=='sky')
     ||registry.chunks.reduce((n,c)=>n+c.instances.length,0)!==174||Object.keys(registry.sharedAssets??{}).length!==45)
     throw Error('D-P01 closed selection mismatch');
@@ -42,7 +53,7 @@ export async function prepareClosedSelection(loader: DomainLoader, registry: Com
       {domainId:'sky',east:-14,north:-37,height:750},
       {domainId:'sky',east:0,north:34.65,height:763.8},
       {domainId:'sky',east:-14,north:-250,height:796},
-    ] : [
+    ] : id==='d-p02-station' ? [] : [
       {domainId:'underground/mine',east:-50.405343077297076,north:-38.423246484735344,height:-91},
       {domainId:'underground/mine',east:-119,north:189,height:-90},
     ];
