@@ -2293,6 +2293,14 @@ export async function createPresenceServer(options: Options = {}) {
       ...(peer.guestCheckpoint?{persistentGuest:true,restoredWorldFoot:resumeWorldFoot&&peer.record?{...resumeWorldFoot,yaw:peer.record.yaw*Math.PI*2/65536}:peer.guestCheckpoint.foot}:{}),
       cableRideSupported:!!options.resolveCableRideRequest,
       cableRide:restoredCableRide,
+      // Advertise only installed original protected-runtime publishers.
+      // A v4 client must not publish restored walk feet before the first
+      // accepted owner snapshot in one of these domains. Older viewers
+      // ignore this additive field; it grants no permission.
+      ...(peer.guestPrincipal ? {protectedTransportDomains:[
+        ...(mountedFlight?['mountain']:[]),
+        ...(mountedGoalB?['sky','weiyang-hub']:[]),
+      ]}:{}),
       ...(options.summitRoom?{presenceFrame:'summit-v1',fireworks:false,plazaPhoto:false,bell:false,snowfight:false,freeSnowWalls:false,firecrackers:false,iceThrone:false,icePalaceRites:false}:{}),
       ...(summitPassport || passportGuest ? { summitPassport: true } : {}),
       ...(passportGuest?{passportCredential:passportGuest.credential}:{}),

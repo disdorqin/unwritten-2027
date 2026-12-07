@@ -143,6 +143,7 @@ export class FormalPresenceClient {
   private readonly guestHandshake: ReturnType<typeof createPersistentGuestHandshake>;
   private readonly transfer: ReturnType<typeof createWorldDomainTransferClient>;
   private readonly legacyTransport: ReturnType<typeof createLegacyTransportBridge>;
+  private protectedTransportDomains = new Set<string>();
 
   private status: PresenceStatus = 'idle';
   private socket: WebSocketLike | undefined;
@@ -402,7 +403,7 @@ export class FormalPresenceClient {
         if (this.poll) this.poll.pendingState = undefined;
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
-        this.legacyTransport.join(this.domain, this.domainRevision);
+        this.legacyTransport.join(this.domain, this.domainRevision, this.protectedTransportDomains.has(this.domain));
         // The server consumes one sequence for the authoritative landing.
         this.seq = (this.seq + 1) & 65535;
         Object.assign(this.local, reply.landing);
@@ -538,8 +539,16 @@ export class FormalPresenceClient {
       if (this.wsTimeout !== undefined) clearTimeout(this.wsTimeout);
       this.wsTimeout = undefined;
     }
+    const protectedDomains = message.protectedTransportDomains;
+    if (protectedDomains !== undefined && (!Array.isArray(protectedDomains) ||
+        protectedDomains.some(d => !['mountain','sky','weiyang-hub'].includes(d)) ||
+        new Set(protectedDomains).size !== protectedDomains.length)) {
+      this.connectionLost();
+      return;
+    }
+    this.protectedTransportDomains = new Set(message.persistentGuest === true && Array.isArray(protectedDomains) ? protectedDomains : []);
     this.haveId = true;
-    this.legacyTransport.join(this.domain, this.domainRevision);
+    this.legacyTransport.join(this.domain, this.domainRevision, this.protectedTransportDomains.has(this.domain));
     this.selfId = id;
     this.joinedName = message.name as string;
     this.clientLed = message.clientLedGuestMotion === true;
@@ -629,6 +638,11 @@ export class FormalPresenceClient {
 
   update(dt: number): void {
     if (!this.socket && !this.poll) return;
+    if(this.haveId && this.legacyTransport.needsRecovery()) {
+      this.publishReady=false;
+      this.recoverAuthority();
+      return;
+    }
     this.sendPose(dt);
   }
 

@@ -74,6 +74,24 @@ test('old flight and wing wire: domain/revision/version, closed scope, sequence,
  t.join('town',3);assert(!t.locked());assert.equal(t.receive('sky-wing-runtime',wing(2,2,true)).accepted,false);
 });
 
+test('cold ownership reconciliation and ambiguous boarding never resume on stale feet',()=>{
+ let time=1000;const t=createLegacyTransportBridge(()=>true,()=>time);
+ t.join('mountain',4,true);assert(t.locked());assert(t.snapshot().awaitingInitial);
+ assert.equal(t.receive('flight-runtime',flight(1,3,false)).accepted,false);
+ assert(t.locked());
+ assert(t.receive('flight-runtime',flight(1,4,false)).accepted);assert(!t.locked());
+ assert(t.request({kind:'flight',intent:{action:'launch'}},true,true));
+ assert(t.locked());time+=6001;
+ assert(t.locked());assert(t.needsRecovery());
+ // Same-domain durable checkpoint restored, no guess at passenger feet.
+ t.disconnect();t.join('mountain',4,true);assert(t.locked());assert(!t.needsRecovery());
+ assert(t.receive('flight-runtime',flight(1,4,true)).accepted);assert(t.locked());
+ t.disconnect();t.join('mountain',4,true);assert(t.locked());
+ const completion=t.receive('flight-runtime',flight(1,4,false));
+ assert(completion.accepted);assert(!completion.recover);assert(!t.locked());
+ t.join('town',5,false);assert(!t.locked());
+});
+
 class Socket implements WebSocketLike {
  readyState=1;bufferedAmount=0;binaryType='arraybuffer';sent:(string|ArrayBuffer|Uint8Array)[]=[];
  onmessage:WebSocketLike['onmessage']=null;onopen:WebSocketLike['onopen']=null;onclose:WebSocketLike['onclose']=null;onerror:WebSocketLike['onerror']=null;
@@ -89,15 +107,22 @@ test('actual FormalPresence client refuses protected walk sends and ordinary por
   now:()=>time,visibility:()=> 'visible',knownDomains:new Set(['weiyang-hub','sky']),onEvent:m=>events.push(m)});
  try{
   client.connect();await new Promise(r=>setTimeout(r,0));
-  ws.deliver({type:'join',self:true,id:7,name:'D',persistentGuest:true,clientLedGuestMotion:true,worldDomain:'weiyang-hub',worldRevision:3,restoredWorldFoot:car});
+  ws.deliver({type:'join',self:true,id:7,name:'D',persistentGuest:true,clientLedGuestMotion:true,worldDomain:'weiyang-hub',worldRevision:3,restoredWorldFoot:car,protectedTransportDomains:['weiyang-hub']});
+  assert(client.legacyTransportLocked);assert(client.legacyTransportState.awaitingInitial);
+  client.sample(true,256,256,0,0);client.update(.2);
+  assert(!ws.sent.some(x=>typeof x!=='string'));
+  ws.deliver({type:'event',kind:'weiyang-elevator-runtime',state:elevator(1,2)});
+  assert(client.legacyTransportState.awaitingInitial);
+  ws.deliver({type:'event',kind:'weiyang-elevator-runtime',state:elevator(1,3)});
+  assert(!client.legacyTransportLocked);
   client.sample(true,256,256,0,0);client.update(.2);
   assert(ws.sent.some(x=>typeof x!=='string'));
-  ws.deliver({type:'event',kind:'weiyang-elevator-runtime',state:elevator(1,3,true)});
+  ws.deliver({type:'event',kind:'weiyang-elevator-runtime',state:elevator(2,3,true)});
   assert(client.legacyTransportLocked);assert.equal(client.legacyTransportState.owner,'weiyang-elevator');
   const n=ws.sent.length;time+=300;client.sample(true,257,256,0,0);client.update(.5);
   assert.equal(ws.sent.length,n);assert.equal((await client.requestWorldDomainTransfer('sky')).kind,'rejected');
   assert.equal(client.requestLegacyTransport({kind:'weiyang-elevator',intent:{action:'exit'}}),false);
-  ws.deliver({type:'event',kind:'weiyang-elevator-runtime',state:elevator(2,3,false,true)});
+  ws.deliver({type:'event',kind:'weiyang-elevator-runtime',state:elevator(3,3,false,true)});
   assert.equal(client.currentStatus,'reconnecting');assert(client.legacyTransportLocked);assert.equal(events.length,0);
  }finally{client.close()}
 });

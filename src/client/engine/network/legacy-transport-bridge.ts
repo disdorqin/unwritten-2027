@@ -21,7 +21,8 @@ export function createLegacyTransportBridge(send:(wire:string)=>boolean, now:()=
   const elevator=createGoalBElevatorClient(send,now);
   let domain='', revision=-1, connected=false;
   let acceptedOwner:LegacyTransportKind|undefined;
-  let exitRecovery=false;
+  let exitRecovery=false, awaitingInitial=false;
+  let pendingAcquireUntil: number|undefined;
   const owner=():LegacyTransportKind|undefined=>domain==='mountain'&&flight.locked()?'flight':
     domain==='sky'&&wing.locked()?'sky-wing':
     domain==='weiyang-hub'&&elevator.locked()?'weiyang-elevator':undefined;
@@ -31,9 +32,10 @@ export function createLegacyTransportBridge(send:(wire:string)=>boolean, now:()=
     if(domain==='sky'&&w&&['flying','landed'].includes(w.record.checkpoint?.status??''))return 'sky-wing';
     if(domain==='weiyang-hub'&&e?.passengerFoot)return 'weiyang-elevator';
   }
-  function join(d:string,r:number){
+  function join(d:string,r:number,requireInitial=false){
     if(d!==domain||r!==revision)acceptedOwner=undefined;
-    domain=d;revision=r;connected=true;exitRecovery=false;
+    domain=d;revision=r;connected=true;exitRecovery=false;awaitingInitial=requireInitial;
+    pendingAcquireUntil=undefined;
     flight.join(d,r);wing.join(d,r);elevator.join(d,r);
     // An accepted owner may survive disconnect until a new valid packet
     // proves completion. A merely pending (not accepted) command is not a ride.
@@ -41,6 +43,7 @@ export function createLegacyTransportBridge(send:(wire:string)=>boolean, now:()=
   }
   function disconnect(){
     connected=false;flight.disconnect();wing.disconnect();elevator.disconnect();
+    pendingAcquireUntil=undefined;
   }
   function receive(kind:unknown,state:unknown){
     const handled=kind==='flight-runtime'||kind==='sky-wing-runtime'||kind==='weiyang-elevator-runtime';
@@ -50,16 +53,21 @@ export function createLegacyTransportBridge(send:(wire:string)=>boolean, now:()=
       kind==='sky-wing-runtime'&&domain==='sky'?wing.receive(state):
       kind==='weiyang-elevator-runtime'&&domain==='weiyang-hub'?elevator.receive(state):false;
     if(!accepted)return {handled:true,accepted:false,recover:false};
+    const wasInitial=awaitingInitial;
+    awaitingInitial=false;
     const current=actualOwner();
+    if(current)pendingAcquireUntil=undefined;
     // Only accepted motion can require a protected checkpoint recovery. A
     // rejected/pending launch timing out is not an accepted landing.
-    const recover=!!acceptedOwner&&!current&&!exitRecovery;
+    const recover=!!acceptedOwner&&!current&&!exitRecovery&&!wasInitial;
+    // An initial snapshot following a durable self-join may legitimately
+    // report an already-completed ride. The join has the committed foot.
     acceptedOwner=current;
     if(recover)exitRecovery=true;
     return {handled:true,accepted:true,recover};
   }
   function request(action:LegacyTransportIntent, allowed:boolean,sourcePoseReady:boolean){
-    if(!connected||exitRecovery)return false;
+    if(!connected||exitRecovery||awaitingInitial||pendingAcquireUntil!==undefined)return false;
     if(action.kind==='flight'&&domain!=='mountain'||action.kind==='sky-wing'&&domain!=='sky'||
        action.kind==='weiyang-elevator'&&domain!=='weiyang-hub')return false;
     const intent=action.intent;
@@ -71,12 +79,19 @@ export function createLegacyTransportBridge(send:(wire:string)=>boolean, now:()=
     const owning=owner();
     if(owning&&owning!==action.kind)return false;
     if(!owning&&!sourcePoseReady)return false;
-    if(action.kind==='flight')return flight.request(action.intent);
-    if(action.kind==='sky-wing')return wing.request(action.intent);
-    return elevator.request(action.intent);
+    const sent=action.kind==='flight'?flight.request(action.intent):
+      action.kind==='sky-wing'?wing.request(action.intent):elevator.request(action.intent);
+    // A successful send is not an accepted boarding. If no active owner
+    // appears, resolve the ambiguity with the durable checkpoint after the
+    // legacy pending window, never silently release to stale walk feet.
+    if(sent&&(intent.action==='launch'||intent.action==='ride'))pendingAcquireUntil=now()+6000;
+    return sent;
+  }
+  function needsRecovery(){
+    return connected&&!exitRecovery&&pendingAcquireUntil!==undefined&&now()>=pendingAcquireUntil;
   }
   function control(input:{pitch:number;turn:number;throttle:'off'|'cruise'|'full'},allowed:boolean){
-    if(!allowed||!connected||exitRecovery)return false;
+    if(!allowed||!connected||exitRecovery||awaitingInitial)return false;
     const current=actualOwner();
     if(current==='flight')return flight.controls(input);
     if(current==='sky-wing')return wing.controls(input.pitch,input.turn);
@@ -88,10 +103,10 @@ export function createLegacyTransportBridge(send:(wire:string)=>boolean, now:()=
     if(current==='sky-wing')return wing.release();
     return false;
   }
-  return {join,disconnect,receive,request,control,release,
-    locked:()=>exitRecovery||!!owner()||!!acceptedOwner,
+  return {join,disconnect,receive,request,control,release,needsRecovery,
+    locked:()=>exitRecovery||awaitingInitial||pendingAcquireUntil!==undefined||!!owner()||!!acceptedOwner,
     snapshot:()=>({domain,revision,owner:owner()??acceptedOwner??null,
-      connected,exitRecovery,flight:flight.view(),wing:wing.view(),elevator:elevator.view()}),
+      connected,exitRecovery,awaitingInitial,flight:flight.view(),wing:wing.view(),elevator:elevator.view()}),
     arrivalTarget:()=>flight.fresh()&&flight.view()?.awaitingSky?'sky':
       wing.fresh()?wing.view()?.arrivalDomain:undefined};
 }

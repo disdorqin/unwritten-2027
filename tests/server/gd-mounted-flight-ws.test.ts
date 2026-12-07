@@ -171,7 +171,7 @@ test('GD actual mounted Presence WS launch, scheduled controls and durable rolli
    const sorted=roundTrips.sort((a,b)=>a-b);
    console.log(JSON.stringify({kind:'full-poll-aircraft',steps,controls:sequence,high,wallMs:performance.now()-start,p95ControlRequestMs:sorted[Math.floor(sorted.length*.95)],final,restored:restored.restoredWorldFoot}));return;
   }
-  assert.equal((await connect(cookie)).worldDomain,'mountain');
+  const joined=await connect(cookie);assert.equal(joined.worldDomain,'mountain');assert.deepEqual(joined.protectedTransportDomains,['mountain']);
   const local=worldFootToPresenceLocal(defaultPresenceWorldDomains.find(x=>x.id==='mountain')!,foot)!;
   const b=Buffer.alloc(12);[0,Math.round(local.east*100),Math.round(local.north*100),Math.round(local.height*100),16384,1].forEach((v,i)=>b.writeUInt16LE(v,i*2));
   now+=100;ws!.send(b);await wait(()=>frames.find(f=>f.type==='world-domain-foot'));
@@ -194,7 +194,7 @@ test('GD actual mounted Presence WS launch, scheduled controls and durable rolli
   await delay(20);
   assert.deepEqual((await runtime!.snapshot(id,100000))?.flight,before);
   if(process.env.GD_FULL_FLIGHT_WS!=='1'){
-   await close();await boot();assert.equal((await connect(cookie)).worldDomain,'mountain');
+   await close();await boot();const rejoined=await connect(cookie);assert.equal(rejoined.worldDomain,'mountain');assert.deepEqual(rejoined.protectedTransportDomains,['mountain']);
    now+=100;
    await wait(()=>state?.flight?.flight?state:undefined);
    assert.equal(state!.flight!.inputSequence,1);
