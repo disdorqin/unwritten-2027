@@ -1,0 +1,27 @@
+{
+  "capturedAt": "2026-12-04T05:59:03.759Z",
+  "url": "http://127.0.0.1:3197/v4-slice.html?assets=/vertical-slice",
+  "verdict": {
+    "turned": {
+      "e": 240,
+      "n": 470,
+      "h": 5.72,
+      "yaw": 37.8
+    },
+    "stripTraversed": false,
+    "hStable": true,
+    "start": {
+      "e": 240,
+      "n": 470,
+      "h": 5.72,
+      "yaw": 0
+    },
+    "walked": {
+      "e": 240.84,
+      "n": 471.09,
+      "h": 5.72,
+      "yaw": 37.8
+    }
+  },
+  "errors": []
+}

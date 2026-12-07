@@ -1,7 +1,16 @@
-import {Box3,BufferAttribute,Camera,InstancedBufferAttribute,InstancedMesh,Material,Matrix4,Mesh,MeshBasicMaterial,MeshLambertMaterial,MeshStandardMaterial,Object3D,Sphere,StaticDrawUsage,Vector3} from 'three';
+import {Box3,Camera,InstancedBufferAttribute,InstancedMesh,Material,Matrix4,Mesh,MeshBasicMaterial,MeshLambertMaterial,MeshStandardMaterial,Object3D,Sphere,StaticDrawUsage,Vector3} from 'three';
 type Ring=Readonly<{east:number;north:number;radius:number;inradius:number;minHeight:number;segments:number;tight?:boolean}>;
 type Ground=(east:number,north:number)=>number|undefined;
-const attributeVersion=(p:ReturnType<Mesh['geometry']['getAttribute']>)=>p instanceof BufferAttribute?p.version:p.data.version;
+type VersionedAttribute={version?:number;data?:{version?:number}};
+/** BufferAttribute and InterleavedBufferAttribute expose version counters on
+ * different objects. A few legacy/custom attributes are structurally valid
+ * but fail the instanceof check across bundled Three copies; treat a missing
+ * backing buffer as an unversioned attribute instead of throwing every frame. */
+export function attributeVersion(p:ReturnType<Mesh['geometry']['getAttribute']>):number{
+ const a=p as unknown as VersionedAttribute;
+ const version=a.data?.version??a.version;
+ return Number.isSafeInteger(version)&&Number(version)>=0?Number(version):0;
+}
 const authoredWallShaders=new WeakMap<MeshStandardMaterial,MeshStandardMaterial['onBeforeCompile']>();
 /** Only the authored crater surface may certify its color/roughness-only shader. */
 export function registerCraterOpaqueWallShader(material:MeshStandardMaterial){authoredWallShaders.set(material,material.onBeforeCompile);}
@@ -164,7 +173,7 @@ export function createCraterExteriorOcclusion(mesh:Mesh,anchor:{east:number;nort
  const geometryBounds=new WeakMap<Mesh['geometry'],{position:Bound['position'];version:number;box:Box3}>();
  function worldBound(o:Mesh,allowBuild=true){
   const g=o.geometry,p=g.getAttribute('position');if(!p)return;
-  const version=p instanceof BufferAttribute?p.version:p.data.version;
+  const version=attributeVersion(p);
   const m=o instanceof InstancedMesh?o:undefined,old=bounds.get(o);
   if(old&&old.geometry===g&&old.position===p&&old.version===version&&old.world.equals(o.matrixWorld)&&old.instanceAttribute===m?.instanceMatrix&&old.matrixVersion===m?.instanceMatrix.version&&old.count===m?.count)return old.sphere;
   if(!allowBuild)return;

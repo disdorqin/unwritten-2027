@@ -156,6 +156,24 @@ function frame(now:number){
  if(!disposed)raf=requestAnimationFrame(frame);
 }
 raf=requestAnimationFrame(frame);
+
+// B-R05: loopback-only read-only capture hook for the two legacy garden landing domains.
+// Review behavior is unchanged unless ?bCapture=1 is passed on localhost.
+if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).has('bCapture')){
+  void import('./legacy-capture-adapter').then(({installLegacyCapture})=>installLegacyCapture({
+    scene,camera,renderer,
+    grid:{heightAt:(east,north)=>terrain?.supportAt(east,north)??NaN},
+    presence:{},
+    supportAt:()=>null,
+    canEnter:()=>false,
+    scenery:{blocked:()=>false},districts:{blocked:()=>false},forest:{blocked:()=>false},streetscape:{blocked:()=>false},
+    foot:()=>({east:foot.east,north:foot.north,height:foot.height,yaw}),
+    worldDomains:()=>[],
+    domainSupport:(east,north)=>({height:terrain?.supportAt(east,north),revision:terrain?.sampler.revision,seed:terrain?.sampler.seed}),
+    diagnostics:()=>({room:islesMode?'alien-garden-isles':'alien-garden-dome',canonical:canonicalMode,appearance}),
+  }));
+}
+
 addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
 addEventListener('pagehide',()=>{if(disposed)return;disposed=true;cancelAnimationFrame(raf);keys.clear();look.release();observation?.dispose();practice?.dispose();markers.dispose();flight?.dispose();wetland?.dispose();groves?.dispose();domeArt?.dispose();domeArtKit?.dispose();
  const gs=new Set<import('three').BufferGeometry>(),ms=new Set<import('three').Material>();

@@ -1,0 +1,1823 @@
+{
+  "schemaVersion": 1,
+  "adapter": "b-legacy-ledger",
+  "generatedAt": "2026-12-04T05:03:27.490Z",
+  "baseline": "integration@53992122f72afcbb0922f275f969bb5f4e229fbf",
+  "honestyNote": "exported means a GLB exists. mounted/traversable/authority/live remain UNVERIFIED until real-domain evidence is recorded. No CLI blocked=0 completion claim.",
+  "totals": {
+    "inventoryFiles": 1022,
+    "exportedObjects": 39,
+    "regions": 6,
+    "blockedBuilders": 15,
+    "runtime": {
+      "capturedAt": "2026-12-04T05:03:26.089Z",
+      "sceneNodes": 5712,
+      "byKind": {
+        "Scene": 5,
+        "AmbientLight": 5,
+        "DirectionalLight": 5,
+        "Group": 693,
+        "Mesh": 4906,
+        "Points": 8,
+        "PointLight": 71,
+        "Object3D": 9,
+        "LineSegments": 7,
+        "Line": 3
+      },
+      "canvasTextures": 64,
+      "renderer": {
+        "canvas": {
+          "width": 1280,
+          "height": 720
+        },
+        "vendor": "Google Inc. (NVIDIA)",
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      }
+    }
+  },
+  "regions": {
+    "mountain": {
+      "domainId": "mountain",
+      "exported": 4,
+      "unresolvedCollision": 4,
+      "withAnchors": 0,
+      "textureWarnings": 1,
+      "assets": [
+        "uw.mountain.front-ridge.ridge-proxy.01",
+        "uw.mountain.main-summit.cloud-terrace-art.01",
+        "uw.mountain.main-summit.wing-rack.01",
+        "uw.mountain.north-ridge.middle-station.01"
+      ]
+    },
+    "mirror-lake": {
+      "domainId": "mirror-lake",
+      "exported": 3,
+      "unresolvedCollision": 0,
+      "withAnchors": 1,
+      "textureWarnings": 0,
+      "assets": [
+        "uw.mirror-lake.ice-palace.forecourt.01",
+        "uw.mirror-lake.ice-palace.ice-slide.01",
+        "uw.mirror-lake.mirror-lake-core.sculpture-island.01"
+      ]
+    },
+    "crater": {
+      "domainId": "crater",
+      "exported": 2,
+      "unresolvedCollision": 2,
+      "withAnchors": 0,
+      "textureWarnings": 2,
+      "assets": [
+        "uw.crater.meteor-crater.floor-worklight.01",
+        "uw.crater.meteor-crater.interior-dressing.01"
+      ]
+    },
+    "starport": {
+      "domainId": "starport",
+      "exported": 2,
+      "unresolvedCollision": 2,
+      "withAnchors": 0,
+      "textureWarnings": 0,
+      "assets": [
+        "uw.starport.starport.carry-formation.01",
+        "uw.starport.starport.flight-site.01"
+      ]
+    },
+    "town": {
+      "domainId": "town",
+      "exported": 18,
+      "unresolvedCollision": 17,
+      "withAnchors": 0,
+      "textureWarnings": 1,
+      "assets": [
+        "uw.town.town-core.town-fill-b1.01",
+        "uw.town.town-core.town-fill-b3.01",
+        "uw.town.town-core.town-fill-b3x.01",
+        "uw.town.town-core.town-fill-b6.01",
+        "uw.town.town-core.town-fill-east.01",
+        "uw.town.town-core.town-fill-lake-east.01",
+        "uw.town.town-core.town-fill-north-west.01",
+        "uw.town.town-core.town-fill-north.01",
+        "uw.town.town-core.town-fill-pinewood.01",
+        "uw.town.town-core.town-fill-plum-slope.01",
+        "uw.town.town-core.town-fill-reed-marsh.01",
+        "uw.town.town-core.town-fill-rime-grove.01",
+        "uw.town.town-core.town-fill-south-gate.01",
+        "uw.town.town-landmark.coaster-station.01",
+        "uw.town.town-landmark.railway-station.01",
+        "uw.town.town-landmark.tavern-surfaces.01",
+        "uw.town.town-street.original-town-walk.01",
+        "uw.town.town-street.street-props.01"
+      ]
+    },
+    "underground": {
+      "domainId": "underground",
+      "exported": 10,
+      "unresolvedCollision": 10,
+      "withAnchors": 0,
+      "textureWarnings": 9,
+      "assets": [
+        "uw.underground.underground-crystal.crystal-vault.01",
+        "uw.underground.underground-crystal.palace-dressing.01",
+        "uw.underground.underground-crystal.warrior-forge-dressing.01",
+        "uw.underground.underground-mine.crystal-endcaps.01",
+        "uw.underground.underground-mine.crystal-side-art.01",
+        "uw.underground.underground-mine.crystal-support.01",
+        "uw.underground.underground-mine.crystal-vestibule.01",
+        "uw.underground.underground-mine.first-mine-deep-works.01",
+        "uw.underground.underground-mine.interlayer-lift.01",
+        "uw.underground.underground-mine.return-relocation-candidate.01"
+      ]
+    }
+  },
+  "objects": [
+    {
+      "assetId": "uw.mountain.front-ridge.ridge-proxy.01",
+      "domainId": "mountain",
+      "chunkId": "front-ridge",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-front-ridge-proxy.ts",
+      "sourceRevision": "d9c83bdfdeb6213a",
+      "glb": "glb/uw.mountain.front-ridge.ridge-proxy.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -300,
+          -54,
+          -224.83700561523438
+        ],
+        "max": [
+          300,
+          54,
+          224.83700561523438
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.mountain.front-ridge.ridge-proxy.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 1,
+        "instanced": 0,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "onBeforeCompile:front-ridge-350-proxy-mesh",
+        "headless-export: 1 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.mirror-lake.ice-palace.forecourt.01",
+      "domainId": "mirror-lake",
+      "chunkId": "ice-palace",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/ice-palace-forecourt.ts",
+      "sourceRevision": "47a295cf0e55a2ac",
+      "glb": "glb/uw.mirror-lake.ice-palace.forecourt.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -24.000000266358256,
+          -7,
+          -1.219999997317791
+        ],
+        "max": [
+          24.000000266358256,
+          7,
+          1.2199999973177909
+        ]
+      },
+      "collision": "collision/uw.mirror-lake.ice-palace.forecourt.01.collision.json",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 3,
+        "instanced": 3,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.mirror-lake.ice-palace.ice-slide.01",
+      "domainId": "mirror-lake",
+      "chunkId": "ice-palace",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/ice-palace-slide.ts",
+      "sourceRevision": "a29b6bf140641a4d",
+      "glb": "glb/uw.mirror-lake.ice-palace.ice-slide.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -2.3700001686811447,
+          -5.372499480843544,
+          -1.4987500505521894
+        ],
+        "max": [
+          2.3700001686811447,
+          5.372499480843544,
+          1.4987500505521894
+        ]
+      },
+      "collision": "collision/uw.mirror-lake.ice-palace.ice-slide.01.collision.json",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 0,
+        "instanced": 1,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.mountain.main-summit.cloud-terrace-art.01",
+      "domainId": "mountain",
+      "chunkId": "main-summit",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/main-summit-cloud-terrace-art.ts",
+      "sourceRevision": "669220c10efc1294",
+      "glb": "glb/uw.mountain.main-summit.cloud-terrace-art.01.glb",
+      "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -24.193252505734563,
+          -4.826504562050104,
+          -3.7447976106777787
+        ],
+        "max": [
+          24.193252505734563,
+          4.826504562050104,
+          3.7447976106777787
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.mountain.main-summit.cloud-terrace-art.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 1,
+        "instanced": 3,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.mountain.main-summit.wing-rack.01",
+      "domainId": "mountain",
+      "chunkId": "main-summit",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/main-summit-wing-rack.ts",
+      "sourceRevision": "13078a2ee60a20e2",
+      "glb": "glb/uw.mountain.main-summit.wing-rack.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -0.4557499986887029,
+          -1.899999961256981,
+          -1.1700000088661227
+        ],
+        "max": [
+          0.45574999868869953,
+          1.899999961256981,
+          1.1700000088661682
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.mountain.main-summit.wing-rack.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 18,
+        "instanced": 1,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.crater.meteor-crater.floor-worklight.01",
+      "domainId": "crater",
+      "chunkId": "meteor-crater",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/meteor-crater-floor-worklight-chain.ts",
+      "sourceRevision": "01315f5fd43a5b7e",
+      "glb": "glb/uw.crater.meteor-crater.floor-worklight.01.glb",
+      "materialFamily": "MeshStandardMaterial",
+      "bounds": {
+        "min": [
+          -13.439999997615814,
+          -10.470000177621841,
+          -2.113563098013401
+        ],
+        "max": [
+          13.439999997615814,
+          10.470000177621841,
+          2.113563098013401
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.crater.meteor-crater.floor-worklight.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 0,
+        "instanced": 6,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "headless-export: 6 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.crater.meteor-crater.interior-dressing.01",
+      "domainId": "crater",
+      "chunkId": "meteor-crater",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/meteor-crater-interior-dressing.ts",
+      "sourceRevision": "1e27fb760d44498a",
+      "glb": "glb/uw.crater.meteor-crater.interior-dressing.01.glb",
+      "materialFamily": "MeshStandardMaterial",
+      "bounds": {
+        "min": [
+          -47.100909162312746,
+          -47.69329985976219,
+          -14.203176982700825
+        ],
+        "max": [
+          47.100909162312746,
+          47.69329985976219,
+          14.203176982700825
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.crater.meteor-crater.interior-dressing.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 0,
+        "instanced": 6,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "headless-export: 6 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01",
+      "domainId": "mirror-lake",
+      "chunkId": "mirror-lake-core",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/mirror-lake-sculpture-island.ts",
+      "sourceRevision": "c9c51d298ef608a5",
+      "glb": "glb/uw.mirror-lake.mirror-lake-core.sculpture-island.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -6.664999827742577,
+          -7.911060094833374,
+          -1.4774999618530273
+        ],
+        "max": [
+          6.664999827742577,
+          7.911060094833374,
+          1.4774999618530273
+        ]
+      },
+      "collision": "collision/uw.mirror-lake.mirror-lake-core.sculpture-island.01.collision.json",
+      "supportRequired": true,
+      "anchors": 2,
+      "warnings": [],
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.mountain.north-ridge.middle-station.01",
+      "domainId": "mountain",
+      "chunkId": "north-ridge",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/north-ridge-middle-station.ts",
+      "sourceRevision": "12beda93b6120ea5",
+      "glb": "glb/uw.mountain.north-ridge.middle-station.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -6.0350024700164795,
+          -4.225024402141571,
+          -2.157503053545952
+        ],
+        "max": [
+          6.0350024700164795,
+          4.225024402141571,
+          2.157503053545952
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.mountain.north-ridge.middle-station.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 0,
+        "instanced": 10,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.starport.starport.carry-formation.01",
+      "domainId": "starport",
+      "chunkId": "starport",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/starport-cooperation-procession.ts",
+      "sourceRevision": "4a18f6a45e6b2b16",
+      "glb": "glb/uw.starport.starport.carry-formation.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -0.6899999864399433,
+          -1.399999976158142,
+          -0.5
+        ],
+        "max": [
+          0.6899999864399433,
+          1.399999976158142,
+          0.5
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.starport.starport.carry-formation.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 0,
+        "instanced": 2,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.starport.starport.flight-site.01",
+      "domainId": "starport",
+      "chunkId": "starport",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/starport-flight-site.ts",
+      "sourceRevision": "eb135bd64b3000ae",
+      "glb": "glb/uw.starport.starport.flight-site.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -21.944999999999983,
+          -12.09,
+          -1.3949999999999818
+        ],
+        "max": [
+          21.945000000000018,
+          12.09,
+          1.3950000000000136
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.starport.starport.flight-site.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 29,
+        "instanced": 2,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-b1.01",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-fill-b1.ts",
+      "sourceRevision": "3d66a83ef588e27c",
+      "glb": "glb/uw.town.town-core.town-fill-b1.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -95.30001831054688,
+          -171.48822021484375,
+          -18.33080005645752
+        ],
+        "max": [
+          95.30001831054688,
+          171.48822021484375,
+          18.33080005645752
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-core.town-fill-b1.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "warnings": [],
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-b3.01",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-fill-b3.ts",
+      "sourceRevision": "0f20ab2eea68ddaa",
+      "glb": "glb/uw.town.town-core.town-fill-b3.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -264.0249996185303,
+          -73.89999389648438,
+          -4.317896127700806
+        ],
+        "max": [
+          264.0249996185303,
+          73.89999389648438,
+          4.317896127700806
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-core.town-fill-b3.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "warnings": [],
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-b3x.01",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-fill-b3x.ts",
+      "sourceRevision": "da2c3fa2fe4dd967",
+      "glb": "glb/uw.town.town-core.town-fill-b3x.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -164.15999603271484,
+          -117.39280700683594,
+          -3.809314250946045
+        ],
+        "max": [
+          164.15999603271484,
+          117.39280700683594,
+          3.809314250946045
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-core.town-fill-b3x.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 9,
+        "instanced": 0,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-b6.01",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-fill-b6.ts",
+      "sourceRevision": "6dcea094c33a00d2",
+      "glb": "glb/uw.town.town-core.town-fill-b6.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -64.76434326171875,
+          -40.19746398925781,
+          -18.474360466003418
+        ],
+        "max": [
+          64.76434326171875,
+          40.19746398925781,
+          18.474360466003418
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-core.town-fill-b6.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "warnings": [],
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-east.01",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-fill-east.ts",
+      "sourceRevision": "f705c0392dad734f",
+      "glb": "glb/uw.town.town-core.town-fill-east.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -145.80284118652344,
+          -148.45000457763672,
+          -24.61160182952881
+        ],
+        "max": [
+          145.80284118652344,
+          148.45000457763672,
+          24.61160182952881
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-core.town-fill-east.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "warnings": [],
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-lake-east.01",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-fill-lake-east.ts",
+      "sourceRevision": "a8b0a62281206364",
+      "glb": "glb/uw.town.town-core.town-fill-lake-east.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -116.87097080946667,
+          -68.46865600000001,
+          -3.166886968612671
+        ],
+        "max": [
+          116.87097080946675,
+          68.468656,
+          3.166886968612671
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-core.town-fill-lake-east.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 248,
+        "instanced": 0,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-north-west.01",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-fill-north-west.ts",
+      "sourceRevision": "072059b07de5ca41",
+      "glb": "glb/uw.town.town-core.town-fill-north-west.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -15.797808130272731,
+          -51.7,
+          -13.86164873123169
+        ],
+        "max": [
+          15.797808130272731,
+          51.7,
+          13.86164873123169
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-core.town-fill-north-west.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 92,
+        "instanced": 0,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-north.01",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-fill-north.ts",
+      "sourceRevision": "f6b555448d765903",
+      "glb": "glb/uw.town.town-core.town-fill-north.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -260.8206958770752,
+          -96.74751281738281,
+          -20.355233192443848
+        ],
+        "max": [
+          260.8206958770752,
+          96.74751281738281,
+          20.355233192443848
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-core.town-fill-north.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "warnings": [],
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-pinewood.01",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-fill-pinewood.ts",
+      "sourceRevision": "0fd2f9580bad82af",
+      "glb": "glb/uw.town.town-core.town-fill-pinewood.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -125.08166551589966,
+          -45.6514493227005,
+          -20.621548295021057
+        ],
+        "max": [
+          125.08166551589966,
+          45.6514493227005,
+          20.621548295021057
+        ]
+      },
+      "collision": "collision/uw.town.town-core.town-fill-pinewood.01.collision.json",
+      "supportRequired": true,
+      "anchors": 0,
+      "warnings": [],
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-plum-slope.01",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-fill-plum-slope.ts",
+      "sourceRevision": "ffffc9fcbca7cad9",
+      "glb": "glb/uw.town.town-core.town-fill-plum-slope.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -12.559740937554533,
+          -16.19649411056788,
+          -2.184303817749022
+        ],
+        "max": [
+          12.559740937554581,
+          16.196494110567883,
+          2.184303817749025
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-core.town-fill-plum-slope.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 75,
+        "instanced": 0,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-reed-marsh.01",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-fill-reed-marsh.ts",
+      "sourceRevision": "cf432724ba06847e",
+      "glb": "glb/uw.town.town-core.town-fill-reed-marsh.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -24.510374114501822,
+          -7.823457673830927,
+          -1.8411271737516817
+        ],
+        "max": [
+          24.51037411450182,
+          7.823457673830908,
+          1.8411271737516823
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-core.town-fill-reed-marsh.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 78,
+        "instanced": 0,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-rime-grove.01",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-fill-rime-grove.ts",
+      "sourceRevision": "e0efad223c408114",
+      "glb": "glb/uw.town.town-core.town-fill-rime-grove.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -5.331972516061442,
+          -20.304947151672323,
+          -2.8200592231750505
+        ],
+        "max": [
+          5.33197251606144,
+          20.304947151672284,
+          2.8200592231750474
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-core.town-fill-rime-grove.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 116,
+        "instanced": 0,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-south-gate.01",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-fill-south-gate.ts",
+      "sourceRevision": "47f63a48b0e2eeb9",
+      "glb": "glb/uw.town.town-core.town-fill-south-gate.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -40.325,
+          -11.499999999999998,
+          -3.7825350570678715
+        ],
+        "max": [
+          40.325,
+          11.500000000000002,
+          3.78253505706787
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-core.town-fill-south-gate.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 88,
+        "instanced": 0,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-landmark.coaster-station.01",
+      "domainId": "town",
+      "chunkId": "town-landmark",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/landmark-station.ts",
+      "sourceRevision": "6d2d6442a3524f71",
+      "glb": "glb/uw.town.town-landmark.coaster-station.01.glb",
+      "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -13.300000011920929,
+          -21.199999809265137,
+          -4.134999994188547
+        ],
+        "max": [
+          13.300000011920929,
+          21.199999809265137,
+          4.134999994188547
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-landmark.coaster-station.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "warnings": [],
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-landmark.railway-station.01",
+      "domainId": "town",
+      "chunkId": "town-landmark",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/landmark-station.ts",
+      "sourceRevision": "6d2d6442a3524f71",
+      "glb": "glb/uw.town.town-landmark.railway-station.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -28.425000250339508,
+          -16.825000271201134,
+          -6.777499888092279
+        ],
+        "max": [
+          28.425000250339508,
+          16.825000271201134,
+          6.777499888092279
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-landmark.railway-station.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "warnings": [],
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-landmark.tavern-surfaces.01",
+      "domainId": "town",
+      "chunkId": "town-landmark",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/goal-a-tavern-surfaces.ts",
+      "sourceRevision": "2283703da8231aa7",
+      "glb": "glb/uw.town.town-landmark.tavern-surfaces.01.glb",
+      "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -5.074999809265137,
+          -4.574999809265137,
+          -1.9785422167111135
+        ],
+        "max": [
+          5.074999809265137,
+          4.574999809265137,
+          1.9785422167111135
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-landmark.tavern-surfaces.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 24,
+        "instanced": 0,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "headless-export: 41 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-street.original-town-walk.01",
+      "domainId": "town",
+      "chunkId": "town-street",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/mounted-original-town-walk.ts",
+      "sourceRevision": "ade32b7c6014365d",
+      "glb": "glb/uw.town.town-street.original-town-walk.01.glb",
+      "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
+      "bounds": {
+        "min": [
+          -176.3325000964105,
+          -132.4484653546627,
+          -60.44249999523163
+        ],
+        "max": [
+          176.3325000964105,
+          132.44846535466272,
+          60.44249999523163
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-street.original-town-walk.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 146,
+        "instanced": 79,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "onBeforeCompile:MeshStandardMaterial",
+        "ShaderMaterial:ShaderMaterial",
+        "spec note: 225 mesh original town walk; ground param satisfied by height fn (geometry verified offline)",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.town.town-street.street-props.01",
+      "domainId": "town",
+      "chunkId": "town-street",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-za32-street-props.ts",
+      "sourceRevision": "b6780f106f1884eb",
+      "glb": "glb/uw.town.town-street.street-props.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -130.06080441253627,
+          -57.93685323521159,
+          -4.706624784469605
+        ],
+        "max": [
+          130.06080441253627,
+          57.93685323521158,
+          4.706624784469604
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.town.town-street.street-props.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 153,
+        "instanced": 0,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.underground.underground-crystal.crystal-vault.01",
+      "domainId": "underground",
+      "chunkId": "underground-crystal",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/goal-a-crystal-vault.ts",
+      "sourceRevision": "4b528b0d4adfb42e",
+      "glb": "glb/uw.underground.underground-crystal.crystal-vault.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -72.28817749023438,
+          -65.05725765228271,
+          -10.330826759338379
+        ],
+        "max": [
+          72.28817749023438,
+          65.05725765228271,
+          10.330826759338379
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.underground.underground-crystal.crystal-vault.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "warnings": [],
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.underground.underground-crystal.palace-dressing.01",
+      "domainId": "underground",
+      "chunkId": "underground-crystal",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/underground-palace-dressing.ts",
+      "sourceRevision": "87f347c650395549",
+      "glb": "glb/uw.underground.underground-crystal.palace-dressing.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -21.97499915957451,
+          -63.185000613331795,
+          -7.993750052526593
+        ],
+        "max": [
+          21.97499915957451,
+          63.185000613331795,
+          7.993750052526593
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.underground.underground-crystal.palace-dressing.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 0,
+        "instanced": 8,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "headless-export: 8 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
+      "domainId": "underground",
+      "chunkId": "underground-crystal",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/underground-warrior-forge-dressing.ts",
+      "sourceRevision": "43cf2dbd4f16537c",
+      "glb": "glb/uw.underground.underground-crystal.warrior-forge-dressing.01.glb",
+      "materialFamily": "MeshStandardMaterial",
+      "bounds": {
+        "min": [
+          -4.860000133514404,
+          -4.521250069141388,
+          -1.6249999403953552
+        ],
+        "max": [
+          4.860000133514404,
+          4.521250069141388,
+          1.6249999403953552
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.underground.underground-crystal.warrior-forge-dressing.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 0,
+        "instanced": 7,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "headless-export: 7 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-endcaps.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-endcaps.ts",
+      "sourceRevision": "a110aa3a730d6028",
+      "glb": "glb/uw.underground.underground-mine.crystal-endcaps.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -90.00000238418579,
+          -61.92499923706055,
+          -19.000000476837158
+        ],
+        "max": [
+          90.00000238418579,
+          61.92499923706055,
+          19.000000476837158
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-endcaps.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 0,
+        "instanced": 3,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "headless-export: 3 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-side-art.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-side-art.ts",
+      "sourceRevision": "2aaa9884376931d7",
+      "glb": "glb/uw.underground.underground-mine.crystal-side-art.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -29.24624954164028,
+          -6.050070500001311,
+          -1.6671219617128372
+        ],
+        "max": [
+          29.24624954164028,
+          6.050070500001311,
+          1.6671219617128372
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-side-art.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 0,
+        "instanced": 4,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "headless-export: 4 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-support.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-support.ts",
+      "sourceRevision": "d053cf7f9004c2a2",
+      "glb": "glb/uw.underground.underground-mine.crystal-support.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -42.60000038146973,
+          -54.70000076293945,
+          -3.1980000734329224
+        ],
+        "max": [
+          42.60000038146973,
+          54.70000076293945,
+          3.1980000734329224
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-support.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 3,
+        "instanced": 0,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "headless-export: 5 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-vestibule.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-vestibule.ts",
+      "sourceRevision": "34941b832e3ae86c",
+      "glb": "glb/uw.underground.underground-mine.crystal-vestibule.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -8.244090922176838,
+          -52.65750017762184,
+          -3.1698175594210625
+        ],
+        "max": [
+          8.244090922176838,
+          52.65750017762184,
+          3.1698175594210625
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-vestibule.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 0,
+        "instanced": 9,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "headless-export: 7 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.underground.underground-mine.first-mine-deep-works.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-first-mine-deep-works.ts",
+      "sourceRevision": "7dfe6309eebe0999",
+      "glb": "glb/uw.underground.underground-mine.first-mine-deep-works.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -67.39500000327826,
+          -43.805747862905264,
+          -1.8225024417042732
+        ],
+        "max": [
+          67.39500000327826,
+          43.805747862905264,
+          1.8225024417042732
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.underground.underground-mine.first-mine-deep-works.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 0,
+        "instanced": 8,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "headless-export: 8 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.underground.underground-mine.interlayer-lift.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-interlayer-lift.ts",
+      "sourceRevision": "7b17a36086f23523",
+      "glb": "glb/uw.underground.underground-mine.interlayer-lift.01.glb",
+      "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -1.6585148389850182,
+          -1.6585148389850182,
+          -26.231250047683716
+        ],
+        "max": [
+          1.6585148389850182,
+          1.6585148389850182,
+          26.231250047683716
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.underground.underground-mine.interlayer-lift.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 0,
+        "instanced": 20,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "headless-export: 17 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    },
+    {
+      "assetId": "uw.underground.underground-mine.return-relocation-candidate.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-return-relocation-candidate.ts",
+      "sourceRevision": "57f952311add3747",
+      "glb": "glb/uw.underground.underground-mine.return-relocation-candidate.01.glb",
+      "materialFamily": "MeshLambertMaterial",
+      "bounds": {
+        "min": [
+          -6.488002777099609,
+          -9.954172253608704,
+          -2.2477073669433594
+        ],
+        "max": [
+          6.488002777099609,
+          9.954172253608704,
+          2.2477073669433594
+        ]
+      },
+      "collision": "unresolved://legacy-collision/uw.underground.underground-mine.return-relocation-candidate.01",
+      "supportRequired": true,
+      "anchors": 0,
+      "nodes": {
+        "meshes": 1,
+        "instanced": 6,
+        "skinned": 0,
+        "points": 0,
+        "lines": 0
+      },
+      "warnings": [
+        "headless-export: 7 texture map(s) dropped (no canvas in Node); real geometry and base colours preserved",
+        "collision not supplied by builder; unresolved URI (not inferred from mesh)"
+      ],
+      "heightAt": "real-terrain-grid",
+      "exported": true,
+      "mounted": "UNKNOWN",
+      "traversable": "UNVERIFIED",
+      "authority": "UNVERIFIED",
+      "live": "UNVERIFIED",
+      "status": "exported-not-mounted"
+    }
+  ],
+  "blocked": [
+    {
+      "module": "goal-a-cave-detail-host.ts",
+      "export": "createGoalACaveDetailHost",
+      "callSite": "underground-domain-host.ts:467",
+      "owner": "underground domain host",
+      "condition": "explicit mount(layer) with real templates",
+      "class": "dynamic-visual-controller",
+      "fix": "capture mounted cave layer in real underground domain, then split visual from lazy controller"
+    },
+    {
+      "module": "town-a31-public-summit.ts",
+      "export": "createA31PublicSummitRoute",
+      "callSite": "viewer.ts:1034",
+      "owner": "cloudRoute / productionRidge",
+      "condition": "domainReady + seam certificate + server accepted",
+      "class": "runtime-certified-route",
+      "fix": "P0-R01 dual certification; do not export as static mesh"
+    },
+    {
+      "module": "landmark-tavern.ts",
+      "export": "buildTavernLandmark",
+      "callSite": "viewer.ts:1666",
+      "owner": "TownPlot layout",
+      "condition": "real plot + interior visibility callbacks",
+      "class": "state-variant-visual",
+      "fix": "capture real plot group from mounted tavern, preserve interior state variants"
+    },
+    {
+      "module": "town-d-r30-production-ridge.ts",
+      "export": "production ridge builder",
+      "callSite": "viewer.ts:1034 (indirect via cloudRoute)",
+      "owner": "productionRidge",
+      "condition": "P0-R01 seam + authority",
+      "class": "continuous-terrain",
+      "fix": "P0-R01 evidence and double-sided support certification before conversion"
+    },
+    {
+      "module": "goal-b-flight-runtime.ts",
+      "export": "*Runtime/*Client/*Wing",
+      "callSite": "viewer.ts goal-B host wiring",
+      "owner": "flight/expedition runtime",
+      "condition": "live state machine + authority binding",
+      "class": "dynamic-interactive",
+      "fix": "split visual geometry and state machines; map to A ports in M11"
+    },
+    {
+      "module": "goal-b-sky-city-scene.ts",
+      "export": "buildGoalBSkyCityScene",
+      "callSite": "viewer.ts sky-city host wiring",
+      "owner": "GardenArtKit + assembled viewer options",
+      "condition": "real art kit plus live options",
+      "class": "assembled-scene",
+      "fix": "M09 capture real sky-city scene with kit from mounted host"
+    },
+    {
+      "module": "tavern-peanut-dish.ts",
+      "export": "mountPeanutDish",
+      "callSite": "landmark-tavern.ts:389",
+      "owner": "tavern dishX/dishY/dishZ",
+      "condition": "real at-point inside tavern layout",
+      "class": "fixed-static-at-point",
+      "fix": "read real at-point from mounted tavern group"
+    },
+    {
+      "module": "main-summit-glide-target-visual.ts",
+      "export": "mountSummitGlideTargetVisual",
+      "callSite": "town-d2-r30-summit-facilities.ts:708",
+      "owner": "SummitGlideTarget",
+      "condition": "real glide target from facilities state",
+      "class": "state-variant-visual",
+      "fix": "capture real target from summit facilities capture"
+    },
+    {
+      "module": "town-c-r30-lift-presentation.ts",
+      "export": "mountR30LiftPresentation",
+      "callSite": "underground-domain-scene.ts:248",
+      "owner": "shaftFoot/landing/mineYaw/roofY",
+      "condition": "real lift opening geometry",
+      "class": "fixed-static-at-point",
+      "fix": "derive from mounted underground domain scene"
+    },
+    {
+      "module": "town-c-r30-lift-presentation.ts",
+      "export": "mountR30LiftWreck",
+      "callSite": "underground-domain-scene.ts:246",
+      "owner": "pool/width/length/depth",
+      "condition": "real lift wreck pool",
+      "class": "fixed-static-at-point",
+      "fix": "derive from mounted underground domain scene"
+    },
+    {
+      "module": "town-c-r30-vault-interior.ts",
+      "export": "mountR30VaultInterior",
+      "callSite": "town-c2-r30-palace-shell.ts:243",
+      "owner": "readVaultOpen closure",
+      "condition": "state-bound vault open",
+      "class": "dynamic-interactive",
+      "fix": "capture both open/closed state variants from real palace shell"
+    },
+    {
+      "module": "starport-cooperation-staging.ts",
+      "export": "mountStarportCooperationStaging",
+      "callSite": "starport-assembly-site.ts:27",
+      "owner": "AircraftPoint anchor",
+      "condition": "real accepted starport anchor",
+      "class": "fixed-static-at-point",
+      "fix": "capture real anchor from starport assembly host"
+    },
+    {
+      "module": "starport-assembly-site.ts",
+      "export": "mountStarportAssemblySite",
+      "callSite": "starport-flight-assembly.ts:14",
+      "owner": "AircraftPoint anchor",
+      "condition": "real anchor; height fn produces NaN",
+      "class": "fixed-static-at-point",
+      "fix": "capture real anchor; never pass a height function"
+    },
+    {
+      "module": "town-c-r30-mainline-cargo-art.ts",
+      "export": "mountR30MainlineCargoArt",
+      "callSite": "underground-mainline-scene.ts:370",
+      "owner": "live cargo state on cart.group",
+      "condition": "runtime cargo state",
+      "class": "dynamic-interactive",
+      "fix": "M11 state mapping; no standalone geometry"
+    },
+    {
+      "module": "town-c-r30-creature-fragments.ts",
+      "export": "mountR30CreatureFragments",
+      "callSite": "town-c-r30-encounter-art.ts:24",
+      "owner": "now() spawn burst state",
+      "condition": "state-bound instantaneous particles",
+      "class": "continuous-visual",
+      "fix": "capture state variants or map to runtime particles in M11"
+    }
+  ]
+}

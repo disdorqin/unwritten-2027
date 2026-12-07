@@ -535,6 +535,23 @@ function animate(now: number): void {
 }
 requestAnimationFrame(animate);
 
+// B-R05: loopback-only read-only capture hook for the legacy alien landing domains.
+// Preview behavior is unchanged unless ?bCapture=1 is passed on localhost.
+if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).has('bCapture')){
+  void import('../legacy-capture-adapter').then(({installLegacyCapture})=>installLegacyCapture({
+    scene,camera,renderer,
+    grid:{heightAt:(east,north)=>active?supportAtRegion(active,east,north,{footHeight:0,maxRise:1e6,maxDrop:-1e6})?.height??NaN:NaN},
+    presence:{},
+    supportAt:()=>null,
+    canEnter:()=>false,
+    scenery:{blocked:()=>false},districts:{blocked:()=>false},forest:{blocked:()=>false},streetscape:{blocked:()=>false},
+    foot:()=>({east:camera.position.x,north:-camera.position.z,height:camera.position.y-1.65,yaw:0}),
+    worldDomains:()=>[],
+    domainSupport:(east,north)=>active?supportAtRegion(active,east,north,{footHeight:camera.position.y-1.65,maxRise:.1,maxDrop:.1}):null,
+    diagnostics:()=>({domain:domainSelect.value,lod:lodSelect.value,domainId:active?.domain.id,disposed:active?.isDisposed()}),
+  }));
+}
+
 window.addEventListener('beforeunload', () => {
   clearInput();
   if(interactionMarker){scene.remove(interactionMarker);interactionMarker.geometry.dispose();(interactionMarker.material as THREE.Material).dispose();interactionMarker=undefined;}

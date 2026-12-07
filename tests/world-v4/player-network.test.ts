@@ -1,0 +1,423 @@
+/**
+ * J-A01/J-A02 unit tests: FORMAL town Presence protocol for the 4.0 host.
+ *
+ * Covers the real wire contract (src/presence/server.ts + town-presence.ts):
+ *   - 12-byte PresenceRecord codec (cm quantization, yaw wrap, seq) and the
+ *     1+12N snapshot frame with oversize rejection,
+ *   - persistent guest handshake (same-origin cookie) + WS join message,
+ *   - self-join validation (persistentGuest/worldDomain/revision/token),
+ *   - client-led policy: world-domain-motion-correction is IGNORED (Muse's
+ *     no-snapback rule) — the local pose keeps publishing,
+ *   - 10 Hz pose publish with stationary dedupe and moving edge,
+ *   - snapshot -> roster-filtered remote actors (unknown peers not painted),
+ *   - out-of-order sequence rejection (stale frames never move a remote),
+ *   - WS loss -> POLL fallback with the real poll body format,
+ *   - server-owned domain transfer: rejected result only.
+ */
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { Entity } from 'playcanvas';
+import {
+  FormalPresenceClient, type WebSocketLike, type SelfJoinInfo,
+} from '../../src/client/engine/network/formal-presence';
+import {
+  presenceRecordBytes, writePresencePose, visitPresenceSnapshot, pushPresenceSample,
+  type PresenceSample,
+} from '../../tools/voxel-tavern/town-blockout/town-presence-motion';
+import { pollIntervalMs } from '../../tools/voxel-tavern/town-blockout/town-presence-poll';
+
+// ------------------------------------------------------------------ fixtures
+
+class FakeSocket implements WebSocketLike {
+  readyState = 0;
+  bufferedAmount = 0;
+  binaryType = 'binary';
+  sent: (ArrayBuffer | string)[] = [];
+  onmessage: ((event: { data: ArrayBuffer | string }) => void) | null = null;
+  onclose: (() => void) | null = null;
+  onerror: ((err?: unknown) => void) | null = null;
+  onopen: (() => void) | null = null;
+  constructor(readonly url: string) {}
+  send(data: ArrayBuffer | string): void { this.sent.push(data); }
+  close(): void { this.readyState = 3; this.onclose?.(); }
+  /** Test driver: complete the opening handshake. */
+  open(): void { this.readyState = 1; this.onopen?.(); }
+  /** Test driver: deliver a server frame. */
+  deliver(data: ArrayBuffer | string): void { this.onmessage?.({ data }); }
+  /** Test driver: force a transport failure. */
+  fail(): void { this.readyState = 3; this.onclose?.(); }
+}
+
+const selfJoin = (overrides: Record<string, unknown> = {}): string => JSON.stringify({
+  type: 'join', id: 7, name: '甲', self: true, epochMs: 1795850000000,
+  persistentGuest: true, worldDomain: 'town', worldRevision: 0,
+  clientLedGuestMotion: true, worldResumeToken: 'A'.repeat(43),
+  fireworks: true, bell: true, snowfight: true, plazaPhoto: true,
+  ...overrides,
+});
+
+function snapshotFrame(records: [number, number, number, number, number, number][]): ArrayBuffer {
+  const buffer = new ArrayBuffer(1 + records.length * presenceRecordBytes);
+  const view = new DataView(buffer);
+  view.setUint8(0, records.length);
+  records.forEach(([id, e, n, h, yaw, seq], i) => {
+    const o = 1 + i * presenceRecordBytes;
+    view.setUint16(o, id, true); view.setUint16(o + 2, e, true); view.setUint16(o + 4, n, true);
+    view.setUint16(o + 6, h, true); view.setUint16(o + 8, yaw, true); view.setUint16(o + 10, seq, true);
+  });
+  return buffer;
+}
+
+interface Harness {
+  client: FormalPresenceClient;
+  socket: FakeSocket;
+  sockets: FakeSocket[];
+  guestCalls: number;
+  info: SelfJoinInfo | null;
+  corrections: number[];
+  rejections: { kind: string; reason: string }[];
+  chats: { id: number; name: string; scope: string; text: string }[];
+  events: Record<string, unknown>[];
+  tick(): void;
+}
+
+function harness(options: { wsFail?: boolean; knownDomains?: ReadonlySet<string> } = {}): Harness {
+  const sockets: FakeSocket[] = [];
+  let guestCalls = 0;
+  let info: SelfJoinInfo | null = null;
+  const corrections: number[] = [];
+  const rejections: { kind: string; reason: string }[] = [];
+  const chats: { id: number; name: string; scope: string; text: string }[] = [];
+  const events: Record<string, unknown>[] = [];
+  let time = 1000;
+  const client = new FormalPresenceClient({
+    name: '甲',
+    origin: 'http://127.0.0.1:8090',
+    socketFactory: url => {
+      const socket = new FakeSocket(url);
+      sockets.push(socket);
+      if (options.wsFail) queueMicrotask(() => socket.fail());
+      else queueMicrotask(() => socket.open());
+      return socket;
+    },
+    fetchImpl: (async (input: string | URL | Request) => {
+      const path = String(input).replace(/^https?:\/\/[^/]+/, '');
+      if (path === '/presence/guest') { guestCalls++; return new Response(null, { status: 204 }); }
+      return new Response(JSON.stringify({ error: 'no route' }), { status: 404 });
+    }) as unknown as typeof fetch,
+    now: () => time,
+    visibility: () => 'visible',
+    knownDomains: options.knownDomains ?? new Set(['town', 'mountain']),
+    onSelfJoin: i => { info = i; },
+    onMotionCorrection: foot => { corrections.push(foot.east); },
+    onRejection: r => { rejections.push(r); },
+    onChat: c => { chats.push(c); },
+    onEvent: m => { events.push(m); },
+  });
+  return {
+    client,
+    get socket() { return sockets[0]!; },
+    get guestCalls() { return guestCalls; },
+    get info() { return info; },
+    corrections, rejections, chats, events,
+    get sockets() { return sockets; },
+    tick() { time += 100; },
+  };
+}
+
+async function joinedHarness(): Promise<Harness> {
+  const h = harness();
+  h.client.connect();
+  await new Promise(r => setTimeout(r, 0));
+  h.socket.deliver(selfJoin());
+  return h;
+}
+
+// --------------------------------------------------------------------- tests
+
+test('J-A01 12-byte codec: cm quantization, yaw wrap, seq roundtrip', () => {
+  const view = new DataView(new ArrayBuffer(presenceRecordBytes));
+  writePresencePose({ east: 12.34, north: -0.01, height: 5.678, yaw: Math.PI * 1.75 }, 513, view);
+  assert.equal(view.getUint16(2, true), 1234);
+  assert.equal(view.getUint16(4, true), 0); // negative clamps to 0 (legacy uint16 rule)
+  assert.equal(view.getUint16(6, true), 568);
+  assert.equal(view.getUint16(10, true), 513);
+  const decoded: number[] = [];
+  visitPresenceSnapshot(snapshotFrame([[3, view.getUint16(2, true), view.getUint16(4, true), view.getUint16(6, true), view.getUint16(8, true), view.getUint16(10, true)]]),
+    (id, e, n, hh, yaw, seq) => { decoded.push(id, e, n, hh, yaw, seq); });
+  assert.deepEqual(decoded, [3, 12.34, 0, 5.68, (view.getUint16(8, true) * 2 * Math.PI) / 65536, 513]);
+});
+
+test('J-A01 snapshot frame: oversize count rejected (MAX_VISIBLE guard)', () => {
+  const buffer = new ArrayBuffer(1);
+  new DataView(buffer).setUint8(0, 49); // > presenceMaxVisible
+  assert.equal(visitPresenceSnapshot(buffer, () => {}), false);
+});
+
+test('J-A01 join: persistent guest handshake + WS join message + self validation', async () => {
+  const h = harness();
+  h.client.connect();
+  await new Promise(r => setTimeout(r, 0));
+  assert.ok(h.guestCalls >= 1); // same-origin guest cookie handshake first
+  assert.equal(h.socket.readyState, 1);
+  const join = JSON.parse(h.socket.sent[0] as string);
+  assert.equal(join.type, 'join');
+  assert.equal(join.name, '甲');
+  assert.equal(join.x, undefined); // old demo protocol fields must be absent
+  h.socket.deliver(selfJoin());
+  assert.equal(h.client.id, 7);
+  assert.equal(h.client.clientLedGuestMotion, true);
+  assert.equal(h.client.currentDomain, 'town');
+  assert.equal(h.client.resumeToken, 'A'.repeat(43));
+  assert.equal(h.client.currentStatus, 'connected');
+  assert.equal(h.info?.persistentGuest, true);
+  // Bad self join (non-persistent server while handshake is persistent) drops.
+  const h2 = harness();
+  h2.client.connect();
+  await new Promise(r => setTimeout(r, 0));
+  h2.socket.deliver(selfJoin({ persistentGuest: false }));
+  assert.equal(h2.client.id, null);
+  h.client.close();
+  h2.client.close();
+});
+
+test('J-A01 restored durable checkpoint repositions the local foot (no ghost)', async () => {
+  const h = harness();
+  h.client.connect();
+  await new Promise(r => setTimeout(r, 0));
+  h.client.sample(true, 0, 0, 0, 0);
+  h.socket.deliver(selfJoin({ restoredWorldFoot: { east: 10, north: 20, height: 5.5, yaw: 0.1 } }));
+  assert.deepEqual(h.info?.restoredWorldFoot, { east: 10, north: 20, height: 5.5, yaw: 0.1 });
+  h.client.close();
+});
+
+test('J-A01 client-led policy: server correction IGNORED (no snapback), local pose keeps publishing', async () => {
+  const h = await joinedHarness();
+  h.client.sample(true, 42, 10, 5, 0.5);
+  h.client.update(0.05); h.tick();
+  h.client.update(0.05); h.tick();
+  const sentBefore = h.socket.sent.length;
+  h.socket.deliver(JSON.stringify({
+    type: 'world-domain-motion-correction', domain: 'town', revision: 0,
+    foot: { east: 0, north: 0, height: 0, yaw: 0 },
+  }));
+  assert.equal(h.corrections.length, 0);
+  // Local walk keeps publishing from the client-led foot (42, 10).
+  h.client.sample(true, 42.5, 10, 5, 0.5);
+  h.client.update(0.11);
+  assert.ok(h.socket.sent.length > sentBefore);
+  const last = h.socket.sent.at(-1) as ArrayBuffer;
+  const view = new DataView(last);
+  assert.equal(view.getUint16(2, true), 4250);
+  h.client.close();
+});
+
+test('J-A01 pose publish: 10 Hz cadence, stationary dedupe, moving edge', async () => {
+  const h = await joinedHarness();
+  const poses = () => h.socket.sent.filter(d => typeof d !== 'string').length;
+  h.client.sample(true, 0, 0, 0, 0);
+  // Stationary: first frame publishes once, then dedupes.
+  h.client.update(0.05); h.tick();
+  h.client.update(0.05); h.tick();
+  h.client.update(0.05); h.tick();
+  assert.equal(poses(), 1);
+  // Moving: every 100 ms frame publishes.
+  const before = poses();
+  for (let i = 0; i < 10; i++) {
+    h.client.sample(true, (i + 1) * 0.75, 0, 0, 0);
+    h.client.update(0.1); h.tick();
+  }
+  assert.equal(poses(), before + 10);
+  // Stop: exactly one terminal pose at the moving -> stationary edge.
+  const edge = poses();
+  h.client.update(0.1); h.tick();
+  h.client.update(0.1); h.tick();
+  assert.equal(poses(), edge + 1);
+  h.client.close();
+});
+
+test('J-A01 remote actors: roster-filtered snapshots + leave removal', async () => {
+  const h = await joinedHarness();
+  h.socket.deliver(JSON.stringify({ type: 'join', id: 9, name: '乙' }));
+  h.socket.deliver(snapshotFrame([[9, 1000, 2000, 300, 0, 1]]));
+  const actors = h.client.remoteActors();
+  assert.equal(actors.length, 1);
+  assert.equal(actors[0]!.name, '乙');
+  assert.equal(actors[0]!.east, 10);
+  assert.equal(actors[0]!.north, 20);
+  // Unknown peer (not in roster) is never painted.
+  h.socket.deliver(snapshotFrame([[9, 1000, 2000, 300, 0, 2], [55, 1000, 2000, 300, 0, 1]]));
+  assert.equal(h.client.remoteActors().length, 1);
+  // Leave removes the actor.
+  h.socket.deliver(JSON.stringify({ type: 'leave', id: 9 }));
+  assert.equal(h.client.remoteActors().length, 0);
+  h.client.close();
+});
+
+test('J-A02 stale/out-of-order sequences never move a remote actor', async () => {
+  const h = await joinedHarness();
+  h.socket.deliver(JSON.stringify({ type: 'join', id: 9, name: '乙' }));
+  h.socket.deliver(snapshotFrame([[9, 1000, 2000, 300, 0, 10]]));
+  // Replayed OLD frames must be dropped by pushPresenceSample (server seq rule).
+  const history: PresenceSample[] = [];
+  assert.equal(pushPresenceSample(history, { east: 0, north: 0, height: 0, yaw: 0, seq: 10, time: 1 }), true);
+  assert.equal(pushPresenceSample(history, { east: 1, north: 0, height: 0, yaw: 0, seq: 10, time: 2 }), false);
+  assert.equal(pushPresenceSample(history, { east: 1, north: 0, height: 0, yaw: 0, seq: 7, time: 3 }), false);
+  assert.equal(pushPresenceSample(history, { east: 2, north: 0, height: 0, yaw: 0, seq: 11, time: 4 }), true);
+  // The client-level frame with an old seq is likewise ignored.
+  h.socket.deliver(snapshotFrame([[9, 3000, 4000, 300, 0, 9]]));
+  assert.equal(h.client.remoteActors()[0]!.east, 10);
+  h.client.close();
+});
+
+test('J-A01 POLL fallback: WS loss -> real poll join/flush body format', async () => {
+  const polls: string[] = [];
+  let time = 1000;
+  const client = new FormalPresenceClient({
+    name: '丙',
+    origin: 'http://127.0.0.1:8090',
+    socketFactory: url => {
+      const socket = new FakeSocket(url);
+      queueMicrotask(() => socket.fail()); // WS never works -> poll fallback
+      return socket;
+    },
+    fetchImpl: (async (input: string | URL | Request, init?: RequestInit) => {
+      const path = String(input).replace(/^https?:\/\/[^/]+/, '');
+      if (path === '/presence/guest') return new Response(null, { status: 204 });
+      if (path === '/presence/poll/join') {
+        return new Response(JSON.stringify({ session: 'sess-1', messages: [{ t: 'text', d: selfJoin() }] }),
+          { status: 200, headers: { 'content-type': 'application/json' } });
+      }
+      if (path === '/presence/poll') {
+        time += 7; // deterministic successful transport RTT fixture
+        polls.push(String(init?.body ?? ''));
+        return new Response(JSON.stringify({ messages: [] }), { status: 200, headers: { 'content-type': 'application/json' } });
+      }
+      return new Response(JSON.stringify({ error: 'no route' }), { status: 404 });
+    }) as unknown as typeof fetch,
+    now: () => time,
+    visibility: () => 'visible',
+  });
+  client.connect();
+  await new Promise(r => setTimeout(r, 30));
+  assert.equal(client.transportKind, 'poll');
+  assert.equal(client.id, 7);
+  // Pose published through the poll channel: base64 12B state in the body.
+  client.sample(true, 3, 4, 1, 0);
+  client.update(0.5); // 2 Hz poll cadence -> pendingState armed
+  await new Promise(r => setTimeout(r, pollIntervalMs + 120)); // real 2 Hz interval flush
+  assert.ok(client.networkDiagnostics.pollRttMs.samples >= 1);
+  assert.equal(client.networkDiagnostics.pollRttMs.p50, 7);
+  assert.equal(client.networkDiagnostics.transport, 'poll');
+  client.close();
+  assert.ok(polls.length >= 1, `polls=${polls.length}`);
+  const body = JSON.parse(polls.at(-1)!) as { state?: string };
+  assert.ok(typeof body.state === 'string');
+  const bytes = Buffer.from(body.state!, 'base64');
+  assert.equal(bytes.byteLength, presenceRecordBytes);
+  assert.equal(bytes.readUInt16LE(2), 300);
+});
+
+test('J-A01 domain transfer: rejected result only; never a local move', async () => {
+  const h = await joinedHarness();
+  const reply = h.client.requestWorldDomainTransfer('mountain');
+  const request = JSON.parse(h.socket.sent.at(-1) as string) as { requestId: string };
+  h.socket.deliver(JSON.stringify({
+    type: 'world-domain-transfer-result', kind: 'rejected', requestId: request.requestId, reason: 'fixture-locked',
+  }));
+  assert.deepEqual(await reply, { kind: 'rejected', requestId: request.requestId, reason: 'fixture-locked' });
+  assert.equal(h.client.currentDomain, 'town');
+  h.client.close();
+});
+
+test('A21 server-accepted transfer updates the active domain, revision, and server landing only', async () => {
+  const h = await joinedHarness();
+  const replyPromise = h.client.requestWorldDomainTransfer('mountain');
+  const request = JSON.parse(h.socket.sent.at(-1) as string) as { requestId: string };
+  h.socket.deliver(JSON.stringify({
+    type: 'world-domain-transfer-result', kind: 'accepted', requestId: request.requestId,
+    domain: 'mountain', revision: 1, landing: { east: 12, north: 34, height: -5, yaw: 1.25 },
+  }));
+  assert.deepEqual(await replyPromise, {
+    kind: 'accepted', requestId: request.requestId, domain: 'mountain', revision: 1,
+    landing: { east: 12, north: 34, height: -5, yaw: 1.25 },
+  });
+  assert.equal(h.client.currentDomain, 'mountain');
+  assert.equal(h.client.domainRevisionValue, 1);
+
+  const backPromise = h.client.requestWorldDomainTransfer('town');
+  const backRequest = JSON.parse(h.socket.sent.at(-1) as string) as { requestId: string };
+  h.socket.deliver(JSON.stringify({
+    type: 'world-domain-transfer-result', kind: 'accepted', requestId: backRequest.requestId,
+    domain: 'town', revision: 2, landing: { east: 4, north: 5, height: 6, yaw: 0 },
+  }));
+  assert.equal((await backPromise).kind, 'accepted');
+  assert.equal(h.client.currentDomain, 'town');
+  assert.equal(h.client.domainRevisionValue, 2);
+  h.client.close();
+});
+
+test('A21 stale accepted revision resolves as rejection without mutating domain state', async () => {
+  const h = await joinedHarness();
+  const first = h.client.requestWorldDomainTransfer('mountain');
+  const firstRequest = JSON.parse(h.socket.sent.at(-1) as string) as { requestId: string };
+  h.socket.deliver(JSON.stringify({ type: 'world-domain-transfer-result', kind: 'accepted', requestId: firstRequest.requestId,
+    domain: 'mountain', revision: 1, landing: { east: 12, north: 34, height: -5, yaw: 1.25 } }));
+  assert.equal((await first).kind, 'accepted');
+
+  const second = h.client.requestWorldDomainTransfer('town');
+  const secondRequest = JSON.parse(h.socket.sent.at(-1) as string) as { requestId: string };
+  h.socket.deliver(JSON.stringify({ type: 'world-domain-transfer-result', kind: 'accepted', requestId: secondRequest.requestId,
+    domain: 'town', revision: 1, landing: { east: 90, north: 90, height: 2, yaw: 0 } }));
+  assert.deepEqual(await second, { kind: 'rejected', requestId: secondRequest.requestId, reason: 'invalid-accepted-result' });
+  assert.equal(h.client.currentDomain, 'mountain');
+  assert.equal(h.client.domainRevisionValue, 1);
+  assert.deepEqual(h.rejections.at(-1), { kind: 'world-domain-transfer-result', reason: 'invalid-accepted-result' });
+  h.client.close();
+});
+
+test('A21 domain registry rejects unknown targets and unknown self-join domains', async () => {
+  const h = harness({ knownDomains: new Set(['town']) });
+  h.client.connect();
+  await new Promise(r => setTimeout(r, 0));
+  const sentBefore = h.socket.sent.length;
+  assert.deepEqual(await h.client.requestWorldDomainTransfer('mountain'), {
+    kind: 'rejected', requestId: '', reason: 'unknown-domain',
+  });
+  assert.equal(h.socket.sent.length, sentBefore, 'unknown target never reaches server');
+  h.socket.deliver(selfJoin({ worldDomain: 'mountain', worldRevision: 3 }));
+  assert.equal(h.info, null, 'unknown persisted domain is not accepted as an identity join');
+  assert.notEqual(h.client.currentStatus, 'connected');
+  h.client.close();
+});
+
+test('J-A01 dynamic events: chat relayed from roster peers; rejections surfaced', async () => {
+  const h = await joinedHarness();
+  h.socket.deliver(JSON.stringify({ type: 'join', id: 9, name: '乙' }));
+  h.socket.deliver(JSON.stringify({ type: 'chat', id: 9, scope: 'town', text: '你好' }));
+  assert.deepEqual(h.chats, [{ id: 9, name: '乙', scope: 'town', text: '你好' }]);
+  h.socket.deliver(JSON.stringify({ type: 'fireworks-rejected', reason: 'position' }));
+  assert.deepEqual(h.rejections, [{ kind: 'fireworks-rejected', reason: 'position' }]);
+  h.client.close();
+});
+
+test('J-A01 graceful close: leave frame sent, no reconnect after explicit close', async () => {
+  const h = await joinedHarness();
+  h.client.close();
+  const last = h.socket.sent.at(-1) as string;
+  assert.equal(JSON.parse(last).type, 'leave');
+  assert.equal(h.client.currentStatus, 'closed');
+});
+
+test('J-A01 render mapping: remote entity frame is X=E, Y=H, Z=-N', async () => {
+  const h = await joinedHarness();
+  h.socket.deliver(JSON.stringify({ type: 'join', id: 9, name: '乙' }));
+  h.socket.deliver(snapshotFrame([[9, 2400, 4700, 560, 0, 1]]));
+  const actor = h.client.remoteActors()[0]!;
+  // Same mapping the candidate host applies (RemoteAvatarHost).
+  const entity = new Entity('remote-check');
+  entity.setPosition(actor.east, actor.height + 0.85, -actor.north);
+  const p = entity.getPosition();
+  assert.ok(Math.abs(p.x - 24) < 1e-6 && Math.abs(p.y - 6.45) < 1e-6 && Math.abs(p.z + 47) < 1e-6);
+  h.client.close();
+});

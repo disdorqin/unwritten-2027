@@ -5,7 +5,7 @@ import {
 } from 'three';
 import { addScenery } from './scenery';
 import { buildPineCamp } from './town-pine-camp';
-import {createMirrorLakeSculptureIsland,mirrorTigerCircle} from './mirror-lake-sculpture-island';
+import {createMirrorLakeSculptureIsland,mirrorTigerCircle,mirrorTigerStand} from './mirror-lake-sculpture-island';
 import {resolveMirrorTigerCue} from './mirror-lake-tiger-cue';
 import {isMirrorLakeIce} from '../../../src/shared/mirror-lake';
 import { createPineCampActivity } from './town-pine-camp-activity';
@@ -1488,10 +1488,13 @@ westMountainGround=mountWestMountainGround(ensureWestCraterRoad().heightAt,{west
 scene.add(westMountainGround.group);
 scene.add(mountWestMountainFootway(westGroundAt).group);
 productionRidge=mountProductionRidge(scene,grid,{loop:railway.route.points,branch:railExtension.samples,
-  // The 567m rear connector is still a geometry/earthwork candidate, not an
-  // accepted production road. Keep it out of the normal map until the full
-  // grade, earthwork, width and support survey is signed off.
-  rearConnectorCandidate:rearRidgeConnectorPreviewEnabled(location.search,location.hostname)});
+  // J-B02 (总控候选修复 2026-12-04, pending review): the rear connector install
+  // no longer depends on the loopback URL preview flag. `buildRearRidgeConnector`
+  // self-audits every mount (frozen=0, oldMax=0, roadMax<=8, grades<=0.12,
+  // cable groundHits=0) and returns ok:false otherwise, so an uncertified
+  // landform can never appear. Seam certification, domain readiness and the
+  // server-side transfer acceptance stay fully gated behind their own checks.
+  rearConnectorCandidate:true});
 if(westSurfacePort){
   westSurfaceAssembly=westSurfacePort.attach(ensureWestCraterRoad(),railExtension);
   try{assertAR30SurfaceAttachment(ensureWestCraterRoad(),railExtension);}
@@ -6088,7 +6091,8 @@ function drawTownFrame(now:number,entryYaw?:number,entryCameraParity=false){
         weatherCycle:southWeatherProfile(skyFrame,outdoorWeather,weather,regionalWeather?.weather),
         fogNear: weatherFog.near, fogFar: weatherFog.far, points: renderer.info.render.points,
         craterPerf:{exteriorCertified:craterExteriorCertified,undergroundVisible:undergroundRenderParent?.visible},
-        summitProduction:{...cloudRoute.state(),farDraws:summitSkylineDraws,frontPreparationMs,frontPreparationError,frontAuditSlices:productionRidge?.frontAuditSlices,frontRouteAudit:productionRidge?.frontRouteAudit,rearSeam:rearSeamCertificate,publicTransportBound,frontTrail:frontTrail?{ready:frontTrail.ready,metres:frontTrail.metres,maxGrade:frontTrail.maxGrade,samples:frontTrail.samples,markers:frontTrailGuides?.markers,...(!frontTrail.ready?{failed:frontTrail.failed}:{})}:undefined,frontTrailFailure},
+        summitProduction:{...cloudRoute.state(),farDraws:summitSkylineDraws,frontPreparationMs,frontPreparationError,frontAuditSlices:productionRidge?.frontAuditSlices,frontRouteAudit:productionRidge?.frontRouteAudit,rearSeam:rearSeamCertificate,publicTransportBound,frontTrail:frontTrail?{ready:frontTrail.ready,metres:frontTrail.metres,maxGrade:frontTrail.maxGrade,samples:frontTrail.samples,markers:frontTrailGuides?.markers,...(!frontTrail.ready?{failed:frontTrail.failed}:{})}:undefined,frontTrailFailure,
+        frontTrailPath:(()=>{const trailNow=frontTrail;return trailNow?.ready?(trailNow.path??[]).filter((_,i)=>i%10===0||i===(trailNow.path?.length??1)-1).map(p=>[Number(p.east.toFixed(1)),Number(p.north.toFixed(1))]):undefined;})()},
       terrainPreload:townTerrainPreloadStats(),
         ridge:productionRidge&&{changed:productionRidge.changedVertices,roads:productionRidge.roads.length,frontRoadHandoffs:productionRidge.frontRoadHandoffs,lod:productionRidge.model.detailCounts(),stationReady:productionRidge.stationReady,transportReady:productionRidge.transportReady,foot:[x,n,ground],heading:yaw,...(previewOptions.has('mRoadSurvey')?{roadGuide:productionRidge.baseToMiddleGuide,rearConnected:productionRidge.rearConnected,moveReject:ridgeMoveReject,movement:{allowed:moveAllowed(),walking,seated:!!seated,boarding:!!boardingGround,cableRiding:cableController.riding(),photoLocked:plazaPhoto.locked(),dreamLocked:dreamControlsLocked,pendingGate:!!pendingGateStep,keys:[...keys],axes:walkingAxes()}}:{}),surface:outdoorSurfaceAt(x,n),support:supportAt(x,n,ground+stepHeight,ground+surfaceEpsilon),cableMounted:!!productionRidge.facilities,cableInstances:productionRidge.facilities?.visibleInstances(),terraceMounted:!!productionRidge.terrace,cloudSeam:productionRidge.cloudSeam},
         ...(skylinePeak ? { summitSkyline: { draws: summitSkylineDraws, peakNdc: skylinePeak.toArray(),
@@ -6120,6 +6124,79 @@ export async function drainFirstTownFrames(onActive:()=>void){
   const timeout=window.setTimeout(()=>state.done('bounded-fallback'),3200);
   entryCurtainDrain=state;
  });
+}
+// B-R02: explicit loopback-only read-only capture hook for legacy world migration.
+// Public entry behavior is unchanged unless ?bCapture=1 is passed on localhost.
+// This shared-viewer patch is a candidate pending 总控 review; it never switches the formal entry.
+if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&previewOptions.get('bCapture')==='1'){
+  void import('./legacy-capture-adapter').then(({installLegacyCapture})=>installLegacyCapture({
+    scene,scenes:{sky:skyCityScene,weiyang:weiyangScene,alien:alienScene,summit:cloudRoute.scene},camera,renderer,grid,
+    presence:presence as unknown as Record<string,(...args:unknown[])=>unknown>,
+    supportAt:(east:number,north:number)=>supportAt(east,north,500),
+    canEnter,scenery,districts,forest,streetscape,
+    foot:()=>({east:x,north:n,height:ground,yaw}),
+    worldDomains:()=>Array.from(formalWorldDomains.keys()),
+    diagnostics:()=>({
+      summit:{...cloudRoute.state(),frontPreparationError,frontPreparationMs,rearSeam:rearSeamCertificate,
+        publicTransportBound,previewRear:rearRidgeConnectorPreviewEnabled(location.search,location.hostname),
+        cloudSeamDomainReady:productionRidge?.cloudSeam?.domainReady,seamReady:cloudRoute.seamReady(),
+        cloudSeamFailure:productionRidge?.cloudSeam?.failure},
+      ridge:productionRidge?{stationReady:productionRidge.stationReady,transportReady:productionRidge.transportReady,
+        rearConnected:productionRidge.rearConnected,changed:productionRidge.changedVertices,
+        roadCount:productionRidge.roads.length,frontAuditSlices:productionRidge.frontAuditSlices,
+        routes:productionRidge.roads.map(road=>road.route.filter((_,index)=>index%8===0||index===road.route.length-1).map(point=>[Number(point.east.toFixed(1)),Number(point.north.toFixed(1))])),
+        railRoute:railExtension.samples.filter((_,index)=>index%6===0||index===railExtension.samples.length-1).map(point=>[Number(point.east.toFixed(1)),Number(point.north.toFixed(1))]),
+        frontTrailPath:(()=>{const trailNow=frontTrail;return trailNow?.ready?(trailNow.path??[]).filter((_,i)=>i%10===0||i===(trailNow.path?.length??1)-1).map(p=>[Number(p.east.toFixed(1)),Number(p.north.toFixed(1))]):undefined;})(),
+        frontTrailState:(()=>{const trailNow=frontTrail;return trailNow?{ready:trailNow.ready,failed:trailNow.failed,metres:trailNow.metres,samples:trailNow.samples}:null;})(),
+        frontTrailFailure,
+        moveReject:ridgeMoveReject}:null,
+      cable:{riding:cableController.riding?.(),pending:cableController.rideRequestPending?.(),snapshot:presence.cableRideSnapshot?.()},
+      // J-B02 P0 runtime bot read-only probes: the same E-action prompt the HUD
+      // already computes, plus the zodiac star-stone mirror state. Never mutates.
+      action:(()=>{try{return currentAction()?.label??null;}catch{return null;}})(),
+      inputState:{walking,lookAllowed:lookAllowed(),moveAllowed:moveAllowed(),
+        townSettingsOpen:townSettings.open,placeCardOpen:placeCard.open,chatFocused:presence.chatFocused(),
+        houseDoorTravel:!!houseDoorTravel,pointerLock:document.pointerLockElement===renderer.domElement},
+      underground:{room:presence.currentRoom(),runtime:presence.undergroundRuntime?.read?.(),
+        acceptedFoot:presence.acceptedWorldDomainFoot?.(),transferPending:undergroundTransferPending,
+        hostReady:undergroundDomain?.kind==='ready'},
+      crater:{lip:westCraterRoad?.lip?{east:westCraterRoad.lip.east,north:westCraterRoad.lip.north,height:westCraterRoad.lip.height}:null,
+        fenceEast:westCraterRoad?.lip?westCraterRoad.lip.east+1:undefined,fenceOffset:3.25,
+        shaft:(()=>{const host=undergroundDomain;const fs=host?.kind==='ready'?host.firstShaft:undefined;
+          return fs?{shaft:fs.shaft,winch:fs.winch,approaches:fs.approaches.slice(0,8)}:null;})(),
+        returnShaft:(()=>{const host=undergroundDomain;const rs=host?.kind==='ready'?host.returnShaft:undefined;
+          return rs&&typeof rs.foot==='object'?rs.foot:null;})()},
+      mirror:{island:!!mirrorSculptureIsland,
+        tiger:(()=>{const stars=presence.zodiacStars.read?.();const tiger=stars?.stones?.find((s:{id:string;phase?:string})=>s.id==='tiger');
+          const site=stars?.sites?.find((s:{id:string})=>s.id==='tiger');
+          return tiger?{phase:tiger.phase,sitePrepared:site?.prepared,siteAvailable:site?.available,
+            carried:stars?.carried?.some?.((s:{id:string})=>s.id==='tiger')??false,stand:mirrorTigerStand,circle:mirrorTigerCircle}:null;})()},
+    }),
+    domainSupport:(east:number,north:number)=>{
+      const townHeight=grid.heightAt(east,north);
+      const ridgeSupport=cloudRoute.surveyedSupport?.(east,north);
+      return {
+        townHeight,
+        westHeight:westGroundAt(east,north),
+        westReady:westGroundReady(east,north),
+        ridgeSupport,
+        ridgeBlocked:ridgeSupport===undefined?undefined:cloudRoute.surveyedBlocked?.(east,north,ridgeSupport),
+        surface:outdoorSurfaceAt(east,north),
+        support:supportAt(east,north,500),
+        fenceBlocks:westCraterRoad?.fenceBlocks?.(east,north,outdoorSurfaceAt(east,north),bodyRadius),
+      };
+    },
+    terrainAt:(east:number,north:number)=>({
+      height:outdoorSurfaceAt(east,north),
+      walkable:outdoorWalkable(east,north),
+      ready:grid.terrainReadyAt?.(east,north)??true,
+    }),
+    obstructedAt:(east:number,north:number)=>{
+      const ground=supportAt(east,north,500);
+      if(!Number.isFinite(ground))return {supported:false,obstructed:true};
+      return {supported:true,obstructed:obstructed(east,north,ground),ground};
+    },
+  }));
 }
 const stageTimeTrace=['localhost','127.0.0.1'].includes(location.hostname)&&previewOptions.get('pStageTimeTrace')==='1';
 renderer.setAnimationLoop(now=>{

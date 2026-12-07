@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "tools/asset-pipeline/export-legacy/q1/q1-entry-crossdomain-capture.mjs",
+  "line": "Q1",
+  "task": "Q1-03/04 old-domain first article",
+  "capturedAt": "2026-12-05T13:03:46.699Z",
+  "sourceUrl": "http://127.0.0.1:3191/tools/voxel-tavern/town-blockout.html?bCapture=1",
+  "firstArticle": {
+    "assetId": "uw.crater.meteor-crater.floor-worklight.01",
+    "domainId": "crater",
+    "collisionCandidate": "assets-source/world-v4/legacy/q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json",
+    "projectionKey": "bR30PhysicalSolids",
+    "colliderCount": 18,
+    "sourceBlobSha": "fabc8c0dd2e6c65159e019246890077e53a9cf22"
+  },
+  "realRuntimeAnchors": {
+    "craterLip": {
+      "east": -71.53351673578946,
+      "north": 159,
+      "height": 10.777305603027344
+    },
+    "fenceEast": -70.53351673578946,
+    "fenceOffset": 3.25,
+    "westShaft": {
+      "domainId": "west",
+      "east": -120,
+      "north": 185,
+      "height": -24.222694396972656
+    },
+    "winch": {
+      "domainId": "west",
+      "east": -121.08785699689096,
+      "north": 181.73906618028857,
+      "height": -24.222694396972656,
+      "horizontalReach": 0.7,
+      "verticalReach": 0.3
+    },
+    "approaches": [
+      {
+        "east": -117.81666666666666,
+        "north": 185,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -117.85861880445295,
+        "north": 185.42594720306855,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -117.9828630206837,
+        "north": 185.83552549399712,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -118.1846246798061,
+        "north": 186.21299500875946,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -118.45615019440937,
+        "north": 186.54384980559064,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -118.78700499124054,
+        "north": 186.81537532019388,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -119.16447450600289,
+        "north": 187.01713697931632,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -119.57405279693145,
+        "north": 187.14138119554704,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      }
+    ],
+    "returnShaft": null
+  },
+  "returnBoundary": {
+    "returnShaft": null,
+    "status": "not-ready",
+    "note": "Return shaft is null in the live runtime; it is NOT invented or promoted."
+  },
+  "worldDomains": [
+    "town",
+    "mountain",
+    "west",
+    "summit",
+    "sky",
+    "mine",
+    "underground/mine",
+    "underground/crystal",
+    "underground/mine-2",
+    "underground/warrior-city",
+    "underground/palace",
+    "underground/link/minus140-to-minus165",
+    "underground/link/minus165-to-minus190",
+    "weiyang-hub",
+    "alien-red-landing",
+    "alien-red-quarry",
+    "alien-garden-dome",
+    "alien-garden-isles",
+    "alien-signal-relay",
+    "alien-signal-observatory"
+  ],
+  "roomAtCapture": "town",
+  "footAtCapture": {
+    "east": 223,
+    "north": 180,
+    "height": 12,
+    "yaw": 0.0696545737285682
+  },
+  "honesty": "Anchors are read from live runtime diagnostics and the already captured real sidecar. No new sidecar, mount, portal binding, permission or authority is created. AB owns final host wiring."
+}

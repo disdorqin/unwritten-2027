@@ -1,0 +1,510 @@
+{
+  "capturedAt": "2026-12-04T05:13:13.367Z",
+  "url": "http://127.0.0.1:3187/tools/voxel-tavern/town-blockout.html?bCapture=1",
+  "destination": "陨石坑口",
+  "durationMs": 12000,
+  "before": {
+    "foot": {
+      "east": 223,
+      "north": 180,
+      "height": 12,
+      "yaw": 0.0696545737285682
+    },
+    "room": "town",
+    "serverNow": 1796361162268,
+    "worldDomains": [
+      "town",
+      "mountain",
+      "west",
+      "summit",
+      "sky",
+      "mine",
+      "underground/mine",
+      "underground/crystal",
+      "underground/mine-2",
+      "underground/warrior-city",
+      "underground/palace",
+      "underground/link/minus140-to-minus165",
+      "underground/link/minus165-to-minus190",
+      "weiyang-hub",
+      "alien-red-landing",
+      "alien-red-quarry",
+      "alien-garden-dome",
+      "alien-garden-isles",
+      "alien-signal-relay",
+      "alien-signal-observatory"
+    ],
+    "diagnostics": {
+      "summit": {
+        "status": "idle",
+        "stage": "idle",
+        "stages": [],
+        "active": false,
+        "near": false,
+        "farVisible": true,
+        "draws": 0,
+        "elapsedMs": 0,
+        "ready": false,
+        "installed": [],
+        "cutTiles": 0,
+        "duplicates": [],
+        "sectorSamples": [],
+        "registrationRoutes": [],
+        "cable": {
+          "installed": false,
+          "boardable": false,
+          "certified": false
+        },
+        "frontPreparationMs": 0,
+        "publicTransportBound": false,
+        "previewRear": false,
+        "cloudSeamDomainReady": false,
+        "seamReady": false
+      },
+      "ridge": {
+        "stationReady": true,
+        "transportReady": false,
+        "rearConnected": false,
+        "changed": 226850,
+        "roadCount": 3
+      },
+      "cable": {
+        "riding": false,
+        "pending": false
+      },
+      "underground": {
+        "room": "town",
+        "transferPending": false,
+        "hostReady": true
+      },
+      "crater": {
+        "lip": {
+          "east": -71.53351673578946,
+          "north": 159,
+          "height": 10.777305603027344
+        },
+        "fenceEast": -70.53351673578946,
+        "fenceOffset": 3.25
+      },
+      "mirror": {
+        "island": true
+      }
+    },
+    "renderCalls": 450,
+    "triangles": 1450678
+  },
+  "landed": {
+    "foot": {
+      "east": 2,
+      "north": 159,
+      "height": 10.855027198791504,
+      "yaw": 1.2924966677897853
+    },
+    "room": "town",
+    "serverNow": 1796361166560,
+    "worldDomains": [
+      "town",
+      "mountain",
+      "west",
+      "summit",
+      "sky",
+      "mine",
+      "underground/mine",
+      "underground/crystal",
+      "underground/mine-2",
+      "underground/warrior-city",
+      "underground/palace",
+      "underground/link/minus140-to-minus165",
+      "underground/link/minus165-to-minus190",
+      "weiyang-hub",
+      "alien-red-landing",
+      "alien-red-quarry",
+      "alien-garden-dome",
+      "alien-garden-isles",
+      "alien-signal-relay",
+      "alien-signal-observatory"
+    ],
+    "diagnostics": {
+      "summit": {
+        "status": "idle",
+        "stage": "idle",
+        "stages": [],
+        "active": false,
+        "near": false,
+        "farVisible": true,
+        "draws": 0,
+        "elapsedMs": 0,
+        "ready": false,
+        "installed": [],
+        "cutTiles": 0,
+        "duplicates": [],
+        "sectorSamples": [],
+        "registrationRoutes": [],
+        "cable": {
+          "installed": false,
+          "boardable": false,
+          "certified": false
+        },
+        "frontPreparationMs": 0,
+        "publicTransportBound": false,
+        "previewRear": false,
+        "cloudSeamDomainReady": false,
+        "seamReady": false
+      },
+      "ridge": {
+        "stationReady": true,
+        "transportReady": false,
+        "rearConnected": false,
+        "changed": 226850,
+        "roadCount": 3
+      },
+      "cable": {
+        "riding": false,
+        "pending": false
+      },
+      "underground": {
+        "room": "town",
+        "transferPending": false,
+        "hostReady": true
+      },
+      "crater": {
+        "lip": {
+          "east": -71.53351673578946,
+          "north": 159,
+          "height": 10.777305603027344
+        },
+        "fenceEast": -70.53351673578946,
+        "fenceOffset": 3.25
+      },
+      "mirror": {
+        "island": true
+      }
+    },
+    "renderCalls": 675,
+    "triangles": 2017224
+  },
+  "after": {
+    "foot": {
+      "east": 65.46058054429477,
+      "north": 157.66073450149986,
+      "height": 10,
+      "yaw": 1.2924966677897853
+    },
+    "room": "town",
+    "serverNow": 1796361193363,
+    "worldDomains": [
+      "town",
+      "mountain",
+      "west",
+      "summit",
+      "sky",
+      "mine",
+      "underground/mine",
+      "underground/crystal",
+      "underground/mine-2",
+      "underground/warrior-city",
+      "underground/palace",
+      "underground/link/minus140-to-minus165",
+      "underground/link/minus165-to-minus190",
+      "weiyang-hub",
+      "alien-red-landing",
+      "alien-red-quarry",
+      "alien-garden-dome",
+      "alien-garden-isles",
+      "alien-signal-relay",
+      "alien-signal-observatory"
+    ],
+    "diagnostics": {
+      "summit": {
+        "status": "idle",
+        "stage": "idle",
+        "stages": [],
+        "active": false,
+        "near": false,
+        "farVisible": true,
+        "draws": 0,
+        "elapsedMs": 0,
+        "ready": false,
+        "installed": [],
+        "cutTiles": 0,
+        "duplicates": [],
+        "sectorSamples": [],
+        "registrationRoutes": [],
+        "cable": {
+          "installed": false,
+          "boardable": false,
+          "certified": false
+        },
+        "frontPreparationMs": 0,
+        "publicTransportBound": false,
+        "previewRear": false,
+        "cloudSeamDomainReady": false,
+        "seamReady": false
+      },
+      "ridge": {
+        "stationReady": true,
+        "transportReady": false,
+        "rearConnected": false,
+        "changed": 226850,
+        "roadCount": 3
+      },
+      "cable": {
+        "riding": false,
+        "pending": false
+      },
+      "underground": {
+        "room": "town",
+        "transferPending": false,
+        "hostReady": true
+      },
+      "crater": {
+        "lip": {
+          "east": -71.53351673578946,
+          "north": 159,
+          "height": 10.777305603027344
+        },
+        "fenceEast": -70.53351673578946,
+        "fenceOffset": 3.25
+      },
+      "mirror": {
+        "island": true
+      }
+    },
+    "renderCalls": 618,
+    "triangles": 1788714
+  },
+  "local": {
+    "east": 65.46058054429477,
+    "north": 157.66073450149986,
+    "radius": 0.27,
+    "terrain": 10,
+    "canEnter": true,
+    "sceneryBlocked": false,
+    "districtsBlocked": false,
+    "forestBlocked": false,
+    "streetscapeBlocked": false,
+    "supportAt": 10,
+    "domain": {
+      "townHeight": 10,
+      "westReady": false,
+      "surface": 10,
+      "support": 10,
+      "fenceBlocks": false
+    }
+  },
+  "trajectory": [
+    {
+      "leg": "outbound",
+      "elapsedMs": 3000,
+      "foot": {
+        "east": -16.86990747245117,
+        "north": 152.85311476329423,
+        "height": 10.85650880767264,
+        "yaw": 1.2924966677897853
+      },
+      "fenceBlocks": false,
+      "westReady": true,
+      "westHeight": 10.85650880767264,
+      "room": "west",
+      "summit": {
+        "status": "idle",
+        "active": false,
+        "ready": false,
+        "seamReady": false,
+        "domainReady": false,
+        "cable": {
+          "installed": false,
+          "boardable": false,
+          "certified": false
+        }
+      }
+    },
+    {
+      "leg": "outbound",
+      "elapsedMs": 6000,
+      "foot": {
+        "east": -16.86990747245117,
+        "north": 146.6032091036269,
+        "height": 10.931109246051157,
+        "yaw": 1.2924966677897853
+      },
+      "fenceBlocks": false,
+      "westReady": true,
+      "westHeight": 10.931109246051157,
+      "room": "west",
+      "summit": {
+        "status": "idle",
+        "active": false,
+        "ready": false,
+        "seamReady": false,
+        "domainReady": false,
+        "cable": {
+          "installed": false,
+          "boardable": false,
+          "certified": false
+        }
+      }
+    },
+    {
+      "leg": "outbound",
+      "elapsedMs": 9000,
+      "foot": {
+        "east": -16.86990747245117,
+        "north": 140.3533034439596,
+        "height": 10.95676950580124,
+        "yaw": 1.2924966677897853
+      },
+      "fenceBlocks": false,
+      "westReady": true,
+      "westHeight": 10.95676950580124,
+      "room": "west",
+      "summit": {
+        "status": "idle",
+        "active": false,
+        "ready": false,
+        "seamReady": false,
+        "domainReady": false,
+        "cable": {
+          "installed": false,
+          "boardable": false,
+          "certified": false
+        }
+      }
+    },
+    {
+      "leg": "outbound",
+      "elapsedMs": 12000,
+      "foot": {
+        "east": -16.86990747245117,
+        "north": 134.13773792527945,
+        "height": 10.909066053663032,
+        "yaw": 1.2924966677897853
+      },
+      "fenceBlocks": false,
+      "westReady": true,
+      "westHeight": 10.909066053663032,
+      "room": "west",
+      "summit": {
+        "status": "idle",
+        "active": false,
+        "ready": false,
+        "seamReady": false,
+        "domainReady": false,
+        "cable": {
+          "installed": false,
+          "boardable": false,
+          "certified": false
+        }
+      }
+    },
+    {
+      "leg": "return",
+      "elapsedMs": 3000,
+      "foot": {
+        "east": 4.884571842922472,
+        "north": 140.3533034439596,
+        "height": 11.813828831950197,
+        "yaw": 1.2924966677897853
+      },
+      "fenceBlocks": false,
+      "westReady": false,
+      "room": "town",
+      "summit": {
+        "status": "idle",
+        "active": false,
+        "ready": false,
+        "seamReady": false,
+        "domainReady": false,
+        "cable": {
+          "installed": false,
+          "boardable": false,
+          "certified": false
+        }
+      }
+    },
+    {
+      "leg": "return",
+      "elapsedMs": 6000,
+      "foot": {
+        "east": 25.91790819756541,
+        "north": 146.36282811671663,
+        "height": 10.876588664705586,
+        "yaw": 1.2924966677897853
+      },
+      "fenceBlocks": false,
+      "westReady": false,
+      "room": "town",
+      "summit": {
+        "status": "idle",
+        "active": false,
+        "ready": false,
+        "seamReady": false,
+        "domainReady": false,
+        "cable": {
+          "installed": false,
+          "boardable": false,
+          "certified": false
+        }
+      }
+    },
+    {
+      "leg": "return",
+      "elapsedMs": 9000,
+      "foot": {
+        "east": 47.792578006394386,
+        "north": 152.61273377638395,
+        "height": 10,
+        "yaw": 1.2924966677897853
+      },
+      "fenceBlocks": false,
+      "westReady": false,
+      "room": "town",
+      "summit": {
+        "status": "idle",
+        "active": false,
+        "ready": false,
+        "seamReady": false,
+        "domainReady": false,
+        "cable": {
+          "installed": false,
+          "boardable": false,
+          "certified": false
+        }
+      }
+    },
+    {
+      "leg": "return",
+      "elapsedMs": 12000,
+      "foot": {
+        "east": 65.10000906392948,
+        "north": 157.5577140785383,
+        "height": 10,
+        "yaw": 1.2924966677897853
+      },
+      "fenceBlocks": false,
+      "westReady": false,
+      "room": "town",
+      "summit": {
+        "status": "idle",
+        "active": false,
+        "ready": false,
+        "seamReady": false,
+        "domainReady": false,
+        "cable": {
+          "installed": false,
+          "boardable": false,
+          "certified": false
+        }
+      }
+    }
+  ],
+  "renderer": {
+    "canvas": {
+      "width": 1280,
+      "height": 720
+    },
+    "vendor": "Google Inc. (NVIDIA)",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "errors": []
+}

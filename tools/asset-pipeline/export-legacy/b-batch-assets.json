@@ -1,0 +1,127 @@
+{
+  "note": "B/M03 first real batch. Only builders verified to run offline in Node are listed. Everything else is registered in the blocked section, never silently ignored.",
+  "outDir": "assets-source/world-v4/legacy",
+  "entries": [
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-fill-north.ts",
+      "export": "mountTownFillNorth",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "town-fill-north",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-fill-east.ts",
+      "export": "mountTownFillEast",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "town-fill-east",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-fill-b1.ts",
+      "export": "mountTownFillB1",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "town-fill-b1",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-fill-b3.ts",
+      "export": "mountTownFillB3",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "town-fill-b3",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-fill-b6.ts",
+      "export": "mountTownFillB6",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "town-fill-b6",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-fill-pinewood.ts",
+      "export": "mountTownFillPinewood",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "town-fill-pinewood",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/landmark-station.ts",
+      "export": "buildRailwayStation",
+      "call": "factory",
+      "semantic": "railway-station",
+      "domainId": "town",
+      "chunkId": "town-landmark",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/landmark-station.ts",
+      "export": "buildCoasterStation",
+      "call": "factory",
+      "semantic": "coaster-station",
+      "domainId": "town",
+      "chunkId": "town-landmark",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/mirror-lake-sculpture-island.ts",
+      "export": "createMirrorLakeSculptureIsland",
+      "call": "install-height",
+      "heightAt": "ice",
+      "semantic": "sculpture-island",
+      "domainId": "mirror-lake",
+      "chunkId": "mirror-lake-core",
+      "licenseId": "MIT",
+      "anchorKeys": ["tigerStoneFootpoint", "rotatingDisplay"],
+      "note": "Uses the same isMirrorLakeIce filter as viewer.ts:1698. Visual conversion only; ice-domain authority/tiger gameplay remain UNRESOLVED (P0-R05)."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/goal-a-crystal-vault.ts",
+      "export": "mountGoalACrystalVault",
+      "call": "mount",
+      "semantic": "crystal-vault",
+      "domainId": "underground",
+      "chunkId": "underground-crystal",
+      "licenseId": "MIT"
+    }
+  ],
+  "blocked": [
+    {
+      "module": "tools/voxel-tavern/town-blockout/goal-a-cave-detail-host.ts",
+      "export": "createGoalACaveDetailHost",
+      "reason": "Returns a lazy controller with no geometry until an explicit mount(layer) call with templates; no scene graph available offline."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-a31-public-summit.ts",
+      "export": "createA31PublicSummitRoute",
+      "reason": "Requires a rich Input object (domainReady/seam certificate/server authority). Runtime-certified route, not an offline mesh; belongs to P0-R01."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/landmark-tavern.ts",
+      "export": "buildTavernLandmark",
+      "reason": "Needs a real TownPlot and indoor visibility callbacks; requires consumer-side wiring, not a standalone GLB."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-d-r30-production-ridge.ts",
+      "export": "production ridge builder",
+      "reason": "Preview-gated audited landform candidate; P0-R01 seam/domain/server authority must be certified before any conversion."
+    }
+  ]
+}

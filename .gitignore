@@ -17,3 +17,13 @@ demo-content/
 
 /artifacts/
 /data/
+# Q2 one-shot GPU harness evidence (real frames / stats; never committed)
+/.evidence/
+
+.codex_tmp/
+
+# world-v4 test artifacts
+tests/world-v4/.tmp-registry/
+
+# G1 vertical-slice: read-only copy of B fixed-SHA assets (never commit)
+public/vertical-slice

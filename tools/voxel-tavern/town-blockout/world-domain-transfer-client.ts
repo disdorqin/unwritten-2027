@@ -12,6 +12,7 @@ export type WorldDomainTransferRequest = Readonly<{ requestId: string; targetDom
 type Pending = {
   resolve: (reply: WorldDomainTransferReply) => void;
   timer: ReturnType<typeof setTimeout>;
+  targetDomain: string;
 };
 
 const finiteLanding = (value: unknown): value is WorldDomainTransferLanding => {
@@ -38,6 +39,9 @@ export function createWorldDomainTransferClient(
     if (!/^[a-z0-9][a-z0-9-]*(?:\/[a-z0-9][a-z0-9-]*)*$/.test(targetDomain) || targetDomain.length > 64) {
       return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'invalid-target' });
     }
+    if (pending.size > 0) {
+      return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'transfer-in-flight' });
+    }
     const requestId = makeId();
     if (!/^[\w:.-]{8,128}$/.test(requestId) || pending.has(requestId)) {
       return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'invalid-request-id' });
@@ -47,29 +51,42 @@ export function createWorldDomainTransferClient(
         pending.delete(requestId);
         resolve({ kind: 'rejected', requestId, reason: 'timeout' });
       }, timeoutMs);
-      pending.set(requestId, { resolve, timer });
+      pending.set(requestId, { resolve, timer, targetDomain });
       const message = JSON.stringify({ type: 'event', kind: 'world-domain-transfer', requestId, targetDomain });
       if (!send(message)) settle({ kind: 'rejected', requestId, reason: 'offline' });
     });
   }
 
-  function settle(reply: WorldDomainTransferReply) {
+  function settle(reply: WorldDomainTransferReply): WorldDomainTransferReply | false {
     const slot = pending.get(reply.requestId);
     if (!slot) return false;
     pending.delete(reply.requestId);
     clearTimeout(slot.timer);
     slot.resolve(reply);
-    return true;
+    return reply;
   }
 
-  function receive(value: unknown) {
+  function receive(value: unknown, validate?: (reply: Extract<WorldDomainTransferReply, { kind: 'accepted' }>) => boolean): WorldDomainTransferReply | false {
     if (!value || typeof value !== 'object') return false;
     const result = value as Record<string, unknown>;
     if (result.type !== 'world-domain-transfer-result' || typeof result.requestId !== 'string') return false;
     if (result.kind === 'accepted' && typeof result.domain === 'string' &&
         Number.isSafeInteger(result.revision) && finiteLanding(result.landing)) {
-      return settle({ kind: 'accepted', requestId: result.requestId, domain: result.domain,
-        revision: result.revision as number, landing: { ...result.landing } });
+      const slot = pending.get(result.requestId);
+      if (!slot) return false;
+      if (result.domain !== slot.targetDomain) {
+        return settle({ kind: 'rejected', requestId: result.requestId, reason: 'domain-mismatch' });
+      }
+      const accepted = { kind: 'accepted' as const, requestId: result.requestId, domain: result.domain,
+        revision: result.revision as number, landing: { ...result.landing } };
+      try {
+        if (validate && validate(accepted) !== true) {
+          return settle({ kind: 'rejected', requestId: result.requestId, reason: 'invalid-accepted-result' });
+        }
+      } catch {
+        return settle({ kind: 'rejected', requestId: result.requestId, reason: 'invalid-accepted-result' });
+      }
+      return settle(accepted);
     }
     if (result.kind === 'rejected' && typeof result.reason === 'string') {
       return settle({ kind: 'rejected', requestId: result.requestId, reason: result.reason });

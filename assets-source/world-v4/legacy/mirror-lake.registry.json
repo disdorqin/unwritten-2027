@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "domainId": "mirror-lake",
+  "chunks": [
+    {
+      "chunkId": "ice-palace",
+      "domainId": "mirror-lake",
+      "bounds": {
+        "min": [
+          -24,
+          -33,
+          -0.11999999463558275
+        ],
+        "max": [
+          24.000000532716513,
+          -19,
+          2.9375000968575478
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.mirror-lake.ice-palace.forecourt.01",
+          "kind": "repeated-static",
+          "revision": "8791904ee328b94e",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.mirror-lake.ice-palace.forecourt.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -24.000000266358256,
+                -7,
+                -1.219999997317791
+              ],
+              "max": [
+                24.000000266358256,
+                7,
+                1.2199999973177909
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.mirror-lake.ice-palace.forecourt.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.mirror-lake.ice-palace.ice-slide.01",
+          "kind": "repeated-static",
+          "revision": "640a2647dc8391c2",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.mirror-lake.ice-palace.ice-slide.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -2.3700001686811447,
+                -5.372499480843544,
+                -1.4987500505521894
+              ],
+              "max": [
+                2.3700001686811447,
+                5.372499480843544,
+                1.4987500505521894
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.mirror-lake.ice-palace.ice-slide.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.mirror-lake.ice-palace.forecourt.01.i01",
+          "assetId": "uw.mirror-lake.ice-palace.forecourt.01",
+          "domainId": "mirror-lake",
+          "chunkId": "ice-palace",
+          "transform": {
+            "position": [
+              2.6635825634002686e-7,
+              -26,
+              1.1000000026822083
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.mirror-lake.ice-palace.ice-slide.01.i01",
+          "assetId": "uw.mirror-lake.ice-palace.ice-slide.01",
+          "domainId": "mirror-lake",
+          "chunkId": "ice-palace",
+          "transform": {
+            "position": [
+              -21.57000021636486,
+              -26.82250015437603,
+              1.4387500463053584
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "chunkId": "mirror-lake-core",
+      "domainId": "mirror-lake",
+      "bounds": {
+        "min": [
+          43.33500017225742,
+          198.19999980926514,
+          10
+        ],
+        "max": [
+          56.66499982774258,
+          214.02211999893188,
+          12.954999923706055
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01",
+          "kind": "repeated-static",
+          "revision": "f8c3460f56e2cfd0",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.mirror-lake.mirror-lake-core.sculpture-island.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -6.664999827742577,
+                -7.911060094833374,
+                -1.4774999618530273
+              ],
+              "max": [
+                6.664999827742577,
+                7.911060094833374,
+                1.4774999618530273
+              ]
+            }
+          },
+          "collision": {
+            "uri": "collision/uw.mirror-lake.mirror-lake-core.sculpture-island.01.collision.json",
+            "supportRequired": true
+          },
+          "anchors": [
+            {
+              "id": "rotatingDisplay",
+              "position": [
+                50,
+                207,
+                11.57
+              ]
+            },
+            {
+              "id": "tigerStoneFootpoint",
+              "position": [
+                50,
+                204.35,
+                11.2
+              ]
+            }
+          ]
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01.i01",
+          "assetId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01",
+          "domainId": "mirror-lake",
+          "chunkId": "mirror-lake-core",
+          "transform": {
+            "position": [
+              50,
+              206.1110599040985,
+              11.477499961853027
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

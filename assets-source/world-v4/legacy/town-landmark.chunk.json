@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "town-landmark",
+  "domainId": "town",
+  "bounds": {
+    "min": [
+      -28.99999988079071,
+      -21.199999809265137,
+      -0.27000001072883606
+    ],
+    "max": [
+      130.07499980926514,
+      24.124999809265137,
+      13.334999769926071
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.town.town-landmark.coaster-station.01",
+      "owner": "B/legacy-migration",
+      "revision": "a4ff771d47852416",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/landmark-station.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "6d2d6442a3524f71"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.town.town-landmark.coaster-station.01.glb"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -13.300000011920929,
+            -21.199999809265137,
+            -4.134999994188547
+          ],
+          "max": [
+            13.300000011920929,
+            21.199999809265137,
+            4.134999994188547
+          ]
+        }
+      },
+      "collision": {
+        "uri": "collision/uw.town.town-landmark.coaster-station.01.collision.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.town.town-landmark.railway-station.01",
+      "owner": "B/legacy-migration",
+      "revision": "a6d610aeb0e7d9e6",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/landmark-station.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "6d2d6442a3524f71"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.town.town-landmark.railway-station.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -28.425000250339508,
+            -16.825000271201134,
+            -6.777499888092279
+          ],
+          "max": [
+            28.425000250339508,
+            16.825000271201134,
+            6.777499888092279
+          ]
+        }
+      },
+      "collision": {
+        "uri": "collision/uw.town.town-landmark.railway-station.01.collision.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.town.town-landmark.coaster-station.01.i01",
+      "assetId": "uw.town.town-landmark.coaster-station.01",
+      "domainId": "town",
+      "chunkId": "town-landmark",
+      "transform": {
+        "position": [
+          -0.7000002264976501,
+          0,
+          3.864999983459711
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.town.town-landmark.railway-station.01.i01",
+      "assetId": "uw.town.town-landmark.railway-station.01",
+      "domainId": "town",
+      "chunkId": "town-landmark",
+      "transform": {
+        "position": [
+          -0.5749996304512024,
+          -0.17499952018260956,
+          6.557499881833792
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

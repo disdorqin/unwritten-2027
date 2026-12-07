@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "mirror-lake-core",
+  "domainId": "mirror-lake",
+  "bounds": {
+    "min": [
+      43.33500017225742,
+      198.19999980926514,
+      10
+    ],
+    "max": [
+      56.66499982774258,
+      214.02211999893188,
+      12.954999923706055
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01",
+      "owner": "B/legacy-migration",
+      "revision": "f8c3460f56e2cfd0",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/mirror-lake-sculpture-island.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "c9c51d298ef608a5"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.mirror-lake.mirror-lake-core.sculpture-island.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -6.664999827742577,
+            -7.911060094833374,
+            -1.4774999618530273
+          ],
+          "max": [
+            6.664999827742577,
+            7.911060094833374,
+            1.4774999618530273
+          ]
+        }
+      },
+      "collision": {
+        "uri": "collision/uw.mirror-lake.mirror-lake-core.sculpture-island.01.collision.json",
+        "supportRequired": true
+      },
+      "anchors": [
+        {
+          "id": "rotatingDisplay",
+          "position": [
+            50,
+            207,
+            11.57
+          ]
+        },
+        {
+          "id": "tigerStoneFootpoint",
+          "position": [
+            50,
+            204.35,
+            11.2
+          ]
+        }
+      ],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01.i01",
+      "assetId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01",
+      "domainId": "mirror-lake",
+      "chunkId": "mirror-lake-core",
+      "transform": {
+        "position": [
+          50,
+          206.1110599040985,
+          11.477499961853027
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

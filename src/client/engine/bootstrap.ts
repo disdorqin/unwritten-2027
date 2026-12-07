@@ -1,0 +1,141 @@
+import {
+    Application,
+    createGraphicsDevice,
+    DEVICETYPE_WEBGPU,
+    DEVICETYPE_WEBGL2,
+    FILLMODE_NONE,
+    RESOLUTION_AUTO,
+    Keyboard,
+    Mouse,
+    TouchDevice,
+    type GraphicsDevice,
+} from 'playcanvas';
+import { CleanupScope } from './lifecycle';
+
+/**
+ * E01 bootstrap: single owner of the PlayCanvas Application and graphics device.
+ * WebGPU is preferred; WebGL2 is the explicit compatibility fallback. The device
+ * actually created is recorded and exposed for diagnostics — advertising WebGPU
+ * support is never treated as a performance guarantee.
+ *
+ * Input devices are opt-in (PlayCanvas convention): desktop keyboard/mouse and
+ * touch are constructed here, not left implicit. The engine adds no resize
+ * listener, so this owner installs one and removes it on teardown.
+ */
+export type Backend = 'webgpu' | 'webgl2' | 'unknown';
+
+export interface BootstrapOptions {
+    canvas: HTMLCanvasElement;
+    /** Force a backend for deterministic testing. Defaults to WebGPU -> WebGL2. */
+    preferred?: 'auto' | 'webgpu' | 'webgl2';
+    /** Elements that should receive pointer lock / input (defaults to canvas). */
+    inputTarget?: HTMLElement;
+}
+
+export interface EngineHost {
+    app: Application;
+    device: GraphicsDevice;
+    backend: Backend;
+    /** Backend actually requested and the ordered fallback chain attempted. */
+    diagnostics: DeviceDiagnostics;
+    /** Register a resource disposer owned by this application. Disposers run LIFO before app.destroy(). */
+    deferCleanup(cleanup: () => void): () => void;
+    destroy(): void;
+}
+
+export interface DeviceDiagnostics {
+    attempted: string[];
+    created: string;
+    webgpuAvailable: boolean;
+    webgl2Available: boolean;
+    maxPixelRatio: number;
+}
+
+function backendOf(device: GraphicsDevice): Backend {
+    const name = (device as { deviceType?: string }).deviceType ?? '';
+    if (name.includes('webgpu')) return 'webgpu';
+    if (name.includes('webgl2')) return 'webgl2';
+    return 'unknown';
+}
+
+/**
+ * Create the graphics device with an explicit, ordered fallback.
+ * createGraphicsDevice rejects with AggregateError when all candidates fail,
+ * so we try WebGPU then WebGL2 separately to keep diagnostics truthful.
+ */
+export async function createDevice(canvas: HTMLCanvasElement, preferred: 'auto' | 'webgpu' | 'webgl2'): Promise<{ device: GraphicsDevice; diagnostics: DeviceDiagnostics }> {
+    const attempted: string[] = [];
+    const errors: unknown[] = [];
+    const chains: string[][] = preferred === 'webgpu'
+        ? [[DEVICETYPE_WEBGPU]]
+        : preferred === 'webgl2'
+            ? [[DEVICETYPE_WEBGL2]]
+            : [[DEVICETYPE_WEBGPU], [DEVICETYPE_WEBGL2]];
+
+    for (const chain of chains) {
+        attempted.push(chain.join('+'));
+        try {
+            const device = await createGraphicsDevice(canvas, {
+                deviceTypes: chain,
+                antialias: true,
+                alpha: false,
+                powerPreference: 'high-performance',
+            });
+            const backend = backendOf(device);
+            return {
+                device,
+                diagnostics: {
+                    attempted,
+                    created: backend,
+                    webgpuAvailable: backend === 'webgpu',
+                    webgl2Available: backend === 'webgl2',
+                    maxPixelRatio: device.maxPixelRatio,
+                },
+            };
+        } catch (err) {
+            errors.push(err);
+        }
+    }
+    throw new Error(`No supported graphics device. Attempted: ${attempted.join(', ')}. Last error: ${String(errors[errors.length - 1])}`);
+}
+
+export async function bootstrap(options: BootstrapOptions): Promise<EngineHost> {
+    const { canvas, preferred = 'auto', inputTarget = canvas } = options;
+
+    const { device, diagnostics } = await createDevice(canvas, preferred);
+
+    // Application owns root hierarchy, asset registry, update loop and teardown.
+    // Input is opt-in; fill/resolution are set via the dedicated setters below,
+    // not constructor options (verified against playcanvas@2.24.3 declarations).
+    const app = new Application(canvas, {
+        graphicsDevice: device,
+        keyboard: new Keyboard(window),
+        mouse: new Mouse(inputTarget),
+        touch: new TouchDevice(inputTarget),
+    });
+
+    // Deterministic DPR: default 1; only raise on devices that hold budget.
+    // Readers can raise it explicitly and call app.resizeCanvas().
+    device.maxPixelRatio = 1;
+
+    const onResize = () => app.resizeCanvas();
+    window.addEventListener('resize', onResize);
+    app.setCanvasFillMode(FILLMODE_NONE);
+    app.setCanvasResolution(RESOLUTION_AUTO);
+    app.resizeCanvas();
+
+    // devtools defaults true; keep for diagnostics, disable only in prod builds.
+    let destroyed = false;
+    const cleanups = new CleanupScope();
+    const deferCleanup = (cleanup: () => void) => cleanups.add(cleanup);
+    const destroy = () => {
+        if (destroyed) return;
+        destroyed = true;
+        window.removeEventListener('resize', onResize);
+        const errors = cleanups.dispose();
+        try { app.destroy(); } catch (error) { errors.push(error); }
+        if (errors.length) console.error('EngineHost teardown had cleanup errors', errors);
+    };
+
+    return { app, device, backend: backendOf(device), diagnostics, deferCleanup, destroy };
+}

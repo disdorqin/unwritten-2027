@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "domainId": "starport",
+  "chunks": [
+    {
+      "chunkId": "starport",
+      "domainId": "starport",
+      "bounds": {
+        "min": [
+          -0.6899999864399433,
+          -1.399999976158142,
+          -0.5
+        ],
+        "max": [
+          332.09,
+          682.09,
+          349.79
+        ]
+      },
+      "assets": [
+        {
+          "assetId": "uw.starport.starport.carry-formation.01",
+          "kind": "repeated-static",
+          "revision": "a676bf1949207ac3",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.starport.starport.carry-formation.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -0.6899999864399433,
+                -1.399999976158142,
+                -0.5
+              ],
+              "max": [
+                0.6899999864399433,
+                1.399999976158142,
+                0.5
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.starport.starport.carry-formation.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        },
+        {
+          "assetId": "uw.starport.starport.flight-site.01",
+          "kind": "repeated-static",
+          "revision": "6e88c201787f9eba",
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "glb/uw.starport.starport.flight-site.01.glb"
+              }
+            ],
+            "materialFamily": "MeshLambertMaterial",
+            "bounds": {
+              "min": [
+                -21.944999999999983,
+                -12.09,
+                -1.3949999999999818
+              ],
+              "max": [
+                21.945000000000018,
+                12.09,
+                1.3950000000000136
+              ]
+            }
+          },
+          "collision": {
+            "uri": "unresolved://legacy-collision/uw.starport.starport.flight-site.01",
+            "supportRequired": true
+          },
+          "anchors": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.starport.starport.carry-formation.01.i01",
+          "assetId": "uw.starport.starport.carry-formation.01",
+          "domainId": "starport",
+          "chunkId": "starport",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.starport.starport.flight-site.01.i01",
+          "assetId": "uw.starport.starport.flight-site.01",
+          "domainId": "starport",
+          "chunkId": "starport",
+          "transform": {
+            "position": [
+              310.145,
+              670,
+              348.395
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

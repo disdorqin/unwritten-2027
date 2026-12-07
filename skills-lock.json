@@ -1,0 +1,117 @@
+{
+  "skills": {
+    "add-effects": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "70c7bf47bf973aed29434a0de929586cc3dddace00f5ca1f9ad81ae8b77d52f0",
+      "skillPath": "plugins/playcanvas/skills/add-effects/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    },
+    "apply-conventions": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "bdcacc39b7ca2b488c94ab3eacd868e3340b150d0ccecb4ecd75b7b5db143491",
+      "skillPath": "plugins/playcanvas/skills/apply-conventions/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    },
+    "assemble-scene": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "8924ffffbdf65e84941a0bb8f8d14adab61b88b01cce3b9f349c960b94970804",
+      "skillPath": "plugins/playcanvas/skills/assemble-scene/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    },
+    "bake-lighting": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "10604300c4f062e2f598aca2a9b9d520212e4ab5194b183b6f599d38b3857d17",
+      "skillPath": "plugins/playcanvas/skills/bake-lighting/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    },
+    "build-app": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "abba09f3f0a6b24900746a4fe20280ade025d2abf64252225e80b802fc8481ba",
+      "skillPath": "plugins/playcanvas/skills/build-app/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    },
+    "calibrate-model": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "db5b7e3ce17d822fbf27c34ad37e4846ef55d798a620ac791ab7e564d5f06c7e",
+      "skillPath": "plugins/playcanvas/skills/calibrate-model/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    },
+    "configure-animation": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "bad32ff62a127ca3a4cde219d77549166e0784d44a91d1be7ba3fa413ed2b985",
+      "skillPath": "plugins/playcanvas/skills/configure-animation/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    },
+    "find-examples": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "8a53d91f116a40e998fd3c1740a701641f506fcc9e979e86e681d3701d805f65",
+      "skillPath": "plugins/playcanvas/skills/find-examples/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    },
+    "inspect-glb": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "61f033bc504b390fa538af36af61f2731a38213bc776e817fc2ebdb1c9da58d8",
+      "skillPath": "plugins/playcanvas/skills/inspect-glb/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    },
+    "inspect-runtime": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "5e387507a6a7eaea16d57c7195ffc2c1251b38377f095e8419532a054e8e078b",
+      "skillPath": "plugins/playcanvas/skills/inspect-runtime/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    },
+    "light-scene": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "8d583699f938d601103106565b340c17eaccb1ca3c6dea96229b549d14e26add",
+      "skillPath": "plugins/playcanvas/skills/light-scene/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    },
+    "load-assets": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "ae4e663f83519e144b7c23506dc98ba0eb987f8741e88043b293197a5ca5fa28",
+      "skillPath": "plugins/playcanvas/skills/load-assets/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    },
+    "override-shader-chunks": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "7e6840ad529cc44c7b50095531be8941fcdb168ec640f93f46f3a29d11da48e2",
+      "skillPath": "plugins/playcanvas/skills/override-shader-chunks/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    },
+    "reduce-draw-calls": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "9028692e0768da8275999f1fedad2e2b1e0212cc8b744ad642bb50d7f4ad83bf",
+      "skillPath": "plugins/playcanvas/skills/reduce-draw-calls/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    },
+    "reuse-scripts": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "12584072dbbb4e84a531ae968d974c8c7f0c5b6194b94ea54ff2cae912ebb3a6",
+      "skillPath": "plugins/playcanvas/skills/reuse-scripts/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    },
+    "verify-pixels": {
+      "commit": "252866cbe3b0ce5061e62f8292c84e73a17c2560",
+      "computedHash": "c41884f91d109c96e45c5e249c906e10659b5b6352533251ba8f9914661d96b6",
+      "skillPath": "plugins/playcanvas/skills/verify-pixels/SKILL.md",
+      "source": "playcanvas/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

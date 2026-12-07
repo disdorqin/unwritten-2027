@@ -1,0 +1,359 @@
+{
+  "note": "B/M03 wave2+3: 29 offline-verified real legacy builders; remaining require real consumer coordinates/anchors/state and are in blocked (never faked).",
+  "outDir": "assets-source/world-v4/legacy",
+  "entries": [
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-fill-b3x.ts",
+      "export": "mountTownFillB3x",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "town-fill-b3x",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-fill-lake-east.ts",
+      "export": "mountTownFillLakeEast",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "town-fill-lake-east",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-fill-north-west.ts",
+      "export": "mountTownFillNorthWest",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "town-fill-north-west",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-fill-plum-slope.ts",
+      "export": "mountTownFillPlumSlope",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "town-fill-plum-slope",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-fill-reed-marsh.ts",
+      "export": "mountTownFillReedMarsh",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "town-fill-reed-marsh",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-fill-rime-grove.ts",
+      "export": "mountTownFillRimeGrove",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "town-fill-rime-grove",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-fill-south-gate.ts",
+      "export": "mountTownFillSouthGate",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "town-fill-south-gate",
+      "domainId": "town",
+      "chunkId": "town-core",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-za32-street-props.ts",
+      "export": "mountZa32StreetProps",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "street-props",
+      "domainId": "town",
+      "chunkId": "town-street",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/mounted-original-town-walk.ts",
+      "export": "mountOriginalTownWalk",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "original-town-walk",
+      "domainId": "town",
+      "chunkId": "town-street",
+      "licenseId": "MIT",
+      "note": "225 mesh original town walk; ground param satisfied by height fn (geometry verified offline)"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/goal-a-tavern-surfaces.ts",
+      "export": "mountGoalATavernSurfaces",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "tavern-surfaces",
+      "domainId": "town",
+      "chunkId": "town-landmark",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/ice-palace-forecourt.ts",
+      "export": "mountIcePalaceForecourt",
+      "call": "mount-single",
+      "semantic": "forecourt",
+      "domainId": "mirror-lake",
+      "chunkId": "ice-palace",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/ice-palace-slide.ts",
+      "export": "mountCastleIceSlide",
+      "call": "mount-single",
+      "semantic": "ice-slide",
+      "domainId": "mirror-lake",
+      "chunkId": "ice-palace",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/meteor-crater-floor-worklight-chain.ts",
+      "export": "mountCraterFloorWorklightChain",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "floor-worklight",
+      "domainId": "crater",
+      "chunkId": "meteor-crater",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/meteor-crater-interior-dressing.ts",
+      "export": "mountCraterInteriorDressing",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "interior-dressing",
+      "domainId": "crater",
+      "chunkId": "meteor-crater",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-front-ridge-proxy.ts",
+      "export": "mountFrontRidgeProxy",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "ridge-proxy",
+      "domainId": "mountain",
+      "chunkId": "front-ridge",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/main-summit-cloud-terrace-art.ts",
+      "export": "mountCloudTerraceArt",
+      "call": "mount-single",
+      "semantic": "cloud-terrace-art",
+      "domainId": "mountain",
+      "chunkId": "main-summit",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/main-summit-wing-rack.ts",
+      "export": "mountMainSummitWingRack",
+      "call": "mount-single",
+      "semantic": "wing-rack",
+      "domainId": "mountain",
+      "chunkId": "main-summit",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/north-ridge-middle-station.ts",
+      "export": "mountNorthRidgeMiddleStation",
+      "call": "mount-single",
+      "semantic": "middle-station",
+      "domainId": "mountain",
+      "chunkId": "north-ridge",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-first-mine-deep-works.ts",
+      "export": "mountFirstMineDeepWorks",
+      "call": "mount",
+      "heightAt": "real",
+      "semantic": "first-mine-deep-works",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-interlayer-lift.ts",
+      "export": "mountR30InterlayerLift",
+      "call": "mount-single",
+      "semantic": "interlayer-lift",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-return-relocation-candidate.ts",
+      "export": "mountR30ReturnRelocationCandidate",
+      "call": "mount-single",
+      "semantic": "return-relocation-candidate",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/underground-palace-dressing.ts",
+      "export": "mountUndergroundPalaceDressing",
+      "call": "mount-single",
+      "semantic": "palace-dressing",
+      "domainId": "underground",
+      "chunkId": "underground-crystal",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/underground-warrior-forge-dressing.ts",
+      "export": "mountWarriorForgeDressing",
+      "call": "mount-single",
+      "semantic": "warrior-forge-dressing",
+      "domainId": "underground",
+      "chunkId": "underground-crystal",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/starport-flight-site.ts",
+      "export": "mountStarportFlightSite",
+      "call": "mount-single",
+      "semantic": "flight-site",
+      "domainId": "starport",
+      "chunkId": "starport",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/starport-cooperation-procession.ts",
+      "export": "mountStarportCarryFormation",
+      "call": "mount-single",
+      "semantic": "carry-formation",
+      "domainId": "starport",
+      "chunkId": "starport",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-endcaps.ts",
+      "export": "mountR30CrystalEndcaps",
+      "call": "mount-single",
+      "semantic": "crystal-endcaps",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-side-art.ts",
+      "export": "mountR30CrystalSideArt",
+      "call": "mount-single",
+      "semantic": "crystal-side-art",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-support.ts",
+      "export": "mountR30CrystalSupport",
+      "call": "mount-single",
+      "semantic": "crystal-support",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "licenseId": "MIT"
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-vestibule.ts",
+      "export": "mountR30CrystalVestibule",
+      "call": "mount-single",
+      "semantic": "crystal-vestibule",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "licenseId": "MIT"
+    }
+  ],
+  "blocked": [
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-a31-public-summit.ts",
+      "export": "createA31PublicSummitRoute",
+      "reason": "Runtime-certified seam route (P0-R01); requires domainReady/seam certificate/server authority, not an offline mesh."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-d-r30-production-ridge.ts",
+      "export": "production ridge builder",
+      "reason": "Preview-gated audited landform candidate; P0-R01 seam/authority must be certified before conversion."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/landmark-tavern.ts",
+      "export": "buildTavernLandmark",
+      "reason": "Requires real TownPlot + indoor visibility callbacks; consumer-side wiring, not standalone GLB."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/goal-a-cave-detail-host.ts",
+      "export": "createGoalACaveDetailHost",
+      "reason": "Lazy controller with no geometry until explicit mount(layer) with templates; no offline scene graph."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/goal-b-flight-runtime.ts",
+      "export": "*Runtime/*Client/*Wing",
+      "reason": "Dynamic flight/expedition runtime controllers carry state machines and authority bindings; must be split into discrete parts with A contract, not exported as visual GLB."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/goal-b-sky-city-scene.ts",
+      "export": "buildGoalBSkyCityScene",
+      "reason": "Sky city scene requires GardenArtKit + assembled options from live viewer; offline call produces incomplete geometry, registered unresolved rather than exported."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/tavern-peanut-dish.ts",
+      "export": "mountPeanutDish",
+      "reason": "Needs a real dish at-point from the tavern layout (landmark-tavern.ts:389); no standalone legal coordinate."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/main-summit-glide-target-visual.ts",
+      "export": "mountSummitGlideTargetVisual",
+      "reason": "Needs a real SummitGlideTarget (east/height/north) from consumer state; no legal default."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-lift-presentation.ts",
+      "export": "mountR30LiftPresentation",
+      "reason": "Needs real shaftFoot/landing/mineYaw/roofY from underground-domain-scene.ts:248; no fake coordinates."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-lift-presentation.ts",
+      "export": "mountR30LiftWreck",
+      "reason": "Needs real pool/width/length/depth from underground-domain-scene.ts:246; no fake geometry."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-vault-interior.ts",
+      "export": "mountR30VaultInterior",
+      "reason": "Needs a real readOpen closure from palace-shell.ts:243; state-bound, not standalone visual."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/starport-cooperation-staging.ts",
+      "export": "mountStarportCooperationStaging",
+      "reason": "Needs a real AircraftPoint anchor from starport-assembly-site.ts:27; no legal default."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/starport-assembly-site.ts",
+      "export": "mountStarportAssemblySite",
+      "reason": "Needs a real AircraftPoint anchor (east/north/height) from the accepted starport host; passing a height fn yields NaN geometry. No fake anchor."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-mainline-cargo-art.ts",
+      "export": "mountR30MainlineCargoArt",
+      "reason": "Real mount(parent) emits no standalone geometry; visual is driven by live cargo state from consumer. Not faked."
+    },
+    {
+      "module": "tools/voxel-tavern/town-blockout/town-c-r30-creature-fragments.ts",
+      "export": "mountR30CreatureFragments",
+      "reason": "Creature fragments are state-bound (now() spawn bursts); offline mount(parent) produces empty group. Runtime asset, not static GLB."
+    }
+  ]
+}

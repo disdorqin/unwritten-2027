@@ -63,6 +63,17 @@ export function crystalThreshold(frame:CrystalCavernFrame){
 }
 export function mountR30CrystalSupport(parent:Group){
  const group=new Group();group.name='r30-crystal-continuous-spine';
+ // Q1 capture-only projection: conservative AABBs of the tall non-solid
+ // decorations, in this group's local space (THREE z = -north). The route
+ // floor is a SAMPLED function (crystalRouteFloor/Passage), deliberately NOT
+ // projected as a sidecar: an AABB cannot encode a sloped walking surface and
+ // doing so would disguise stepped samples as exact collision. AB consumes
+ // the function as a provider reference; only these real boxes are candidates.
+ group.userData.bQ1CaptureColliders=solids.map((b,i)=>({
+  id:'crystal-support/'+i,
+  min:[b.x-b.dx,b.y-b.dy,-b.n-b.dz],
+  max:[b.x+b.dx,b.y+b.dy,-b.n+b.dz],
+ }));
  const vertices:number[]=[],uv:number[]=[],subgrade:number[]=[],subgradeUV:number[]=[];
  const depth=.72;
  function subQuad(a:number[],b:number[],c:number[],d:number[]){

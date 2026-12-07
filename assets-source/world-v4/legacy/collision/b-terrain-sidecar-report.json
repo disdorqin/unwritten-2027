@@ -1,0 +1,105 @@
+{
+  "sampledAt": "2026-12-04T05:49:18.390Z",
+  "step": 4,
+  "thickness": 0.6,
+  "errors": [],
+  "emitted": [
+    {
+      "assetId": "uw.town.town-core.town-fill-b1.01",
+      "chunkId": "town-core",
+      "floors": 4127,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-core.town-fill-b1.01.collision.json"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-b3.01",
+      "chunkId": "town-core",
+      "floors": 4921,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-core.town-fill-b3.01.collision.json"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-b3x.01",
+      "chunkId": "town-core",
+      "floors": 4866,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-core.town-fill-b3x.01.collision.json"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-b6.01",
+      "chunkId": "town-core",
+      "floors": 690,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-core.town-fill-b6.01.collision.json"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-east.01",
+      "chunkId": "town-core",
+      "floors": 5334,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-core.town-fill-east.01.collision.json"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-lake-east.01",
+      "chunkId": "town-core",
+      "floors": 2032,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-core.town-fill-lake-east.01.collision.json"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-north-west.01",
+      "chunkId": "town-core",
+      "floors": 206,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-core.town-fill-north-west.01.collision.json"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-north.01",
+      "chunkId": "town-core",
+      "floors": 6362,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-core.town-fill-north.01.collision.json"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-plum-slope.01",
+      "chunkId": "town-core",
+      "floors": 63,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-core.town-fill-plum-slope.01.collision.json"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-reed-marsh.01",
+      "chunkId": "town-core",
+      "floors": 50,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-core.town-fill-reed-marsh.01.collision.json"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-rime-grove.01",
+      "chunkId": "town-core",
+      "floors": 33,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-core.town-fill-rime-grove.01.collision.json"
+    },
+    {
+      "assetId": "uw.town.town-core.town-fill-south-gate.01",
+      "chunkId": "town-core",
+      "floors": 123,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-core.town-fill-south-gate.01.collision.json"
+    },
+    {
+      "assetId": "uw.town.town-landmark.coaster-station.01",
+      "chunkId": "town-landmark",
+      "floors": 35,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-landmark.coaster-station.01.collision.json"
+    },
+    {
+      "assetId": "uw.town.town-landmark.railway-station.01",
+      "chunkId": "town-landmark",
+      "floors": 60,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-landmark.railway-station.01.collision.json"
+    },
+    {
+      "assetId": "uw.town.town-street.original-town-walk.01",
+      "chunkId": "town-street",
+      "floors": 5537,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-street.original-town-walk.01.collision.json"
+    },
+    {
+      "assetId": "uw.town.town-street.street-props.01",
+      "chunkId": "town-street",
+      "floors": 1747,
+      "file": "D:\\computer learning\\game_exe\\kuanian\\.worktrees\\window-b\\assets-source\\world-v4\\legacy\\collision\\uw.town.town-street.street-props.01.collision.json"
+    }
+  ],
+  "empty": []
+}

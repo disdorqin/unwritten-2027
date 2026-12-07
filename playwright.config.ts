@@ -10,9 +10,9 @@ export default defineConfig({
     ...(process.env.CHROMIUM_PATH ? {} : { channel: "chrome" }),
     headless: true,
     viewport: { width: 1440, height: 900 },
-    baseURL: process.env.PRODUCTION
+    baseURL: process.env.JA02_BASE_URL ?? (process.env.PRODUCTION
       ? "http://localhost:3001"
-      : `http://localhost:${process.env.PORT ?? 3000}`,
+      : `http://localhost:${process.env.PORT ?? 3000}`),
     permissions: ["microphone"],
     launchOptions: {
       executablePath: process.env.CHROMIUM_PATH || undefined,
@@ -27,7 +27,9 @@ export default defineConfig({
     },
     screenshot: "only-on-failure",
   },
-  webServer: {
+  // J-A02 points at its isolated original Presence host (which serves the
+  // built v4-slice at /). Avoid accidentally testing the 3.x dev landing page.
+  webServer: process.env.JA02_BASE_URL ? undefined : {
     command: process.env.PRODUCTION ? "PORT=3001 npm start" : "npm run dev",
     url: process.env.PRODUCTION
       ? "http://localhost:3001/healthz"

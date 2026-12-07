@@ -1,0 +1,786 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-04T16:15:18.053Z",
+  "registry": "legacy-world.registry.json",
+  "totals": {
+    "chunks": 12,
+    "assets": 39,
+    "instances": 39
+  },
+  "domains": [
+    "crater",
+    "mirror-lake",
+    "mountain",
+    "starport",
+    "town",
+    "underground"
+  ],
+  "runtime": {
+    "chunks": 5,
+    "sceneEntities": 39,
+    "colliders": 36260
+  },
+  "render": {
+    "backend": "webgpu",
+    "softwareRendering": true,
+    "hardwarePerformance": "not measured"
+  },
+  "acceptance": {
+    "test": "tests/browser/legacy-world-mount.spec.ts",
+    "visualInstancesLoaded": 39,
+    "pageErrors": [],
+    "scope": "headless PlayCanvas import/mount only; not traversal, authority, mobile, PC GPU, or gameplay acceptance"
+  },
+  "chunks": [
+    {
+      "chunkId": "front-ridge",
+      "domainId": "mountain",
+      "assets": 1,
+      "instances": 1,
+      "states": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 1
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 1
+        },
+        "mounted": {
+          "status": "blocked",
+          "runtime": "blocked",
+          "walkableColliders": 0,
+          "blockers": 0,
+          "unresolvedCollisionAssets": [
+            "uw.mountain.front-ridge.ridge-proxy.01"
+          ]
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      }
+    },
+    {
+      "chunkId": "ice-palace",
+      "domainId": "mirror-lake",
+      "assets": 2,
+      "instances": 2,
+      "states": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 2
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 2
+        },
+        "mounted": {
+          "status": "complete",
+          "runtime": "mounted",
+          "walkableColliders": 14,
+          "blockers": 136,
+          "unresolvedCollisionAssets": []
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      }
+    },
+    {
+      "chunkId": "main-summit",
+      "domainId": "mountain",
+      "assets": 2,
+      "instances": 2,
+      "states": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 2
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 2
+        },
+        "mounted": {
+          "status": "blocked",
+          "runtime": "blocked",
+          "walkableColliders": 0,
+          "blockers": 0,
+          "unresolvedCollisionAssets": [
+            "uw.mountain.main-summit.cloud-terrace-art.01",
+            "uw.mountain.main-summit.wing-rack.01"
+          ]
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      }
+    },
+    {
+      "chunkId": "meteor-crater",
+      "domainId": "crater",
+      "assets": 2,
+      "instances": 2,
+      "states": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 2
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 2
+        },
+        "mounted": {
+          "status": "blocked",
+          "runtime": "blocked",
+          "walkableColliders": 0,
+          "blockers": 0,
+          "unresolvedCollisionAssets": [
+            "uw.crater.meteor-crater.floor-worklight.01",
+            "uw.crater.meteor-crater.interior-dressing.01"
+          ]
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      }
+    },
+    {
+      "chunkId": "mirror-lake-core",
+      "domainId": "mirror-lake",
+      "assets": 1,
+      "instances": 1,
+      "states": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 1
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 1
+        },
+        "mounted": {
+          "status": "complete",
+          "runtime": "mounted",
+          "walkableColliders": 29,
+          "blockers": 159,
+          "unresolvedCollisionAssets": []
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      }
+    },
+    {
+      "chunkId": "north-ridge",
+      "domainId": "mountain",
+      "assets": 1,
+      "instances": 1,
+      "states": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 1
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 1
+        },
+        "mounted": {
+          "status": "blocked",
+          "runtime": "blocked",
+          "walkableColliders": 0,
+          "blockers": 0,
+          "unresolvedCollisionAssets": [
+            "uw.mountain.north-ridge.middle-station.01"
+          ]
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      }
+    },
+    {
+      "chunkId": "starport",
+      "domainId": "starport",
+      "assets": 2,
+      "instances": 2,
+      "states": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 2
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 2
+        },
+        "mounted": {
+          "status": "blocked",
+          "runtime": "blocked",
+          "walkableColliders": 0,
+          "blockers": 0,
+          "unresolvedCollisionAssets": [
+            "uw.starport.starport.carry-formation.01",
+            "uw.starport.starport.flight-site.01"
+          ]
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      }
+    },
+    {
+      "chunkId": "town-core",
+      "domainId": "town",
+      "assets": 14,
+      "instances": 14,
+      "states": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 14
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 14
+        },
+        "mounted": {
+          "status": "complete",
+          "runtime": "mounted",
+          "walkableColliders": 28838,
+          "blockers": 124,
+          "unresolvedCollisionAssets": []
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      }
+    },
+    {
+      "chunkId": "town-landmark",
+      "domainId": "town",
+      "assets": 2,
+      "instances": 2,
+      "states": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 2
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 2
+        },
+        "mounted": {
+          "status": "complete",
+          "runtime": "mounted",
+          "walkableColliders": 95,
+          "blockers": 0,
+          "unresolvedCollisionAssets": []
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      }
+    },
+    {
+      "chunkId": "town-street",
+      "domainId": "town",
+      "assets": 2,
+      "instances": 2,
+      "states": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 2
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 2
+        },
+        "mounted": {
+          "status": "complete",
+          "runtime": "mounted",
+          "walkableColliders": 7284,
+          "blockers": 0,
+          "unresolvedCollisionAssets": []
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      }
+    },
+    {
+      "chunkId": "underground-crystal",
+      "domainId": "underground",
+      "assets": 3,
+      "instances": 3,
+      "states": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 3
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 3
+        },
+        "mounted": {
+          "status": "blocked",
+          "runtime": "blocked",
+          "walkableColliders": 0,
+          "blockers": 0,
+          "unresolvedCollisionAssets": [
+            "uw.underground.underground-crystal.crystal-vault.01",
+            "uw.underground.underground-crystal.palace-dressing.01",
+            "uw.underground.underground-crystal.warrior-forge-dressing.01"
+          ]
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      }
+    },
+    {
+      "chunkId": "underground-mine",
+      "domainId": "underground",
+      "assets": 7,
+      "instances": 7,
+      "states": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 7
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 7
+        },
+        "mounted": {
+          "status": "blocked",
+          "runtime": "blocked",
+          "walkableColliders": 0,
+          "blockers": 0,
+          "unresolvedCollisionAssets": [
+            "uw.underground.underground-mine.crystal-endcaps.01",
+            "uw.underground.underground-mine.crystal-side-art.01",
+            "uw.underground.underground-mine.crystal-support.01",
+            "uw.underground.underground-mine.crystal-vestibule.01",
+            "uw.underground.underground-mine.first-mine-deep-works.01",
+            "uw.underground.underground-mine.interlayer-lift.01",
+            "uw.underground.underground-mine.return-relocation-candidate.01"
+          ]
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      }
+    }
+  ],
+  "streaming": {
+    "status": "implemented-not-scale-accepted",
+    "source": "src/client/engine/vertical-slice-main.ts + world/domain-loader.ts",
+    "currentEntry": "metadata-only registry index; streams Presence currentDomain only",
+    "plannerRadiiMeters": {
+      "near": 128,
+      "middle": 320,
+      "far": 768
+    },
+    "predictionSeconds": 1.5,
+    "transitionsPerPump": 1,
+    "maxInstancesBeforeYield": 4,
+    "gates": "active-domain unloaded/blocked chunk bounds; gates removed on domain exit",
+    "leases": "one resolved-URI container lease per instance; LOD retains S; idle LRU cap 12",
+    "verification": {
+      "runtimeTests": "21/21",
+      "check": "pass",
+      "build": "pass",
+      "registryScale676": "not tested",
+      "hardwareFps": "not measured"
+    }
+  },
+  "latestRuntimeSample": {
+    "sampledAt": "2026-12-06T14:14:47.77Z",
+    "sampledAtSource": "A42 isolated candidate browser evidence capturedAt (UTC)",
+    "candidateSha": "e4716dc6c22d44ae1bff516462fef4e480917435",
+    "evidence": ".evidence/a35-network-live/a42-live-render.json",
+    "browserTest": "tests/browser/a42-shader-warmup.spec.ts",
+    "isolatedHost": "127.0.0.1:8126; isolated Presence; service stopped and port verified closed",
+    "backend": "webgpu",
+    "softwareRendering": null,
+    "activeDomains": [
+      "town"
+    ],
+    "scope": "single headless visitor; candidate registry import/stream/support and primary GLB Resource Timing only; no traversal/authority/cross-domain/mobile/physical GPU acceptance. Chunks outside the active domain are indexed, not classified blocked.",
+    "runtime": {
+      "chunks": 12,
+      "mounted": 3,
+      "indexed": 9,
+      "blocked": 0,
+      "failed": 0,
+      "sceneEntities": 18,
+      "walkableSupport": 36217,
+      "blockers": 124,
+      "supportIndexColliders": 36341,
+      "traversalGates": 0,
+      "loadedContainers": 18,
+      "liveInstances": 18,
+      "encodedManifestBytes": 49432840,
+      "assetLoad": {
+        "samples": 18,
+        "succeeded": 18,
+        "failed": 0,
+        "cancelled": 0,
+        "p50Ms": 6.600000001490116,
+        "p95Ms": 294.20000000298023,
+        "maxMs": 294.20000000298023
+      },
+      "assetNetwork": {
+        "samples": 18,
+        "sizeOpaque": 0,
+        "p50Ms": 3.2000000029802322,
+        "p95Ms": 85.29999999701977,
+        "transferBytes": 49438240,
+        "encodedBodyBytes": 49432840,
+        "decodedBodyBytes": 49432840
+      },
+      "residencyEvents": 36,
+      "analyticSurfaces": 2
+    },
+    "chunks": [
+      {
+        "chunkId": "front-ridge",
+        "domainId": "mountain",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "ice-palace",
+        "domainId": "mirror-lake",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "main-summit",
+        "domainId": "mountain",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "meteor-crater",
+        "domainId": "crater",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "mirror-lake-core",
+        "domainId": "mirror-lake",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "north-ridge",
+        "domainId": "mountain",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "starport",
+        "domainId": "starport",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "town-core",
+        "domainId": "town",
+        "state": "mounted",
+        "lod": 0,
+        "sceneEntities": 14,
+        "colliders": 28838,
+        "blockers": 124
+      },
+      {
+        "chunkId": "town-landmark",
+        "domainId": "town",
+        "state": "mounted",
+        "lod": 1,
+        "sceneEntities": 2,
+        "colliders": 95,
+        "blockers": 0
+      },
+      {
+        "chunkId": "town-street",
+        "domainId": "town",
+        "state": "mounted",
+        "lod": 0,
+        "sceneEntities": 2,
+        "colliders": 7284,
+        "blockers": 0
+      },
+      {
+        "chunkId": "underground-crystal",
+        "domainId": "underground",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      },
+      {
+        "chunkId": "underground-mine",
+        "domainId": "underground",
+        "state": "indexed",
+        "lod": -1,
+        "sceneEntities": 0,
+        "colliders": 0,
+        "blockers": 0
+      }
+    ]
+  },
+  "registryScan": {
+    "sampledAt": "2026-12-06T05:21:50.235Z",
+    "registry": "assets-source/world-v4/legacy/legacy-world.registry.json",
+    "registrySha256": "84FD827CE43BF8E8C15AAE59B244C808D3C0987A7629C5FD3AF7A564FCBA234A",
+    "sourceEvidence": ".evidence/world-v4/legacy/compiled-source-a02-20261206.json",
+    "compiledChunks": 12,
+    "sharedAssets": 39,
+    "placements": 39,
+    "domains": 6,
+    "checkedRoots": [
+      "assets-source/world-v4/legacy/collision",
+      "assets-source/world-v4/legacy/runtime",
+      "assets-source/world-v4/legacy"
+    ],
+    "unresolvedCollisionAssets": 14,
+    "requiredSupportUnresolved": 14,
+    "unresolved": [
+      {
+        "chunkId": "main-summit",
+        "assetId": "uw.mountain.main-summit.cloud-terrace-art.01",
+        "instanceId": "uw.mountain.main-summit.cloud-terrace-art.01.i01",
+        "uri": "unresolved://legacy-collision/uw.mountain.main-summit.cloud-terrace-art.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "main-summit",
+        "assetId": "uw.mountain.main-summit.wing-rack.01",
+        "instanceId": "uw.mountain.main-summit.wing-rack.01.i01",
+        "uri": "unresolved://legacy-collision/uw.mountain.main-summit.wing-rack.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "meteor-crater",
+        "assetId": "uw.crater.meteor-crater.interior-dressing.01",
+        "instanceId": "uw.crater.meteor-crater.interior-dressing.01.i01",
+        "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.interior-dressing.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "starport",
+        "assetId": "uw.starport.starport.carry-formation.01",
+        "instanceId": "uw.starport.starport.carry-formation.01.i01",
+        "uri": "unresolved://legacy-collision/uw.starport.starport.carry-formation.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "starport",
+        "assetId": "uw.starport.starport.flight-site.01",
+        "instanceId": "uw.starport.starport.flight-site.01.i01",
+        "uri": "unresolved://legacy-collision/uw.starport.starport.flight-site.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-crystal",
+        "assetId": "uw.underground.underground-crystal.crystal-vault.01",
+        "instanceId": "uw.underground.underground-crystal.crystal-vault.01.i01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.crystal-vault.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-crystal",
+        "assetId": "uw.underground.underground-crystal.palace-dressing.01",
+        "instanceId": "uw.underground.underground-crystal.palace-dressing.01.i01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.palace-dressing.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-mine",
+        "assetId": "uw.underground.underground-mine.crystal-endcaps.01",
+        "instanceId": "uw.underground.underground-mine.crystal-endcaps.01.i01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-endcaps.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-mine",
+        "assetId": "uw.underground.underground-mine.crystal-side-art.01",
+        "instanceId": "uw.underground.underground-mine.crystal-side-art.01.i01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-side-art.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-mine",
+        "assetId": "uw.underground.underground-mine.crystal-support.01",
+        "instanceId": "uw.underground.underground-mine.crystal-support.01.i01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-support.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-mine",
+        "assetId": "uw.underground.underground-mine.crystal-vestibule.01",
+        "instanceId": "uw.underground.underground-mine.crystal-vestibule.01.i01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-vestibule.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-mine",
+        "assetId": "uw.underground.underground-mine.first-mine-deep-works.01",
+        "instanceId": "uw.underground.underground-mine.first-mine-deep-works.01.i01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.first-mine-deep-works.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-mine",
+        "assetId": "uw.underground.underground-mine.interlayer-lift.01",
+        "instanceId": "uw.underground.underground-mine.interlayer-lift.01.i01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.interlayer-lift.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      },
+      {
+        "chunkId": "underground-mine",
+        "assetId": "uw.underground.underground-mine.return-relocation-candidate.01",
+        "instanceId": "uw.underground.underground-mine.return-relocation-candidate.01.i01",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.return-relocation-candidate.01",
+        "supportRequired": true,
+        "localFileMatches": []
+      }
+    ],
+    "resolvedFromPreviouslyStaleMaterialization": [
+      {
+        "assetId": "uw.crater.meteor-crater.floor-worklight.01",
+        "sidecar": "assets-source/world-v4/legacy/q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json",
+        "sha256": "fc580c5c4b2a6cfa663d0dd78228058cc74061026879678c0cbab345cee3391e",
+        "colliders": 18,
+        "floors": 0
+      },
+      {
+        "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
+        "sidecar": "assets-source/world-v4/legacy/q1/collision/uw.underground.underground-crystal.warrior-forge-dressing.01.collision.json",
+        "sha256": "30539ce5717670194782a88407259f227bb7f07ad306aeedea05b63857b4825c",
+        "colliders": 2,
+        "floors": 0
+      }
+    ],
+    "scope": "deterministic compiler materialization from current source chunks; not a fresh capture, live runtime mount, traversal, or authority receipt"
+  }
+}
