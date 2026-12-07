@@ -14,7 +14,7 @@ export function exactPinnedJson(raw,expectedSha,expectedBytes){
   if(matches(lf))return lf;
   throw Error('candidate JSON content pin mismatch');
 }
-export function createCP01PinnedJson(root){
+export function createCP01PinnedJson(root,includeVerifiedHlod=false){
   root=realpathSync(root);
   const files=new Map();
   const read=(uri,hash,bytes)=>{
@@ -31,5 +31,9 @@ export function createCP01PinnedJson(root){
   read(e.registryUri,e.registrySha256,e.registryBytes);
   for(const r of e.resources.filter(x=>x.kind==='S'))read(r.uri,r.sha256,r.bytes);
   if(files.size!==69)throw Error('C-P01 pinned JSON closure mismatch');
+  if(includeVerifiedHlod){
+    const m=read('/models/world-v4/underground/runtime/c-p01-closed.hlod-verified.json','7f5fb7b13a9ddbc4a41a1da607b45d26376c5ac7729831bd34beaa65f9d5883e',128946);
+    if(m.selectionId!==e.selectionId||m.registrySha256!==e.registrySha256||m.candidateOnly!==true||m.authority!=='none'||m.groups.length!==12)throw Error('C-P01 verified HLOD scope mismatch');
+  }
   return files;
 }

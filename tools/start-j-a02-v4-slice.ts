@@ -32,7 +32,7 @@ const projectRoot = await realpath(fileURLToPath(new URL('../', import.meta.url)
 const modelsRoot = prepareEnabled ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
 const dP01 = prepareEnabled ? createDP01ClosedPreparation(projectRoot) : undefined;
 const dP02 = prepareEnabled ? createDP02ClosedPreparation(projectRoot) : undefined;
-const cP01Json = modelsRoot ? createCP01PinnedJson(modelsRoot) : undefined;
+const cP01Json = modelsRoot ? createCP01PinnedJson(modelsRoot,true) : undefined;
 
 const media: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',

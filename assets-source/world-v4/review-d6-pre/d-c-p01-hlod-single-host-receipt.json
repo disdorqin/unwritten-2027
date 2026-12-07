@@ -1,0 +1,141 @@
+{
+  "schema": "uw.d.c-p01-hlod.actual-host.v1",
+  "sourceC": "e0d6e8709a8d021a514e925e8be029a1e8842bd3",
+  "selectionSha256": "7f5fb7b13a9ddbc4a41a1da607b45d26376c5ac7729831bd34beaa65f9d5883e",
+  "run": "run-d89d5403e688401cbe3548d50f0c6f99",
+  "evidenceSha256": "df5d74310fbe493a0017468c569e929e744f3249e6125320c7970eadd7f27d31",
+  "scratchRemoved": true,
+  "build": {
+    "modules": 1469,
+    "seconds": 6.02
+  },
+  "browser": {
+    "pass": 1,
+    "fail": 0,
+    "seconds": 15.2
+  },
+  "result": {
+    "actual": {
+      "preparation": {
+        "status": "prepared",
+        "result": {
+          "id": "c-p01-hlod",
+          "chunks": 9,
+          "instances": 322,
+          "diagnostic": {
+            "groups": 12,
+            "members": 267,
+            "extraEncodedBytes": 10468776,
+            "drawn": [
+              {
+                "id": "uw.c.connected.camp-campus-return-linked/rear",
+                "pixels": 330
+              },
+              {
+                "id": "uw.c.connected.camp-campus-return-linked/shell",
+                "pixels": 844
+              },
+              {
+                "id": "uw.c.connected.camp-campus-return-linked/street",
+                "pixels": 404
+              },
+              {
+                "id": "uw.c.connected.camp-tool-house/interior",
+                "pixels": 301
+              },
+              {
+                "id": "uw.c.connected.mine-camp-link/passage",
+                "pixels": 2058
+              },
+              {
+                "id": "uw.c.connected.mine-m1/crystal",
+                "pixels": 1475
+              },
+              {
+                "id": "uw.c.connected.mine-m1/gold",
+                "pixels": 1183
+              },
+              {
+                "id": "uw.c.connected.mine-m1/haul-east",
+                "pixels": 1155
+              },
+              {
+                "id": "uw.c.connected.mine-m1/haul-west",
+                "pixels": 1139
+              },
+              {
+                "id": "uw.c.connected.mine-m1/iron",
+                "pixels": 1587
+              },
+              {
+                "id": "uw.c.connected.mine-m1/shaft",
+                "pixels": 1680
+              },
+              {
+                "id": "uw.c.connected.mine-m1/store",
+                "pixels": 1738
+              }
+            ],
+            "restored": true,
+            "sourceColliders": 173,
+            "selectedColliders": 173,
+            "sourceBlockers": 605,
+            "selectedBlockers": 605,
+            "playerEntry": false,
+            "authority": "none",
+            "scope": "closed-offscreen-diagnostic",
+            "fullHostBudget": false
+          },
+          "colliders": 207,
+          "blockers": 820,
+          "probes": [
+            {
+              "foot": {
+                "domainId": "underground/mine",
+                "east": -50.405343077297076,
+                "north": -38.423246484735344,
+                "height": -91
+              },
+              "ready": true
+            },
+            {
+              "foot": {
+                "domainId": "underground/mine",
+                "east": -119,
+                "north": 189,
+                "height": -90
+              },
+              "ready": false
+            }
+          ],
+          "entryAllowed": false,
+          "authority": "none"
+        },
+        "residual": 0
+      },
+      "domain": "town",
+      "revision": 0,
+      "pose": {
+        "east": 240,
+        "north": 470,
+        "height": 5.72,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "backend": "webgpu",
+      "mounted": 0,
+      "extraCameras": false
+    },
+    "errors": [],
+    "httpErrors": []
+  },
+  "limitations": [
+    "Closed diagnostic: same Application/temporary offscreen layer, no guest entry, no live authority or FPS certification.",
+    "C already independently verified pixel parity; D verifies actual parent-only GPU readback against empty target, not a second parity study.",
+    "Parent and original children overlap in encoded memory; fixed candidate budget guard only, no full host WorksetBudget because legacy S byte lengths are absent.",
+    "Source collision counts compare group chunks; all 9 chunks release."
+  ],
+  "authority": "none",
+  "entryAllowed": false
+}

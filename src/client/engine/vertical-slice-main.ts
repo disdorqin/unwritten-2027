@@ -33,6 +33,7 @@ import { DomainLoader, type CompiledRegistry, type DomainLoadReport, type Prepar
 import { AdaptiveStreamingBudget, predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
 import { closedPreparationId, loadClosedPreparation, prepareClosedSelection } from './world/closed-candidate-intake';
+import { loadClosedHlod, prepareClosedHlod } from './world/closed-hlod-intake';
 import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findReadyDomainPortal, exactPortalLanding, type DomainPortalBinding } from './world/domain-portal-transfer';
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
@@ -873,8 +874,9 @@ async function main(): Promise<void> {
       state.closedPreparation = {status:'preparing'};
       const endLoading = sampler.beginLoading();
       void (async () => {
-        const candidate = await loadClosedPreparation(preparationId,controller.signal);
-        const result = await prepareClosedSelection(loader,candidate,preparationId,controller.signal);
+        const hlod = preparationId==='c-p01-hlod'?await loadClosedHlod(controller.signal):undefined;
+        const candidate = hlod?.registry??await loadClosedPreparation(preparationId,controller.signal);
+        const result = await prepareClosedSelection(loader,candidate,preparationId,controller.signal,hlod?()=>prepareClosedHlod(host.app,loader,hlod.manifest,controller.signal):undefined);
         const ids = new Set(candidate.chunks.map(c=>c.chunkId));
         const residual = loader.report().chunks.filter(c=>ids.has(c.chunkId)&&c.state==='mounted').length;
         state.closedPreparation={status:'prepared',result,residual};

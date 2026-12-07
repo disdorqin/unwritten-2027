@@ -6,12 +6,12 @@ const skyPin = '1f140fe2a938169fe90ff944551b414bf469e5ec77806afd08ef033f27b43ffa
 const minePin = { envelopeUri: '/models/world-v4/underground/runtime/c-p01-closed.envelope.json',
   envelopeSha256: '5f9194fa48f118aae437fc7df4ba916156abe01c88bb4866e0cc876f776479ce', selectionId:'c-p01-closed' };
 const stationPin='383117ef03361be7b9694ea718ec4759e1420b767c5552bf4ae753ef4df77bde';
-export type ClosedPreparationId = 'd-p01-sky' | 'c-p01-closed' | 'd-p02-station';
+export type ClosedPreparationId = 'd-p01-sky' | 'c-p01-closed' | 'd-p02-station' | 'c-p01-hlod';
 export function closedPreparationId(value: string | null): ClosedPreparationId | undefined {
-  return value==='d-p01-sky'||value==='c-p01-closed'||value==='d-p02-station'?value:undefined;
+  return value==='d-p01-sky'||value==='c-p01-closed'||value==='d-p02-station'||value==='c-p01-hlod'?value:undefined;
 }
 export async function loadClosedPreparation(id: ClosedPreparationId, signal?: AbortSignal): Promise<CompiledRegistry> {
-  if (id==='c-p01-closed') return (await loadCandidateRegistry(minePin,{signal})).registry;
+  if (id==='c-p01-closed'||id==='c-p01-hlod') return (await loadCandidateRegistry(minePin,{signal})).registry;
   const station=id==='d-p02-station';
   if(station&&!browserAllowsNewSpaceResources())throw Error('pc-only-space-resource-denied');
   const r=await fetch(station?'/__uw4/prepare/d-p02-station':'/__uw4/prepare/d-p01-sky',{signal,cache:'no-store'});
@@ -35,7 +35,7 @@ export async function loadClosedPreparation(id: ClosedPreparationId, signal?: Ab
 /** Same loader and scene as the player, never another host. Resource-only
  * preparation deliberately does not commit, move the visitor or grant entry. */
 export async function prepareClosedSelection(loader: DomainLoader, registry: CompiledRegistry,
-  id: ClosedPreparationId, signal?: AbortSignal) {
+  id: ClosedPreparationId, signal?: AbortSignal, during?:()=>Promise<unknown>) {
   const ids=registry.chunks.map(c=>c.chunkId);
   loader.index(registry);
   const lease=await loader.stageWorkset(ids,signal);
@@ -57,7 +57,9 @@ export async function prepareClosedSelection(loader: DomainLoader, registry: Com
       {domainId:'underground/mine',east:-50.405343077297076,north:-38.423246484735344,height:-91},
       {domainId:'underground/mine',east:-119,north:189,height:-90},
     ];
-    return {id, chunks:chunks.length, instances, colliders:chunks.reduce((n,c)=>n+c.runtime.colliders,0),
+    const diagnostic=during?await during():undefined;
+    if(!lease.ready())throw Error('closed workset retired during diagnostic');
+    return {id, chunks:chunks.length, instances,...(diagnostic?{diagnostic}:{}), colliders:chunks.reduce((n,c)=>n+c.runtime.colliders,0),
       blockers:chunks.reduce((n,c)=>n+c.runtime.blockers,0), probes:probes.map(foot=>({foot,ready:lease.query(foot)})),
       entryAllowed:false as const, authority:'none' as const};
   } finally {

@@ -22,7 +22,8 @@ if (process.argv.includes('--build-only')) process.exit(0);
 const mountedPrepare=process.argv.includes('--mounted-prepare-both');
 const both=mountedPrepare||process.argv.includes('--prepare-both');
 const station=process.argv.includes('--prepare-station');
-const prepare=both||station||process.argv.includes('--prepare');
+const hlod=process.argv.includes('--prepare-hlod');
+const prepare=both||station||hlod||process.argv.includes('--prepare');
 const env = {...process.env, UW4_CANDIDATE_PREPARE:prepare?'on':'off', UW4_PREPARATION_ONLY:prepare&&!mountedPrepare?'on':'off', UW4_EXPECT_MOUNTED_AUTHORITY:mountedPrepare?'1':'0', ...(mountedPrepare||process.argv.includes('--mounted-smoke')?{PRESENCE_BOOT_TRACE:'1'}:{}), PRESENCE_HOST:'127.0.0.1', PRESENCE_PORT:'0',
   PRESENCE_UNIFIED_DOMAINS:'on', PRESENCE_PERSISTENT_GUESTS:'on',
   PRESENCE_LOCAL_WEB_DIR:outDir, PRESENCE_LOCAL_ASSET_DIR:resolve('assets-source/world-v4/legacy'),
@@ -36,7 +37,7 @@ server.stderr.on('data',d=>process.stderr.write(d));
 try {
   for(let i=0;i<900&&!origin;i++){if(server.exitCode!==null)throw Error('candidate server exited');await new Promise(r=>setTimeout(r,100));}
   if(!origin)throw Error('candidate server did not listen');
-  const test = spawn(process.execPath,['node_modules/@playwright/test/cli.js','test',...(both?['tests/browser/d-p01-closed-host.spec.ts','tests/browser/c-p01-single-host-intake.spec.ts']:station?['tests/browser/d-p02-closed-host.spec.ts']:prepare?['tests/browser/d-p01-closed-host.spec.ts']:process.argv.includes('--mounted-smoke')?['tests/browser/d-a02-mounted-host-smoke.spec.ts']:['tests/browser/ja02-v4-formal-dual-client.spec.ts']),'--output',join(scratch,'playwright-output')],
+  const test = spawn(process.execPath,['node_modules/@playwright/test/cli.js','test',...(both?['tests/browser/d-p01-closed-host.spec.ts','tests/browser/c-p01-single-host-intake.spec.ts']:station?['tests/browser/d-p02-closed-host.spec.ts']:hlod?['tests/browser/c-p01-hlod-single-host.spec.ts']:prepare?['tests/browser/d-p01-closed-host.spec.ts']:process.argv.includes('--mounted-smoke')?['tests/browser/d-a02-mounted-host-smoke.spec.ts']:['tests/browser/ja02-v4-formal-dual-client.spec.ts']),'--output',join(scratch,'playwright-output')],
     {env:{...env,JA02_BASE_URL:origin,JA02_EVIDENCE_DIR:join(scratch,'evidence')},stdio:'inherit'});
   const [code]=await once(test,'exit');
   if(code!==0)process.exitCode=Number(code)||1;
