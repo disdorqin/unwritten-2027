@@ -24,6 +24,7 @@ import { ContainerRegistry, createSemanticRoot, LoadCancelledError, loadKeyOf,
   type LoadedContainer, type LoadKey } from '../assets/registry';
 import type { DomainPortalBinding } from './domain-portal-transfer';
 import {stageStaticInstancing,type InstancingLease,type InstancingStats} from '../rendering/static-instancing';
+import {WorldPartitionIndex,type PartitionManifest} from './world-partition';
 
 export interface CompiledAsset {
   assetId: string;
@@ -209,6 +210,7 @@ function tierToLod(tier: ResidencyPlan['tier'], maxLod: number): number {
  */
 export class DomainLoader {
   private readonly slots = new Map<string, ChunkSlot>();
+  private readonly partition = new WorldPartitionIndex();
   private readonly indexedAssetDigests = new Map<string, string>();
   private readonly maxLod: number;
   private readonly maxInstancesPerFrame: number;
@@ -301,6 +303,7 @@ export class DomainLoader {
     const plannerIds = new Set(this.deps.planner.list().map((chunk) => JSON.stringify([chunk.owner, chunk.id])));
     for (const chunk of additions) {
       if (!chunk.domainId || !chunk.chunkId) throw new Error('compiled chunk requires domainId/chunkId');
+      if (![...chunk.bounds.min,...chunk.bounds.max].every(Number.isFinite) || chunk.bounds.min.some((v,i)=>v>chunk.bounds.max[i]!)) throw new Error(`invalid chunk bounds ${chunk.chunkId}`);
       // DomainLoader owns planner entries for its chunks. Detect a collision
       // before registering any part of a batch; ChunkRegistry.register is
       // intentionally strict and would otherwise throw after earlier entries
@@ -325,6 +328,7 @@ export class DomainLoader {
         // resolved sidecar must not pin every inactive world chunk forever.
         coverageRequired: false,
       });
+      this.partition.registerChunk(chunk);
       this.slots.set(chunk.chunkId, {
         chunk, state: 'indexed', generation: 0, blocked: [], lastLod: -1, retryAfterMs: 0,
       });
@@ -333,16 +337,17 @@ export class DomainLoader {
   }
 
   getSlot(chunkId: string): ChunkSlot | undefined { return this.slots.get(chunkId); }
+  indexPartition(manifest: PartitionManifest): void { this.partition.attach(manifest); }
+  get partitionDiagnostics() { return this.partition.counts; }
+  getRoomsAt(domainId:string,east:number,north:number,height:number) { return this.partition.roomsAt(domainId,east,north,height); }
+  getPartitionHints(domainId:string,foot:{east:number;north:number;height:number}) { return this.partition.hints(domainId,foot); }
 
   /** Runtime state of all chunks that can certify a point in one canonical scope. */
   getChunkStatesAt(domainId: string, east: number, north: number, height: number): ChunkRuntime[] {
     const scope = this.getSpatialScopeAt(domainId, east, north, height);
     if (!scope) return [];
-    return [...this.slots.values()].filter(({ chunk }) => chunk.domainId === domainId
-      && east >= chunk.bounds.min[0] && east <= chunk.bounds.max[0]
-      && north >= chunk.bounds.min[1] && north <= chunk.bounds.max[1]
-      && chunk.frameId === scope.frameId && chunk.roomId === scope.roomId && chunk.layerId === scope.layerId)
-      .map(slot => this.reportChunk(slot));
+    return this.partition.chunksAt(domainId,east,north).filter(chunk => chunk.frameId === scope.frameId && chunk.roomId === scope.roomId && chunk.layerId === scope.layerId)
+      .map(chunk => this.reportChunk(this.slots.get(chunk.chunkId)!));
   }
 
   /** Read-only normalized portals from authored registry metadata. Returning
@@ -373,9 +378,7 @@ export class DomainLoader {
    * agree. Conflicting overlap never selects by registry order. */
   getSpatialScopeAt(domainId: string, east: number, north: number, height: number): DomainSpatialScope | undefined {
     if (![east, north, height].every(Number.isFinite)) return undefined;
-    const horizontal = [...this.slots.values()].filter(({ chunk }) => chunk.domainId === domainId
-      && east >= chunk.bounds.min[0] && east <= chunk.bounds.max[0]
-      && north >= chunk.bounds.min[1] && north <= chunk.bounds.max[1]);
+    const horizontal = this.partition.chunksAt(domainId,east,north).map(chunk=>({chunk}));
     const vertical = horizontal.filter(({ chunk }) => height >= chunk.bounds.min[2] && height <= chunk.bounds.max[2]);
     const matches = vertical.length ? vertical : horizontal;
     if (!matches.length) return undefined;
@@ -799,6 +802,8 @@ export class DomainLoader {
     slot.state = 'mounted';
     slot.lastLod = staged.lod;
     slot.generation = generation;
+    const gateId = `domain-loader:${slot.chunk.chunkId}`;
+    if (!slot.blocked.length && this.traversalGateIds.delete(gateId)) this.deps.support.removeTraversalGate(gateId);
   }
 
   /** Destroy an uncommitted tier; the old mounted tier is untouched. */
@@ -868,7 +873,8 @@ export class DomainLoader {
     const active = request.activeDomains ?? new Set(descriptors.map((d) => d.owner));
     const desiredIds = new Set<string>();
     for (const domain of active) {
-      const at = request.domainFeet?.get(domain) ?? foot;
+      const at = request.domainFeet ? request.domainFeet.get(domain) : foot;
+      if (!at) continue;
       for (const p of this.deps.planner.observe(at, new Set([domain]))) if (p.tier !== 'unloaded') desiredIds.add(p.chunkId);
     }
     for (const p of request.predictedFeet ?? []) {
@@ -886,7 +892,10 @@ export class DomainLoader {
     const activeDomains = request.activeDomains ?? new Set(descriptors.map((d) => d.owner));
     const desired = new Map<string, ResidencyPlan>();
     const feet = new Map<string, { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }>();
-    for (const domain of activeDomains) feet.set(domain, request.domainFeet?.get(domain) ?? foot);
+    for (const domain of activeDomains) {
+      const at = request.domainFeet ? request.domainFeet.get(domain) : foot;
+      if (at) feet.set(domain,at);
+    }
     const tierRank = { near: 0, middle: 1, far: 2, unloaded: 3 } as const;
     for (const [domain, at] of feet) {
       for (const plan of this.deps.planner.observe(at, new Set([domain]))) {
@@ -924,7 +933,16 @@ export class DomainLoader {
       if (!activeDomains.has(slot.chunk.domainId) && !this.preparingChunks.has(slot.chunk.chunkId)) slot.inFlight?.abort();
     }
 
-    // One chunk transition per pump; near/current beats predictive/far work.
+    const spatialPriority = new Map<string,number>();
+    const addHints = (domain:string,at:{east:number;north:number;height?:number},rank:number) => {
+      if (at.height === undefined) return;
+      const hints = this.partition.hints(domain,{east:at.east,north:at.north,height:at.height});
+      for (const id of hints.current) spatialPriority.set(id,Math.min(spatialPriority.get(id)??4,rank));
+      for (const id of hints.adjacent) spatialPriority.set(id,Math.min(spatialPriority.get(id)??4,rank+1));
+    };
+    for (const [domain,at] of feet) addHints(domain,at,0);
+    for (const at of request.predictedFeet??[]) if (activeDomains.has(at.domainId)) addHints(at.domainId,at,2);
+    // One transition per pump; current coverage and local room hints precede predicted work.
     const mount = [...desired.values()]
       .filter((p) => p.tier !== 'unloaded' && !this.preparingChunks.has(p.chunkId))
       .filter((p) => {
@@ -932,12 +950,12 @@ export class DomainLoader {
         if (!slot.mounted && slot.state === 'failed' && Date.now() < slot.retryAfterMs) return false;
         return !slot.mounted || slot.mounted.lod !== tierToLod(p.tier, this.maxLod);
       })
-      .sort((a, b) => tierRank[a.tier] - tierRank[b.tier] || a.distance - b.distance)[0];
+      .sort((a, b) => Number(!protectedIds.has(a.chunkId))-Number(!protectedIds.has(b.chunkId)) || (spatialPriority.get(a.chunkId)??4)-(spatialPriority.get(b.chunkId)??4) || tierRank[a.tier] - tierRank[b.tier] || a.distance - b.distance)[0];
     if (mount) {
       await this.mountChunk(mount.chunkId, { lod: tierToLod(mount.tier, this.maxLod) });
     } else {
       const evict = [...this.slots.values()].find((slot) =>
-        (!activeDomains.has(slot.chunk.domainId) || desired.get(slot.chunk.chunkId)?.tier === 'unloaded')
+        (!activeDomains.has(slot.chunk.domainId) || !desired.has(slot.chunk.chunkId) || desired.get(slot.chunk.chunkId)?.tier === 'unloaded')
         && slot.mounted && !protectedIds.has(slot.chunk.chunkId));
       if (evict) this.unmountChunk(evict.chunk.chunkId);
     }
