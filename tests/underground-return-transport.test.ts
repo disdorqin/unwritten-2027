@@ -12,10 +12,16 @@ test('shared cage serializes two guests and recovers receipts',async()=>{
  assert.equal(await t.runtime.action(c(p),depart),true);assert.equal(await t.runtime.action(c(q),depart),false);
  t=make();assert.ok(t.snapshot(c(p))?.ownRide);assert.ok(!t.snapshot(c(q))?.ownRide);
  const req={playerId:'1',principalId:p,requestId:'return-trip',sourceDomain:'underground/mine',sourceRevision:2,acceptedPose:lower,targetDomain:'west'};
+ assert.equal(t.runtime.protectedArrival?.(c(p)),undefined);
  assert.equal((await t.transfer.resolve(req,p)).kind,'rejected');now+=25000;
+ assert.equal(t.runtime.protectedArrival?.(c(q)),undefined);
+ assert.deepEqual(t.runtime.protectedArrival?.(c(p)),{kind:'return-shaft',tripId:1,targetDomain:'west',foot:upper});
+ assert.equal(t.runtime.protectedArrival?.({...c(p),domainRevision:3}),undefined);
+ assert.equal(t.runtime.protectedArrival?.({...c(p),foot:{...lower,east:lower.east+1}}),undefined);
  assert.equal((await t.transfer.resolve({...req,principalId:q},q)).kind,'rejected');
  assert.equal((await t.transfer.resolve(req,p)).kind,'accepted');
  checkpoints.set(p,{domain:'west',revision:3,foot:upper});t.runtime.tick?.();
+ assert.equal(t.runtime.protectedArrival?.(c(p)),undefined);
  const s=t.snapshot(c(q))!;assert.equal(s.dock,'west');assert.equal(s.callReady,true);
  assert.equal(await t.runtime.action(c(q),{...depart,expectedRevision:s.revision}),true);
  now+=25000;t.runtime.tick?.();assert.equal(t.snapshot(c(q))?.boardReady,true);

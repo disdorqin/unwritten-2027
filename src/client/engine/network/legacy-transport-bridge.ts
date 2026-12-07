@@ -9,10 +9,12 @@ export type LegacyTransportKind = 'flight' | 'sky-wing' | 'weiyang-elevator';
 export type LegacyPilotOwner = Readonly<{kind:'flight'|'sky-wing';domainId:string;revision:number}>;
 export type ProtectedArrival = Readonly<{
   sourceDomain:string; sourceRevision:number; targetDomain:string;
+  receipt?:Readonly<{kind:'first-shaft'|'return-shaft'|'lift';tripId:number}>;
   foot:Readonly<{east:number;north:number;height:number;yaw:number}>;
 }>;
 export function sameProtectedArrival(a:ProtectedArrival|undefined,b:ProtectedArrival|undefined):boolean {
   return !!a&&!!b&&a.sourceDomain===b.sourceDomain&&a.sourceRevision===b.sourceRevision&&a.targetDomain===b.targetDomain
+    &&a.receipt?.kind===b.receipt?.kind&&a.receipt?.tripId===b.receipt?.tripId
     &&a.foot.east===b.foot.east&&a.foot.north===b.foot.north&&a.foot.height===b.foot.height&&a.foot.yaw===b.foot.yaw;
 }
 export type LegacyTransportIntent =

@@ -92,14 +92,18 @@ test('first well stays night-locked; accepted crank, 25s first fall and domain C
  assert.ok(state.firstShaft.receipt,JSON.stringify(state));
  assert.equal(state.firstShaft.receipt.travelMs,25_000);
  assert.equal(state.firstShaft.receipt.riderId,binding.principal);
+ assert.deepEqual(state.protectedMotion,{locked:true,arrival:null});
  const earlyId='first-shaft-early-transfer-0001';socket.send(JSON.stringify({type:'event',kind:'world-domain-transfer',requestId:earlyId,targetDomain:'underground/mine'}));
  const early=await eventually(()=>frames.find(x=>x.type==='world-domain-transfer-result'&&x.requestId===earlyId));assert.equal(early.kind,'rejected');
  assert.equal(early.reason,'lift-in-transit');
  now+=25_001;
+ const firstPreview=await eventually(()=>frames.filter(x=>x.kind==='underground-runtime').at(-1)?.state?.protectedMotion?.arrival??undefined);
+ assert.equal(firstPreview.kind,'first-shaft');assert.equal(firstPreview.tripId,state.firstShaft.receipt.id);
  const transferId='first-shaft-land-transfer-0001';socket.send(JSON.stringify({type:'event',kind:'world-domain-transfer',requestId:transferId,targetDomain:'underground/mine'}));
  const accepted=await eventually(()=>frames.find(x=>x.type==='world-domain-transfer-result'&&x.requestId===transferId));
  assert.equal(accepted.kind,'accepted');assert.equal(accepted.domain,'underground/mine');assert.equal(accepted.revision,2);
  assert.deepEqual(accepted.landing,{east:pool.east,north:pool.north,height:pool.height,yaw:0});
+ assert.deepEqual(accepted.landing,firstPreview.foot);
  await eventually(()=>ledger.checkpointForPrincipal(binding.principal)?.domain==='underground/mine'?true:undefined);
  socket.send(JSON.stringify({type:'event',kind:'world-domain-transfer',requestId:transferId,targetDomain:'underground/mine'}));
  const replay=await eventually(()=>frames.filter(x=>x.type==='world-domain-transfer-result'&&x.requestId===transferId)[1]);

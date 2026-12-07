@@ -62,30 +62,34 @@ test('actual interlayer cabin: authenticated WS, durable trip, premature denial,
  async function cross(targetDomain:string,requestId:string){ws!.send(JSON.stringify({type:'event',kind:'world-domain-transfer',targetDomain,requestId}));return wait(()=>frames.find(f=>f.requestId===requestId));}
  try{
   await boot();const cookie=await seed(upper.domainId,upper.foot),other=await seed(upper.domainId,upper.foot);
-  const hello=await connect(cookie);assert.equal(hello.worldDomain,upper.domainId);
+  const hello=await connect(cookie);assert.equal(hello.worldDomain,upper.domainId);assert.equal(hello.undergroundMotionSupported,true);
   sendPose(upper.domainId,upper.foot,1);await wait(()=>frames.find(f=>f.type==='world-domain-foot'));
-  const first=await wait(()=>runtime()?.lift?.lowerOpeningCertified?runtime():undefined);assert.equal(first.lift.receipt,undefined);
+  const first=await wait(()=>runtime()?.lift?.lowerOpeningCertified?runtime():undefined);assert.equal(first.lift.receipt,undefined);assert.deepEqual(first.protectedMotion,{locked:false,arrival:null});
   assert.equal((await cross(lower.domainId,'lift-no-receipt-01')).kind,'rejected');
   depart(1,lower.domainId,1);
-  const accepted=await wait(()=>runtime()?.lift?.receipt);assert.equal(accepted.travelMs,25000);
+  const accepted=await wait(()=>runtime()?.lift?.receipt);assert.equal(accepted.travelMs,25000);assert.deepEqual(runtime().protectedMotion,{locked:true,arrival:null});
   assert.equal((await cross(lower.domainId,'lift-too-early-01')).kind,'rejected');
   now+=10000;await close();await boot();
   const otherHello=await connect(other);assert.equal(otherHello.worldRevision,1);
   sendPose(upper.domainId,upper.foot,1);await wait(()=>runtime());
-  depart(1,lower.domainId,1);await new Promise(r=>setTimeout(r,150));assert.equal(runtime().lift.receipt,undefined);
+  depart(1,lower.domainId,1);await new Promise(r=>setTimeout(r,150));assert.equal(runtime().lift.receipt,undefined);assert.deepEqual(runtime().protectedMotion,{locked:false,arrival:null});
   assert.equal((await cross(lower.domainId,'lift-steal-00001')).kind,'rejected');
   await close();await boot();
   const resumed=await connect(cookie);assert.equal(resumed.worldDomain,upper.domainId);
   assert.deepEqual(await wait(()=>runtime()?.lift?.receipt),accepted);
   now+=15000;
+  const preview=await wait(()=>runtime()?.protectedMotion?.arrival??undefined);
+  assert.equal(preview.kind,'lift');assert.equal(preview.tripId,accepted.id);assert.equal(preview.targetDomain,lower.domainId);
   const landed=await cross(lower.domainId,'lift-arrive-0001');assert.equal(landed.kind,'accepted',JSON.stringify(landed));
-  assert.equal(landed.revision,2);
+  assert.equal(landed.revision,2);assert.deepEqual(landed.landing,preview.foot);
   assert.ok(Math.hypot(landed.landing.east-lower.foot.east,landed.landing.north-lower.foot.north,landed.landing.height-lower.foot.height)<.001);
   depart(2,upper.domainId,1); // stale sequence is rejected only within connection
   const up=await wait(()=>{const r=runtime()?.lift?.receipt;return r&&r.id>accepted.id?r:undefined;});
   assert.equal(up.fromDomain,lower.domainId);
   now+=25000;
-  const returned=await cross(upper.domainId,'lift-return-0001');assert.equal(returned.kind,'accepted',JSON.stringify(returned));assert.equal(returned.revision,3);
+  const back=await wait(()=>runtime()?.protectedMotion?.arrival?.tripId===up.id?runtime().protectedMotion.arrival:undefined);
+  assert.equal(back.targetDomain,upper.domainId);
+  const returned=await cross(upper.domainId,'lift-return-0001');assert.equal(returned.kind,'accepted',JSON.stringify(returned));assert.equal(returned.revision,3);assert.deepEqual(returned.landing,back.foot);
   await close();await boot();
   const restored=await connect(cookie);assert.equal(restored.worldDomain,upper.domainId);assert.equal(restored.worldRevision,3);
   assert.equal((await wait(()=>runtime())).lift.receipt,undefined);

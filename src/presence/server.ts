@@ -1844,8 +1844,11 @@ export async function createPresenceServer(options: Options = {}) {
         peer.undergroundSnapshotAt=time;
         if(options.anonymousGuest?.principal(c.principalId,peer)){
           const state=runtime.snapshot(c);
+          const arrival=riding?runtime.protectedArrival?.(c):undefined;
+          const target=arrival&&worldDomains.get(arrival.targetDomain);
+          const protectedMotion={locked:riding,arrival:arrival&&target&&worldFootToPresenceLocal(target,arrival.foot)&&runtime.allowsTransfer(c,arrival.targetDomain)?arrival:null};
           send(peer,JSON.stringify({type:'event',kind:'underground-runtime',state:{...state,domainId:c.domainId,
-           domainRevision:c.domainRevision,playerId:c.principalId,version:peer.undergroundVersion=(peer.undergroundVersion??0)+1}}));
+           domainRevision:c.domainRevision,playerId:c.principalId,protectedMotion,version:peer.undergroundVersion=(peer.undergroundVersion??0)+1}}));
         }
       }
       return riding;
@@ -2316,6 +2319,7 @@ export async function createPresenceServer(options: Options = {}) {
       clientLedGuestMotion:!!(options.clientLedGuestMotion&&options.anonymousGuest&&options.mountedGuestMotion),
       ...(resumeToken ? { worldResumeToken: resumeToken } : {}),
       ...(peer.guestCheckpoint?{persistentGuest:true,restoredWorldFoot:resumeWorldFoot&&peer.record?{...resumeWorldFoot,yaw:peer.record.yaw*Math.PI*2/65536}:peer.guestCheckpoint.foot}:{}),
+      undergroundMotionSupported:!!(peer.guestPrincipal&&options.undergroundRuntime),
       cableRideSupported:!!options.resolveCableRideRequest,
       cableRide:restoredCableRide,
       // Advertise only installed original protected-runtime publishers.

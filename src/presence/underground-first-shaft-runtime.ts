@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import type { GuestCheckpoint } from './anonymous-guest-ledger.js';
 import { createUndergroundWellBridge } from './underground-well-bridge.js';
 import type { UndergroundEntrySnapshot } from './underground-entry.js';
-import type { MountedUndergroundRuntime, UndergroundContext } from './underground-interlayer-transport.js';
+import type { MountedUndergroundRuntime, UndergroundContext, UndergroundProtectedArrival } from './underground-interlayer-transport.js';
 import type { WorldTransferPolicy } from './world-domain-transfer-router.js';
 import type { UndergroundWinchAcceptedFoot } from './underground-winch.js';
 
@@ -116,7 +116,18 @@ export function createUndergroundFirstShaftRuntime(host:Host){
     const result=entry.confirmFirstFall(principalId);
     if(result?.kind==='first-fall-landed'&&durable.receipt)save({...durable,revision:durable.revision+1,receipt:undefined});
   }
+  function arrival(context:UndergroundContext):UndergroundProtectedArrival|undefined{
+    const r=durable.receipt;
+    if(!r||r.riderId!==context.principalId||context.domainId!==SURFACE||context.domainRevision!==r.sourceRevision||
+      host.now()<r.departedAt+TRAVEL_MS||!exact(context.foot,r.departure)||!Number.isFinite(context.foot.yaw)||
+      !port.supportsDeparture({playerId:context.principalId,domainId:SURFACE,east:context.foot.east,north:context.foot.north,height:context.foot.height}))return;
+    const t=(port.depthLine-r.departure.height)/(port.pool.height-r.departure.height);
+    const crossing={east:r.departure.east+(port.pool.east-r.departure.east)*t,north:r.departure.north+(port.pool.north-r.departure.north)*t,height:port.depthLine};
+    if(t<=0||t>=1||!host.isFirstFallPool(port.pool)||!host.isDepthLineCrossing(crossing,'down'))return;
+    return {kind:'first-shaft',tripId:r.id,targetDomain:MINE,foot:{east:port.pool.east,north:port.pool.north,height:port.pool.height,yaw:context.foot.yaw}};
+  }
   const runtime:MountedUndergroundRuntime={
+    protectedArrival:arrival,
     action(context:UndergroundContext,intent:unknown){
       if(context.domainId!==SURFACE||!intent||typeof intent!=='object')return false;
       acceptedFeet.set(context.principalId,{playerId:context.principalId,domainId:context.domainId,
@@ -173,10 +184,9 @@ export function createUndergroundFirstShaftRuntime(host:Host){
         request.sourceRevision!==r.sourceRevision||host.now()<r.departedAt+TRAVEL_MS||!exact(request.acceptedPose,r.departure)||
         !port.supportsDeparture({playerId:principalId,domainId:SURFACE,east:request.acceptedPose.east,north:request.acceptedPose.north,height:request.acceptedPose.height}))
         return {kind:'rejected',reason:'first-shaft-not-arrived'} as const;
-      const t=(port.depthLine-r.departure.height)/(port.pool.height-r.departure.height);
-      const crossing={east:r.departure.east+(port.pool.east-r.departure.east)*t,north:r.departure.north+(port.pool.north-r.departure.north)*t,height:port.depthLine};
-      if(t<=0||t>=1||!host.isFirstFallPool(port.pool)||!host.isDepthLineCrossing(crossing,'down'))return {kind:'rejected',reason:'first-shaft-geometry-invalid'} as const;
-      return {kind:'accepted',targetDomain:MINE,landing:{east:port.pool.east,north:port.pool.north,height:port.pool.height,yaw:request.acceptedPose.yaw}} as const;
+      const arrived=arrival({principalId,domainId:request.sourceDomain,domainRevision:request.sourceRevision,foot:request.acceptedPose,now:host.now()});
+      if(!arrived)return {kind:'rejected',reason:'first-shaft-geometry-invalid'} as const;
+      return {kind:'accepted',targetDomain:MINE,landing:arrived.foot} as const;
     },
   };
   return {runtime,transfer,hasMineArrival(principalId:string){reconcile(principalId);return entry.snapshot().players.some(p=>p.playerId===principalId&&p.hasEntered&&p.mode==='survival');},dispose(){entry.releaseWinch(durable.receipt?.riderId??'');acceptedFeet.clear();}} as const;
