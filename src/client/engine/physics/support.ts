@@ -26,6 +26,8 @@ export interface SurfaceSample {
 export interface SupportSurfaceProvider {
   id: string;
   domainId: string;
+  chunkId?: string;
+  instanceId?: string;
   roomId?: string;
   layerId?: string;
   /**
@@ -408,7 +410,8 @@ export class SupportIndex {
       if (!best || sample.heightH > best.topH) {
         best = {
           colliderId: surface.id, canonicalId: surface.id, surfaceId: surface.id,
-          domainId: surface.domainId, roomId: surface.roomId, layerId: surface.layerId,
+          domainId: surface.domainId, chunkId: surface.chunkId, instanceId: surface.instanceId,
+          roomId: surface.roomId, layerId: surface.layerId,
           topH: sample.heightH,
           normal: [sample.normal[0] / length, sample.normal[1] / length, sample.normal[2] / length],
           drop: Math.max(0, drop),
