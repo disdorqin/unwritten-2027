@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "authority": "none",
+  "sourceHash": "c9c51d298ef608a5dc06b9076e06e793a23489b139e99c4b69af2b530b58dfd5",
+  "vHash": "f8c3460f56e2cfd0e090896c45e095054b41cd6f23d44eb2205348fa0dc48e37",
+  "oldSidecarHash": "f419df0d91faea2a0ef567502366ca654ce33a172c788ea78d41058b78705bc3",
+  "oldChunkHash": "2869e44713d377c74eac8f9bf41222fe472a5ff1689de5f22537f6d22ff3ce59",
+  "sidecarUri": "runtime/c-mirror-lake-frame-r2.collision.json",
+  "sidecarSha256": "ac84bc18243522d2ee18338a4d073fd5659403ae18df6ece396ff667b20fb3ca",
+  "iceSamples": 1262,
+  "visualInstances": 360,
+  "floors": 29,
+  "blockers": 159,
+  "maxError": 2.288702081187921e-7,
+  "originalOriginENH": [
+    50,
+    207,
+    10
+  ],
+  "compiledOriginENH": [
+    50,
+    206.1110599040985,
+    11.477499961853027
+  ],
+  "chunk": {
+    "schemaVersion": 1,
+    "chunkId": "mirror-lake-core",
+    "domainId": "mirror-lake",
+    "bounds": {
+      "min": [
+        43.33500017225742,
+        198.19999980926514,
+        10
+      ],
+      "max": [
+        56.66499982774258,
+        214.02211999893188,
+        12.954999923706055
+      ]
+    },
+    "assets": [
+      {
+        "schemaVersion": 1,
+        "assetId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01",
+        "owner": "B/legacy-migration",
+        "revision": "f8c3460f56e2cfd0-frame-r2",
+        "kind": "repeated-static",
+        "source": {
+          "path": "tools/voxel-tavern/town-blockout/mirror-lake-sculpture-island.ts",
+          "licenseId": "MIT",
+          "sourceRevision": "c9c51d298ef608a5"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "glb/uw.mirror-lake.mirror-lake-core.sculpture-island.01.glb"
+            }
+          ],
+          "materialFamily": "MeshLambertMaterial",
+          "bounds": {
+            "min": [
+              -6.664999827742577,
+              -7.911060094833374,
+              -1.4774999618530273
+            ],
+            "max": [
+              6.664999827742577,
+              7.911060094833374,
+              1.4774999618530273
+            ]
+          }
+        },
+        "collision": {
+          "uri": "runtime/c-mirror-lake-frame-r2.collision.json",
+          "supportRequired": true
+        },
+        "anchors": [
+          {
+            "id": "rotatingDisplay",
+            "position": [
+              50,
+              207,
+              11.57
+            ]
+          },
+          {
+            "id": "tigerStoneFootpoint",
+            "position": [
+              50,
+              204.35,
+              11.2
+            ]
+          }
+        ],
+        "dependencies": []
+      }
+    ],
+    "instances": [
+      {
+        "instanceId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01.i01",
+        "assetId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01",
+        "domainId": "mirror-lake",
+        "chunkId": "mirror-lake-core",
+        "transform": {
+          "position": [
+            50,
+            206.1110599040985,
+            11.477499961853027
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ]
+  }
+}
