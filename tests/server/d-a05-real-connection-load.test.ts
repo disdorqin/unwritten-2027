@@ -36,8 +36,11 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
  const errors:string[]=[];
  type G={client:FormalPresenceClient;poll:boolean;info?:SelfJoinInfo;cookie:string;connectedAt?:number;joinMs?:number;
   sent:number;accepted:number;snapshots:number;snapshotBytes:number;lastSnapshot?:number;gaps:number[];pollMs:number[];
-  maxActors:number;maxSnapshotRecords:number;active:boolean};
+  maxActors:number;maxSnapshotRecords:number;active:boolean;lastZodiacAt?:number;zodiacGaps:number[]};
  const guests:G[]=[];
+ // Count delivered application text separately from binary snapshots; do not
+ // conflate this with server egress (queued POLL replacements and time windows).
+ const textTraffic=new Map<string,{frames:number;bytes:number}>();
  const loop=monitorEventLoopDelay({resolution:20});
  const observe=(g:G,b:Buffer)=>{
   if(b.length!==1+b[0]!*RECORD_BYTES){errors.push('invalid snapshot frame');return;}
@@ -47,7 +50,11 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
   if(b[0]!>MAX_VISIBLE+1)errors.push('snapshot exceeded interest cap');
  };
  const observeText=(g:G,t:string)=>{
-  try{const m=JSON.parse(t);if(m.type==='world-domain-foot'&&m.domain==='town'&&m.revision===0)g.accepted++;}
+  try{const m=JSON.parse(t);if(m.type==='world-domain-foot'&&m.domain==='town'&&m.revision===0)g.accepted++;
+   const kind=String(m.kind??m.type??'unknown');const key=(g.poll?'poll:':'ws:')+kind;
+   if(kind==='zodiac-star-runtime'){const at=performance.now();if(g.lastZodiacAt!==undefined)g.zodiacGaps.push(at-g.lastZodiacAt);g.lastZodiacAt=at;}
+   const row=textTraffic.get(key)??{frames:0,bytes:0};row.frames++;row.bytes+=Buffer.byteLength(t);textTraffic.set(key,row);
+  }
   catch{errors.push('malformed server text');}
  };
  try{
@@ -55,7 +62,7 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
   const origin='http://127.0.0.1:'+server.address().port;
   function add(i:number){
    const poll=i%8===1,created=performance.now();
-   const g:G={client:null as unknown as FormalPresenceClient,poll,cookie:'',sent:0,accepted:0,snapshots:0,snapshotBytes:0,gaps:[],pollMs:[],maxActors:0,maxSnapshotRecords:0,active:true};
+   const g:G={client:null as unknown as FormalPresenceClient,poll,cookie:'',sent:0,accepted:0,snapshots:0,snapshotBytes:0,gaps:[],pollMs:[],maxActors:0,maxSnapshotRecords:0,active:true,zodiacGaps:[]};
    g.client=new FormalPresenceClient({name:'Dload-'+i,origin,knownDomains:new Set(['town']),visibility:()=> 'visible',
     fetchImpl:async(input,init)=>{
      const headers=new Headers(init?.headers);if(g.cookie)headers.set('cookie',g.cookie);
@@ -108,7 +115,8 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
    assert.equal(new Set(guests.map(g=>g.client.id)).size,target);
    assert(guests.every(g=>g.info?.worldDomain==='town'&&g.info?.worldRevision===0&&g.cookie));
    const start=performance.now(),duration=target===64?fullDuration:4000;
-   const prior=guests.map(g=>({sent:g.sent,accepted:g.accepted,snapshots:g.snapshots,bytes:g.snapshotBytes,gaps:g.gaps.length,pollMs:g.pollMs.length}));
+   const priorText=new Map([...textTraffic].map(([k,v])=>[k,{...v}]));
+   const prior=guests.map(g=>({sent:g.sent,accepted:g.accepted,snapshots:g.snapshots,bytes:g.snapshotBytes,gaps:g.gaps.length,pollMs:g.pollMs.length,zodiacGaps:g.zodiacGaps.length}));
    loop.reset();loop.enable();
    const egress:number[]=[],memory:number[]=[],tiersSeen=new Set<number>();
    while(performance.now()-start<duration){
@@ -118,7 +126,7 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
    }
    loop.disable();
    const diffs=guests.map((g,i)=>({sent:g.sent-prior[i]!.sent,accepted:g.accepted-prior[i]!.accepted,snapshots:g.snapshots-prior[i]!.snapshots,bytes:g.snapshotBytes-prior[i]!.bytes,
-     gaps:g.gaps.slice(prior[i]!.gaps),pollMs:g.pollMs.slice(prior[i]!.pollMs)}));
+     gaps:g.gaps.slice(prior[i]!.gaps),pollMs:g.pollMs.slice(prior[i]!.pollMs),zodiacGaps:g.zodiacGaps.slice(prior[i]!.zodiacGaps)}));
    assert(diffs.every(d=>d.sent>0&&d.accepted>0&&d.snapshots>0));
    assert(guests.every(g=>g.client.onlineCount===target&&g.client.remoteActors().length<=MAX_VISIBLE));
    const sum=(k:'sent'|'accepted'|'snapshots'|'bytes')=>diffs.reduce((n,d)=>n+d[k],0);
@@ -129,7 +137,9 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
     pollHttpHeadersP95Ms:percentile(diffs.flatMap(d=>d.pollMs),.95),
     serverEgressP95BytesPerSecond:percentile(egress,.95),serverEgressMaxBytesPerSecond:Math.max(...egress),
     combinedNodeEventLoopP95Ms:loop.percentile(95)/1e6,combinedNodeRssMaxMiB:Math.max(...memory)/1024**2,
-    maxVisibleActors:Math.max(...guests.map(g=>g.maxActors)),maxSnapshotRecords:Math.max(...guests.map(g=>g.maxSnapshotRecords))};
+    maxVisibleActors:Math.max(...guests.map(g=>g.maxActors)),maxSnapshotRecords:Math.max(...guests.map(g=>g.maxSnapshotRecords)),
+    zodiacGapP95Ms:percentile(diffs.flatMap(d=>d.zodiacGaps),.95),zodiacGapMaxMs:Math.max(0,...diffs.flatMap(d=>d.zodiacGaps)),
+    deliveredTextByKind:[...textTraffic].map(([kind,v])=>({kind,frames:v.frames-(priorText.get(kind)?.frames??0),bytes:v.bytes-(priorText.get(kind)?.bytes??0)})).filter(r=>r.frames>0).sort((a,b)=>b.bytes-a.bytes)};
    stages.push(result);console.log('D_A05_LOAD_STAGE '+JSON.stringify(result));
    if(evidenceDir)await writeFile(join(evidenceDir,'d-a05-real-connection-load-progress.json'),JSON.stringify({stages,requestedFullDurationMs:fullDuration,complete:false},null,2));
   }

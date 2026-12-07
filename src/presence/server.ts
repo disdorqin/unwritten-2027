@@ -15,6 +15,7 @@ import {
   fireworksCooldownMs, fireworksShowMs, fireworksSiteRangeMetres, isFireworksSeed, isFireworksTheme, publicFireworksStand, type FireworksTheme,
 } from './firework-sites.js';
 import { createPresenceEgress } from './egress.js';
+import { shouldPublishSnapshot, type SnapshotPublication } from './snapshot-publication.js';
 import { createUndergroundWaterState, type UndergroundWaterState } from './underground-water-state.js';
 import type { AcceptedUndergroundWaterSnapshot } from '../shared/town-c-water-snapshot-port.js';
 import { createIceThroneAuthority } from './ice-throne-authority.js';
@@ -1802,7 +1803,12 @@ export async function createPresenceServer(options: Options = {}) {
     return {principalId:peer.guestPrincipal,domainId:peer.worldDomain,domainRevision:peer.worldRevision,
       foot:{...foot,yaw:r.yaw*Math.PI*2/65536},now:wallNow()};
   }
-  const zodiacPublishedAt=new WeakMap<Peer,number>();
+  const zodiacCheckedAt=new WeakMap<Peer,number>();
+  const zodiacPublished=new WeakMap<Peer,SnapshotPublication>();
+  // The legacy client expires snapshots at 3500ms. At tier 2 (400ms
+  // ticks), 2000ms + at most one 1000ms check cycle + POLL latency
+  // ordinarily fits that lease; changed payloads retain the old cadence.
+  const zodiacHeartbeatMs=2000;
   function zodiacContact(peer:Peer){
     const context=authenticatedContact(peer);if(!context)return;
     const blocked=options.undergroundRuntime?.blocksMotion(context)===true;
@@ -1812,9 +1818,14 @@ export async function createPresenceServer(options: Options = {}) {
   }
   function publishZodiac(peer:Peer,force=false){
     if(!options.mountedZodiac)return;
-    const time=now();if(!force&&time-(zodiacPublishedAt.get(peer)??-Infinity)<1000)return;
+    const time=now(),lastCheck=zodiacCheckedAt.get(peer);
+    if(!force&&lastCheck!==undefined&&time>=lastCheck&&time-lastCheck<1000)return;
     const c=zodiacContact(peer);if(!c)return;
-    zodiacPublishedAt.set(peer,time);send(peer,JSON.stringify({type:'event',kind:'zodiac-star-runtime',state:options.mountedZodiac.snapshot(c)}));
+    zodiacCheckedAt.set(peer,time);
+    const payload=JSON.stringify({type:'event',kind:'zodiac-star-runtime',state:options.mountedZodiac.snapshot(c)});
+    if(!shouldPublishSnapshot(zodiacPublished.get(peer),payload,time,zodiacHeartbeatMs,force))return;
+    if(send(peer,payload))zodiacPublished.set(peer,{at:time,payload});
+    else zodiacCheckedAt.delete(peer); // Backpressure must not acknowledge a lost state.
   }
   function receiveZodiacAction(peer:Peer,message:Record<string,unknown>){
     if(!options.mountedZodiac||!allowEvent(peer,now())||message.domainRevision!==peer.worldRevision||peer.recordAt===undefined||now()<peer.recordAt||now()-peer.recordAt>cableRidePoseMaxAgeMs)return;
