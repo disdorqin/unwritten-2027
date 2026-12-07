@@ -331,6 +331,7 @@ export class SupportIndex {
     }
     return this.index.remove(id);
   }
+  hasCollider(id: string): boolean { return this.index.value(id) !== undefined; }
   get size(): number { return this.index.size; }
   /** Exact logical counts for local diagnostics; no geometry or player data is exposed. */
   get diagnostics(): SupportDiagnostics {
