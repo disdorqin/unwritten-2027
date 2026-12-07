@@ -103,4 +103,7 @@ HLOD、Meshopt 及 UV2 替代资源原先先核验 GLB/PNG 再让 PC 重新下�
 | A85 | C/D WAIT | 未冻结联合release candidate | A81–84未过 |
 | A86 | 总控 HOLD_RELEASE | 未操作发布 | 仅用户显式许可 |
 
+### A51 旧酒馆原始楼梯与门洞实际V/S往返
+原town三块18资产全部从已有GLB/sidecar重新编译、完整SHA pin（没有重导或替换旧资源）；36341碰撞、49,432,840B原编码V。旧探针贴南墙，实际合法转向需N226.65，E165.65避开楼梯顶左墙；真实原4级外阶+20级内阶，E159/N220.9/H16→室内H16.9→E165.65/N235.3/H21.4→原脚位，42.1m/342帧/零blocked。Node原S与真实WebGL2 run-60fabebbe8ca4d5fb618f40cc35b21a4均通过，8/8路线视角绘制，错域/墙面负例、全原GLB核验、两次挂退V/S/预算/纹理归零。首轮发现1个256B UniformBuffer；按对象身份证实属于GLB解析器共享默认材质，二次进出同一buffer、不增长，不误报为零设备缓存。scratch_removed=true，tsc PASS。c-legacy-tavern-route-receipt.json。仍待D唯一Host真实键鼠/活动、完整酒馆玩法及双访客；C提交可供其消费的合法路线，不签A51/G2全过。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
