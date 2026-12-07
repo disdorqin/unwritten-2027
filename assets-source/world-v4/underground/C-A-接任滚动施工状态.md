@@ -51,4 +51,7 @@ HLOD、Meshopt 及 UV2 替代资源原先先核验 GLB/PNG 再让 PC 重新下�
 ### C-A01 / A11-A17 D固定障碍源50项与双面精确三角网格碰撞能力
 公共SupportIndex新增begin/createTriangleObstacleProvider：分批准备三角索引、水平体高区间裁剪、真实投影多边形圆接触、双面，AABB仅broadphase；v2 sidecar显式obstacles字段、原一次姿态变换、S租约统一注册/清理，绝不发walkable S。保留原洞口与体高间隔，非闭合实体内点包含/连续扫掠保证。独立Trimesh解码50原V、逐源/解码指纹SHA匹配，学院81976原墙三角（已移门四边形）不改。50资产/1184放置全分类：36资产/1165放置实际provider逐租约检查4660个真实面质心/错域/无support，累计1727478三角注册，14装饰/钟面/高位标记共19放置不提升为碰撞。保存c-d-fixed-obstacle-coverage.json；2项新测+85公共回归=87/87 PASS，tsc PASS。此仅证明几何障碍接口兼容，不代表各资产在Host生产选件许可；家具占用、玻璃门窗、舰体密封/内点碰撞和连续扫掠仍需源语义/实际路线与D选择验收。未直接复制D资源，测试只读同机固定worktree。
 
+### C-A01 / A11-A17 剩余66项固定D源分类与逐放置组件复验
+固定registry同一SHA，14 exact/52 dynamic全部逐源及原V解码指纹复核，合计175/175源审查（59 BSP+50障碍+14 exact+52 dynamic，不是175正式准入）。14 exact/249放置，254个真实面高度样本（5 adapter各2面），源顶点最大偏差1.079µm；9结构源244放置仅逐放置单个近水平原面隔离验证，整个lowSupport不擅自提升为承重，保留reachable-face-scope-hold；3固定adapter组件通过、2门槛adapter保留权威部署HOLD。52 dynamic/136放置，50门叶134放置实际闭合网格障碍536次面质心/错域/无承重检查；所有原dynamic.defaultTransform完全匹配compiledTransform且enabled=false/approvedBinding=null，2货运dock不注册部署面。全部隔离租约释放0，tsc及2/2测试PASS；保存c-d-fixed-exact-dynamic-coverage.json。未验证开门扫掠、周边实体全路径、真实Host状态授权。初次测试读取SupportHit错误字段heightH已修正为topH后全部复跑通过。D可复用组件接口及分类凭据，但不得据此跳过现有Host门禁。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。

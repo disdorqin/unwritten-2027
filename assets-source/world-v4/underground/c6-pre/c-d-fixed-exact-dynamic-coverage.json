@@ -1,0 +1,446 @@
+{
+  "source": "D fixed r6 provider packets / registry-candidate.json",
+  "scope": "read-only identity and isolated provider compatibility; no host or movement authority",
+  "C_D_EXACT_COVERAGE": {
+    "rows": [
+      {
+        "assetId": "uw.alien.shared-r2.bulkhead",
+        "placements": 8,
+        "checks": 8,
+        "noFlatFace": 0,
+        "sourceVertexMaxErrorM": 8.004459251803142e-7,
+        "status": "reachable-face-scope-hold"
+      },
+      {
+        "assetId": "uw.alien.shared-r2.cockpit-body",
+        "placements": 4,
+        "checks": 4,
+        "noFlatFace": 0,
+        "sourceVertexMaxErrorM": 8.268242040551702e-7,
+        "status": "reachable-face-scope-hold"
+      },
+      {
+        "assetId": "uw.alien.shared-r2.corr_bay",
+        "placements": 16,
+        "checks": 16,
+        "noFlatFace": 0,
+        "sourceVertexMaxErrorM": 8.489606172425284e-7,
+        "status": "reachable-face-scope-hold"
+      },
+      {
+        "assetId": "uw.alien.shared-r2.entry-frame",
+        "placements": 18,
+        "checks": 18,
+        "noFlatFace": 0,
+        "sourceVertexMaxErrorM": 9.536929435640427e-8,
+        "status": "reachable-face-scope-hold"
+      },
+      {
+        "assetId": "uw.alien.shared-r2.entry-landing",
+        "placements": 18,
+        "checks": 18,
+        "noFlatFace": 0,
+        "sourceVertexMaxErrorM": 6.42582302511066e-8,
+        "status": "reachable-face-scope-hold"
+      },
+      {
+        "assetId": "uw.alien.shared-r2.hab_bay",
+        "placements": 168,
+        "checks": 168,
+        "noFlatFace": 0,
+        "sourceVertexMaxErrorM": 8.028052268311579e-7,
+        "status": "reachable-face-scope-hold"
+      },
+      {
+        "assetId": "uw.space.fleet-r3.aft-dock-apron",
+        "placements": 4,
+        "checks": 4,
+        "noFlatFace": 0,
+        "sourceVertexMaxErrorM": 2.3289971729488124e-7,
+        "status": "reachable-face-scope-hold"
+      },
+      {
+        "assetId": "uw.space.fleet-r3.aft-dock-bulkhead",
+        "placements": 4,
+        "checks": 4,
+        "noFlatFace": 0,
+        "sourceVertexMaxErrorM": 1.348699150464498e-7,
+        "status": "reachable-face-scope-hold"
+      },
+      {
+        "assetId": "uw.space.fleet-r3.cabin-props-refit",
+        "placements": 4,
+        "checks": 4,
+        "noFlatFace": 0,
+        "sourceVertexMaxErrorM": 7.688048983126855e-7,
+        "status": "reachable-face-scope-hold"
+      },
+      {
+        "assetId": "uw.space.weiyang-tremor-r2.airlock-sill",
+        "placements": 1,
+        "checks": 2,
+        "noFlatFace": 0,
+        "sourceVertexMaxErrorM": 4.2649778597322145e-7,
+        "status": "adapter-state-gated-hold"
+      },
+      {
+        "assetId": "uw.space.weiyang-tremor-r2.central-trench-bridge",
+        "placements": 1,
+        "checks": 2,
+        "noFlatFace": 0,
+        "sourceVertexMaxErrorM": 3.814707746542299e-7,
+        "status": "fixed-adapter-component"
+      },
+      {
+        "assetId": "uw.space.weiyang-tremor-r2.hangar-door-sill",
+        "placements": 1,
+        "checks": 2,
+        "noFlatFace": 0,
+        "sourceVertexMaxErrorM": 7.629403816048405e-7,
+        "status": "adapter-state-gated-hold"
+      },
+      {
+        "assetId": "uw.space.weiyang-tremor-r2.plant-entry-landing",
+        "placements": 1,
+        "checks": 2,
+        "noFlatFace": 0,
+        "sourceVertexMaxErrorM": 7.629403816047971e-7,
+        "status": "fixed-adapter-component"
+      },
+      {
+        "assetId": "uw.space.weiyang-tremor-r2.plant-entry-ramp",
+        "placements": 1,
+        "checks": 2,
+        "noFlatFace": 0,
+        "sourceVertexMaxErrorM": 0.0000010789593872807475,
+        "status": "fixed-adapter-component"
+      }
+    ],
+    "assets": 14,
+    "placements": 249,
+    "checks": 254,
+    "adapterChecks": 10,
+    "authority": "none"
+  },
+  "C_D_DYNAMIC_COVERAGE": {
+    "rows": [
+      {
+        "assetId": "uw.sky.academy.door-left",
+        "placements": 1,
+        "checks": 4,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.academy.door-right",
+        "placements": 1,
+        "checks": 4,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.105.door-0",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.105.door-1",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.105.door-2",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.105.door-3",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.105.door-4",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.105.door-5",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.106.door-0",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.106.door-1",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.106.door-2",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.106.door-3",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.106.door-4",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.220.door-0.d-r5-outward",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.246.door-0",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.246.door-1",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.246.door-2",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.246.door-3",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.246.door-4",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.25.door-0",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.25.door-1",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.25.door-10",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.25.door-11",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.25.door-2",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.25.door-3",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.25.door-4",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.25.door-5",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.25.door-6",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.25.door-7",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.25.door-8",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.25.door-9",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.255.door-0",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.255.door-1",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.255.door-2",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.255.door-3",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.255.door-4",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.255.door-5",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.257.door-0",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.257.door-1",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.257.door-2",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.257.door-3",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.257.door-4",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.257.door-5",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.257.door-6",
+        "placements": 2,
+        "checks": 8,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.89.door-0",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.89.door-1",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.89.door-2",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.89.door-3",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.89.door-4",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.sky.dwelling.89.door-5",
+        "placements": 4,
+        "checks": 16,
+        "status": "closed-obstacle-component"
+      },
+      {
+        "assetId": "uw.space.weiyang-tremor-r2.cargo-dock-lower",
+        "placements": 1,
+        "checks": 0,
+        "status": "deployment-authority-hold"
+      },
+      {
+        "assetId": "uw.space.weiyang-tremor-r2.cargo-dock-upper",
+        "placements": 1,
+        "checks": 0,
+        "status": "deployment-authority-hold"
+      }
+    ],
+    "assets": 52,
+    "placements": 136,
+    "closed": 134,
+    "checks": 536,
+    "authority": "none"
+  }
+}
