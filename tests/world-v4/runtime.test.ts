@@ -1595,6 +1595,81 @@ function miniRegistry(opts: { collisionUri: string; quat?: [number, number, numb
   };
 }
 
+test('C-A02 prepared workset abort releases fresh V/S and preserves pre-existing source', async () => {
+  const uri = 'collision/uw.town.town-core.town-fill-pinewood.01.collision.json';
+  const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]) });
+  const reg = miniRegistry({ collisionUri: uri });
+  const other = structuredClone(reg.chunks[0]!);
+  other.chunkId = 'town-target';
+  other.instances[0]!.chunkId = other.chunkId;
+  other.instances[0]!.instanceId = 'target-placement';
+  reg.chunks.push(other);
+  d.loader.index(reg);
+  await d.loader.mountChunk('town-core');
+  const sourceS = d.support.size;
+  const controller = new AbortController();
+  const lease = await d.loader.stageWorkset(['town-core', other.chunkId], controller.signal);
+  assert.equal(lease.ready(), true);
+  assert.ok(d.support.size > sourceS);
+  assert.throws(() => (lease.chunkIds as string[]).push('foreign'));
+  controller.abort();
+  assert.equal(lease.ready(), false);
+  assert.equal(d.support.size, sourceS);
+  assert.equal(d.loader.report().runtime.chunks, 1);
+  const retry = await d.loader.stageWorkset(['town-core', other.chunkId]);
+  assert.equal(retry.ready(), true);
+  lease.release();
+  assert.equal(retry.ready(), true, 'old handle cannot release a new owner');
+  retry.release();
+  assert.equal(d.support.size, sourceS);
+  d.loader.exitDomain('town');
+  assert.equal(d.support.size, 0);
+  assert.equal(d.containers.acquireCount, d.containers.releaseCount);
+});
+
+test('C-A02 explicit domain exit invalidates workset pins without requiring a stale host release', async () => {
+  const uri = 'collision/uw.town.town-core.town-fill-pinewood.01.collision.json';
+  const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]) });
+  d.loader.index(miniRegistry({ collisionUri: uri }));
+  const stale = await d.loader.stageWorkset(['town-core']);
+  assert.equal(stale.ready(), true);
+  d.loader.exitDomain('town');
+  assert.equal(stale.ready(), false);
+  assert.equal(d.support.size, 0);
+  const next = await d.loader.stageWorkset(['town-core']);
+  stale.release();
+  assert.equal(next.ready(), true);
+  next.release();
+  assert.equal(d.support.size, 0);
+  assert.equal(d.containers.acquireCount, d.containers.releaseCount);
+});
+
+test('C-A02 abort during preparation cannot leave a late visual or a blocked re-entry', async () => {
+  const uri = 'collision/uw.town.town-core.town-fill-pinewood.01.collision.json';
+  const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]) });
+  d.loader.index(miniRegistry({ collisionUri: uri }));
+  const real = d.containers.load.bind(d.containers);
+  let unblock!: () => void, entered!: () => void;
+  const wait = new Promise<void>(r => unblock = r);
+  const started = new Promise<void>(r => entered = r);
+  d.containers.load = async (key, opts) => { entered(); await wait; return real(key, opts); };
+  const controller = new AbortController();
+  const pending = d.loader.stageWorkset(['town-core'], controller.signal);
+  const rejected = assert.rejects(pending, /workset blocked|superseded|abort/i);
+  await started;
+  controller.abort();
+  unblock();
+  await rejected;
+  assert.equal(d.support.size, 0);
+  assert.equal(d.loader.report().runtime.chunks, 0);
+  d.containers.load = real;
+  const retry = await d.loader.stageWorkset(['town-core']);
+  assert.equal(retry.ready(), true);
+  retry.release();
+  assert.equal(d.support.size, 0);
+  assert.equal(d.containers.acquireCount, d.containers.releaseCount);
+});
+
 test('R02 real sidecar => mounted with real scene entities and support colliders', async () => {
   const sidecars = new Map([[`collision/uw.town.town-core.town-fill-pinewood.01.collision.json`, pinewoodSidecar]]);
   const d = makeDeps({ sidecars });

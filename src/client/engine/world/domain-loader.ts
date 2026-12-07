@@ -247,6 +247,7 @@ export class DomainLoader {
   private readonly traversalGateIds = new Set<string>();
   private domainGeneration = 0;
   private readonly preparingChunks = new Map<string, symbol>();
+  private readonly worksetReleases = new Map<symbol, () => void>();
   private updateInFlight?: Promise<DomainLoadReport>;
   private visualRecovery?: {controller:AbortController;promise:Promise<ChunkRuntime[]>};
 
@@ -521,7 +522,8 @@ export class DomainLoader {
    * Streaming cannot evict or replace these chunks during preparation. A host
    * must still perform its authoritative transition and protect its source. */
   async stageWorkset(chunkIds: readonly string[], signal?: AbortSignal): Promise<PreparedWorkset> {
-    const ids = [...new Set(chunkIds)];
+    signal?.throwIfAborted();
+    const ids = Object.freeze([...new Set(chunkIds)]);
     if (!ids.length || ids.length !== chunkIds.length) throw new Error('invalid workset');
     const slots = ids.map(id => {
       const slot = this.slots.get(id);
@@ -537,12 +539,16 @@ export class DomainLoader {
     const release = () => {
       if (released) return;
       released = true;
+      signal?.removeEventListener('abort', release);
+      this.worksetReleases.delete(owner);
       for (const id of ids) {
         if (this.preparingChunks.get(id) !== owner) continue;
         this.preparingChunks.delete(id);
         if (!committed && fresh.has(id) && this.slots.get(id)?.generation === generations.get(id)) this.unmountChunk(id);
       }
     };
+    this.worksetReleases.set(owner, release);
+    signal?.addEventListener('abort', release, { once: true });
     const ready = () => !released && !signal?.aborted && ids.every(id => {
       const slot = this.slots.get(id);
       return this.preparingChunks.get(id) === owner && !!slot && slot.generation === generations.get(id)
@@ -560,6 +566,7 @@ export class DomainLoader {
     try {
       for (const slot of slots) {
         signal?.throwIfAborted();
+        if (released) throw new Error('workset superseded');
         const id = slot.chunk.chunkId;
         if (!slot.mounted) {
           fresh.add(id);
@@ -1048,6 +1055,13 @@ export class DomainLoader {
   unmountChunk(chunkId: string): boolean {
     const slot = this.slots.get(chunkId);
     if (!slot) return false;
+    // An explicit retirement invalidates the entire preparation, not just
+    // its local generation. Otherwise stale pins prevent later re-entry.
+    const owner = this.preparingChunks.get(chunkId);
+    if (owner) {
+      this.preparingChunks.delete(chunkId);
+      this.worksetReleases.get(owner)?.();
+    }
     slot.inFlight?.abort();
     slot.generation++;
     if (slot.mounted) {
@@ -1162,7 +1176,7 @@ export class DomainLoader {
     for (const [domain,at] of feet) addHints(domain,at,0);
     for (const at of request.predictedFeet??[]) if (activeDomains.has(at.domainId)) addHints(at.domainId,at,2);
     // Promote P already reached by a current observation without rebuilding.
-    for(const id of currentDesired)this.slots.get(id)?.mounted?.reservation?.setPredicted(false);
+    for(const id of new Set([...currentDesired,...protectedIds]))this.slots.get(id)?.mounted?.reservation?.setPredicted(false);
     const predictedOnly=(id:string)=>!currentDesired.has(id)&&!protectedIds.has(id);
     // One transition per pump; current coverage and local room hints precede predicted work.
     const rankPlan=(a:ResidencyPlan,b:ResidencyPlan)=>Number(!protectedIds.has(a.chunkId))-Number(!protectedIds.has(b.chunkId)) || Number(predictedOnly(a.chunkId))-Number(predictedOnly(b.chunkId)) || (spatialPriority.get(a.chunkId)??4)-(spatialPriority.get(b.chunkId)??4) || tierRank[a.tier]-tierRank[b.tier] || a.distance-b.distance;
