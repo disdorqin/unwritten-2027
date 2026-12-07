@@ -7,6 +7,8 @@ import type {StreamingResources} from './streaming';
 import {createTerrainSelection,createTerrainProvider,assertNewSphereScope,hashPatch,stitchEdges,sharedNativeEdge,
  type Vec,type Region,type Patch,type NativeResource,type TerrainSelection,type TerrainProvider,type Neighbor,type SelectionSnapshot} from './cosmos-selection.generated.js';
 import artifacts from './cosmos-runtime-artifacts.generated.json';
+import {DerivedDataCache} from '../assets/derived-data-cache';
+import {cosmosPatchCacheKey,decodeCosmosPatch,encodeCosmosPatch} from './cosmos-patch-cache';
 
 type Frame={origin:Vec;east:Vec;north:Vec;up:Vec};
 type Planet='red-gravel'|'floating-garden'|'silent-signal';
@@ -40,8 +42,12 @@ export class CosmosTerrainRuntime {
  private preparing=false;
  private readonly frame:Frame;
  private readonly maxBytes:number;
+ private readonly derived?:Pick<DerivedDataCache,'get'|'put'>;
+ private readonly ownedCache?:DerivedDataCache;
+ private cacheHits=0;
+ private workerPatches=0;
  constructor(private readonly opts:{app:Application;support:SupportIndex;streaming:Pick<StreamingResources<unknown>,'scheduleFrameTask'>;
-  domainId:string;planetId:Planet;frame:Frame;material?:Material;maxMeshBytes?:number}){
+  domainId:string;planetId:Planet;frame:Frame;material?:Material;maxMeshBytes?:number;derivedCache?:Pick<DerivedDataCache,'get'|'put'>}){
   assertNewSphereScope(opts.domainId);
   const f=opts.frame;
   if(!Object.values(f).every(validVec)||[f.east,f.north,f.up].some(a=>Math.abs(Math.hypot(...a)-1)>1e-8)
@@ -52,6 +58,9 @@ export class CosmosTerrainRuntime {
   if(!Number.isSafeInteger(this.maxBytes)||this.maxBytes<=0)throw Error('invalid terrain memory budget');
   this.material=opts.material??new StandardMaterial();
   this.ownsMaterial=!opts.material;
+  // Share the existing town derived-data store and its 8MiB global budget.
+  this.ownedCache=!opts.derivedCache&&typeof indexedDB!=='undefined'?new DerivedDataCache({budgetBytes:8*1024*1024}):undefined;
+  this.derived=opts.derivedCache??this.ownedCache;
  }
  private assertOpen(){if(this.closed)throw Error('terrain runtime released')}
  async initialize(){
@@ -76,6 +85,16 @@ export class CosmosTerrainRuntime {
  }
  private async patch(region:Region,generation:number,signal?:AbortSignal){
   signal?.throwIfAborted();this.assertOpen();
+  if(!this.worker)throw Error('terrain worker unavailable');
+  const cacheKey=cosmosPatchCacheKey(this.opts.planetId,region);
+  let cached:ReturnType<typeof decodeCosmosPatch>;
+  try{const bytes=await this.derived?.get(cacheKey);if(bytes)cached=decodeCosmosPatch(bytes,this.opts.planetId,region)}catch{/* optional cache */}
+  signal?.throwIfAborted();this.assertOpen();
+  if(cached){
+   const id={key:cached.patch.key,meshHash:cached.meshHash,generation};
+   this.cacheHits++;
+   return {...cached,generation,ready:{visual:id,support:id}} satisfies NativeResource;
+  }
   const stream='native',base={domainId:this.opts.domainId,planetId:this.opts.planetId,stream};
   const epoch=++this.generation;
   const cancel=()=>{void this.send({...base,op:'cancel',generation:++this.generation}).catch(()=>{})};
@@ -85,6 +104,9 @@ export class CosmosTerrainRuntime {
    signal?.throwIfAborted();this.assertOpen();
    if(!r.ok||r.generation!==epoch||!r.patch||!r.meshHash||key(r.patch.region)!==key(region)||hashPatch(r.patch)!==r.meshHash)throw Error(r.error??'stale/invalid Cosmos patch');
    const p=r.patch,id={key:p.key,meshHash:r.meshHash,generation};
+   this.workerPatches++;
+   try{if(this.derived)await this.derived.put(cacheKey,encodeCosmosPatch(p,r.meshHash))}catch{/* cache failure must not block */}
+   signal?.throwIfAborted();this.assertOpen();
    return {patch:p,meshHash:r.meshHash,generation,ready:{visual:id,support:id}} satisfies NativeResource;
   }finally{signal?.removeEventListener('abort',cancel)}
  }
@@ -136,8 +158,8 @@ export class CosmosTerrainRuntime {
    const resource=await this.patch(region,generation,signal);
    this.selection??=createTerrainSelection(this.opts.domainId,resource.patch.family);
    this.provider??=createTerrainProvider(this.selection);
-   raw=await this.allocate(resource,signal);
    await this.selection.verifyNative(resource);signal?.throwIfAborted();
+   raw=await this.allocate(resource,signal);
    const neighbors:Neighbor[]=coarse.flatMap(c=>{const n=this.get(c).resource,edge=sharedNativeEdge(resource.patch,n.patch);return edge?[{edge:edge.edge,coarse:n,coarseEdge:edge.coarseEdge}]:[]});
    if(!neighbors.length)return {resource};
    const patch=stitchEdges(resource.patch,neighbors.map(n=>({...n,coarse:n.coarse.patch}))).patch,meshHash=hashPatch(patch),id={key:patch.key,meshHash,generation};
@@ -173,6 +195,7 @@ export class CosmosTerrainRuntime {
  restore(parent:CosmosPrepared,restitch:CosmosPrepared[],occupants:number,signal?:AbortSignal){return this.transaction([parent,...restitch],s=>s.restoreParent(parent.resource,restitch.map(h=>h.resource),occupants),signal)}
  query(direction:Vec){return this.closed?undefined:this.provider?.query(direction)}
  discard(handle:CosmosPrepared){this.drop(this.get(handle,'staged'))}
+ get cacheDiagnostics(){return {hits:this.cacheHits,workerPatches:this.workerPatches}}
  get revision(){return this.selection?.currentRevision()??0}
  get bytes(){return [...this.prepared.values()].reduce((n,p)=>n+p.bytes,0)}
  get active(){return [...this.prepared.values()].filter(p=>p.state==='active').length}
@@ -182,7 +205,7 @@ export class CosmosTerrainRuntime {
   if(this.closed)return;
   this.closed=true;
   for(const p of [...this.prepared.values()])this.drop(p);
-  this.provider?.dispose();if(this.ownsMaterial)this.material.destroy();
+  this.provider?.dispose();this.ownedCache?.close();if(this.ownsMaterial)this.material.destroy();
   try{if(this.worker){const r=await this.send({op:'release',domainId:this.opts.domainId,stream:'lifecycle',generation:++this.generation});if(!r.ok||!r.released||r.ownedCacheBytes!==0)throw Error('worker release not acknowledged')}}finally{this.stopWorker()}
  }
 }
