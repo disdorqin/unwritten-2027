@@ -12,6 +12,12 @@ import {createGearMotion,gearOperationPose} from '../../../tools/asset-pipeline/
 import {createRampMotion,rampOperationPose,foldOperationPose} from '../../../tools/asset-pipeline/import-source/sky-space-core/ramp-motion.ts';
 import {Vec,Quaternion as Q,reframe,vec3} from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/spatial/index.ts';
 import type {FrameState,Vec3} from '../../../tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/spatial/index.ts';
+import {THRESHOLD_MISSION_REV,openThresholdMission,advanceThresholdMission,confirmThresholdMission,recoverThresholdMission,proposeThresholdCampaign} from '../../../tools/asset-pipeline/import-source/sky-space-core/threshold-mission.ts';
+import type {ThresholdMissionIdentity,ThresholdMissionSession,ThresholdCapture,ThresholdCaptureReadback} from '../../../tools/asset-pipeline/import-source/sky-space-core/threshold-mission.ts';
+import {THRESHOLD_GRAPH,THRESHOLD_PROOF,THRESHOLD_ASSET,createThresholdExpeditionCatalog} from '../../../tools/asset-pipeline/import-source/sky-space-core/expedition-threshold-interlocks.ts';
+import {MISSION_REV} from '../../../tools/asset-pipeline/import-source/sky-space-core/mission-session.ts';
+import {assistedPilot} from '../../../tools/asset-pipeline/import-source/sky-space-core/combat.ts';
+import type {ENH} from '../../../tools/asset-pipeline/import-source/sky-space-core/system.ts';
 const B='assets-source/world-v4/review-d6-pre/',read=(p:string)=>JSON.parse(fs.readFileSync(p,'utf8')),sha=(p:string)=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 test('threshold-v2 exact accepted controller foot replay on real berth/X01 full voyage, one tick timeline',()=>{
  const site='candidate-x01',role='expedition';
@@ -44,6 +50,9 @@ test('threshold-v2 exact accepted controller foot replay on real berth/X01 full 
  const g=createSystem(model);transit=createStowedTransit(g,c);station=createBerthTransit(g,env);
  let tick=0,s:Flight=newFlight(role,0),local:FrameState=station.pose('depart',0,0,1740),folded=true,gearFraction=0,rampFraction=0;
  const events:any[]=[];let constraintTicks=0,freeTicks=0,gearTicks=0,rampTicks=0,foldTicks=0,contactTicks=0,alignmentTicks=0;
+ const permit={device:'pc',scope:'offline-candidate',allow:true} as const;
+ const selectionDigest=sha(B+'registry-candidate.json');
+ let mission:ThresholdMissionSession|undefined,missionEvents=0,firstCombatTick=0,lastCombatTick=0;
  function evt(kind:string){events.push({kind,tick,gearFraction,rampFraction,folded,frame:local.frame,position:local.position});}
  function constraint(direction:'depart'|'arrive'){
   assert(station.exactEndpoint(local,direction==='depart'?'base':'top'));assert(folded&&gearFraction===0&&rampFraction===0);
@@ -66,7 +75,15 @@ test('threshold-v2 exact accepted controller foot replay on real berth/X01 full 
   s={...s,tick,phase:'flight',body:reframe(g,local,SYSTEM,tick*DT)};
   const start=tick;
   for(const [i,w] of waypoints.entries()){
-   let n=0;while(!reached(g,s,w)&&n++<500000){s=stepFlight(g,s,guidance(g,s,w));assert.equal(s.phase,'flight',JSON.stringify({i,tick:s.tick,stats:transit.stats(),local:reframe(g,s.body,siteFrame(site),s.tick*DT)}));assert(s.fuel>0);}
+   let n=0;while(!reached(g,s,w)&&n++<500000){s=stepFlight(g,s,guidance(g,s,w));assert.equal(s.phase,'flight',JSON.stringify({i,tick:s.tick,stats:transit.stats(),local:reframe(g,s.body,siteFrame(site),s.tick*DT)}));assert(s.fuel>0);
+    if(mission?.combat.battle.outcome==='active'){
+     const bt=mission.combat.battle.tick+1;
+     const result=advanceThresholdMission(mission,{missionId:mission.identity.header.missionId,tick:bt,pilot:assistedPilot(mission.combat.battle)},s.tick);
+     mission=result.session;missionEvents+=result.events.length;
+     if(!firstCombatTick)firstCombatTick=s.tick;lastCombatTick=s.tick;
+     assert(result.events.every(e=>e.hostTick===s.tick));
+    }
+   }
    assert(n<500000,'waypoint timeout '+i);
   }
   tick=s.tick;freeTicks+=tick-start;local=reframe(g,s.body,waypoints.at(-1)!.frame,tick*DT);
@@ -95,6 +112,8 @@ test('threshold-v2 exact accepted controller foot replay on real berth/X01 full 
  }
  const root=enhToLocal(c.rootENH),hover=Vec.add(root,vec3(0,.1,0));
  evt('original-berth');constraint('depart');foldRamp(false);
+ const identity:ThresholdMissionIdentity={revision:THRESHOLD_MISSION_REV,graphRevision:THRESHOLD_GRAPH,sourceProofDigest:THRESHOLD_PROOF,selectionDigest,departureEventId:'x01-berth-exit-1740',generation:1,departureRevision:4,header:{revision:MISSION_REV,missionId:'x01-defense-v2',owner:'guest-a',shipId:'expedition-01',role:'expedition',mode:'defense',seed:'D-F4-42',departureFlightTick:tick}};
+ mission=openThresholdMission(identity,permit);
  const initial={...s,tick,phase:'flight' as const,body:reframe(g,local,SYSTEM,tick*DT)};
  flight(transit.route(initial,'out'));align(hover,vec3(.08,.06,.08));moveGear('deploy');moveContact('contact');moveRamp('deploy');
  // Replay measured central foot points, not a wait window or predicted
@@ -122,8 +141,39 @@ test('threshold-v2 exact accepted controller foot replay on real berth/X01 full 
  align(station.top,vec3(.8,.8,.8));foldRamp(true);constraint('arrive');
  assert(station.exactEndpoint(local,'base'));assert.equal(freeChecks,freeTicks);assert.equal(transit.stats().denied,0);
  const bad={...s.body,frame:DOCK,position:station.base,orientation:Q.IDENTITY,velocity:Vec.ZERO,angularVelocity:Vec.ZERO};
- const b=reframe(g,bad,SYSTEM,tick*DT);assert(!station.freeClear({role,tick,start:b,end:b}));
+ const badCapture=reframe(g,bad,SYSTEM,tick*DT);assert(!station.freeClear({role,tick,start:badCapture,end:badCapture}));
  assert.throws(()=>createPrecisionAlignment({...local,velocity:vec3(5,0,0)},station.base,Q.IDENTITY,{min:Vec.sub(station.base,vec3(1,1,1)),max:Vec.add(station.base,vec3(1,1,1))},tick,20));
  assert.equal(tick,freeTicks+constraintTicks+gearTicks+rampTicks+foldTicks+contactTicks+alignmentTicks+boardingWalkTicks);
+ assert.equal(mission.combat.battle.outcome,'victory');assert(mission.combat.battle.playerHits>0);
+ assert.equal(firstCombatTick,identity.header.departureFlightTick+1);
+ assert.equal(lastCombatTick,identity.header.departureFlightTick+mission.combat.battle.tick);
+ const catalog=createThresholdExpeditionCatalog(selectionDigest,THRESHOLD_PROOF),datum=catalog.base.berthENH;
+ const b:ThresholdCapture={eventId:'x01-return-'+tick,missionId:identity.header.missionId,owner:identity.header.owner,shipId:identity.header.shipId,hostTick:tick,generation:1,revision:9,graphRevision:THRESHOLD_GRAPH,selectionDigest,sourceProofDigest:THRESHOLD_PROOF,departureEventId:identity.departureEventId,visualLeaseId:'return-v',supportLeaseId:'return-s'};
+ const readback:ThresholdCaptureReadback={...b,flight:{...s,tick,phase:'docked',body:local,foot:null,site:null},berthLeaseReady:true,exactHullCapture:true,hatchClosed:true,pressureSafe:true,allOccupantsOnboard:true,
+ assembly:{shipId:b.shipId,actorId:b.owner,tick,generation:b.generation,revision:b.revision,graphRevision:b.graphRevision,selectionDigest,sourceProofDigest:THRESHOLD_PROOF,role:'expedition',site:'candidate-x01',stance:'berth',localDatum:datum,selectedShipLeaseReady:true,exactPoseVerified:true,sweptHullClear:true,hatch:'closed',pressureEqualized:true,gearFraction:gearFraction as 0,rampFraction:rampFraction as 0,foldFraction:folded?1:0,moving:false,sweepClear:true,occupancyComplete:true,controlOwner:null,supportedWalkRoute:false,occupants:[{id:b.owner,place:'cockpit',acceptedFootENH:datum.map((v,i)=>v+catalog.base.cockpitFootENH[i]!-catalog.base.contactENH[i]!) as ENH,footFrame:'station-assembly-enh',acceptedFootSupportReady:true}],threshold:{shipId:b.shipId,generation:b.generation,revision:b.revision,assetId:THRESHOLD_ASSET.assetId,assetRevision:THRESHOLD_ASSET.revision,visualSha256:THRESHOLD_ASSET.visualSha256,supportSha256:THRESHOLD_ASSET.supportSha256,visualLeaseId:b.visualLeaseId,supportLeaseId:b.supportLeaseId,visualReady:true,supportReady:true,visualRootENH:datum,supportRootENH:datum,visualYawRadians:0,supportYawRadians:0,frame:'station-assembly-enh'}}};
+ let negative=0;const reject=(fn:()=>unknown)=>{assert.throws(fn);negative++;};
+ const readHost=()=>readback;
+ const completed=confirmThresholdMission(mission,b,readHost,permit);
+ assert.equal(completed.battle.outcome,'returned');
+ assert.deepEqual(recoverThresholdMission(identity,JSON.parse(JSON.stringify(completed.journal)),readHost,permit).battle,completed.battle);
+ for(const patch of [{sourceProofDigest:'0'.repeat(64)},{departureEventId:'wrong'},{generation:2},{revision:4},{visualLeaseId:'return-s'},{supportLeaseId:'old'},{hostTick:tick-1},{selectionDigest:'f'.repeat(64)},{graphRevision:'d19-real-berth-x01-offline-v1'}]){
+  reject(()=>confirmThresholdMission(mission!,{...b,...patch} as ThresholdCapture,readHost,permit));
+ }
+ for(const patch of [{occupancyComplete:false},{pressureEqualized:false},{gearFraction:1},{rampFraction:1},{foldFraction:0},{hatch:'open'},{controlOwner:'other'},{occupants:[]}]){
+  reject(()=>confirmThresholdMission(mission!,b,()=>({...readback,assembly:{...readback.assembly,...patch}} as ThresholdCaptureReadback),permit));
+ }
+ for(const patch of [{visualReady:false},{supportReady:false},{visualSha256:'0'.repeat(64)},{supportSha256:'0'.repeat(64)},{visualRootENH:[0,0,0]},{frame:'candidate-x01-chart-enh'}]){
+  reject(()=>confirmThresholdMission(mission!,b,()=>({...readback,assembly:{...readback.assembly,threshold:{...readback.assembly.threshold,...patch}}} as ThresholdCaptureReadback),permit));
+ }
+ reject(()=>recoverThresholdMission({...identity,selectionDigest:'f'.repeat(64)},completed.journal,readHost,permit));
+ const malformed=JSON.parse(JSON.stringify(completed.journal));delete malformed.combat.capture.eventId;
+ reject(()=>recoverThresholdMission(identity,malformed,readHost,permit));
+ const mutable={...b};const guarded=confirmThresholdMission(mission,mutable,frozen=>{assert(Object.isFrozen(frozen));mutable.eventId='forged';return readback;},permit);assert.equal(guarded.journal.capture!.eventId,b.eventId);
+ const priorCampaign={wins:['escort' as const],completed:['prior-escort'],unlockProposed:false};
+ let calls=0;const proposed=proposeThresholdCampaign(identity,completed.journal,()=>{calls++;return readback;},priorCampaign,permit);
+ assert.equal(calls,1);assert.equal(proposed.intent?.authority,null);assert.equal(proposed.intent?.idempotencyKey,'guest-a:candidate:weiyang-pve-complete');
+ assert.equal(proposed.intent?.visualLeaseId,b.visualLeaseId);assert.equal(proposed.intent?.sourceProofDigest,THRESHOLD_PROOF);
+ assert.equal(proposeThresholdCampaign(identity,completed.journal,readHost,proposed.campaign,permit).intent,null);
+ console.log('D22_THRESHOLD_MISSION '+JSON.stringify({mission:identity.header.missionId,graphRevision:THRESHOLD_GRAPH,selectionDigest,sourceProofDigest:THRESHOLD_PROOF,departureTick:identity.header.departureFlightTick,firstCombatTick,lastCombatTick,combatTicks:mission.combat.battle.tick,combatEvents:missionEvents,hits:mission.combat.battle.playerHits,captureTick:tick,body:local.position,negative,returned:completed.battle.outcome,replay:true,singleRead:true,proposalOnly:true,actualFlightClock:true,combatSpatialCoupling:false,hostReadbackFixture:true,liveHost:false,mountAllowed:false}));
  console.log('D19_THRESHOLD_VOYAGE '+JSON.stringify({role,site,sourceFiles:files.size,tick,freeTicks,freeChecks,constraintTicks,alignmentTicks,gearTicks,rampTicks,foldTicks,contactTicks,boardingWalkTicks,maxFootDeltaM,maxFootStepM,actualFootReplaySha256:actual.feetSha256,thresholdVisualSha256:threshold.sha256,thresholdSupportSha256:threshold.sidecarSha256,unchangedExteriorEnvelope:true,events,remainingFuel:s.fuel,actualGeometryBound:true,stationEnvelopeM:station.exclusion,stats:transit.stats(),sameExactBerth:true,groundWalkingLive:false,authorityFixtureOnly:true,admittedPlanetGeometryConditional:true,candidateOnly:true,mountAllowed:false}));
 });

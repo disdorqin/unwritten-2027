@@ -1,0 +1,53 @@
+{
+  "schema": "uw.d22.threshold-mission.v1",
+  "graphRevision": "d19-real-berth-x01-threshold-v2",
+  "sourceProofDigest": "c24fa13522345544f4838fcc73820cf7f6efd640b4deca2d85354f343906455d",
+  "selectionFixtureDigest": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "actualFlight": {
+    "ticks": 154280,
+    "sourceFiles": 247,
+    "freeTicks": 149274,
+    "nearTicks": 5936,
+    "denied": 0,
+    "boardingFootReplay": 926,
+    "exactBerth": {
+      "x": 18,
+      "y": -6,
+      "z": -188
+    }
+  },
+  "defense": {
+    "departureTick": 1800,
+    "firstCombatTick": 1801,
+    "lastCombatTick": 2424,
+    "ticks": 624,
+    "events": 512,
+    "hits": 32,
+    "captureTick": 154280,
+    "returned": true
+  },
+  "capture": {
+    "sourceAndSelectedDigestSeparate": true,
+    "exactThresholdVisualSupportLease": true,
+    "occupancyAndStowedAssembly": true,
+    "trustedHeaderAndDepartureBinding": true,
+    "singleHostRead": true,
+    "journalReplay": true,
+    "idempotentIntent": true,
+    "negative": 25
+  },
+  "regression": {
+    "tests": 6,
+    "passed": 6,
+    "failed": 0,
+    "strictAdapterTypes": true
+  },
+  "limits": [
+    "Shared actual offline flight tick; combat has separate spatial arena and assisted controls, not coupled collision/flight dynamics.",
+    "Host capture/assembly/occupant leases are trusted test readbacks, not real network or live PlayCanvas player.",
+    "Existing assisted escort completion is a campaign fixture, not actual granted reward.",
+    "No new authority or permission; host CAS and trusted durable journal still required."
+  ],
+  "authority": null,
+  "mountAllowed": false
+}
