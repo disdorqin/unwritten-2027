@@ -23,7 +23,9 @@ test('D-A02 original mounted policy: two live visitors, keyboard/touch and input
     domain:d,revision:s.presence.domainRevisionValue,restored:s.presence.restoredWorldFoot,pose:{...f},backend:s.host.backend,
     ready:s.loader.hasTraversableChunkAt(d,f.east,f.north,f.height+.12)&&!!s.support.query({east:f.east,north:f.north,heightH:f.height+.12,maxDrop:.24,domainId:d}),
     remotes:s.presence.remoteActors().map((v:any)=>({...v})),active:s.input.state.active,
-    locked:s.presence.legacyTransportLocked,world:s.loader.report().runtime};
+    locked:s.presence.legacyTransportLocked,world:s.loader.report().runtime,
+    environment:s.townEnvironment,weather:s.presence.townEnvironment?.weather,night:s.presence.townEnvironment?.night,
+    fog:{type:s.host.app.scene.fog.type,start:s.host.app.scene.fog.start,end:s.host.app.scene.fog.end}};
  });
  let evidence:any={};
  try{
@@ -31,7 +33,11 @@ test('D-A02 original mounted policy: two live visitors, keyboard/touch and input
   await expect.poll(async()=>{const x=await info(pa);return !!(x?.ready&&x.status==='connected'&&x.restored&&x.pose.grounded)},{timeout:50000}).toBe(true);
   await pb.goto('/?name=D原权威乙',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const x=await info(pb);return !!(x?.ready&&x.status==='connected'&&x.remotes.length===1&&x.restored)},{timeout:50000}).toBe(true);
+  await expect.poll(async()=>{const x=await info(pa),y=await info(pb);return !!(x?.environment&&y?.environment&&x.weather?.startedAt===y.weather?.startedAt&&x.environment.weather===x.weather.weather&&y.environment.weather===y.weather.weather)},{timeout:18000}).toBe(true);
   const aa=(await info(pa))!,bb=(await info(pb))!;
+  expect(aa.fog.type).toBe('linear');expect(bb.fog.type).toBe('linear');
+  expect(aa.fog.end).toBeGreaterThan(aa.fog.start);expect(bb.fog.end).toBeGreaterThan(bb.fog.start);
+  expect(Math.abs(aa.environment.fogFar-aa.fog.end)).toBeLessThan(.001);expect(Math.abs(bb.environment.fogFar-bb.fog.end)).toBeLessThan(.001);
   evidence.before={aa,bb};expect(aa.clientLed&&bb.clientLed).toBe(true);
   expect(aa.domain).toBe('town');expect(bb.domain).toBe('town');expect(aa.id).not.toBe(bb.id);
   expect(aa.revision).toBe(0);expect(bb.revision).toBe(0);

@@ -39,6 +39,7 @@ import { AdaptiveStreamingBudget, predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
 import { closedPreparationId, loadClosedPreparation, prepareClosedSelection } from './world/closed-candidate-intake';
 import {prepareClosedSkyCoreVisual} from './world/closed-sky-core-visual';
+import {createTownEnvironmentHost} from './world/town-environment-host';
 import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
 import {loadFullClosedHlod,prepareFullClosedHlod} from './world/closed-full-hlod-intake';
 import { loadClosedHlod, preparePreferredClosedHlod } from './world/closed-hlod-intake';
@@ -84,6 +85,7 @@ interface SliceState {
   shaderWarmup: ShaderWarmupResult | null;
   deviceRecovery: {phase:'ready'|'lost'|'rebuilding'|'failed';generation:number;expected:number;rebuilt:number;cancelledFresh:string[]};
   /** Explicit local closed-resource preparation; never an authority grant. */
+  townEnvironment?: ReturnType<ReturnType<typeof createTownEnvironmentHost>['current']>;
   closedPreparation?: {status: 'preparing' | 'prepared' | 'rejected'; progress?:unknown; result?: Awaited<ReturnType<typeof prepareClosedSelection>>; residual?: number; error?: string};
 }
 
@@ -235,6 +237,8 @@ async function main(): Promise<void> {
     const sampler = new FrameSampler(host.app);
     host.deferCleanup(() => sampler.destroy());
     const camera = setupCamera(host);
+    const townEnvironmentHost=createTownEnvironmentHost(host.app,camera);
+    host.deferCleanup(townEnvironmentHost.reset);
 
     const loader = new DomainLoader({
       app: host.app,
@@ -1041,6 +1045,13 @@ async function main(): Promise<void> {
       // The legacy clients interpolate accepted transport snapshots for V
       // only. Local walk simulation and Presence publication keep pose.
       applyWalkCamera(camera, presence.legacyTransportPresentation ?? pose, 'first');
+      // Do not contaminate closed resource diagnostics or another world's look.
+      if(frame%6===0){
+        const scope=loader.getSpatialScopeAt(presence.currentDomain,pose.east,pose.north,pose.height);
+        townEnvironmentHost.apply(presence.townEnvironment,presence.currentDomain,pose,
+          !params.has('prepare')&&worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!transportLocked&&!!scope,scope?.roomId);
+        state.townEnvironment=townEnvironmentHost.current();
+      }
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
         worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
       winchInput.update();

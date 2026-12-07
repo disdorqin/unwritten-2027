@@ -43,6 +43,7 @@ import {
 } from '../../../../tools/voxel-tavern/town-blockout/world-domain-transfer-client';
 import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
 import { createCableTransportBridge } from './cable-transport-bridge';
+import {createTownEnvironmentBridge} from './town-environment-bridge';
 import { createUndergroundMotionBridge } from './underground-motion-bridge';
 import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../shared/underground-protected-wire';
 import { sameWinchOffer,type WinchOffer } from './underground-winch-wire';
@@ -157,6 +158,7 @@ export class FormalPresenceClient {
   private protectedTransportDomains = new Set<string>();
   private undergroundMotionSupported=false;
   private readonly undergroundMotion:ReturnType<typeof createUndergroundMotionBridge>;
+  private readonly environment:ReturnType<typeof createTownEnvironmentBridge>;
 
   private status: PresenceStatus = 'idle';
   private socket: WebSocketLike | undefined;
@@ -214,6 +216,7 @@ export class FormalPresenceClient {
     // "Illegal invocation" in real browsers (works only in test doubles).
     this.fetchImpl = options.fetchImpl ?? fetch.bind(globalThis);
     this.now = options.now ?? (() => performance.now());
+    this.environment=createTownEnvironmentBridge(this.now,message=>this.sendEvent(message));
     this.visibility = options.visibility ?? (() => document.visibilityState);
     this.knownDomains = options.knownDomains ?? new Set([defaultDomain]);
     this.guestHandshake = createPersistentGuestHandshake(this.fetchImpl as typeof fetch);
@@ -422,6 +425,7 @@ export class FormalPresenceClient {
   }
 
   private teardown(graceful: boolean): void {
+    this.environment.disconnect();
     this.legacyTransport.disconnect();
     this.undergroundMotion.disconnect();
     this.cable.disconnect();
@@ -460,7 +464,10 @@ export class FormalPresenceClient {
     this.receiveSnapshot(data);
   }
 
+  get townEnvironment(){return this.environment.snapshot();}
+
   private receiveMessage(message: Record<string, unknown>): void {
+    if(this.haveId&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined))this.environment.receive(message);
     if (message.type === 'world-domain-transfer-result') {
       const result = this.transfer.receive(message, reply => {
         const registration = wireDomains.get(reply.domain);
@@ -636,6 +643,7 @@ export class FormalPresenceClient {
     this.protectedTransportDomains = new Set(message.persistentGuest === true && Array.isArray(protectedDomains) ? protectedDomains : []);
     if(!this.cable.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.cableRideSupported===true,message.cableRide,this.restoredFoot)){this.recoverAuthority();return;}
     this.haveId = true;
+    this.environment.join(message);
     this.undergroundMotionSupported=message.persistentGuest===true&&message.undergroundMotionSupported===true;
     this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported,true);
     if(this.cable.locked()||this.undergroundMotion.locked())this.publishReady=false;
@@ -734,6 +742,7 @@ export class FormalPresenceClient {
       this.recoverAuthority();
       return;
     }
+    this.environment.update();
     this.sendPose(dt);
   }
 
