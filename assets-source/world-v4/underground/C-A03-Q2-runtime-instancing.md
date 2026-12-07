@@ -1,0 +1,7 @@
+# C-A03 Q2实际静态实例化消费 / 2026-12-07
+固定Q2 a31ba12ac / a43185d7b，原 buildInstancingPlan 不改（输入适配E/H/N给其X/Z边界规则）。src/client/engine/rendering/static-instancing.ts 是公共PlayCanvas消费层；DomainLoaderDeps.enableStaticInstancing=true 显式候选准入，默认false，D Host不替写。只优化 repeated-static、同块同cell同room/layer、相同实际mesh/material/layers/mask/shadow flags 的组；动态、anchor、透明/alpha-test、lightmap、skin/morph、参数覆写、负/非均匀缩放/剪切、其他组件、边界保留原路径。不改变S、语义根和资源所有权。真实buffer与representative meshInstance绑定，组AABB保守，回滚/LOD换代/退出先恢复原组件再释放buffer。
+首次WebGL像素差异未通过，确认PlayCanvas 2.24.3固定 GLSL/WGSL transformInstancingVS 返回 matrix_model * instance matrix；改用inverseRepresentative * world。同版本 normalCore 对实例化仅用model upper 3x3，因此限制实际正交均匀缩放，不自写Shader。未覆盖非均匀实例交Q2。
+最终受管验证 run-52abe8bac31b427ba837fd53e91da1f7（scratch_removed=true）：真实WebGL2 ANGLE Vulkan SwiftShader软件后端，原mine-m1真实GLB HTTP，320x180三视角，baseline/optimized draw calls 312/286、283/257、339/313，三幅各57600像素逐像素一致；607 S相同、释放0。不是RTX4060或手机性能证明；未测WebGPU、真实硬件或全图像素。
+run-a8981f29f4fb4b5bafb1ed6f1f204cfd（scratch_removed=true）：94块3533根9017 S，实际109组、672语义实例；优化子集1862→440 MeshInstance提交单元（减少1422），矩阵buffer总119168B，实际buffer在释放后不在device.buffers；所有容器/S/实例归零。NullGraphicsDevice无实际GPU画面与draw数。首件路线、Cosmos IndexedDB一并回归PASS。
+命令：python -B 'D:/computer learning/vibe_coding/codex_mcp/tools/managed_temp.py' run --disposable --max-gib 1 -- node --import tsx --test tests/world-v4/underground/instancing-pixels.test.mjs
+另c-p01-runtime.test.mjs 全量回归。主工程tsc PASS。后续Q2非均匀法线/真正硬件、HLOD/光照消费，D按总控批准启用候选flag。
