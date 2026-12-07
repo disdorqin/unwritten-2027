@@ -1,0 +1,15 @@
+# C-A 接任滚动施工状态 — 2026-12-07
+
+本线 v4-underground / .worktrees/window-c。接任源 316cf5bae（含 AB 3a6d7fb70），正常合并 f884761e；保全未跟踪资产，不重新安装。以下均指已验证范围，非收工宣告。
+
+| 工包 | 状态与已落盘提交 | 剩余真实施工 |
+|---|---|---|
+| C-A01 | 7ec378658 修正旋转踏面接触与域作用域；D 两栋六门原资产完整往返。841e08633 精确三角面所有权、工作集空间作用域，81/81公共回归 | D 正式Host实际动态状态、跨域入口/返程与作用域联验；已验证原几何不改 |
+| C-A02 | 8c9b8df5d 真正DomainLoader工作集；c70d1e779 原Cosmos运行时适配器，真实Chrome补跑PASS | UW-WP完整统一分区、独立V/S/P/N预算及调度、实际IndexedDB派生缓存消费、GPU恢复、chart/annulus/POI与D Host接线 |
+| C-A03 | 原AB渲染消费路径继承；Q2最新已知 a31ba12ac / a43185d7b | 审核并消费Q2真实Shader、实例化、HLOD、光照与RUM适配器；不能把NullGraphicsDevice验收写成GPU性能 |
+| C-A04 | 8c9b8df5d 首件及全闭合94区块；真实HTTP/GLB/PNG+V/S全部挂载释放。D 3d17148ec 已接收，dfb70aecf 已消费stageWorkset | 原合法入口及返程、原墙互斥开口、动态活动/权限、全域实际可走路线、D固定住宅正式接入，完整多人验收。全闭合选件不是全量可玩完工 |
+| C-A05 | 尚未达到终验门槛 | 联合真实Host、实际GPU画面与性能、内存/设备恢复、全部旧玩法与回滚验收 |
+
+最新Chrome受管证据 run-28d37cd3f01a42279db4ce15e2e706ba：94块、3533实例、9017碰撞体，首件9块322实例1027碰撞体，两路线5108帧、584.2308m零阻挡；退出V/S与容器引用归零。Cosmos 1→4→1→0，S最大偏差0.0599mm，P95队列1ms/超预算0。临时scratch已正常删除。没有GPU实测声明。
+
+工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
