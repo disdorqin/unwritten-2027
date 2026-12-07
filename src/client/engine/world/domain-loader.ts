@@ -110,6 +110,8 @@ export interface DomainLoaderDeps {
   maxLod?: number;
   /** Explicit candidate opt-in until hardware/pixel parity admission. */
   enableStaticInstancing?: boolean;
+  /** Explicit preselected static replacement member IDs excluded from instance clusters. */
+  preferStaticReplacementMembers?:readonly string[];
   /** Optional encoded V/S + speculative admission limits for pinned content. */
   worksetBudget?: WorksetBudgetLimits;
   /** Explicit cap on added native RGBA16F offline lightmap allocations. */
@@ -223,6 +225,7 @@ export class DomainLoader {
   private readonly partition = new WorldPartitionIndex();
   private readonly worksetBudget?:WorksetBudget;
   private lightmapTextureBytes=0;
+  private readonly preferredReplacementMembers:ReadonlySet<string>;
   get lightmapDecodedTextureBytes(){return this.lightmapTextureBytes}
   private readonly indexedAssetDigests = new Map<string, string>();
   private readonly maxLod: number;
@@ -240,6 +243,7 @@ export class DomainLoader {
 
   constructor(private readonly deps: DomainLoaderDeps) {
     this.maxLod = deps.maxLod ?? 2;
+    this.preferredReplacementMembers=new Set(deps.preferStaticReplacementMembers??[]);
     this.worksetBudget=deps.worksetBudget?new WorksetBudget(deps.worksetBudget):undefined;
     if(deps.maxLightmapTextureBytes!==undefined&&(!Number.isSafeInteger(deps.maxLightmapTextureBytes)||deps.maxLightmapTextureBytes<0))throw Error('invalid lightmap texture budget');
     this.maxInstancesPerFrame = Math.max(1, Math.floor(deps.maxInstancesPerFrame ?? 4));
@@ -471,7 +475,7 @@ export class DomainLoader {
     try {
       await this.buildTier(slot, staged, controller.signal, generation);
       if(this.deps.enableStaticInstancing&&!slot.blocked.length)
-        staged.instancing=await stageStaticInstancing(this.deps.app,slot.chunk,staged.roots,controller.signal,()=>this.yieldFrame());
+        staged.instancing=await stageStaticInstancing(this.deps.app,slot.chunk,staged.roots,controller.signal,()=>this.yieldFrame(),this.preferredReplacementMembers);
 
       if (controller.signal.aborted || generation !== slot.generation || resourceIdentity!==stableRecord(this.deps.resourceIdentity?.()??{})) {
         throw new LoadCancelledError(`mount ${chunkId} superseded`);
@@ -564,7 +568,8 @@ export class DomainLoader {
   /** Optional exact static parent V. An explicit warm callback must certify
    * draw readiness before selection; it may render the staged parent during
    * an isolated loading frame. All original semantic roots and S stay live.
-   * Never apply to a tier already instanced or room/layer-scoped. */
+   * Disjoint instance clusters may coexist; overlapping member ownership
+   * and room/layer scope are rejected. */
   async prepareHlodGroup(group:HlodGroup,warm:(parent:Entity,signal:AbortSignal)=>Promise<boolean>,signal?:AbortSignal):Promise<HlodLease>{
     if('lightmap' in group)throw Error('offline lightmap requires explicit lighting policy');
     return this.prepareStaticReplacement(group,warm,signal);
@@ -591,7 +596,7 @@ export class DomainLoader {
     group=structuredClone(group);
     const slot=this.slots.get(group.chunkId),tier=slot?.mounted;
     if(!slot||!tier||slot.inFlight||slot.state!=='mounted'||tier.lod!==0||slot.chunk.domainId!==group.domainId
-      ||tier.instancing?.stats.clusters||!group.id||!validHlodHash(group.sha256)||!validHlodHash(group.dependencyHash)||!validHlodUri(group.uri)
+      ||!group.id||!validHlodHash(group.sha256)||!validHlodHash(group.dependencyHash)||!validHlodUri(group.uri)
       ||!Number.isSafeInteger(group.bytes)||group.bytes<=0||!Number.isFinite(group.worldErrorM)||group.worldErrorM<0||!group.members.length
       ||slot.chunk.roomId||slot.chunk.layerId||!group.transform.position.every(Number.isFinite)||!group.transform.rotation.every(Number.isFinite)
       ||Math.abs(Math.hypot(...group.transform.rotation)-1)>1e-6||group.transform.scale.some(v=>v!==1))throw Error('HLOD tier or identity unavailable');
@@ -600,7 +605,7 @@ export class DomainLoader {
     // overlap is not resolved until the first candidate has returned.
     if(existing.has(group.id)||pending.size)throw Error('HLOD group already staged or pending');
     const members=new Set(group.members.map(m=>m.instanceId));
-    if(members.size!==group.members.length||[...existing.values()].some(l=>l.members.some(m=>members.has(m))))throw Error('HLOD member overlap');
+    if(members.size!==group.members.length||[...existing.values()].some(l=>l.members.some(m=>members.has(m)))||tier.instancing?.members.some(m=>members.has(m)))throw Error('static replacement member overlap');
     const children:Entity[]=[];
     for(const m of group.members){
       const inst=slot.chunk.instances.find(i=>i.instanceId===m.instanceId),asset=slot.chunk.assets.find(a=>a.assetId===m.assetId);
@@ -1168,6 +1173,7 @@ export class DomainLoader {
     }
   }
 
+  getInstancingMembers(chunkId:string):readonly string[]{return this.slots.get(chunkId)?.mounted?.instancing?.members??[]}
   get instancingDiagnostics(): InstancingStats {
     const stats:InstancingStats={clusters:0,instances:0,meshInstancesBefore:0,meshInstancesAfter:0,bufferBytes:0};
     for(const slot of this.slots.values()){
