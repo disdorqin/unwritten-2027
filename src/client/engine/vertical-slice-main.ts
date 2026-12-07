@@ -17,7 +17,7 @@
  * This is a candidate, not the live entry. It does not claim full-map FPS,
  * mobile parity or G2 completeness. Those gates need the real world + devices.
  */
-import { Color, Entity, KeyboardMouseSource } from 'playcanvas';
+import { Color, Entity, KeyboardMouseSource, Vec3 } from 'playcanvas';
 import { bootstrap, type EngineHost } from './bootstrap';
 import { SupportIndex } from './physics/support';
 import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision, LEGACY_TOWN_TERRAIN_SOURCES, prepareLegacyTownTerrainSamples } from './physics/legacy-town-terrain';
@@ -26,6 +26,9 @@ import { ContainerRegistry } from './assets/registry';
 import { InputBridge } from './player/input';
 import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-device-admission';
 import { createLegacyPilotInput } from './player/legacy-pilot-input';
+import { createFirstShaftWinchInput } from './player/first-shaft-winch-input';
+import { firstShaftWinchAnchors } from './world/first-shaft-winch-intake';
+import { sameWinchOffer,type WinchOffer } from './network/underground-winch-wire';
 import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
 import { sameProtectedArrival, type ProtectedArrival } from './network/legacy-transport-bridge';
@@ -49,6 +52,7 @@ const diag = document.getElementById('diag') as HTMLDivElement;
 const announce = document.getElementById('announce') as HTMLDivElement | null;
 const touchJump = document.getElementById('touch-jump') as HTMLButtonElement | null;
 const sceneInteract = document.getElementById('scene-interact') as HTMLButtonElement | null;
+const shaftWinch = document.getElementById('shaft-winch') as HTMLButtonElement | null;
 const pilotPanel = document.getElementById('legacy-pilot-controls');
 
 interface SliceState {
@@ -434,6 +438,7 @@ async function main(): Promise<void> {
     let preparedDeparture:UndergroundDepartureOffer|undefined;
     // Fixed initial admitted registry, NOT the closed diagnostic staging set.
     const admittedDomains=new Set(registry.chunks.map(chunk=>chunk.domainId));
+    const winchAnchors=firstShaftWinchAnchors(registry);
     const releasePortalLease = () => {
       portalAbort?.abort(); portalAbort = undefined;
       portalLease?.release(); portalLease = undefined;
@@ -451,6 +456,7 @@ async function main(): Promise<void> {
       // Only a restored, already-accepted pilot can use these controls.
       // No new launch/ride/assembly is admitted before its actual V/S route.
       allowLegacyTransport: action=>action==='controls'&&pilotControlsAllowed(),
+      allowFirstShaftWinch: a=>winchSourceReady(a)&&sameWinchOffer(a,presence.firstShaftWinchOffer),
       allowUndergroundDeparture: a=>sameUndergroundDeparture(a,preparedDeparture)&&
         departureSourceReady(a)&&pendingTransferDomain===a.targetDomain&&portalLease?.ready()===true&&
         portalLease.query({domainId:a.targetDomain,...a.foot})&&certifiedPortalFoot(a.targetDomain,a.foot)!==undefined,
@@ -572,7 +578,27 @@ async function main(): Promise<void> {
       pilotPanel?.removeEventListener('click',onThrottle);
     });
     // Blur/hidden/pagehide release the original authority control lease.
+    const winchSourceReady=(a:WinchOffer)=>{
+      if(disposed||recoveringAuthority||deviceWasLost||document.hidden||presence.currentDomain!=='west'||!admittedDomains.has('west')||
+        presence.legacyTransportLocked||pendingTransferDomain||state.domainWorksets.pending||!worldGroundReady||!sim.pose.grounded||a.busy||winchAnchors.length!==1)return false;
+      const s=a.sourceFoot,p=sim.pose,h=a.handle,w=winchAnchors[0]!;
+      if(Math.hypot(p.east-s.east,p.north-s.north,p.height-s.height)>.035||
+         certifiedPortalFoot('west',p)===undefined||certifiedPortalFoot('west',s)===undefined)return false;
+      const chunk=loader.getChunkStatesAt('west',h.east,h.north,h.height).find(c=>c.chunkId===w.chunkId&&c.state==='mounted');
+      const root=host.app.root.findByName(w.instanceId);
+      if(!chunk||!root||!root.enabled)return false;
+      const local=new Vec3(...enToRender(w.position)),world=root.getWorldTransform().transformPoint(local);
+      return Math.hypot(world.x-h.east,-world.z-h.north,world.y-h.height)<=.025;
+    };
+    const eligibleWinch=()=>{
+      const a=presence.firstShaftWinchOffer;return a&&winchSourceReady(a)?a:undefined;
+    };
+    const winchInput=createFirstShaftWinchInput({offer:eligibleWinch,send:a=>presence.holdFirstShaftWinch(a),
+      release:()=>presence.releaseFirstShaftWinch(),now:()=>performance.now()});
+    let winchPointer:number|undefined;
+    const stopWinch=()=>{winchInput.stop();winchPointer=undefined;};
     const releaseProtectedControls = () => {
+      stopWinch();
       const wasArmed=pilotInput.armed();pilotInput.disarm();
       if(!wasArmed)presence.releaseLegacyTransport();
     };
@@ -620,12 +646,32 @@ async function main(): Promise<void> {
     };
     const interactDown = (event: KeyboardEvent) => {
       if (event.repeat || event.key.toLowerCase() !== 'e' || !state.input.state.active) return;
+      if(event.isTrusted&&(event.target===canvas||event.target===document.body)&&eligibleWinch()){
+        if(winchInput.begin())event.preventDefault();return;
+      }
       if (triggerInteraction()) event.preventDefault();
     };
     window.addEventListener('keydown', interactDown);
     host.deferCleanup(() => window.removeEventListener('keydown', interactDown));
     sceneInteract?.addEventListener('click', triggerInteraction);
     host.deferCleanup(() => sceneInteract?.removeEventListener('click', triggerInteraction));
+    const winchDown=(event:PointerEvent)=>{
+      if(!event.isTrusted||event.button!==0||!shaftWinch||shaftWinch.hidden||winchInput.active())return;
+      input.resumeFromUserGesture();
+      if(winchInput.begin()){
+        winchPointer=event.pointerId;shaftWinch.setPointerCapture?.(event.pointerId);event.preventDefault();
+      }
+    };
+    const winchUp=(event:PointerEvent)=>{if(event.pointerId===winchPointer)stopWinch();};
+    const winchKeyUp=(event:KeyboardEvent)=>{if(event.code==='KeyE'&&winchPointer===undefined)stopWinch();};
+    window.addEventListener('keyup',winchKeyUp);
+    shaftWinch?.addEventListener('pointerdown',winchDown);
+    for(const type of ['pointerup','pointercancel','lostpointercapture','pointerleave'] as const)shaftWinch?.addEventListener(type,winchUp);
+    host.deferCleanup(()=>{
+      stopWinch();window.removeEventListener('keyup',winchKeyUp);
+      shaftWinch?.removeEventListener('pointerdown',winchDown);
+      for(const type of ['pointerup','pointercancel','lostpointercapture','pointerleave'] as const)shaftWinch?.removeEventListener(type,winchUp);
+    });
 
     const remotes = new RemoteAvatarHost(host.app.root);
     host.deferCleanup(() => remotes.clear());
@@ -953,6 +999,9 @@ async function main(): Promise<void> {
         }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
       }
       const canInteract = worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
+      const winch=canInteract?eligibleWinch():undefined;
+      if(shaftWinch){shaftWinch.hidden=!winch;shaftWinch.textContent=winch?'长按 E / 按住绞盘 · '+Math.floor(winch.turns*100/3)+'%':'';}
+      if(!winch||!input.state.active)stopWinch();
       state.nearbyInteraction = canInteract && presence.currentDomain === 'town'
         ? findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height) : null;
       if (sceneInteract) {
@@ -969,6 +1018,7 @@ async function main(): Promise<void> {
       applyWalkCamera(camera, presence.legacyTransportPresentation ?? pose, 'first');
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
         worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
+      winchInput.update();
       presence.update(dt);
       remotes.sync(presence.remoteActors());
       if (++frame % 30 === 0) renderDiag(state);

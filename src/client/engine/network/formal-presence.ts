@@ -45,6 +45,7 @@ import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
 import { createCableTransportBridge } from './cable-transport-bridge';
 import { createUndergroundMotionBridge } from './underground-motion-bridge';
 import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../shared/underground-protected-wire';
+import { sameWinchOffer,type WinchOffer } from './underground-winch-wire';
 import type { CableRideAction,CableRideLine,CableRideCabin } from '../../../shared/cable-ride';
 import { createLegacyTransportBridge, sameProtectedArrival, type LegacyTransportIntent, type ProtectedArrival } from './legacy-transport-bridge';
 import { defaultPresenceWorldDomains, validatePresenceWorldDomains, worldFootToPresenceLocal, presenceLocalFootToWorld } from '../../../../src/presence/world-domain-registry';
@@ -114,6 +115,7 @@ export interface FormalPresenceOptions {
   /** True only for the exact staged target V/S lease owned by the host. */
   allowProtectedArrival?(arrival: ProtectedArrival): boolean;
   allowUndergroundDeparture?(offer:UndergroundDepartureOffer):boolean;
+  allowFirstShaftWinch?(offer:WinchOffer):boolean;
 }
 
 export interface WebSocketLike {
@@ -277,6 +279,25 @@ export class FormalPresenceClient {
   get legacyTransportControlOwner() { return this.cable.locked()?undefined:this.legacyTransport.controlOwner(); }
   get legacyTransportStreamPoint() { return this.cable.locked()?this.cable.streamPoint():this.legacyTransport.streamPoint(); }
   get protectedArrival() { return this.cable.locked()?undefined:this.undergroundMotion.locked()?this.undergroundMotion.arrival():this.legacyTransport.arrival(); }
+  get firstShaftWinchOffer(){return this.legacyTransportLocked?undefined:this.undergroundMotion.winchOffer();}
+  holdFirstShaftWinch(offer:WinchOffer):boolean{
+    if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.legacyTransportLocked||
+      !sameWinchOffer(offer,this.firstShaftWinchOffer)||this.options.allowFirstShaftWinch?.(offer)!==true)return false;
+    // Original winding requires <=200ms accepted sample gaps. Reuse the
+    // existing single POLL request, flushing only while the user holds E;
+    // never accumulate crank events behind an in-flight request.
+    const channel=this.poll;
+    if(channel&&(channel.inFlight||!channel.session))return false;
+    if(!this.sendPose(0,true))return false;
+    const sent=this.undergroundMotion.holdWinch(offer,message=>this.sendEvent(message));
+    if(sent&&channel)void this.flushPoll(channel);
+    return sent;
+  }
+  releaseFirstShaftWinch():boolean{
+    const sent=this.undergroundMotion.releaseWinch(message=>this.sendEvent(message));
+    if(sent&&this.poll&&!this.poll.inFlight)void this.flushPoll(this.poll);
+    return sent;
+  }
   get undergroundDepartureOffers(){return this.legacyTransportLocked?[]:this.undergroundMotion.departures();}
   requestUndergroundDeparture(offer:UndergroundDepartureOffer):boolean{
     if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.legacyTransportLocked||

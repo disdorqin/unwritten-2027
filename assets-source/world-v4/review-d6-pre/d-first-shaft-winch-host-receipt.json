@@ -1,0 +1,26 @@
+{
+  "schema": "uw.d.first-shaft-winch-host.v1",
+  "base": "200ad9d4be50d416779f05f2afa170f1bc0df3e4",
+  "server": "original night-window, accepted source foot, exclusive winding sample result, 200ms maximum gap; 3 turns and 2500ms per turn unchanged",
+  "input": "trusted E or pointer hold, 100ms samples; release on keyup, pointerup/cancel/lost capture, focus, scope, revision and device loss; no synthetic catch-up",
+  "poll": "single existing request flush while held, in-flight crank not queued; latency above original gate fails closed; real POLL winch completion untested",
+  "sourceGate": "unique west initial admitted manifest anchor underground.firstShaft.winch with pinned visual+S; actual semantic root world transform within 25mm of server handle, current source S and body clear",
+  "tests": {
+    "joint": "7/7",
+    "mountedOriginal": "1/1 actual rim six steps, original 25s transport, pool CAS, 616 mine steps, mining, inventory and both return legs",
+    "serverTsc": "PASS",
+    "wholeRepositoryTsc": "FAIL: D worktree lacks PlayCanvas module resolution and existing D offline fixture types; no full check claim"
+  },
+  "browser": {
+    "run": "run-cd8d5043f678445687a80ec11d661fea",
+    "status": "PASS",
+    "elapsedSeconds": 102.287,
+    "bellSha256": "45d69235d8c5961666664ccfae98e477165476493bb19ed67c7eb3fa811570a9",
+    "walkSha256": "271a123e5665ae536d2e5c79c2314bd524e89f39715c00a07e7cc969326a11e8",
+    "scratchRemoved": true,
+    "cleanupVerified": true,
+    "scope": "existing town dual visitor regression, not winch browser action"
+  },
+  "entryAllowed": false,
+  "releaseReady": false
+}

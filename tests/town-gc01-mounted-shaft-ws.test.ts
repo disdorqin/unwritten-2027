@@ -65,7 +65,13 @@ test('GC01 actual mounted shaft, original geometry, durable WS transfer and priv
   assert.ok(ledger.commit(binding.principal,owner,binding.checkpoint,{domain:'west',revision:1,foot:initial}));ledger.release(binding.principal,owner);
   ws=new WebSocket(url.replace('http:','ws:')+'/presence',{headers:{cookie}});ws.on('message',(d,b)=>{if(!b)frames.push(JSON.parse(d.toString()));});await once(ws,'open');ws.send(JSON.stringify({type:'join',name:'mounted-shaft-gc01'}));await wait(()=>frames.find(x=>x.self));
   await pose('west',initial);assert.equal((await action({action:'first-shaft',operation:'crank',expectedRevision:0})).firstShaft.coverOpen,false);
-  night=true;for(let i=0;i<82&&!state()?.firstShaft.coverOpen;i++){
+  assert.equal(state().firstShaft.winch,null);
+  night=true;now+=100;
+  const crank=await action({action:'first-shaft',operation:'crank',expectedRevision:0});
+  assert.deepEqual(crank.firstShaft.winch.handle,{east:shaft.winch.east,north:shaft.winch.north,height:shaft.winch.height});
+  now+=100;assert.equal((await action({action:'first-shaft',operation:'crank',expectedRevision:0})).firstShaft.winch.turns,.04);
+  assert.equal((await action({action:'first-shaft',operation:'release',expectedRevision:0})).firstShaft.winch.turns,0);
+  for(let i=0;i<82&&!state()?.firstShaft.coverOpen;i++){
    now+=100;if(i%12===0)await pose('west',initial);
    await action({action:'first-shaft',operation:'crank',expectedRevision:state().firstShaft.revision});
   }

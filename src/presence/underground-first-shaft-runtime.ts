@@ -79,6 +79,9 @@ export function createUndergroundFirstShaftRuntime(host:Host){
   let durable=host.store.load()??{version:1,revision:0,lastTripId:0} as Durable;
   const save=(next:Durable)=>{host.store.save(next);durable=next;};
   const acceptedFeet=new Map<string,Foot>();
+  // Presentation of the original winding samples only; never a second timer.
+  let winchProgress:{principalId:string;at:number;turns:number}|undefined;
+  function releaseWinch(id:string){entry.releaseWinch(id);if(winchProgress?.principalId===id)winchProgress=undefined;}
   const readFoot=(principalId:string)=>acceptedFeet.get(principalId);
   const registration={kind:'ready' as const,connection:{shaftFoot:port.shaft,winch:port.winch,firstFallLanding:port.pool,depthLine:port.depthLine}};
   const bridge=createUndergroundWellBridge({
@@ -143,11 +146,13 @@ export function createUndergroundFirstShaftRuntime(host:Host){
       const v=intent as Record<string,unknown>,p=readFoot(context.principalId);
       if(!p||p.domainId!==SURFACE||!exact(p,context.foot))return false;
       if(v.action!=='first-shaft'||!['crank','release','depart'].includes(String(v.operation))||v.expectedRevision!==durable.revision)return false;
-      if(v.operation==='release'){entry.releaseWinch(context.principalId);return true;}
+      if(v.operation==='release'){releaseWinch(context.principalId);return true;}
       if(v.operation==='crank'){
-        if(!host.nightWindowOpen()||!port.supportsWinch(p))return false;
+        if(durable.receipt||!host.nightWindowOpen()||!port.supportsWinch(p)){releaseWinch(context.principalId);return false;}
         const result=entry.holdWinch(context.principalId);
-        if(result.kind==='opened')return true;
+        if(result.kind==='opened'){winchProgress=undefined;return true;}
+        if(result.kind==='winding'&&'turns' in result&&typeof result.turns==='number')
+          winchProgress={principalId:context.principalId,at:host.now(),turns:result.turns};
         return result.kind==='winding'||result.kind==='already-open';
       }
       if(!entry.pendingFirstFall(context.principalId)||durable.receipt||!port.supportsDeparture(p))return false;
@@ -165,9 +170,16 @@ export function createUndergroundFirstShaftRuntime(host:Host){
       const state=entry.snapshot(),r=durable.receipt;
       const ownReceipt=r?.riderId===context.principalId&&r.sourceRevision===context.domainRevision?
         {id:r.id,riderId:r.riderId,departedAt:r.departedAt,travelMs:TRAVEL_MS,fromDomain:SURFACE,toDomain:MINE}:undefined;
+      const at=host.now(),progress=winchProgress;
+      const winding=progress&&at>=progress.at&&at-progress.at<=200?progress:undefined;
+      const ready=state.well.kind==='covered'&&!r&&host.nightWindowOpen()&&finite(context.foot)&&Number.isFinite(context.foot.yaw)&&
+        port.supportsWinch({playerId:context.principalId,domainId:SURFACE,east:context.foot.east,north:context.foot.north,height:context.foot.height});
       return {held:null,firstShaft:{coverOpen:state.well.kind==='open',firstFallPending:state.well.kind==='open'&&state.well.firstFallPending,
-        canFirstFall:!!entry.pendingFirstFall(context.principalId)&&(!r||r.riderId===context.principalId),revision:durable.revision,...(ownReceipt?{receipt:ownReceipt}:{})}};
+        canFirstFall:!!entry.pendingFirstFall(context.principalId)&&(!r||r.riderId===context.principalId),revision:durable.revision,...(ownReceipt?{receipt:ownReceipt}:{}),
+        winch:ready?{sourceFoot:{...context.foot},handle:{east:port.winch.east,north:port.winch.north,height:port.winch.height},revision:durable.revision,busy:!!winding&&winding.principalId!==context.principalId,
+          turns:winding?.principalId===context.principalId?winding.turns:0}:null}};
     },
+    disconnect(id){releaseWinch(id);acceptedFeet.delete(id);},
     tick(){const r=durable.receipt;if(r)reconcile(r.riderId);},
     blocksMotion(context){return context.domainId===SURFACE&&durable.receipt?.riderId===context.principalId;},
     allowsTransfer(context,target){
@@ -197,5 +209,5 @@ export function createUndergroundFirstShaftRuntime(host:Host){
       return {kind:'accepted',targetDomain:MINE,landing:arrived.foot} as const;
     },
   };
-  return {runtime,transfer,hasMineArrival(principalId:string){reconcile(principalId);return entry.snapshot().players.some(p=>p.playerId===principalId&&p.hasEntered&&p.mode==='survival');},dispose(){entry.releaseWinch(durable.receipt?.riderId??'');acceptedFeet.clear();}} as const;
+  return {runtime,transfer,hasMineArrival(principalId:string){reconcile(principalId);return entry.snapshot().players.some(p=>p.playerId===principalId&&p.hasEntered&&p.mode==='survival');},dispose(){if(winchProgress)releaseWinch(winchProgress.principalId);entry.releaseWinch(durable.receipt?.riderId??'');acceptedFeet.clear();}} as const;
 }

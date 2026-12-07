@@ -74,11 +74,18 @@ test('first well stays night-locked; accepted crank, 25s first fall and domain C
   return eventually(()=>frames.filter(x=>x.type==='event'&&x.kind==='underground-runtime').map(x=>x.state).find(s=>s.version>old));
  };
  let state=await eventually(()=>frames.filter(x=>x.type==='event'&&x.kind==='underground-runtime').map(x=>x.state).find(s=>s.domainId==='west'&&s.firstShaft));
- assert.equal(state.firstShaft.coverOpen,false);assert.deepEqual(state.departures,[]);
+ assert.equal(state.firstShaft.coverOpen,false);assert.deepEqual(state.departures,[]);assert.equal(state.firstShaft.winch,null);
  await sendAction({action:'first-shaft',operation:'crank',expectedRevision:0});
  const dayContext={principalId:binding.principal,domainId:'west',domainRevision:1,foot:{...winch,yaw:0},now};
  assert.equal((policy.runtime.snapshot(dayContext).firstShaft as any).coverOpen,false,'day window cannot open the cover');
  night=true;
+ now+=100;state=await sendAction({action:'first-shaft',operation:'crank',expectedRevision:0});
+ assert.equal(state.firstShaft.winch.turns,0);assert.deepEqual(state.firstShaft.winch.handle,{east:winch.east,north:winch.north,height:winch.height});
+ now+=100;state=await sendAction({action:'first-shaft',operation:'crank',expectedRevision:0});assert.equal(state.firstShaft.winch.turns,.04);
+ const otherContext={...dayContext,principalId:'a'.repeat(32),now};
+ assert.equal((policy.runtime.snapshot(otherContext).firstShaft as any).winch.busy,true);
+ now+=100;state=await sendAction({action:'first-shaft',operation:'release',expectedRevision:0});assert.equal(state.firstShaft.winch.turns,0);
+ assert.equal((policy.runtime.snapshot(otherContext).firstShaft as any).winch.busy,false);
  for(let i=0;i<=76;i++){
   now+=100;
   if(i%12===0)await sendPose('west',winch);
@@ -86,7 +93,7 @@ test('first well stays night-locked; accepted crank, 25s first fall and domain C
  }
  assert.equal(state.firstShaft.coverOpen,true,JSON.stringify(state));
  assert.equal(state.firstShaft.firstFallPending,true);
- assert.equal(state.firstShaft.revision,1);
+ assert.equal(state.firstShaft.revision,1);assert.equal(state.firstShaft.winch,null);
  await sendPose('west',departure);
  const firstOffer=await eventually(()=>frames.filter(x=>x.kind==='underground-runtime').at(-1)?.state?.departures?.find((a:any)=>a.kind==='first-shaft'));
  assert.equal(firstOffer.mode,'board');assert.equal(firstOffer.expectedRevision,1);
