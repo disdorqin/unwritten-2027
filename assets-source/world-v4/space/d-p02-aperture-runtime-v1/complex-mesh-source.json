@@ -1,0 +1,398 @@
+{
+  "schema": "uw.d.p02-complex-mesh-source.v1",
+  "selectionSha256": "05c6b1def5663d5a4d2cc7d9761841461b21edf38cadd072a5da8409d2b50355",
+  "entryAllowed": false,
+  "authority": "none",
+  "bodyStatus": "HOLD_SHARED_EXACT_MESH_BODY_PORT",
+  "sourceFrame": "GLB XYZ -> local ENH [X,-Z,Y], instance ENH transform once",
+  "rows": [
+    {
+      "assetId": "uw.alien.shared-r2.crate_a",
+      "geometryUri": "/models/world-v4/space/tls-v1/crate_a.glb",
+      "geometrySha256": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5",
+      "sidecar": "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+      "sidecarSha256": "d45d780b515c5fe3669be058cb46239ae187263af99a8a9b8194f99f44d657f5",
+      "sourceTriangles": 5416,
+      "mergedVertices": 2742,
+      "components": 68,
+      "watertightComponents": 64,
+      "convexComponents": 0,
+      "boundsENH": {
+        "min": [
+          -0.2800000011920929,
+          -0.306304395198822,
+          -0.00800000037997961
+        ],
+        "max": [
+          0.2800000011920929,
+          0.2800000011920929,
+          0.49399349093437195
+        ]
+      },
+      "support": null,
+      "placements": [
+        {
+          "instanceId": "expedition-outfit-14",
+          "chunkId": "weiyang-service-r2-0--1--6",
+          "domainId": "candidate-weiyang-service",
+          "transform": {
+            "position": [
+              269.95,
+              355.5,
+              -5.932
+            ],
+            "rotation": [
+              0,
+              0,
+              0.7071067811865476,
+              -0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "geometryUri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "geometrySha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+      "sidecar": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "sidecarSha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+      "sourceTriangles": 18804,
+      "mergedVertices": 10424,
+      "components": 127,
+      "watertightComponents": 65,
+      "convexComponents": 0,
+      "boundsENH": {
+        "min": [
+          -2.122999906539917,
+          -0.5701164603233337,
+          -0.0013929471606388688
+        ],
+        "max": [
+          2.122999906539917,
+          0.5699999928474426,
+          2.622973680496216
+        ]
+      },
+      "support": {
+        "sourceLowTriangles": 5054,
+        "floorTriangles": 1273,
+        "sourceLowVerifiedAtPrecisionM": 0.000001
+      },
+      "placements": [
+        {
+          "instanceId": "expedition-outfit-0",
+          "chunkId": "weiyang-service-r2-0--1--6",
+          "domainId": "candidate-weiyang-service",
+          "transform": {
+            "position": [
+              263.35,
+              354,
+              -6
+            ],
+            "rotation": [
+              0,
+              0,
+              0.7071067811865476,
+              -0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "expedition-outfit-1",
+          "chunkId": "weiyang-service-r2-0--1--6",
+          "domainId": "candidate-weiyang-service",
+          "transform": {
+            "position": [
+              264.45,
+              354,
+              -6
+            ],
+            "rotation": [
+              0,
+              0,
+              0.7071067811865476,
+              -0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "expedition-outfit-2",
+          "chunkId": "weiyang-service-r2-0--1--6",
+          "domainId": "candidate-weiyang-service",
+          "transform": {
+            "position": [
+              265.55,
+              354,
+              -6
+            ],
+            "rotation": [
+              0,
+              0,
+              0.7071067811865476,
+              -0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "expedition-outfit-3",
+          "chunkId": "weiyang-service-r2-0--1--6",
+          "domainId": "candidate-weiyang-service",
+          "transform": {
+            "position": [
+              266.65,
+              354,
+              -6
+            ],
+            "rotation": [
+              0,
+              0,
+              0.7071067811865476,
+              -0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "expedition-outfit-4",
+          "chunkId": "weiyang-service-r2-0--1--6",
+          "domainId": "candidate-weiyang-service",
+          "transform": {
+            "position": [
+              267.75,
+              354,
+              -6
+            ],
+            "rotation": [
+              0,
+              0,
+              0.7071067811865476,
+              -0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "expedition-outfit-5",
+          "chunkId": "weiyang-service-r2-0--1--6",
+          "domainId": "candidate-weiyang-service",
+          "transform": {
+            "position": [
+              268.85,
+              354,
+              -6
+            ],
+            "rotation": [
+              0,
+              0,
+              0.7071067811865476,
+              -0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "expedition-outfit-6",
+          "chunkId": "weiyang-service-r2-0--1--6",
+          "domainId": "candidate-weiyang-service",
+          "transform": {
+            "position": [
+              269.95,
+              354,
+              -6
+            ],
+            "rotation": [
+              0,
+              0,
+              0.7071067811865476,
+              -0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "expedition-outfit-7",
+          "chunkId": "weiyang-service-r2-0--1--6",
+          "domainId": "candidate-weiyang-service",
+          "transform": {
+            "position": [
+              271.05,
+              354,
+              -6
+            ],
+            "rotation": [
+              0,
+              0,
+              0.7071067811865476,
+              -0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "assetId": "uw.alien.shared-r2.locker",
+      "geometryUri": "/models/world-v4/space/tls-v1/locker.glb",
+      "geometrySha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5",
+      "sidecar": "assets-source/world-v4/alien/shared-r2/locker.support.json",
+      "sidecarSha256": "f1199ea45ceb9afe048e15e4d2e89fe7710d39c8cc0a7c6d94a6b17db5edc10d",
+      "sourceTriangles": 6112,
+      "mergedVertices": 2990,
+      "components": 249,
+      "watertightComponents": 188,
+      "convexComponents": 5,
+      "boundsENH": {
+        "min": [
+          -0.4000000059604645,
+          -0.21100610494613647,
+          0
+        ],
+        "max": [
+          0.40000906586647034,
+          0.168753981590271,
+          1.544319987297058
+        ]
+      },
+      "support": null,
+      "placements": [
+        {
+          "instanceId": "expedition-outfit-11",
+          "chunkId": "weiyang-service-r2-0--1--6",
+          "domainId": "candidate-weiyang-service",
+          "transform": {
+            "position": [
+              265.15,
+              355.5,
+              -5.932
+            ],
+            "rotation": [
+              0,
+              0,
+              0.7071067811865476,
+              -0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "expedition-outfit-12",
+          "chunkId": "weiyang-service-r2-0--1--6",
+          "domainId": "candidate-weiyang-service",
+          "transform": {
+            "position": [
+              266.65,
+              352.5,
+              -5.932
+            ],
+            "rotation": [
+              0,
+              0,
+              0.7071067811865476,
+              -0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rack",
+      "geometryUri": "/models/world-v4/space/tls-v1/rack.glb",
+      "geometrySha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf",
+      "sidecar": "assets-source/world-v4/alien/shared-r2/rack.support.json",
+      "sidecarSha256": "5393526355f647e605d9802828e9d6303b89530e0c5f26b2baa611a35093142e",
+      "sourceTriangles": 8248,
+      "mergedVertices": 4436,
+      "components": 379,
+      "watertightComponents": 97,
+      "convexComponents": 3,
+      "boundsENH": {
+        "min": [
+          -0.515999972820282,
+          0.0000209808349609375,
+          0
+        ],
+        "max": [
+          0.4500000476837158,
+          0.46530619263648987,
+          1.7799999713897705
+        ]
+      },
+      "support": null,
+      "placements": [
+        {
+          "instanceId": "expedition-outfit-13",
+          "chunkId": "weiyang-service-r2-0--1--6",
+          "domainId": "candidate-weiyang-service",
+          "transform": {
+            "position": [
+              269.55,
+              352.55,
+              -5.932
+            ],
+            "rotation": [
+              0,
+              0,
+              1.0000000000000002,
+              0
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
