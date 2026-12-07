@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {createServer} from 'node:http';import {readFile,stat} from 'node:fs/promises';
 import path from 'node:path';import {build} from 'esbuild';import {chromium} from 'playwright';
-test('real WebGL2 software render parity for public Q2 instancing path',{timeout:180000},async()=>{
+async function withBrowser(run){
  const code=(await build({entryPoints:['tests/world-v4/underground/instancing-pixels.browser.ts'],bundle:true,write:false,platform:'browser',format:'iife'})).outputFiles[0].text;
  const root=path.resolve('public'),missing=[];
  const server=createServer(async(req,res)=>{
@@ -19,6 +19,10 @@ test('real WebGL2 software render parity for public Q2 instancing path',{timeout
   browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
   const page=await browser.newPage();page.on('console',m=>{if(m.type()==='error')console.error(m.text())});
   await page.goto('http://127.0.0.1:'+server.address().port+'/');
+  await run(page,missing);
+ }finally{await browser?.close();await new Promise(r=>server.close(r))}
+}
+test('real WebGL2 software render parity for public Q2 instancing path',{timeout:180000},()=>withBrowser(async(page,missing)=>{
   const result=await page.evaluate(()=>window.runInstancingPixels());
   console.log('C_Q2_WEBGL '+JSON.stringify(result));
   assert.match(result.renderer,/SwiftShader/i);assert.equal(result.after,0);assert.deepEqual(missing,[]);
@@ -26,5 +30,8 @@ test('real WebGL2 software render parity for public Q2 instancing path',{timeout
   const set=await page.evaluate(route=>window.runHlodSet(route),routes[0].points);
   console.log('C_HLOD_SET '+JSON.stringify(set));
   assert.match(set.renderer,/SwiftShader/i);assert.equal(set.groups.length,13);assert.equal(set.after,0);assert.deepEqual(set.groups.filter(g=>!g.pass).map(g=>g.id),['uw.c.connected.camp-return-link/passage']);assert.equal(set.combined.parentCount,12);assert.equal(set.combined.pass,true);assert.equal(set.combined.restoredExact,true);assert.deepEqual(missing,[]);
- }finally{await browser?.close();await new Promise(r=>server.close(r))}
-});
+}));
+test('real WebGL2 context loss and recovery preserves mine V/S',{timeout:90000},()=>withBrowser(async(page,missing)=>{
+ const recovery=await page.evaluate(()=>window.runDeviceRecovery());console.log('C_DEVICE_RECOVERY '+JSON.stringify(recovery));
+ assert.equal(recovery.epoch,1);assert.equal(recovery.restored,true);assert.deepEqual(missing,[]);
+}));

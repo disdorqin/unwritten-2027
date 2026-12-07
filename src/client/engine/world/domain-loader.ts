@@ -231,6 +231,7 @@ export class DomainLoader {
   private domainGeneration = 0;
   private readonly preparingChunks = new Map<string, symbol>();
   private updateInFlight?: Promise<DomainLoadReport>;
+  private visualRecovery?: {controller:AbortController;promise:Promise<ChunkRuntime[]>};
 
   constructor(private readonly deps: DomainLoaderDeps) {
     this.maxLod = deps.maxLod ?? 2;
@@ -444,8 +445,9 @@ export class DomainLoader {
     const controller = new AbortController();
     slot.inFlight = controller;
     const generation = ++slot.generation;
-    const previousState = slot.state;
     const previousBlocked = slot.blocked;
+    const previousState:ChunkState = slot.mounted ? (previousBlocked.length?'blocked':'mounted') : 'unloaded';
+    const resourceIdentity = stableRecord(this.deps.resourceIdentity?.()??{});
     slot.state = 'loading';
     slot.blocked = slot.mounted ? [...previousBlocked] : [];
     slot.error = undefined;
@@ -465,7 +467,7 @@ export class DomainLoader {
       if(this.deps.enableStaticInstancing&&!slot.blocked.length)
         staged.instancing=await stageStaticInstancing(this.deps.app,slot.chunk,staged.roots,controller.signal,()=>this.yieldFrame());
 
-      if (controller.signal.aborted || generation !== slot.generation) {
+      if (controller.signal.aborted || generation !== slot.generation || resourceIdentity!==stableRecord(this.deps.resourceIdentity?.()??{})) {
         throw new LoadCancelledError(`mount ${chunkId} superseded`);
       }
       // A blocked chunk is still mounted visually (看得见) but is reported as
@@ -624,16 +626,35 @@ export class DomainLoader {
   /** Rebuild currently mounted V tiers against the latest device/resource identity.
    * Serial staging limits recovery pressure; each chunk keeps its previous V/S
    * until its replacement commits, and a failed rebuild leaves that tier live. */
-  async refreshMountedResources(): Promise<ChunkRuntime[]> {
-    const mounted = [...this.slots.values()]
-      .filter((slot) => !!slot.mounted)
-      .map((slot) => ({ chunkId: slot.chunk.chunkId, lod: slot.lastLod }));
-    const reports: ChunkRuntime[] = [];
-    for (const entry of mounted) {
-      reports.push(await this.mountChunk(entry.chunkId, { lod: entry.lod, forceReload: true }));
-    }
-    return reports;
+  refreshMountedResources(): Promise<ChunkRuntime[]> {
+    const previous=this.visualRecovery;
+    previous?.controller.abort();
+    const controller=new AbortController(),signal=controller.signal;
+    const identity=stableRecord(this.deps.resourceIdentity?.()??{});
+    const current=()=>!signal.aborted&&identity===stableRecord(this.deps.resourceIdentity?.()??{});
+    const run=async()=>{
+      // Serialize new loss/restore epochs, including cleanup of cancelled V.
+      if(previous)await previous.promise.catch(()=>{});
+      const reports:ChunkRuntime[]=[];
+      if(!current())return reports;
+      const mounted=[...this.slots.values()].filter(slot=>slot.mounted&&!slot.inFlight&&!this.preparingChunks.has(slot.chunk.chunkId))
+        .map(slot=>({slot,tier:slot.mounted,generation:slot.generation,lod:slot.lastLod}));
+      for(const entry of mounted){
+        if(!current())break;
+        const {slot}=entry;
+        // Exit, normal stream eviction, or a newer mount invalidates the
+        // captured lease. Never recreate an unloaded domain from this list.
+        if(slot.mounted!==entry.tier||slot.generation!==entry.generation||slot.inFlight||this.preparingChunks.has(slot.chunk.chunkId))continue;
+        reports.push(await this.mountChunk(slot.chunk.chunkId,{lod:entry.lod,forceReload:true,signal}));
+      }
+      return reports;
+    };
+    const promise=run().finally(()=>{if(this.visualRecovery?.controller===controller)this.visualRecovery=undefined});
+    this.visualRecovery={controller,promise};
+    return promise;
   }
+  /** Host may call on device loss or teardown to interrupt an old epoch. */
+  cancelVisualRecovery():void{this.visualRecovery?.controller.abort()}
 
   /** Build everything off-scene. Any failure aborts the whole tier. */
   private async buildTier(slot: ChunkSlot, staged: StagedTier, signal: AbortSignal, generation: number): Promise<void> {
@@ -992,6 +1013,7 @@ export class DomainLoader {
   }
 
   private async updateStreamTick(foot: { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }, request: DomainStreamRequest): Promise<DomainLoadReport> {
+    const domainEpoch=this.domainGeneration;
     const descriptors = this.deps.planner.list();
     const activeDomains = request.activeDomains ?? new Set(descriptors.map((d) => d.owner));
     const desired = new Map<string, ResidencyPlan>();
@@ -1088,7 +1110,9 @@ export class DomainLoader {
         && slot.mounted && !protectedIds.has(slot.chunk.chunkId));
       if (evict) this.unmountChunk(evict.chunk.chunkId);
     }
-    this.syncTraversalGates(activeDomains);
+    // An exit during an awaited mount has already retired its gates.
+    // A stale stream tick must not reinstall them after that exit.
+    if(domainEpoch===this.domainGeneration)this.syncTraversalGates(activeDomains);
     return this.report();
   }
 

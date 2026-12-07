@@ -214,4 +214,56 @@ async function runHlodSet(route:number[][]){
   return {renderer,groups:rows,combined,after:support.size};
  }finally{app.destroy()}
 }
-Object.assign(window,{runInstancingPixels:runPixels,runHlodSet});
+async function runDeviceRecovery(){
+ const canvas=document.createElement('canvas');canvas.width=320;canvas.height=180;document.body.appendChild(canvas);
+ const device=await createGraphicsDevice(canvas,{deviceTypes:[DEVICETYPE_WEBGL2],antialias:false,alpha:false});
+ const app=new Application(canvas,{graphicsDevice:device});
+ app.autoRender=false;app.scene.ambientLight=new Color(.7,.7,.7);app.scene.clusteredLightingEnabled=false;
+ const camera=new Entity('recovery-camera');camera.addComponent('camera',{clearColor:new Color(.03,.04,.06),nearClip:.1,farClip:200,fov:75});app.root.addChild(camera);
+ camera.setPosition(-46,-89.4,38);camera.lookAt(new Vec3(-43,-89.6,15));
+ const light=new Entity('recovery-light');light.addComponent('light',{type:'directional',color:new Color(1,1,1),intensity:.9,castShadows:false});light.setEulerAngles(45,35,0);app.root.addChild(light);
+ const gl=(device as unknown as {gl:WebGL2RenderingContext}).gl;
+ const ext=gl.getExtension('WEBGL_debug_renderer_info'),renderer=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)):String(gl.getParameter(gl.RENDERER));
+ const lose=gl.getExtension('WEBGL_lose_context');check(lose,'WEBGL_lose_context unavailable');
+ const support=new SupportIndex(),containers=new ContainerRegistry(app,0,0);
+ let epoch=0;
+ const loader=new DomainLoader({app,support,containers,planner:new ChunkStreamPlanner(),assetBaseUrl:'/models',yieldFrame:async()=>{},maxInstancesPerFrame:32,enableStaticInstancing:true,
+   resourceIdentity:()=>({backendGeneration:'webgl2',deviceGeneration:epoch}),worksetBudget:{visualBytes:8*1024*1024,supportBytes:1024*1024,predictedBytes:0,predictedChunks:0}});
+ const {registry}=await loadCandidateRegistry(pin);loader.index(registry);
+ const chunkId='uw.c.connected.mine-m1',domain='underground/mine';
+ const snapshot=()=>({s:support.size,v:containers.residencyDiagnostics.liveInstances,bytes:loader.worksetBudgetDiagnostics!.visualBytes,
+  buffer:loader.instancingDiagnostics.bufferBytes,resources:containers.loadedCount});
+ const capture=async()=>new Promise<{pixels:Uint8Array;draws:number}>(resolve=>{
+  app.once('frameend',()=>{const pixels=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4);gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+   resolve({pixels,draws:(device as unknown as {_drawCallsPerFrame:number})._drawCallsPerFrame})});app.renderNextFrame=true;
+ });
+ const event=(name:string)=>new Promise<void>((resolve,reject)=>{
+  const on=()=>{clearTimeout(timer);resolve()};const timer=setTimeout(()=>{device.off(name,on);reject(Error('device event timed out: '+name))},12000);
+  device.once(name,on);
+ });
+ app.start();
+ try{
+  const mounted=await loader.mountChunk(chunkId,{requireReady:true});check(mounted.state==='mounted','initial V/S unavailable');
+  await capture();const before=await capture(),initial=snapshot();
+  const lost=event('devicelost');lose!.loseContext();await lost;
+  check(gl.isContextLost(),'actual context was not lost');epoch++;loader.cancelVisualRecovery();
+  check(support.size===initial.s,'S disappeared on device loss');
+  const restored=event('devicerestored');
+  // Restore only after the actual engine loss callback completed.
+  await new Promise(r=>setTimeout(r,100));lose!.restoreContext();await restored;
+  check(!gl.isContextLost(),'actual context was not restored');
+  const reports=await loader.refreshMountedResources();
+  check(reports.length===1&&reports[0].state==='mounted'&&!reports[0].error,'actual restored V tier failed '+JSON.stringify(reports));
+  await capture();const after=await capture(),recovered=snapshot();
+  check(JSON.stringify(initial)===JSON.stringify(recovered),'device recovery resources did not return to steady state');
+  let big=0,sum=0;for(let j=0;j<before.pixels.length;j+=4){
+   const d=Math.max(...[0,1,2].map(k=>Math.abs(before.pixels[j+k]-after.pixels[j+k])));if(d>8)big++;sum+=d;
+  }
+  const largeDiffFraction=big/(before.pixels.length/4),meanMaxChannelDelta=sum/(before.pixels.length/4);
+  check(largeDiffFraction<.005&&meanMaxChannelDelta<.5,'recovered pixel parity failed');
+  loader.exitDomain(domain);containers.clear();
+  const released=snapshot();check(Object.values(released).every(x=>x===0),'device recovery exit leak');
+  return {renderer,epoch,lost:true,restored:true,initial,recovered,released,drawsBefore:before.draws,drawsAfter:after.draws,largeDiffFraction,meanMaxChannelDelta};
+ }finally{loader.cancelVisualRecovery();loader.exitDomain(domain);containers.clear();app.destroy()}
+}
+Object.assign(window,{runInstancingPixels:runPixels,runHlodSet,runDeviceRecovery});

@@ -76,6 +76,18 @@ export function loadKeyOf(key: LoadKey): string {
   return JSON.stringify(['logical', key.assetId, key.revision ?? '', key.level ?? 0, key.uri, ...scope]);
 }
 
+// PC 2.24.3 ResourceLoader deduplicates by URL+type, not our resource key.
+// Each actual container attempt must own its decoded resources, including
+// external glTF images; otherwise retiring the old container destroys the
+// new container's shared textures/meshes. URL fragments isolate PC's cache
+// key without changing the underlying HTTP cache identity.
+let pcContainerAttempt=0;
+function ownedDecodeUrl(uri:string,token:string):string {
+  const hash=uri.indexOf('#'),base=hash<0?uri:uri.slice(0,hash);
+  const suffix=hash<0?'':uri.slice(hash+1)+'&';
+  return base+(base.includes('?')?'':'?uwpc=1')+'#'+suffix+'uwpc='+token;
+}
+
 export interface LoadedContainer {
   assetId: string;
   revision: string;
@@ -141,8 +153,8 @@ export interface AssetNetworkDiagnostics {
 export function matchAssetResourceTiming(uri: string, startedAt: number, endedAt: number,
   entries: readonly PerformanceResourceTiming[], baseUri = 'http://localhost/'): AssetNetworkSample | undefined {
   let requested: string;
-  try { requested = new URL(uri, baseUri).href; } catch { return undefined; }
-  const entry = [...entries].reverse().find((candidate) => candidate.name === requested
+  try { const url=new URL(uri,baseUri);url.hash='';requested=url.href; } catch { return undefined; }
+  const entry = [...entries].reverse().find((candidate) => candidate.name.split('#')[0] === requested
     && candidate.startTime >= startedAt - 1 && candidate.startTime <= endedAt + 1);
   if (!entry) return undefined;
   const bytes = (value: number) => Number.isFinite(value) && value > 0 ? value : null;
@@ -315,7 +327,14 @@ export class ContainerRegistry {
         settled: false,
       };
       const promise = new Promise<LoadedContainer>((resolve, reject) => {
-      const asset = new Asset(id, 'container', { url: key.uri });
+      const attempt=String(++pcContainerAttempt),decodeUrl=ownedDecodeUrl(key.uri,attempt);
+      let imageIndex=0;
+      // The pinned GLB parser consumes image.preprocess; Asset's public
+      // declaration narrows its options to crossOrigin despite this hook.
+      const parserOptions = { image: {preprocess:(image:{uri?:string})=>{
+        if(image.uri&&!/^(data:|blob:)/i.test(image.uri))image.uri=ownedDecodeUrl(image.uri,attempt+'-'+(++imageIndex));
+      }}};
+      const asset = new Asset(id, 'container', { url: decodeUrl }, undefined, parserOptions as unknown as ConstructorParameters<typeof Asset>[4]);
       let settled = false;
       let loadStartedAt: number | undefined;
       let dispatch: PendingAssetDispatch | undefined;
@@ -327,7 +346,7 @@ export class ContainerRegistry {
         if (this.assetLoadSamples.length > 120) this.assetLoadSamples.shift();
         if (typeof performance !== 'undefined') {
           const baseUri = typeof document !== 'undefined' ? document.baseURI : 'http://localhost/';
-          const sample = matchAssetResourceTiming(key.uri, loadStartedAt, endedAt,
+          const sample = matchAssetResourceTiming(decodeUrl, loadStartedAt, endedAt,
             performance.getEntriesByType('resource') as PerformanceResourceTiming[], baseUri);
           if (sample) {
             this.assetNetworkSamples.push(sample);
@@ -351,7 +370,9 @@ export class ContainerRegistry {
       controller.signal.addEventListener('abort', onAbort, { once: true });
 
       asset.once('load', () => {
-        if (settled) return;
+        // PlayCanvas cannot preempt an already-dispatched decode. It may
+        // populate the removed Asset after cancel; destroy that owned result.
+        if (settled) { disposeAsset(); return; }
         const resource = asset.resource as { instantiateRenderEntity(options: object): Entity } | undefined;
         if (captured !== this.generation) { cancel(`load ${key.assetId} superseded by generation ${this.generation}`); return; }
         if (!resource) { settled = true; record.settled = true; recordOutcome('failed'); this.releaseAssetLoadSlot(dispatch!); controller.signal.removeEventListener('abort', onAbort); disposeAsset(); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
@@ -384,7 +405,7 @@ export class ContainerRegistry {
         resolve(entry);
       });
       asset.once('error', (err: unknown) => {
-        if (settled) return;
+        if (settled) { disposeAsset(); return; }
         settled = true;
         record.settled = true;
         recordOutcome('failed');
