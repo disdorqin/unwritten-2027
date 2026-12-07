@@ -70,12 +70,19 @@ export class DerivedDataCache {
     });
     if (!record || !(record.payload instanceof ArrayBuffer) || record.byteLength !== record.payload.byteLength
       || !validHash.test(record.payloadHash) || await sha256(record.payload) !== record.payloadHash) {
-      if (record) await this.deleteById(id);
+      if (record) await this.deleteById(id, record.payloadHash);
       return undefined;
     }
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite');
-      tx.objectStore(STORE).put({ ...record, lastUsed: Date.now() });
+      const store = tx.objectStore(STORE);
+      const current = store.get(id);
+      current.onsuccess = () => {
+        const row = current.result as DerivedRecord | undefined;
+        // Another runtime may evict or replace the entry while the digest is
+        // being calculated. Never resurrect an old row beyond the byte cap.
+        if (row && row.payloadHash === record.payloadHash) store.put({ ...row, lastUsed: Date.now() });
+      };
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error ?? new Error('IndexedDB access update failed'));
       tx.onabort = () => reject(tx.error ?? new Error('IndexedDB access update aborted'));
@@ -155,13 +162,15 @@ export class DerivedDataCache {
     });
   }
 
-  close(): void { void this.dbPromise?.then(db => db.close()); this.dbPromise = undefined; }
+  close(): void { void this.dbPromise?.then(db => db.close(), () => {}); this.dbPromise = undefined; }
 
-  private async deleteById(id: string): Promise<void> {
+  private async deleteById(id: string, expectedHash: string): Promise<void> {
     const db = await this.open();
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite');
-      tx.objectStore(STORE).delete(id);
+      const store = tx.objectStore(STORE);
+      const current = store.get(id);
+      current.onsuccess = () => { if (current.result?.payloadHash === expectedHash) store.delete(id); };
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error ?? new Error('IndexedDB corrupt-entry deletion failed'));
       tx.onabort = () => reject(tx.error ?? new Error('IndexedDB corrupt-entry deletion aborted'));
