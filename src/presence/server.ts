@@ -42,6 +42,7 @@ import {validGoalBFlightIntent} from '../shared/goal-b-flight-wire.js';
 import type {MountedRepairRequest,MountedGuestMotion} from './mounted-cable-policy.js';
 import type {MountedUndergroundRuntime,UndergroundContext} from './underground-interlayer-transport.js';
 import {parseUndergroundDepartureOffer,sameUndergroundDeparture,matchesUndergroundDepartureIntent,type UndergroundDepartureOffer} from '../shared/underground-protected-wire.js';
+import {projectUndergroundTrip} from './underground-trip-presentation.js';
 import {parseMineGameplayIntent,parseForgeIntent,parseMaterialStockIntent,parseVaultNavigationIntent} from '../shared/underground-gameplay-protocol.js';
 import { isSummitPassportAction } from '../shared/summit-passport.js';
 import {summitWingPickupAvailability} from '../shared/summit-wing-pickup.js';
@@ -1856,7 +1857,7 @@ export async function createPresenceServer(options: Options = {}) {
           }).map(a=>({...a,sourceFoot:c.foot}));
           const departureAck=peer.undergroundDepartureAck?.domainRevision===c.domainRevision?peer.undergroundDepartureAck:undefined;
           send(peer,JSON.stringify({type:'event',kind:'underground-runtime',state:{...state,domainId:c.domainId,
-           domainRevision:c.domainRevision,playerId:c.principalId,protectedMotion,departures,departureAck,version:peer.undergroundVersion=(peer.undergroundVersion??0)+1}}));
+           domainRevision:c.domainRevision,playerId:c.principalId,protectedMotion,protectedTrip:projectUndergroundTrip(c,state,riding,protectedMotion.arrival),departures,departureAck,version:peer.undergroundVersion=(peer.undergroundVersion??0)+1}}));
         }
       }
       return riding;

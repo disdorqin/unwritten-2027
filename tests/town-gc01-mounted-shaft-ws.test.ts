@@ -81,6 +81,7 @@ test('GC01 actual mounted shaft, original geometry, durable WS transfer and priv
   const steps=Math.ceil(Math.hypot(ring.east-initial.east,ring.north-initial.north)/.25);
   for(let i=1;i<=steps;i++){const t=i/steps;await pose('west',{east:initial.east+(ring.east-initial.east)*t,north:initial.north+(ring.north-initial.north)*t,height:initial.height+(ring.height-initial.height)*t,yaw:0});}
   const depart=await action({action:'first-shaft',operation:'depart',expectedRevision:state().firstShaft.revision});assert.ok(depart.firstShaft.receipt,JSON.stringify(depart));
+  assert.deepEqual(depart.protectedTrip,{kind:'first-shaft',tripId:depart.firstShaft.receipt.id,sourceDomain:'west',sourceRevision:revision,targetDomain:'underground/mine',elapsedMs:0,travelMs:25000});
   assert.equal((await transfer('gc01-shaft-early-01','underground/mine')).kind,'rejected');
   now+=25000;await new Promise(r=>setTimeout(r,120));
   const result=await transfer('gc01-shaft-arrive-01','underground/mine');assert.equal(result.kind,'accepted',JSON.stringify(result));assert.equal(result.revision,2);revision=2;
@@ -146,11 +147,13 @@ test('GC01 actual mounted shaft, original geometry, durable WS transfer and priv
   await walk(lower,upper);
   const atLower=await action({action:'return-shaft',operation:'depart',expectedRevision:state().returnShaft.revision});
   assert.ok(atLower.returnShaft.ownRide,JSON.stringify({foot,lower,state:atLower.returnShaft}));
+  assert.deepEqual(atLower.protectedTrip,{kind:'return-shaft',tripId:atLower.returnShaft.ride.id,sourceDomain:'underground/mine',sourceRevision:revision,targetDomain:'west',elapsedMs:0,travelMs:25000});
   assert.equal((await transfer('gc01-return-too-early','west')).kind,'rejected');
   now+=25000;await new Promise(r=>setTimeout(r,120));const up=await transfer('gc01-return-up','west');assert.equal(up.kind,'accepted',JSON.stringify(up));revision=up.revision;
   assert.ok(Math.hypot(up.landing.east-upper.east,up.landing.north-upper.north,up.landing.height-upper.height)<.02);
   await wait(()=>state()?.domainId==='west'&&state()?.returnShaft?.boardReady?state():undefined);
   const down=await action({action:'return-shaft',operation:'depart',expectedRevision:state().returnShaft.revision});assert.ok(down.returnShaft.ownRide);
+  assert.deepEqual(down.protectedTrip,{kind:'return-shaft',tripId:down.returnShaft.ride.id,sourceDomain:'west',sourceRevision:revision,targetDomain:'underground/mine',elapsedMs:0,travelMs:25000});
   now+=25000;await new Promise(r=>setTimeout(r,120));const back=await transfer('gc01-return-down','underground/mine');assert.equal(back.kind,'accepted',JSON.stringify(back));revision=back.revision;
   assert.ok(Math.hypot(back.landing.east-lower.east,back.landing.north-lower.north,back.landing.height-lower.height)<.02);
   assert.equal(host.firstShaftPolicy.hasMineArrival(binding.principal),true);

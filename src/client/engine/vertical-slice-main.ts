@@ -30,6 +30,7 @@ import { createFirstShaftWinchInput } from './player/first-shaft-winch-input';
 import { firstShaftWinchAnchors } from './world/first-shaft-winch-intake';
 import { sameWinchOffer,type WinchOffer } from './network/underground-winch-wire';
 import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
+import {createUndergroundTripHud} from './player/underground-trip-hud';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
 import { sameProtectedArrival, type ProtectedArrival } from './network/legacy-transport-bridge';
 import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../src/shared/underground-protected-wire';
@@ -53,6 +54,9 @@ const diag = document.getElementById('diag') as HTMLDivElement;
 const announce = document.getElementById('announce') as HTMLDivElement | null;
 const touchJump = document.getElementById('touch-jump') as HTMLButtonElement | null;
 const sceneInteract = document.getElementById('scene-interact') as HTMLButtonElement | null;
+const tripHud=document.getElementById('underground-trip');
+const tripLabel=document.getElementById('underground-trip-label');
+const tripProgress=document.getElementById('underground-trip-progress') as HTMLProgressElement|null;
 const shaftWinch = document.getElementById('shaft-winch') as HTMLButtonElement | null;
 const pilotPanel = document.getElementById('legacy-pilot-controls');
 
@@ -892,6 +896,8 @@ async function main(): Promise<void> {
     // The frame loop below waits for the matching mounted S.
 
     let frame = 0;
+    const undergroundTripHud=createUndergroundTripHud();
+    host.deferCleanup(()=>{if(tripHud)tripHud.hidden=true;});
     let previousTransportLocked = false;
     let streamBusy = false;
     const KEY = KeyboardMouseSource.keyCode;
@@ -1020,6 +1026,16 @@ async function main(): Promise<void> {
         sceneInteract.textContent = arrival ? 'E · 确认受理抵达 ' + arrival.targetDomain :
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
           portal ? 'E · 前往 ' + portal.toDomain : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
+      }
+      if(tripHud&&tripLabel&&tripProgress){
+        const presentation=worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!document.hidden?presence.undergroundProtectedTrip:undefined;
+        const hud=undergroundTripHud.sample(presentation,presence.protectedArrival,!!eligibleProtectedArrival());
+        tripHud.hidden=!hud;
+        if(hud){
+          const label=hud.label+' · '+hud.phase;
+          if(tripLabel.textContent!==label)tripLabel.textContent=label;
+          if(tripProgress.value!==hud.percent)tripProgress.value=hud.percent;
+        }
       }
       // The legacy clients interpolate accepted transport snapshots for V
       // only. Local walk simulation and Presence publication keep pose.
