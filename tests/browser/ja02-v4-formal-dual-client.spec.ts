@@ -48,10 +48,21 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
 
   // --- A joins through a proxied WS route so we can cut it later (reconnect). ---
   const wsRoutes: WsRoute[] = [];
+  const acceptedTownFeet: Array<{east:number; north:number; height:number; version:number}> = [];
   await pageA.routeWebSocket(presenceUrl, ws => {
     const server = ws.connectToServer();
     ws.onMessage(frame => server.send(frame));
-    server.onMessage(frame => ws.send(frame));
+    server.onMessage(frame => {
+      if (typeof frame === 'string') {
+        try {
+          const m = JSON.parse(frame);
+          if (m.type === 'world-domain-foot' && m.domain === 'town' && m.revision === 0 && m.foot) {
+            acceptedTownFeet.push({ ...m.foot, version: m.version });
+          }
+        } catch { /* binary snapshots are forwarded unchanged */ }
+      }
+      ws.send(frame);
+    });
     wsRoutes.push(ws as unknown as WsRoute);
   });
 
@@ -284,12 +295,12 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
       };
       const keys = keyMap[octant] ?? ['w'];
       for (const key of keys) await pageA.keyboard.down(key);
-      await pageA.waitForTimeout(Math.max(160, Math.min(700, distance / 7.5 * 700)));
+      await pageA.waitForTimeout(Math.max(arrivalRadius < 0.5 ? 18 : 160, Math.min(arrivalRadius < 0.5 ? 350 : 700, distance / 7.5 * 700)));
       for (const key of keys) await pageA.keyboard.up(key);
       await pageA.waitForTimeout(100);
       const after = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
       legs.push({ before, after, keys });
-      if (Math.hypot(after.east - before.east, after.north - before.north) < 0.2) { if (++stagnantFrames >= 5) break; continue; }
+      if (Math.hypot(after.east - before.east, after.north - before.north) < (arrivalRadius < 0.5 ? 0.025 : 0.2)) { if (++stagnantFrames >= 8) break; continue; }
       stagnantFrames = 0;
     }
     const end = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
@@ -356,6 +367,25 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   expect(tavernAt.support).toContain('tavern-captured');
   expect(tavernAt.pose.north).toBeGreaterThan(q1TavernAnchors.anchors.door.pointENH[1] + 1.5);
   expect(Math.hypot(tavernAt.pose.east - plazaBeforeTavern.pose.east, tavernAt.pose.north - plazaBeforeTavern.pose.north)).toBeGreaterThan(50);
+  // C independently verified this route against the captured original V/S.
+  // Here the player follows it with actual keyboard input from the plaza;
+  // the source authority's normalized foot echoes are observed, not injected.
+  const sourceRoute = JSON.parse(await readFile(resolve('assets-source/world-v4/underground/c6-pre/c-legacy-tavern-route-receipt.json'), 'utf8')) as { route: number[][]; run: string };
+  const upperRoute = sourceRoute.route.slice(1, 7);
+  const upperEvidence: any[] = [];
+  try {
+    for (const [east, north, height] of upperRoute) {
+      const legs = await walkToPoint({ east, north }, `original tavern interior ${east}/${north}/${height}`, 0.20);
+      const at = await pageA.evaluate(() => ({ ...(window as any).__uw4Slice.sim.pose }));
+      expect(at.grounded).toBe(true);
+      expect(Math.abs(at.height - height), JSON.stringify({at,east,north,height})).toBeLessThan(0.08);
+      await expect.poll(() => acceptedTownFeet.some(f => Math.hypot(f.east-at.east,f.north-at.north)<0.55 && Math.abs(f.height-height)<0.08), {timeout:5000}).toBe(true);
+      upperEvidence.push({target:{east,north,height}, at, legs, authority:acceptedTownFeet.filter(f=>Math.hypot(f.east-at.east,f.north-at.north)<0.55&&Math.abs(f.height-height)<0.08).at(-1)});
+      if (height > 21) await pageA.screenshot({ path: resolve(EVIDENCE, 'client-a-tavern-upper.jpg'), type: 'jpeg', quality: 85 });
+    }
+  } finally {
+    await writeFile(resolve(EVIDENCE, 'g1-tavern-upper-authority.json'), JSON.stringify({sourceRun:sourceRoute.run, expected:upperRoute, completed:upperEvidence, lastPose:await pageA.evaluate(()=>({...((window as any).__uw4Slice.sim.pose)})), lastFeet:acceptedTownFeet.slice(-20)},null,2));
+  }
   const returnLegs = [];
   returnLegs.push(...await walkToPoint({ east: door[0], north: door[1] - 6 }, 'Q1 tavern stair descent', 1));
   returnLegs.push(...await walkToPoint({ east: door[0] + 6, north: door[1] - 6 }, 'Q1 tavern south stair exit', 1));
