@@ -19,7 +19,7 @@ export async function loadClosedHlod(signal?:AbortSignal,preferCompressed=false)
  manifest.groups.reduce((n,g)=>n+g.members.length,0)!==267||groupBytes!==10468776||
  envelope.resources.filter(r=>r.kind==='V').reduce((n,r)=>n+r.bytes,0)+groupBytes>32*1024*1024||
  envelope.resources.filter(r=>r.kind==='S').reduce((n,r)=>n+r.bytes,0)>8*1024*1024)throw Error('P01 HLOD fixed closed resource scope mismatch');
- if(!preferCompressed)return {registry,manifest,compressed:undefined,selectionFailure:undefined};
+ if(!preferCompressed)return {registry,envelope,manifest,compressed:undefined,selectionFailure:undefined};
  try{
   const compressed=await loadCandidateHlod(P01_HLOD_MESHOPT_PIN,envelope,{signal});
   const extra=compressed as HlodManifest&{uncompressedCompanionSha256?:string;decodedBufferViews?:number;decodedBytes?:number;decoder?:{name:string;version:string}};
@@ -35,9 +35,9 @@ export async function loadClosedHlod(signal?:AbortSignal,preferCompressed=false)
      uncompressed?.uri!==rawUri||uncompressed.sha256!==rawSha||uncompressed.bytes!==rawBytes||
      JSON.stringify(rest)!==JSON.stringify(rawRest))throw Error('compressed HLOD member/source mismatch '+g.id);
   }
-  return {registry,manifest,compressed,selectionFailure:undefined};
+  return {registry,envelope,manifest,compressed,selectionFailure:undefined};
  }catch(error){
-  signal?.throwIfAborted();return {registry,manifest,compressed:undefined,selectionFailure:String(error)};
+  signal?.throwIfAborted();return {registry,envelope,manifest,compressed:undefined,selectionFailure:String(error)};
  }
 }
 export async function preparePreferredClosedHlod(app:Application,loader:DomainLoader,selection:Awaited<ReturnType<typeof loadClosedHlod>>,signal:AbortSignal,preferCompressed:boolean){

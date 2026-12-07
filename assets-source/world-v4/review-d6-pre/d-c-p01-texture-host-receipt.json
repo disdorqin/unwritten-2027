@@ -1,0 +1,146 @@
+{
+  "schema": "uw.d.c-p01-textures.actual-host.v1",
+  "sourceC": "244519c329eed3f7bbfda316bfc847914fd38ca1",
+  "baseD": "31290576c417129e93a1735bda69c98f88e4a525",
+  "run": "run-063fc51a8fce40e7aa6d1ffc50d99fe9",
+  "evidenceSha256": "f50b84185597cd6b31d72ef598c4f0acd3ce05fb319bcd7a473dafab33396d70",
+  "scratchRemoved": true,
+  "build": {
+    "modules": 1481,
+    "seconds": 4.08
+  },
+  "result": {
+    "actual": {
+      "preparation": {
+        "status": "prepared",
+        "result": {
+          "id": "c-p01-textures",
+          "chunks": 9,
+          "instances": 322,
+          "diagnostic": {
+            "groups": 12,
+            "members": 267,
+            "extraEncodedBytes": 4011980,
+            "drawn": [
+              {
+                "id": "uw.c.connected.camp-campus-return-linked/rear",
+                "pixels": 330
+              },
+              {
+                "id": "uw.c.connected.camp-campus-return-linked/shell",
+                "pixels": 844
+              },
+              {
+                "id": "uw.c.connected.camp-campus-return-linked/street",
+                "pixels": 404
+              },
+              {
+                "id": "uw.c.connected.camp-tool-house/interior",
+                "pixels": 301
+              },
+              {
+                "id": "uw.c.connected.mine-camp-link/passage",
+                "pixels": 2058
+              },
+              {
+                "id": "uw.c.connected.mine-m1/crystal",
+                "pixels": 1475
+              },
+              {
+                "id": "uw.c.connected.mine-m1/gold",
+                "pixels": 1183
+              },
+              {
+                "id": "uw.c.connected.mine-m1/haul-east",
+                "pixels": 1155
+              },
+              {
+                "id": "uw.c.connected.mine-m1/haul-west",
+                "pixels": 1139
+              },
+              {
+                "id": "uw.c.connected.mine-m1/iron",
+                "pixels": 1587
+              },
+              {
+                "id": "uw.c.connected.mine-m1/shaft",
+                "pixels": 1680
+              },
+              {
+                "id": "uw.c.connected.mine-m1/store",
+                "pixels": 1738
+              }
+            ],
+            "restored": true,
+            "sourceColliders": 173,
+            "selectedColliders": 173,
+            "sourceBlockers": 605,
+            "selectedBlockers": 605,
+            "playerEntry": false,
+            "authority": "none",
+            "scope": "closed-offscreen-diagnostic",
+            "fullHostBudget": false,
+            "encoding": "meshopt",
+            "fallback": null,
+            "texturePool": {
+              "textures": 24,
+              "references": 312,
+              "gpuEstimatedBytes": 33554400,
+              "hits": 288,
+              "adopted": 24,
+              "verifiedResources": 379
+            }
+          },
+          "colliders": 207,
+          "blockers": 820,
+          "probes": [
+            {
+              "foot": {
+                "domainId": "underground/mine",
+                "east": -50.405343077297076,
+                "north": -38.423246484735344,
+                "height": -91
+              },
+              "ready": true
+            },
+            {
+              "foot": {
+                "domainId": "underground/mine",
+                "east": -119,
+                "north": 189,
+                "height": -90
+              },
+              "ready": false
+            }
+          ],
+          "entryAllowed": false,
+          "authority": "none",
+          "texturePoolAfter": {
+            "textures": 0,
+            "references": 0,
+            "gpuEstimatedBytes": 0,
+            "hits": 288,
+            "adopted": 24,
+            "verifiedResources": 379
+          }
+        },
+        "residual": 0
+      },
+      "domain": "town",
+      "revision": 0,
+      "backend": "webgpu",
+      "mounted": 0,
+      "extraCameras": false
+    },
+    "errors": [],
+    "httpErrors": []
+  },
+  "limits": [
+    "Explicit candidate diagnostic with idle container retention disabled for this session; default host caching unchanged.",
+    "Pinned original P01 resources are shared, HLOD parents and legacy resources retain isolated decode.",
+    "Texture estimate is PlayCanvas allocation estimate, not measured driver VRAM or total host memory.",
+    "No actual mine guest entry, route FPS or physical device certification."
+  ],
+  "authority": "none",
+  "entryAllowed": false
+}

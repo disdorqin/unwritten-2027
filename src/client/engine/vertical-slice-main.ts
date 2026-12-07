@@ -184,8 +184,17 @@ async function main(): Promise<void> {
     const streaming = new StreamingResources<unknown>({ cacheBytes: 32 * 1024 * 1024,
       frameBudget: { ms: 2, bytes: 512 * 1024 } });
     const adaptiveBudget = new AdaptiveStreamingBudget(streaming.budget, 16.67);
-    const containers = new ContainerRegistry(host.app, 12, 64 * 1024 * 1024,
+    // Explicit diagnostic only: the reviewed pins must be configured before
+    // the first decode. Legacy town resources are not in the shared pool.
+    const textureDiagnostic=params.get('prepare')==='c-p01-textures';
+    let textureSelection:Awaited<ReturnType<typeof loadClosedHlod>>|undefined,textureError:string|undefined;
+    if(textureDiagnostic){
+      try{textureSelection=await loadClosedHlod(AbortSignal.timeout(15_000),true);}
+      catch(error){textureError=String(error);}
+    }
+    const containers = new ContainerRegistry(host.app, textureSelection?0:12, textureSelection?0:64 * 1024 * 1024,
       (task) => streaming.scheduleFrameTask(task));
+    if(textureSelection)containers.enableVerifiedTextureSharing(textureSelection.envelope.resources);
     let deviceGeneration = 0;
     let deviceWasLost = false;
     let contextLost=false,disposed=false;
@@ -919,10 +928,22 @@ async function main(): Promise<void> {
       state.closedPreparation = {status:'preparing'};
       const endLoading = sampler.beginLoading();
       void (async () => {
-        const compressed=preparationId==='c-p01-hlod-meshopt';
-        const hlod = preparationId==='c-p01-hlod'||compressed?await loadClosedHlod(controller.signal,compressed):undefined;
+        const shared=preparationId==='c-p01-textures';
+        const compressed=preparationId==='c-p01-hlod-meshopt'||shared;
+        if(shared&&!textureSelection)throw Error('verified texture selection unavailable: '+textureError);
+        const hlod = shared?textureSelection:preparationId==='c-p01-hlod'||compressed?await loadClosedHlod(controller.signal,compressed):undefined;
         const candidate = hlod?.registry??await loadClosedPreparation(preparationId,controller.signal);
-        const result = await prepareClosedSelection(loader,candidate,preparationId,controller.signal,hlod?()=>preparePreferredClosedHlod(host.app,loader,hlod,controller.signal,compressed):undefined);
+        const result = await prepareClosedSelection(loader,candidate,preparationId,controller.signal,hlod?async()=>{
+          const pool=shared?containers.textureSharingDiagnostics:null;
+          if(shared&&(!pool||pool.references<=pool.textures||pool.hits<=0||pool.verifiedResources<=0))throw Error('verified texture sharing did not occur');
+          const rendered=await preparePreferredClosedHlod(host.app,loader,hlod,controller.signal,compressed);
+          return {...rendered,...(shared?{texturePool:pool}:{} )};
+        }:undefined);
+        if(shared){
+          const pool=containers.textureSharingDiagnostics;
+          if(!pool||pool.references!==0||pool.textures!==0||pool.gpuEstimatedBytes!==0)throw Error('closed texture references remain after exit');
+          Object.assign(result,{texturePoolAfter:pool});
+        }
         const ids = new Set(candidate.chunks.map(c=>c.chunkId));
         const residual = loader.report().chunks.filter(c=>ids.has(c.chunkId)&&c.state==='mounted').length;
         state.closedPreparation={status:'prepared',result,residual};
