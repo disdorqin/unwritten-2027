@@ -6,7 +6,7 @@
 |---|---|---|
 | C-A01 | 7ec378658 修正旋转踏面接触与域作用域；D 两栋六门原资产完整往返。841e08633 精确三角面所有权、工作集空间作用域，81/81公共回归 | 新增独立S租约并发合并、逐消费者取消、跨域退出阻止迟到提交、冲突回滚仅撤本租约；84/84回归，tsc通过。D 正式Host实际动态状态、跨域入口/返程与作用域联验；已验证原几何不改 |
 | C-A02 | 8c9b8df5d 真正DomainLoader工作集；c70d1e779 原Cosmos运行时适配器，真实Chrome补跑PASS | Cosmos真实IndexedDB派生缓存已接入（同AB 8MiB store，按Worker SHA/行星/region/res分键，坏数据再生成；真实Chrome 5块841490B/1MiB测试预算、重进相同meshHash零Worker、损坏重建、退出零V/S；run-d8366e63b72a4c768092ce974a6c21fd清理成功）；修复LRU并发touch复活旧行。剩UW-WP完整分区、独立V/S/P/N预算及调度、GPU恢复、chart/annulus/POI与D Host接线 |
-| C-A03 | 原AB渲染消费路径继承；Q2最新已知 a31ba12ac / a43185d7b | 审核并消费Q2真实Shader、实例化、HLOD、光照与RUM适配器；不能把NullGraphicsDevice验收写成GPU性能 |
+| C-A03 | 原AB渲染消费路径继承；Q2最新已知 a31ba12ac / a43185d7b | Q2实际实例化消费完成候选准入：94块109组672实例、优化子集1862→440提交单元、119168B矩阵buffer释放0；SwiftShader真实WebGL2 mine-m1三视角像素全同，绘制312→286/283→257/339→313，607 S不变。见C-A03-Q2-runtime-instancing.md；显式enableStaticInstancing默认false。剩HLOD、lightmap、RUM消费及真实GPU/手机验收；非均匀法线由Q2处理 |
 | C-A04 | 8c9b8df5d 首件及全闭合94区块；真实HTTP/GLB/PNG+V/S全部挂载释放。D 3d17148ec 已接收，dfb70aecf 已消费stageWorkset | 原合法入口及返程、原墙互斥开口、动态活动/权限、全域实际可走路线、D固定住宅正式接入，完整多人验收。全闭合选件不是全量可玩完工 |
 | C-A05 | 尚未达到终验门槛 | 联合真实Host、实际GPU画面与性能、内存/设备恢复、全部旧玩法与回滚验收 |
 

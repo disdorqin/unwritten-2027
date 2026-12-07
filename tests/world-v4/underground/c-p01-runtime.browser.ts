@@ -77,8 +77,9 @@ async function runFull(){
  const canvas=document.createElement('canvas');document.body.appendChild(canvas);canvas.width=320;canvas.height=180;
  const app=new Application(canvas,{graphicsDevice:new NullGraphicsDevice(canvas)});
  const support=new SupportIndex(),containers=new ContainerRegistry(app,0,0);
- const loader=new DomainLoader({app,support,containers,planner:new ChunkStreamPlanner(),assetBaseUrl:'/models',yieldFrame:async()=>{},maxInstancesPerFrame:32});
+ const loader=new DomainLoader({app,support,containers,planner:new ChunkStreamPlanner(),assetBaseUrl:'/models',yieldFrame:async()=>{},maxInstancesPerFrame:32,enableStaticInstancing:true});
  const baseline=app.root.children.length, results=[], failures=[];
+ const totals={clusters:0,instances:0,meshInstancesBefore:0,meshInstancesAfter:0,bufferBytes:0};
  try{
   loader.index(registry);
   for(const domainId of envelope.domains){
@@ -97,7 +98,15 @@ async function runFull(){
       mounted+=actual.length;instances+=actualInstances;
       colliders+=actual.reduce((n,c)=>n+c.runtime.colliders+c.runtime.blockers,0);
       peak=Math.max(peak,containers.residencyDiagnostics.encodedResourceBytes);
+      const instancing=loader.instancingDiagnostics;
+      for(const k of Object.keys(totals) as (keyof typeof totals)[])totals[k]+=instancing[k];
+      const actualInstanced=app.root.findComponents('render').flatMap(c=>c.meshInstances??[]).filter(m=>m.instancingData);
+      assert(actualInstanced.length===instancing.meshInstancesAfter,'real instance buffers mismatch');
+      assert(actualInstanced.every(m=>m.instancingCount>=2),'invalid instance count');
+      const buffers=actualInstanced.map(m=>m.instancingData!.vertexBuffer);
       lease.release();
+      assert(loader.instancingDiagnostics.bufferBytes===0,'instance lease survived unload');
+      assert(buffers.every(b=>!app.graphicsDevice.buffers.has(b)),'actual instance buffer survived unload');
     }catch(e){failures.push({domainId,ids,error:String(e)})}
     elapsedMs+=performance.now()-start;
     assert(support.size===0&&containers.residencyDiagnostics.liveInstances===0&&app.root.children.length===baseline,'full batch resource leak');
@@ -105,7 +114,8 @@ async function runFull(){
    results.push({domainId,mounted,instances,colliders,peakEncodedBytes:peak,elapsedMs});
   }
   containers.clear();
-  return {results,failures,counts:envelope.counts,afterExit:containers.residencyDiagnostics,supportAfter:support.size};
+  assert(totals.clusters>0&&totals.meshInstancesAfter<totals.meshInstancesBefore,'no actual Q2 clusters consumed');
+  return {results,failures,counts:envelope.counts,instancing:totals,afterExit:containers.residencyDiagnostics,supportAfter:support.size};
  }finally{app.destroy()}
 }
 Object.assign(window,{runCP01:run,runCFull:runFull});

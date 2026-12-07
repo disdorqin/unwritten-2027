@@ -23,6 +23,7 @@ import { isUnresolvedUri, parseCollisionSidecar, toSupportColliders, type Collis
 import { ContainerRegistry, createSemanticRoot, LoadCancelledError, loadKeyOf,
   type LoadedContainer, type LoadKey } from '../assets/registry';
 import type { DomainPortalBinding } from './domain-portal-transfer';
+import {stageStaticInstancing,type InstancingLease,type InstancingStats} from '../rendering/static-instancing';
 
 export interface CompiledAsset {
   assetId: string;
@@ -103,6 +104,8 @@ export interface DomainLoaderDeps {
   fetchSidecarBytes?: (uri: string, baseUrl?: string) => Promise<ArrayBuffer>;
   /** Highest visual LOD level we are willing to build (default 2). */
   maxLod?: number;
+  /** Explicit candidate opt-in until hardware/pixel parity admission. */
+  enableStaticInstancing?: boolean;
   /** Yield when staging a large chunk so scene commits are bounded per frame. */
   maxInstancesPerFrame?: number;
   yieldFrame?: () => Promise<void>;
@@ -140,6 +143,7 @@ interface StagedTier {
   colliders: SupportCollider[];
   supportSurfaces: SupportSurfaceProvider[];
   surfaceLeases: Array<() => void>;
+  instancing?: InstancingLease;
   loads: Array<{ key: Parameters<ContainerRegistry['load']>[0]; entry: LoadedContainer; visual: Entity }>;
 }
 
@@ -436,6 +440,8 @@ export class DomainLoader {
     };
     try {
       await this.buildTier(slot, staged, controller.signal, generation);
+      if(this.deps.enableStaticInstancing&&!slot.blocked.length)
+        staged.instancing=await stageStaticInstancing(this.deps.app,slot.chunk,staged.roots,controller.signal,()=>this.yieldFrame());
 
       if (controller.signal.aborted || generation !== slot.generation) {
         throw new LoadCancelledError(`mount ${chunkId} superseded`);
@@ -750,6 +756,7 @@ export class DomainLoader {
     try {
       for (const root of staged.roots) { this.sceneRoot.addChild(root); attached.push(root); }
     } catch (error) {
+      staged.instancing?.release();
       for (const root of attached) { this.sceneRoot.removeChild(root); root.destroy(); }
       throw error;
     }
@@ -779,6 +786,7 @@ export class DomainLoader {
           for (const collider of previous.colliders) this.deps.support.insert(collider);
           for (const surface of previous.supportSurfaces) previous.surfaceLeases.push(this.deps.support.registerSurface(surface));
         }
+        staged.instancing?.release();
         for (const root of attached) { this.sceneRoot.removeChild(root); root.destroy(); }
         throw error;
       }
@@ -795,6 +803,7 @@ export class DomainLoader {
 
   /** Destroy an uncommitted tier; the old mounted tier is untouched. */
   private rollback(staged: StagedTier): void {
+    staged.instancing?.release();
     for (const release of staged.surfaceLeases.splice(0)) release();
     for (const l of staged.loads) this.deps.containers.disposeInstance(l.entry, l.visual);
     for (const r of staged.roots) r.destroy();
@@ -808,6 +817,7 @@ export class DomainLoader {
   }
 
   private releaseVisualTier(tier: StagedTier): void {
+    tier.instancing?.release();
     for (const l of tier.loads) this.deps.containers.disposeInstance(l.entry, l.visual);
     for (const r of tier.roots) { this.sceneRoot.removeChild(r); r.destroy(); }
     for (const l of tier.loads) this.deps.containers.release(l.key);
@@ -951,6 +961,14 @@ export class DomainLoader {
     }
   }
 
+  get instancingDiagnostics(): InstancingStats {
+    const stats:InstancingStats={clusters:0,instances:0,meshInstancesBefore:0,meshInstancesAfter:0,bufferBytes:0};
+    for(const slot of this.slots.values()){
+      const s=slot.mounted?.instancing?.stats;if(!s)continue;
+      for(const k of Object.keys(stats) as (keyof InstancingStats)[])stats[k]+=s[k];
+    }
+    return stats;
+  }
   reportChunk(slot: ChunkSlot): ChunkRuntime {
     const m = slot.mounted;
     return {
