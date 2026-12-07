@@ -47,6 +47,8 @@ export interface ResolvedSupport {
   floors: SupportCollider[];
   blockers: SupportCollider[];
   surfaces: SupportSurfaceProvider[];
+  /** Obstacle mesh providers are not evidence of walkable support. */
+  walkableSurfaceCount: number;
   truncated: boolean;
 }
 
@@ -220,7 +222,7 @@ export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string
       vertices, triangles: surface.triangles,
     });
   });
-  return { assetId: sidecar.assetId, floors, blockers, surfaces, truncated: sidecar.colliders.length > MAX_BLOCKERS };
+  return { assetId: sidecar.assetId, floors, blockers, surfaces, walkableSurfaceCount: sidecar.surfaces?.length ?? 0, truncated: sidecar.colliders.length > MAX_BLOCKERS };
 }
 
 export function isUnresolvedUri(uri: string): boolean {
