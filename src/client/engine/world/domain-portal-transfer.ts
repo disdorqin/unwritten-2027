@@ -50,6 +50,21 @@ export function exactPortalLanding(
   return hit.topH;
 }
 
+/** A restored authority checkpoint is never an approximate spawn hint. Only
+ * an unpositioned revision-zero town join may search the nearby spawn floor. */
+export type HostGroundingMode = 'unresolved' | 'initial-town-spawn' | 'authoritative';
+export function hostGroundingMode(domain: string, revision: number, hasRestoredFoot: boolean): HostGroundingMode {
+  if (!Number.isSafeInteger(revision) || revision < 0) return 'unresolved';
+  if (hasRestoredFoot) return 'authoritative';
+  return domain === 'town' && revision === 0 ? 'initial-town-spawn' : 'unresolved';
+}
+
+export function resolveHostGrounding(mode: HostGroundingMode, exact: () => number | undefined,
+  spawnFloor: () => number | undefined): number | undefined {
+  const height = mode === 'authoritative' ? exact() : mode === 'initial-town-spawn' ? spawnFloor() : undefined;
+  return height !== undefined && Number.isFinite(height) ? height : undefined;
+}
+
 /** Validate an authored portal, prepare its predicted target workset, then
  * request the existing server authority. Rejection/transport failure cancels
  * only this speculative target; acceptance is committed by the normal

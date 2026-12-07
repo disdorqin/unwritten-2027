@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { exactPortalLanding, findReadyDomainPortal, requestPreparedPortalTransfer, type DomainPortalBinding } from '../../../src/client/engine/world/domain-portal-transfer';
+import { exactPortalLanding, hostGroundingMode, resolveHostGrounding, findReadyDomainPortal, requestPreparedPortalTransfer, type DomainPortalBinding } from '../../../src/client/engine/world/domain-portal-transfer';
 import { DomainTransitionWorksets } from '../../../src/client/engine/world/domain-transition-worksets';
 
 const portal: DomainPortalBinding = { portalId: 'original-summit-sky', fromDomain: 'summit', toDomain: 'sky',
@@ -22,6 +22,22 @@ test('landing requires exact floor and body clearance, never another level', () 
   assert.equal(exactPortalLanding(796, sample(796.03), () => false), undefined);
   assert.equal(exactPortalLanding(796, () => undefined, () => true), undefined);
   assert.equal(exactPortalLanding(undefined, () => {throw Error('no query')}, () => true), undefined);
+});
+test('restored checkpoint never falls back to another floor, even on revision zero or transport reconnect', () => {
+  for (const [domain, revision] of [['town', 0], ['town', 5], ['underground/mine', 4], ['weiyang-hub', 2], ['sky', 1]] as const) {
+    const mode = hostGroundingMode(domain, revision, true);
+    let spawnQueries = 0;
+    const spawn = () => { spawnQueries++; return 790; };
+    assert.equal(resolveHostGrounding(mode, () => exactPortalLanding(796, () => ({topH: 790}), () => true), spawn), undefined);
+    assert.equal(resolveHostGrounding(mode, () => exactPortalLanding(796, () => ({topH: 796}), () => false), spawn), undefined);
+    assert.equal(resolveHostGrounding(mode, () => undefined, spawn), undefined);
+    assert.equal(resolveHostGrounding(mode, () => exactPortalLanding(796, () => ({topH: 796.03}), () => true), spawn), 796.03);
+    assert.equal(spawnQueries, 0);
+  }
+  assert.equal(resolveHostGrounding(hostGroundingMode('town', 0, false), () => {throw Error('no checkpoint');}, () => 5.72), 5.72);
+  for (const mode of [hostGroundingMode('town', 1, false), hostGroundingMode('sky', 0, false), hostGroundingMode('town', NaN, true)]) {
+    assert.equal(resolveHostGrounding(mode, () => {throw Error('unresolved checkpoint');}, () => {throw Error('forbidden spawn');}), undefined);
+  }
 });
 test('target S failure releases speculative destination without sending authority request', async () => {
   const worksets = new DomainTransitionWorksets();

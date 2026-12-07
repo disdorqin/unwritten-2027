@@ -36,7 +36,7 @@ import { DomainTransitionWorksets } from './world/domain-transition-worksets';
 import { closedPreparationId, loadClosedPreparation, prepareClosedSelection } from './world/closed-candidate-intake';
 import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
 import { loadClosedHlod, preparePreferredClosedHlod } from './world/closed-hlod-intake';
-import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findReadyDomainPortal, exactPortalLanding, type DomainPortalBinding } from './world/domain-portal-transfer';
+import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findReadyDomainPortal, exactPortalLanding, hostGroundingMode, resolveHostGrounding, type HostGroundingMode, type DomainPortalBinding } from './world/domain-portal-transfer';
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
@@ -344,6 +344,7 @@ async function main(): Promise<void> {
     // Client-led local motion: the sim is the single owner of the local player.
     const sim = new LocalWalkSim(SPAWN, support);
     let worldGroundReady = false;
+    let groundingMode: HostGroundingMode = 'unresolved';
     let previousStreamPose = { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height };
     let streamElapsedSeconds = 0;
     let lastStreamFrame = -12;
@@ -470,6 +471,9 @@ async function main(): Promise<void> {
         streamedDomain = info.worldDomain;
         joinedRevision = info.worldRevision;
         recoveringAuthority = false;
+        if (changedAuthority || info.restoredWorldFoot) {
+          groundingMode = hostGroundingMode(info.worldDomain, info.worldRevision, !!info.restoredWorldFoot);
+        }
         if (changedAuthority) {
           if (info.restoredWorldFoot) portalLease?.commit({domainId: info.worldDomain, ...info.restoredWorldFoot});
           releasePortalLease();
@@ -516,6 +520,7 @@ async function main(): Promise<void> {
         }
         streamedDomain = reply.domain;
         joinedRevision = reply.revision;
+        groundingMode = 'authoritative';
         input.release();
         sim.setDomainId(reply.domain);
         sim.teleport(reply.landing);
@@ -829,13 +834,8 @@ async function main(): Promise<void> {
     state.report = loader.report();
     renderDiag(state);
 
-    // Ground the CURRENT foot on the real sidecar support. The server-restored
-    // checkpoint (e.g. the formal 223/180/12 road anchor) is the authoritative
-    // landing; we only snap its height to the certified floor, never relocate
-    // the player to a host-invented spawn — that would ghost remote viewers.
-    const foot = sim.pose;
-    const groundAtFoot = support.query({ east: foot.east, north: foot.north, heightH: foot.height + 2, maxDrop: 6 });
-    if (groundAtFoot) sim.teleport({ east: foot.east, north: foot.north, height: groundAtFoot.topH });
+    // Do not ground before the join selects the authoritative domain and foot.
+    // The frame loop below waits for the matching mounted S.
 
     let frame = 0;
     let previousTransportLocked = false;
@@ -875,18 +875,21 @@ async function main(): Promise<void> {
           }
         }
       }
-      if (!deviceWasLost && !recoveringAuthority && !presence.cableRideState.locked && !worldGroundReady && !state.domainWorksets.pending && loader.hasTraversableChunkAt(presence.currentDomain,
-        sim.pose.east, sim.pose.north, sim.pose.height + 6)) {
-        const scope = loader.getSpatialScopeAt(presence.currentDomain, sim.pose.east,
-          sim.pose.north, sim.pose.height + 6);
-        const certified = scope && support.query({ east: sim.pose.east, north: sim.pose.north,
-          heightH: sim.pose.height + 6, maxDrop: 12, domainId: presence.currentDomain,
-          ...(scope.roomId ? { roomId: scope.roomId } : {}), ...(scope.layerId ? { layerId: scope.layerId } : {}) });
-        if (certified) {
-          // Ground only against already-mounted certified S. Hold the server
-          // checkpoint in place while its region streams; never fall through
-          // an unloaded ground gap or invent a new horizontal landing.
-          sim.teleport({ east: sim.pose.east, north: sim.pose.north, height: certified.topH });
+      if (!deviceWasLost && !recoveringAuthority && !presence.cableRideState.locked && !worldGroundReady && !state.domainWorksets.pending) {
+        const height = resolveHostGrounding(groundingMode,
+          () => certifiedPortalFoot(presence.currentDomain, sim.pose),
+          () => {
+            // Compatibility for an unpositioned initial town join only.
+            if (presence.currentDomain !== 'town' || presence.legacyTransportLocked || !loader.hasTraversableChunkAt('town', sim.pose.east, sim.pose.north, sim.pose.height + 6)) return undefined;
+            const scope = loader.getSpatialScopeAt('town', sim.pose.east, sim.pose.north, sim.pose.height + 6);
+            const query = { east: sim.pose.east, north: sim.pose.north, domainId: 'town',
+              ...(scope?.roomId ? { roomId: scope.roomId } : {}), ...(scope?.layerId ? { layerId: scope.layerId } : {}) };
+            const hit = scope && support.query({ ...query, heightH: sim.pose.height + 6, maxDrop: 12 });
+            return hit && !support.bodyBlocked({ ...query, standH: hit.topH, supportHeight: hit.topH, radius: 0.27 }) ? hit.topH : undefined;
+          });
+        if (height !== undefined) {
+          // Never select a different deck or layer for a restored checkpoint.
+          sim.teleport({ ...sim.pose, height });
           worldGroundReady = true;
           state.domainWorksets.completeWhenTargetReady(presence.currentDomain, true);
         }
