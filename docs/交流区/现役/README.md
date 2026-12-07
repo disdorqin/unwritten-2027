@@ -1,5 +1,7 @@
 # 现役入口 · UNWRITTEN 2027
 
+**2026-12-07 AB收件与CD接任（最新优先）**：[AB收工与CD双线新架构实际迁移执行令](4.0-AB收工与CD双线新架构实际迁移执行令.md)。AB冻结9bcb18760，已合主干3a6d7fb70；C接公共物理/资源/流送/渲染消费与地下，D接唯一Host/网络权威/玩法与天空宇宙。Friend1-Q1/Q2继续原领地。先实际候选迁移，旧发布权限不变。
+
 **2026-12-06 Friend1双线接任（最新）**：[Friend1双线接任与远端同步执行令](4.0-Friend1双线接任与远端同步执行令.md)。原Q1/Q2冻结，朋友1分别使用 lane-friend-q1 / lane-friend-q2；原lane-friend历史保留，AB唯一公共owner，C审核/D继续施工。后续以新令和各自STATE为准。
 
 **2026-12-05 22:17最新五线技术收尾入口（优先）**：[五线技术收尾与均衡并行分工令](4.0-五线技术收尾与均衡并行分工令.md)。AB 9e70ad5c/C a2963b21e/D 71715cad2/Q1 09a2040c8/Q2 a31ba12ac；主体建模停止扩张，五线分别负责runtime、terrain、space simulation、legacy migration、GPU rendering，按单写者边界并行。旧五线收件令仅保留历史审核依据。
