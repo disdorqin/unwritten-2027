@@ -8,9 +8,10 @@ test('D-A02 original mounted policy: two live visitors, keyboard/touch and input
  test.setTimeout(120000);
  const a=await browser.newContext(),b=await browser.newContext({hasTouch:true,viewport:{width:1000,height:700}});
  const pa=await a.newPage(),pb=await b.newPage();
- const errors:string[]=[],httpErrors:string[]=[];
+ const errors:string[]=[],httpErrors:string[]=[],pilotFrames:string[]=[];
  for(const p of [pa,pb]){
   p.on('pageerror',e=>errors.push(String(e)));
+  p.on('websocket',ws=>ws.on('framesent',f=>{if(typeof f.payload==='string'&&/"kind":"(?:flight|sky-wing)-action"/.test(f.payload))pilotFrames.push(f.payload);}));
   p.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))httpErrors.push(r.status()+' '+r.url())});
  }
  const out=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(out,{recursive:true});
@@ -35,6 +36,9 @@ test('D-A02 original mounted policy: two live visitors, keyboard/touch and input
   expect(aa.domain).toBe('town');expect(bb.domain).toBe('town');expect(aa.id).not.toBe(bb.id);
   expect(aa.revision).toBe(0);expect(bb.revision).toBe(0);
   expect(aa.locked||bb.locked).toBe(false);
+  await expect(pa.locator('#legacy-pilot-controls')).toBeHidden();
+  await expect(pb.locator('#legacy-pilot-controls')).toBeHidden();
+  await pa.keyboard.press('Digit3');expect(pilotFrames).toEqual([]);
   // Select a short real traversable segment at the server-issued checkpoint.
   // Use actual support and body clearance, never mutate pose to reach it.
   const direction=await pa.evaluate(()=>{
@@ -69,11 +73,11 @@ test('D-A02 original mounted policy: two live visitors, keyboard/touch and input
   evidence.touchAir=await info(pb);
   await expect.poll(async()=>(await info(pb))?.pose.grounded,{timeout:7000}).toBe(true);
   evidence.after={aa:await info(pa),bb:await info(pb),direction,ground};
-  expect(errors).toEqual([]);expect(httpErrors).toEqual([]);
+  expect(errors).toEqual([]);expect(httpErrors).toEqual([]);expect(pilotFrames).toEqual([]);
  }finally{
   evidence.final={aa:await info(pa).catch(()=>null),bb:await info(pb).catch(()=>null)};
-  await writeFile(resolve(out,'d-a02-mounted-host-smoke.json'),JSON.stringify({evidence,errors,httpErrors},null,2));
-  console.log('D_A02_MOUNTED_HOST '+JSON.stringify({evidence,errors,httpErrors}));
+  await writeFile(resolve(out,'d-a02-mounted-host-smoke.json'),JSON.stringify({evidence,errors,httpErrors,pilotFrames},null,2));
+  console.log('D_A02_MOUNTED_HOST '+JSON.stringify({evidence,errors,httpErrors,pilotFrames}));
   await a.close();await b.close();
  }
 });

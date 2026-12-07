@@ -6,6 +6,7 @@ import type { SkyWingIntent } from '../../../../src/shared/goal-b-sky-wing-wire'
 import type { ElevatorIntent } from '../../../../src/shared/goal-b-elevator-wire';
 
 export type LegacyTransportKind = 'flight' | 'sky-wing' | 'weiyang-elevator';
+export type LegacyPilotOwner = Readonly<{kind:'flight'|'sky-wing';domainId:string;revision:number}>;
 export type ProtectedArrival = Readonly<{
   sourceDomain:string; sourceRevision:number; targetDomain:string;
   foot:Readonly<{east:number;north:number;height:number;yaw:number}>;
@@ -98,9 +99,17 @@ export function createLegacyTransportBridge(send:(wire:string)=>boolean, now:()=
   function needsRecovery(){
     return connected&&!exitRecovery&&pendingAcquireUntil!==undefined&&now()>=pendingAcquireUntil;
   }
+  function controlOwner():LegacyPilotOwner|undefined{
+    if(!connected||exitRecovery||awaitingInitial||pendingAcquireUntil!==undefined)return;
+    const current=actualOwner(),f=flight.snapshot(),w=wing.snapshot();
+    if(current==='flight'&&f?.flight?.flight&&!f.awaitingSky&&f.flight.flight.phase!=='landed')
+      return {kind:current,domainId:domain,revision};
+    if(current==='sky-wing'&&w?.record.checkpoint?.status==='flying')
+      return {kind:current,domainId:domain,revision};
+  }
   function control(input:{pitch:number;turn:number;throttle:'off'|'cruise'|'full'},allowed:boolean){
-    if(!allowed||!connected||exitRecovery||awaitingInitial)return false;
-    const current=actualOwner();
+    if(!allowed)return false;
+    const current=controlOwner()?.kind;
     if(current==='flight')return flight.controls(input);
     if(current==='sky-wing')return wing.controls(input.pitch,input.turn);
     return false;
@@ -110,6 +119,16 @@ export function createLegacyTransportBridge(send:(wire:string)=>boolean, now:()=
     if(current==='flight')return flight.release();
     if(current==='sky-wing')return wing.release();
     return false;
+  }
+  /** Raw committed point for the existing predictive residency budget only.
+   * Never used as a walk foot, collision decision or server transfer record. */
+  function streamPoint(){
+    const current=actualOwner();
+    if(!connected||awaitingInitial||exitRecovery)return;
+    const f=flight.snapshot()?.flight?.flight,w=wing.snapshot()?.record.checkpoint?.engine.flight,e=elevator.snapshot()?.passengerFoot;
+    if(current==='flight'&&f)return {domainId:domain,...f.point};
+    if(current==='sky-wing'&&w)return {domainId:domain,east:w.east,north:w.north,height:w.height};
+    if(current==='weiyang-elevator'&&e)return {domainId:domain,east:e.east,north:e.north,height:e.height};
   }
   // Presentation ONLY: no mutation of accepted walk foot, simulation or wire.
   function presentation(){
@@ -141,7 +160,7 @@ export function createLegacyTransportBridge(send:(wire:string)=>boolean, now:()=
         foot:Object.freeze({east:a.east,north:a.north,height:a.height,yaw:a.heading})});
     }
   }
-  return {join,disconnect,receive,request,control,release,needsRecovery,presentation,arrival,
+  return {join,disconnect,receive,request,control,controlOwner,release,needsRecovery,presentation,streamPoint,arrival,
     locked:()=>exitRecovery||awaitingInitial||pendingAcquireUntil!==undefined||!!owner()||!!acceptedOwner,
     snapshot:()=>({domain,revision,owner:owner()??acceptedOwner??null,
       connected,exitRecovery,awaitingInitial,flight:flight.view(),wing:wing.view(),elevator:elevator.view()}),

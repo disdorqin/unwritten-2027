@@ -244,6 +244,8 @@ export class FormalPresenceClient {
   get legacyTransportState() { return this.legacyTransport.snapshot(); }
   get legacyTransportLocked(): boolean { return this.legacyTransport.locked(); }
   get legacyTransportPresentation() { return this.legacyTransport.presentation(); }
+  get legacyTransportControlOwner() { return this.legacyTransport.controlOwner(); }
+  get legacyTransportStreamPoint() { return this.legacyTransport.streamPoint(); }
   get protectedArrival() { return this.legacyTransport.arrival(); }
   requestLegacyTransport(action: LegacyTransportIntent): boolean {
     if (!this.haveId || this.guestHandshake.mode() !== 'persistent' || this.transfer.pending()) return false;

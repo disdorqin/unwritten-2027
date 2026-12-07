@@ -12,6 +12,8 @@
     #announce { position: fixed; left: 8px; bottom: 96px; z-index: 10; font-size: 12px; line-height: 1.6; white-space: pre; color: #cfe3d2; text-shadow: 0 1px 2px #000; pointer-events: none; max-width: 70vw; }
     #touch-jump { position: fixed; right: 18px; bottom: 24px; z-index: 11; width: 72px; height: 72px; border-radius: 50%; border: 1px solid #3a4458; background: rgba(24,30,42,.75); color: #d7dce5; font-size: 14px; touch-action: none; user-select: none; }
     #scene-interact { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 12; border: 1px solid #7fd1ff; border-radius: 8px; padding: 12px 18px; background: rgba(8,10,14,.9); color: #fff; font: 600 15px system-ui, sans-serif; touch-action: manipulation; }
+    #legacy-pilot-controls { position: fixed; right: 18px; bottom: 112px; z-index: 12; border: 1px solid #56637a; border-radius: 8px; padding: 8px; background: rgba(8,10,14,.9); color: #fff; font: 13px system-ui, sans-serif; }
+    #legacy-pilot-controls button { margin: 3px; padding: 8px; background: #26354a; color: #fff; border: 1px solid #8295ac; border-radius: 5px; touch-action: manipulation; }
     #help { position: fixed; right: 18px; top: 8px; z-index: 10; font-size: 11px; color: #8b95a7; text-align: right; pointer-events: none; }
   </style>
 </head>
@@ -21,6 +23,7 @@
   <div id="announce"></div>
   <button id="touch-jump" type="button" aria-label="跳跃">跳跃</button>
   <button id="scene-interact" type="button" aria-label="与场景对象交互" hidden></button>
+  <div id="legacy-pilot-controls" hidden>W/S 俯仰 · A/D 转向 · 左摇杆<br /><button type="button" data-throttle="off">1 滑翔</button><button type="button" data-throttle="cruise">2 巡航</button><button type="button" data-throttle="full">3 全功率</button></div>
   <div id="help">WASD 移动 · 空格跳跃 · Shift 疾跑 · 按住鼠标拖动转向<br />触屏：左侧摇杆移动 · 右侧摇杆转向 · 跳跃按钮</div>
   <script type="module" src="/src/client/engine/vertical-slice-main.ts"></script>
 </body>

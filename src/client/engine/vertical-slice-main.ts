@@ -25,6 +25,7 @@ import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-te
 import { ContainerRegistry } from './assets/registry';
 import { InputBridge } from './player/input';
 import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-device-admission';
+import { createLegacyPilotInput } from './player/legacy-pilot-input';
 import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
 import { sameProtectedArrival, type ProtectedArrival } from './network/legacy-transport-bridge';
@@ -45,6 +46,7 @@ const diag = document.getElementById('diag') as HTMLDivElement;
 const announce = document.getElementById('announce') as HTMLDivElement | null;
 const touchJump = document.getElementById('touch-jump') as HTMLButtonElement | null;
 const sceneInteract = document.getElementById('scene-interact') as HTMLButtonElement | null;
+const pilotPanel = document.getElementById('legacy-pilot-controls');
 
 interface SliceState {
   host: EngineHost;
@@ -380,6 +382,9 @@ async function main(): Promise<void> {
     const presence = new FormalPresenceClient({
       name: params.get('name') ?? `小镇游客${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`,
       knownDomains: admittedDomains,
+      // Only a restored, already-accepted pilot can use these controls.
+      // No new launch/ride/assembly is admitted before its actual V/S route.
+      allowLegacyTransport: action=>action==='controls'&&pilotControlsAllowed(),
       allowProtectedArrival: a=>sameProtectedArrival(a,preparedProtectedArrival)&&
         !recoveringAuthority&&!document.hidden&&!deviceWasLost&&pendingTransferDomain===a.targetDomain&&
         portalLease?.ready()===true&&portalLease.query({domainId:a.targetDomain,...a.foot})&&
@@ -457,9 +462,47 @@ async function main(): Promise<void> {
     presence.connect();
     host.deferCleanup(() => presence.close());
     // The original protected transport owner overrides ordinary walk input.
-    // Until the destination V/S admission is complete, no new launch is exposed.
-    // Blur/hidden/pagehide still release an already-accepted pilot's controls.
-    const releaseProtectedControls = () => { presence.releaseLegacyTransport(); };
+    // Keep the accepted source support mounted; flight positions only guide P.
+    // The existing server continues to validate every original control intent.
+    const pilotHostReady=()=>!recoveringAuthority&&!deviceWasLost&&!document.hidden&&
+      !pendingTransferDomain&&!state.domainWorksets.pending&&worldGroundReady&&
+      admittedDomains.has(presence.currentDomain)&&presence.legacyTransportControlOwner!==undefined;
+    const pilotControlsAllowed=()=>pilotHostReady()&&input.state.active;
+    const pilotInput=createLegacyPilotInput({owner:()=>presence.legacyTransportControlOwner,
+      allowed:pilotControlsAllowed,send:i=>presence.controlLegacyTransport(i),release:()=>presence.releaseLegacyTransport()});
+    const onPilotKeyDown=(e:KeyboardEvent)=>{
+      if(!e.isTrusted||e.repeat||e.altKey||e.ctrlKey||e.metaKey||
+        (e.target!==canvas&&e.target!==document.body)||!presence.legacyTransportControlOwner||
+        !/^(Key[ADWS]|Digit[123])$/.test(e.code))return;
+      input.resumeFromUserGesture();
+      if(pilotInput.keyDown(e.code))e.preventDefault();
+    };
+    const onPilotKeyUp=(e:KeyboardEvent)=>{pilotInput.keyUp(e.code);};
+    const onPilotGesture=(e:PointerEvent)=>{
+      if(e.isTrusted&&presence.legacyTransportControlOwner){input.resumeFromUserGesture();pilotInput.arm();}
+    };
+    const onThrottle=(e:MouseEvent)=>{
+      if(!e.isTrusted||!(e.target instanceof HTMLButtonElement)||!presence.legacyTransportControlOwner)return;
+      const mode=e.target.dataset.throttle;
+      if(mode!=='off'&&mode!=='cruise'&&mode!=='full')return;
+      input.resumeFromUserGesture();pilotInput.throttle(mode);
+    };
+    window.addEventListener('keydown',onPilotKeyDown);
+    window.addEventListener('keyup',onPilotKeyUp);
+    canvas.addEventListener('pointerdown',onPilotGesture);
+    pilotPanel?.addEventListener('click',onThrottle);
+    host.deferCleanup(()=>{
+      pilotInput.disarm();
+      window.removeEventListener('keydown',onPilotKeyDown);
+      window.removeEventListener('keyup',onPilotKeyUp);
+      canvas.removeEventListener('pointerdown',onPilotGesture);
+      pilotPanel?.removeEventListener('click',onThrottle);
+    });
+    // Blur/hidden/pagehide release the original authority control lease.
+    const releaseProtectedControls = () => {
+      const wasArmed=pilotInput.armed();pilotInput.disarm();
+      if(!wasArmed)presence.releaseLegacyTransport();
+    };
     const onProtectedVisibility = () => { if (document.hidden) releaseProtectedControls(); };
     const onProtectedEscape = (e: KeyboardEvent) => { if (e.key === 'Escape') releaseProtectedControls(); };
     window.addEventListener('blur', releaseProtectedControls);
@@ -749,6 +792,15 @@ async function main(): Promise<void> {
         input.release();
         previousTransportLocked = transportLocked;
       }
+      const activePilot=pilotInput.sync();
+      if(pilotPanel){
+        // A released input lease must not hide the explicit gesture control.
+        // The panel is still unavailable without a fresh accepted pilot.
+        pilotPanel.hidden=!pilotHostReady();
+        for(const button of pilotPanel.querySelectorAll<HTMLButtonElement>('button[data-throttle]'))
+          button.hidden=presence.legacyTransportControlOwner?.kind!=='flight';
+      }
+      if(activePilot)pilotInput.update(input.state.leftStick[0]??0,input.state.leftStick[1]??0);
       const pose = worldGroundReady && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
       if (!recoveringAuthority && frame - lastStreamFrame >= 12 && !streamBusy && !pendingTransferDomain) {
         lastStreamFrame = frame;
@@ -756,10 +808,12 @@ async function main(): Promise<void> {
         streamElapsedSeconds = 0;
         const predicted = predictStreamFoot(pose, previousStreamPose, elapsed, 1.5);
         previousStreamPose = { east: pose.east, north: pose.north, height: pose.height };
+        const transportPrediction=presence.legacyTransportStreamPoint;
         const streamUpdate = loader.updateFromFoot(pose, {
           activeDomains: state.domainWorksets.activeDomains(presence.currentDomain),
           domainFeet: state.domainWorksets.domainFeet(presence.currentDomain, pose),
-          predictedFeet: [{ domainId: presence.currentDomain, ...predicted }],
+          predictedFeet: [{ domainId: presence.currentDomain, ...predicted },
+            ...(transportPrediction?[transportPrediction]:[])],
         });
         streamBusy = true;
         const endStreamLoading = sampler.beginLoading();

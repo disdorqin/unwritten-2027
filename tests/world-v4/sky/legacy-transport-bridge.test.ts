@@ -60,7 +60,9 @@ test('old flight and wing wire: domain/revision/version, closed scope, sequence,
  assert.equal(t.receive('flight-runtime',flight(1,1,false)).accepted,true);
  assert.equal(t.request({kind:'flight',intent:{action:'launch'}},false,true),false);
  assert.equal(t.receive('flight-runtime',flight(2,1,true)).accepted,true);
- assert(t.locked());assert.equal(t.control({pitch:1,turn:0,throttle:'full'},false),false);
+ assert(t.locked());assert.deepEqual(t.controlOwner(),{kind:'flight',domainId:'mountain',revision:1});
+ assert.deepEqual(t.streamPoint(),{domainId:'mountain',...flight(2,1,true).flight.flight!.point});
+ assert.equal(t.control({pitch:1,turn:0,throttle:'full'},false),false);
  assert.equal(t.control({pitch:1,turn:0,throttle:'full'},true),true);
  assert.equal(sent.at(-1).intent.controls.sequence,1);
  assert.equal(t.control({pitch:1,turn:0,throttle:'full'},true),false);
@@ -68,6 +70,7 @@ test('old flight and wing wire: domain/revision/version, closed scope, sequence,
  assert.equal(sent.at(-1).intent.controls.sequence,2);
  assert.equal(t.release(),true);assert.equal(sent.at(-1).intent.action,'release');
  time+=3000;assert.equal(t.control({pitch:0,turn:0,throttle:'off'},true),false);assert(t.locked());
+ assert.equal(t.controlOwner(),undefined);assert.equal(t.streamPoint(),undefined);
  assert.equal(t.receive('flight-runtime',flight(3,1,false)).recover,true);
  t.join('sky',2);assert.equal(t.receive('sky-wing-runtime',wing(1,1,true)).accepted,false);
  assert.equal(t.receive('sky-wing-runtime',wing(1,2,true)).accepted,true);assert(t.locked());
@@ -175,6 +178,7 @@ test('actual FormalPresence protected landing uses existing transfer wire withou
   const landed={...f,version:2,awaitingSky:true,flight:{...f.flight,flight:{...f.flight.flight!,point:{east:-14,north:-37,height:750},heading:0,phase:'landed',touchdown:'roof',recovery:null}}};
   ws.deliver({type:'event',kind:'flight-runtime',state:landed});
   assert.deepEqual(client.protectedArrival,arrived);assert.equal(client.currentDomain,'mountain');
+  assert.equal(client.legacyTransportControlOwner,undefined);assert.deepEqual(client.legacyTransportStreamPoint,{domainId:'mountain',east:-14,north:-37,height:750});
   assert.equal((await client.requestWorldDomainTransfer('sky')).kind,'rejected');
   assert.equal((await client.requestProtectedArrival(arrived)).kind,'rejected');
   admitted=true;
