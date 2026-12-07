@@ -360,7 +360,7 @@ export class ContainerRegistry {
       // The pinned GLB parser consumes image.preprocess; Asset's public
       // declaration narrows its options to crossOrigin despite this hook.
       const parserOptions = { image: {preprocess:(image:{uri?:string})=>{
-        if(verifiedInputs){if(!image.uri)throw Error('verified GLB missing external image');image.uri=verifiedInputs.imageUrl(image.uri)}
+        if(verifiedInputs){if(image.uri&&!image.uri.startsWith('data:'))image.uri=verifiedInputs.imageUrl(image.uri)}
         else if(image.uri&&!/^(data:|blob:)/i.test(image.uri))image.uri=ownedDecodeUrl(image.uri,attempt+'-'+(++imageIndex));
       }}};
       const asset = new Asset(id, 'container', { url: decodeUrl }, undefined, parserOptions as unknown as ConstructorParameters<typeof Asset>[4]);
@@ -423,7 +423,7 @@ export class ContainerRegistry {
         if (!resource) { settled = true; record.settled = true; recordOutcome('failed'); this.releaseAssetLoadSlot(dispatch!); controller.signal.removeEventListener('abort', onAbort); disposeAsset(); finishVerified(false); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
         let footprint:DecodedContainerFootprint;
         try{
-          if(verifiedInputs)this.texturePool!.adopt(resource,verifiedInputs.hashes,key);
+          if(verifiedInputs?.shareable)this.texturePool!.adopt(resource,verifiedInputs.hashes,key);
           footprint=inspectDecodedContainer(resource);
           if(!this.admitDecoded(footprint))throw Error('decoded static resource budget denied');
         }catch(e){

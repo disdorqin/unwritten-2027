@@ -10,6 +10,7 @@ export interface PreparedImages {
  glb:ArrayBuffer;
  imageUrl(uri:string):string;
  hashes:ReadonlyMap<string,string>;
+ shareable:boolean;
  dispose():void;
 }
 type Entry={texture:Texture;refs:number};
@@ -17,7 +18,7 @@ const valid=(p:VerifiedVisualPin)=>/^\/models\/[a-zA-Z0-9_./-]+$/.test(p.uri)&&!
 const digest=async(b:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),n=>n.toString(16).padStart(2,'0')).join('');
 const materialSlots=Object.getOwnPropertyNames(StandardMaterial.prototype).filter(s=>s.endsWith('Map')&&!s.startsWith('_'));
 const resolve=(base:string,uri:string)=>new URL(uri,new URL(base,document.baseURI));
-type Gltf={images?:{uri?:string}[];textures?:{source?:number;extensions?:unknown}[]};
+type Gltf={images?:{uri?:string;bufferView?:number;mimeType?:string}[];buffers?:{uri?:string}[];textures?:{source?:number;extensions?:unknown}[]};
 export class VerifiedTexturePool {
  private readonly pins=new Map<string,VerifiedVisualPin>();
  private readonly entries=new Map<string,Entry>();
@@ -39,8 +40,9 @@ export class VerifiedTexturePool {
   if(bytes.byteLength!==p.bytes||await digest(bytes)!==p.sha256)throw Error('verified visual integrity mismatch '+p.uri);
   signal.throwIfAborted();this.verified++;return bytes;
  }
- /** Unpinned legacy resources retain the old isolated decode path. A pinned
-  * GLB with unknown external/embedded images is deliberately not shared. */
+ /** Unpinned legacy resources retain the old isolated decode path. Pinned
+  * GLBs always decode the verified bytes, even without shareable textures.
+  * External dependencies must be separately pinned or preparation fails. */
  async prepare(key:LoadKey,signal:AbortSignal):Promise<PreparedImages|undefined>{
   const at=resolve(document.baseURI,key.uri),pin=this.pins.get(at.pathname);
   if(at.origin!==location.origin||!pin||!pin.uri.endsWith('.glb'))return;
@@ -50,13 +52,14 @@ export class VerifiedTexturePool {
   const jsonLength=data.getUint32(12,true);if(jsonLength>glb.byteLength-20)throw Error('invalid verified GLB JSON');
   const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(glb,20,jsonLength))) as Gltf;
   const images=doc.images??[],used=new Set((doc.textures??[]).map(t=>t.source));
-  // Only fully referenced plain external PNG images; no embedded/extension
-  // sampler overrides or unfamiliar resource type is forced into the pool.
-  if(!images.length||images.some((im,i)=>!im.uri||!used.has(i))||(doc.textures??[]).some(t=>t.extensions||!Number.isInteger(t.source)||t.source!<0||t.source!>=images.length))return;
+  if((doc.buffers??[]).some(b=>b.uri&&!b.uri.startsWith('data:')))throw Error('unverified external GLB buffer');
+  const shareable=images.every((im,i)=>!!im.uri&&!im.uri.startsWith('data:')&&used.has(i))&&(doc.textures??[]).every(t=>!t.extensions&&Number.isInteger(t.source)&&t.source!>=0&&t.source!<images.length);
   const unique=new Map<string,VerifiedVisualPin>();
   for(const im of images){
-   const u=resolve(key.uri,im.uri!),p=this.pins.get(u.pathname);
-   if(u.origin!==location.origin||u.search||u.hash||!p||!p.uri.endsWith('.png'))return;
+   // Embedded data are already covered by the primary GLB hash.
+   if(!im.uri||im.uri.startsWith('data:'))continue;
+   const u=resolve(key.uri,im.uri),p=this.pins.get(u.pathname);
+   if(u.origin!==location.origin||u.search||u.hash||!p||!p.uri.endsWith('.png'))throw Error('unverified external GLB image '+im.uri);
    unique.set(u.pathname,p);
   }
   const urls=new Map<string,string>(),hashes=new Map<string,string>();
@@ -69,7 +72,7 @@ export class VerifiedTexturePool {
     const bytes=await this.fetchPin(p,signal),url=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
     urls.set(path,url);hashes.set(url,p.sha256);
    }
-   return {glb,hashes,imageUrl(uri){
+   return {glb,hashes,shareable,imageUrl(uri){
     const u=resolve(key.uri,uri),value=urls.get(u.pathname);
     if(u.origin!==location.origin||!value)throw Error('verified GLB image closure changed');
     return value;
