@@ -1,0 +1,77 @@
+{
+  "run": "run-60fabebbe8ca4d5fb618f40cc35b21a4",
+  "renderer": "SwiftShader WebGL2",
+  "scope": "isolated actual old town V/S runtime, no production host or authority",
+  "counts": {
+    "v": 18,
+    "s": 36341,
+    "encoded": 49432840,
+    "verified": 18
+  },
+  "origin": [
+    159,
+    220.9,
+    16
+  ],
+  "route": [
+    [
+      159,
+      225.6,
+      16.9
+    ],
+    [
+      159,
+      226.65,
+      16.9
+    ],
+    [
+      165.65,
+      226.65,
+      16.9
+    ],
+    [
+      165.65,
+      235.3,
+      21.4
+    ],
+    [
+      165.65,
+      226.65,
+      16.9
+    ],
+    [
+      159,
+      226.65,
+      16.9
+    ],
+    [
+      159,
+      225.6,
+      16.9
+    ],
+    [
+      159,
+      220.9,
+      16
+    ]
+  ],
+  "draws": [
+    293,
+    293,
+    291,
+    159,
+    320,
+    336,
+    327,
+    250
+  ],
+  "metres": 42.1,
+  "frames": 342,
+  "blocked": 0,
+  "after": 0,
+  "sharedDefaultBuffers": 1,
+  "sharedDefaultBytes": 256,
+  "reentryNoGrowth": true,
+  "scratch_removed": true,
+  "authority": "none"
+}
