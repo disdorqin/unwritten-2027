@@ -23,6 +23,7 @@ import { isUnresolvedUri, parseCollisionSidecar, toSupportColliders, type Collis
 import { ContainerRegistry, createSemanticRoot, LoadCancelledError, loadKeyOf,
   type LoadedContainer, type LoadKey } from '../assets/registry';
 import type { DomainPortalBinding } from './domain-portal-transfer';
+import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import {stageStaticInstancing,type InstancingLease,type InstancingStats} from '../rendering/static-instancing';
 import {WorldPartitionIndex,type PartitionManifest} from './world-partition';
 import {WorksetBudget,type WorksetBudgetLimits,type WorksetReservation,type WorksetResource} from './workset-budget';
@@ -115,6 +116,8 @@ export interface DomainLoaderDeps {
   preferStaticReplacementMembers?:readonly string[];
   /** Optional encoded V/S + speculative admission limits for pinned content. */
   worksetBudget?: WorksetBudgetLimits;
+  /** Exact independently reviewed GLB closures; legacy unmatched assets retain their existing policy. */
+  visualDependencies?:ReadonlyMap<string,readonly VerifiedVisualPin[]>;
   /** Explicit cap on added native RGBA16F offline lightmap allocations. */
   maxLightmapTextureBytes?:number;
   /** Yield when staging a large chunk so scene commits are bounded per frame. */
@@ -676,6 +679,7 @@ export class DomainLoader {
     const textureBytes=lighting?.lightmap.decodedTextureBytes??0;
     if(textureBytes+this.lightmapTextureBytes>(this.deps.maxLightmapTextureBytes??0)&&lighting)throw Error('lightmap decoded texture budget denied');
     const resources:WorksetResource[]=[{kind:'V',key:loadKeyOf(key),bytes:group.bytes}];
+    if(this.deps.visualDependencies)resources.push(...this.imageBudgetResources(key));
     if(lighting)resources.push({kind:'V',key:'lightmap:'+lighting.lightmap.sha256,bytes:lighting.lightmap.bytes});
     const reservation=this.worksetBudget?.reserve(group.chunkId,resources);
     if(this.worksetBudget&&!reservation)throw Error('static replacement overlap budget denied');
@@ -881,11 +885,14 @@ export class DomainLoader {
       const a=assets.get(id);if(!a)continue;
       const v=this.pickLod(a,lod);
       if(v){const key={...v,uri:versionedResourceUrl(joinUrl(this.deps.assetBaseUrl,v.uri),v.contentHash)};
-        resources.push({kind:'V',key:loadKeyOf(key),bytes:v.byteLength});
+        resources.push({kind:'V',key:loadKeyOf(key),bytes:v.byteLength},...this.imageBudgetResources(key));
       }
       if(!isUnresolvedUri(a.collision.uri))resources.push({kind:'S',key:JSON.stringify([a.assetId,a.revision,a.collision.uri,slot.chunk.sidecarBaseUrl??this.defaultSidecarBaseUrl,a.collision.sha256??null]),bytes:a.collision.byteLength});
     }
     return resources;
+  }
+  private imageBudgetResources(key:LoadKey):WorksetResource[]{
+    return (key.verifiedPins??[]).filter(p=>p.uri.endsWith('.png')).map(p=>({kind:'V',key:JSON.stringify(['encoded-image',p.uri,p.sha256]),bytes:p.bytes}));
   }
   get worksetBudgetDiagnostics(){return this.worksetBudget?.diagnostics}
   private pickLod(asset: CompiledAsset, desired: number): LoadKey | undefined {
@@ -893,8 +900,10 @@ export class DomainLoader {
     const exact = lods.find((l) => l.level === desired);
     const chosen = exact ?? lods.filter((l) => l.level <= desired).pop() ?? lods[0];
     if (!chosen) return undefined;
+    const pins=this.deps.visualDependencies?.get(chosen.uri);
+    if(pins&&!pins.some(p=>p.uri===chosen.uri&&p.sha256===chosen.sha256&&p.bytes===chosen.byteLength))throw Error('visual dependency primary mismatch '+chosen.uri);
     return { assetId: asset.assetId, revision: asset.revision, level: chosen.level, uri: chosen.uri,
-      byteLength: chosen.byteLength, contentHash: chosen.sha256, ...this.deps.resourceIdentity?.() };
+      byteLength: chosen.byteLength, contentHash: chosen.sha256, ...(pins?{verifiedPins:pins}:{}), ...this.deps.resourceIdentity?.() };
   }
 
   private async resolveSupport(asset: CompiledAsset, instanceId: string, transform: Transform,

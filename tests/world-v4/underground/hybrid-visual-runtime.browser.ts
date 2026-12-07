@@ -1,7 +1,7 @@
 /** Actual joint draw policy on the same frozen mine-camp selection. */
 import {Application,Color,Entity,createGraphicsDevice,DEVICETYPE_WEBGL2,Vec3} from 'playcanvas';
 import {DomainLoader} from '../../../src/client/engine/world/domain-loader';
-import {loadCandidateRegistry,loadCandidateHlod} from '../../../src/client/engine/world/candidate-registry';
+import {loadCandidateRegistry,loadCandidateHlod,loadCandidateVisualDependencies} from '../../../src/client/engine/world/candidate-registry';
 import {ContainerRegistry,configureDecoders} from '../../../src/client/engine/assets/registry';
 import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {ChunkStreamPlanner} from '../../../src/client/engine/world/streaming';
@@ -17,6 +17,8 @@ export async function runHybridVisuals(route:number[][]){
  const light=new Entity('hybrid-light');light.addComponent('light',{type:'directional',color:new Color(1,1,1),intensity:.9,castShadows:false});light.setEulerAngles(45,35,0);app.root.addChild(light);
  const support=new SupportIndex(),containers=new ContainerRegistry(app,0,0);
  const {registry,envelope}=await loadCandidateRegistry(pin);
+ const visualDependencies=await loadCandidateVisualDependencies({uri:'/models/world-v4/underground/runtime/c-p01-closed.visual-dependencies.json',sha256:'0de8582bac6916e5f8d48017c63cf03fcd44fc352289d75c7097ca658e334cc8'},envelope);
+ containers.enableVerifiedTextureSharing(envelope.resources);
  const manifest=await loadCandidateHlod({uri:'/models/world-v4/underground/runtime/c-p01-closed.hlod-meshopt.json',sha256:'e6744106bf55f76ae31c7280eeadc161fa351fa52d8e921e7c26a7a6694c99d4'},envelope);
  await configureDecoders({meshopt:{bundled:true}});
  const allMembers=manifest.groups.flatMap(g=>g.members.map(m=>m.instanceId));
@@ -30,7 +32,7 @@ export async function runHybridVisuals(route:number[][]){
  app.start();
  async function variant(mode:'raw'|'instancing-first'|'hlod-first'){
   const loader=new DomainLoader({app,support,containers,planner:new ChunkStreamPlanner(),assetBaseUrl:'/models',yieldFrame:async()=>{},maxInstancesPerFrame:32,enableStaticInstancing:mode!=='raw',
-   preferStaticReplacementMembers:mode==='hlod-first'?allMembers:undefined,
+   preferStaticReplacementMembers:mode==='hlod-first'?allMembers:undefined,visualDependencies,
    worksetBudget:{visualBytes:32*1024*1024,supportBytes:8*1024*1024,predictedBytes:0,predictedChunks:0}});
   loader.index(registry);const workset=await loader.stageWorkset(envelope.chunkIds);
   try{
