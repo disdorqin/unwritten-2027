@@ -1,0 +1,274 @@
+{
+  "schema": "uw.d.host-device-recovery.v1",
+  "date": "2026-12-07",
+  "sourceC": "bb94086e2973ad9195f33954469a70ccf58afa8b",
+  "baseD": "2c090cd7b7dd9cccb347393b2e8ffba81094bee2",
+  "runs": [
+    {
+      "id": "run-47d1cf78a2474761b6c371e918ce1b63",
+      "pass": false,
+      "evidenceSha256": "8f1729f970179251d0b674fdc29d20dfabe27728e1a0c544bc36a71a0988cc38",
+      "failure": "old first load reported failed after resource generation changed",
+      "scratchRemoved": true
+    },
+    {
+      "id": "run-8a1ea72c0f014740aeb496bfc40d6ff9",
+      "pass": false,
+      "evidenceSha256": "041efe039255e6cd92bed31e5b6d4828377dbea91c6d29243ffb47fcaa8b2d60",
+      "failure": "fresh load recovery passed, fixed 450ms keyboard window observed zero movement on SwiftShader",
+      "scratchRemoved": true
+    },
+    {
+      "id": "run-ef1a897d6aeb4238bb32f57ea196f3df",
+      "pass": true,
+      "evidenceSha256": "9de4c35888662eae5bec12fef15857dd5ab63c0571ebef9c17a6a570ccf84e10",
+      "scratchRemoved": true,
+      "elapsedSeconds": 93.611
+    }
+  ],
+  "build": {
+    "modules": 1480,
+    "seconds": 5.65
+  },
+  "result": {
+    "evidence": {
+      "before": {
+        "backend": "webgl2",
+        "phase": {
+          "phase": "ready",
+          "generation": 0,
+          "expected": 0,
+          "rebuilt": 0,
+          "cancelledFresh": []
+        },
+        "pose": {
+          "east": 223,
+          "north": 180,
+          "height": 12,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "town",
+        "revision": 0,
+        "id": 1,
+        "status": "connected",
+        "input": false,
+        "ready": true,
+        "world": {
+          "chunks": 2,
+          "sceneEntities": 16,
+          "colliders": 36122
+        },
+        "failed": 0,
+        "failedDetails": [],
+        "interrupted": []
+      },
+      "lost": {
+        "backend": "webgl2",
+        "phase": {
+          "phase": "lost",
+          "generation": 1,
+          "expected": 0,
+          "rebuilt": 0,
+          "cancelledFresh": [
+            "town-landmark"
+          ]
+        },
+        "pose": {
+          "east": 223,
+          "north": 180,
+          "height": 12,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "town",
+        "revision": 0,
+        "id": 1,
+        "status": "connected",
+        "input": false,
+        "ready": true,
+        "world": {
+          "chunks": 2,
+          "sceneEntities": 16,
+          "colliders": 36122
+        },
+        "failed": 0,
+        "failedDetails": [],
+        "interrupted": [
+          {
+            "id": "town-landmark",
+            "state": "unloaded"
+          }
+        ]
+      },
+      "restored": {
+        "backend": "webgl2",
+        "phase": {
+          "phase": "ready",
+          "generation": 1,
+          "expected": 2,
+          "rebuilt": 2,
+          "cancelledFresh": [
+            "town-landmark"
+          ]
+        },
+        "pose": {
+          "east": 223,
+          "north": 180,
+          "height": 12,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "town",
+        "revision": 0,
+        "id": 1,
+        "status": "connected",
+        "input": false,
+        "ready": true,
+        "world": {
+          "chunks": 2,
+          "sceneEntities": 16,
+          "colliders": 36122
+        },
+        "failed": 0,
+        "failedDetails": [],
+        "interrupted": [
+          {
+            "id": "town-landmark",
+            "state": "loading"
+          }
+        ]
+      },
+      "retried": {
+        "backend": "webgl2",
+        "phase": {
+          "phase": "ready",
+          "generation": 1,
+          "expected": 2,
+          "rebuilt": 2,
+          "cancelledFresh": [
+            "town-landmark"
+          ]
+        },
+        "pose": {
+          "east": 223,
+          "north": 180,
+          "height": 12,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "town",
+        "revision": 0,
+        "id": 1,
+        "status": "connected",
+        "input": false,
+        "ready": true,
+        "world": {
+          "chunks": 3,
+          "sceneEntities": 18,
+          "colliders": 36217
+        },
+        "failed": 0,
+        "failedDetails": [],
+        "interrupted": [
+          {
+            "id": "town-landmark",
+            "state": "mounted"
+          }
+        ]
+      },
+      "walked": {
+        "backend": "webgl2",
+        "phase": {
+          "phase": "ready",
+          "generation": 1,
+          "expected": 2,
+          "rebuilt": 2,
+          "cancelledFresh": [
+            "town-landmark"
+          ]
+        },
+        "pose": {
+          "east": 224.5,
+          "north": 180,
+          "height": 12,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "town",
+        "revision": 0,
+        "id": 1,
+        "status": "connected",
+        "input": true,
+        "ready": true,
+        "world": {
+          "chunks": 3,
+          "sceneEntities": 18,
+          "colliders": 36217
+        },
+        "failed": 0,
+        "failedDetails": [],
+        "interrupted": [
+          {
+            "id": "town-landmark",
+            "state": "mounted"
+          }
+        ]
+      },
+      "final": {
+        "backend": "webgl2",
+        "phase": {
+          "phase": "ready",
+          "generation": 1,
+          "expected": 2,
+          "rebuilt": 2,
+          "cancelledFresh": [
+            "town-landmark"
+          ]
+        },
+        "pose": {
+          "east": 224.5,
+          "north": 180,
+          "height": 12,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "domain": "town",
+        "revision": 0,
+        "id": 1,
+        "status": "connected",
+        "input": true,
+        "ready": true,
+        "world": {
+          "chunks": 3,
+          "sceneEntities": 18,
+          "colliders": 36217
+        },
+        "failed": 0,
+        "failedDetails": [],
+        "interrupted": [
+          {
+            "id": "town-landmark",
+            "state": "mounted"
+          }
+        ]
+      }
+    },
+    "errors": [],
+    "bad": [],
+    "uploads": 3
+  },
+  "scope": "Actual local original mounted Node + one PlayCanvas WebGL2 SwiftShader browser; real context loss/restore, no seeded pose or fake authority; actual trusted input and network. Source V/S retained; interrupted fresh chunk reloaded; no player domain transfer.",
+  "limits": [
+    "One loss/restore at original town checkpoint; not WebGPU loss, RTX, mobile or entire-world FPS certification.",
+    "Root tsc has pre-existing D test issues and missing direct PlayCanvas dependency resolution; production candidate Vite uses pinned sibling B alias.",
+    "GPU loss during in-flight accepted transport/portal requires further real scenario verification."
+  ],
+  "entryAllowed": false
+}

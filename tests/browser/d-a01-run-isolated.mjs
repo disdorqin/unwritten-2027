@@ -37,7 +37,7 @@ server.stderr.on('data',d=>process.stderr.write(d));
 try {
   for(let i=0;i<900&&!origin;i++){if(server.exitCode!==null)throw Error('candidate server exited');await new Promise(r=>setTimeout(r,100));}
   if(!origin)throw Error('candidate server did not listen');
-  const test = spawn(process.execPath,['node_modules/@playwright/test/cli.js','test',...(both?['tests/browser/d-p01-closed-host.spec.ts','tests/browser/c-p01-single-host-intake.spec.ts']:station?['tests/browser/d-p02-closed-host.spec.ts']:hlod?['tests/browser/c-p01-hlod-single-host.spec.ts']:prepare?['tests/browser/d-p01-closed-host.spec.ts']:process.argv.includes('--mounted-smoke')?['tests/browser/d-a02-mounted-host-smoke.spec.ts']:['tests/browser/ja02-v4-formal-dual-client.spec.ts']),'--output',join(scratch,'playwright-output')],
+  const test = spawn(process.execPath,['node_modules/@playwright/test/cli.js','test',...(both?['tests/browser/d-p01-closed-host.spec.ts','tests/browser/c-p01-single-host-intake.spec.ts']:station?['tests/browser/d-p02-closed-host.spec.ts']:hlod?['tests/browser/c-p01-hlod-single-host.spec.ts']:prepare?['tests/browser/d-p01-closed-host.spec.ts']:process.argv.includes('--device-recovery')?['tests/browser/d-device-recovery.spec.ts']:process.argv.includes('--mounted-smoke')?['tests/browser/d-a02-mounted-host-smoke.spec.ts']:['tests/browser/ja02-v4-formal-dual-client.spec.ts']),'--output',join(scratch,'playwright-output')],
     {env:{...env,JA02_BASE_URL:origin,JA02_EVIDENCE_DIR:join(scratch,'evidence')},stdio:'inherit'});
   const [code]=await once(test,'exit');
   if(code!==0)process.exitCode=Number(code)||1;
