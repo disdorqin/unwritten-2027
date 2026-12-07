@@ -20,7 +20,7 @@ await build({configFile: false, publicDir: false,
 console.log('D_A01_REAL_CANDIDATE_BUILD_OK');
 if (process.argv.includes('--build-only')) process.exit(0);
 const prepare=process.argv.includes('--prepare')||process.argv.includes('--prepare-both');
-const env = {...process.env, ...(prepare?{UW4_CANDIDATE_PREPARE:'on',UW4_PREPARATION_ONLY:'on'}:{}), PRESENCE_HOST:'127.0.0.1', PRESENCE_PORT:'0',
+const env = {...process.env, ...(prepare?{UW4_CANDIDATE_PREPARE:'on',UW4_PREPARATION_ONLY:'on'}:{}), ...(process.argv.includes('--mounted-smoke')?{PRESENCE_BOOT_TRACE:'1'}:{}), PRESENCE_HOST:'127.0.0.1', PRESENCE_PORT:'0',
   PRESENCE_UNIFIED_DOMAINS:'on', PRESENCE_PERSISTENT_GUESTS:'on',
   PRESENCE_LOCAL_WEB_DIR:outDir, PRESENCE_LOCAL_ASSET_DIR:resolve('assets-source/world-v4/legacy'),
   PRESENCE_GUEST_LEDGER_DIR:ledger, TOWN_NIGHT_BEACON_RECEIPT:join(ledger,'beacon.json'),
@@ -33,7 +33,7 @@ server.stderr.on('data',d=>process.stderr.write(d));
 try {
   for(let i=0;i<900&&!origin;i++){if(server.exitCode!==null)throw Error('candidate server exited');await new Promise(r=>setTimeout(r,100));}
   if(!origin)throw Error('candidate server did not listen');
-  const test = spawn(process.execPath,['node_modules/@playwright/test/cli.js','test',...(process.argv.includes('--prepare-both')?['tests/browser/d-p01-closed-host.spec.ts','tests/browser/c-p01-single-host-intake.spec.ts']:prepare?['tests/browser/d-p01-closed-host.spec.ts']:['tests/browser/ja02-v4-formal-dual-client.spec.ts']),'--output',join(scratch,'playwright-output')],
+  const test = spawn(process.execPath,['node_modules/@playwright/test/cli.js','test',...(process.argv.includes('--prepare-both')?['tests/browser/d-p01-closed-host.spec.ts','tests/browser/c-p01-single-host-intake.spec.ts']:prepare?['tests/browser/d-p01-closed-host.spec.ts']:process.argv.includes('--mounted-smoke')?['tests/browser/d-a02-mounted-host-smoke.spec.ts']:['tests/browser/ja02-v4-formal-dual-client.spec.ts']),'--output',join(scratch,'playwright-output')],
     {env:{...env,JA02_BASE_URL:origin,JA02_EVIDENCE_DIR:join(scratch,'evidence')},stdio:'inherit'});
   const [code]=await once(test,'exit');
   if(code!==0)process.exitCode=Number(code)||1;

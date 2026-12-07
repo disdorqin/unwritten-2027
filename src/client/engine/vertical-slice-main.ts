@@ -284,12 +284,21 @@ async function main(): Promise<void> {
     canvas.addEventListener('pointerdown', resumeInput);
     host.deferCleanup(() => canvas.removeEventListener('pointerdown', resumeInput));
     const resumeFromKey = (e: KeyboardEvent) => {
-      if (e.target === canvas || e.target === document.body) input.resumeFromUserGesture();
+      if (!e.repeat && !e.altKey && !e.ctrlKey && !e.metaKey && ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyE'].includes(e.code)
+        && (e.target === canvas || e.target === document.body)) input.resumeFromUserGesture();
     };
     window.addEventListener('keydown', resumeFromKey);
     host.deferCleanup(() => window.removeEventListener('keydown', resumeFromKey));
     if (touchJump) {
-      const down = (e: PointerEvent) => { if (e.pointerType === 'touch') e.preventDefault(); input.setTouchJump(true); };
+      const down = (e: PointerEvent) => {
+        if (e.pointerType === 'touch') e.preventDefault();
+        // A trusted jump-button press is an explicit gesture just like a
+        // canvas tap. A touch-only visitor must not need a keyboard or a
+        // preliminary canvas click after a focus/visibility release.
+        if (!e.isTrusted || document.hidden || touchJump.disabled) return;
+        input.resumeFromUserGesture();
+        if (input.state.active) input.setTouchJump(true);
+      };
       const up = () => input.setTouchJump(false);
       touchJump.addEventListener('pointerdown', down);
       touchJump.addEventListener('pointerup', up);
