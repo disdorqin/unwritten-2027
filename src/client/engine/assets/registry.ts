@@ -30,6 +30,7 @@ import {
   type AssetRegistry,
 } from 'playcanvas';
 import {inspectDecodedContainer,summarizeDecodedContainers,type DecodedContainerFootprint,type DecodedContainerLimits} from './decoded-residency';
+import {VerifiedTexturePool,type VerifiedVisualPin,type PreparedImages} from './verified-texture-pool';
 
 export interface DecoderConfig {
   draco?: { glueUrl: string; wasmUrl: string; fallbackUrl: string };
@@ -217,6 +218,14 @@ export class ContainerRegistry {
   private decodedDenied=0;
   private observedPostDecodePeakBytes=0;
   private readonly decodedLimits?:Readonly<DecodedContainerLimits>;
+  private texturePool?:VerifiedTexturePool;
+  /** Set a reviewed immutable closure before the first asset load. Legacy
+   * callers keep the isolated decode policy, no URI-only texture sharing. */
+  enableVerifiedTextureSharing(pins:readonly VerifiedVisualPin[]):void{
+    if(this.loaded.size||this.pending.size||this.texturePool)throw Error('texture sharing must be configured before loading');
+    this.texturePool=new VerifiedTexturePool(pins);
+  }
+  get textureSharingDiagnostics(){return this.texturePool?.diagnostics??null}
 
   private recordResidencyEvent(kind: ContainerResidencyEventKind): void {
     const current = this.residencyDiagnostics;
@@ -346,11 +355,13 @@ export class ContainerRegistry {
       };
       const promise = new Promise<LoadedContainer>((resolve, reject) => {
       const attempt=String(++pcContainerAttempt),decodeUrl=ownedDecodeUrl(key.uri,attempt);
-      let imageIndex=0;
+      let imageIndex=0,verifiedInputs:PreparedImages|undefined,decodeStarted=false;
+      const ownedSubassets=new Set<Asset>();let abandoned=false;
       // The pinned GLB parser consumes image.preprocess; Asset's public
       // declaration narrows its options to crossOrigin despite this hook.
       const parserOptions = { image: {preprocess:(image:{uri?:string})=>{
-        if(image.uri&&!/^(data:|blob:)/i.test(image.uri))image.uri=ownedDecodeUrl(image.uri,attempt+'-'+(++imageIndex));
+        if(verifiedInputs){if(!image.uri)throw Error('verified GLB missing external image');image.uri=verifiedInputs.imageUrl(image.uri)}
+        else if(image.uri&&!/^(data:|blob:)/i.test(image.uri))image.uri=ownedDecodeUrl(image.uri,attempt+'-'+(++imageIndex));
       }}};
       const asset = new Asset(id, 'container', { url: decodeUrl }, undefined, parserOptions as unknown as ConstructorParameters<typeof Asset>[4]);
       let settled = false;
@@ -374,6 +385,21 @@ export class ContainerRegistry {
         loadStartedAt = undefined;
       };
       const disposeAsset = () => { this.app.assets.remove(asset); asset.unload(); };
+      const trackSubasset=(sub:Asset)=>{
+        if(sub.type!=='texture'||!verifiedInputs?.hashes.has((sub.file as {url?:string}|null)?.url??''))return;
+        ownedSubassets.add(sub);
+        sub.once('load',()=>{if(abandoned){this.app.assets.remove(sub);sub.unload()}});
+      };
+      const finishVerified=(success:boolean)=>{
+        if(!verifiedInputs)return;
+        this.app.assets.off('add',trackSubasset);
+        if(!success){
+          abandoned=true;
+          for(const sub of ownedSubassets)if(this.app.assets.get(sub.id)===sub){this.app.assets.remove(sub);sub.unload()}
+        }
+        ownedSubassets.clear();verifiedInputs.dispose();verifiedInputs=undefined;
+        const file=asset.file as {contents?:ArrayBuffer|null}|null;if(file)file.contents=null;
+      };
       const cancel = (reason: string) => {
         if (settled) return;
         settled = true;
@@ -382,6 +408,7 @@ export class ContainerRegistry {
         this.cancelAssetDispatch(dispatch);
         controller.signal.removeEventListener('abort', onAbort);
         disposeAsset();
+        if(!decodeStarted)finishVerified(false);
         reject(new LoadCancelledError(reason));
       };
       const onAbort = () => cancel(`load ${key.assetId} aborted`);
@@ -390,18 +417,20 @@ export class ContainerRegistry {
       asset.once('load', () => {
         // PlayCanvas cannot preempt an already-dispatched decode. It may
         // populate the removed Asset after cancel; destroy that owned result.
-        if (settled) { disposeAsset(); return; }
+        if (settled) { disposeAsset(); finishVerified(false); return; }
         const resource = asset.resource as { instantiateRenderEntity(options: object): Entity } | undefined;
-        if (captured !== this.generation) { cancel(`load ${key.assetId} superseded by generation ${this.generation}`); return; }
-        if (!resource) { settled = true; record.settled = true; recordOutcome('failed'); this.releaseAssetLoadSlot(dispatch!); controller.signal.removeEventListener('abort', onAbort); disposeAsset(); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
+        if (captured !== this.generation) { cancel(`load ${key.assetId} superseded by generation ${this.generation}`); finishVerified(false); return; }
+        if (!resource) { settled = true; record.settled = true; recordOutcome('failed'); this.releaseAssetLoadSlot(dispatch!); controller.signal.removeEventListener('abort', onAbort); disposeAsset(); finishVerified(false); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
         let footprint:DecodedContainerFootprint;
         try{
+          if(verifiedInputs)this.texturePool!.adopt(resource,verifiedInputs.hashes,key);
           footprint=inspectDecodedContainer(resource);
           if(!this.admitDecoded(footprint))throw Error('decoded static resource budget denied');
         }catch(e){
           settled=true;record.settled=true;recordOutcome('failed');this.releaseAssetLoadSlot(dispatch!);
-          controller.signal.removeEventListener('abort',onAbort);disposeAsset();reject(e);return;
+          controller.signal.removeEventListener('abort',onAbort);disposeAsset();finishVerified(false);reject(e);return;
         }
+        finishVerified(true);
         const entry: LoadedContainer = {
           assetId: key.assetId,
           revision: key.revision ?? '',
@@ -432,13 +461,13 @@ export class ContainerRegistry {
         resolve(entry);
       });
       asset.once('error', (err: unknown) => {
-        if (settled) { disposeAsset(); return; }
+        if (settled) { disposeAsset(); finishVerified(false); return; }
         settled = true;
         record.settled = true;
         recordOutcome('failed');
         this.releaseAssetLoadSlot(dispatch!);
         controller.signal.removeEventListener('abort', onAbort);
-        disposeAsset();
+        disposeAsset();finishVerified(false);
         reject(new Error(`asset ${key.assetId} failed: ${String(err)}`));
       });
       // PlayCanvas requires the asset to be registered BEFORE load(), otherwise
@@ -447,7 +476,17 @@ export class ContainerRegistry {
       const startLoad = () => {
         if (settled || controller.signal.aborted) return;
         loadStartedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
-        try { this.app.assets.load(asset); } catch (error) { cancel(`asset ${key.assetId} load dispatch failed: ${String(error)}`); }
+        const decode=()=>{
+          if(settled||controller.signal.aborted){finishVerified(false);return}
+          try{decodeStarted=true;this.app.assets.load(asset)}catch(error){decodeStarted=false;cancel(`asset ${key.assetId} load dispatch failed: ${String(error)}`)}
+        };
+        if(!this.texturePool){decode();return}
+        void this.texturePool.prepare(key,controller.signal).then(inputs=>{
+          if(settled||controller.signal.aborted){inputs?.dispose();return}
+          verifiedInputs=inputs;
+          if(inputs){asset.file={url:decodeUrl,contents:inputs.glb};this.app.assets.on('add',trackSubasset)}
+          decode();
+        }).catch(error=>cancel(`verified texture input failed: ${String(error)}`));
       };
       dispatch = { id: `asset-load:${captured}:${id}`, priority: (key.level ?? 0) === 0 ? 100 : 10,
         signal: controller.signal, run: startLoad,
