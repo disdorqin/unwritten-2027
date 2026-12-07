@@ -18,4 +18,10 @@ test('actual C checkout yields all 69 pinned JSON resources with exact source id
  for(const r of e.resources.filter(x=>x.kind==='S')){
   const bytes=files.get(r.uri);assert.equal(bytes.length,r.bytes);assert.equal(sha(bytes),r.sha256);
  }
+ const extended=createCP01PinnedJson('public/models',true);assert.equal(extended.size,71);
+ const raw=extended.get('/models/world-v4/underground/runtime/c-p01-closed.hlod-verified.json');
+ const compressed=extended.get('/models/world-v4/underground/runtime/c-p01-closed.hlod-meshopt.json');
+ assert.equal(sha(raw),'7f5fb7b13a9ddbc4a41a1da607b45d26376c5ac7729831bd34beaa65f9d5883e');
+ assert.equal(sha(compressed),'e6744106bf55f76ae31c7280eeadc161fa351fa52d8e921e7c26a7a6694c99d4');
+ assert.equal(JSON.parse(compressed).uncompressedCompanionSha256,sha(raw));
 });

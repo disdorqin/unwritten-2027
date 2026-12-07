@@ -6,12 +6,12 @@ const skyPin = '1f140fe2a938169fe90ff944551b414bf469e5ec77806afd08ef033f27b43ffa
 const minePin = { envelopeUri: '/models/world-v4/underground/runtime/c-p01-closed.envelope.json',
   envelopeSha256: '5f9194fa48f118aae437fc7df4ba916156abe01c88bb4866e0cc876f776479ce', selectionId:'c-p01-closed' };
 const stationPin='383117ef03361be7b9694ea718ec4759e1420b767c5552bf4ae753ef4df77bde';
-export type ClosedPreparationId = 'd-p01-sky' | 'c-p01-closed' | 'd-p02-station' | 'c-p01-hlod';
+export type ClosedPreparationId = 'd-p01-sky' | 'c-p01-closed' | 'd-p02-station' | 'c-p01-hlod' | 'c-p01-hlod-meshopt';
 export function closedPreparationId(value: string | null): ClosedPreparationId | undefined {
-  return value==='d-p01-sky'||value==='c-p01-closed'||value==='d-p02-station'||value==='c-p01-hlod'?value:undefined;
+  return value==='d-p01-sky'||value==='c-p01-closed'||value==='d-p02-station'||value==='c-p01-hlod'||value==='c-p01-hlod-meshopt'?value:undefined;
 }
 export async function loadClosedPreparation(id: ClosedPreparationId, signal?: AbortSignal): Promise<CompiledRegistry> {
-  if (id==='c-p01-closed'||id==='c-p01-hlod') return (await loadCandidateRegistry(minePin,{signal})).registry;
+  if (id==='c-p01-closed'||id==='c-p01-hlod'||id==='c-p01-hlod-meshopt') return (await loadCandidateRegistry(minePin,{signal})).registry;
   const station=id==='d-p02-station';
   if(station&&!browserAllowsNewSpaceResources())throw Error('pc-only-space-resource-denied');
   const r=await fetch(station?'/__uw4/prepare/d-p02-station':'/__uw4/prepare/d-p01-sky',{signal,cache:'no-store'});

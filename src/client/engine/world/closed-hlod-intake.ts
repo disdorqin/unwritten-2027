@@ -4,11 +4,13 @@
  * within the same Application. All children and S stay live. */
 import {Color,Entity,Layer,RenderTarget,Texture,Vec3,PIXELFORMAT_RGBA8,type Application,type RenderComponent} from 'playcanvas';
 import {loadCandidateRegistry,loadCandidateHlod} from './candidate-registry';
+import {configureDecoders} from '../assets/registry';
 import type {DomainLoader} from './domain-loader';
 import type {HlodLease,HlodManifest} from '../rendering/static-hlod';
 export const P01_HLOD_PIN={uri:'/models/world-v4/underground/runtime/c-p01-closed.hlod-verified.json',sha256:'7f5fb7b13a9ddbc4a41a1da607b45d26376c5ac7729831bd34beaa65f9d5883e'};
 const MINE_PIN={envelopeUri:'/models/world-v4/underground/runtime/c-p01-closed.envelope.json',envelopeSha256:'5f9194fa48f118aae437fc7df4ba916156abe01c88bb4866e0cc876f776479ce',selectionId:'c-p01-closed'};
-export async function loadClosedHlod(signal?:AbortSignal){
+export const P01_HLOD_MESHOPT_PIN={uri:'/models/world-v4/underground/runtime/c-p01-closed.hlod-meshopt.json',sha256:'e6744106bf55f76ae31c7280eeadc161fa351fa52d8e921e7c26a7a6694c99d4'};
+export async function loadClosedHlod(signal?:AbortSignal,preferCompressed=false){
  const {registry,envelope}=await loadCandidateRegistry(MINE_PIN,{signal});
  const manifest=await loadCandidateHlod(P01_HLOD_PIN,envelope,{signal});
  const groupBytes=manifest.groups.reduce((n,g)=>n+g.bytes,0);
@@ -17,7 +19,39 @@ export async function loadClosedHlod(signal?:AbortSignal){
  manifest.groups.reduce((n,g)=>n+g.members.length,0)!==267||groupBytes!==10468776||
  envelope.resources.filter(r=>r.kind==='V').reduce((n,r)=>n+r.bytes,0)+groupBytes>32*1024*1024||
  envelope.resources.filter(r=>r.kind==='S').reduce((n,r)=>n+r.bytes,0)>8*1024*1024)throw Error('P01 HLOD fixed closed resource scope mismatch');
- return {registry,manifest};
+ if(!preferCompressed)return {registry,manifest,compressed:undefined,selectionFailure:undefined};
+ try{
+  const compressed=await loadCandidateHlod(P01_HLOD_MESHOPT_PIN,envelope,{signal});
+  const extra=compressed as HlodManifest&{uncompressedCompanionSha256?:string;decodedBufferViews?:number;decodedBytes?:number;decoder?:{name:string;version:string}};
+  if(extra.uncompressedCompanionSha256!==P01_HLOD_PIN.sha256||extra.decodedBufferViews!==566||extra.decodedBytes!==10319184||
+    extra.decoder?.name!=='meshoptimizer'||extra.decoder.version!=='0.22.0'||compressed.groups.length!==manifest.groups.length||
+    compressed.groups.reduce((n,g)=>n+g.bytes,0)!==4011980)throw Error('compressed HLOD scope mismatch');
+  for(const [i,g] of compressed.groups.entries()){
+   const raw=manifest.groups[i]!;
+   const {uri,sha256,bytes,encoding,uncompressed,...rest}=g as typeof g&{encoding?:string;uncompressed?:{uri:string;sha256:string;bytes:number}};
+   const {uri:rawUri,sha256:rawSha,bytes:rawBytes,...rawRest}=raw;
+   if(uri!==rawUri.replace(/\.glb$/,'.meshopt.glb')||encoding!=='EXT_meshopt_compression'||
+     !/^[0-9a-f]{64}$/.test(sha256)||!Number.isSafeInteger(bytes)||bytes<=0||
+     uncompressed?.uri!==rawUri||uncompressed.sha256!==rawSha||uncompressed.bytes!==rawBytes||
+     JSON.stringify(rest)!==JSON.stringify(rawRest))throw Error('compressed HLOD member/source mismatch '+g.id);
+  }
+  return {registry,manifest,compressed,selectionFailure:undefined};
+ }catch(error){
+  signal?.throwIfAborted();return {registry,manifest,compressed:undefined,selectionFailure:String(error)};
+ }
+}
+export async function preparePreferredClosedHlod(app:Application,loader:DomainLoader,selection:Awaited<ReturnType<typeof loadClosedHlod>>,signal:AbortSignal,preferCompressed:boolean){
+ let fallback=selection.selectionFailure;
+ if(preferCompressed&&selection.compressed){
+  try{
+   await configureDecoders({meshopt:{bundled:true}});
+   signal.throwIfAborted();
+   const result=await prepareClosedHlod(app,loader,selection.compressed,signal);
+   return {...result,encoding:'meshopt',fallback:null};
+  }catch(error){signal.throwIfAborted();fallback=String(error);}
+ }
+ const result=await prepareClosedHlod(app,loader,selection.manifest,signal);
+ return {...result,encoding:'raw',fallback:preferCompressed?(fallback??'compressed companion unavailable'):null};
 }
 const W=96,H=96;
 async function frame(app:Application,signal:AbortSignal){

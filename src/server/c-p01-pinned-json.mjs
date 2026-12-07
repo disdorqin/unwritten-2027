@@ -34,6 +34,8 @@ export function createCP01PinnedJson(root,includeVerifiedHlod=false){
   if(includeVerifiedHlod){
     const m=read('/models/world-v4/underground/runtime/c-p01-closed.hlod-verified.json','7f5fb7b13a9ddbc4a41a1da607b45d26376c5ac7729831bd34beaa65f9d5883e',128946);
     if(m.selectionId!==e.selectionId||m.registrySha256!==e.registrySha256||m.candidateOnly!==true||m.authority!=='none'||m.groups.length!==12)throw Error('C-P01 verified HLOD scope mismatch');
+    const compressed=read('/models/world-v4/underground/runtime/c-p01-closed.hlod-meshopt.json','e6744106bf55f76ae31c7280eeadc161fa351fa52d8e921e7c26a7a6694c99d4',131810);
+    if(compressed.selectionId!==e.selectionId||compressed.registrySha256!==e.registrySha256||compressed.authority!=='none'||compressed.candidateOnly!==true||compressed.groups.length!==12||compressed.uncompressedCompanionSha256!=='7f5fb7b13a9ddbc4a41a1da607b45d26376c5ac7729831bd34beaa65f9d5883e')throw Error('C-P01 compressed HLOD scope mismatch');
   }
   return files;
 }
