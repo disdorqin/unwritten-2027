@@ -1,0 +1,49 @@
+import type { CompiledRegistry, DomainLoader } from './domain-loader';
+import { loadCandidateRegistry } from './candidate-registry';
+
+const skyPin = '1f140fe2a938169fe90ff944551b414bf469e5ec77806afd08ef033f27b43ffa';
+const minePin = { envelopeUri: '/models/world-v4/underground/runtime/c-p01-closed.envelope.json',
+  envelopeSha256: '5f9194fa48f118aae437fc7df4ba916156abe01c88bb4866e0cc876f776479ce', selectionId:'c-p01-closed' };
+export type ClosedPreparationId = 'd-p01-sky' | 'c-p01-closed';
+export function closedPreparationId(value: string | null): ClosedPreparationId | undefined {
+  return value==='d-p01-sky'||value==='c-p01-closed'?value:undefined;
+}
+export async function loadClosedPreparation(id: ClosedPreparationId, signal?: AbortSignal): Promise<CompiledRegistry> {
+  if (id==='c-p01-closed') return (await loadCandidateRegistry(minePin,{signal})).registry;
+  const r=await fetch('/__uw4/prepare/d-p01-sky',{signal,cache:'no-store'});
+  if (!r.ok) throw Error('D-P01 closed preparation unavailable');
+  const raw=await r.arrayBuffer();
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),b=>b.toString(16).padStart(2,'0')).join('');
+  if(digest!==skyPin||raw.byteLength!==100558) throw Error('D-P01 closed registry pin mismatch');
+  const registry=JSON.parse(new TextDecoder().decode(raw)) as CompiledRegistry;
+  if(registry.schemaVersion!==1||registry.chunks.length!==8||registry.chunks.some(c=>c.domainId!=='sky')
+    ||registry.chunks.reduce((n,c)=>n+c.instances.length,0)!==174||Object.keys(registry.sharedAssets??{}).length!==45)
+    throw Error('D-P01 closed selection mismatch');
+  return registry;
+}
+/** Same loader and scene as the player, never another host. Resource-only
+ * preparation deliberately does not commit, move the visitor or grant entry. */
+export async function prepareClosedSelection(loader: DomainLoader, registry: CompiledRegistry,
+  id: ClosedPreparationId, signal?: AbortSignal) {
+  const ids=registry.chunks.map(c=>c.chunkId);
+  loader.index(registry);
+  const lease=await loader.stageWorkset(ids,signal);
+  try {
+    if(!lease.ready())throw Error('closed workset not ready');
+    const chunks=loader.report().chunks.filter(c=>ids.includes(c.chunkId));
+    const expected=registry.chunks.reduce((n,c)=>n+c.instances.length,0);
+    const instances=chunks.reduce((n,c)=>n+c.runtime.sceneEntities,0);
+    if(chunks.length!==ids.length||chunks.some(c=>c.state!=='mounted')||instances!==expected)
+      throw Error('closed selection incomplete');
+    const probes=id==='d-p01-sky' ? [
+      {domainId:'sky',east:101,north:-5,height:750},
+      {domainId:'sky',east:144,north:51,height:750},
+      {domainId:'sky',east:-14,north:-250,height:796},
+    ] : [];
+    return {id, chunks:chunks.length, instances, colliders:chunks.reduce((n,c)=>n+c.runtime.colliders,0),
+      blockers:chunks.reduce((n,c)=>n+c.runtime.blockers,0), probes:probes.map(foot=>({foot,ready:lease.query(foot)})),
+      entryAllowed:false as const, authority:'none' as const};
+  } finally {
+    lease.release();
+  }
+}

@@ -1,0 +1,1 @@
+{"schemaVersion":2,"assetId":"uw.sky.vki.barrel","source":"assets-source/world-v4/sky/three-source-v1/props/Barrel.json#sha256=88b31a14bfa46fbf3c14074cd2f8d9f1795149b89958ac50bf3f2afad93862c3","frame":{"space":"instance-local","axes":"ENH"},"floors":[],"colliders":[{"max":[0.4000000059604645,0.4000000059604645,1],"min":[-0.4000000059604645,-0.4000000059604645,0]}],"surfaces":[]}

@@ -2,6 +2,7 @@ import { createReadStream } from 'node:fs';
 import { mkdir, stat, realpath } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createDP01ClosedPreparation } from '../src/server/d-p01-closed-preparation.mjs';
 import { startPresence } from '../src/presence/start.js';
 import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
 
@@ -20,11 +21,19 @@ const assetRoot = suppliedAssets ? await realpath(suppliedAssets) : resolve(root
 const ledger = process.env.PRESENCE_GUEST_LEDGER_DIR;
 if (!ledger) throw Error('PRESENCE_GUEST_LEDGER_DIR must point at an isolated guest ledger directory.');
 await mkdir(ledger, { recursive: true });
+// Explicit isolated candidate asset intake, not a player-entry grant.
+// Only this local entry exposes the D source sidecars (the exact frozen list).
+const prepareEnabled = process.env.UW4_CANDIDATE_PREPARE === 'on';
+const preparationOnly = process.env.UW4_PREPARATION_ONLY === 'on';
+if (preparationOnly && !prepareEnabled) throw Error('Preparation-only requires explicit candidate intake.');
+const projectRoot = await realpath(fileURLToPath(new URL('../', import.meta.url)));
+const modelsRoot = prepareEnabled ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
+const dP01 = prepareEnabled ? createDP01ClosedPreparation(projectRoot) : undefined;
 
 const media: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg',
+  '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg',
   '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.b64': 'text/plain; charset=utf-8',
 };
 const server = await startPresence((req, res) => {
@@ -36,10 +45,19 @@ const server = await startPresence((req, res) => {
     res.end(req.method === 'HEAD' ? undefined : 'v4-slice ja02 ' + process.env.JA02_TAG);
     return;
   }
+  if (pathname === '/__uw4/prepare/d-p01-sky' && dP01) {
+    res.writeHead(200, {'content-type':'application/json', 'cache-control':'no-store', 'content-length':dP01.bytes.length});
+    res.end(req.method === 'HEAD' ? undefined : dP01.bytes);
+    return;
+  }
   const isLegacyAsset = pathname.startsWith('/vertical-slice/');
-  const routeRoot = isLegacyAsset ? assetRoot : root;
-  const routePath = isLegacyAsset ? pathname.slice('/vertical-slice/'.length) : pathname === '/' ? 'v4-slice.html' : pathname.slice(1);
-  const path = resolve(routeRoot, routePath);
+  const isModel = pathname.startsWith('/models/');
+  const isDP01Source = pathname.startsWith('/d-p01-source/');
+  const source = dP01?.sourceFiles.get(pathname);
+  if ((isModel && !modelsRoot) || (isDP01Source && !source)) { res.writeHead(404).end(); return; }
+  const routeRoot = isDP01Source ? projectRoot : isModel ? modelsRoot! : isLegacyAsset ? assetRoot : root;
+  const routePath = isModel ? pathname.slice('/models/'.length) : isLegacyAsset ? pathname.slice('/vertical-slice/'.length) : pathname === '/' ? 'v4-slice.html' : pathname.slice(1);
+  const path = source ?? resolve(routeRoot, routePath);
   if (!path.startsWith(routeRoot + sep)) { res.writeHead(404).end(); return; }
   void realpath(path).then(async file => {
     if (!file.startsWith(routeRoot + sep)) throw Error('outside static root');
@@ -51,10 +69,12 @@ const server = await startPresence((req, res) => {
   }).catch(() => { if (!res.headersSent) res.writeHead(404).end(); else res.destroy(); });
 }, undefined, {
   wakeFrontOnStart: process.env.PRESENCE_WAKE_FRONT_ON_START === 'on',
-  createCablePolicy: async context => {
+  // No grants or mounted policy in the explicit closed-resource diagnostic.
+  // Normal local candidate always reuses the original mounted policy.
+  ...(preparationOnly ? {} : {createCablePolicy: async (context: Parameters<typeof createGoalBMountedPolicy>[0]) => {
     const mounted = await createGoalBMountedPolicy(context);
     console.log('Mounted cable geometry certification:', JSON.stringify(mounted.certification));
     return mounted;
-  },
+  }}),
 });
 console.log(`J-A02 isolated formal presence: http://127.0.0.1:${(server.address() as import('node:net').AddressInfo).port}/`);

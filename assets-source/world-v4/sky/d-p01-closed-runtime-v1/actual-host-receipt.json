@@ -1,0 +1,89 @@
+{
+  "schema": "uw.d.p01.closed-host-runtime-receipt.v1",
+  "sourceCommit": "8a2e37786770218515962a663bcb82dcbbb58037",
+  "sourceC": "841e0863319ad472de836f15ec8f2b19141160d0",
+  "selectionSha256": "9babede79fe3f3cbbbd8e0839d2808832748278585e9a47b8e21c9f407e1d182",
+  "compiledRegistrySha256": "1f140fe2a938169fe90ff944551b414bf469e5ec77806afd08ef033f27b43ffa",
+  "compiledBytes": 100558,
+  "originalRegistrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "resources": {
+    "assets": 45,
+    "sourceSidecars": 45,
+    "visual": 55,
+    "convertedSidecars": 41
+  },
+  "converted": {
+    "uniqueTriangles": 456,
+    "uniqueBlockers": 270
+  },
+  "run": {
+    "id": "run-a1036726ccca4f83bad66ba9412747aa",
+    "backend": "webgpu",
+    "browser": "actual headless Chrome, actual candidate v4-slice, original startPresence with explicit preparation-only (no mounted authority grants)",
+    "status": "PASS",
+    "testSeconds": 9,
+    "totalSeconds": 28.099,
+    "modules": 1448,
+    "buildSeconds": 5.76,
+    "evidenceSha256": "41fda04423e3b7f190bdf4ce714470f232fa100fde0ce348c11da481124da5dc",
+    "scratchRemoved": true
+  },
+  "runtime": {
+    "chunks": 8,
+    "instances": 174,
+    "colliders": 110,
+    "blockers": 421,
+    "probes": [
+      {
+        "foot": [
+          101,
+          -5,
+          750
+        ],
+        "ready": true
+      },
+      {
+        "foot": [
+          144,
+          51,
+          750
+        ],
+        "ready": true
+      },
+      {
+        "foot": [
+          -14,
+          -250,
+          796
+        ],
+        "ready": false
+      }
+    ],
+    "skyMountedAfterRelease": 0,
+    "guestDomain": "town",
+    "guestRevision": 0,
+    "guestId": 1,
+    "guestPose": [
+      240,
+      470,
+      5.72
+    ],
+    "pageErrors": 0
+  },
+  "priorFailure": {
+    "run": "run-bc971d6b8fac4d1b94669b27411af099",
+    "error": "east-overpass unsupported collision sidecar version undefined",
+    "skyMountedAfterRollback": 0,
+    "guestDomain": "town",
+    "guestRevision": 0
+  },
+  "limitations": [
+    "closed V/S preparation only; original core/entry support not mounted",
+    "closed leaf/props/window conservative visual source envelopes, not exact body collision",
+    "no dynamic door authority, no real cross-domain gameplay, no performance acceptance",
+    "one browser console resource 404 observed; no page exceptions; URL not captured in this run"
+  ],
+  "entryAllowed": false,
+  "authority": "none",
+  "releaseReady": false
+}

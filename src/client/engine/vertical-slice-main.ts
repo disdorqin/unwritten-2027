@@ -29,6 +29,7 @@ import { FormalPresenceClient, type RemoteActor } from './network/formal-presenc
 import { DomainLoader, type CompiledRegistry, type DomainLoadReport, type PreparedWorkset } from './world/domain-loader';
 import { AdaptiveStreamingBudget, predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
+import { closedPreparationId, loadClosedPreparation, prepareClosedSelection } from './world/closed-candidate-intake';
 import { requestPreparedPortalTransfer, findReadyDomainPortal, exactPortalLanding, type DomainPortalBinding } from './world/domain-portal-transfer';
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
@@ -64,6 +65,8 @@ interface SliceState {
   domainWorksets: DomainTransitionWorksets;
   streaming: StreamingResources<unknown>;
   shaderWarmup: ShaderWarmupResult | null;
+  /** Explicit local closed-resource preparation; never an authority grant. */
+  closedPreparation?: {status: 'preparing' | 'prepared' | 'rejected'; result?: Awaited<ReturnType<typeof prepareClosedSelection>>; residual?: number; error?: string};
 }
 
 const SPAWN = { east: 240, north: 470, height: 5.6 }; // pinewood floor region (real B sidecar support)
@@ -729,6 +732,25 @@ async function main(): Promise<void> {
     host.app.on('update', onUpdate);
     host.deferCleanup(() => host.app.off('update', onUpdate));
     host.app.start();
+    const preparationId = closedPreparationId(params.get('prepare'));
+    if (preparationId) {
+      // The regular host, current guest and source workset stay in place.
+      // Only the exact fixed closed selection can be requested from the
+      // isolated local candidate server. No inspection-anchor teleport.
+      const controller = new AbortController();
+      host.deferCleanup(() => controller.abort());
+      const timeout = setTimeout(() => controller.abort(), 90_000);
+      state.closedPreparation = {status:'preparing'};
+      const endLoading = sampler.beginLoading();
+      void (async () => {
+        const candidate = await loadClosedPreparation(preparationId,controller.signal);
+        const result = await prepareClosedSelection(loader,candidate,preparationId,controller.signal);
+        const ids = new Set(candidate.chunks.map(c=>c.chunkId));
+        const residual = loader.report().chunks.filter(c=>ids.has(c.chunkId)&&c.state==='mounted').length;
+        state.closedPreparation={status:'prepared',result,residual};
+      })().catch(error=>{state.closedPreparation={status:'rejected',error:String(error)};})
+        .finally(()=>{clearTimeout(timeout);endLoading();state.report=loader.report();renderDiag(state);});
+    }
   } catch (err) {
     disposeHost?.();
     diag.innerHTML = `<b>G1 纵切候选启动失败</b>\n<span class="err">${String(err)}</span>`;
