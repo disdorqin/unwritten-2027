@@ -6,13 +6,18 @@
   "components": {
     "currentLedger": {
       "path": "assets-source/world-v4/legacy/q1/q1-current-ledger.json",
-      "sha256": "3ee28cfb70c2d6d4c6058d7601836b03eb21376db999c78da504958e0d089567",
-      "bytes": 52093
+      "sha256": "3a3f0ab62e5f5530bc16918d55b91614fc622ea09e330f89b523cc68539e681a",
+      "bytes": 52325
     },
     "ridgeRoutes": {
       "path": "assets-source/world-v4/legacy/q1/q1-ridge-route-capture.json",
       "sha256": "900b6acf23ea6229da72649038ae930b1d653b03bc72a2ea14bf5a25e82c72fe",
       "bytes": 300756
+    },
+    "publicSummitRoute": {
+      "path": "assets-source/world-v4/legacy/q1/q1-public-summit-route.json",
+      "sha256": "d24bda9c352c93c6d98db2770919b2190dc41ce6353dfdfc9129bfc5aab332fc",
+      "bytes": 9788
     },
     "resourceClosure": {
       "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",

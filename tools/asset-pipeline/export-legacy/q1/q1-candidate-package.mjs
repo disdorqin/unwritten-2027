@@ -8,6 +8,7 @@ const root = fileURLToPath(new URL('../../../../', import.meta.url));
 const files = {
   currentLedger: 'assets-source/world-v4/legacy/q1/q1-current-ledger.json',
   ridgeRoutes: 'assets-source/world-v4/legacy/q1/q1-ridge-route-capture.json',
+  publicSummitRoute: 'assets-source/world-v4/legacy/q1/q1-public-summit-route.json',
   resourceClosure: 'assets-source/world-v4/legacy/q1/q1-resource-closure.json',
   builderAdapters: 'assets-source/world-v4/legacy/q1/q1-builder-adapters.json',
   builderGeometry: 'assets-source/world-v4/legacy/q1/q1-builder-geometry.json',

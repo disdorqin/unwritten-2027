@@ -24,6 +24,10 @@
       "sha256LF": "900b6acf23ea6229da72649038ae930b1d653b03bc72a2ea14bf5a25e82c72fe"
     },
     {
+      "path": "assets-source/world-v4/legacy/q1/q1-public-summit-route.json",
+      "sha256LF": "d24bda9c352c93c6d98db2770919b2190dc41ce6353dfdfc9129bfc5aab332fc"
+    },
+    {
       "path": "assets-source/world-v4/legacy/q1/q1-builder-geometry.json",
       "sha256LF": "4a9b0ab37b3c8dd5764ffb2037739d4c131a809e8aebb70ec847bf5ce68a4a1b"
     },
@@ -116,8 +120,8 @@
         "state": "prepare/update/active; keep old skyline until certified",
         "lod": "near/skyline selected by public route owner"
       },
-      "remaining": "Q1 must reconcile original continuous summit route and lawful return against source geometry; no route certificate delivered.",
-      "remainingOwner": "Q1-source-reconciliation"
+      "remaining": "Original route and local gate rejection/return captured in q1-public-summit-route.json; C/D must integrate support and authenticated handoff, certify full-player hiking and upper cable ride.",
+      "remainingOwner": "C-D-integration"
     },
     {
       "symbol": "buildTavernLandmark",

@@ -1,0 +1,486 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "Original source host in Node; affirmative callbacks test local reparenting only, without authenticated authority.",
+  "sources": {
+    "tools/voxel-tavern/town-blockout/town-a31-public-summit.ts": "e52c0eff5c16788f3dc516d5d02dd75f994b7ee4",
+    "tools/voxel-tavern/town-blockout/town-a31-gate-handoff.ts": "faabbed5ccf3fd57f6bbae720c8f74d452a51e08",
+    "tools/voxel-tavern/town-blockout/town-d2-r30-production-host.ts": "84affded68f8137401823613fd2a8d06f758265f",
+    "tools/voxel-tavern/town-blockout/town-a32-summit-hiking.ts": "d09526d811e94419be929b69dd5da33ce4af302f",
+    "tools/voxel-tavern/town-blockout/town-a32-south-installer.ts": "717a8634071b6e3e20a68fe32f3e3f0685c49ba2",
+    "tools/voxel-tavern/town-blockout/town-d2-r30-sector-installers.ts": "1d690985b13d41c3a56cfe0971b7a7936a782876"
+  },
+  "ready": true,
+  "installed": [
+    "A",
+    "B",
+    "C2"
+  ],
+  "sectorSamples": [
+    238,
+    220,
+    240,
+    160
+  ],
+  "cutTiles": 9,
+  "duplicates": [],
+  "cable": {
+    "installed": false,
+    "certified": false,
+    "boardable": false,
+    "tickOwner": "none"
+  },
+  "hiking": {
+    "ready": true,
+    "metres": 1120.9978902459327,
+    "maxGrade": 0.6833707342963509,
+    "samples": 4491,
+    "markers": 268,
+    "skipped": 12,
+    "waypoints": [
+      {
+        "east": 0,
+        "north": -8,
+        "height": 347
+      },
+      {
+        "east": 0,
+        "north": 36,
+        "height": 347
+      },
+      {
+        "east": -4,
+        "north": 44,
+        "height": 348.45623779296875
+      },
+      {
+        "east": 44,
+        "north": 76,
+        "height": 372.5459289550781
+      },
+      {
+        "east": 56,
+        "north": 80,
+        "height": 377.4033966064453
+      },
+      {
+        "east": 56,
+        "north": 128,
+        "height": 399.5104675292969
+      },
+      {
+        "east": 56,
+        "north": 176,
+        "height": 422.0221252441406
+      },
+      {
+        "east": 60,
+        "north": 220,
+        "height": 442.7235107421875
+      },
+      {
+        "east": 60,
+        "north": 268,
+        "height": 464.59981536865234
+      },
+      {
+        "east": 60,
+        "north": 316,
+        "height": 487.5106735229492
+      },
+      {
+        "east": 60,
+        "north": 364,
+        "height": 507.2783508300781
+      },
+      {
+        "east": 92,
+        "north": 412,
+        "height": 511.27111807286116
+      },
+      {
+        "east": 96,
+        "north": 412,
+        "height": 512.3081068268158
+      },
+      {
+        "east": 100,
+        "north": 444,
+        "height": 510.1121063232422
+      },
+      {
+        "east": 80,
+        "north": 452,
+        "height": 518.0047988891602
+      },
+      {
+        "east": 84,
+        "north": 456,
+        "height": 521.0210571289062
+      },
+      {
+        "east": 72,
+        "north": 456,
+        "height": 525.0687255859375
+      },
+      {
+        "east": 80,
+        "north": 464,
+        "height": 532.2393646240234
+      },
+      {
+        "east": 72,
+        "north": 464,
+        "height": 535.2322845458984
+      },
+      {
+        "east": 80,
+        "north": 472,
+        "height": 542.5369720458984
+      },
+      {
+        "east": 64,
+        "north": 472,
+        "height": 547.8570556640625
+      },
+      {
+        "east": 72,
+        "north": 480,
+        "height": 554.6781768798828
+      },
+      {
+        "east": 44,
+        "north": 492,
+        "height": 568.3239898681641
+      },
+      {
+        "east": 44,
+        "north": 540,
+        "height": 592.0977325439453
+      },
+      {
+        "east": 44,
+        "north": 588,
+        "height": 614.9019165039062
+      },
+      {
+        "east": 40,
+        "north": 636,
+        "height": 640.58251953125
+      },
+      {
+        "east": 40,
+        "north": 684,
+        "height": 665.9976348876953
+      },
+      {
+        "east": 40,
+        "north": 732,
+        "height": 686.8754119873047
+      },
+      {
+        "east": 40,
+        "north": 780,
+        "height": 710.7852783203125
+      },
+      {
+        "east": 40,
+        "north": 828,
+        "height": 732.8805847167969
+      },
+      {
+        "east": 40,
+        "north": 876,
+        "height": 754.3597869873047
+      },
+      {
+        "east": 40,
+        "north": 924,
+        "height": 776.7400817871094
+      },
+      {
+        "east": 36,
+        "north": 972,
+        "height": 798.6748199462891
+      },
+      {
+        "east": 30,
+        "north": 982,
+        "height": 800
+      }
+    ]
+  },
+  "hikingFrame": {
+    "space": "summit-local ENH",
+    "worldEastOffset": 300,
+    "worldNorthOffset": 676,
+    "heightOffset": 0
+  },
+  "registrationRoutes": [
+    {
+      "id": "fromTrail",
+      "ready": true,
+      "metres": 56.481389258007006,
+      "samples": 228,
+      "markers": 14
+    },
+    {
+      "id": "fromCable",
+      "ready": true,
+      "metres": 69.08531120363585,
+      "samples": 278,
+      "markers": 17
+    }
+  ],
+  "southRoad": {
+    "length": 754.849200581511,
+    "originalFirst": 1539,
+    "originalLast": 2262,
+    "grade": 0.11990000000015802,
+    "cap": 5.7,
+    "intervalComplete": true,
+    "connected": false,
+    "boundaryExits": [
+      {
+        "first": 834,
+        "last": 870,
+        "length": 36.000000000000114,
+        "maxGrade": 0.11990000000002791,
+        "cut": 0.7672696255250457,
+        "fill": 2.5429553350639367
+      },
+      {
+        "first": 2262,
+        "last": 2317,
+        "length": 54.99999999999992,
+        "maxGrade": 0.11990000000003277,
+        "cut": 0.8452458034464598,
+        "fill": 4.213971567046542
+      }
+    ],
+    "cutPreparation": {
+      "mode": "sync"
+    }
+  },
+  "gate": {
+    "east": 300,
+    "north": 669,
+    "height": 347
+  },
+  "gateFront": {
+    "east": 300,
+    "north": 667.9,
+    "height": 347
+  },
+  "gateRear": {
+    "east": 300,
+    "north": 668.1,
+    "height": 347
+  },
+  "localTransitions": {
+    "before": {
+      "active": false,
+      "owner": "town"
+    },
+    "entered": {
+      "active": true,
+      "owner": "summit",
+      "height": 347
+    },
+    "returned": {
+      "active": false,
+      "owner": "town"
+    }
+  },
+  "seamCertificate": {
+    "version": "d2-seam-crossing-1.0",
+    "contract": {
+      "west": 298.75,
+      "east": 301.25,
+      "railingNorth": 663.25,
+      "south": 662.5,
+      "frontNorth": 666.5,
+      "north": 669,
+      "floor": 347,
+      "tolerance": 0.45
+    },
+    "frame": "world; local = world - (300, 676)",
+    "samples": 154,
+    "unsupported": 77,
+    "obstructed": 77,
+    "maxFloorDrift": 0,
+    "open": true,
+    "band": {
+      "samples": 66,
+      "unsupported": 0,
+      "obstructed": 0
+    },
+    "frontStripMetres": 5.75,
+    "blockedSamples": [
+      {
+        "east": 298.75,
+        "north": 662.5,
+        "blocked": true
+      },
+      {
+        "east": 299,
+        "north": 662.5,
+        "blocked": true
+      },
+      {
+        "east": 299.25,
+        "north": 662.5,
+        "blocked": true
+      },
+      {
+        "east": 299.5,
+        "north": 662.5,
+        "blocked": true
+      },
+      {
+        "east": 299.75,
+        "north": 662.5,
+        "blocked": true
+      },
+      {
+        "east": 300,
+        "north": 662.5,
+        "blocked": true
+      },
+      {
+        "east": 300.25,
+        "north": 662.5,
+        "blocked": true
+      },
+      {
+        "east": 300.5,
+        "north": 662.5,
+        "blocked": true
+      },
+      {
+        "east": 300.75,
+        "north": 662.5,
+        "blocked": true
+      },
+      {
+        "east": 301,
+        "north": 662.5,
+        "blocked": true
+      },
+      {
+        "east": 301.25,
+        "north": 662.5,
+        "blocked": true
+      },
+      {
+        "east": 298.75,
+        "north": 663,
+        "blocked": true
+      },
+      {
+        "east": 299,
+        "north": 663,
+        "blocked": true
+      },
+      {
+        "east": 299.25,
+        "north": 663,
+        "blocked": true
+      },
+      {
+        "east": 299.5,
+        "north": 663,
+        "blocked": true
+      },
+      {
+        "east": 299.75,
+        "north": 663,
+        "blocked": true
+      },
+      {
+        "east": 300,
+        "north": 663,
+        "blocked": true
+      },
+      {
+        "east": 300.25,
+        "north": 663,
+        "blocked": true
+      },
+      {
+        "east": 300.5,
+        "north": 663,
+        "blocked": true
+      },
+      {
+        "east": 300.75,
+        "north": 663,
+        "blocked": true
+      },
+      {
+        "east": 301,
+        "north": 663,
+        "blocked": true
+      },
+      {
+        "east": 301.25,
+        "north": 663,
+        "blocked": true
+      },
+      {
+        "east": 298.75,
+        "north": 663.5,
+        "blocked": true
+      },
+      {
+        "east": 299,
+        "north": 663.5,
+        "blocked": true
+      }
+    ],
+    "closedRows": [
+      {
+        "north": 662.5,
+        "unsupported": 11,
+        "obstructed": 11
+      },
+      {
+        "north": 663,
+        "unsupported": 11,
+        "obstructed": 11
+      },
+      {
+        "north": 663.5,
+        "unsupported": 11,
+        "obstructed": 11
+      },
+      {
+        "north": 664,
+        "unsupported": 11,
+        "obstructed": 11
+      },
+      {
+        "north": 664.5,
+        "unsupported": 11,
+        "obstructed": 11
+      },
+      {
+        "north": 665,
+        "unsupported": 11,
+        "obstructed": 11
+      },
+      {
+        "north": 665.5,
+        "unsupported": 11,
+        "obstructed": 11
+      }
+    ]
+  },
+  "pending": [
+    "D authenticated domain handoff and mounted state",
+    "D complete-player hiking and return acceptance",
+    "D upper cable authority and supported round-trip ride",
+    "C support/obstacle resource integration and D six-state host acceptance"
+  ]
+}

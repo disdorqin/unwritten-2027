@@ -59,7 +59,7 @@ const providers = {
   'mirror-lake-core': ['src/client/world-v4/legacy/q1/mirror-tiger-cue.ts'],
 };
 const ownRemaining = {
-  createA31PublicSummitRoute: 'Q1 must reconcile original continuous summit route and lawful return against source geometry; no route certificate delivered.',
+  createA31PublicSummitRoute: 'Original route and local gate rejection/return captured in q1-public-summit-route.json; C/D must integrate support and authenticated handoff, certify full-player hiking and upper cable ride.',
   mountProductionRidge: 'Original default host routes, closed fences and return signs captured in q1-ridge-route-capture.json; C/D must consume continuous terrain and original obstacles, install transport and certify rear/domain connection.',
   createGoalBFlightRuntime: 'Only a test caller is evidenced for this builder; production source ownership needs D host confirmation.',
   buildGoalBSkyCityScene: 'Only a test caller is evidenced for this builder; production source ownership needs D host confirmation.',
@@ -95,7 +95,7 @@ export function buildCurrentLedger() {
       states: states(selectors.length + resources.length > 0),
       sourceSemantics: { support: builder.support, state: builder.state, lod: builder.lod },
       remaining: ownRemaining[builder.symbol] ?? 'C must integrate resource/support data and D must bind accepted host state and original transforms.',
-      remainingOwner: builder.symbol === 'mountProductionRidge' ? 'C-D-integration' : ownRemaining[builder.symbol] ? (builder.callerScope === 'isolated-test' ? 'D-source-confirmation' : 'Q1-source-reconciliation') : 'C-D-integration' };
+      remainingOwner: ['mountProductionRidge', 'createA31PublicSummitRoute'].includes(builder.symbol) ? 'C-D-integration' : ownRemaining[builder.symbol] ? (builder.callerScope === 'isolated-test' ? 'D-source-confirmation' : 'Q1-source-reconciliation') : 'C-D-integration' };
   });
   assert.equal(builders.length, 15);
   assert.equal(new Set(builders.map(b => b.symbol)).size, 15);
@@ -119,7 +119,7 @@ export function buildCurrentLedger() {
     ownershipRuling: { revision: '316cf5bae', path: 'docs/交流区/现役/4.0-AB收工与CD双线新架构实际迁移执行令.md',
       frozenAB: '9bcb187608c39aadefb229b46c2773fea1990721', resourcePhysicsStreaming: 'C', hostPresenceGameplay: 'D' },
     scope: 'Q1 content delivery reconciliation. Associations do not create placements, admission or runtime registration. Isolated Three source probes do not certify PlayCanvas 4.0 import or traversal.',
-    evidence: ['q1-resource-closure', 'q1-builder-adapters', 'q1-ridge-route-capture', ...geometryFiles, 'activities/q1-native-activity-ports'].map(name => digest(base + name + '.json')),
+    evidence: ['q1-resource-closure', 'q1-builder-adapters', 'q1-ridge-route-capture', 'q1-public-summit-route', ...geometryFiles, 'activities/q1-native-activity-ports'].map(name => digest(base + name + '.json')),
     counts: { domains: 6, chunks: chunks.length, declaredLegacyAssets: Object.keys(closure.assets).length, builders: builders.length,
       activities: activities.bindings.length, additionalVisualResources: Object.keys(geometry).length,
       buildersWithVisualResources: builders.filter(b => b.states.exported === 'candidate-resource-present').length },
