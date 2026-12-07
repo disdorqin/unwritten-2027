@@ -57,4 +57,7 @@ HLOD、Meshopt 及 UV2 替代资源原先先核验 GLB/PNG 再让 PC 重新下�
 ### A17 固定175源统一交接矩阵
 `c6-pre/c-d-fixed-provider-review-matrix.json` SHA `8e523b9ea412cd402a45ba435496b835c9d2df929cf5e2f21b52ff7f93f900a8`，生成器 `tools/asset-pipeline/import-source/underground-build-d-provider-review.mjs`，`node tools/asset-pipeline/import-source/underground-build-d-provider-review.mjs ../window-d --check` 字节确定性通过；交叉8个原packet、3个实际测试receipt及固定registry、175唯一资产/放置ID/S/V哈希/状态/下一道门。145 componentPassed（包含50门叶closed-only），14 visualOnly，16 hold（3电梯/9可达面/2门槛/2货运平台）；全部 mountAllowed=false、authority=none。D按固定源/状态筛选适配，不能直接把矩阵当加载manifest。
 
+### A14 model-5货梯原始闭环补证（不解除上下客HOLD）
+真实源target链lift6→lift7→lift8→lift9→lift6；源probe与车体GLB/BSP哈希核验，model-5 brush 6580明确为局部坐标而非普通舱门绝对平面，顶面H=.75，宽7.5m。用现有S-only BSP接口显式原source位置（非门delta）、原assembly一次变换及真实9 brush，按原始initial→首站及60.810155m循环隔离410姿态、25合法乘载点/姿态共10250精确高度样本，最大误差0，车体内正阻挡/站立净空/错域负例/非法位移不改状态/退租0。1/1测试及tsc PASS，c-d-fixed-cargo-lift-path.json。原probe仍有未认证dock、plate部署权威未绑，未签全船扫掠、客运或实游；A17的3 lift motion-contract HOLD维持（model5已有局部路径组件补证、仍欠完整乘客/泊位契约），model6/7依旧缺独立motion record。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
