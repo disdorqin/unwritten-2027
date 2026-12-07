@@ -1333,7 +1333,8 @@ class FakeContainers {
 
 function makeDeps(opts: {
   sidecars?: Map<string, unknown>;
-  fetchSidecar?: (uri: string, baseUrl?: string) => Promise<unknown>;
+  fetchSidecar?: (uri: string, baseUrl?: string, signal?: AbortSignal) => Promise<unknown>;
+  fetchSidecarBytes?: (uri: string, baseUrl?: string, signal?: AbortSignal) => Promise<ArrayBuffer>;
   containers?: FakeContainers;
   maxLod?: number;
   maxInstancesPerFrame?: number;
@@ -1351,6 +1352,7 @@ function makeDeps(opts: {
     assetBaseUrl: 'http://localhost/legacy', maxLod: opts.maxLod,
     maxInstancesPerFrame: opts.maxInstancesPerFrame, yieldFrame: opts.yieldFrame,
     resourceIdentity: opts.resourceIdentity,
+    fetchSidecarBytes: opts.fetchSidecarBytes,
     fetchSidecar: opts.fetchSidecar ?? (async (uri) => {
       if (sidecars.has(uri)) return sidecars.get(uri);
       throw new Error(`sidecar ${uri} not found`);
@@ -2224,6 +2226,101 @@ test('R02 cancel a load before sidecar resolves keeps old tier and restores neut
   const r = await mounting;
   assert.equal(r.state, 'unloaded');
   assert.equal(d.support.size, 0);
+});
+
+test('C-A02 shared collision transport survives one consumer abort and retires the last', async () => {
+  const uri = 'collision/shared-cancel.json';
+  const requests: { signal?: AbortSignal; resolve: (value: unknown) => void }[] = [];
+  const d = makeDeps({ fetchSidecar: (_uri, _base, signal) => new Promise(resolve => requests.push({signal, resolve})) });
+  const reg = miniRegistry({collisionUri:uri});
+  const second = structuredClone(reg.chunks[0]!);
+  second.chunkId = 'other'; second.instances[0]!.chunkId = 'other'; second.instances[0]!.instanceId = 'other-i';
+  reg.chunks.push(second); d.loader.index(reg);
+  const waitFor = async (predicate: () => boolean) => {
+    for (let i=0; i<100 && !predicate(); i++) await new Promise(r=>setTimeout(r,1));
+    assert.ok(predicate(), 'condition not reached');
+  };
+  const first = new AbortController();
+  const mounting = d.loader.mountChunk('town-core', {signal:first.signal});
+  const other = d.loader.mountChunk('other');
+  await waitFor(()=>requests.length===1 && d.containers.acquireCount===2);
+  first.abort();
+  assert.equal((await mounting).state,'unloaded');
+  assert.equal(requests[0]!.signal?.aborted,false);
+  assert.equal(d.containers.releaseCount,1);
+  requests[0]!.resolve(pinewoodSidecar);
+  assert.equal((await other).state,'mounted');
+  d.loader.exitDomain('town');
+  assert.equal(d.support.size,0);
+  assert.equal(d.containers.acquireCount,d.containers.releaseCount);
+
+  // Use an uncached identity for a transport that deliberately ignores abort.
+  const retryReg = miniRegistry({collisionUri:'collision/late-cancel.json'});
+  retryReg.chunks[0]!.chunkId='late'; retryReg.chunks[0]!.assets![0]!.assetId='late-asset';
+  retryReg.chunks[0]!.instances[0]!.chunkId='late'; retryReg.chunks[0]!.instances[0]!.instanceId='late-i';
+  retryReg.chunks[0]!.instances[0]!.assetId='late-asset';
+  d.loader.index(retryReg);
+  const late = d.loader.mountChunk('late');
+  await waitFor(()=>requests.length===2);
+  d.loader.unmountChunk('late');
+  assert.equal((await late).state,'unloaded');
+  assert.equal(requests[1]!.signal?.aborted,true);
+  assert.equal(d.containers.acquireCount,d.containers.releaseCount);
+  const fresh = d.loader.mountChunk('late');
+  await waitFor(()=>requests.length===3);
+  requests[1]!.resolve({...pinewoodSidecar, assetId:'late-asset', floors:[], colliders:[]});
+  requests[2]!.resolve({...pinewoodSidecar, assetId:'late-asset'});
+  assert.equal((await fresh).state,'mounted');
+  assert.ok(d.support.size>0);
+  d.loader.exitDomain('town');
+  assert.equal(d.support.size,0);
+  assert.equal(d.containers.acquireCount,d.containers.releaseCount);
+});
+
+test('C-A02 pinned collision bytes honour last consumer abort and require fresh verified bytes', async () => {
+  const uri='collision/pinned-cancel.json';
+  const bytes = new TextEncoder().encode(JSON.stringify(pinewoodSidecar)).buffer;
+  const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)), b=>b.toString(16).padStart(2,'0')).join('');
+  const requests: {signal?:AbortSignal; uri:string; resolve:(value:ArrayBuffer)=>void}[]=[];
+  const d=makeDeps({fetchSidecarBytes:(uri,_base,signal)=>new Promise(resolve=>requests.push({uri,signal,resolve}))});
+  const reg=miniRegistry({collisionUri:uri});
+  Object.assign(reg.chunks[0]!.assets![0]!.collision,{sha256:hash,byteLength:bytes.byteLength});
+  d.loader.index(reg);
+  const waitFor=async (n:number)=>{
+    for(let i=0;i<100 && requests.length<n;i++)await new Promise(r=>setTimeout(r,1));
+    assert.equal(requests.length,n);
+  };
+  const ac=new AbortController();
+  const old=d.loader.mountChunk('town-core',{signal:ac.signal});
+  await waitFor(1);ac.abort();
+  assert.equal((await old).state,'unloaded');
+  assert.equal(requests[0]!.signal?.aborted,true);
+  assert.equal(d.containers.acquireCount,d.containers.releaseCount);
+  const fresh=d.loader.mountChunk('town-core');
+  await waitFor(2);
+  assert.match(requests[1]!.uri,new RegExp(hash));
+  requests[0]!.resolve(new ArrayBuffer(1));
+  requests[1]!.resolve(bytes);
+  assert.equal((await fresh).state,'mounted');
+  d.loader.exitDomain('town');
+  assert.equal(d.support.size,0);
+  assert.equal(d.containers.acquireCount,d.containers.releaseCount);
+});
+
+test('C-A02 obstacle-only sidecar cannot satisfy required floor readiness', async () => {
+  const uri='collision/obstacle-only.json';
+  const reg=miniRegistry({collisionUri:uri});
+  const assetId=reg.chunks[0]!.assets![0]!.assetId;
+  const d=makeDeps({sidecars:new Map([[uri,{
+    schemaVersion:2, assetId, source:'fixture', frame:{space:'world',axes:'ENH'},
+    floors:[],colliders:[],obstacles:[{id:'wall',vertices:[[200,476,20],[200,477,20],[200,476,24]],triangles:[[0,1,2]]}],
+  }]])});
+  d.loader.index(reg);
+  const report=await d.loader.mountChunk('town-core',{requireReady:true});
+  assert.equal(report.state,'failed');
+  assert.match(report.error??'',/no walkable floor/);
+  assert.equal(d.support.size,0);
+  assert.equal(d.containers.acquireCount,d.containers.releaseCount);
 });
 
 test('R03 container load key includes revision/level/uri', () => {

@@ -105,9 +105,9 @@ export interface DomainLoaderDeps {
   /** Optional independent relative URI base for collision/S resources. */
   sidecarBaseUrl?: string;
   /** Fetch a sidecar by manifest URI; injected for tests / custom transports. */
-  fetchSidecar?: (uri: string, baseUrl?: string) => Promise<unknown>;
+  fetchSidecar?: (uri: string, baseUrl?: string, signal?: AbortSignal) => Promise<unknown>;
   /** Integrity-pinned packages must supply raw bytes, not reserialized JSON. */
-  fetchSidecarBytes?: (uri: string, baseUrl?: string) => Promise<ArrayBuffer>;
+  fetchSidecarBytes?: (uri: string, baseUrl?: string, signal?: AbortSignal) => Promise<ArrayBuffer>;
   /** Highest visual LOD level we are willing to build (default 2). */
   maxLod?: number;
   /** Explicit candidate opt-in until hardware/pixel parity admission. */
@@ -166,8 +166,10 @@ interface StagedTier {
 
 interface SidecarCacheEntry {
   promise: Promise<CollisionSidecar>;
-  /** Pending fetches are never evicted; the cap applies once values are reusable. */
+  /** A pending fetch is owned by its current consumers, not by the cache. */
   settled: boolean;
+  controller: AbortController;
+  consumers: number;
 }
 
 const MAX_RESOLVED_SIDECAR_CACHE_ENTRIES = 64;
@@ -242,7 +244,7 @@ export class DomainLoader {
   private readonly indexedAssetDigests = new Map<string, string>();
   private readonly maxLod: number;
   private readonly maxInstancesPerFrame: number;
-  private readonly fetchSidecar: (uri: string, baseUrl?: string) => Promise<unknown>;
+  private readonly fetchSidecar: (uri: string, baseUrl?: string, signal?: AbortSignal) => Promise<unknown>;
   private readonly sidecarCache = new Map<string, SidecarCacheEntry>();
   private readonly defaultSidecarBaseUrl: string;
   private readonly sceneRoot: Entity;
@@ -262,8 +264,8 @@ export class DomainLoader {
     this.maxInstancesPerFrame = Math.max(1, Math.floor(deps.maxInstancesPerFrame ?? 4));
     this.sceneRoot = deps.app.root;
     this.defaultSidecarBaseUrl = deps.sidecarBaseUrl ?? deps.assetBaseUrl;
-    this.fetchSidecar = deps.fetchSidecar ?? (async (uri, baseUrl) => {
-      const res = await fetch(joinUrl(baseUrl ?? this.defaultSidecarBaseUrl, uri));
+    this.fetchSidecar = deps.fetchSidecar ?? (async (uri, baseUrl, signal) => {
+      const res = await fetch(joinUrl(baseUrl ?? this.defaultSidecarBaseUrl, uri), { signal });
       if (!res.ok) throw new Error(`sidecar fetch ${uri} -> HTTP ${res.status}`);
       return res.json();
     });
@@ -599,7 +601,7 @@ export class DomainLoader {
     const scope={domainId:spec.domainId,roomId:i.roomId??slot.chunk.roomId,layerId:i.layerId??slot.chunk.layerId};
     const poses={} as DynamicBlockerRecord['poses'];
     for(const state of ['open','closed'] as const){
-      const r=await this.resolveSupport(a,i.instanceId,spec.poses[state],scope,slot.chunk.sidecarBaseUrl??this.defaultSidecarBaseUrl);
+      const r=await this.resolveSupport(a,i.instanceId,spec.poses[state],scope,slot.chunk.sidecarBaseUrl??this.defaultSidecarBaseUrl,signal);
       if(r.floors.length||r.surfaces.length||r.truncated||r.blockers.length!==source.length)throw Error('dynamic blocker S topology mismatch');
       poses[state]=r.blockers.map(c=>({...c,domainId:spec.domainId,chunkId:spec.chunkId,instanceId:spec.instanceId}));
       if(poses[state].some((c,j)=>c.id!==source[j].id))throw Error('dynamic blocker S identities changed');
@@ -839,7 +841,7 @@ export class DomainLoader {
         try {
           const support = await this.resolveSupport(asset, inst.instanceId, inst.transform, {
             domainId: chunk.domainId, roomId: inst.roomId ?? chunk.roomId, layerId: inst.layerId ?? chunk.layerId,
-          }, chunk.sidecarBaseUrl ?? this.defaultSidecarBaseUrl);
+          }, chunk.sidecarBaseUrl ?? this.defaultSidecarBaseUrl, signal);
           staged.supportSurfaces.push(...support.surfaces.map(surface => ({
             ...surface, chunkId: chunk.chunkId, instanceId: inst.instanceId,
           })));
@@ -847,10 +849,11 @@ export class DomainLoader {
             ...collider, domainId: chunk.domainId, chunkId: chunk.chunkId, instanceId: inst.instanceId,
           })));
           if (support.truncated) slot.blocked.push(`${asset.assetId}: blocker sidecar truncated at runtime cap`);
-          if (asset.collision.supportRequired && support.floors.length === 0 && support.surfaces.length === 0) {
+          if (asset.collision.supportRequired && support.floors.length === 0 && support.walkableSurfaceCount === 0) {
             slot.blocked.push(`${asset.assetId}: supportRequired but sidecar contains no walkable floor`);
           }
         } catch (err) {
+          if (signal.aborted) throw new LoadCancelledError(`mount ${chunk.chunkId} aborted during collision load`);
           slot.blocked.push(`${asset.assetId}: collision ${String(err)}`);
         }
       } else if (asset.collision.supportRequired) {
@@ -907,8 +910,9 @@ export class DomainLoader {
   }
 
   private async resolveSupport(asset: CompiledAsset, instanceId: string, transform: Transform,
-    scope: Readonly<{ domainId?: string; roomId?: string; layerId?: string }> = {}, baseUrl = this.defaultSidecarBaseUrl): Promise<ResolvedSupport> {
-    const cacheKey = JSON.stringify([asset.assetId, asset.revision, asset.collision.uri, baseUrl, asset.collision.sha256 ?? null]);
+    scope: Readonly<{ domainId?: string; roomId?: string; layerId?: string }> = {}, baseUrl = this.defaultSidecarBaseUrl, signal?: AbortSignal): Promise<ResolvedSupport> {
+    signal?.throwIfAborted();
+    const cacheKey = JSON.stringify([asset.assetId, asset.revision, asset.collision.uri, baseUrl, asset.collision.sha256 ?? null, asset.collision.byteLength ?? null]);
     let entry = this.sidecarCache.get(cacheKey);
     if (entry) {
       // Map insertion order is the small LRU: hot sidecars stay reusable while
@@ -917,10 +921,16 @@ export class DomainLoader {
       this.sidecarCache.set(cacheKey, entry);
     } else {
       let created!: SidecarCacheEntry;
-      const source = asset.collision.sha256
-        ? this.fetchVerifiedSidecar(asset.collision, baseUrl)
-        : this.fetchSidecar(asset.collision.uri, baseUrl);
-      const promise = source.then((raw) => parseCollisionSidecar(raw, asset.assetId))
+      const controller = new AbortController();
+      const promise = Promise.resolve().then(() => {
+        controller.signal.throwIfAborted();
+        return asset.collision.sha256
+          ? this.fetchVerifiedSidecar(asset.collision, baseUrl, controller.signal)
+          : this.fetchSidecar(asset.collision.uri, baseUrl, controller.signal);
+      }).then((raw) => {
+        controller.signal.throwIfAborted();
+        return parseCollisionSidecar(raw, asset.assetId);
+      })
         .then((sidecar) => {
           created.settled = true;
           if (this.sidecarCache.get(cacheKey) === created) {
@@ -933,27 +943,47 @@ export class DomainLoader {
           if (this.sidecarCache.get(cacheKey) === created) this.sidecarCache.delete(cacheKey);
           throw error;
         });
-      created = { settled: false, promise };
+      created = { settled: false, promise, controller, consumers: 0 };
       entry = created;
       this.sidecarCache.set(cacheKey, created);
     }
-    const sidecar = await entry.promise;
-    return toSupportColliders(sidecar, instanceId, transform, { domainId: scope.domainId, roomId: scope.roomId, layerId: scope.layerId });
+    entry.consumers++;
+    try {
+      const shared = entry;
+      const sidecar = await new Promise<CollisionSidecar>((resolve, reject) => {
+        const onAbort = () => { cleanup(); reject(new LoadCancelledError('collision consumer aborted')); };
+        const cleanup = () => signal?.removeEventListener('abort', onAbort);
+        signal?.addEventListener('abort', onAbort, { once: true });
+        // Always observe the shared promise, even if the consumer has already cancelled.
+        shared.promise.then(value => { cleanup(); resolve(value); }, error => { cleanup(); reject(error); });
+        if (signal?.aborted) onAbort();
+      });
+      signal?.throwIfAborted();
+      return toSupportColliders(sidecar, instanceId, transform, { domainId: scope.domainId, roomId: scope.roomId, layerId: scope.layerId });
+    } finally {
+      entry.consumers--;
+      if (!entry.settled && entry.consumers === 0) {
+        if (this.sidecarCache.get(cacheKey) === entry) this.sidecarCache.delete(cacheKey);
+        entry.controller.abort();
+      }
+    }
   }
 
-  private async fetchVerifiedSidecar(collision: CompiledAsset['collision'], baseUrl: string): Promise<unknown> {
+  private async fetchVerifiedSidecar(collision: CompiledAsset['collision'], baseUrl: string, signal: AbortSignal): Promise<unknown> {
     const hash = collision.sha256!;
     if (!/^[a-f0-9]{64}$/.test(hash) || !Number.isSafeInteger(collision.byteLength) || collision.byteLength! <= 0)
       throw new Error('invalid pinned S identity');
     const uri = versionedResourceUrl(collision.uri, hash);
-    const bytes = await (this.deps.fetchSidecarBytes?.(uri, baseUrl) ?? (async () => {
-      const response = await fetch(joinUrl(baseUrl, uri));
+    const bytes = await (this.deps.fetchSidecarBytes?.(uri, baseUrl, signal) ?? (async () => {
+      const response = await fetch(joinUrl(baseUrl, uri), { signal });
       if (!response.ok) throw new Error(`sidecar HTTP ${response.status}: ${uri}`);
       return response.arrayBuffer();
     })());
+    signal.throwIfAborted();
     if (bytes.byteLength !== collision.byteLength) throw new Error('S resource byte length mismatch');
     const actual = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
       b => b.toString(16).padStart(2, '0')).join('');
+    signal.throwIfAborted();
     if (actual !== hash) throw new Error('S resource content hash mismatch');
     return JSON.parse(new TextDecoder().decode(bytes));
   }

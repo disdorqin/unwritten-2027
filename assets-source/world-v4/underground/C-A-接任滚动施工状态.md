@@ -112,4 +112,9 @@ HLOD、Meshopt 及 UV2 替代资源原先先核验 GLB/PNG 再让 PC 重新下�
 ### A56 冰宫前庭与滑梯源坐标/坡面修订
 原mount-single导出在空父组（建筑局部坐标），原生产mount在icePalaceBuildingOrigin=[484,72,12]。两原GLB与源/旧S SHA、真实builder raw floor/block数组及GLB根重心相抵全部核验；修订独立review `assets-source/world-v4/legacy/runtime/c-ice-palace-frame-r2.review.json`，V placement+原建筑origin一次，14 floors+136 blockers转换world/ENH，补原导出丢失的8段明确源ramp为精确三角面。新S forecourt SHA a207ccfd1b3b31d2bde46eb968417a571101c7bffc5608406e53d1a9c680bbb6，slide SHA b38bee5fa48d709ef28e30d303fb326c2e70c1e720cb63c0852cfa1e2e2431fc。真实WebGL2 run-42e29197410b4b1091a14d30bd2cea7e：2V/150盒/8解析面，滑道402点源profile验证（唯一原launch slab重叠造成0.5263mm实际top差，其他<=1µm），原楼梯E460.87 N44.15 H12.12↔N50.22 H14.28往返12.14m/98帧/零blocked，3/3出画，原点ghost与错域拒绝，所有V/S/预算/device资源释放0，scratch已清；确定性及tsc PASS。原建筑主厅、迷宫活动动态状态、滑行乘载权威与旧域连接不在该隔离件。旧registry/源资产不改，D按review选择互斥准入。
 
+### A02 公共 S 网络消费者生命周期与承重就绪修复
+- DomainLoader 的普通/完整性固定 sidecar 均由共享 AbortController 管理，独立消费者取消立即回滚；其他消费者继续请求，最后一个离开才撤销网络并删除未完成缓存。旧请求晚到不能污染新进入，同一键纳入 sha256 与 byteLength；取消时不登记伪阻塞。
+- 区分三角障碍 provider 与可行走 surface，supportRequired 不可仅凭障碍面达到就绪。
+- 新增共享请求、末消费者取消/迟到响应、固定字节 SHA 验证重新进入与障碍-only 门槛回归；主工程 tsc、runtime 88/88 PASS；真实 WebGL2 酒馆/镜湖/冰宫 3/3 PASS，run-7ac06a94eff340d7801d0301aa53eb04（scratch_removed=true）。浏览器使用 SwiftShader，不代表真机性能；不宣称已完成所有 A02 项。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
