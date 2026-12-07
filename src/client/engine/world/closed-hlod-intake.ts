@@ -81,19 +81,33 @@ async function warmParent(app:Application,parent:Entity,signal:AbortSignal){
  try{
   app.scene.layers.push(layer);
   camera.addComponent('camera',{layers:[layer.id],renderTarget:target,clearColor:new Color(.11,.03,.83,1),nearClip:.05,farClip:radius*8+10,fov:60,priority:-100});
-  camera.setPosition(center.clone().add(new Vec3(radius*1.5,radius*1.2,radius*1.5)));
-  camera.lookAt(center);app.root.addChild(camera);
+  app.root.addChild(camera);
   // Empty reference frame, then parent only. Source children stay on their
-  // original layers and cannot contaminate this render target.
+  // original layers and cannot contaminate this render target. Closed rooms
+  // and one-sided interior walls can be invisible in an exterior oblique
+  // view; test actual eye-level views before rejecting. Keep the same
+  // threshold and use each view's own baseline.
   for(const c of components)c.layers=[layer.id];
-  parent.enabled=false;await frame(app,signal);
-  const baseline=(await tex.read(0,0,W,H,{renderTarget:target,immediate:true})).slice();
-  signal.throwIfAborted();parent.enabled=true;await frame(app,signal);
-  const after=await tex.read(0,0,W,H,{renderTarget:target,immediate:true});
-  signal.throwIfAborted();
-  if(!(baseline instanceof Uint8Array)||!(after instanceof Uint8Array)||baseline.length!==W*H*4||after.length!==baseline.length)throw Error('HLOD GPU readback unavailable');
-  for(let i=0;i<after.length;i+=4)if(Math.max(...[0,1,2].map(j=>Math.abs(after[i+j]!-baseline[i+j]!)))>8)pixels++;
-  if(pixels<16)throw Error('HLOD parent not visibly drawn');
+  const x=Math.max(2,half.x*.8),z=Math.max(2,half.z*.8),y=bounds.getMin().y+1.55;
+  const views=[
+    {position:center.clone().add(new Vec3(radius*1.5,radius*1.2,radius*1.5)),target:center},
+    {position:new Vec3(center.x-x,y,center.z+z*.2),target:new Vec3(center.x+x,y-.1,center.z-z*.2)},
+    {position:new Vec3(center.x+x*.2,y,center.z-z),target:new Vec3(center.x-x*.2,y-.2,center.z+z)},
+    {position:center.clone().add(new Vec3(-radius*1.5,-radius*1.2,-radius*1.5)),target:center},
+  ];
+  for(const view of views){
+   camera.setPosition(view.position);camera.lookAt(view.target);
+   parent.enabled=false;await frame(app,signal);
+   const baseline=(await tex.read(0,0,W,H,{renderTarget:target,immediate:true})).slice();
+   signal.throwIfAborted();parent.enabled=true;await frame(app,signal);
+   const after=await tex.read(0,0,W,H,{renderTarget:target,immediate:true});
+   signal.throwIfAborted();
+   if(!(baseline instanceof Uint8Array)||!(after instanceof Uint8Array)||baseline.length!==W*H*4||after.length!==baseline.length)throw Error('HLOD GPU readback unavailable');
+   pixels=0;
+   for(let i=0;i<after.length;i+=4)if(Math.max(...[0,1,2].map(j=>Math.abs(after[i+j]!-baseline[i+j]!)))>8)pixels++;
+   if(pixels>=16)break;
+  }
+  if(pixels<16)throw Error('HLOD parent not visibly drawn '+parent.name);
   return pixels;
  }finally{
   parent.enabled=false;

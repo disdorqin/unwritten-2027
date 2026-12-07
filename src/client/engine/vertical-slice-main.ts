@@ -38,6 +38,7 @@ import { AdaptiveStreamingBudget, predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
 import { closedPreparationId, loadClosedPreparation, prepareClosedSelection } from './world/closed-candidate-intake';
 import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
+import {loadFullClosedHlod,prepareFullClosedHlod} from './world/closed-full-hlod-intake';
 import { loadClosedHlod, preparePreferredClosedHlod } from './world/closed-hlod-intake';
 import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findReadyDomainPortal, exactPortalLanding, hostGroundingMode, resolveHostGrounding, type HostGroundingMode, type DomainPortalBinding } from './world/domain-portal-transfer';
 import { MaterialFamilyRegistry } from './rendering/materials';
@@ -194,6 +195,8 @@ async function main(): Promise<void> {
     // the first decode. Legacy town resources are not in the shared pool.
     const textureDiagnostic=params.get('prepare')==='c-p01-textures';
     const fullDiagnostic=params.get('prepare')==='c-full-closed';
+    const fullHlodKind=params.get('prepare')==='c-full-hlod-scale'?'scale':params.get('prepare')==='c-full-hlod-legacy'?'legacy':undefined;
+    let fullHlodSelection:Awaited<ReturnType<typeof loadFullClosedHlod>>|undefined;
     let fullSelection:Awaited<ReturnType<typeof loadFullClosedUnderground>>|undefined;
     let textureSelection:Awaited<ReturnType<typeof loadClosedHlod>>|undefined,textureError:string|undefined;
     if(textureDiagnostic){
@@ -204,7 +207,11 @@ async function main(): Promise<void> {
       try{fullSelection=await loadFullClosedUnderground(AbortSignal.timeout(20_000));}
       catch(error){textureError=String(error);}
     }
-    const sharedSelection=fullSelection??textureSelection;
+    if(fullHlodKind){
+      try{fullHlodSelection=await loadFullClosedHlod(fullHlodKind,AbortSignal.timeout(20_000));}
+      catch(error){textureError=String(error);}
+    }
+    const sharedSelection=fullHlodSelection??fullSelection??textureSelection;
     const containers = new ContainerRegistry(host.app, sharedSelection?0:12, sharedSelection?0:64 * 1024 * 1024,
       (task) => streaming.scheduleFrameTask(task));
     if(sharedSelection)containers.enableVerifiedTextureSharing(sharedSelection.envelope.resources);
@@ -1035,10 +1042,18 @@ async function main(): Promise<void> {
       const controller = new AbortController();
       closedPreparationAbort=controller;
       host.deferCleanup(() => controller.abort());
-      const timeout = setTimeout(() => controller.abort(), fullDiagnostic?190_000:90_000);
+      const timeout = setTimeout(() => controller.abort(), fullDiagnostic||fullHlodKind?220_000:90_000);
       state.closedPreparation = {status:'preparing'};
       const endLoading = sampler.beginLoading();
       void (async () => {
+        if(fullHlodKind){
+          if(!fullHlodSelection)throw Error('full HLOD selection unavailable: '+textureError);
+          const result=await prepareFullClosedHlod(host.app,loader,containers,fullHlodSelection,controller.signal,progress=>{
+            if(state.closedPreparation?.status==='preparing')state.closedPreparation.progress=progress;
+          });
+          const residual=loader.report().chunks.filter(c=>fullHlodSelection!.envelope.chunkIds.includes(c.chunkId)&&c.runtime.lod>=0).length;
+          state.closedPreparation={status:'prepared',result,residual};return;
+        }
         if(fullDiagnostic){
           if(!fullSelection)throw Error('full closed underground selection unavailable: '+textureError);
           const result=await prepareFullClosedUnderground(loader,containers,support,fullSelection,controller.signal,progress=>{

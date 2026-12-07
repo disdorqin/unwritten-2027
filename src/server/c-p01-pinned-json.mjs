@@ -66,5 +66,9 @@ export function createCFullPinnedJson(root){
   if(doors.selectionId!==e.selectionId||doors.registrySha256!==e.registrySha256||doors.authority!=='none'||doors.candidateOnly!==true||doors.rows.length!==25||files.size!==800)throw Error('C-full door closure mismatch');
   const dependencies=read('/models/world-v4/underground/runtime/c-full-closed-r2.visual-dependencies.json','6536e32784e7a709bcef0a043ade6064c88bdb477bf22b323831bf5b76d07a91');
   if(dependencies.selectionId!==e.selectionId||dependencies.registrySha256!==e.registrySha256||dependencies.authority!=='none'||dependencies.glbCount!==899||dependencies.pngCount!==32||files.size!==801)throw Error('C-full dependency scope mismatch');
+  for(const [name,sha,bytes,count,held] of [['scale','9703c9055931344fb166637cd1ce21cc017fcdbfe36a2c788e9db70048f0ac9f',531958,100,0],['legacy','103c7997a4cdb67fdc1fef33dc684be124aad2a6cccbde1faa1764754bec5ca0',79945,15,5]]){
+    const m=read('/models/world-v4/underground/runtime/c-full-closed-r2.'+name+'-hlod-verified.json',sha,bytes);
+    if(m.selectionId!==e.selectionId||m.registrySha256!==e.registrySha256||m.candidateOnly!==true||m.authority!=='none'||m.groups.length!==count||m.heldGroups.length!==held)throw Error('C-full verified HLOD scope mismatch '+name);
+  }
   return files;
 }

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "sourceC": [
+    "787c9ce5c163318d0a931f9719ed16047d444a85",
+    "d2eb93dfb"
+  ],
+  "selection": "c-full-closed-r2",
+  "candidateOnly": true,
+  "entryAllowed": false,
+  "authority": "none",
+  "scope": "one chunk at a time, alternatives isolated, C already qualified same-picture pixel comparisons; D rechecks actual GPU draws and exact source V/S unchanged",
+  "scale": {
+    "groups": 100,
+    "chunks": 32,
+    "members": 862,
+    "instances": 1809,
+    "colliders": 100,
+    "blockers": 2577,
+    "encodedParentBytes": 26317768,
+    "peakOverlapUpperBytes": 20444740,
+    "minimumChangedPixels": 50,
+    "run": "run-817cd28c58b1481ca0dc15a83ac5ec38",
+    "sha256": "69bceea19dc66a63b6889f23c9242e6022e48f7d03cabde851f704b80f361f2b",
+    "elapsedSeconds": 102.985
+  },
+  "legacy": {
+    "groups": 15,
+    "chunks": 5,
+    "members": 123,
+    "held": 5,
+    "instances": 175,
+    "colliders": 163,
+    "blockers": 580,
+    "encodedParentBytes": 12129136,
+    "peakOverlapUpperBytes": 27253801,
+    "minimumChangedPixels": 19,
+    "run": "run-7a9d6e2e64a34647b003735e0032cbc1",
+    "sha256": "2881767e7e5490cd2ae580d626acdaa2cf0019acac873148e468f9a1f2ff445b",
+    "elapsedSeconds": 36.659,
+    "firstFailure": {
+      "run": "run-60b6fb23e54f4b94ab38e9689b72a85d",
+      "sha256": "571ac4fea64ec5250bd9fa0b49961519e20e39488900c0bd99be2447aa923d61",
+      "reason": "single exterior oblique view insufficient; retry actual eye-level views, unchanged 16-pixel threshold"
+    }
+  },
+  "both": {
+    "backend": "webgpu",
+    "remainingTextures": 0,
+    "remainingReferences": 0,
+    "remainingChunks": 0,
+    "extraCamera": false,
+    "sourceRestored": true,
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "townRevision": 0,
+    "scratchRemoved": true,
+    "encodedOverlapLimitBytes": 33554432
+  },
+  "checks": {
+    "server": "4/4",
+    "typecheck": "1223 files, zero diagnostics",
+    "browser": "2/2 after real retry; not full FPS or simultaneous map"
+  },
+  "releaseReady": false
+}

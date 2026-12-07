@@ -26,7 +26,7 @@ test('actual C checkout yields all 70 pinned JSON resources with exact source id
  assert.equal(JSON.parse(compressed).uncompressedCompanionSha256,sha(raw));
 });
 test('full closed-r2 exact JSON closure and v3 pin',()=>{
- const f=createCFullPinnedJson('public/models');assert.equal(f.size,801);
+ const f=createCFullPinnedJson('public/models');assert.equal(f.size,803);
  const e=JSON.parse(f.get('/models/world-v4/underground/runtime/c-full-closed-r2.envelope.json'));
  for(const r of e.resources.filter(x=>x.kind==='S')){assert.equal(f.get(r.uri).length,r.bytes);assert.equal(sha(f.get(r.uri)),r.sha256);}
  const p=JSON.parse(f.get('/models/world-v4/underground/runtime/c-full-closed-r2.partition-v3.json'));assert.equal(p.rooms.length,209);assert.equal(p.portals.length,178);assert.ok(p.portals.every(x=>x.authority==='none'&&x.prefetchOnly&&!x.transferAllowed));
