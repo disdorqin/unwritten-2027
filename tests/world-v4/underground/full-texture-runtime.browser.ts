@@ -10,7 +10,7 @@ const check=(x:unknown,m:string)=>{if(!x)throw Error(m)};
 export async function runFullTextures(){
  const base='/models/world-v4/underground/runtime/';
  const {envelope,registry}=await loadCandidateRegistry({envelopeUri:base+'c-full-closed-r2.envelope.json',envelopeSha256:'9a1f894376db386284c9ba7c24a411994099774fcd5151a9f32f640418bb08d8',selectionId:'c-full-closed-r2'});
- const partition=await loadCandidatePartition({uri:base+'c-full-closed-r2.partition-v2.json',sha256:'b814d3070db308e7c276fde097d0a139904e74dbfad69f013f5ecc26a265b077'},envelope);
+ const partition=await loadCandidatePartition({uri:base+'c-full-closed-r2.partition-v3.json',sha256:'640e959017865171048ca155bfcb2212548cdb30f171c886e36c448472953e35'},envelope);
  const canvas=document.createElement('canvas');canvas.width=256;canvas.height=144;document.body.appendChild(canvas);
  const device=await createGraphicsDevice(canvas,{deviceTypes:[DEVICETYPE_WEBGL2],antialias:false,alpha:false});
  const app=new Application(canvas,{graphicsDevice:device});app.autoRender=false;app.scene.ambientLight=new Color(.7,.7,.7);app.scene.clusteredLightingEnabled=false;
@@ -26,7 +26,8 @@ export async function runFullTextures(){
  app.start();
  try{
   await capture();const baseline=await capture(),buffers=new Set(device.buffers),textures=new Set(device.textures);
-  const domains=[];
+  const domains=[];let supportZones=0,doorStates=0;
+  check(loader.partitionDiagnostics.rooms===209&&loader.partitionDiagnostics.portals===178,'v3 physical partition incomplete');
   for(const domainId of envelope.domains){
    const chunks=registry.chunks.filter(c=>c.domainId===domainId);let mounted=0,instances=0,colliders=0,draws=0,peakGpu=0,peakTextures=0,frames=0,visibleFrames=0,incomplete=0;
    const start=performance.now();
@@ -40,6 +41,16 @@ export async function runFullTextures(){
      const count=selected.reduce((n,c)=>n+c.runtime.sceneEntities,0),s=selected.reduce((n,c)=>n+c.runtime.colliders+c.runtime.blockers,0);
      check(count===batch.reduce((n,c)=>n+c.instances.length,0)&&support.size===s&&containers.residencyDiagnostics.liveInstances===count,'batch count mismatch');
      mounted+=selected.length;instances+=count;colliders+=s;
+     for(const r of partition.rooms.filter(r=>ids.includes(r.chunkId)&&(r.id.endsWith('/porch')||r.id.endsWith('/retained-walkway')))){
+      const [east,north,height]=r.origin.map((v,i)=>v+.5*r.axes[0][i]*r.size[0]+.5*r.axes[1][i]*r.size[1]);
+      const hit=support.query({domainId:r.domainId,east,north,heightH:height+.04,maxDrop:.08});
+      check(hit&&Math.abs(hit.topH-height)<1e-5&&loader.getRoomsAt(r.domainId,east,north,height+.01).some(x=>x.id===r.id),'actual open-zone S/index mismatch '+r.id);supportZones++;
+      if(r.id.endsWith('/porch')){
+       const p=partition.portals.find(p=>p.a.roomId===r.id&&p.kind==='dynamicDoor')!;
+       const blocked=support.bodyBlocked({domainId:r.domainId,east:p.point[0],north:p.point[1],standH:height,radius:.27,bodyHeight:1.8});
+       check(blocked===(r.domainId!=='underground/mine'),'door state changed by v3 '+r.id);doorStates++;
+      }
+     }
      const residency=containers.decodedResidencyDiagnostics,pool=containers.textureSharingDiagnostics!;
      peakGpu=Math.max(peakGpu,residency.gpuEstimatedBytes);peakTextures=Math.max(peakTextures,residency.textures);incomplete+=residency.incompleteContainers;
      check(pool.references>=pool.textures&&pool.textures<=residency.textures,'inconsistent pool ownership');
@@ -64,6 +75,7 @@ export async function runFullTextures(){
    }
    domains.push({domainId,mounted,instances,colliders,draws,frames,visibleFrames,peakGpu,peakTextures,incomplete,elapsedMs:performance.now()-start});
   }
-  return {renderer,domains,pool:containers.textureSharingDiagnostics,after:containers.decodedResidencyDiagnostics,counts:envelope.counts};
+  check(supportZones===14&&doorStates===13,'v3 zone coverage incomplete');
+  return {renderer,domains,supportZones,doorStates,partition:loader.partitionDiagnostics,pool:containers.textureSharingDiagnostics,after:containers.decodedResidencyDiagnostics,counts:envelope.counts};
  }finally{for(const d of envelope.domains)loader.exitDomain(d);containers.clear();app.destroy()}
 }

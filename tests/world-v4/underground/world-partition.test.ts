@@ -4,6 +4,9 @@ import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {WorldPartitionIndex,type PartitionManifest,type PartitionRoom} from '../../../src/client/engine/world/world-partition';
 import type {CompiledRegistry} from '../../../src/client/engine/world/domain-loader';
+import {SupportIndex} from '../../../src/client/engine/physics/support';
+import {parseCollisionSidecar,toSupportColliders} from '../../../src/client/engine/physics/collision-sidecar';
+import {LocalWalkSim} from '../../../src/client/engine/player/walk-sim';
 const root='public/models/world-v4/underground/runtime/';
 const read=<T>(name:string):T=>JSON.parse(readFileSync(root+name,'utf8'));
 const reg=read<CompiledRegistry>('c-full-closed-r2.registry.json');
@@ -66,6 +69,69 @@ test('UW-WP v2 preserves accepted pins and recovers authored placement identitie
    if(hints.current.has(p.b.chunkId)||hints.adjacent.has(p.b.chunkId))witnessed++;
  }
  assert.equal(witnessed,cross.length);
+});
+test('UW-WP v3 recovers exact selected S zones and physical seams, not authorization',()=>{
+ const v2=read<PartitionManifest>('c-full-closed-r2.partition-v2.json'),v3=read<PartitionManifest&{sourceAliases:{id:string;canonicalId:string;authority:string}[]}>('c-full-closed-r2.partition-v3.json');
+ const p01=read<PartitionManifest>('c-p01-closed.partition-v3.json');
+ assert.equal(createHash('sha256').update(readFileSync(root+'c-full-closed-r2.partition-v2.json')).digest('hex'),'b814d3070db308e7c276fde097d0a139904e74dbfad69f013f5ecc26a265b077');
+ assert.deepEqual(v3.rooms.slice(0,v2.rooms.length),v2.rooms);assert.deepEqual(v3.portals.slice(0,v2.portals.length),v2.portals);
+ assert.deepEqual([v3.rooms.length,v3.portals.length,v3.sourceAliases.length,v3.unresolved.length],[209,178,6,4]);
+ assert.deepEqual([p01.rooms.length,p01.portals.length,p01.unresolved.length],[26,25,3]);
+ assert.ok(v3.sourceAliases.every(a=>a.authority==='none'&&v3.portals.some(p=>p.id===a.canonicalId)&&!v3.portals.some(p=>p.id===a.id)));
+ assert.deepEqual((v3.unresolved as {id:string}[]).map(x=>x.id),['mine/portal-26','city/portal-38','city/portal-39','palace/portal-2']);
+ const added=v3.portals.slice(v2.portals.length);assert.ok(added.every(p=>p.prefetchOnly&&!p.transferAllowed&&p.authority==='none'&&p.a.domainId===p.b.domainId));
+ const index=make();index.attach(v3);
+ const makeS=(ids:string[])=>{
+  const support=new SupportIndex();
+  for(const c of reg.chunks.filter(c=>ids.includes(c.chunkId)))for(const i of c.instances){
+   const a=reg.sharedAssets![i.assetId],bytes=readFileSync('public'+a.collision.uri);
+   assert.equal(createHash('sha256').update(bytes).digest('hex'),a.collision.sha256);
+   const s=toSupportColliders(parseCollisionSidecar(JSON.parse(bytes.toString('utf8')),a.assetId),i.instanceId,i.transform,{domainId:c.domainId,roomId:i.roomId,layerId:i.layerId});
+   for(const item of [...s.floors,...s.blockers])support.insert({...item,chunkId:c.chunkId,instanceId:i.instanceId});
+   for(const item of s.surfaces)support.registerSurface({...item,chunkId:c.chunkId,instanceId:i.instanceId});
+  }
+  return support;
+ };
+ let samples=0,closed=0,sourceOpen=0;
+ for(const r of v3.rooms.slice(v2.rooms.length)){
+  const source=(r as PartitionRoom&{source:{instanceId:string;notEnclosedRoom:boolean}}).source;assert.equal(source.notEnclosedRoom,true);
+  const s=makeS([r.chunkId]);
+  for(const u of [.2,.5,.8])for(const v of [.2,.5,.8]){
+   const [east,north,height]=r.origin.map((x,i)=>x+r.axes[0][i]*r.size[0]*u+r.axes[1][i]*r.size[1]*v);
+   const h=s.query({domainId:r.domainId,east,north,heightH:height+.04,maxDrop:.08});
+   assert.ok(h&&Math.abs(h.topH-height)<1e-5,r.id+' '+JSON.stringify(h));
+   assert.ok(index.roomsAt(r.domainId,east,north,height+.01).some(x=>x.id===r.id));samples++;
+  }
+  if(r.id.endsWith('/porch')){
+   const p=added.find(p=>p.a.roomId===r.id)!;assert.equal(p.kind,'dynamicDoor');
+   const blocked=s.bodyBlocked({domainId:r.domainId,east:p.point[0],north:p.point[1],standH:r.origin[2],radius:.27,bodyHeight:1.8});
+   // Frozen P01 camp leaves are source-open, unlike the corrected C05
+   // city closed placement. Prefetch metadata cannot change either state.
+   if(r.domainId==='underground/mine'){assert.equal(blocked,false,p.id+' source-open leaf');sourceOpen++}
+   else{assert.equal(blocked,true,p.id+' closed leaf');closed++}
+  }
+ }
+ assert.equal(samples,126);assert.equal(closed,9);assert.equal(sourceOpen,4);
+ const seams=added.filter(p=>p.a.chunkId!==p.b.chunkId);assert.equal(seams.length,4);
+ const walked=[];
+ for(const p of seams){
+  const a=v3.rooms.find(r=>r.id===p.a.roomId)!,b=v3.rooms.find(r=>r.id===p.b.roomId)!;
+  const axis=a.axes[p.id==='city/portal-11'?1:0],direction=axis.map(v=>v);
+  const points=[-.7,.7,-.7].map(d=>({east:p.point[0]+d*direction[0],north:p.point[1]+d*direction[1],height:p.point[2]}));
+  const support=makeS([a.chunkId,b.chunkId]),sim=new LocalWalkSim(points[0],support);sim.setDomainId(a.domainId);
+  assert.ok(index.hints(a.domainId,points[0]).current.has(a.chunkId));
+  assert.ok(index.hints(a.domainId,points[0]).adjacent.has(b.chunkId)||index.hints(a.domainId,points[0]).current.has(b.chunkId));
+  let frames=0;
+  for(const target of points.slice(1))for(let k=0;k<160;k++){
+   const pose=sim.pose,dx=target.east-pose.east,dy=target.north-pose.north,d=Math.hypot(dx,dy);if(d<.006)break;
+   const mag=Math.min(1,d/(7.5/60));
+   sim.update(1/60,{right:dx/d*mag,forward:dy/d*mag,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false});
+   assert.ok(sim.pose.grounded&&Math.abs(sim.pose.height-target.height)<.075&&Math.hypot(sim.pose.east-pose.east,sim.pose.north-pose.north)>1e-8,p.id+' actual seam walk '+JSON.stringify(sim.pose));frames++;
+   assert.ok(k<159,p.id+' walk timeout');
+  }
+  walked.push({id:p.id,frames,blocked:sim.blockedCount});
+ }
+ console.log('C_PARTITION_V3 '+JSON.stringify({samples,closed,sourceOpen,walked}));
 });
 test('UW-WP rejects an invalid portal before mutating the room index',()=>{
  const index=make(),bad=structuredClone(manifest);
