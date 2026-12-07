@@ -42,6 +42,8 @@ import {
   createWorldDomainTransferClient, type WorldDomainTransferReply,
 } from '../../../../tools/voxel-tavern/town-blockout/world-domain-transfer-client';
 import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
+import { createCableTransportBridge } from './cable-transport-bridge';
+import type { CableRideAction,CableRideLine,CableRideCabin } from '../../../shared/cable-ride';
 import { createLegacyTransportBridge, sameProtectedArrival, type LegacyTransportIntent, type ProtectedArrival } from './legacy-transport-bridge';
 import { defaultPresenceWorldDomains, validatePresenceWorldDomains, worldFootToPresenceLocal, presenceLocalFootToWorld } from '../../../../src/presence/world-domain-registry';
 
@@ -106,6 +108,7 @@ export interface FormalPresenceOptions {
   onRosterChange?(): void;
   /** Host scene/route admission. Absent means all new protected actions denied. */
   allowLegacyTransport?(action: LegacyTransportIntent | 'controls'): boolean;
+  allowCableRide?(action:CableRideAction,line:CableRideLine,cabin:CableRideCabin):boolean;
   /** True only for the exact staged target V/S lease owned by the host. */
   allowProtectedArrival?(arrival: ProtectedArrival): boolean;
 }
@@ -145,6 +148,7 @@ export class FormalPresenceClient {
   private readonly guestHandshake: ReturnType<typeof createPersistentGuestHandshake>;
   private readonly transfer: ReturnType<typeof createWorldDomainTransferClient>;
   private readonly legacyTransport: ReturnType<typeof createLegacyTransportBridge>;
+  private readonly cable: ReturnType<typeof createCableTransportBridge>;
   private protectedTransportDomains = new Set<string>();
 
   private status: PresenceStatus = 'idle';
@@ -165,7 +169,9 @@ export class FormalPresenceClient {
 
   private readonly local: PresencePose = { east: 0, north: 0, height: 0, yaw: 0 };
   private readonly outgoing = new DataView(new ArrayBuffer(presenceRecordBytes));
-  private seq = 0;
+  // The durable initial checkpoint has sequence zero; the first real
+  // walking sample must not alias that unconfirmed server record.
+  private seq = 1;
   private remaining = 0;
   private lastPosition = -1;
   private lastHeightYaw = -1;
@@ -206,6 +212,7 @@ export class FormalPresenceClient {
     this.guestHandshake = createPersistentGuestHandshake(this.fetchImpl as typeof fetch);
     this.transfer = createWorldDomainTransferClient(message => this.sendEvent(message));
     this.legacyTransport = createLegacyTransportBridge(message => this.sendEvent(message), this.now);
+    this.cable=createCableTransportBridge(message=>this.sendEvent(message),()=>this.recoverAuthority(),foot=>{const d=wireDomains.get(this.domain);return !!d&&!!worldFootToPresenceLocal(d,foot);});
   }
 
   // ---------------------------------------------------------------- lifecycle
@@ -238,17 +245,39 @@ export class FormalPresenceClient {
   get resumeToken(): string | undefined { return this.worldResumeToken; }
   get restoredWorldFoot(): PresencePose | undefined { return this.restoredFoot; }
   /** Re-read the durable server checkpoint after an ambiguous accepted result. */
-  recoverAuthority(): void { if (this.active && !this.disposed) this.connectionLost(); }
+  recoverAuthority(): void {
+    if(!this.active||this.disposed)return;
+    this.publishReady=false;
+    // Explicit authority recovery is not a failed background WS probe.
+    if(this.poll&&!this.socketJoined){
+      const session=this.poll.session;
+      this.teardown(false);this.setStatus('reconnecting');
+      // Explicitly retire the old session before joining with the same
+      // durable principal. A best-effort leave cannot create a landing.
+      void (async()=>{
+        if(session)try{await this.fetchImpl(this.presenceOrigin()+POLL_LEAVE_URL,{method:'POST',headers:{'x-presence-session':session},keepalive:true});}catch{/* normal retry waits for old session expiration */}
+        if(this.active&&!this.disposed)await this.startPoll();
+      })();
+      return;
+    }
+    this.connectionLost();
+  }
   remoteActors(): readonly RemoteActor[] { return [...this.actors.values()]; }
   transferPending(): number { return this.transfer.pending(); }
   get legacyTransportState() { return this.legacyTransport.snapshot(); }
-  get legacyTransportLocked(): boolean { return this.legacyTransport.locked(); }
-  get legacyTransportPresentation() { return this.legacyTransport.presentation(); }
-  get legacyTransportControlOwner() { return this.legacyTransport.controlOwner(); }
-  get legacyTransportStreamPoint() { return this.legacyTransport.streamPoint(); }
-  get protectedArrival() { return this.legacyTransport.arrival(); }
+  get cableRideState(){return this.cable.snapshot();}
+  get legacyTransportLocked(): boolean { return this.cable.locked()||this.legacyTransport.locked(); }
+  get legacyTransportPresentation() { return this.cable.locked()?this.cable.presentation():this.legacyTransport.presentation(); }
+  get legacyTransportControlOwner() { return this.cable.locked()?undefined:this.legacyTransport.controlOwner(); }
+  get legacyTransportStreamPoint() { return this.cable.locked()?this.cable.streamPoint():this.legacyTransport.streamPoint(); }
+  get protectedArrival() { return this.cable.locked()?undefined:this.legacyTransport.arrival(); }
+  requestCableRide(action:CableRideAction,line:CableRideLine,cabin:CableRideCabin){
+    const allowed=this.haveId&&this.guestHandshake.mode()==='persistent'&&!this.transfer.pending()&&!this.legacyTransport.locked()&&this.options.allowCableRide?.(action,line,cabin)===true;
+    const ready=allowed&&action==='board'&&!this.cable.locked()&&this.sendPose(0,true);
+    return this.cable.request(action,line,cabin,allowed,ready);
+  }
   requestLegacyTransport(action: LegacyTransportIntent): boolean {
-    if (!this.haveId || this.guestHandshake.mode() !== 'persistent' || this.transfer.pending()) return false;
+    if (!this.haveId || this.guestHandshake.mode() !== 'persistent' || this.transfer.pending() || this.cable.locked()) return false;
     const allowed = this.options.allowLegacyTransport?.(action) === true;
     if (!allowed && action.intent.action !== 'release') return false;
     const sourcePoseReady = !this.legacyTransport.locked() && this.sendPose(0, true);
@@ -257,7 +286,7 @@ export class FormalPresenceClient {
     return this.legacyTransport.request(action, allowed, sourcePoseReady);
   }
   controlLegacyTransport(input: {pitch:number;turn:number;throttle:'off'|'cruise'|'full'}): boolean {
-    return this.haveId && !this.transfer.pending()
+    return this.haveId && !this.transfer.pending() && !this.cable.locked()
       && this.legacyTransport.control(input, this.options.allowLegacyTransport?.('controls') === true);
   }
   releaseLegacyTransport(): boolean { return this.legacyTransport.release(); }
@@ -359,6 +388,7 @@ export class FormalPresenceClient {
 
   private teardown(graceful: boolean): void {
     this.legacyTransport.disconnect();
+    this.cable.disconnect();
     this.transfer.disconnect();
     if (this.wsTimeout !== undefined) clearTimeout(this.wsTimeout);
     this.wsTimeout = undefined;
@@ -409,6 +439,7 @@ export class FormalPresenceClient {
         if (this.poll) this.poll.pendingState = undefined;
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
+        this.cable.join(this.domain,this.domainRevision,this.cable.supported(),null);
         this.legacyTransport.join(this.domain, this.domainRevision, this.protectedTransportDomains.has(this.domain));
         // The server consumes one sequence for the authoritative landing.
         this.seq = (this.seq + 1) & 65535;
@@ -420,6 +451,12 @@ export class FormalPresenceClient {
       } else if (result && result.kind === 'rejected') {
         this.options.onRejection?.({ kind: 'world-domain-transfer-result', reason: result.reason });
       }
+      return;
+    }
+    if(message.type==='cable-ride-result'||(message.type==='event'&&message.kind==='cable-ride-runtime')){
+      if(!this.haveId||this.guestHandshake.mode()!=='persistent'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;
+      if(message.type==='cable-ride-result')this.cable.receiveResult(message);else this.cable.receiveRuntime(message.state);
+      if(this.cableRideState.ride&&this.poll)this.poll.pendingState=undefined;
       return;
     }
     if (message.type === 'event' && ['flight-runtime','sky-wing-runtime','weiyang-elevator-runtime'].includes(String(message.kind))) {
@@ -553,7 +590,9 @@ export class FormalPresenceClient {
       return;
     }
     this.protectedTransportDomains = new Set(message.persistentGuest === true && Array.isArray(protectedDomains) ? protectedDomains : []);
+    if(!this.cable.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.cableRideSupported===true,message.cableRide,this.restoredFoot)){this.recoverAuthority();return;}
     this.haveId = true;
+    if(this.cable.locked())this.publishReady=false;
     this.legacyTransport.join(this.domain, this.domainRevision, this.protectedTransportDomains.has(this.domain));
     this.selfId = id;
     this.joinedName = message.name as string;
@@ -629,7 +668,7 @@ export class FormalPresenceClient {
 
   /** Host publishes the local foot each frame (client-led motion). */
   sample(active: boolean, east: number, north: number, height: number, yaw: number, ready = true): void {
-    this.publishReady = ready && !this.legacyTransport.locked();
+    this.publishReady = ready && !this.legacyTransportLocked;
     if (active && this.publishReady && this.transfer.pending() === 0) {
       this.local.east = east;
       this.local.north = north;
@@ -654,7 +693,7 @@ export class FormalPresenceClient {
 
   private sendPose(dt: number, force = false): boolean {
     const active = this.socket;
-    if (!this.haveId || !this.publishReady || this.legacyTransport.locked() || this.transfer.pending() > 0 || (!this.poll && active?.readyState !== OPEN)) return false;
+    if (!this.haveId || !this.publishReady || this.legacyTransportLocked || this.transfer.pending() > 0 || (!this.poll && active?.readyState !== OPEN)) return false;
     this.remaining -= dt;
     const interval = this.poll ? pollSampleIntervalSeconds : sampleInterval;
     if ((!force && this.remaining > 0) || (!this.poll && (active?.bufferedAmount ?? 0) > maximumBufferedBytes)) return false;
@@ -712,7 +751,7 @@ export class FormalPresenceClient {
     if (!validDomainId(targetDomain) || !this.knownDomains.has(targetDomain) || !wireDomains.has(targetDomain)) {
       return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'unknown-domain' });
     }
-    if (this.legacyTransport.locked()) return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'transport-owned-motion' });
+    if (this.legacyTransportLocked) return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'transport-owned-motion' });
     if (this.transfer.pending() > 0) return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'transfer-in-flight' });
     // Refresh the exact source record immediately before the request. WS
     // preserves frame order; POLL processes pendingState before events.
@@ -725,7 +764,7 @@ export class FormalPresenceClient {
    * client-led pedestrian sample or an interpolated flight camera point. */
   requestProtectedArrival(expected: ProtectedArrival): Promise<WorldDomainTransferReply> {
     const reject=(reason:string)=>Promise.resolve({kind:'rejected' as const,requestId:'',reason});
-    const current=this.legacyTransport.arrival();
+    const current=this.protectedArrival;
     if (!this.haveId || this.guestHandshake.mode()!=='persistent' || !sameProtectedArrival(current,expected)
       || !current || current.sourceDomain!==this.domain || current.sourceRevision!==this.domainRevision
       || !this.legacyTransport.locked()) return reject('protected-arrival-not-current');

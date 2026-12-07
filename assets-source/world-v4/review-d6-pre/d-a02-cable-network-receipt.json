@@ -1,0 +1,61 @@
+{
+  "scope": "D-A02 original Presence cable request and durable ride ownership",
+  "date": "2026-12-07",
+  "actualNode": true,
+  "actualFormalPresence": true,
+  "fixtureCableResolver": true,
+  "actualMountedRoute": false,
+  "actualBrowserRide": false,
+  "initialSequenceConflictFixed": true,
+  "transports": [
+    {
+      "initial": "ws",
+      "restore": "poll",
+      "boards": 1,
+      "exits": 1,
+      "rideRestored": true,
+      "motionFrozen": true,
+      "exit": {
+        "east": 230,
+        "north": 180,
+        "height": 12,
+        "yaw": 0
+      }
+    },
+    {
+      "initial": "poll",
+      "restore": "poll",
+      "boards": 1,
+      "exits": 1,
+      "rideRestored": true,
+      "motionFrozen": true,
+      "exit": {
+        "east": 230,
+        "north": 180,
+        "height": 12,
+        "yaw": 0
+      }
+    }
+  ],
+  "negative": [
+    "host admission closed",
+    "wrong cabin or line",
+    "wrong domain revision",
+    "stale frame",
+    "foreign ride",
+    "ambiguous exit remains locked",
+    "ordinary transfer while riding"
+  ],
+  "tests": {
+    "pass": 19,
+    "fail": 0,
+    "command": "node --import tsx --test tests/server/v4-cable-host-network.test.ts tests/cable-ride-client.test.ts tests/server/v4-domain-host-network.test.ts tests/server/cable-ride-authority.test.ts tests/server/presence-polling.test.ts tests/server/presence-start-cable-authority.test.ts",
+    "strictClientTS": true,
+    "serverTS": true
+  },
+  "limits": [
+    "No new route, no boarding UI or new permission.",
+    "Server-authenticated runtime foot is presentation/predictive only, not walk or landing authority.",
+    "WebGPU in-world cabin art/route/landing S not tested by this fixture."
+  ]
+}

@@ -1926,6 +1926,20 @@ export async function createPresenceServer(options: Options = {}) {
     peer.recordAt=now();
     return true;
   }
+  const cableRuntimeSent=new WeakMap<Peer,{rideId:string;version:number}>();
+  function publishCableRuntime(peer:Peer){
+    const ride=cableRideStore.get(String(peer.id)),r=peer.record,d=worldDomains.get(peer.worldDomain);
+    if(!peer.guestPrincipal||!ride||!r||!d||peer.recordAt===undefined||
+       ride.domain!==peer.worldDomain||ride.domainRevision!==peer.worldRevision)return;
+    const foot=presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
+    if(!foot)return;
+    const last=cableRuntimeSent.get(peer);
+    if(last?.rideId===ride.rideId&&last.version===peer.version)return;
+    if(send(peer,JSON.stringify({type:'event',kind:'cable-ride-runtime',state:{
+      rideId:ride.rideId,domainId:ride.domain,domainRevision:ride.domainRevision,version:peer.version,
+      foot:{...foot,yaw:r.yaw*Math.PI*2/65536}
+    }})))cableRuntimeSent.set(peer,{rideId:ride.rideId,version:peer.version});
+  }
   function acceptMountedRepair(peer:Peer,line:1|2,event:Za36CableRepairEvent){
     const time=now(),p=peer.record,principalId=peer.guestPrincipal;
     if(!options.authorizeMountedCableRepair||!principalId||!options.anonymousGuest?.principal(principalId,peer)||!p||peer.recordAt===undefined||
@@ -2546,7 +2560,7 @@ export async function createPresenceServer(options: Options = {}) {
       runtime?.tick?.();
     }catch{/* storage failure: retry without granting */}
     try{options.mountedZodiac?.observe([...peers.values()].flatMap(p=>{const c=zodiacContact(p);return c?[c]:[];}));}catch{/* storage failure */}
-    for(const peer of peers.values())if(peer.name){refreshMountedRide(peer);refreshUnderground(peer);void publishFlight(peer);try{publishZodiac(peer);}catch{/* storage failure */}}
+    for(const peer of peers.values())if(peer.name){if(refreshMountedRide(peer))publishCableRuntime(peer);refreshUnderground(peer);void publishFlight(peer);try{publishZodiac(peer);}catch{/* storage failure */}}
     const grid = new Map<number, Peer[]>();
     const cellStride = Math.ceil(eastLimit / wireCell) + 1;
     for (const peer of peers.values()) {

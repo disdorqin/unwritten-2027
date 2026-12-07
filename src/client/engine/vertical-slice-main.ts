@@ -769,7 +769,7 @@ async function main(): Promise<void> {
           }
         }
       }
-      if (!recoveringAuthority && !worldGroundReady && !state.domainWorksets.pending && loader.hasTraversableChunkAt(presence.currentDomain,
+      if (!recoveringAuthority && !presence.cableRideState.locked && !worldGroundReady && !state.domainWorksets.pending && loader.hasTraversableChunkAt(presence.currentDomain,
         sim.pose.east, sim.pose.north, sim.pose.height + 6)) {
         const scope = loader.getSpatialScopeAt(presence.currentDomain, sim.pose.east,
           sim.pose.north, sim.pose.height + 6);
