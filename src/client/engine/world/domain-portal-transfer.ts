@@ -1,5 +1,6 @@
 import type { WorldDomainTransferReply } from '../../../../tools/voxel-tavern/town-blockout/world-domain-transfer-client';
 import { DomainTransitionWorksets, type DomainFoot2D } from './domain-transition-worksets';
+import { sameProtectedArrival, type ProtectedArrival } from '../network/legacy-transport-bridge';
 
 /** Authored manifest portal pair. Target coordinates are prediction only; the
  * server response remains the sole authority for domain and landing. */
@@ -79,11 +80,46 @@ export async function requestPreparedPortalTransfer(input: {
     ? currentFoot.height - portal.sourceAnchor.height : 0;
   if (Math.hypot(currentFoot.east - portal.sourceAnchor.east,
     currentFoot.north - portal.sourceAnchor.north, dh) > portal.radius) return reject('not-at-portal');
-  if (!worksets.prepareTarget(currentDomain, { targetDomain: portal.toDomain, targetFoot: portal.targetFoot })) {
+  return requestPreparedTarget({...input,targetDomain:portal.toDomain,targetFoot:portal.targetFoot});
+}
+
+/** A protected landing is not a pedestrian portal. Its source owner and
+ * exact terminal position come from the old transport authority packet. */
+export async function requestPreparedProtectedArrival(input: {
+  worksets: DomainTransitionWorksets;
+  currentDomain:string;
+  expected:ProtectedArrival;
+  readCurrent:()=>ProtectedArrival|undefined;
+  prepareTarget:()=>Promise<boolean>;
+  releasePreparedTarget:()=>void;
+  request:(domain:string)=>Promise<WorldDomainTransferReply>;
+}):Promise<WorldDomainTransferReply>{
+  const a=input.expected;
+  const current=()=>{try{return sameProtectedArrival(a,input.readCurrent());}catch{return false;}};
+  if(a.sourceDomain!==input.currentDomain||!a.targetDomain||a.targetDomain===a.sourceDomain||
+    !Number.isSafeInteger(a.sourceRevision)||a.sourceRevision<0||
+    ![a.foot.east,a.foot.north,a.foot.height,a.foot.yaw].every(Number.isFinite)||!current())
+    return {kind:'rejected',requestId:'',reason:'protected-arrival-not-current'};
+  return requestPreparedTarget({...input,targetDomain:a.targetDomain,targetFoot:a.foot,validateSource:current});
+}
+
+async function requestPreparedTarget(input:{
+  worksets:DomainTransitionWorksets;
+  currentDomain:string;
+  targetDomain:string;
+  targetFoot:DomainFoot2D;
+  prepareTarget?:()=>Promise<boolean>;
+  validateSource?:()=>boolean;
+  releasePreparedTarget?:()=>void;
+  request:(domain:string)=>Promise<WorldDomainTransferReply>;
+}):Promise<WorldDomainTransferReply>{
+  const {worksets,currentDomain,targetDomain,targetFoot}=input;
+  const reject=(reason:string):WorldDomainTransferReply=>({kind:'rejected',requestId:'',reason});
+  if (!worksets.prepareTarget(currentDomain, { targetDomain, targetFoot })) {
     return reject('portal-preflight-busy-or-invalid');
   }
   const discardPreflight = () => {
-    worksets.cancelPreparedTarget(portal.toDomain);
+    worksets.cancelPreparedTarget(targetDomain);
     try { input.releasePreparedTarget?.(); } catch { /* source residency and authority remain unchanged */ }
   };
   if (input.prepareTarget) {
@@ -109,7 +145,7 @@ export async function requestPreparedPortalTransfer(input: {
     }
   }
   try {
-    const reply = await input.request(portal.toDomain);
+    const reply = await input.request(targetDomain);
     if (reply.kind !== 'accepted') discardPreflight();
     return reply;
   } catch (error) {

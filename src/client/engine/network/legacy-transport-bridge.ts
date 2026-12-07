@@ -6,6 +6,14 @@ import type { SkyWingIntent } from '../../../../src/shared/goal-b-sky-wing-wire'
 import type { ElevatorIntent } from '../../../../src/shared/goal-b-elevator-wire';
 
 export type LegacyTransportKind = 'flight' | 'sky-wing' | 'weiyang-elevator';
+export type ProtectedArrival = Readonly<{
+  sourceDomain:string; sourceRevision:number; targetDomain:string;
+  foot:Readonly<{east:number;north:number;height:number;yaw:number}>;
+}>;
+export function sameProtectedArrival(a:ProtectedArrival|undefined,b:ProtectedArrival|undefined):boolean {
+  return !!a&&!!b&&a.sourceDomain===b.sourceDomain&&a.sourceRevision===b.sourceRevision&&a.targetDomain===b.targetDomain
+    &&a.foot.east===b.foot.east&&a.foot.north===b.foot.north&&a.foot.height===b.foot.height&&a.foot.yaw===b.foot.yaw;
+}
 export type LegacyTransportIntent =
   | {kind:'flight'; intent:Exclude<GoalBFlightIntent,{action:'controls'}>}
   | {kind:'sky-wing'; intent:Exclude<SkyWingIntent,{action:'controls'}>}
@@ -103,10 +111,39 @@ export function createLegacyTransportBridge(send:(wire:string)=>boolean, now:()=
     if(current==='sky-wing')return wing.release();
     return false;
   }
-  return {join,disconnect,receive,request,control,release,needsRecovery,
+  // Presentation ONLY: no mutation of accepted walk foot, simulation or wire.
+  function presentation(){
+    const current=actualOwner();
+    if(current==='flight'){
+      const c=flight.camera();if(c)return {...c.point,yaw:c.heading,pitch:0,grounded:false};
+    }
+    if(current==='sky-wing'){
+      const c=wing.camera();if(c)return {east:c.east,north:c.north,height:c.height,yaw:c.heading,pitch:0,grounded:false};
+    }
+    if(current==='weiyang-elevator'){
+      const f=elevator.view()?.passengerFoot;if(f)return {...f,pitch:0,grounded:false};
+    }
+  }
+  // The raw committed terminal point predicts the workset. The actual
+  // target landing and membership are still exclusively server decisions.
+  function arrival():ProtectedArrival|undefined {
+    if(!connected||exitRecovery||awaitingInitial||pendingAcquireUntil!==undefined)return;
+    const f=flight.snapshot();
+    if(domain==='mountain'&&f?.awaitingSky&&f.flight?.flight){
+      const p=f.flight.flight;
+      return Object.freeze({sourceDomain:domain,sourceRevision:revision,targetDomain:'sky',
+        foot:Object.freeze({...p.point,yaw:p.heading})});
+    }
+    const w=wing.snapshot(),p=w?.record.checkpoint;
+    if(domain==='sky'&&p?.status==='landed'&&w?.arrivalDomain){
+      const a=p.engine.flight;
+      return Object.freeze({sourceDomain:domain,sourceRevision:revision,targetDomain:w.arrivalDomain,
+        foot:Object.freeze({east:a.east,north:a.north,height:a.height,yaw:a.heading})});
+    }
+  }
+  return {join,disconnect,receive,request,control,release,needsRecovery,presentation,arrival,
     locked:()=>exitRecovery||awaitingInitial||pendingAcquireUntil!==undefined||!!owner()||!!acceptedOwner,
     snapshot:()=>({domain,revision,owner:owner()??acceptedOwner??null,
       connected,exitRecovery,awaitingInitial,flight:flight.view(),wing:wing.view(),elevator:elevator.view()}),
-    arrivalTarget:()=>flight.fresh()&&flight.view()?.awaitingSky?'sky':
-      wing.fresh()?wing.view()?.arrivalDomain:undefined};
+    arrivalTarget:()=>arrival()?.targetDomain};
 }

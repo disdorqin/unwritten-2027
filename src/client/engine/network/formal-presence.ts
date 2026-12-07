@@ -42,7 +42,7 @@ import {
   createWorldDomainTransferClient, type WorldDomainTransferReply,
 } from '../../../../tools/voxel-tavern/town-blockout/world-domain-transfer-client';
 import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
-import { createLegacyTransportBridge, type LegacyTransportIntent } from './legacy-transport-bridge';
+import { createLegacyTransportBridge, sameProtectedArrival, type LegacyTransportIntent, type ProtectedArrival } from './legacy-transport-bridge';
 import { defaultPresenceWorldDomains, validatePresenceWorldDomains, worldFootToPresenceLocal, presenceLocalFootToWorld } from '../../../../src/presence/world-domain-registry';
 
 export type PresenceStatus =
@@ -106,6 +106,8 @@ export interface FormalPresenceOptions {
   onRosterChange?(): void;
   /** Host scene/route admission. Absent means all new protected actions denied. */
   allowLegacyTransport?(action: LegacyTransportIntent | 'controls'): boolean;
+  /** True only for the exact staged target V/S lease owned by the host. */
+  allowProtectedArrival?(arrival: ProtectedArrival): boolean;
 }
 
 export interface WebSocketLike {
@@ -241,6 +243,8 @@ export class FormalPresenceClient {
   transferPending(): number { return this.transfer.pending(); }
   get legacyTransportState() { return this.legacyTransport.snapshot(); }
   get legacyTransportLocked(): boolean { return this.legacyTransport.locked(); }
+  get legacyTransportPresentation() { return this.legacyTransport.presentation(); }
+  get protectedArrival() { return this.legacyTransport.arrival(); }
   requestLegacyTransport(action: LegacyTransportIntent): boolean {
     if (!this.haveId || this.guestHandshake.mode() !== 'persistent' || this.transfer.pending()) return false;
     const allowed = this.options.allowLegacyTransport?.(action) === true;
@@ -712,6 +716,27 @@ export class FormalPresenceClient {
     // preserves frame order; POLL processes pendingState before events.
     // Thereafter no new source record races the server's commit CAS.
     if (!this.sendPose(0, true)) return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'source-pose-not-ready' });
+    return this.requestTransferCommit(targetDomain);
+  }
+
+  /** Protected arrival consumes the original server record, NOT a new
+   * client-led pedestrian sample or an interpolated flight camera point. */
+  requestProtectedArrival(expected: ProtectedArrival): Promise<WorldDomainTransferReply> {
+    const reject=(reason:string)=>Promise.resolve({kind:'rejected' as const,requestId:'',reason});
+    const current=this.legacyTransport.arrival();
+    if (!this.haveId || this.guestHandshake.mode()!=='persistent' || !sameProtectedArrival(current,expected)
+      || !current || current.sourceDomain!==this.domain || current.sourceRevision!==this.domainRevision
+      || !this.legacyTransport.locked()) return reject('protected-arrival-not-current');
+    if (!this.knownDomains.has(current.targetDomain)||!wireDomains.has(current.targetDomain)) return reject('unknown-domain');
+    if (this.transfer.pending()>0) return reject('transfer-in-flight');
+    if (this.options.allowProtectedArrival?.(current)!==true) return reject('protected-target-not-prepared');
+    // The old mounted flight/wing authority already owns the accepted source
+    // record. Do not force a new walk pose, even on POLL.
+    if (this.poll) this.poll.pendingState=undefined;
+    return this.requestTransferCommit(current.targetDomain);
+  }
+
+  private requestTransferCommit(targetDomain:string): Promise<WorldDomainTransferReply> {
     return this.transfer.request(targetDomain).then(reply => {
       // Timeout is ambiguous: the server may already have committed. Recover
       // via the original durable guest/resume handshake, never client rollback.
