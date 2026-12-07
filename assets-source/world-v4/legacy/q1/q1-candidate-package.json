@@ -29,6 +29,16 @@
       "sha256": "d1858e54b1e8c95a2681754ac357e2a933fea0b7c06eb760d42e24ac96f70b51",
       "bytes": 3347
     },
+    "caveVaultTiger": {
+      "path": "assets-source/world-v4/legacy/q1/q1-cave-vault-tiger.json",
+      "sha256": "7a81e5090e40f874519f3d73a7a5761cb49e83c6e0988d8a6755b1c34d26d7ff",
+      "bytes": 30707
+    },
+    "tigerCueAdapter": {
+      "path": "src/client/world-v4/legacy/q1/mirror-tiger-cue.ts",
+      "sha256": "98e08965e6ca37a56c09f8e9ceb8eb9c55fdeb24879628d789b94996b735966a",
+      "bytes": 1146
+    },
     "activityPorts": {
       "path": "assets-source/world-v4/legacy/q1/activities/q1-native-activity-ports.json",
       "sha256": "1907fad9130a6193233ef2465b7331c22c4e727dcbcb0ae1c35964288a5b3af6",
@@ -110,6 +120,26 @@
       "path": "public/models/world-v4/legacy/q1/builders/mainline-cart-body.glb",
       "sha256": "09be57380c9ce61fca23238d17f92277bd0454beb86d1a340c5d68d3c462ef4c",
       "bytes": 15828
+    },
+    "cave-wall-relief-1": {
+      "path": "public/models/world-v4/legacy/q1/builders/cave-wall-relief-1.glb",
+      "sha256": "68aa223b098d2e36e80d41acf8af87320fc6a51d743ebc9b8a25d3662744126d",
+      "bytes": 80412
+    },
+    "vault-blind-closed": {
+      "path": "public/models/world-v4/legacy/q1/builders/vault-blind-closed.glb",
+      "sha256": "1713833eb29fddc15fd9edb382af6c29def726c7893f48bce2048fa87b014c94",
+      "bytes": 7152
+    },
+    "vault-interior-open": {
+      "path": "public/models/world-v4/legacy/q1/builders/vault-interior-open.glb",
+      "sha256": "54eb716a827b75602e5b7dfbc2ca00a52779f1ac93e2716cd06b0012a427a2de",
+      "bytes": 11660
+    },
+    "mirror-tiger-cue-instance": {
+      "path": "public/models/world-v4/legacy/q1/builders/mirror-tiger-cue-instance.glb",
+      "sha256": "cb53b9b198503cc88e3cfff5256565b69a8dca5ebf684e959c6530518fb6ffed",
+      "bytes": 2128
     }
   },
   "pending": [

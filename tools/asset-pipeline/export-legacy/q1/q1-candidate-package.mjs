@@ -11,6 +11,8 @@ const files = {
   builderGeometry: 'assets-source/world-v4/legacy/q1/q1-builder-geometry.json',
   undergroundGeometry: 'assets-source/world-v4/legacy/q1/q1-underground-geometry.json',
   undergroundInstanceArt: 'src/client/world-v4/legacy/q1/underground-instance-art.ts',
+  caveVaultTiger: 'assets-source/world-v4/legacy/q1/q1-cave-vault-tiger.json',
+  tigerCueAdapter: 'src/client/world-v4/legacy/q1/mirror-tiger-cue.ts',
   activityPorts: 'assets-source/world-v4/legacy/q1/activities/q1-native-activity-ports.json',
   activityAdapter: 'src/client/world-v4/legacy/q1/activity-adapter.ts',
   returnShaft: 'assets-source/world-v4/legacy/q1/q1-return-shaft-route.json',
@@ -28,13 +30,14 @@ function digest(path) {
 }
 const geometry = JSON.parse(readFileSync(resolve(root, files.builderGeometry), 'utf8'));
 const underground = JSON.parse(readFileSync(resolve(root, files.undergroundGeometry), 'utf8'));
+const caveVaultTiger = JSON.parse(readFileSync(resolve(root, files.caveVaultTiger), 'utf8'));
 const candidate = {
   schemaVersion: 1,
   candidateOnly: true,
   mountAllowed: false,
   status: 'partial',
   components: Object.fromEntries(Object.entries(files).map(([key, path]) => [key, digest(path)])),
-  visualAssets: Object.fromEntries(Object.entries({ ...geometry.assets, ...underground.assets }).map(([key, value]) => [key, digest(value.file)])),
+  visualAssets: Object.fromEntries(Object.entries({ ...geometry.assets, ...underground.assets, ...caveVaultTiger.assets }).map(([key, value]) => [key, digest(value.file)])),
   pending: ['collision owner and precision review', 'remaining builder geometry and host integration',
     'authoritative activity and portal integration', 'six-domain traversal and return acceptance'],
 };
