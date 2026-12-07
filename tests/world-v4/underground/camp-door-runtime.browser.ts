@@ -10,10 +10,11 @@ import type {DynamicBlockerSpec} from '../../../src/client/engine/world/dynamic-
 type Door=DynamicBlockerSpec&{portalPoint:number[];outside:number[];inside:number[]};
 const check=(x:unknown,m:string)=>{if(!x)throw Error(m)};
 const foot=(v:number[])=>({east:v[0],north:v[1],height:v[2]});
-export async function runCampDoors(routes:{chunkId:string;points:number[][]}[]){
+export async function runCampDoors(routes:{chunkId:string;points:number[][]}[],city=false){
  const base='/models/world-v4/underground/runtime/';
- const {registry,envelope}=await loadCandidateRegistry({envelopeUri:base+'c-p01-closed.envelope.json',envelopeSha256:'5f9194fa48f118aae437fc7df4ba916156abe01c88bb4866e0cc876f776479ce',selectionId:'c-p01-closed'});
- const specs=await loadCandidateDynamicBlockers({uri:base+'c-p01-closed.camp-door-states.json',sha256:'3f89384ee4f5545fd4bcde3aa07483dd80b7a4623401d524bb66a7d0750a4ca6'},envelope) as Door[];
+ const domain=city?'underground/warrior-city':'underground/mine';
+ const {registry,envelope}=await loadCandidateRegistry(city?{envelopeUri:base+'c-full-closed-r2.envelope.json',envelopeSha256:'9a1f894376db386284c9ba7c24a411994099774fcd5151a9f32f640418bb08d8',selectionId:'c-full-closed-r2'}:{envelopeUri:base+'c-p01-closed.envelope.json',envelopeSha256:'5f9194fa48f118aae437fc7df4ba916156abe01c88bb4866e0cc876f776479ce',selectionId:'c-p01-closed'});
+ const specs=(await loadCandidateDynamicBlockers(city?{uri:base+'c-full-closed-r2.door-states.json',sha256:'0c6ea29d0f9ea0a2c0c4bf19fc338d18ce284d92aa0a00b6fe048db7f1dc0ce9'}:{uri:base+'c-p01-closed.camp-door-states.json',sha256:'3f89384ee4f5545fd4bcde3aa07483dd80b7a4623401d524bb66a7d0750a4ca6'},envelope) as Door[]).filter(d=>d.domainId===domain);
  const canvas=document.createElement('canvas');canvas.width=320;canvas.height=180;document.body.appendChild(canvas);
  const device=await createGraphicsDevice(canvas,{deviceTypes:[DEVICETYPE_WEBGL2],antialias:false,alpha:false});
  const app=new Application(canvas,{graphicsDevice:device});app.autoRender=false;app.scene.ambientLight=new Color(.7,.7,.7);app.scene.clusteredLightingEnabled=false;
@@ -56,7 +57,7 @@ export async function runCampDoors(routes:{chunkId:string;points:number[][]}[]){
   return {pass:true,frames,blocked:sim.blockedCount,maxIntermediateHeightError,final:sim.pose};
  };
  try{
-  const ids=['uw.c.connected.camp-campus-return-linked',...specs.map(d=>d.chunkId)];
+  const ids=city?registry.chunks.filter(c=>c.domainId===domain).map(c=>c.chunkId):['uw.c.connected.camp-campus-return-linked',...specs.map(d=>d.chunkId)];
   for(const id of ids)check((await loader.mountChunk(id,{requireReady:true})).state==='mounted','mount failed '+id);
   const sCount=support.size,vCount=containers.residencyDiagnostics.liveInstances;
   const bindings=[],rows=[],closedFrames:Uint8Array[]=[];
@@ -65,15 +66,16 @@ export async function runCampDoors(routes:{chunkId:string;points:number[][]}[]){
   check(wrongPin,'incorrect S identity admitted');
   for(const d of specs){
    const b=await loader.prepareDynamicBlocker(d);bindings.push(b);
-   check(b.state==='source'&&!blocked(d),'source state altered on binding '+d.chunkId);
+   check(b.state==='source'&&blocked(d)===city,'source state altered on binding '+d.chunkId);
    look(d);const original=await frame();
    check(b.setStateFromAuthority('closed',1)&&blocked(d)&&match(d,'closed'),'closed V/S state failed '+d.chunkId);
    const closed=await frame();closedFrames.push(closed);
-   const changedPixels=changed(original,closed);check(changedPixels>100,'actual door pixels did not change '+d.chunkId);
+   if(city)check(equal(original,closed),'already-closed source V changed '+d.chunkId);
    const closedIn=walk(d,[d.outside,d.inside]),closedOut=walk(d,[d.inside,d.outside]);
    check(!closedIn.pass&&!closedOut.pass,'closed traversal passed '+d.chunkId);
    check(!b.setStateFromAuthority('open',0)&&!b.setStateFromAuthority('open',1)&&b.setStateFromAuthority('closed',1),'stale revision handling failed');
    check(b.setStateFromAuthority('open',2)&&!blocked(d)&&match(d,'open'),'open V/S state failed '+d.chunkId);
+   const changedPixels=changed(city?closed:original,city?await frame():closed);check(changedPixels>100,'actual door pixels did not change '+d.chunkId);
    const openIn=walk(d,[d.outside,d.inside]),openOut=walk(d,[d.inside,d.outside]),full=walk(d,routes.find(r=>r.chunkId===d.chunkId)!.points);
    check(openIn.pass&&openOut.pass&&full.pass,'open route failed '+JSON.stringify({id:d.chunkId,openIn,openOut,full}));
    check(b.setStateFromAuthority('closed',3)&&blocked(d)&&equal(closed,await frame()),'second closure not exact');
@@ -88,9 +90,9 @@ export async function runCampDoors(routes:{chunkId:string;points:number[][]}[]){
    const d=specs[i],b=bindings[i];look(d);
    check(b.valid()&&b.state==='closed'&&blocked(d)&&match(d,'closed')&&equal(closedFrames[i],await frame()),'closed door changed on device generation '+d.chunkId);
   }
-  loader.exitDomain('underground/mine');containers.clear();
+  loader.exitDomain(domain);containers.clear();
   check(bindings.every(b=>!b.valid()&&!b.setStateFromAuthority('open',4)),'stale binding resurrected exit');
   check(support.size===0&&containers.residencyDiagnostics.liveInstances===0&&containers.textureSharingDiagnostics!.references===0,'door exit leaked');
   return {rows,sourceS:sCount,sourceV:vCount,wrongPin,staleRejected:true,generationPreserved:true,after:support.size};
- }finally{loader.exitDomain('underground/mine');containers.clear();app.destroy()}
+ }finally{loader.exitDomain(domain);containers.clear();app.destroy()}
 }
