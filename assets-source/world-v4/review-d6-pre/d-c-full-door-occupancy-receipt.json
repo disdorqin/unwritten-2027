@@ -1,0 +1,18 @@
+{
+  "schema": "uw.d.full-door-occupancy.v1",
+  "sourceC": "2588dfbe7421ee59359381e325582e9113944cce",
+  "selectionId": "c-full-closed-r2",
+  "doorManifestSha256": "0c6ea29d0f9ea0a2c0c4bf19fc338d18ce284d92aa0a00b6fe048db7f1dc0ce9",
+  "verifiedPinnedJson": 800,
+  "doors": 25,
+  "independentCornerSamples": 18100,
+  "occupiedRejected": 19000,
+  "outsideClear": 900,
+  "sourceCorrections": 1,
+  "sourceCorrectionMeters": 0.045,
+  "tests": "4/4 PASS; server tsc PASS",
+  "command": "node --import tsx --test tests/server/c-full-door-occupancy.test.ts tests/server/c-p01-pinned-json.test.mjs",
+  "scope": "Fixed V/S identities, rigid hinge reconstruction, continuous conservative circular swept-occupancy envelope. Not static collision clearance, animation, live complete occupancy or synchronized door authority.",
+  "authority": "none",
+  "entryAllowed": false
+}

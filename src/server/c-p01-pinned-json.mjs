@@ -60,5 +60,7 @@ export function createCFullPinnedJson(root){
   for(const r of e.resources.filter(x=>x.kind==='S'))read(r.uri,r.sha256,r.bytes);
   const partition=read('/models/world-v4/underground/runtime/c-full-closed-r2.partition-v3.json','640e959017865171048ca155bfcb2212548cdb30f171c886e36c448472953e35',233941);
   if(partition.selectionId!==e.selectionId||partition.registrySha256!==e.registrySha256||partition.authority!=='none'||partition.rooms.length!==209||partition.portals.length!==178||partition.unresolved.length!==4||files.size!==799)throw Error('C-full partition closure mismatch');
+  const doors=read('/models/world-v4/underground/runtime/c-full-closed-r2.door-states.json','0c6ea29d0f9ea0a2c0c4bf19fc338d18ce284d92aa0a00b6fe048db7f1dc0ce9',29930);
+  if(doors.selectionId!==e.selectionId||doors.registrySha256!==e.registrySha256||doors.authority!=='none'||doors.candidateOnly!==true||doors.rows.length!==25||files.size!==800)throw Error('C-full door closure mismatch');
   return files;
 }
