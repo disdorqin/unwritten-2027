@@ -12,4 +12,7 @@
 
 最新Chrome受管证据 run-974bcf169c81405e8182065e336b39d4：94块、3533实例、9017碰撞体，首件9块322实例1027碰撞体，两路线5108帧、584.2308m零阻挡；退出V/S与容器引用归零。Cosmos 1→4→1→0，S最大偏差0.0599mm，P95队列1ms/超预算0。临时scratch已正常删除。没有GPU实测声明。
 
+### C-A02 工作集事务取消/退域闭环（本轮）
+修复公共 DomainLoader：准备期间及 ready 后取消立即释放本工作集新增 V/S，保留原有源资源；主动 unmount/exitDomain 自动撤销整组准备锁，旧句柄不会干扰重新进入的租约；冻结公开 chunkIds；受保护工作集从 P 预算提升为当前工作集。新增三项回归全部通过，包含迟到加载回滚和源/目标引用平衡；公共 runtime/walk/独立 S/预算/真实地下分区合计 107/107 PASS，直接 node node_modules/typescript/bin/tsc --noEmit PASS，git diff --check PASS。npm run typecheck 在当前 bash 的 Windows npm shim 报 node 命令找不到，改为同一锁版编译器直接执行，未安装依赖。未改 D 事务/Host 或服务器；本次为公共接口回归，非真实浏览器联机新验收。D 无需依赖旧句柄 release 才能重新准备；仍须在权威提交后调用 commit，并按原约定 release。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
