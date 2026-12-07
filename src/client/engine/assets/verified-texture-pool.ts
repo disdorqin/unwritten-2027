@@ -34,6 +34,7 @@ export class VerifiedTexturePool {
    this.pins.set(p.uri,Object.freeze({...p}));
   }
  }
+ matchesPins(pins:readonly VerifiedVisualPin[]):boolean{return pins.every(p=>{const v=this.pins.get(p.uri);return !!v&&v.sha256===p.sha256&&v.bytes===p.bytes&&(!p.kind||p.kind==='V')})}
  private async fetchPin(p:VerifiedVisualPin,signal:AbortSignal){
   const response=await fetch(p.uri+'?v='+p.sha256,{signal});if(!response.ok)throw Error('verified visual HTTP '+response.status);
   const bytes=await response.arrayBuffer();signal.throwIfAborted();
@@ -62,7 +63,10 @@ export class VerifiedTexturePool {
    if(u.origin!==location.origin||u.search||u.hash||!p||!p.uri.endsWith('.png'))throw Error('unverified external GLB image '+im.uri);
    unique.set(u.pathname,p);
   }
-  if(key.verifiedPins&&this.pins.size!==unique.size+1)throw Error('load-local GLB closure has unused pins');
+  if(key.verifiedPins){
+   const expected=new Map(key.verifiedPins.map(p=>[p.uri,p]));
+   if(expected.size!==key.verifiedPins.length||expected.size!==unique.size+1||!expected.has(pin.uri)||[...unique.keys()].some(uri=>!expected.has(uri))||!this.matchesPins(key.verifiedPins))throw Error('load-local GLB closure mismatch');
+  }
   const urls=new Map<string,string>(),hashes=new Map<string,string>();
   let closed=false;
   const dispose=()=>{if(closed)return;closed=true;for(const u of urls.values())URL.revokeObjectURL(u);urls.clear();hashes.clear()};

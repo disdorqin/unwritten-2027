@@ -2,7 +2,7 @@
  * Batch size deliberately bounded; not a simultaneous full-world mount. */
 import {Application,Color,Entity,createGraphicsDevice,DEVICETYPE_WEBGL2,Vec3,type RenderComponent} from 'playcanvas';
 import {DomainLoader} from '../../../src/client/engine/world/domain-loader';
-import {loadCandidateRegistry,loadCandidatePartition} from '../../../src/client/engine/world/candidate-registry';
+import {loadCandidateRegistry,loadCandidatePartition,loadCandidateVisualDependencies} from '../../../src/client/engine/world/candidate-registry';
 import {ContainerRegistry} from '../../../src/client/engine/assets/registry';
 import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {ChunkStreamPlanner} from '../../../src/client/engine/world/streaming';
@@ -11,6 +11,8 @@ export async function runFullTextures(){
  const base='/models/world-v4/underground/runtime/';
  const {envelope,registry}=await loadCandidateRegistry({envelopeUri:base+'c-full-closed-r2.envelope.json',envelopeSha256:'9a1f894376db386284c9ba7c24a411994099774fcd5151a9f32f640418bb08d8',selectionId:'c-full-closed-r2'});
  const partition=await loadCandidatePartition({uri:base+'c-full-closed-r2.partition-v3.json',sha256:'640e959017865171048ca155bfcb2212548cdb30f171c886e36c448472953e35'},envelope);
+ const visualDependencies=await loadCandidateVisualDependencies({uri:base+'c-full-closed-r2.visual-dependencies.json',sha256:'6536e32784e7a709bcef0a043ade6064c88bdb477bf22b323831bf5b76d07a91'},envelope);
+ check(visualDependencies.size===899,'full dependency index incomplete');
  const canvas=document.createElement('canvas');canvas.width=256;canvas.height=144;document.body.appendChild(canvas);
  const device=await createGraphicsDevice(canvas,{deviceTypes:[DEVICETYPE_WEBGL2],antialias:false,alpha:false});
  const app=new Application(canvas,{graphicsDevice:device});app.autoRender=false;app.scene.ambientLight=new Color(.7,.7,.7);app.scene.clusteredLightingEnabled=false;
@@ -20,13 +22,31 @@ export async function runFullTextures(){
  const light=new Entity('full-texture-light');light.addComponent('light',{type:'directional',intensity:.8,castShadows:false});light.setEulerAngles(45,35,0);app.root.addChild(light);
  const support=new SupportIndex(),containers=new ContainerRegistry(app,0,0);
  containers.enableVerifiedTextureSharing(envelope.resources);
- const loader=new DomainLoader({app,support,containers,planner:new ChunkStreamPlanner(),assetBaseUrl:'/models',yieldFrame:async()=>{},maxInstancesPerFrame:32,enableStaticInstancing:true});
+ const limits={visualBytes:8*1024*1024,supportBytes:8*1024*1024,predictedBytes:0,predictedChunks:0};
+ const common={app,support,containers,assetBaseUrl:'/models',yieldFrame:async()=>{},maxInstancesPerFrame:32,enableStaticInstancing:true,visualDependencies};
+ const loader=new DomainLoader({...common,planner:new ChunkStreamPlanner(),worksetBudget:limits});
+ const expectedPins=(ids:string[])=>{
+  const pins=new Map<string,{uri:string;bytes:number}>();
+  for(const c of registry.chunks.filter(c=>ids.includes(c.chunkId)))for(const inst of c.instances){
+   const a=registry.sharedAssets![inst.assetId],lod=a.visual.lods.find(l=>l.level===0)!;
+   for(const p of visualDependencies.get(lod.uri)!)pins.set(p.uri,p);
+  }
+  const all=[...pins.values()];
+  return {bytes:all.reduce((n,p)=>n+p.bytes,0),glbBytes:all.filter(p=>p.uri.endsWith('.glb')).reduce((n,p)=>n+p.bytes,0),imageBytes:all.filter(p=>p.uri.endsWith('.png')).reduce((n,p)=>n+p.bytes,0)};
+ };
  loader.index(registry);loader.indexPartition(partition);
  const capture=()=>new Promise<{pixels:Uint8Array;draws:number}>(resolve=>{app.once('frameend',()=>{const pixels=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4);gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,pixels);resolve({pixels,draws:(device as unknown as {_drawCallsPerFrame:number})._drawCallsPerFrame})});app.renderNextFrame=true});
  app.start();
  try{
   await capture();const baseline=await capture(),buffers=new Set(device.buffers),textures=new Set(device.textures);
-  const domains=[];let supportZones=0,doorStates=0;
+  const domains=[];let supportZones=0,doorStates=0,peakEncoded=0,peakImageBytes=0;
+  // A primary-only budget must refuse before any actual GLB/PNG fetch.
+  const mine='uw.c.connected.mine-m1',minePins=expectedPins([mine]);
+  check(minePins.imageBytes>0,'mine fixture has no external texture bytes');
+  const strict=new DomainLoader({...common,planner:new ChunkStreamPlanner(),worksetBudget:{...limits,visualBytes:minePins.glbBytes}});
+  strict.index(registry);let dependencyDenied=false;
+  try{const lease=await strict.stageWorkset([mine]);lease.release()}catch{dependencyDenied=true}
+  check(dependencyDenied&&containers.loadedCount===0&&containers.textureSharingDiagnostics!.verifiedResources===0&&support.size===0&&strict.worksetBudgetDiagnostics!.reservations===0,'primary-only budget admitted textured GLB');
   check(loader.partitionDiagnostics.rooms===209&&loader.partitionDiagnostics.portals===178,'v3 physical partition incomplete');
   for(const domainId of envelope.domains){
    const chunks=registry.chunks.filter(c=>c.domainId===domainId);let mounted=0,instances=0,colliders=0,draws=0,peakGpu=0,peakTextures=0,frames=0,visibleFrames=0,incomplete=0;
@@ -36,6 +56,9 @@ export async function runFullTextures(){
     const lease=await loader.stageWorkset(ids);
     try{
      check(lease.ready(),'not ready '+ids.join(','));
+     const expected=expectedPins(ids),budget=loader.worksetBudgetDiagnostics!;
+     check(budget.visualBytes===expected.bytes,'exact dependency budget differs '+JSON.stringify({ids,expected,budget}));
+     peakEncoded=Math.max(peakEncoded,budget.visualBytes);peakImageBytes=Math.max(peakImageBytes,expected.imageBytes);
      const selected=loader.report().chunks.filter(c=>ids.includes(c.chunkId));
      check(selected.every(c=>c.state==='mounted'),'not mounted');
      const count=selected.reduce((n,c)=>n+c.runtime.sceneEntities,0),s=selected.reduce((n,c)=>n+c.runtime.colliders+c.runtime.blockers,0);
@@ -70,12 +93,12 @@ export async function runFullTextures(){
      }
     }finally{lease.release()}
     const after=containers.decodedResidencyDiagnostics,pool=containers.textureSharingDiagnostics!;
-    check(after.containers===0&&after.gpuEstimatedBytes===0&&pool.references===0&&support.size===0&&loader.instancingDiagnostics.bufferBytes===0,'batch resource leaked');
+    check(after.containers===0&&after.gpuEstimatedBytes===0&&pool.references===0&&support.size===0&&loader.instancingDiagnostics.bufferBytes===0&&loader.worksetBudgetDiagnostics!.reservations===0&&loader.worksetBudgetDiagnostics!.visualBytes===0,'batch resource leaked');
     check([...device.buffers].every(b=>buffers.has(b))&&[...device.textures].every(t=>textures.has(t)),'actual device resource leaked after batch');
    }
    domains.push({domainId,mounted,instances,colliders,draws,frames,visibleFrames,peakGpu,peakTextures,incomplete,elapsedMs:performance.now()-start});
   }
   check(supportZones===14&&doorStates===13,'v3 zone coverage incomplete');
-  return {renderer,domains,supportZones,doorStates,partition:loader.partitionDiagnostics,pool:containers.textureSharingDiagnostics,after:containers.decodedResidencyDiagnostics,counts:envelope.counts};
+  return {renderer,domains,supportZones,doorStates,dependencyDenied,minePins,peakEncoded,peakImageBytes,partition:loader.partitionDiagnostics,pool:containers.textureSharingDiagnostics,after:containers.decodedResidencyDiagnostics,counts:envelope.counts};
  }finally{for(const d of envelope.domains)loader.exitDomain(d);containers.clear();app.destroy()}
 }

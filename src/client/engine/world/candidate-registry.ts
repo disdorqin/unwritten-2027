@@ -1,6 +1,7 @@
 /** Content-pinned candidate intake. This never grants entry or changes the host.
  * The caller must explicitly pin an approved envelope, and retain server authority. */
 import type { CompiledRegistry } from './domain-loader';
+import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import type { PartitionManifest } from './world-partition';
 import type { HlodManifest } from '../rendering/static-hlod';
 import {validateLightmapSpec,type LightmapGroup} from '../rendering/static-lightmap';
@@ -67,6 +68,32 @@ export async function loadCandidateRegistry(pin: { envelopeUri: string; envelope
     for (const lod of a.visual.lods) check(lod.uri,'V',lod.sha256,lod.byteLength);
   }
   return {envelope:e,registry:r};
+}
+/** Independently pinned compact GLB -> PNG closure for encoded budget
+ * admission. Sorted URI order is bytewise, not locale dependent. No old
+ * registry/envelope bytes are changed. The actual decoder rechecks the closure. */
+export async function loadCandidateVisualDependencies(pin:{uri:string;sha256:string},envelope:CandidateEnvelope,
+ options:{signal?:AbortSignal;fetchBytes?:typeof fetchBytes}={}):Promise<ReadonlyMap<string,readonly VerifiedVisualPin[]>>{
+ const m=await verified(pin.uri,pin.sha256,undefined,options.fetchBytes??fetchBytes,options.signal) as {
+  schemaVersion:number;authority:string;selectionId:string;registrySha256:string;glbCount:number;pngCount:number;masks:string[]
+ };
+ const cmp=(a:VerifiedVisualPin,b:VerifiedVisualPin)=>a.uri<b.uri?-1:a.uri>b.uri?1:0;
+ const glbs=envelope.resources.filter(p=>p.kind==='V'&&p.uri.endsWith('.glb')).sort(cmp);
+ const pngs=envelope.resources.filter(p=>p.kind==='V'&&p.uri.endsWith('.png')).sort(cmp);
+ if(m.schemaVersion!==1||m.authority!=='none'||m.selectionId!==envelope.selectionId||m.registrySha256!==envelope.registrySha256
+  ||m.glbCount!==glbs.length||m.pngCount!==pngs.length||!Array.isArray(m.masks)||m.masks.length!==glbs.length
+  ||envelope.resources.filter(p=>p.kind==='V').length!==glbs.length+pngs.length)throw Error('visual dependency selection mismatch');
+ const result=new Map<string,readonly VerifiedVisualPin[]>(),used=new Set<string>();
+ for(let i=0;i<glbs.length;i++){
+  const mask=m.masks[i];
+  if(typeof mask!=='string'||! /^(0|[1-9a-f][0-9a-f]*)$/.test(mask)||mask.length>Math.max(1,Math.ceil(pngs.length/4)))throw Error('invalid visual dependency mask');
+  const bits=BigInt('0x'+mask);
+  if(bits>>BigInt(pngs.length))throw Error('visual dependency mask overflow');
+  const deps=pngs.filter((p,j)=>{const hit=!!(bits&(1n<<BigInt(j)));if(hit)used.add(p.uri);return hit});
+  result.set(glbs[i].uri,Object.freeze([glbs[i],...deps].map(p=>Object.freeze({...p}))));
+ }
+ if(used.size!==pngs.length)throw Error('unused visual dependency pin');
+ return result;
 }
 /** A separate pin preserves the accepted envelope/registry bytes. */
 export async function loadCandidatePartition(pin:{uri:string;sha256:string},envelope:CandidateEnvelope,

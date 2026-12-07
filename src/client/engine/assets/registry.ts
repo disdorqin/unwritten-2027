@@ -360,7 +360,7 @@ export class ContainerRegistry {
       };
       const promise = new Promise<LoadedContainer>((resolve, reject) => {
       const attempt=String(++pcContainerAttempt),decodeUrl=ownedDecodeUrl(key.uri,attempt);
-      const verificationPool=key.verifiedPins?new VerifiedTexturePool(key.verifiedPins):this.texturePool;
+      const verificationPool=key.verifiedPins&&!this.texturePool?.matchesPins(key.verifiedPins)?new VerifiedTexturePool(key.verifiedPins):this.texturePool;
       let imageIndex=0,verifiedInputs:PreparedImages|undefined,decodeStarted=false;
       const ownedSubassets=new Set<Asset>();let abandoned=false;
       // The pinned GLB parser consumes image.preprocess; Asset's public
@@ -429,7 +429,7 @@ export class ContainerRegistry {
         if (!resource) { settled = true; record.settled = true; recordOutcome('failed'); this.releaseAssetLoadSlot(dispatch!); controller.signal.removeEventListener('abort', onAbort); disposeAsset(); finishVerified(false); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
         let footprint:DecodedContainerFootprint;
         try{
-          if(verifiedInputs?.shareable&&!key.verifiedPins)this.texturePool!.adopt(resource,verifiedInputs.hashes,key);
+          if(verifiedInputs?.shareable&&verificationPool===this.texturePool)this.texturePool!.adopt(resource,verifiedInputs.hashes,key);
           footprint=inspectDecodedContainer(resource);
           if(!this.admitDecoded(footprint))throw Error('decoded static resource budget denied');
         }catch(e){
