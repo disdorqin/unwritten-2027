@@ -60,4 +60,47 @@ HLOD、Meshopt 及 UV2 替代资源原先先核验 GLB/PNG 再让 PC 重新下�
 ### A14 model-5货梯原始闭环补证（不解除上下客HOLD）
 真实源target链lift6→lift7→lift8→lift9→lift6；源probe与车体GLB/BSP哈希核验，model-5 brush 6580明确为局部坐标而非普通舱门绝对平面，顶面H=.75，宽7.5m。用现有S-only BSP接口显式原source位置（非门delta）、原assembly一次变换及真实9 brush，按原始initial→首站及60.810155m循环隔离410姿态、25合法乘载点/姿态共10250精确高度样本，最大误差0，车体内正阻挡/站立净空/错域负例/非法位移不改状态/退租0。1/1测试及tsc PASS，c-d-fixed-cargo-lift-path.json。原probe仍有未认证dock、plate部署权威未绑，未签全船扫掠、客运或实游；A17的3 lift motion-contract HOLD维持（model5已有局部路径组件补证、仍欠完整乘客/泊位契约），model6/7依旧缺独立motion record。
 
+### 接任 AB 任务号对账（当前证据截点 4c13ad88b）
+原61项及C长期池门槛不删，以下仅C职责子门。D权威、Q1/Q2固定素材及真机缺口不计作C已验。PARTIAL不等于收工。合批实际运行 runtime/schema/compiler/Q1旧捕获/固定D各项/预算 109/109 PASS，A17 --check、锁版tsc、diff-check PASS；保留未跟踪源资产。
+
+| ID | owner / 当前状态 | 实际证据 | 依赖与下一道门 |
+|---|---|---|---|
+| A01 | C VERIFIED | f884761e 正常接任、每包推送 | 保持原分支和冻结资产 |
+| A02 | C PARTIAL | 原761入口图/39资产12块6域；Q1两原捕获回归 | Q1新固定源、760源逐条归属及全旧域六态 |
+| A11 | C PARTIAL | 7ec378658、387074394、d9ec6fb8d、b0aa4b23a | 9结构源可达面/层与真实障碍选择；旧路径 |
+| A12 | C PARTIAL | e2c8a028e 50源1184放置分类 | 真实Host源语义、连续扫掠及全路径 |
+| A13 | C PARTIAL | a469a527b 59 BSP、56组件；4c13ad88b货梯 | model6/7运动契约、真实舱段/机库/泊位 |
+| A14 | C PARTIAL | C25门、D16 BSP门/50闭叶、货梯实际源轨迹 | D权威开门/扫掠/占用及交通上下客、2门槛/2dock |
+| A15 | C PARTIAL | 公共事务、取消、作用域、回滚及94块浏览器证据 | D唯一Host真实多owner/层与跨域回滚 |
+| A16 | C PARTIAL | 冻结94/四替代owner、D源身份、依赖pin | 唯一Host跨版本与旧源接驳，不自行换正式选件 |
+| A17 | C PARTIAL | 9ccbe2458 175矩阵确定性、145组件/14视觉/16 HOLD | 固定D实际V/S/P/N消费，保持未准入资源关闭 |
+| A31 | C PARTIAL | UW-WP v3 195室/178门户 | 4未解析边界；天空/BSP/空间图同调度 |
+| A32 | C PARTIAL | 双工作集/预测预算与保护源 | 独立S/N及D跨域事务联验 |
+| A33 | C VERIFIED（公共组件） | 独立消费者/代际/取消、真实纹理恢复和释放 | A84全Host长跑另验 |
+| A34 | C PARTIAL | ce181d6a1 等物理键、去重/编码与解码后GPU估算 | 预解码峰值及总CPU/GPU实际资源预算 |
+| A35 | C PARTIAL | 既有预算队列真实实例化、terrain Worker、真实V/S准入 | decode/upload/dispose实际分段与stage观测 |
+| A36 | C PARTIAL | Cosmos IDB损坏重建/精确键/恢复 | D HTTP及移动端拒绝，CPU/GPU实测 |
+| A37 | C PARTIAL | 100+15 HLOD、P01 12父、实际混合LOD | Host实用SSE、跨区域/远舰策略 |
+| A38 | C PARTIAL | C五域UW-WP、Cosmos V/S | 其余旧域及D图/PVS/空间单调度消费 |
+| A39 | C PARTIAL | 独立限额拒绝/回滚/恢复 | 同设备PC/手机档、D失焦恢复 |
+| A41 | C PARTIAL | 原FrameSampler真实backend/未知null | 真实硬件与GPU配对 |
+| A42 | C PARTIAL | AB既有shader观测、隔离渲染回归 | 三冷三热同候选、真实compile/upload |
+| A43 | C PARTIAL | 实例化109组、HLOD 115+P01、Meshopt实际消费 | 旧森林/住宅/酒馆真实Host对照 |
+| A44 | C PARTIAL | UV2真实采样及像素恢复首件 | 其余区域真实烘焙和天气/动态光照 |
+| A45 | C PARTIAL | verified GLB/glTF/PNG与Meshopt、共享释放 | 全选件Host及首入/实际GPU带宽 |
+| A46 | C PARTIAL | 原本地诊断与stage/lease/资源计数 | 同Host慢帧归因/开关开销 |
+| A48 | C/D PARTIAL | HLOD/instancing/lightmap原画面保持 | D环境状态与完整旧新路线 |
+| A51–54 | C/D/Q1 PARTIAL | 保留原G1、旧资源和坡/踏步证据 | 旧酒馆、陨坑栅栏、后山、缆车的实际源/Host回执 |
+| A55 | C/D PARTIAL | 94闭合块286路线、四替代隔离 | 旧井/返程/原墙实际源owner与合法跨域 |
+| A56–59 | C/D/Q1 PARTIAL | 旧源账、D固定源组件审查 | 镜湖、原天空/未央、六旧外星完整V/S和旧入口 |
+| A61 | C/D PARTIAL | 9块322实例、D固定候选已挂载 | 原井双向和双访客权限 |
+| A62 | C/D PARTIAL | 387074394 全94原路线；af24ba210 四开口隔离 | 旧入口、活动/跨域/返程、开口互斥源替换 |
+| A66 | C/D PARTIAL | C选择和依赖SHA、A17源矩阵 | 全域单一选择及D/Q1/Q2固定回执 |
+| A71 | C/D PARTIAL | C17实际GPU混合LOD/缓存/地形S、X02独立栈道 | X02旧地形端点及D星域/返航真实消费 |
+| A81–82 | C/D BLOCKED（联合门） | 局部物理/运行时证据已交 | 依赖A51–59/A66与D实际玩法、双访客、全域六态 |
+| A83 | C/D EXTERNAL_PENDING | SwiftShader只作功能/像素证据 | RTX4060/手机真机三冷热、60s及5次往返 |
+| A84 | C/D PARTIAL | C资源退出0/设备恢复/预算局部 | 64总在线、长跑、网络恢复由唯一Host联验 |
+| A85 | C/D WAIT | 未冻结联合release candidate | A81–84未过 |
+| A86 | 总控 HOLD_RELEASE | 未操作发布 | 仅用户显式许可 |
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
