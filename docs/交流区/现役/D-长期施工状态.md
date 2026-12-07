@@ -155,3 +155,31 @@
 - D-A03原天空核心视觉首件：从固定原捕获SHA6efec6…唯一路径root368提取子树，去其余capture根，保333 nodes/197 meshes/279 mesh nodes/156材质/11内嵌纹理/52实例化/3灯/785原binary views，所有变换及可达bufferView逐字节相同；原9576076B→8319756B，GLB437d2ba8…，原闭门节点1。唯一Host走ContainerRegistry固定V pin实际WebGPU draw，279组件/279mesh instances/5694变化像素；0残留/0额外相机/0 sky mounted/town rev0/0 page errors，run-f2f13c… scratch_removed；完整TS1230文件0，server TS+source graph test过。交C直接复用`public/models/world-v4/sky/original-core-r1/original-core.glb`的V，仍需精确原岛支持、遮挡、闭门与轨迹S，`original-core-visual-actual-host-receipt.json`仅V证据，未授权或宣称可走。
 - 收C稳定406b11ce6（0bba5830a已推），四替代开口、286原候选路线、175固定D源组件审查145通过/14视觉/16 HOLD、model5真实货梯410姿态10250采样；不将组件审查当准入。D-A05/A48环境：复用原clock/weather/night stores与原sky/region field，当前连接快照/相位过期/旧clock echo拒绝，仅已ready的town已知露天区域，6帧采样实际PC camera clear/ambient/fog，诊断会话/非town/室内/未认证/仪式不改原基线；不新建灯或天气权威、不改物理/权限。9/9原与新协议，1240文件0 TS诊断+server tsc。原真实mounted Node双游客浏览器WebGPU，原clear-snow同startedAt、day→dusk、两客户端实际linear fog、4.125m键盘走、远端同步、触屏跳0.795m落地、输入释放/无pilot违规，0 page/HTTP errors。run-894140c… PASS66.234s、证据SHAa8841e10…、1509模块4.94s、scratch_removed=true。`d-town-environment-host-receipt.json`。尚无完整雪粒/风力/音效、storm实游、全域室内/仪式/真机FPS。
 - 收C c0410678b/de4e931ea（92866e015/f2e717905已推）：酒馆原18V/36341S独立42.1m；镜湖原360视觉实例/188 collider、1262冰面采样、纠正原S坐标，独立13.1m接近及返程。D-A02/A51实际唯一Host真实键盘广场→酒馆→上层21.4m→下层16.9m→广场，六个C固定内部路点均grounded、真实Node原world-domain-foot回显同脚位（上层165.61/235.14/21.4，version233），无测试传送或改权限。原双访客WS/E钟楼/聊天/跳跃/断线/POLL整套1/1 PASS 106.968s；run-596aa64235324860844cc0b88d0c197b，upper SHA d3f11d43722934fdfbef69e224fe2bef98221b6055d084e6282341e89dea5de4，往返 SHA b347cfee0114d9d0e1cdbc76416e8d2fd4cb8b9a150de5bef3b90c608382280d，bell SHA d84e5f7f7dfffabf63eed831a4dd2c48b58b0c94a5501b7234c27ea85a58fa5a，scratch_removed/cleanup_verified=true；1243文件0诊断。镜湖C隔离路证尚非实际Host进入/虎雕玩法；酒馆非全部原活动。
+
+## 2026-12-07 本轮收工门复核（覆盖旧表中已过时的 WAIT_APPROVAL，历史证据不改）
+- 收 C b6291c620（e9df91749 已推）：冰宫前庭及滑道原frame、2 V/150 S/8面、402采样最大误差0.526mm、98帧12.14m/0阻挡/0残留。仍非D真实宿主入域或虎雕活动。
+- D-A05/A76/A84：原实际Node+FormalPresence 2/8/16/64，64级56 WS/8 POLL，实际60.353s，31394发送/31339位置回执（99.82%，不将采样边界55差额断言为丢包），9342快照、WS/POLL快照间隔P95 452.51/577.37ms、POLL HTTP headers P95 43.11ms、出口估算P95 369988.8 B/s、max 444980.4 B/s，65th HTTP503、同持久身份恢复、errors=[]；run-a0eed08a1ad24880aacb998b0be80a86 PASS125.404s、完整原证据SHA abe6390976fb151a57aa2184225946c5a00de357f3eab6c491d78d832966e354、scratch_removed/cleanup_verified=true；完整指标固定 d-a05-full-window-20261207-receipt.json。仅localhost合成协议客户，非64人浏览器、独立server CPU、真实跨域宇宙20Hz/FPS。
+- D03/D06/A57源缺口定向处理：固定原core GLB SHA437d2ba8...，提取node29原环岛地面576三角与node157原星台solid-door-surface 12三角，保所有原坐标及唯一world ENH frame，sidecar SHA b09aa4fbfbf68a62648413d3a8486471fafe79b73b27adb48377d9c6931bf7f0；复用C parseCollisionSidecar/toSupportColliders/SupportIndex，六个原权威脚点H750支持、中心井口/虚假review落点/远处拒绝、闭门挡住而接近点不挡、错域拒绝及release后清零，3/3通过、原源字节重放通过、1245文件0诊断/server tsc。原选件不变，未注册可进入域。交C继续合真实edge capsule/rails、tree及住宅精确阻挡、tower polar tread/deck、hall楼梯及真实入口闭包；不得用本partial sidecar直接作为完整S。文件 original-core-surface-review.{json,collision.json}。
+
+|继承任务（D侧）|本轮最终状态|证据与仍缺的硬门|
+|---|---|---|
+|A03|VERIFIED_CANDIDATE_HOST|唯一PlayCanvas+原Node真实启闭、多轮受管浏览器；生产保持原入口|
+|A21/A22/A23|PARTIAL|旧WS/POLL/12B、事务、恢复、版本拒绝及测试；真实新域合法入口与回程、sky跨frame尚未通过|
+|A24/A25/A26/A27|PARTIAL|原bell、走路/触控、天气、原运输/驾驶协议与耐久恢复；15/25/189活动全绑定、音频/梦境及实际交通V/S、全域旧存档往返缺|
+|A47/A48|PARTIAL|原RUM隔离sink、实际town天气与昼夜；全域原画风、透明及天气/音效未终验|
+|A51|PARTIAL_ROUTE_VERIFIED|真实广场→酒馆H16.9→上层H21.4→原路返回，六点原服务器回显；原酒馆/市场/博物馆等完整活动未全验|
+|A52/A53/A54|BLOCKED_SOURCE_AND_HOST|原Node前后山seam已认证，原缆车协议真实受理；旧西区/栅栏/山缝/缆车V/S真实玩家双向缺|
+|A55|PARTIAL_CLOSED|C94/3533已逐批真实单Host，原井/返程/层间权威有回执，缺实际旧入口V/S及候选双向入域|
+|A56|PARTIAL_SOURCE|C镜湖/冰宫精确源与独立实走已收件，缺唯一Host真实虎雕活动/闭门/往返|
+|A57|PARTIAL_SOURCE|原sky core V真实渲染、原turf和closed gate精确三角；原星台/tower全S与真实飞行落点、返程未通过|
+|A58/A59|BLOCKED_SOURCE_AND_HOST|原运输协议/旧六域保护已有，旧主环/五舱/合法入返与六旧域实游未完成|
+|A63/A64/A65/A66|PARTIAL_CLOSED|天空8块174、未央33/45封闭实挂、704/2537/813固定内容，C源审查145 pass/14 V-only/16 HOLD；完整12未央体阻挡及新旧入口、全域选件冻结缺|
+|A71|PARTIAL|C17单地形与D纯IR实证、旧锚保护，尚无真实世界舰船/地形provider同步租约|
+|A72/A73/A74/A75|PARTIAL_ALGORITHM|同泊X01真实源离线154284 tick、D22战斗reducer/回读；未接唯一Node实际舰员/驾驶/出返港/降落/战斗/奖励，不授权限|
+|A76/A84|PARTIAL_NETWORK_VERIFIED|60s 64实际协议连接、限额、耐久恢复，实际device loss回归；非宇宙权威20Hz、跨域双访客、真机FPS|
+|A81/A82|BLOCKED|旧五P0与全新域六态/真实回程未闭合，不用离线证据代替|
+|A83|EXTERNAL_PENDING|RTX4060与真手机冷/热60秒/5往返尚缺，SwiftShader/headless非真机签收|
+|A85|BLOCKED|依赖前门；本轮仅冻结阶段证据，不称发布候选|
+|A86|HOLD_RELEASE|没有部署、迁移真实存档、主干合并或新增正式权限|
+
+D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKED_APPROVAL；D23/24仅实际封闭准备，D25/26为固定源与纯模块验收，D27外部性能与完整实际宿主待验。当前新区域完整玩家合法进入→活动→返回验收数仍0，旧town与酒馆实际路线通过。收工判定 NOT_READY：实际入域/权威/全量玩法及真机仍缺，不能申报80%或100%最终完成。原历史未跟踪文件保留，所有新增工作仅D自有分支提交。
