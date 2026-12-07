@@ -4,6 +4,7 @@ import type { CompiledRegistry } from './domain-loader';
 import type { PartitionManifest } from './world-partition';
 import type { HlodManifest } from '../rendering/static-hlod';
 import {validateLightmapSpec,type LightmapGroup} from '../rendering/static-lightmap';
+import {validateDynamicBlocker,type DynamicBlockerSpec} from './dynamic-blocker';
 
 export interface CandidateEnvelope {
   schemaVersion: 1;
@@ -95,4 +96,17 @@ export async function loadCandidateLightmap(pin:{uri:string;sha256:string},envel
   if(group.members.length!==1||group.dependencyHash!==group.lightmap.sourceReceiptSha256||!envelope.chunkIds.includes(group.chunkId))throw Error('lightmap candidate mismatch');
   return group;
  });
+}
+/** Source-pinned endpoint candidates only. Authority remains the host. */
+export async function loadCandidateDynamicBlockers(pin:{uri:string;sha256:string},envelope:CandidateEnvelope,
+ options:{signal?:AbortSignal;fetchBytes?:typeof fetchBytes}={}):Promise<DynamicBlockerSpec[]>{
+ const m=await verified(pin.uri,pin.sha256,undefined,options.fetchBytes??fetchBytes,options.signal) as {schemaVersion:number;candidateOnly:boolean;authority:string;selectionId:string;registrySha256:string;rows:DynamicBlockerSpec[]};
+ if(m.schemaVersion!==1||m.candidateOnly!==true||m.authority!=='none'||m.selectionId!==envelope.selectionId||m.registrySha256!==envelope.registrySha256||!Array.isArray(m.rows))throw Error('dynamic blocker selection mismatch');
+ const seen=new Set<string>();
+ for(const r of m.rows){
+  validateDynamicBlocker(r);
+  if(seen.has(r.instanceId)||!envelope.chunkIds.includes(r.chunkId)||!envelope.domains.includes(r.domainId))throw Error('dynamic blocker owner mismatch');
+  seen.add(r.instanceId);
+ }
+ return m.rows;
 }

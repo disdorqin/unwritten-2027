@@ -28,6 +28,7 @@ import {WorldPartitionIndex,type PartitionManifest} from './world-partition';
 import {WorksetBudget,type WorksetBudgetLimits,type WorksetReservation,type WorksetResource} from './workset-budget';
 import {createHlodLease,verifyHlodBytes,validHlodHash,validHlodUri,type HlodGroup,type HlodLease,type OwnedHlodLease} from '../rendering/static-hlod';
 import {bindStaticLightmap,validateLightmapSpec,type LightmapGroup,type LightmapLease,type BoundLightmap} from '../rendering/static-lightmap';
+import {validateDynamicBlocker,type DynamicBlockerSpec,type DynamicBlockerState,type DynamicBlockerBinding} from './dynamic-blocker';
 
 export interface CompiledAsset {
   assetId: string;
@@ -168,6 +169,13 @@ interface SidecarCacheEntry {
 
 const MAX_RESOLVED_SIDECAR_CACHE_ENTRIES = 64;
 
+interface DynamicBlockerRecord {
+ spec:DynamicBlockerSpec;
+ state:DynamicBlockerState;
+ revision:number;
+ colliders:SupportCollider[];
+ poses:Record<'open'|'closed',SupportCollider[]>;
+}
 interface ChunkSlot {
   chunk: CompiledChunk & { assets: CompiledAsset[] };
   state: ChunkState;
@@ -178,6 +186,7 @@ interface ChunkSlot {
   error?: string;
   lastLod: number;
   retryAfterMs: number;
+  dynamicBlockers?:Map<string,DynamicBlockerRecord>;
 }
 
 function joinUrl(base: string, uri: string): string {
@@ -565,6 +574,46 @@ export class DomainLoader {
     } catch (error) { release(); throw error; }
   }
 
+  /** Prepare discrete real V/S endpoints for a selected dynamic blocker.
+   * Source pose is retained until an explicit accepted state is applied.
+   * The chunk owns the binding; unmount invalidates every old handle. */
+  async prepareDynamicBlocker(spec:DynamicBlockerSpec,signal?:AbortSignal):Promise<DynamicBlockerBinding>{
+    spec=structuredClone(spec);validateDynamicBlocker(spec);signal?.throwIfAborted();
+    const slot=this.slots.get(spec.chunkId),tier=slot?.mounted;
+    if(!slot||!tier||slot.state!=='mounted'||slot.inFlight||slot.chunk.domainId!==spec.domainId||slot.dynamicBlockers?.has(spec.instanceId))throw Error('dynamic blocker chunk unavailable');
+    const i=slot.chunk.instances.find(i=>i.instanceId===spec.instanceId),a=slot.chunk.assets.find(a=>a.assetId===spec.assetId);
+    if(!i||!a||i.assetId!==a.assetId||a.kind!=='dynamic-interactive'||a.collision.supportRequired||a.collision.sha256!==spec.collisionSha256
+     ||a.visual.lods.find(l=>l.level===0)?.sha256!==spec.sourceVisualSha256||stableRecord(i.transform)!==stableRecord(spec.sourceTransform))throw Error('dynamic blocker source identity mismatch');
+    const source=tier.colliders.filter(c=>c.instanceId===i.instanceId);
+    if(!source.length||source.some(c=>c.walkable)||tier.supportSurfaces.some(s=>s.instanceId===i.instanceId))throw Error('dynamic blocker is not blocker-only S');
+    const scope={domainId:spec.domainId,roomId:i.roomId??slot.chunk.roomId,layerId:i.layerId??slot.chunk.layerId};
+    const poses={} as DynamicBlockerRecord['poses'];
+    for(const state of ['open','closed'] as const){
+      const r=await this.resolveSupport(a,i.instanceId,spec.poses[state],scope,slot.chunk.sidecarBaseUrl??this.defaultSidecarBaseUrl);
+      if(r.floors.length||r.surfaces.length||r.truncated||r.blockers.length!==source.length)throw Error('dynamic blocker S topology mismatch');
+      poses[state]=r.blockers.map(c=>({...c,domainId:spec.domainId,chunkId:spec.chunkId,instanceId:spec.instanceId}));
+      if(poses[state].some((c,j)=>c.id!==source[j].id))throw Error('dynamic blocker S identities changed');
+    }
+    signal?.throwIfAborted();
+    if(slot.mounted!==tier||slot.state!=='mounted'||slot.inFlight||slot.dynamicBlockers?.has(i.instanceId))throw Error('dynamic blocker prepare superseded');
+    const record:DynamicBlockerRecord={spec,state:'source',revision:-1,colliders:source,poses};
+    const records=slot.dynamicBlockers??=new Map();records.set(i.instanceId,record);
+    const valid=()=>!!slot.mounted&&slot.dynamicBlockers?.get(i.instanceId)===record;
+    return {instanceId:i.instanceId,get state(){return record.state},get revision(){return record.revision},valid,
+      setStateFromAuthority:(state,revision)=>{
+        if(!valid()||slot.inFlight||slot.state!=='mounted'||!['open','closed'].includes(state)||!Number.isSafeInteger(revision)||revision<0||revision<record.revision)return false;
+        if(revision===record.revision)return state===record.state;
+        const mounted=slot.mounted!,root=mounted.roots.find(r=>r.name===i.instanceId);
+        if(!root)return false;
+        const old=record.colliders,next=record.poses[state];
+        if(old.some(c=>!mounted.colliders.includes(c))||!this.deps.support.replaceOwnedColliders(old,next))return false;
+        try{this.applyTransform(root,record.spec.poses[state])}
+        catch{this.deps.support.replaceOwnedColliders(next,old);this.applyTransform(root,record.state==='source'?i.transform:record.spec.poses[record.state]);return false}
+        for(let j=0;j<old.length;j++)mounted.colliders[mounted.colliders.indexOf(old[j])]=next[j];
+        record.colliders=next;record.state=state;record.revision=revision;return true;
+      }};
+  }
+
   /** Optional exact static parent V. An explicit warm callback must certify
    * draw readiness before selection; it may render the staged parent during
    * an isolated loading frame. All original semantic roots and S stay live.
@@ -764,7 +813,8 @@ export class DomainLoader {
       if (slot.mounted) {
         const semantic = createSemanticRoot(inst.instanceId);
         semantic.visual.addChild(visual);
-        this.applyTransform(semantic.root, inst.transform);
+        const dynamic=slot.dynamicBlockers?.get(inst.instanceId);
+        this.applyTransform(semantic.root,dynamic&&dynamic.state!=='source'?dynamic.spec.poses[dynamic.state]:inst.transform);
         staged.roots.push(semantic.root);
         staged.entities.push(semantic.root, semantic.visual, semantic.collider, semantic.effect, visual);
         if (++stagedInstances % this.maxInstancesPerFrame === 0) await this.yieldFrame();
@@ -1004,6 +1054,7 @@ export class DomainLoader {
       this.releaseTier(slot.mounted);
       slot.mounted = undefined;
     }
+    slot.dynamicBlockers?.clear();
     slot.state = 'unloaded';
     slot.lastLod = -1;
     return true;

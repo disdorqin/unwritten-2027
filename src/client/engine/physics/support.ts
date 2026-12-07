@@ -319,6 +319,22 @@ export class SupportIndex {
     this.index.insert(collider.id, collider.footprint, collider);
   }
 
+  /** Replace exact current placement-owned collider objects together. The
+   * expected references are lease identity, not just a matching string ID.
+   * No caller can overwrite a different owner or a stale geometry revision. */
+  replaceOwnedColliders(expected:readonly SupportCollider[],next:readonly SupportCollider[]):boolean{
+    if(!expected.length||expected.length!==next.length||new Set(expected.map(c=>c.id)).size!==expected.length)return false;
+    const identity=(c:SupportCollider)=>JSON.stringify([c.id,c.canonicalId,c.sourceCanonicalId,c.domainId,c.chunkId,c.instanceId,c.roomId,c.layerId,c.walkable]);
+    for(let i=0;i<expected.length;i++){
+      const a=expected[i],b=next[i],f=b.footprint;
+      if(this.index.value(a.id)!==a||identity(a)!==identity(b)||![f.west,f.east,f.south,f.north,b.bottomH,b.topH].every(Number.isFinite)
+       ||f.west>f.east||f.south>f.north||b.bottomH>b.topH||b.polygon?.some(p=>!p.every(Number.isFinite)))return false;
+    }
+    let applied=0;
+    try{for(const c of next){this.insert(c);applied++}return true}
+    catch{for(let i=0;i<applied;i++)this.insert(expected[i]);return false}
+  }
+
   remove(id: string): boolean {
     const c = this.index.value(id);
     if (c) {

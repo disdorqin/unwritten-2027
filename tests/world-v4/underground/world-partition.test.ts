@@ -133,6 +133,21 @@ test('UW-WP v3 recovers exact selected S zones and physical seams, not authoriza
  }
  console.log('C_PARTITION_V3 '+JSON.stringify({samples,closed,sourceOpen,walked}));
 });
+test('dynamic blocker replacement requires the exact currently owned collider objects',()=>{
+ const s=new SupportIndex();
+ const a={id:'a',canonicalId:'a',sourceCanonicalId:'asset:a',domainId:'d',chunkId:'c',instanceId:'door',footprint:{west:0,east:1,south:0,north:1},topH:2,bottomH:0,walkable:false};
+ const b={...a,id:'b',canonicalId:'b',sourceCanonicalId:'asset:b',instanceId:'other'};
+ s.insert(a);s.insert(b);
+ const moved={...a,footprint:{west:4,east:5,south:0,north:1}};
+ assert.equal(s.replaceOwnedColliders([structuredClone(a)],[moved]),false);
+ assert.equal(s.replaceOwnedColliders([a,b],[moved,{...b,instanceId:'bad'}]),false);
+ assert.ok(s.bodyBlocked({east:.5,north:.5,standH:0,radius:.27,domainId:'d'}));
+ assert.equal(s.replaceOwnedColliders([a],[moved]),true);
+ assert.equal(s.replaceOwnedColliders([a],[a]),false);
+ assert.ok(s.bodyBlocked({east:4.5,north:.5,standH:0,radius:.27,domainId:'d'}));
+ assert.equal(s.size,2);
+ assert.equal(s.replaceOwnedColliders([moved],[a]),true);assert.equal(s.size,2);
+});
 test('UW-WP rejects an invalid portal before mutating the room index',()=>{
  const index=make(),bad=structuredClone(manifest);
  bad.portals[0].a.chunkId='missing';assert.throws(()=>index.attach(bad),/invalid partition portal/);
