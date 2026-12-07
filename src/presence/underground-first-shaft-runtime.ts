@@ -128,6 +128,14 @@ export function createUndergroundFirstShaftRuntime(host:Host){
   }
   const runtime:MountedUndergroundRuntime={
     protectedArrival:arrival,
+    protectedDepartures(c){
+      if(c.domainId!==SURFACE||durable.receipt||durable.lastTripId===Number.MAX_SAFE_INTEGER||!entry.pendingFirstFall(c.principalId)||!finite(c.foot)||!Number.isFinite(c.foot.yaw)||
+       !port.supportsDeparture({playerId:c.principalId,domainId:SURFACE,east:c.foot.east,north:c.foot.north,height:c.foot.height}))return [];
+      const t=(port.depthLine-c.foot.height)/(port.pool.height-c.foot.height);
+      const crossing={east:c.foot.east+(port.pool.east-c.foot.east)*t,north:c.foot.north+(port.pool.north-c.foot.north)*t,height:port.depthLine};
+      if(t<=0||t>=1||!host.isFirstFallPool(port.pool)||!host.isDepthLineCrossing(crossing,'down'))return [];
+      return [{kind:'first-shaft',mode:'board',targetDomain:MINE,foot:{east:port.pool.east,north:port.pool.north,height:port.pool.height,yaw:c.foot.yaw},expectedRevision:durable.revision}];
+    },
     action(context:UndergroundContext,intent:unknown){
       if(context.domainId!==SURFACE||!intent||typeof intent!=='object')return false;
       acceptedFeet.set(context.principalId,{playerId:context.principalId,domainId:context.domainId,

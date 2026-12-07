@@ -100,6 +100,10 @@ export function composeMountedUndergroundRuntimes(...items:readonly (MountedUnde
   disconnect:p=>{for(const r of runtimes)r.disconnect?.(p);},
   recoveryLanding(c,t){for(const r of runtimes){const p=r.recoveryLanding?.(c,t);if(p)return p;}},
   transportLanding(c,t){for(const r of runtimes){const p=r.transportLanding?.(c,t);if(p)return p;}},
+  protectedDepartures(c){
+   if(runtimes.some(r=>r.blocksMotion(c)))return [];
+   return runtimes.flatMap(r=>r.protectedDepartures?.(c)??[]);
+  },
   protectedArrival(c){
    const owners=runtimes.filter(r=>r.blocksMotion(c));
    if(owners.length!==1)return;

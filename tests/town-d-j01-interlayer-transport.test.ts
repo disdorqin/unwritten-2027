@@ -58,7 +58,7 @@ test('actual interlayer cabin: authenticated WS, durable trip, premature denial,
   const b=Buffer.alloc(RECORD_BYTES);b.writeUInt16LE(Math.round(p.east*100),2);b.writeUInt16LE(Math.round(p.north*100),4);b.writeUInt16LE(Math.round(p.height*100),6);b.writeUInt16LE(seq,10);ws!.send(b);
  }
  const runtime=()=>frames.filter(f=>f.kind==='underground-runtime').at(-1)?.state;
- function depart(revision:number,targetDomain:string,sequence:number){ws!.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence,intent:{action:'lift',operation:'depart',targetDomain}}));}
+ function depart(revision:number,targetDomain:string,sequence:number,expectedDeparture?:unknown){ws!.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence,intent:{action:'lift',operation:'depart',targetDomain},...(expectedDeparture?{expectedDeparture}:{})}));}
  async function cross(targetDomain:string,requestId:string){ws!.send(JSON.stringify({type:'event',kind:'world-domain-transfer',targetDomain,requestId}));return wait(()=>frames.find(f=>f.requestId===requestId));}
  try{
   await boot();const cookie=await seed(upper.domainId,upper.foot),other=await seed(upper.domainId,upper.foot);
@@ -66,8 +66,13 @@ test('actual interlayer cabin: authenticated WS, durable trip, premature denial,
   sendPose(upper.domainId,upper.foot,1);await wait(()=>frames.find(f=>f.type==='world-domain-foot'));
   const first=await wait(()=>runtime()?.lift?.lowerOpeningCertified?runtime():undefined);assert.equal(first.lift.receipt,undefined);assert.deepEqual(first.protectedMotion,{locked:false,arrival:null});
   assert.equal((await cross(lower.domainId,'lift-no-receipt-01')).kind,'rejected');
-  depart(1,lower.domainId,1);
-  const accepted=await wait(()=>runtime()?.lift?.receipt);assert.equal(accepted.travelMs,25000);assert.deepEqual(runtime().protectedMotion,{locked:true,arrival:null});
+  const offer=first.departures.find((a:any)=>a.kind==='lift');assert.equal(offer.mode,'board');assert.equal(offer.targetDomain,lower.domainId);
+  assert.ok(Math.hypot(offer.foot.east-lower.foot.east,offer.foot.north-lower.foot.north,offer.foot.height-lower.foot.height)<.001);
+  depart(1,lower.domainId,1,{...offer,mode:'call'});
+  const denied=await wait(()=>runtime()?.departureAck?.sequence===1?runtime():undefined);
+  assert.equal(denied.departureAck.accepted,false);assert.equal(denied.lift.receipt,undefined);
+  depart(1,lower.domainId,2,offer);
+  const accepted=await wait(()=>runtime()?.lift?.receipt);assert.equal(accepted.travelMs,25000);assert.deepEqual(runtime().protectedMotion,{locked:true,arrival:null});assert.deepEqual(runtime().departureAck,{sequence:2,domainRevision:1,accepted:true});assert.deepEqual(runtime().departures,[]);
   assert.equal((await cross(lower.domainId,'lift-too-early-01')).kind,'rejected');
   now+=10000;await close();await boot();
   const otherHello=await connect(other);assert.equal(otherHello.worldRevision,1);
@@ -83,7 +88,8 @@ test('actual interlayer cabin: authenticated WS, durable trip, premature denial,
   const landed=await cross(lower.domainId,'lift-arrive-0001');assert.equal(landed.kind,'accepted',JSON.stringify(landed));
   assert.equal(landed.revision,2);assert.deepEqual(landed.landing,preview.foot);
   assert.ok(Math.hypot(landed.landing.east-lower.foot.east,landed.landing.north-lower.foot.north,landed.landing.height-lower.foot.height)<.001);
-  depart(2,upper.domainId,1); // stale sequence is rejected only within connection
+  const returnOffer=await wait(()=>runtime()?.departures?.find((a:any)=>a.kind==='lift'&&a.targetDomain===upper.domainId));
+  depart(2,upper.domainId,1,returnOffer); // new connection, original sequence starts fresh
   const up=await wait(()=>{const r=runtime()?.lift?.receipt;return r&&r.id>accepted.id?r:undefined;});
   assert.equal(up.fromDomain,lower.domainId);
   now+=25000;

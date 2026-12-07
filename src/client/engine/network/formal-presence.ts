@@ -44,6 +44,7 @@ import {
 import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
 import { createCableTransportBridge } from './cable-transport-bridge';
 import { createUndergroundMotionBridge } from './underground-motion-bridge';
+import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../shared/underground-protected-wire';
 import type { CableRideAction,CableRideLine,CableRideCabin } from '../../../shared/cable-ride';
 import { createLegacyTransportBridge, sameProtectedArrival, type LegacyTransportIntent, type ProtectedArrival } from './legacy-transport-bridge';
 import { defaultPresenceWorldDomains, validatePresenceWorldDomains, worldFootToPresenceLocal, presenceLocalFootToWorld } from '../../../../src/presence/world-domain-registry';
@@ -112,6 +113,7 @@ export interface FormalPresenceOptions {
   allowCableRide?(action:CableRideAction,line:CableRideLine,cabin:CableRideCabin):boolean;
   /** True only for the exact staged target V/S lease owned by the host. */
   allowProtectedArrival?(arrival: ProtectedArrival): boolean;
+  allowUndergroundDeparture?(offer:UndergroundDepartureOffer):boolean;
 }
 
 export interface WebSocketLike {
@@ -275,6 +277,13 @@ export class FormalPresenceClient {
   get legacyTransportControlOwner() { return this.cable.locked()?undefined:this.legacyTransport.controlOwner(); }
   get legacyTransportStreamPoint() { return this.cable.locked()?this.cable.streamPoint():this.legacyTransport.streamPoint(); }
   get protectedArrival() { return this.cable.locked()?undefined:this.undergroundMotion.locked()?this.undergroundMotion.arrival():this.legacyTransport.arrival(); }
+  get undergroundDepartureOffers(){return this.legacyTransportLocked?[]:this.undergroundMotion.departures();}
+  requestUndergroundDeparture(offer:UndergroundDepartureOffer):boolean{
+    if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.legacyTransportLocked||
+      !this.knownDomains.has(offer.targetDomain)||!this.undergroundDepartureOffers.some(a=>sameUndergroundDeparture(a,offer))||
+      this.options.allowUndergroundDeparture?.(offer)!==true||!this.sendPose(0,true))return false;
+    return this.undergroundMotion.request(offer,message=>this.sendEvent(message));
+  }
   requestCableRide(action:CableRideAction,line:CableRideLine,cabin:CableRideCabin){
     const allowed=this.haveId&&this.guestHandshake.mode()==='persistent'&&!this.transfer.pending()&&!this.legacyTransport.locked()&&!this.undergroundMotion.locked()&&this.options.allowCableRide?.(action,line,cabin)===true;
     const ready=allowed&&action==='board'&&!this.cable.locked()&&this.sendPose(0,true);
@@ -606,7 +615,7 @@ export class FormalPresenceClient {
     if(!this.cable.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.cableRideSupported===true,message.cableRide,this.restoredFoot)){this.recoverAuthority();return;}
     this.haveId = true;
     this.undergroundMotionSupported=message.persistentGuest===true&&message.undergroundMotionSupported===true;
-    this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported);
+    this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported,true);
     if(this.cable.locked()||this.undergroundMotion.locked())this.publishReady=false;
     this.legacyTransport.join(this.domain, this.domainRevision, this.protectedTransportDomains.has(this.domain));
     this.selfId = id;
@@ -698,7 +707,7 @@ export class FormalPresenceClient {
 
   update(dt: number): void {
     if (!this.socket && !this.poll) return;
-    if(this.haveId && this.legacyTransport.needsRecovery()) {
+    if(this.haveId && (this.legacyTransport.needsRecovery()||this.undergroundMotion.needsRecovery())) {
       this.publishReady=false;
       this.recoverAuthority();
       return;

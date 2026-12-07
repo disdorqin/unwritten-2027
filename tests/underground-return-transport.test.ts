@@ -9,6 +9,7 @@ test('shared cage serializes two guests and recovers receipts',async()=>{
  const make=()=>createReturnShaftTransport({store:{load:()=>saved,save:r=>{saved=structuredClone(r)}},now:()=>now,checkpoint:id=>checkpoints.get(id),eligible:()=>true,departure:()=>true,landing:d=>d==='west'?upper:lower,blocksSurface:()=>false});
  let t=make();const c=(id:string)=>({principalId:id,domainId:'underground/mine',domainRevision:2,foot:lower,now});
  const depart={action:'return-shaft',operation:'depart',expectedRevision:0};
+ assert.deepEqual(t.runtime.protectedDepartures?.(c(p)),[{kind:'return-shaft',mode:'board',targetDomain:'west',foot:upper,expectedRevision:0}]);
  assert.equal(await t.runtime.action(c(p),depart),true);assert.equal(await t.runtime.action(c(q),depart),false);
  t=make();assert.ok(t.snapshot(c(p))?.ownRide);assert.ok(!t.snapshot(c(q))?.ownRide);
  const req={playerId:'1',principalId:p,requestId:'return-trip',sourceDomain:'underground/mine',sourceRevision:2,acceptedPose:lower,targetDomain:'west'};
@@ -23,6 +24,7 @@ test('shared cage serializes two guests and recovers receipts',async()=>{
  checkpoints.set(p,{domain:'west',revision:3,foot:upper});t.runtime.tick?.();
  assert.equal(t.runtime.protectedArrival?.(c(p)),undefined);
  const s=t.snapshot(c(q))!;assert.equal(s.dock,'west');assert.equal(s.callReady,true);
+ assert.deepEqual(t.runtime.protectedDepartures?.(c(q)),[{kind:'return-shaft',mode:'call',targetDomain:'west',foot:upper,expectedRevision:s.revision}]);
  assert.equal(await t.runtime.action(c(q),{...depart,expectedRevision:s.revision}),true);
  now+=25000;t.runtime.tick?.();assert.equal(t.snapshot(c(q))?.boardReady,true);
  assert.equal(await t.runtime.action(c(q),{...depart,expectedRevision:t.snapshot(c(q))!.revision}),true);

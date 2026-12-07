@@ -12,6 +12,7 @@ type Trip=Readonly<{id:number;fromDomain:string;toDomain:string;departedAt:numbe
 type Row=Readonly<{version:1;lastId:number;dock:string;trip?:Trip}>;
 export type InterlayerStore=Readonly<{load():Row|undefined;save(row:Row):void}>;
 export type UndergroundProtectedArrival=Readonly<{kind:'first-shaft'|'return-shaft'|'lift';tripId:number;targetDomain:string;foot:TransferPose}>;
+export type UndergroundProtectedDeparture=Readonly<{kind:'first-shaft'|'return-shaft'|'lift';mode:'board'|'call';targetDomain:string;foot:TransferPose;expectedRevision?:number}>;
 export type MountedUndergroundRuntime=Readonly<{
  action(context:UndergroundContext,intent:unknown,sequence?:number):boolean|Promise<boolean>;
  tick?():void;
@@ -25,6 +26,7 @@ export type MountedUndergroundRuntime=Readonly<{
  transportLanding?(context:UndergroundContext,target:string):TransferPose|undefined;
  /** Prediction only; the sole transfer router still commits membership. */
  protectedArrival?(context:UndergroundContext):UndergroundProtectedArrival|undefined;
+ protectedDepartures?(context:UndergroundContext):readonly UndergroundProtectedDeparture[];
  snapshot(context:UndergroundContext):Readonly<Record<string,unknown>>;
  blocksMotion(context:UndergroundContext):boolean;
  allowsTransfer(context:UndergroundContext,target:string):boolean;
@@ -100,6 +102,12 @@ export function createInterlayerTransport(o:Readonly<{
  }
  const runtime:MountedUndergroundRuntime={
   protectedArrival:arrival,
+  protectedDepartures(c){
+   if(!principal(c.principalId)||!layer(c.domainId)||!finite(c.foot)||trip()||!o.certify(c)||row.lastId===Number.MAX_SAFE_INTEGER)return [];
+   const targetDomain=c.domainId===interlayerUpper?interlayerLower:interlayerUpper;
+   const foot=o.departure(c,targetDomain);
+   return foot&&finite(foot)?[{kind:'lift',mode:row.dock===c.domainId?'board':'call',targetDomain,foot}]:[];
+  },
   action,
   snapshot(c){
    const t=owned(c),r=ride();

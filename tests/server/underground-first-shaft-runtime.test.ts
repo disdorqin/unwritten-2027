@@ -74,7 +74,7 @@ test('first well stays night-locked; accepted crank, 25s first fall and domain C
   return eventually(()=>frames.filter(x=>x.type==='event'&&x.kind==='underground-runtime').map(x=>x.state).find(s=>s.version>old));
  };
  let state=await eventually(()=>frames.filter(x=>x.type==='event'&&x.kind==='underground-runtime').map(x=>x.state).find(s=>s.domainId==='west'&&s.firstShaft));
- assert.equal(state.firstShaft.coverOpen,false);
+ assert.equal(state.firstShaft.coverOpen,false);assert.deepEqual(state.departures,[]);
  await sendAction({action:'first-shaft',operation:'crank',expectedRevision:0});
  const dayContext={principalId:binding.principal,domainId:'west',domainRevision:1,foot:{...winch,yaw:0},now};
  assert.equal((policy.runtime.snapshot(dayContext).firstShaft as any).coverOpen,false,'day window cannot open the cover');
@@ -88,7 +88,15 @@ test('first well stays night-locked; accepted crank, 25s first fall and domain C
  assert.equal(state.firstShaft.firstFallPending,true);
  assert.equal(state.firstShaft.revision,1);
  await sendPose('west',departure);
- state=await sendAction({action:'first-shaft',operation:'depart',expectedRevision:1});
+ const firstOffer=await eventually(()=>frames.filter(x=>x.kind==='underground-runtime').at(-1)?.state?.departures?.find((a:any)=>a.kind==='first-shaft'));
+ assert.equal(firstOffer.mode,'board');assert.equal(firstOffer.expectedRevision,1);
+ assert.deepEqual(firstOffer.foot,{east:pool.east,north:pool.north,height:pool.height,yaw:0});
+ socket.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:1,sequence:++actionSeq,intent:{action:'first-shaft',operation:'depart',expectedRevision:1},expectedDeparture:{...firstOffer,expectedRevision:0}}));
+ const invalid=await eventually(()=>frames.filter(x=>x.kind==='underground-runtime').at(-1)?.state?.departureAck?.sequence===actionSeq?frames.filter(x=>x.kind==='underground-runtime').at(-1).state:undefined);
+ assert.equal(invalid.departureAck.accepted,false);assert.equal(invalid.firstShaft.receipt,undefined);
+ socket.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:1,sequence:++actionSeq,intent:{action:'first-shaft',operation:'depart',expectedRevision:1},expectedDeparture:firstOffer}));
+ state=await eventually(()=>frames.filter(x=>x.kind==='underground-runtime').at(-1)?.state?.departureAck?.sequence===actionSeq?frames.filter(x=>x.kind==='underground-runtime').at(-1).state:undefined);
+ assert.equal(state.departureAck.accepted,true);assert.deepEqual(state.departures,[]);
  assert.ok(state.firstShaft.receipt,JSON.stringify(state));
  assert.equal(state.firstShaft.receipt.travelMs,25_000);
  assert.equal(state.firstShaft.receipt.riderId,binding.principal);

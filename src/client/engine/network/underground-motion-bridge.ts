@@ -1,4 +1,5 @@
 import type { ProtectedArrival } from './legacy-transport-bridge';
+import {parseUndergroundDepartureOffer,sameUndergroundDeparture,undergroundDepartureIntent,type UndergroundDepartureOffer} from '../../../shared/underground-protected-wire';
 
 const underground=(d:string)=>d==='west'||d.startsWith('underground/');
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -7,11 +8,14 @@ const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&
 export function createUndergroundMotionBridge(validFoot:(domain:string,foot:ProtectedArrival['foot'])=>boolean,now:()=>number){
  let domain='',revision=-1,version=0,enabled=false,connected=false,awaiting=false,owned=false,recovering=false;
  let target:ProtectedArrival|undefined,receivedAt=-Infinity;
- function join(d:string,r:number,supported:boolean){
+ let offers:UndergroundDepartureOffer[]=[],sequence=0;
+ let pending:{sequence:number;until:number;mode:UndergroundDepartureOffer['mode']}|undefined;
+ function join(d:string,r:number,supported:boolean,resetSequence=false){
   domain=d;revision=r;version=0;enabled=supported&&underground(d);connected=true;
-  awaiting=enabled;owned=false;recovering=false;target=undefined;receivedAt=-Infinity;
+  awaiting=enabled;owned=false;recovering=false;target=undefined;receivedAt=-Infinity;offers=[];pending=undefined;
+  if(resetSequence)sequence=0;
  }
- function disconnect(){connected=false;target=undefined;}
+ function disconnect(){connected=false;target=undefined;offers=[];}
  function receive(raw:unknown){
   if(!connected||!enabled||!object(raw)||raw.domainId!==domain||raw.domainRevision!==revision||
     !Number.isSafeInteger(raw.version)||Number(raw.version)<=version||!object(raw.protectedMotion))return {accepted:false,recover:false};
@@ -31,11 +35,33 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
    next=Object.freeze({sourceDomain:domain,sourceRevision:revision,targetDomain:a.targetDomain,foot:Object.freeze(foot),
      receipt:Object.freeze({kind:a.kind as 'first-shaft'|'return-shaft'|'lift',tripId:Number(a.tripId)})});
   }
-  const recover=owned&&!motion.locked&&!awaiting&&!recovering;
+  let recover=owned&&!motion.locked&&!awaiting&&!recovering;
+  const ack=raw.departureAck;
+  if(pending&&object(ack)&&ack.sequence===pending.sequence&&ack.domainRevision===revision&&typeof ack.accepted==='boolean'){
+   // A board must produce ownership, an empty call must not. Any ambiguity
+   // requires recovery through the existing durable principal.
+   if(ack.accepted?(motion.locked!==(pending.mode==='board')):motion.locked)recover=true;
+   pending=undefined;
+  }
   if(recover)recovering=true;
   owned=motion.locked;awaiting=false;version=Number(raw.version);target=next;receivedAt=now();
+  offers=[];
+  if(!owned&&Array.isArray(raw.departures)&&raw.departures.length<=3){
+   const parsed=raw.departures.map(a=>parseUndergroundDepartureOffer(a,domain,validFoot));
+   if(parsed.every((a):a is UndergroundDepartureOffer=>!!a)&&new Set(parsed.map(a=>a.kind)).size===parsed.length)offers=parsed;
+  }
   return {accepted:true,recover};
  }
- return {join,disconnect,receive,locked:()=>awaiting||owned||recovering,
-  arrival:()=>connected&&owned&&!recovering&&now()-receivedAt<=5000?target:undefined};
+ const locked=()=>awaiting||owned||recovering||!!pending;
+ const departures=()=>connected&&!locked()&&now()-receivedAt<=5000?offers.slice():[];
+ function request(offer:UndergroundDepartureOffer,send:(message:string)=>boolean){
+  if(!departures().some(a=>sameUndergroundDeparture(a,offer))||sequence===Number.MAX_SAFE_INTEGER)return false;
+  const seq=++sequence;
+  pending={sequence:seq,mode:offer.mode,until:now()+6000};
+  if(send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:revision,sequence:seq,intent:undergroundDepartureIntent(offer),expectedDeparture:offer})))return true;
+  pending=undefined;return false;
+ }
+ return {join,disconnect,receive,locked,departures,request,
+  needsRecovery:()=>connected&&!!pending&&now()>=pending.until,
+  arrival:()=>connected&&owned&&!pending&&!recovering&&now()-receivedAt<=5000?target:undefined};
 }

@@ -29,6 +29,7 @@ import { createLegacyPilotInput } from './player/legacy-pilot-input';
 import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
 import { sameProtectedArrival, type ProtectedArrival } from './network/legacy-transport-bridge';
+import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../src/shared/underground-protected-wire';
 import { DomainLoader, type CompiledRegistry, type DomainLoadReport, type PreparedWorkset } from './world/domain-loader';
 import { AdaptiveStreamingBudget, predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
@@ -429,11 +430,13 @@ async function main(): Promise<void> {
     let portalLease: PreparedWorkset | undefined;
     let portalAbort: AbortController | undefined;
     let preparedProtectedArrival:ProtectedArrival|undefined;
+    let preparedDeparture:UndergroundDepartureOffer|undefined;
     // Fixed initial admitted registry, NOT the closed diagnostic staging set.
     const admittedDomains=new Set(registry.chunks.map(chunk=>chunk.domainId));
     const releasePortalLease = () => {
       portalAbort?.abort(); portalAbort = undefined;
       portalLease?.release(); portalLease = undefined;
+      preparedDeparture=undefined;
     };
     host.deferCleanup(releasePortalLease);
     let joinedRevision = -1;
@@ -447,6 +450,9 @@ async function main(): Promise<void> {
       // Only a restored, already-accepted pilot can use these controls.
       // No new launch/ride/assembly is admitted before its actual V/S route.
       allowLegacyTransport: action=>action==='controls'&&pilotControlsAllowed(),
+      allowUndergroundDeparture: a=>sameUndergroundDeparture(a,preparedDeparture)&&
+        departureSourceReady(a)&&pendingTransferDomain===a.targetDomain&&portalLease?.ready()===true&&
+        portalLease.query({domainId:a.targetDomain,...a.foot})&&certifiedPortalFoot(a.targetDomain,a.foot)!==undefined,
       allowProtectedArrival: a=>sameProtectedArrival(a,preparedProtectedArrival)&&
         !recoveringAuthority&&!document.hidden&&!deviceWasLost&&pendingTransferDomain===a.targetDomain&&
         portalLease?.ready()===true&&portalLease.query({domainId:a.targetDomain,...a.foot})&&
@@ -588,6 +594,11 @@ async function main(): Promise<void> {
         return true;
       }
       if(!worldGroundReady)return false;
+      const departure=eligibleUndergroundDeparture();
+      if(departure){
+        void requestUndergroundDeparture(departure).then(sent=>say(state,sent?'运输请求已发送，等待原服务端裁定。':'运输目标或起点未就绪。')).catch(error=>say(state,'运输请求异常：'+String(error)));
+        return true;
+      }
       const portal = findReadyDomainPortal(loader.getPortals(presence.currentDomain), presence.currentDomain, portalSourceStillReady);
       if (portal) {
         void requestPortalTransfer(portal).then(reply => {
@@ -715,6 +726,35 @@ async function main(): Promise<void> {
       releasePortalLease();
       syncTerrainLeases(new Set(loader.report().chunks.filter(chunk=>chunk.state==='mounted').map(chunk=>chunk.chunkId)));
     };
+    const departureSourceReady=(a:UndergroundDepartureOffer)=>{
+      if(recoveringAuthority||deviceWasLost||document.hidden||presence.legacyTransportLocked||!worldGroundReady||!sim.pose.grounded||
+        !admittedDomains.has(a.targetDomain)||!presence.undergroundDepartureOffers.some(b=>sameUndergroundDeparture(a,b)))return false;
+      const p=sim.pose,s=a.sourceFoot;
+      return Math.hypot(p.east-s.east,p.north-s.north,p.height-s.height)<=.035&&
+        certifiedPortalFoot(presence.currentDomain,p)!==undefined&&certifiedPortalFoot(presence.currentDomain,s)!==undefined;
+    };
+    const eligibleUndergroundDeparture=()=>{
+      if(pendingTransferDomain||state.domainWorksets.pending)return;
+      const ready=presence.undergroundDepartureOffers.filter(a=>departureSourceReady(a)&&
+        loader.getSpatialScopeAt(a.targetDomain,a.foot.east,a.foot.north,a.foot.height));
+      // Ambiguous actions never choose a different transport on the user's behalf.
+      return ready.length===1?ready[0]:undefined;
+    };
+    const requestUndergroundDeparture=async(a:UndergroundDepartureOffer)=>{
+      if(!sameUndergroundDeparture(a,eligibleUndergroundDeparture()))return false;
+      pendingTransferDomain=a.targetDomain;input.release();
+      let sent=false;
+      try{
+        const ready=await prepareDomainTarget(a.targetDomain,a.foot,()=>departureSourceReady(a));
+        if(!ready||!departureSourceReady(a))return false;
+        preparedDeparture=a;
+        sent=presence.requestUndergroundDeparture(a);
+        return sent;
+      }finally{
+        pendingTransferDomain=undefined;
+        if(!sent)releasePortalLease();
+      }
+    };
     const eligibleProtectedArrival=()=>{
       if(recoveringAuthority||deviceWasLost||document.hidden||pendingTransferDomain||state.domainWorksets.pending)return;
       const a=presence.protectedArrival;
@@ -729,7 +769,12 @@ async function main(): Promise<void> {
       return requestPreparedProtectedArrival({
         worksets:state.domainWorksets,currentDomain:presence.currentDomain,expected:a,readCurrent:current,
         prepareTarget:async()=>{
-          const ready=await prepareDomainTarget(a.targetDomain,a.foot,()=>sameProtectedArrival(a,current()));
+          // Reuse the retained boarding lease if it still covers the exact
+          // arrival. Otherwise release that speculation and prepare again.
+          let ready=portalLease?.ready()===true&&portalLease.query({domainId:a.targetDomain,...a.foot})&&
+            certifiedPortalFoot(a.targetDomain,a.foot)!==undefined&&sameProtectedArrival(a,current());
+          if(!ready){releasePortalLease();ready=await prepareDomainTarget(a.targetDomain,a.foot,()=>sameProtectedArrival(a,current()));}
+          preparedDeparture=undefined;
           if(ready)preparedProtectedArrival=a;
           return ready;
         },
@@ -849,6 +894,9 @@ async function main(): Promise<void> {
       // Freeze input while the source pose is used by an outstanding portal
       // request. The local sim remains the only walking owner otherwise.
       const transportLocked = presence.legacyTransportLocked;
+      // A rejected departure or an empty call has no passenger owner.
+      // An accepted board retains the independently pinned target until arrival.
+      if(preparedDeparture&&!pendingTransferDomain&&!transportLocked)releasePortalLease();
       if(touchJump)touchJump.disabled=deviceWasLost||transportLocked||recoveringAuthority||!worldGroundReady||!!pendingTransferDomain||!!state.domainWorksets.pending;
       if (transportLocked !== previousTransportLocked) {
         input.release();
@@ -907,9 +955,10 @@ async function main(): Promise<void> {
       if (sceneInteract) {
         const portal = canInteract ? findReadyDomainPortal(loader.getPortals(presence.currentDomain),
           presence.currentDomain, portalSourceStillReady) : undefined;
-        const arrival=eligibleProtectedArrival();
-        sceneInteract.hidden = !arrival && !portal && !state.nearbyInteraction;
+        const arrival=eligibleProtectedArrival(),departure=canInteract?eligibleUndergroundDeparture():undefined;
+        sceneInteract.hidden = !arrival && !departure && !portal && !state.nearbyInteraction;
         sceneInteract.textContent = arrival ? 'E · 确认受理抵达 ' + arrival.targetDomain :
+          departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
           portal ? 'E · 前往 ' + portal.toDomain : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
       }
       // The legacy clients interpolate accepted transport snapshots for V

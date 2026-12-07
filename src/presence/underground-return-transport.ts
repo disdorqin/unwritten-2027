@@ -62,6 +62,13 @@ export function createReturnShaftTransport(o:{
  }
  const runtime:MountedUndergroundRuntime={
   protectedArrival:arrival,
+  protectedDepartures(c){
+   if(!domain(c.domainId)||!principal(c.principalId)||!finite(c.foot))return [];
+   const s=snapshot(c);
+   if(!s||(!s.boardReady&&!s.callReady)||row.lastId===Number.MAX_SAFE_INTEGER)return [];
+   const targetDomain=other(c.domainId),foot=o.landing(targetDomain,c.foot.yaw);
+   return foot&&finite(foot)?[{kind:'return-shaft',mode:s.boardReady?'board':'call',targetDomain,foot,expectedRevision:s.revision}]:[];
+  },
   action,tick:reconcile,snapshot(c){const s=snapshot(c);return s?{returnShaft:s}:{};},
   blocksMotion:c=>!!owned(c),allowsTransfer(c,t){const r=owned(c);return !r||t===r.toDomain&&o.now()>=r.departedAt+r.travelMs;},
   blocksStep:(_id,d,a,b)=>d==='west'&&o.blocksSurface(a,b)

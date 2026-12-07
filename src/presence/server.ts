@@ -41,6 +41,7 @@ import type {SkyWingRecord} from '../shared/goal-b-sky-wing-wire.js';
 import {validGoalBFlightIntent} from '../shared/goal-b-flight-wire.js';
 import type {MountedRepairRequest,MountedGuestMotion} from './mounted-cable-policy.js';
 import type {MountedUndergroundRuntime,UndergroundContext} from './underground-interlayer-transport.js';
+import {parseUndergroundDepartureOffer,sameUndergroundDeparture,matchesUndergroundDepartureIntent} from '../shared/underground-protected-wire.js';
 import {parseMineGameplayIntent,parseForgeIntent,parseMaterialStockIntent,parseVaultNavigationIntent} from '../shared/underground-gameplay-protocol.js';
 import { isSummitPassportAction } from '../shared/summit-passport.js';
 import {summitWingPickupAvailability} from '../shared/summit-wing-pickup.js';
@@ -255,6 +256,7 @@ type Peer = {
   guestCorrectionAt?:number;
   guestCheckpointAt?:number;
   undergroundSequence?:number;
+  undergroundDepartureAck?:{sequence:number;domainRevision:number;accepted:boolean};
   undergroundVersion?:number;
   undergroundSnapshotAt?:number;
   name?: string;
@@ -1847,8 +1849,14 @@ export async function createPresenceServer(options: Options = {}) {
           const arrival=riding?runtime.protectedArrival?.(c):undefined;
           const target=arrival&&worldDomains.get(arrival.targetDomain);
           const protectedMotion={locked:riding,arrival:arrival&&target&&worldFootToPresenceLocal(target,arrival.foot)&&runtime.allowsTransfer(c,arrival.targetDomain)?arrival:null};
+          // Predictions only, based on the same mounted server geometry. Never
+          // derive a departure from presentation feet or from a client target.
+          const departures=riding?[]:(runtime.protectedDepartures?.(c)??[]).filter(a=>{
+            const d=worldDomains.get(a.targetDomain);return !!d&&!!worldFootToPresenceLocal(d,a.foot);
+          }).map(a=>({...a,sourceFoot:c.foot}));
+          const departureAck=peer.undergroundDepartureAck?.domainRevision===c.domainRevision?peer.undergroundDepartureAck:undefined;
           send(peer,JSON.stringify({type:'event',kind:'underground-runtime',state:{...state,domainId:c.domainId,
-           domainRevision:c.domainRevision,playerId:c.principalId,protectedMotion,version:peer.undergroundVersion=(peer.undergroundVersion??0)+1}}));
+           domainRevision:c.domainRevision,playerId:c.principalId,protectedMotion,departures,departureAck,version:peer.undergroundVersion=(peer.undergroundVersion??0)+1}}));
         }
       }
       return riding;
@@ -1877,11 +1885,29 @@ export async function createPresenceServer(options: Options = {}) {
       // domain commit. Only the transport's own arrival/retry may proceed;
       // a fresh client pose must not authorize inventory or interaction work.
       if(runtime.blocksMotion(c)&&intent.action!=='lift'&&intent.action!=='first-shaft'&&intent.action!=='ferry')return;
+      // The optional v4 preflight echo is only a constraint, never permission.
+      // Recompute the current original port offer before allocating a trip;
+      // in particular a call must not turn into boarding after a dock race.
+      if(message.expectedDeparture!==undefined){
+        const validFoot=(domainId:string,p:{east:number;north:number;height:number})=>{
+          const d=worldDomains.get(domainId);return !!d&&!!worldFootToPresenceLocal(d,p);
+        };
+        const expected=parseUndergroundDepartureOffer(message.expectedDeparture,c.domainId,validFoot);
+        const available=runtime.blocksMotion(c)?[]:runtime.protectedDepartures?.(c)??[];
+        const matches=available.filter(a=>sameUndergroundDeparture(expected,parseUndergroundDepartureOffer({...a,sourceFoot:c.foot},c.domainId,validFoot),.025));
+        if(!expected||!matchesUndergroundDepartureIntent(expected,intent)||matches.length!==1){
+          peer.undergroundDepartureAck={sequence:message.sequence,domainRevision:c.domainRevision,accepted:false};
+          refreshUnderground(peer,true);return;
+        }
+      }
       // The receipt's source foot must survive restart before its trip is published.
       const old=peer.guestCheckpoint?.foot;
       if(!runtime.blocksMotion(c)&&(!old||Math.hypot(old.east-c.foot.east,old.north-c.foot.north,old.height-c.foot.height)>.005||Math.abs(old.yaw-c.foot.yaw)>.005)&&
         !persistGuest(peer,{domain:c.domainId,revision:c.domainRevision,foot:{...c.foot}}))return;
-      await runtime.action(c,message.intent,message.sequence);
+      const accepted=await runtime.action(c,message.intent,message.sequence);
+      if(intent.operation==='depart'&&['first-shaft','return-shaft','lift'].includes(String(intent.action))&&
+       peers.get(peer.id)===peer&&peer.worldDomain===c.domainId&&peer.worldRevision===c.domainRevision&&peer.undergroundSequence===message.sequence)
+        peer.undergroundDepartureAck={sequence:message.sequence,domainRevision:c.domainRevision,accepted:accepted===true};
       refreshUnderground(peer,true);
     }catch{/* no grant on failure */}
   }
