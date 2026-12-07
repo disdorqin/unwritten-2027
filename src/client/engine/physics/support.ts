@@ -183,6 +183,71 @@ export function beginTriangleSurfaceProvider(def: TriangleSurfaceDefinition) {
   }};
 }
 
+/** Exact two-sided triangle collision, not a walkable surface. Intersect
+ * the same vertical body interval as box/brush collision with the actual
+ * triangle, then test the circular EN footprint of the clipped polygon.
+ * A projected AABB is used ONLY for broadphase, including vertical walls.
+ * Geometry is prepared off-scene; callers must explicitly lease it. */
+export function beginTriangleObstacleProvider(def: TriangleSurfaceDefinition) {
+  type V = readonly [number, number, number];
+  type Face = {vertices: readonly V[]; lo: number; hi: number};
+  if (!def.id || !def.domainId || def.vertices.length < 3 || !def.triangles.length) throw new Error('invalid triangle obstacle definition');
+  const bounds: SurfaceBounds={west:Infinity,east:-Infinity,south:Infinity,north:-Infinity,bottomH:Infinity,topH:-Infinity};
+  const vertices=def.vertices.map(v=>{
+    if(v.length!==3||!v.every(Number.isFinite))throw new RangeError('invalid triangle obstacle vertex');
+    bounds.west=Math.min(bounds.west,v[0]);bounds.east=Math.max(bounds.east,v[0]);
+    bounds.south=Math.min(bounds.south,v[1]);bounds.north=Math.max(bounds.north,v[1]);
+    bounds.bottomH=Math.min(bounds.bottomH,v[2]);bounds.topH=Math.max(bounds.topH,v[2]);
+    return [...v] as V;
+  });
+  const index=new CollisionSpatialIndex<Face>({cellSize:4});
+  let cursor=0;
+  const step=(maxTriangles:number)=>{
+    if(!Number.isSafeInteger(maxTriangles)||maxTriangles<1)throw new RangeError('invalid triangle obstacle batch');
+    const stop=Math.min(cursor+maxTriangles,def.triangles.length);
+    for(;cursor<stop;cursor++){
+      const ids=def.triangles[cursor];
+      if(ids.length!==3||ids.some(i=>!Number.isSafeInteger(i)||i<0||i>=vertices.length))throw new RangeError('invalid triangle obstacle index');
+      const [a,b,c]=ids.map(i=>vertices[i]);
+      const u=b.map((x,i)=>x-a[i]),v=c.map((x,i)=>x-a[i]);
+      if(Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])<1e-9)continue;
+      index.insert(String(cursor),{west:Math.min(a[0],b[0],c[0]),east:Math.max(a[0],b[0],c[0]),south:Math.min(a[1],b[1],c[1]),north:Math.max(a[1],b[1],c[1])},
+        {vertices:[a,b,c],lo:Math.min(a[2],b[2],c[2]),hi:Math.max(a[2],b[2],c[2])});
+    }
+    return cursor===def.triangles.length;
+  };
+  // Sutherland-Hodgman clipping against each of the two horizontal planes.
+  const clip=(polygon:readonly V[],height:number,keepAbove:boolean):V[]=>{
+    const out:V[]=[];
+    for(let i=0;i<polygon.length;i++){
+      const a=polygon[i],b=polygon[(i+1)%polygon.length],insideA=keepAbove?a[2]>=height:a[2]<=height,insideB=keepAbove?b[2]>=height:b[2]<=height;
+      if(insideA)out.push(a);
+      if(insideA!==insideB){
+        const t=(height-a[2])/(b[2]-a[2]);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),height]);
+      }
+    }
+    return out;
+  };
+  return {step,get remaining(){return def.triangles.length-cursor},finish():SupportSurfaceProvider{
+    if(cursor!==def.triangles.length||index.size===0)throw new Error('triangle obstacle index incomplete or empty');
+    return {id:def.id,domainId:def.domainId,roomId:def.roomId,layerId:def.layerId,bounds,sample:()=>null,
+      blocksBody(q){
+        const lo=q.standH+.025,hi=q.standH+q.bodyHeight-.025;
+        if(lo>hi)return false;
+        for(const ref of index.queryRadius(q.east,q.north,q.radius)){
+          const face=index.value(ref.id)!;
+          if(face.hi<=lo||face.lo>=hi)continue;
+          const polygon=clip(clip(face.vertices,lo,true),hi,false);
+          if(polygon.length&&circleIntersectsPolygon(q.east,q.north,q.radius,polygon.map(v=>[v[0],v[1]] as Point2)))return true;
+        }
+        return false;
+      }};
+  }};
+}
+export function createTriangleObstacleProvider(def:TriangleSurfaceDefinition):SupportSurfaceProvider{
+  const builder=beginTriangleObstacleProvider(def);builder.step(def.triangles.length);return builder.finish();
+}
+
 export interface SupportCollider {
   id: string;
   footprint: Footprint;

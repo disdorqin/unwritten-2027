@@ -48,4 +48,7 @@ HLOD、Meshopt 及 UV2 替代资源原先先核验 GLB/PNG 再让 PC 重新下�
 ### C-A01 / A11-A17 D固定BSP资源全59项逐源复验
 新增 d-fixed-bsp-coverage.test.ts、c-d-fixed-bsp-coverage.json；核D冻结registry SHA `e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16`、5共享BSP源及59资产原V/S SHA、原放置和一次外层变换、40静态资产cell选择/brushIdDigest精确匹配。当前SupportResourceRegistry逐资产376租约，静态1080对照（独立垂直线/半空间求交oracle，206正样本，874无顶面；每点错域拒绝），16动态门逐17位置共272次精确阻挡、旧位置清空、回闭、非法运动拒绝、不得给门顶walkable S。56项provider通过；model5/6/7三部电梯保留HOLD-motion-contract，未伪造运动闭环或乘客support。所有已挂载资源退域/关闭缓存归零。d-fixed-bsp-coverage与原d-fixed-provider合计3/3 PASS，锁版tsc PASS。此为独立S接口/身份与采样验收，非实际Host V/S全覆盖或生产权威。其余14精确/50障碍/52动态仍需审查，不把59项计作175全完。
 
+### C-A01 / A11-A17 D固定障碍源50项与双面精确三角网格碰撞能力
+公共SupportIndex新增begin/createTriangleObstacleProvider：分批准备三角索引、水平体高区间裁剪、真实投影多边形圆接触、双面，AABB仅broadphase；v2 sidecar显式obstacles字段、原一次姿态变换、S租约统一注册/清理，绝不发walkable S。保留原洞口与体高间隔，非闭合实体内点包含/连续扫掠保证。独立Trimesh解码50原V、逐源/解码指纹SHA匹配，学院81976原墙三角（已移门四边形）不改。50资产/1184放置全分类：36资产/1165放置实际provider逐租约检查4660个真实面质心/错域/无support，累计1727478三角注册，14装饰/钟面/高位标记共19放置不提升为碰撞。保存c-d-fixed-obstacle-coverage.json；2项新测+85公共回归=87/87 PASS，tsc PASS。此仅证明几何障碍接口兼容，不代表各资产在Host生产选件许可；家具占用、玻璃门窗、舰体密封/内点碰撞和连续扫掠仍需源语义/实际路线与D选择验收。未直接复制D资源，测试只读同机固定worktree。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。

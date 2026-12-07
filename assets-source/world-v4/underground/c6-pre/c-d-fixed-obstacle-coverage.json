@@ -1,0 +1,400 @@
+{
+  "rows": [
+    {
+      "assetId": "uw.alien.shared-r2.cockpit-glazing",
+      "kind": "actual-source-mesh-collision-reference",
+      "placements": 16,
+      "status": "exact-obstacle-provider",
+      "checks": 64,
+      "sourceTriangles": 136
+    },
+    {
+      "assetId": "uw.alien.shared-r2.crate_a",
+      "kind": "actual-source-mesh-collision-reference",
+      "placements": 10,
+      "status": "exact-obstacle-provider",
+      "checks": 40,
+      "sourceTriangles": 5416
+    },
+    {
+      "assetId": "uw.alien.shared-r2.crate_b",
+      "kind": "actual-source-mesh-collision-reference",
+      "placements": 14,
+      "status": "exact-obstacle-provider",
+      "checks": 56,
+      "sourceTriangles": 5536
+    },
+    {
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "kind": "actual-source-mesh-collision-reference",
+      "placements": 18,
+      "status": "exact-obstacle-provider",
+      "checks": 72,
+      "sourceTriangles": 36
+    },
+    {
+      "assetId": "uw.alien.shared-r2.locker",
+      "kind": "actual-source-mesh-collision-reference",
+      "placements": 22,
+      "status": "exact-obstacle-provider",
+      "checks": 88,
+      "sourceTriangles": 6112
+    },
+    {
+      "assetId": "uw.alien.shared-r2.navtable",
+      "kind": "actual-source-mesh-collision-reference",
+      "placements": 8,
+      "status": "exact-obstacle-provider",
+      "checks": 32,
+      "sourceTriangles": 43022
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rack",
+      "kind": "actual-source-mesh-collision-reference",
+      "placements": 10,
+      "status": "exact-obstacle-provider",
+      "checks": 40,
+      "sourceTriangles": 8248
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rear-endcap",
+      "kind": "actual-source-mesh-collision-reference",
+      "placements": 18,
+      "status": "exact-obstacle-provider",
+      "checks": 72,
+      "sourceTriangles": 36
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock0",
+      "kind": "exact-source-obstacle-reference",
+      "placements": 21,
+      "status": "exact-obstacle-provider",
+      "checks": 84,
+      "sourceTriangles": 1800
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock1",
+      "kind": "exact-source-obstacle-reference",
+      "placements": 23,
+      "status": "exact-obstacle-provider",
+      "checks": 92,
+      "sourceTriangles": 1800
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock10",
+      "kind": "exact-source-obstacle-reference",
+      "placements": 25,
+      "status": "exact-obstacle-provider",
+      "checks": 100,
+      "sourceTriangles": 1798
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock2",
+      "kind": "exact-source-obstacle-reference",
+      "placements": 28,
+      "status": "exact-obstacle-provider",
+      "checks": 112,
+      "sourceTriangles": 1800
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock3",
+      "kind": "exact-source-obstacle-reference",
+      "placements": 23,
+      "status": "exact-obstacle-provider",
+      "checks": 92,
+      "sourceTriangles": 1800
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock4",
+      "kind": "exact-source-obstacle-reference",
+      "placements": 26,
+      "status": "exact-obstacle-provider",
+      "checks": 104,
+      "sourceTriangles": 1800
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock5",
+      "kind": "exact-source-obstacle-reference",
+      "placements": 24,
+      "status": "exact-obstacle-provider",
+      "checks": 96,
+      "sourceTriangles": 1800
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock6",
+      "kind": "exact-source-obstacle-reference",
+      "placements": 30,
+      "status": "exact-obstacle-provider",
+      "checks": 120,
+      "sourceTriangles": 1800
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock7",
+      "kind": "exact-source-obstacle-reference",
+      "placements": 37,
+      "status": "exact-obstacle-provider",
+      "checks": 148,
+      "sourceTriangles": 1800
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock8",
+      "kind": "exact-source-obstacle-reference",
+      "placements": 33,
+      "status": "exact-obstacle-provider",
+      "checks": 132,
+      "sourceTriangles": 1800
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock9",
+      "kind": "exact-source-obstacle-reference",
+      "placements": 21,
+      "status": "exact-obstacle-provider",
+      "checks": 84,
+      "sourceTriangles": 1800
+    },
+    {
+      "assetId": "uw.sky.academy.shell",
+      "kind": "exact-source-wall-triangles",
+      "placements": 1,
+      "status": "exact-obstacle-provider",
+      "checks": 4,
+      "sourceTriangles": 81976
+    },
+    {
+      "assetId": "uw.sky.civic-r3.r5-clock-face",
+      "kind": "mounted visual clock face outside tower walking volume",
+      "placements": 1,
+      "status": "visual-only-review",
+      "reason": "source scope excludes gameplay support; no collider promotion"
+    },
+    {
+      "assetId": "uw.sky.ircss.casement01",
+      "kind": "window",
+      "placements": 426,
+      "status": "exact-obstacle-provider",
+      "checks": 1704,
+      "sourceTriangles": 78
+    },
+    {
+      "assetId": "uw.sky.vki.barrel",
+      "kind": "furniture",
+      "placements": 60,
+      "status": "exact-obstacle-provider",
+      "checks": 240,
+      "sourceTriangles": 780
+    },
+    {
+      "assetId": "uw.sky.vki.bed_box",
+      "kind": "furniture",
+      "placements": 22,
+      "status": "exact-obstacle-provider",
+      "checks": 88,
+      "sourceTriangles": 1068
+    },
+    {
+      "assetId": "uw.sky.vki.chest",
+      "kind": "furniture",
+      "placements": 70,
+      "status": "exact-obstacle-provider",
+      "checks": 280,
+      "sourceTriangles": 816
+    },
+    {
+      "assetId": "uw.sky.vki.crate",
+      "kind": "furniture",
+      "placements": 60,
+      "status": "exact-obstacle-provider",
+      "checks": 240,
+      "sourceTriangles": 452
+    },
+    {
+      "assetId": "uw.sky.vki.form_150",
+      "kind": "furniture",
+      "placements": 31,
+      "status": "exact-obstacle-provider",
+      "checks": 124,
+      "sourceTriangles": 220
+    },
+    {
+      "assetId": "uw.sky.vki.table_small",
+      "kind": "furniture",
+      "placements": 52,
+      "status": "exact-obstacle-provider",
+      "checks": 208,
+      "sourceTriangles": 572
+    },
+    {
+      "assetId": "uw.space.fleet-r3.aft-pressure-leaf",
+      "kind": "source-local exact mesh reference",
+      "placements": 4,
+      "status": "exact-obstacle-provider",
+      "checks": 16,
+      "sourceTriangles": 2684
+    },
+    {
+      "assetId": "uw.space.fleet-r3.escort-hull",
+      "kind": "actual exterior mesh collision candidate",
+      "placements": 4,
+      "status": "exact-obstacle-provider",
+      "checks": 16,
+      "sourceTriangles": 11098
+    },
+    {
+      "assetId": "uw.space.fleet-r3.escort-r4-engines",
+      "kind": "actual external nozzle-bank geometry reference",
+      "placements": 4,
+      "status": "exact-obstacle-provider",
+      "checks": 16,
+      "sourceTriangles": 1056
+    },
+    {
+      "assetId": "uw.space.fleet-r3.expedition-hull",
+      "kind": "actual exterior mesh collision candidate",
+      "placements": 4,
+      "status": "exact-obstacle-provider",
+      "checks": 16,
+      "sourceTriangles": 11098
+    },
+    {
+      "assetId": "uw.space.fleet-r3.expedition-r4-engines",
+      "kind": "actual external nozzle-bank geometry reference",
+      "placements": 4,
+      "status": "exact-obstacle-provider",
+      "checks": 16,
+      "sourceTriangles": 528
+    },
+    {
+      "assetId": "uw.space.fleet-r3.interceptor-hull",
+      "kind": "actual exterior mesh collision candidate",
+      "placements": 4,
+      "status": "exact-obstacle-provider",
+      "checks": 16,
+      "sourceTriangles": 11098
+    },
+    {
+      "assetId": "uw.space.fleet-r3.interceptor-r4-engines",
+      "kind": "actual external nozzle-bank geometry reference",
+      "placements": 4,
+      "status": "exact-obstacle-provider",
+      "checks": 16,
+      "sourceTriangles": 528
+    },
+    {
+      "assetId": "uw.space.fleet-r3.r5-close-nav-beacon",
+      "kind": "actual exterior navigation marker; visual candidate only",
+      "placements": 6,
+      "status": "visual-only-review",
+      "reason": "source scope excludes gameplay support; no collider promotion"
+    },
+    {
+      "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+      "kind": "actual exterior mesh collision candidate",
+      "placements": 4,
+      "status": "exact-obstacle-provider",
+      "checks": 16,
+      "sourceTriangles": 11146
+    },
+    {
+      "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+      "kind": "actual external nozzle-bank geometry reference",
+      "placements": 4,
+      "status": "exact-obstacle-provider",
+      "checks": 16,
+      "sourceTriangles": 1056
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-bunk-reserve",
+      "kind": "actual flush mounted overhead department sign",
+      "placements": 1,
+      "status": "visual-only-review",
+      "reason": "source scope excludes gameplay support; no collider promotion"
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-cargo-sorting",
+      "kind": "actual flush mounted overhead department sign",
+      "placements": 1,
+      "status": "visual-only-review",
+      "reason": "source scope excludes gameplay support; no collider promotion"
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-charts-archive",
+      "kind": "actual flush mounted overhead department sign",
+      "placements": 1,
+      "status": "visual-only-review",
+      "reason": "source scope excludes gameplay support; no collider promotion"
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-comms-backup",
+      "kind": "actual flush mounted overhead department sign",
+      "placements": 1,
+      "status": "visual-only-review",
+      "reason": "source scope excludes gameplay support; no collider promotion"
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-engine-reserve",
+      "kind": "actual flush mounted overhead department sign",
+      "placements": 1,
+      "status": "visual-only-review",
+      "reason": "source scope excludes gameplay support; no collider promotion"
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-expedition-outfit",
+      "kind": "actual flush mounted overhead department sign",
+      "placements": 1,
+      "status": "visual-only-review",
+      "reason": "source scope excludes gameplay support; no collider promotion"
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-galley-supply",
+      "kind": "actual flush mounted overhead department sign",
+      "placements": 1,
+      "status": "visual-only-review",
+      "reason": "source scope excludes gameplay support; no collider promotion"
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-hydro-samples",
+      "kind": "actual flush mounted overhead department sign",
+      "placements": 1,
+      "status": "visual-only-review",
+      "reason": "source scope excludes gameplay support; no collider promotion"
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-medical-reserve",
+      "kind": "actual flush mounted overhead department sign",
+      "placements": 1,
+      "status": "visual-only-review",
+      "reason": "source scope excludes gameplay support; no collider promotion"
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-nav-backup",
+      "kind": "actual flush mounted overhead department sign",
+      "placements": 1,
+      "status": "visual-only-review",
+      "reason": "source scope excludes gameplay support; no collider promotion"
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-observation-lab",
+      "kind": "actual flush mounted overhead department sign",
+      "placements": 1,
+      "status": "visual-only-review",
+      "reason": "source scope excludes gameplay support; no collider promotion"
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-repair-tools",
+      "kind": "actual flush mounted overhead department sign",
+      "placements": 1,
+      "status": "visual-only-review",
+      "reason": "source scope excludes gameplay support; no collider promotion"
+    }
+  ],
+  "assets": 50,
+  "totalPlacements": 1184,
+  "providerPlacements": 1165,
+  "providerAssets": 36,
+  "visualOnly": 14,
+  "checks": 4660,
+  "faces": 1727478,
+  "authority": "none",
+  "sourceRegistrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "scope": "Exact triangle surface collision provider compatibility, per-placement tests, visual-only candidates not promoted; not continuous volume containment, swept-body path certification or host permission."
+}
