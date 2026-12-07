@@ -35,4 +35,72 @@ HLOD、Meshopt 及 UV2 替代资源原先先核验 GLB/PNG 再让 PC 重新下�
 ### C-A03 原始 HLOD 库余量接入（续轮）
 53组原库：20个旧pack不在冻结全94，13组P01已独立审查（包括1个HOLD，不绕过），剩余20组7区块逐源精确匹配，支持原城市localOffset并逐位置/旋转/尺度验真，最大2.1272µm；原100组scale review SHA不变。实际WebGL2 run-5338f5436b744e22af755f49a6559269，20组单测18通过，6区块组合5通过；最终15组/5区块/123成员、primitive482→101，组合15视角1640→626 draws，最大明显色差0.00814%、平均通道差0.00627，原画面逐像素回退、V/S与GPU对象及预算释放通过。HOLD: dwarf-column-hall/chasm-bridge 无收益、palace-guard-link/passage 像素差、cave-falls三个单组虽通过但组合不通过，保留原始V。与前100组成员重叠0。独立 `/models/world-v4/underground/runtime/c-full-closed-r2.legacy-hlod-verified.json` SHA `3caddbd6832a99c93c203e509529646ab0a656d9cb502d94805bfcbb50b22ed9`，可与scale-verified同时按实际块启用；P01不重复消费。未改原冻选、碰撞、权限及Host。保存原测量凭据、scratch_removed=true、tsc/diff check PASS。真实硬件及跨块路线仍未认证。
 
+### C-A04 四处开口替代区块真实运行时（隔离准备）
+新增 underground-compile-aperture-review.mjs，以已冻结four-open-review-only重建并核旧/新owner、全选件原始digest/资源digest、非替代90块完全相同、原源许可和每个V/S/PNG原始字节SHA。四个唯一隔离owner envelope与registry位于runtime/c-aperture-{mine,river,city,palace}-review.*；旧closed-r2原字节不变。新 loadCandidateApertureReview(pin,base) 只接受明确固定hash+闭合baseline同一owner，校验旧owner身份、源selectors/fragment契约、单owner闭包、全GLB/PNG pin；正常loadCandidateRegistry仍拒绝openApertures=true。不能原地叠加owner，必须另行验证原墙V/S及合法入口，不自行授权。
+四个独立envelope SHA：mine `edebe77aa8e1d0932ff2bd5fa9b7311d5d6c9141559a08a7dd246b081c0ecbb4`；river `fc13187fdad490dea1ca86260e6d9eed7b44e6287ad7a23035ae2c3898731eca`；city `ec81d971823e351c85f37d0b9a059a5defb257e5b158c991c99f083e166dd253`；palace `02465502af6b03ef7df1f36bae04729e49641341dd7cd37b3093f7d149ce8332`。实际WebGL2 run-20cfa087e2884751bb05b34f423780e9 PASS：4/4闭→隔离替代→原闭像素精确复原；正常scope拒绝、错base拒绝、同owner叠加拒绝、无旧源脚位拒绝，各4/4；124→175真实V、342→491真实S，55,884控制器更新、309.73188m候选侧往返、零blocked、零高度误差、真实资源/预算/GPU对象退出0。未插入之前离线回放的假设old floor witnesses，原旧墙没有实际挂载，四处入口保持关闭，源V/S选择原子接驳及D唯一Host权威仍待完成。保存 c-aperture-runtime-review-receipt.json，scratch_removed=true，tsc/diff check PASS。
+
+### C-A04 全94块原始 authored 路线真实运行时全量复验
+冻结 registry-candidate.json 的全部286条原建模路线，不抽样、不删失败。按实际五域完整挂载（非生产同时全图常驻），共享纹理+精确V/S编码预算+partition v3+Q2静态实例簇。原源3533V/9017S、94/94路线视角真实WebGL2出画、286/286完整LocalWalkSim路线、122447控制器帧、12483.52755m、504高差路段、零blocked；25个真实动态门逐闭/开端点双向拒绝/允许，50+50次，逐恢复原源状态，V/S/纹理/预算/实例buffer/GPU对象退出0。各域：晶2/2 679帧；矿75/75 25050帧；暗河68/68 27069帧；勇士城73/73 41020帧；地宫68/68 28629帧。受管run-9c26252fe25a4a2f9794783554b25d39、run-db711df4b1b44ba7909bacab73944d43、run-67a5d30b761c40b184f0979bea4fa173、run-92063fb420fe478188465185fe6edef9、run-fe70351a4bd54b1f8ee639bf44b6a534 PASS scratch均清。保存五域逐路记录及c-full-runtime-routes-summary.json（固定原registry/source/测试源/凭据SHA），测试现强制全286 PASS。隔离真实WebGL2/SwiftShader、测试门端点非正式权威；不代替旧入口/跨域/返程/实际玩家输入或硬件验收。
+
+### C-A04 / A71 D X02 栈道独立C验收（隔离组件）
+不改D原资源：variant SHA `0ff595a5bf6414420e51517d818d366cf0b412c79e9725063aa15c2cd991e223`；V SHA `9f9818f63741bce1ee7f56acef7188b090553344652869130c0b53cb5f92863e`；S SHA `3236204e1703edcf64ba7339178cb4c1127bf140a5788992445e9cc3e213f858`；design SHA `f0868cc474aeeb56e9b82ca9a9cd0c553185e12e2f97171312cafce25344607f`。以D原compiler chunk重新通过当前公共编译器、实际DomainLoader和LocalWalkSim；扩展固定glTF JSON原字节核验后交PC decoder，嵌入buffer允许、未知外部buffer拒绝，PNG规则不降级。实际WebGL2 run-1af1af0b10a14219865a6cf59f7cb508 2/2 PASS（含GLB纹理池恢复回归），1596真实V三角面、127 blockers、6 analytic surfaces；9305个五点V/S高度样本最大误差0.0004221mm；栈道内侧186m单程/371.619m往返2976帧，零阻挡、最大步高0.077411m，3/3实际画面；错hash及跨域S拒绝，退出V/S/预算/GPU归零，scratch_removed=true，tsc PASS。D原候选variant仍mountAllowed=false/defaultSelection=null/需总控，未验证栈道至旧地形两端、完整210.96m线路或Host授权，不扩大结论。C组件审查PASS，D可依据此记录继续接驳。
+
+### C-A01 / A11-A17 D固定BSP资源全59项逐源复验
+新增 d-fixed-bsp-coverage.test.ts、c-d-fixed-bsp-coverage.json；核D冻结registry SHA `e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16`、5共享BSP源及59资产原V/S SHA、原放置和一次外层变换、40静态资产cell选择/brushIdDigest精确匹配。当前SupportResourceRegistry逐资产376租约，静态1080对照（独立垂直线/半空间求交oracle，206正样本，874无顶面；每点错域拒绝），16动态门逐17位置共272次精确阻挡、旧位置清空、回闭、非法运动拒绝、不得给门顶walkable S。56项provider通过；model5/6/7三部电梯保留HOLD-motion-contract，未伪造运动闭环或乘客support。所有已挂载资源退域/关闭缓存归零。d-fixed-bsp-coverage与原d-fixed-provider合计3/3 PASS，锁版tsc PASS。此为独立S接口/身份与采样验收，非实际Host V/S全覆盖或生产权威。其余14精确/50障碍/52动态仍需审查，不把59项计作175全完。
+
+### C-A01 / A11-A17 D固定障碍源50项与双面精确三角网格碰撞能力
+公共SupportIndex新增begin/createTriangleObstacleProvider：分批准备三角索引、水平体高区间裁剪、真实投影多边形圆接触、双面，AABB仅broadphase；v2 sidecar显式obstacles字段、原一次姿态变换、S租约统一注册/清理，绝不发walkable S。保留原洞口与体高间隔，非闭合实体内点包含/连续扫掠保证。独立Trimesh解码50原V、逐源/解码指纹SHA匹配，学院81976原墙三角（已移门四边形）不改。50资产/1184放置全分类：36资产/1165放置实际provider逐租约检查4660个真实面质心/错域/无support，累计1727478三角注册，14装饰/钟面/高位标记共19放置不提升为碰撞。保存c-d-fixed-obstacle-coverage.json；2项新测+85公共回归=87/87 PASS，tsc PASS。此仅证明几何障碍接口兼容，不代表各资产在Host生产选件许可；家具占用、玻璃门窗、舰体密封/内点碰撞和连续扫掠仍需源语义/实际路线与D选择验收。未直接复制D资源，测试只读同机固定worktree。
+
+### C-A01 / A11-A17 剩余66项固定D源分类与逐放置组件复验
+固定registry同一SHA，14 exact/52 dynamic全部逐源及原V解码指纹复核，合计175/175源审查（59 BSP+50障碍+14 exact+52 dynamic，不是175正式准入）。14 exact/249放置，254个真实面高度样本（5 adapter各2面），源顶点最大偏差1.079µm；9结构源244放置仅逐放置单个近水平原面隔离验证，整个lowSupport不擅自提升为承重，保留reachable-face-scope-hold；3固定adapter组件通过、2门槛adapter保留权威部署HOLD。52 dynamic/136放置，50门叶134放置实际闭合网格障碍536次面质心/错域/无承重检查；所有原dynamic.defaultTransform完全匹配compiledTransform且enabled=false/approvedBinding=null，2货运dock不注册部署面。全部隔离租约释放0，tsc及2/2测试PASS；保存c-d-fixed-exact-dynamic-coverage.json。未验证开门扫掠、周边实体全路径、真实Host状态授权。初次测试读取SupportHit错误字段heightH已修正为topH后全部复跑通过。D可复用组件接口及分类凭据，但不得据此跳过现有Host门禁。
+
+### A17 固定175源统一交接矩阵
+`c6-pre/c-d-fixed-provider-review-matrix.json` SHA `8e523b9ea412cd402a45ba435496b835c9d2df929cf5e2f21b52ff7f93f900a8`，生成器 `tools/asset-pipeline/import-source/underground-build-d-provider-review.mjs`，`node tools/asset-pipeline/import-source/underground-build-d-provider-review.mjs ../window-d --check` 字节确定性通过；交叉8个原packet、3个实际测试receipt及固定registry、175唯一资产/放置ID/S/V哈希/状态/下一道门。145 componentPassed（包含50门叶closed-only），14 visualOnly，16 hold（3电梯/9可达面/2门槛/2货运平台）；全部 mountAllowed=false、authority=none。D按固定源/状态筛选适配，不能直接把矩阵当加载manifest。
+
+### A14 model-5货梯原始闭环补证（不解除上下客HOLD）
+真实源target链lift6→lift7→lift8→lift9→lift6；源probe与车体GLB/BSP哈希核验，model-5 brush 6580明确为局部坐标而非普通舱门绝对平面，顶面H=.75，宽7.5m。用现有S-only BSP接口显式原source位置（非门delta）、原assembly一次变换及真实9 brush，按原始initial→首站及60.810155m循环隔离410姿态、25合法乘载点/姿态共10250精确高度样本，最大误差0，车体内正阻挡/站立净空/错域负例/非法位移不改状态/退租0。1/1测试及tsc PASS，c-d-fixed-cargo-lift-path.json。原probe仍有未认证dock、plate部署权威未绑，未签全船扫掠、客运或实游；A17的3 lift motion-contract HOLD维持（model5已有局部路径组件补证、仍欠完整乘客/泊位契约），model6/7依旧缺独立motion record。
+
+### 接任 AB 任务号对账（当前证据截点 4c13ad88b）
+原61项及C长期池门槛不删，以下仅C职责子门。D权威、Q1/Q2固定素材及真机缺口不计作C已验。PARTIAL不等于收工。合批实际运行 runtime/schema/compiler/Q1旧捕获/固定D各项/预算 109/109 PASS，A17 --check、锁版tsc、diff-check PASS；保留未跟踪源资产。
+
+| ID | owner / 当前状态 | 实际证据 | 依赖与下一道门 |
+|---|---|---|---|
+| A01 | C VERIFIED | f884761e 正常接任、每包推送 | 保持原分支和冻结资产 |
+| A02 | C PARTIAL | 原761入口图/39资产12块6域；Q1两原捕获回归 | Q1新固定源、760源逐条归属及全旧域六态 |
+| A11 | C PARTIAL | 7ec378658、387074394、d9ec6fb8d、b0aa4b23a | 9结构源可达面/层与真实障碍选择；旧路径 |
+| A12 | C PARTIAL | e2c8a028e 50源1184放置分类 | 真实Host源语义、连续扫掠及全路径 |
+| A13 | C PARTIAL | a469a527b 59 BSP、56组件；4c13ad88b货梯 | model6/7运动契约、真实舱段/机库/泊位 |
+| A14 | C PARTIAL | C25门、D16 BSP门/50闭叶、货梯实际源轨迹 | D权威开门/扫掠/占用及交通上下客、2门槛/2dock |
+| A15 | C PARTIAL | 公共事务、取消、作用域、回滚及94块浏览器证据 | D唯一Host真实多owner/层与跨域回滚 |
+| A16 | C PARTIAL | 冻结94/四替代owner、D源身份、依赖pin | 唯一Host跨版本与旧源接驳，不自行换正式选件 |
+| A17 | C PARTIAL | 9ccbe2458 175矩阵确定性、145组件/14视觉/16 HOLD | 固定D实际V/S/P/N消费，保持未准入资源关闭 |
+| A31 | C PARTIAL | UW-WP v3 195室/178门户 | 4未解析边界；天空/BSP/空间图同调度 |
+| A32 | C PARTIAL | 双工作集/预测预算与保护源 | 独立S/N及D跨域事务联验 |
+| A33 | C VERIFIED（公共组件） | 独立消费者/代际/取消、真实纹理恢复和释放 | A84全Host长跑另验 |
+| A34 | C PARTIAL | ce181d6a1 等物理键、去重/编码与解码后GPU估算 | 预解码峰值及总CPU/GPU实际资源预算 |
+| A35 | C PARTIAL | 既有预算队列真实实例化、terrain Worker、真实V/S准入 | decode/upload/dispose实际分段与stage观测 |
+| A36 | C PARTIAL | Cosmos IDB损坏重建/精确键/恢复 | D HTTP及移动端拒绝，CPU/GPU实测 |
+| A37 | C PARTIAL | 100+15 HLOD、P01 12父、实际混合LOD | Host实用SSE、跨区域/远舰策略 |
+| A38 | C PARTIAL | C五域UW-WP、Cosmos V/S | 其余旧域及D图/PVS/空间单调度消费 |
+| A39 | C PARTIAL | 独立限额拒绝/回滚/恢复 | 同设备PC/手机档、D失焦恢复 |
+| A41 | C PARTIAL | 原FrameSampler真实backend/未知null | 真实硬件与GPU配对 |
+| A42 | C PARTIAL | AB既有shader观测、隔离渲染回归 | 三冷三热同候选、真实compile/upload |
+| A43 | C PARTIAL | 实例化109组、HLOD 115+P01、Meshopt实际消费 | 旧森林/住宅/酒馆真实Host对照 |
+| A44 | C PARTIAL | UV2真实采样及像素恢复首件 | 其余区域真实烘焙和天气/动态光照 |
+| A45 | C PARTIAL | verified GLB/glTF/PNG与Meshopt、共享释放 | 全选件Host及首入/实际GPU带宽 |
+| A46 | C PARTIAL | 原本地诊断与stage/lease/资源计数 | 同Host慢帧归因/开关开销 |
+| A48 | C/D PARTIAL | HLOD/instancing/lightmap原画面保持 | D环境状态与完整旧新路线 |
+| A51–54 | C/D/Q1 PARTIAL | 保留原G1、旧资源和坡/踏步证据 | 旧酒馆、陨坑栅栏、后山、缆车的实际源/Host回执 |
+| A55 | C/D PARTIAL | 94闭合块286路线、四替代隔离 | 旧井/返程/原墙实际源owner与合法跨域 |
+| A56–59 | C/D/Q1 PARTIAL | 旧源账、D固定源组件审查 | 镜湖、原天空/未央、六旧外星完整V/S和旧入口 |
+| A61 | C/D PARTIAL | 9块322实例、D固定候选已挂载 | 原井双向和双访客权限 |
+| A62 | C/D PARTIAL | 387074394 全94原路线；af24ba210 四开口隔离 | 旧入口、活动/跨域/返程、开口互斥源替换 |
+| A66 | C/D PARTIAL | C选择和依赖SHA、A17源矩阵 | 全域单一选择及D/Q1/Q2固定回执 |
+| A71 | C/D PARTIAL | C17实际GPU混合LOD/缓存/地形S、X02独立栈道 | X02旧地形端点及D星域/返航真实消费 |
+| A81–82 | C/D BLOCKED（联合门） | 局部物理/运行时证据已交 | 依赖A51–59/A66与D实际玩法、双访客、全域六态 |
+| A83 | C/D EXTERNAL_PENDING | SwiftShader只作功能/像素证据 | RTX4060/手机真机三冷热、60s及5次往返 |
+| A84 | C/D PARTIAL | C资源退出0/设备恢复/预算局部 | 64总在线、长跑、网络恢复由唯一Host联验 |
+| A85 | C/D WAIT | 未冻结联合release candidate | A81–84未过 |
+| A86 | 总控 HOLD_RELEASE | 未操作发布 | 仅用户显式许可 |
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
