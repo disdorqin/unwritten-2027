@@ -2,6 +2,7 @@
  * The caller must explicitly pin an approved envelope, and retain server authority. */
 import type { CompiledRegistry } from './domain-loader';
 import type { PartitionManifest } from './world-partition';
+import type { HlodManifest } from '../rendering/static-hlod';
 
 export interface CandidateEnvelope {
   schemaVersion: 1;
@@ -71,5 +72,13 @@ export async function loadCandidatePartition(pin:{uri:string;sha256:string},enve
  const m=await verified(pin.uri,pin.sha256,undefined,options.fetchBytes??fetchBytes,options.signal) as PartitionManifest;
  if(m.schemaVersion!==1||m.authority!=='none'||m.selectionId!==envelope.selectionId||m.registrySha256!==envelope.registrySha256)
    throw Error('partition selection mismatch');
+ return m;
+}
+/** Separate opt-in exact static parent manifest. No accepted registry rewrite. */
+export async function loadCandidateHlod(pin:{uri:string;sha256:string},envelope:CandidateEnvelope,
+ options:{signal?:AbortSignal;fetchBytes?:typeof fetchBytes}={}):Promise<HlodManifest>{
+ const m=await verified(pin.uri,pin.sha256,undefined,options.fetchBytes??fetchBytes,options.signal) as HlodManifest;
+ if(m.schemaVersion!==1||m.candidateOnly!==true||m.authority!=='none'||m.selectionId!==envelope.selectionId||m.registrySha256!==envelope.registrySha256||!Array.isArray(m.groups))
+   throw Error('HLOD selection mismatch');
  return m;
 }

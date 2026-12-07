@@ -26,6 +26,7 @@ import type { DomainPortalBinding } from './domain-portal-transfer';
 import {stageStaticInstancing,type InstancingLease,type InstancingStats} from '../rendering/static-instancing';
 import {WorldPartitionIndex,type PartitionManifest} from './world-partition';
 import {WorksetBudget,type WorksetBudgetLimits,type WorksetReservation,type WorksetResource} from './workset-budget';
+import {createHlodLease,verifyHlodBytes,validHlodHash,validHlodUri,type HlodGroup,type HlodLease,type OwnedHlodLease} from '../rendering/static-hlod';
 
 export interface CompiledAsset {
   assetId: string;
@@ -149,6 +150,8 @@ interface StagedTier {
   surfaceLeases: Array<() => void>;
   instancing?: InstancingLease;
   reservation?: WorksetReservation;
+  hlod?: Map<string,OwnedHlodLease>;
+  hlodPending?: Map<string,AbortController>;
   loads: Array<{ key: Parameters<ContainerRegistry['load']>[0]; entry: LoadedContainer; visual: Entity }>;
 }
 
@@ -550,6 +553,74 @@ export class DomainLoader {
     } catch (error) { release(); throw error; }
   }
 
+  /** Optional exact static parent V. An explicit warm callback must certify
+   * draw readiness before selection; it may render the staged parent during
+   * an isolated loading frame. All original semantic roots and S stay live.
+   * Never apply to a tier already instanced or room/layer-scoped. */
+  async prepareHlodGroup(group:HlodGroup,warm:(parent:Entity,signal:AbortSignal)=>Promise<boolean>,signal?:AbortSignal):Promise<HlodLease>{
+    group=structuredClone(group);
+    const slot=this.slots.get(group.chunkId),tier=slot?.mounted;
+    if(!slot||!tier||slot.inFlight||slot.state!=='mounted'||tier.lod!==0||slot.chunk.domainId!==group.domainId
+      ||tier.instancing?.stats.clusters||!group.id||!validHlodHash(group.sha256)||!validHlodHash(group.dependencyHash)||!validHlodUri(group.uri)
+      ||!Number.isSafeInteger(group.bytes)||group.bytes<=0||!Number.isFinite(group.worldErrorM)||group.worldErrorM<0||!group.members.length
+      ||slot.chunk.roomId||slot.chunk.layerId||!group.transform.position.every(Number.isFinite)||!group.transform.rotation.every(Number.isFinite)
+      ||Math.abs(Math.hypot(...group.transform.rotation)-1)>1e-6||group.transform.scale.some(v=>v!==1))throw Error('HLOD tier or identity unavailable');
+    const existing=tier.hlod??=new Map<string,OwnedHlodLease>(),pending=tier.hlodPending??=new Map<string,AbortController>();
+    // Do not stage another group concurrently on this tier: pending member
+    // overlap is not resolved until the first candidate has returned.
+    if(existing.has(group.id)||pending.size)throw Error('HLOD group already staged or pending');
+    const members=new Set(group.members.map(m=>m.instanceId));
+    if(members.size!==group.members.length||[...existing.values()].some(l=>l.members.some(m=>members.has(m))))throw Error('HLOD member overlap');
+    const children:Entity[]=[];
+    for(const m of group.members){
+      const inst=slot.chunk.instances.find(i=>i.instanceId===m.instanceId),asset=slot.chunk.assets.find(a=>a.assetId===m.assetId);
+      const root=tier.roots.find(r=>r.name===m.instanceId),visual=root?.children.find(c=>c.name===m.instanceId+':visual') as Entity|undefined;
+      if(!inst||!asset||!root||!visual||!root.enabled||!visual.enabled||inst.assetId!==asset.assetId
+        ||!['fixed-static','repeated-static'].includes(asset.kind)||asset.stateBinding||asset.anchors?.length||inst.stateBinding||inst.roomId||inst.layerId
+        ||asset.visual.lods.find(l=>l.level===0)?.sha256!==m.sourceSha256||stableRecord(inst.transform)!==stableRecord(m.transform))throw Error('HLOD member mismatch '+m.instanceId);
+      children.push(visual);
+    }
+    const key:LoadKey={assetId:'hlod:'+group.id,revision:group.sha256,level:0,uri:versionedResourceUrl(group.uri,group.sha256),contentHash:group.sha256,byteLength:group.bytes,...this.deps.resourceIdentity?.()};
+    const reservation=this.worksetBudget?.reserve(group.chunkId,[{kind:'V',key:loadKeyOf(key),bytes:group.bytes}]);
+    if(this.worksetBudget&&!reservation)throw Error('HLOD overlap budget denied');
+    const controller=new AbortController(),forward=()=>controller.abort();
+    signal?.addEventListener('abort',forward,{once:true});if(signal?.aborted)forward();
+    pending.set(group.id,controller);
+    let container:LoadedContainer|undefined,visual:Entity|undefined,parent:Entity|undefined,acquired=false,cleaned=false;
+    const dispose=()=>{
+      if(cleaned)return;cleaned=true;
+      if(container&&visual)this.deps.containers.disposeInstance(container,visual);
+      parent?.destroy();
+      if(acquired)this.deps.containers.release(key);
+      reservation?.release();
+      existing.delete(group.id);
+    };
+    const check=()=>{controller.signal.throwIfAborted();if(slot.mounted!==tier||slot.inFlight)throw Error('HLOD tier superseded')};
+    controller.signal.addEventListener('abort',dispose,{once:true});
+    try{
+      check();await verifyHlodBytes(group.uri,group.sha256,group.bytes,controller.signal);
+      for(const image of group.images)await verifyHlodBytes(image.uri,image.sha256,image.bytes,controller.signal);
+      check();container=await this.deps.containers.load(key,{generation:this.deps.containers.currentGeneration,signal:controller.signal});
+      check();
+      if(!this.deps.containers.acquire(key))throw Error('HLOD lease unavailable');acquired=true;
+      visual=container.instantiate('hlod:'+group.id+':visual');
+      parent=new Entity('hlod:'+group.id);parent.enabled=false;parent.addChild(visual);this.applyTransform(parent,group.transform);
+      this.sceneRoot.addChild(parent);
+      const drawReady=await new Promise<boolean>((resolve,reject)=>{
+        const abort=()=>reject(new DOMException('HLOD warmup cancelled','AbortError'));
+        const cleanup=()=>controller.signal.removeEventListener('abort',abort);
+        controller.signal.addEventListener('abort',abort,{once:true});
+        if(controller.signal.aborted){cleanup();abort();return}
+        Promise.resolve().then(()=>warm(parent!,controller.signal)).then(v=>{cleanup();resolve(v)},e=>{cleanup();reject(e)});
+      });
+      check();parent.enabled=false;
+      if(!drawReady||children.some(c=>!c.enabled))throw Error('HLOD parent draw warmup rejected');
+      const lease=createHlodLease(group,parent,children,dispose);existing.set(group.id,lease);
+      return lease;
+    }catch(e){dispose();throw e}
+    finally{pending.delete(group.id);signal?.removeEventListener('abort',forward);controller.signal.removeEventListener('abort',dispose)}
+  }
+
   /** Rebuild currently mounted V tiers against the latest device/resource identity.
    * Serial staging limits recovery pressure; each chunk keeps its previous V/S
    * until its replacement commits, and a failed rebuild leaves that tier live. */
@@ -852,6 +923,8 @@ export class DomainLoader {
   }
 
   private releaseVisualTier(tier: StagedTier): void {
+    for(const c of tier.hlodPending?.values()??[])c.abort();
+    for(const lease of tier.hlod?.values()??[])lease.release();
     tier.instancing?.release();
     tier.reservation?.release();
     for (const l of tier.loads) this.deps.containers.disposeInstance(l.entry, l.visual);
