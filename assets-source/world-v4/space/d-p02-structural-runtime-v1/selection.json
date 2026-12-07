@@ -1,0 +1,339 @@
+{
+  "id": "d-p02-structural-only",
+  "sourceSelectionSha256": "bd3e428cd841fe128f5eb5515050e74594bd978a7f82e384222d36defbc6e3b6",
+  "entryAllowed": false,
+  "authority": "none",
+  "expectedFullPlacements": 45,
+  "structuralPlacements": 26,
+  "converted": [
+    {
+      "assetId": "uw.space.fleet-r3.hangar-approach-spine",
+      "source": "assets-source/world-v4/space/fleet-r3/hangar-approach-spine.support.json",
+      "sourceSha256": "fc25131e54b6435bbf023cae816801c0586eb6c4e001a8a3139b690330108366",
+      "placements": [
+        "port-dock-spine"
+      ],
+      "method": "exact authored deck polygons, oriented structure boxes",
+      "path": "assets-source/world-v4/space/d-p02-structural-runtime-v1/uw.space.fleet-r3.hangar-approach-spine.json",
+      "sha256": "99619e627f78b044867eeed7dfd90fc5a127a4427603646319a149d1711e2705",
+      "surfaces": 1,
+      "blockers": 0
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.core-catwalk",
+      "source": "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json",
+      "sourceSha256": "c502f5cf4fbc288c7b1ecc53e5dc24b9d37b1b1b6d8f038e805be1ff5c36f116",
+      "placements": [
+        "core-catwalk--6"
+      ],
+      "method": "exact authored deck polygons, oriented structure boxes",
+      "path": "assets-source/world-v4/space/d-p02-structural-runtime-v1/uw.space.weiyang-expedition-r3.core-catwalk.json",
+      "sha256": "5d4bdd5480fd98efd88467098c80ae1d0cdf600a4d19b9904befc857eec206dd",
+      "surfaces": 1,
+      "blockers": 14
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.expedition-room",
+      "source": "assets-source/world-v4/space/weiyang-expedition-r3/expedition-room.support.json",
+      "sourceSha256": "fb03097fe4ff0eefed0b964ef6c643528c53d7f08f676b2861c31f9cd314c70c",
+      "placements": [
+        "expedition-outfit-airlock"
+      ],
+      "method": "exact authored deck polygons, oriented structure boxes",
+      "path": "assets-source/world-v4/space/d-p02-structural-runtime-v1/uw.space.weiyang-expedition-r3.expedition-room.json",
+      "sha256": "ec7dbd3cc559caf9cd0c60df4ed14740a0a919f6036232126d4ff8d44b869297",
+      "surfaces": 1,
+      "blockers": 113
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.port-connector",
+      "source": "assets-source/world-v4/space/weiyang-expedition-r3/port-connector.support.json",
+      "sourceSha256": "377ff439e73f4251a4164e1faeb8cc01c5317026e73128bac592958c9f6555c8",
+      "placements": [
+        "port-connector"
+      ],
+      "method": "exact authored deck polygons, oriented structure boxes",
+      "path": "assets-source/world-v4/space/d-p02-structural-runtime-v1/uw.space.weiyang-expedition-r3.port-connector.json",
+      "sha256": "fc8abcaf7ec760842f184bcff3caaa8be4ca5b1c8b2e09a20ceea286784666aa",
+      "surfaces": 2,
+      "blockers": 26
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.r4-lower-approach",
+      "source": "assets-source/world-v4/space/weiyang-expedition-r3/r4-lower-approach.support.json",
+      "sourceSha256": "35b93194072f1af0bb5280e24917f0a9e4a84a69c9ac47b998d762eadc511b27",
+      "placements": [
+        "r4-lower-approach"
+      ],
+      "method": "exact authored deck polygons, oriented structure boxes",
+      "path": "assets-source/world-v4/space/d-p02-structural-runtime-v1/uw.space.weiyang-expedition-r3.r4-lower-approach.json",
+      "sha256": "a28693c985494aff669639ac9da0003f11ca6cf5af0e260cc2f1c0161682a43e",
+      "surfaces": 1,
+      "blockers": 79
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.r4-west-vestibule",
+      "source": "assets-source/world-v4/space/weiyang-expedition-r3/r4-west-vestibule.support.json",
+      "sourceSha256": "fef53560ec3af37fc251b60daa4f01adeab3f5409f601f3e06c925227e62fb63",
+      "placements": [
+        "r4-west-vestibule--6"
+      ],
+      "method": "exact authored deck polygons, oriented structure boxes",
+      "path": "assets-source/world-v4/space/d-p02-structural-runtime-v1/uw.space.weiyang-expedition-r3.r4-west-vestibule.json",
+      "sha256": "89c99b1877136a37c897a989734d126d4e837545a3d5abbd139e6daf200fd239",
+      "surfaces": 1,
+      "blockers": 7
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json",
+      "sourceSha256": "c0b5bd56126154ef150d65aa8c2bd03e5ba13da13052df97b41aceb61e17c0dc",
+      "placements": [
+        "spine--6"
+      ],
+      "method": "exact authored deck polygons, oriented structure boxes",
+      "path": "assets-source/world-v4/space/d-p02-structural-runtime-v1/uw.space.weiyang-service-r2.deck-spine-west-port-r4.json",
+      "sha256": "0fdc695a8641ab52a8d6f6251d7b21fe6c9c0624388026b020f1df0d4bc1257a",
+      "surfaces": 1,
+      "blockers": 23
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-cargo-sorting",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.support.json",
+      "sourceSha256": "366fe53a8ac6367dea4432929f5b9ea2c77df9fcb041298683f6251378fedf90",
+      "placements": [
+        "r5-close-sign-cargo-sorting"
+      ],
+      "method": "authored overhead sign envelope, no support",
+      "path": "assets-source/world-v4/space/d-p02-structural-runtime-v1/uw.space.weiyang-service-r2.r5-close-sign-cargo-sorting.json",
+      "sha256": "a8c421fd6c0018a5f26eea57ab8ee419cc83f4b9aec1d84e6b9097cbb6c1a134",
+      "surfaces": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-engine-reserve",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.support.json",
+      "sourceSha256": "7155a5efbbd6cfb4d15b7cb7dedf4a42fcb70a36a53db1c14dc757c2dbdce29e",
+      "placements": [
+        "r5-close-sign-engine-reserve"
+      ],
+      "method": "authored overhead sign envelope, no support",
+      "path": "assets-source/world-v4/space/d-p02-structural-runtime-v1/uw.space.weiyang-service-r2.r5-close-sign-engine-reserve.json",
+      "sha256": "56bde0f403723d0e64805dbf2ea980f77936a049d349ca5c1b83b5ff85f5b902",
+      "surfaces": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-expedition-outfit",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.support.json",
+      "sourceSha256": "671ee151cbcb0e4069e714d131cb4c54799952b118397aee13cb16f460a53f3f",
+      "placements": [
+        "r5-close-sign-expedition-outfit"
+      ],
+      "method": "authored overhead sign envelope, no support",
+      "path": "assets-source/world-v4/space/d-p02-structural-runtime-v1/uw.space.weiyang-service-r2.r5-close-sign-expedition-outfit.json",
+      "sha256": "627c2ae16dd85a4c28dec458c1780bf4f1246dac9b4ab8671dacde6c842c8c83",
+      "surfaces": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-repair-tools",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.support.json",
+      "sourceSha256": "a13b21c515ed11647481e9f7180b004c7848b822a9670119a60a68caf52e28ce",
+      "placements": [
+        "r5-close-sign-repair-tools"
+      ],
+      "method": "authored overhead sign envelope, no support",
+      "path": "assets-source/world-v4/space/d-p02-structural-runtime-v1/uw.space.weiyang-service-r2.r5-close-sign-repair-tools.json",
+      "sha256": "19ce588fbd5b45cdff332956b70951f320ca3c11833cb035dafaa8530b0bcf92",
+      "surfaces": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.stair-entry-landing",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json",
+      "sourceSha256": "0b98cb31dcb8a3e2d66ea135857431d9fdaa0e21b7a841084f09cbec0b7246ca",
+      "placements": [
+        "landing--6"
+      ],
+      "method": "exact authored deck polygons, oriented structure boxes",
+      "path": "assets-source/world-v4/space/d-p02-structural-runtime-v1/uw.space.weiyang-service-r2.stair-entry-landing.json",
+      "sha256": "91024d375f83fbadd51dc1024aa33b8cdfd9d67b339eee5cca265e572394e17c",
+      "surfaces": 1,
+      "blockers": 3
+    }
+  ],
+  "kept": [
+    {
+      "assetId": "uw.space.d07-joint.left",
+      "source": "assets-source/world-v4/space/d07-joint-leaves/left-collision.json",
+      "sourceSha256": "6d23ff8cbb83640696c9cdbb24c99034be158588992999d71819801f6b176661",
+      "placements": [
+        "df2-joint-left"
+      ],
+      "method": "original V2 preserved"
+    },
+    {
+      "assetId": "uw.space.d07-joint.mount",
+      "source": "assets-source/world-v4/space/d07-joint-leaves/mount-collision.json",
+      "sourceSha256": "0608aab907a55d636026ed877b940043b8e661b5280671e183d72ec608f03694",
+      "placements": [
+        "d07-joint-hinge-mount"
+      ],
+      "method": "original V2 preserved"
+    },
+    {
+      "assetId": "uw.space.d07-joint.right",
+      "source": "assets-source/world-v4/space/d07-joint-leaves/right-collision.json",
+      "sourceSha256": "d82da05ad3dcec0ee92a2fada7a8848a4b5792410ed8d6ebb68544bd902599c4",
+      "placements": [
+        "df2-joint-right"
+      ],
+      "method": "original V2 preserved"
+    },
+    {
+      "assetId": "uw.space.d07-pressure.left",
+      "source": "assets-source/world-v4/space/d07-pressure-leaves/left-collision.json",
+      "sourceSha256": "a852b32fa5ed5e565ffbe12b4486c5febd8d3d75803baa8517864036091df2eb",
+      "placements": [
+        "dock-outer-airlock-left",
+        "outfit-airlock-left"
+      ],
+      "method": "original V2 preserved"
+    },
+    {
+      "assetId": "uw.space.d07-pressure.right",
+      "source": "assets-source/world-v4/space/d07-pressure-leaves/right-collision.json",
+      "sourceSha256": "176017d7c15af28967865458c9ee8b87d22e5aa4365c6502813c9927ec535f74",
+      "placements": [
+        "dock-outer-airlock-right",
+        "outfit-airlock-right"
+      ],
+      "method": "original V2 preserved"
+    },
+    {
+      "assetId": "uw.space.d09-hatch.leaf",
+      "source": "assets-source/world-v4/space/d09-hatch-mount/leaf-collision.json",
+      "sourceSha256": "590e66cc7fb6ab8142a8061f7177f828b17ec1a304a298a421a07426a581a4f0",
+      "placements": [
+        "port-expedition-cabin-17",
+        "port-transport-engineering-cabin-17",
+        "port-escort-cabin-17",
+        "port-interceptor-cabin-17"
+      ],
+      "method": "original V2 preserved"
+    },
+    {
+      "assetId": "uw.space.df2-canonical-joint.frame",
+      "source": "assets-source/world-v4/space/d07-joint-leaves/frame-collision.json",
+      "sourceSha256": "630f201bb96b663ece4f65d28eec0ca43cbed56eb8c1b974912f415e015950a0",
+      "placements": [
+        "df2-joint-frame"
+      ],
+      "method": "original V2 preserved"
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "source": "assets-source/world-v4/review-d6-pre/collision-v2/uw.space.weiyang-service-r2.west-pressure-leaf-r4.json",
+      "sourceSha256": "867af1ff0cbfeadc6e3e1e22baeba13b2874a98379c32dbfa1eb88b7b5a4cf71",
+      "placements": [
+        "west-leaf--6--1",
+        "west-leaf--6-1"
+      ],
+      "method": "original V2 preserved"
+    }
+  ],
+  "excluded": [
+    {
+      "assetId": "uw.alien.shared-r2.crate_a",
+      "source": "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+      "sourceSha256": "d45d780b515c5fe3669be058cb46239ae187263af99a8a9b8194f99f44d657f5",
+      "placements": [
+        "expedition-outfit-14"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/crate_a.glb",
+      "reason": "exact source mesh body/low-support consumption required"
+    },
+    {
+      "assetId": "uw.alien.shared-r2.entry-frame",
+      "source": "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+      "sourceSha256": "b70744ed2bd4663cc724fffc19c039c7988c5aab19a2ba2aee88bdac30ff1e99",
+      "placements": [
+        "expedition-outfit-8"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      "reason": "exact source mesh body/low-support consumption required"
+    },
+    {
+      "assetId": "uw.alien.shared-r2.entry-landing",
+      "source": "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+      "sourceSha256": "818f093ad1c63c0ff63a12e549e9390900b1da01b607ccc3ddc2079de531d1a9",
+      "placements": [
+        "expedition-outfit-9"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      "reason": "exact source mesh body/low-support consumption required"
+    },
+    {
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "source": "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+      "sourceSha256": "fc1bab60f417874af8f4e900d80440eca9a80aff7624cf7c112dca3959d9db7e",
+      "placements": [
+        "engine-reserve-15",
+        "expedition-outfit-15",
+        "cargo-sorting-15",
+        "repair-tools-15"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      "reason": "exact source mesh body/low-support consumption required"
+    },
+    {
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "source": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "sourceSha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+      "placements": [
+        "expedition-outfit-0",
+        "expedition-outfit-1",
+        "expedition-outfit-2",
+        "expedition-outfit-3",
+        "expedition-outfit-4",
+        "expedition-outfit-5",
+        "expedition-outfit-6",
+        "expedition-outfit-7"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "reason": "exact source mesh body/low-support consumption required"
+    },
+    {
+      "assetId": "uw.alien.shared-r2.locker",
+      "source": "assets-source/world-v4/alien/shared-r2/locker.support.json",
+      "sourceSha256": "f1199ea45ceb9afe048e15e4d2e89fe7710d39c8cc0a7c6d94a6b17db5edc10d",
+      "placements": [
+        "expedition-outfit-11",
+        "expedition-outfit-12"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/locker.glb",
+      "reason": "exact source mesh body/low-support consumption required"
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rack",
+      "source": "assets-source/world-v4/alien/shared-r2/rack.support.json",
+      "sourceSha256": "5393526355f647e605d9802828e9d6303b89530e0c5f26b2baa611a35093142e",
+      "placements": [
+        "expedition-outfit-13"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/rack.glb",
+      "reason": "exact source mesh body/low-support consumption required"
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rear-endcap",
+      "source": "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json",
+      "sourceSha256": "b4728f63d87c73803eb6378ac7108f3c2879ecf825c0367604b7d86cf0d7ac6e",
+      "placements": [
+        "expedition-outfit-10"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      "reason": "exact source mesh body/low-support consumption required"
+    }
+  ]
+}
