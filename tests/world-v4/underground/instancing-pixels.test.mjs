@@ -60,3 +60,14 @@ test('actual WebGL2 verified texture sharing and device recovery',{timeout:12000
 test('actual WebGL2 all 94 closed underground chunks texture ownership',{timeout:240000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runFullTextures());console.log('C_FULL_TEXTURES '+JSON.stringify(result));assert.equal(result.domains.reduce((n,d)=>n+d.mounted,0),94);assert.equal(result.domains.reduce((n,d)=>n+d.instances,0),3533);assert.equal(result.domains.reduce((n,d)=>n+d.visibleFrames,0),94);assert.equal(result.pool.references,0);assert.deepEqual(missing,[]);
 }));
+test('actual WebGL2 city doors atomic dynamic V/S endpoints',{timeout:240000},()=>withBrowser(async(page,missing)=>{
+ const source=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/registry-candidate.json','utf8'));
+ const doors=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/c05-doors.json','utf8'));
+ const routes=source.regions.find(g=>g.group==='city').rooms.filter(c=>doors.instances.some(d=>d.chunkId===c.chunkId)).map(c=>({chunkId:c.chunkId,points:c.routes[0].worldPoints}));
+ const result=await page.evaluate(routes=>window.runCampDoors(routes,true),routes);console.log('C_CITY_DOORS '+JSON.stringify(result));assert.equal(result.rows.length,21);assert.equal(result.after,0);assert.deepEqual(missing,[]);
+}));
+test('actual WebGL2 camp doors atomic dynamic V/S endpoints',{timeout:120000},()=>withBrowser(async(page,missing)=>{
+ const source=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/registry-candidate.json','utf8'));
+ const routes=source.regions.find(g=>g.group==='mine').rooms.filter(c=>/camp-(dormitory|canteen|tool-house|infirmary)$/.test(c.chunkId)).map(c=>({chunkId:c.chunkId,points:c.routes[0].worldPoints}));
+ const result=await page.evaluate(routes=>window.runCampDoors(routes),routes);console.log('C_CAMP_DOORS '+JSON.stringify(result));assert.equal(result.rows.length,4);assert.equal(result.after,0);assert.deepEqual(missing,[]);
+}));
