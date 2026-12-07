@@ -77,6 +77,13 @@ test('actual WebGL2 four isolated aperture alternative owners',{timeout:180000},
  const result=await page.evaluate(()=>window.runApertureReview());console.log('C_APERTURE_RUNTIME '+JSON.stringify(result));
  assert.equal(result.rows.length,4);assert.equal(result.after,0);assert.equal(result.authority,'none');assert.ok(result.rows.every(r=>r.restored&&r.normalDenied&&r.wrongBaseDenied&&r.collisionDenied&&r.walkPass&&r.blocked===0&&!r.closedBoundaryReady&&!r.oldFootReady));assert.deepEqual(missing,[]);
 }));
+for(const domain of ['crystal','mine','mine-2','warrior-city','palace'])test('actual WebGL2 authored route domain '+domain,{timeout:240000},()=>withBrowser(async(page,missing)=>{
+ const source=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/registry-candidate.json','utf8')),domainId='underground/'+domain;
+ const routes=source.regions.flatMap(g=>g.rooms.filter(c=>c.domainId===domainId).flatMap(c=>c.routes.map(r=>({chunkId:c.chunkId,domainId,id:r.id,points:r.worldPoints}))));
+ const result=await page.evaluate(([id,routes])=>window.runFullRoutes(id,routes),[domainId,routes]);
+ console.log('C_FULL_ROUTES '+JSON.stringify({...result,rows:result.rows.map(r=>[r.chunkId,r.id,r.pass,r.frames,r.metres,r.maxHeightError,r.nonflat,r.blocked]),failures:result.rows.filter(r=>!r.pass)}));
+ assert.equal(result.rows.length,routes.length);assert.deepEqual(result.rows.filter(r=>!r.pass),[]);assert.equal(result.summary.blocked,0);assert.equal(result.after,0);assert.equal(result.summary.visible,result.counts.chunks);assert.deepEqual(missing,[]);
+}));
 test('actual WebGL2 camp doors atomic dynamic V/S endpoints',{timeout:120000},()=>withBrowser(async(page,missing)=>{
  const source=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/registry-candidate.json','utf8'));
  const routes=source.regions.find(g=>g.group==='mine').rooms.filter(c=>/camp-(dormitory|canteen|tool-house|infirmary)$/.test(c.chunkId)).map(c=>({chunkId:c.chunkId,points:c.routes[0].worldPoints}));
