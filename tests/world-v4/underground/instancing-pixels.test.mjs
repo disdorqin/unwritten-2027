@@ -2,6 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {createServer} from 'node:http';import {readFile,stat} from 'node:fs/promises';
 import path from 'node:path';import {build} from 'esbuild';import {chromium} from 'playwright';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {buildCompiledRegistry} from '../../../tools/asset-pipeline/export-legacy/compile-legacy-world.mjs';
 async function withBrowser(run,fixtures=new Map()){
  const code=(await build({entryPoints:['tests/world-v4/underground/instancing-pixels.browser.ts'],bundle:true,write:false,platform:'browser',format:'iife'})).outputFiles[0].text;
@@ -136,6 +137,15 @@ test('actual WebGL2 legacy ice palace forecourt and slide source frame',{timeout
  const uri='/models/legacy-fixture/'+l.uri;pins.push({uri,sha256:l.sha256,bytes:v.length,kind:'V'});fixtures.set(uri,{bytes:v,type:'model/gltf-binary'});fixtures.set('/models/legacy-fixture/'+a.collision.uri,{bytes:s,type:'application/json'});
  }
  await withBrowser(async(page,missing)=>{const result=await page.evaluate(([r,p,t])=>window.runIcePalace(r,p,t),[registry,pins,review.track]);console.log('C_ICE_PALACE '+JSON.stringify(result));assert.equal(result.blocked,0);assert.equal(result.after,0);assert.deepEqual(missing,[])},fixtures);
+});
+test('actual WebGL2 D fixed original sky core and C source policy routes',{timeout:180000},async()=>{
+ const uri='/models/world-v4/sky/original-core-r1/original-core.glb',policyUri='/models/world-v4/legacy/c-original-sky-core-policy-r1.json';
+ // Exact already-reviewed D commit; never consume a mutable peer working copy.
+ const v=execFileSync('git',['show','cadcb30e5b05e7762c1136e93f45cbae06d6d291:public'+uri],{maxBuffer:16*1024*1024});
+ assert.equal(createHash('sha256').update(v).digest('hex'),'437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b');
+ const p=await readFile('assets-source/world-v4/legacy/runtime/c-original-sky-core-policy-r1.json');
+ assert.equal(createHash('sha256').update(p).digest('hex'),'b284f9bb63b03c0d9c37984ea71075b1b09bfdb2cab89d7da92ae369414ab9d5');
+ await withBrowser(async(page,missing)=>{const result=await page.evaluate(()=>window.runOriginalSkyCore());console.log('C_SKY_CORE_RUNTIME '+JSON.stringify(result));assert.equal(result.blocked,0);assert.equal(result.after,0);assert.equal(result.reports.length,3);assert.deepEqual(missing,[])},new Map([[uri,{bytes:v,type:'model/gltf-binary'}],[policyUri,{bytes:p,type:'application/json'}]]));
 });
 test('actual WebGL2 camp doors atomic dynamic V/S endpoints',{timeout:120000},()=>withBrowser(async(page,missing)=>{
  const source=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/registry-candidate.json','utf8'));
