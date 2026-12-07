@@ -29,7 +29,7 @@ test('D-P01 same actual PlayCanvas host stages fixed sky V/S without granting en
     expect(diagnostic.preparation.result.entryAllowed).toBe(false);
     expect(diagnostic.preparation.result.probes[0].ready).toBe(true);
     expect(diagnostic.preparation.result.probes[1].ready).toBe(true);
-    expect(diagnostic.preparation.result.probes[2].ready).toBe(false);
+    expect(diagnostic.preparation.result.probes.slice(2).map((p:any)=>p.ready)).toEqual([false,false,false]);
     expect(diagnostic.preparation.residual).toBe(0);
     expect(diagnostic.skyMounted).toBe(0);
     expect(diagnostic.domain).toBe('town');

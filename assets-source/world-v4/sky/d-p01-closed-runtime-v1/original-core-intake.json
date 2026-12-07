@@ -1,0 +1,84 @@
+{
+  "status": "source-pinned; old authority geometry verified; new runtime core not mounted",
+  "source": {
+    "path": "assets-source/world-v4/legacy/runtime/landmarks/sky-city.glb",
+    "sha256": "6efec667eab42e8c3bba869a18d650df3165a9a2f5a1b59b7625b59bcc890371",
+    "selectedRootNode": 368,
+    "translationXYZ": [
+      0,
+      750,
+      0
+    ],
+    "children": [
+      369,
+      393
+    ],
+    "subtreeNodes": 333,
+    "meshNodes": 279,
+    "uniqueMeshDefinitions": 197,
+    "uniqueClosedDoorSurface": 1,
+    "excludeOtherCaptureRoots": true
+  },
+  "originalAuthority": {
+    "source": "tools/voxel-tavern/town-blockout/mounted-presence-sky.ts",
+    "actualLandingProbeENH": [
+      -14,
+      -37,
+      750
+    ],
+    "orbitalApproachENH": [
+      0,
+      34.65,
+      763.8
+    ],
+    "wingDepartureENH": [
+      -14,
+      -62.7,
+      750
+    ],
+    "reviewDepartureENH": [
+      -14,
+      -250,
+      796
+    ],
+    "reviewDepartureAcceptedAsLanding": false,
+    "originalSupportedFeetENH": [
+      [
+        -14,
+        -37,
+        750
+      ],
+      [
+        24,
+        0,
+        750
+      ],
+      [
+        40,
+        0,
+        750
+      ],
+      [
+        40,
+        -5,
+        750
+      ],
+      [
+        43,
+        -5,
+        750
+      ]
+    ]
+  },
+  "newRuntime": {
+    "originalLandingReady": false,
+    "orbitalApproachReady": false,
+    "reviewDepartureReady": false
+  },
+  "handoffToC": {
+    "request": "Compile the pinned root alone through common asset compiler; preserve authored transforms and exact support/blockers at original landing, orbital approach, wing return, and core-to-D-P01 seam. Provide a frozen V/S selection with original gate state. Do not select review departure or duplicate capture roots; verify actual host readiness and support before entry."
+  },
+  "authority": "preserve original flight and orbital permissions; no new grants",
+  "mountAllowed": false,
+  "releaseReady": false
+}

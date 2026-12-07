@@ -1,0 +1,35 @@
+/** Serve only exact C-pinned JSON bytes in the isolated D candidate.
+ * A CRLF checkout may be normalized only if length + SHA256 reproduce the
+ * original frozen bytes. Never waive a content identity or modify C files. */
+import {readFileSync,realpathSync} from 'node:fs';
+import {resolve,sep} from 'node:path';
+import {createHash} from 'node:crypto';
+const sha=b=>createHash('sha256').update(b).digest('hex');
+export const cP01EnvelopeUri='/models/world-v4/underground/runtime/c-p01-closed.envelope.json';
+export const cP01EnvelopeSha='5f9194fa48f118aae437fc7df4ba916156abe01c88bb4866e0cc876f776479ce';
+export function exactPinnedJson(raw,expectedSha,expectedBytes){
+  const matches=b=>(expectedBytes===undefined||b.length===expectedBytes)&&sha(b)===expectedSha;
+  if(matches(raw))return raw;
+  const lf=Buffer.from(raw.toString('utf8').replaceAll('\r\n','\n'));
+  if(matches(lf))return lf;
+  throw Error('candidate JSON content pin mismatch');
+}
+export function createCP01PinnedJson(root){
+  root=realpathSync(root);
+  const files=new Map();
+  const read=(uri,hash,bytes)=>{
+    if(!/^\/models\/world-v4\/underground\/[a-zA-Z0-9_./-]+\.json$/.test(uri)||uri.split('/').some(p=>p==='..'||p==='.'))
+      throw Error('unapproved C-P01 JSON resource');
+    const p=realpathSync(resolve(root,uri.slice('/models/'.length)));
+    if(!p.startsWith(root+sep))throw Error('C-P01 path escape');
+    const canonical=exactPinnedJson(readFileSync(p),hash,bytes);
+    files.set(uri,canonical);return JSON.parse(canonical);
+  };
+  const e=read(cP01EnvelopeUri,cP01EnvelopeSha);
+  if(e.selectionId!=='c-p01-closed'||e.entryAllowed!==false||e.authority!=='none'||e.counts.chunks!==9||e.counts.instances!==322)
+    throw Error('C-P01 admission mismatch');
+  read(e.registryUri,e.registrySha256,e.registryBytes);
+  for(const r of e.resources.filter(x=>x.kind==='S'))read(r.uri,r.sha256,r.bytes);
+  if(files.size!==69)throw Error('C-P01 pinned JSON closure mismatch');
+  return files;
+}

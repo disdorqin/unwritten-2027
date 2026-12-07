@@ -3,6 +3,7 @@ import { mkdir, stat, realpath } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createDP01ClosedPreparation } from '../src/server/d-p01-closed-preparation.mjs';
+import { createCP01PinnedJson } from '../src/server/c-p01-pinned-json.mjs';
 import { startPresence } from '../src/presence/start.js';
 import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
 
@@ -29,6 +30,7 @@ if (preparationOnly && !prepareEnabled) throw Error('Preparation-only requires e
 const projectRoot = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const modelsRoot = prepareEnabled ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
 const dP01 = prepareEnabled ? createDP01ClosedPreparation(projectRoot) : undefined;
+const cP01Json = modelsRoot ? createCP01PinnedJson(modelsRoot) : undefined;
 
 const media: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
@@ -48,6 +50,12 @@ const server = await startPresence((req, res) => {
   if (pathname === '/__uw4/prepare/d-p01-sky' && dP01) {
     res.writeHead(200, {'content-type':'application/json', 'cache-control':'no-store', 'content-length':dP01.bytes.length});
     res.end(req.method === 'HEAD' ? undefined : dP01.bytes);
+    return;
+  }
+  const canonical = cP01Json?.get(pathname);
+  if (canonical) {
+    res.writeHead(200, {'content-type':'application/json', 'cache-control':'no-store', 'content-length':canonical.length});
+    res.end(req.method === 'HEAD' ? undefined : canonical);
     return;
   }
   const isLegacyAsset = pathname.startsWith('/vertical-slice/');

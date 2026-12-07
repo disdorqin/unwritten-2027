@@ -1,0 +1,47 @@
+{
+  "scope": "closed preparation only; sequential browser guests using same candidate Node and PlayCanvas host implementation",
+  "run": "run-963f1efb923f4e8186305cba19645e89",
+  "passed": 2,
+  "failed": 0,
+  "elapsedSeconds": 65.344,
+  "backend": "webgpu",
+  "sky": {
+    "chunks": 8,
+    "instances": 174,
+    "colliders": 110,
+    "blockers": 421,
+    "residual": 0,
+    "entryAllowed": false,
+    "sha256": "f90c9545b841fe62cd68b8adac4dc026d82e0acea0ddc548d73285c0a12d3d6f"
+  },
+  "mine": {
+    "chunks": 9,
+    "instances": 322,
+    "colliders": 207,
+    "blockers": 820,
+    "residual": 0,
+    "entryAllowed": false,
+    "sha256": "c2ad2c9d1a09df88a0271c7efd0d7f27234ff76a99a625db7b0f070e7e206924"
+  },
+  "guests": {
+    "domain": "town",
+    "revision": 0
+  },
+  "cleanup": true,
+  "priorFailure": {
+    "run": "run-7564284db1ac4a66834830cb7048b325",
+    "reason": "Windows autocrlf changed exact source bytes; no hash bypass",
+    "skyPassed": true,
+    "mineResidual": 0
+  },
+  "canonicalJson": {
+    "files": 69,
+    "collisionSidecars": 67,
+    "rawSidecars": 4,
+    "exactLFRestored": 63,
+    "visualExact": 100,
+    "bytes": 373452
+  },
+  "mountAllowed": false,
+  "releaseReady": false
+}

@@ -38,8 +38,14 @@ export async function prepareClosedSelection(loader: DomainLoader, registry: Com
     const probes=id==='d-p01-sky' ? [
       {domainId:'sky',east:101,north:-5,height:750},
       {domainId:'sky',east:144,north:51,height:750},
+      // Original mounted aircraft arrival, orbital approach, and old review-only recovery point.
+      {domainId:'sky',east:-14,north:-37,height:750},
+      {domainId:'sky',east:0,north:34.65,height:763.8},
       {domainId:'sky',east:-14,north:-250,height:796},
-    ] : [];
+    ] : [
+      {domainId:'underground/mine',east:-50.405343077297076,north:-38.423246484735344,height:-91},
+      {domainId:'underground/mine',east:-119,north:189,height:-90},
+    ];
     return {id, chunks:chunks.length, instances, colliders:chunks.reduce((n,c)=>n+c.runtime.colliders,0),
       blockers:chunks.reduce((n,c)=>n+c.runtime.blockers,0), probes:probes.map(foot=>({foot,ready:lease.query(foot)})),
       entryAllowed:false as const, authority:'none' as const};
