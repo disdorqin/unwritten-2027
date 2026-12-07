@@ -229,6 +229,7 @@ async function main(): Promise<void> {
       planner: new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 }),
       support,
       containers,
+      visualDependencies:sharedSelection?.visualDependencies,
       scheduleVisualInstance: (task) => streaming.scheduleFrameTask(task),
       resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
         backendGeneration: host.backend, deviceGeneration }),
@@ -1055,7 +1056,7 @@ async function main(): Promise<void> {
           const pool=shared?containers.textureSharingDiagnostics:null;
           if(shared&&(!pool||pool.references<=pool.textures||pool.hits<=0||pool.verifiedResources<=0))throw Error('verified texture sharing did not occur');
           const rendered=await preparePreferredClosedHlod(host.app,loader,hlod,controller.signal,compressed);
-          return {...rendered,...(shared?{texturePool:pool}:{} )};
+          return {...rendered,...(shared?{texturePool:pool,visualDependencyGlbs:hlod.visualDependencies.size}:{} )};
         }:undefined);
         if(shared){
           const pool=containers.textureSharingDiagnostics;

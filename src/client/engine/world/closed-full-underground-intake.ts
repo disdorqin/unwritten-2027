@@ -1,7 +1,8 @@
 /** D-host intake of C's exact full closed-r2 selection and v3 partition.
  * No new renderer, physics engine, authority or player position.
  * Load at most six chunks simultaneously through the existing workset owner. */
-import {loadCandidateRegistry,loadCandidatePartition} from './candidate-registry';
+import {loadCandidateRegistry,loadCandidatePartition,loadCandidateVisualDependencies} from './candidate-registry';
+import {closedBatchEncodedBytes} from './closed-candidate-encoded-budget';
 import type {DomainLoader} from './domain-loader';
 import type {ContainerRegistry} from '../assets/registry';
 import type {SupportIndex} from '../physics/support';
@@ -12,16 +13,19 @@ const check=(ok:unknown,message:string)=>{if(!ok)throw Error(message);};
 export async function loadFullClosedUnderground(signal?:AbortSignal){
  const {registry,envelope}=await loadCandidateRegistry(FULL_UNDERGROUND_PIN,{signal});
  const partition=await loadCandidatePartition(FULL_PARTITION_PIN,envelope,{signal});
+ const visualDependencies=await loadCandidateVisualDependencies({uri:base+'c-full-closed-r2.visual-dependencies.json',sha256:'6536e32784e7a709bcef0a043ade6064c88bdb477bf22b323831bf5b76d07a91'},envelope,{signal});
+ check(visualDependencies.size===899,'full visual dependency closure mismatch');
  check(envelope.counts.chunks===94&&envelope.counts.instances===3533&&envelope.counts.assets===796&&envelope.counts.resources===1727&&envelope.domains.length===5,'full underground selection mismatch');
  check(partition.rooms.length===209&&partition.portals.length===178&&partition.unresolved.length===4&&partition.portals.every(p=>p.authority==='none'&&p.prefetchOnly&&!p.transferAllowed),'full underground partition mismatch');
  check(partition.rooms.every(r=>envelope.chunkIds.includes(r.chunkId)&&envelope.domains.includes(r.domainId)),'unknown full underground room');
- return {registry,envelope,partition};
+ return {registry,envelope,partition,visualDependencies};
 }
 export async function prepareFullClosedUnderground(loader:DomainLoader,containers:ContainerRegistry,support:SupportIndex,selection:Awaited<ReturnType<typeof loadFullClosedUnderground>>,signal:AbortSignal,onProgress?:(progress:unknown)=>void){
  const {registry,envelope,partition}=selection;
  loader.index(registry);loader.indexPartition(partition);
  const domains:{domainId:string;chunks:number;instances:number;colliders:number;blockers:number;peakSharedTextures:number;peakSharedBytes:number;sharedHits:number;batches:number}[]=[];
  const ids=new Set(envelope.chunkIds);
+ let peakEncodedVisualBytes=0,peakEncodedImageBytes=0,peakEncodedSupportBytes=0;
  let roomCenters=0,supportZones=0,doorStates=0,portalHints=0,totalChunks=0,totalInstances=0,totalColliders=0,totalBlockers=0;
  // Validate spatial metadata against the actual indexed source, not a
  // second index or supplied expected result. No room selects S by itself.
@@ -46,6 +50,10 @@ export async function prepareFullClosedUnderground(loader:DomainLoader,container
    for(let offset=0;offset<chunks.length;offset+=6){
     signal.throwIfAborted();
     const batch=chunks.slice(offset,offset+6),batchIds=batch.map(c=>c.chunkId);
+    const encoded=closedBatchEncodedBytes(registry,batch,selection.visualDependencies,8*1024*1024,8*1024*1024);
+    peakEncodedVisualBytes=Math.max(peakEncodedVisualBytes,encoded.visualBytes);
+    peakEncodedImageBytes=Math.max(peakEncodedImageBytes,encoded.imageBytes);
+    peakEncodedSupportBytes=Math.max(peakEncodedSupportBytes,encoded.supportBytes);
     const lease=await loader.stageWorkset(batchIds,signal);
     try{
      check(lease.ready(),'full workset not ready '+batchIds.join(','));
@@ -82,7 +90,7 @@ export async function prepareFullClosedUnderground(loader:DomainLoader,container
   }
   check(totalChunks===94&&totalInstances===3533&&totalColliders+totalBlockers===9017&&roomCenters===209&&supportZones===14&&doorStates===13,'full host coverage mismatch');
   return {id:'c-full-closed' as const,chunks:totalChunks,instances:totalInstances,colliders:totalColliders,blockers:totalBlockers,probes:[],
-    diagnostic:{domains,roomCenters,portalHints,partitionRooms:partition.rooms.length,partitionPortals:partition.portals.length,unresolved:partition.unresolved.length,supportZones,doorStates,texturePoolAfter:containers.textureSharingDiagnostics,scope:'full-closed-batched-host',simultaneousFullMap:false},
+    diagnostic:{domains,visualDependencyGlbs:selection.visualDependencies.size,peakEncodedVisualBytes,peakEncodedImageBytes,peakEncodedSupportBytes,encodedBatchLimitBytes:8*1024*1024,roomCenters,portalHints,partitionRooms:partition.rooms.length,partitionPortals:partition.portals.length,unresolved:partition.unresolved.length,supportZones,doorStates,texturePoolAfter:containers.textureSharingDiagnostics,scope:'full-closed-batched-host',simultaneousFullMap:false},
     entryAllowed:false as const,authority:'none' as const};
  }finally{
   for(const domainId of envelope.domains)loader.exitDomain(domainId);

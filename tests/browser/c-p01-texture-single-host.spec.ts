@@ -16,6 +16,7 @@ test('D host consumes pinned texture sharing with actual compressed HLOD and ful
   expect(actual.preparation.result).toMatchObject({chunks:9,instances:322,colliders:207,blockers:820,entryAllowed:false,authority:'none'});
   const d=actual.preparation.result.diagnostic;
   expect(d).toMatchObject({groups:12,members:267,extraEncodedBytes:4011980,encoding:'meshopt',fallback:null,restored:true,playerEntry:false});
+  expect(d.visualDependencyGlbs).toBe(76);
   expect(d.drawn.every((r:any)=>r.pixels>=16)).toBe(true);
   expect(d.texturePool.references).toBeGreaterThan(d.texturePool.textures);
   expect(d.texturePool.hits).toBeGreaterThan(0);

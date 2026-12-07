@@ -3,7 +3,7 @@
  * Parent draw warmup uses a temporary private layer/camera and GPU readback
  * within the same Application. All children and S stay live. */
 import {Color,Entity,Layer,RenderTarget,Texture,Vec3,PIXELFORMAT_RGBA8,type Application,type RenderComponent} from 'playcanvas';
-import {loadCandidateRegistry,loadCandidateHlod} from './candidate-registry';
+import {loadCandidateRegistry,loadCandidateHlod,loadCandidateVisualDependencies} from './candidate-registry';
 import {configureDecoders} from '../assets/registry';
 import type {DomainLoader} from './domain-loader';
 import type {HlodLease,HlodManifest} from '../rendering/static-hlod';
@@ -13,13 +13,15 @@ export const P01_HLOD_MESHOPT_PIN={uri:'/models/world-v4/underground/runtime/c-p
 export async function loadClosedHlod(signal?:AbortSignal,preferCompressed=false){
  const {registry,envelope}=await loadCandidateRegistry(MINE_PIN,{signal});
  const manifest=await loadCandidateHlod(P01_HLOD_PIN,envelope,{signal});
+ const visualDependencies=await loadCandidateVisualDependencies({uri:'/models/world-v4/underground/runtime/c-p01-closed.visual-dependencies.json',sha256:'0de8582bac6916e5f8d48017c63cf03fcd44fc352289d75c7097ca658e334cc8'},envelope,{signal});
+ if(visualDependencies.size!==76)throw Error('P01 visual dependency closure mismatch');
  const groupBytes=manifest.groups.reduce((n,g)=>n+g.bytes,0);
  if(manifest.groups.length!==12||new Set(manifest.groups.map(g=>g.id)).size!==12||
  !manifest.groups.every(g=>envelope.chunkIds.includes(g.chunkId)&&g.domainId==='underground/mine')||
  manifest.groups.reduce((n,g)=>n+g.members.length,0)!==267||groupBytes!==10468776||
  envelope.resources.filter(r=>r.kind==='V').reduce((n,r)=>n+r.bytes,0)+groupBytes>32*1024*1024||
  envelope.resources.filter(r=>r.kind==='S').reduce((n,r)=>n+r.bytes,0)>8*1024*1024)throw Error('P01 HLOD fixed closed resource scope mismatch');
- if(!preferCompressed)return {registry,envelope,manifest,compressed:undefined,selectionFailure:undefined};
+ if(!preferCompressed)return {registry,envelope,manifest,visualDependencies,compressed:undefined,selectionFailure:undefined};
  try{
   const compressed=await loadCandidateHlod(P01_HLOD_MESHOPT_PIN,envelope,{signal});
   const extra=compressed as HlodManifest&{uncompressedCompanionSha256?:string;decodedBufferViews?:number;decodedBytes?:number;decoder?:{name:string;version:string}};
@@ -35,9 +37,9 @@ export async function loadClosedHlod(signal?:AbortSignal,preferCompressed=false)
      uncompressed?.uri!==rawUri||uncompressed.sha256!==rawSha||uncompressed.bytes!==rawBytes||
      JSON.stringify(rest)!==JSON.stringify(rawRest))throw Error('compressed HLOD member/source mismatch '+g.id);
   }
-  return {registry,envelope,manifest,compressed,selectionFailure:undefined};
+  return {registry,envelope,manifest,visualDependencies,compressed,selectionFailure:undefined};
  }catch(error){
-  signal?.throwIfAborted();return {registry,envelope,manifest,compressed:undefined,selectionFailure:String(error)};
+  signal?.throwIfAborted();return {registry,envelope,manifest,visualDependencies,compressed:undefined,selectionFailure:String(error)};
  }
 }
 export async function preparePreferredClosedHlod(app:Application,loader:DomainLoader,selection:Awaited<ReturnType<typeof loadClosedHlod>>,signal:AbortSignal,preferCompressed:boolean){

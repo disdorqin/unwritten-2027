@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "sourceC": "ce181d6a1c4a696ce3f5e524ce1699fa71e52616",
+  "candidateOnly": true,
+  "authority": "none",
+  "entryAllowed": false,
+  "full": {
+    "glbPins": 899,
+    "pngPins": 32,
+    "chunks": 94,
+    "instances": 3533,
+    "colliders": 959,
+    "blockers": 8058,
+    "rooms": 209,
+    "portals": 178,
+    "batches": 18,
+    "peakEncodedVisualBytes": 7971185,
+    "peakEncodedImageBytes": 6523978,
+    "peakEncodedSupportBytes": 115838,
+    "encodedBatchLimitBytes": 8388608,
+    "verifiedResources": 4420,
+    "sharedHits": 3152,
+    "remainingTextures": 0,
+    "remainingReferences": 0,
+    "remainingMounted": 0,
+    "backend": "webgpu",
+    "run": "run-919c9e26b44c4a7f8afc5ec5c76a392a",
+    "elapsedSeconds": 160.734,
+    "evidenceSha256": "08beb24e656b5a267ebe347fa2d1a84ee4d7f0c36c49d62c6cf1e0fa087b5f33",
+    "scratchRemoved": true
+  },
+  "p01": {
+    "glbPins": 76,
+    "pngPins": 24,
+    "chunks": 9,
+    "instances": 322,
+    "hlodGroups": 12,
+    "drawnGroups": 12,
+    "hlodMembers": 267,
+    "meshoptBytes": 4011980,
+    "verifiedResources": 379,
+    "remainingTextures": 0,
+    "remainingReferences": 0,
+    "remainingMounted": 0,
+    "backend": "webgpu",
+    "run": "run-6dec17e84c5e4e7e9bc6be6b4cb32d7c",
+    "elapsedSeconds": 37.656,
+    "evidenceSha256": "28e6b97faade62b9fc2f4c1373b12994a8586995219726945e782a5c39921d0f",
+    "scratchRemoved": true
+  },
+  "tests": {
+    "encodedBatchBudget": "PASS actual per-resource hash/size and budget minus one/missing pins rejection",
+    "server": "4/4 PASS",
+    "fullTypecheck": "1220 files, 0 diagnostics, explicit locked AB PlayCanvas 2.24.3",
+    "browser": "2/2 PASS; no page or HTTP errors"
+  },
+  "limits": [
+    "closed diagnostics only; no production entry, no simultaneous full-map mount",
+    "encoded candidate batch preflight, not global decoded GPU/CPU budget",
+    "P01 water arrival remains not ready; exact first shaft water support and legal live transport entry outstanding",
+    "legacy dependency sizes incomplete; no global WorksetBudget imposed"
+  ]
+}

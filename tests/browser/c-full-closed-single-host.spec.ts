@@ -20,6 +20,10 @@ test('sole candidate host indexes full partition v3 and stages every underground
   expect(result.colliders+result.blockers).toBe(9017);
   expect(d).toMatchObject({roomCenters:209,partitionRooms:209,partitionPortals:178,unresolved:4,supportZones:14,doorStates:13,simultaneousFullMap:false});
   expect(d.domains.map((r:any)=>r.chunks)).toEqual([1,25,14,18,36]);
+  expect(d.visualDependencyGlbs).toBe(899);
+  expect(d.peakEncodedImageBytes).toBeGreaterThan(0);
+  expect(d.peakEncodedVisualBytes).toBeLessThanOrEqual(d.encodedBatchLimitBytes);
+  expect(d.peakEncodedSupportBytes).toBeLessThanOrEqual(d.encodedBatchLimitBytes);
   expect(d.domains.every((r:any)=>r.sharedHits>0)).toBe(true);
   expect(actual.pool).toMatchObject({textures:0,references:0,gpuEstimatedBytes:0});
   expect(actual.mounted).toBe(0);expect(actual.preparation.residual).toBe(0);

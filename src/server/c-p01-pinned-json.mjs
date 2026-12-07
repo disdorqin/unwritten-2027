@@ -31,6 +31,8 @@ export function createCP01PinnedJson(root,includeVerifiedHlod=false){
   read(e.registryUri,e.registrySha256,e.registryBytes);
   for(const r of e.resources.filter(x=>x.kind==='S'))read(r.uri,r.sha256,r.bytes);
   if(files.size!==69)throw Error('C-P01 pinned JSON closure mismatch');
+  const dependencies=read('/models/world-v4/underground/runtime/c-p01-closed.visual-dependencies.json','0de8582bac6916e5f8d48017c63cf03fcd44fc352289d75c7097ca658e334cc8');
+  if(dependencies.selectionId!==e.selectionId||dependencies.registrySha256!==e.registrySha256||dependencies.authority!=='none'||dependencies.glbCount!==76||dependencies.pngCount!==24)throw Error('C-P01 dependency scope mismatch');
   if(includeVerifiedHlod){
     const m=read('/models/world-v4/underground/runtime/c-p01-closed.hlod-verified.json','7f5fb7b13a9ddbc4a41a1da607b45d26376c5ac7729831bd34beaa65f9d5883e',128946);
     if(m.selectionId!==e.selectionId||m.registrySha256!==e.registrySha256||m.candidateOnly!==true||m.authority!=='none'||m.groups.length!==12)throw Error('C-P01 verified HLOD scope mismatch');
@@ -62,5 +64,7 @@ export function createCFullPinnedJson(root){
   if(partition.selectionId!==e.selectionId||partition.registrySha256!==e.registrySha256||partition.authority!=='none'||partition.rooms.length!==209||partition.portals.length!==178||partition.unresolved.length!==4||files.size!==799)throw Error('C-full partition closure mismatch');
   const doors=read('/models/world-v4/underground/runtime/c-full-closed-r2.door-states.json','0c6ea29d0f9ea0a2c0c4bf19fc338d18ce284d92aa0a00b6fe048db7f1dc0ce9',29930);
   if(doors.selectionId!==e.selectionId||doors.registrySha256!==e.registrySha256||doors.authority!=='none'||doors.candidateOnly!==true||doors.rows.length!==25||files.size!==800)throw Error('C-full door closure mismatch');
+  const dependencies=read('/models/world-v4/underground/runtime/c-full-closed-r2.visual-dependencies.json','6536e32784e7a709bcef0a043ade6064c88bdb477bf22b323831bf5b76d07a91');
+  if(dependencies.selectionId!==e.selectionId||dependencies.registrySha256!==e.registrySha256||dependencies.authority!=='none'||dependencies.glbCount!==899||dependencies.pngCount!==32||files.size!==801)throw Error('C-full dependency scope mismatch');
   return files;
 }

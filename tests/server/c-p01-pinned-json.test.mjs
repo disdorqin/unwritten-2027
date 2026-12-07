@@ -10,15 +10,15 @@ test('exact content pin admits LF checkout recovery only when bytes reproduce th
  assert.throws(()=>exactPinnedJson(Buffer.from('{"x":2}\r\n'),sha(original),original.length),/pin mismatch/);
  assert.throws(()=>exactPinnedJson(original,sha(original),999),/pin mismatch/);
 });
-test('actual C checkout yields all 69 pinned JSON resources with exact source identity',()=>{
+test('actual C checkout yields all 70 pinned JSON resources with exact source identity',()=>{
  const files=createCP01PinnedJson('public/models');
- assert.equal(files.size,69);assert.equal(sha(files.get(cP01EnvelopeUri)),cP01EnvelopeSha);
+ assert.equal(files.size,70);assert.equal(sha(files.get(cP01EnvelopeUri)),cP01EnvelopeSha);
  const e=JSON.parse(files.get(cP01EnvelopeUri));
  assert.equal(sha(files.get(e.registryUri)),e.registrySha256);
  for(const r of e.resources.filter(x=>x.kind==='S')){
   const bytes=files.get(r.uri);assert.equal(bytes.length,r.bytes);assert.equal(sha(bytes),r.sha256);
  }
- const extended=createCP01PinnedJson('public/models',true);assert.equal(extended.size,71);
+ const extended=createCP01PinnedJson('public/models',true);assert.equal(extended.size,72);
  const raw=extended.get('/models/world-v4/underground/runtime/c-p01-closed.hlod-verified.json');
  const compressed=extended.get('/models/world-v4/underground/runtime/c-p01-closed.hlod-meshopt.json');
  assert.equal(sha(raw),'7f5fb7b13a9ddbc4a41a1da607b45d26376c5ac7729831bd34beaa65f9d5883e');
@@ -26,7 +26,7 @@ test('actual C checkout yields all 69 pinned JSON resources with exact source id
  assert.equal(JSON.parse(compressed).uncompressedCompanionSha256,sha(raw));
 });
 test('full closed-r2 exact JSON closure and v3 pin',()=>{
- const f=createCFullPinnedJson('public/models');assert.equal(f.size,800);
+ const f=createCFullPinnedJson('public/models');assert.equal(f.size,801);
  const e=JSON.parse(f.get('/models/world-v4/underground/runtime/c-full-closed-r2.envelope.json'));
  for(const r of e.resources.filter(x=>x.kind==='S')){assert.equal(f.get(r.uri).length,r.bytes);assert.equal(sha(f.get(r.uri)),r.sha256);}
  const p=JSON.parse(f.get('/models/world-v4/underground/runtime/c-full-closed-r2.partition-v3.json'));assert.equal(p.rooms.length,209);assert.equal(p.portals.length,178);assert.ok(p.portals.every(x=>x.authority==='none'&&x.prefetchOnly&&!x.transferAllowed));
