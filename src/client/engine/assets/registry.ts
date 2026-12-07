@@ -33,7 +33,7 @@ import {
 export interface DecoderConfig {
   draco?: { glueUrl: string; wasmUrl: string; fallbackUrl: string };
   basis?: { glueUrl: string; wasmUrl: string; fallbackUrl: string };
-  meshopt?: { url: string };
+  meshopt?: { url: string } | { bundled: true };
 }
 
 export interface AssetLoadScheduler {
@@ -48,7 +48,16 @@ export async function configureDecoders(config: DecoderConfig): Promise<void> {
     await new Promise<void>((resolve) => WasmModule.getInstance('DracoDecoderModule', () => resolve()));
   }
   if (config.basis) basisInitialize(config.basis);
-  if (config.meshopt) meshoptInitialize(config.meshopt);
+  if (config.meshopt) {
+    if ('bundled' in config.meshopt) {
+      // Explicit opt-in only; the installed lock already contains MIT
+      // meshoptimizer 0.22.0. No second decoder or network dependency.
+      const {MeshoptDecoder}=await import('meshoptimizer');
+      if(!MeshoptDecoder.supported)throw Error('Meshopt decoder unsupported');
+      await MeshoptDecoder.ready;
+      meshoptInitialize({decoder:MeshoptDecoder});
+    } else meshoptInitialize(config.meshopt);
+  }
 }
 
 export interface LoadKey {

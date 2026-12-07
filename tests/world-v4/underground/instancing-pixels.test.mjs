@@ -39,3 +39,8 @@ test('actual WebGL2 Cosmos cross-face mixed LOD V/S atomicity',{timeout:120000},
  const terrain=await page.evaluate(()=>window.runCosmosGpu());console.log('C_COSMOS_GPU '+JSON.stringify(terrain));
  assert.equal(terrain.refined.active,6);assert.equal(terrain.eastFine.active,9);assert.equal(terrain.released.bytes,0);assert.deepEqual(missing,[]);
 }));
+test('actual WebGL2 Meshopt HLOD decode and raw fallback',{timeout:120000},()=>withBrowser(async(page,missing)=>{
+ const routes=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/first-item-mine-camp.json','utf8')).offline.routes;
+ const result=await page.evaluate(route=>window.runMeshoptSet(route),routes[0].points);
+ console.log('C_HLOD_MESHOPT '+JSON.stringify(result));assert.equal(result.decoderDenied,true);assert.equal(result.rawBytes,10468776);assert.equal(result.meshoptBytes,4011980);assert.ok(result.parity.every(p=>p.exact));assert.deepEqual(missing,[]);
+}));
