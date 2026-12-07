@@ -100,7 +100,7 @@ function renderDiag(s: SliceState): void {
     + `presence: ${p.currentStatus} transport=${p.transportKind} self=${p.id ?? '-'} `
     + `online=${p.onlineCount} clientLed=${p.clientLedGuestMotion} rev=${p.domainRevisionValue}\n`
     + `guest=${p.guestMode ?? '…'} resume=${p.resumeToken ? 'held' : '-'} `
-    + `transferPending=${p.transferPending()}\n`
+    + `transferPending=${p.transferPending()} transportOwner=${p.legacyTransportState.owner ?? '-'}${p.legacyTransportLocked ? ' · walk held' : ''}\n`
     + `local: E${pose.east.toFixed(2)} N${pose.north.toFixed(2)} H${pose.height.toFixed(2)} `
     + `yaw=${(pose.yaw * 180 / Math.PI).toFixed(1)}° grounded=${pose.grounded} blocked=${s.sim.blockedCount}\n`
     + `support@foot: ${supportAtFoot ? `topH=${supportAtFoot.topH.toFixed(2)}` : 'none'}\n`
@@ -435,8 +435,24 @@ async function main(): Promise<void> {
     state.presence = presence;
     presence.connect();
     host.deferCleanup(() => presence.close());
+    // The original protected transport owner overrides ordinary walk input.
+    // Until the destination V/S admission is complete, no new launch is exposed.
+    // Blur/hidden/pagehide still release an already-accepted pilot's controls.
+    const releaseProtectedControls = () => { presence.releaseLegacyTransport(); };
+    const onProtectedVisibility = () => { if (document.hidden) releaseProtectedControls(); };
+    const onProtectedEscape = (e: KeyboardEvent) => { if (e.key === 'Escape') releaseProtectedControls(); };
+    window.addEventListener('blur', releaseProtectedControls);
+    window.addEventListener('keydown', onProtectedEscape);
+    document.addEventListener('visibilitychange', onProtectedVisibility);
+    canvas.addEventListener('pointerleave', releaseProtectedControls);
+    host.deferCleanup(() => {
+      window.removeEventListener('blur', releaseProtectedControls);
+      window.removeEventListener('keydown', onProtectedEscape);
+      document.removeEventListener('visibilitychange', onProtectedVisibility);
+      canvas.removeEventListener('pointerleave', releaseProtectedControls);
+    });
     const triggerInteraction = () => {
-      if (recoveringAuthority || !worldGroundReady || pendingTransferDomain || state.domainWorksets.pending) return false;
+      if (recoveringAuthority || presence.legacyTransportLocked || !worldGroundReady || pendingTransferDomain || state.domainWorksets.pending) return false;
       const portal = findReadyDomainPortal(loader.getPortals(presence.currentDomain), presence.currentDomain, portalSourceStillReady);
       if (portal) {
         void requestPortalTransfer(portal).then(reply => {
@@ -510,7 +526,7 @@ async function main(): Promise<void> {
         height => !support.bodyBlocked({ ...query, standH: height, supportHeight: height, radius: 0.27 }));
     };
     const portalSourceStillReady = (portal: DomainPortalBinding): boolean => {
-      if (recoveringAuthority || !worldGroundReady || !sim.pose.grounded || deviceWasLost || presence.currentDomain !== portal.fromDomain) return false;
+      if (recoveringAuthority || presence.legacyTransportLocked || !worldGroundReady || !sim.pose.grounded || deviceWasLost || presence.currentDomain !== portal.fromDomain) return false;
       const currentScope = loader.getSpatialScopeAt(portal.fromDomain, sim.pose.east, sim.pose.north, sim.pose.height);
       const anchorScope = loader.getSpatialScopeAt(portal.fromDomain, portal.sourceAnchor.east,
         portal.sourceAnchor.north, portal.sourceAnchor.height ?? sim.pose.height);
@@ -560,7 +576,7 @@ async function main(): Promise<void> {
       }
     };
     const requestPortalTransfer = (portal: DomainPortalBinding) => {
-      if (recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) {
+      if (recoveringAuthority || presence.legacyTransportLocked || pendingTransferDomain || state.domainWorksets.pending) {
         return Promise.resolve({ kind: 'rejected' as const, requestId: '', reason: 'transition-in-progress' });
       }
       pendingTransferDomain = portal.toDomain;
@@ -623,6 +639,7 @@ async function main(): Promise<void> {
     if (groundAtFoot) sim.teleport({ east: foot.east, north: foot.north, height: groundAtFoot.topH });
 
     let frame = 0;
+    let previousTransportLocked = false;
     let streamBusy = false;
     const KEY = KeyboardMouseSource.keyCode;
     const onUpdate = (dt: number) => {
@@ -677,7 +694,12 @@ async function main(): Promise<void> {
       }
       // Freeze input while the source pose is used by an outstanding portal
       // request. The local sim remains the only walking owner otherwise.
-      const pose = worldGroundReady && !recoveringAuthority && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
+      const transportLocked = presence.legacyTransportLocked;
+      if (transportLocked !== previousTransportLocked) {
+        input.release();
+        previousTransportLocked = transportLocked;
+      }
+      const pose = worldGroundReady && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
       if (!recoveringAuthority && frame - lastStreamFrame >= 12 && !streamBusy && !pendingTransferDomain) {
         lastStreamFrame = frame;
         const elapsed = Math.max(Number.isFinite(dt) ? dt : 0, streamElapsedSeconds);
@@ -713,7 +735,7 @@ async function main(): Promise<void> {
           }
         }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
       }
-      const canInteract = worldGroundReady && !recoveringAuthority && !pendingTransferDomain && !state.domainWorksets.pending;
+      const canInteract = worldGroundReady && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
       state.nearbyInteraction = canInteract && presence.currentDomain === 'town'
         ? findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height) : null;
       if (sceneInteract) {
@@ -724,7 +746,7 @@ async function main(): Promise<void> {
       }
       applyWalkCamera(camera, pose, 'first');
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
-        worldGroundReady && !recoveringAuthority && streamedDomain === presence.currentDomain);
+        worldGroundReady && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
       presence.update(dt);
       remotes.sync(presence.remoteActors());
       if (++frame % 30 === 0) renderDiag(state);

@@ -42,6 +42,7 @@ import {
   createWorldDomainTransferClient, type WorldDomainTransferReply,
 } from '../../../../tools/voxel-tavern/town-blockout/world-domain-transfer-client';
 import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
+import { createLegacyTransportBridge, type LegacyTransportIntent } from './legacy-transport-bridge';
 import { defaultPresenceWorldDomains, validatePresenceWorldDomains, worldFootToPresenceLocal, presenceLocalFootToWorld } from '../../../../src/presence/world-domain-registry';
 
 export type PresenceStatus =
@@ -103,6 +104,8 @@ export interface FormalPresenceOptions {
   onWorldDomainTransferAccepted?(reply: Extract<WorldDomainTransferReply, { kind: 'accepted' }>): void;
   /** Roster changed (join/leave) so the host can re-sync remote visuals. */
   onRosterChange?(): void;
+  /** Host scene/route admission. Absent means all new protected actions denied. */
+  allowLegacyTransport?(action: LegacyTransportIntent | 'controls'): boolean;
 }
 
 export interface WebSocketLike {
@@ -139,6 +142,7 @@ export class FormalPresenceClient {
 
   private readonly guestHandshake: ReturnType<typeof createPersistentGuestHandshake>;
   private readonly transfer: ReturnType<typeof createWorldDomainTransferClient>;
+  private readonly legacyTransport: ReturnType<typeof createLegacyTransportBridge>;
 
   private status: PresenceStatus = 'idle';
   private socket: WebSocketLike | undefined;
@@ -198,6 +202,7 @@ export class FormalPresenceClient {
     this.knownDomains = options.knownDomains ?? new Set([defaultDomain]);
     this.guestHandshake = createPersistentGuestHandshake(this.fetchImpl as typeof fetch);
     this.transfer = createWorldDomainTransferClient(message => this.sendEvent(message));
+    this.legacyTransport = createLegacyTransportBridge(message => this.sendEvent(message), this.now);
   }
 
   // ---------------------------------------------------------------- lifecycle
@@ -233,6 +238,22 @@ export class FormalPresenceClient {
   recoverAuthority(): void { if (this.active && !this.disposed) this.connectionLost(); }
   remoteActors(): readonly RemoteActor[] { return [...this.actors.values()]; }
   transferPending(): number { return this.transfer.pending(); }
+  get legacyTransportState() { return this.legacyTransport.snapshot(); }
+  get legacyTransportLocked(): boolean { return this.legacyTransport.locked(); }
+  requestLegacyTransport(action: LegacyTransportIntent): boolean {
+    if (!this.haveId || this.guestHandshake.mode() !== 'persistent' || this.transfer.pending()) return false;
+    const allowed = this.options.allowLegacyTransport?.(action) === true;
+    if (!allowed && action.intent.action !== 'release') return false;
+    const sourcePoseReady = !this.legacyTransport.locked() && this.sendPose(0, true);
+    // Preserve any just-enqueued POLL source record for the acquiring action;
+    // the first accepted owner packet will clear obsolete pending poses.
+    return this.legacyTransport.request(action, allowed, sourcePoseReady);
+  }
+  controlLegacyTransport(input: {pitch:number;turn:number;throttle:'off'|'cruise'|'full'}): boolean {
+    return this.haveId && !this.transfer.pending()
+      && this.legacyTransport.control(input, this.options.allowLegacyTransport?.('controls') === true);
+  }
+  releaseLegacyTransport(): boolean { return this.legacyTransport.release(); }
 
   connect(): void {
     if (this.disposed || this.active) return;
@@ -321,6 +342,7 @@ export class FormalPresenceClient {
   }
 
   close(): void {
+    this.releaseLegacyTransport();
     this.disposed = true;
     this.active = false;
     this.resetRetry();
@@ -329,6 +351,7 @@ export class FormalPresenceClient {
   }
 
   private teardown(graceful: boolean): void {
+    this.legacyTransport.disconnect();
     this.transfer.disconnect();
     if (this.wsTimeout !== undefined) clearTimeout(this.wsTimeout);
     this.wsTimeout = undefined;
@@ -355,6 +378,7 @@ export class FormalPresenceClient {
     if (typeof data === 'string') {
       let message: Record<string, unknown>;
       try { message = JSON.parse(data) as Record<string, unknown>; } catch { return; }
+      if (!message || typeof message !== 'object' || Array.isArray(message)) return;
       this.receiveMessage(message);
       return;
     }
@@ -378,6 +402,7 @@ export class FormalPresenceClient {
         if (this.poll) this.poll.pendingState = undefined;
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
+        this.legacyTransport.join(this.domain, this.domainRevision);
         // The server consumes one sequence for the authoritative landing.
         this.seq = (this.seq + 1) & 65535;
         Object.assign(this.local, reply.landing);
@@ -387,6 +412,21 @@ export class FormalPresenceClient {
         this.options.onWorldDomainTransferAccepted?.(reply);
       } else if (result && result.kind === 'rejected') {
         this.options.onRejection?.({ kind: 'world-domain-transfer-result', reason: result.reason });
+      }
+      return;
+    }
+    if (message.type === 'event' && ['flight-runtime','sky-wing-runtime','weiyang-elevator-runtime'].includes(String(message.kind))) {
+      // Only packets from the active authenticated transport, exact domain
+      // and revision, and strictly increasing version enter the old clients.
+      if (!this.haveId || this.guestHandshake.mode() !== 'persistent' ||
+          (this.receivingFrom === 'ws' ? !this.socketJoined : this.socketJoined)) return;
+      const update = this.legacyTransport.receive(message.kind, message.state);
+      if (update.accepted && this.legacyTransport.locked() && this.poll) this.poll.pendingState = undefined;
+      if (update.recover) {
+        // The protected server commit has advanced the durable accepted foot.
+        // Never resume on the old local floor or an interpolated camera point.
+        this.publishReady = false;
+        this.recoverAuthority();
       }
       return;
     }
@@ -499,6 +539,7 @@ export class FormalPresenceClient {
       this.wsTimeout = undefined;
     }
     this.haveId = true;
+    this.legacyTransport.join(this.domain, this.domainRevision);
     this.selfId = id;
     this.joinedName = message.name as string;
     this.clientLed = message.clientLedGuestMotion === true;
@@ -573,8 +614,8 @@ export class FormalPresenceClient {
 
   /** Host publishes the local foot each frame (client-led motion). */
   sample(active: boolean, east: number, north: number, height: number, yaw: number, ready = true): void {
-    this.publishReady = ready;
-    if (active && ready && this.transfer.pending() === 0) {
+    this.publishReady = ready && !this.legacyTransport.locked();
+    if (active && this.publishReady && this.transfer.pending() === 0) {
       this.local.east = east;
       this.local.north = north;
       this.local.height = height;
@@ -593,7 +634,7 @@ export class FormalPresenceClient {
 
   private sendPose(dt: number, force = false): boolean {
     const active = this.socket;
-    if (!this.haveId || !this.publishReady || this.transfer.pending() > 0 || (!this.poll && active?.readyState !== OPEN)) return false;
+    if (!this.haveId || !this.publishReady || this.legacyTransport.locked() || this.transfer.pending() > 0 || (!this.poll && active?.readyState !== OPEN)) return false;
     this.remaining -= dt;
     const interval = this.poll ? pollSampleIntervalSeconds : sampleInterval;
     if ((!force && this.remaining > 0) || (!this.poll && (active?.bufferedAmount ?? 0) > maximumBufferedBytes)) return false;
@@ -651,6 +692,7 @@ export class FormalPresenceClient {
     if (!validDomainId(targetDomain) || !this.knownDomains.has(targetDomain) || !wireDomains.has(targetDomain)) {
       return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'unknown-domain' });
     }
+    if (this.legacyTransport.locked()) return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'transport-owned-motion' });
     if (this.transfer.pending() > 0) return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'transfer-in-flight' });
     // Refresh the exact source record immediately before the request. WS
     // preserves frame order; POLL processes pendingState before events.
