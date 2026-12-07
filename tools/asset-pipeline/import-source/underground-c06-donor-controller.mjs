@@ -2,11 +2,12 @@
  * leaf collision, unchanged fixed-donor shell, C annex. No live activation. */
 import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';import {pathToFileURL} from 'node:url';
-const base='assets-source/world-v4/underground/c6-pre/',read=p=>JSON.parse(fs.readFileSync(p,'utf8')),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),ref='1bfc9764cef2a6a4c180a1b2202d2cd39c8f7132',pin=path.resolve('.evidence/c6-shared-pinned',ref),r=read(base+'registry-candidate.json'),route=read(base+'c06-donor-offset-route.json'),D=route.sourceD;
-const blob=(ref,p)=>execFileSync('git',['show',ref+':'+p],{maxBuffer:20*1024*1024}),Dpath='assets-source/world-v4/review-d6-pre/df2-fixed-donor-doors.json',d=JSON.parse(blob(D,Dpath));assert.equal(d.sourceCommit,r.donor.sourceCommit);assert.equal(d.mountAllowed,false);
+const live=process.argv.includes('--current-v2');
+const base='assets-source/world-v4/underground/c6-pre/',read=p=>JSON.parse(fs.readFileSync(p,'utf8')),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),ref='1bfc9764cef2a6a4c180a1b2202d2cd39c8f7132',pin=path.resolve('.evidence/c6-shared-pinned',ref),r=read(base+'registry-candidate.json'),route=read(base+'c06-donor-offset-route.json'),D=live?'76798e63c64b17f2f971f188543473f507b629c1':route.sourceD;
+const blob=(ref,p)=>execFileSync('git',['show',ref+':'+p],{maxBuffer:20*1024*1024}),Dpath='assets-source/world-v4/review-d6-pre/'+(live?'d02-fixed-donor-closure-v2.json':'df2-fixed-donor-doors.json'),d=JSON.parse(blob(D,Dpath));assert.equal(d.sourceCommit,r.donor.sourceCommit);assert.equal(d.mountAllowed,false);
 const paths=['src/client/engine/player/walk-sim.ts','src/client/engine/physics/support.ts','src/client/engine/physics/collision-sidecar.ts','src/shared/world-v4/coordinates.ts','tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts'];
-const sources=paths.map(p=>{const b=blob(ref,p);assert(b.equals(fs.readFileSync(path.join(pin,p))));return {path:p,sha256:sha(b)}});
-const imp=i=>import(pathToFileURL(path.join(pin,paths[i])).href),{LocalWalkSim,WALK_METRES_PER_SECOND,STEP_HEIGHT}=await imp(0),{SupportIndex}=await imp(1),{parseCollisionSidecar,toSupportColliders}=await imp(2);
+const sources=paths.map(p=>{const b=live?fs.readFileSync(p):blob(ref,p);if(!live)assert(b.equals(fs.readFileSync(path.join(pin,p))));return {path:p,sha256:sha(b)}});
+const imp=i=>import(pathToFileURL(live?path.resolve(paths[i]):path.join(pin,paths[i])).href),{LocalWalkSim,WALK_METRES_PER_SECOND,STEP_HEIGHT}=await imp(0),{SupportIndex}=await imp(1),{parseCollisionSidecar,toSupportColliders}=await imp(2);
 const domainId='underground/warrior-city',ix=new SupportIndex(),doors=[];
 const yaw=q=>2*Math.atan2(q[2],q[3]),qz=t=>[0,0,Math.sin(t/2),Math.cos(t/2)],rot=(p,t)=>[Math.cos(t)*p[0]-Math.sin(t)*p[1],Math.sin(t)*p[0]+Math.cos(t)*p[1],p[2]];
 const place=(t,p)=>rot(p,yaw(t.rotation)).map((x,i)=>x+t.position[i]),compose=(a,b)=>({position:place(a,b.position),rotation:qz(yaw(a.rotation)+yaw(b.rotation)),scale:b.scale});
@@ -17,15 +18,17 @@ for(const home of r.donor.homes){
  const raw=read('public'+home.sidecar),outer=home.outerTransformOnly;add(raw,home.id+'-fixed',outer);
  // Real source component render bounds for furniture: conservative blocker,
  // not support, do not add any fabricated wall/floor.
- for(const c of home.components.filter(c=>/-prop\d+$/.test(c.instanceId))){
+ for(const c of home.components.filter(c=>/-prop\d+$/.test(c.instanceId)||(live&&/-window\d+$/.test(c.instanceId)))){
   const [min,max]=c.actualRenderBounds,id='c06.furniture.'+c.instanceId;
   add({schemaVersion:2,assetId:id,source:'pinned C actual placed furniture mesh bounds',frame:{space:'instance-local',axes:'THREE'},floors:[],colliders:[{min,max}]},c.instanceId,outer);
  }
  for(const x of d.doors.filter(x=>x.id.startsWith('c-annex-'+home.id+'-'))){
-  for(const v of [x.V,x.fixedJamb.V]){const b=blob(D,'public'+v.uri);assert.equal(sha(b),v.sha256);assert.equal(b.length,v.bytes);}
-  const raw={schemaVersion:2,assetId:x.assetId,source:'D pinned DF2 real leaf local ENH bounds',frame:{space:'instance-local',axes:'ENH'},floors:[],colliders:[{min:x.S.min,max:x.S.max}]};
+  const leaf=live?x.leafVisual:x.V,jamb=live?x.fixedJambVisual:x.fixedJamb.V;
+  for(const v of [leaf,jamb]){const b=blob(D,'public'+v.uri);assert.equal(sha(b),v.sha256);assert.equal(b.length,v.bytes);}
+  const raw=live?x.leafCollision:{schemaVersion:2,assetId:x.assetId,source:'D pinned DF2 real leaf local ENH bounds',frame:{space:'instance-local',axes:'ENH'},floors:[],colliders:[{min:x.S.min,max:x.S.max}]};
+  if(live)add(x.fixedJambCollision,x.id+'/jamb',compose(outer,x.fixedJambTransform));
   const closed=compose(outer,x.closedTransform),opened={...closed,rotation:qz(yaw(closed.rotation)+x.openDeltaRadians)};
-  const ids=add(raw,x.id,closed);doors.push({id:x.id,home:home.id,oldAsset:x.replaces,leaf:x.V,jamb:x.fixedJamb.V,raw,closed,opened,ids,enabled:false});
+  const ids=add(raw,x.id,closed);doors.push({id:x.id,home:home.id,oldAsset:x.replaces,leaf,jamb,raw,closed,opened,ids,enabled:false});
  }
 }
 const blank={forward:0,right:0,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false},dt=1/60,dist=(p,b)=>Math.hypot(p.east-b[0],p.north-b[1]);
@@ -76,4 +79,4 @@ for(const h of r.donor.homes){
  for(const d of homeDoors)setDoor(d,false);
  rows.push({house:h.id,closedIn,closedOut,openIn,openOut,oldFull,lower,upper,replacementRoute:replacement,full,pass:!closedIn.pass&&!closedOut.pass&&openIn.pass&&openOut.pass&&full.pass});
 }
-console.log(JSON.stringify({candidateOnly:true,mountAllowed:false,referenceAB:ref,sources,sourceD:D,doorManifest:{path:Dpath,sha256:sha(blob(D,Dpath))},routeSha256:sha(fs.readFileSync(base+'c06-donor-offset-route.json')),rows,doors:doors.map(({ids,...d})=>d),scope:'actual AB controller consumes original static C donor sidecars, actual D six revised leaf bounds and unchanged real component furniture bounds; exact real mesh proof separate. No permission, no source replacement in production.'}));
+console.log(JSON.stringify({candidateOnly:true,mountAllowed:false,referenceAB:live?'current-worktree':ref,sources,sourceD:D,doorManifest:{path:Dpath,sha256:sha(blob(D,Dpath))},routeSha256:sha(fs.readFileSync(base+'c06-donor-offset-route.json')),rows,doors:doors.map(({ids,...d})=>d),scope:'actual AB controller consumes original static C donor sidecars, actual D six revised leaf bounds and unchanged real component furniture bounds; exact real mesh proof separate. No permission, no source replacement in production.'}));
