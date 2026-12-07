@@ -66,8 +66,8 @@ test('actual WebGL2 city doors atomic dynamic V/S endpoints',{timeout:240000},()
  const routes=source.regions.find(g=>g.group==='city').rooms.filter(c=>doors.instances.some(d=>d.chunkId===c.chunkId)).map(c=>({chunkId:c.chunkId,points:c.routes[0].worldPoints}));
  const result=await page.evaluate(routes=>window.runCampDoors(routes,true),routes);console.log('C_CITY_DOORS '+JSON.stringify(result));assert.equal(result.rows.length,21);assert.equal(result.after,0);assert.deepEqual(missing,[]);
 }));
-for(const [start,end] of [[0,16],[16,32]])test('actual WebGL2 scale HLOD review '+start+'-'+end,{timeout:240000},()=>withBrowser(async(page,missing)=>{
- const result=await page.evaluate(([s,e])=>window.runScaleHlod(s,e),[start,end]);
+for(const [start,end,legacy] of [[0,16,false],[16,32,false],[0,7,true]])test('actual WebGL2 '+(legacy?'legacy':'scale')+' HLOD review '+start+'-'+end,{timeout:240000},()=>withBrowser(async(page,missing)=>{
+ const result=await page.evaluate(([s,e,l])=>window.runScaleHlod(s,e,l),[start,end,legacy]);
  const rows=result.rows.map(r=>[r.id,r.pass,r.before,r.after,r.maxLarge,r.maxMean,r.restored,r.reason??null]);
  const combined=result.combined.map(r=>[r.chunkId,r.pass,r.groups,r.before,r.after,r.maxLarge,r.maxMean,r.restored]);
  console.log('C_SCALE_HLOD '+JSON.stringify({start,end,renderer:result.renderer,rows,combined,chunks:result.chunks,after:result.after}));

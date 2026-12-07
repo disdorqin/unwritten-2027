@@ -8,10 +8,10 @@ import {ChunkStreamPlanner} from '../../../src/client/engine/world/streaming';
 import type {HlodLease,HlodGroup} from '../../../src/client/engine/rendering/static-hlod';
 const check=(x:unknown,m:string)=>{if(!x)throw Error(m)};
 const base='/models/world-v4/underground/runtime/';
-export async function runScaleHlod(start:number,end:number){
+export async function runScaleHlod(start:number,end:number,legacy=false){
  const {registry,envelope}=await loadCandidateRegistry({envelopeUri:base+'c-full-closed-r2.envelope.json',envelopeSha256:'9a1f894376db386284c9ba7c24a411994099774fcd5151a9f32f640418bb08d8',selectionId:'c-full-closed-r2'});
  const dependencies=await loadCandidateVisualDependencies({uri:base+'c-full-closed-r2.visual-dependencies.json',sha256:'6536e32784e7a709bcef0a043ade6064c88bdb477bf22b323831bf5b76d07a91'},envelope);
- const manifest=await loadCandidateHlod({uri:base+'c-full-closed-r2.scale-hlod-review.json',sha256:'7f6c0f8d7d88377743c7ccf0396ff4f2cff69fff487967f2e2f3f9892fb40eb4'},envelope);
+ const manifest=await loadCandidateHlod(legacy?{uri:base+'c-full-closed-r2.legacy-hlod-review.json',sha256:'b62d4275c30d0cfe42b6d1ebbb54f7b27843c65107bb9bf179142c41134b6edb'}:{uri:base+'c-full-closed-r2.scale-hlod-review.json',sha256:'7f6c0f8d7d88377743c7ccf0396ff4f2cff69fff487967f2e2f3f9892fb40eb4'},envelope);
  const ids=[...new Set(manifest.groups.map(g=>g.chunkId))].sort().slice(start,end);
  const canvas=document.createElement('canvas');canvas.width=256;canvas.height=144;document.body.appendChild(canvas);
  const device=await createGraphicsDevice(canvas,{deviceTypes:[DEVICETYPE_WEBGL2],antialias:false,alpha:false});
