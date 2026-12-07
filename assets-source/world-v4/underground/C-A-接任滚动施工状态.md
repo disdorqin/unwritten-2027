@@ -15,4 +15,7 @@
 ### C-A02 工作集事务取消/退域闭环（本轮）
 修复公共 DomainLoader：准备期间及 ready 后取消立即释放本工作集新增 V/S，保留原有源资源；主动 unmount/exitDomain 自动撤销整组准备锁，旧句柄不会干扰重新进入的租约；冻结公开 chunkIds；受保护工作集从 P 预算提升为当前工作集。新增三项回归全部通过，包含迟到加载回滚和源/目标引用平衡；公共 runtime/walk/独立 S/预算/真实地下分区合计 107/107 PASS，直接 node node_modules/typescript/bin/tsc --noEmit PASS，git diff --check PASS。npm run typecheck 在当前 bash 的 Windows npm shim 报 node 命令找不到，改为同一锁版编译器直接执行，未安装依赖。未改 D 事务/Host 或服务器；本次为公共接口回归，非真实浏览器联机新验收。D 无需依赖旧句柄 release 才能重新准备；仍须在权威提交后调用 commit，并按原约定 release。
 
+### C-A02 独立 S 资源缓存故障回收（本轮）
+修复 S-only Registry 在失败 fetch / 最后一消费者取消后遗留 LRU stamp 的无限增长风险，限制参数必须为非负安全整数，新增源/引用/在飞/租约/BSP 独立计数接口。64 个不同失败 URI 后解析缓存、引用、在飞及 LRU 元数据全部归零；8 个成功源在 2 项 idle cap 下只保留 2 个解析项和 2 个 stamp；与 D 固定真实 BSP cell/动态门 provider 回归合计 6/6 PASS、直接锁版 tsc PASS、git diff --check PASS。此处是资源身份计数，不是进程堆字节或显卡实测。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
