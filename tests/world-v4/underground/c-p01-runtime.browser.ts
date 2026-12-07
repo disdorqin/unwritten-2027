@@ -129,4 +129,40 @@ async function runFull(){
   return {results,failures,counts:envelope.counts,partition:loader.partitionDiagnostics,instancing:totals,afterExit:containers.residencyDiagnostics,supportAfter:support.size};
  }finally{app.destroy()}
 }
-Object.assign(window,{runCP01:run,runCFull:runFull});
+async function runBudget(start:number[]){
+ const {registry}=await loadCandidateRegistry(pin);
+ const source=registry.chunks.find(c=>c.chunkId==='uw.c.connected.mine-m1')!,target=registry.chunks.find(c=>c.chunkId==='uw.c.connected.r4-return-station-rear-linked')!;
+ const assets=registry.sharedAssets!;
+ const sourceAssets=[...new Set(source.instances.map(i=>i.assetId))].map(id=>assets[id]);
+ const vb=new Map(sourceAssets.map(a=>{const l=a.visual.lods.find(l=>l.level===0)!;return [l.uri+'@'+l.sha256,l.byteLength!]}));
+ const sb=new Map(sourceAssets.map(a=>[a.assetId+'@'+a.collision.uri,a.collision.byteLength!]));
+ const sum=(m:Map<string,number>)=>[...m.values()].reduce((a,b)=>a+b,0);
+ const canvas=document.createElement('canvas');canvas.width=320;canvas.height=180;document.body.appendChild(canvas);
+ const app=new Application(canvas,{graphicsDevice:new NullGraphicsDevice(canvas)}),support=new SupportIndex(),containers=new ContainerRegistry(app,0,0);
+ const domain=source.domainId,at=foot(start),activeDomains=new Set([domain]);
+ const sourceId=source.chunkId,targetId=target.chunkId;
+ const limits={visualBytes:sum(vb),supportBytes:sum(sb),predictedBytes:0,predictedChunks:0};
+ const make=(l:typeof limits)=>new DomainLoader({app,support,containers,planner:new ChunkStreamPlanner({near:0,middle:0,far:0,hysteresis:0,simulation:0}),assetBaseUrl:'/models',yieldFrame:async()=>{},maxInstancesPerFrame:32,worksetBudget:l});
+ const loader=make(limits);loader.index(registry);
+ try{
+  const lease=await loader.stageWorkset([sourceId]);assert(lease.ready()&&lease.query({...at,domainId:domain}),'source budget preparation');
+  const before=loader.worksetBudgetDiagnostics!,sCount=support.size,vCount=containers.residencyDiagnostics.liveInstances;
+  assert(before.visualBytes===limits.visualBytes&&before.supportBytes===limits.supportBytes,'manifest budget identity');
+  let refused=false;try{await loader.stageWorkset([targetId])}catch{refused=true}
+  assert(refused&&lease.ready()&&support.size===sCount&&containers.residencyDiagnostics.liveInstances===vCount,'budget refusal damaged source');
+  assert(loader.worksetBudgetDiagnostics!.reservations===1,'denied target reservation leaked');
+  lease.release();loader.exitDomain(domain);containers.clear();
+  assert(loader.worksetBudgetDiagnostics!.reservations===0&&support.size===0,'budget source release leaked');
+  const predictive=make({visualBytes:32*1024*1024,supportBytes:8*1024*1024,predictedBytes:0,predictedChunks:0});predictive.index(registry);
+  const src=await predictive.stageWorkset([sourceId]);assert(src.commit({...at,domainId:domain}),'source commit');
+  src.release();
+  const [east,north,height]=target.bounds.min.map((n,i)=>(n+target.bounds.max[i])/2);
+  for(let i=0;i<3;i++)await predictive.updateFromFoot(at,{activeDomains,domainFeet:new Map([[domain,at]]),predictedFeet:[{domainId:domain,east,north,height}]});
+  assert(!predictive.getSlot(targetId)?.mounted&&predictive.getSlot(sourceId)?.mounted,'P cap did not protect current source');
+  const next=await predictive.stageWorkset([targetId]);assert(next.ready()&&predictive.getSlot(sourceId)?.mounted,'explicit transition wrongly treated as P');
+  next.release();predictive.exitDomain(domain);containers.clear();
+  assert(predictive.worksetBudgetDiagnostics!.reservations===0&&support.size===0&&containers.residencyDiagnostics.liveInstances===0,'predictive release leaked');
+  return {before,refused,after:loader.worksetBudgetDiagnostics,predictiveAfter:predictive.worksetBudgetDiagnostics,sourceColliders:sCount,sourceInstances:vCount};
+ }finally{loader.exitDomain(domain);containers.clear();app.destroy()}
+}
+Object.assign(window,{runCP01:run,runCFull:runFull,runCBudget:runBudget});

@@ -25,6 +25,7 @@ import { ContainerRegistry, createSemanticRoot, LoadCancelledError, loadKeyOf,
 import type { DomainPortalBinding } from './domain-portal-transfer';
 import {stageStaticInstancing,type InstancingLease,type InstancingStats} from '../rendering/static-instancing';
 import {WorldPartitionIndex,type PartitionManifest} from './world-partition';
+import {WorksetBudget,type WorksetBudgetLimits,type WorksetReservation,type WorksetResource} from './workset-budget';
 
 export interface CompiledAsset {
   assetId: string;
@@ -107,6 +108,8 @@ export interface DomainLoaderDeps {
   maxLod?: number;
   /** Explicit candidate opt-in until hardware/pixel parity admission. */
   enableStaticInstancing?: boolean;
+  /** Optional encoded V/S + speculative admission limits for pinned content. */
+  worksetBudget?: WorksetBudgetLimits;
   /** Yield when staging a large chunk so scene commits are bounded per frame. */
   maxInstancesPerFrame?: number;
   yieldFrame?: () => Promise<void>;
@@ -145,6 +148,7 @@ interface StagedTier {
   supportSurfaces: SupportSurfaceProvider[];
   surfaceLeases: Array<() => void>;
   instancing?: InstancingLease;
+  reservation?: WorksetReservation;
   loads: Array<{ key: Parameters<ContainerRegistry['load']>[0]; entry: LoadedContainer; visual: Entity }>;
 }
 
@@ -211,6 +215,7 @@ function tierToLod(tier: ResidencyPlan['tier'], maxLod: number): number {
 export class DomainLoader {
   private readonly slots = new Map<string, ChunkSlot>();
   private readonly partition = new WorldPartitionIndex();
+  private readonly worksetBudget?:WorksetBudget;
   private readonly indexedAssetDigests = new Map<string, string>();
   private readonly maxLod: number;
   private readonly maxInstancesPerFrame: number;
@@ -226,6 +231,7 @@ export class DomainLoader {
 
   constructor(private readonly deps: DomainLoaderDeps) {
     this.maxLod = deps.maxLod ?? 2;
+    this.worksetBudget=deps.worksetBudget?new WorksetBudget(deps.worksetBudget):undefined;
     this.maxInstancesPerFrame = Math.max(1, Math.floor(deps.maxInstancesPerFrame ?? 4));
     this.sceneRoot = deps.app.root;
     this.defaultSidecarBaseUrl = deps.sidecarBaseUrl ?? deps.assetBaseUrl;
@@ -414,11 +420,21 @@ export class DomainLoader {
    * Mount (or hot-swap) one chunk at the requested LOD. Returns the resulting
    * runtime state; callers that need to observe rejection await this promise.
    */
-  async mountChunk(chunkId: string, options: { lod?: number; signal?: AbortSignal; forceReload?: boolean; requireReady?: boolean } = {}): Promise<ChunkRuntime> {
+  async mountChunk(chunkId: string, options: { lod?: number; signal?: AbortSignal; forceReload?: boolean; requireReady?: boolean; predicted?:boolean } = {}): Promise<ChunkRuntime> {
     const slot = this.slots.get(chunkId);
     if (!slot) throw new Error(`chunk ${chunkId} not indexed`);
     const lod = Math.min(options.lod ?? 0, this.maxLod);
-    if (!options.forceReload && slot.state === 'mounted' && slot.lastLod === lod) return this.reportChunk(slot);
+    if (!options.forceReload && slot.state === 'mounted' && slot.lastLod === lod) {
+      if(!options.predicted)slot.mounted?.reservation?.setPredicted(false);
+      return this.reportChunk(slot);
+    }
+    const reservation=this.worksetBudget?.reserve(chunkId,this.worksetResources(slot,lod),!!options.predicted);
+    if(this.worksetBudget&&!reservation){
+      // A refusal must not cancel a live source, remove its support, or
+      // change an in-flight attempt's generation.
+      const report=this.reportChunk(slot);
+      return {...report,error:'workset admission budget exceeded'};
+    }
 
     // Cancel a stale in-flight attempt for this chunk only.
     slot.inFlight?.abort();
@@ -439,7 +455,7 @@ export class DomainLoader {
 
     const staged: StagedTier = {
       chunkId, lod, roots: [], entities: [], colliders: slot.mounted?.colliders ?? [],
-      supportSurfaces: slot.mounted?.supportSurfaces ?? [], surfaceLeases: [], loads: [],
+      supportSurfaces: slot.mounted?.supportSurfaces ?? [], surfaceLeases: [], loads: [], reservation,
     };
     try {
       await this.buildTier(slot, staged, controller.signal, generation);
@@ -530,7 +546,7 @@ export class DomainLoader {
         } else generations.set(id,slot.generation);
       }
       if (!ready()) throw new Error('workset superseded');
-      return {chunkIds:ids,ready,query,commit:foot=>{if(!query(foot))return false;committed=true;return true;},release};
+      return {chunkIds:ids,ready,query,commit:foot=>{if(!query(foot))return false;for(const id of ids)this.slots.get(id)?.mounted?.reservation?.setPredicted(false);committed=true;return true;},release};
     } catch (error) { release(); throw error; }
   }
 
@@ -668,6 +684,19 @@ export class DomainLoader {
     });
   }
 
+  private worksetResources(slot:ChunkSlot,lod:number):WorksetResource[]{
+    const assets=new Map(slot.chunk.assets.map(a=>[a.assetId,a])),resources:WorksetResource[]=[];
+    for(const id of new Set(slot.chunk.instances.map(i=>i.assetId))){
+      const a=assets.get(id);if(!a)continue;
+      const v=this.pickLod(a,lod);
+      if(v){const key={...v,uri:versionedResourceUrl(joinUrl(this.deps.assetBaseUrl,v.uri),v.contentHash)};
+        resources.push({kind:'V',key:loadKeyOf(key),bytes:v.byteLength});
+      }
+      if(!isUnresolvedUri(a.collision.uri))resources.push({kind:'S',key:JSON.stringify([a.assetId,a.revision,a.collision.uri,slot.chunk.sidecarBaseUrl??this.defaultSidecarBaseUrl,a.collision.sha256??null]),bytes:a.collision.byteLength});
+    }
+    return resources;
+  }
+  get worksetBudgetDiagnostics(){return this.worksetBudget?.diagnostics}
   private pickLod(asset: CompiledAsset, desired: number): LoadKey | undefined {
     const lods = [...asset.visual.lods].sort((a, b) => a.level - b.level);
     const exact = lods.find((l) => l.level === desired);
@@ -809,6 +838,7 @@ export class DomainLoader {
   /** Destroy an uncommitted tier; the old mounted tier is untouched. */
   private rollback(staged: StagedTier): void {
     staged.instancing?.release();
+    staged.reservation?.release();
     for (const release of staged.surfaceLeases.splice(0)) release();
     for (const l of staged.loads) this.deps.containers.disposeInstance(l.entry, l.visual);
     for (const r of staged.roots) r.destroy();
@@ -823,6 +853,7 @@ export class DomainLoader {
 
   private releaseVisualTier(tier: StagedTier): void {
     tier.instancing?.release();
+    tier.reservation?.release();
     for (const l of tier.loads) this.deps.containers.disposeInstance(l.entry, l.visual);
     for (const r of tier.roots) { this.sceneRoot.removeChild(r); r.destroy(); }
     for (const l of tier.loads) this.deps.containers.release(l.key);
@@ -903,6 +934,7 @@ export class DomainLoader {
         if (!old || tierRank[plan.tier] < tierRank[old.tier]) desired.set(plan.chunkId, plan);
       }
     }
+    const currentDesired=new Set([...desired.values()].filter(p=>p.tier!=='unloaded').map(p=>p.chunkId));
     for (const predicted of request.predictedFeet ?? []) {
       if (!activeDomains.has(predicted.domainId)) continue;
       for (const plan of this.deps.planner.observe(predicted, new Set([predicted.domainId]))) {
@@ -942,18 +974,42 @@ export class DomainLoader {
     };
     for (const [domain,at] of feet) addHints(domain,at,0);
     for (const at of request.predictedFeet??[]) if (activeDomains.has(at.domainId)) addHints(at.domainId,at,2);
+    // Promote P already reached by a current observation without rebuilding.
+    for(const id of currentDesired)this.slots.get(id)?.mounted?.reservation?.setPredicted(false);
+    const predictedOnly=(id:string)=>!currentDesired.has(id)&&!protectedIds.has(id);
     // One transition per pump; current coverage and local room hints precede predicted work.
-    const mount = [...desired.values()]
+    const rankPlan=(a:ResidencyPlan,b:ResidencyPlan)=>Number(!protectedIds.has(a.chunkId))-Number(!protectedIds.has(b.chunkId)) || Number(predictedOnly(a.chunkId))-Number(predictedOnly(b.chunkId)) || (spatialPriority.get(a.chunkId)??4)-(spatialPriority.get(b.chunkId)??4) || tierRank[a.tier]-tierRank[b.tier] || a.distance-b.distance;
+    const candidates = [...desired.values()]
       .filter((p) => p.tier !== 'unloaded' && !this.preparingChunks.has(p.chunkId))
       .filter((p) => {
         const slot = this.slots.get(p.chunkId)!;
         if (!slot.mounted && slot.state === 'failed' && Date.now() < slot.retryAfterMs) return false;
         return !slot.mounted || slot.mounted.lod !== tierToLod(p.tier, this.maxLod);
       })
-      .sort((a, b) => Number(!protectedIds.has(a.chunkId))-Number(!protectedIds.has(b.chunkId)) || (spatialPriority.get(a.chunkId)??4)-(spatialPriority.get(b.chunkId)??4) || tierRank[a.tier] - tierRank[b.tier] || a.distance - b.distance)[0];
+      .sort(rankPlan);
+    let retired=false;
+    // A previously current chunk must not remain outside P accounting when
+    // it becomes purely speculative. If P cannot hold it, retire that chunk.
+    if(this.worksetBudget)for(const slot of this.slots.values()){
+      const id=slot.chunk.chunkId,p=desired.get(id);
+      if(slot.mounted&&p&&p.tier!=='unloaded'&&predictedOnly(id)&&!slot.mounted.reservation?.setPredicted(true)){
+        this.unmountChunk(id);retired=true;break;
+      }
+    }
+    const fits=(p:ResidencyPlan)=>!this.worksetBudget||this.worksetBudget.canReserve(p.chunkId,this.worksetResources(this.slots.get(p.chunkId)!,tierToLod(p.tier,this.maxLod)),predictedOnly(p.chunkId));
+    const first=candidates[0];
+    if(!retired&&first&&!predictedOnly(first.chunkId)&&!fits(first)){
+      // Prefer current coverage over obsolete or lower-priority resident
+      // chunks, but never remove a protected source or the chunk being swapped.
+      const victim=[...this.slots.values()].filter(s=>s.mounted&&s.chunk.chunkId!==first.chunkId&&!protectedIds.has(s.chunk.chunkId))
+        .filter(s=>{const p=desired.get(s.chunk.chunkId);return !p||p.tier==='unloaded'||rankPlan(first,p)<0})
+        .sort((a,b)=>{const x=desired.get(a.chunk.chunkId),y=desired.get(b.chunk.chunkId);return !x?-1:!y?1:rankPlan(y,x)})[0];
+      if(victim){this.unmountChunk(victim.chunk.chunkId);retired=true}
+    }
+    const mount=retired?undefined:candidates.find(fits);
     if (mount) {
-      await this.mountChunk(mount.chunkId, { lod: tierToLod(mount.tier, this.maxLod) });
-    } else {
+      await this.mountChunk(mount.chunkId,{lod:tierToLod(mount.tier,this.maxLod),predicted:predictedOnly(mount.chunkId)});
+    } else if(!retired) {
       const evict = [...this.slots.values()].find((slot) =>
         (!activeDomains.has(slot.chunk.domainId) || !desired.has(slot.chunk.chunkId) || desired.get(slot.chunk.chunkId)?.tier === 'unloaded')
         && slot.mounted && !protectedIds.has(slot.chunk.chunkId));

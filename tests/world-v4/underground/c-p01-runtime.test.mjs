@@ -41,6 +41,9 @@ test('C-P01 actual browser PlayCanvas asset decode, DomainLoader V/S, walk, caps
    assert.equal(full.results.reduce((n,d)=>n+d.mounted,0),94);
    assert.equal(full.results.reduce((n,d)=>n+d.instances,0),3533);
    assert.equal(full.supportAfter,0);
+   const budget=await page.evaluate(start=>window.runCBudget(start),audit.offline.routes[0].points[0]);
+   console.log('C_WORKSET_BUDGET '+JSON.stringify(budget));
+   assert.equal(budget.after.reservations,0);assert.equal(budget.predictiveAfter.reservations,0);
    const terrain=await page.evaluate(()=>window.runCosmosPc());
    console.log('C_COSMOS_PC '+JSON.stringify(terrain));
    assert.equal(terrain.split.active,4);assert.equal(terrain.released.bytes,0);
