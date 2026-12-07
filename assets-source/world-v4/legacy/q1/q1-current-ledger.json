@@ -1,0 +1,1457 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "ownershipRuling": {
+    "revision": "316cf5bae",
+    "path": "docs/交流区/现役/4.0-AB收工与CD双线新架构实际迁移执行令.md",
+    "frozenAB": "9bcb187608c39aadefb229b46c2773fea1990721",
+    "resourcePhysicsStreaming": "C",
+    "hostPresenceGameplay": "D"
+  },
+  "scope": "Q1 content delivery reconciliation. Associations do not create placements, admission or runtime registration. Isolated Three source probes do not certify PlayCanvas 4.0 import or traversal.",
+  "evidence": [
+    {
+      "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
+      "sha256LF": "0323e3731778c8846002412b4ba7c03cc0cb6452658b3a0229d4271a7fc4ffbe"
+    },
+    {
+      "path": "assets-source/world-v4/legacy/q1/q1-builder-adapters.json",
+      "sha256LF": "9edf28a63f800eeaac72a671d15c1a24f562e5b246e3af6b0380b196687551de"
+    },
+    {
+      "path": "assets-source/world-v4/legacy/q1/q1-ridge-route-capture.json",
+      "sha256LF": "900b6acf23ea6229da72649038ae930b1d653b03bc72a2ea14bf5a25e82c72fe"
+    },
+    {
+      "path": "assets-source/world-v4/legacy/q1/q1-builder-geometry.json",
+      "sha256LF": "4a9b0ab37b3c8dd5764ffb2037739d4c131a809e8aebb70ec847bf5ce68a4a1b"
+    },
+    {
+      "path": "assets-source/world-v4/legacy/q1/q1-underground-geometry.json",
+      "sha256LF": "a448be980a89e6647036f0d09c23594ffa5e21375aa35ca60a393c7c4e464fa4"
+    },
+    {
+      "path": "assets-source/world-v4/legacy/q1/q1-cave-vault-tiger.json",
+      "sha256LF": "7a81e5090e40f874519f3d73a7a5761cb49e83c6e0988d8a6755b1c34d26d7ff"
+    },
+    {
+      "path": "assets-source/world-v4/legacy/q1/activities/q1-native-activity-ports.json",
+      "sha256LF": "1907fad9130a6193233ef2465b7331c22c4e727dcbcb0ae1c35964288a5b3af6"
+    }
+  ],
+  "counts": {
+    "domains": 6,
+    "chunks": 12,
+    "declaredLegacyAssets": 39,
+    "builders": 15,
+    "activities": 15,
+    "additionalVisualResources": 11,
+    "buildersWithVisualResources": 11
+  },
+  "builders": [
+    {
+      "symbol": "createGoalACaveDetailHost",
+      "classification": "dynamic-visual-controller",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/goal-a-cave-detail-host.ts",
+        "sha256LF": "fc0de5c151168f3657dacb4dfeefcef1da9cdee7500a89e45a9de2727ca946ec",
+        "line": 19,
+        "needle": "function createGoalACaveDetailHost("
+      },
+      "callerScope": "original-host",
+      "associatedChunks": [
+        "underground-mine",
+        "underground-crystal"
+      ],
+      "existingGLBSelections": [],
+      "deliveredResources": [
+        {
+          "id": "cave-wall-relief-1",
+          "path": "public/models/world-v4/legacy/q1/builders/cave-wall-relief-1.glb",
+          "sha256": "68aa223b098d2e36e80d41acf8af87320fc6a51d743ebc9b8a25d3662744126d"
+        }
+      ],
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "sourceSemantics": {
+        "support": "none; dressing only",
+        "state": "setTemplates/register/unregister; release per layer",
+        "lod": "load by certified layer registration"
+      },
+      "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "remainingOwner": "C-D-integration"
+    },
+    {
+      "symbol": "createA31PublicSummitRoute",
+      "classification": "runtime-certified-route",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-a31-public-summit.ts",
+        "sha256LF": "a21694d53f744ef95d567d6c3e1e666a9388d7e1870b83b22ea37584ca8d0403",
+        "line": 29,
+        "needle": "function createA31PublicSummitRoute("
+      },
+      "callerScope": "original-host",
+      "associatedChunks": [
+        "main-summit"
+      ],
+      "existingGLBSelections": [],
+      "deliveredResources": [],
+      "states": {
+        "exported": "not-delivered",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "sourceSemantics": {
+        "support": "continuous production route, seam and hiking certificates",
+        "state": "prepare/update/active; keep old skyline until certified",
+        "lod": "near/skyline selected by public route owner"
+      },
+      "remaining": "Q1 must reconcile original continuous summit route and lawful return against source geometry; no route certificate delivered.",
+      "remainingOwner": "Q1-source-reconciliation"
+    },
+    {
+      "symbol": "buildTavernLandmark",
+      "classification": "state-variant-visual",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/landmark-tavern.ts",
+        "sha256LF": "fe93f46e6037d28124d6fa57437218337e780303a9ad27798483796efd751b1a",
+        "line": 228,
+        "needle": "function buildTavernLandmark("
+      },
+      "callerScope": "original-host",
+      "associatedChunks": [
+        "town-core"
+      ],
+      "existingGLBSelections": [
+        {
+          "capture": "tavern",
+          "path": "assets-source/world-v4/legacy/runtime/Scene_tavern-local.glb",
+          "sha256": "43e03f5147e1ec636e50eb07cd166e241e775b2c7051623ddc83c708c614ed3b"
+        }
+      ],
+      "deliveredResources": [],
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "sourceSemantics": {
+        "support": "declared tavern sidecar; production floor-level sweep belongs to AB",
+        "state": "near interior / far shell + updateTavernInteriorVisibility",
+        "lod": "two named visual variants in one LOD0 resource"
+      },
+      "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "remainingOwner": "C-D-integration"
+    },
+    {
+      "symbol": "mountProductionRidge",
+      "classification": "continuous-terrain",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-d-r30-production-ridge.ts",
+        "sha256LF": "6bf4df4a3df6cb2db42f4da1540542de8509fd7ca248a233b1a65c81ca9037c1",
+        "line": 43,
+        "needle": "function mountProductionRidge("
+      },
+      "callerScope": "original-host",
+      "associatedChunks": [
+        "front-ridge",
+        "north-ridge",
+        "main-summit"
+      ],
+      "existingGLBSelections": [
+        {
+          "capture": "frontRidge",
+          "path": "assets-source/world-v4/legacy/runtime/Scene_town-d-r30-front-ridge.glb",
+          "sha256": "3a816b46da279ed3551a2aebd5f87027db8d51f3f24ad0e332595074ce565049"
+        },
+        {
+          "capture": "cableFacility",
+          "path": "assets-source/world-v4/legacy/runtime/Scene_d-r30-front-cable-facilities.glb",
+          "sha256": "a312d5ae35b7741bb46a2832655cf3f904e92163078610a7e0d813ca98a13a24"
+        }
+      ],
+      "deliveredResources": [],
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "sourceSemantics": {
+        "support": "field.heightAt / blocked / certifyPublicSeam",
+        "state": "front cable install, service exit and seam must be certified; rear connector preview is separately gated",
+        "lod": "terrain provider owns height at every visual level"
+      },
+      "remaining": "Original default host routes, closed fences and return signs captured in q1-ridge-route-capture.json; C/D must consume continuous terrain and original obstacles, install transport and certify rear/domain connection.",
+      "remainingOwner": "C-D-integration"
+    },
+    {
+      "symbol": "createGoalBFlightRuntime",
+      "classification": "dynamic-interactive",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/goal-b-flight-runtime.ts",
+        "sha256LF": "50e5feaf86b908f6f6e2d014a782a44facd5c53e56f29ec4c52aecc743a595bd",
+        "line": 31,
+        "needle": "function createGoalBFlightRuntime("
+      },
+      "callerScope": "isolated-test",
+      "associatedChunks": [
+        "starport"
+      ],
+      "existingGLBSelections": [],
+      "deliveredResources": [],
+      "states": {
+        "exported": "not-delivered",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "sourceSemantics": {
+        "support": "accepted departure and landing owners",
+        "state": "authorizeLaunch / commitDisembark; locked, flight, landing-pending, city, recovery",
+        "lod": "no GLB LOD"
+      },
+      "remaining": "Only a test caller is evidenced for this builder; production source ownership needs D host confirmation.",
+      "remainingOwner": "D-source-confirmation"
+    },
+    {
+      "symbol": "buildGoalBSkyCityScene",
+      "classification": "assembled-scene",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/goal-b-sky-city-scene.ts",
+        "sha256LF": "aa795c77bd2fcaf64f8b4d48388816ce95700aa0e7d7946482bba323de33d527",
+        "line": 19,
+        "needle": "function buildGoalBSkyCityScene("
+      },
+      "callerScope": "isolated-test",
+      "associatedChunks": [
+        "starport"
+      ],
+      "existingGLBSelections": [],
+      "deliveredResources": [],
+      "states": {
+        "exported": "not-delivered",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "sourceSemantics": {
+        "support": "site and accepted landing owner",
+        "state": "candidateOnly; host view and station tier",
+        "lod": "full tier controls stations"
+      },
+      "remaining": "Only a test caller is evidenced for this builder; production source ownership needs D host confirmation.",
+      "remainingOwner": "D-source-confirmation"
+    },
+    {
+      "symbol": "mountPeanutDish",
+      "classification": "fixed-static-at-point",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/tavern-peanut-dish.ts",
+        "sha256LF": "3dac03fa9052de2f087ba37b12b00c17e847775c30803b71d82086df34be1361",
+        "line": 59,
+        "needle": "function mountPeanutDish("
+      },
+      "callerScope": "original-host",
+      "associatedChunks": [
+        "town-core"
+      ],
+      "existingGLBSelections": [
+        {
+          "capture": "dish",
+          "path": "assets-source/world-v4/legacy/runtime/Scene_tavern-local.glb",
+          "sha256": "43e03f5147e1ec636e50eb07cd166e241e775b2c7051623ddc83c708c614ed3b"
+        }
+      ],
+      "deliveredResources": [],
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "sourceSemantics": {
+        "support": "no standalone floor",
+        "state": "parent near visibility; pickup metadata only",
+        "lod": "inherits tavern near variant"
+      },
+      "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "remainingOwner": "C-D-integration"
+    },
+    {
+      "symbol": "mountSummitGlideTargetVisual",
+      "classification": "state-variant-visual",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/main-summit-glide-target-visual.ts",
+        "sha256LF": "eb0e4b3949cfd86b71fdaf0bee753a8340c9bd129484b0c212cd1d6236d4442e",
+        "line": 8,
+        "needle": "function mountSummitGlideTargetVisual("
+      },
+      "callerScope": "original-host",
+      "associatedChunks": [
+        "main-summit"
+      ],
+      "existingGLBSelections": [],
+      "deliveredResources": [],
+      "states": {
+        "exported": "not-delivered",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "sourceSemantics": {
+        "support": "terrain survey + accepted touchdown owner",
+        "state": "instantiate only when surveySummitGlidePracticeTarget returns a target",
+        "lod": "target display only"
+      },
+      "remaining": "Original flight trace leaves terrain before landing; a legal source landing and target remain unavailable.",
+      "remainingOwner": "Q1-source-reconciliation"
+    },
+    {
+      "symbol": "mountR30LiftPresentation",
+      "classification": "fixed-static-at-point",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-lift-presentation.ts",
+        "sha256LF": "e8073806f2d2b69404cad0f4f4c861e9de1e951ba24d8fe3da8d1f1cbcceb2c2",
+        "line": 62,
+        "needle": "function mountR30LiftPresentation("
+      },
+      "callerScope": "original-host",
+      "associatedChunks": [
+        "underground-mine"
+      ],
+      "existingGLBSelections": [
+        {
+          "capture": "registeredLift",
+          "path": "assets-source/world-v4/legacy/runtime/Scene_underground-domain-host_underground-mine-domain_underground_mine_r30-regis.glb",
+          "sha256": "1d19095ef897c36094833849ad6de3e533fed4f109a134d8e20da77a926b5e07"
+        }
+      ],
+      "deliveredResources": [],
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "sourceSemantics": {
+        "support": "shaft and landing registration, not presentation geometry",
+        "state": "hidden until accepted ride; cage, ropes and doors use ride progress",
+        "lod": "keep moving cage separate from shaft"
+      },
+      "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "remainingOwner": "C-D-integration"
+    },
+    {
+      "symbol": "mountR30LiftWreck",
+      "classification": "fixed-static-at-point",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-lift-presentation.ts",
+        "sha256LF": "e8073806f2d2b69404cad0f4f4c861e9de1e951ba24d8fe3da8d1f1cbcceb2c2",
+        "line": 27,
+        "needle": "function mountR30LiftWreck("
+      },
+      "callerScope": "original-host",
+      "associatedChunks": [
+        "underground-mine"
+      ],
+      "existingGLBSelections": [],
+      "deliveredResources": [
+        {
+          "id": "mine-pool-wreck",
+          "path": "public/models/world-v4/legacy/q1/builders/mine-pool-wreck.glb",
+          "sha256": "6b0bc39435cfecb335a35ec86584c343c5a6d3c4152dd201df42635ff896ea3d"
+        }
+      ],
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "sourceSemantics": {
+        "support": "builder.blocks; real pool dimensions and depth",
+        "state": "requires actual mine opening, canonical pool and probe; no animation",
+        "lod": "one static visual group"
+      },
+      "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "remainingOwner": "C-D-integration"
+    },
+    {
+      "symbol": "mountR30VaultInterior",
+      "classification": "dynamic-interactive",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-vault-interior.ts",
+        "sha256LF": "ec16dd3c78cd97e2921795590036b1d3a7ced3cd2aa6aa6ace1e44eb8fdfe0b1",
+        "line": 15,
+        "needle": "function mountR30VaultInterior("
+      },
+      "callerScope": "original-host",
+      "associatedChunks": [
+        "underground-crystal"
+      ],
+      "existingGLBSelections": [],
+      "deliveredResources": [
+        {
+          "id": "vault-blind-closed",
+          "path": "public/models/world-v4/legacy/q1/builders/vault-blind-closed.glb",
+          "sha256": "1713833eb29fddc15fd9edb382af6c29def726c7893f48bce2048fa87b014c94"
+        },
+        {
+          "id": "vault-interior-open",
+          "path": "public/models/world-v4/legacy/q1/builders/vault-interior-open.glb",
+          "sha256": "54eb716a827b75602e5b7dfbc2ca00a52779f1ac93e2716cd06b0012a427a2de"
+        }
+      ],
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "sourceSemantics": {
+        "support": "floorAt / blocks / clearanceAt",
+        "state": "readVaultOpen strict true; back wall remains sealed",
+        "lod": "share chamber geometry across visibility states"
+      },
+      "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "remainingOwner": "C-D-integration"
+    },
+    {
+      "symbol": "mountStarportCooperationStaging",
+      "classification": "fixed-static-at-point",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/starport-cooperation-staging.ts",
+        "sha256LF": "5998fb69702d44782b16e0680c5347d1ac089c6353aa195638f3088fde638023",
+        "line": 24,
+        "needle": "function mountStarportCooperationStaging("
+      },
+      "callerScope": "original-host",
+      "associatedChunks": [
+        "starport"
+      ],
+      "existingGLBSelections": [],
+      "deliveredResources": [
+        {
+          "id": "starport-staging",
+          "path": "public/models/world-v4/legacy/q1/builders/starport-staging.glb",
+          "sha256": "9f23db92772393bc53a8ce58b11714e7533e100058998a8c839292929464a90a"
+        }
+      ],
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "sourceSemantics": {
+        "support": "native staging.blocked",
+        "state": "crowd and route anchor data only; procession has separate state",
+        "lod": "static prop batches; event actors stay independent"
+      },
+      "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "remainingOwner": "C-D-integration"
+    },
+    {
+      "symbol": "mountStarportAssemblySite",
+      "classification": "fixed-static-at-point",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/starport-assembly-site.ts",
+        "sha256LF": "3e9386c328f41757bb4e31c25b439c5158add197d50eda508887a459267ee613",
+        "line": 22,
+        "needle": "function mountStarportAssemblySite("
+      },
+      "callerScope": "original-host",
+      "associatedChunks": [
+        "starport"
+      ],
+      "existingGLBSelections": [],
+      "deliveredResources": [
+        {
+          "id": "starport-rack-empty",
+          "path": "public/models/world-v4/legacy/q1/builders/starport-rack-empty.glb",
+          "sha256": "60ee97f3d443c65279caa840423973456eee40d9baa891c6c7fffe6bc9f1195a"
+        },
+        {
+          "id": "starport-rack-fitted",
+          "path": "public/models/world-v4/legacy/q1/builders/starport-rack-fitted.glb",
+          "sha256": "10b4de8a1e0b04a10a20d2b12e2f872f5ce1844a75cebf7ff8c499d1b4f56875"
+        }
+      ],
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "sourceSemantics": {
+        "support": "site.blocked including preparation props",
+        "state": "installed + ignited accepted state drives show; aim checks approach",
+        "lod": "keep fitted equipment and indicator state separate"
+      },
+      "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "remainingOwner": "C-D-integration"
+    },
+    {
+      "symbol": "mountR30MainlineCargoArt",
+      "classification": "dynamic-interactive",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-mainline-cargo-art.ts",
+        "sha256LF": "aa1817427c70bd8260492d74b61afdc95bbd0af29b0d7fa4398500625ef51e4a",
+        "line": 6,
+        "needle": "function mountR30MainlineCargoArt("
+      },
+      "callerScope": "original-host",
+      "associatedChunks": [
+        "underground-mine"
+      ],
+      "existingGLBSelections": [],
+      "deliveredResources": [
+        {
+          "id": "ore",
+          "path": "public/models/world-v4/legacy/q1/builders/ore-instance-prototype.glb",
+          "sha256": "cf2cbf2acca497ffd3b6eee83456d7d08d47a9af7b163d95a6c431f215cd2969"
+        },
+        {
+          "id": "cart",
+          "path": "public/models/world-v4/legacy/q1/builders/mainline-cart-body.glb",
+          "sha256": "09be57380c9ce61fca23238d17f92277bd0454beb86d1a340c5d68d3c462ef4c"
+        }
+      ],
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "sourceSemantics": {
+        "support": "none; parent cart authority",
+        "state": "sync(accepted cargo); oreId + pieces; zero or invalid cargo hidden",
+        "lod": "up to 36 instances, independent of quantity authority"
+      },
+      "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "remainingOwner": "C-D-integration"
+    },
+    {
+      "symbol": "mountR30CreatureFragments",
+      "classification": "continuous-visual",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-creature-fragments.ts",
+        "sha256LF": "d709a0dc010c83b85a36798e6a5aa8405334e3d163f948547f3eec1dece1f859",
+        "line": 7,
+        "needle": "function mountR30CreatureFragments("
+      },
+      "callerScope": "original-host",
+      "associatedChunks": [
+        "underground-mine"
+      ],
+      "existingGLBSelections": [],
+      "deliveredResources": [
+        {
+          "id": "fragments",
+          "path": "public/models/world-v4/legacy/q1/builders/fragment-instance-prototype.glb",
+          "sha256": "ef77495d9cdccdf26af55fc7006b056fbde0af57f1e4d9b6676631993a3ebd51"
+        }
+      ],
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "sourceSemantics": {
+        "support": "none; transient visual without collision or drops",
+        "state": "burst only on confirmed defeat; uses host clock, retain/clear/dispose",
+        "lod": "bounded 28 x 8 particles"
+      },
+      "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "remainingOwner": "C-D-integration"
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "front-ridge",
+      "domainId": "mountain",
+      "assetIds": [
+        "uw.mountain.front-ridge.ridge-proxy.01"
+      ],
+      "declaredResourceEvidence": {
+        "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
+        "manifest": {
+          "path": "assets-source/world-v4/legacy/front-ridge.chunk.json",
+          "sha256": "0f03305aefaccc2f6e3a2241b50ebc825a13047794c5d0bd3aba7bb0471f8c46",
+          "bytes": 1747,
+          "encoding": "utf8-lf"
+        }
+      },
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "frozenHistoricalStates": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 1
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 1
+        },
+        "mounted": {
+          "status": "blocked",
+          "runtime": "blocked",
+          "walkableColliders": 0,
+          "blockers": 0,
+          "unresolvedCollisionAssets": [
+            "uw.mountain.front-ridge.ridge-proxy.01"
+          ]
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      },
+      "builderSymbols": [
+        "mountProductionRidge"
+      ],
+      "activityIds": [
+        "cable.front.ride"
+      ],
+      "candidateProviders": [],
+      "unresolvedDeclaredCollision": [
+        "uw.mountain.front-ridge.ridge-proxy.01"
+      ],
+      "sourceRevisionDrift": []
+    },
+    {
+      "chunkId": "ice-palace",
+      "domainId": "mirror-lake",
+      "assetIds": [
+        "uw.mirror-lake.ice-palace.forecourt.01",
+        "uw.mirror-lake.ice-palace.ice-slide.01"
+      ],
+      "declaredResourceEvidence": {
+        "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
+        "manifest": {
+          "path": "assets-source/world-v4/legacy/ice-palace.chunk.json",
+          "sha256": "cf1669c39ecd91eec8b0130c3ac556d06698f04a01873796e44d55f9eb7577d8",
+          "bytes": 3402,
+          "encoding": "utf8-lf"
+        }
+      },
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "frozenHistoricalStates": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 2
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 2
+        },
+        "mounted": {
+          "status": "complete",
+          "runtime": "mounted",
+          "walkableColliders": 14,
+          "blockers": 136,
+          "unresolvedCollisionAssets": []
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      },
+      "builderSymbols": [],
+      "activityIds": [],
+      "candidateProviders": [],
+      "unresolvedDeclaredCollision": [],
+      "sourceRevisionDrift": []
+    },
+    {
+      "chunkId": "main-summit",
+      "domainId": "mountain",
+      "assetIds": [
+        "uw.mountain.main-summit.cloud-terrace-art.01",
+        "uw.mountain.main-summit.wing-rack.01"
+      ],
+      "declaredResourceEvidence": {
+        "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
+        "manifest": {
+          "path": "assets-source/world-v4/legacy/main-summit.chunk.json",
+          "sha256": "1101228ed78d07b034e46e8abd13fa6006ca94a81835cc7ebb67c081daac882c",
+          "bytes": 3520,
+          "encoding": "utf8-lf"
+        }
+      },
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "frozenHistoricalStates": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 2
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 2
+        },
+        "mounted": {
+          "status": "blocked",
+          "runtime": "blocked",
+          "walkableColliders": 0,
+          "blockers": 0,
+          "unresolvedCollisionAssets": [
+            "uw.mountain.main-summit.cloud-terrace-art.01",
+            "uw.mountain.main-summit.wing-rack.01"
+          ]
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      },
+      "builderSymbols": [
+        "createA31PublicSummitRoute",
+        "mountProductionRidge",
+        "mountSummitGlideTargetVisual"
+      ],
+      "activityIds": [
+        "goalB.skyWing.launch"
+      ],
+      "candidateProviders": [
+        {
+          "path": "src/client/world-v4/legacy/q1/q1-summit-source-provider.ts",
+          "sha256LF": "29cd95abc91501b3ae379f54d3e46795ad01c9511abae08cbd75fee9d4b8c036"
+        }
+      ],
+      "unresolvedDeclaredCollision": [
+        "uw.mountain.main-summit.cloud-terrace-art.01",
+        "uw.mountain.main-summit.wing-rack.01"
+      ],
+      "sourceRevisionDrift": [
+        "uw.mountain.main-summit.wing-rack.01"
+      ]
+    },
+    {
+      "chunkId": "meteor-crater",
+      "domainId": "crater",
+      "assetIds": [
+        "uw.crater.meteor-crater.floor-worklight.01",
+        "uw.crater.meteor-crater.interior-dressing.01"
+      ],
+      "declaredResourceEvidence": {
+        "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
+        "manifest": {
+          "path": "assets-source/world-v4/legacy/meteor-crater.chunk.json",
+          "sha256": "89ae031ba2a1cbc851003a3472ef427bff650ac48c64b53f5d8c87bc89d9b203",
+          "bytes": 3560,
+          "encoding": "utf8-lf"
+        }
+      },
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "frozenHistoricalStates": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 2
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 2
+        },
+        "mounted": {
+          "status": "blocked",
+          "runtime": "blocked",
+          "walkableColliders": 0,
+          "blockers": 0,
+          "unresolvedCollisionAssets": [
+            "uw.crater.meteor-crater.floor-worklight.01",
+            "uw.crater.meteor-crater.interior-dressing.01"
+          ]
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      },
+      "builderSymbols": [],
+      "activityIds": [
+        "underground.returnShaft.depart",
+        "underground.firstShaft.depart"
+      ],
+      "candidateProviders": [],
+      "unresolvedDeclaredCollision": [
+        "uw.crater.meteor-crater.floor-worklight.01",
+        "uw.crater.meteor-crater.interior-dressing.01"
+      ],
+      "sourceRevisionDrift": []
+    },
+    {
+      "chunkId": "mirror-lake-core",
+      "domainId": "mirror-lake",
+      "assetIds": [
+        "uw.mirror-lake.mirror-lake-core.sculpture-island.01"
+      ],
+      "declaredResourceEvidence": {
+        "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
+        "manifest": {
+          "path": "assets-source/world-v4/legacy/mirror-lake-core.chunk.json",
+          "sha256": "0f7cb2308e7240129c9aff132eff635961b804629a9ee668bd891304933e6e94",
+          "bytes": 2259,
+          "encoding": "utf8-lf"
+        }
+      },
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "frozenHistoricalStates": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 1
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 1
+        },
+        "mounted": {
+          "status": "complete",
+          "runtime": "mounted",
+          "walkableColliders": 29,
+          "blockers": 159,
+          "unresolvedCollisionAssets": []
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      },
+      "builderSymbols": [],
+      "activityIds": [
+        "zodiac.stone.pickup",
+        "zodiac.stone.deposit",
+        "mirror.lake.rotatingDisplay",
+        "mirror.lake.tigerStoneFootpoint"
+      ],
+      "candidateProviders": [
+        {
+          "path": "src/client/world-v4/legacy/q1/mirror-tiger-cue.ts",
+          "sha256LF": "98e08965e6ca37a56c09f8e9ceb8eb9c55fdeb24879628d789b94996b735966a"
+        }
+      ],
+      "unresolvedDeclaredCollision": [],
+      "sourceRevisionDrift": []
+    },
+    {
+      "chunkId": "north-ridge",
+      "domainId": "mountain",
+      "assetIds": [
+        "uw.mountain.north-ridge.middle-station.01"
+      ],
+      "declaredResourceEvidence": {
+        "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
+        "manifest": {
+          "path": "assets-source/world-v4/legacy/north-ridge.chunk.json",
+          "sha256": "b9426787926e12dc2210d0dc3328ebc7b7605b84bbf7e6cdfb009fe054339eeb",
+          "bytes": 1911,
+          "encoding": "utf8-lf"
+        }
+      },
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "frozenHistoricalStates": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 1
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 1
+        },
+        "mounted": {
+          "status": "blocked",
+          "runtime": "blocked",
+          "walkableColliders": 0,
+          "blockers": 0,
+          "unresolvedCollisionAssets": [
+            "uw.mountain.north-ridge.middle-station.01"
+          ]
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      },
+      "builderSymbols": [
+        "mountProductionRidge"
+      ],
+      "activityIds": [],
+      "candidateProviders": [],
+      "unresolvedDeclaredCollision": [
+        "uw.mountain.north-ridge.middle-station.01"
+      ],
+      "sourceRevisionDrift": []
+    },
+    {
+      "chunkId": "starport",
+      "domainId": "starport",
+      "assetIds": [
+        "uw.starport.starport.carry-formation.01",
+        "uw.starport.starport.flight-site.01"
+      ],
+      "declaredResourceEvidence": {
+        "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
+        "manifest": {
+          "path": "assets-source/world-v4/legacy/starport.chunk.json",
+          "sha256": "f0da8f4d29eb98b6146d2006322525fcf7f722d23cb84b116f95843e5eca1bc2",
+          "bytes": 3299,
+          "encoding": "utf8-lf"
+        }
+      },
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "frozenHistoricalStates": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 2
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 2
+        },
+        "mounted": {
+          "status": "blocked",
+          "runtime": "blocked",
+          "walkableColliders": 0,
+          "blockers": 0,
+          "unresolvedCollisionAssets": [
+            "uw.starport.starport.carry-formation.01",
+            "uw.starport.starport.flight-site.01"
+          ]
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      },
+      "builderSymbols": [
+        "createGoalBFlightRuntime",
+        "buildGoalBSkyCityScene",
+        "mountStarportCooperationStaging",
+        "mountStarportAssemblySite"
+      ],
+      "activityIds": [
+        "weiyang.elevator.ride",
+        "weiyang.elevator.call",
+        "goalB.flight.launch",
+        "goalB.flight.ignite"
+      ],
+      "candidateProviders": [],
+      "unresolvedDeclaredCollision": [
+        "uw.starport.starport.carry-formation.01",
+        "uw.starport.starport.flight-site.01"
+      ],
+      "sourceRevisionDrift": []
+    },
+    {
+      "chunkId": "town-core",
+      "domainId": "town",
+      "assetIds": [
+        "uw.town.town-core.town-fill-b1.01",
+        "uw.town.town-core.town-fill-b3.01",
+        "uw.town.town-core.town-fill-b3x.01",
+        "uw.town.town-core.town-fill-b6.01",
+        "uw.town.town-core.town-fill-east.01",
+        "uw.town.town-core.town-fill-lake-east.01",
+        "uw.town.town-core.town-fill-north-west.01",
+        "uw.town.town-core.town-fill-north.01",
+        "uw.town.town-core.town-fill-pinewood.01",
+        "uw.town.town-core.town-fill-plum-slope.01",
+        "uw.town.town-core.town-fill-reed-marsh.01",
+        "uw.town.town-core.town-fill-rime-grove.01",
+        "uw.town.town-core.town-fill-south-gate.01",
+        "uw.town.town-core.tavern-captured.01"
+      ],
+      "declaredResourceEvidence": {
+        "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
+        "manifest": {
+          "path": "assets-source/world-v4/legacy/town-core.chunk.json",
+          "sha256": "49401853d7650245d49eca5b7b812f6e015785818926dccd22adbb8ffa9e62f5",
+          "bytes": 21984,
+          "encoding": "utf8-lf"
+        }
+      },
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "frozenHistoricalStates": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 14
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 14
+        },
+        "mounted": {
+          "status": "complete",
+          "runtime": "mounted",
+          "walkableColliders": 28838,
+          "blockers": 124,
+          "unresolvedCollisionAssets": []
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      },
+      "builderSymbols": [
+        "buildTavernLandmark",
+        "mountPeanutDish"
+      ],
+      "activityIds": [
+        "cable.front.ride",
+        "tavern.interiorVisibility"
+      ],
+      "candidateProviders": [],
+      "unresolvedDeclaredCollision": [],
+      "sourceRevisionDrift": []
+    },
+    {
+      "chunkId": "town-landmark",
+      "domainId": "town",
+      "assetIds": [
+        "uw.town.town-landmark.coaster-station.01",
+        "uw.town.town-landmark.railway-station.01"
+      ],
+      "declaredResourceEvidence": {
+        "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
+        "manifest": {
+          "path": "assets-source/world-v4/legacy/town-landmark.chunk.json",
+          "sha256": "43296197b96bfb4500b25ed842925121c55d97d3941dc5bcc9b89357fde6fa96",
+          "bytes": 3500,
+          "encoding": "utf8-lf"
+        }
+      },
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "frozenHistoricalStates": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 2
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 2
+        },
+        "mounted": {
+          "status": "complete",
+          "runtime": "mounted",
+          "walkableColliders": 95,
+          "blockers": 0,
+          "unresolvedCollisionAssets": []
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      },
+      "builderSymbols": [],
+      "activityIds": [],
+      "candidateProviders": [],
+      "unresolvedDeclaredCollision": [],
+      "sourceRevisionDrift": []
+    },
+    {
+      "chunkId": "town-street",
+      "domainId": "town",
+      "assetIds": [
+        "uw.town.town-street.original-town-walk.01",
+        "uw.town.town-street.street-props.01"
+      ],
+      "declaredResourceEvidence": {
+        "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
+        "manifest": {
+          "path": "assets-source/world-v4/legacy/town-street.chunk.json",
+          "sha256": "e89fc43bfbbdc0627c41dd3eb4cbd75abc4d0cb3ff0f0c6e3d9a12aff92a05df",
+          "bytes": 3513,
+          "encoding": "utf8-lf"
+        }
+      },
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "frozenHistoricalStates": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 2
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 2
+        },
+        "mounted": {
+          "status": "complete",
+          "runtime": "mounted",
+          "walkableColliders": 7284,
+          "blockers": 0,
+          "unresolvedCollisionAssets": []
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      },
+      "builderSymbols": [],
+      "activityIds": [],
+      "candidateProviders": [],
+      "unresolvedDeclaredCollision": [],
+      "sourceRevisionDrift": []
+    },
+    {
+      "chunkId": "underground-crystal",
+      "domainId": "underground",
+      "assetIds": [
+        "uw.underground.underground-crystal.crystal-vault.01",
+        "uw.underground.underground-crystal.palace-dressing.01",
+        "uw.underground.underground-crystal.warrior-forge-dressing.01"
+      ],
+      "declaredResourceEvidence": {
+        "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
+        "manifest": {
+          "path": "assets-source/world-v4/legacy/underground-crystal.chunk.json",
+          "sha256": "8d7cdb93b41dfc3a955f2ccd366a5826c9d10ae88b9c53968edbb1d6c0dcab7b",
+          "bytes": 5333,
+          "encoding": "utf8-lf"
+        }
+      },
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "frozenHistoricalStates": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 3
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 3
+        },
+        "mounted": {
+          "status": "blocked",
+          "runtime": "blocked",
+          "walkableColliders": 0,
+          "blockers": 0,
+          "unresolvedCollisionAssets": [
+            "uw.underground.underground-crystal.crystal-vault.01",
+            "uw.underground.underground-crystal.palace-dressing.01",
+            "uw.underground.underground-crystal.warrior-forge-dressing.01"
+          ]
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      },
+      "builderSymbols": [
+        "createGoalACaveDetailHost",
+        "mountR30VaultInterior"
+      ],
+      "activityIds": [],
+      "candidateProviders": [
+        {
+          "path": "src/client/world-v4/legacy/q1/q1-crystal-source-provider.ts",
+          "sha256LF": "1b5bba4bbd436e629d03f066381c079bac0154568eeaf7cf3033d3bcbe7a4ed5"
+        }
+      ],
+      "unresolvedDeclaredCollision": [
+        "uw.underground.underground-crystal.crystal-vault.01",
+        "uw.underground.underground-crystal.palace-dressing.01",
+        "uw.underground.underground-crystal.warrior-forge-dressing.01"
+      ],
+      "sourceRevisionDrift": [
+        "uw.underground.underground-crystal.warrior-forge-dressing.01"
+      ]
+    },
+    {
+      "chunkId": "underground-mine",
+      "domainId": "underground",
+      "assetIds": [
+        "uw.underground.underground-mine.crystal-endcaps.01",
+        "uw.underground.underground-mine.crystal-side-art.01",
+        "uw.underground.underground-mine.crystal-support.01",
+        "uw.underground.underground-mine.crystal-vestibule.01",
+        "uw.underground.underground-mine.first-mine-deep-works.01",
+        "uw.underground.underground-mine.interlayer-lift.01",
+        "uw.underground.underground-mine.return-relocation-candidate.01"
+      ],
+      "declaredResourceEvidence": {
+        "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
+        "manifest": {
+          "path": "assets-source/world-v4/legacy/underground-mine.chunk.json",
+          "sha256": "090d1faf448c4ddcecf89853589df37b8d680b8f8f04f309fd27799483e78189",
+          "bytes": 12056,
+          "encoding": "utf8-lf"
+        }
+      },
+      "states": {
+        "exported": "candidate-resource-present",
+        "imported": "not-verified-in-4.0",
+        "mounted": "not-verified-in-4.0",
+        "traversal": "not-verified-in-4.0",
+        "authority": "not-verified-in-4.0",
+        "realAcceptance": "not-verified-in-4.0"
+      },
+      "frozenHistoricalStates": {
+        "exported": {
+          "status": "complete",
+          "visualUris": 7
+        },
+        "imported": {
+          "status": "complete",
+          "loadedVisualInstances": 7
+        },
+        "mounted": {
+          "status": "blocked",
+          "runtime": "blocked",
+          "walkableColliders": 0,
+          "blockers": 0,
+          "unresolvedCollisionAssets": [
+            "uw.underground.underground-mine.crystal-endcaps.01",
+            "uw.underground.underground-mine.crystal-side-art.01",
+            "uw.underground.underground-mine.crystal-support.01",
+            "uw.underground.underground-mine.crystal-vestibule.01",
+            "uw.underground.underground-mine.first-mine-deep-works.01",
+            "uw.underground.underground-mine.interlayer-lift.01",
+            "uw.underground.underground-mine.return-relocation-candidate.01"
+          ]
+        },
+        "traversal": {
+          "status": "not-verified"
+        },
+        "authority": {
+          "status": "not-verified"
+        },
+        "realAcceptance": {
+          "status": "visual-functional-smoke-only",
+          "browserTest": "tests/browser/legacy-world-mount.spec.ts"
+        }
+      },
+      "builderSymbols": [
+        "createGoalACaveDetailHost",
+        "mountR30LiftPresentation",
+        "mountR30LiftWreck",
+        "mountR30MainlineCargoArt",
+        "mountR30CreatureFragments"
+      ],
+      "activityIds": [
+        "underground.returnShaft.depart",
+        "underground.interlayer.depart",
+        "underground.firstShaft.depart"
+      ],
+      "candidateProviders": [
+        {
+          "path": "src/client/world-v4/legacy/q1/q1-crystal-source-provider.ts",
+          "sha256LF": "1b5bba4bbd436e629d03f066381c079bac0154568eeaf7cf3033d3bcbe7a4ed5"
+        }
+      ],
+      "unresolvedDeclaredCollision": [
+        "uw.underground.underground-mine.crystal-endcaps.01",
+        "uw.underground.underground-mine.crystal-side-art.01",
+        "uw.underground.underground-mine.crystal-support.01",
+        "uw.underground.underground-mine.crystal-vestibule.01",
+        "uw.underground.underground-mine.first-mine-deep-works.01",
+        "uw.underground.underground-mine.interlayer-lift.01",
+        "uw.underground.underground-mine.return-relocation-candidate.01"
+      ],
+      "sourceRevisionDrift": [
+        "uw.underground.underground-mine.crystal-side-art.01",
+        "uw.underground.underground-mine.crystal-support.01",
+        "uw.underground.underground-mine.crystal-vestibule.01"
+      ]
+    }
+  ],
+  "activityAdapter": {
+    "path": "src/client/world-v4/legacy/q1/activity-adapter.ts",
+    "sha256LF": "3e5be813316a91cc67c7febecd42a5d0f89b54875a4c474288bb02844ceef3df"
+  },
+  "globalActivityIds": [
+    "world.domainTransfer"
+  ],
+  "supplementalVisuals": [
+    {
+      "id": "mirror-tiger-cue-instance",
+      "path": "public/models/world-v4/legacy/q1/builders/mirror-tiger-cue-instance.glb",
+      "sha256": "cb53b9b198503cc88e3cfff5256565b69a8dca5ebf684e959c6530518fb6ffed"
+    }
+  ],
+  "externalDependencies": [
+    "C fixed source and sidecar selection for north ridge, using frozen AB evidence",
+    "C/D summit wing-rack duplicate owner selection",
+    "C resource, collision and streaming integration",
+    "D authoritative state, portal, Node/Presence and host integration",
+    "C/D six-domain traversal and return acceptance"
+  ]
+}

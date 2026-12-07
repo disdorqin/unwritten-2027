@@ -132,7 +132,10 @@ export function buildBuilderAdapters() {
       visual,support,state,lod, captures:captureKeys[symbol]??[], pending, mountAllowed:false};
   });
   assert.equal(new Set(builders.map(b=>b.symbol)).size,Object.keys(recipes).length);
-  return {schemaVersion:1,candidateOnly:true,mountAllowed:false,workingSets:{
+  return {schemaVersion:1,candidateOnly:true,mountAllowed:false,
+    currentDeliveryLedger:'assets-source/world-v4/legacy/q1/q1-current-ledger.json',
+    pendingScope:'The recipe pending fields describe the source-adapter baseline. Current delivered resources and remaining work are reconciled per builder in currentDeliveryLedger.',
+    workingSets:{
     V:'Only referenced visuals and original host variants',S:'Original support provider independent of V and LOD',
     P:'Preparation may read resource closure; no domain transition',N:'Existing Presence authority; no builder grants access'},
     builders,captures,isolatedNativeProbes:probeStatefulBuilders()};

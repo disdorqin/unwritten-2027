@@ -4,6 +4,16 @@
   "mountAllowed": false,
   "status": "partial",
   "components": {
+    "currentLedger": {
+      "path": "assets-source/world-v4/legacy/q1/q1-current-ledger.json",
+      "sha256": "3ee28cfb70c2d6d4c6058d7601836b03eb21376db999c78da504958e0d089567",
+      "bytes": 52093
+    },
+    "ridgeRoutes": {
+      "path": "assets-source/world-v4/legacy/q1/q1-ridge-route-capture.json",
+      "sha256": "900b6acf23ea6229da72649038ae930b1d653b03bc72a2ea14bf5a25e82c72fe",
+      "bytes": 300756
+    },
     "resourceClosure": {
       "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
       "sha256": "0323e3731778c8846002412b4ba7c03cc0cb6452658b3a0229d4271a7fc4ffbe",
@@ -11,8 +21,8 @@
     },
     "builderAdapters": {
       "path": "assets-source/world-v4/legacy/q1/q1-builder-adapters.json",
-      "sha256": "517924d4a5c7f5efeeeda12c5fec6591fa6c0bca5770bb7ebf0fd15612324c5c",
-      "bytes": 29777
+      "sha256": "9edf28a63f800eeaac72a671d15c1a24f562e5b246e3af6b0380b196687551de",
+      "bytes": 30048
     },
     "builderGeometry": {
       "path": "assets-source/world-v4/legacy/q1/q1-builder-geometry.json",
