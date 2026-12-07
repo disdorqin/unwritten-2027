@@ -54,4 +54,7 @@ HLOD、Meshopt 及 UV2 替代资源原先先核验 GLB/PNG 再让 PC 重新下�
 ### C-A01 / A11-A17 剩余66项固定D源分类与逐放置组件复验
 固定registry同一SHA，14 exact/52 dynamic全部逐源及原V解码指纹复核，合计175/175源审查（59 BSP+50障碍+14 exact+52 dynamic，不是175正式准入）。14 exact/249放置，254个真实面高度样本（5 adapter各2面），源顶点最大偏差1.079µm；9结构源244放置仅逐放置单个近水平原面隔离验证，整个lowSupport不擅自提升为承重，保留reachable-face-scope-hold；3固定adapter组件通过、2门槛adapter保留权威部署HOLD。52 dynamic/136放置，50门叶134放置实际闭合网格障碍536次面质心/错域/无承重检查；所有原dynamic.defaultTransform完全匹配compiledTransform且enabled=false/approvedBinding=null，2货运dock不注册部署面。全部隔离租约释放0，tsc及2/2测试PASS；保存c-d-fixed-exact-dynamic-coverage.json。未验证开门扫掠、周边实体全路径、真实Host状态授权。初次测试读取SupportHit错误字段heightH已修正为topH后全部复跑通过。D可复用组件接口及分类凭据，但不得据此跳过现有Host门禁。
 
+### A17 固定175源统一交接矩阵
+`c6-pre/c-d-fixed-provider-review-matrix.json` SHA `8e523b9ea412cd402a45ba435496b835c9d2df929cf5e2f21b52ff7f93f900a8`，生成器 `tools/asset-pipeline/import-source/underground-build-d-provider-review.mjs`，`node tools/asset-pipeline/import-source/underground-build-d-provider-review.mjs ../window-d --check` 字节确定性通过；交叉8个原packet、3个实际测试receipt及固定registry、175唯一资产/放置ID/S/V哈希/状态/下一道门。145 componentPassed（包含50门叶closed-only），14 visualOnly，16 hold（3电梯/9可达面/2门槛/2货运平台）；全部 mountAllowed=false、authority=none。D按固定源/状态筛选适配，不能直接把矩阵当加载manifest。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
