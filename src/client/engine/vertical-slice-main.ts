@@ -32,6 +32,7 @@ import { sameWinchOffer,type WinchOffer } from './network/underground-winch-wire
 import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
 import {createUndergroundTripHud} from './player/underground-trip-hud';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
+import { createHostSidecarFetch } from './network/host-sidecar-fetch';
 import { sameProtectedArrival, type ProtectedArrival } from './network/legacy-transport-bridge';
 import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../src/shared/underground-protected-wire';
 import { DomainLoader, type CompiledRegistry, type DomainLoadReport, type PreparedWorkset } from './world/domain-loader';
@@ -250,13 +251,7 @@ async function main(): Promise<void> {
       resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
         backendGeneration: host.backend, deviceGeneration }),
       assetBaseUrl: sliceBase,
-      fetchSidecar: async (uri, baseUrl) => {
-        const resolvedUri = uri.startsWith('/') ? uri
-          : `${(baseUrl ?? sliceBase).replace(/\/$/, '')}/${uri.replace(/^\//, '')}`;
-        const res = await fetch(resolvedUri);
-        if (!res.ok) throw new Error(`sidecar ${uri} -> HTTP ${res.status}`);
-        return res.json();
-      },
+      fetchSidecar: createHostSidecarFetch(sliceBase),
     });
 
     // One PlayCanvas host indexes every currently manifested captured domain.

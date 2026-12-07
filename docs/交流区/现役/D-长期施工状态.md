@@ -183,3 +183,7 @@
 |A86|HOLD_RELEASE|没有部署、迁移真实存档、主干合并或新增正式权限|
 
 D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKED_APPROVAL；D23/24仅实际封闭准备，D25/26为固定源与纯模块验收，D27外部性能与完整实际宿主待验。当前新区域完整玩家合法进入→活动→返回验收数仍0，旧town与酒馆实际路线通过。收工判定 NOT_READY：实际入域/权威/全量玩法及真机仍缺，不能申报80%或100%最终完成。原历史未跟踪文件保留，所有新增工作仅D自有分支提交。
+
+## 2026-12-07 D-A01 / A23 目标工作集取消传输补强
+- 已核D实际起点 cadcb30e5、origin同SHA、316cf5bae及3a6d7fb70均为祖先，未重复合旧主干；无DevSpace在飞Codex任务，历史未跟踪源/证据保留。收C固定已推2bbd0642a（公共碰撞按消费者取消及实际可步行支撑判据），正常无冲突合并8bd9fe1a0。
+- D唯一Host原自定义legacy JSON fetch未传公共AbortSignal，造成最后消费者取消后真实HTTP可能继续读取。新host-sidecar-fetch.ts保留原相对/绝对路径与HTTP错误行为，向native fetch转交同一signal，读取后拒绝取消代际；完整性固定字节仍由C公共DomainLoader负责，不复制资源管理器。实际localhost HTTP半包取消关闭响应，下一请求可正常读取；预取消不发请求、迟到响应拒绝及路径兼容。三项专项+原实际WS/POLL域事务夹具回归4/4，完整项目TS1247文件0诊断（固定AB PlayCanvas 2.24.3），server tsc PASS。无新真实浏览器入域/资源性能结论，D-A01/A23仍PARTIAL；现有合法入口/全S/authority及实游硬门不降低。
