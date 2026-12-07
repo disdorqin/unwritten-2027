@@ -29,6 +29,7 @@ import {
   type Application,
   type AssetRegistry,
 } from 'playcanvas';
+import {inspectDecodedContainer,summarizeDecodedContainers,type DecodedContainerFootprint,type DecodedContainerLimits} from './decoded-residency';
 
 export interface DecoderConfig {
   draco?: { glueUrl: string; wasmUrl: string; fallbackUrl: string };
@@ -106,6 +107,7 @@ export interface LoadedContainer {
   key: string;
   /** Original full key is needed to release physical aliases with the same identity. */
   resourceKey?: LoadKey;
+  decodedFootprint?:DecodedContainerFootprint;
   asset: Asset;
   /** Instantiate a fresh render entity from this container. */
   instantiate(name: string): Entity;
@@ -212,6 +214,9 @@ export class ContainerRegistry {
   private resettingGeneration = false;
   private useStamp = 0;
   private generation = 0;
+  private decodedDenied=0;
+  private observedPostDecodePeakBytes=0;
+  private readonly decodedLimits?:Readonly<DecodedContainerLimits>;
 
   private recordResidencyEvent(kind: ContainerResidencyEventKind): void {
     const current = this.residencyDiagnostics;
@@ -230,15 +235,19 @@ export class ContainerRegistry {
     this.assetLoadSamples.length = 0;
     this.assetNetworkSamples.length = 0;
     this.residencyEvents.length = 0;
+    this.decodedDenied=0;
+    this.observedPostDecodePeakBytes=this.decodedResidencyDiagnostics.gpuEstimatedBytes;
   }
 
   constructor(private readonly app: Application, private readonly maxIdleContainers = 12,
     private readonly maxIdleBytes = 64 * 1024 * 1024,
     private readonly scheduleAssetLoad?: AssetLoadScheduler,
-    private readonly maxConcurrentAssetLoads = 4) {
+    private readonly maxConcurrentAssetLoads = 4,decodedLimits?:DecodedContainerLimits) {
     if (!Number.isSafeInteger(maxIdleContainers) || maxIdleContainers < 0) throw new RangeError('maxIdleContainers');
     if (!Number.isSafeInteger(maxIdleBytes) || maxIdleBytes < 0) throw new RangeError('maxIdleBytes');
     if (!Number.isSafeInteger(maxConcurrentAssetLoads) || maxConcurrentAssetLoads < 1) throw new RangeError('maxConcurrentAssetLoads');
+    if(decodedLimits&&Object.values(decodedLimits).some(n=>!Number.isSafeInteger(n)||n<0))throw RangeError('invalid decoded resource limits');
+    this.decodedLimits=decodedLimits?Object.freeze({...decodedLimits}):undefined;
   }
 
   private releaseAssetLoadSlot(dispatch: PendingAssetDispatch): void {
@@ -385,6 +394,14 @@ export class ContainerRegistry {
         const resource = asset.resource as { instantiateRenderEntity(options: object): Entity } | undefined;
         if (captured !== this.generation) { cancel(`load ${key.assetId} superseded by generation ${this.generation}`); return; }
         if (!resource) { settled = true; record.settled = true; recordOutcome('failed'); this.releaseAssetLoadSlot(dispatch!); controller.signal.removeEventListener('abort', onAbort); disposeAsset(); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
+        let footprint:DecodedContainerFootprint;
+        try{
+          footprint=inspectDecodedContainer(resource);
+          if(!this.admitDecoded(footprint))throw Error('decoded static resource budget denied');
+        }catch(e){
+          settled=true;record.settled=true;recordOutcome('failed');this.releaseAssetLoadSlot(dispatch!);
+          controller.signal.removeEventListener('abort',onAbort);disposeAsset();reject(e);return;
+        }
         const entry: LoadedContainer = {
           assetId: key.assetId,
           revision: key.revision ?? '',
@@ -393,6 +410,7 @@ export class ContainerRegistry {
           byteLength: key.byteLength,
           key: id,
           resourceKey: { ...key },
+          decodedFootprint:footprint,
           asset,
           instantiate: (name: string) => {
             const entity = resource.instantiateRenderEntity({ name });
@@ -566,9 +584,36 @@ export class ContainerRegistry {
     return true;
   }
 
+  /** Container-owned geometry and texture allocation estimate after actual
+   * PlayCanvas decode. Opaque CPU image storage / renderer and instance
+   * allocations are not covered. Admission cannot preempt engine decode. */
+  get decodedResidencyDiagnostics(){
+    return {...summarizeDecodedContainers([...this.loaded.values()].map(e=>e.decodedFootprint)),
+      denied:this.decodedDenied,observedPostDecodePeakBytes:this.observedPostDecodePeakBytes,limits:this.decodedLimits??null};
+  }
+  private admitDecoded(candidate:DecodedContainerFootprint):boolean{
+    const measure=()=>summarizeDecodedContainers([...this.loaded.values()].map(e=>e.decodedFootprint).concat(candidate));
+    let measured=measure();
+    this.observedPostDecodePeakBytes=Math.max(this.observedPostDecodePeakBytes,measured.gpuEstimatedBytes);
+    if(!this.decodedLimits)return true;
+    const fits=()=>measured.incompleteContainers===0&&measured.gpuEstimatedBytes<=this.decodedLimits!.gpuEstimatedBytes&&measured.retainedBufferBytes<=this.decodedLimits!.retainedBufferBytes;
+    if(fits())return true;
+    if(!candidate.complete){this.decodedDenied++;return false}
+    // Do not evict idle assets when the new resource alone cannot fit.
+    const alone=summarizeDecodedContainers([candidate]);
+    if(alone.gpuEstimatedBytes>this.decodedLimits.gpuEstimatedBytes||alone.retainedBufferBytes>this.decodedLimits.retainedBufferBytes){this.decodedDenied++;return false}
+    const idle=[...this.loaded.keys()].filter(id=>!this.pending.has(id)&&(this.leases.get(id)??0)===0&&(this.instances.get(id)?.size??0)===0)
+      .sort((a,b)=>(this.lastUsed.get(a)??0)-(this.lastUsed.get(b)??0));
+    for(const id of idle){
+      const e=this.loaded.get(id)!;this.unload(e.resourceKey??{assetId:e.assetId,revision:e.revision,level:e.level,uri:e.uri});
+      measured=measure();if(fits())return true;
+    }
+    this.decodedDenied++;return false;
+  }
+
   /** Keep a small byte-bounded hot set; never evict leased or instanced containers. */
   private trimIdle(): void {
-    const idle = [...this.loaded.keys()].filter((id) => (this.leases.get(id) ?? 0) === 0
+    const idle = [...this.loaded.keys()].filter((id) => !this.pending.has(id)&&(this.leases.get(id) ?? 0) === 0
       && (this.instances.get(id)?.size ?? 0) === 0)
       .sort((a, b) => (this.lastUsed.get(a) ?? 0) - (this.lastUsed.get(b) ?? 0));
     let idleBytes = idle.reduce((n, id) => n + (this.loaded.get(id)?.byteLength ?? 0), 0);
@@ -595,7 +640,7 @@ export class ContainerRegistry {
     if (!entry) return false;
     if ((this.leases.get(id) ?? 0) > 0) return false;
     const live = this.instances.get(id);
-    if (live && live.size > 0) { for (const e of live) e.destroy(); live.clear(); }
+    if (live && live.size > 0) return false;
     this.instances.delete(id);
     this.app.assets.remove(entry.asset);
     entry.asset.unload();
@@ -618,6 +663,7 @@ export class ContainerRegistry {
       // active domain leases are being torn down with this owner. Drop pins
       // first so unload actually removes the Asset and its live instances.
       this.leases.set(id, 0);
+      for(const entity of this.instances.get(id)??[])this.disposeInstance(entry,entity);
       this.unload(entry.resourceKey ?? { assetId: entry.assetId, revision: entry.revision, level: entry.level, uri: entry.uri });
     }
     this.loaded.clear();

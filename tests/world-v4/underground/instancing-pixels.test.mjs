@@ -51,3 +51,6 @@ test('actual WebGL2 disjoint HLOD and instancing ownership',{timeout:120000},()=
  const routes=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/first-item-mine-camp.json','utf8')).offline.routes;
  const result=await page.evaluate(route=>window.runHybridVisuals(route),routes[0].points);console.log('C_HYBRID '+JSON.stringify(result));assert.equal(result.after,0);assert.equal(result.hlodFirst.selected.length,12);assert.deepEqual(missing,[]);
 }));
+test('actual WebGL2 decoded resource budget and five reentries',{timeout:120000},()=>withBrowser(async(page,missing)=>{
+ const result=await page.evaluate(()=>window.runDecodedBudget());console.log('C_DECODED_BUDGET '+JSON.stringify(result));assert.equal(result.cycles.length,5);assert.equal(result.after.gpuEstimatedBytes,0);assert.deepEqual(missing,[]);
+}));
