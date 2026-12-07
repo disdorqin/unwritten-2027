@@ -38,6 +38,7 @@ import { DomainLoader, type CompiledRegistry, type DomainLoadReport, type Prepar
 import { AdaptiveStreamingBudget, predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
 import { closedPreparationId, loadClosedPreparation, prepareClosedSelection } from './world/closed-candidate-intake';
+import {prepareClosedSkyCoreVisual} from './world/closed-sky-core-visual';
 import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
 import {loadFullClosedHlod,prepareFullClosedHlod} from './world/closed-full-hlod-intake';
 import { loadClosedHlod, preparePreferredClosedHlod } from './world/closed-hlod-intake';
@@ -1062,6 +1063,11 @@ async function main(): Promise<void> {
       state.closedPreparation = {status:'preparing'};
       const endLoading = sampler.beginLoading();
       void (async () => {
+        if(preparationId==='d-p01-core-visual'){
+          const result=await prepareClosedSkyCoreVisual(host.app,containers,controller.signal,{backendGeneration:host.backend,deviceGeneration});
+          const residual=host.app.root.findByName('d-p01-original-core-diagnostic')?1:0;
+          state.closedPreparation={status:'prepared',result,residual};return;
+        }
         if(fullHlodKind){
           if(!fullHlodSelection)throw Error('full HLOD selection unavailable: '+textureError);
           const result=await prepareFullClosedHlod(host.app,loader,containers,fullHlodSelection,controller.signal,progress=>{

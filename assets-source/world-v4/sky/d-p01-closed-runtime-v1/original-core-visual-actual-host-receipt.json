@@ -1,0 +1,21 @@
+{
+  "source": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/original-core-visual-r1.json",
+  "sourceSha256": "6efec667eab42e8c3bba869a18d650df3165a9a2f5a1b59b7625b59bcc890371",
+  "visualSha256": "437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b",
+  "visualBytes": 8319756,
+  "run": "run-f2f13c03555440b59e0de0ea96d9f4c5",
+  "evidenceSha256": "430e764e1d719d3a0422dea6136775b4a46c0c3ee9de9f27bdbe139342d30694",
+  "backend": "webgpu",
+  "renderComponents": 279,
+  "meshInstances": 279,
+  "changedPixels": 5694,
+  "closedDoorNode": true,
+  "residual": 0,
+  "originalPlayerDomain": "town",
+  "revision": 0,
+  "errors": [],
+  "scope": "actual isolated original-core visual, exact binary source graph; no S or permission",
+  "entryAllowed": false,
+  "authority": "none",
+  "scratchRemoved": true
+}

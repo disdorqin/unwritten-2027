@@ -2,7 +2,7 @@
  * Never moves the player, changes authoritative domain or starts a renderer.
  * Parent draw warmup uses a temporary private layer/camera and GPU readback
  * within the same Application. All children and S stay live. */
-import {Color,Entity,Layer,RenderTarget,Texture,Vec3,PIXELFORMAT_RGBA8,type Application,type RenderComponent} from 'playcanvas';
+import {Color,Entity,Layer,RenderTarget,Texture,Vec3,PIXELFORMAT_RGBA8,type Application,type RenderComponent,type LightComponent} from 'playcanvas';
 import {loadCandidateRegistry,loadCandidateHlod,loadCandidateVisualDependencies} from './candidate-registry';
 import {configureDecoders} from '../assets/registry';
 import type {DomainLoader} from './domain-loader';
@@ -66,11 +66,12 @@ async function frame(app:Application,signal:AbortSignal){
  });
  signal.throwIfAborted();
 }
-async function warmParent(app:Application,parent:Entity,signal:AbortSignal){
+export async function warmParent(app:Application,parent:Entity,signal:AbortSignal){
  const components=parent.findComponents('render') as RenderComponent[];
  const meshes=components.flatMap(c=>c.meshInstances??[]);
  if(!meshes.length)throw Error('empty HLOD parent');
  const oldLayers=components.map(c=>[...c.layers]);
+ const lights=parent.findComponents('light') as LightComponent[],oldLightLayers=lights.map(c=>[...c.layers]);
  const bounds=meshes.reduce((b,m)=>{b.add(m.aabb);return b;},meshes[0]!.aabb.clone());
  const center=bounds.center.clone(),half=bounds.halfExtents.clone(),radius=Math.max(1,half.length());
  const layer=new Layer({name:'closed-hlod-warm-only'});
@@ -88,6 +89,7 @@ async function warmParent(app:Application,parent:Entity,signal:AbortSignal){
   // view; test actual eye-level views before rejecting. Keep the same
   // threshold and use each view's own baseline.
   for(const c of components)c.layers=[layer.id];
+  for(const c of lights)c.layers=[layer.id];
   const x=Math.max(2,half.x*.8),z=Math.max(2,half.z*.8),y=bounds.getMin().y+1.55;
   const views=[
     {position:center.clone().add(new Vec3(radius*1.5,radius*1.2,radius*1.5)),target:center},
@@ -112,6 +114,7 @@ async function warmParent(app:Application,parent:Entity,signal:AbortSignal){
  }finally{
   parent.enabled=false;
   for(const [i,c] of components.entries())c.layers=oldLayers[i]!;
+  for(const [i,c] of lights.entries())c.layers=oldLightLayers[i]!;
   camera.destroy();app.scene.layers.remove(layer);target.destroy();tex.destroy();
  }
 }

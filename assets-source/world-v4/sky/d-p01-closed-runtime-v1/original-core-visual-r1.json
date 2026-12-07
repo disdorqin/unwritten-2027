@@ -1,0 +1,29 @@
+{
+  "sourceSha256": "6efec667eab42e8c3bba869a18d650df3165a9a2f5a1b59b7625b59bcc890371",
+  "sourceBytes": 9576076,
+  "outputSha256": "437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b",
+  "outputBytes": 8319756,
+  "rootSourceIndex": 368,
+  "rootTranslationXYZ": [
+    0,
+    750,
+    0
+  ],
+  "resources": {
+    "nodes": 333,
+    "meshes": 197,
+    "materials": 156,
+    "textures": 11,
+    "samplers": 11,
+    "images": 11,
+    "accessors": 774,
+    "bufferViews": 785,
+    "lights": 3
+  },
+  "instancedNodes": 52,
+  "closedDoorSurfaces": 1,
+  "sourcePolicy": "exact original authored capture; source transforms and binary views unchanged; no external asset import",
+  "scope": "visual-only original core; no support, authority, or entry grant",
+  "entryAllowed": false,
+  "authority": "none"
+}
