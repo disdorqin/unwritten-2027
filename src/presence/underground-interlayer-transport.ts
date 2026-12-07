@@ -2,6 +2,7 @@ import {existsSync,readFileSync,writeFileSync,renameSync,rmSync} from 'node:fs';
 import {randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import type {GuestCheckpoint} from './anonymous-guest-ledger.js';
+import type {UndergroundDepartureOffer} from '../shared/underground-protected-wire.js';
 import type {TransferPose,WorldTransferPolicy} from './world-domain-transfer-router.js';
 
 export const interlayerUpper='underground/mine',interlayerLower='underground/mine-2';
@@ -14,7 +15,7 @@ export type InterlayerStore=Readonly<{load():Row|undefined;save(row:Row):void}>;
 export type UndergroundProtectedArrival=Readonly<{kind:'first-shaft'|'return-shaft'|'lift';tripId:number;targetDomain:string;foot:TransferPose}>;
 export type UndergroundProtectedDeparture=Readonly<{kind:'first-shaft'|'return-shaft'|'lift';mode:'board'|'call';targetDomain:string;foot:TransferPose;expectedRevision?:number}>;
 export type MountedUndergroundRuntime=Readonly<{
- action(context:UndergroundContext,intent:unknown,sequence?:number):boolean|Promise<boolean>;
+ action(context:UndergroundContext,intent:unknown,sequence?:number,preparedDeparture?:UndergroundDepartureOffer):boolean|Promise<boolean>;
  tick?():void;
  /** Certified contact batch; the separate session set includes authenticated
   * guests who temporarily lack geometry-certified contact. */

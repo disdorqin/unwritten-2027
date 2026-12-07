@@ -3,6 +3,7 @@ import type {CableRideSnapshot,CableRideLanding,CableRideLine} from '../shared/c
 import type {Za36CableRepairEvent} from '../shared/za36-cable-repair.js';
 import type {PresenceCableRideResolver} from './start.js';
 import type {MountedUndergroundRuntime} from './underground-interlayer-transport.js';
+import {sameUndergroundDeparture,matchesUndergroundDepartureIntent} from '../shared/underground-protected-wire.js';
 import type {WorldTransferPolicy} from './world-domain-transfer-router.js';
 import type {MountedFlightFactory} from './mounted-flight-port.js';
 import type {MountedGoalBTransportFactory} from './mounted-goal-b-transport-port.js';
@@ -94,7 +95,18 @@ export function createMountedCablePolicy(lines:Readonly<Partial<Record<CableRide
 export function composeMountedUndergroundRuntimes(...items:readonly (MountedUndergroundRuntime|undefined)[]):MountedUndergroundRuntime|undefined{
  const runtimes=items.filter((x):x is MountedUndergroundRuntime=>!!x);if(!runtimes.length)return;
  return {
-  async action(c,i,s){for(const r of runtimes)if(await r.action(c,i,s))return true;return false;},
+  async action(c,i,s,prepared){
+   if(prepared){
+    // A prepared trip must dispatch directly to its single current owner.
+    // The generic sequential await chain can otherwise yield to another
+    // request between checking the offer and allocating the durable trip.
+    if(!i||typeof i!=='object'||!matchesUndergroundDepartureIntent(prepared,i as Record<string,unknown>)||runtimes.some(r=>r.blocksMotion(c)))return false;
+    const owners=runtimes.flatMap(r=>(r.protectedDepartures?.(c)??[]).filter(a=>sameUndergroundDeparture(prepared,{...a,sourceFoot:c.foot},.025)).map(()=>r));
+    if(owners.length!==1)return false;
+    return owners[0]!.action(c,i,s,prepared);
+   }
+   for(const r of runtimes)if(await r.action(c,i,s))return true;return false;
+  },
   tick:()=>{for(const r of runtimes)r.tick?.();},
   observe:(c,connected)=>{for(const r of runtimes)r.observe?.(c,connected);},
   disconnect:p=>{for(const r of runtimes)r.disconnect?.(p);},

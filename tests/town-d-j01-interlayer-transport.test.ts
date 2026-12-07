@@ -8,7 +8,9 @@ import type {IncomingMessage} from 'node:http';
 import {WebSocket} from 'ws';
 import {createPresenceServer} from '../src/presence/server';
 import {createAnonymousGuestLedger} from '../src/presence/anonymous-guest-ledger';
-import {createInterlayerFileStore} from '../src/presence/underground-interlayer-transport';
+import {createInterlayerFileStore,createInterlayerTransport,type MountedUndergroundRuntime,type UndergroundContext} from '../src/presence/underground-interlayer-transport';
+import {composeMountedUndergroundRuntimes} from '../src/presence/mounted-cable-policy';
+import {undergroundDepartureIntent} from '../src/shared/underground-protected-wire';
 import {createUndergroundWaterState} from '../src/presence/underground-water-state';
 import {createMountedPresenceUnderground} from '../tools/voxel-tavern/town-blockout/mounted-presence-underground';
 import {r30InterlayerLiftSite} from '../tools/voxel-tavern/town-blockout/town-c-r30-interlayer-lift';
@@ -18,6 +20,25 @@ import {ar30SurfacePort} from '../tools/voxel-tavern/town-blockout/town-a-r30-su
 import {defaultPresenceWorldDomains,worldFootToPresenceLocal} from '../src/presence/world-domain-registry';
 import {createWorldDomainTransferRouter} from '../src/presence/world-domain-transfer-router';
 import {RECORD_BYTES} from '../src/presence/protocol';
+test('prepared departure dispatch is synchronous to the sole original transport owner, without unrelated async handlers',async()=>{
+ const upper='underground/mine',lower='underground/mine-2',id='a'.repeat(32),foot={east:10,north:10,height:-90,yaw:0};
+ const c:UndergroundContext={principalId:id,domainId:upper,domainRevision:1,foot,now:100};
+ let unrelated=0,saves=0;
+ const lift=createInterlayerTransport({store:{load:()=>undefined,save:()=>{saves++;}},now:()=>100,checkpoint:()=>({domain:upper,revision:1,foot}),certify:()=>true,departure:()=>({...foot,height:-130})});
+ const decoy:MountedUndergroundRuntime={async action(){unrelated++;await Promise.resolve();return false;},snapshot:()=>({}),blocksMotion:()=>false,allowsTransfer:()=>true};
+ const runtime=composeMountedUndergroundRuntimes(decoy,lift.runtime)!;
+ const offer={...runtime.protectedDepartures!(c)[0]!,sourceFoot:foot};
+ const intent=undergroundDepartureIntent(offer);
+ assert.equal(await runtime.action(c,intent,1,{...offer,mode:'call'}),false);
+ assert.equal(await composeMountedUndergroundRuntimes(lift.runtime,lift.runtime)!.action(c,intent,1,offer),false);
+ assert.equal(saves,0);
+ const result=runtime.action(c,intent,2,offer);
+ assert.equal(saves,1,'durable owner must allocate before returning control to another request');
+ assert.equal(unrelated,0);assert.equal(lift.ride()?.riderId,id);assert.equal(await result,true);
+ assert.equal(await runtime.action(c,intent,3,offer),false,'stale offer cannot allocate twice');
+ assert.equal(saves,1);assert.equal(unrelated,0);
+ assert.equal(await runtime.action(c,{action:'other'},4),false);assert.equal(unrelated,1,'legacy dispatch remains compatible');
+});
 test('actual interlayer cabin: authenticated WS, durable trip, premature denial, restart, arrival and return',{timeout:90000},async()=>{
  const epoch=1795850000000;let now=epoch;
  const upper=r30InterlayerLiftSite.upper,lower=r30InterlayerLiftSite.lower;
@@ -36,7 +57,7 @@ test('actual interlayer cabin: authenticated WS, durable trip, premature denial,
   const authority=host;
   server=await createPresenceServer({host:'127.0.0.1',port:0,worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',worldDomainEndpoints:[{path:'/presence-mountain',domainId:'mountain'}],wallNow:()=>now,ceremonyStartAt:0,anonymousGuest:ledger,
    mountedGuestMotion:{initialFoot:{east:1,north:1,height:1,yaw:0},supportsStep:authority.supportsStep},
-   undergroundRuntime:authority.transport!.runtime,
+   undergroundRuntime:composeMountedUndergroundRuntimes({async action(){await Promise.resolve();return false;},snapshot:()=>({}),blocksMotion:()=>false,allowsTransfer:()=>true},authority.transport!.runtime),
    resolveWorldDomainTransfer:createWorldDomainTransferRouter({domains:defaultPresenceWorldDomains,authenticatedPrincipal:true,principalForPeer:()=>undefined,policies:[authority.transfer,authority.transport!.transfer]})});
  }
  async function seed(domainId:string,foot:{east:number;north:number;height:number}){
