@@ -49,7 +49,7 @@ export async function walkFacilitySpur(bridge:ReturnType<typeof bindSelectedTerr
  const start=ix.query({east:spurPoints[0][0],north:spurPoints[0][1],heightH:hint+.21,maxDrop:.42,domainId});assert(start&&Math.abs(start.topH-hint)<.002,JSON.stringify(start));
  const sim=new LocalWalkSim({east:spurPoints[0][0],north:spurPoints[0][1],height:start.topH},ix);sim.setDomainId(domainId);
  const blank={forward:0,right:0,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false},dt=1/20,maxMove=WALK_METRES_PER_SECOND*dt,trace=createHash('sha256');
- let frames=0,maxStep=0,travelM=0,ringJoinError=0,deniedQueries=0;const legs=[];
+ let frames=0,maxStep=0,travelM=0,ringJoinError=0,deniedQueries=0;const legs:Array<{name:string;frames:number;pose:import('../../../src/client/engine/player/walk-sim').WalkPose}>=[];
  function walk(points:XY[],name:string){
   const begin=frames,blocked=sim.blockedCount;
   for(const [i,p] of points.entries()){

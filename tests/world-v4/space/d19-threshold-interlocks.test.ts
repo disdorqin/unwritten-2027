@@ -31,7 +31,7 @@ test('D19 threshold V2 source, actual accepted feet, stance and both V/S leases 
  const reject=(fn:()=>unknown)=>{assert.throws(fn);denied++;};
  for(const [op,patch] of cases){
   const z={...common,...patch},frame=z.stance==='berth'||z.stance==='free-air-top'?'station-assembly-enh':'candidate-x01-chart-enh';
-  const cockpit=z.localDatum.map((x,i)=>x+base.cockpitFootENH[i]-base.contactENH[i]) as ENH;
+  const cockpit=z.localDatum.map((x,i)=>x+base.cockpitFootENH[i]-base.contactENH[i]) as unknown as ENH;
   const h:ThresholdHostReadback={...z,occupants:[{id:b.actorId,place:op==='walk-in'?'ground':'cockpit',acceptedFootENH:op==='walk-in'?base.groundFootENH:cockpit,footFrame:frame,acceptedFootSupportReady:true}],threshold:{shipId:b.shipId,generation:b.generation,revision:b.revision,assetId:THRESHOLD_ASSET.assetId,assetRevision:THRESHOLD_ASSET.revision,visualSha256:THRESHOLD_ASSET.visualSha256,supportSha256:THRESHOLD_ASSET.supportSha256,visualLeaseId:'threshold-v-1',supportLeaseId:'threshold-s-1',visualReady:true,supportReady:true,visualRootENH:z.localDatum,supportRootENH:z.localDatum,visualYawRadians:0,supportYawRadians:0,frame}};
   let calls=0;const p=checkThresholdExpeditionOperation(c,b,op,()=>{calls++;return h;});assert.equal(calls,1);assert.equal(p.operation,op);assert(!p.mountAllowed&&p.requiresAuthority);assert.equal(p.sourceProofDigest,THRESHOLD_PROOF);assert.deepEqual(p.thresholdLeases,{visualLeaseId:'threshold-v-1',supportLeaseId:'threshold-s-1'});assert(Object.isFrozen(p.thresholdLeases));positive++;
   for(const bad of [{sourceProofDigest:'f'.repeat(64)},{occupancyComplete:false},{graphRevision:'d19-real-berth-x01-offline-v1'},{selectionDigest:'e'.repeat(64)},{generation:1},{revision:9},{tick:1},{occupants:[]}]){

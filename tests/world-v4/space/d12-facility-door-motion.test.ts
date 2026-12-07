@@ -48,7 +48,7 @@ test('six exact hinge assemblies share one V/S transform, reject stale or occupi
     rejects(()=>checkFacilityDoorStep(c,b,()=>({...h,occupants:[...h.occupants,{id:'late',acceptedFootENH:foot}]})));
    }
   }
-  rejects(()=>createFacilityDoorCatalog({...input,source:{...FACILITY_DOOR_SOURCE,variantSha256:'f'.repeat(64)}}));
+  rejects(()=>createFacilityDoorCatalog({...input,source:{...FACILITY_DOOR_SOURCE,variantSha256:'f'.repeat(64) as typeof FACILITY_DOOR_SOURCE.variantSha256}}));
   rejects(()=>createFacilityDoorCatalog({...input,originalClosedENH:[p[0]+.01,p[1],p[2]]}));
   for(const x of [NaN,-.1,1.1])rejects(()=>facilityDoorPose(c,x));
  }

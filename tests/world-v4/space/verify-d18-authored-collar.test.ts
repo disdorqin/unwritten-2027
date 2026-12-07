@@ -31,8 +31,8 @@ function blobs(paths:string[]){
 function inputFor(s:typeof SITES[number]){
  const dir=root+s.package+'/',ib=fs.readFileSync(dir+'index.json'),index=JSON.parse(ib.toString('utf8')),r=receipt.rows.find((r:any)=>r.candidate===s.id),dr=routeReceipt.rows.find((r:any)=>r.candidateDomain===s.id);
  assert.equal(sha(ib),dr.sourceIndexSha256);assert.equal(sha(fs.readFileSync(dir+index.heightGrid.file)),dr.gridSha256);
- const grid=new Float32Array(257*257).fill(NaN),refs=[],tiles=[];
- for(const name of index.chunks){const ch=read(dir+name);for(const i of ch.instances){if(!i.instanceId.startsWith('terrain-'))continue;const a=ch.assets.find((a:any)=>a.assetId===i.assetId);tiles.push({i,a});}}
+ const grid=new Float32Array(257*257).fill(NaN),refs=[],tiles:Array<{i:any;a:any}>=[];
+ for(const name of index.chunks){const ch:{instances:any[];assets:any[]}=read(dir+name);for(const i of ch.instances){if(!i.instanceId.startsWith('terrain-'))continue;const a=ch.assets.find((a:any)=>a.assetId===i.assetId);tiles.push({i,a});}}
  const [canonicalIndex,...canonicalSidecars]=blobs([dir+'index.json',...tiles.map(({a})=>a.collision.uri)]);
  assert.deepEqual(JSON.parse(canonicalIndex.toString('utf8')),index);
  for(let k=0;k<tiles.length;k++){const {i,a}=tiles[k],sb=canonicalSidecars[k],raw=JSON.parse(sb.toString('utf8')),vb=fs.readFileSync('public'+a.visual.lods.find((l:any)=>l.level===0).uri);
@@ -63,7 +63,7 @@ test('D18 consume committed C17 composition: unchanged actual authored routes an
  assert.throws(()=>getFlightSite(graph,'alien-red-landing'));
  assert.equal(getFlightSite(oldGraph,'alien-red-landing').bodyFixedAnchorRadius,undefined);
  for(const body of ['red','garden','silent'] as const){
-  const api=await C.createTerrainLab('lab-new-d18-body-'+body,C_PROFILE[body]),comps=[];
+  const api=await C.createTerrainLab('lab-new-d18-body-'+body,C_PROFILE[body]),comps:Array<typeof inputs[number]&{comp:any}>=[];
   try{
    for(const d of inputs.filter(d=>d.s.planet===body)){const comp=await M.createSiteComposition(api,d.input);comps.push({...d,comp});}
    assert.equal(comps.length,2);
@@ -115,8 +115,8 @@ test('D18 consume committed C17 composition: unchanged actual authored routes an
     const pad=unit(comp.chartPoint(64,64,ground(64,64)));
     if(process.env.UW_D18_RING_SURVEY==='1'){const route=surveyRing(comp,input);ringRoutes.push(route);console.log('D18_RING '+JSON.stringify(route));}
     assert.equal(query(pad)?.key,comp.key);
-    const stale=new Map(states);stale.set(comp.key,{...states.get(comp.key),generation:6});assert.equal(query(pad,stale),undefined);
-    const missing=new Map(states);missing.set(comp.key,{...states.get(comp.key),transitionS:false});assert.equal(query(pad,missing),undefined);
+    const stale=new Map(states);stale.set(comp.key,{...states.get(comp.key)!,generation:6});assert.equal(query(pad,stale),undefined);
+    const missing=new Map(states);missing.set(comp.key,{...states.get(comp.key)!,transitionS:false});assert.equal(query(pad,missing),undefined);
     const other=comps.find(x=>x.comp!==comp)!;assert(!owns(other.comp,pad));
     rows.push({site:input.id,body,sourceDigest:comp.sourceDigest,meshHash:comp.meshHash,routeAndPoiSamples:count,poiCount,maxGroundM:maxGround,maxChartRoundtripM:maxRoundtrip,graphSamples,maxGraphErrorM:maxGraphError,maxGraphRoundtripM:maxGraphRoundtrip,bodyFixedAnchorRadius:getFlightSite(graph,input.id).bodyFixedAnchorRadius,minAuthoredRouteAboveTerrainM:minOffset,maxAuthoredRouteAboveTerrainM:maxOffset,coveredCells:comp.coverage.coveredRegions.length,transitionBytes:comp.mesh.bytes,triangles:comp.metrics.triangles,edgeGapM:comp.metrics.edgeGap,nativeNeighborGapM:comp.metrics.nativeNeighborGap,maxSlopeDegrees:comp.metrics.maxSlopeDegrees,staleDenied:true,missingSDenied:true,oldAnchorsUntouched:true,scope:'terrain below route only; facility/bridge/ship/water/occupancy separate S; no proof of walkable ring'});
    }

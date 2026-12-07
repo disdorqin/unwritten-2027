@@ -48,7 +48,7 @@ export async function walkFacilityCombined(bridge:ReturnType<typeof bindSelected
  const start=ix.query({east:inside[0],north:inside[1],heightH:indoorDatum+.21,maxDrop:.42,domainId});assert(start&&Math.abs(start.topH-indoorDatum)<.035,JSON.stringify(start));
  const sim=new LocalWalkSim({east:inside[0],north:inside[1],height:start.topH},ix);sim.setDomainId(domainId);
  const blank={forward:0,right:0,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false},trace=createHash('sha256');
- let frames=0,maxStep=0,travelM=0,ringJoinError=0,deniedQueries=0;const legs=[],indoorFeet:Record<string,ENH[]>={},exteriorTrace=createHash('sha256');
+ let frames=0,maxStep=0,travelM=0,ringJoinError=0,deniedQueries=0;const legs:Array<{name:string;frames:number;pose:import('../../../src/client/engine/player/walk-sim').WalkPose}>=[],indoorFeet:Record<string,ENH[]>={},exteriorTrace=createHash('sha256');
  function walk(points:XY[],name:string,dt=1/20){
   const maxMove=WALK_METRES_PER_SECOND*dt,feet:ENH[]=[[sim.pose.east,sim.pose.north,sim.pose.height]];
   const begin=frames,blocked=sim.blockedCount;

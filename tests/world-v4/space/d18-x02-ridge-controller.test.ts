@@ -44,7 +44,7 @@ for(const [siteId,sitePackage,body,planetId] of cases)test('combined interior an
   const binding={body,radiusM:500000,site,selectionRevision:active.revision,anchor:input.anchor,east:input.east,north:input.north,up:input.up};
   const bridge=bindSelectedTerrain(provider,binding,read);
   const pad=bridge.queryChart([64,64,index.landingCandidateENH[2]]);assert(pad&&pad.kind==='chart');assert(Math.abs(pad.enh[2]-grid[32*257+32])<.002);const padFacilityOffsetM=index.landingCandidateENH[2]-pad.enh[2];assert(Math.abs(padFacilityOffsetM-.07)<.002,'authored pad surface must remain separate from terrain');
-  const ground=(siteId==='candidate-x01'?json(fs.readFileSync(B+'review-d6-pre/d19-x01-measured-foot-paths.json')).pathsENH[0].at(-1):[64,64,index.landingCandidateENH[2]-.07]) as ENH;
+  const ground:ENH=[64,64,index.landingCandidateENH[2]-.07];
   const groundHit=bridge.queryChart(ground);assert(groundHit&&groundHit.kind==='chart');assert(Math.abs(groundHit.enh[2]-ground[2])<.002);
   const kinds=new Set<string>();let n=0,maxStep=0,maxSlope=0;const count=Math.ceil(local.lengthProjectedM/1.5),ring:ENH[]=[];
   for(let i=0;i<=count;i++){const p=local.pointAt(i/count),h=bridge.query(p);assert(h);ring.push(h.enh);kinds.add(h.kind);if(i){const r=bridge.probeCorridor(local.pointAt((i-1)/count),p);assert(r&&r.terrainOnly&&r.requiresBodyClearance);n+=r.samples;maxStep=Math.max(maxStep,r.maxStepM);maxSlope=Math.max(maxSlope,r.maxSlopeDegrees);}}
