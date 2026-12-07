@@ -1,0 +1,864 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+  "domainId": "underground/palace",
+  "bounds": {
+    "min": [
+      -0.18,
+      -0.18,
+      -0.22
+    ],
+    "max": [
+      48.18,
+      48.18,
+      8.9
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.ceiling",
+      "owner": "C",
+      "revision": "27a83f25f4422535",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/ceiling-lod0-27a83f25f442.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/ceiling-lod0-27a83f25f442.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            8.5
+          ],
+          "max": [
+            48.0,
+            48.0,
+            8.9
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/ceiling.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.floor",
+      "owner": "C",
+      "revision": "09f237f647206a1e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/floor-lod0-09f237f64720.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/floor-lod0-09f237f64720.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            48.0,
+            48.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/floor.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.lamps",
+      "owner": "C",
+      "revision": "7e2eb699341c8894",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/lamps-lod0-7e2eb699341c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/lamps-lod1-12e83a6055ca.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            7.86,
+            18.86,
+            2.89
+          ],
+          "max": [
+            40.14,
+            29.14,
+            3.31
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/lamps.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.wall-E",
+      "owner": "C",
+      "revision": "1d953750d6ceedab",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/wall-E-lod0-1d953750d6ce.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/wall-E-lod0-1d953750d6ce.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            47.55,
+            0.0,
+            0.0
+          ],
+          "max": [
+            48.18,
+            48.0,
+            8.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/wall-E.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.wall-N",
+      "owner": "C",
+      "revision": "796036f8f4e5373f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/wall-N-lod0-796036f8f4e5.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/wall-N-lod0-796036f8f4e5.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            47.55,
+            0.0
+          ],
+          "max": [
+            48.0,
+            48.18,
+            8.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/wall-N.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.wall-S",
+      "owner": "C",
+      "revision": "e8c3f7c365c7886e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/wall-S-lod0-e8c3f7c365c7.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/wall-S-lod0-e8c3f7c365c7.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "max": [
+            48.0,
+            0.18,
+            8.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/wall-S.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.wall-W",
+      "owner": "C",
+      "revision": "c894fedd039764eb",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/wall-W-lod0-c894fedd0397.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/wall-W-lod0-c894fedd0397.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.18,
+            0.0,
+            0.0
+          ],
+          "max": [
+            0.45,
+            48.0,
+            8.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-palace-wing-2-0-extended/wall-W.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "owner": "C",
+      "revision": "b9fa47784328bdf0",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Pillar_Dwarf_Full",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.47999998927116394,
+            -0.47999998927116394,
+            0.0
+          ],
+          "max": [
+            0.47999998927116394,
+            0.47999998927116394,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "owner": "C",
+      "revision": "b7e909c4b9a10363",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Brazier_Dwarf",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.28991377353668213,
+            -0.28991377353668213,
+            0.0
+          ],
+          "max": [
+            0.28991377353668213,
+            0.28991377353668213,
+            1.4199999570846558
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.ceiling.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.ceiling",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.floor.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.floor",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.lamps.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.lamps",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.wall-E.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.wall-E",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.wall-N.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.wall-N",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.wall-S.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.wall-S",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.wall-W.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.shell.wall-W",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.000",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          10.0,
+          10.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.15,
+          2.8333333333333335,
+          1.15
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.001",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          38.0,
+          10.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.15,
+          2.8333333333333335,
+          1.15
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.002",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          10.0,
+          38.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.15,
+          2.8333333333333335,
+          1.15
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.003",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          38.0,
+          38.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.15,
+          2.8333333333333335,
+          1.15
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.004",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          14.0,
+          12.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.005",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          14.0,
+          36.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.006",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          34.0,
+          12.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.007",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          34.0,
+          36.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.008",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          7.0,
+          7.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.009",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          7.0,
+          41.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.010",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          41.0,
+          7.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.011",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended",
+      "transform": {
+        "position": [
+          41.0,
+          41.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

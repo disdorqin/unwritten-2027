@@ -1,0 +1,3263 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+  "domainId": "underground/mine",
+  "bounds": {
+    "min": [
+      -0.2325000000000001,
+      -0.23250000000000004,
+      -0.6800000270207723
+    ],
+    "max": [
+      48.75,
+      48.2325,
+      7.2
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.ceiling",
+      "owner": "C",
+      "revision": "e562aa9b2ef70f3f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r2-mine-geology-1-2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/ceiling-lod0-e562aa9b2ef7.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/ceiling-lod0-e562aa9b2ef7.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            6.8
+          ],
+          "max": [
+            48.0,
+            48.0,
+            7.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/ceiling.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.floor",
+      "owner": "C",
+      "revision": "bde7bf9215e35598",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r2-mine-geology-1-2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/floor-lod0-bde7bf9215e3.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/floor-lod0-bde7bf9215e3.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            48.0,
+            48.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/floor.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.lamps",
+      "owner": "C",
+      "revision": "7e2eb699341c8894",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r2-mine-geology-1-2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/lamps-lod0-7e2eb699341c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/lamps-lod1-12e83a6055ca.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            7.86,
+            18.86,
+            2.89
+          ],
+          "max": [
+            40.14,
+            29.14,
+            3.31
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/lamps.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-E",
+      "owner": "C",
+      "revision": "ad8aab9239c39ae5",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r2-mine-geology-1-2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/wall-E-lod0-ad8aab9239c3.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/wall-E-lod0-ad8aab9239c3.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            47.55,
+            0.0,
+            0.0
+          ],
+          "max": [
+            48.18,
+            48.0,
+            6.8
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/wall-E.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-N",
+      "owner": "C",
+      "revision": "1a377fba86bd820d",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r2-mine-geology-1-2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/wall-N-lod0-1a377fba86bd.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/wall-N-lod0-1a377fba86bd.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            47.82,
+            0.0
+          ],
+          "max": [
+            48.0,
+            48.18,
+            6.8
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/wall-N.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-S",
+      "owner": "C",
+      "revision": "71ec745996c58654",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r2-mine-geology-1-2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/wall-S-lod0-71ec745996c5.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/wall-S-lod0-71ec745996c5.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "max": [
+            48.0,
+            0.45,
+            6.8
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/wall-S.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-W",
+      "owner": "C",
+      "revision": "ee47f51b4e300ebf",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r2-mine-geology-1-2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/wall-W-lod0-ee47f51b4e30.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/wall-W-lod0-ee47f51b4e30.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.18,
+            0.0,
+            0.0
+          ],
+          "max": [
+            0.45,
+            48.0,
+            6.8
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r2-mine-geology-1-2/wall-W.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "owner": "C",
+      "revision": "edf4c6528b93b146",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Rock_Cave_FFOO_C",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.75,
+            -0.75,
+            -0.30000001192092896
+          ],
+          "max": [
+            0.75,
+            0.4379483163356781,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "owner": "C",
+      "revision": "251769eb0e3d0076",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Rock_Cave_FFOO_A",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a-251769eb0e3d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a-251769eb0e3d.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.75,
+            -0.75,
+            -0.30000001192092896
+          ],
+          "max": [
+            0.75,
+            0.41868749260902405,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "owner": "C",
+      "revision": "d67eb01260c9d576",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Rock_Cave_FFOO_B",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b-d67eb01260c9.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b-d67eb01260c9.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.75,
+            -0.75,
+            -0.30000001192092896
+          ],
+          "max": [
+            0.75,
+            0.44857561588287354,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "owner": "C",
+      "revision": "743547ac866556df",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_RockPillar_Full",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_rockpillar_full-743547ac8665.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_rockpillar_full-743547ac8665.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.46000000834465027,
+            -0.4374859929084778,
+            -0.019999999552965164
+          ],
+          "max": [
+            0.46000000834465027,
+            0.4374859929084778,
+            2.9800000190734863
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_rockpillar_full.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "owner": "C",
+      "revision": "47ed54ebe823b088",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Crystals",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.3746582269668579,
+            -0.33656004071235657,
+            -0.10260692238807678
+          ],
+          "max": [
+            0.39251160621643066,
+            0.3108462989330292,
+            0.9966046214103699
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "owner": "C",
+      "revision": "6ca15bcbeb4dcfbb",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Overlay_Track_Straight",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_straight-6ca15bcbeb4d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_straight-6ca15bcbeb4d.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.4880470335483551,
+            -0.75,
+            -0.01764211431145668
+          ],
+          "max": [
+            0.5100117921829224,
+            0.75,
+            0.11699999868869781
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_straight.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.overlay-track-tee",
+      "owner": "C",
+      "revision": "c6e046a6cf1f2e45",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Overlay_Track_Tee",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_tee-c6e046a6cf1f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_tee-c6e046a6cf1f.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.75,
+            -0.75,
+            -0.01600000075995922
+          ],
+          "max": [
+            0.75,
+            0.699999988079071,
+            0.11699999868869781
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/overlay_track_tee.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.ceiling.i00",
+      "assetId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.ceiling",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.floor.i00",
+      "assetId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.floor",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.lamps.i00",
+      "assetId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.lamps",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-E.i00",
+      "assetId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-E",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-N.i00",
+      "assetId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-N",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-S.i00",
+      "assetId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-S",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-W.i00",
+      "assetId": "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-W",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.000",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0.18,
+          2.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.001",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0.18,
+          6.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.002",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0.18,
+          11.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.003",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0.18,
+          15.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.004",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0.18,
+          20.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.005",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0.18,
+          28.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.006",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0.18,
+          33.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.007",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0.18,
+          37.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.008",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0.18,
+          42.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.009",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          0.18,
+          46.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.010",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          47.82,
+          2.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.011",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          47.82,
+          6.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.012",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          47.82,
+          11.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.013",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          47.82,
+          15.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.014",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          47.82,
+          20.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.015",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          47.82,
+          28.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.016",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          47.82,
+          33.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.017",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          47.82,
+          37.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.018",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          47.82,
+          42.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.019",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          47.82,
+          46.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.020",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          2.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.021",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          6.5,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.022",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          11.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.023",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          15.5,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.024",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          20.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.025",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          28.5,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.026",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          33.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.027",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          37.5,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.028",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          42.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.029",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          46.5,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.030",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          2.0,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.031",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          6.5,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.032",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          11.0,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.033",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          15.5,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.034",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          20.0,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.035",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.5,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.036",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          29.0,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.037",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          33.5,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.038",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          38.0,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.039",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          42.5,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.2666666666666666,
+          0.55
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.040",
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          10.0,
+          10.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.2666666666666666,
+          1.4
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.041",
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          38.0,
+          10.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.2666666666666666,
+          1.4
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.042",
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          10.0,
+          38.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.2666666666666666,
+          1.4
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.043",
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          38.0,
+          38.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.2666666666666666,
+          1.4
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.044",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          5.0,
+          5.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.045",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          5.0,
+          12.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.046",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          5.0,
+          36.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.047",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          5.0,
+          43.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.048",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          43.0,
+          5.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.049",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          43.0,
+          12.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.050",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          43.0,
+          36.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.051",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          43.0,
+          43.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.052",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          14.0,
+          9.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.0,
+          1.4
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.053",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          14.0,
+          39.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.0,
+          1.4
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.054",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          34.0,
+          9.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.0,
+          1.4
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.055",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          34.0,
+          39.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.0,
+          1.4
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.056",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          25.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.057",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          27.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.058",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          28.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.059",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          30.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.060",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          31.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.061",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          33.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.062",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          34.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.063",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          36.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.064",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          37.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.065",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          39.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.066",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          40.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.067",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          42.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.068",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          43.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.069",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          45.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.070",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          46.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.071",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          48.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.072",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          22.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.073",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          21.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.074",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          19.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.075",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          18.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.076",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          16.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.077",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          15.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.078",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          13.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.079",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          12.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.080",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          10.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.081",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          9.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.082",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          7.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.083",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          6.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.084",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          4.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.085",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          3.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.086",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          1.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.087",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          22.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.088",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          21.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.089",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          19.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.090",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          18.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.091",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          16.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.092",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          15.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.093",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          13.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.094",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          12.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.095",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          10.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.096",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          9.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.097",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          7.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.098",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          6.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.099",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          4.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.100",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          3.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.101",
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          1.5,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r2-mine-geology-1-2.native.102",
+      "assetId": "uw.c.native-vki.overlay-track-tee",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r2-mine-geology-1-2",
+      "transform": {
+        "position": [
+          24.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

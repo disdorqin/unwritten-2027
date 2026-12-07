@@ -1,0 +1,407 @@
+{
+  "islands": 72,
+  "atlasSize": 512,
+  "cellPixels": 56.888888888888886,
+  "paddingPixels": 5.0,
+  "geometryBufferBytes": 14400,
+  "sourceSha256": "eb83b30a4c7d39d63ab2159da5e7129ce4e227b313130d7e23ca7e567e6809c1",
+  "uv2Sha256": "f904fb2d87ac1e967946c64620d653515625907a927b1269bd33b4e5d98cd8a9",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceAssetId": "uw.c.native-fusion.f1-west-warehouse-rooms.shell.store-partitions",
+  "sourceUri": "/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/store-partitions-lod0-eb83b30a4c7d.glb",
+  "uv2Uri": "/models/world-v4/underground/native-lighting/f1-west-warehouse-rooms-lit-r2/store-partitions-uv2.glb",
+  "textureUri": "/models/world-v4/underground/native-lighting/f1-west-warehouse-rooms-lit-r2/store-partitions-lightmap-linear.png",
+  "textureSha256": "219d17335a339ce1cbd68f455ea8b3ea64b8029c33bd01689d9aaa92798ca475",
+  "encoding": "linear RGB8",
+  "linearScale": 9.262954711914062,
+  "texCoord": 1,
+  "coveredPixels": 47549,
+  "nonzeroIslandFraction": 0.7583335085911376,
+  "irradianceMean": 0.13719399273395538,
+  "irradianceStd": 0.2856296896934509,
+  "actualBaseMeshes": 116,
+  "retiredMeshesBeforeOnly": 0,
+  "actualOverlayMeshes": 3,
+  "targetMeshes": 1,
+  "actualOccluderMeshes": 118,
+  "baseChunk": "uw.c.connected.r3-mine-west-warehouse",
+  "omitOldAsset": null,
+  "physicalLampPositions": [
+    {
+      "position": [
+        8.000004768371582,
+        19.3799991607666,
+        2.819999933242798
+      ],
+      "sourceAnchor": [
+        8,
+        19,
+        3.1
+      ],
+      "watts": 850,
+      "color": [
+        1.0,
+        0.7,
+        0.4
+      ],
+      "kind": "retained-source-lamp"
+    },
+    {
+      "position": [
+        40.000003814697266,
+        19.3799991607666,
+        2.819999933242798
+      ],
+      "sourceAnchor": [
+        40,
+        19,
+        3.1
+      ],
+      "watts": 850,
+      "color": [
+        1.0,
+        0.7,
+        0.4
+      ],
+      "kind": "retained-source-lamp"
+    },
+    {
+      "position": [
+        8.000004768371582,
+        28.6200008392334,
+        2.819999933242798
+      ],
+      "sourceAnchor": [
+        8,
+        29,
+        3.1
+      ],
+      "watts": 850,
+      "color": [
+        1.0,
+        0.7,
+        0.4
+      ],
+      "kind": "retained-source-lamp"
+    },
+    {
+      "position": [
+        40.000003814697266,
+        28.6200008392334,
+        2.819999933242798
+      ],
+      "sourceAnchor": [
+        40,
+        29,
+        3.1
+      ],
+      "watts": 850,
+      "color": [
+        1.0,
+        0.7,
+        0.4
+      ],
+      "kind": "retained-source-lamp"
+    }
+  ],
+  "fixturePlacements": [],
+  "previewCamera": {
+    "eye": [
+      8,
+      22,
+      1.65
+    ],
+    "target": [
+      8,
+      28,
+      1.65
+    ]
+  },
+  "previews": [
+    {
+      "path": "assets-source/world-v4/underground/native-lighting/f1-west-warehouse-rooms-lit-r2/base-context-preview.png",
+      "sha256": "1c1b69032c5990b614a299427201ce0119366a4ac5a690da1ddde4b2ad0b79f8",
+      "bytes": 173033
+    },
+    {
+      "path": "assets-source/world-v4/underground/native-lighting/f1-west-warehouse-rooms-lit-r2/overlay-context-preview.png",
+      "sha256": "4a6b8df58bac5e1d2497a5307e50fade6685f2ba27386d89df5005c2e27a5b4b",
+      "bytes": 179248
+    }
+  ],
+  "previewImageMeanBefore": 25.135708333333334,
+  "previewImageMeanAfter": 26.82166435185185,
+  "previewMeanAbsPixelDiff": 8.446530092592592,
+  "priorOverlayPreview": "assets-source/world-v4/underground/native-lighting/f1-west-warehouse-rooms/overlay-context-preview.png",
+  "priorOverlaySha256": "419ae9c80c0560b130b46003546c0eec9b095361c8f81527959576fcc9fc484c",
+  "priorMetrics": {
+    "mean": 6.967730880555555,
+    "p10": 0.2126,
+    "p50": 2.3529999999999998,
+    "p90": 22.1914,
+    "darkFraction": 0.8283402777777777,
+    "brightFraction": 2.777777777777778e-05
+  },
+  "revisionMetrics": {
+    "mean": 28.272723259722216,
+    "p10": 2.9908,
+    "p50": 16.7518,
+    "p90": 76.8,
+    "darkFraction": 0.33085416666666667,
+    "brightFraction": 0.0013819444444444445
+  },
+  "sourceDeps": {
+    "public/models/world-v4/underground/native-fusion/r3-mine-west-warehouse/ceiling-lod0-e562aa9b2ef7.glb": {
+      "sha256": "e562aa9b2ef70f3fdf7eec2a354885687a2adf3142713e6277dad6fe3072ce18",
+      "bytes": 21284
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+      "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+      "bytes": 379110
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+      "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+      "bytes": 39680
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+      "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+      "bytes": 588001
+    },
+    "public/models/world-v4/underground/native-fusion/r3-mine-west-warehouse/fixtures-lod0-8085a26f7f87.glb": {
+      "sha256": "8085a26f7f8701055187587e3a3ea6987c4f125a74ba6c8333e32c65ef8e550d",
+      "bytes": 14004
+    },
+    "public/models/world-v4/underground/native-materials/T_VK_Wood_BC.png": {
+      "sha256": "7fc9ae1d292de28926e85c3cef5954708c98372f603655594c65112f1c2e277d",
+      "bytes": 279484
+    },
+    "public/models/world-v4/underground/native-materials/T_VK_Wood_R.png": {
+      "sha256": "525a1f43586355686f530ab0474a9ca28b1e3b62da44f3b583e7d80d90861ffb",
+      "bytes": 98244
+    },
+    "public/models/world-v4/underground/native-materials/T_VK_Wood_N.png": {
+      "sha256": "897eaf05ad8fde3c2e75345669f5b3153d37fec08815682e3c9dd171d44d17cb",
+      "bytes": 321174
+    },
+    "public/models/world-v4/underground/native-fusion/r3-mine-west-warehouse/floor-lod0-bde7bf9215e3.glb": {
+      "sha256": "bde7bf9215e35598c4221b11d004345327cd934f302879116265f1a9c930286c",
+      "bytes": 3284
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png": {
+      "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+      "bytes": 361441
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png": {
+      "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+      "bytes": 154031
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png": {
+      "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+      "bytes": 419682
+    },
+    "public/models/world-v4/underground/native-fusion/r3-mine-west-warehouse/lamps-lod0-7e2eb699341c.glb": {
+      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+      "bytes": 11968
+    },
+    "public/models/world-v4/underground/native-fusion/r3-mine-west-warehouse/wall-E-lod0-ad8aab9239c3.glb": {
+      "sha256": "ad8aab9239c39ae5a3222a13445ff022b932dcfaadfd72bdd0f87410ad8d54c5",
+      "bytes": 9664
+    },
+    "public/models/world-v4/underground/native-fusion/r3-mine-west-warehouse/wall-N-lod0-13d03786474c.glb": {
+      "sha256": "13d03786474cb50b003d2abee6ba056afc7272fc7ad4f1a91e1162a3c50f45a3",
+      "bytes": 9664
+    },
+    "public/models/world-v4/underground/native-fusion/r3-mine-west-warehouse/wall-S-lod0-71ec745996c5.glb": {
+      "sha256": "71ec745996c58654430064b11f6b0e8f0aabd1aacf957dd8a3f6adab27fe7291",
+      "bytes": 9676
+    },
+    "public/models/world-v4/underground/native-fusion/r3-mine-west-warehouse/wall-W-lod0-be4fc1012ca9.glb": {
+      "sha256": "be4fc1012ca9d15c048eea0384a6cdd9abdd79e10729d62654784b539eca8bc5",
+      "bytes": 3272
+    },
+    "public/models/world-v4/underground/native-fusion/r3-mine-west-warehouse/workroom-partition-lod0-0915e60ba680.glb": {
+      "sha256": "0915e60ba680d37d890ec93d4980e7f82f6f1ba6e2c6cfe9b2c8d77ce6b132d5",
+      "bytes": 6880
+    },
+    "public/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb": {
+      "sha256": "edf4c6528b93b1461536c9418752e723faa2489718d7d3303edd92528bc54469",
+      "bytes": 25248
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveTop_BC.png": {
+      "sha256": "d1be0103fff876115f67f799c6570f6c36e264862007b09bf2b873a1117cdb68",
+      "bytes": 424517
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveTop_R.png": {
+      "sha256": "59a1354aaa70925f21a960e939809f0e7be7c4995adeda7db77c2aad97855608",
+      "bytes": 266462
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveTop_N.png": {
+      "sha256": "ce11410ff273cde9b288a7182ae38928a774ad71e73d5bf63135ba465c0451c0",
+      "bytes": 664062
+    },
+    "public/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a-251769eb0e3d.glb": {
+      "sha256": "251769eb0e3d0076d1bcbef1063a1f49266a1b56c233724fe8f8afa093e32e6d",
+      "bytes": 25252
+    },
+    "public/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b-d67eb01260c9.glb": {
+      "sha256": "d67eb01260c9d5763c0df55603c262f961144060f421e1c682b6633a1bb63a2c",
+      "bytes": 28316
+    },
+    "public/models/world-v4/underground/native-vki/compiled/prop_rockpillar_full-743547ac8665.glb": {
+      "sha256": "743547ac866556dffe4ced93ff7681d0e34ebf3447e9c3d19c3347a03284f93c",
+      "bytes": 16232
+    },
+    "public/models/world-v4/underground/native-vki/compiled/prop_mine_orepile-ee06727f713e.glb": {
+      "sha256": "ee06727f713ee2b858eb15764feb9713de389bbd98ba49bcd1b8c8f170fc87f6",
+      "bytes": 74024
+    },
+    "public/models/world-v4/underground/native-vki/compiled/prop_mine_cart_ore-8a950a283dec.glb": {
+      "sha256": "8a950a283decc3534624b055276dae807c6155d642909d7846beff5c847f92db",
+      "bytes": 88224
+    },
+    "public/models/world-v4/underground/native-vki/compiled/overlay_track_straight-6ca15bcbeb4d.glb": {
+      "sha256": "6ca15bcbeb4dcfbb117bac9f9525ae37ed1aa3a4e463bad403ad64f966d8c667",
+      "bytes": 12916
+    },
+    "public/models/world-v4/underground/native-vki/compiled/overlay_track_tee-c6e046a6cf1f.glb": {
+      "sha256": "c6e046a6cf1f2e45d9e81a0db24dff517b3519a31193901c48dccdab3d22ced1",
+      "bytes": 30232
+    },
+    "public/models/world-v4/underground/native-fusion/c6-detail-warehouse/cargo-crates-lod0-51631a99e731.glb": {
+      "sha256": "51631a99e731d5fb9a57e5804e66c03b2ccb3cac39569b1a16464e7df5c16518",
+      "bytes": 132736
+    },
+    "public/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-shelves-lod0-b5f4d905f459.glb": {
+      "sha256": "b5f4d905f4592e0392a7641a4b08878df0126075e4c641e640bbe87464d3bd79",
+      "bytes": 16396
+    },
+    "public/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-uprights-lod0-71835138f5e6.glb": {
+      "sha256": "71835138f5e6c31ee42a806581bc7e6a214f9d0425e551e0fce3b59cc170b21a",
+      "bytes": 30260
+    },
+    "public/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/ore-bins-lod0-85ca56b16408.glb": {
+      "sha256": "85ca56b1640814d593e20456878375497a8dd34e7cc91702911815d7216e9e88",
+      "bytes": 30196
+    },
+    "public/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/racks-lod0-ce4da0ccdaff.glb": {
+      "sha256": "ce4da0ccdaff3d842072684181630f9fddb4da7a5a82c08b2f3fd62affe3e380",
+      "bytes": 70540
+    },
+    "public/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/store-partitions-lod0-eb83b30a4c7d.glb": {
+      "sha256": "eb83b30a4c7d39d63ab2159da5e7129ce4e227b313130d7e23ca7e567e6809c1",
+      "bytes": 17996
+    },
+    "assets-source/world-v4/underground/native-lighting/f1-west-warehouse-rooms/overlay-context-preview.png": {
+      "sha256": "419ae9c80c0560b130b46003546c0eec9b095361c8f81527959576fcc9fc484c",
+      "bytes": 145583
+    },
+    "public/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/f1-west-warehouse-rooms.f1.chunk.json": {
+      "sha256": "f542f55ef67c5eacae49e419055305bbde92d3b8dbf6d0b347a9da660556624d",
+      "bytes": 6054
+    },
+    "assets-source/world-v4/underground/native-fusion/r3-mine-west-warehouse/recipe.json": {
+      "sha256": "2e355b4e0b98fbeec0a737581877215b24c835efdf51986a7c46d4fa7520131c",
+      "bytes": 126276
+    },
+    "assets-source/world-v4/underground/native-fusion/f1-west-warehouse-rooms/recipe.json": {
+      "sha256": "072851e1d6a88874421ce3ce3bd2437fdad244526faa49b5988b6671e2580adb",
+      "bytes": 26623
+    },
+    "tools/asset-pipeline/import-source/underground-c10-light-revision.py": {
+      "sha256": "72e043d2429e7c613d584f0990a431a5142edea1c5ff83f2d179ff923571672f",
+      "bytes": 11928
+    },
+    "tools/asset-pipeline/import-source/underground-native-lighting.py": {
+      "sha256": "c3b38f6c1a207fabbef93638bb8d9024de25229caba736f9aeac91430cf0fd0a",
+      "bytes": 14673
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Boards_NS_BC.png": {
+      "sha256": "bea0b12b3fb1d89c48308b8295c291e9064c24819e69369a73099bec46ff99cf",
+      "bytes": 383029
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Boards_NS_N.png": {
+      "sha256": "30912fde51d21e2a560dfe7c560ae2242fd05477aa87ee9279ef3154d632b301",
+      "bytes": 474807
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Boards_NS_R.png": {
+      "sha256": "0bff4f2fbd53189b37714ae9465857bb8ff2d4df119a84f48937d985ac78e1c2",
+      "bytes": 240215
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveFloor_BC.png": {
+      "sha256": "6065d6c5fd3bb73eb8ba81aa767bb566b5b49dc0f6167d6268fa5dc6cd2953a8",
+      "bytes": 300873
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveFloor_N.png": {
+      "sha256": "73806ae57aac4d3c8b253b70f4aaa584b92a414b44089e06456af352c6e0909f",
+      "bytes": 333113
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveFloor_R.png": {
+      "sha256": "191ec4ddd84a6a52d38e7744b9c0f0d1722635181499c468ca5d7db75bc100bc",
+      "bytes": 40728
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFlag_BC.png": {
+      "sha256": "2b0c5ee9a3f11f227655511b6e95fe210d30fc11453b76527be7d0c906c44135",
+      "bytes": 194920
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFlag_N.png": {
+      "sha256": "b575466ceea2987362b3c451fc20fd758d7e47dee966b2ad824119bec46cfb67",
+      "bytes": 209695
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFlag_R.png": {
+      "sha256": "62a8d0397ea2b9f20b73841660f126bd4f295d70589f3ff2b86c3f8b516d54e5",
+      "bytes": 250891
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFloor_BC.png": {
+      "sha256": "c5c30f7ab6243c8aa53fad6b5f908de0f85763bacb6f1a5c69258f22c6511a90",
+      "bytes": 391200
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFloor_N.png": {
+      "sha256": "56d54395161be78916c5ce86cd5fae11f054539c32d3d3927a998022d1cb1d2c",
+      "bytes": 29788
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFloor_R.png": {
+      "sha256": "af4d4affad7feb9f81e6ac1527c1c2b18a4806edfb33c88e6e01cef20224c5cc",
+      "bytes": 278805
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png": {
+      "sha256": "75b793c2b9e9318d344c4ecc40621401d2e85aae822b8fb0444c47589aa46b67",
+      "bytes": 173058
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png": {
+      "sha256": "31492ca5bc8b7127c6777dae771f794d757be5957a62e02cb7a18fc41a3589d1",
+      "bytes": 282419
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png": {
+      "sha256": "9b9046b5f8dfa5453de6561a58803f89f468aaaf97bddadec7bf6cced05f31c9",
+      "bytes": 250619
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Flagstone_BC.png": {
+      "sha256": "2cf76f4122adfa093e14e868340c1ec76833790705e0eb520a78a3f863350c7f",
+      "bytes": 215059
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Flagstone_N.png": {
+      "sha256": "d8c98f5d8187b638e33dbd8921d9862e767e9c5ede34bf0ee8547b9efe75f3a7",
+      "bytes": 248491
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Flagstone_R.png": {
+      "sha256": "039d4d61efd6e9e9f4a7f35c8c7617d11d271300e638ef2690c8a5deda182c37",
+      "bytes": 254559
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_PlasterIn_BC.png": {
+      "sha256": "af16c1e7cc981328d125cc3a79a8d03804779701cd57a31d1e8ba1ff7b3a940e",
+      "bytes": 300421
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_PlasterIn_N.png": {
+      "sha256": "d52baa64c0d269c9d4b9fa561a013d4b0b950759d3edbaa0a732673d8e839fa8",
+      "bytes": 180029
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_PlasterIn_R.png": {
+      "sha256": "5c42611f83fe589840f7977862c5e4505d7e881f9eb2997b745499a904e3de3d",
+      "bytes": 231480
+    }
+  },
+  "sourceDepsSha256": "08f490b697f8a47b0917b1f140e31cdd19673002331b80ee712ce62fe19a1ff1",
+  "bakeEngine": "Blender 4.4.0 Cycles CPU diffuse DIRECT+INDIRECT 12 samples; same-camera before/after 8 samples",
+  "scope": "UV2 matched static LOD0 only; physical source lights and canonical rail-mounted fixtures, actual base retained occluders; no runtime bind, no gameplay unlock"
+}

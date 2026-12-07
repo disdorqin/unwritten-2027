@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-vki.prop-vein-gold",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -1.143851399421692,
+        -0.0973048210144043,
+        -0.6555193662643433
+      ],
+      "max": [
+        1.1491508483886719,
+        1.5898350477218628,
+        0.5353818535804749
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

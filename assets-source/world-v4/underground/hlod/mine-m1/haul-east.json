@@ -1,0 +1,57 @@
+{
+  "primitivesBefore": 62,
+  "primitivesAfter": 12,
+  "triangles": 6666,
+  "bytes": 862420,
+  "sha256": "49508cef44df92cae74b549e4c0f04651a4857234317a52d0ea4a922511fb6be",
+  "boundsRender": [
+    [
+      15.75,
+      -0.42000001668930054,
+      -12.457500457763672
+    ],
+    [
+      33.0,
+      4.599999904632568,
+      -8.542499542236328
+    ]
+  ],
+  "scene": "mine-m1",
+  "region": "haul-east",
+  "dependencyHash": "a0376acfc817545bace5d41e850c03d46d39dc91e462e6fe31cb51e4764518c7",
+  "uri": "/models/world-v4/underground/hlod/mine-m1/haul-east.glb",
+  "replaces": [
+    "uw.c.native-fusion.mine-m1.shell.haul-east.i00",
+    "uw.c.native-fusion.mine-m1.native.008",
+    "uw.c.native-fusion.mine-m1.native.009",
+    "uw.c.native-fusion.mine-m1.native.010",
+    "uw.c.native-fusion.mine-m1.native.011",
+    "uw.c.native-fusion.mine-m1.native.030",
+    "uw.c.native-fusion.mine-m1.native.032",
+    "uw.c.native-fusion.mine-m1.native.033",
+    "uw.c.native-fusion.mine-m1.native.034",
+    "uw.c.native-fusion.mine-m1.native.035",
+    "uw.c.native-fusion.mine-m1.native.036",
+    "uw.c.native-fusion.mine-m1.native.037",
+    "uw.c.native-fusion.mine-m1.native.038",
+    "uw.c.native-fusion.mine-m1.native.039",
+    "uw.c.native-fusion.mine-m1.native.044",
+    "uw.c.native-fusion.mine-m1.native.111",
+    "uw.c.native-fusion.mine-m1.native.113",
+    "uw.c.native-fusion.mine-m1.native.115",
+    "uw.c.native-fusion.mine-m1.native.120",
+    "uw.c.native-fusion.mine-m1.native.127",
+    "uw.c.native-fusion.mine-m1.native.128",
+    "uw.c.native-fusion.mine-m1.native.134",
+    "uw.c.native-fusion.mine-m1.native.139",
+    "uw.c.native-fusion.mine-m1.native.144",
+    "uw.c.native-fusion.mine-m1.native.145",
+    "uw.c.native-fusion.mine-m1.native.152",
+    "uw.c.native-fusion.mine-m1.native.162",
+    "uw.c.native-fusion.mine-m1.native.163",
+    "uw.c.native-fusion.mine-m1.native.164"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

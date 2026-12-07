@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.f1-mine-apron-cap",
+  "domainId": "underground/mine",
+  "bounds": {
+    "min": [
+      -0.03,
+      -1.5,
+      -0.22
+    ],
+    "max": [
+      0.21,
+      1.5,
+      4.2
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.f1-mine-apron-cap.shell.closure",
+      "owner": "C",
+      "revision": "8293d79171676b6f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/f1-mine-apron-cap/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/closure-lod0-8293d7917167.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/closure-lod0-8293d7917167.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.03,
+            -1.5,
+            0.0
+          ],
+          "max": [
+            0.21,
+            1.5,
+            4.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/closure.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.f1-mine-apron-cap.shell.foundation",
+      "owner": "C",
+      "revision": "75fcda0e295df2b0",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/f1-mine-apron-cap/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/foundation-lod0-75fcda0e295d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/foundation-lod0-75fcda0e295d.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            -1.5,
+            -0.22
+          ],
+          "max": [
+            0.18,
+            1.5,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/foundation.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.f1-mine-apron-cap.shell.closure.i00",
+      "assetId": "uw.c.native-fusion.f1-mine-apron-cap.shell.closure",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.f1-mine-apron-cap",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.f1-mine-apron-cap.shell.foundation.i00",
+      "assetId": "uw.c.native-fusion.f1-mine-apron-cap.shell.foundation",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.f1-mine-apron-cap",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

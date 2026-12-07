@@ -1,0 +1,10 @@
+{
+  "key": "79f70fcb09299f89a913310ebd2e116eff14f8dcf01e76380e9f658ddf06280d",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/f1-ship-compartments/bulkheads-lod0-41806f775fa3.glb": "41806f775fa34526f738dcda2760933d42a3dc8bc4ec105f1aab312fe62cabc8",
+    "public/models/world-v4/underground/native-fusion/f1-ship-compartments/bulkheads.collider.json": "f0e78ffacb93010897e120c84573e20019d19d2d202f3b716ba0b8a02879c76a",
+    "public/models/world-v4/underground/native-fusion/f1-ship-compartments/consoles-lod0-3b8f41b8066a.glb": "3b8f41b8066a3d7c49ffce8283560a24699d8737eb695120142c9c63f106e386",
+    "public/models/world-v4/underground/native-fusion/f1-ship-compartments/consoles-lod1-b353b727fdf8.glb": "b353b727fdf8415e50bd8e6f861f2127d9f1c26d45315871c13f0bf4c83d0c02",
+    "public/models/world-v4/underground/native-fusion/f1-ship-compartments/consoles.collider.json": "3d356d155011f90971f8704be191cd1894a82506034800dc76eb82c83c446a53"
+  }
+}

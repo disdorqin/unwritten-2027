@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-vki.prop-anvil-dwarf",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.30000001192092896,
+        0.0,
+        -0.20000000298023224
+      ],
+      "max": [
+        0.4399999976158142,
+        0.7929999828338623,
+        0.20000000298023224
+      ]
+    }
+  ]
+}

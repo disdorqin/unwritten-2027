@@ -1,0 +1,33 @@
+{
+  "primitivesBefore": 11,
+  "primitivesAfter": 5,
+  "triangles": 1108,
+  "bytes": 176404,
+  "sha256": "9d7a51c2af7aa2ceedad6e28330b4d1a1f64b84de76931db4ec13fd20e340715",
+  "boundsRender": [
+    [
+      14.0,
+      -0.31808146834373474,
+      -18.0
+    ],
+    [
+      24.0,
+      3.309999942779541,
+      0.0
+    ]
+  ],
+  "scene": "crystal-hall",
+  "region": "east",
+  "dependencyHash": "16596bb81a037c8c68cfcf0a06c7ad7514c0a01a13d6a1eb0a63851d89b4fdc7",
+  "uri": "/models/world-v4/underground/hlod/crystal-hall/east.glb",
+  "replaces": [
+    "uw.c.native-fusion.crystal-hall.shell.east.i00",
+    "uw.c.native-fusion.crystal-hall.native.004",
+    "uw.c.native-fusion.crystal-hall.native.005",
+    "uw.c.native-fusion.crystal-hall.native.006",
+    "uw.c.native-fusion.crystal-hall.native.007"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

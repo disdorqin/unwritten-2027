@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r5-palace-sealed-ship.shell.ship-deck",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        29,
+        -0.36,
+        -44
+      ],
+      "max": [
+        44,
+        0,
+        -28
+      ]
+    }
+  ],
+  "colliders": [],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-vki.prop-mushrooms-glow",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.3399999737739563,
+        -0.005000002682209015,
+        -0.19526278972625732
+      ],
+      "max": [
+        0.3199999928474426,
+        0.4359999895095825,
+        0.22928202152252197
+      ]
+    }
+  ]
+}

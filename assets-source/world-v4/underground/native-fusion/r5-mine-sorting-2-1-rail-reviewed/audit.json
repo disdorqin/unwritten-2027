@@ -1,0 +1,518 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 2058,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 15240,
+    "byType": {
+      "support": 3048,
+      "headroom": 3048,
+      "sweep": 9144
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.shell.ceiling.i00"
+    ],
+    "fixtures": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.shell.fixtures.i00",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.044",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.045",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.046",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.047",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.048",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.049",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.050",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.051",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.052",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.053",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.054",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.055"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.shell.floor.i00"
+    ],
+    "iron-collars": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.shell.iron-collars.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.shell.lamps.i00"
+    ],
+    "signal-lamp": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.shell.signal-lamp.i00"
+    ],
+    "sorting-rack": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.shell.sorting-rack.i00"
+    ],
+    "stratified-rock": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.shell.stratified-rock.i00"
+    ],
+    "timber-braces": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.shell.timber-braces.i00"
+    ],
+    "timber-frames": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.shell.timber-frames.i00"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.shell.wall-E.i00",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.010",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.011",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.012",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.013",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.014",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.015",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.016",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.017",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.018",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.019"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.shell.wall-N.i00",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.030",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.031",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.032",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.033",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.034",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.035",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.036",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.037",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.038",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.039"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.shell.wall-S.i00",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.020",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.021",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.022",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.023",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.024",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.025",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.026",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.027",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.028",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.029"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.shell.wall-W.i00",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.000",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.001",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.002",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.003",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.004",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.005",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.006",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.007",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.008",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.009"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.040",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.041",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.042",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.043"
+    ],
+    "track": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.056",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.057",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.058",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.059",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.060",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.061",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.062",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.063",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.064",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.065",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.066",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.067",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.068",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.069",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.070",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.071",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.072",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.073",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.074",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.075",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.076",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.077",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.078",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.079",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.080",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.081",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.082",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.083",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.084",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.085",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.086",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.087",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.088",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.089",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.090",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.091",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.092",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.093",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.094",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.095",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.096",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.097",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.098",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.099",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.100",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.101",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.102",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.103",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.104",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.105",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.106",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.107",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.108",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.109",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.110",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.111",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.112",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.113",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.114",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.115",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.116",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.117"
+    ],
+    "sorted-ore": [
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.118",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.119",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.120",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.121",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.122",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.123",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.124",
+      "uw.c.native-fusion.r5-mine-sorting-2-1-rail-reviewed.native.125"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/ceiling-lod0-9728f2d08c54.glb",
+          "file": "ceiling-lod0-9728f2d08c54.glb",
+          "sha256": "9728f2d08c5437cde6b873df6c218dead5d871701d6ae0034a24cdeda513c8ed",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/ceiling-lod0-9728f2d08c54.glb",
+          "file": "ceiling-lod0-9728f2d08c54.glb",
+          "sha256": "9728f2d08c5437cde6b873df6c218dead5d871701d6ae0034a24cdeda513c8ed",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21284
+        }
+      ]
+    },
+    {
+      "region": "fixtures",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/fixtures-lod0-385d2d6517ea.glb",
+          "file": "fixtures-lod0-385d2d6517ea.glb",
+          "sha256": "385d2d6517eadb8af295d6a14fa52f0538add6c5db5be1799f822f7902f7445a",
+          "triangles": 120,
+          "materials": 1,
+          "bytes": 14008
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/fixtures-lod0-385d2d6517ea.glb",
+          "file": "fixtures-lod0-385d2d6517ea.glb",
+          "sha256": "385d2d6517eadb8af295d6a14fa52f0538add6c5db5be1799f822f7902f7445a",
+          "triangles": 120,
+          "materials": 1,
+          "bytes": 14008
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/floor-lod0-68bf679bba54.glb",
+          "file": "floor-lod0-68bf679bba54.glb",
+          "sha256": "68bf679bba54b081b018bfdc0d111d94e39e76e40f9f807a00d2cbae0290058e",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/floor-lod0-68bf679bba54.glb",
+          "file": "floor-lod0-68bf679bba54.glb",
+          "sha256": "68bf679bba54b081b018bfdc0d111d94e39e76e40f9f807a00d2cbae0290058e",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    },
+    {
+      "region": "iron-collars",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/iron-collars-lod0-4b3cfb8fd284.glb",
+          "file": "iron-collars-lod0-4b3cfb8fd284.glb",
+          "sha256": "4b3cfb8fd2841428509b8af27f8ff829cdd52e87fafbea0cf9203af4925adb5b",
+          "triangles": 288,
+          "materials": 1,
+          "bytes": 30200
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/iron-collars-lod0-4b3cfb8fd284.glb",
+          "file": "iron-collars-lod0-4b3cfb8fd284.glb",
+          "sha256": "4b3cfb8fd2841428509b8af27f8ff829cdd52e87fafbea0cf9203af4925adb5b",
+          "triangles": 288,
+          "materials": 1,
+          "bytes": 30200
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "signal-lamp",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/signal-lamp-lod0-4cb361971cca.glb",
+          "file": "signal-lamp-lod0-4cb361971cca.glb",
+          "sha256": "4cb361971cca1f64aa0f8cd7e023a94d00fbfd67445f2911e023bfc23f4b8a1a",
+          "triangles": 144,
+          "materials": 2,
+          "bytes": 16796
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/signal-lamp-lod1-1150587fc318.glb",
+          "file": "signal-lamp-lod1-1150587fc318.glb",
+          "sha256": "1150587fc318c7a6ecaaf60d101ce573cb92c50c46e144fa509b079f5b457804",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 8596
+        }
+      ]
+    },
+    {
+      "region": "sorting-rack",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/sorting-rack-lod0-4587c2742374.glb",
+          "file": "sorting-rack-lod0-4587c2742374.glb",
+          "sha256": "4587c2742374c62a3a3faa632910e529bd94c6765762c5b10c85a56ef0822388",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 12680
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/sorting-rack-lod0-4587c2742374.glb",
+          "file": "sorting-rack-lod0-4587c2742374.glb",
+          "sha256": "4587c2742374c62a3a3faa632910e529bd94c6765762c5b10c85a56ef0822388",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 12680
+        }
+      ]
+    },
+    {
+      "region": "stratified-rock",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/stratified-rock-lod0-a095ee0d30e4.glb",
+          "file": "stratified-rock-lod0-a095ee0d30e4.glb",
+          "sha256": "a095ee0d30e41742f914cd5d25ed777140abcdca38dbc204c7d2cc5371db2602",
+          "triangles": 240,
+          "materials": 2,
+          "bytes": 25692
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/stratified-rock-lod0-a095ee0d30e4.glb",
+          "file": "stratified-rock-lod0-a095ee0d30e4.glb",
+          "sha256": "a095ee0d30e41742f914cd5d25ed777140abcdca38dbc204c7d2cc5371db2602",
+          "triangles": 240,
+          "materials": 2,
+          "bytes": 25692
+        }
+      ]
+    },
+    {
+      "region": "timber-braces",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/timber-braces-lod0-2da64ccd2efe.glb",
+          "file": "timber-braces-lod0-2da64ccd2efe.glb",
+          "sha256": "2da64ccd2efe13c0d65814a5e33ce832f271dad0811be3fea99441309a3d26a1",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 16484
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/timber-braces-lod0-2da64ccd2efe.glb",
+          "file": "timber-braces-lod0-2da64ccd2efe.glb",
+          "sha256": "2da64ccd2efe13c0d65814a5e33ce832f271dad0811be3fea99441309a3d26a1",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 16484
+        }
+      ]
+    },
+    {
+      "region": "timber-frames",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/timber-frames-lod0-28a2ff0f3be5.glb",
+          "file": "timber-frames-lod0-28a2ff0f3be5.glb",
+          "sha256": "28a2ff0f3be560a7e982b770e463a8ac673308481a5a192fd61a22392921cd06",
+          "triangles": 432,
+          "materials": 4,
+          "bytes": 49328
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/timber-frames-lod0-28a2ff0f3be5.glb",
+          "file": "timber-frames-lod0-28a2ff0f3be5.glb",
+          "sha256": "28a2ff0f3be560a7e982b770e463a8ac673308481a5a192fd61a22392921cd06",
+          "triangles": 432,
+          "materials": 4,
+          "bytes": 49328
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/wall-E-lod0-15c2cddf039f.glb",
+          "file": "wall-E-lod0-15c2cddf039f.glb",
+          "sha256": "15c2cddf039f9b99ae0b3f626a91b64414cd3b2a5c9fb0e1ddfa4b28982b2112",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/wall-E-lod0-15c2cddf039f.glb",
+          "file": "wall-E-lod0-15c2cddf039f.glb",
+          "sha256": "15c2cddf039f9b99ae0b3f626a91b64414cd3b2a5c9fb0e1ddfa4b28982b2112",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/wall-N-lod0-0dde20c12b47.glb",
+          "file": "wall-N-lod0-0dde20c12b47.glb",
+          "sha256": "0dde20c12b471e37b079b80791be5d70a1ab925c98c4b51b122212651d888544",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/wall-N-lod0-0dde20c12b47.glb",
+          "file": "wall-N-lod0-0dde20c12b47.glb",
+          "sha256": "0dde20c12b471e37b079b80791be5d70a1ab925c98c4b51b122212651d888544",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/wall-S-lod0-be18a98f639f.glb",
+          "file": "wall-S-lod0-be18a98f639f.glb",
+          "sha256": "be18a98f639f57c4c8f42f45e0fd636d7658da416ed20683fba7f160737aa118",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9676
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/wall-S-lod0-be18a98f639f.glb",
+          "file": "wall-S-lod0-be18a98f639f.glb",
+          "sha256": "be18a98f639f57c4c8f42f45e0fd636d7658da416ed20683fba7f160737aa118",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9676
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/wall-W-lod0-45b0b2de5726.glb",
+          "file": "wall-W-lod0-45b0b2de5726.glb",
+          "sha256": "45b0b2de5726122546249bbbf4762d299fdf1bec767bfd3daf3165994e0ccdce",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9676
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-mine-sorting-2-1-rail-reviewed/wall-W-lod0-45b0b2de5726.glb",
+          "file": "wall-W-lod0-45b0b2de5726.glb",
+          "sha256": "45b0b2de5726122546249bbbf4762d299fdf1bec767bfd3daf3165994e0ccdce",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9676
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 9,
+  "nativeInstances": 126,
+  "nativeInstanceTriangles": 31962,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

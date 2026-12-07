@@ -1,0 +1,74 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "results": [
+    {
+      "priorMetrics": {
+        "mean": 6.967730880555555,
+        "p10": 0.2126,
+        "p50": 2.3529999999999998,
+        "p90": 22.1914,
+        "darkFraction": 0.8283402777777777,
+        "brightFraction": 0.00002777777777777778
+      },
+      "revisionMetrics": {
+        "mean": 28.272723259722216,
+        "p10": 2.9908,
+        "p50": 16.7518,
+        "p90": 76.8,
+        "darkFraction": 0.33085416666666667,
+        "brightFraction": 0.0013819444444444445
+      },
+      "fixtures": 0,
+      "pack": "f1-west-warehouse-rooms-lit-r2",
+      "receipt": "assets-source/world-v4/underground/native-lighting/f1-west-warehouse-rooms-lit-r2/store-partitions-context-bake.json",
+      "receiptSha256": "7f747e9277a9e09f5c52042d041cf8f399591aaa956c20442035009a3bef9bbe",
+      "dependencyCount": 62,
+      "uv2Vertices": 288,
+      "uv2Bytes": 20592,
+      "lightmapBytes": 42144,
+      "islands": 72,
+      "nonzeroFraction": 0.7583335085911376,
+      "imageMeanBefore": 25.135708333333334,
+      "imageMeanAfter": 26.82166435185185,
+      "baseMeshes": 116,
+      "overlayMeshes": 3,
+      "visualStatus": "OFFLINE_LIGHT_IMPROVED_RUNTIME_HOLD",
+      "verified": true
+    },
+    {
+      "priorMetrics": {
+        "mean": 8.71395116388889,
+        "p10": 1,
+        "p50": 5.8464,
+        "p90": 20.051000000000002,
+        "darkFraction": 0.7396805555555556,
+        "brightFraction": 0
+      },
+      "revisionMetrics": {
+        "mean": 45.5598972111111,
+        "p10": 11.702,
+        "p50": 44.4,
+        "p90": 78.8,
+        "darkFraction": 0.10427083333333333,
+        "brightFraction": 0.000006944444444444445
+      },
+      "fixtures": 4,
+      "pack": "f1-upper-wall-loop-lit-r2",
+      "receipt": "assets-source/world-v4/underground/native-lighting/f1-upper-wall-loop-lit-r2/new-gallery-context-bake.json",
+      "receiptSha256": "a46e08917fb8a9f9ac64789cfdfdcb550048b7feb094f3f5919de757ea251538",
+      "dependencyCount": 60,
+      "uv2Vertices": 72,
+      "uv2Bytes": 6360,
+      "lightmapBytes": 35373,
+      "islands": 18,
+      "nonzeroFraction": 0.7821457224126613,
+      "imageMeanBefore": 55.83607638888889,
+      "imageMeanAfter": 43.47923611111111,
+      "baseMeshes": 20,
+      "overlayMeshes": 8,
+      "visualStatus": "OFFLINE_LIGHT_IMPROVED_RUNTIME_HOLD",
+      "verified": true
+    }
+  ]
+}

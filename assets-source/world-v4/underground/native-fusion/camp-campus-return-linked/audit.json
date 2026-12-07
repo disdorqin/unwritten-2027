@@ -1,0 +1,228 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 1437,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 10755,
+    "byType": {
+      "support": 2151,
+      "headroom": 2151,
+      "sweep": 6453
+    },
+    "failed": 0
+  },
+  "regions": {
+    "alleys": [
+      "uw.c.native-fusion.camp-campus-return-linked.shell.alleys.i00"
+    ],
+    "ceiling": [
+      "uw.c.native-fusion.camp-campus-return-linked.shell.ceiling.i00"
+    ],
+    "rear": [
+      "uw.c.native-fusion.camp-campus-return-linked.shell.rear.i00",
+      "uw.c.native-fusion.camp-campus-return-linked.native.065",
+      "uw.c.native-fusion.camp-campus-return-linked.native.067",
+      "uw.c.native-fusion.camp-campus-return-linked.native.069",
+      "uw.c.native-fusion.camp-campus-return-linked.native.071"
+    ],
+    "shell": [
+      "uw.c.native-fusion.camp-campus-return-linked.shell.shell.i00",
+      "uw.c.native-fusion.camp-campus-return-linked.native.000",
+      "uw.c.native-fusion.camp-campus-return-linked.native.001",
+      "uw.c.native-fusion.camp-campus-return-linked.native.002",
+      "uw.c.native-fusion.camp-campus-return-linked.native.003",
+      "uw.c.native-fusion.camp-campus-return-linked.native.004",
+      "uw.c.native-fusion.camp-campus-return-linked.native.005",
+      "uw.c.native-fusion.camp-campus-return-linked.native.006",
+      "uw.c.native-fusion.camp-campus-return-linked.native.007",
+      "uw.c.native-fusion.camp-campus-return-linked.native.008",
+      "uw.c.native-fusion.camp-campus-return-linked.native.009",
+      "uw.c.native-fusion.camp-campus-return-linked.native.010",
+      "uw.c.native-fusion.camp-campus-return-linked.native.011",
+      "uw.c.native-fusion.camp-campus-return-linked.native.012",
+      "uw.c.native-fusion.camp-campus-return-linked.native.013",
+      "uw.c.native-fusion.camp-campus-return-linked.native.014",
+      "uw.c.native-fusion.camp-campus-return-linked.native.015",
+      "uw.c.native-fusion.camp-campus-return-linked.native.016",
+      "uw.c.native-fusion.camp-campus-return-linked.native.017",
+      "uw.c.native-fusion.camp-campus-return-linked.native.018",
+      "uw.c.native-fusion.camp-campus-return-linked.native.019",
+      "uw.c.native-fusion.camp-campus-return-linked.native.020",
+      "uw.c.native-fusion.camp-campus-return-linked.native.021",
+      "uw.c.native-fusion.camp-campus-return-linked.native.022",
+      "uw.c.native-fusion.camp-campus-return-linked.native.023",
+      "uw.c.native-fusion.camp-campus-return-linked.native.024",
+      "uw.c.native-fusion.camp-campus-return-linked.native.025",
+      "uw.c.native-fusion.camp-campus-return-linked.native.026",
+      "uw.c.native-fusion.camp-campus-return-linked.native.027",
+      "uw.c.native-fusion.camp-campus-return-linked.native.028",
+      "uw.c.native-fusion.camp-campus-return-linked.native.029",
+      "uw.c.native-fusion.camp-campus-return-linked.native.030",
+      "uw.c.native-fusion.camp-campus-return-linked.native.031",
+      "uw.c.native-fusion.camp-campus-return-linked.native.032",
+      "uw.c.native-fusion.camp-campus-return-linked.native.033",
+      "uw.c.native-fusion.camp-campus-return-linked.native.034",
+      "uw.c.native-fusion.camp-campus-return-linked.native.035",
+      "uw.c.native-fusion.camp-campus-return-linked.native.036",
+      "uw.c.native-fusion.camp-campus-return-linked.native.037",
+      "uw.c.native-fusion.camp-campus-return-linked.native.038",
+      "uw.c.native-fusion.camp-campus-return-linked.native.039",
+      "uw.c.native-fusion.camp-campus-return-linked.native.040",
+      "uw.c.native-fusion.camp-campus-return-linked.native.041",
+      "uw.c.native-fusion.camp-campus-return-linked.native.042",
+      "uw.c.native-fusion.camp-campus-return-linked.native.043",
+      "uw.c.native-fusion.camp-campus-return-linked.native.044",
+      "uw.c.native-fusion.camp-campus-return-linked.native.045",
+      "uw.c.native-fusion.camp-campus-return-linked.native.046",
+      "uw.c.native-fusion.camp-campus-return-linked.native.047",
+      "uw.c.native-fusion.camp-campus-return-linked.native.048",
+      "uw.c.native-fusion.camp-campus-return-linked.native.049",
+      "uw.c.native-fusion.camp-campus-return-linked.native.050",
+      "uw.c.native-fusion.camp-campus-return-linked.native.051",
+      "uw.c.native-fusion.camp-campus-return-linked.native.052",
+      "uw.c.native-fusion.camp-campus-return-linked.native.053",
+      "uw.c.native-fusion.camp-campus-return-linked.native.054",
+      "uw.c.native-fusion.camp-campus-return-linked.native.055",
+      "uw.c.native-fusion.camp-campus-return-linked.native.056",
+      "uw.c.native-fusion.camp-campus-return-linked.native.057",
+      "uw.c.native-fusion.camp-campus-return-linked.native.058",
+      "uw.c.native-fusion.camp-campus-return-linked.native.059",
+      "uw.c.native-fusion.camp-campus-return-linked.native.060",
+      "uw.c.native-fusion.camp-campus-return-linked.native.061",
+      "uw.c.native-fusion.camp-campus-return-linked.native.062",
+      "uw.c.native-fusion.camp-campus-return-linked.native.063"
+    ],
+    "street": [
+      "uw.c.native-fusion.camp-campus-return-linked.shell.street.i00",
+      "uw.c.native-fusion.camp-campus-return-linked.native.064",
+      "uw.c.native-fusion.camp-campus-return-linked.native.066",
+      "uw.c.native-fusion.camp-campus-return-linked.native.068",
+      "uw.c.native-fusion.camp-campus-return-linked.native.070",
+      "uw.c.native-fusion.camp-campus-return-linked.native.072",
+      "uw.c.native-fusion.camp-campus-return-linked.native.073",
+      "uw.c.native-fusion.camp-campus-return-linked.native.074",
+      "uw.c.native-fusion.camp-campus-return-linked.native.075"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "alleys",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-campus-return-linked/alleys-lod0-ba0a37bcabd1.glb",
+          "file": "alleys-lod0-ba0a37bcabd1.glb",
+          "sha256": "ba0a37bcabd132b7d102c0a527046d8c6518200003dd235cc6102469d6d4f77c",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8096
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-campus-return-linked/alleys-lod0-ba0a37bcabd1.glb",
+          "file": "alleys-lod0-ba0a37bcabd1.glb",
+          "sha256": "ba0a37bcabd132b7d102c0a527046d8c6518200003dd235cc6102469d6d4f77c",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8096
+        }
+      ]
+    },
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-campus-return-linked/ceiling-lod0-3916c41910d9.glb",
+          "file": "ceiling-lod0-3916c41910d9.glb",
+          "sha256": "3916c41910d94baca339d98dc88a695a9e149b196024c33b28a13c547ffc2eab",
+          "triangles": 156,
+          "materials": 1,
+          "bytes": 17712
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-campus-return-linked/ceiling-lod0-3916c41910d9.glb",
+          "file": "ceiling-lod0-3916c41910d9.glb",
+          "sha256": "3916c41910d94baca339d98dc88a695a9e149b196024c33b28a13c547ffc2eab",
+          "triangles": 156,
+          "materials": 1,
+          "bytes": 17712
+        }
+      ]
+    },
+    {
+      "region": "rear",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-campus-return-linked/rear-lod0-f005918b2ce1.glb",
+          "file": "rear-lod0-f005918b2ce1.glb",
+          "sha256": "f005918b2ce13a6601aa98701a9526cc728821813d5302bcad405e6991950fff",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 8572
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-campus-return-linked/rear-lod0-f005918b2ce1.glb",
+          "file": "rear-lod0-f005918b2ce1.glb",
+          "sha256": "f005918b2ce13a6601aa98701a9526cc728821813d5302bcad405e6991950fff",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 8572
+        }
+      ]
+    },
+    {
+      "region": "shell",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-campus-return-linked/shell-lod0-48dd0b38f195.glb",
+          "file": "shell-lod0-48dd0b38f195.glb",
+          "sha256": "48dd0b38f195a1127a5565747d1cd77cc1d725cfe97e9d257d2011474a2f7fec",
+          "triangles": 84,
+          "materials": 1,
+          "bytes": 10484
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-campus-return-linked/shell-lod0-48dd0b38f195.glb",
+          "file": "shell-lod0-48dd0b38f195.glb",
+          "sha256": "48dd0b38f195a1127a5565747d1cd77cc1d725cfe97e9d257d2011474a2f7fec",
+          "triangles": 84,
+          "materials": 1,
+          "bytes": 10484
+        }
+      ]
+    },
+    {
+      "region": "street",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-campus-return-linked/street-lod0-86e3077d0edb.glb",
+          "file": "street-lod0-86e3077d0edb.glb",
+          "sha256": "86e3077d0edb9cea68ca70bdc560e9a42eeed844ad9adaffac6fa72bf5271911",
+          "triangles": 192,
+          "materials": 3,
+          "bytes": 23360
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-campus-return-linked/street-lod1-efc5a4dc16d5.glb",
+          "file": "street-lod1-efc5a4dc16d5.glb",
+          "sha256": "efc5a4dc16d5d307cd2c41c52a90d336a85c8af699e37f3bd75de1110d5807c3",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16356
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 6,
+  "nativeInstances": 76,
+  "nativeInstanceTriangles": 23504,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

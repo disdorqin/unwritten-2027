@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-vki.prop-mine-wheelbarrow",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.3100000023841858,
+        -0.01359325647354126,
+        -0.8918519616127014
+      ],
+      "max": [
+        0.3100000023841858,
+        0.699999988079071,
+        0.8199999928474426
+      ]
+    }
+  ]
+}

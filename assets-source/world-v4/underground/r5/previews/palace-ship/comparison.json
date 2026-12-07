@@ -1,0 +1,56 @@
+{
+  "before": {
+    "candidateOnly": true,
+    "selection": "palace-r4",
+    "chunks": [
+      "uw.c.connected.r3-palace-sealed-ship"
+    ],
+    "packs": [
+      "r3-palace-sealed-ship"
+    ],
+    "cameraEyeLocal": [
+      20,
+      25,
+      2.2
+    ],
+    "cameraTargetLocal": [
+      36,
+      36,
+      3.5
+    ],
+    "actualImportedMeshes": 16,
+    "previewOnlyFill": true,
+    "sha256": "496e0a2e268e0d4a2be4abebb72ff03da64e6633d8fe0c9bfad5d910dcf29265",
+    "mean": 35.041350694444446,
+    "std": 27.50134978092615,
+    "scope": "real CPU GLB render; not game screenshot"
+  },
+  "after": {
+    "candidateOnly": true,
+    "selection": "palace-r5",
+    "chunks": [
+      "uw.c.connected.r3-palace-sealed-ship"
+    ],
+    "packs": [
+      "r5-palace-sealed-ship"
+    ],
+    "cameraEyeLocal": [
+      20,
+      25,
+      2.2
+    ],
+    "cameraTargetLocal": [
+      36,
+      36,
+      3.5
+    ],
+    "actualImportedMeshes": 25,
+    "previewOnlyFill": true,
+    "sha256": "1d7bf67a88dbf8f749c46d13189cdfbabfa38e4cf31d6b4467e577579e135ddf",
+    "mean": 40.996833333333335,
+    "std": 37.465635069390956,
+    "scope": "real CPU GLB render; not game screenshot"
+  },
+  "comparisonSha256": "650e6d661e334bce904bbb17eca010a93038e606eec70248d133ff2171b0feb4",
+  "scope": "matched CPU preview; original scene lamps and actual asset differences; not runtime"
+}

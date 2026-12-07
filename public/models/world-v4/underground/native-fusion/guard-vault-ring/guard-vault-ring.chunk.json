@@ -1,0 +1,1458 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.guard-vault-ring",
+  "domainId": "underground/palace",
+  "bounds": {
+    "min": [
+      -0.16,
+      -0.16,
+      -0.22
+    ],
+    "max": [
+      36.16,
+      44.16,
+      8.6
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.ante",
+      "owner": "C",
+      "revision": "81fda3352dde0bba",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/guard-vault-ring/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/ante-lod0-81fda3352dde.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/ante-lod0-81fda3352dde.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            36.0,
+            8.0,
+            8.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/ante.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.arena",
+      "owner": "C",
+      "revision": "8e1366511bba0dd4",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/guard-vault-ring/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/arena-lod0-8e1366511bba.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/arena-lod0-8e1366511bba.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            8.0,
+            8.0,
+            -0.22
+          ],
+          "max": [
+            28.0,
+            29.0,
+            8.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/arena.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.core-barrier",
+      "owner": "C",
+      "revision": "e8d931207b8d17c1",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/guard-vault-ring/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/core-barrier-lod0-e8d931207b8d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/core-barrier-lod0-e8d931207b8d.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            35.7,
+            0.0
+          ],
+          "max": [
+            36.0,
+            36.3,
+            8.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/core-barrier.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.core-gate",
+      "owner": "C",
+      "revision": "c34e0527e5645ee5",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/guard-vault-ring/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/core-gate-lod0-c34e0527e564.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/core-gate-lod0-c34e0527e564.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            15.6,
+            35.755,
+            0.0
+          ],
+          "max": [
+            20.4,
+            36.175,
+            5.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/core-gate.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.east-core-shell",
+      "owner": "C",
+      "revision": "0e77b487485b52b2",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/guard-vault-ring/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/east-core-shell-lod0-0e77b487485b.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/east-core-shell-lod0-0e77b487485b.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            28.0,
+            36.0,
+            -0.22
+          ],
+          "max": [
+            36.0,
+            44.0,
+            8.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/east-core-shell.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.east-retreat",
+      "owner": "C",
+      "revision": "c130e6560c000ab3",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/guard-vault-ring/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/east-retreat-lod0-c130e6560c00.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/east-retreat-lod0-c130e6560c00.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            28.0,
+            8.0,
+            -0.22
+          ],
+          "max": [
+            36.0,
+            36.0,
+            8.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/east-retreat.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.locked-core",
+      "owner": "C",
+      "revision": "2d8a92ff0c7aaa25",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/guard-vault-ring/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/locked-core-lod0-2d8a92ff0c7a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/locked-core-lod0-2d8a92ff0c7a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            8.0,
+            36.0,
+            -0.22
+          ],
+          "max": [
+            28.0,
+            44.0,
+            8.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/locked-core.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.outer",
+      "owner": "C",
+      "revision": "2d19ea34c09e9de8",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/guard-vault-ring/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/outer-lod0-2d19ea34c09e.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/outer-lod0-2d19ea34c09e.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.16,
+            -0.16,
+            0.0
+          ],
+          "max": [
+            36.16,
+            44.16,
+            8.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/outer.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.vault-front",
+      "owner": "C",
+      "revision": "08c7cd75337d5e42",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/guard-vault-ring/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/vault-front-lod0-08c7cd75337d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/vault-front-lod0-08c7cd75337d.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            8.0,
+            29.0,
+            -0.22
+          ],
+          "max": [
+            28.0,
+            36.0,
+            8.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/vault-front.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.west-core-shell",
+      "owner": "C",
+      "revision": "211c2aa96208312e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/guard-vault-ring/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/west-core-shell-lod0-211c2aa96208.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/west-core-shell-lod0-211c2aa96208.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            36.0,
+            -0.22
+          ],
+          "max": [
+            8.0,
+            44.0,
+            8.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/west-core-shell.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.west-retreat",
+      "owner": "C",
+      "revision": "e7d9d7babc7b07bc",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/guard-vault-ring/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/west-retreat-lod0-e7d9d7babc7b.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/west-retreat-lod0-e7d9d7babc7b.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            8.0,
+            -0.22
+          ],
+          "max": [
+            8.0,
+            36.0,
+            8.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/west-retreat.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "owner": "C",
+      "revision": "b9fa47784328bdf0",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Pillar_Dwarf_Full",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.47999998927116394,
+            -0.47999998927116394,
+            0.0
+          ],
+          "max": [
+            0.47999998927116394,
+            0.47999998927116394,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "owner": "C",
+      "revision": "b7e909c4b9a10363",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Brazier_Dwarf",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.28991377353668213,
+            -0.28991377353668213,
+            0.0
+          ],
+          "max": [
+            0.28991377353668213,
+            0.28991377353668213,
+            1.4199999570846558
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "owner": "C",
+      "revision": "ec4ff83d95ae4eb1",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Statue_DwarfKing",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.550000011920929,
+            -0.6259999871253967,
+            0.0
+          ],
+          "max": [
+            0.550000011920929,
+            0.550000011920929,
+            2.109999895095825
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "owner": "C",
+      "revision": "47ed54ebe823b088",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Crystals",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.3746582269668579,
+            -0.33656004071235657,
+            -0.10260692238807678
+          ],
+          "max": [
+            0.39251160621643066,
+            0.3108462989330292,
+            0.9966046214103699
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.shell.ante.i00",
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.ante",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.shell.arena.i00",
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.arena",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.shell.core-barrier.i00",
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.core-barrier",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.shell.core-gate.i00",
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.core-gate",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.shell.east-core-shell.i00",
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.east-core-shell",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.shell.east-retreat.i00",
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.east-retreat",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.shell.locked-core.i00",
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.locked-core",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.shell.outer.i00",
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.outer",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.shell.vault-front.i00",
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.vault-front",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.shell.west-core-shell.i00",
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.west-core-shell",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.shell.west-retreat.i00",
+      "assetId": "uw.c.native-fusion.guard-vault-ring.shell.west-retreat",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.000",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          7.2,
+          10.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.733333333333333,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.001",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          7.2,
+          17.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.733333333333333,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.002",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          7.2,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.733333333333333,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.003",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          7.2,
+          31.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.733333333333333,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.004",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          28.8,
+          10.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.733333333333333,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.005",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          28.8,
+          17.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.733333333333333,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.006",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          28.8,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.733333333333333,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.007",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          28.8,
+          31.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.733333333333333,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.008",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          12.0,
+          10.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.009",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          12.0,
+          27.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.010",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          24.0,
+          10.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.011",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          24.0,
+          27.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.012",
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          10.0,
+          33.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.4,
+          1.45,
+          1.4
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.013",
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          26.0,
+          33.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.4,
+          1.45,
+          1.4
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.014",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          2.0,
+          12.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.8,
+          1.3
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.015",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          2.0,
+          22.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.8,
+          1.3
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.016",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          2.0,
+          31.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.8,
+          1.3
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.017",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          34.0,
+          12.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.8,
+          1.3
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.018",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          34.0,
+          22.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.8,
+          1.3
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.019",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          34.0,
+          31.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.8,
+          1.3
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.020",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          15.0,
+          35.65,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.733333333333333,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.guard-vault-ring.native.021",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.guard-vault-ring",
+      "transform": {
+        "position": [
+          21.0,
+          35.65,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.733333333333333,
+          1.1
+        ]
+      }
+    }
+  ]
+}

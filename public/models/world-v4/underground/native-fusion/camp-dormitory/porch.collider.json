@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.camp-dormitory.shell.porch",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        2.8,
+        -0.22,
+        -0.0
+      ],
+      "max": [
+        5.2,
+        0.0,
+        2.0
+      ]
+    }
+  ],
+  "colliders": []
+}

@@ -29,7 +29,7 @@ export interface CompiledAsset {
   kind: string;
   revision: string;
   visual: { lods: Array<{ level: number; uri: string; byteLength?: number; sha256?: string }>; materialFamily: string; bounds?: Bounds };
-  collision: { uri: string; supportRequired: boolean };
+  collision: { uri: string; supportRequired: boolean; sha256?: string; byteLength?: number };
   anchors?: Array<{ id: string; position: Vec3 }>;
   stateBinding?: string;
 }
@@ -99,6 +99,8 @@ export interface DomainLoaderDeps {
   sidecarBaseUrl?: string;
   /** Fetch a sidecar by manifest URI; injected for tests / custom transports. */
   fetchSidecar?: (uri: string, baseUrl?: string) => Promise<unknown>;
+  /** Integrity-pinned packages must supply raw bytes, not reserialized JSON. */
+  fetchSidecarBytes?: (uri: string, baseUrl?: string) => Promise<ArrayBuffer>;
   /** Highest visual LOD level we are willing to build (default 2). */
   maxLod?: number;
   /** Yield when staging a large chunk so scene commits are bounded per frame. */
@@ -109,6 +111,17 @@ export interface DomainLoaderDeps {
     signal: AbortSignal; run: () => Entity }) => Promise<Entity>;
   /** Actual runtime identity context; bumped on decoder/backend/device generation changes. */
   resourceIdentity?: () => Pick<LoadKey, 'decoderGeneration' | 'backendGeneration' | 'deviceGeneration'>;
+}
+
+export interface PreparedWorkset {
+  readonly chunkIds: readonly string[];
+  /** Read actual currently registered V/S, not a predicted or authorized landing. */
+  ready(): boolean;
+  query(foot: {domainId: string; east: number; north: number; height: number}): boolean;
+  /** Commit only the resource reservation; never grant player authority. */
+  commit(foot: {domainId: string; east: number; north: number; height: number}): boolean;
+  /** Before commit, roll back newly mounted resources. After commit, unpin for normal streaming. */
+  release(): void;
 }
 
 export interface DomainStreamRequest {
@@ -202,6 +215,7 @@ export class DomainLoader {
   /** Only gates owned by this loader may be replaced/removed by a stream tick. */
   private readonly traversalGateIds = new Set<string>();
   private domainGeneration = 0;
+  private readonly preparingChunks = new Map<string, symbol>();
   private updateInFlight?: Promise<DomainLoadReport>;
 
   constructor(private readonly deps: DomainLoaderDeps) {
@@ -393,7 +407,7 @@ export class DomainLoader {
    * Mount (or hot-swap) one chunk at the requested LOD. Returns the resulting
    * runtime state; callers that need to observe rejection await this promise.
    */
-  async mountChunk(chunkId: string, options: { lod?: number; signal?: AbortSignal; forceReload?: boolean } = {}): Promise<ChunkRuntime> {
+  async mountChunk(chunkId: string, options: { lod?: number; signal?: AbortSignal; forceReload?: boolean; requireReady?: boolean } = {}): Promise<ChunkRuntime> {
     const slot = this.slots.get(chunkId);
     if (!slot) throw new Error(`chunk ${chunkId} not indexed`);
     const lod = Math.min(options.lod ?? 0, this.maxLod);
@@ -430,6 +444,9 @@ export class DomainLoader {
       // `blocked`, never `mounted`/traversable (走不了). Only assets with real
       // sidecars contribute support colliders. This is the honest split the
       // 续建令 requires: unresolved must not masquerade as walkable ground.
+      if ((options.requireReady || slot.chunk.assets.some(a => a.collision.sha256)) && slot.blocked.length) {
+        throw new Error(`strict V/S preparation failed: ${slot.blocked.join('; ')}`);
+      }
       this.atomicSwap(slot, staged, generation);
       slot.retryAfterMs = 0;
       if (slot.blocked.length > 0) slot.state = 'blocked';
@@ -449,6 +466,60 @@ export class DomainLoader {
       externalSignal?.removeEventListener('abort', forwardAbort);
       if (slot.inFlight === controller) slot.inFlight = undefined;
     }
+  }
+
+  /** Stage a bounded workset on the same existing loader and container registry.
+   * Streaming cannot evict or replace these chunks during preparation. A host
+   * must still perform its authoritative transition and protect its source. */
+  async stageWorkset(chunkIds: readonly string[], signal?: AbortSignal): Promise<PreparedWorkset> {
+    const ids = [...new Set(chunkIds)];
+    if (!ids.length || ids.length !== chunkIds.length) throw new Error('invalid workset');
+    const slots = ids.map(id => {
+      const slot = this.slots.get(id);
+      if (!slot || this.preparingChunks.has(id) || slot.inFlight || (slot.mounted && slot.state !== 'mounted'))
+        throw new Error(`unavailable workset chunk: ${id}`);
+      return slot;
+    });
+    const owner = Symbol('workset');
+    const generations = new Map<string, number>();
+    const fresh = new Set<string>();
+    let released = false, committed = false;
+    for (const id of ids) this.preparingChunks.set(id, owner);
+    const release = () => {
+      if (released) return;
+      released = true;
+      for (const id of ids) {
+        if (this.preparingChunks.get(id) !== owner) continue;
+        this.preparingChunks.delete(id);
+        if (!committed && fresh.has(id) && this.slots.get(id)?.generation === generations.get(id)) this.unmountChunk(id);
+      }
+    };
+    const ready = () => !released && !signal?.aborted && ids.every(id => {
+      const slot = this.slots.get(id);
+      return this.preparingChunks.get(id) === owner && !!slot && slot.generation === generations.get(id)
+        && slot.state === 'mounted' && !!slot.mounted && slot.blocked.length === 0;
+    });
+    const query = (foot: {domainId: string; east: number; north: number; height: number}) => {
+      if (!ready()) return false;
+      const p = this.deps.support.query({ ...foot, heightH: foot.height + .05, maxDrop: .1 });
+      return !!p && !!p.chunkId && ids.includes(p.chunkId) &&
+        this.hasTraversableChunkAt(foot.domainId,foot.east,foot.north,foot.height + .05);
+    };
+    try {
+      for (const slot of slots) {
+        signal?.throwIfAborted();
+        const id = slot.chunk.chunkId;
+        if (!slot.mounted) {
+          fresh.add(id);
+          const pending = this.mountChunk(id, {signal, requireReady:true});
+          generations.set(id,slot.generation);
+          const report = await pending;
+          if (report.state !== 'mounted' || slot.generation !== generations.get(id)) throw new Error(`workset blocked: ${id}: ${report.error ?? report.blocked.join('; ')}`);
+        } else generations.set(id,slot.generation);
+      }
+      if (!ready()) throw new Error('workset superseded');
+      return {chunkIds:ids,ready,query,commit:foot=>{if(!query(foot))return false;committed=true;return true;},release};
+    } catch (error) { release(); throw error; }
   }
 
   /** Rebuild currently mounted V tiers against the latest device/resource identity.
@@ -547,7 +618,7 @@ export class DomainLoader {
             domainId: chunk.domainId, roomId: inst.roomId ?? chunk.roomId, layerId: inst.layerId ?? chunk.layerId,
           }, chunk.sidecarBaseUrl ?? this.defaultSidecarBaseUrl);
           staged.supportSurfaces.push(...support.surfaces);
-          staged.colliders.push(...support.floors, ...support.blockers.map((collider) => ({
+          staged.colliders.push(...[...support.floors, ...support.blockers].map((collider) => ({
             ...collider, domainId: chunk.domainId, chunkId: chunk.chunkId, instanceId: inst.instanceId,
           })));
           if (support.truncated) slot.blocked.push(`${asset.assetId}: blocker sidecar truncated at runtime cap`);
@@ -594,7 +665,7 @@ export class DomainLoader {
 
   private async resolveSupport(asset: CompiledAsset, instanceId: string, transform: Transform,
     scope: Readonly<{ domainId?: string; roomId?: string; layerId?: string }> = {}, baseUrl = this.defaultSidecarBaseUrl): Promise<ResolvedSupport> {
-    const cacheKey = JSON.stringify([asset.assetId, asset.revision, asset.collision.uri, baseUrl]);
+    const cacheKey = JSON.stringify([asset.assetId, asset.revision, asset.collision.uri, baseUrl, asset.collision.sha256 ?? null]);
     let entry = this.sidecarCache.get(cacheKey);
     if (entry) {
       // Map insertion order is the small LRU: hot sidecars stay reusable while
@@ -603,8 +674,10 @@ export class DomainLoader {
       this.sidecarCache.set(cacheKey, entry);
     } else {
       let created!: SidecarCacheEntry;
-      const promise = this.fetchSidecar(asset.collision.uri, baseUrl)
-        .then((raw) => parseCollisionSidecar(raw, asset.assetId))
+      const source = asset.collision.sha256
+        ? this.fetchVerifiedSidecar(asset.collision, baseUrl)
+        : this.fetchSidecar(asset.collision.uri, baseUrl);
+      const promise = source.then((raw) => parseCollisionSidecar(raw, asset.assetId))
         .then((sidecar) => {
           created.settled = true;
           if (this.sidecarCache.get(cacheKey) === created) {
@@ -623,6 +696,23 @@ export class DomainLoader {
     }
     const sidecar = await entry.promise;
     return toSupportColliders(sidecar, instanceId, transform, { domainId: scope.domainId, roomId: scope.roomId, layerId: scope.layerId });
+  }
+
+  private async fetchVerifiedSidecar(collision: CompiledAsset['collision'], baseUrl: string): Promise<unknown> {
+    const hash = collision.sha256!;
+    if (!/^[a-f0-9]{64}$/.test(hash) || !Number.isSafeInteger(collision.byteLength) || collision.byteLength! <= 0)
+      throw new Error('invalid pinned S identity');
+    const uri = versionedResourceUrl(collision.uri, hash);
+    const bytes = await (this.deps.fetchSidecarBytes?.(uri, baseUrl) ?? (async () => {
+      const response = await fetch(joinUrl(baseUrl, uri));
+      if (!response.ok) throw new Error(`sidecar HTTP ${response.status}: ${uri}`);
+      return response.arrayBuffer();
+    })());
+    if (bytes.byteLength !== collision.byteLength) throw new Error('S resource byte length mismatch');
+    const actual = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
+      b => b.toString(16).padStart(2, '0')).join('');
+    if (actual !== hash) throw new Error('S resource content hash mismatch');
+    return JSON.parse(new TextDecoder().decode(bytes));
   }
 
   private pruneSidecarCache(): void {
@@ -771,7 +861,7 @@ export class DomainLoader {
       for (const plan of this.deps.planner.observe(p, new Set([p.domainId]))) if (plan.tier !== 'unloaded') desiredIds.add(plan.chunkId);
     }
     for (const slot of this.slots.values()) {
-      if (slot.inFlight && (!active.has(slot.chunk.domainId) || (!desiredIds.has(slot.chunk.chunkId)
+      if (slot.inFlight && !this.preparingChunks.has(slot.chunk.chunkId) && (!active.has(slot.chunk.domainId) || (!desiredIds.has(slot.chunk.chunkId)
         && !request.protectedChunkIds?.has(slot.chunk.chunkId)))) slot.inFlight.abort();
     }
   }
@@ -804,7 +894,7 @@ export class DomainLoader {
       if (slot) this.deps.planner.commit(slot.chunk.domainId, plan);
     }
 
-    const protectedIds = new Set(request.protectedChunkIds ?? []);
+    const protectedIds = new Set([...(request.protectedChunkIds ?? []), ...this.preparingChunks.keys()]);
     for (const slot of this.slots.values()) {
       const at = feet.get(slot.chunk.domainId);
       if (activeDomains.has(slot.chunk.domainId) && at
@@ -816,12 +906,12 @@ export class DomainLoader {
         && (at.height === undefined || (at.height >= slot.chunk.bounds.min[2] && at.height <= slot.chunk.bounds.max[2]))) {
         protectedIds.add(slot.chunk.chunkId);
       }
-      if (!activeDomains.has(slot.chunk.domainId)) slot.inFlight?.abort();
+      if (!activeDomains.has(slot.chunk.domainId) && !this.preparingChunks.has(slot.chunk.chunkId)) slot.inFlight?.abort();
     }
 
     // One chunk transition per pump; near/current beats predictive/far work.
     const mount = [...desired.values()]
-      .filter((p) => p.tier !== 'unloaded')
+      .filter((p) => p.tier !== 'unloaded' && !this.preparingChunks.has(p.chunkId))
       .filter((p) => {
         const slot = this.slots.get(p.chunkId)!;
         if (!slot.mounted && slot.state === 'failed' && Date.now() < slot.retryAfterMs) return false;
@@ -847,7 +937,7 @@ export class DomainLoader {
       if (!activeDomains.has(slot.chunk.domainId) || (slot.mounted && slot.state !== 'blocked')) continue;
       const id = `domain-loader:${slot.chunk.chunkId}`;
       this.deps.support.setTraversalGate({
-        id,
+        id, domainId: slot.chunk.domainId, roomId: slot.chunk.roomId, layerId: slot.chunk.layerId,
         west: slot.chunk.bounds.min[0], east: slot.chunk.bounds.max[0],
         south: slot.chunk.bounds.min[1], north: slot.chunk.bounds.max[1],
         bottomH: slot.chunk.bounds.min[2], topH: slot.chunk.bounds.max[2],

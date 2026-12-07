@@ -1,0 +1,396 @@
+{
+  "placement": "unplaced; local coordinates only; legacy anchor reconciliation required",
+  "candidateOnly": true,
+  "compileKey": "2205f97ca2d6a3839cc742a587c259f11638ad09819fb413c8e16dae6196a9c9",
+  "rooms": [
+    {
+      "id": "entry",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          28,
+          8,
+          7.8
+        ]
+      ]
+    },
+    {
+      "id": "nave",
+      "bounds": [
+        [
+          8,
+          8,
+          0
+        ],
+        [
+          20,
+          32,
+          7.8
+        ]
+      ]
+    },
+    {
+      "id": "west-gallery",
+      "bounds": [
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          8,
+          32,
+          7.8
+        ]
+      ]
+    },
+    {
+      "id": "east-gallery",
+      "bounds": [
+        [
+          20,
+          8,
+          0
+        ],
+        [
+          28,
+          32,
+          7.8
+        ]
+      ]
+    },
+    {
+      "id": "rear",
+      "bounds": [
+        [
+          0,
+          32,
+          0
+        ],
+        [
+          28,
+          40,
+          7.8
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "entry",
+      "b": "nave",
+      "point": [
+        14,
+        8,
+        0
+      ],
+      "width": 12,
+      "height": 7.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "nave",
+      "b": "rear",
+      "point": [
+        14,
+        32,
+        0
+      ],
+      "width": 4,
+      "height": 2.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "rear",
+      "b": "sealed-gate",
+      "point": [
+        14,
+        39.68,
+        0
+      ],
+      "width": 4.8,
+      "height": 5.2,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "entry": [
+      14,
+      0.65,
+      0
+    ],
+    "guard-approach": [
+      14,
+      36,
+      0
+    ],
+    "west-gallery": [
+      4,
+      20,
+      0
+    ],
+    "east-gallery": [
+      24,
+      20,
+      0
+    ],
+    "return": [
+      14,
+      0.65,
+      0
+    ]
+  },
+  "visualSupportSeparated": true,
+  "authority": "not mounted",
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "stats": [
+    {
+      "region": "colonnade",
+      "lod0": {
+        "bytes": 114564,
+        "triangles": 1224,
+        "materials": 2,
+        "sha256": "558fb02e1fa8ae1c549486d66a7fc141d730c977f8c8f161246f07e90400c792"
+      },
+      "lod1": {
+        "bytes": 64444,
+        "triangles": 664,
+        "materials": 1,
+        "sha256": "f476ac449ad031125279750dfe4ec25816efa1eccdf8ab2453a57aa5a66150fb"
+      }
+    },
+    {
+      "region": "cross-wall",
+      "lod0": {
+        "bytes": 11012,
+        "triangles": 84,
+        "materials": 2,
+        "sha256": "2fa8e65f65188bc1caa2d697aba9b639c0f0add712aeab9d4a8e1ed9f4935b65"
+      },
+      "lod1": {
+        "bytes": 5116,
+        "triangles": 36,
+        "materials": 1,
+        "sha256": "aced64cf02d4095e0872a66aa70fef72e2ba416007284c6537f71d7f17cd1e35"
+      }
+    },
+    {
+      "region": "east-gallery",
+      "lod0": {
+        "bytes": 8680,
+        "triangles": 60,
+        "materials": 2,
+        "sha256": "d6b6e7b64971db7bd1817ab4699fdc02d82d855bb31dbc449cf6c87630a6136a"
+      },
+      "lod1": {
+        "bytes": 8680,
+        "triangles": 60,
+        "materials": 2,
+        "sha256": "d6b6e7b64971db7bd1817ab4699fdc02d82d855bb31dbc449cf6c87630a6136a"
+      }
+    },
+    {
+      "region": "east-wall",
+      "lod0": {
+        "bytes": 11008,
+        "triangles": 84,
+        "materials": 2,
+        "sha256": "9459bad25435723d28be90a9ad65d08ebbda187f41b2b91e29d4290d49da9ca7"
+      },
+      "lod1": {
+        "bytes": 5116,
+        "triangles": 36,
+        "materials": 1,
+        "sha256": "fc84f9187e977d3139948c30e26a9de58b0a71da1786cf1e70b40d76d78d24c9"
+      }
+    },
+    {
+      "region": "entry",
+      "lod0": {
+        "bytes": 20692,
+        "triangles": 180,
+        "materials": 2,
+        "sha256": "bf728f3d800478d2580f490bf578ec1bcea1b2f936700cc6a66a3d6a783cb761"
+      },
+      "lod1": {
+        "bytes": 20692,
+        "triangles": 180,
+        "materials": 2,
+        "sha256": "bf728f3d800478d2580f490bf578ec1bcea1b2f936700cc6a66a3d6a783cb761"
+      }
+    },
+    {
+      "region": "gallery-dressing",
+      "lod0": {
+        "bytes": 84536,
+        "triangles": 816,
+        "materials": 2,
+        "sha256": "b87d4a132830d05c8a6ae6ecaf993375d82c709a52e6c85c194c54331f46139b"
+      },
+      "lod1": {
+        "bytes": 36524,
+        "triangles": 336,
+        "materials": 2,
+        "sha256": "485a8e6ffafcdcf326b542d7b0bbabbc034775aa0753d2586e5c5a671dad72fb"
+      }
+    },
+    {
+      "region": "nave",
+      "lod0": {
+        "bytes": 87812,
+        "triangles": 872,
+        "materials": 5,
+        "sha256": "91e01ed9cabd72fce2760f4206a0ee6538d86aa0ec20d47146ff886679f668e2"
+      },
+      "lod1": {
+        "bytes": 68716,
+        "triangles": 692,
+        "materials": 4,
+        "sha256": "d2f64211f4b4c3091d243602e7adbf342855964285a941f3d4ae402b918f226e"
+      }
+    },
+    {
+      "region": "perimeter",
+      "lod0": {
+        "bytes": 7524,
+        "triangles": 60,
+        "materials": 1,
+        "sha256": "0211c1b7f4a33bf45ca5f56e17b16b7e506e25d452be89978526c6188f158170"
+      },
+      "lod1": {
+        "bytes": 7524,
+        "triangles": 60,
+        "materials": 1,
+        "sha256": "0211c1b7f4a33bf45ca5f56e17b16b7e506e25d452be89978526c6188f158170"
+      }
+    },
+    {
+      "region": "rear",
+      "lod0": {
+        "bytes": 37352,
+        "triangles": 300,
+        "materials": 6,
+        "sha256": "dcb7f6b6458db270d6bb08e67da13339b4e695acd875816df141339bd1db2b11"
+      },
+      "lod1": {
+        "bytes": 33868,
+        "triangles": 276,
+        "materials": 5,
+        "sha256": "a2a8e5ccda1a10e95878086976072f12603fec43889bd5fb3f556b2ae7779661"
+      }
+    },
+    {
+      "region": "sealed-gate",
+      "lod0": {
+        "bytes": 30576,
+        "triangles": 288,
+        "materials": 3,
+        "sha256": "09da931bb6301f88650e71160c7fb8edba0ac5e17359b1664484824b9ae13645"
+      },
+      "lod1": {
+        "bytes": 20736,
+        "triangles": 176,
+        "materials": 3,
+        "sha256": "994f5ea8fb6fca779b55317ce87bca3d708e276f90c1c14c4eaa2b8aeb81e7d7"
+      }
+    },
+    {
+      "region": "west-gallery",
+      "lod0": {
+        "bytes": 8676,
+        "triangles": 60,
+        "materials": 2,
+        "sha256": "466f8832b4eb6c556881a8af686bd9f74a5fa4fa0a8aa4600f737631309ffabe"
+      },
+      "lod1": {
+        "bytes": 8676,
+        "triangles": 60,
+        "materials": 2,
+        "sha256": "466f8832b4eb6c556881a8af686bd9f74a5fa4fa0a8aa4600f737631309ffabe"
+      }
+    },
+    {
+      "region": "west-wall",
+      "lod0": {
+        "bytes": 11004,
+        "triangles": 84,
+        "materials": 2,
+        "sha256": "4c593df7e73ccbb56db523076336dd687e6808e11ed18e5c230753375f813125"
+      },
+      "lod1": {
+        "bytes": 5112,
+        "triangles": 36,
+        "materials": 1,
+        "sha256": "3ecbc4430aacbd8f6b13ee06f5b440a7708381cddbfbc6f44ec74db256c68ca5"
+      }
+    }
+  ],
+  "routeSamples": 2946,
+  "textureFiles": {
+    "rock": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "stone": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "floor": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "wood": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "beam": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "iron": {
+      "uri": "../shared/grain-b0948c7f1ecf.png",
+      "sha256": "b0948c7f1ecfa51b21a55e6f087f4e5f29edbfec2241510ee7a43158a61da916",
+      "bytes": 3488
+    },
+    "cloth": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "plaster": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "water": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "crystal": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    }
+  },
+  "extra": {
+    "kinds": {
+      "sealed-gate": "dynamic-interactive"
+    },
+    "sealedGate": true,
+    "legacyAuthority": "preserve original guardian, vault, dog stone, story and permission; no replacements"
+  },
+  "lighting": "offline vertex ambient + distance-weighted lantern tint; no UV2 lightmap yet"
+}

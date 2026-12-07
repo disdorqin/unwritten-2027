@@ -1,0 +1,24 @@
+{
+  "key": "de6fbe4cb205c1ff1e85756a54a5bc88324b76b82694e927ba347a2c63e6cfc1",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/ceiling-lod0-27a83f25f442.glb": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8",
+    "public/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/ceiling.collider.json": "0ed4087e2fd5a544b457943ea66e0e29f7988e3ed18c71f9bfc72707acacb59c",
+    "public/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/floor-lod0-09f237f64720.glb": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+    "public/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/floor.collider.json": "6f0c27acc72231748051732717bf4c9ec223b06f22c376096649e0a8d4c151a1",
+    "public/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/lamps-lod0-7e2eb699341c.glb": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+    "public/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/lamps-lod1-12e83a6055ca.glb": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+    "public/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/lamps.collider.json": "8695d331bfc4be23e54b943d8b5d492ba8bce4e577e2426bed5a8b53b656ed01",
+    "public/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-E-lod0-8320f8ecb0b8.glb": "8320f8ecb0b826cbe1fb0798dba94f0e02c16e7f8851314aca4bd081c79b516e",
+    "public/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-E.collider.json": "b8f9579ce510e2ed77801189c91cf8fb6f6eb5c29c7b336e068aba74fa20c55f",
+    "public/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-N-lod0-796036f8f4e5.glb": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6",
+    "public/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-N.collider.json": "79391f5f17da4f7df0ef8f1ad1ec28a44e1aed177d8f2866745b7e581934b8e3",
+    "public/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-S-lod0-50d70e526dda.glb": "50d70e526ddaea1ddd073c252e7246f28fbd50b0a6d8f59ea0742b4e545c8255",
+    "public/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-S.collider.json": "f65e93400b3c3f07f0d9cba87f6d7c38c60e04a97e5cdc24244d099e2ec6b5f3",
+    "public/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-W-lod0-c894fedd0397.glb": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3",
+    "public/models/world-v4/underground/native-fusion/r2-palace-guard-2-1/wall-W.collider.json": "4bca1f793232a46fac9cf731ec4864a3d6a0ae57237a334afa82edf2d32cbb93",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json": "56d1473a09909fb59844d0538e9bc4f8f0e4c4ba0e1449c365e6691742b7030f",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json": "008a476b224c79973064cc08c64916b0361a65f0d647f8c19871a18bd42c1959"
+  }
+}

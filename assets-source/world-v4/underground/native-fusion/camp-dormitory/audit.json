@@ -1,0 +1,205 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 370,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 1380,
+    "byType": {
+      "support": 276,
+      "headroom": 276,
+      "sweep": 828
+    },
+    "failed": 0,
+    "steppedRouteRays": 108
+  },
+  "regions": {
+    "door-leaf": [
+      "uw.c.native-fusion.camp-dormitory.shell.door-leaf.i00"
+    ],
+    "facade": [
+      "uw.c.native-fusion.camp-dormitory.shell.facade.i00"
+    ],
+    "lower": [
+      "uw.c.native-fusion.camp-dormitory.shell.lower.i00"
+    ],
+    "porch": [
+      "uw.c.native-fusion.camp-dormitory.shell.porch.i00"
+    ],
+    "roof": [
+      "uw.c.native-fusion.camp-dormitory.shell.roof.i00"
+    ],
+    "stair": [
+      "uw.c.native-fusion.camp-dormitory.shell.stair.i00"
+    ],
+    "upper": [
+      "uw.c.native-fusion.camp-dormitory.shell.upper.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "door-leaf",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/door-leaf-lod0-40da9acd8b2b.glb",
+          "file": "door-leaf-lod0-40da9acd8b2b.glb",
+          "sha256": "40da9acd8b2b070d973ddc45984099ec76ba2170aab1e90e8218e3f4c89fb975",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3208
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/door-leaf-lod0-40da9acd8b2b.glb",
+          "file": "door-leaf-lod0-40da9acd8b2b.glb",
+          "sha256": "40da9acd8b2b070d973ddc45984099ec76ba2170aab1e90e8218e3f4c89fb975",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3208
+        }
+      ]
+    },
+    {
+      "region": "facade",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/facade-lod0-af9503f7ace6.glb",
+          "file": "facade-lod0-af9503f7ace6.glb",
+          "sha256": "af9503f7ace6deb67ec41edea1932abe05cf2e65619b79a83d7e2ed58e7bcbcb",
+          "triangles": 240,
+          "materials": 2,
+          "bytes": 27636
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/facade-lod0-af9503f7ace6.glb",
+          "file": "facade-lod0-af9503f7ace6.glb",
+          "sha256": "af9503f7ace6deb67ec41edea1932abe05cf2e65619b79a83d7e2ed58e7bcbcb",
+          "triangles": 240,
+          "materials": 2,
+          "bytes": 27636
+        }
+      ]
+    },
+    {
+      "region": "lower",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/lower-lod0-5a0ea859473d.glb",
+          "file": "lower-lod0-5a0ea859473d.glb",
+          "sha256": "5a0ea859473ddc57f8af16e4d149fbdc1a68b8d03853dfb565ce7057924e3fe9",
+          "triangles": 660,
+          "materials": 8,
+          "bytes": 77120
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/lower-lod1-a3fdb12548b2.glb",
+          "file": "lower-lod1-a3fdb12548b2.glb",
+          "sha256": "a3fdb12548b268b81b24e0cb7c29bd0d5a7b6d3cf636b5c0e8a5cee29d3e829d",
+          "triangles": 564,
+          "materials": 7,
+          "bytes": 66524
+        }
+      ]
+    },
+    {
+      "region": "porch",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/porch-lod0-bee5bb5013e3.glb",
+          "file": "porch-lod0-bee5bb5013e3.glb",
+          "sha256": "bee5bb5013e3f25330423d59f5172dd658439d33d3a537b4b38707651ed5282f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/porch-lod0-bee5bb5013e3.glb",
+          "file": "porch-lod0-bee5bb5013e3.glb",
+          "sha256": "bee5bb5013e3f25330423d59f5172dd658439d33d3a537b4b38707651ed5282f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    },
+    {
+      "region": "roof",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/roof-lod0-488afb62d2b6.glb",
+          "file": "roof-lod0-488afb62d2b6.glb",
+          "sha256": "488afb62d2b6e3f93fa36a3ed4b35b8791d477235238fc58ce1c955978c5ce9e",
+          "triangles": 36,
+          "materials": 2,
+          "bytes": 7284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/roof-lod0-488afb62d2b6.glb",
+          "file": "roof-lod0-488afb62d2b6.glb",
+          "sha256": "488afb62d2b6e3f93fa36a3ed4b35b8791d477235238fc58ce1c955978c5ce9e",
+          "triangles": 36,
+          "materials": 2,
+          "bytes": 7284
+        }
+      ]
+    },
+    {
+      "region": "stair",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/stair-lod0-495403e24438.glb",
+          "file": "stair-lod0-495403e24438.glb",
+          "sha256": "495403e24438c67e18cb153f3223943b7ee4e723c31e4dfde8c935ecbe027d12",
+          "triangles": 432,
+          "materials": 2,
+          "bytes": 46628
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/stair-lod0-495403e24438.glb",
+          "file": "stair-lod0-495403e24438.glb",
+          "sha256": "495403e24438c67e18cb153f3223943b7ee4e723c31e4dfde8c935ecbe027d12",
+          "triangles": 432,
+          "materials": 2,
+          "bytes": 46628
+        }
+      ]
+    },
+    {
+      "region": "upper",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/upper-lod0-42ac9f01acac.glb",
+          "file": "upper-lod0-42ac9f01acac.glb",
+          "sha256": "42ac9f01acacbd912978b6c1a0f10f7d480ef363b5e38679846dd0726db4cbc9",
+          "triangles": 468,
+          "materials": 7,
+          "bytes": 56604
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-dormitory/upper-lod1-32aeb2578623.glb",
+          "file": "upper-lod1-32aeb2578623.glb",
+          "sha256": "32aeb25786239c3241e697b8f02b817e43c595ef568efd614fd27c53f97a7313",
+          "triangles": 372,
+          "materials": 6,
+          "bytes": 46036
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

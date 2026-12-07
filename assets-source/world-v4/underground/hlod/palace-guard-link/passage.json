@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 24,
+  "primitivesAfter": 7,
+  "triangles": 2792,
+  "bytes": 368980,
+  "sha256": "734e721059bbdc94d9fe5dd6bd1f2b2bcaed51462b6ca050a7a19c8202c60434",
+  "boundsRender": [
+    [
+      -2.252500057220459,
+      -0.42000001668930054,
+      -6.0
+    ],
+    [
+      2.252500057220459,
+      4.599999904632568,
+      0.0
+    ]
+  ],
+  "scene": "palace-guard-link",
+  "region": "passage",
+  "dependencyHash": "d2e2fd41e6f91f7cef11510970de406961840edfd291e38ca9068ea34c7e8dda",
+  "uri": "/models/world-v4/underground/hlod/palace-guard-link/passage.glb",
+  "replaces": [
+    "uw.c.native-fusion.palace-guard-link.shell.passage.i00",
+    "uw.c.native-fusion.palace-guard-link.native.000",
+    "uw.c.native-fusion.palace-guard-link.native.001",
+    "uw.c.native-fusion.palace-guard-link.native.002",
+    "uw.c.native-fusion.palace-guard-link.native.003",
+    "uw.c.native-fusion.palace-guard-link.native.004",
+    "uw.c.native-fusion.palace-guard-link.native.005",
+    "uw.c.native-fusion.palace-guard-link.native.006",
+    "uw.c.native-fusion.palace-guard-link.native.007",
+    "uw.c.native-fusion.palace-guard-link.native.008",
+    "uw.c.native-fusion.palace-guard-link.native.009"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

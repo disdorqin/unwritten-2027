@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r5-palace-sealed-ship.shell.ship-spine",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        31.75,
+        4.8,
+        -43.3
+      ],
+      "max": [
+        41.25,
+        5.9,
+        -28.7
+      ]
+    }
+  ]
+}

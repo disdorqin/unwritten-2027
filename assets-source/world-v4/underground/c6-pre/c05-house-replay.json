@@ -1,0 +1,1853 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "094699806cd90d698dc66f02861c52f8a56f0cf8",
+  "sources": [
+    {
+      "path": "src/client/engine/player/walk-sim.ts",
+      "sha256": "38affe1c1c85dfb05100be94224e3547b02dbbc369586c310d04240e383fddc7"
+    },
+    {
+      "path": "src/client/engine/physics/support.ts",
+      "sha256": "ab22097b26554962ffb6d73a5d984ce3cf1808844a2e52d62ce035e4900fdbe2"
+    },
+    {
+      "path": "src/client/engine/physics/collision-sidecar.ts",
+      "sha256": "bba9be7dada7a5827a647232d10f5afe13bf2564c4aece59ab2797629453fe86"
+    },
+    {
+      "path": "src/shared/world-v4/coordinates.ts",
+      "sha256": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts",
+      "sha256": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3"
+    }
+  ],
+  "doorManifestSha256": "3f86c4ae142e0c1f64db5f7e3d99f5b8696e00db2dcf84d46792e1131ebf1414",
+  "summary": {
+    "buildings": 21,
+    "passed": 21,
+    "closedRejections": 42,
+    "openPasses": 42,
+    "wholeRoutes": 21,
+    "frames": 13497,
+    "upperSegments": 324
+  },
+  "rows": [
+    {
+      "chunkId": "uw.c.connected.city-0-0",
+      "pack": "r5-warrior-residence",
+      "instanceId": "uw.c.connected.city-0-0.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 16,
+        "segment": 1,
+        "goal": [
+          520.80275375215,
+          283.9065265994169,
+          -165
+        ],
+        "final": {
+          "east": 520.5966252269205,
+          "north": 282.9280016732721,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          520.4935609643059,
+          282.4387392101996,
+          -165
+        ],
+        "final": {
+          "east": 520.7512216208427,
+          "north": 283.6618953678807,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 520.80275375215,
+          "north": 283.9065265994168,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 520.4935609643059,
+          "north": 282.43873921019974,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 1063,
+        "nonflat": 36,
+        "final": {
+          "east": 520.3605786096299,
+          "north": 281.80745075666084,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.city-0-1",
+      "pack": "r5-warrior-market",
+      "instanceId": "uw.c.connected.city-0-1.uw.c.native-fusion.r5-warrior-market.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 15,
+        "segment": 1,
+        "goal": [
+          544.7766144426985,
+          278.85637773129645,
+          -165
+        ],
+        "final": {
+          "east": 544.5447198518153,
+          "north": 277.7555371893836,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          544.4674216548543,
+          277.3885903420792,
+          -165
+        ],
+        "final": {
+          "east": 544.7250823113911,
+          "north": 278.6117464997602,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 544.7766144426985,
+          "north": 278.8563777312963,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 544.4674216548543,
+          "north": 277.3885903420794,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 164,
+        "nonflat": 0,
+        "final": {
+          "east": 544.3334381134555,
+          "north": 276.7525491400867,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.city-0-2",
+      "pack": "r5-warrior-residence",
+      "instanceId": "uw.c.connected.city-0-2.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 16,
+        "segment": 1,
+        "goal": [
+          567.7719502071019,
+          274.01235738840546,
+          -165
+        ],
+        "final": {
+          "east": 567.5658216818724,
+          "north": 273.03383246226065,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          567.4627574192577,
+          272.5445699991882,
+          -165
+        ],
+        "final": {
+          "east": 567.7204180757946,
+          "north": 273.76772615686923,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 567.7719502071019,
+          "north": 274.01235738840535,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 567.4627574192577,
+          "north": 272.5445699991883,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 1063,
+        "nonflat": 36,
+        "final": {
+          "east": 567.3297750645819,
+          "north": 271.91328154564934,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.city-1-0",
+      "pack": "r5-warrior-residence",
+      "instanceId": "uw.c.connected.city-1-0.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 16,
+        "segment": 1,
+        "goal": [
+          524.1008101558206,
+          299.5629254177342,
+          -162
+        ],
+        "final": {
+          "east": 523.8946816305911,
+          "north": 298.5844004915894,
+          "height": -161.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          523.7916173679764,
+          298.09513802851694,
+          -162
+        ],
+        "final": {
+          "east": 524.0492780245132,
+          "north": 299.318294186198,
+          "height": -162,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 524.1008101558206,
+          "north": 299.5629254177341,
+          "height": -162,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 523.7916173679764,
+          "north": 298.09513802851706,
+          "height": -161.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 1063,
+        "nonflat": 36,
+        "final": {
+          "east": 523.6586350133005,
+          "north": 297.46384957497816,
+          "height": -161.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.city-1-1",
+      "pack": "r5-warrior-tavern",
+      "instanceId": "uw.c.connected.city-1-1.uw.c.native-fusion.r5-warrior-tavern.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 15,
+        "segment": 1,
+        "goal": [
+          548.074670846369,
+          294.51277654961376,
+          -162
+        ],
+        "final": {
+          "east": 547.8427762554859,
+          "north": 293.4119360077009,
+          "height": -161.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          547.7654780585249,
+          293.04498916039654,
+          -162
+        ],
+        "final": {
+          "east": 548.0231387150617,
+          "north": 294.26814531807753,
+          "height": -162,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 548.074670846369,
+          "north": 294.5127765496136,
+          "height": -162,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 547.7654780585249,
+          "north": 293.0449891603967,
+          "height": -161.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 164,
+        "nonflat": 0,
+        "final": {
+          "east": 547.631494517126,
+          "north": 292.40894795840404,
+          "height": -161.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.city-1-2",
+      "pack": "r5-warrior-residence",
+      "instanceId": "uw.c.connected.city-1-2.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 16,
+        "segment": 1,
+        "goal": [
+          571.0700066107725,
+          289.6687562067228,
+          -162
+        ],
+        "final": {
+          "east": 570.863878085543,
+          "north": 288.69023128057796,
+          "height": -161.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          570.7608138229283,
+          288.2009688175055,
+          -162
+        ],
+        "final": {
+          "east": 571.0184744794651,
+          "north": 289.42412497518654,
+          "height": -162,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 571.0700066107725,
+          "north": 289.66875620672266,
+          "height": -162,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 570.7608138229283,
+          "north": 288.2009688175056,
+          "height": -161.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 1063,
+        "nonflat": 36,
+        "final": {
+          "east": 570.6278314682525,
+          "north": 287.5696803639667,
+          "height": -161.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.city-2-0",
+      "pack": "r5-warrior-residence",
+      "instanceId": "uw.c.connected.city-2-0.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 16,
+        "segment": 1,
+        "goal": [
+          527.398866559491,
+          315.21932423605153,
+          -159
+        ],
+        "final": {
+          "east": 527.1927380342615,
+          "north": 314.2407993099067,
+          "height": -158.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          527.0896737716469,
+          313.75153684683426,
+          -159
+        ],
+        "final": {
+          "east": 527.3473344281837,
+          "north": 314.9746930045153,
+          "height": -159,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 527.398866559491,
+          "north": 315.2193242360514,
+          "height": -159,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 527.0896737716469,
+          "north": 313.75153684683437,
+          "height": -158.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 1063,
+        "nonflat": 36,
+        "final": {
+          "east": 526.9566914169709,
+          "north": 313.1202483932955,
+          "height": -158.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.city-2-1",
+      "pack": "r5-warrior-forge",
+      "instanceId": "uw.c.connected.city-2-1.uw.c.native-fusion.r5-warrior-forge.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 15,
+        "segment": 1,
+        "goal": [
+          551.3727272500395,
+          310.1691753679311,
+          -159
+        ],
+        "final": {
+          "east": 551.1408326591563,
+          "north": 309.0683348260182,
+          "height": -158.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          551.0635344621953,
+          308.70138797871385,
+          -159
+        ],
+        "final": {
+          "east": 551.3211951187321,
+          "north": 309.92454413639484,
+          "height": -159,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 551.3727272500395,
+          "north": 310.1691753679309,
+          "height": -159,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 551.0635344621953,
+          "north": 308.701387978714,
+          "height": -158.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 164,
+        "nonflat": 0,
+        "final": {
+          "east": 550.9295509207965,
+          "north": 308.0653467767214,
+          "height": -158.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.city-2-2",
+      "pack": "r5-warrior-residence",
+      "instanceId": "uw.c.connected.city-2-2.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 16,
+        "segment": 1,
+        "goal": [
+          574.3680630144429,
+          305.3251550250401,
+          -159
+        ],
+        "final": {
+          "east": 574.1619344892134,
+          "north": 304.3466300988953,
+          "height": -158.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          574.0588702265987,
+          303.8573676358228,
+          -159
+        ],
+        "final": {
+          "east": 574.3165308831356,
+          "north": 305.08052379350386,
+          "height": -159,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 574.3680630144429,
+          "north": 305.32515502504,
+          "height": -159,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 574.0588702265987,
+          "north": 303.8573676358229,
+          "height": -158.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 1063,
+        "nonflat": 36,
+        "final": {
+          "east": 573.9258878719229,
+          "north": 303.226079182284,
+          "height": -158.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-market-0-0-house-0",
+      "pack": "r5-city-house-workshop",
+      "instanceId": "uw.c.connected.r2-city-market-0-0-house-0.uw.c.native-fusion.r5-city-house-workshop.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 15,
+        "segment": 1,
+        "goal": [
+          456.0827875522474,
+          226.51466328166535,
+          -165
+        ],
+        "final": {
+          "east": 455.8508929613643,
+          "north": 225.41382273975245,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          455.7735947644033,
+          225.0468758924481,
+          -165
+        ],
+        "final": {
+          "east": 456.03125542094006,
+          "north": 226.27003205012912,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 456.0827875522474,
+          "north": 226.5146632816653,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 455.7735947644033,
+          "north": 225.04687589244816,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 164,
+        "nonflat": 0,
+        "final": {
+          "east": 455.6396112230042,
+          "north": 224.41083469045404,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-market-0-0-house-1",
+      "pack": "r5-city-house-bath",
+      "instanceId": "uw.c.connected.r2-city-market-0-0-house-1.uw.c.native-fusion.r5-city-house-bath.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 15,
+        "segment": 1,
+        "goal": [
+          487.3955851888821,
+          219.9185504743244,
+          -165
+        ],
+        "final": {
+          "east": 487.163690597999,
+          "north": 218.8177099324115,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          487.086392401038,
+          218.45076308510716,
+          -165
+        ],
+        "final": {
+          "east": 487.34405305757474,
+          "north": 219.67391924278817,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 487.3955851888821,
+          "north": 219.91855047432435,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 487.086392401038,
+          "north": 218.4507630851072,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 164,
+        "nonflat": 0,
+        "final": {
+          "east": 486.9524088596388,
+          "north": 217.81472188311304,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-residential-0-1-house-0",
+      "pack": "r5-city-house-residence",
+      "instanceId": "uw.c.connected.r2-city-residential-0-1-house-0.uw.c.native-fusion.r5-city-house-residence.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 16,
+        "segment": 1,
+        "goal": [
+          465.48769430018643,
+          273.58692399923206,
+          -165
+        ],
+        "final": {
+          "east": 465.281565774957,
+          "north": 272.60839907308724,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          465.17850151234234,
+          272.1191366100148,
+          -165
+        ],
+        "final": {
+          "east": 465.4361621688791,
+          "north": 273.3422927676958,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 465.48769430018643,
+          "north": 273.58692399923194,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 465.17850151234234,
+          "north": 272.1191366100149,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 1063,
+        "nonflat": 36,
+        "final": {
+          "east": 465.0455191576664,
+          "north": 271.48784815647605,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-residential-0-1-house-1",
+      "pack": "r5-city-house-residence",
+      "instanceId": "uw.c.connected.r2-city-residential-0-1-house-1.uw.c.native-fusion.r5-city-house-residence.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 16,
+        "segment": 1,
+        "goal": [
+          496.8004919368211,
+          266.9908111918911,
+          -165
+        ],
+        "final": {
+          "east": 496.5943634115917,
+          "north": 266.0122862657463,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          496.491299148977,
+          265.52302380267383,
+          -165
+        ],
+        "final": {
+          "east": 496.7489598055138,
+          "north": 266.7461799603549,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 496.8004919368211,
+          "north": 266.990811191891,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 496.491299148977,
+          "north": 265.52302380267395,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 1063,
+        "nonflat": 36,
+        "final": {
+          "east": 496.358316794301,
+          "north": 264.8917353491351,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-civic-1-0-house-0",
+      "pack": "r5-city-house-guard",
+      "instanceId": "uw.c.connected.r2-city-civic-1-0-house-0.uw.c.native-fusion.r5-city-house-guard.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 15,
+        "segment": 1,
+        "goal": [
+          503.0519840071994,
+          216.6204940706539,
+          -165
+        ],
+        "final": {
+          "east": 502.8200894163163,
+          "north": 215.519653528741,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          502.7427912193553,
+          215.15270668143665,
+          -165
+        ],
+        "final": {
+          "east": 503.00045187589205,
+          "north": 216.37586283911767,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 503.0519840071994,
+          "north": 216.62049407065385,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 502.7427912193553,
+          "north": 215.1527066814367,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 164,
+        "nonflat": 0,
+        "final": {
+          "east": 502.6088076779561,
+          "north": 214.51666547944254,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-civic-1-0-house-1",
+      "pack": "r5-city-house-workshop",
+      "instanceId": "uw.c.connected.r2-city-civic-1-0-house-1.uw.c.native-fusion.r5-city-house-workshop.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 15,
+        "segment": 1,
+        "goal": [
+          534.364781643834,
+          210.0243812633129,
+          -165
+        ],
+        "final": {
+          "east": 534.1328870529509,
+          "north": 208.9235407214,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          534.0555888559899,
+          208.55659387409565,
+          -165
+        ],
+        "final": {
+          "east": 534.3132495125267,
+          "north": 209.77975003177667,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 534.364781643834,
+          "north": 210.02438126331285,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 534.0555888559899,
+          "north": 208.5565938740957,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 164,
+        "nonflat": 0,
+        "final": {
+          "east": 533.9216053145908,
+          "north": 207.92055267210176,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-market-2-1-house-0",
+      "pack": "r5-city-house-bath",
+      "instanceId": "uw.c.connected.r2-city-market-2-1-house-0.uw.c.native-fusion.r5-city-house-bath.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 15,
+        "segment": 1,
+        "goal": [
+          559.915349673163,
+          253.69552131459443,
+          -165
+        ],
+        "final": {
+          "east": 559.6834550822798,
+          "north": 252.59468077268153,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          559.6061568853188,
+          252.22773392537718,
+          -165
+        ],
+        "final": {
+          "east": 559.8638175418556,
+          "north": 253.4508900830582,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 559.915349673163,
+          "north": 253.69552131459437,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 559.6061568853188,
+          "north": 252.22773392537724,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 164,
+        "nonflat": 0,
+        "final": {
+          "east": 559.4721733439198,
+          "north": 251.59169272338409,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-market-2-1-house-1",
+      "pack": "r5-city-house-guard",
+      "instanceId": "uw.c.connected.r2-city-market-2-1-house-1.uw.c.native-fusion.r5-city-house-guard.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 15,
+        "segment": 1,
+        "goal": [
+          591.2281473097976,
+          247.09940850725343,
+          -165
+        ],
+        "final": {
+          "east": 590.9962527189144,
+          "north": 245.99856796534053,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          590.9189545219534,
+          245.63162111803618,
+          -165
+        ],
+        "final": {
+          "east": 591.1766151784902,
+          "north": 246.8547772757172,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 591.2281473097976,
+          "north": 247.09940850725337,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 590.9189545219534,
+          "north": 245.63162111803624,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 164,
+        "nonflat": 0,
+        "final": {
+          "east": 590.7849709805542,
+          "north": 244.99557991604232,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.r3-city-west-trade-house-0",
+      "pack": "r5-city-house-bath",
+      "instanceId": "uw.c.connected.r3-city-west-trade-house-0.uw.c.native-fusion.r5-city-house-bath.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 15,
+        "segment": 1,
+        "goal": [
+          409.11359109729545,
+          236.40883249267685,
+          -165
+        ],
+        "final": {
+          "east": 408.88169650641237,
+          "north": 235.30799195076395,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          408.80439830945136,
+          234.9410451034596,
+          -165
+        ],
+        "final": {
+          "east": 409.0620589659881,
+          "north": 236.16420126114062,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 409.11359109729545,
+          "north": 236.4088324926768,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 408.80439830945136,
+          "north": 234.94104510345966,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 164,
+        "nonflat": 0,
+        "final": {
+          "east": 408.6704147680522,
+          "north": 234.30500390146548,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.r3-city-west-trade-house-1",
+      "pack": "r5-city-house-workshop",
+      "instanceId": "uw.c.connected.r3-city-west-trade-house-1.uw.c.native-fusion.r5-city-house-workshop.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 15,
+        "segment": 1,
+        "goal": [
+          440.4263887339301,
+          229.81271968533585,
+          -165
+        ],
+        "final": {
+          "east": 440.194494143047,
+          "north": 228.71187914342295,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          440.117195946086,
+          228.3449322961186,
+          -165
+        ],
+        "final": {
+          "east": 440.37485660262274,
+          "north": 229.56808845379962,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 440.4263887339301,
+          "north": 229.8127196853358,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 440.117195946086,
+          "north": 228.34493229611866,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 164,
+        "nonflat": 0,
+        "final": {
+          "east": 439.98321240468687,
+          "north": 227.70889109412448,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.r3-city-west-residential-house-0",
+      "pack": "r5-city-house-residence",
+      "instanceId": "uw.c.connected.r3-city-west-residential-house-0.uw.c.native-fusion.r5-city-house-residence.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 16,
+        "segment": 1,
+        "goal": [
+          418.5184978452345,
+          283.48109321024356,
+          -165
+        ],
+        "final": {
+          "east": 418.3123693200051,
+          "north": 282.50256828409874,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          418.2093050573904,
+          282.0133058210263,
+          -165
+        ],
+        "final": {
+          "east": 418.46696571392715,
+          "north": 283.2364619787073,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 418.5184978452345,
+          "north": 283.48109321024344,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 418.2093050573904,
+          "north": 282.0133058210264,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 1063,
+        "nonflat": 36,
+        "final": {
+          "east": 418.0763227027144,
+          "north": 281.3820173674875,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    },
+    {
+      "chunkId": "uw.c.connected.r3-city-west-residential-house-1",
+      "pack": "r5-city-house-guard",
+      "instanceId": "uw.c.connected.r3-city-west-residential-house-1.uw.c.native-fusion.r5-city-house-guard.shell.door-leaf.i00",
+      "closedIn": {
+        "pass": false,
+        "frames": 15,
+        "segment": 1,
+        "goal": [
+          450.3205579449415,
+          276.7819161402878,
+          -165
+        ],
+        "final": {
+          "east": 450.08866335405844,
+          "north": 275.68107559837495,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 14,
+        "segment": 1,
+        "goal": [
+          450.01136515709743,
+          275.3141287510706,
+          -165
+        ],
+        "final": {
+          "east": 450.2690258136342,
+          "north": 276.5372849087516,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "nonflat": 0
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 450.32055794494147,
+          "north": 276.78191614028765,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "final": {
+          "east": 450.0113651570975,
+          "north": 275.31412875107077,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "full": {
+        "pass": true,
+        "frames": 164,
+        "nonflat": 0,
+        "final": {
+          "east": 449.8773816156987,
+          "north": 274.6780875490781,
+          "height": -164.965,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "pass": true,
+      "classification": "physical-enterable-when-authorized",
+      "authority": "unbound; no runtime binding"
+    }
+  ],
+  "donorHomes": [
+    {
+      "house": "house-220",
+      "treadSamples": 54,
+      "supportPassed": 54,
+      "headroomPassed": 54,
+      "scope": "actual stair treads only; not whole-house route",
+      "DWholeRoutePass": false,
+      "DExactGraphConnections": {
+        "entry": 16,
+        "lower": 0,
+        "upper": 0
+      }
+    },
+    {
+      "house": "house-246",
+      "treadSamples": 54,
+      "supportPassed": 54,
+      "headroomPassed": 54,
+      "scope": "actual stair treads only; not whole-house route",
+      "DWholeRoutePass": false,
+      "DExactGraphConnections": {
+        "entry": 17,
+        "lower": 0,
+        "upper": 0
+      }
+    }
+  ],
+  "scope": "only actual changed C-owned 21 door placements; C6 static city plus C-F1 upper ring; all other C doors closed; per-building open/closed fixture, not authority or actual live host"
+}

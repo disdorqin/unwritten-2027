@@ -1,0 +1,44 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 0,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 0,
+    "byType": {},
+    "failed": 0
+  },
+  "regions": {
+    "bridge-joint": [
+      "uw.c.native-fusion.c6-detail-river-seam.shell.bridge-joint.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "bridge-joint",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-river-seam/bridge-joint-lod0-f6137e2bab70.glb",
+          "file": "bridge-joint-lod0-f6137e2bab70.glb",
+          "sha256": "f6137e2bab7086b3ce733835a07798648c915eedf60062ceb3f7780bcf0287da",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2596
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c6-detail-river-seam/bridge-joint-lod0-f6137e2bab70.glb",
+          "file": "bridge-joint-lod0-f6137e2bab70.glb",
+          "sha256": "f6137e2bab7086b3ce733835a07798648c915eedf60062ceb3f7780bcf0287da",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2596
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

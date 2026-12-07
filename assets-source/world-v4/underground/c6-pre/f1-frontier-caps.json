@@ -1,0 +1,181 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceRegistrySha256": "0e0996eed7c713b7cc46a39944cac965ed976cf560bccc58be890d84c050d7c7",
+  "caps": [
+    {
+      "pack": "f1-mine-apron-cap",
+      "omittedNeighbour": "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed",
+      "localOrigin": [
+        -0.75,
+        10.5,
+        0
+      ],
+      "worldOrigin": [
+        -50.68361658635678,
+        -39.74425513503087,
+        -91
+      ],
+      "rotation": [
+        0,
+        0,
+        -0.7765721232536631,
+        0.6300283623657728
+      ],
+      "manifest": "public/models/world-v4/underground/native-fusion/f1-mine-apron-cap/f1-mine-apron-cap.f1.chunk.json",
+      "manifestSha256": "1469ab7a55dc251408f3c5554d0128afd7c0234078feac74cfe8998679294b5b",
+      "resourceDependencies": {
+        "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/closure.collider.v2.json": {
+          "sha256": "7310d21fd5158556a812537c79795eed9851932f3967041f60617804d9a2b884",
+          "bytes": 726,
+          "kind": "S"
+        },
+        "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/closure-lod0-8293d7917167.glb": {
+          "sha256": "8293d79171676b6fa3ea8828dcf93fc663ceeac8a258dd54df9c81d23d3d0c7f",
+          "bytes": 6668,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+          "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+          "bytes": 379110,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+          "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+          "bytes": 39680,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/foundation.collider.v2.json": {
+          "sha256": "dc2e4ff5ab56917bfaea5fec33c0fb7e310343b77d0b30ea9fa2ceefbcb8facf",
+          "bytes": 417,
+          "kind": "S"
+        },
+        "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/foundation-lod0-75fcda0e295d.glb": {
+          "sha256": "75fcda0e295df2b08f60e9dc18daff6c7a4c1f6e2e6beda2133fb8dd2a4c53f8",
+          "bytes": 3240,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png": {
+          "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+          "bytes": 361441,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png": {
+          "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+          "bytes": 154031,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png": {
+          "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+          "bytes": 419682,
+          "kind": "V"
+        }
+      },
+      "wallWidth": 3,
+      "wallHeight": 4.2,
+      "wallDepth": 0.18,
+      "closedMeshRays": 15,
+      "closedMeshPassed": 15,
+      "safeInteriorAnchor": [
+        -50.611471602526485,
+        -39.40177141088017,
+        -91
+      ],
+      "p": "never enter",
+      "n": "no outgoing portal",
+      "scope": "conditional isolated overlay only; remove only with ready physical neighbour"
+    },
+    {
+      "pack": "f1-station-rear-cap",
+      "omittedNeighbour": "uw.c.connected.r4-mine-return-elbow",
+      "localOrigin": [
+        88,
+        56,
+        0
+      ],
+      "worldOrigin": [
+        -76.91259411183697,
+        56.47867995826097,
+        -91
+      ],
+      "rotation": [
+        0,
+        0,
+        0.6300283623657728,
+        0.7765721232536631
+      ],
+      "manifest": "public/models/world-v4/underground/native-fusion/f1-station-rear-cap/f1-station-rear-cap.f1.chunk.json",
+      "manifestSha256": "585ae851910ab3c454245a58874a2958144e8f5356bd51320877cdc05d8d4c63",
+      "resourceDependencies": {
+        "/models/world-v4/underground/native-fusion/f1-station-rear-cap/closure.collider.v2.json": {
+          "sha256": "c943ef7f58a3d0d03a211893af70059a5ddd655ae7df9ab19817596bb902f992",
+          "bytes": 736,
+          "kind": "S"
+        },
+        "/models/world-v4/underground/native-fusion/f1-station-rear-cap/closure-lod0-0d28e04b82d1.glb": {
+          "sha256": "0d28e04b82d1d21dab5a392eb0c99c578911e813bb242ac3ead0351673bf75a8",
+          "bytes": 6676,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+          "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+          "bytes": 379110,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+          "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+          "bytes": 39680,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-fusion/f1-station-rear-cap/foundation.collider.v2.json": {
+          "sha256": "e2ffbe312b00eb430f97c318c1b365a7b1d094adfd87b2d5ec7329d9ea13c397",
+          "bytes": 421,
+          "kind": "S"
+        },
+        "/models/world-v4/underground/native-fusion/f1-station-rear-cap/foundation-lod0-5956afa41777.glb": {
+          "sha256": "5956afa41777645c5b639e2f444388dfda8e7bab44da838813753d6f8e560c0c",
+          "bytes": 3240,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png": {
+          "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+          "bytes": 361441,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png": {
+          "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+          "bytes": 154031,
+          "kind": "V"
+        },
+        "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png": {
+          "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+          "bytes": 419682,
+          "kind": "V"
+        }
+      },
+      "wallWidth": 3.4,
+      "wallHeight": 3.5,
+      "wallDepth": 0.32,
+      "closedMeshRays": 15,
+      "closedMeshPassed": 15,
+      "safeInteriorAnchor": [
+        -76.27655290984283,
+        56.344696416861865,
+        -91
+      ],
+      "p": "never enter",
+      "n": "no outgoing portal",
+      "scope": "conditional isolated overlay only; remove only with ready physical neighbour"
+    }
+  ]
+}

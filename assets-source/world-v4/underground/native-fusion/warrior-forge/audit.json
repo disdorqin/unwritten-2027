@@ -1,0 +1,128 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 182,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 1350,
+    "byType": {
+      "support": 270,
+      "headroom": 270,
+      "sweep": 810
+    },
+    "failed": 0
+  },
+  "regions": {
+    "door-leaf": [
+      "uw.c.native-fusion.warrior-forge.shell.door-leaf.i00"
+    ],
+    "facade": [
+      "uw.c.native-fusion.warrior-forge.shell.facade.i00"
+    ],
+    "interior": [
+      "uw.c.native-fusion.warrior-forge.shell.interior.i00",
+      "uw.c.native-fusion.warrior-forge.native.000",
+      "uw.c.native-fusion.warrior-forge.native.001"
+    ],
+    "porch": [
+      "uw.c.native-fusion.warrior-forge.shell.porch.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "door-leaf",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-forge/door-leaf-lod0-cf23b3d48c85.glb",
+          "file": "door-leaf-lod0-cf23b3d48c85.glb",
+          "sha256": "cf23b3d48c858af0bbcb596ee121a13b534bf6bfbaae107f76988be7d358af41",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3172
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-forge/door-leaf-lod0-cf23b3d48c85.glb",
+          "file": "door-leaf-lod0-cf23b3d48c85.glb",
+          "sha256": "cf23b3d48c858af0bbcb596ee121a13b534bf6bfbaae107f76988be7d358af41",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3172
+        }
+      ]
+    },
+    {
+      "region": "facade",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-forge/facade-lod0-1f60283b9a9f.glb",
+          "file": "facade-lod0-1f60283b9a9f.glb",
+          "sha256": "1f60283b9a9f910d2fdd42b86ea38d5139ec956923822fee2f5c9c82ffdca022",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-forge/facade-lod0-1f60283b9a9f.glb",
+          "file": "facade-lod0-1f60283b9a9f.glb",
+          "sha256": "1f60283b9a9f910d2fdd42b86ea38d5139ec956923822fee2f5c9c82ffdca022",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        }
+      ]
+    },
+    {
+      "region": "interior",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-forge/interior-lod0-c1578c0c2a45.glb",
+          "file": "interior-lod0-c1578c0c2a45.glb",
+          "sha256": "c1578c0c2a459eb4d30513002083b3d477a0ba6c4dd90bfc464ca6cbf73c0488",
+          "triangles": 828,
+          "materials": 9,
+          "bytes": 96344
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-forge/interior-lod1-b48aac06b091.glb",
+          "file": "interior-lod1-b48aac06b091.glb",
+          "sha256": "b48aac06b091b20362be934a7da671540e23e780975629da8a5fcdb230adba30",
+          "triangles": 660,
+          "materials": 9,
+          "bytes": 79608
+        }
+      ]
+    },
+    {
+      "region": "porch",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-forge/porch-lod0-f9cfb0b2e239.glb",
+          "file": "porch-lod0-f9cfb0b2e239.glb",
+          "sha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-forge/porch-lod0-f9cfb0b2e239.glb",
+          "file": "porch-lod0-f9cfb0b2e239.glb",
+          "sha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 2,
+  "nativeInstances": 2,
+  "nativeInstanceTriangles": 1556,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

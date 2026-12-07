@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.underground.camp-infirmary",
+  "domainId": "underground/mine",
+  "bounds": {
+    "min": [
+      -0.14,
+      -2.0,
+      -0.22
+    ],
+    "max": [
+      9.14,
+      9.14,
+      4.16
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.camp-infirmary.door-leaf",
+      "owner": "C",
+      "revision": "a8be9b3f35f3b9e4",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/camp-infirmary/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "door-leaf-lod0-a8be9b3f35f3.glb"
+          },
+          {
+            "level": 1,
+            "uri": "door-leaf-lod0-a8be9b3f35f3.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            3.76,
+            -0.01,
+            0.0
+          ],
+          "max": [
+            3.88,
+            1.39,
+            2.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "door-leaf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [
+        {
+          "id": "hinge",
+          "position": [
+            3.82,
+            0,
+            0
+          ]
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.camp-infirmary.interior",
+      "owner": "C",
+      "revision": "c5e54dee0e643e1c",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/camp-infirmary/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "interior-lod0-c5e54dee0e64.glb"
+          },
+          {
+            "level": 1,
+            "uri": "interior-lod1-7ad92eb476a9.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            -0.14,
+            -0.26,
+            -0.22
+          ],
+          "max": [
+            9.14,
+            9.14,
+            4.16
+          ]
+        }
+      },
+      "collision": {
+        "uri": "interior.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.camp-infirmary.porch",
+      "owner": "C",
+      "revision": "48c15aa676c8aec1",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/camp-infirmary/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "porch-lod0-48c15aa676c8.glb"
+          },
+          {
+            "level": 1,
+            "uri": "porch-lod0-48c15aa676c8.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            3.0,
+            -2.0,
+            -0.22
+          ],
+          "max": [
+            6.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "porch.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.underground.camp-infirmary.door-leaf.i00",
+      "assetId": "uw.c.underground.camp-infirmary.door-leaf",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.camp-infirmary",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.camp-infirmary.interior.i00",
+      "assetId": "uw.c.underground.camp-infirmary.interior",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.camp-infirmary",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.camp-infirmary.porch.i00",
+      "assetId": "uw.c.underground.camp-infirmary.porch",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.camp-infirmary",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

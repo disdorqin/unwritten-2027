@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r4-river-east-dry-gallery.shell.roof",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -1.86,
+        4.5,
+        -48.0
+      ],
+      "max": [
+        1.86,
+        4.9,
+        -0.0
+      ]
+    }
+  ]
+}

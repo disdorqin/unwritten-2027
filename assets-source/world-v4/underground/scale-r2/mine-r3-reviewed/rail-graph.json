@@ -1,0 +1,11223 @@
+{
+  "candidateOnly": true,
+  "tiles": 583,
+  "edges": 588,
+  "connectedTiles": 583,
+  "cycleRank": 6,
+  "duplicateTiles": 0,
+  "unmatchedPorts": 0,
+  "prototypeRailTopRays": 60,
+  "checks": [
+    {
+      "source": "Overlay_Track_Cross",
+      "yaw": 0,
+      "rays": 8,
+      "minTop": 0.11699999868869781,
+      "maxTop": 0.11699999868869781
+    },
+    {
+      "source": "Overlay_Track_Curve",
+      "yaw": -90,
+      "rays": 4,
+      "minTop": 0.11699999868869781,
+      "maxTop": 0.11699999868869781
+    },
+    {
+      "source": "Overlay_Track_Curve",
+      "yaw": 0,
+      "rays": 4,
+      "minTop": 0.11699999868869781,
+      "maxTop": 0.11699999868869781
+    },
+    {
+      "source": "Overlay_Track_Curve",
+      "yaw": 90,
+      "rays": 4,
+      "minTop": 0.11699999868869781,
+      "maxTop": 0.11699999868869781
+    },
+    {
+      "source": "Overlay_Track_Curve",
+      "yaw": 180,
+      "rays": 4,
+      "minTop": 0.11699999868869781,
+      "maxTop": 0.11699999868869781
+    },
+    {
+      "source": "Overlay_Track_End",
+      "yaw": -180,
+      "rays": 2,
+      "minTop": 0.11699999868869781,
+      "maxTop": 0.11699999868869781
+    },
+    {
+      "source": "Overlay_Track_End",
+      "yaw": 0,
+      "rays": 2,
+      "minTop": 0.11699999868869781,
+      "maxTop": 0.11699999868869781
+    },
+    {
+      "source": "Overlay_Track_Straight",
+      "yaw": 0,
+      "rays": 4,
+      "minTop": 0.11699999868869781,
+      "maxTop": 0.11699999868869781
+    },
+    {
+      "source": "Overlay_Track_Straight",
+      "yaw": 90,
+      "rays": 4,
+      "minTop": 0.11699999868869781,
+      "maxTop": 0.11699999868869781
+    },
+    {
+      "source": "Overlay_Track_Tee",
+      "yaw": -180,
+      "rays": 6,
+      "minTop": 0.11699999868869781,
+      "maxTop": 0.11699999868869781
+    },
+    {
+      "source": "Overlay_Track_Tee",
+      "yaw": 0,
+      "rays": 6,
+      "minTop": 0.11699999868869781,
+      "maxTop": 0.11699999868869781
+    },
+    {
+      "source": "Overlay_Track_Tee",
+      "yaw": 90,
+      "rays": 6,
+      "minTop": 0.11699999868869781,
+      "maxTop": 0.11699999868869781
+    },
+    {
+      "source": "Overlay_Track_Tee",
+      "yaw": 180,
+      "rays": 6,
+      "minTop": 0.11699999868869781,
+      "maxTop": 0.11699999868869781
+    }
+  ],
+  "scope": "native rail surface/topology; turntables require rotation, no cart simulation",
+  "records": [
+    {
+      "position": [
+        -168.0,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Curve",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -168.0,
+        -36.0
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -34.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -33.0
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -31.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -30.0
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -28.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -27.0
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -25.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -24.0
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -22.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -21.0
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -19.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -18.0
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -16.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -15.0
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -13.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -12.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -9.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -7.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -6.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -4.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -3.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        -1.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        0.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        1.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        3.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        4.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        6.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        7.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        9.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "source": "Overlay_Track_Tee",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -168.0,
+        12.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        13.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        15.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        16.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        18.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        19.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        21.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        22.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        24.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        25.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        27.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        28.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        30.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        31.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        33.0
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        34.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        36.0
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        37.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        39.0
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        40.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        42.0
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        43.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        45.0
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        46.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        48.0
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        49.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        51.0
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        52.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        54.0
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        55.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        57.0
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -168.0,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Curve",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -166.5,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -166.5,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -166.5,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -165.0,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -165.0,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -165.0,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -163.5,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -163.5,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -163.5,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -162.0,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -162.0,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -162.0,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -160.5,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -160.5,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -160.5,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -159.0,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -159.0,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -159.0,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -157.5,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -157.5,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -157.5,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -156.0,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -156.0,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -156.0,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -154.5,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -154.5,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -154.5,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -153.0,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -153.0,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -153.0,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -151.5,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -151.5,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -151.5,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -150.0,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -150.0,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -150.0,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -148.5,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -148.5,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -148.5,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -147.0,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -147.0,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -147.0,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -145.5,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -145.5,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -145.5,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -144.0,
+        -37.5
+      ],
+      "pack": "r3-mine-west-sorting",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -144.0,
+        10.5
+      ],
+      "pack": "r3-mine-west-warehouse",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -144.0,
+        58.5
+      ],
+      "pack": "r3-mine-west-geology",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -142.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -142.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -142.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -141.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -141.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -141.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -139.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -139.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -139.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -138.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -138.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -138.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -136.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -136.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -136.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -135.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -135.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -135.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -133.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -133.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -133.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -132.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -132.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -132.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -130.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -130.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -130.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -129.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -129.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -129.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -127.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -127.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -127.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -126.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -126.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -126.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -124.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -124.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -124.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -123.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -123.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -123.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -121.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -121.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -121.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -120.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Tee",
+      "yaw": 180
+    },
+    {
+      "position": [
+        -120.0,
+        -36.0
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -34.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -33.0
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -31.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -30.0
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -28.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -27.0
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -25.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -24.0
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -22.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -21.0
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -19.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -18.0
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -16.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -15.0
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -13.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -12.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -9.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -7.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -6.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -4.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -3.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        -1.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        0.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        1.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        3.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        4.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        6.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        7.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        9.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Cross",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        12.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        13.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        15.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        16.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        18.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        19.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        21.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        22.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        24.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        25.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        27.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        28.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        30.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        31.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        33.0
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        34.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        36.0
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        37.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        39.0
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        40.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        42.0
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        43.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        45.0
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        46.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        48.0
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        49.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        51.0
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        52.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        54.0
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        55.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        57.0
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -120.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Tee",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -118.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -118.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -118.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -117.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -117.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -117.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -115.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -115.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -115.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -114.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -114.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -114.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -112.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -112.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -112.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -111.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -111.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -111.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -109.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -109.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -109.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -108.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -108.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -108.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -106.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -106.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -106.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -105.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -105.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -105.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -103.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -103.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -103.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -102.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -102.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -102.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -100.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -100.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -100.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -99.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -99.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -99.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -97.5,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -97.5,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -97.5,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -96.0,
+        -37.5
+      ],
+      "pack": "r3-mine-repair-0-0-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -96.0,
+        10.5
+      ],
+      "pack": "r3-mine-warehouse-0-1-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -96.0,
+        58.5
+      ],
+      "pack": "r3-mine-deep-stope-0-2-extended",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -94.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -94.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -94.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -93.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -93.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -93.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -91.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -91.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -91.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -90.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -90.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -90.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -88.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -88.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -88.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -87.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -87.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -87.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -85.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -85.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -85.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -84.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -84.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -84.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -82.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -82.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -82.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -81.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -81.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -81.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -79.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -79.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -79.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -78.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -78.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -78.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -76.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -76.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -76.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -75.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -75.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -75.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -73.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -73.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -73.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -72.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Tee",
+      "yaw": 180
+    },
+    {
+      "position": [
+        -72.0,
+        -36.0
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -34.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -33.0
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -31.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -30.0
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -28.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -27.0
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -25.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -24.0
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -22.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -21.0
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -19.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -18.0
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -16.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -15.0
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -13.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -12.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -9.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -7.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -6.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -4.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -3.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        -1.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        0.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        1.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        3.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        4.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        6.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        7.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        9.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Cross",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        12.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        13.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        15.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        16.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        18.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        19.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        21.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        22.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        24.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        25.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        27.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        28.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        30.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        31.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        33.0
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        34.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        36.0
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        37.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        39.0
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        40.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        42.0
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        43.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        45.0
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        46.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        48.0
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        49.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        51.0
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        52.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        54.0
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        55.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        57.0
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -72.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Tee",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -70.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -70.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -70.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -69.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -69.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -69.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -67.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -67.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -67.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -66.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -66.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -66.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -64.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -64.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -64.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -63.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -63.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -63.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -61.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -61.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -61.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -60.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -60.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -60.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -58.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -58.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -58.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -57.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -57.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -57.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -55.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -55.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -55.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -54.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -54.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -54.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -52.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -52.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -52.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -51.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -51.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -51.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -49.5,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -49.5,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -49.5,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -48.0,
+        -37.5
+      ],
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -48.0,
+        10.5
+      ],
+      "pack": "r2-mine-gold-1-1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -48.0,
+        58.5
+      ],
+      "pack": "r2-mine-geology-1-2",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -46.5,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -46.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -46.5,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -45.0,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -45.0,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -45.0,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -43.5,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -43.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -43.5,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -42.0,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -42.0,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -42.0,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -40.5,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -40.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -40.5,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -39.0,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -39.0,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -39.0,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -37.5,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -37.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -37.5,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -36.0,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -36.0,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -36.0,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -34.5,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -34.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -34.5,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -33.0,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -33.0,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -33.0,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -31.5,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -31.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -31.5,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -30.0,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -30.0,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -30.0,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -28.5,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -28.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -28.5,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -27.0,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -27.0,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -27.0,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -25.5,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -25.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -25.5,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -24.0,
+        -37.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Curve",
+      "yaw": 180
+    },
+    {
+      "position": [
+        -24.0,
+        -36.0
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -34.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -33.0
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -31.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -30.0
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -28.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -27.0
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -25.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -24.0
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -22.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -21.0
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -19.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -18.0
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -16.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -15.0
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -13.5
+      ],
+      "pack": "r2-mine-rest-2-0",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -12.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -9.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -7.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -6.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -4.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -3.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        -1.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        0.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        1.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        3.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        4.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        6.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        7.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        9.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Cross",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        12.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        13.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        15.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        16.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        18.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        19.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        21.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        22.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        24.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        25.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        27.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        28.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        30.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        31.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        33.0
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        34.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        36.0
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        37.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        39.0
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        40.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        42.0
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        43.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        45.0
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        46.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        48.0
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        49.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        51.0
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        52.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        54.0
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        55.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        57.0
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        -24.0,
+        58.5
+      ],
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "ports": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "source": "Overlay_Track_Curve",
+      "yaw": -90
+    },
+    {
+      "position": [
+        -22.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -21.0,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -19.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -18.0,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -16.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -15.0,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -13.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -12.0,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -10.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -9.0,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -7.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -6.0,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -4.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -3.0,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        -1.5,
+        10.5
+      ],
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        0.0,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        1.5,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        3.0,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        4.5,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        6.0,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        7.5,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        9.0,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Tee",
+      "yaw": -180
+    },
+    {
+      "position": [
+        9.0,
+        12.0
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        9.0,
+        13.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        9.0,
+        15.0
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          0,
+          -1
+        ]
+      ],
+      "source": "Overlay_Track_End",
+      "yaw": 0
+    },
+    {
+      "position": [
+        10.5,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        12.0,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        13.5,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        15.0,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        16.5,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        18.0,
+        9.0
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_End",
+      "yaw": -180
+    },
+    {
+      "position": [
+        18.0,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Tee",
+      "yaw": 0
+    },
+    {
+      "position": [
+        19.5,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        21.0,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        22.5,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        24.0,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        25.5,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        27.0,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        28.5,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 90
+    },
+    {
+      "position": [
+        30.0,
+        4.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_End",
+      "yaw": -180
+    },
+    {
+      "position": [
+        30.0,
+        6.0
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        30.0,
+        7.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        30.0,
+        9.0
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Overlay_Track_Straight",
+      "yaw": 0
+    },
+    {
+      "position": [
+        30.0,
+        10.5
+      ],
+      "pack": "mine-m1",
+      "ports": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "source": "Overlay_Track_Curve",
+      "yaw": -90
+    }
+  ]
+}

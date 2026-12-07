@@ -1,0 +1,58 @@
+SITE candidate-x01 {"edgeGap":0.00006609046235252626,"nativeNeighborGap":0.0003146209127682203,"minWidth":525.0748267299305,"maxResidual":80.16212346375687,"maxSlopeDegrees":51.30014317596639,"minTriangleAreaM2":0.005694470894013648,"vertices":30720,"triangles":57600,"bytes":1082904,"nativePatches":160,"retainedConstructionPatches":0}
+SEAMS candidate-x01 {"inner":0.000017437483219160353,"outer":0.0002686863881535828,"chart":1.7462298274040222e-10,"centroids":2.537213116616868e-10,"steepRejected":1,"tiles":64,"poiCount":3,"meshHash":"5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102","sourceDigest":"98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947"}
+SITE candidate-x02 {"edgeGap":0.00004381304550092862,"nativeNeighborGap":0.00024184398316294038,"minWidth":491.37899958833157,"maxResidual":52.6259636945324,"maxSlopeDegrees":52.974581879700395,"minTriangleAreaM2":0.009503392620196276,"vertices":32768,"triangles":61440,"bytes":1155096,"nativePatches":184,"retainedConstructionPatches":0}
+SEAMS candidate-x02 {"inner":0.000019704310521015744,"outer":0.00015892728697508574,"chart":1.4257906835893972e-10,"centroids":1.863554421996479e-10,"steepRejected":1,"tiles":64,"poiCount":4,"meshHash":"2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5","sourceDigest":"d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c"}
+SITE candidate-x03 {"edgeGap":0.0000650620843700143,"nativeNeighborGap":0.00015983994546193636,"minWidth":521.9859889889167,"maxResidual":18.0019773573149,"maxSlopeDegrees":12.349682169480893,"minTriangleAreaM2":0.004956088490757793,"vertices":30720,"triangles":57600,"bytes":1082904,"nativePatches":160,"retainedConstructionPatches":0}
+SEAMS candidate-x03 {"inner":0.00001810582286032641,"outer":0.00013253645738586783,"chart":1.0081862609186659e-10,"centroids":2.1779312442370812e-10,"steepRejected":0,"tiles":64,"poiCount":3,"meshHash":"66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd","sourceDigest":"e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03"}
+SITE candidate-x04 {"edgeGap":0.000052977756946121497,"nativeNeighborGap":0.00015304108508875622,"minWidth":490.15331174956407,"maxResidual":30.910633366613183,"maxSlopeDegrees":17.603126142289295,"minTriangleAreaM2":0.003800426672391045,"vertices":32768,"triangles":61440,"bytes":1155096,"nativePatches":184,"retainedConstructionPatches":0}
+SEAMS candidate-x04 {"inner":0.000020655901314166603,"outer":0.00013902690261602402,"chart":1.4257906835893972e-10,"centroids":1.863554421996479e-10,"steepRejected":0,"tiles":64,"poiCount":4,"meshHash":"7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a","sourceDigest":"51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e"}
+SITE candidate-x05 {"edgeGap":0.00006669771108815227,"nativeNeighborGap":0.00013138897496428647,"minWidth":521.251366567119,"maxResidual":49.78592623141594,"maxSlopeDegrees":51.37631201696879,"minTriangleAreaM2":0.005671057039307925,"vertices":30720,"triangles":57600,"bytes":1082904,"nativePatches":160,"retainedConstructionPatches":0}
+SEAMS candidate-x05 {"inner":0.000018087259206182056,"outer":0.00010492041474208236,"chart":1.333705060811434e-10,"centroids":2.1779312442370812e-10,"steepRejected":10,"tiles":64,"poiCount":3,"meshHash":"242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561","sourceDigest":"f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b"}
+SITE candidate-x06 {"edgeGap":0.000061005294544323105,"nativeNeighborGap":0.00008327795802492921,"minWidth":489.48430809206116,"maxResidual":9.94740916567389,"maxSlopeDegrees":32.75013452703948,"minTriangleAreaM2":0.0006313534493074258,"vertices":32768,"triangles":61440,"bytes":1155096,"nativePatches":184,"retainedConstructionPatches":0}
+SEAMS candidate-x06 {"inner":0.0000188973741808207,"outer":0.00007730844663456082,"chart":1.7462298274040222e-10,"centroids":1.863554421996479e-10,"steepRejected":0,"tiles":64,"poiCount":4,"meshHash":"19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e","sourceDigest":"814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd"}
+✔ actual D chart + native transition candidate-x01 (7765.8492ms)
+✔ actual D chart + native transition candidate-x02 (6362.454ms)
+✔ actual D chart + native transition candidate-x03 (6123.7727ms)
+✔ actual D chart + native transition candidate-x04 (6656.4529ms)
+✔ actual D chart + native transition candidate-x05 (5909.8519ms)
+✔ actual D chart + native transition candidate-x06 (6984.0708ms)
+C17 red-gravel corner 0 edge 0.00010735741372464284 unit normal error 3.271644277713648e-8 min radial dot 0.889114884641223 patch bytes 167476
+C17 floating-garden corner 0 edge 0.00008532680145447659 unit normal error 2.981272562152526e-8 min radial dot 0.9937057401766969 patch bytes 167476
+C17 silent-signal corner 0 edge 0.00004449222693087123 unit normal error 3.2046135078900306e-8 min radial dot 0.9360384188837207 patch bytes 167476
+✔ canonical actual triangle normal and multi-edge stitch on each authored planet (164.458ms)
+landform inertialref red-gravel contrast M 39.238736152648926 global edge M 0.02209708691207961 paired 124
+landform cosmos red-gravel contrast M 39.0458984375 global edge M 0.02209708691207961 paired 124
+landform inertialref floating-garden contrast M 13.04693603515625 global edge M 0.02209708691207961 paired 124
+landform cosmos floating-garden contrast M 13.273681640625 global edge M 0.02209708691207961 paired 124
+landform inertialref silent-signal contrast M 40.87274932861328 global edge M 0.02209708691207961 paired 124
+landform cosmos silent-signal contrast M 43.6343994140625 global edge M 0.02209708691207961 paired 124
+✔ six-face cube edges and matched authored landforms (657.7ms)
+✔ all fixed source blobs and WASM payload remain exact, offline (199.6415ms)
+stitched edge max M red-gravel 0.00008552126669262385 0.0001355036028602173
+stitched edge max M floating-garden 0.00008382591780310338 0.00007428557613640102
+stitched edge max M silent-signal 0.00004197666499196041 0.00002178713473633962
+legacy-ground alien-red-landing 88.24602508544922 88.24602508544922
+legacy-ground alien-red-quarry 75.8570556640625 72.24725341796875
+legacy-ground alien-garden-dome 42.52898406982422 42.352787017822266
+legacy-ground alien-garden-isles 57.8808708190918 57.13731384277344
+legacy-ground alien-signal-relay 42.08064651489258 41.425689697265625
+legacy-ground alien-signal-observatory 52.33842468261719 52.13751220703125
+✔ fixed real WASM and TS produce finite deterministic tiles for three matched profiles (397.0465ms)
+✔ actual mixed-LOD edge converges to emitted coarse segment and maintains support (160.6982ms)
+✔ cache eviction, parent retention and no far/unready support (44.0993ms)
+✔ six old domains remain in exact original local triangle provider; new sphere is denied (45.0787ms)
+worker cosmos red-gravel cold roundtrip 541.89 warm roundtrip 0.59
+worker inertialref red-gravel cold roundtrip 93.51 warm roundtrip 0.58
+worker cosmos floating-garden cold roundtrip 10.46 warm roundtrip 0.53
+worker inertialref floating-garden cold roundtrip 322.83 warm roundtrip 0.39
+worker cosmos silent-signal cold roundtrip 10.78 warm roundtrip 0.51
+worker inertialref silent-signal cold roundtrip 70.11 warm roundtrip 1.28
+✔ actual separate worker returns transfer arrays and retains cache on second request (1308.1153ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41254.1157

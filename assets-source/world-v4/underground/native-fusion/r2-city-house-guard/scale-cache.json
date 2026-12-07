@@ -1,0 +1,16 @@
+{
+  "key": "7dbe19d17a1f0561e3935c7eac37d90d784be6b71614401415e0a3b1cc55f0a9",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r2-city-house-guard/door-leaf-lod0-132996aed9d6.glb": "132996aed9d644e71e7a1190703ca10219f4c0b8ee275c1fd390a8dfb72596c1",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-guard/door-leaf.collider.json": "447bfc4c2db19febe67edcfa288b34081b66747a4ed641625c69208e2bcfd880",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-guard/facade-lod0-f015b83cf00b.glb": "f015b83cf00b0ab2be04dd668bb7a2c2e8a2e263b6c1d8d737fd0377a64f023d",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-guard/facade.collider.json": "6e3e2c46a9fbc4fc5397308a68e3cf486976c829ffac576f3291686d7a78d642",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-guard/interior-lod0-52dffcd62ab2.glb": "52dffcd62ab2ed0db838db6bd9e933e3e50c69f171b823beffe5ce4edd31de2f",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-guard/interior-lod1-cf85fad4f12f.glb": "cf85fad4f12fd2998dc25ed693c2b479258facfbaf039ce02334c33c1af5bdbe",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-guard/interior.collider.json": "2278977f48234776d1511ce49d2e45626c73afb58a1cfd29584ea7d260cb01c9",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-guard/porch-lod0-35503766e2c6.glb": "35503766e2c6ffa6c063256ab37fa4ec704e9f82c3e86cacb29417156d2411b1",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-guard/porch.collider.json": "846d25bf0984945e9c609b9653348a5dcfc6e4709d10f7ccdc5e5777eaee0e13",
+    "public/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack-0527ce9b7257.glb": "0527ce9b72577e5029150b53ec10b31c941db2339704e022887f454388245403",
+    "public/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack.collider.json": "491e6fb4c091f54c326c066852a4c81878b504b68b1aa338b5f09353102e5e25"
+  }
+}

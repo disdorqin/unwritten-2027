@@ -1,0 +1,30 @@
+{
+  "candidateOnly": true,
+  "selection": "city-r5",
+  "chunks": [
+    "uw.c.connected.r3-city-west-trade",
+    "uw.c.connected.r3-city-west-trade-house-0",
+    "uw.c.connected.r3-city-west-trade-house-1"
+  ],
+  "packs": [
+    "r5b-city-west-trade",
+    "r5-city-house-bath",
+    "r5-city-house-workshop"
+  ],
+  "cameraEyeLocal": [
+    20,
+    23,
+    2.15
+  ],
+  "cameraTargetLocal": [
+    24,
+    34,
+    3.4
+  ],
+  "actualImportedMeshes": 80,
+  "previewOnlyFill": true,
+  "sha256": "478502bdd5e142fc2b94b451781b0aadbd9dc123f58bd3eb55ce2a39f0640b71",
+  "mean": 42.944813368055556,
+  "std": 32.58317112211693,
+  "scope": "real CPU GLB render; not game screenshot"
+}

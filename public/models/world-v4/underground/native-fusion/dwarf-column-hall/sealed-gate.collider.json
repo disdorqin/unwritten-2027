@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.sealed-gate",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        21.6,
+        0.0,
+        -21.8
+      ],
+      "max": [
+        24.0,
+        6.4,
+        -21.4
+      ]
+    },
+    {
+      "min": [
+        24.0,
+        0.0,
+        -21.8
+      ],
+      "max": [
+        26.4,
+        6.4,
+        -21.4
+      ]
+    }
+  ]
+}

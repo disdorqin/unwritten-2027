@@ -1,0 +1,266 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 1742,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 12930,
+    "byType": {
+      "support": 2586,
+      "headroom": 2586,
+      "sweep": 7758
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r4-legacy-mouth-palace.shell.ceiling.i00"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r4-legacy-mouth-palace.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r4-legacy-mouth-palace.shell.lamps.i00"
+    ],
+    "ornament": [
+      "uw.c.native-fusion.r4-legacy-mouth-palace.shell.ornament.i00",
+      "uw.c.native-fusion.r4-legacy-mouth-palace.native.004",
+      "uw.c.native-fusion.r4-legacy-mouth-palace.native.005",
+      "uw.c.native-fusion.r4-legacy-mouth-palace.native.006",
+      "uw.c.native-fusion.r4-legacy-mouth-palace.native.007"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r4-legacy-mouth-palace.shell.wall-E.i00"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r4-legacy-mouth-palace.shell.wall-N.i00"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r4-legacy-mouth-palace.shell.wall-S.i00"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r4-legacy-mouth-palace.shell.wall-W.i00"
+    ],
+    "workroom-partition": [
+      "uw.c.native-fusion.r4-legacy-mouth-palace.shell.workroom-partition.i00"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r4-legacy-mouth-palace.native.000",
+      "uw.c.native-fusion.r4-legacy-mouth-palace.native.001",
+      "uw.c.native-fusion.r4-legacy-mouth-palace.native.002",
+      "uw.c.native-fusion.r4-legacy-mouth-palace.native.003"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/ceiling-lod0-27a83f25f442.glb",
+          "file": "ceiling-lod0-27a83f25f442.glb",
+          "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/ceiling-lod0-27a83f25f442.glb",
+          "file": "ceiling-lod0-27a83f25f442.glb",
+          "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/floor-lod0-09f237f64720.glb",
+          "file": "floor-lod0-09f237f64720.glb",
+          "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/floor-lod0-09f237f64720.glb",
+          "file": "floor-lod0-09f237f64720.glb",
+          "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "ornament",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/ornament-lod0-25f3a7de2a23.glb",
+          "file": "ornament-lod0-25f3a7de2a23.glb",
+          "sha256": "25f3a7de2a23e897c3b8228e2432721360839cbf4b18a924a3785ae88a06a4dd",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26008
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/ornament-lod0-25f3a7de2a23.glb",
+          "file": "ornament-lod0-25f3a7de2a23.glb",
+          "sha256": "25f3a7de2a23e897c3b8228e2432721360839cbf4b18a924a3785ae88a06a4dd",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26008
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-E-lod0-1d953750d6ce.glb",
+          "file": "wall-E-lod0-1d953750d6ce.glb",
+          "sha256": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-E-lod0-1d953750d6ce.glb",
+          "file": "wall-E-lod0-1d953750d6ce.glb",
+          "sha256": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-N-lod0-796036f8f4e5.glb",
+          "file": "wall-N-lod0-796036f8f4e5.glb",
+          "sha256": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-N-lod0-796036f8f4e5.glb",
+          "file": "wall-N-lod0-796036f8f4e5.glb",
+          "sha256": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-S-lod0-e8c3f7c365c7.glb",
+          "file": "wall-S-lod0-e8c3f7c365c7.glb",
+          "sha256": "e8c3f7c365c7886e9a7965b3ddaf38cda5760730fd8fe21f322f17bfc523cf55",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-S-lod0-e8c3f7c365c7.glb",
+          "file": "wall-S-lod0-e8c3f7c365c7.glb",
+          "sha256": "e8c3f7c365c7886e9a7965b3ddaf38cda5760730fd8fe21f322f17bfc523cf55",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-W-lod0-c203d674811d.glb",
+          "file": "wall-W-lod0-c203d674811d.glb",
+          "sha256": "c203d674811d7171f45d54c1378c9ece5e2f9216f621fa419a6dd8902ee3b8e8",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5672
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-W-lod0-c203d674811d.glb",
+          "file": "wall-W-lod0-c203d674811d.glb",
+          "sha256": "c203d674811d7171f45d54c1378c9ece5e2f9216f621fa419a6dd8902ee3b8e8",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5672
+        }
+      ]
+    },
+    {
+      "region": "workroom-partition",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/workroom-partition-lod0-10a2dea681e0.glb",
+          "file": "workroom-partition-lod0-10a2dea681e0.glb",
+          "sha256": "10a2dea681e03fc41eeeca56ea172ec26314bd072385e8fb36f38e5e61d15870",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6876
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/workroom-partition-lod0-10a2dea681e0.glb",
+          "file": "workroom-partition-lod0-10a2dea681e0.glb",
+          "sha256": "10a2dea681e03fc41eeeca56ea172ec26314bd072385e8fb36f38e5e61d15870",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6876
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 2,
+  "nativeInstances": 8,
+  "nativeInstanceTriangles": 4560,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

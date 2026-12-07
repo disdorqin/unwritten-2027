@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r4-mine-return-elbow.shell.walls",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        3.4,
+        0,
+        -4.2
+      ],
+      "max": [
+        3.72,
+        3.8,
+        0
+      ]
+    },
+    {
+      "min": [
+        0,
+        0,
+        -4.52
+      ],
+      "max": [
+        3.4,
+        3.8,
+        -4.2
+      ]
+    },
+    {
+      "min": [
+        -0.32,
+        0,
+        -0.8
+      ],
+      "max": [
+        0,
+        3.8,
+        0
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

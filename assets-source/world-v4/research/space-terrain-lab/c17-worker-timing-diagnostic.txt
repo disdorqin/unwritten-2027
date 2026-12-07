@@ -1,0 +1,15 @@
+worker cosmos red-gravel cold roundtrip 472.22 warm roundtrip 0.33 separate hash verification 13.16
+worker inertialref red-gravel cold roundtrip 96.34 warm roundtrip 0.24 separate hash verification 10.72
+worker cosmos floating-garden cold roundtrip 11.41 warm roundtrip 0.19 separate hash verification 10.32
+worker inertialref floating-garden cold roundtrip 344.91 warm roundtrip 0.29 separate hash verification 11.92
+worker cosmos silent-signal cold roundtrip 12.32 warm roundtrip 0.34 separate hash verification 12.22
+worker inertialref silent-signal cold roundtrip 87.45 warm roundtrip 0.17 separate hash verification 12.79
+✔ actual separate worker returns transfer arrays and retains cache on second request (1738.6805ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2387.3192

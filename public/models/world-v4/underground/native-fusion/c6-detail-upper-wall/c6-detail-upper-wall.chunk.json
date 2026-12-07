@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.c6-detail-upper-wall",
+  "domainId": "underground/warrior-city",
+  "bounds": {
+    "min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      24.41,
+      21.975,
+      6.775
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c6-detail-upper-wall.shell.parapet-coping",
+      "owner": "C",
+      "revision": "0b996e8be11c8247",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c6-detail-upper-wall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-coping-lod0-0b996e8be11c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-coping-lod0-0b996e8be11c.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            5.59,
+            19.735,
+            4.38
+          ],
+          "max": [
+            24.41,
+            20.165,
+            4.52
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-coping.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c6-detail-upper-wall.shell.parapet-relief",
+      "owner": "C",
+      "revision": "f9136614f7331748",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c6-detail-upper-wall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-relief-lod0-f9136614f733.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-relief-lod0-f9136614f733.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            5.8,
+            19.775,
+            3.51
+          ],
+          "max": [
+            24.2,
+            19.845,
+            3.99
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-relief.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c6-detail-upper-wall.shell.rear-pilaster",
+      "owner": "C",
+      "revision": "81a601ea782c1683",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c6-detail-upper-wall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/rear-pilaster-lod0-81a601ea782c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/rear-pilaster-lod0-81a601ea782c.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            7.07,
+            21.125,
+            3.25
+          ],
+          "max": [
+            22.93,
+            21.975,
+            6.775
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/rear-pilaster.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c6-detail-upper-wall.shell.sconce",
+      "owner": "C",
+      "revision": "b3d15894c7fe6aff",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c6-detail-upper-wall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/sconce-lod0-b3d15894c7fe.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/sconce-lod0-b3d15894c7fe.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            7.375,
+            20.785,
+            4.595
+          ],
+          "max": [
+            22.625,
+            21.2,
+            4.955
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c6-detail-upper-wall/sconce.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.c6-detail-upper-wall.shell.parapet-coping.i00",
+      "assetId": "uw.c.native-fusion.c6-detail-upper-wall.shell.parapet-coping",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c6-detail-upper-wall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c6-detail-upper-wall.shell.parapet-relief.i00",
+      "assetId": "uw.c.native-fusion.c6-detail-upper-wall.shell.parapet-relief",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c6-detail-upper-wall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c6-detail-upper-wall.shell.rear-pilaster.i00",
+      "assetId": "uw.c.native-fusion.c6-detail-upper-wall.shell.rear-pilaster",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c6-detail-upper-wall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c6-detail-upper-wall.shell.sconce.i00",
+      "assetId": "uw.c.native-fusion.c6-detail-upper-wall.shell.sconce",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c6-detail-upper-wall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "primitivesBefore": 20,
+  "primitivesAfter": 4,
+  "triangles": 2410,
+  "bytes": 303576,
+  "sha256": "4f02b053c441623b37163809425031013045294dd48fcdf41731c70aed52eae6",
+  "boundsRender": [
+    [
+      0.0,
+      -0.75,
+      -48.23249816894531
+    ],
+    [
+      48.0,
+      7.5,
+      -47.54999923706055
+    ]
+  ],
+  "scene": "r4-river-east-pump",
+  "region": "wall-N",
+  "dependencyHash": "8b4d543b672993d37782a688f3b281554e6ccc3f995aaa6fd2fe838b6ba4d331",
+  "uri": "/models/world-v4/underground/r5-hlod/r4-river-east-pump/wall-N.glb",
+  "replaces": [
+    "uw.c.native-fusion.r4-river-east-pump.shell.wall-N.i00",
+    "uw.c.native-fusion.r4-river-east-pump.native.030",
+    "uw.c.native-fusion.r4-river-east-pump.native.031",
+    "uw.c.native-fusion.r4-river-east-pump.native.032",
+    "uw.c.native-fusion.r4-river-east-pump.native.033",
+    "uw.c.native-fusion.r4-river-east-pump.native.034",
+    "uw.c.native-fusion.r4-river-east-pump.native.035",
+    "uw.c.native-fusion.r4-river-east-pump.native.036",
+    "uw.c.native-fusion.r4-river-east-pump.native.037",
+    "uw.c.native-fusion.r4-river-east-pump.native.038"
+  ],
+  "candidateOnly": true,
+  "scope": "exact static structural alternative; no UV2 or authority",
+  "collision": "independent original S remains selected"
+}

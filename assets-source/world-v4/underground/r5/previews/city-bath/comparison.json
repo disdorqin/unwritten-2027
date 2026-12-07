@@ -1,0 +1,56 @@
+{
+  "before": {
+    "candidateOnly": true,
+    "selection": "city-r4",
+    "chunks": [
+      "uw.c.connected.r3-city-west-trade-house-0"
+    ],
+    "packs": [
+      "r2-city-house-bath"
+    ],
+    "cameraEyeLocal": [
+      4.5,
+      1.0,
+      1.65
+    ],
+    "cameraTargetLocal": [
+      2,
+      6.1,
+      0.8
+    ],
+    "actualImportedMeshes": 8,
+    "previewOnlyFill": true,
+    "sha256": "f3c5befacafe80c0fdf8e16646d158bf782338e4a88893a4e496fff9c74c4807",
+    "mean": 142.65657291666668,
+    "std": 43.818232215655385,
+    "scope": "real CPU GLB render; not game screenshot"
+  },
+  "after": {
+    "candidateOnly": true,
+    "selection": "city-r5",
+    "chunks": [
+      "uw.c.connected.r3-city-west-trade-house-0"
+    ],
+    "packs": [
+      "r5-city-house-bath"
+    ],
+    "cameraEyeLocal": [
+      4.5,
+      1.0,
+      1.65
+    ],
+    "cameraTargetLocal": [
+      2,
+      6.1,
+      0.8
+    ],
+    "actualImportedMeshes": 18,
+    "previewOnlyFill": true,
+    "sha256": "45384255d09fc41aaea6ba42bfb9b6db348f5e839e2b66ca0144a7d701b39784",
+    "mean": 139.03256163194445,
+    "std": 45.4333661918732,
+    "scope": "real CPU GLB render; not game screenshot"
+  },
+  "comparisonSha256": "4e90a237365ccf8778e2492d1cadd1ccefab104d90371486b8001bf2d0e1b0db",
+  "scope": "matched CPU preview; original scene lamps and actual asset differences; not runtime"
+}

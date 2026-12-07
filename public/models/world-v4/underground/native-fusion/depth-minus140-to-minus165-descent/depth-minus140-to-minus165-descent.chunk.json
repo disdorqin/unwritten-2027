@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.depth-minus140-to-minus165-descent",
+  "domainId": "underground/link/minus140-to-minus165",
+  "bounds": {
+    "min": [
+      -2.02,
+      0.0,
+      -1.53
+    ],
+    "max": [
+      2.02,
+      6.5,
+      3.775
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+      "owner": "C",
+      "revision": "ba00bbcf85934044",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk-lod0-ba00bbcf8593.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk-lod0-ba00bbcf8593.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -2.02,
+            0.0,
+            -1.53
+          ],
+          "max": [
+            2.02,
+            6.5,
+            3.775
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+      "owner": "C",
+      "revision": "d638a7c7327cf8b5",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_Set_Lamp",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -1.5,
+            -0.12999999523162842,
+            -0.03236372396349907
+          ],
+          "max": [
+            1.5,
+            0.12999999523162842,
+            2.609999895095825
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+      "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+      "domainId": "underground/link/minus140-to-minus165",
+      "chunkId": "uw.c.native-fusion.depth-minus140-to-minus165-descent",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+      "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+      "domainId": "underground/link/minus140-to-minus165",
+      "chunkId": "uw.c.native-fusion.depth-minus140-to-minus165-descent",
+      "transform": {
+        "position": [
+          0.0,
+          3.25,
+          -0.75
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.11,
+          1.3218390804597702,
+          1
+        ]
+      }
+    }
+  ]
+}

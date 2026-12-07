@@ -1,0 +1,435 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "pinnedAB": "1bfc9764cef2a6a4c180a1b2202d2cd39c8f7132",
+  "latestAB": "b03aed6d78d0febe010fd6468917fb0219b4106d",
+  "sources": [
+    {
+      "path": "src/client/engine/physics/support.ts",
+      "pinnedSha256": "ab22097b26554962ffb6d73a5d984ce3cf1808844a2e52d62ce035e4900fdbe2",
+      "latestEqual": false
+    },
+    {
+      "path": "src/client/engine/player/walk-sim.ts",
+      "pinnedSha256": "38affe1c1c85dfb05100be94224e3547b02dbbc369586c310d04240e383fddc7",
+      "latestEqual": true
+    },
+    {
+      "path": "src/client/engine/physics/collision-sidecar.ts",
+      "pinnedSha256": "bba9be7dada7a5827a647232d10f5afe13bf2564c4aece59ab2797629453fe86",
+      "latestEqual": true
+    },
+    {
+      "path": "src/shared/world-v4/coordinates.ts",
+      "pinnedSha256": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16",
+      "latestEqual": true
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts",
+      "pinnedSha256": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3",
+      "latestEqual": true
+    }
+  ],
+  "fixtures": [
+    {
+      "instanceId": "c10-lit-r2-gallery-brazier-0",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "worldPosition": [
+        536.3063712308832,
+        337.61416427855073,
+        -154.9
+      ],
+      "railTop": 4.1,
+      "blocker": "c10-lit-r2-gallery-brazier-0:uw.c.native-vki.prop-brazier-dwarf:block:0",
+      "seat": true,
+      "withinRail": true,
+      "solid": true,
+      "sourceSha256": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+      "collisionSha256": "4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b"
+    },
+    {
+      "instanceId": "c10-lit-r2-gallery-brazier-1",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "worldPosition": [
+        552.7455899901164,
+        334.15120505469673,
+        -154.9
+      ],
+      "railTop": 4.1,
+      "blocker": "c10-lit-r2-gallery-brazier-1:uw.c.native-vki.prop-brazier-dwarf:block:0",
+      "seat": true,
+      "withinRail": true,
+      "solid": true,
+      "sourceSha256": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+      "collisionSha256": "4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b"
+    },
+    {
+      "instanceId": "c10-lit-r2-gallery-brazier-2",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "worldPosition": [
+        539.3187171944534,
+        332.9940158181912,
+        -154.9
+      ],
+      "railTop": 4.1,
+      "blocker": "c10-lit-r2-gallery-brazier-2:uw.c.native-vki.prop-brazier-dwarf:block:0",
+      "seat": true,
+      "withinRail": true,
+      "solid": true,
+      "sourceSha256": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+      "collisionSha256": "4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b"
+    },
+    {
+      "instanceId": "c10-lit-r2-gallery-brazier-3",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "worldPosition": [
+        548.1254415297569,
+        331.13885909112656,
+        -154.9
+      ],
+      "railTop": 4.1,
+      "blocker": "c10-lit-r2-gallery-brazier-3:uw.c.native-vki.prop-brazier-dwarf:block:0",
+      "seat": true,
+      "withinRail": true,
+      "solid": true,
+      "sourceSha256": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+      "collisionSha256": "4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b"
+    }
+  ],
+  "routes": [
+    {
+      "id": "ground-ring",
+      "pass": true,
+      "frames": 420,
+      "maxHeightError": 0,
+      "blocked": 0,
+      "final": {
+        "east": 542.3100989642838,
+        "north": 325.3635417105677,
+        "height": -159,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      }
+    },
+    {
+      "id": "upper-wall-flat",
+      "pass": true,
+      "frames": 388,
+      "maxHeightError": 0,
+      "blocked": 0,
+      "final": {
+        "east": 535.1222932001807,
+        "north": 344.0974659183152,
+        "height": -156,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      }
+    },
+    {
+      "id": "upper-wall-full-ring",
+      "pass": true,
+      "frames": 606,
+      "maxHeightError": 0,
+      "blocked": 0,
+      "final": {
+        "east": 535.1222932000488,
+        "north": 344.0974659167836,
+        "height": -156,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      }
+    }
+  ],
+  "summary": [
+    {
+      "id": "warehouse",
+      "sourceAssetId": "uw.c.native-fusion.f1-west-warehouse-rooms.shell.store-partitions",
+      "uv2Uri": "/models/world-v4/underground/native-lighting/f1-west-warehouse-rooms-lit-r2/store-partitions-uv2.glb",
+      "textureUri": "/models/world-v4/underground/native-lighting/f1-west-warehouse-rooms-lit-r2/store-partitions-lightmap-linear.png",
+      "uv2Sha256": "f904fb2d87ac1e967946c64620d653515625907a927b1269bd33b4e5d98cd8a9",
+      "textureSha256": "219d17335a339ce1cbd68f455ea8b3ea64b8029c33bd01689d9aaa92798ca475",
+      "priorMetrics": {
+        "mean": 6.967730880555555,
+        "p10": 0.2126,
+        "p50": 2.3529999999999998,
+        "p90": 22.1914,
+        "darkFraction": 0.8283402777777777,
+        "brightFraction": 0.00002777777777777778
+      },
+      "revisionMetrics": {
+        "mean": 28.272723259722216,
+        "p10": 2.9908,
+        "p50": 16.7518,
+        "p90": 76.8,
+        "darkFraction": 0.33085416666666667,
+        "brightFraction": 0.0013819444444444445
+      },
+      "linearScale": 9.262954711914062,
+      "lamps": [
+        {
+          "position": [
+            8.000004768371582,
+            19.3799991607666,
+            2.819999933242798
+          ],
+          "sourceAnchor": [
+            8,
+            19,
+            3.1
+          ],
+          "watts": 850,
+          "color": [
+            1,
+            0.7,
+            0.4
+          ],
+          "kind": "retained-source-lamp"
+        },
+        {
+          "position": [
+            40.000003814697266,
+            19.3799991607666,
+            2.819999933242798
+          ],
+          "sourceAnchor": [
+            40,
+            19,
+            3.1
+          ],
+          "watts": 850,
+          "color": [
+            1,
+            0.7,
+            0.4
+          ],
+          "kind": "retained-source-lamp"
+        },
+        {
+          "position": [
+            8.000004768371582,
+            28.6200008392334,
+            2.819999933242798
+          ],
+          "sourceAnchor": [
+            8,
+            29,
+            3.1
+          ],
+          "watts": 850,
+          "color": [
+            1,
+            0.7,
+            0.4
+          ],
+          "kind": "retained-source-lamp"
+        },
+        {
+          "position": [
+            40.000003814697266,
+            28.6200008392334,
+            2.819999933242798
+          ],
+          "sourceAnchor": [
+            40,
+            29,
+            3.1
+          ],
+          "watts": 850,
+          "color": [
+            1,
+            0.7,
+            0.4
+          ],
+          "kind": "retained-source-lamp"
+        }
+      ]
+    },
+    {
+      "id": "gallery",
+      "sourceAssetId": "uw.c.native-fusion.f1-upper-wall-loop.shell.new-gallery",
+      "uv2Uri": "/models/world-v4/underground/native-lighting/f1-upper-wall-loop-lit-r2/new-gallery-uv2.glb",
+      "textureUri": "/models/world-v4/underground/native-lighting/f1-upper-wall-loop-lit-r2/new-gallery-lightmap-linear.png",
+      "uv2Sha256": "02d6715b5129384b970e09636cba27b6dcde87a0294a1a36e0251e2f860cdd5c",
+      "textureSha256": "16f9738a4b46fe72ee445c3107204ef518078ba6995a2c89a89435919e78f355",
+      "priorMetrics": {
+        "mean": 8.71395116388889,
+        "p10": 1,
+        "p50": 5.8464,
+        "p90": 20.051000000000002,
+        "darkFraction": 0.7396805555555556,
+        "brightFraction": 0
+      },
+      "revisionMetrics": {
+        "mean": 45.5598972111111,
+        "p10": 11.702,
+        "p50": 44.4,
+        "p90": 78.8,
+        "darkFraction": 0.10427083333333333,
+        "brightFraction": 0.000006944444444444445
+      },
+      "linearScale": 8.297237396240234,
+      "lamps": [
+        {
+          "position": [
+            4.099999904632568,
+            13.649999618530273,
+            4.599999904632568
+          ],
+          "sourceAnchor": [
+            4.1,
+            14,
+            4.5
+          ],
+          "watts": 350,
+          "color": [
+            1,
+            0.7,
+            0.4
+          ],
+          "kind": "retained-source-lamp"
+        },
+        {
+          "position": [
+            25.899999618530273,
+            13.649999618530273,
+            4.599999904632568
+          ],
+          "sourceAnchor": [
+            25.9,
+            14,
+            4.5
+          ],
+          "watts": 350,
+          "color": [
+            1,
+            0.7,
+            0.4
+          ],
+          "kind": "retained-source-lamp"
+        },
+        {
+          "position": [
+            6,
+            4.650000095367432,
+            2
+          ],
+          "sourceAnchor": [
+            6,
+            5,
+            1.9
+          ],
+          "watts": 350,
+          "color": [
+            1,
+            0.7,
+            0.4
+          ],
+          "kind": "retained-source-lamp"
+        },
+        {
+          "position": [
+            24,
+            4.650000095367432,
+            2
+          ],
+          "sourceAnchor": [
+            24,
+            5,
+            1.9
+          ],
+          "watts": 350,
+          "color": [
+            1,
+            0.7,
+            0.4
+          ],
+          "kind": "retained-source-lamp"
+        },
+        {
+          "position": [
+            6.6,
+            11.5,
+            4.6
+          ],
+          "sourceAnchor": [
+            6.6,
+            11.5,
+            4.1
+          ],
+          "watts": 550,
+          "color": [
+            1,
+            0.75,
+            0.48
+          ],
+          "kind": "rail-mounted-brazier",
+          "instanceId": "c10-lit-r2-gallery-brazier-0"
+        },
+        {
+          "position": [
+            23.4,
+            11.5,
+            4.6
+          ],
+          "sourceAnchor": [
+            23.4,
+            11.5,
+            4.1
+          ],
+          "watts": 550,
+          "color": [
+            1,
+            0.75,
+            0.48
+          ],
+          "kind": "rail-mounted-brazier",
+          "instanceId": "c10-lit-r2-gallery-brazier-1"
+        },
+        {
+          "position": [
+            10.5,
+            7.6,
+            4.6
+          ],
+          "sourceAnchor": [
+            10.5,
+            7.6,
+            4.1
+          ],
+          "watts": 550,
+          "color": [
+            1,
+            0.75,
+            0.48
+          ],
+          "kind": "rail-mounted-brazier",
+          "instanceId": "c10-lit-r2-gallery-brazier-2"
+        },
+        {
+          "position": [
+            19.5,
+            7.6,
+            4.6
+          ],
+          "sourceAnchor": [
+            19.5,
+            7.6,
+            4.1
+          ],
+          "watts": 550,
+          "color": [
+            1,
+            0.75,
+            0.48
+          ],
+          "kind": "rail-mounted-brazier",
+          "instanceId": "c10-lit-r2-gallery-brazier-3"
+        }
+      ]
+    }
+  ],
+  "scope": "Actual retained and overlay wall S, four existing canonical fixture placements, closed routes. Candidate shader/photometry tuning not installed."
+}

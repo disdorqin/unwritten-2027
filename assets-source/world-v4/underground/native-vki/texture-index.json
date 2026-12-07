@@ -1,0 +1,545 @@
+{
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "license": "CC0-1.0",
+  "resolutionNote": "1024 source raster then native down2; wood 512",
+  "sets": [
+    {
+      "prefix": "T_VKI_CaveRock",
+      "generator": "vki_gen_rockface",
+      "parameters": {
+        "S": 1024,
+        "seed": 95,
+        "T": 1.5,
+        "depth": 0.1,
+        "out_prefix": "T_VKI_CaveRock"
+      },
+      "maps": {
+        "BC": {
+          "uri": "T_VKI_CaveRock_BC.png",
+          "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+          "bytes": 379110,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "N": {
+          "uri": "T_VKI_CaveRock_N.png",
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "R": {
+          "uri": "T_VKI_CaveRock_R.png",
+          "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+          "bytes": 39680,
+          "size": [
+            512,
+            512
+          ]
+        }
+      },
+      "dependencyHash": "2937cf2bcaf675abc350afefbdccdd832690d93486a4f5cb51d0750ccb1990b7"
+    },
+    {
+      "prefix": "T_VKI_CaveTop",
+      "generator": "vki_gen_rocktop",
+      "parameters": {
+        "S": 1024,
+        "seed": 97,
+        "T": 1.2,
+        "depth": 0.012,
+        "out_prefix": "T_VKI_CaveTop"
+      },
+      "maps": {
+        "BC": {
+          "uri": "T_VKI_CaveTop_BC.png",
+          "sha256": "d1be0103fff876115f67f799c6570f6c36e264862007b09bf2b873a1117cdb68",
+          "bytes": 424517,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "N": {
+          "uri": "T_VKI_CaveTop_N.png",
+          "sha256": "ce11410ff273cde9b288a7182ae38928a774ad71e73d5bf63135ba465c0451c0",
+          "bytes": 664062,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "R": {
+          "uri": "T_VKI_CaveTop_R.png",
+          "sha256": "59a1354aaa70925f21a960e939809f0e7be7c4995adeda7db77c2aad97855608",
+          "bytes": 266462,
+          "size": [
+            512,
+            512
+          ]
+        }
+      },
+      "dependencyHash": "ca9e5c23a72ee4ba9ec411424da664beae0185b822fbcd195183bb78f4d9fec7"
+    },
+    {
+      "prefix": "T_VKI_CaveFloor",
+      "generator": "vki_gen_earthfloor",
+      "parameters": {
+        "S": 1024,
+        "seed": 93,
+        "T": 3.0,
+        "depth": 0.03,
+        "rushes": 0.0,
+        "soot": 0.35,
+        "out_prefix": "T_VKI_CaveFloor"
+      },
+      "maps": {
+        "BC": {
+          "uri": "T_VKI_CaveFloor_BC.png",
+          "sha256": "6065d6c5fd3bb73eb8ba81aa767bb566b5b49dc0f6167d6268fa5dc6cd2953a8",
+          "bytes": 300873,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "N": {
+          "uri": "T_VKI_CaveFloor_N.png",
+          "sha256": "73806ae57aac4d3c8b253b70f4aaa584b92a414b44089e06456af352c6e0909f",
+          "bytes": 333113,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "R": {
+          "uri": "T_VKI_CaveFloor_R.png",
+          "sha256": "191ec4ddd84a6a52d38e7744b9c0f0d1722635181499c468ca5d7db75bc100bc",
+          "bytes": 40728,
+          "size": [
+            512,
+            512
+          ]
+        }
+      },
+      "dependencyHash": "be71d3f73c78854e95d29862d0ca74923f104855314e7fcac61e267176174c9b"
+    },
+    {
+      "prefix": "T_VKI_DwarfIn",
+      "generator": "vki_gen_blocks",
+      "parameters": {
+        "S": 1024,
+        "seed": 101,
+        "T": 1.5,
+        "nrow": 3,
+        "blocks": [
+          2,
+          1,
+          2
+        ],
+        "pal": [
+          "S6",
+          "S3"
+        ],
+        "mortar": "#232326",
+        "chip": 0.25,
+        "depth": 0.03,
+        "gap": 0.0032,
+        "wjit": 0.1,
+        "min_sep": 0.3,
+        "tone": 0.62,
+        "mtone": 1.0,
+        "cham_m": 0.02,
+        "dnoise": 0.0015,
+        "dfmax": 10,
+        "rows": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "vrange": [
+          0.86,
+          1.06
+        ],
+        "warm_amp": 0.6,
+        "out_prefix": "T_VKI_DwarfIn"
+      },
+      "maps": {
+        "BC": {
+          "uri": "T_VKI_DwarfIn_BC.png",
+          "sha256": "75b793c2b9e9318d344c4ecc40621401d2e85aae822b8fb0444c47589aa46b67",
+          "bytes": 173058,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "N": {
+          "uri": "T_VKI_DwarfIn_N.png",
+          "sha256": "31492ca5bc8b7127c6777dae771f794d757be5957a62e02cb7a18fc41a3589d1",
+          "bytes": 282419,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "R": {
+          "uri": "T_VKI_DwarfIn_R.png",
+          "sha256": "9b9046b5f8dfa5453de6561a58803f89f468aaaf97bddadec7bf6cced05f31c9",
+          "bytes": 250619,
+          "size": [
+            512,
+            512
+          ]
+        }
+      },
+      "dependencyHash": "f8eb6f84882edad98669afa3fd17dfb4d6dd18f05e5e74ff16c5b3cf7fa2784b"
+    },
+    {
+      "prefix": "T_VKI_DwarfFloor",
+      "generator": "vki_gen_dwarffloor",
+      "parameters": {
+        "S": 1024,
+        "out_prefix": "T_VKI_DwarfFloor"
+      },
+      "maps": {
+        "BC": {
+          "uri": "T_VKI_DwarfFloor_BC.png",
+          "sha256": "c5c30f7ab6243c8aa53fad6b5f908de0f85763bacb6f1a5c69258f22c6511a90",
+          "bytes": 391200,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "N": {
+          "uri": "T_VKI_DwarfFloor_N.png",
+          "sha256": "56d54395161be78916c5ce86cd5fae11f054539c32d3d3927a998022d1cb1d2c",
+          "bytes": 29788,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "R": {
+          "uri": "T_VKI_DwarfFloor_R.png",
+          "sha256": "af4d4affad7feb9f81e6ac1527c1c2b18a4806edfb33c88e6e01cef20224c5cc",
+          "bytes": 278805,
+          "size": [
+            512,
+            512
+          ]
+        }
+      },
+      "dependencyHash": "8e369b82041fbafa1003c497f8bb74f1da7de5faadcd376add37c78f213cb036"
+    },
+    {
+      "prefix": "T_VKI_DwarfFlag",
+      "generator": "vki_gen_blocks",
+      "parameters": {
+        "S": 1024,
+        "seed": 121,
+        "T": 3.0,
+        "nrow": 4,
+        "blocks": [
+          2,
+          3,
+          2,
+          3
+        ],
+        "pal": [
+          "S6",
+          "S3"
+        ],
+        "mortar": "#26272A",
+        "chip": 0.12,
+        "depth": 0.02,
+        "gap": 0.0026,
+        "wjit": 0.12,
+        "min_sep": 0.3,
+        "tone": 0.76,
+        "mtone": 1.0,
+        "cham_m": 0.015,
+        "dnoise": 0.0012,
+        "dfmax": 8,
+        "vrange": [
+          0.9,
+          1.05
+        ],
+        "warm_amp": 0.4,
+        "out_prefix": "T_VKI_DwarfFlag"
+      },
+      "maps": {
+        "BC": {
+          "uri": "T_VKI_DwarfFlag_BC.png",
+          "sha256": "2b0c5ee9a3f11f227655511b6e95fe210d30fc11453b76527be7d0c906c44135",
+          "bytes": 194920,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "N": {
+          "uri": "T_VKI_DwarfFlag_N.png",
+          "sha256": "b575466ceea2987362b3c451fc20fd758d7e47dee966b2ad824119bec46cfb67",
+          "bytes": 209695,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "R": {
+          "uri": "T_VKI_DwarfFlag_R.png",
+          "sha256": "62a8d0397ea2b9f20b73841660f126bd4f295d70589f3ff2b86c3f8b516d54e5",
+          "bytes": 250891,
+          "size": [
+            512,
+            512
+          ]
+        }
+      },
+      "dependencyHash": "e47db593da43eed032ba568763f84c19a7c5f6d09c139875336bf7a8a36f5724"
+    },
+    {
+      "prefix": "T_VKI_StoneBlockIn",
+      "generator": "vki_gen_stoneblock_in",
+      "parameters": {
+        "S": 1024,
+        "out_prefix": "T_VKI_StoneBlockIn"
+      },
+      "maps": {
+        "BC": {
+          "uri": "T_VKI_StoneBlockIn_BC.png",
+          "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+          "bytes": 361441,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "N": {
+          "uri": "T_VKI_StoneBlockIn_N.png",
+          "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+          "bytes": 419682,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "R": {
+          "uri": "T_VKI_StoneBlockIn_R.png",
+          "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+          "bytes": 154031,
+          "size": [
+            512,
+            512
+          ]
+        }
+      },
+      "dependencyHash": "5bc9a611bf6f674ffd6e9c5c3edc29d797d975053bd6ffac92895e51a38de06b"
+    },
+    {
+      "prefix": "T_VK_Wood",
+      "generator": "gen_wood",
+      "parameters": {
+        "S": 512
+      },
+      "maps": {
+        "BC": {
+          "uri": "T_VK_Wood_BC.png",
+          "sha256": "7fc9ae1d292de28926e85c3cef5954708c98372f603655594c65112f1c2e277d",
+          "bytes": 279484,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "N": {
+          "uri": "T_VK_Wood_N.png",
+          "sha256": "897eaf05ad8fde3c2e75345669f5b3153d37fec08815682e3c9dd171d44d17cb",
+          "bytes": 321174,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "R": {
+          "uri": "T_VK_Wood_R.png",
+          "sha256": "525a1f43586355686f530ab0474a9ca28b1e3b62da44f3b583e7d80d90861ffb",
+          "bytes": 98244,
+          "size": [
+            512,
+            512
+          ]
+        }
+      },
+      "dependencyHash": "7349991354116b68a4e9214da0d3b1e76e1ed0586b2f4f287438384ee007b6a0"
+    },
+    {
+      "prefix": "T_VKI_PlasterIn",
+      "generator": "vki_gen_plaster_in",
+      "parameters": {
+        "S": 1024,
+        "seed": 23,
+        "T": 1.5,
+        "depth": 0.015,
+        "blot": 0.2,
+        "out_prefix": "T_VKI_PlasterIn"
+      },
+      "maps": {
+        "BC": {
+          "uri": "T_VKI_PlasterIn_BC.png",
+          "sha256": "af16c1e7cc981328d125cc3a79a8d03804779701cd57a31d1e8ba1ff7b3a940e",
+          "bytes": 300421,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "N": {
+          "uri": "T_VKI_PlasterIn_N.png",
+          "sha256": "d52baa64c0d269c9d4b9fa561a013d4b0b950759d3edbaa0a732673d8e839fa8",
+          "bytes": 180029,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "R": {
+          "uri": "T_VKI_PlasterIn_R.png",
+          "sha256": "5c42611f83fe589840f7977862c5e4505d7e881f9eb2997b745499a904e3de3d",
+          "bytes": 231480,
+          "size": [
+            512,
+            512
+          ]
+        }
+      },
+      "dependencyHash": "ac7a3a3037c863b8db30f44b86716db047371a524a81d0920d4405bcf73f5bdc"
+    },
+    {
+      "prefix": "T_VKI_Boards_NS",
+      "generator": "vki_gen_floorboards",
+      "parameters": {
+        "S": 1024,
+        "seed": 611,
+        "T": 3.0,
+        "depth": 0.02,
+        "nb": 12,
+        "joints": 3,
+        "orient": "NS",
+        "out_prefix": "T_VKI_Boards_NS"
+      },
+      "maps": {
+        "BC": {
+          "uri": "T_VKI_Boards_NS_BC.png",
+          "sha256": "bea0b12b3fb1d89c48308b8295c291e9064c24819e69369a73099bec46ff99cf",
+          "bytes": 383029,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "N": {
+          "uri": "T_VKI_Boards_NS_N.png",
+          "sha256": "30912fde51d21e2a560dfe7c560ae2242fd05477aa87ee9279ef3154d632b301",
+          "bytes": 474807,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "R": {
+          "uri": "T_VKI_Boards_NS_R.png",
+          "sha256": "0bff4f2fbd53189b37714ae9465857bb8ff2d4df119a84f48937d985ac78e1c2",
+          "bytes": 240215,
+          "size": [
+            512,
+            512
+          ]
+        }
+      },
+      "dependencyHash": "743f8ae07ba217207f1663b4790143fb6237ed4c1b1421e95a9be425bdbe0fe3"
+    },
+    {
+      "prefix": "T_VKI_Flagstone",
+      "generator": "vki_gen_blocks",
+      "parameters": {
+        "S": 1024,
+        "seed": 15,
+        "T": 3.0,
+        "nrow": 6,
+        "blocks": [
+          4,
+          6,
+          5,
+          5,
+          4,
+          6
+        ],
+        "pal": [
+          "S1",
+          "S2",
+          "S4"
+        ],
+        "mortar": "#5E564C",
+        "chip": 0.5,
+        "gap": 0.005,
+        "wjit": 0.34,
+        "tone": 0.64,
+        "mtone": 0.85,
+        "cham_m": 0.018,
+        "dnoise": 0.0022,
+        "dfmax": 10,
+        "rows": [
+          0.62,
+          0.4,
+          0.55,
+          0.45,
+          0.58,
+          0.4
+        ],
+        "vrange": [
+          0.86,
+          1.1
+        ],
+        "warm_amp": 2.0,
+        "out_prefix": "T_VKI_Flagstone"
+      },
+      "maps": {
+        "BC": {
+          "uri": "T_VKI_Flagstone_BC.png",
+          "sha256": "2cf76f4122adfa093e14e868340c1ec76833790705e0eb520a78a3f863350c7f",
+          "bytes": 215059,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "N": {
+          "uri": "T_VKI_Flagstone_N.png",
+          "sha256": "d8c98f5d8187b638e33dbd8921d9862e767e9c5ede34bf0ee8547b9efe75f3a7",
+          "bytes": 248491,
+          "size": [
+            512,
+            512
+          ]
+        },
+        "R": {
+          "uri": "T_VKI_Flagstone_R.png",
+          "sha256": "039d4d61efd6e9e9f4a7f35c8c7617d11d271300e638ef2690c8a5deda182c37",
+          "bytes": 254559,
+          "size": [
+            512,
+            512
+          ]
+        }
+      },
+      "dependencyHash": "b18d70cceda3e5736227b9efe21f450d734dc5cfce3f719ae7f4f50d3d49ec33"
+    }
+  ]
+}

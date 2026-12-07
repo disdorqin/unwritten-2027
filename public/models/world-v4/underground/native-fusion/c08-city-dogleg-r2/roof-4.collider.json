@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-4",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        57.0,
+        3.5,
+        -9.7
+      ],
+      "max": [
+        81.8,
+        3.86,
+        -6.3
+      ]
+    }
+  ]
+}

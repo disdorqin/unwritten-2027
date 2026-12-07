@@ -1,0 +1,11 @@
+{
+  "key": "07fd057599f295f116248972962fde9903f33e232d3b1dc5cccfd5e7234e764b",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/ore-bins-lod0-85ca56b16408.glb": "85ca56b1640814d593e20456878375497a8dd34e7cc91702911815d7216e9e88",
+    "public/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/ore-bins.collider.json": "246579102ca951afbb1e7a793b4156839caaebaeff18f193300d7ac228326a1e",
+    "public/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/racks-lod0-ce4da0ccdaff.glb": "ce4da0ccdaff3d842072684181630f9fddb4da7a5a82c08b2f3fd62affe3e380",
+    "public/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/racks.collider.json": "312e4ce3b8d9f90500fda2cec2e9f0502908b397812d36a268386d2fca414762",
+    "public/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/store-partitions-lod0-eb83b30a4c7d.glb": "eb83b30a4c7d39d63ab2159da5e7129ce4e227b313130d7e23ca7e567e6809c1",
+    "public/models/world-v4/underground/native-fusion/f1-west-warehouse-rooms/store-partitions.collider.json": "bdeea76e58b39df9cd646267e539ee4d1a3f199d107de22024fff268bd6cf51a"
+  }
+}

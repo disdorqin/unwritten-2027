@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.palace-processional-hall.shell.sealed-gate",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        11.6,
+        0.0,
+        -39.8
+      ],
+      "max": [
+        16.4,
+        5.2,
+        -39.56
+      ]
+    }
+  ]
+}

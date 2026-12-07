@@ -1,0 +1,1944 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.cave-falls",
+  "domainId": "underground/mine-2",
+  "bounds": {
+    "min": [
+      -0.45750000000000013,
+      -0.4575,
+      -1.2175
+    ],
+    "max": [
+      24.4575,
+      13.957500000000001,
+      5.9
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.cave-falls.shell.confluence",
+      "owner": "C",
+      "revision": "492a4f952b07db58",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/cave-falls/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/cave-falls/confluence-lod0-492a4f952b07.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/cave-falls/confluence-lod0-492a4f952b07.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            10.5,
+            -0.125,
+            -0.22
+          ],
+          "max": [
+            18.0,
+            12.125,
+            5.9
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/cave-falls/confluence.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.cave-falls.shell.east-cave",
+      "owner": "C",
+      "revision": "457727064221b7b8",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/cave-falls/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/cave-falls/east-cave-lod0-457727064221.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/cave-falls/east-cave-lod0-457727064221.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            17.875,
+            -0.125,
+            -0.22
+          ],
+          "max": [
+            24.125,
+            13.625,
+            5.9
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/cave-falls/east-cave.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.cave-falls.shell.water",
+      "owner": "C",
+      "revision": "b8ccbffb4fd0a4e1",
+      "kind": "continuous-visual",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/cave-falls/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/cave-falls/water-lod0-b8ccbffb4fd0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/cave-falls/water-lod0-b8ccbffb4fd0.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            1.5,
+            0.0,
+            -1.2175
+          ],
+          "max": [
+            21.0,
+            13.5,
+            -0.5325
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/cave-falls/water.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.cave-falls.shell.west-cave",
+      "owner": "C",
+      "revision": "ed7660e438897d3c",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/cave-falls/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/cave-falls/west-cave-lod0-ed7660e43889.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/cave-falls/west-cave-lod0-ed7660e43889.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.125,
+            -0.125,
+            -0.22
+          ],
+          "max": [
+            10.5,
+            13.625,
+            5.9
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/cave-falls/west-cave.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "owner": "C",
+      "revision": "47ed54ebe823b088",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Crystals",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.3746582269668579,
+            -0.33656004071235657,
+            -0.10260692238807678
+          ],
+          "max": [
+            0.39251160621643066,
+            0.3108462989330292,
+            0.9966046214103699
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-waterfall-rock",
+      "owner": "C",
+      "revision": "ceef2fe1724833ba",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Waterfall_Rock",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_waterfall_rock-ceef2fe17248.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_waterfall_rock-ceef2fe17248.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.6070462465286255,
+            -1.0777959823608398,
+            -0.2150000035762787
+          ],
+          "max": [
+            0.5678171515464783,
+            0.4000000059604645,
+            2.3119266033172607
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_waterfall_rock.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "owner": "C",
+      "revision": "d67eb01260c9d576",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Rock_Cave_FFOO_B",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b-d67eb01260c9.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b-d67eb01260c9.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.75,
+            -0.75,
+            -0.30000001192092896
+          ],
+          "max": [
+            0.75,
+            0.44857561588287354,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "owner": "C",
+      "revision": "edf4c6528b93b146",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Rock_Cave_FFOO_C",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.75,
+            -0.75,
+            -0.30000001192092896
+          ],
+          "max": [
+            0.75,
+            0.4379483163356781,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "owner": "C",
+      "revision": "251769eb0e3d0076",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Rock_Cave_FFOO_A",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a-251769eb0e3d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a-251769eb0e3d.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.75,
+            -0.75,
+            -0.30000001192092896
+          ],
+          "max": [
+            0.75,
+            0.41868749260902405,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.shell.confluence.i00",
+      "assetId": "uw.c.native-fusion.cave-falls.shell.confluence",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.shell.east-cave.i00",
+      "assetId": "uw.c.native-fusion.cave-falls.shell.east-cave",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.shell.water.i00",
+      "assetId": "uw.c.native-fusion.cave-falls.shell.water",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.shell.west-cave.i00",
+      "assetId": "uw.c.native-fusion.cave-falls.shell.west-cave",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.000",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          3.75,
+          11.25,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.648,
+          0.9,
+          0.648
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.001",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          9.75,
+          3.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.648,
+          0.9,
+          0.648
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.002",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          9.75,
+          11.25,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.648,
+          0.9,
+          0.648
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.003",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          12.75,
+          2.25,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.648,
+          0.9,
+          0.648
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.004",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          15.75,
+          9.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.648,
+          0.9,
+          0.648
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.005",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          21.75,
+          5.25,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.648,
+          0.9,
+          0.648
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.006",
+      "assetId": "uw.c.native-vki.prop-waterfall-rock",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          6.75,
+          13.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1.4705882352941178,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.007",
+      "assetId": "uw.c.native-vki.prop-waterfall-rock",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          1.5,
+          8.25,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1.2110726643598615,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.008",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          0.03,
+          2.25,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.009",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          0.75,
+          1.53,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.010",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          0.75,
+          5.97,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.011",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          2.25,
+          1.53,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.012",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          1.53,
+          6.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.013",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          1.53,
+          8.25,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.014",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          1.53,
+          9.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.015",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          2.25,
+          10.47,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.016",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          3.03,
+          0.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.017",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          3.75,
+          0.03,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.018",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          3.03,
+          11.25,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.019",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          3.75,
+          11.97,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.020",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          5.25,
+          0.03,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.021",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          4.53,
+          12.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.022",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          5.25,
+          13.47,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.023",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          6.75,
+          0.03,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.024",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          6.75,
+          13.47,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.025",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          8.25,
+          0.03,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.026",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          8.97,
+          12.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.027",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          8.25,
+          13.47,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.028",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          9.75,
+          0.03,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.029",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          9.75,
+          11.97,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.030",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          11.25,
+          0.03,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.031",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          11.97,
+          11.25,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.032",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          11.25,
+          11.97,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.033",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          12.75,
+          0.03,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.034",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          12.75,
+          10.47,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.035",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          14.25,
+          0.03,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.036",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          14.25,
+          10.47,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.037",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          15.75,
+          0.03,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.038",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          15.03,
+          11.25,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.039",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          15.75,
+          11.97,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.040",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          17.25,
+          0.03,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.041",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          17.25,
+          11.97,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.042",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          19.47,
+          0.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.043",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          18.75,
+          0.03,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.044",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          19.47,
+          12.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.045",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          18.03,
+          12.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.046",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          18.75,
+          13.47,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.047",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          20.25,
+          1.53,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.048",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          20.97,
+          3.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.049",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          20.25,
+          11.97,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.050",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          22.47,
+          2.25,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.051",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          21.75,
+          2.97,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.052",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          21.75,
+          1.53,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.053",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          22.47,
+          5.25,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.054",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          21.75,
+          4.53,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.055",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          21.75,
+          11.97,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.056",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          23.25,
+          6.03,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.057",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          23.97,
+          9.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.058",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          23.97,
+          11.25,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.cave-falls.native.059",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.native-fusion.cave-falls",
+      "transform": {
+        "position": [
+          23.25,
+          11.97,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.8666666666666665,
+          0.65
+        ]
+      }
+    }
+  ]
+}

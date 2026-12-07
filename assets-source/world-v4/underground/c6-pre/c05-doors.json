@@ -1,0 +1,2039 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "registrySha256": "0e0996eed7c713b7cc46a39944cac965ed976cf560bccc58be890d84c050d7c7",
+  "prototypes": [
+    {
+      "pack": "r5-city-house-bath",
+      "assetId": "uw.c.native-fusion.r5-city-house-bath.shell.door-leaf",
+      "sourceUri": "/models/world-v4/underground/native-fusion/r5-city-house-bath/door-leaf-lod0-132996aed9d6.glb",
+      "sourceSha256": "132996aed9d644e71e7a1190703ca10219f4c0b8ee275c1fd390a8dfb72596c1",
+      "hinge": [
+        3.82,
+        0,
+        0
+      ],
+      "portal": {
+        "a": "porch",
+        "b": "interior",
+        "point": [
+          4.5,
+          0,
+          0
+        ],
+        "width": 1.5,
+        "height": 2.25,
+        "kind": "dynamicDoor",
+        "authority": "unbound"
+      },
+      "originalLeafBoundsENH": [
+        [
+          3.759999990463257,
+          -0.009999999776482582,
+          0
+        ],
+        [
+          3.880000114440918,
+          1.3899999856948853,
+          2.200000047683716
+        ]
+      ],
+      "originalPose": "open",
+      "best": {
+        "shift": [
+          0,
+          0.06,
+          0
+        ],
+        "closedYaw": -1.5707963267948966,
+        "openYaw": 0,
+        "checkedAngles": 91,
+        "closedBlocked": 25,
+        "openClear": 25,
+        "staticClear": 25,
+        "rayCount": 25
+      },
+      "attempts": [
+        {
+          "shift": [
+            0,
+            0.06,
+            0
+          ],
+          "colliding": 0,
+          "open": 25,
+          "closed": 25
+        }
+      ],
+      "staticClear": 25,
+      "scope": "actual original leaf + retained static box SAT + static mesh aperture rays; sampled not continuous"
+    },
+    {
+      "pack": "r5-city-house-guard",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.door-leaf",
+      "sourceUri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/door-leaf-lod0-132996aed9d6.glb",
+      "sourceSha256": "132996aed9d644e71e7a1190703ca10219f4c0b8ee275c1fd390a8dfb72596c1",
+      "hinge": [
+        3.82,
+        0,
+        0
+      ],
+      "portal": {
+        "a": "porch",
+        "b": "interior",
+        "point": [
+          4.5,
+          0,
+          0
+        ],
+        "width": 1.5,
+        "height": 2.25,
+        "kind": "dynamicDoor",
+        "authority": "unbound"
+      },
+      "originalLeafBoundsENH": [
+        [
+          3.759999990463257,
+          -0.009999999776482582,
+          0
+        ],
+        [
+          3.880000114440918,
+          1.3899999856948853,
+          2.200000047683716
+        ]
+      ],
+      "originalPose": "open",
+      "best": {
+        "shift": [
+          0,
+          0.06,
+          0
+        ],
+        "closedYaw": -1.5707963267948966,
+        "openYaw": 0,
+        "checkedAngles": 91,
+        "closedBlocked": 25,
+        "openClear": 25,
+        "staticClear": 25,
+        "rayCount": 25
+      },
+      "attempts": [
+        {
+          "shift": [
+            0,
+            0.06,
+            0
+          ],
+          "colliding": 0,
+          "open": 25,
+          "closed": 25
+        }
+      ],
+      "staticClear": 25,
+      "scope": "actual original leaf + retained static box SAT + static mesh aperture rays; sampled not continuous"
+    },
+    {
+      "pack": "r5-city-house-residence",
+      "assetId": "uw.c.native-fusion.r5-city-house-residence.shell.door-leaf",
+      "sourceUri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/door-leaf-lod0-40da9acd8b2b.glb",
+      "sourceSha256": "40da9acd8b2b070d973ddc45984099ec76ba2170aab1e90e8218e3f4c89fb975",
+      "hinge": [
+        3.34,
+        0.06,
+        0
+      ],
+      "portal": {
+        "a": "porch",
+        "b": "lower",
+        "point": [
+          4,
+          0,
+          0
+        ],
+        "width": 1.4,
+        "height": 2.25,
+        "kind": "dynamicDoor",
+        "authority": "unbound"
+      },
+      "originalLeafBoundsENH": [
+        [
+          3.2850000858306885,
+          0.009999999776482582,
+          0
+        ],
+        [
+          3.3949999809265137,
+          1.3300000429153442,
+          2.200000047683716
+        ]
+      ],
+      "originalPose": "open",
+      "best": {
+        "shift": [
+          0.045,
+          0.02,
+          0
+        ],
+        "closedYaw": -1.5707963267948966,
+        "openYaw": 0,
+        "checkedAngles": 91,
+        "closedBlocked": 25,
+        "openClear": 25,
+        "staticClear": 25,
+        "rayCount": 25
+      },
+      "attempts": [
+        {
+          "shift": [
+            0.045,
+            0.02,
+            0
+          ],
+          "colliding": 0,
+          "open": 25,
+          "closed": 25
+        }
+      ],
+      "staticClear": 25,
+      "scope": "actual original leaf + retained static box SAT + static mesh aperture rays; sampled not continuous"
+    },
+    {
+      "pack": "r5-city-house-workshop",
+      "assetId": "uw.c.native-fusion.r5-city-house-workshop.shell.door-leaf",
+      "sourceUri": "/models/world-v4/underground/native-fusion/r5-city-house-workshop/door-leaf-lod0-132996aed9d6.glb",
+      "sourceSha256": "132996aed9d644e71e7a1190703ca10219f4c0b8ee275c1fd390a8dfb72596c1",
+      "hinge": [
+        3.82,
+        0,
+        0
+      ],
+      "portal": {
+        "a": "porch",
+        "b": "interior",
+        "point": [
+          4.5,
+          0,
+          0
+        ],
+        "width": 1.5,
+        "height": 2.25,
+        "kind": "dynamicDoor",
+        "authority": "unbound"
+      },
+      "originalLeafBoundsENH": [
+        [
+          3.759999990463257,
+          -0.009999999776482582,
+          0
+        ],
+        [
+          3.880000114440918,
+          1.3899999856948853,
+          2.200000047683716
+        ]
+      ],
+      "originalPose": "open",
+      "best": {
+        "shift": [
+          0,
+          0.06,
+          0
+        ],
+        "closedYaw": -1.5707963267948966,
+        "openYaw": 0,
+        "checkedAngles": 91,
+        "closedBlocked": 25,
+        "openClear": 25,
+        "staticClear": 25,
+        "rayCount": 25
+      },
+      "attempts": [
+        {
+          "shift": [
+            0,
+            0.06,
+            0
+          ],
+          "colliding": 0,
+          "open": 25,
+          "closed": 25
+        }
+      ],
+      "staticClear": 25,
+      "scope": "actual original leaf + retained static box SAT + static mesh aperture rays; sampled not continuous"
+    },
+    {
+      "pack": "r5-warrior-forge",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.door-leaf",
+      "sourceUri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/door-leaf-lod0-cf23b3d48c85.glb",
+      "sourceSha256": "cf23b3d48c858af0bbcb596ee121a13b534bf6bfbaae107f76988be7d358af41",
+      "hinge": [
+        3.65,
+        0,
+        0
+      ],
+      "portal": {
+        "a": "porch",
+        "b": "interior",
+        "point": [
+          4.5,
+          0,
+          0
+        ],
+        "width": 1.8,
+        "height": 2.25,
+        "kind": "dynamicDoor",
+        "authority": "unbound"
+      },
+      "originalLeafBoundsENH": [
+        [
+          3.5899999141693115,
+          0,
+          0
+        ],
+        [
+          3.7100000381469727,
+          1.5,
+          2.200000047683716
+        ]
+      ],
+      "originalPose": "open",
+      "best": {
+        "shift": [
+          0.015,
+          0.06,
+          0
+        ],
+        "closedYaw": -1.5707963267948966,
+        "openYaw": 0,
+        "checkedAngles": 91,
+        "closedBlocked": 25,
+        "openClear": 25,
+        "staticClear": 25,
+        "rayCount": 25
+      },
+      "attempts": [
+        {
+          "shift": [
+            0.015,
+            0.06,
+            0
+          ],
+          "colliding": 0,
+          "open": 25,
+          "closed": 25
+        }
+      ],
+      "staticClear": 25,
+      "scope": "actual original leaf + retained static box SAT + static mesh aperture rays; sampled not continuous"
+    },
+    {
+      "pack": "r5-warrior-market",
+      "assetId": "uw.c.native-fusion.r5-warrior-market.shell.door-leaf",
+      "sourceUri": "/models/world-v4/underground/native-fusion/r5-warrior-market/door-leaf-lod0-cf23b3d48c85.glb",
+      "sourceSha256": "cf23b3d48c858af0bbcb596ee121a13b534bf6bfbaae107f76988be7d358af41",
+      "hinge": [
+        3.65,
+        0,
+        0
+      ],
+      "portal": {
+        "a": "porch",
+        "b": "interior",
+        "point": [
+          4.5,
+          0,
+          0
+        ],
+        "width": 1.8,
+        "height": 2.25,
+        "kind": "dynamicDoor",
+        "authority": "unbound"
+      },
+      "originalLeafBoundsENH": [
+        [
+          3.5899999141693115,
+          0,
+          0
+        ],
+        [
+          3.7100000381469727,
+          1.5,
+          2.200000047683716
+        ]
+      ],
+      "originalPose": "open",
+      "best": {
+        "shift": [
+          0.015,
+          0.06,
+          0
+        ],
+        "closedYaw": -1.5707963267948966,
+        "openYaw": 0,
+        "checkedAngles": 91,
+        "closedBlocked": 25,
+        "openClear": 25,
+        "staticClear": 25,
+        "rayCount": 25
+      },
+      "attempts": [
+        {
+          "shift": [
+            0.015,
+            0.06,
+            0
+          ],
+          "colliding": 0,
+          "open": 25,
+          "closed": 25
+        }
+      ],
+      "staticClear": 25,
+      "scope": "actual original leaf + retained static box SAT + static mesh aperture rays; sampled not continuous"
+    },
+    {
+      "pack": "r5-warrior-residence",
+      "assetId": "uw.c.native-fusion.r5-warrior-residence.shell.door-leaf",
+      "sourceUri": "/models/world-v4/underground/native-fusion/r5-warrior-residence/door-leaf-lod0-40da9acd8b2b.glb",
+      "sourceSha256": "40da9acd8b2b070d973ddc45984099ec76ba2170aab1e90e8218e3f4c89fb975",
+      "hinge": [
+        3.34,
+        0.06,
+        0
+      ],
+      "portal": {
+        "a": "porch",
+        "b": "lower",
+        "point": [
+          4,
+          0,
+          0
+        ],
+        "width": 1.4,
+        "height": 2.25,
+        "kind": "dynamicDoor",
+        "authority": "unbound"
+      },
+      "originalLeafBoundsENH": [
+        [
+          3.2850000858306885,
+          0.009999999776482582,
+          0
+        ],
+        [
+          3.3949999809265137,
+          1.3300000429153442,
+          2.200000047683716
+        ]
+      ],
+      "originalPose": "open",
+      "best": {
+        "shift": [
+          0.045,
+          0.02,
+          0
+        ],
+        "closedYaw": -1.5707963267948966,
+        "openYaw": 0,
+        "checkedAngles": 91,
+        "closedBlocked": 25,
+        "openClear": 25,
+        "staticClear": 25,
+        "rayCount": 25
+      },
+      "attempts": [
+        {
+          "shift": [
+            0.045,
+            0.02,
+            0
+          ],
+          "colliding": 0,
+          "open": 25,
+          "closed": 25
+        }
+      ],
+      "staticClear": 25,
+      "scope": "actual original leaf + retained static box SAT + static mesh aperture rays; sampled not continuous"
+    },
+    {
+      "pack": "r5-warrior-tavern",
+      "assetId": "uw.c.native-fusion.r5-warrior-tavern.shell.door-leaf",
+      "sourceUri": "/models/world-v4/underground/native-fusion/r5-warrior-tavern/door-leaf-lod0-cf23b3d48c85.glb",
+      "sourceSha256": "cf23b3d48c858af0bbcb596ee121a13b534bf6bfbaae107f76988be7d358af41",
+      "hinge": [
+        3.65,
+        0,
+        0
+      ],
+      "portal": {
+        "a": "porch",
+        "b": "interior",
+        "point": [
+          4.5,
+          0,
+          0
+        ],
+        "width": 1.8,
+        "height": 2.25,
+        "kind": "dynamicDoor",
+        "authority": "unbound"
+      },
+      "originalLeafBoundsENH": [
+        [
+          3.5899999141693115,
+          0,
+          0
+        ],
+        [
+          3.7100000381469727,
+          1.5,
+          2.200000047683716
+        ]
+      ],
+      "originalPose": "open",
+      "best": {
+        "shift": [
+          0.015,
+          0.06,
+          0
+        ],
+        "closedYaw": -1.5707963267948966,
+        "openYaw": 0,
+        "checkedAngles": 91,
+        "closedBlocked": 25,
+        "openClear": 25,
+        "staticClear": 25,
+        "rayCount": 25
+      },
+      "attempts": [
+        {
+          "shift": [
+            0.015,
+            0.06,
+            0
+          ],
+          "colliding": 0,
+          "open": 25,
+          "closed": 25
+        }
+      ],
+      "staticClear": 25,
+      "scope": "actual original leaf + retained static box SAT + static mesh aperture rays; sampled not continuous"
+    }
+  ],
+  "instances": [
+    {
+      "chunkId": "uw.c.connected.city-0-0",
+      "pack": "r5-warrior-residence",
+      "instanceId": "uw.c.connected.city-0-0.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          516.7340576536486,
+          283.9971470057259,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        520.0146986184861,
+        283.36738922702835,
+        -165
+      ],
+      "rooms": [
+        "lower",
+        "upper",
+        "stair"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          520.6926125893648,
+          286.6583249067534,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          516.7822138458297,
+          284.00744172061343,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.city-0-1",
+      "pack": "r5-warrior-market",
+      "instanceId": "uw.c.connected.city-0-1.uw.c.native-fusion.r5-warrior-market.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          540.2186558811246,
+          279.05006240022016,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        543.7902718615533,
+        278.29769328313284,
+        -165
+      ],
+      "rooms": [
+        "interior"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          544.5696865640465,
+          281.9249288312517,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          540.2457014665306,
+          279.1056819679104,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.city-0-2",
+      "pack": "r5-warrior-residence",
+      "instanceId": "uw.c.connected.city-0-2.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          563.7032541086005,
+          274.10297779471443,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        566.983895073438,
+        273.4732200160169,
+        -165
+      ],
+      "rooms": [
+        "lower",
+        "upper",
+        "stair"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          567.6618090443167,
+          276.764155695742,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          563.7514103007816,
+          274.113272509602,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.city-1-0",
+      "pack": "r5-warrior-residence",
+      "instanceId": "uw.c.connected.city-1-0.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          520.0321140573192,
+          299.6535458240432,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        523.3127550221567,
+        299.02378804534567,
+        -162
+      ],
+      "rooms": [
+        "lower",
+        "upper",
+        "stair"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          523.9906689930353,
+          302.31472372507073,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          520.0802702495002,
+          299.66384053893074,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.city-1-1",
+      "pack": "r5-warrior-tavern",
+      "instanceId": "uw.c.connected.city-1-1.uw.c.native-fusion.r5-warrior-tavern.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          543.5167122847952,
+          294.70646121853747,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        547.0883282652238,
+        293.95409210145016,
+        -162
+      ],
+      "rooms": [
+        "interior"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          547.867742967717,
+          297.581327649569,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          543.5437578702011,
+          294.7620807862277,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.city-1-2",
+      "pack": "r5-warrior-residence",
+      "instanceId": "uw.c.connected.city-1-2.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          567.0013105122711,
+          289.75937661303175,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        570.2819514771086,
+        289.1296188343342,
+        -162
+      ],
+      "rooms": [
+        "lower",
+        "upper",
+        "stair"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          570.9598654479872,
+          292.4205545140593,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          567.0494667044521,
+          289.7696713279193,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.city-2-0",
+      "pack": "r5-warrior-residence",
+      "instanceId": "uw.c.connected.city-2-0.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          523.3301704609896,
+          315.3099446423605,
+          -159
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        526.6108114258271,
+        314.680186863663,
+        -159
+      ],
+      "rooms": [
+        "lower",
+        "upper",
+        "stair"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          527.2887253967058,
+          317.97112254338805,
+          -159
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          523.3783266531707,
+          315.32023935724806,
+          -159
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.city-2-1",
+      "pack": "r5-warrior-forge",
+      "instanceId": "uw.c.connected.city-2-1.uw.c.native-fusion.r5-warrior-forge.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          546.8147686884656,
+          310.3628600368548,
+          -159
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        550.3863846688943,
+        309.61049091976747,
+        -159
+      ],
+      "rooms": [
+        "interior"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          551.1657993713875,
+          313.2377264678863,
+          -159
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          546.8418142738716,
+          310.41847960454504,
+          -159
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.city-2-2",
+      "pack": "r5-warrior-residence",
+      "instanceId": "uw.c.connected.city-2-2.uw.c.native-fusion.r5-warrior-residence.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          570.2993669159415,
+          305.41577543134906,
+          -159
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        573.580007880779,
+        304.78601765265154,
+        -159
+      ],
+      "rooms": [
+        "lower",
+        "upper",
+        "stair"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          574.2579218516577,
+          308.0769533323766,
+          -159
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          570.3475231081226,
+          305.4260701462366,
+          -159
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-market-0-0-house-0",
+      "pack": "r5-city-house-workshop",
+      "instanceId": "uw.c.connected.r2-city-market-0-0-house-0.uw.c.native-fusion.r5-city-house-workshop.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          451.5248289906736,
+          226.70834795058906,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        455.26279420854684,
+        225.92093698421272,
+        -165
+      ],
+      "rooms": [
+        "interior",
+        "interior"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          456.06257288643695,
+          229.71761369765468,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          451.5371967021874,
+          226.76705944615776,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-market-0-0-house-1",
+      "pack": "r5-city-house-bath",
+      "instanceId": "uw.c.connected.r2-city-market-0-0-house-1.uw.c.native-fusion.r5-city-house-bath.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          482.8376266273083,
+          220.1122351432481,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        486.5755918451815,
+        219.32482417687177,
+        -165
+      ],
+      "rooms": [
+        "interior",
+        "interior"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          487.37537052307164,
+          223.12150089031374,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          482.84999433882206,
+          220.17094663881682,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-residential-0-1-house-0",
+      "pack": "r5-city-house-residence",
+      "instanceId": "uw.c.connected.r2-city-residential-0-1-house-0.uw.c.native-fusion.r5-city-house-residence.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          461.41899820168504,
+          273.677544405541,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        464.69963916652256,
+        273.0477866268435,
+        -165
+      ],
+      "rooms": [
+        "lower",
+        "upper",
+        "stair"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          465.37755313740115,
+          276.33872230656857,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          461.46715439386617,
+          273.6878391204286,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-residential-0-1-house-1",
+      "pack": "r5-city-house-residence",
+      "instanceId": "uw.c.connected.r2-city-residential-0-1-house-1.uw.c.native-fusion.r5-city-house-residence.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          492.7317958383197,
+          267.0814315982001,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        496.01243680315724,
+        266.45167381950256,
+        -165
+      ],
+      "rooms": [
+        "lower",
+        "upper",
+        "stair"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          496.69035077403584,
+          269.7426094992276,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          492.77995203050085,
+          267.09172631308763,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-civic-1-0-house-0",
+      "pack": "r5-city-house-guard",
+      "instanceId": "uw.c.connected.r2-city-civic-1-0-house-0.uw.c.native-fusion.r5-city-house-guard.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          498.4940254456256,
+          216.8141787395776,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        502.23199066349883,
+        216.02676777320127,
+        -165
+      ],
+      "rooms": [
+        "interior",
+        "interior"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          503.03176934138895,
+          219.82344448664324,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          498.50639315713937,
+          216.87289023514631,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-civic-1-0-house-1",
+      "pack": "r5-city-house-workshop",
+      "instanceId": "uw.c.connected.r2-city-civic-1-0-house-1.uw.c.native-fusion.r5-city-house-workshop.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          529.8068230822602,
+          210.2180659322366,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        533.5447883001334,
+        209.43065496586027,
+        -165
+      ],
+      "rooms": [
+        "interior",
+        "interior"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          534.3445669780235,
+          213.22733167930224,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          529.8191907937739,
+          210.2767774278053,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-market-2-1-house-0",
+      "pack": "r5-city-house-bath",
+      "instanceId": "uw.c.connected.r2-city-market-2-1-house-0.uw.c.native-fusion.r5-city-house-bath.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          555.3573911115891,
+          253.88920598351814,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        559.0953563294623,
+        253.1017950171418,
+        -165
+      ],
+      "rooms": [
+        "interior",
+        "interior"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          559.8951350073525,
+          256.89847173058376,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          555.3697588231029,
+          253.94791747908684,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.r2-city-market-2-1-house-1",
+      "pack": "r5-city-house-guard",
+      "instanceId": "uw.c.connected.r2-city-market-2-1-house-1.uw.c.native-fusion.r5-city-house-guard.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          586.6701887482237,
+          247.29309317617714,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        590.408153966097,
+        246.5056822098008,
+        -165
+      ],
+      "rooms": [
+        "interior",
+        "interior"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          591.2079326439871,
+          250.30235892324276,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          586.6825564597375,
+          247.35180467174584,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.r3-city-west-trade-house-0",
+      "pack": "r5-city-house-bath",
+      "instanceId": "uw.c.connected.r3-city-west-trade-house-0.uw.c.native-fusion.r5-city-house-bath.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          404.55563253572166,
+          236.60251716160056,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        408.2935977535949,
+        235.81510619522422,
+        -165
+      ],
+      "rooms": [
+        "interior",
+        "interior"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          409.093376431485,
+          239.61178290866619,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          404.56800024723543,
+          236.66122865716926,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.r3-city-west-trade-house-1",
+      "pack": "r5-city-house-workshop",
+      "instanceId": "uw.c.connected.r3-city-west-trade-house-1.uw.c.native-fusion.r5-city-house-workshop.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          435.8684301723563,
+          230.00640435425956,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        439.6063953902295,
+        229.21899338788322,
+        -165
+      ],
+      "rooms": [
+        "interior",
+        "interior"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          440.40617406811964,
+          233.01567010132518,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          435.88079788387006,
+          230.06511584982826,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.r3-city-west-residential-house-0",
+      "pack": "r5-city-house-residence",
+      "instanceId": "uw.c.connected.r3-city-west-residential-house-0.uw.c.native-fusion.r5-city-house-residence.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          414.4498017467331,
+          283.57171361655253,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        417.7304427115706,
+        282.941955837855,
+        -165
+      ],
+      "rooms": [
+        "lower",
+        "upper",
+        "stair"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          418.4083566824492,
+          286.2328915175801,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          414.4979579389142,
+          283.5820083314401,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    },
+    {
+      "chunkId": "uw.c.connected.r3-city-west-residential-house-1",
+      "pack": "r5-city-house-guard",
+      "instanceId": "uw.c.connected.r3-city-west-residential-house-1.uw.c.native-fusion.r5-city-house-guard.shell.door-leaf.i00",
+      "originalTransform": {
+        "position": [
+          445.76259938336773,
+          276.9756008092115,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "worldOriginalHinge": [
+        449.50056460124097,
+        276.1881898428352,
+        -165
+      ],
+      "rooms": [
+        "interior",
+        "interior"
+      ],
+      "enabled": false,
+      "closed": {
+        "position": [
+          450.3003432791311,
+          279.98486655627715,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765721232536632,
+          0.6300283623657726
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "open": {
+        "position": [
+          445.7749670948815,
+          277.0343123047802,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "classification": "functional geometry; candidate closed/open transforms; authority unbound"
+    }
+  ],
+  "donorHomes": [
+    {
+      "house": "house-220",
+      "treadSamples": 54,
+      "supportPassed": 54,
+      "headroomPassed": 54,
+      "scope": "actual stair treads only; not whole-house route",
+      "DWholeRoutePass": false,
+      "DExactGraphConnections": {
+        "entry": 16,
+        "lower": 0,
+        "upper": 0
+      }
+    },
+    {
+      "house": "house-246",
+      "treadSamples": 54,
+      "supportPassed": 54,
+      "headroomPassed": 54,
+      "scope": "actual stair treads only; not whole-house route",
+      "DWholeRoutePass": false,
+      "DExactGraphConnections": {
+        "entry": 17,
+        "lower": 0,
+        "upper": 0
+      }
+    }
+  ],
+  "classification": {
+    "C": 21,
+    "D": 2,
+    "decorativeOnly": 0
+  },
+  "scope": "23 selected buildings; no source GLB or registry change, original open pose not silently treated as closed"
+}

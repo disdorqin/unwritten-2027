@@ -1,0 +1,926 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+  "domainId": "underground/crystal",
+  "bounds": {
+    "min": [
+      -0.2,
+      -0.2,
+      -0.68
+    ],
+    "max": [
+      24.2,
+      18.2,
+      7.4
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.bridge",
+      "owner": "C",
+      "revision": "ee6c810a13ff38a6",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-crystal-return-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/bridge-lod0-ee6c810a13ff.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/bridge-lod0-ee6c810a13ff.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            10.0,
+            8.0,
+            -0.22
+          ],
+          "max": [
+            14.0,
+            10.0,
+            1.22
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/bridge.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.ceiling",
+      "owner": "C",
+      "revision": "b44f5e1d16d9a295",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-crystal-return-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/ceiling-lod0-b44f5e1d16d9.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/ceiling-lod0-b44f5e1d16d9.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            7.0
+          ],
+          "max": [
+            24.0,
+            18.0,
+            7.4
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/ceiling.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.east",
+      "owner": "C",
+      "revision": "9e821f35b5a5bab3",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-crystal-return-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/east-lod0-9e821f35b5a5.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/east-lod1-3cb4a2e6a287.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            14.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            24.0,
+            18.0,
+            3.31
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/east.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.north",
+      "owner": "C",
+      "revision": "41ccdfa0516c6daa",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-crystal-return-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/north-lod0-41ccdfa0516c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/north-lod0-41ccdfa0516c.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            10.0,
+            13.0,
+            -0.22
+          ],
+          "max": [
+            14.0,
+            18.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/north.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.pool-edge",
+      "owner": "C",
+      "revision": "1799802e9e5fbd2f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-crystal-return-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/pool-edge-lod0-1799802e9e5f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/pool-edge-lod0-1799802e9e5f.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            10.15763,
+            4.85752,
+            -0.35
+          ],
+          "max": [
+            13.88,
+            13.14248,
+            0.19
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/pool-edge.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.rock-dressing",
+      "owner": "C",
+      "revision": "caf7bfe04c497a96",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-crystal-return-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/rock-dressing-lod0-caf7bfe04c49.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/rock-dressing-lod0-caf7bfe04c49.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            1.72427,
+            1.8663,
+            0.0
+          ],
+          "max": [
+            23.15,
+            16.1337,
+            0.45
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/rock-dressing.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.shell",
+      "owner": "C",
+      "revision": "29bf5900a416de94",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-crystal-return-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/shell-lod0-29bf5900a416.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/shell-lod0-29bf5900a416.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.2,
+            -0.2,
+            0.0
+          ],
+          "max": [
+            24.2,
+            18.2,
+            7.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/shell.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.south",
+      "owner": "C",
+      "revision": "c4de4a867dc46cc2",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-crystal-return-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/south-lod0-c4de4a867dc4.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/south-lod0-c4de4a867dc4.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            10.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            14.0,
+            5.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/south.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.water",
+      "owner": "C",
+      "revision": "8f6316e88fb8f9c8",
+      "kind": "continuous-visual",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-crystal-return-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/water-lod0-8f6316e88fb8.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/water-lod0-8f6316e88fb8.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            10.0,
+            5.0,
+            -0.68
+          ],
+          "max": [
+            14.0,
+            13.0,
+            -0.62
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/water.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.west",
+      "owner": "C",
+      "revision": "53d94eb114886830",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-crystal-return-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/west-lod0-53d94eb11488.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/west-lod1-502ad050f3df.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            10.0,
+            18.0,
+            3.31
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-crystal-return-linked/west.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "owner": "C",
+      "revision": "47ed54ebe823b088",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Crystals",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.3746582269668579,
+            -0.33656004071235657,
+            -0.10260692238807678
+          ],
+          "max": [
+            0.39251160621643066,
+            0.3108462989330292,
+            0.9966046214103699
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.shell.bridge.i00",
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.bridge",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.shell.ceiling.i00",
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.ceiling",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.shell.east.i00",
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.east",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.shell.north.i00",
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.north",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.shell.pool-edge.i00",
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.pool-edge",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.shell.rock-dressing.i00",
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.rock-dressing",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.shell.shell.i00",
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.shell",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.shell.south.i00",
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.south",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.shell.water.i00",
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.water",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.shell.west.i00",
+      "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.west",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.native.000",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          2.0,
+          2.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2,
+          1.4
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.native.001",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          2.0,
+          15.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.75,
+          2.5,
+          1.75
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.native.002",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          7.0,
+          3.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.26,
+          1.8,
+          1.26
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.native.003",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          7.0,
+          15.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          2.03,
+          2.9,
+          2.03
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.native.004",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          17.0,
+          3.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.26,
+          1.8,
+          1.26
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.native.005",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          21.0,
+          14.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          2.17,
+          3.1,
+          2.17
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.native.006",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          22.0,
+          3.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1199999999999999,
+          1.6,
+          1.1199999999999999
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-crystal-return-linked.native.007",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.native-fusion.r4-crystal-return-linked",
+      "transform": {
+        "position": [
+          17.0,
+          15.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.47,
+          2.1,
+          1.47
+        ]
+      }
+    }
+  ]
+}

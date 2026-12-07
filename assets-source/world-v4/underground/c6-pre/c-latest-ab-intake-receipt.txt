@@ -1,0 +1,15 @@
+C_AB_INTAKE {"referenceAB":"54f8be10f3454387cbd2aaf87a2a87f5ffc92873","sources":[{"path":"tools/asset-pipeline/export-legacy/compile-legacy-world.mjs","sha256":"533143ebccc1b4f0609c98c4c63a23766654d778350aefca1e0f3b4b3e9be01b"},{"path":"src/shared/world-v4/validate.ts","sha256":"b64cfae1845429e0517f1257ff7d2418d83d0ec71a8b8ea316afff4c312c72bc"},{"path":"src/shared/world-v4/schema.ts","sha256":"5aa16ce6a38e2b135b8be815c86fec69e19e0c912c4086fa2c9fd3e12e7eb008"},{"path":"src/shared/world-v4/coordinates.ts","sha256":"f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16"},{"path":"src/presence/world-domain-registry.ts","sha256":"6af1131f9fc48a9e39034e35cb648fb8fbf66938a8e6ced511f06720b44a4661"},{"path":"src/presence/protocol.ts","sha256":"8887e52c4c7b9a8e211a93766df108af982a2d7ea84a4e92dd540e17cf663eee"}],"sharedAsset":"uw.c.native-vki.prop-crystals","dependency":"uw.c.native-fusion.mine-m1.shell.crystal","negative":["owner-conflict","revision-conflict","visual-identity-conflict","dependency-list-conflict","unresolved-dependency","cross-chunk-dependency-cycle","duplicate-dependency","wrong-instance-owner","duplicate-instance","duplicate-chunk","outside-resource"],"dependencyClosureChanged":true,"candidateOnly":true,"mountAllowed":false}
+C_AB_WIRE {"referenceAB":"54f8be10f3454387cbd2aaf87a2a87f5ffc92873","feet":34,"sameWire":7,"wrongFrameRejectedOrShifted":27,"maxError":0.00483991222048985,"checkpointUntouched":34,"expansionOnly":5,"rollback":"re-encode old world feet; no actual checkpoint persistence/negotiation","mountAllowed":false}
+✔ latest AB compiler actual fixed C resources: owner, dependency and resource conflict negatives (543.7972ms)
+✔ actual latest AB wire codec on five-domain old feet, wrong-frame decode and rollback (11.1677ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 899.2289
+
+C_AB_FIRST_ITEM {"referenceAB":"54f8be10f3454387cbd2aaf87a2a87f5ffc92873","mode":"closed-isolated","sha256":"293e212e5b046daadeb89afb1433d494b31ebbf9b0021109fa08aafbab4ac7de","counts":{"chunks":9,"instances":322,"assets":67,"resources":167},"mountAllowed":false}
+First-item separate test 1/1 pass (4518.9318ms).

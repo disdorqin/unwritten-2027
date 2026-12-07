@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.palace-processional-hall.shell.colonnade",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        8.2,
+        7.05,
+        -31.0
+      ],
+      "max": [
+        9.2,
+        7.45,
+        -8.0
+      ]
+    },
+    {
+      "min": [
+        18.8,
+        7.05,
+        -31.0
+      ],
+      "max": [
+        19.8,
+        7.45,
+        -8.0
+      ]
+    }
+  ]
+}

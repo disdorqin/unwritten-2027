@@ -1,0 +1,321 @@
+{
+  "candidateOnly": true,
+  "method": "meshoptimizer LockBorder ErrorAbsolute 0.025m target 60% triangles; original source remains LOD0 and default LOD1; physical sidecars unchanged",
+  "rows": [
+    {
+      "assetId": "uw.c.native-vki.overlay-track-straight",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/overlay_track_straight-6ca15bcbeb4d.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 96,
+      "lodTriangles": 96
+    },
+    {
+      "assetId": "uw.c.native-vki.overlay-track-curve",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/overlay_track_curve-68b03eb76f5a.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 244,
+      "lodTriangles": 244
+    },
+    {
+      "assetId": "uw.c.native-vki.overlay-track-tee",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/overlay_track_tee-c6e046a6cf1f.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 266,
+      "lodTriangles": 266
+    },
+    {
+      "assetId": "uw.c.native-vki.overlay-track-cross",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/overlay_track_cross-b584009b3922.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 266,
+      "lodTriangles": 266
+    },
+    {
+      "assetId": "uw.c.native-vki.overlay-track-end",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/overlay_track_end-eaaa7af35b33.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 240,
+      "lodTriangles": 240
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-cart-ore",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_mine_cart_ore-8a950a283dec.glb",
+      "sourceSha256": "8a950a283decc3534624b055276dae807c6155d642909d7846beff5c847f92db",
+      "uri": "/models/world-v4/underground/native-vki/lod-candidates/prop_mine_cart_ore-8a950a283dec-lod1.glb",
+      "sha256": "b918adffd99868d51c8f6a38d6f310806101e4512a4f74a204ba3020d901ae8e",
+      "status": "simplified-candidate",
+      "sourceTriangles": 796,
+      "lodTriangles": 794,
+      "reportedAbsoluteErrorMeters": 0,
+      "originalVertexBufferPreserved": true,
+      "collisionUri": "/models/world-v4/underground/native-vki/compiled/prop_mine_cart_ore.collider.json"
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 294,
+      "lodTriangles": 294
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-toolrack",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack-0527ce9b7257.glb",
+      "sourceSha256": "0527ce9b72577e5029150b53ec10b31c941db2339704e022887f454388245403",
+      "uri": "/models/world-v4/underground/native-vki/lod-candidates/prop_mine_toolrack-0527ce9b7257-lod1.glb",
+      "sha256": "bcd64448d929732bd5b748961fb11e7fd68bb6757df86e9c570b73cef6b46d92",
+      "status": "simplified-candidate",
+      "sourceTriangles": 500,
+      "lodTriangles": 496,
+      "reportedAbsoluteErrorMeters": 0.000016705540474504232,
+      "originalVertexBufferPreserved": true,
+      "collisionUri": "/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack.collider.json"
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_mine_bench-3708633ddde9.glb",
+      "sourceSha256": "3708633ddde939f8a0f5d913a9564bb97f1af1effc69deb9ae3b91adf8d2b93e",
+      "uri": "/models/world-v4/underground/native-vki/lod-candidates/prop_mine_bench-3708633ddde9-lod1.glb",
+      "sha256": "023981330092f3f3c132d5ddc45a9767d911f7b7b7d581ab4b84727a8eb20e53",
+      "status": "simplified-candidate",
+      "sourceTriangles": 884,
+      "lodTriangles": 870,
+      "reportedAbsoluteErrorMeters": 0.000008495920155837666,
+      "originalVertexBufferPreserved": true,
+      "collisionUri": "/models/world-v4/underground/native-vki/compiled/prop_mine_bench.collider.json"
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 162,
+      "lodTriangles": 162
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-vein-gold",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_vein_gold-abdb20d92232.glb",
+      "status": "retained-error-or-seam-limit",
+      "sourceTriangles": 1180,
+      "lodTriangles": 1180
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-vein-iron",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_vein_iron-4d0920b7ae0b.glb",
+      "status": "retained-error-or-seam-limit",
+      "sourceTriangles": 1084,
+      "lodTriangles": 1084
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-vein-crystal",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_vein_crystal-f84f6ab8879b.glb",
+      "status": "retained-error-or-seam-limit",
+      "sourceTriangles": 1056,
+      "lodTriangles": 1056
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile-ee06727f713e.glb",
+      "sourceSha256": "ee06727f713ee2b858eb15764feb9713de389bbd98ba49bcd1b8c8f170fc87f6",
+      "uri": "/models/world-v4/underground/native-vki/lod-candidates/prop_mine_orepile-ee06727f713e-lod1.glb",
+      "sha256": "8a479f2e1e7c360563b367758a452e1e5def82407016373600d4b87036e75410",
+      "status": "simplified-candidate",
+      "sourceTriangles": 548,
+      "lodTriangles": 546,
+      "reportedAbsoluteErrorMeters": 0,
+      "originalVertexBufferPreserved": true,
+      "collisionUri": "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile.collider.json"
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-wheelbarrow",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_mine_wheelbarrow-115f653f77e1.glb",
+      "status": "retained-error-or-seam-limit",
+      "sourceTriangles": 356,
+      "lodTriangles": 356
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb",
+      "status": "retained-error-or-seam-limit",
+      "sourceTriangles": 262,
+      "lodTriangles": 262
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-stalagmites",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_stalagmites-ce2e3872c16d.glb",
+      "status": "retained-error-or-seam-limit",
+      "sourceTriangles": 270,
+      "lodTriangles": 270
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-boulders",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_boulders-186691eddd40.glb",
+      "status": "retained-error-or-seam-limit",
+      "sourceTriangles": 240,
+      "lodTriangles": 240
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_rockpillar_full-743547ac8665.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 136,
+      "lodTriangles": 136
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-waterfall-rock",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_waterfall_rock-ceef2fe17248.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 356,
+      "lodTriangles": 356
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-waterfall-chasm",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_waterfall_chasm-f58e689b8041.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 356,
+      "lodTriangles": 356
+    },
+    {
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/wall_dwarf_plain_300_full-64b92ca7dacf.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 1268,
+      "lodTriangles": 1268
+    },
+    {
+      "assetId": "uw.c.native-vki.wall-dwarf-doorwide-300-full",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/wall_dwarf_doorwide_300_full-4c35cad60e89.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 1304,
+      "lodTriangles": 1304
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 276,
+      "lodTriangles": 276
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-throne-dwarf",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_throne_dwarf-645d6f89c3a2.glb",
+      "status": "retained-error-or-seam-limit",
+      "sourceTriangles": 440,
+      "lodTriangles": 440
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb",
+      "sourceSha256": "ec4ff83d95ae4eb10f758e5e61102037931d0447c0e18896b84687322e585880",
+      "uri": "/models/world-v4/underground/native-vki/lod-candidates/prop_statue_dwarfking-ec4ff83d95ae-lod1.glb",
+      "sha256": "18b8ad1d94ae80fcc672c30d5b74e9614790eea1be977ee085de78a8a7818830",
+      "status": "simplified-candidate",
+      "sourceTriangles": 1300,
+      "lodTriangles": 1240,
+      "reportedAbsoluteErrorMeters": 0.024433627724647522,
+      "originalVertexBufferPreserved": true,
+      "collisionUri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking.collider.json"
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+      "sourceSha256": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+      "uri": "/models/world-v4/underground/native-vki/lod-candidates/prop_brazier_dwarf-b7e909c4b9a1-lod1.glb",
+      "sha256": "ded51c297dfc8e2790b937a628da565d6c841341c8a34827c8d2218a07416440",
+      "status": "simplified-candidate",
+      "sourceTriangles": 864,
+      "lodTriangles": 862,
+      "reportedAbsoluteErrorMeters": 0,
+      "originalVertexBufferPreserved": true,
+      "collisionUri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json"
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-forge-dwarf",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_forge_dwarf-fa5d202d3016.glb",
+      "status": "retained-error-or-seam-limit",
+      "sourceTriangles": 1304,
+      "lodTriangles": 1304
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-anvil-dwarf",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_anvil_dwarf-52155a806038.glb",
+      "status": "retained-error-or-seam-limit",
+      "sourceTriangles": 252,
+      "lodTriangles": 252
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-banner-dwarf",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_banner_dwarf-abd9f139744c.glb",
+      "status": "retained-error-or-seam-limit",
+      "sourceTriangles": 244,
+      "lodTriangles": 244
+    },
+    {
+      "assetId": "uw.c.native-vki.overlay-runecircle",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/overlay_runecircle-a042291b3698.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 360,
+      "lodTriangles": 360
+    },
+    {
+      "assetId": "uw.c.native-vki.wall-mine-plain-300-full",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/wall_mine_plain_300_full-77f11695918d.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 990,
+      "lodTriangles": 990
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-set",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set-548bdb59fe86.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 180,
+      "lodTriangles": 180
+    },
+    {
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a-251769eb0e3d.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 258,
+      "lodTriangles": 258
+    },
+    {
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b-d67eb01260c9.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 286,
+      "lodTriangles": 286
+    },
+    {
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 258,
+      "lodTriangles": 258
+    },
+    {
+      "assetId": "uw.c.native-vki.rock-cave-ooff-adit",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/rock_cave_ooff_adit-c1c4b535a4b8.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 790,
+      "lodTriangles": 790
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mushrooms-glow",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_mushrooms_glow-de39a8e541ff.glb",
+      "sourceSha256": "de39a8e541ff09c082be5a79770abde5f2f27c044a4c2ca51ad8d2cbb6947d86",
+      "uri": "/models/world-v4/underground/native-vki/lod-candidates/prop_mushrooms_glow-de39a8e541ff-lod1.glb",
+      "sha256": "d5df3a472f4a9dffec9da031b56f91346cf780ad65d41c9668171787ea415b03",
+      "status": "simplified-candidate",
+      "sourceTriangles": 350,
+      "lodTriangles": 254,
+      "reportedAbsoluteErrorMeters": 0.020167315378785133,
+      "originalVertexBufferPreserved": true,
+      "collisionUri": "/models/world-v4/underground/native-vki/compiled/prop_mushrooms_glow.collider.json"
+    },
+    {
+      "assetId": "uw.c.native-vki.pit-shaft-300x300",
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/pit_shaft_300x300-5888be6c2ab3.glb",
+      "status": "retained-structural-or-special",
+      "sourceTriangles": 1040,
+      "lodTriangles": 1040
+    }
+  ]
+}

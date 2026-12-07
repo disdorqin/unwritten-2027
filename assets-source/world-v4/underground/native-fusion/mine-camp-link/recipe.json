@@ -1,0 +1,882 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_mine.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "passage",
+      "mat": "stone",
+      "c": [
+        3.0,
+        0.0,
+        -0.11
+      ],
+      "s": [
+        6,
+        3.0,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "passage",
+      "mat": "rock",
+      "c": [
+        3,
+        -1.5,
+        2.1
+      ],
+      "s": [
+        6,
+        0.27,
+        4.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "passage",
+      "mat": "rock",
+      "c": [
+        3,
+        1.5,
+        2.1
+      ],
+      "s": [
+        6,
+        0.27,
+        4.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "passage",
+      "mat": "rock",
+      "c": [
+        0.75,
+        0,
+        4.4
+      ],
+      "s": [
+        1.5,
+        3,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "passage",
+      "mat": "rock",
+      "c": [
+        2.25,
+        0,
+        4.4
+      ],
+      "s": [
+        1.5,
+        3,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "passage",
+      "mat": "rock",
+      "c": [
+        3.75,
+        0,
+        4.4
+      ],
+      "s": [
+        1.5,
+        3,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "passage",
+      "mat": "rock",
+      "c": [
+        5.25,
+        0,
+        4.4
+      ],
+      "s": [
+        1.5,
+        3,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [
+    {
+      "region": "passage",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        0.75,
+        -1.47,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.65,
+        1.4
+      ],
+      "transform": {
+        "position": [
+          0.75,
+          -1.47,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1.4,
+          0.65
+        ]
+      },
+      "bounds": [
+        [
+          0.0,
+          -1.9575,
+          -0.42000001668930054
+        ],
+        [
+          1.5,
+          -1.1978531298041344,
+          4.199999999999999
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            0.0,
+            -1.9575,
+            -0.42000001668930054
+          ],
+          [
+            1.5,
+            -1.1978531298041344,
+            4.199999999999999
+          ]
+        ]
+      ],
+      "tag": "rock-facing"
+    },
+    {
+      "region": "passage",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        0.75,
+        1.47,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.65,
+        1.4
+      ],
+      "transform": {
+        "position": [
+          0.75,
+          1.47,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1.4,
+          0.65
+        ]
+      },
+      "bounds": [
+        [
+          0.0,
+          1.178425849676132,
+          -0.42000001668930054
+        ],
+        [
+          1.5,
+          1.9575,
+          4.199999999999999
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            0.0,
+            1.178425849676132,
+            -0.42000001668930054
+          ],
+          [
+            1.5,
+            1.9575,
+            4.199999999999999
+          ]
+        ]
+      ],
+      "tag": "rock-facing"
+    },
+    {
+      "region": "passage",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        2.25,
+        -1.47,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.65,
+        1.4
+      ],
+      "transform": {
+        "position": [
+          2.25,
+          -1.47,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1.4,
+          0.65
+        ]
+      },
+      "bounds": [
+        [
+          1.5,
+          -1.9575,
+          -0.42000001668930054
+        ],
+        [
+          3.0,
+          -1.1978531298041344,
+          4.199999999999999
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            1.5,
+            -1.9575,
+            -0.42000001668930054
+          ],
+          [
+            3.0,
+            -1.1978531298041344,
+            4.199999999999999
+          ]
+        ]
+      ],
+      "tag": "rock-facing"
+    },
+    {
+      "region": "passage",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        2.25,
+        1.47,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.65,
+        1.4
+      ],
+      "transform": {
+        "position": [
+          2.25,
+          1.47,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1.4,
+          0.65
+        ]
+      },
+      "bounds": [
+        [
+          1.5,
+          1.178425849676132,
+          -0.42000001668930054
+        ],
+        [
+          3.0,
+          1.9575,
+          4.199999999999999
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            1.5,
+            1.178425849676132,
+            -0.42000001668930054
+          ],
+          [
+            3.0,
+            1.9575,
+            4.199999999999999
+          ]
+        ]
+      ],
+      "tag": "rock-facing"
+    },
+    {
+      "region": "passage",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        3.75,
+        -1.47,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.65,
+        1.4
+      ],
+      "transform": {
+        "position": [
+          3.75,
+          -1.47,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1.4,
+          0.65
+        ]
+      },
+      "bounds": [
+        [
+          3.0,
+          -1.9575,
+          -0.42000001668930054
+        ],
+        [
+          4.5,
+          -1.1978531298041344,
+          4.199999999999999
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            3.0,
+            -1.9575,
+            -0.42000001668930054
+          ],
+          [
+            4.5,
+            -1.1978531298041344,
+            4.199999999999999
+          ]
+        ]
+      ],
+      "tag": "rock-facing"
+    },
+    {
+      "region": "passage",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        3.75,
+        1.47,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.65,
+        1.4
+      ],
+      "transform": {
+        "position": [
+          3.75,
+          1.47,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1.4,
+          0.65
+        ]
+      },
+      "bounds": [
+        [
+          3.0,
+          1.178425849676132,
+          -0.42000001668930054
+        ],
+        [
+          4.5,
+          1.9575,
+          4.199999999999999
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            3.0,
+            1.178425849676132,
+            -0.42000001668930054
+          ],
+          [
+            4.5,
+            1.9575,
+            4.199999999999999
+          ]
+        ]
+      ],
+      "tag": "rock-facing"
+    },
+    {
+      "region": "passage",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        5.25,
+        -1.47,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.65,
+        1.4
+      ],
+      "transform": {
+        "position": [
+          5.25,
+          -1.47,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1.4,
+          0.65
+        ]
+      },
+      "bounds": [
+        [
+          4.5,
+          -1.9575,
+          -0.42000001668930054
+        ],
+        [
+          6.0,
+          -1.1978531298041344,
+          4.199999999999999
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            4.5,
+            -1.9575,
+            -0.42000001668930054
+          ],
+          [
+            6.0,
+            -1.1978531298041344,
+            4.199999999999999
+          ]
+        ]
+      ],
+      "tag": "rock-facing"
+    },
+    {
+      "region": "passage",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        5.25,
+        1.47,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.65,
+        1.4
+      ],
+      "transform": {
+        "position": [
+          5.25,
+          1.47,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1.4,
+          0.65
+        ]
+      },
+      "bounds": [
+        [
+          4.5,
+          1.178425849676132,
+          -0.42000001668930054
+        ],
+        [
+          6.0,
+          1.9575,
+          4.199999999999999
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            4.5,
+            1.178425849676132,
+            -0.42000001668930054
+          ],
+          [
+            6.0,
+            1.9575,
+            4.199999999999999
+          ]
+        ]
+      ],
+      "tag": "rock-facing"
+    },
+    {
+      "region": "passage",
+      "sourceId": "Prop_Mine_Set_Lamp",
+      "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+      "position": [
+        1.5,
+        0.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.06,
+        1,
+        1.4176245210727971
+      ],
+      "transform": {
+        "position": [
+          1.5,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.06,
+          1.4176245210727971,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          1.3700000047683716,
+          -1.59,
+          -0.045879608683887574
+        ],
+        [
+          1.6299999952316284,
+          1.59,
+          3.69999985128527
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            1.38,
+            -1.484,
+            0.0
+          ],
+          [
+            1.6199999999999999,
+            -1.2084000000000001,
+            3.260536398467433
+          ]
+        ],
+        [
+          [
+            1.3800000000000001,
+            1.2084000000000001,
+            0.0
+          ],
+          [
+            1.62,
+            1.484,
+            3.260536398467433
+          ]
+        ],
+        [
+          [
+            1.3699999999999999,
+            -1.59,
+            3.260536398467433
+          ],
+          [
+            1.6300000000000001,
+            1.59,
+            3.7
+          ]
+        ]
+      ],
+      "tag": "timber"
+    },
+    {
+      "region": "passage",
+      "sourceId": "Prop_Mine_Set_Lamp",
+      "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+      "position": [
+        4.5,
+        0.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.06,
+        1,
+        1.4176245210727971
+      ],
+      "transform": {
+        "position": [
+          4.5,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.06,
+          1.4176245210727971,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          4.370000004768372,
+          -1.59,
+          -0.045879608683887574
+        ],
+        [
+          4.629999995231628,
+          1.59,
+          3.69999985128527
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            4.38,
+            -1.484,
+            0.0
+          ],
+          [
+            4.62,
+            -1.2084000000000001,
+            3.260536398467433
+          ]
+        ],
+        [
+          [
+            4.38,
+            1.2084000000000001,
+            0.0
+          ],
+          [
+            4.62,
+            1.484,
+            3.260536398467433
+          ]
+        ],
+        [
+          [
+            4.37,
+            -1.59,
+            3.260536398467433
+          ],
+          [
+            4.63,
+            1.59,
+            3.7
+          ]
+        ]
+      ],
+      "tag": "timber"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "passage",
+      "bounds": [
+        [
+          0,
+          -1.5,
+          0
+        ],
+        [
+          6,
+          1.5,
+          4.2
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "mine-seam",
+      "b": "passage",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.25,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "passage",
+      "b": "camp-seam",
+      "point": [
+        6,
+        0,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.25,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "mine-side": [
+      0.4,
+      0,
+      0
+    ],
+    "camp-side": [
+      5.6,
+      0,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "connector-return",
+      "points": [
+        [
+          0.4,
+          0,
+          0
+        ],
+        [
+          5.6,
+          0,
+          0
+        ],
+        [
+          0.4,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      1.5,
+      1.1,
+      2.6
+    ],
+    [
+      4.5,
+      1.1,
+      2.6
+    ]
+  ],
+  "extra": {
+    "connection": "mine east local [33,10.5,0] to camp west local [0,5.5,0]",
+    "legacyAuthority": "unplaced, no world transfer or new entry authority"
+  }
+}

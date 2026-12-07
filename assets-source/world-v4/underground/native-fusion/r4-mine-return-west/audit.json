@@ -1,0 +1,152 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 616,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 4620,
+    "byType": {
+      "support": 924,
+      "headroom": 924,
+      "sweep": 2772
+    },
+    "failed": 0
+  },
+  "regions": {
+    "lamps": [
+      "uw.c.native-fusion.r4-mine-return-west.shell.lamps.i00"
+    ],
+    "roof": [
+      "uw.c.native-fusion.r4-mine-return-west.shell.roof.i00"
+    ],
+    "supports": [
+      "uw.c.native-fusion.r4-mine-return-west.shell.supports.i00"
+    ],
+    "walk": [
+      "uw.c.native-fusion.r4-mine-return-west.shell.walk.i00"
+    ],
+    "walls": [
+      "uw.c.native-fusion.r4-mine-return-west.shell.walls.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-west/lamps-lod0-25ce1d5c7db3.glb",
+          "file": "lamps-lod0-25ce1d5c7db3.glb",
+          "sha256": "25ce1d5c7db36d8e8644d15acdfaaeb3da8fe55445e1b01431cda7e3c613f0d6",
+          "triangles": 120,
+          "materials": 2,
+          "bytes": 14400
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-west/lamps-lod1-9529c02369b5.glb",
+          "file": "lamps-lod1-9529c02369b5.glb",
+          "sha256": "9529c02369b5353f35467ed94b802a169c124b6655c19f7dc5f630ecf0dec5bc",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 7408
+        }
+      ]
+    },
+    {
+      "region": "roof",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-west/roof-lod0-8518fde7485d.glb",
+          "file": "roof-lod0-8518fde7485d.glb",
+          "sha256": "8518fde7485d063f188fc1f785139cb923dcf45e29d1cde09f233e1fed591c19",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3264
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-west/roof-lod0-8518fde7485d.glb",
+          "file": "roof-lod0-8518fde7485d.glb",
+          "sha256": "8518fde7485d063f188fc1f785139cb923dcf45e29d1cde09f233e1fed591c19",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3264
+        }
+      ]
+    },
+    {
+      "region": "supports",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-west/supports-lod0-b0395f8cb315.glb",
+          "file": "supports-lod0-b0395f8cb315.glb",
+          "sha256": "b0395f8cb3157ec947d457bad32ee7cd35ac1c03edbb95720cb6e1ad7b14c1d4",
+          "triangles": 300,
+          "materials": 2,
+          "bytes": 32980
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-west/supports-lod0-b0395f8cb315.glb",
+          "file": "supports-lod0-b0395f8cb315.glb",
+          "sha256": "b0395f8cb3157ec947d457bad32ee7cd35ac1c03edbb95720cb6e1ad7b14c1d4",
+          "triangles": 300,
+          "materials": 2,
+          "bytes": 32980
+        }
+      ]
+    },
+    {
+      "region": "walk",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-west/walk-lod0-acd0104a00ad.glb",
+          "file": "walk-lod0-acd0104a00ad.glb",
+          "sha256": "acd0104a00ad7268453b4695e1b717b90ab8654a7562d4211e6be64b8ef21cab",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3280
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-west/walk-lod0-acd0104a00ad.glb",
+          "file": "walk-lod0-acd0104a00ad.glb",
+          "sha256": "acd0104a00ad7268453b4695e1b717b90ab8654a7562d4211e6be64b8ef21cab",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3280
+        }
+      ]
+    },
+    {
+      "region": "walls",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-west/walls-lod0-0b3409ff1ec1.glb",
+          "file": "walls-lod0-0b3409ff1ec1.glb",
+          "sha256": "0b3409ff1ec11312e3476705a9e75475ce60f1261f228eac2d7891a23265149b",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4468
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-west/walls-lod0-0b3409ff1ec1.glb",
+          "file": "walls-lod0-0b3409ff1ec1.glb",
+          "sha256": "0b3409ff1ec11312e3476705a9e75475ce60f1261f228eac2d7891a23265149b",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4468
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

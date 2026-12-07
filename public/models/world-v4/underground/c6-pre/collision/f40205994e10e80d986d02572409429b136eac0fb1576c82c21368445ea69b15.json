@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.c6-detail-ship.shell.engine-recess",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        44.28,
+        1.85,
+        -32.1
+      ],
+      "max": [
+        44.52,
+        3.65,
+        -30.3
+      ]
+    },
+    {
+      "min": [
+        44.28,
+        1.85,
+        -41.7
+      ],
+      "max": [
+        44.52,
+        3.65,
+        -39.9
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

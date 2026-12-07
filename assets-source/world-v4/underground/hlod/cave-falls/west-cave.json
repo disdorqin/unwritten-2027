@@ -1,0 +1,54 @@
+{
+  "primitivesBefore": 52,
+  "primitivesAfter": 5,
+  "triangles": 8046,
+  "bytes": 1004448,
+  "sha256": "6f3afb554f7f4291453c8bba648f3995ce2634c23235ae41f117d2c3f874b6de",
+  "boundsRender": [
+    [
+      -0.45750001072883606,
+      -0.5600000023841858,
+      -13.957500457763672
+    ],
+    [
+      10.5,
+      5.900000095367432,
+      0.45750001072883606
+    ]
+  ],
+  "scene": "cave-falls",
+  "region": "west-cave",
+  "dependencyHash": "0b73f01f022f7d1b092d1ca99301f475d8b6429f7ca6f528e3d4bafc36e4cd76",
+  "uri": "/models/world-v4/underground/hlod/cave-falls/west-cave.glb",
+  "replaces": [
+    "uw.c.native-fusion.cave-falls.shell.west-cave.i00",
+    "uw.c.native-fusion.cave-falls.native.000",
+    "uw.c.native-fusion.cave-falls.native.001",
+    "uw.c.native-fusion.cave-falls.native.002",
+    "uw.c.native-fusion.cave-falls.native.008",
+    "uw.c.native-fusion.cave-falls.native.009",
+    "uw.c.native-fusion.cave-falls.native.010",
+    "uw.c.native-fusion.cave-falls.native.011",
+    "uw.c.native-fusion.cave-falls.native.012",
+    "uw.c.native-fusion.cave-falls.native.013",
+    "uw.c.native-fusion.cave-falls.native.014",
+    "uw.c.native-fusion.cave-falls.native.015",
+    "uw.c.native-fusion.cave-falls.native.016",
+    "uw.c.native-fusion.cave-falls.native.017",
+    "uw.c.native-fusion.cave-falls.native.018",
+    "uw.c.native-fusion.cave-falls.native.019",
+    "uw.c.native-fusion.cave-falls.native.020",
+    "uw.c.native-fusion.cave-falls.native.021",
+    "uw.c.native-fusion.cave-falls.native.022",
+    "uw.c.native-fusion.cave-falls.native.023",
+    "uw.c.native-fusion.cave-falls.native.024",
+    "uw.c.native-fusion.cave-falls.native.025",
+    "uw.c.native-fusion.cave-falls.native.026",
+    "uw.c.native-fusion.cave-falls.native.027",
+    "uw.c.native-fusion.cave-falls.native.028",
+    "uw.c.native-fusion.cave-falls.native.029"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

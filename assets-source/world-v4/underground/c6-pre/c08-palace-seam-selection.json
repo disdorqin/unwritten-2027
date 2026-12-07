@@ -1,0 +1,417 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "caa220eb2794cc06699cd6d2dac843193d0ac15f",
+  "sources": [
+    {
+      "path": "tools/asset-pipeline/export-legacy/compile-legacy-world.mjs",
+      "sha256": "ccc040eb84f1d2f4ecc494ce3b0f104f6b618b63c07952cc7b7735f728ce8f6d"
+    },
+    {
+      "path": "src/shared/world-v4/validate.ts",
+      "sha256": "b64cfae1845429e0517f1257ff7d2418d83d0ec71a8b8ea316afff4c312c72bc"
+    },
+    {
+      "path": "src/shared/world-v4/schema.ts",
+      "sha256": "f1ef6c52f01a8c1683580d142fa1b7c6f0e408bfb4432e9239725275feaf7864"
+    },
+    {
+      "path": "src/shared/world-v4/coordinates.ts",
+      "sha256": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16"
+    },
+    {
+      "path": "src/client/engine/physics/support-resource-registry.ts",
+      "sha256": "2b3c4ec3a9498e9648c9a3f1f5c572e33b7a6f6e3b5673a0f645a1e292e56d1c"
+    },
+    {
+      "path": "src/client/engine/physics/support.ts",
+      "sha256": "a8f73c394129aae83ca33e874d39a7e7c1e69b4b951f0f7225cca524cd1c31fa"
+    },
+    {
+      "path": "src/client/engine/physics/collision-sidecar.ts",
+      "sha256": "bba9be7dada7a5827a647232d10f5afe13bf2564c4aece59ab2797629453fe86"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts",
+      "sha256": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3"
+    },
+    {
+      "path": "src/client/engine/player/walk-sim.ts",
+      "sha256": "38affe1c1c85dfb05100be94224e3547b02dbbc369586c310d04240e383fddc7"
+    },
+    {
+      "path": "src/client/engine/physics/source-bsp.ts",
+      "sha256": "8f6e6ecd0544a479d239ee046a14bd385834d7143df6caa8eb7d3971e5e1de21"
+    }
+  ],
+  "revisionSha256": "ef5da70ad89c9fc17237ee99384c58724f1c0fd930cb4d6934030ea7f3402828",
+  "results": [
+    {
+      "group": "palace",
+      "ownerChunk": "uw.c.connected.r3-palace-west-archives",
+      "closed": {
+        "compiledSha256": "a832643201d57f949a9e5828c8d2d47fd1b21df08b3002ab786aa3dc54627114",
+        "originalChunkHash": "ddea767bc1151a0c7567a3820a32a1b219abb837b386911d4f090ea27247cf54",
+        "route": {
+          "pass": false,
+          "frames": 20,
+          "blocked": 12,
+          "goal": [
+            701.5927014228879,
+            -12.474237488288122,
+            -190
+          ],
+          "final": {
+            "east": 701.6648464067182,
+            "north": -12.13175376413743,
+            "height": -190,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "maxHeightError": 0
+        },
+        "default": true
+      },
+      "open": {
+        "compiledSha256": "7191211113a5c47bcf674095020709105dbd0061304443794f4cf4bf2e040006",
+        "chunkSha256": "27bbf072b1eef397c1dd8106eabc7b8c44f8b995fb1326ddf0310c34eb1ee3bf",
+        "manifestRefs": [
+          {
+            "path": "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/r4-legacy-mouth-palace.c08-candidate.chunk.json",
+            "sha256": "d7176dd36b655c0cec426ae3b3a38283ba5ddf588dd10767f661f6b0daf6a070"
+          },
+          {
+            "path": "public/models/world-v4/underground/native-fusion/c08-palace-source-jamb-r2/c08-palace-source-jamb-r2.candidate.chunk.json",
+            "sha256": "c1470d899f2cfd34cec8f2153686a9d675e997f0a60a015bd02bfcaff1a2b4a9"
+          },
+          {
+            "path": "public/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/r4-legacy-bridge-palace-0.c08-candidate.chunk.json",
+            "sha256": "2179e037fb696264ed37d9f3bc167042d89abe2f7af8145ccd9b27cda78234a2"
+          }
+        ],
+        "instances": 24,
+        "assets": 18,
+        "resources": [
+          {
+            "uri": "/models/world-v4/underground/c6-pre/collision/4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b.json",
+            "kind": "S",
+            "sha256": "4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b",
+            "bytes": 488
+          },
+          {
+            "uri": "/models/world-v4/underground/c6-pre/collision/ccfa2fbebf777a6348ccb3759dbbd5f99b89467e9e56ebfb5e68a1a20522e98f.json",
+            "kind": "S",
+            "sha256": "ccfa2fbebf777a6348ccb3759dbbd5f99b89467e9e56ebfb5e68a1a20522e98f",
+            "bytes": 475
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/c08-palace-source-jamb-r2/jambs-lod0-02dd2972bed2.glb",
+            "kind": "V",
+            "sha256": "02dd2972bed2763156b89bc5062f15e7167fe1c13a77d52826f48ac56a49c346",
+            "bytes": 9236
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/c08-palace-source-jamb-r2/jambs.collider.v2.json",
+            "kind": "S",
+            "sha256": "bdd1291185ff2f7a535b50ed97d6e2988e0f7f39a3a072f5aaa45f11ddbacae6",
+            "bytes": 1175
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/c08-palace-source-jamb-r2/relief-remnants-lod0-58d133d965ec.glb",
+            "kind": "V",
+            "sha256": "58d133d965ecb39ecaa9bd7f956b1a4d291db20faff7c8ac4087a9b61a049640",
+            "bytes": 14364
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/c08-palace-source-jamb-r2/relief-remnants.collider.v2.json",
+            "kind": "S",
+            "sha256": "af581f33245821bc5af47ac0376e6a0a0c1f9867289ffbd674a18dfe939d439a",
+            "bytes": 275
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/floor-lod0-7e8ab87b7353.glb",
+            "kind": "V",
+            "sha256": "7e8ab87b7353eb3e9bf8df04e7acc7c615cfbb1a9dd38649f1c0d2858615cb34",
+            "bytes": 3268
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/floor.collider.c08-v2.json",
+            "kind": "S",
+            "sha256": "dfa6a65d3919fc55259ad2ca34fd2699380df7fbc2328e993250edd3697cade6",
+            "bytes": 422
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/lamps-lod0-a9b28ed2966f.glb",
+            "kind": "V",
+            "sha256": "a9b28ed2966fa1e241d6bef3da19a12cdea4e0348a7dcef470198e5bab4ebdfc",
+            "bytes": 7180
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/lamps-lod1-41acecaea4d1.glb",
+            "kind": "V",
+            "sha256": "41acecaea4d134f97d9233c9c2d835bad7a7d8a3f2c968d9ebfd2e42a63c57bd",
+            "bytes": 3796
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/lamps.collider.c08-v2.json",
+            "kind": "S",
+            "sha256": "b4ba5627851f463a66631bc84bf6ff50644102e351a2d5b5651618dda49af2af",
+            "bytes": 265
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/ribs-lod0-8a5ff16905eb.glb",
+            "kind": "V",
+            "sha256": "8a5ff16905eb46f856f32496469006fa1d9a14b20daf17e742ecce58fdb20c93",
+            "bytes": 15116
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/ribs.collider.c08-v2.json",
+            "kind": "S",
+            "sha256": "2ba56094cf616681681ea473f53d7a71c7d45976fe21c18a4008869f3125ea60",
+            "bytes": 1835
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/roof-lod0-cc0ffd9b67a7.glb",
+            "kind": "V",
+            "sha256": "cc0ffd9b67a7debbae6856dc41380d4ec104b64ac0ab1b6a7cef339063ceb3ef",
+            "bytes": 3284
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/roof.collider.c08-v2.json",
+            "kind": "S",
+            "sha256": "fc405300514e655d89958885bd1a7bba4e6b9ffa134ac9129c831400a2099110",
+            "bytes": 422
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/walls-lod0-a8d26d811d35.glb",
+            "kind": "V",
+            "sha256": "a8d26d811d35cc63063e41b30b897ef6a19387a4b178dd0a339222d409b0632b",
+            "bytes": 4472
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/walls.collider.c08-v2.json",
+            "kind": "S",
+            "sha256": "65299a0ebcda46eb9ab1209a3619c89d70542793c0d1a94203803c3b84e66bae",
+            "bytes": 574
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/ceiling-lod0-27a83f25f442.glb",
+            "kind": "V",
+            "sha256": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8",
+            "bytes": 21296
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/ceiling.collider.c08-v2.json",
+            "kind": "S",
+            "sha256": "6e4c3acfbcf450afebeff56646465eacd6b3d38f7a7a60312127f398f5c7b87b",
+            "bytes": 2723
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/floor-lod0-09f237f64720.glb",
+            "kind": "V",
+            "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+            "bytes": 3268
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/floor.collider.c08-v2.json",
+            "kind": "S",
+            "sha256": "51867f2846c3c04cac824ecea4a96c03de096fe21d04337f786b335d9c004c53",
+            "bytes": 419
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/lamps-lod0-7e2eb699341c.glb",
+            "kind": "V",
+            "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+            "bytes": 11968
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/lamps-lod1-12e83a6055ca.glb",
+            "kind": "V",
+            "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+            "bytes": 6192
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/lamps.collider.c08-v2.json",
+            "kind": "S",
+            "sha256": "32f5f44418bf0a6e13d2bee0e19f91da4a230e7cf8269f3eeb5c3ae5f63eb466",
+            "bytes": 262
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/ornament-lod0-25f3a7de2a23.glb",
+            "kind": "V",
+            "sha256": "25f3a7de2a23e897c3b8228e2432721360839cbf4b18a924a3785ae88a06a4dd",
+            "bytes": 26008
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/ornament.collider.c08-v2.json",
+            "kind": "S",
+            "sha256": "9964a64938022326c38b72fef702d43bb5a121d0d28d2356853285757d3c8217",
+            "bytes": 3436
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-E-lod0-1d953750d6ce.glb",
+            "kind": "V",
+            "sha256": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9",
+            "bytes": 8080
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-E.collider.c08-v2.json",
+            "kind": "S",
+            "sha256": "3aa2586e60b051c5e24a8febfd1e26799a09f12791fe6e39a9313dca52dcd41f",
+            "bytes": 1049
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-N-lod0-796036f8f4e5.glb",
+            "kind": "V",
+            "sha256": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6",
+            "bytes": 8080
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-N.collider.c08-v2.json",
+            "kind": "S",
+            "sha256": "f636422b63e908f78494ec6353673ad7988329a12a8a6bc55e3ccca5a2038993",
+            "bytes": 1049
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-S-lod0-e8c3f7c365c7.glb",
+            "kind": "V",
+            "sha256": "e8c3f7c365c7886e9a7965b3ddaf38cda5760730fd8fe21f322f17bfc523cf55",
+            "bytes": 3268
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-S.collider.c08-v2.json",
+            "kind": "S",
+            "sha256": "f43093fa84ada954c58a03c20f4be137aef86a5eadd84da4643306378adc3e0f",
+            "bytes": 418
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-W-lod0-c203d674811d.glb",
+            "kind": "V",
+            "sha256": "c203d674811d7171f45d54c1378c9ece5e2f9216f621fa419a6dd8902ee3b8e8",
+            "bytes": 5672
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-W.collider.c08-v2.json",
+            "kind": "S",
+            "sha256": "09827d598b25d2822b3872b25d29ac8c0e12b6b770dda68fc4b340c5186fb0ad",
+            "bytes": 730
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/workroom-partition-lod0-10a2dea681e0.glb",
+            "kind": "V",
+            "sha256": "10a2dea681e03fc41eeeca56ea172ec26314bd072385e8fb36f38e5e61d15870",
+            "bytes": 6876
+          },
+          {
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/workroom-partition.collider.c08-v2.json",
+            "kind": "S",
+            "sha256": "24f4aaa750978df448324f49661da0565a09eb16bd655074f112d7dbe8138743",
+            "bytes": 900
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png",
+            "kind": "V",
+            "sha256": "7fc9ae1d292de28926e85c3cef5954708c98372f603655594c65112f1c2e277d",
+            "bytes": 279484
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VK_Wood_N.png",
+            "kind": "V",
+            "sha256": "897eaf05ad8fde3c2e75345669f5b3153d37fec08815682e3c9dd171d44d17cb",
+            "bytes": 321174
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VK_Wood_R.png",
+            "kind": "V",
+            "sha256": "525a1f43586355686f530ab0474a9ca28b1e3b62da44f3b583e7d80d90861ffb",
+            "bytes": 98244
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+            "kind": "V",
+            "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+            "bytes": 379110
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+            "kind": "V",
+            "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+            "bytes": 588001
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+            "kind": "V",
+            "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+            "bytes": 39680
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png",
+            "kind": "V",
+            "sha256": "75b793c2b9e9318d344c4ecc40621401d2e85aae822b8fb0444c47589aa46b67",
+            "bytes": 173058
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png",
+            "kind": "V",
+            "sha256": "31492ca5bc8b7127c6777dae771f794d757be5957a62e02cb7a18fc41a3589d1",
+            "bytes": 282419
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png",
+            "kind": "V",
+            "sha256": "9b9046b5f8dfa5453de6561a58803f89f468aaaf97bddadec7bf6cced05f31c9",
+            "bytes": 250619
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+            "kind": "V",
+            "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+            "bytes": 361441
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+            "kind": "V",
+            "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+            "bytes": 419682
+          },
+          {
+            "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+            "kind": "V",
+            "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+            "bytes": 154031
+          },
+          {
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+            "kind": "V",
+            "sha256": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+            "bytes": 95720
+          },
+          {
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb",
+            "kind": "V",
+            "sha256": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+            "bytes": 33032
+          }
+        ],
+        "sidecarsReadDirectlyFromDisk": true,
+        "route": {
+          "pass": true,
+          "frames": 378,
+          "blocked": 0,
+          "final": {
+            "east": 701.8699485137471,
+            "north": -11.158101408601896,
+            "height": -190,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "maxHeightError": 0
+        },
+        "released": 24
+      },
+      "scope": "old source witness floor and original selected closed boxes only, exact candidate V/S leases; no old host cut or authority"
+    }
+  ]
+}

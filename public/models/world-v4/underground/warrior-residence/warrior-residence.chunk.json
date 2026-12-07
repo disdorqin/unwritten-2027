@@ -1,0 +1,499 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.underground.warrior-residence",
+  "domainId": "underground/warrior-city",
+  "bounds": {
+    "min": [
+      -0.25,
+      -2.0,
+      -0.22
+    ],
+    "max": [
+      8.25,
+      10.25,
+      6.19
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-residence.door-leaf",
+      "owner": "C",
+      "revision": "2cd28cb34afecf6d",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-residence/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "door-leaf-lod0-2cd28cb34afe.glb"
+          },
+          {
+            "level": 1,
+            "uri": "door-leaf-lod0-2cd28cb34afe.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            3.285,
+            0.01,
+            0.0
+          ],
+          "max": [
+            3.395,
+            1.33,
+            2.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "door-leaf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [
+        {
+          "id": "hinge",
+          "position": [
+            3.34,
+            0.06,
+            0
+          ]
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-residence.facade",
+      "owner": "C",
+      "revision": "2bfd319df5f48584",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-residence/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "facade-lod0-2bfd319df5f4.glb"
+          },
+          {
+            "level": 1,
+            "uri": "facade-lod0-2bfd319df5f4.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.195,
+            -0.3,
+            0.04
+          ],
+          "max": [
+            7.805,
+            -0.12,
+            5.96
+          ]
+        }
+      },
+      "collision": {
+        "uri": "facade.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-residence.lower",
+      "owner": "C",
+      "revision": "c86c955e9d1f509a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-residence/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "lower-lod0-c86c955e9d1f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "lower-lod1-54260a3183d7.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            -0.14,
+            -0.25,
+            -0.22
+          ],
+          "max": [
+            8.14,
+            10.14,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "lower.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-residence.porch",
+      "owner": "C",
+      "revision": "cfa60afe8447daea",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-residence/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "porch-lod0-cfa60afe8447.glb"
+          },
+          {
+            "level": 1,
+            "uri": "porch-lod0-cfa60afe8447.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            2.8,
+            -2.0,
+            -0.22
+          ],
+          "max": [
+            5.2,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "porch.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-residence.roof",
+      "owner": "C",
+      "revision": "02e255665ee61d41",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-residence/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "roof-lod0-02e255665ee6.glb"
+          },
+          {
+            "level": 1,
+            "uri": "roof-lod0-02e255665ee6.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            -0.25,
+            -0.25,
+            5.83
+          ],
+          "max": [
+            8.25,
+            10.25,
+            6.19
+          ]
+        }
+      },
+      "collision": {
+        "uri": "roof.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-residence.stair",
+      "owner": "C",
+      "revision": "189f9828461b6773",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-residence/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "stair-lod0-189f9828461b.glb"
+          },
+          {
+            "level": 1,
+            "uri": "stair-lod0-189f9828461b.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            5.845,
+            2.0,
+            0.00667
+          ],
+          "max": [
+            7.55,
+            7.4,
+            4.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "stair.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-residence.upper",
+      "owner": "C",
+      "revision": "0fb67f129cf13cbc",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-residence/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "upper-lod0-0fb67f129cf1.glb"
+          },
+          {
+            "level": 1,
+            "uri": "upper-lod1-f30b3cd56eaa.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            -0.14,
+            -0.25,
+            2.78
+          ],
+          "max": [
+            8.14,
+            10.14,
+            6.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "upper.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.underground.warrior-residence.door-leaf.i00",
+      "assetId": "uw.c.underground.warrior-residence.door-leaf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-residence",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.warrior-residence.facade.i00",
+      "assetId": "uw.c.underground.warrior-residence.facade",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-residence",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.warrior-residence.lower.i00",
+      "assetId": "uw.c.underground.warrior-residence.lower",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-residence",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.warrior-residence.porch.i00",
+      "assetId": "uw.c.underground.warrior-residence.porch",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-residence",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.warrior-residence.roof.i00",
+      "assetId": "uw.c.underground.warrior-residence.roof",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-residence",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.warrior-residence.stair.i00",
+      "assetId": "uw.c.underground.warrior-residence.stair",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-residence",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.warrior-residence.upper.i00",
+      "assetId": "uw.c.underground.warrior-residence.upper",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-residence",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

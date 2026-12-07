@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r5b-city-west-trade.shell.arch-bases",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        18.675,
+        0.0,
+        -32.575
+      ],
+      "max": [
+        19.825,
+        0.6,
+        -31.425
+      ]
+    },
+    {
+      "min": [
+        28.175,
+        0.0,
+        -32.575
+      ],
+      "max": [
+        29.325,
+        0.6,
+        -31.425
+      ]
+    },
+    {
+      "min": [
+        18.675,
+        0.0,
+        -40.575
+      ],
+      "max": [
+        19.825,
+        0.6,
+        -39.425
+      ]
+    },
+    {
+      "min": [
+        28.175,
+        0.0,
+        -40.575
+      ],
+      "max": [
+        29.325,
+        0.6,
+        -39.425
+      ]
+    }
+  ]
+}

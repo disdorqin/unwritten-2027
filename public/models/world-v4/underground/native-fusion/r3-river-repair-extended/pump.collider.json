@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r3-river-repair-extended.shell.pump",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        12.9,
+        0.0,
+        -31.75
+      ],
+      "max": [
+        15.1,
+        2.1,
+        -30.25
+      ]
+    },
+    {
+      "min": [
+        32.9,
+        0.0,
+        -31.75
+      ],
+      "max": [
+        35.1,
+        2.1,
+        -30.25
+      ]
+    }
+  ]
+}

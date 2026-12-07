@@ -1,0 +1,33 @@
+{
+  "primitivesBefore": 15,
+  "primitivesAfter": 6,
+  "triangles": 4340,
+  "bytes": 617800,
+  "sha256": "9c6c9f00da78f4b459f11c53622a36011014af065e89383593720142728f8167",
+  "boundsRender": [
+    [
+      0.0,
+      -0.2199999988079071,
+      -12.0
+    ],
+    [
+      30.0,
+      2.109999895095825,
+      0.0
+    ]
+  ],
+  "scene": "warrior-wall-loop",
+  "region": "street",
+  "dependencyHash": "a2fc5e70f61e77acca21b8cc3d7c7e27b0ded31063bcb376d714e0465ff86507",
+  "uri": "/models/world-v4/underground/hlod/warrior-wall-loop/street.glb",
+  "replaces": [
+    "uw.c.native-fusion.warrior-wall-loop.shell.street.i00",
+    "uw.c.native-fusion.warrior-wall-loop.native.004",
+    "uw.c.native-fusion.warrior-wall-loop.native.005",
+    "uw.c.native-fusion.warrior-wall-loop.native.006",
+    "uw.c.native-fusion.warrior-wall-loop.native.007"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

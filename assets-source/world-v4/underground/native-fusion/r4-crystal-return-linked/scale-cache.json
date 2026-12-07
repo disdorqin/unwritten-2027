@@ -1,0 +1,29 @@
+{
+  "key": "b32177b562e7ea6bd3d79432964cd8a769f9c85e26e7230eb7a3d84aa4566159",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/bridge-lod0-ee6c810a13ff.glb": "ee6c810a13ff38a6a13423b961e7cba626f927b5e04adf411d3bdf30caaaebfd",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/bridge.collider.json": "8640f89d7caaf47aa36b02dcdd5dfa1c9ae3cdd9772fe240d98d34b00dbccd20",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/ceiling-lod0-b44f5e1d16d9.glb": "b44f5e1d16d9a2959fe89e2a48d6615ba5ba6e44ba8574bad9fc050c70deaffa",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/ceiling.collider.json": "866466227ec7cc3e9fa70507d4e38dd87af5a8649aae322bd2ef8fd7e4bf7568",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/east-lod0-9e821f35b5a5.glb": "9e821f35b5a5bab3abdb6077a6db8ad3a9c4da2c44e6213fc6d2982520e622c2",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/east-lod1-3cb4a2e6a287.glb": "3cb4a2e6a2870e699683c7879ce200509aced77d0f7fb57036d297d3e8ab2dd8",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/east.collider.json": "20f51e18508e28634ded11f2b079d073e310e603361f06ee12c1ac844cce0e5b",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/north-lod0-41ccdfa0516c.glb": "41ccdfa0516c6daa7f1ce6a26d0590c8416214ac335e117d94a91744333ec628",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/north.collider.json": "fcdc6034434f605030c9eddf018c07d9b386e64dedab882c6646fd69746f7f3a",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/pool-edge-lod0-1799802e9e5f.glb": "1799802e9e5fbd2ffed7fab543594e0d21154ad5e73deb041ce712e7878eb10a",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/pool-edge.collider.json": "f2a29ee13dea99320864855e40fc3e1d2629d428751c3f4d8adadbeb732b71b7",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/rock-dressing-lod0-caf7bfe04c49.glb": "caf7bfe04c497a96a959dffad099c93f0a187af1f3c7813aba80a39fbebf94a1",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/rock-dressing.collider.json": "74644db51f8f13fe12c894c9389a5f66dcf145d2a03f1054777e1cce4c245f10",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/shell-lod0-29bf5900a416.glb": "29bf5900a416de94a38cc87ae6d45f8575eca6e3903f956e5ced070b7cb96fcd",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/shell.collider.json": "3b3c8bb19de1f0c30929d14ffa1984b4b0625a04a16fc7e0896365b140b1b875",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/south-lod0-c4de4a867dc4.glb": "c4de4a867dc46cc293a9f7617606af1294b5dd85b420ef7a09ad0d0b59a833dd",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/south.collider.json": "3c6a68183518f12282c1e9da1d3ebc338469a5d5b0d206f0a5c8d0d2d57beb20",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/water-lod0-8f6316e88fb8.glb": "8f6316e88fb8f9c8259eaaa78a0824c7e261d18ab2341bec713fb8b825b2d0f3",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/water.collider.json": "4bf4b42539de18b0ac4cd3a2bddc3dccfb54c6c47e3843d865d68baa9d885bd1",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/west-lod0-53d94eb11488.glb": "53d94eb1148868307866efc63bb4a9350d887c64edd84409a692bb39eb339d83",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/west-lod1-502ad050f3df.glb": "502ad050f3dfe1f8a1cf2a3057d772fa48cf32076380af1a10d2e463d83e4ebb",
+    "public/models/world-v4/underground/native-fusion/r4-crystal-return-linked/west.collider.json": "954faaf43920828726f65a074f64188efd509f0a27c695494636f18f2cf7a634",
+    "public/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb": "47ed54ebe823b088c088c0a90a299a6e22b1daf0d8b00bb5c2242ccea759b1ce",
+    "public/models/world-v4/underground/native-vki/compiled/prop_crystals.collider.json": "d50f92bd16c495d7cd471e92c683618a7cbbe750b6c288c4b54ef1176b45c961"
+  }
+}

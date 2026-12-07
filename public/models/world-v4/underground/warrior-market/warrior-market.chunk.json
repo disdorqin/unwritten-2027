@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.underground.warrior-market",
+  "domainId": "underground/warrior-city",
+  "bounds": {
+    "min": [
+      -0.14,
+      -2.0,
+      -0.22
+    ],
+    "max": [
+      9.14,
+      9.14,
+      4.76
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-market.door-leaf",
+      "owner": "C",
+      "revision": "68e27f3178adcb4b",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-market/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "door-leaf-lod0-68e27f3178ad.glb"
+          },
+          {
+            "level": 1,
+            "uri": "door-leaf-lod0-68e27f3178ad.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            3.59,
+            0.0,
+            0.0
+          ],
+          "max": [
+            3.71,
+            1.5,
+            2.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "door-leaf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [
+        {
+          "id": "hinge",
+          "position": [
+            3.65,
+            0,
+            0
+          ]
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-market.interior",
+      "owner": "C",
+      "revision": "f15b5d8a33f449a9",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-market/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "interior-lod0-f15b5d8a33f4.glb"
+          },
+          {
+            "level": 1,
+            "uri": "interior-lod1-78d41957ce76.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            -0.14,
+            -0.26,
+            -0.22
+          ],
+          "max": [
+            9.14,
+            9.14,
+            4.76
+          ]
+        }
+      },
+      "collision": {
+        "uri": "interior.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-market.porch",
+      "owner": "C",
+      "revision": "48c15aa676c8aec1",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-market/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "porch-lod0-48c15aa676c8.glb"
+          },
+          {
+            "level": 1,
+            "uri": "porch-lod0-48c15aa676c8.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            3.0,
+            -2.0,
+            -0.22
+          ],
+          "max": [
+            6.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "porch.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.underground.warrior-market.door-leaf.i00",
+      "assetId": "uw.c.underground.warrior-market.door-leaf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-market",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.warrior-market.interior.i00",
+      "assetId": "uw.c.underground.warrior-market.interior",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-market",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.warrior-market.porch.i00",
+      "assetId": "uw.c.underground.warrior-market.porch",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-market",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

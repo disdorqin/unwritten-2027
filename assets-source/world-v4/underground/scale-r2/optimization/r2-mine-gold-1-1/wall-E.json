@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 22,
+  "primitivesAfter": 4,
+  "triangles": 2724,
+  "bytes": 344436,
+  "sha256": "ae73eb552de7a363f357758f59ffe67d5150a09d1b9fe35e2578290d2ec1b116",
+  "boundsRender": [
+    [
+      47.54999923706055,
+      -0.6800000071525574,
+      -48.0
+    ],
+    [
+      48.23249816894531,
+      6.800000190734863,
+      0.0
+    ]
+  ],
+  "scene": "r2-mine-gold-1-1",
+  "region": "wall-E",
+  "dependencyHash": "cc179714fe5664b75d7ad601dad7368e49f4d85e9ce42e177d9706cc926d587b",
+  "uri": "/models/world-v4/underground/scale-hlod/r2-mine-gold-1-1/wall-E.glb",
+  "replaces": [
+    "uw.c.native-fusion.r2-mine-gold-1-1.shell.wall-E.i00",
+    "uw.c.native-fusion.r2-mine-gold-1-1.native.010",
+    "uw.c.native-fusion.r2-mine-gold-1-1.native.011",
+    "uw.c.native-fusion.r2-mine-gold-1-1.native.012",
+    "uw.c.native-fusion.r2-mine-gold-1-1.native.013",
+    "uw.c.native-fusion.r2-mine-gold-1-1.native.014",
+    "uw.c.native-fusion.r2-mine-gold-1-1.native.015",
+    "uw.c.native-fusion.r2-mine-gold-1-1.native.016",
+    "uw.c.native-fusion.r2-mine-gold-1-1.native.017",
+    "uw.c.native-fusion.r2-mine-gold-1-1.native.018",
+    "uw.c.native-fusion.r2-mine-gold-1-1.native.019"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

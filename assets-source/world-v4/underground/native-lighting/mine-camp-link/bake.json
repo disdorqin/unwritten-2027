@@ -1,0 +1,36 @@
+{
+  "islands": 42,
+  "atlasSize": 512,
+  "cellPixels": 73.14285714285714,
+  "paddingPixels": 5.0,
+  "geometryBufferBytes": 8400,
+  "sourceSha256": "3bb3164e0f042bab7d3d22ad70195c723d210c206effe370c71c770adf948071",
+  "uv2Sha256": "11424b610828252671c7b25ddde900493e3acf4d0786d5322313a28450e1d38a",
+  "texture": "passage-lightmap-linear.png",
+  "sha256": "d8efcc906e804e9a95e21e01fdfe6a14469634f1cac32c2e6e6f159bca2c4406",
+  "encoding": "linear RGB8; multiply sampled values by linearScale",
+  "linearScale": 5.8279194831848145,
+  "texCoord": 1,
+  "nonzeroIslandFraction": 0.7652415280468079,
+  "coveredPixels": 50077,
+  "irradianceMean": 0.1426335871219635,
+  "irradianceStd": 0.29784518480300903,
+  "actualOccluderMeshes": 10,
+  "lightCount": 2,
+  "bakeLightPositions": [
+    [
+      1.5,
+      0.699999988079071,
+      2.5199999809265137
+    ],
+    [
+      4.5,
+      0.699999988079071,
+      2.5199999809265137
+    ]
+  ],
+  "bakeEngine": "Blender 4.4 Cycles DIFFUSE DIRECT+INDIRECT, CPU, 32 samples",
+  "sourceAssetId": "uw.c.native-fusion.mine-camp-link.shell.passage",
+  "candidateOnly": true,
+  "authority": "not bound by engine; original support unchanged"
+}

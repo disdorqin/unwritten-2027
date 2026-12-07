@@ -1,0 +1,51 @@
+{
+  "primitivesBefore": 50,
+  "primitivesAfter": 10,
+  "triangles": 7308,
+  "bytes": 1015172,
+  "sha256": "9f52a684d69ebc05e77507fdaae56cf7e3288676194ad4ae568aa9e4ba9a2aa3",
+  "boundsRender": [
+    [
+      22.5,
+      -0.42000001668930054,
+      -9.75
+    ],
+    [
+      31.957500457763672,
+      4.599999904632568,
+      -2.5425000190734863
+    ]
+  ],
+  "scene": "mine-m1",
+  "region": "iron",
+  "dependencyHash": "9398a2867dab44262082931884257530bbb5cb0c5562f461b8dcf42d0affa33b",
+  "uri": "/models/world-v4/underground/hlod/mine-m1/iron.glb",
+  "replaces": [
+    "uw.c.native-fusion.mine-m1.shell.iron.i00",
+    "uw.c.native-fusion.mine-m1.native.013",
+    "uw.c.native-fusion.mine-m1.native.015",
+    "uw.c.native-fusion.mine-m1.native.040",
+    "uw.c.native-fusion.mine-m1.native.041",
+    "uw.c.native-fusion.mine-m1.native.042",
+    "uw.c.native-fusion.mine-m1.native.043",
+    "uw.c.native-fusion.mine-m1.native.125",
+    "uw.c.native-fusion.mine-m1.native.126",
+    "uw.c.native-fusion.mine-m1.native.132",
+    "uw.c.native-fusion.mine-m1.native.133",
+    "uw.c.native-fusion.mine-m1.native.137",
+    "uw.c.native-fusion.mine-m1.native.138",
+    "uw.c.native-fusion.mine-m1.native.142",
+    "uw.c.native-fusion.mine-m1.native.143",
+    "uw.c.native-fusion.mine-m1.native.149",
+    "uw.c.native-fusion.mine-m1.native.150",
+    "uw.c.native-fusion.mine-m1.native.151",
+    "uw.c.native-fusion.mine-m1.native.157",
+    "uw.c.native-fusion.mine-m1.native.158",
+    "uw.c.native-fusion.mine-m1.native.159",
+    "uw.c.native-fusion.mine-m1.native.160",
+    "uw.c.native-fusion.mine-m1.native.161"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

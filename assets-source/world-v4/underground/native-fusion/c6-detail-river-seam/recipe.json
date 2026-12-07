@@ -1,0 +1,37 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_water.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "bridge-joint",
+      "mat": "iron",
+      "c": [
+        10,
+        20,
+        -0.049
+      ],
+      "s": [
+        0.24,
+        1.8,
+        0.1
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [],
+  "rooms": [],
+  "portals": [],
+  "anchors": {},
+  "routes": [],
+  "lamps": [],
+  "extra": {
+    "candidateOnly": true,
+    "authority": "unbound",
+    "detailOf": "river-transfer",
+    "materialProfile": {}
+  }
+}

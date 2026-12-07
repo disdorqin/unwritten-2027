@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.c6-detail-ship.shell.ship-panel",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        30.05,
+        1.85,
+        -27.72
+      ],
+      "max": [
+        32.55,
+        2.95,
+        -27.54
+      ]
+    },
+    {
+      "min": [
+        33.75,
+        1.85,
+        -27.72
+      ],
+      "max": [
+        36.25,
+        2.95,
+        -27.54
+      ]
+    },
+    {
+      "min": [
+        37.75,
+        1.85,
+        -27.72
+      ],
+      "max": [
+        40.25,
+        2.95,
+        -27.54
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

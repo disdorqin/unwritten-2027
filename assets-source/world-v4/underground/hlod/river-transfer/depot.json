@@ -1,0 +1,31 @@
+{
+  "primitivesBefore": 13,
+  "primitivesAfter": 8,
+  "triangles": 2444,
+  "bytes": 333536,
+  "sha256": "ef6dab3cf7326f583e8c8101ad123de567d24fb7eeb86dcb5cdda41f2282b13c",
+  "boundsRender": [
+    [
+      24.299999237060547,
+      -0.012000000104308128,
+      -19.850000381469727
+    ],
+    [
+      27.68000030517578,
+      2.5,
+      -2.9105141162872314
+    ]
+  ],
+  "scene": "river-transfer",
+  "region": "depot",
+  "dependencyHash": "04cd26e409f37b7db6d684227454a55873843cac81b95bf33cd273dad33d3b5e",
+  "uri": "/models/world-v4/underground/hlod/river-transfer/depot.glb",
+  "replaces": [
+    "uw.c.native-fusion.river-transfer.shell.depot.i00",
+    "uw.c.native-fusion.river-transfer.native.000",
+    "uw.c.native-fusion.river-transfer.native.001"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

@@ -1,0 +1,16 @@
+{
+  "key": "41cf7d0a62aa8616827a2931632a31f8a2bb2356194f79ee1fd7880d734a6d79",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-east/lamps-lod0-4ad9e0ef38dc.glb": "4ad9e0ef38dc8d911e5a833d31afa7f2d2a971705ac80934454945c9be4b7971",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-east/lamps-lod1-db4e5eec2ab3.glb": "db4e5eec2ab3a34ddc0e615b9881ff5c20c2064366e4bd788d02cfcc6ce00957",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-east/lamps.collider.json": "70cf8715939d3d9f9a235d25b05813622f6450a1a42752b76ab01ef73a6d5f52",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-east/roof-lod0-26f5f2364602.glb": "26f5f236460224752dc522d4fdf32683a5be077b9a8b00e7ff4a61fe3474e43c",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-east/roof.collider.json": "1fc35536f9870450cf3a341177a390d499db435c6cd386c45f6174e90a4dd305",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-east/supports-lod0-5be7c41a2d12.glb": "5be7c41a2d124874863d89205df7f5a5a04efc9a6d2f0fe20f0bc7e292597c18",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-east/supports.collider.json": "c6b65e91c6dfa49966ba42b34e8a89e45f737f4d96a38a4e49fa1344cbe6430f",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-east/walk-lod0-91844cfb0f82.glb": "91844cfb0f8267b7c8c08f6f22a4359178fa08ddc4fd89d4aadad7513cabf236",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-east/walk.collider.json": "50f18dcec4709cd0b56c7cc4c30c4319514568a6d1e2eb5ee919ee22e8d94d12",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-east/walls-lod0-83fef48fbc79.glb": "83fef48fbc79c8bddc7162640a61fe1a59143fd00953e0967eed2e2b4a056e6c",
+    "public/models/world-v4/underground/native-fusion/r4-mine-return-east/walls.collider.json": "f2570e7b85d1cf16413f19cf68f5873533f469d6aa69c4903a3b5933f5a5eff2"
+  }
+}

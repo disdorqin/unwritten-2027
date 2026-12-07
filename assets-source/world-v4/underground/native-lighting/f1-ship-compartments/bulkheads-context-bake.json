@@ -1,0 +1,381 @@
+{
+  "islands": 60,
+  "atlasSize": 512,
+  "cellPixels": 64.0,
+  "paddingPixels": 5.0,
+  "geometryBufferBytes": 12000,
+  "sourceSha256": "41806f775fa34526f738dcda2760933d42a3dc8bc4ec105f1aab312fe62cabc8",
+  "uv2Sha256": "b7323fcd859d45f7d96e3621cf2754f5c15bd4338cacd958d09465e454b1ca7d",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceAssetId": "uw.c.native-fusion.f1-ship-compartments.shell.bulkheads",
+  "sourceUri": "/models/world-v4/underground/native-fusion/f1-ship-compartments/bulkheads-lod0-41806f775fa3.glb",
+  "uv2Uri": "/models/world-v4/underground/native-lighting/f1-ship-compartments/bulkheads-uv2.glb",
+  "textureUri": "/models/world-v4/underground/native-lighting/f1-ship-compartments/bulkheads-lightmap-linear.png",
+  "textureSha256": "0fec5418450dfe9347c47e892a002b3f3730ea76ec5c03cf193a40c796e43287",
+  "encoding": "linear RGB8",
+  "linearScale": 5.876383304595947,
+  "texCoord": 1,
+  "coveredPixels": 48840,
+  "nonzeroIslandFraction": 0.633947583947584,
+  "irradianceMean": 0.08966055512428284,
+  "irradianceStd": 0.16746658086776733,
+  "actualBaseMeshes": 30,
+  "retiredMeshesBeforeOnly": 0,
+  "actualOverlayMeshes": 2,
+  "targetMeshes": 1,
+  "actualOccluderMeshes": 31,
+  "baseChunk": "uw.c.connected.r3-palace-sealed-ship",
+  "omitOldAsset": null,
+  "physicalLampPositions": [
+    [
+      8.000003814697266,
+      18.649959564208984,
+      3.2000153064727783
+    ],
+    [
+      40.000003814697266,
+      18.649959564208984,
+      3.2000153064727783
+    ],
+    [
+      8.000003814697266,
+      28.649959564208984,
+      3.2000153064727783
+    ],
+    [
+      40.000003814697266,
+      28.649959564208984,
+      3.2000153064727783
+    ],
+    [
+      32.000003814697266,
+      35.649959564208984,
+      3.850015163421631
+    ],
+    [
+      37.000003814697266,
+      35.649959564208984,
+      3.850015163421631
+    ],
+    [
+      41.000003814697266,
+      35.649959564208984,
+      3.850015163421631
+    ],
+    [
+      27.70000457763672,
+      33.84995651245117,
+      2.400015354156494
+    ],
+    [
+      27.70000457763672,
+      37.44995880126953,
+      2.400015354156494
+    ]
+  ],
+  "previewCamera": {
+    "eye": [
+      35.5,
+      36,
+      1.65
+    ],
+    "target": [
+      35.5,
+      29.5,
+      1.65
+    ]
+  },
+  "previews": [
+    {
+      "path": "assets-source/world-v4/underground/native-lighting/f1-ship-compartments/base-context-preview.png",
+      "sha256": "5c2ad62756e1222b80a327e1f325f967149509058424f75f02d1e3c722f8aa56",
+      "bytes": 127723
+    },
+    {
+      "path": "assets-source/world-v4/underground/native-lighting/f1-ship-compartments/overlay-context-preview.png",
+      "sha256": "a35e64d674beb339cf00a8ec8ad26876068898df2a0f9595f4f2bb417611832a",
+      "bytes": 132101
+    }
+  ],
+  "previewImageMeanBefore": 54.18596759259259,
+  "previewImageMeanAfter": 40.90818055555555,
+  "previewMeanAbsPixelDiff": 29.198782407407407,
+  "sourceDeps": {
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/airlock-frame-lod0-d6451c902378.glb": {
+      "sha256": "d6451c9023783f7ab09cee6208eae7ffb2d48a7279e542e16459c35900e6ba63",
+      "bytes": 5640
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+      "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+      "bytes": 379110
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+      "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+      "bytes": 39680
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+      "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+      "bytes": 588001
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/airlock-light-lod0-e0cb746f0832.glb": {
+      "sha256": "e0cb746f0832cf3dc8f38f765e77b4569015da079c9954a92c818843839ae990",
+      "bytes": 5004
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ceiling-lod0-64fb23a695df.glb": {
+      "sha256": "64fb23a695dfbbbeec508e6edc3fd8905773854e1a50543cc21e2aca68b50ae7",
+      "bytes": 21296
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png": {
+      "sha256": "75b793c2b9e9318d344c4ecc40621401d2e85aae822b8fb0444c47589aa46b67",
+      "bytes": 173058
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png": {
+      "sha256": "9b9046b5f8dfa5453de6561a58803f89f468aaaf97bddadec7bf6cced05f31c9",
+      "bytes": 250619
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png": {
+      "sha256": "31492ca5bc8b7127c6777dae771f794d757be5957a62e02cb7a18fc41a3589d1",
+      "bytes": 282419
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/engine-cap-lod0-73c9bbd90b4d.glb": {
+      "sha256": "73c9bbd90b4d103cdc6328c742b8d0f2ec41a17fd7ac0d0a6fad9a011f68f385",
+      "bytes": 8304
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/engine-cowling-lod0-7542a4a142c2.glb": {
+      "sha256": "7542a4a142c23e4f13133ca7ea2a29529ffcfca2a08b67f6600512d30e2af6bc",
+      "bytes": 3832
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/floor-lod0-5e58d59636d0.glb": {
+      "sha256": "5e58d59636d05968833f0781134c084a0e913bea79428b5d70886804ca4b2530",
+      "bytes": 11680
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/hull-armor-lod0-89ae15b46328.glb": {
+      "sha256": "89ae15b4632827241c8ee7c9d0207e4885a96f5cab3a48d12b5058a2d7c0b03f",
+      "bytes": 7004
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/hull-ribs-lod0-8e29c45ce049.glb": {
+      "sha256": "8e29c45ce049011b37d0c202e49e05128a5b80e521f59084790eee60f75cecfd",
+      "bytes": 16492
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/hull-trim-lod0-d308ad5a59dc.glb": {
+      "sha256": "d308ad5a59dc6d4f163053fae0ee779d79aec7a9b0f0e51601156ff7cba9317f",
+      "bytes": 9252
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/interior-conduit-lod0-3008d36bea9b.glb": {
+      "sha256": "3008d36bea9b2d8464cce8ca5fe655b761414af63efb93764ac179ee19196d52",
+      "bytes": 8668
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/lamps-lod0-7e2eb699341c.glb": {
+      "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+      "bytes": 11968
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/locked-ship-gate-lod0-9e5e421f822b.glb": {
+      "sha256": "9e5e421f822b21ad95644b3ddd3dd563f44693f1a22dc15e28bae853d6512942",
+      "bytes": 2568
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-deck-lod0-30187e98c336.glb": {
+      "sha256": "30187e98c3368fe7bc70b0936eaeeb08f633d789ead6984873ca96cac7ea7dd8",
+      "bytes": 2616
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-equipment-lod0-d2c9ba1ccd92.glb": {
+      "sha256": "d2c9ba1ccd92d5c4519e10ed4043e2ab554ee2f79f88e8c52a0ad6da9dc3749c",
+      "bytes": 13856
+    },
+    "public/models/world-v4/underground/native-materials/T_VK_Wood_BC.png": {
+      "sha256": "7fc9ae1d292de28926e85c3cef5954708c98372f603655594c65112f1c2e277d",
+      "bytes": 279484
+    },
+    "public/models/world-v4/underground/native-materials/T_VK_Wood_R.png": {
+      "sha256": "525a1f43586355686f530ab0474a9ca28b1e3b62da44f3b583e7d80d90861ffb",
+      "bytes": 98244
+    },
+    "public/models/world-v4/underground/native-materials/T_VK_Wood_N.png": {
+      "sha256": "897eaf05ad8fde3c2e75345669f5b3153d37fec08815682e3c9dd171d44d17cb",
+      "bytes": 321174
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-hull-lod0-e1b2a4c9bef7.glb": {
+      "sha256": "e1b2a4c9bef77860cecbea5273dcdd2a968fb12a5a1c1a3e148037db3c781414",
+      "bytes": 8628
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-light-lod0-711c36dfb48f.glb": {
+      "sha256": "711c36dfb48fe9974cf0e3f1f84178c6719fc3a5913bbd911a38a72e0c565e02",
+      "bytes": 9560
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-roof-lod0-2b98cb85749c.glb": {
+      "sha256": "2b98cb85749c821e28e780de8dfabee421ab647b56da81bc5f3e112089ed1dec",
+      "bytes": 2628
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-spine-lod0-75533559eca8.glb": {
+      "sha256": "75533559eca849526ddf23ff9dd51fc230cdac18a9ea01329d6acb8d6762446a",
+      "bytes": 3288
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/wall-E-lod0-835ddbd0270b.glb": {
+      "sha256": "835ddbd0270b6f2de7f72712f8eeeadd45b91b2293bf328da7d490b3e0a42045",
+      "bytes": 8080
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/wall-N-lod0-851a7ff85313.glb": {
+      "sha256": "851a7ff8531387e4909ee9946fbf2ba202150d17cf93a56498f9676b71afd900",
+      "bytes": 3268
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/wall-S-lod0-86a7b72e84ed.glb": {
+      "sha256": "86a7b72e84edb332d01546c4e1be3494cd454d0cbbfb9809878e132e1be62379",
+      "bytes": 8092
+    },
+    "public/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/wall-W-lod0-394dc349d762.glb": {
+      "sha256": "394dc349d7622d4fbfbfe3fa1145f00b56d48917175eb550b0ed1d132fdca699",
+      "bytes": 3264
+    },
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": {
+      "sha256": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+      "bytes": 33032
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png": {
+      "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+      "bytes": 361441
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png": {
+      "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+      "bytes": 154031
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png": {
+      "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+      "bytes": 419682
+    },
+    "public/models/world-v4/underground/native-fusion/c6-detail-ship/engine-emitter-lod0-505d01d1c63c.glb": {
+      "sha256": "505d01d1c63c9d0917b8741643ea86fefd86a7f52abcdd21375b58b3dfa6831d",
+      "bytes": 3788
+    },
+    "public/models/world-v4/underground/native-fusion/c6-detail-ship/engine-nozzle-lod0-1fd044edadec.glb": {
+      "sha256": "1fd044edadec07395baaea059cafcc43f623f01c2fbc82779839d4d7b57c8648",
+      "bytes": 26120
+    },
+    "public/models/world-v4/underground/native-fusion/c6-detail-ship/engine-recess-lod0-7bdb4b9fa563.glb": {
+      "sha256": "7bdb4b9fa5631acabd97b3dc8c308b5429ef717ffac0122eb4bb87e5c132ed28",
+      "bytes": 3808
+    },
+    "public/models/world-v4/underground/native-fusion/c6-detail-ship/hull-ridge-detail-lod0-9977a02d406a.glb": {
+      "sha256": "9977a02d406afa12c4daae853f02369c812275af88c69e5e684f62abde671386",
+      "bytes": 3820
+    },
+    "public/models/world-v4/underground/native-fusion/c6-detail-ship/ship-panel-lod0-e3dada480ef5.glb": {
+      "sha256": "e3dada480ef51b1bd3a03430b1e50706d613cf921f5c3159bc7c3bd2bea44b5f",
+      "bytes": 13916
+    },
+    "public/models/world-v4/underground/native-fusion/f1-ship-compartments/bulkheads-lod0-41806f775fa3.glb": {
+      "sha256": "41806f775fa34526f738dcda2760933d42a3dc8bc4ec105f1aab312fe62cabc8",
+      "bytes": 15000
+    },
+    "public/models/world-v4/underground/native-fusion/f1-ship-compartments/consoles-lod0-3b8f41b8066a.glb": {
+      "sha256": "3b8f41b8066a3d7c49ffce8283560a24699d8737eb695120142c9c63f106e386",
+      "bytes": 13156
+    },
+    "public/models/world-v4/underground/native-fusion/f1-ship-compartments/f1-ship-compartments.f1.chunk.json": {
+      "sha256": "393bb5d16858c39bf825c41f65764708e5aa0c3772d52079c6c637c6820504c6",
+      "bytes": 4079
+    },
+    "assets-source/world-v4/underground/native-fusion/r5-palace-sealed-ship/recipe.json": {
+      "sha256": "d032142ee08af22e7d43b2d6a79deab530274bc0a2daf0bd9141b0bdec20d252",
+      "bytes": 62151
+    },
+    "assets-source/world-v4/underground/native-fusion/f1-ship-compartments/recipe.json": {
+      "sha256": "3a0a967588fbacb2770ab6d456e512f51486ccafe57e3e27e3e3f7bdb1ac95ca",
+      "bytes": 6566
+    },
+    "tools/asset-pipeline/import-source/underground-c10-context-bakes.py": {
+      "sha256": "eb06415c59defc96a02cabfcd46e8291df455b396b65ec0e958cb8177f4b59dd",
+      "bytes": 9017
+    },
+    "tools/asset-pipeline/import-source/underground-native-lighting.py": {
+      "sha256": "c3b38f6c1a207fabbef93638bb8d9024de25229caba736f9aeac91430cf0fd0a",
+      "bytes": 14673
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Boards_NS_BC.png": {
+      "sha256": "bea0b12b3fb1d89c48308b8295c291e9064c24819e69369a73099bec46ff99cf",
+      "bytes": 383029
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Boards_NS_N.png": {
+      "sha256": "30912fde51d21e2a560dfe7c560ae2242fd05477aa87ee9279ef3154d632b301",
+      "bytes": 474807
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Boards_NS_R.png": {
+      "sha256": "0bff4f2fbd53189b37714ae9465857bb8ff2d4df119a84f48937d985ac78e1c2",
+      "bytes": 240215
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveFloor_BC.png": {
+      "sha256": "6065d6c5fd3bb73eb8ba81aa767bb566b5b49dc0f6167d6268fa5dc6cd2953a8",
+      "bytes": 300873
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveFloor_N.png": {
+      "sha256": "73806ae57aac4d3c8b253b70f4aaa584b92a414b44089e06456af352c6e0909f",
+      "bytes": 333113
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveFloor_R.png": {
+      "sha256": "191ec4ddd84a6a52d38e7744b9c0f0d1722635181499c468ca5d7db75bc100bc",
+      "bytes": 40728
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveTop_BC.png": {
+      "sha256": "d1be0103fff876115f67f799c6570f6c36e264862007b09bf2b873a1117cdb68",
+      "bytes": 424517
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveTop_N.png": {
+      "sha256": "ce11410ff273cde9b288a7182ae38928a774ad71e73d5bf63135ba465c0451c0",
+      "bytes": 664062
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveTop_R.png": {
+      "sha256": "59a1354aaa70925f21a960e939809f0e7be7c4995adeda7db77c2aad97855608",
+      "bytes": 266462
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFlag_BC.png": {
+      "sha256": "2b0c5ee9a3f11f227655511b6e95fe210d30fc11453b76527be7d0c906c44135",
+      "bytes": 194920
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFlag_N.png": {
+      "sha256": "b575466ceea2987362b3c451fc20fd758d7e47dee966b2ad824119bec46cfb67",
+      "bytes": 209695
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFlag_R.png": {
+      "sha256": "62a8d0397ea2b9f20b73841660f126bd4f295d70589f3ff2b86c3f8b516d54e5",
+      "bytes": 250891
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFloor_BC.png": {
+      "sha256": "c5c30f7ab6243c8aa53fad6b5f908de0f85763bacb6f1a5c69258f22c6511a90",
+      "bytes": 391200
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFloor_N.png": {
+      "sha256": "56d54395161be78916c5ce86cd5fae11f054539c32d3d3927a998022d1cb1d2c",
+      "bytes": 29788
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFloor_R.png": {
+      "sha256": "af4d4affad7feb9f81e6ac1527c1c2b18a4806edfb33c88e6e01cef20224c5cc",
+      "bytes": 278805
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Flagstone_BC.png": {
+      "sha256": "2cf76f4122adfa093e14e868340c1ec76833790705e0eb520a78a3f863350c7f",
+      "bytes": 215059
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Flagstone_N.png": {
+      "sha256": "d8c98f5d8187b638e33dbd8921d9862e767e9c5ede34bf0ee8547b9efe75f3a7",
+      "bytes": 248491
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Flagstone_R.png": {
+      "sha256": "039d4d61efd6e9e9f4a7f35c8c7617d11d271300e638ef2690c8a5deda182c37",
+      "bytes": 254559
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_PlasterIn_BC.png": {
+      "sha256": "af16c1e7cc981328d125cc3a79a8d03804779701cd57a31d1e8ba1ff7b3a940e",
+      "bytes": 300421
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_PlasterIn_N.png": {
+      "sha256": "d52baa64c0d269c9d4b9fa561a013d4b0b950759d3edbaa0a732673d8e839fa8",
+      "bytes": 180029
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_PlasterIn_R.png": {
+      "sha256": "5c42611f83fe589840f7977862c5e4505d7e881f9eb2997b745499a904e3de3d",
+      "bytes": 231480
+    }
+  },
+  "sourceDepsSha256": "b3095eb796cd3f450434645e2aee3b563ceb57442cca356f9be1ee727d06fad9",
+  "bakeEngine": "Blender 4.4.0 Cycles CPU diffuse DIRECT+INDIRECT 12 samples; same-camera before/after 8 samples",
+  "scope": "UV2 matched static LOD0 only; old and overlay source lights, actual base retained occluders; no runtime bind, no gameplay unlock"
+}

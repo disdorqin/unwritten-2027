@@ -1,0 +1,20 @@
+{
+  "key": "6a85ddfddd7b68d4d2792f0c2a15b4a95f1be27619672cbb26cf27d8f18ad0e4",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r2-city-house-bath/bath-basin-lod0-ea8a8c3667a5.glb": "ea8a8c3667a58782ddb33ac49d9d139024c6dda6f84e33af7341f3f92256086a",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-bath/bath-basin.collider.json": "9b87bbd91d61dbd8edb3e57fe328f92bd782285fde1fc3f00db6d0cc8a7aa054",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-bath/bath-water-lod0-5ace33450743.glb": "5ace334507438b86dbb41b20339a62b7548658caf0c4472e5ce477973208eef2",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-bath/bath-water.collider.json": "d2ad3beb948b9c934bfb54a45d1f10a39b8eaad9027ab019c485e1fd6e365d2d",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-bath/door-leaf-lod0-132996aed9d6.glb": "132996aed9d644e71e7a1190703ca10219f4c0b8ee275c1fd390a8dfb72596c1",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-bath/door-leaf.collider.json": "88ec08fff3c929b23c6ef4fddc0d852335782a24c379c43e1caeee02f5ddc604",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-bath/facade-lod0-f015b83cf00b.glb": "f015b83cf00b0ab2be04dd668bb7a2c2e8a2e263b6c1d8d737fd0377a64f023d",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-bath/facade.collider.json": "32415d940922129b6e1b8457a0ce66ebcd11e15f74ffd4926940ddc3f894254d",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-bath/interior-lod0-3b3b46a157ad.glb": "3b3b46a157ad81e87f7cd1c00622f73835f0ab7e101c654e5c8abf20233f4210",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-bath/interior-lod1-b7af5085b54d.glb": "b7af5085b54d663d12905d5ad05fa94567d55e103aaaa7bf0255b597495eb5b7",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-bath/interior.collider.json": "f67c0e4a95cafed7ccf9bed5d052a064903031886773bb71646a6cb04d95204f",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-bath/porch-lod0-35503766e2c6.glb": "35503766e2c6ffa6c063256ab37fa4ec704e9f82c3e86cacb29417156d2411b1",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-bath/porch.collider.json": "ee55bd551828cf39aae3785d749b92c8e572b20fddd83871d59bdd32ef07d65c",
+    "public/models/world-v4/underground/native-vki/compiled/prop_mine_bench-3708633ddde9.glb": "3708633ddde939f8a0f5d913a9564bb97f1af1effc69deb9ae3b91adf8d2b93e",
+    "public/models/world-v4/underground/native-vki/compiled/prop_mine_bench.collider.json": "4fe5bce2b044e6d744b909f86e109c5c81b6872141f9317bfbf2617fed72e89c"
+  }
+}

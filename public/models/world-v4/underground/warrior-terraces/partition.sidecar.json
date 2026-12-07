@@ -1,0 +1,541 @@
+{
+  "placement": "unplaced; local coordinates only; legacy anchor reconciliation required",
+  "candidateOnly": true,
+  "compileKey": "685098c7e662d57e7449dc31b199c15cb1685f4455d3d900e6330aebcb05a088",
+  "rooms": [
+    {
+      "id": "terrace-1",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          66,
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "terrace-2",
+      "bounds": [
+        [
+          0,
+          16,
+          3
+        ],
+        [
+          66,
+          32,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "terrace-3",
+      "bounds": [
+        [
+          0,
+          32,
+          6
+        ],
+        [
+          66,
+          48,
+          14
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "terrace-1",
+      "b": "city-0-0",
+      "point": [
+        8.0,
+        1.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "terrace-1",
+      "b": "city-0-1",
+      "point": [
+        32.5,
+        1.6,
+        0
+      ],
+      "width": 1.8,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "terrace-1",
+      "b": "city-0-2",
+      "point": [
+        56.0,
+        1.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "terrace-1",
+      "b": "terrace-2",
+      "point": [
+        20.5,
+        16,
+        3
+      ],
+      "width": 2.8,
+      "height": 4,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "terrace-2",
+      "b": "city-1-0",
+      "point": [
+        8.0,
+        17.6,
+        3
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "terrace-2",
+      "b": "city-1-1",
+      "point": [
+        32.5,
+        17.6,
+        3
+      ],
+      "width": 1.8,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "terrace-2",
+      "b": "city-1-2",
+      "point": [
+        56.0,
+        17.6,
+        3
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "terrace-2",
+      "b": "terrace-3",
+      "point": [
+        20.5,
+        32,
+        6
+      ],
+      "width": 2.8,
+      "height": 4,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "terrace-3",
+      "b": "city-2-0",
+      "point": [
+        8.0,
+        33.6,
+        6
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "terrace-3",
+      "b": "city-2-1",
+      "point": [
+        32.5,
+        33.6,
+        6
+      ],
+      "width": 1.8,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "terrace-3",
+      "b": "city-2-2",
+      "point": [
+        56.0,
+        33.6,
+        6
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "entry": [
+      20.5,
+      0.65,
+      0
+    ],
+    "return": [
+      20.5,
+      0.65,
+      0
+    ],
+    "upper-plaza": [
+      20.5,
+      45,
+      6
+    ]
+  },
+  "visualSupportSeparated": true,
+  "authority": "not mounted",
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "stats": [
+    {
+      "region": "city-ceiling",
+      "lod0": {
+        "bytes": 20740,
+        "triangles": 192,
+        "materials": 1,
+        "sha256": "d7205a17dbe072703ca6608297570f98bea20af79b586467fabab26ec837424f"
+      },
+      "lod1": {
+        "bytes": 20740,
+        "triangles": 192,
+        "materials": 1,
+        "sha256": "d7205a17dbe072703ca6608297570f98bea20af79b586467fabab26ec837424f"
+      }
+    },
+    {
+      "region": "city-gate",
+      "lod0": {
+        "bytes": 35364,
+        "triangles": 348,
+        "materials": 2,
+        "sha256": "013a31474adc8700cb5bfa923ce56d3cbf1252f40c7364085091f2ae25f7b856"
+      },
+      "lod1": {
+        "bytes": 14836,
+        "triangles": 140,
+        "materials": 1,
+        "sha256": "c815b64cf168aa7a372373ea66c8c993d6dd005067d97796ce74863051f59bc9"
+      }
+    },
+    {
+      "region": "city-shell",
+      "lod0": {
+        "bytes": 13492,
+        "triangles": 108,
+        "materials": 2,
+        "sha256": "9b30637bdd880fa510d17c62b6d80028637b2a62ec6707063f274838f3455381"
+      },
+      "lod1": {
+        "bytes": 13492,
+        "triangles": 108,
+        "materials": 2,
+        "sha256": "9b30637bdd880fa510d17c62b6d80028637b2a62ec6707063f274838f3455381"
+      }
+    },
+    {
+      "region": "stairs-1",
+      "lod0": {
+        "bytes": 66388,
+        "triangles": 648,
+        "materials": 1,
+        "sha256": "d8616e1de7cff47fb27a08f08695203cb14f842054c2451585bac0e4a35339da"
+      },
+      "lod1": {
+        "bytes": 66388,
+        "triangles": 648,
+        "materials": 1,
+        "sha256": "d8616e1de7cff47fb27a08f08695203cb14f842054c2451585bac0e4a35339da"
+      }
+    },
+    {
+      "region": "stairs-2",
+      "lod0": {
+        "bytes": 66372,
+        "triangles": 648,
+        "materials": 1,
+        "sha256": "e80565f48fdaad0c5ca349a242046a0ff6c697da597ca636c7bbe46d366955c3"
+      },
+      "lod1": {
+        "bytes": 66372,
+        "triangles": 648,
+        "materials": 1,
+        "sha256": "e80565f48fdaad0c5ca349a242046a0ff6c697da597ca636c7bbe46d366955c3"
+      }
+    },
+    {
+      "region": "terrace-1",
+      "lod0": {
+        "bytes": 73824,
+        "triangles": 732,
+        "materials": 4,
+        "sha256": "d96c867d9293cf6cc0d3af125712b935ce1386a3bf6404bf1517d64140fa958f"
+      },
+      "lod1": {
+        "bytes": 47168,
+        "triangles": 460,
+        "materials": 2,
+        "sha256": "211f499c8ef1d4046e072796d2ca3e5f9e36c8f9685e2f2cad2ffb31f4fa74f2"
+      }
+    },
+    {
+      "region": "terrace-2",
+      "lod0": {
+        "bytes": 73844,
+        "triangles": 732,
+        "materials": 4,
+        "sha256": "ce3f2cd239308e1b0faa9adf65a8eef0954ce1cfa8441d41d6b75c0439293c2f"
+      },
+      "lod1": {
+        "bytes": 47196,
+        "triangles": 460,
+        "materials": 2,
+        "sha256": "290cf96c741932be6027c9ed52891924613e117988adc1f560ec6db79a68a7c5"
+      }
+    },
+    {
+      "region": "terrace-3",
+      "lod0": {
+        "bytes": 71456,
+        "triangles": 708,
+        "materials": 4,
+        "sha256": "9f80597ffba0f23613285a9156660e20147415d23158571d78d4a2b187ad2fef"
+      },
+      "lod1": {
+        "bytes": 44796,
+        "triangles": 436,
+        "materials": 2,
+        "sha256": "8f06bb10d1d611a8039d68b0109aee611ef2f33b3adcbba9943ccb5b5b19d24d"
+      }
+    }
+  ],
+  "routeSamples": 1042,
+  "textureFiles": {
+    "rock": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "stone": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "floor": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "wood": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "beam": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "iron": {
+      "uri": "../shared/grain-b0948c7f1ecf.png",
+      "sha256": "b0948c7f1ecfa51b21a55e6f087f4e5f29edbfec2241510ee7a43158a61da916",
+      "bytes": 3488
+    },
+    "cloth": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "plaster": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "water": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "crystal": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    }
+  },
+  "extra": {
+    "layoutPlacements": [
+      {
+        "instanceId": "city-0-0",
+        "assetPack": "warrior-residence",
+        "localOffset": [
+          4,
+          3,
+          0
+        ],
+        "entry": [
+          8.0,
+          1.6,
+          0
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "instanceId": "city-0-1",
+        "assetPack": "warrior-market",
+        "localOffset": [
+          28,
+          3,
+          0
+        ],
+        "entry": [
+          32.5,
+          1.6,
+          0
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "instanceId": "city-0-2",
+        "assetPack": "warrior-residence",
+        "localOffset": [
+          52,
+          3,
+          0
+        ],
+        "entry": [
+          56.0,
+          1.6,
+          0
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "instanceId": "city-1-0",
+        "assetPack": "warrior-residence",
+        "localOffset": [
+          4,
+          19,
+          3
+        ],
+        "entry": [
+          8.0,
+          17.6,
+          3
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "instanceId": "city-1-1",
+        "assetPack": "warrior-tavern",
+        "localOffset": [
+          28,
+          19,
+          3
+        ],
+        "entry": [
+          32.5,
+          17.6,
+          3
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "instanceId": "city-1-2",
+        "assetPack": "warrior-residence",
+        "localOffset": [
+          52,
+          19,
+          3
+        ],
+        "entry": [
+          56.0,
+          17.6,
+          3
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "instanceId": "city-2-0",
+        "assetPack": "warrior-residence",
+        "localOffset": [
+          4,
+          35,
+          6
+        ],
+        "entry": [
+          8.0,
+          33.6,
+          6
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "instanceId": "city-2-1",
+        "assetPack": "warrior-forge",
+        "localOffset": [
+          28,
+          35,
+          6
+        ],
+        "entry": [
+          32.5,
+          33.6,
+          6
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "instanceId": "city-2-2",
+        "assetPack": "warrior-residence",
+        "localOffset": [
+          52,
+          35,
+          6
+        ],
+        "entry": [
+          56.0,
+          33.6,
+          6
+        ],
+        "doorState": "unbound"
+      }
+    ],
+    "assembledRouteSamples": 10312,
+    "residences": 6,
+    "terraces": 3,
+    "serviceBuildings": 3,
+    "stairsRisers": [
+      18,
+      18
+    ],
+    "authority": "unplaced; no new city domain or rewards"
+  },
+  "lighting": "offline vertex ambient + distance-weighted lantern tint; no UV2 lightmap yet"
+}

@@ -1,0 +1,26 @@
+{
+  "candidateOnly": true,
+  "selection": "river-r5",
+  "chunks": [
+    "uw.c.connected.r2-river-docks"
+  ],
+  "packs": [
+    "r5-river-docks"
+  ],
+  "cameraEyeLocal": [
+    12.9,
+    15,
+    1.65
+  ],
+  "cameraTargetLocal": [
+    24,
+    16,
+    0.3
+  ],
+  "actualImportedMeshes": 63,
+  "previewOnlyFill": true,
+  "sha256": "b6b76349d8bdcf32ee186ff038b24d2d9c39a201cd7dd80823fc5259cba3bab0",
+  "mean": 48.36514149305555,
+  "std": 29.606160306829057,
+  "scope": "real CPU GLB render; not game screenshot"
+}

@@ -1,0 +1,33 @@
+{
+  "key": "059dbe22cd79009526583479e85b28d50c6735cfd17ba7af234c13e19c90551c",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/bridge-lod0-42e8fda949c0.glb": "42e8fda949c01ce28e060548ce1e2faad04433439683cd88367e156402d2e7f7",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/bridge.collider.json": "2ca546f0de530462271bd15c0618d136bff0821eab2f7182e5fcb392b0b558cd",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/ceiling-lod0-e12a578c548c.glb": "e12a578c548c3e7b47998b85f9fa144a20c80d2dcd3d64f519f81bafd2516489",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/ceiling.collider.json": "98b51ba673789796aa49ebf43a016e06ca335aa616599b8d80c90bb0ec6c9f6a",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/east-lod0-7b72a3894646.glb": "7b72a38946461bb8acb51297befb3c417c1d66aa0a33fbb9af0cc7037a074265",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/east-lod1-346583319914.glb": "346583319914af1a6591b95ef53e3dec0d0f6dd14958ae0bb5df31ace4e7c1d1",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/east.collider.json": "4f19cd66900600e0ff2e522f0cb95f44fb50378607600cd42c455d0e72543506",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/north-lod0-ef4ea0cace59.glb": "ef4ea0cace596e5706362bf2dbc92b4186ca09307741953351abb0bd0152d34d",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/north.collider.json": "9b03f32189709810075e5dc0a804587d72e7ed9424ae42b7f5c49b88e3e1c0b4",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/pool-edge-lod0-edfbb4127aba.glb": "edfbb4127aba66899e1bb7f2dc8906a298d9cef96033e089ee26d48f03de65ad",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/pool-edge.collider.json": "61c9d40c897f11f9095aabc796d10438410cb1515a63746611dc4c569bb04118",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/r5-rock-base-lod0-676f6058fa3e.glb": "676f6058fa3e8c6dbe80aa9c42da3ceb4fb2fcd866a469694244061d1caecca8",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/r5-rock-base.collider.json": "c3f54aaee90f2d30ef601616b210202cc0dfc13d71d5d424550fbff6e69d828e",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/rock-dressing-lod0-0a067efc9f15.glb": "0a067efc9f15326688e9f81fed7560ddf8dba26816e8938fb7689e97327a5f8e",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/rock-dressing.collider.json": "7a93cdb433ec8a6deb8ca63505b764c7cd2f002038127e1561f36aceccc8295d",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/shell-lod0-3bf95ebe30c7.glb": "3bf95ebe30c7692a4d152a7ccb6e038af2a2076e9cc9673bf8a0faeab9f0e3fe",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/shell.collider.json": "6ccd28d49a5505b85497fa6aad827431424f79fb2151450581b61489acafa1b0",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/south-lod0-6a2ef62e542b.glb": "6a2ef62e542bb5c29e3cfe2f0483d603330265f9f17fd995e4dd130411174f31",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/south.collider.json": "e26e3b9fae69b97683c9d24a4ff98143caecfcc22f31fd3016f1dc4d4bef949a",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/water-lod0-9e00b5d85359.glb": "9e00b5d85359f8b88bca4fde632e12106c6d5f816f24b8cf02ab40d5385a3058",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/water.collider.json": "89c6386aa469eddc3ef93fef60dee4390ebff55790d922e562e110ecf0a4aea1",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/west-lod0-fa481a97b613.glb": "fa481a97b61349fa0483e0740ba3f78e55e159c49667a09c4e264287bcb7195a",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/west-lod1-73ffff42139a.glb": "73ffff42139a97c81770047374fd0b0034b2472b36235c086bb63c298c9485a1",
+    "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/west.collider.json": "29ea9e4de36f01cda34f4ecacf161c536cf1e01157b3dce75f2d696ba75fc859",
+    "public/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb": "47ed54ebe823b088c088c0a90a299a6e22b1daf0d8b00bb5c2242ccea759b1ce",
+    "public/models/world-v4/underground/native-vki/compiled/prop_crystals.collider.json": "d50f92bd16c495d7cd471e92c683618a7cbbe750b6c288c4b54ef1176b45c961",
+    "public/models/world-v4/underground/native-vki/compiled/prop_stalagmites-ce2e3872c16d.glb": "ce2e3872c16d9e14516551289f6449e5f5f6103420ee58e5301a754052a0c5b5",
+    "public/models/world-v4/underground/native-vki/compiled/prop_stalagmites.collider.json": "51bc3624d62f65f369c3ab5c1425b668963e2779c405f12bf938257851fb98f7"
+  }
+}

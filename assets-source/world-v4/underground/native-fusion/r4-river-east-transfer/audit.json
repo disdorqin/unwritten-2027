@@ -1,0 +1,385 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 1812,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 13470,
+    "byType": {
+      "support": 2694,
+      "headroom": 2694,
+      "sweep": 8082
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r4-river-east-transfer.shell.ceiling.i00"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r4-river-east-transfer.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r4-river-east-transfer.shell.lamps.i00"
+    ],
+    "machine-plinth": [
+      "uw.c.native-fusion.r4-river-east-transfer.shell.machine-plinth.i00"
+    ],
+    "pipe-header": [
+      "uw.c.native-fusion.r4-river-east-transfer.shell.pipe-header.i00"
+    ],
+    "pipe-risers": [
+      "uw.c.native-fusion.r4-river-east-transfer.shell.pipe-risers.i00"
+    ],
+    "pump-body": [
+      "uw.c.native-fusion.r4-river-east-transfer.shell.pump-body.i00"
+    ],
+    "pump-wheel": [
+      "uw.c.native-fusion.r4-river-east-transfer.shell.pump-wheel.i00"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r4-river-east-transfer.shell.wall-E.i00",
+      "uw.c.native-fusion.r4-river-east-transfer.native.010",
+      "uw.c.native-fusion.r4-river-east-transfer.native.011",
+      "uw.c.native-fusion.r4-river-east-transfer.native.012",
+      "uw.c.native-fusion.r4-river-east-transfer.native.013",
+      "uw.c.native-fusion.r4-river-east-transfer.native.014",
+      "uw.c.native-fusion.r4-river-east-transfer.native.015",
+      "uw.c.native-fusion.r4-river-east-transfer.native.016",
+      "uw.c.native-fusion.r4-river-east-transfer.native.017",
+      "uw.c.native-fusion.r4-river-east-transfer.native.018",
+      "uw.c.native-fusion.r4-river-east-transfer.native.019"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r4-river-east-transfer.shell.wall-N.i00",
+      "uw.c.native-fusion.r4-river-east-transfer.native.029",
+      "uw.c.native-fusion.r4-river-east-transfer.native.030",
+      "uw.c.native-fusion.r4-river-east-transfer.native.031",
+      "uw.c.native-fusion.r4-river-east-transfer.native.032",
+      "uw.c.native-fusion.r4-river-east-transfer.native.033",
+      "uw.c.native-fusion.r4-river-east-transfer.native.034",
+      "uw.c.native-fusion.r4-river-east-transfer.native.035",
+      "uw.c.native-fusion.r4-river-east-transfer.native.036",
+      "uw.c.native-fusion.r4-river-east-transfer.native.037",
+      "uw.c.native-fusion.r4-river-east-transfer.native.038"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r4-river-east-transfer.shell.wall-S.i00",
+      "uw.c.native-fusion.r4-river-east-transfer.native.020",
+      "uw.c.native-fusion.r4-river-east-transfer.native.021",
+      "uw.c.native-fusion.r4-river-east-transfer.native.022",
+      "uw.c.native-fusion.r4-river-east-transfer.native.023",
+      "uw.c.native-fusion.r4-river-east-transfer.native.024",
+      "uw.c.native-fusion.r4-river-east-transfer.native.025",
+      "uw.c.native-fusion.r4-river-east-transfer.native.026",
+      "uw.c.native-fusion.r4-river-east-transfer.native.027",
+      "uw.c.native-fusion.r4-river-east-transfer.native.028"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r4-river-east-transfer.shell.wall-W.i00",
+      "uw.c.native-fusion.r4-river-east-transfer.native.000",
+      "uw.c.native-fusion.r4-river-east-transfer.native.001",
+      "uw.c.native-fusion.r4-river-east-transfer.native.002",
+      "uw.c.native-fusion.r4-river-east-transfer.native.003",
+      "uw.c.native-fusion.r4-river-east-transfer.native.004",
+      "uw.c.native-fusion.r4-river-east-transfer.native.005",
+      "uw.c.native-fusion.r4-river-east-transfer.native.006",
+      "uw.c.native-fusion.r4-river-east-transfer.native.007",
+      "uw.c.native-fusion.r4-river-east-transfer.native.008",
+      "uw.c.native-fusion.r4-river-east-transfer.native.009"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r4-river-east-transfer.native.039",
+      "uw.c.native-fusion.r4-river-east-transfer.native.040",
+      "uw.c.native-fusion.r4-river-east-transfer.native.041",
+      "uw.c.native-fusion.r4-river-east-transfer.native.042"
+    ],
+    "equipment": [
+      "uw.c.native-fusion.r4-river-east-transfer.native.043",
+      "uw.c.native-fusion.r4-river-east-transfer.native.044",
+      "uw.c.native-fusion.r4-river-east-transfer.native.045",
+      "uw.c.native-fusion.r4-river-east-transfer.native.046"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/ceiling-lod0-6accc632f9bc.glb",
+          "file": "ceiling-lod0-6accc632f9bc.glb",
+          "sha256": "6accc632f9bc7fed9617cbc7a6154c3de3b1e5430101a9135888515045f7beeb",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/ceiling-lod0-6accc632f9bc.glb",
+          "file": "ceiling-lod0-6accc632f9bc.glb",
+          "sha256": "6accc632f9bc7fed9617cbc7a6154c3de3b1e5430101a9135888515045f7beeb",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21284
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/floor-lod0-bde7bf9215e3.glb",
+          "file": "floor-lod0-bde7bf9215e3.glb",
+          "sha256": "bde7bf9215e35598c4221b11d004345327cd934f302879116265f1a9c930286c",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/floor-lod0-bde7bf9215e3.glb",
+          "file": "floor-lod0-bde7bf9215e3.glb",
+          "sha256": "bde7bf9215e35598c4221b11d004345327cd934f302879116265f1a9c930286c",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "machine-plinth",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/machine-plinth-lod0-acbabdb6c0fa.glb",
+          "file": "machine-plinth-lod0-acbabdb6c0fa.glb",
+          "sha256": "acbabdb6c0fad0c31cbc262a12743012dbed475ca704e83fbeaa427e85dac56c",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6888
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/machine-plinth-lod0-acbabdb6c0fa.glb",
+          "file": "machine-plinth-lod0-acbabdb6c0fa.glb",
+          "sha256": "acbabdb6c0fad0c31cbc262a12743012dbed475ca704e83fbeaa427e85dac56c",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6888
+        }
+      ]
+    },
+    {
+      "region": "pipe-header",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/pipe-header-lod0-6ef532742c1a.glb",
+          "file": "pipe-header-lod0-6ef532742c1a.glb",
+          "sha256": "6ef532742c1ae2ff3468f30c21ee9205d1f9eedd67cc351a9dae1e89816eaa79",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11032
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/pipe-header-lod0-6ef532742c1a.glb",
+          "file": "pipe-header-lod0-6ef532742c1a.glb",
+          "sha256": "6ef532742c1ae2ff3468f30c21ee9205d1f9eedd67cc351a9dae1e89816eaa79",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11032
+        }
+      ]
+    },
+    {
+      "region": "pipe-risers",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/pipe-risers-lod0-12f7e30ee82e.glb",
+          "file": "pipe-risers-lod0-12f7e30ee82e.glb",
+          "sha256": "12f7e30ee82ef5256f98ebae9404e6e181dee6dcb1f9071ec59104ff04565d86",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 20632
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/pipe-risers-lod0-12f7e30ee82e.glb",
+          "file": "pipe-risers-lod0-12f7e30ee82e.glb",
+          "sha256": "12f7e30ee82ef5256f98ebae9404e6e181dee6dcb1f9071ec59104ff04565d86",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 20632
+        }
+      ]
+    },
+    {
+      "region": "pump-body",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/pump-body-lod0-9bdd7112a0c4.glb",
+          "file": "pump-body-lod0-9bdd7112a0c4.glb",
+          "sha256": "9bdd7112a0c47884793a109ed4d277c265f88a8496d32fc1a00e58a998ae2dd4",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6236
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/pump-body-lod0-9bdd7112a0c4.glb",
+          "file": "pump-body-lod0-9bdd7112a0c4.glb",
+          "sha256": "9bdd7112a0c47884793a109ed4d277c265f88a8496d32fc1a00e58a998ae2dd4",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6236
+        }
+      ]
+    },
+    {
+      "region": "pump-wheel",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/pump-wheel-lod0-1a4c6ce3a05c.glb",
+          "file": "pump-wheel-lod0-1a4c6ce3a05c.glb",
+          "sha256": "1a4c6ce3a05cb9a5f6fd779098245af28c033785b6dc29883b948e988ad404e6",
+          "triangles": 176,
+          "materials": 1,
+          "bytes": 16288
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/pump-wheel-lod0-1a4c6ce3a05c.glb",
+          "file": "pump-wheel-lod0-1a4c6ce3a05c.glb",
+          "sha256": "1a4c6ce3a05cb9a5f6fd779098245af28c033785b6dc29883b948e988ad404e6",
+          "triangles": 176,
+          "materials": 1,
+          "bytes": 16288
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/wall-E-lod0-df633b57ead8.glb",
+          "file": "wall-E-lod0-df633b57ead8.glb",
+          "sha256": "df633b57ead8a3d5e303474639527291c3ab88fae4d4b02a380ae5b2dbf57995",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/wall-E-lod0-df633b57ead8.glb",
+          "file": "wall-E-lod0-df633b57ead8.glb",
+          "sha256": "df633b57ead8a3d5e303474639527291c3ab88fae4d4b02a380ae5b2dbf57995",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/wall-N-lod0-4f1bf0128ffe.glb",
+          "file": "wall-N-lod0-4f1bf0128ffe.glb",
+          "sha256": "4f1bf0128ffe49e53f4059febd7662e0a314fdbc7b5052c5c7e071c634472d26",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/wall-N-lod0-4f1bf0128ffe.glb",
+          "file": "wall-N-lod0-4f1bf0128ffe.glb",
+          "sha256": "4f1bf0128ffe49e53f4059febd7662e0a314fdbc7b5052c5c7e071c634472d26",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/wall-S-lod0-7a31d9a1ef52.glb",
+          "file": "wall-S-lod0-7a31d9a1ef52.glb",
+          "sha256": "7a31d9a1ef52de46159363976841202b557a20b8e29c87e7fbbb05e14f63c5fd",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9672
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/wall-S-lod0-7a31d9a1ef52.glb",
+          "file": "wall-S-lod0-7a31d9a1ef52.glb",
+          "sha256": "7a31d9a1ef52de46159363976841202b557a20b8e29c87e7fbbb05e14f63c5fd",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9672
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/wall-W-lod0-42e0c38065b6.glb",
+          "file": "wall-W-lod0-42e0c38065b6.glb",
+          "sha256": "42e0c38065b64ea805c8e4dc2ebf648bce50d9869a06ae076d3d866b5d306e36",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9676
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-transfer/wall-W-lod0-42e0c38065b6.glb",
+          "file": "wall-W-lod0-42e0c38065b6.glb",
+          "sha256": "42e0c38065b64ea805c8e4dc2ebf648bce50d9869a06ae076d3d866b5d306e36",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9676
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 5,
+  "nativeInstances": 47,
+  "nativeInstanceTriangles": 13902,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

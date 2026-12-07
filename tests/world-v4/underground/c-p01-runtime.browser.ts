@@ -1,0 +1,110 @@
+import { Application, NullGraphicsDevice } from 'playcanvas';
+import { DomainLoader } from '../../../src/client/engine/world/domain-loader';
+import { loadCandidateRegistry } from '../../../src/client/engine/world/candidate-registry';
+import { ContainerRegistry } from '../../../src/client/engine/assets/registry';
+import { SupportIndex } from '../../../src/client/engine/physics/support';
+import { ChunkStreamPlanner } from '../../../src/client/engine/world/streaming';
+import { LocalWalkSim } from '../../../src/client/engine/player/walk-sim';
+
+const assert=(v:unknown,m:string)=>{if(!v)throw new Error(m)};
+const root='/models/world-v4/underground/runtime/';
+const pin={envelopeUri:root+'c-p01-closed.envelope.json',envelopeSha256:'5f9194fa48f118aae437fc7df4ba916156abe01c88bb4866e0cc876f776479ce',selectionId:'c-p01-closed'};
+const foot=(v:number[])=>({east:v[0],north:v[1],height:v[2]});
+async function run(routes:{id:string;points:number[][]}[],frontiers:{worldOrigin:number[];safeInteriorAnchor:number[]}[]){
+ const canvas=document.createElement('canvas');document.body.appendChild(canvas);canvas.width=320;canvas.height=180;
+ const app=new Application(canvas,{graphicsDevice:new NullGraphicsDevice(canvas)});
+ const support=new SupportIndex(),containers=new ContainerRegistry(app,0,0);
+ const loader=new DomainLoader({app,support,containers,planner:new ChunkStreamPlanner(),assetBaseUrl:'/models',yieldFrame:async()=>{},maxInstancesPerFrame:32});
+ const before=app.root.children.length;
+ try{
+  const {envelope,registry}=await loadCandidateRegistry(pin);
+  loader.index(registry);
+  const start=performance.now();
+  const lease=await loader.stageWorkset(envelope.chunkIds);
+  const elapsedMs=performance.now()-start,report=loader.report();
+  assert(lease.ready(),'not ready');
+  assert(report.runtime.chunks===9&&report.runtime.sceneEntities===322,'actual scene incomplete '+JSON.stringify(report));
+  assert(app.root.children.length-before===322,'real scene root count');
+  assert(containers.residencyDiagnostics.liveInstances===322,'V lease count');
+  const domainId='underground/mine', results=[];
+  for(const route of routes){
+    const sim=new LocalWalkSim(foot(route.points[0]),support);sim.setDomainId(domainId);
+    assert(lease.query({...foot(route.points[0]),domainId}),'inspection start not ready');
+    let frames=0,distance=0;
+    for(let i=1;i<route.points.length;i++){
+      const target=foot(route.points[i]);
+      for(let k=0;k<10000;k++){
+        const pose=sim.pose,dx=target.east-pose.east,dy=target.north-pose.north,d=Math.hypot(dx,dy);
+        if(d<.005)break;
+        const mag=Math.min(1,d/(7.5/60));
+        sim.update(1/60,{forward:dy/d*mag,right:dx/d*mag,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false});
+        const next=sim.pose,step=Math.hypot(next.east-pose.east,next.north-pose.north);
+        frames++;distance+=step;
+        assert(step>1e-8&&next.grounded&&Math.abs(next.height-target.height)<.07,'walk failed '+route.id+' '+i+' '+JSON.stringify(next));
+        assert(k<9999,'route timeout');
+      }
+    }
+    results.push({id:route.id,frames,distance,final:sim.pose,blocked:sim.blockedCount});
+  }
+  const beforeExit=containers.residencyDiagnostics;
+  // Resource readiness is not an authoritative entry. The two caps must
+  // still be solid and the selected workset must not certify an old entry.
+  const caps=frontiers.map(f=>({closed:support.bodyBlocked({...foot(f.worldOrigin),standH:f.worldOrigin[2],radius:.27,domainId}),safe:lease.query({...foot(f.safeInteriorAnchor),domainId})}));
+  assert(caps.every(f=>f.closed&&f.safe),'frontier safety '+JSON.stringify(caps));
+  assert(!lease.query({domainId,east:0,north:0,height:0}),'wrong foot granted');
+  assert(lease.commit({...foot(routes[0].points[0]),domainId}),'resource commit failed');
+  lease.release();loader.exitDomain(domainId);containers.clear();
+  assert(support.size===0&&containers.residencyDiagnostics.liveInstances===0&&app.root.children.length===before,'release leaked');
+  // Inject a byte-level corruption through the same S fetch path. No
+  // substituted collider or mocked loader is used; failed preparation must
+  // leave neither partial visual entities nor supporting colliders.
+  let corruptions=0;
+  const badLoader=new DomainLoader({app,support,containers,planner:new ChunkStreamPlanner(),assetBaseUrl:'/models',yieldFrame:async()=>{},
+    fetchSidecarBytes:async uri=>{const response=await fetch(uri);const bytes=await response.arrayBuffer();new Uint8Array(bytes)[0]^=1;corruptions++;return bytes;}});
+  badLoader.index(registry);
+  let denied=false;
+  try{await badLoader.stageWorkset([envelope.chunkIds[0]])}catch{denied=true}
+  assert(denied&&corruptions>0&&support.size===0&&containers.residencyDiagnostics.liveInstances===0&&app.root.children.length===before,'corrupt S not rolled back');
+  let wrongPin=false;
+  try{await loadCandidateRegistry({...pin,envelopeSha256:'0'.repeat(64)})}catch{wrongPin=true}
+  assert(wrongPin,'bad envelope pin admitted');
+  return {corruptions,denied,wrongPin,backend:'PlayCanvas NullGraphicsDevice (real HTTP, GLB/PNG decode and scene graph; no GPU)',elapsedMs,report:report.runtime,colliders:report.chunks.reduce((n,c)=>n+c.runtime.colliders+c.runtime.blockers,0),beforeExit,results,caps,afterExit:containers.residencyDiagnostics,supportAfter:support.size};
+ }finally{app.destroy()}
+}
+async function runFull(){
+ const {envelope,registry}=await loadCandidateRegistry({envelopeUri:root+'c-full-closed-r2.envelope.json',envelopeSha256:'9a1f894376db386284c9ba7c24a411994099774fcd5151a9f32f640418bb08d8',selectionId:'c-full-closed-r2'});
+ const canvas=document.createElement('canvas');document.body.appendChild(canvas);canvas.width=320;canvas.height=180;
+ const app=new Application(canvas,{graphicsDevice:new NullGraphicsDevice(canvas)});
+ const support=new SupportIndex(),containers=new ContainerRegistry(app,0,0);
+ const loader=new DomainLoader({app,support,containers,planner:new ChunkStreamPlanner(),assetBaseUrl:'/models',yieldFrame:async()=>{},maxInstancesPerFrame:32});
+ const baseline=app.root.children.length, results=[], failures=[];
+ try{
+  loader.index(registry);
+  for(const domainId of envelope.domains){
+   const chunks=registry.chunks.filter(c=>c.domainId===domainId);
+   let mounted=0,instances=0,colliders=0,peak=0,elapsedMs=0;
+   for(let i=0;i<chunks.length;i+=6){
+    const batch=chunks.slice(i,i+6),ids=batch.map(c=>c.chunkId),start=performance.now();
+    try{
+      const lease=await loader.stageWorkset(ids);
+      assert(lease.ready(),'batch not ready');
+      const actual=loader.report().chunks.filter(c=>ids.includes(c.chunkId));
+      const actualInstances=actual.reduce((n,c)=>n+c.runtime.sceneEntities,0);
+      const expected=batch.reduce((n,c)=>n+c.instances.length,0);
+      assert(actual.every(c=>c.state==='mounted')&&actualInstances===expected,'full batch visual count');
+      assert(app.root.children.length-baseline===expected,'full scene roots');
+      mounted+=actual.length;instances+=actualInstances;
+      colliders+=actual.reduce((n,c)=>n+c.runtime.colliders+c.runtime.blockers,0);
+      peak=Math.max(peak,containers.residencyDiagnostics.encodedResourceBytes);
+      lease.release();
+    }catch(e){failures.push({domainId,ids,error:String(e)})}
+    elapsedMs+=performance.now()-start;
+    assert(support.size===0&&containers.residencyDiagnostics.liveInstances===0&&app.root.children.length===baseline,'full batch resource leak');
+   }
+   results.push({domainId,mounted,instances,colliders,peakEncodedBytes:peak,elapsedMs});
+  }
+  containers.clear();
+  return {results,failures,counts:envelope.counts,afterExit:containers.residencyDiagnostics,supportAfter:support.size};
+ }finally{app.destroy()}
+}
+Object.assign(window,{runCP01:run,runCFull:runFull});

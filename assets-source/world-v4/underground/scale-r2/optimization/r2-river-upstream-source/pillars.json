@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 8,
+  "primitivesAfter": 2,
+  "triangles": 544,
+  "bytes": 76664,
+  "sha256": "5f96ecf0fea0d70f0599a65e4497a93c5fee50fe5811b85fa13e7134a04301b5",
+  "boundsRender": [
+    [
+      9.355999946594238,
+      -0.0546666644513607,
+      -38.61248016357422
+    ],
+    [
+      38.64400100708008,
+      8.145333290100098,
+      -9.387519836425781
+    ]
+  ],
+  "scene": "r2-river-upstream-source",
+  "region": "pillars",
+  "dependencyHash": "7902b8eebdbbef0940bd6d470efc9f33fa689803c02b8beab9b3c06cd9fe5b71",
+  "uri": "/models/world-v4/underground/scale-hlod/r2-river-upstream-source/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r2-river-upstream-source.native.038",
+    "uw.c.native-fusion.r2-river-upstream-source.native.039",
+    "uw.c.native-fusion.r2-river-upstream-source.native.040",
+    "uw.c.native-fusion.r2-river-upstream-source.native.041"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

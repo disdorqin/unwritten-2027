@@ -111,6 +111,11 @@ export class LocalWalkSim {
     probe(east + BODY_RADIUS, north);
     probe(east, north - BODY_RADIUS);
     probe(east, north + BODY_RADIUS);
+    // The circular body can touch a rotated tread between the four cardinal
+    // probes. Use the exact same authored polygon contact as the blocker.
+    const contact = this.support.queryWalkableContact({ east, north, radius: BODY_RADIUS,
+      heightH: this.height + STEP_HEIGHT, maxDrop, domainId: this.domainId });
+    if (contact && (best === undefined || contact.topH > best)) best = contact.topH;
     return best;
   }
 

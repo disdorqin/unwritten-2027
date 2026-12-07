@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r5-crystal-return-linked.shell.shell",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0,
+        0,
+        -0.2
+      ],
+      "max": [
+        24,
+        7,
+        0.2
+      ]
+    },
+    {
+      "min": [
+        0,
+        0,
+        -18.2
+      ],
+      "max": [
+        24,
+        7,
+        -17.8
+      ]
+    },
+    {
+      "min": [
+        -0.2,
+        0,
+        -4
+      ],
+      "max": [
+        0.2,
+        7,
+        0
+      ]
+    },
+    {
+      "min": [
+        -0.2,
+        0,
+        -18
+      ],
+      "max": [
+        0.2,
+        7,
+        -6
+      ]
+    },
+    {
+      "min": [
+        23.8,
+        0,
+        -3.3
+      ],
+      "max": [
+        24.2,
+        7,
+        0
+      ]
+    },
+    {
+      "min": [
+        23.8,
+        0,
+        -18
+      ],
+      "max": [
+        24.2,
+        7,
+        -6.7
+      ]
+    },
+    {
+      "min": [
+        23.8,
+        3.5,
+        -6.7
+      ],
+      "max": [
+        24.2,
+        7,
+        -3.3
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

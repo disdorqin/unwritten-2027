@@ -1,0 +1,782 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_mine.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "walk",
+      "mat": "stone",
+      "c": [
+        16.0,
+        0.0,
+        -0.11
+      ],
+      "s": [
+        32.0,
+        3.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls",
+      "mat": "rock",
+      "c": [
+        16.0,
+        -1.86,
+        1.9
+      ],
+      "s": [
+        32.0,
+        0.32,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls",
+      "mat": "rock",
+      "c": [
+        16.0,
+        1.86,
+        1.9
+      ],
+      "s": [
+        32.0,
+        0.32,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof",
+      "mat": "rock",
+      "c": [
+        16.0,
+        0,
+        4.0
+      ],
+      "s": [
+        32.0,
+        3.72,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "beam",
+      "c": [
+        4,
+        -1.56,
+        1.75
+      ],
+      "s": [
+        0.32,
+        0.25,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "iron",
+      "c": [
+        4,
+        -1.56,
+        1.5
+      ],
+      "s": [
+        0.35,
+        0.3,
+        0.11
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "beam",
+      "c": [
+        4,
+        1.56,
+        1.75
+      ],
+      "s": [
+        0.32,
+        0.25,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "iron",
+      "c": [
+        4,
+        1.56,
+        1.5
+      ],
+      "s": [
+        0.35,
+        0.3,
+        0.11
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "beam",
+      "c": [
+        4,
+        0,
+        3.6
+      ],
+      "s": [
+        0.36,
+        3.4,
+        0.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        4,
+        1.35,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        4,
+        1.35,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "beam",
+      "c": [
+        10,
+        -1.56,
+        1.75
+      ],
+      "s": [
+        0.32,
+        0.25,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "iron",
+      "c": [
+        10,
+        -1.56,
+        1.5
+      ],
+      "s": [
+        0.35,
+        0.3,
+        0.11
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "beam",
+      "c": [
+        10,
+        1.56,
+        1.75
+      ],
+      "s": [
+        0.32,
+        0.25,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "iron",
+      "c": [
+        10,
+        1.56,
+        1.5
+      ],
+      "s": [
+        0.35,
+        0.3,
+        0.11
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "beam",
+      "c": [
+        10,
+        0,
+        3.6
+      ],
+      "s": [
+        0.36,
+        3.4,
+        0.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        10,
+        1.35,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        10,
+        1.35,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "beam",
+      "c": [
+        16,
+        -1.56,
+        1.75
+      ],
+      "s": [
+        0.32,
+        0.25,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "iron",
+      "c": [
+        16,
+        -1.56,
+        1.5
+      ],
+      "s": [
+        0.35,
+        0.3,
+        0.11
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "beam",
+      "c": [
+        16,
+        1.56,
+        1.75
+      ],
+      "s": [
+        0.32,
+        0.25,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "iron",
+      "c": [
+        16,
+        1.56,
+        1.5
+      ],
+      "s": [
+        0.35,
+        0.3,
+        0.11
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "beam",
+      "c": [
+        16,
+        0,
+        3.6
+      ],
+      "s": [
+        0.36,
+        3.4,
+        0.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        16,
+        1.35,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        16,
+        1.35,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "beam",
+      "c": [
+        22,
+        -1.56,
+        1.75
+      ],
+      "s": [
+        0.32,
+        0.25,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "iron",
+      "c": [
+        22,
+        -1.56,
+        1.5
+      ],
+      "s": [
+        0.35,
+        0.3,
+        0.11
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "beam",
+      "c": [
+        22,
+        1.56,
+        1.75
+      ],
+      "s": [
+        0.32,
+        0.25,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "iron",
+      "c": [
+        22,
+        1.56,
+        1.5
+      ],
+      "s": [
+        0.35,
+        0.3,
+        0.11
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "beam",
+      "c": [
+        22,
+        0,
+        3.6
+      ],
+      "s": [
+        0.36,
+        3.4,
+        0.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        22,
+        1.35,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        22,
+        1.35,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "beam",
+      "c": [
+        28,
+        -1.56,
+        1.75
+      ],
+      "s": [
+        0.32,
+        0.25,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "iron",
+      "c": [
+        28,
+        -1.56,
+        1.5
+      ],
+      "s": [
+        0.35,
+        0.3,
+        0.11
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "beam",
+      "c": [
+        28,
+        1.56,
+        1.75
+      ],
+      "s": [
+        0.32,
+        0.25,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "iron",
+      "c": [
+        28,
+        1.56,
+        1.5
+      ],
+      "s": [
+        0.35,
+        0.3,
+        0.11
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "supports",
+      "mat": "beam",
+      "c": [
+        28,
+        0,
+        3.6
+      ],
+      "s": [
+        0.36,
+        3.4,
+        0.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        28,
+        1.35,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        28,
+        1.35,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [],
+  "rooms": [
+    {
+      "id": "walk",
+      "bounds": [
+        [
+          0,
+          -1.7,
+          0
+        ],
+        [
+          32.0,
+          1.7,
+          3.5
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "in",
+      "b": "walk",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "walk",
+      "b": "out",
+      "point": [
+        32.0,
+        0,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "in": [
+      0.65,
+      0,
+      0
+    ],
+    "out": [
+      31.35,
+      0,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "dry-return",
+      "points": [
+        [
+          0.65,
+          0,
+          0
+        ],
+        [
+          31.35,
+          0,
+          0
+        ],
+        [
+          0.65,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      4,
+      1.35,
+      2.8
+    ],
+    [
+      10,
+      1.35,
+      2.8
+    ],
+    [
+      16,
+      1.35,
+      2.8
+    ],
+    [
+      22,
+      1.35,
+      2.8
+    ],
+    [
+      28,
+      1.35,
+      2.8
+    ]
+  ],
+  "extra": {
+    "function": "crystal-station-dry-bypass",
+    "authority": "unbound"
+  }
+}

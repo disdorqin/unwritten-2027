@@ -1,0 +1,212 @@
+{
+  "placement": "unplaced; local coordinates only; legacy anchor reconciliation required",
+  "candidateOnly": true,
+  "compileKey": "0f587bcb249c0857e4cbd7398cf1be28afcb457b588fa3a241298dd93d27d26d",
+  "rooms": [
+    {
+      "id": "lower",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          10,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "upper",
+      "bounds": [
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          10,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "stair",
+      "bounds": [
+        [
+          5.85,
+          2,
+          0
+        ],
+        [
+          8,
+          7.4,
+          3
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "porch",
+      "b": "lower",
+      "point": [
+        4,
+        0,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "lower",
+      "b": "stair",
+      "point": [
+        6.75,
+        2,
+        0
+      ],
+      "width": 1.55,
+      "height": 2.6,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "stair",
+      "b": "upper",
+      "point": [
+        6.75,
+        7.4,
+        3
+      ],
+      "width": 1.55,
+      "height": 2.6,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "entry": [
+      4,
+      -1.4,
+      0
+    ],
+    "return": [
+      4,
+      -1.4,
+      0
+    ],
+    "hinge": [
+      3.34,
+      0.06,
+      0
+    ],
+    "upper-landing": [
+      6.75,
+      8.1,
+      3
+    ]
+  },
+  "visualSupportSeparated": true,
+  "authority": "not mounted",
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "stats": [
+    {
+      "region": "door-leaf",
+      "lod0": {
+        "bytes": 2540,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "f3b65dd1d9f75585fd4765cc7255d670efdcf1cae0ec6f9a94e33828f0295d6d"
+      },
+      "lod1": {
+        "bytes": 2540,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "f3b65dd1d9f75585fd4765cc7255d670efdcf1cae0ec6f9a94e33828f0295d6d"
+      }
+    },
+    {
+      "region": "lower",
+      "lod0": {
+        "bytes": 47436,
+        "triangles": 396,
+        "materials": 7,
+        "sha256": "efda73f74a630524445ef53c25ec2227a289d1a028d018723649a22e363f6eb1"
+      },
+      "lod1": {
+        "bytes": 35692,
+        "triangles": 300,
+        "materials": 5,
+        "sha256": "52994b8ee834c9cdb306f447fc403064b60d399c4c8df485d785fa3bc3e54d63"
+      }
+    },
+    {
+      "region": "porch",
+      "lod0": {
+        "bytes": 2508,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "ec377bc2bcb2ccd1f1bc0c2f0e0e52e687f8c4ec502f14773d250f257e5ac39e"
+      },
+      "lod1": {
+        "bytes": 2508,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "ec377bc2bcb2ccd1f1bc0c2f0e0e52e687f8c4ec502f14773d250f257e5ac39e"
+      }
+    },
+    {
+      "region": "roof",
+      "lod0": {
+        "bytes": 6000,
+        "triangles": 36,
+        "materials": 2,
+        "sha256": "5599d2c363f6a6ea026e79f1674e10bfb2b250dc19c13a6db1bf1d34eee7780e"
+      },
+      "lod1": {
+        "bytes": 6000,
+        "triangles": 36,
+        "materials": 2,
+        "sha256": "5599d2c363f6a6ea026e79f1674e10bfb2b250dc19c13a6db1bf1d34eee7780e"
+      }
+    },
+    {
+      "region": "stair",
+      "lod0": {
+        "bytes": 45664,
+        "triangles": 432,
+        "materials": 2,
+        "sha256": "2a886f21b48bd4c48796faaccf77bdfa83424372bbdcd8101cf8b94707a0fe25"
+      },
+      "lod1": {
+        "bytes": 45664,
+        "triangles": 432,
+        "materials": 2,
+        "sha256": "2a886f21b48bd4c48796faaccf77bdfa83424372bbdcd8101cf8b94707a0fe25"
+      }
+    },
+    {
+      "region": "upper",
+      "lod0": {
+        "bytes": 54444,
+        "triangles": 468,
+        "materials": 7,
+        "sha256": "8de044b375ff551341cb7fd229b3d2d925a8da006a86889cd33a4ed831293a7d"
+      },
+      "lod1": {
+        "bytes": 42752,
+        "triangles": 372,
+        "materials": 5,
+        "sha256": "0b6d20eaeb37a7ddb979b9ce766d1da44c2e48104bae2e6b000415e984bd280f"
+      }
+    }
+  ],
+  "routeSamples": 370,
+  "lighting": "offline vertex ambient + distance-weighted lantern tint; no UV2 lightmap yet"
+}

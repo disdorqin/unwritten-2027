@@ -1,0 +1,828 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 1892,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 14160,
+    "byType": {
+      "support": 2832,
+      "headroom": 2832,
+      "sweep": 8496
+    },
+    "failed": 0
+  },
+  "regions": {
+    "corner-masonry": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.corner-masonry.i00"
+    ],
+    "floor-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-0.i00"
+    ],
+    "floor-1": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-1.i00"
+    ],
+    "floor-2": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-2.i00"
+    ],
+    "floor-3": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-3.i00"
+    ],
+    "floor-4": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-4.i00"
+    ],
+    "floor-5": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-5.i00"
+    ],
+    "floor-6": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-6.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.lamps.i00"
+    ],
+    "ribs": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.ribs.i00"
+    ],
+    "roof-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-0.i00"
+    ],
+    "roof-1": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-1.i00"
+    ],
+    "roof-2": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-2.i00"
+    ],
+    "roof-3": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-3.i00"
+    ],
+    "roof-4": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-4.i00"
+    ],
+    "roof-5": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-5.i00"
+    ],
+    "roof-6": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-6.i00"
+    ],
+    "walls-0-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-0-0.i00"
+    ],
+    "walls-1-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-1-0.i00"
+    ],
+    "walls-10-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-10-0.i00"
+    ],
+    "walls-11-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-11-0.i00"
+    ],
+    "walls-12-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-12-0.i00"
+    ],
+    "walls-13-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-13-0.i00"
+    ],
+    "walls-14-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-14-0.i00"
+    ],
+    "walls-2-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-2-0.i00"
+    ],
+    "walls-3-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-3-0.i00"
+    ],
+    "walls-4-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-4-0.i00"
+    ],
+    "walls-5-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-5-0.i00"
+    ],
+    "walls-6-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-6-0.i00"
+    ],
+    "walls-8-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-8-0.i00"
+    ],
+    "walls-9-0": [
+      "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-9-0.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "corner-masonry",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/corner-masonry-lod0-31f229491e1f.glb",
+          "file": "corner-masonry-lod0-31f229491e1f.glb",
+          "sha256": "31f229491e1f5b93a5d0326e61a6507a0e09347eda927e27d27669bf5f184b12",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6896
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/corner-masonry-lod0-31f229491e1f.glb",
+          "file": "corner-masonry-lod0-31f229491e1f.glb",
+          "sha256": "31f229491e1f5b93a5d0326e61a6507a0e09347eda927e27d27669bf5f184b12",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6896
+        }
+      ]
+    },
+    {
+      "region": "floor-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-0-lod0-bc28863acf9a.glb",
+          "file": "floor-0-lod0-bc28863acf9a.glb",
+          "sha256": "bc28863acf9ae1d09a78aabddffa56b62c3888fca26643e7bd91beca54cf2644",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-0-lod0-bc28863acf9a.glb",
+          "file": "floor-0-lod0-bc28863acf9a.glb",
+          "sha256": "bc28863acf9ae1d09a78aabddffa56b62c3888fca26643e7bd91beca54cf2644",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "floor-1",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-1-lod0-729b804d3270.glb",
+          "file": "floor-1-lod0-729b804d3270.glb",
+          "sha256": "729b804d32705d570017fb0e8143916aaa5cc66ca9a1c76b405a12af85209179",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-1-lod0-729b804d3270.glb",
+          "file": "floor-1-lod0-729b804d3270.glb",
+          "sha256": "729b804d32705d570017fb0e8143916aaa5cc66ca9a1c76b405a12af85209179",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "floor-2",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-2-lod0-50b214575ec7.glb",
+          "file": "floor-2-lod0-50b214575ec7.glb",
+          "sha256": "50b214575ec73ea61e12c76036ada6afcb1b1357370a8c18496def074f834eb0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-2-lod0-50b214575ec7.glb",
+          "file": "floor-2-lod0-50b214575ec7.glb",
+          "sha256": "50b214575ec73ea61e12c76036ada6afcb1b1357370a8c18496def074f834eb0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "floor-3",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-3-lod0-70526a71a8d9.glb",
+          "file": "floor-3-lod0-70526a71a8d9.glb",
+          "sha256": "70526a71a8d9e7a34ef1bd76590d763a0139fd9b265c5878e0b3601c487fd017",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-3-lod0-70526a71a8d9.glb",
+          "file": "floor-3-lod0-70526a71a8d9.glb",
+          "sha256": "70526a71a8d9e7a34ef1bd76590d763a0139fd9b265c5878e0b3601c487fd017",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "floor-4",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-4-lod0-5c37fa286f2b.glb",
+          "file": "floor-4-lod0-5c37fa286f2b.glb",
+          "sha256": "5c37fa286f2bc091b261722bd4a9876d84e4bb1ae595785f409007f81e93e4f6",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3288
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-4-lod0-5c37fa286f2b.glb",
+          "file": "floor-4-lod0-5c37fa286f2b.glb",
+          "sha256": "5c37fa286f2bc091b261722bd4a9876d84e4bb1ae595785f409007f81e93e4f6",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3288
+        }
+      ]
+    },
+    {
+      "region": "floor-5",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-5-lod0-20c85c7d1b5b.glb",
+          "file": "floor-5-lod0-20c85c7d1b5b.glb",
+          "sha256": "20c85c7d1b5b2bb7f626b287896cda727d1b1003239710375949620c4f5d994b",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-5-lod0-20c85c7d1b5b.glb",
+          "file": "floor-5-lod0-20c85c7d1b5b.glb",
+          "sha256": "20c85c7d1b5b2bb7f626b287896cda727d1b1003239710375949620c4f5d994b",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "floor-6",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-6-lod0-7e41e4388ee7.glb",
+          "file": "floor-6-lod0-7e41e4388ee7.glb",
+          "sha256": "7e41e4388ee79ac3535fbc224c724946b05f2e7262037068643483594b4b46c0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-6-lod0-7e41e4388ee7.glb",
+          "file": "floor-6-lod0-7e41e4388ee7.glb",
+          "sha256": "7e41e4388ee79ac3535fbc224c724946b05f2e7262037068643483594b4b46c0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/lamps-lod0-7de278e8a9cf.glb",
+          "file": "lamps-lod0-7de278e8a9cf.glb",
+          "sha256": "7de278e8a9cf5974b2fa4323fa3d8ba937f7aa0d0f0f837b172311a6b734cb68",
+          "triangles": 312,
+          "materials": 2,
+          "bytes": 33620
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/lamps-lod1-b1d131f77443.glb",
+          "file": "lamps-lod1-b1d131f77443.glb",
+          "sha256": "b1d131f774430ab62bf5f5c91641337d82665ec70dbcd04dce789f43b7b60741",
+          "triangles": 156,
+          "materials": 1,
+          "bytes": 17024
+        }
+      ]
+    },
+    {
+      "region": "ribs",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/ribs-lod0-bdd5cbe4c66f.glb",
+          "file": "ribs-lod0-bdd5cbe4c66f.glb",
+          "sha256": "bdd5cbe4c66fbedb89b721d253d52b8e977587da7cd9d4549960b154e62845fc",
+          "triangles": 312,
+          "materials": 1,
+          "bytes": 33248
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/ribs-lod0-bdd5cbe4c66f.glb",
+          "file": "ribs-lod0-bdd5cbe4c66f.glb",
+          "sha256": "bdd5cbe4c66fbedb89b721d253d52b8e977587da7cd9d4549960b154e62845fc",
+          "triangles": 312,
+          "materials": 1,
+          "bytes": 33248
+        }
+      ]
+    },
+    {
+      "region": "roof-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-0-lod0-374028533b5c.glb",
+          "file": "roof-0-lod0-374028533b5c.glb",
+          "sha256": "374028533b5ce9fd196785deacff97e8965a5a97e23d22116ae9fb46e78c0b6a",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-0-lod0-374028533b5c.glb",
+          "file": "roof-0-lod0-374028533b5c.glb",
+          "sha256": "374028533b5ce9fd196785deacff97e8965a5a97e23d22116ae9fb46e78c0b6a",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "roof-1",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-1-lod0-855c27748158.glb",
+          "file": "roof-1-lod0-855c27748158.glb",
+          "sha256": "855c27748158c30ff978fc3149b85ede95e75f91d0c8606576e1373936b56018",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3280
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-1-lod0-855c27748158.glb",
+          "file": "roof-1-lod0-855c27748158.glb",
+          "sha256": "855c27748158c30ff978fc3149b85ede95e75f91d0c8606576e1373936b56018",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3280
+        }
+      ]
+    },
+    {
+      "region": "roof-2",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-2-lod0-9bcba027d1f5.glb",
+          "file": "roof-2-lod0-9bcba027d1f5.glb",
+          "sha256": "9bcba027d1f53f7a2085a1a3fae754b46e606544ab87e8221c0a40cb6b4947a0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3248
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-2-lod0-9bcba027d1f5.glb",
+          "file": "roof-2-lod0-9bcba027d1f5.glb",
+          "sha256": "9bcba027d1f53f7a2085a1a3fae754b46e606544ab87e8221c0a40cb6b4947a0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3248
+        }
+      ]
+    },
+    {
+      "region": "roof-3",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-3-lod0-8375acf208da.glb",
+          "file": "roof-3-lod0-8375acf208da.glb",
+          "sha256": "8375acf208da720e5fb64cfba0bc68e1197d8014ae4f4d8975241bbed13b1479",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3232
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-3-lod0-8375acf208da.glb",
+          "file": "roof-3-lod0-8375acf208da.glb",
+          "sha256": "8375acf208da720e5fb64cfba0bc68e1197d8014ae4f4d8975241bbed13b1479",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3232
+        }
+      ]
+    },
+    {
+      "region": "roof-4",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-4-lod0-02eefcdcbed0.glb",
+          "file": "roof-4-lod0-02eefcdcbed0.glb",
+          "sha256": "02eefcdcbed00a0bbe1bfa0777dc3f62d015bc5a8d339a522a2013463e3d1f72",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3308
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-4-lod0-02eefcdcbed0.glb",
+          "file": "roof-4-lod0-02eefcdcbed0.glb",
+          "sha256": "02eefcdcbed00a0bbe1bfa0777dc3f62d015bc5a8d339a522a2013463e3d1f72",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3308
+        }
+      ]
+    },
+    {
+      "region": "roof-5",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-5-lod0-0c29a19d089f.glb",
+          "file": "roof-5-lod0-0c29a19d089f.glb",
+          "sha256": "0c29a19d089f9020926204a354e225f1e6e7b0f2a68633129b731c818e86fa46",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-5-lod0-0c29a19d089f.glb",
+          "file": "roof-5-lod0-0c29a19d089f.glb",
+          "sha256": "0c29a19d089f9020926204a354e225f1e6e7b0f2a68633129b731c818e86fa46",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "roof-6",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-6-lod0-65f706f20674.glb",
+          "file": "roof-6-lod0-65f706f20674.glb",
+          "sha256": "65f706f20674c190bd4b991420fc31d05d188531e99ec3733ebc126253dda2f5",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3280
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-6-lod0-65f706f20674.glb",
+          "file": "roof-6-lod0-65f706f20674.glb",
+          "sha256": "65f706f20674c190bd4b991420fc31d05d188531e99ec3733ebc126253dda2f5",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3280
+        }
+      ]
+    },
+    {
+      "region": "walls-0-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-0-0-lod0-83d04e623d2b.glb",
+          "file": "walls-0-0-lod0-83d04e623d2b.glb",
+          "sha256": "83d04e623d2b5d008b22c09386242f6731e6486b54d6502592f0011fec6bb9ae",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-0-0-lod0-83d04e623d2b.glb",
+          "file": "walls-0-0-lod0-83d04e623d2b.glb",
+          "sha256": "83d04e623d2b5d008b22c09386242f6731e6486b54d6502592f0011fec6bb9ae",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "walls-1-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-1-0-lod0-aad3218db4f8.glb",
+          "file": "walls-1-0-lod0-aad3218db4f8.glb",
+          "sha256": "aad3218db4f8e2099436c92387edfe41c59a879824bd2104eb8b4e232138137c",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-1-0-lod0-aad3218db4f8.glb",
+          "file": "walls-1-0-lod0-aad3218db4f8.glb",
+          "sha256": "aad3218db4f8e2099436c92387edfe41c59a879824bd2104eb8b4e232138137c",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "walls-10-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-10-0-lod0-d49da13dc3e4.glb",
+          "file": "walls-10-0-lod0-d49da13dc3e4.glb",
+          "sha256": "d49da13dc3e4c600954328ff363e9acd262552528b57284c74137e3dd23874f7",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-10-0-lod0-d49da13dc3e4.glb",
+          "file": "walls-10-0-lod0-d49da13dc3e4.glb",
+          "sha256": "d49da13dc3e4c600954328ff363e9acd262552528b57284c74137e3dd23874f7",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "walls-11-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-11-0-lod0-38f8d0dcbb10.glb",
+          "file": "walls-11-0-lod0-38f8d0dcbb10.glb",
+          "sha256": "38f8d0dcbb102f2a956c65be177a6e728b16f26b1946c425954cc2f1f80f8b6f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3308
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-11-0-lod0-38f8d0dcbb10.glb",
+          "file": "walls-11-0-lod0-38f8d0dcbb10.glb",
+          "sha256": "38f8d0dcbb102f2a956c65be177a6e728b16f26b1946c425954cc2f1f80f8b6f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3308
+        }
+      ]
+    },
+    {
+      "region": "walls-12-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-12-0-lod0-8db36094e0eb.glb",
+          "file": "walls-12-0-lod0-8db36094e0eb.glb",
+          "sha256": "8db36094e0eb93030b7199d02f8de810c5364c2834f43ac127668d48dc0e774f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3232
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-12-0-lod0-8db36094e0eb.glb",
+          "file": "walls-12-0-lod0-8db36094e0eb.glb",
+          "sha256": "8db36094e0eb93030b7199d02f8de810c5364c2834f43ac127668d48dc0e774f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3232
+        }
+      ]
+    },
+    {
+      "region": "walls-13-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-13-0-lod0-079b37cbe465.glb",
+          "file": "walls-13-0-lod0-079b37cbe465.glb",
+          "sha256": "079b37cbe465045f05523be90351581e2bf7c78471478659a6df133fcb8032ac",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3248
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-13-0-lod0-079b37cbe465.glb",
+          "file": "walls-13-0-lod0-079b37cbe465.glb",
+          "sha256": "079b37cbe465045f05523be90351581e2bf7c78471478659a6df133fcb8032ac",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3248
+        }
+      ]
+    },
+    {
+      "region": "walls-14-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-14-0-lod0-9cd761e2b1d3.glb",
+          "file": "walls-14-0-lod0-9cd761e2b1d3.glb",
+          "sha256": "9cd761e2b1d359d70bbfe27c14d051bccd1e8fb6b45b857a31aa40e1438624bf",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-14-0-lod0-9cd761e2b1d3.glb",
+          "file": "walls-14-0-lod0-9cd761e2b1d3.glb",
+          "sha256": "9cd761e2b1d359d70bbfe27c14d051bccd1e8fb6b45b857a31aa40e1438624bf",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "walls-2-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-2-0-lod0-a65824a0bdb6.glb",
+          "file": "walls-2-0-lod0-a65824a0bdb6.glb",
+          "sha256": "a65824a0bdb6a334b33fa3ccb276f0f238c8c9276d885c833ad93e6f0318150b",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-2-0-lod0-a65824a0bdb6.glb",
+          "file": "walls-2-0-lod0-a65824a0bdb6.glb",
+          "sha256": "a65824a0bdb6a334b33fa3ccb276f0f238c8c9276d885c833ad93e6f0318150b",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "walls-3-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-3-0-lod0-a43e106ded5a.glb",
+          "file": "walls-3-0-lod0-a43e106ded5a.glb",
+          "sha256": "a43e106ded5a2e7a8db06949606450e51b7da7cb7325cf5c1fd2c417de57e3e2",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-3-0-lod0-a43e106ded5a.glb",
+          "file": "walls-3-0-lod0-a43e106ded5a.glb",
+          "sha256": "a43e106ded5a2e7a8db06949606450e51b7da7cb7325cf5c1fd2c417de57e3e2",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "walls-4-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-4-0-lod0-29cb2328c8dc.glb",
+          "file": "walls-4-0-lod0-29cb2328c8dc.glb",
+          "sha256": "29cb2328c8dc5c93a310168d3c1513059822fdbd99a5d479eae2b98aead70c41",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-4-0-lod0-29cb2328c8dc.glb",
+          "file": "walls-4-0-lod0-29cb2328c8dc.glb",
+          "sha256": "29cb2328c8dc5c93a310168d3c1513059822fdbd99a5d479eae2b98aead70c41",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    },
+    {
+      "region": "walls-5-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-5-0-lod0-c009aab81b31.glb",
+          "file": "walls-5-0-lod0-c009aab81b31.glb",
+          "sha256": "c009aab81b316c016f3448ded86e931afcd960e7479b37f9465f1cd9e4681cf4",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3296
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-5-0-lod0-c009aab81b31.glb",
+          "file": "walls-5-0-lod0-c009aab81b31.glb",
+          "sha256": "c009aab81b316c016f3448ded86e931afcd960e7479b37f9465f1cd9e4681cf4",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3296
+        }
+      ]
+    },
+    {
+      "region": "walls-6-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-6-0-lod0-e2cc44e511c3.glb",
+          "file": "walls-6-0-lod0-e2cc44e511c3.glb",
+          "sha256": "e2cc44e511c3ad071e7870c46317ab730545713f2c802a5c4cadba4638cbfa3e",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-6-0-lod0-e2cc44e511c3.glb",
+          "file": "walls-6-0-lod0-e2cc44e511c3.glb",
+          "sha256": "e2cc44e511c3ad071e7870c46317ab730545713f2c802a5c4cadba4638cbfa3e",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    },
+    {
+      "region": "walls-8-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-8-0-lod0-6bc3114d1f78.glb",
+          "file": "walls-8-0-lod0-6bc3114d1f78.glb",
+          "sha256": "6bc3114d1f78efebcf404af2178e77f447ecd851b69f3cb5e231604b39e18da6",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-8-0-lod0-6bc3114d1f78.glb",
+          "file": "walls-8-0-lod0-6bc3114d1f78.glb",
+          "sha256": "6bc3114d1f78efebcf404af2178e77f447ecd851b69f3cb5e231604b39e18da6",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    },
+    {
+      "region": "walls-9-0",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-9-0-lod0-f40ff5a45e51.glb",
+          "file": "walls-9-0-lod0-f40ff5a45e51.glb",
+          "sha256": "f40ff5a45e517afa47c23435d4df1201fafd5e3aa6b1cf76084d93f3ebbfebaf",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-9-0-lod0-f40ff5a45e51.glb",
+          "file": "walls-9-0-lod0-f40ff5a45e51.glb",
+          "sha256": "f40ff5a45e517afa47c23435d4df1201fafd5e3aa6b1cf76084d93f3ebbfebaf",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

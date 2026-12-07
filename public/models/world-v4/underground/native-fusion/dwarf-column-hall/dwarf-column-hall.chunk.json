@@ -1,0 +1,2283 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+  "domainId": "underground/warrior-city",
+  "bounds": {
+    "min": [
+      -0.16,
+      0.0,
+      -3.025
+    ],
+    "max": [
+      43.38176000595093,
+      24.16,
+      6.76
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.chasm-bridge",
+      "owner": "C",
+      "revision": "c8e4dfd65db8c64f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/chasm-bridge-lod0-c8e4dfd65db8.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/chasm-bridge-lod0-c8e4dfd65db8.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.16,
+            4.64,
+            -0.22
+          ],
+          "max": [
+            14.56,
+            24.16,
+            6.76
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/chasm-bridge.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.chasm-depth",
+      "owner": "C",
+      "revision": "48b40b1b2c4cdd9c",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/chasm-depth-lod0-48b40b1b2c4c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/chasm-depth-lod0-48b40b1b2c4c.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            4.8,
+            4.8,
+            -3.025
+          ],
+          "max": [
+            9.6,
+            24.0,
+            -2.975
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/chasm-depth.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.column-hall",
+      "owner": "C",
+      "revision": "7a2225f1d51a983d",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/column-hall-lod0-7a2225f1d51a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/column-hall-lod0-7a2225f1d51a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            14.4,
+            7.2,
+            -0.22
+          ],
+          "max": [
+            33.6,
+            21.6,
+            6.76
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/column-hall.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.foundry",
+      "owner": "C",
+      "revision": "61a6444fd6ccd894",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/foundry-lod0-61a6444fd6cc.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/foundry-lod1-736754107786.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            33.415,
+            9.6,
+            -0.22
+          ],
+          "max": [
+            43.2,
+            19.2,
+            6.76
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/foundry.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.lava",
+      "owner": "C",
+      "revision": "da814303c3c780ed",
+      "kind": "continuous-visual",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/lava-lod0-da814303c3c7.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/lava-lod0-da814303c3c7.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            16.8,
+            9.6,
+            -0.775
+          ],
+          "max": [
+            31.2,
+            19.2,
+            -0.725
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/lava.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.sealed-gate",
+      "owner": "C",
+      "revision": "ad346b046894035e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/sealed-gate-lod0-ad346b046894.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/sealed-gate-lod0-ad346b046894.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            21.6,
+            21.22,
+            0.0
+          ],
+          "max": [
+            26.4,
+            21.8,
+            6.4
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/sealed-gate.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.treasury",
+      "owner": "C",
+      "revision": "a67b542fa15c4630",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/treasury-lod0-a67b542fa15c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/treasury-lod1-e27ef305f308.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            28.8,
+            2.4,
+            -0.22
+          ],
+          "max": [
+            38.4,
+            7.385,
+            6.76
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/treasury.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.vestibule",
+      "owner": "C",
+      "revision": "d3d040f8bccab42a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/dwarf-column-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/vestibule-lod0-d3d040f8bcca.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/vestibule-lod1-eda42a4bd540.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            19.2,
+            2.4,
+            -0.22
+          ],
+          "max": [
+            28.8,
+            7.385,
+            6.76
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/dwarf-column-hall/vestibule.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "owner": "C",
+      "revision": "b9fa47784328bdf0",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Pillar_Dwarf_Full",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.47999998927116394,
+            -0.47999998927116394,
+            0.0
+          ],
+          "max": [
+            0.47999998927116394,
+            0.47999998927116394,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "owner": "C",
+      "revision": "b7e909c4b9a10363",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Brazier_Dwarf",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.28991377353668213,
+            -0.28991377353668213,
+            0.0
+          ],
+          "max": [
+            0.28991377353668213,
+            0.28991377353668213,
+            1.4199999570846558
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-forge-dwarf",
+      "owner": "C",
+      "revision": "fa5d202d30168409",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Forge_Dwarf",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_forge_dwarf-fa5d202d3016.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_forge_dwarf-fa5d202d3016.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.8528606295585632,
+            -0.44999998807907104,
+            0.0
+          ],
+          "max": [
+            0.8528606295585632,
+            0.550000011920929,
+            2.5999999046325684
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_forge_dwarf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-anvil-dwarf",
+      "owner": "C",
+      "revision": "52155a806038ae46",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Anvil_Dwarf",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_anvil_dwarf-52155a806038.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_anvil_dwarf-52155a806038.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.30000001192092896,
+            -0.20000000298023224,
+            0.0
+          ],
+          "max": [
+            0.4399999976158142,
+            0.20000000298023224,
+            0.7929999828338623
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_anvil_dwarf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "owner": "C",
+      "revision": "47ed54ebe823b088",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Crystals",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.3746582269668579,
+            -0.33656004071235657,
+            -0.10260692238807678
+          ],
+          "max": [
+            0.39251160621643066,
+            0.3108462989330292,
+            0.9966046214103699
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-throne-dwarf",
+      "owner": "C",
+      "revision": "645d6f89c3a2f628",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Throne_Dwarf",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_throne_dwarf-645d6f89c3a2.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_throne_dwarf-645d6f89c3a2.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -1.2000000476837158,
+            -1.0,
+            0.0
+          ],
+          "max": [
+            1.2000000476837158,
+            1.0,
+            2.4200000762939453
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_throne_dwarf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "owner": "C",
+      "revision": "ec4ff83d95ae4eb1",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Statue_DwarfKing",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.550000011920929,
+            -0.6259999871253967,
+            0.0
+          ],
+          "max": [
+            0.550000011920929,
+            0.550000011920929,
+            2.109999895095825
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.overlay-runecircle",
+      "owner": "C",
+      "revision": "a042291b3698e6ae",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Overlay_RuneCircle",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_runecircle-a042291b3698.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/overlay_runecircle-a042291b3698.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -1.399999976158142,
+            -1.399999976158142,
+            0.0
+          ],
+          "max": [
+            1.399999976158142,
+            1.399999976158142,
+            0.006500000134110451
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/overlay_runecircle.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-banner-dwarf",
+      "owner": "C",
+      "revision": "abd9f139744c8f47",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Banner_Dwarf",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_banner_dwarf-abd9f139744c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_banner_dwarf-abd9f139744c.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.6563048958778381,
+            -0.11677239835262299,
+            0.42100000381469727
+          ],
+          "max": [
+            0.6563048958778381,
+            0.0,
+            2.115000009536743
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_banner_dwarf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "owner": "C",
+      "revision": "64b92ca7dacff0b7",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Wall_Dwarf_Plain_300_Full",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/wall_dwarf_plain_300_full-64b92ca7dacf.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/wall_dwarf_plain_300_full-64b92ca7dacf.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            0.0,
+            -0.2840000092983246,
+            -0.30000007152557373
+          ],
+          "max": [
+            3.0,
+            0.2840000092983246,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/wall_dwarf_plain_300_full.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.shell.chasm-bridge.i00",
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.chasm-bridge",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.shell.chasm-depth.i00",
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.chasm-depth",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.shell.column-hall.i00",
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.column-hall",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.shell.foundry.i00",
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.foundry",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.shell.lava.i00",
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.lava",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.shell.sealed-gate.i00",
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.sealed-gate",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.shell.treasury.i00",
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.treasury",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.shell.vestibule.i00",
+      "assetId": "uw.c.native-fusion.dwarf-column-hall.shell.vestibule",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.000",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          20.159999999999997,
+          11.999999999999998,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.1333333333333333,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.001",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          27.839999999999996,
+          11.999999999999998,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.1333333333333333,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.002",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          20.159999999999997,
+          16.799999999999997,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.1333333333333333,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.003",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          27.839999999999996,
+          16.799999999999997,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.1333333333333333,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.004",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          21.759999999999998,
+          15.28,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.25,
+          1.3
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.005",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          26.239999999999995,
+          15.28,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.25,
+          1.3
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.006",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          20.64,
+          6.079999999999999,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.25,
+          1.3
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.007",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          27.36,
+          6.079999999999999,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.25,
+          1.3
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.008",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          37.28,
+          6.239999999999999,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.25,
+          1.3
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.009",
+      "assetId": "uw.c.native-vki.prop-forge-dwarf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          41.41,
+          11.52,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          1.05,
+          1.4
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.010",
+      "assetId": "uw.c.native-vki.prop-anvil-dwarf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          38.879999999999995,
+          12.079999999999998,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          1.25,
+          1.4
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.011",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          11.04,
+          6.239999999999999,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.9359999999999999,
+          1.3,
+          0.9359999999999999
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.012",
+      "assetId": "uw.c.native-vki.prop-throne-dwarf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          24.0,
+          17.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.013",
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          15.76,
+          20.16,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.15,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.014",
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          32.208,
+          20.16,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.15,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.015",
+      "assetId": "uw.c.native-vki.overlay-runecircle",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          24.0,
+          12.0,
+          0.002
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.016",
+      "assetId": "uw.c.native-vki.prop-banner-dwarf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          20.400000000000002,
+          21.12,
+          2.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          1.25,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.017",
+      "assetId": "uw.c.native-vki.prop-banner-dwarf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          27.6,
+          21.12,
+          2.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          1.25,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.018",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          14.4,
+          7.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.019",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          14.4,
+          21.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.020",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          16.8,
+          7.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.021",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          16.8,
+          21.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.022",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          19.2,
+          2.4000000000000004,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.023",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          19.2,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.024",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          19.2,
+          4.8,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.025",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          19.2,
+          21.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.026",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          21.6,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.027",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          24.0,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.028",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          26.400000000000002,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.029",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          26.400000000000002,
+          21.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.030",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          28.8,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.031",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          28.8,
+          21.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.032",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          31.2,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.033",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          33.6,
+          7.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.034",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          33.6,
+          19.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.035",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          31.2,
+          21.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.036",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          33.599999999999994,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.037",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          33.599999999999994,
+          7.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.038",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          33.599999999999994,
+          9.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.039",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          33.599999999999994,
+          19.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.040",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          38.4,
+          2.4000000000000004,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.041",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          36.0,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.042",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          38.4,
+          4.8,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.043",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          36.0,
+          7.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.044",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          36.0,
+          9.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.045",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          36.0,
+          19.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.046",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          38.4,
+          9.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.047",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          38.4,
+          19.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.048",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          43.2,
+          9.600000000000001,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.049",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          40.8,
+          9.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.050",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          43.2,
+          12.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.051",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          43.2,
+          14.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.052",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          43.2,
+          16.8,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.dwarf-column-hall.native.053",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.dwarf-column-hall",
+      "transform": {
+        "position": [
+          40.8,
+          19.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      }
+    }
+  ]
+}

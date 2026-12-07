@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r4-river-east-transfer.shell.machine-plinth",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        8.0,
+        0.0,
+        -10.5
+      ],
+      "max": [
+        12.0,
+        0.32,
+        -7.5
+      ]
+    },
+    {
+      "min": [
+        8.0,
+        0.0,
+        -37.5
+      ],
+      "max": [
+        12.0,
+        0.32,
+        -34.5
+      ]
+    },
+    {
+      "min": [
+        27.0,
+        0.0,
+        -10.5
+      ],
+      "max": [
+        31.0,
+        0.32,
+        -7.5
+      ]
+    },
+    {
+      "min": [
+        27.0,
+        0.0,
+        -37.5
+      ],
+      "max": [
+        31.0,
+        0.32,
+        -34.5
+      ]
+    }
+  ]
+}

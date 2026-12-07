@@ -1,0 +1,260 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_mine.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        0.32,
+        -2.05,
+        0.52
+      ],
+      "s": [
+        0.64,
+        0.7,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "bypass-east/wall/6523"
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        0.32,
+        -2.05,
+        1.52
+      ],
+      "s": [
+        0.64,
+        0.7,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "bypass-east/wall/6524"
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        0.32,
+        -2.05,
+        2.52
+      ],
+      "s": [
+        0.64,
+        0.7,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "bypass-east/wall/6525"
+    },
+    {
+      "region": "jambs",
+      "mat": "stone",
+      "c": [
+        0.32,
+        -2.05,
+        3.52
+      ],
+      "s": [
+        0.64,
+        0.7,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "bypass-east/wall/6526"
+    },
+    {
+      "region": "jambs",
+      "mat": "stone",
+      "c": [
+        0.32,
+        -1.23,
+        3.77
+      ],
+      "s": [
+        0.64,
+        0.94,
+        0.54
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "bypass-east/wall/6526"
+    },
+    {
+      "region": "jambs",
+      "mat": "iron",
+      "c": [
+        0.32,
+        0.02,
+        3.77
+      ],
+      "s": [
+        0.64,
+        1.64,
+        0.54
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "bypass-east/wall/6533"
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        0.32,
+        2.07,
+        0.52
+      ],
+      "s": [
+        0.64,
+        0.74,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "bypass-east/wall/6537"
+    },
+    {
+      "region": "jambs",
+      "mat": "iron",
+      "c": [
+        0.32,
+        2.07,
+        1.52
+      ],
+      "s": [
+        0.64,
+        0.74,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "bypass-east/wall/6538"
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        0.32,
+        2.07,
+        2.52
+      ],
+      "s": [
+        0.64,
+        0.74,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "bypass-east/wall/6539"
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        0.32,
+        2.07,
+        3.52
+      ],
+      "s": [
+        0.64,
+        0.74,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "bypass-east/wall/6540"
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        0.32,
+        1.25,
+        3.77
+      ],
+      "s": [
+        0.64,
+        0.9,
+        0.54
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "bypass-east/wall/6540"
+    },
+    {
+      "region": "rail-remnants",
+      "mat": "iron",
+      "c": [
+        -0.38,
+        -1.9875,
+        1.15
+      ],
+      "s": [
+        0.15,
+        0.575,
+        0.15
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "second-mine/dry-bypass/east-rail/138.5"
+    },
+    {
+      "region": "rail-remnants",
+      "mat": "iron",
+      "c": [
+        -0.38,
+        1.9875,
+        1.15
+      ],
+      "s": [
+        0.15,
+        0.575,
+        0.15
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "second-mine/dry-bypass/east-rail/141.5"
+    }
+  ],
+  "native": [],
+  "rooms": [],
+  "portals": [],
+  "anchors": {},
+  "routes": [],
+  "lamps": [],
+  "extra": {
+    "authority": "unbound",
+    "oldSourceReplacement": true,
+    "oldSourceIds": [
+      "bypass-east/wall/6523",
+      "bypass-east/wall/6524",
+      "bypass-east/wall/6525",
+      "bypass-east/wall/6526",
+      "bypass-east/wall/6530",
+      "bypass-east/wall/6531",
+      "bypass-east/wall/6532",
+      "bypass-east/wall/6533",
+      "bypass-east/wall/6537",
+      "bypass-east/wall/6538",
+      "bypass-east/wall/6539",
+      "bypass-east/wall/6540",
+      "second-mine/dry-bypass/east-post/138.5",
+      "second-mine/dry-bypass/east-rail/138.5",
+      "second-mine/dry-bypass/east-post/140",
+      "second-mine/dry-bypass/east-rail/140",
+      "second-mine/dry-bypass/east-post/141.5",
+      "second-mine/dry-bypass/east-rail/141.5"
+    ],
+    "sourceSha256": "b32ae65b95dd44b98bd17100b93841c596f602ff85ad03ce4c46f27d12fc0296"
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_mine.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "walk",
+      "mat": "stone",
+      "c": [
+        1.7,
+        2.1,
+        -0.11
+      ],
+      "s": [
+        3.4,
+        4.2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls",
+      "mat": "rock",
+      "c": [
+        3.56,
+        2.1,
+        1.9
+      ],
+      "s": [
+        0.32,
+        4.2,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls",
+      "mat": "rock",
+      "c": [
+        1.7,
+        4.36,
+        1.9
+      ],
+      "s": [
+        3.4,
+        0.32,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls",
+      "mat": "rock",
+      "c": [
+        -0.16,
+        0.4,
+        1.9
+      ],
+      "s": [
+        0.32,
+        0.8,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof",
+      "mat": "rock",
+      "c": [
+        1.7,
+        2.1,
+        4.0
+      ],
+      "s": [
+        3.72,
+        4.2,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        2.8,
+        3.7,
+        2.9
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        2.8,
+        3.7,
+        2.9
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [],
+  "rooms": [
+    {
+      "id": "bend",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          3.4,
+          4.2,
+          3.8
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "west",
+      "b": "bend",
+      "point": [
+        0,
+        2.5,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "bend",
+      "b": "south",
+      "point": [
+        1.7,
+        0,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "west": [
+      0.65,
+      2.5,
+      0
+    ],
+    "south": [
+      1.7,
+      0.65,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "elbow-return",
+      "points": [
+        [
+          0.65,
+          2.5,
+          0
+        ],
+        [
+          1.7,
+          2.5,
+          0
+        ],
+        [
+          1.7,
+          0.65,
+          0
+        ],
+        [
+          1.7,
+          2.5,
+          0
+        ],
+        [
+          0.65,
+          2.5,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      2.8,
+      3.7,
+      2.9
+    ]
+  ],
+  "extra": {
+    "function": "crystal-station-dry-bypass",
+    "authority": "unbound"
+  }
+}

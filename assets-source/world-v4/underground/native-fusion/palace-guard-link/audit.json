@@ -1,0 +1,58 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 106,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 780,
+    "byType": {
+      "support": 156,
+      "headroom": 156,
+      "sweep": 468
+    },
+    "failed": 0
+  },
+  "regions": {
+    "passage": [
+      "uw.c.native-fusion.palace-guard-link.shell.passage.i00",
+      "uw.c.native-fusion.palace-guard-link.native.000",
+      "uw.c.native-fusion.palace-guard-link.native.001",
+      "uw.c.native-fusion.palace-guard-link.native.002",
+      "uw.c.native-fusion.palace-guard-link.native.003",
+      "uw.c.native-fusion.palace-guard-link.native.004",
+      "uw.c.native-fusion.palace-guard-link.native.005",
+      "uw.c.native-fusion.palace-guard-link.native.006",
+      "uw.c.native-fusion.palace-guard-link.native.007",
+      "uw.c.native-fusion.palace-guard-link.native.008",
+      "uw.c.native-fusion.palace-guard-link.native.009"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "passage",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/palace-guard-link/passage-lod0-9773cece544b.glb",
+          "file": "passage-lod0-9773cece544b.glb",
+          "sha256": "9773cece544b794b97857362cf142e7707e2d842544fd42f5caf185f99d92262",
+          "triangles": 84,
+          "materials": 2,
+          "bytes": 12176
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/palace-guard-link/passage-lod0-9773cece544b.glb",
+          "file": "passage-lod0-9773cece544b.glb",
+          "sha256": "9773cece544b794b97857362cf142e7707e2d842544fd42f5caf185f99d92262",
+          "triangles": 84,
+          "materials": 2,
+          "bytes": 12176
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 4,
+  "nativeInstances": 10,
+  "nativeInstanceTriangles": 2708,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

@@ -1,0 +1,35 @@
+{
+  "primitivesBefore": 31,
+  "primitivesAfter": 8,
+  "triangles": 4036,
+  "bytes": 616564,
+  "sha256": "ded2a700d09baa862b65910bc7b3d706c789bbb66770961de6f49bcec030b1f6",
+  "boundsRender": [
+    [
+      0.12222269177436829,
+      -0.01933881640434265,
+      -6.460000038146973
+    ],
+    [
+      8.380000114440918,
+      1.4579999446868896,
+      -2.190000057220459
+    ]
+  ],
+  "scene": "camp-tool-house",
+  "region": "interior",
+  "dependencyHash": "eb0f9ad9ed54bdce34d7617dc3eca33c1594389fe8cfdb991e6d80504af9207f",
+  "uri": "/models/world-v4/underground/hlod/camp-tool-house/interior.glb",
+  "replaces": [
+    "uw.c.native-fusion.camp-tool-house.native.000",
+    "uw.c.native-fusion.camp-tool-house.native.001",
+    "uw.c.native-fusion.camp-tool-house.native.002",
+    "uw.c.native-fusion.camp-tool-house.native.003",
+    "uw.c.native-fusion.camp-tool-house.native.004"
+  ],
+  "excluded": [
+    "uw.c.native-fusion.camp-tool-house.shell.interior.i00"
+  ],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

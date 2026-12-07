@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.r4-legacy-bridge-city-0",
+  "domainId": "underground/warrior-city",
+  "bounds": {
+    "min": [
+      -2.02,
+      0.0,
+      -0.22
+    ],
+    "max": [
+      2.02,
+      12.0,
+      3.86
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-city-0.shell.floor",
+      "owner": "C",
+      "revision": "7e8ab87b7353eb3e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/floor-lod0-7e8ab87b7353.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/floor-lod0-7e8ab87b7353.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -1.7,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            1.7,
+            12.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/floor.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-city-0.shell.lamps",
+      "owner": "C",
+      "revision": "a9b28ed2966fa1e2",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/lamps-lod0-a9b28ed2966f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/lamps-lod1-41acecaea4d1.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            1.16,
+            2.86,
+            2.34
+          ],
+          "max": [
+            1.44,
+            9.14,
+            2.76
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/lamps.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-city-0.shell.ribs",
+      "owner": "C",
+      "revision": "8a5ff16905eb46f8",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/ribs-lod0-8a5ff16905eb.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/ribs-lod0-8a5ff16905eb.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -1.71,
+            2.825,
+            0.0
+          ],
+          "max": [
+            1.71,
+            9.175,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/ribs.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-city-0.shell.roof",
+      "owner": "C",
+      "revision": "cc0ffd9b67a7debb",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/roof-lod0-cc0ffd9b67a7.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/roof-lod0-cc0ffd9b67a7.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -1.86,
+            0.0,
+            3.5
+          ],
+          "max": [
+            1.86,
+            12.0,
+            3.86
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/roof.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-city-0.shell.walls",
+      "owner": "C",
+      "revision": "a8d26d811d35cc63",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/walls-lod0-a8d26d811d35.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/walls-lod0-a8d26d811d35.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -2.02,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.02,
+            12.0,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/walls.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.r4-legacy-bridge-city-0.shell.floor.i00",
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-city-0.shell.floor",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r4-legacy-bridge-city-0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-legacy-bridge-city-0.shell.lamps.i00",
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-city-0.shell.lamps",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r4-legacy-bridge-city-0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-legacy-bridge-city-0.shell.ribs.i00",
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-city-0.shell.ribs",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r4-legacy-bridge-city-0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-legacy-bridge-city-0.shell.roof.i00",
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-city-0.shell.roof",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r4-legacy-bridge-city-0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-legacy-bridge-city-0.shell.walls.i00",
+      "assetId": "uw.c.native-fusion.r4-legacy-bridge-city-0.shell.walls",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r4-legacy-bridge-city-0",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

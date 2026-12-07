@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 24,
+  "primitivesAfter": 7,
+  "triangles": 2792,
+  "bytes": 368992,
+  "sha256": "f4a2e252fe5f54b53e4a1accbf990345e58f0e9b7ce8ac1962f44093275705f0",
+  "boundsRender": [
+    [
+      -2.252500057220459,
+      -0.42000001668930054,
+      -6.0
+    ],
+    [
+      2.252500057220459,
+      4.599999904632568,
+      0.0
+    ]
+  ],
+  "scene": "camp-return-link",
+  "region": "passage",
+  "dependencyHash": "3ae05bea3a99ef64b1f17457f8551a06e522d0cca39453b0ec23d967e6718178",
+  "uri": "/models/world-v4/underground/hlod/camp-return-link/passage.glb",
+  "replaces": [
+    "uw.c.native-fusion.camp-return-link.shell.passage.i00",
+    "uw.c.native-fusion.camp-return-link.native.000",
+    "uw.c.native-fusion.camp-return-link.native.001",
+    "uw.c.native-fusion.camp-return-link.native.002",
+    "uw.c.native-fusion.camp-return-link.native.003",
+    "uw.c.native-fusion.camp-return-link.native.004",
+    "uw.c.native-fusion.camp-return-link.native.005",
+    "uw.c.native-fusion.camp-return-link.native.006",
+    "uw.c.native-fusion.camp-return-link.native.007",
+    "uw.c.native-fusion.camp-return-link.native.008",
+    "uw.c.native-fusion.camp-return-link.native.009"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

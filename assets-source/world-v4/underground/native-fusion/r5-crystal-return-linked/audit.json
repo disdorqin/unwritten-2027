@@ -1,0 +1,328 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 785,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 5820,
+    "byType": {
+      "support": 1164,
+      "headroom": 1164,
+      "sweep": 3492
+    },
+    "failed": 0
+  },
+  "regions": {
+    "bridge": [
+      "uw.c.native-fusion.r5-crystal-return-linked.shell.bridge.i00"
+    ],
+    "ceiling": [
+      "uw.c.native-fusion.r5-crystal-return-linked.shell.ceiling.i00"
+    ],
+    "east": [
+      "uw.c.native-fusion.r5-crystal-return-linked.shell.east.i00",
+      "uw.c.native-fusion.r5-crystal-return-linked.native.004",
+      "uw.c.native-fusion.r5-crystal-return-linked.native.005",
+      "uw.c.native-fusion.r5-crystal-return-linked.native.006",
+      "uw.c.native-fusion.r5-crystal-return-linked.native.007"
+    ],
+    "north": [
+      "uw.c.native-fusion.r5-crystal-return-linked.shell.north.i00"
+    ],
+    "pool-edge": [
+      "uw.c.native-fusion.r5-crystal-return-linked.shell.pool-edge.i00"
+    ],
+    "r5-rock-base": [
+      "uw.c.native-fusion.r5-crystal-return-linked.shell.r5-rock-base.i00"
+    ],
+    "rock-dressing": [
+      "uw.c.native-fusion.r5-crystal-return-linked.shell.rock-dressing.i00"
+    ],
+    "shell": [
+      "uw.c.native-fusion.r5-crystal-return-linked.shell.shell.i00"
+    ],
+    "south": [
+      "uw.c.native-fusion.r5-crystal-return-linked.shell.south.i00"
+    ],
+    "water": [
+      "uw.c.native-fusion.r5-crystal-return-linked.shell.water.i00"
+    ],
+    "west": [
+      "uw.c.native-fusion.r5-crystal-return-linked.shell.west.i00",
+      "uw.c.native-fusion.r5-crystal-return-linked.native.000",
+      "uw.c.native-fusion.r5-crystal-return-linked.native.001",
+      "uw.c.native-fusion.r5-crystal-return-linked.native.002",
+      "uw.c.native-fusion.r5-crystal-return-linked.native.003"
+    ],
+    "r5-crystal-pockets": [
+      "uw.c.native-fusion.r5-crystal-return-linked.native.008",
+      "uw.c.native-fusion.r5-crystal-return-linked.native.009",
+      "uw.c.native-fusion.r5-crystal-return-linked.native.010",
+      "uw.c.native-fusion.r5-crystal-return-linked.native.011",
+      "uw.c.native-fusion.r5-crystal-return-linked.native.012",
+      "uw.c.native-fusion.r5-crystal-return-linked.native.013"
+    ],
+    "r5-stalagmites": [
+      "uw.c.native-fusion.r5-crystal-return-linked.native.014",
+      "uw.c.native-fusion.r5-crystal-return-linked.native.015"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "bridge",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/bridge-lod0-42e8fda949c0.glb",
+          "file": "bridge-lod0-42e8fda949c0.glb",
+          "sha256": "42e8fda949c01ce28e060548ce1e2faad04433439683cd88367e156402d2e7f7",
+          "triangles": 36,
+          "materials": 2,
+          "bytes": 6948
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/bridge-lod0-42e8fda949c0.glb",
+          "file": "bridge-lod0-42e8fda949c0.glb",
+          "sha256": "42e8fda949c01ce28e060548ce1e2faad04433439683cd88367e156402d2e7f7",
+          "triangles": 36,
+          "materials": 2,
+          "bytes": 6948
+        }
+      ]
+    },
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/ceiling-lod0-e12a578c548c.glb",
+          "file": "ceiling-lod0-e12a578c548c.glb",
+          "sha256": "e12a578c548c3e7b47998b85f9fa144a20c80d2dcd3d64f519f81bafd2516489",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 16480
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/ceiling-lod0-e12a578c548c.glb",
+          "file": "ceiling-lod0-e12a578c548c.glb",
+          "sha256": "e12a578c548c3e7b47998b85f9fa144a20c80d2dcd3d64f519f81bafd2516489",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 16480
+        }
+      ]
+    },
+    {
+      "region": "east",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/east-lod0-7b72a3894646.glb",
+          "file": "east-lod0-7b72a3894646.glb",
+          "sha256": "7b72a38946461bb8acb51297befb3c417c1d66aa0a33fbb9af0cc7037a074265",
+          "triangles": 60,
+          "materials": 3,
+          "bytes": 10104
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/east-lod1-346583319914.glb",
+          "file": "east-lod1-346583319914.glb",
+          "sha256": "346583319914af1a6591b95ef53e3dec0d0f6dd14958ae0bb5df31ace4e7c1d1",
+          "triangles": 36,
+          "materials": 2,
+          "bytes": 6720
+        }
+      ]
+    },
+    {
+      "region": "north",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/north-lod0-ef4ea0cace59.glb",
+          "file": "north-lod0-ef4ea0cace59.glb",
+          "sha256": "ef4ea0cace596e5706362bf2dbc92b4186ca09307741953351abb0bd0152d34d",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/north-lod0-ef4ea0cace59.glb",
+          "file": "north-lod0-ef4ea0cace59.glb",
+          "sha256": "ef4ea0cace596e5706362bf2dbc92b4186ca09307741953351abb0bd0152d34d",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "pool-edge",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/pool-edge-lod0-edfbb4127aba.glb",
+          "file": "pool-edge-lod0-edfbb4127aba.glb",
+          "sha256": "edfbb4127aba66899e1bb7f2dc8906a298d9cef96033e089ee26d48f03de65ad",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 15028
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/pool-edge-lod0-edfbb4127aba.glb",
+          "file": "pool-edge-lod0-edfbb4127aba.glb",
+          "sha256": "edfbb4127aba66899e1bb7f2dc8906a298d9cef96033e089ee26d48f03de65ad",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 15028
+        }
+      ]
+    },
+    {
+      "region": "r5-rock-base",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/r5-rock-base-lod0-676f6058fa3e.glb",
+          "file": "r5-rock-base-lod0-676f6058fa3e.glb",
+          "sha256": "676f6058fa3e8c6dbe80aa9c42da3ceb4fb2fcd866a469694244061d1caecca8",
+          "triangles": 132,
+          "materials": 1,
+          "bytes": 14040
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/r5-rock-base-lod0-676f6058fa3e.glb",
+          "file": "r5-rock-base-lod0-676f6058fa3e.glb",
+          "sha256": "676f6058fa3e8c6dbe80aa9c42da3ceb4fb2fcd866a469694244061d1caecca8",
+          "triangles": 132,
+          "materials": 1,
+          "bytes": 14040
+        }
+      ]
+    },
+    {
+      "region": "rock-dressing",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/rock-dressing-lod0-0a067efc9f15.glb",
+          "file": "rock-dressing-lod0-0a067efc9f15.glb",
+          "sha256": "0a067efc9f15326688e9f81fed7560ddf8dba26816e8938fb7689e97327a5f8e",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 19236
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/rock-dressing-lod0-0a067efc9f15.glb",
+          "file": "rock-dressing-lod0-0a067efc9f15.glb",
+          "sha256": "0a067efc9f15326688e9f81fed7560ddf8dba26816e8938fb7689e97327a5f8e",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 19236
+        }
+      ]
+    },
+    {
+      "region": "shell",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/shell-lod0-3bf95ebe30c7.glb",
+          "file": "shell-lod0-3bf95ebe30c7.glb",
+          "sha256": "3bf95ebe30c7692a4d152a7ccb6e038af2a2076e9cc9673bf8a0faeab9f0e3fe",
+          "triangles": 84,
+          "materials": 1,
+          "bytes": 10480
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/shell-lod0-3bf95ebe30c7.glb",
+          "file": "shell-lod0-3bf95ebe30c7.glb",
+          "sha256": "3bf95ebe30c7692a4d152a7ccb6e038af2a2076e9cc9673bf8a0faeab9f0e3fe",
+          "triangles": 84,
+          "materials": 1,
+          "bytes": 10480
+        }
+      ]
+    },
+    {
+      "region": "south",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/south-lod0-6a2ef62e542b.glb",
+          "file": "south-lod0-6a2ef62e542b.glb",
+          "sha256": "6a2ef62e542bb5c29e3cfe2f0483d603330265f9f17fd995e4dd130411174f31",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/south-lod0-6a2ef62e542b.glb",
+          "file": "south-lod0-6a2ef62e542b.glb",
+          "sha256": "6a2ef62e542bb5c29e3cfe2f0483d603330265f9f17fd995e4dd130411174f31",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "water",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/water-lod0-9e00b5d85359.glb",
+          "file": "water-lod0-9e00b5d85359.glb",
+          "sha256": "9e00b5d85359f8b88bca4fde632e12106c6d5f816f24b8cf02ab40d5385a3058",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2884
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/water-lod0-9e00b5d85359.glb",
+          "file": "water-lod0-9e00b5d85359.glb",
+          "sha256": "9e00b5d85359f8b88bca4fde632e12106c6d5f816f24b8cf02ab40d5385a3058",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2884
+        }
+      ]
+    },
+    {
+      "region": "west",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/west-lod0-fa481a97b613.glb",
+          "file": "west-lod0-fa481a97b613.glb",
+          "sha256": "fa481a97b61349fa0483e0740ba3f78e55e159c49667a09c4e264287bcb7195a",
+          "triangles": 60,
+          "materials": 3,
+          "bytes": 10100
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/west-lod1-73ffff42139a.glb",
+          "file": "west-lod1-73ffff42139a.glb",
+          "sha256": "73ffff42139a97c81770047374fd0b0034b2472b36235c086bb63c298c9485a1",
+          "triangles": 36,
+          "materials": 2,
+          "bytes": 6720
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 2,
+  "nativeInstances": 16,
+  "nativeInstanceTriangles": 4208,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

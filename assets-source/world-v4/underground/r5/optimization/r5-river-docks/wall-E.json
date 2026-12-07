@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 22,
+  "primitivesAfter": 4,
+  "triangles": 2724,
+  "bytes": 344392,
+  "sha256": "791867565b99407c98aa1ce78c0be5619e099ad66e50f7ef0028e79ff323d4ea",
+  "boundsRender": [
+    [
+      47.54999923706055,
+      -0.75,
+      -48.0
+    ],
+    [
+      48.23249816894531,
+      8.199999809265137,
+      0.0
+    ]
+  ],
+  "scene": "r5-river-docks",
+  "region": "wall-E",
+  "dependencyHash": "646dc43789f9e58e7356db612606de8cab3d044aa128bf0a580e00d57670cc40",
+  "uri": "/models/world-v4/underground/r5-hlod/r5-river-docks/wall-E.glb",
+  "replaces": [
+    "uw.c.native-fusion.r5-river-docks.shell.wall-E.i00",
+    "uw.c.native-fusion.r5-river-docks.native.010",
+    "uw.c.native-fusion.r5-river-docks.native.011",
+    "uw.c.native-fusion.r5-river-docks.native.012",
+    "uw.c.native-fusion.r5-river-docks.native.013",
+    "uw.c.native-fusion.r5-river-docks.native.014",
+    "uw.c.native-fusion.r5-river-docks.native.015",
+    "uw.c.native-fusion.r5-river-docks.native.016",
+    "uw.c.native-fusion.r5-river-docks.native.017",
+    "uw.c.native-fusion.r5-river-docks.native.018",
+    "uw.c.native-fusion.r5-river-docks.native.019"
+  ],
+  "candidateOnly": true,
+  "scope": "exact static structural alternative; no UV2 or authority",
+  "collision": "independent original S remains selected"
+}

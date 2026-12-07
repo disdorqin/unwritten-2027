@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.underground.warrior-three-source-annex.thresholds",
+  "source": "C offline independent support primitives; local render XYZ",
+  "floors": [
+    {
+      "min": [
+        10.09392,
+        -0.12,
+        -6.36
+      ],
+      "max": [
+        11.05392,
+        0,
+        -5.52
+      ]
+    },
+    {
+      "min": [
+        28.92231,
+        -0.12,
+        -6.36
+      ],
+      "max": [
+        29.88231,
+        0,
+        -5.52
+      ]
+    }
+  ],
+  "colliders": [],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

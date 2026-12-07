@@ -1,0 +1,16 @@
+{
+  "key": "27c9cdb92b69efa386835009b31fab68c18b9b11929607098b12ac687b0bd1df",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/floor-lod0-95f8585fd79a.glb": "95f8585fd79ad6f6e04da42a503138cd130a18c3b283135550d2a82110c363f2",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/floor.collider.json": "09d1fd10d801539d5f84274d58c48ceec0195438226f4ec1288d119c79e08eeb",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/lamps-lod0-a9b28ed2966f.glb": "a9b28ed2966fa1e241d6bef3da19a12cdea4e0348a7dcef470198e5bab4ebdfc",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/lamps-lod1-41acecaea4d1.glb": "41acecaea4d134f97d9233c9c2d835bad7a7d8a3f2c968d9ebfd2e42a63c57bd",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/lamps.collider.json": "9279ff90a6ab7d9855a0b6c3bd43499d577404e0e380f27760fcfd1f2fd9e807",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/ribs-lod0-a977fb05fe78.glb": "a977fb05fe7866a2db966cfd6f164d35abea129d54ac3a40c5bbc43115b8e68a",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/ribs.collider.json": "33f1dc0240df262654c6a21624c2bf4bc549aae80ebaf89f37cc140989feaf0d",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/roof-lod0-cc0ffd9b67a7.glb": "cc0ffd9b67a7debbae6856dc41380d4ec104b64ac0ab1b6a7cef339063ceb3ef",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/roof.collider.json": "6f1c09d0284ee3e801735de59c7842e42be02006e4e83c6349c1ecb1b48cda4a",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/walls-lod0-a8d26d811d35.glb": "a8d26d811d35cc63063e41b30b897ef6a19387a4b178dd0a339222d409b0632b",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/walls.collider.json": "12ecbff58c3563b5d67c72cada9f540de97087bde84fc8e75f1983cb6202b078"
+  }
+}

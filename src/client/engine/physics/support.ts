@@ -216,6 +216,9 @@ export interface SupportHit {
 
 export interface TraversalGate {
   id: string;
+  domainId?: string;
+  roomId?: string;
+  layerId?: string;
   west: number; east: number; south: number; north: number;
   bottomH: number; topH: number;
 }
@@ -398,6 +401,30 @@ export class SupportIndex {
     return best;
   }
 
+  /** Exact circular contact with authored yaw-rotated walkable tops. This
+   * supplements point probes; the same polygon and radius govern body
+   * blockers. No AABB expansion, unwalkable wall exemption or extra step.
+   * Analytic slopes remain point-sampled, not approximated by their bounds. */
+  queryWalkableContact(q: SupportQuery & { radius: number }): SupportHit | null {
+    if (![q.east, q.north, q.heightH, q.maxDrop, q.radius].every(Number.isFinite)
+      || q.maxDrop < 0 || q.radius < 0) throw new RangeError('invalid walkable contact query');
+    let best: SupportHit | null = null;
+    for (const ref of this.index.queryRadius(q.east, q.north, q.radius)) {
+      const c = this.index.value(ref.id);
+      if (!c?.walkable || !c.polygon || (q.domainId && c.domainId && q.domainId !== c.domainId)
+        || (q.roomId && c.roomId && q.roomId !== c.roomId)
+        || (q.layerId && c.layerId && q.layerId !== c.layerId)) continue;
+      const drop = q.heightH - c.topH;
+      if (drop < -1e-6 || drop > q.maxDrop || (best && c.topH <= best.topH)) continue;
+      if (!circleIntersectsPolygon(q.east, q.north, q.radius, c.polygon)) continue;
+      if (this.replacementApplies(c, q.east, q.north, q.domainId, q.roomId, q.layerId)) continue;
+      best = { colliderId: c.id, canonicalId: c.canonicalId, topH: c.topH,
+        normal: [0, 0, 1], domainId: c.domainId, chunkId: c.chunkId,
+        instanceId: c.instanceId, roomId: c.roomId, layerId: c.layerId, drop: Math.max(0, drop) };
+    }
+    return best;
+  }
+
   /** Named collider lookup by canonical id — used to bind visual to authority. */
   findByCanonical(canonicalId: string): SupportCollider | undefined {
     const exact = this.byCanonical.get(canonicalId);
@@ -447,6 +474,9 @@ export class SupportIndex {
     // capsule support or a deep fall is not enough to open an uncertified gap.
     const out: TraversalGate[] = [];
     for (const gate of this.traversalGates.values()) {
+      if ((q.domainId && gate.domainId && q.domainId !== gate.domainId)
+        || (q.roomId && gate.roomId && q.roomId !== gate.roomId)
+        || (q.layerId && gate.layerId && q.layerId !== gate.layerId)) continue;
       const vertical = gate.topH > q.standH + 0.025 && gate.bottomH < q.standH + body - 0.025;
       const horizontal = q.east + q.radius > gate.west && q.east - q.radius < gate.east
         && q.north + q.radius > gate.south && q.north - q.radius < gate.north;

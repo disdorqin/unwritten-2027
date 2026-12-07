@@ -1,0 +1,9 @@
+{
+  "key": "c0cc6d784bd1514af7c6aa4fe91290d6922618a87c546578a1e21dde86315bf7",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/f1-station-rear-cap/closure-lod0-0d28e04b82d1.glb": "0d28e04b82d1d21dab5a392eb0c99c578911e813bb242ac3ead0351673bf75a8",
+    "public/models/world-v4/underground/native-fusion/f1-station-rear-cap/closure.collider.json": "0ffcb8503a5184084fdbde053a8533f42d994131e37fc24ebea9761841ead208",
+    "public/models/world-v4/underground/native-fusion/f1-station-rear-cap/foundation-lod0-5956afa41777.glb": "5956afa41777645c5b639e2f444388dfda8e7bab44da838813753d6f8e560c0c",
+    "public/models/world-v4/underground/native-fusion/f1-station-rear-cap/foundation.collider.json": "e6fc1056df29ce31325eb0154d423aa18757692362803bb0af4d220ac501c915"
+  }
+}

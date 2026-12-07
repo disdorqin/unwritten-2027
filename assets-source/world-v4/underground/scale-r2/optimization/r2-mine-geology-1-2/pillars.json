@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 8,
+  "primitivesAfter": 2,
+  "triangles": 544,
+  "bytes": 76664,
+  "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+  "boundsRender": [
+    [
+      9.355999946594238,
+      -0.04533333331346512,
+      -38.61248016357422
+    ],
+    [
+      38.64400100708008,
+      6.754666805267334,
+      -9.387519836425781
+    ]
+  ],
+  "scene": "r2-mine-geology-1-2",
+  "region": "pillars",
+  "dependencyHash": "990f905eb3d722146fb9cfaa91555fcd296781642254c115081a7fdc314584f7",
+  "uri": "/models/world-v4/underground/scale-hlod/r2-mine-geology-1-2/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r2-mine-geology-1-2.native.040",
+    "uw.c.native-fusion.r2-mine-geology-1-2.native.041",
+    "uw.c.native-fusion.r2-mine-geology-1-2.native.042",
+    "uw.c.native-fusion.r2-mine-geology-1-2.native.043"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

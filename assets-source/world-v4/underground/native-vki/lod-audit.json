@@ -1,0 +1,112 @@
+{
+  "candidateOnly": true,
+  "rows": [
+    {
+      "assetId": "uw.c.native-vki.prop-mine-cart-ore",
+      "sourceToLod": {
+        "count": 5572,
+        "maximumMeters": 3.3974457195218195e-14,
+        "p95Meters": 2.7755575615628914e-17
+      },
+      "lodToSource": {
+        "count": 5558,
+        "maximumMeters": 3.3974457195218195e-14,
+        "p95Meters": 2.7755575615628914e-17
+      },
+      "selectedForReview": true,
+      "reason": "independent sampled 0.035m bound; not default"
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-toolrack",
+      "sourceToLod": {
+        "count": 3500,
+        "maximumMeters": 6.48636638052693e-14,
+        "p95Meters": 5.551115123125783e-17
+      },
+      "lodToSource": {
+        "count": 3472,
+        "maximumMeters": 6.48636638052693e-14,
+        "p95Meters": 3.925231146709438e-17
+      },
+      "selectedForReview": true,
+      "reason": "independent sampled 0.035m bound; not default"
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "sourceToLod": {
+        "count": 6188,
+        "maximumMeters": 3.757039418540966e-15,
+        "p95Meters": 4.163336342344337e-17
+      },
+      "lodToSource": {
+        "count": 6090,
+        "maximumMeters": 3.757039418540966e-15,
+        "p95Meters": 2.7755575615628914e-17
+      },
+      "selectedForReview": true,
+      "reason": "independent sampled 0.035m bound; not default"
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "sourceToLod": {
+        "count": 3836,
+        "maximumMeters": 2.571101308994795e-15,
+        "p95Meters": 2.7755575615628914e-17
+      },
+      "lodToSource": {
+        "count": 3822,
+        "maximumMeters": 2.571101308994795e-15,
+        "p95Meters": 1.734723475976807e-17
+      },
+      "selectedForReview": true,
+      "reason": "independent sampled 0.035m bound; not default"
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "sourceToLod": {
+        "count": 9100,
+        "maximumMeters": 0.023596987119022264,
+        "p95Meters": 0.005325445291850532
+      },
+      "lodToSource": {
+        "count": 8680,
+        "maximumMeters": 0.023132523454292772,
+        "p95Meters": 5.551115123125783e-17
+      },
+      "selectedForReview": true,
+      "reason": "independent sampled 0.035m bound; not default"
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "sourceToLod": {
+        "count": 6048,
+        "maximumMeters": 2.834102852988151e-15,
+        "p95Meters": 1.962615573354719e-17
+      },
+      "lodToSource": {
+        "count": 6034,
+        "maximumMeters": 2.834102852988151e-15,
+        "p95Meters": 1.962615573354719e-17
+      },
+      "selectedForReview": true,
+      "reason": "independent sampled 0.035m bound; not default"
+    },
+    {
+      "assetId": "uw.c.native-vki.prop-mushrooms-glow",
+      "sourceToLod": {
+        "count": 2450,
+        "maximumMeters": 0.015000015497207642,
+        "p95Meters": 0.007500007748603821
+      },
+      "lodToSource": {
+        "count": 1778,
+        "maximumMeters": 0.015180778739989288,
+        "p95Meters": 0.0039094212085251205
+      },
+      "selectedForReview": true,
+      "reason": "independent sampled 0.035m bound; not default"
+    }
+  ],
+  "selected": 7,
+  "scope": "local geometry surface samples only; actual visual, placement scale and runtime review required"
+}

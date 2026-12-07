@@ -1,0 +1,25 @@
+{
+  "candidateOnly": true,
+  "chunks": [
+    "uw.c.connected.r3-city-west-trade",
+    "uw.c.connected.r3-city-west-trade-house-0",
+    "uw.c.connected.r3-city-west-trade-house-1"
+  ],
+  "cameraEyeLocal": [
+    8,
+    24,
+    1.65
+  ],
+  "cameraTargetLocal": [
+    8,
+    32,
+    1.6
+  ],
+  "actualImportedMeshes": 30,
+  "previewOnlyFill": true,
+  "isolatedLockedInterior": false,
+  "sha256": "bc39eae11d6da998ce40778ba44d4aefdc12b6de1a578e7cc5630099d2a59e7e",
+  "mean": 98.06731076388888,
+  "std": 54.89809733304828,
+  "scope": "actual textured GLB CPU render, not live game screenshot"
+}

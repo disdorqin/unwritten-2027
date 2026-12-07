@@ -1,0 +1,237 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "bcc1ed2d3aad8150ca7c542cc9fae365deeab692",
+  "sources": [
+    {
+      "path": "tools/asset-pipeline/export-legacy/compile-legacy-world.mjs",
+      "sha256": "10cae6f15fb9e737c020873433226aef690647e82e5022562c47eff8a1815a01"
+    },
+    {
+      "path": "src/shared/world-v4/validate.ts",
+      "sha256": "80c780295df8347607b91e6c6a6f5a562bb951d50dab7b6b78967174b5372b61"
+    },
+    {
+      "path": "src/shared/world-v4/schema.ts",
+      "sha256": "7c3ac5375a32fc09e94931a60552f25a3de50276650adeb4eb6635ddd82e1874"
+    },
+    {
+      "path": "src/shared/world-v4/coordinates.ts",
+      "sha256": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16"
+    },
+    {
+      "path": "src/client/engine/physics/support-resource-registry.ts",
+      "sha256": "bae4cdd007f21dbee31bec64e993ad297d9ba3061583c1d380241a384c030101"
+    },
+    {
+      "path": "src/client/engine/physics/support.ts",
+      "sha256": "4123fc6edc9f5e62f2aed44f1b4dab2129da879d14bb05fd496601ef7c4cd065"
+    },
+    {
+      "path": "src/client/engine/physics/collision-sidecar.ts",
+      "sha256": "f1a28683b6512e5f0e7256fb678ff754f046bfa9dd9e2d3a403a9e228d6af83b"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts",
+      "sha256": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3"
+    }
+  ],
+  "compiler": {
+    "chunks": 94,
+    "uniqueAssets": 782,
+    "instances": 3513,
+    "sharedReferences": 468,
+    "derivedRegistrySha256": "7973ae7c08f0c04dcc37e80b2428180157511aed8e13774de1b4a8f45b6cb343",
+    "cases": {
+      "sameDefinition": true,
+      "revisionConflictRejected": true,
+      "rootEscapeRejected": true,
+      "dependencyOnlyConflictRejected": false,
+      "ownerOnlyConflictRejected": false
+    },
+    "sourceManifest": "registry-candidate.json; no second registry activated",
+    "remaining": "dependency-only and owner-only conflict rejected fields are actual diagnostic results; independent manifest dependency hashes remain required"
+  },
+  "sOnly": {
+    "homes": [
+      {
+        "id": "house-220",
+        "spec": {
+          "assetId": "uw.c.c6-pre.donor-support.house-220",
+          "revision": "9c40ec48a109e372",
+          "uri": "/models/world-v4/underground/c6-pre/collision/9c40ec48a109e37294d25de1dbff147fb9ed50c58307a6d23b32610efe2b5002.json",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.annex",
+          "instanceId": "uw.c.c6-pre.donor-support.house-220",
+          "transform": {
+            "position": [
+              512.201572373381,
+              281.886086328209,
+              -165
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.1036220870644074,
+              0.9946167418017939
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "colliderIds": [
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:0",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:1",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:2",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:3",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:4",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:5",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:6",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:7",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:8",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:9",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:10",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:11",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:12",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:13",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:14",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:15",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:16",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:17",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:18",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:19",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:20",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:21",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:22",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:23",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:24",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:25",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:floor:26",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:0",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:1",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:2",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:3",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:4",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:5",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:6",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:7",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:8",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:9",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:10",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:11",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:12",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:13",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:14",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:15",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:16",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:17",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:18",
+          "uw.c.c6-pre.donor-support.house-220:uw.c.c6-pre.donor-support.house-220:block:19"
+        ],
+        "floorSamples": 27
+      },
+      {
+        "id": "house-246",
+        "spec": {
+          "assetId": "uw.c.c6-pre.donor-support.house-246",
+          "revision": "f934b0311b043af0",
+          "uri": "/models/world-v4/underground/c6-pre/collision/f934b0311b043af09ac20091f202d3d327b64cc86a144afefc723c3c32a5a258.json",
+          "domainId": "underground/warrior-city",
+          "chunkId": "uw.c.connected.annex",
+          "instanceId": "uw.c.c6-pre.donor-support.house-246",
+          "transform": {
+            "position": [
+              512.201572373381,
+              281.886086328209,
+              -165
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.1036220870644074,
+              0.9946167418017939
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "colliderIds": [
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:0",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:1",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:2",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:3",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:4",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:5",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:6",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:7",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:8",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:9",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:10",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:11",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:12",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:13",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:14",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:15",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:16",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:17",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:18",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:19",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:20",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:21",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:22",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:23",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:24",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:25",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:floor:26",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:0",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:1",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:2",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:3",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:4",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:5",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:6",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:7",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:8",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:9",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:10",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:11",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:12",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:13",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:14",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:15",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:16",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:17",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:18",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:19",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:20",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:21",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:22",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:23",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:24",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:25",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:26",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:27",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:28",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:29",
+          "uw.c.c6-pre.donor-support.house-246:uw.c.c6-pre.donor-support.house-246:block:30"
+        ],
+        "floorSamples": 27
+      }
+    ],
+    "actualFloorSamples": 54,
+    "actualColliders": 105,
+    "duplicateLeaseRejected": true,
+    "wrongDomainRejected": true,
+    "firstReleaseIsolation": true,
+    "allReleased": true,
+    "sidecarFetches": 2,
+    "visualFetches": 0,
+    "doorStateBound": false
+  }
+}

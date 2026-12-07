@@ -1,0 +1,371 @@
+{
+  "candidateOnly": true,
+  "newCells": 6,
+  "newChunks": 6,
+  "seams": [
+    {
+      "a": "r3-palace-archives-0-0-extended",
+      "b": "r2-palace-gate-1-0",
+      "point": [
+        -10.0,
+        -120.0,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          -11.3,
+          -120.0,
+          0
+        ],
+        [
+          -8.7,
+          -120.0,
+          0
+        ],
+        [
+          -11.3,
+          -120.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-palace-archives-0-0-extended",
+      "b": "r3-palace-treasury-0-1-extended",
+      "point": [
+        -34.0,
+        -96.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -34.0,
+          -97.3,
+          0
+        ],
+        [
+          -34.0,
+          -94.7,
+          0
+        ],
+        [
+          -34.0,
+          -97.3,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-palace-treasury-0-1-extended",
+      "b": "r2-palace-ritual-1-1",
+      "point": [
+        -10.0,
+        -72.0,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          -11.3,
+          -72.0,
+          0
+        ],
+        [
+          -8.7,
+          -72.0,
+          0
+        ],
+        [
+          -11.3,
+          -72.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-palace-treasury-0-1-extended",
+      "b": "r3-palace-ship-approach-0-2-extended",
+      "point": [
+        -34.0,
+        -48.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -34.0,
+          -49.3,
+          0
+        ],
+        [
+          -34.0,
+          -46.7,
+          0
+        ],
+        [
+          -34.0,
+          -49.3,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-palace-ship-approach-0-2-extended",
+      "b": "r2-palace-palace-wing-1-2",
+      "point": [
+        -10.0,
+        -24.0,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          -11.3,
+          -24.0,
+          0
+        ],
+        [
+          -8.7,
+          -24.0,
+          0
+        ],
+        [
+          -11.3,
+          -24.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-palace-west-archives",
+      "b": "r3-palace-archives-0-0-extended",
+      "point": [
+        -58,
+        -120,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -59.3,
+          -120.0,
+          0
+        ],
+        [
+          -56.7,
+          -120.0,
+          0
+        ],
+        [
+          -59.3,
+          -120.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-palace-west-treasury",
+      "b": "r3-palace-treasury-0-1-extended",
+      "point": [
+        -58,
+        -72,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -59.3,
+          -72.0,
+          0
+        ],
+        [
+          -56.7,
+          -72.0,
+          0
+        ],
+        [
+          -59.3,
+          -72.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-palace-sealed-ship",
+      "b": "r3-palace-ship-approach-0-2-extended",
+      "point": [
+        -58,
+        -24,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -59.3,
+          -24.0,
+          0
+        ],
+        [
+          -56.7,
+          -24.0,
+          0
+        ],
+        [
+          -59.3,
+          -24.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-palace-west-archives",
+      "b": "r3-palace-west-treasury",
+      "point": [
+        -82,
+        -96,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -82.0,
+          -97.3,
+          0
+        ],
+        [
+          -82.0,
+          -94.7,
+          0
+        ],
+        [
+          -82.0,
+          -97.3,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-palace-west-treasury",
+      "b": "r3-palace-sealed-ship",
+      "point": [
+        -82,
+        -48,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -82.0,
+          -49.3,
+          0
+        ],
+        [
+          -82.0,
+          -46.7,
+          0
+        ],
+        [
+          -82.0,
+          -49.3,
+          0
+        ]
+      ]
+    }
+  ],
+  "bounds": {
+    "min": [
+      -106.18,
+      -144.18,
+      -0.42000001668930054
+    ],
+    "max": [
+      86.18,
+      90.16,
+      9.4
+    ]
+  },
+  "totalCost": {
+    "uniqueResources": 281,
+    "uniqueBytes": 6504795,
+    "instances": 304,
+    "triangleInstances": 119108,
+    "primitiveInstances": 748
+  },
+  "cellCosts": [
+    {
+      "pack": "r3-palace-archives-0-0-extended",
+      "uniqueResources": 29,
+      "uniqueBytes": 2569725,
+      "instances": 16,
+      "triangleInstances": 5292,
+      "primitiveInstances": 37
+    },
+    {
+      "pack": "r3-palace-treasury-0-1-extended",
+      "uniqueResources": 30,
+      "uniqueBytes": 1977775,
+      "instances": 21,
+      "triangleInstances": 10360,
+      "primitiveInstances": 50
+    },
+    {
+      "pack": "r3-palace-ship-approach-0-2-extended",
+      "uniqueResources": 30,
+      "uniqueBytes": 1972380,
+      "instances": 21,
+      "triangleInstances": 10312,
+      "primitiveInstances": 50
+    },
+    {
+      "pack": "r3-palace-west-archives",
+      "uniqueResources": 31,
+      "uniqueBytes": 2571915,
+      "instances": 17,
+      "triangleInstances": 5292,
+      "primitiveInstances": 38
+    },
+    {
+      "pack": "r3-palace-west-treasury",
+      "uniqueResources": 32,
+      "uniqueBytes": 1979957,
+      "instances": 22,
+      "triangleInstances": 10360,
+      "primitiveInstances": 51
+    },
+    {
+      "pack": "r3-palace-sealed-ship",
+      "uniqueResources": 37,
+      "uniqueBytes": 2492080,
+      "instances": 16,
+      "triangleInstances": 1644,
+      "primitiveInstances": 25
+    }
+  ],
+  "scope": "real local per-cell routes and actual two-mesh seams; not runtime or full-world walk",
+  "preservedR2Seams": 8,
+  "actualNewOrChangedCells": 6,
+  "newPhysicalCells": 3,
+  "selectedNativeSupportRecords": 15
+}

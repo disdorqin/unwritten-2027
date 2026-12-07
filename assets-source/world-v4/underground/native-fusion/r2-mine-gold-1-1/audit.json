@@ -1,0 +1,329 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 2158,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 15990,
+    "byType": {
+      "support": 3198,
+      "headroom": 3198,
+      "sweep": 9594
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r2-mine-gold-1-1.shell.ceiling.i00"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r2-mine-gold-1-1.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r2-mine-gold-1-1.shell.lamps.i00"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r2-mine-gold-1-1.shell.wall-E.i00",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.010",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.011",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.012",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.013",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.014",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.015",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.016",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.017",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.018",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.019"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r2-mine-gold-1-1.shell.wall-N.i00",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.030",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.031",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.032",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.033",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.034",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.035",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.036",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.037",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.038",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.039"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r2-mine-gold-1-1.shell.wall-S.i00",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.020",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.021",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.022",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.023",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.024",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.025",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.026",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.027",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.028",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.029"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r2-mine-gold-1-1.shell.wall-W.i00",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.000",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.001",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.002",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.003",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.004",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.005",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.006",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.007",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.008",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.009"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.040",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.041",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.042",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.043"
+    ],
+    "deposits": [
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.044",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.045",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.046",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.047",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.048",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.049",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.050",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.051",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.052",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.053",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.054",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.055"
+    ],
+    "track": [
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.056",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.057",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.058",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.059",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.060",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.061",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.062",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.063",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.064",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.065",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.066",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.067",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.068",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.069",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.070",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.071",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.072",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.073",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.074",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.075",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.076",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.077",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.078",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.079",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.080",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.081",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.082",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.083",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.084",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.085",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.086",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.087",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.088",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.089",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.090",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.091",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.092",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.093",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.094",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.095",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.096",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.097",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.098",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.099",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.100",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.101",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.102",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.103",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.104",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.105",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.106",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.107",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.108",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.109",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.110",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.111",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.112",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.113",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.114",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.115",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.116",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.117",
+      "uw.c.native-fusion.r2-mine-gold-1-1.native.118"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-gold-1-1/ceiling-lod0-e562aa9b2ef7.glb",
+          "file": "ceiling-lod0-e562aa9b2ef7.glb",
+          "sha256": "e562aa9b2ef70f3fdf7eec2a354885687a2adf3142713e6277dad6fe3072ce18",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-gold-1-1/ceiling-lod0-e562aa9b2ef7.glb",
+          "file": "ceiling-lod0-e562aa9b2ef7.glb",
+          "sha256": "e562aa9b2ef70f3fdf7eec2a354885687a2adf3142713e6277dad6fe3072ce18",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21284
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-gold-1-1/floor-lod0-bde7bf9215e3.glb",
+          "file": "floor-lod0-bde7bf9215e3.glb",
+          "sha256": "bde7bf9215e35598c4221b11d004345327cd934f302879116265f1a9c930286c",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-gold-1-1/floor-lod0-bde7bf9215e3.glb",
+          "file": "floor-lod0-bde7bf9215e3.glb",
+          "sha256": "bde7bf9215e35598c4221b11d004345327cd934f302879116265f1a9c930286c",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-gold-1-1/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-gold-1-1/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-gold-1-1/wall-E-lod0-ad8aab9239c3.glb",
+          "file": "wall-E-lod0-ad8aab9239c3.glb",
+          "sha256": "ad8aab9239c39ae5a3222a13445ff022b932dcfaadfd72bdd0f87410ad8d54c5",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-gold-1-1/wall-E-lod0-ad8aab9239c3.glb",
+          "file": "wall-E-lod0-ad8aab9239c3.glb",
+          "sha256": "ad8aab9239c39ae5a3222a13445ff022b932dcfaadfd72bdd0f87410ad8d54c5",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-gold-1-1/wall-N-lod0-13d03786474c.glb",
+          "file": "wall-N-lod0-13d03786474c.glb",
+          "sha256": "13d03786474cb50b003d2abee6ba056afc7272fc7ad4f1a91e1162a3c50f45a3",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-gold-1-1/wall-N-lod0-13d03786474c.glb",
+          "file": "wall-N-lod0-13d03786474c.glb",
+          "sha256": "13d03786474cb50b003d2abee6ba056afc7272fc7ad4f1a91e1162a3c50f45a3",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-gold-1-1/wall-S-lod0-71ec745996c5.glb",
+          "file": "wall-S-lod0-71ec745996c5.glb",
+          "sha256": "71ec745996c58654430064b11f6b0e8f0aabd1aacf957dd8a3f6adab27fe7291",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9676
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-gold-1-1/wall-S-lod0-71ec745996c5.glb",
+          "file": "wall-S-lod0-71ec745996c5.glb",
+          "sha256": "71ec745996c58654430064b11f6b0e8f0aabd1aacf957dd8a3f6adab27fe7291",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9676
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-gold-1-1/wall-W-lod0-ee47f51b4e30.glb",
+          "file": "wall-W-lod0-ee47f51b4e30.glb",
+          "sha256": "ee47f51b4e300ebf8df36c6f859adf211283a3dc96f199d928869b9d4f31cb64",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9676
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-mine-gold-1-1/wall-W-lod0-ee47f51b4e30.glb",
+          "file": "wall-W-lod0-ee47f51b4e30.glb",
+          "sha256": "ee47f51b4e300ebf8df36c6f859adf211283a3dc96f199d928869b9d4f31cb64",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9676
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 8,
+  "nativeInstances": 119,
+  "nativeInstanceTriangles": 27906,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

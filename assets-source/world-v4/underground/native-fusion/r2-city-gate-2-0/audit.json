@@ -1,0 +1,216 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 1422,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 10530,
+    "byType": {
+      "support": 2106,
+      "headroom": 2106,
+      "sweep": 6318
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r2-city-gate-2-0.shell.ceiling.i00"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r2-city-gate-2-0.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r2-city-gate-2-0.shell.lamps.i00"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r2-city-gate-2-0.shell.wall-E.i00"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r2-city-gate-2-0.shell.wall-N.i00"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r2-city-gate-2-0.shell.wall-S.i00"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r2-city-gate-2-0.shell.wall-W.i00"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r2-city-gate-2-0.native.000",
+      "uw.c.native-fusion.r2-city-gate-2-0.native.001",
+      "uw.c.native-fusion.r2-city-gate-2-0.native.002",
+      "uw.c.native-fusion.r2-city-gate-2-0.native.003"
+    ],
+    "street-fixtures": [
+      "uw.c.native-fusion.r2-city-gate-2-0.native.004",
+      "uw.c.native-fusion.r2-city-gate-2-0.native.005",
+      "uw.c.native-fusion.r2-city-gate-2-0.native.006",
+      "uw.c.native-fusion.r2-city-gate-2-0.native.007"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-gate-2-0/ceiling-lod0-fe7d05f2044d.glb",
+          "file": "ceiling-lod0-fe7d05f2044d.glb",
+          "sha256": "fe7d05f2044d650e0c6434c071544f7bf2dbee6ead3262000c87fc0688b6b95c",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-gate-2-0/ceiling-lod0-fe7d05f2044d.glb",
+          "file": "ceiling-lod0-fe7d05f2044d.glb",
+          "sha256": "fe7d05f2044d650e0c6434c071544f7bf2dbee6ead3262000c87fc0688b6b95c",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-gate-2-0/floor-lod0-09f237f64720.glb",
+          "file": "floor-lod0-09f237f64720.glb",
+          "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-gate-2-0/floor-lod0-09f237f64720.glb",
+          "file": "floor-lod0-09f237f64720.glb",
+          "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-gate-2-0/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-gate-2-0/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-gate-2-0/wall-E-lod0-3f42f27d0eaf.glb",
+          "file": "wall-E-lod0-3f42f27d0eaf.glb",
+          "sha256": "3f42f27d0eaf613e52cfd295df37dd8877e5ff7cb64e61bb37840d7bc9349b34",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-gate-2-0/wall-E-lod0-3f42f27d0eaf.glb",
+          "file": "wall-E-lod0-3f42f27d0eaf.glb",
+          "sha256": "3f42f27d0eaf613e52cfd295df37dd8877e5ff7cb64e61bb37840d7bc9349b34",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-gate-2-0/wall-N-lod0-58b180f4b861.glb",
+          "file": "wall-N-lod0-58b180f4b861.glb",
+          "sha256": "58b180f4b861274825e093a7d2fc8fd2a44b8e720ce82413d9a9d2fefdde0e5c",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-gate-2-0/wall-N-lod0-58b180f4b861.glb",
+          "file": "wall-N-lod0-58b180f4b861.glb",
+          "sha256": "58b180f4b861274825e093a7d2fc8fd2a44b8e720ce82413d9a9d2fefdde0e5c",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-gate-2-0/wall-S-lod0-31ac120f34b3.glb",
+          "file": "wall-S-lod0-31ac120f34b3.glb",
+          "sha256": "31ac120f34b331971af2e3e93fa955c7c763cd4e28ade8aef4bc72dde9b939f1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-gate-2-0/wall-S-lod0-31ac120f34b3.glb",
+          "file": "wall-S-lod0-31ac120f34b3.glb",
+          "sha256": "31ac120f34b331971af2e3e93fa955c7c763cd4e28ade8aef4bc72dde9b939f1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-gate-2-0/wall-W-lod0-337f74b159ab.glb",
+          "file": "wall-W-lod0-337f74b159ab.glb",
+          "sha256": "337f74b159ab0e706efbd11b2d68ce579f6ec56d9f4f685047c6c8dd9df0ad01",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8096
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-gate-2-0/wall-W-lod0-337f74b159ab.glb",
+          "file": "wall-W-lod0-337f74b159ab.glb",
+          "sha256": "337f74b159ab0e706efbd11b2d68ce579f6ec56d9f4f685047c6c8dd9df0ad01",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8096
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 2,
+  "nativeInstances": 8,
+  "nativeInstanceTriangles": 6304,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

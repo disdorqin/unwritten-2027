@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r4-legacy-mouth-mine.shell.shaft-rail",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        5.93,
+        0,
+        -15
+      ],
+      "max": [
+        6.07,
+        1.24,
+        -9
+      ]
+    },
+    {
+      "min": [
+        11.93,
+        0,
+        -15
+      ],
+      "max": [
+        12.07,
+        1.24,
+        -9
+      ]
+    },
+    {
+      "min": [
+        6,
+        0,
+        -15.07
+      ],
+      "max": [
+        12,
+        1.24,
+        -14.93
+      ]
+    },
+    {
+      "min": [
+        6,
+        0,
+        -9.07
+      ],
+      "max": [
+        7.3,
+        1.24,
+        -8.93
+      ]
+    },
+    {
+      "min": [
+        10.7,
+        0,
+        -9.07
+      ],
+      "max": [
+        12,
+        1.24,
+        -8.93
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

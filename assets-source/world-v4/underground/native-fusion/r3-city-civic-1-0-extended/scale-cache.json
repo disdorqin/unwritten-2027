@@ -1,0 +1,26 @@
+{
+  "key": "98ad3ccd51c061537ab841ca1d9ee843c67558d208bf89ea79c376a84e7f4074",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/ceiling-lod0-fe7d05f2044d.glb": "fe7d05f2044d650e0c6434c071544f7bf2dbee6ead3262000c87fc0688b6b95c",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/ceiling.collider.json": "ee9204fa4f40d8a2002a2d5604adf0d291e8b81d247835f5f831cb763ef1cf9d",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/floor-lod0-ef7a4e616a22.glb": "ef7a4e616a22d9104ab83d3fa9f0568ee7f7e085c5cbf3124d74193d74834ce6",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/floor.collider.json": "30f9b6208db62b69563eaa4dd54162ea9ad2c7d3cf70958fac1482ada2f1fe55",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/lamps-lod0-7e2eb699341c.glb": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/lamps-lod1-12e83a6055ca.glb": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/lamps.collider.json": "ab5c2bed381934a1665ea7c89b41a6a993c23db8a50041f8e27708a4b250acc5",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/street-fixtures-lod0-0d60dd38f789.glb": "0d60dd38f78968117a8bb3df4fd9442fc625b1af0207ab6a26c0f8ea1cca9921",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/street-fixtures.collider.json": "dcc601b4ce5fefbdb07d5d583ae3c764fc8a681b7a301a46b36d53323e53d7de",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/wall-E-lod0-3f42f27d0eaf.glb": "3f42f27d0eaf613e52cfd295df37dd8877e5ff7cb64e61bb37840d7bc9349b34",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/wall-E.collider.json": "6616e7d3d52fc2470eed3e4b5e8b96bf141717de4b51ccf498284fd594f5aa0c",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/wall-N-lod0-58b180f4b861.glb": "58b180f4b861274825e093a7d2fc8fd2a44b8e720ce82413d9a9d2fefdde0e5c",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/wall-N.collider.json": "29df4902fad4c75da6f5e4065b18528a93db58baa0c39b0af3eac4f182ea226e",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/wall-S-lod0-0d7570ecfb09.glb": "0d7570ecfb09da541b1fac701e8bd9b3cc3b69937e66aa201f8368f94d1c9299",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/wall-S.collider.json": "901335b4804496475f84fdcbc7630dd3ae4fe86896934a0cc85105d9334231c5",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/wall-W-lod0-337f74b159ab.glb": "337f74b159ab0e706efbd11b2d68ce579f6ec56d9f4f685047c6c8dd9df0ad01",
+    "public/models/world-v4/underground/native-fusion/r3-city-civic-1-0-extended/wall-W.collider.json": "b185d426fae35577fc2a1a00857ce944a4a202a5defdf5fd735b6bb60d22469c",
+    "public/models/world-v4/underground/native-vki/compiled/prop_mine_bench-3708633ddde9.glb": "3708633ddde939f8a0f5d913a9564bb97f1af1effc69deb9ae3b91adf8d2b93e",
+    "public/models/world-v4/underground/native-vki/compiled/prop_mine_bench.collider.json": "4fe5bce2b044e6d744b909f86e109c5c81b6872141f9317bfbf2617fed72e89c",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json": "008a476b224c79973064cc08c64916b0361a65f0d647f8c19871a18bd42c1959"
+  }
+}

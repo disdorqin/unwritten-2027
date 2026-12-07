@@ -1,0 +1,130 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 182,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 1350,
+    "byType": {
+      "support": 270,
+      "headroom": 270,
+      "sweep": 810
+    },
+    "failed": 0
+  },
+  "regions": {
+    "door-leaf": [
+      "uw.c.native-fusion.r2-city-house-workshop.shell.door-leaf.i00"
+    ],
+    "facade": [
+      "uw.c.native-fusion.r2-city-house-workshop.shell.facade.i00"
+    ],
+    "interior": [
+      "uw.c.native-fusion.r2-city-house-workshop.shell.interior.i00",
+      "uw.c.native-fusion.r2-city-house-workshop.native.000",
+      "uw.c.native-fusion.r2-city-house-workshop.native.001",
+      "uw.c.native-fusion.r2-city-house-workshop.native.002",
+      "uw.c.native-fusion.r2-city-house-workshop.native.003"
+    ],
+    "porch": [
+      "uw.c.native-fusion.r2-city-house-workshop.shell.porch.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "door-leaf",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-workshop/door-leaf-lod0-132996aed9d6.glb",
+          "file": "door-leaf-lod0-132996aed9d6.glb",
+          "sha256": "132996aed9d644e71e7a1190703ca10219f4c0b8ee275c1fd390a8dfb72596c1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3192
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-workshop/door-leaf-lod0-132996aed9d6.glb",
+          "file": "door-leaf-lod0-132996aed9d6.glb",
+          "sha256": "132996aed9d644e71e7a1190703ca10219f4c0b8ee275c1fd390a8dfb72596c1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3192
+        }
+      ]
+    },
+    {
+      "region": "facade",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-workshop/facade-lod0-f015b83cf00b.glb",
+          "file": "facade-lod0-f015b83cf00b.glb",
+          "sha256": "f015b83cf00b0ab2be04dd668bb7a2c2e8a2e263b6c1d8d737fd0377a64f023d",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-workshop/facade-lod0-f015b83cf00b.glb",
+          "file": "facade-lod0-f015b83cf00b.glb",
+          "sha256": "f015b83cf00b0ab2be04dd668bb7a2c2e8a2e263b6c1d8d737fd0377a64f023d",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        }
+      ]
+    },
+    {
+      "region": "interior",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-workshop/interior-lod0-3b3b46a157ad.glb",
+          "file": "interior-lod0-3b3b46a157ad.glb",
+          "sha256": "3b3b46a157ad81e87f7cd1c00622f73835f0ab7e101c654e5c8abf20233f4210",
+          "triangles": 540,
+          "materials": 9,
+          "bytes": 67388
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-workshop/interior-lod1-b7af5085b54d.glb",
+          "file": "interior-lod1-b7af5085b54d.glb",
+          "sha256": "b7af5085b54d663d12905d5ad05fa94567d55e103aaaa7bf0255b597495eb5b7",
+          "triangles": 492,
+          "materials": 8,
+          "bytes": 61604
+        }
+      ]
+    },
+    {
+      "region": "porch",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-workshop/porch-lod0-35503766e2c6.glb",
+          "file": "porch-lod0-35503766e2c6.glb",
+          "sha256": "35503766e2c6ffa6c063256ab37fa4ec704e9f82c3e86cacb29417156d2411b1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-workshop/porch-lod0-35503766e2c6.glb",
+          "file": "porch-lod0-35503766e2c6.glb",
+          "sha256": "35503766e2c6ffa6c063256ab37fa4ec704e9f82c3e86cacb29417156d2411b1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 3,
+  "nativeInstances": 4,
+  "nativeInstanceTriangles": 3324,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

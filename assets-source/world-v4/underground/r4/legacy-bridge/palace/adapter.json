@@ -1,0 +1,402 @@
+{
+  "candidateOnly": true,
+  "authority": "unbound",
+  "group": "palace",
+  "oldDomain": "underground/palace",
+  "selection": "scale-r2/palace-r5/assembly.json",
+  "replacement": {
+    "chunkId": "uw.c.connected.r3-palace-west-archives",
+    "oldPack": "r3-palace-west-archives",
+    "newPack": "r4-legacy-mouth-palace",
+    "localOffset": [
+      -106,
+      -144,
+      0
+    ]
+  },
+  "localToOld": {
+    "rotation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation": [
+      133.0,
+      207.0,
+      -2.4
+    ]
+  },
+  "localToWorld": {
+    "rotation": [
+      [
+        -0.20612852522940536,
+        0.9785249261448328,
+        0.0
+      ],
+      [
+        -0.9785249261448328,
+        -0.20612852522940536,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation": [
+      794.6925265831981,
+      -152.67560180090703,
+      -190.0
+    ],
+    "controls": [
+      {
+        "local": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          794.6925265831981,
+          -152.67560180090703,
+          -190.0
+        ]
+      },
+      {
+        "local": [
+          1,
+          0,
+          0
+        ],
+        "world": [
+          794.4863980579687,
+          -153.65412672705187,
+          -190.0
+        ]
+      },
+      {
+        "local": [
+          0,
+          1,
+          0
+        ],
+        "world": [
+          795.6710515093429,
+          -152.88173032613645,
+          -190.0
+        ]
+      },
+      {
+        "local": [
+          0,
+          0,
+          1
+        ],
+        "world": [
+          794.6925265831981,
+          -152.67560180090703,
+          -189.0
+        ]
+      },
+      {
+        "local": [
+          -106,
+          -120,
+          0
+        ],
+        "world": [
+          699.1191591201351,
+          -24.21653660202611,
+          -190.0
+        ]
+      }
+    ]
+  },
+  "oldFoot": [
+    15.0,
+    87.0,
+    -2.4
+  ],
+  "oldWorld": [
+    701.5927014228879,
+    -12.474237488288122,
+    -190.0
+  ],
+  "newBoundaryWorld": [
+    699.119159120135,
+    -24.216536602026107,
+    -190.0
+  ],
+  "corridorLength": 12,
+  "segments": [
+    {
+      "pack": "r4-legacy-bridge-palace-0",
+      "localToOld": {
+        "rotation": [
+          [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation": [
+          15.0,
+          87.0,
+          -2.4
+        ]
+      },
+      "world": {
+        "rotation": [
+          [
+            -0.9785249261448328,
+            -0.2061285252294053,
+            0.0
+          ],
+          [
+            0.2061285252294053,
+            -0.9785249261448328,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation": [
+          701.5927014228879,
+          -12.474237488288122,
+          -190.0
+        ]
+      },
+      "support": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-palace-0/placement-support.json"
+    }
+  ],
+  "actualOldTriangleCount": 1203,
+  "actualClippedTriangleCount": 1259,
+  "cut": {
+    "min": [
+      13.9,
+      85.3,
+      -2.425
+    ],
+    "max": [
+      18.6,
+      88.7,
+      1.1
+    ],
+    "affectedSourceTriangles": {
+      "palace-masonry/0/3531": 3,
+      "palace-masonry/0/3533": 5,
+      "palace-masonry/0/3535": 5,
+      "palace-masonry/0/3536": 6,
+      "palace-masonry/0/3597": 5,
+      "palace-masonry/0/3599": 8,
+      "palace-masonry/0/3601": 8,
+      "palace-masonry/0/3602": 8,
+      "palace-masonry/0/3663": 5,
+      "palace-masonry/0/3665": 8,
+      "palace-masonry/0/3667": 8,
+      "palace-masonry/0/3668": 8,
+      "palace-masonry/0/3729": 3,
+      "palace-masonry/0/3731": 5,
+      "palace-masonry/0/3733": 5,
+      "palace-masonry/0/3734": 6
+    }
+  },
+  "closedOriginalRays": 9,
+  "oldSideSourceSamples": [
+    {
+      "point": [
+        14.35,
+        86,
+        -2.4
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        14.35,
+        87,
+        -2.4
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        14.35,
+        88,
+        -2.4
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        14,
+        86,
+        -2.4
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        14,
+        87,
+        -2.4
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        14,
+        88,
+        -2.4
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        13.5,
+        86,
+        -2.4
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        13.5,
+        87,
+        -2.4
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        13.5,
+        88,
+        -2.4
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        13,
+        86,
+        -2.4
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        13,
+        87,
+        -2.4
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        13,
+        88,
+        -2.4
+      ],
+      "accepted": true
+    }
+  ],
+  "openTrialRayAudit": {
+    "rays": 2010,
+    "byType": {
+      "support": 402,
+      "headroom": 402,
+      "sweep": 1206
+    },
+    "failed": 0
+  },
+  "returnRoute": {
+    "id": "old-clipped-candidate-to-R5-return",
+    "points": [
+      [
+        14.35,
+        87.0,
+        -2.4
+      ],
+      [
+        27.65,
+        87.0,
+        -2.4
+      ],
+      [
+        14.35,
+        87.0,
+        -2.4
+      ]
+    ]
+  },
+  "placementScreen": [
+    {
+      "length": 12,
+      "conflicts": []
+    }
+  ],
+  "worldBounds": {
+    "min": [
+      625.9504772163544,
+      -284.011179525562,
+      -190.4200000166893
+    ],
+    "max": [
+      886.1443066295087,
+      -19.056214375273015,
+      -180.6
+    ]
+  },
+  "registryCandidate": {
+    "existing": {
+      "id": "underground/palace",
+      "width": 175,
+      "depth": 74,
+      "height": 23,
+      "origin": {
+        "east": 613,
+        "north": -30,
+        "height": -202
+      }
+    },
+    "candidateOrigin": [
+      613.0,
+      -286.0,
+      -202.0
+    ],
+    "candidateSize": [
+      275.0,
+      330.0,
+      23.0
+    ],
+    "withinUnsignedCm65535": true,
+    "requiresCheckpointReencode": true,
+    "authority": "unbound; no registry edit"
+  },
+  "limitations": "old wall cut only offline; old source geometry outside sampled neighbourhood, dynamic encounters, original transport and actual live loader unverified. Never mount until total-control approval. No new domain or reward."
+}

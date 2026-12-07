@@ -1,0 +1,34 @@
+{
+  "primitivesBefore": 12,
+  "primitivesAfter": 2,
+  "triangles": 1572,
+  "bytes": 248016,
+  "sha256": "dfb8fcb165f118ed4c848d7f3576bcabe39770229ca31d71bb7a425fdceb29c0",
+  "boundsRender": [
+    [
+      1.5129443407058716,
+      -0.18469245731830597,
+      -31.40410041809082
+    ],
+    [
+      34.5102653503418,
+      1.7938883304595947,
+      -11.562472343444824
+    ]
+  ],
+  "scene": "guard-vault-ring",
+  "region": "retreat-dressing",
+  "dependencyHash": "a973baccce4c948a42bbc41d75379e6d8bcb7ebf328f57190dcae7e0dea27bcd",
+  "uri": "/models/world-v4/underground/hlod/guard-vault-ring/retreat-dressing.glb",
+  "replaces": [
+    "uw.c.native-fusion.guard-vault-ring.native.014",
+    "uw.c.native-fusion.guard-vault-ring.native.015",
+    "uw.c.native-fusion.guard-vault-ring.native.016",
+    "uw.c.native-fusion.guard-vault-ring.native.017",
+    "uw.c.native-fusion.guard-vault-ring.native.018",
+    "uw.c.native-fusion.guard-vault-ring.native.019"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

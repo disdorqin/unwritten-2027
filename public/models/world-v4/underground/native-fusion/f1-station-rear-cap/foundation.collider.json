@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.f1-station-rear-cap.shell.foundation",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        -1.7,
+        -0.22,
+        -0.32
+      ],
+      "max": [
+        1.7,
+        0.0,
+        -0.0
+      ]
+    }
+  ],
+  "colliders": []
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r5-warrior-residence.shell.gable",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.48,
+        6.18,
+        0.43
+      ],
+      "max": [
+        8.48,
+        7.8,
+        0.55
+      ]
+    },
+    {
+      "min": [
+        -0.48,
+        6.18,
+        -10.67
+      ],
+      "max": [
+        8.48,
+        7.8,
+        -10.55
+      ]
+    }
+  ]
+}

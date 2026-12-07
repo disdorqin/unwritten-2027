@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r3-mine-iron-1-0-extended.shell.wall-S",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0.0,
+        0.0,
+        -0.18
+      ],
+      "max": [
+        21.5,
+        6.8,
+        0.18
+      ]
+    },
+    {
+      "min": [
+        26.5,
+        0.0,
+        -0.18
+      ],
+      "max": [
+        48.0,
+        6.8,
+        0.18
+      ]
+    },
+    {
+      "min": [
+        21.5,
+        3.8,
+        -0.18
+      ],
+      "max": [
+        26.5,
+        6.8,
+        0.18
+      ]
+    },
+    {
+      "min": [
+        21.06,
+        0.0,
+        -0.45
+      ],
+      "max": [
+        21.48,
+        3.8,
+        -0.03
+      ]
+    },
+    {
+      "min": [
+        26.52,
+        0.0,
+        -0.45
+      ],
+      "max": [
+        26.94,
+        3.8,
+        -0.03
+      ]
+    }
+  ]
+}

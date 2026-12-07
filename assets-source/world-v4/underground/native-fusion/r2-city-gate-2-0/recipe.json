@@ -1,0 +1,1414 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_dwarf.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "floor",
+      "mat": "stone",
+      "c": [
+        24.0,
+        24.0,
+        -0.11
+      ],
+      "s": [
+        48.0,
+        48.0,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        6,
+        6,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        6,
+        18,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        6,
+        30,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        6,
+        42,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        18,
+        6,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        18,
+        18,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        18,
+        30,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        18,
+        42,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        30,
+        6,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        30,
+        18,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        30,
+        30,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        30,
+        42,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        42,
+        6,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        42,
+        18,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        42,
+        30,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "stone",
+      "c": [
+        42,
+        42,
+        9.2
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-W",
+      "mat": "stone",
+      "c": [
+        0,
+        10.75,
+        4.5
+      ],
+      "s": [
+        0.36,
+        21.5,
+        9.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-W",
+      "mat": "stone",
+      "c": [
+        0,
+        37.25,
+        4.5
+      ],
+      "s": [
+        0.36,
+        21.5,
+        9.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-W",
+      "mat": "stone",
+      "c": [
+        0,
+        24.0,
+        6.4
+      ],
+      "s": [
+        0.36,
+        5.0,
+        5.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-W",
+      "mat": "stone",
+      "c": [
+        0.24,
+        21.27,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-W",
+      "mat": "stone",
+      "c": [
+        0.24,
+        26.73,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-E",
+      "mat": "stone",
+      "c": [
+        48.0,
+        10.75,
+        4.5
+      ],
+      "s": [
+        0.36,
+        21.5,
+        9.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-E",
+      "mat": "stone",
+      "c": [
+        48.0,
+        37.25,
+        4.5
+      ],
+      "s": [
+        0.36,
+        21.5,
+        9.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-E",
+      "mat": "stone",
+      "c": [
+        48.0,
+        24.0,
+        6.4
+      ],
+      "s": [
+        0.36,
+        5.0,
+        5.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-E",
+      "mat": "stone",
+      "c": [
+        47.76,
+        21.27,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-E",
+      "mat": "stone",
+      "c": [
+        47.76,
+        26.73,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-S",
+      "mat": "stone",
+      "c": [
+        24.0,
+        0,
+        4.5
+      ],
+      "s": [
+        48.0,
+        0.36,
+        9.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-N",
+      "mat": "stone",
+      "c": [
+        10.75,
+        48.0,
+        4.5
+      ],
+      "s": [
+        21.5,
+        0.36,
+        9.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-N",
+      "mat": "stone",
+      "c": [
+        37.25,
+        48.0,
+        4.5
+      ],
+      "s": [
+        21.5,
+        0.36,
+        9.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-N",
+      "mat": "stone",
+      "c": [
+        24.0,
+        48.0,
+        6.4
+      ],
+      "s": [
+        5.0,
+        0.36,
+        5.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-N",
+      "mat": "stone",
+      "c": [
+        21.27,
+        47.76,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-N",
+      "mat": "stone",
+      "c": [
+        26.73,
+        47.76,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        8,
+        19,
+        3.1
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        8,
+        19,
+        3.1
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        40,
+        19,
+        3.1
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        40,
+        19,
+        3.1
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        8,
+        29,
+        3.1
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        8,
+        29,
+        3.1
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        40,
+        29,
+        3.1
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        40,
+        29,
+        3.1
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [
+    {
+      "region": "pillars",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        10.0,
+        10.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.15,
+        1.15,
+        3.0
+      ],
+      "transform": {
+        "position": [
+          10.0,
+          10.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.15,
+          3.0,
+          1.15
+        ]
+      },
+      "bounds": [
+        [
+          9.448000012338161,
+          9.448000012338161,
+          0.0
+        ],
+        [
+          10.551999987661839,
+          10.551999987661839,
+          9.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            9.448000012338161,
+            9.448000012338161,
+            0.0
+          ],
+          [
+            10.551999987661839,
+            10.551999987661839,
+            9.0
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "pillars",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        38.0,
+        10.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.15,
+        1.15,
+        3.0
+      ],
+      "transform": {
+        "position": [
+          38.0,
+          10.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.15,
+          3.0,
+          1.15
+        ]
+      },
+      "bounds": [
+        [
+          37.44800001233816,
+          9.448000012338161,
+          0.0
+        ],
+        [
+          38.55199998766184,
+          10.551999987661839,
+          9.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            37.44800001233816,
+            9.448000012338161,
+            0.0
+          ],
+          [
+            38.55199998766184,
+            10.551999987661839,
+            9.0
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "pillars",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        10.0,
+        38.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.15,
+        1.15,
+        3.0
+      ],
+      "transform": {
+        "position": [
+          10.0,
+          38.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.15,
+          3.0,
+          1.15
+        ]
+      },
+      "bounds": [
+        [
+          9.448000012338161,
+          37.44800001233816,
+          0.0
+        ],
+        [
+          10.551999987661839,
+          38.55199998766184,
+          9.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            9.448000012338161,
+            37.44800001233816,
+            0.0
+          ],
+          [
+            10.551999987661839,
+            38.55199998766184,
+            9.0
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "pillars",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        38.0,
+        38.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.15,
+        1.15,
+        3.0
+      ],
+      "transform": {
+        "position": [
+          38.0,
+          38.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.15,
+          3.0,
+          1.15
+        ]
+      },
+      "bounds": [
+        [
+          37.44800001233816,
+          37.44800001233816,
+          0.0
+        ],
+        [
+          38.55199998766184,
+          38.55199998766184,
+          9.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            37.44800001233816,
+            37.44800001233816,
+            0.0
+          ],
+          [
+            38.55199998766184,
+            38.55199998766184,
+            9.0
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "street-fixtures",
+      "sourceId": "Prop_Statue_DwarfKing",
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "position": [
+        8.0,
+        9.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          8.0,
+          9.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          7.449999988079071,
+          8.374000012874603,
+          0.0
+        ],
+        [
+          8.550000011920929,
+          9.550000011920929,
+          2.109999895095825
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            7.449999988079071,
+            8.374000012874603,
+            0.0
+          ],
+          [
+            8.550000011920929,
+            9.550000011920929,
+            2.109999895095825
+          ]
+        ]
+      ],
+      "tag": "gate"
+    },
+    {
+      "region": "street-fixtures",
+      "sourceId": "Prop_Statue_DwarfKing",
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "position": [
+        16.0,
+        9.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          16.0,
+          9.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          15.449999988079071,
+          8.374000012874603,
+          0.0
+        ],
+        [
+          16.55000001192093,
+          9.550000011920929,
+          2.109999895095825
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            15.449999988079071,
+            8.374000012874603,
+            0.0
+          ],
+          [
+            16.55000001192093,
+            9.550000011920929,
+            2.109999895095825
+          ]
+        ]
+      ],
+      "tag": "gate"
+    },
+    {
+      "region": "street-fixtures",
+      "sourceId": "Prop_Statue_DwarfKing",
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "position": [
+        32.0,
+        9.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          32.0,
+          9.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          31.44999998807907,
+          8.374000012874603,
+          0.0
+        ],
+        [
+          32.55000001192093,
+          9.550000011920929,
+          2.109999895095825
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            31.44999998807907,
+            8.374000012874603,
+            0.0
+          ],
+          [
+            32.55000001192093,
+            9.550000011920929,
+            2.109999895095825
+          ]
+        ]
+      ],
+      "tag": "gate"
+    },
+    {
+      "region": "street-fixtures",
+      "sourceId": "Prop_Statue_DwarfKing",
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "position": [
+        40.0,
+        9.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          40.0,
+          9.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          39.44999998807907,
+          8.374000012874603,
+          0.0
+        ],
+        [
+          40.55000001192093,
+          9.550000011920929,
+          2.109999895095825
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            39.44999998807907,
+            8.374000012874603,
+            0.0
+          ],
+          [
+            40.55000001192093,
+            9.550000011920929,
+            2.109999895095825
+          ]
+        ]
+      ],
+      "tag": "gate"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          48.0,
+          48.0,
+          9.0
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "room",
+      "b": "W",
+      "point": [
+        0,
+        24.0,
+        0
+      ],
+      "width": 5.0,
+      "height": 3.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "room",
+      "b": "E",
+      "point": [
+        48.0,
+        24.0,
+        0
+      ],
+      "width": 5.0,
+      "height": 3.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "room",
+      "b": "N",
+      "point": [
+        24.0,
+        48.0,
+        0
+      ],
+      "width": 5.0,
+      "height": 3.8,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "activity": [
+      24.0,
+      24.0,
+      0
+    ],
+    "W0": [
+      0.65,
+      24.0,
+      0
+    ],
+    "N0": [
+      24.0,
+      47.35,
+      0
+    ],
+    "E0": [
+      47.35,
+      24.0,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "walk-W0",
+      "points": [
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          0.65,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "walk-N0",
+      "points": [
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          47.35,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "walk-E0",
+      "points": [
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          47.35,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ],
+        [
+          24.0,
+          24.0,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      8,
+      19,
+      3.1
+    ],
+    [
+      40,
+      19,
+      3.1
+    ],
+    [
+      8,
+      29,
+      3.1
+    ],
+    [
+      40,
+      29,
+      3.1
+    ]
+  ],
+  "extra": {
+    "function": "gate",
+    "localPorts": {
+      "W": [
+        [
+          24.0,
+          5.0
+        ]
+      ],
+      "N": [
+        [
+          24.0,
+          5.0
+        ]
+      ],
+      "E": [
+        [
+          24.0,
+          5.0
+        ]
+      ]
+    },
+    "buildings": [],
+    "authority": "unbound"
+  }
+}

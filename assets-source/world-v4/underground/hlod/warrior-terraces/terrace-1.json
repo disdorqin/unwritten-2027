@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 16,
+  "primitivesAfter": 8,
+  "triangles": 1218,
+  "bytes": 148912,
+  "sha256": "60d3a365ff9d7279238971b9ad71861ff695b242304ebc1de3d73f27a2ab4186",
+  "boundsRender": [
+    [
+      0.0,
+      -0.2199999988079071,
+      -16.139999389648438
+    ],
+    [
+      66.0,
+      13.890000343322754,
+      0.0
+    ]
+  ],
+  "scene": "warrior-terraces",
+  "region": "terrace-1",
+  "dependencyHash": "9c6c6bd34dcba4c43252ede1eb0db71e7c8333a7daa4a9bd0a4bd707cfbe36e2",
+  "uri": "/models/world-v4/underground/hlod/warrior-terraces/terrace-1.glb",
+  "replaces": [
+    "uw.c.native-fusion.warrior-terraces.shell.terrace-1.i00",
+    "uw.c.native-fusion.warrior-terraces.native.000",
+    "uw.c.native-fusion.warrior-terraces.native.001",
+    "uw.c.native-fusion.warrior-terraces.native.002"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

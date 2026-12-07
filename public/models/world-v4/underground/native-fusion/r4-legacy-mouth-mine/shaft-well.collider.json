@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r4-legacy-mouth-mine.shell.shaft-well",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        5.84,
+        -5.0,
+        -15.0
+      ],
+      "max": [
+        6.16,
+        0.0,
+        -9.0
+      ]
+    },
+    {
+      "min": [
+        11.84,
+        -5.0,
+        -15.0
+      ],
+      "max": [
+        12.16,
+        0.0,
+        -9.0
+      ]
+    },
+    {
+      "min": [
+        6.0,
+        -5.0,
+        -15.16
+      ],
+      "max": [
+        12.0,
+        0.0,
+        -14.84
+      ]
+    },
+    {
+      "min": [
+        6.0,
+        -5.0,
+        -9.16
+      ],
+      "max": [
+        12.0,
+        0.0,
+        -8.84
+      ]
+    }
+  ]
+}

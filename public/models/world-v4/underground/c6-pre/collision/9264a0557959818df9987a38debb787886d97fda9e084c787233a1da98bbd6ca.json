@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0,
+        -0.30000007152557373,
+        -0.2840000092983246
+      ],
+      "max": [
+        3,
+        3,
+        0.2840000092983246
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

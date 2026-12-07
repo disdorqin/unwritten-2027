@@ -1,0 +1,12 @@
+✔ D six corridor lock matches exact source proofs and C frozen mesh identities (430.2443ms)
+C17_SELECTED_ROUTE {"site":"candidate-x01","lengthProjectedM":529.0748368950301,"queries":2825,"maxSlopeDegrees":9.9710485073643,"maxStepM":0.035279582550214336,"localMs":135.38779999999952,"meanCallMs":0.04792488495575204,"actualSelectedNative":true,"workerRPC":false,"mountAllowed":false}
+C17_BROWSER_BUNDLE {"bundleBytes":93891,"actualPatchHash":"83454ee59153ab14c5afa7eee2d9bd08a4005db4e613ac4fd0d18112e423c978","siteMeshHash":"5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102","sourceDigest":"98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947","coveredCells":121,"borderCells":44,"parentSplit":4,"atomicCommitRevision":166,"rollbackRevision":167,"oldScopeRejected":true,"workerThreadAdapter":true,"mountAllowed":false}
+✔ browser bundle transfers actual fixed Cosmos mesh and atomic V/S owner switches (6604.1527ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8037.5132

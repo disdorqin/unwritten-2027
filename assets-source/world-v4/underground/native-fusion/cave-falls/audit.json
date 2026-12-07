@@ -1,0 +1,186 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 608,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 4560,
+    "byType": {
+      "support": 912,
+      "headroom": 912,
+      "sweep": 2736
+    },
+    "failed": 0
+  },
+  "regions": {
+    "confluence": [
+      "uw.c.native-fusion.cave-falls.shell.confluence.i00",
+      "uw.c.native-fusion.cave-falls.native.003",
+      "uw.c.native-fusion.cave-falls.native.004",
+      "uw.c.native-fusion.cave-falls.native.030",
+      "uw.c.native-fusion.cave-falls.native.031",
+      "uw.c.native-fusion.cave-falls.native.032",
+      "uw.c.native-fusion.cave-falls.native.033",
+      "uw.c.native-fusion.cave-falls.native.034",
+      "uw.c.native-fusion.cave-falls.native.035",
+      "uw.c.native-fusion.cave-falls.native.036",
+      "uw.c.native-fusion.cave-falls.native.037",
+      "uw.c.native-fusion.cave-falls.native.038",
+      "uw.c.native-fusion.cave-falls.native.039",
+      "uw.c.native-fusion.cave-falls.native.040",
+      "uw.c.native-fusion.cave-falls.native.041"
+    ],
+    "east-cave": [
+      "uw.c.native-fusion.cave-falls.shell.east-cave.i00",
+      "uw.c.native-fusion.cave-falls.native.005",
+      "uw.c.native-fusion.cave-falls.native.042",
+      "uw.c.native-fusion.cave-falls.native.043",
+      "uw.c.native-fusion.cave-falls.native.044",
+      "uw.c.native-fusion.cave-falls.native.045",
+      "uw.c.native-fusion.cave-falls.native.046",
+      "uw.c.native-fusion.cave-falls.native.047",
+      "uw.c.native-fusion.cave-falls.native.048",
+      "uw.c.native-fusion.cave-falls.native.049",
+      "uw.c.native-fusion.cave-falls.native.050",
+      "uw.c.native-fusion.cave-falls.native.051",
+      "uw.c.native-fusion.cave-falls.native.052",
+      "uw.c.native-fusion.cave-falls.native.053",
+      "uw.c.native-fusion.cave-falls.native.054",
+      "uw.c.native-fusion.cave-falls.native.055",
+      "uw.c.native-fusion.cave-falls.native.056",
+      "uw.c.native-fusion.cave-falls.native.057",
+      "uw.c.native-fusion.cave-falls.native.058",
+      "uw.c.native-fusion.cave-falls.native.059"
+    ],
+    "water": [
+      "uw.c.native-fusion.cave-falls.shell.water.i00",
+      "uw.c.native-fusion.cave-falls.native.006",
+      "uw.c.native-fusion.cave-falls.native.007"
+    ],
+    "west-cave": [
+      "uw.c.native-fusion.cave-falls.shell.west-cave.i00",
+      "uw.c.native-fusion.cave-falls.native.000",
+      "uw.c.native-fusion.cave-falls.native.001",
+      "uw.c.native-fusion.cave-falls.native.002",
+      "uw.c.native-fusion.cave-falls.native.008",
+      "uw.c.native-fusion.cave-falls.native.009",
+      "uw.c.native-fusion.cave-falls.native.010",
+      "uw.c.native-fusion.cave-falls.native.011",
+      "uw.c.native-fusion.cave-falls.native.012",
+      "uw.c.native-fusion.cave-falls.native.013",
+      "uw.c.native-fusion.cave-falls.native.014",
+      "uw.c.native-fusion.cave-falls.native.015",
+      "uw.c.native-fusion.cave-falls.native.016",
+      "uw.c.native-fusion.cave-falls.native.017",
+      "uw.c.native-fusion.cave-falls.native.018",
+      "uw.c.native-fusion.cave-falls.native.019",
+      "uw.c.native-fusion.cave-falls.native.020",
+      "uw.c.native-fusion.cave-falls.native.021",
+      "uw.c.native-fusion.cave-falls.native.022",
+      "uw.c.native-fusion.cave-falls.native.023",
+      "uw.c.native-fusion.cave-falls.native.024",
+      "uw.c.native-fusion.cave-falls.native.025",
+      "uw.c.native-fusion.cave-falls.native.026",
+      "uw.c.native-fusion.cave-falls.native.027",
+      "uw.c.native-fusion.cave-falls.native.028",
+      "uw.c.native-fusion.cave-falls.native.029"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "confluence",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/cave-falls/confluence-lod0-492a4f952b07.glb",
+          "file": "confluence-lod0-492a4f952b07.glb",
+          "sha256": "492a4f952b07db580466fdc46c3e942c28042f1e1348ff91dd336c8b6908a1cd",
+          "triangles": 1032,
+          "materials": 4,
+          "bytes": 109824
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/cave-falls/confluence-lod0-492a4f952b07.glb",
+          "file": "confluence-lod0-492a4f952b07.glb",
+          "sha256": "492a4f952b07db580466fdc46c3e942c28042f1e1348ff91dd336c8b6908a1cd",
+          "triangles": 1032,
+          "materials": 4,
+          "bytes": 109824
+        }
+      ]
+    },
+    {
+      "region": "east-cave",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/cave-falls/east-cave-lod0-457727064221.glb",
+          "file": "east-cave-lod0-457727064221.glb",
+          "sha256": "457727064221b7b8880f0a8a5569e031530f026ebb9e2b3f3e5f95499a7256de",
+          "triangles": 768,
+          "materials": 4,
+          "bytes": 83428
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/cave-falls/east-cave-lod0-457727064221.glb",
+          "file": "east-cave-lod0-457727064221.glb",
+          "sha256": "457727064221b7b8880f0a8a5569e031530f026ebb9e2b3f3e5f95499a7256de",
+          "triangles": 768,
+          "materials": 4,
+          "bytes": 83428
+        }
+      ]
+    },
+    {
+      "region": "water",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/cave-falls/water-lod0-b8ccbffb4fd0.glb",
+          "file": "water-lod0-b8ccbffb4fd0.glb",
+          "sha256": "b8ccbffb4fd0a4e13f451d73b683939c34b49833013ea536df43f84ac4833086",
+          "triangles": 360,
+          "materials": 1,
+          "bytes": 37408
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/cave-falls/water-lod0-b8ccbffb4fd0.glb",
+          "file": "water-lod0-b8ccbffb4fd0.glb",
+          "sha256": "b8ccbffb4fd0a4e13f451d73b683939c34b49833013ea536df43f84ac4833086",
+          "triangles": 360,
+          "materials": 1,
+          "bytes": 37408
+        }
+      ]
+    },
+    {
+      "region": "west-cave",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/cave-falls/west-cave-lod0-ed7660e43889.glb",
+          "file": "west-cave-lod0-ed7660e43889.glb",
+          "sha256": "ed7660e438897d3cb31f61a818e6ee67cc1333a07b4e7a01713ebb50ee69760e",
+          "triangles": 1332,
+          "materials": 2,
+          "bytes": 136936
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/cave-falls/west-cave-lod0-ed7660e43889.glb",
+          "file": "west-cave-lod0-ed7660e43889.glb",
+          "sha256": "ed7660e438897d3cb31f61a818e6ee67cc1333a07b4e7a01713ebb50ee69760e",
+          "triangles": 1332,
+          "materials": 2,
+          "bytes": 136936
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 5,
+  "nativeInstances": 60,
+  "nativeInstanceTriangles": 16260,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

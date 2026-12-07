@@ -1,0 +1,1098 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.return-cage-station",
+  "domainId": "underground/mine",
+  "bounds": {
+    "min": [
+      -0.16,
+      -0.16,
+      -5.0
+    ],
+    "max": [
+      18.16,
+      18.16,
+      6.0
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.cage",
+      "owner": "C",
+      "revision": "98edba9e6aa1a3ae",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/return-cage-station/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/cage-lod0-98edba9e6aa1.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/cage-lod0-98edba9e6aa1.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            7.4,
+            10.4,
+            -3.76
+          ],
+          "max": [
+            10.6,
+            13.6,
+            -1.115
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/return-cage-station/cage.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.ceiling",
+      "owner": "C",
+      "revision": "a530fd60ffeec1dc",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/return-cage-station/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/ceiling-lod0-a530fd60ffee.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/ceiling-lod0-a530fd60ffee.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            5.6
+          ],
+          "max": [
+            18.0,
+            18.0,
+            6.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/return-cage-station/ceiling.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.east-bay",
+      "owner": "C",
+      "revision": "724eb43dfcfa1e90",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/return-cage-station/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/east-bay-lod0-724eb43dfcfa.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/east-bay-lod0-724eb43dfcfa.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            12.0,
+            9.0,
+            -0.22
+          ],
+          "max": [
+            18.0,
+            18.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/return-cage-station/east-bay.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.hoist",
+      "owner": "C",
+      "revision": "0b199ca9c14ef7d5",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/return-cage-station/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/hoist-lod0-0b199ca9c14e.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/hoist-lod0-0b199ca9c14e.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            5.6,
+            11.825,
+            -1.0
+          ],
+          "max": [
+            12.4,
+            12.175,
+            5.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/return-cage-station/hoist.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.landing-gate",
+      "owner": "C",
+      "revision": "c42f0848f9df98f6",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/return-cage-station/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/landing-gate-lod0-c42f0848f9df.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/landing-gate-lod0-c42f0848f9df.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            7.3,
+            8.905,
+            0.0
+          ],
+          "max": [
+            10.7,
+            9.095,
+            2.3
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/return-cage-station/landing-gate.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.rear-service",
+      "owner": "C",
+      "revision": "35425a92b1a13b08",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/return-cage-station/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/rear-service-lod0-35425a92b1a1.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/rear-service-lod0-35425a92b1a1.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            6.0,
+            15.0,
+            -0.22
+          ],
+          "max": [
+            12.0,
+            18.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/return-cage-station/rear-service.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.recall-post",
+      "owner": "C",
+      "revision": "80971de8e3576fe7",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/return-cage-station/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/recall-post-lod0-80971de8e357.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/recall-post-lod0-80971de8e357.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            10.8,
+            7.4,
+            0.0
+          ],
+          "max": [
+            11.2,
+            7.925,
+            1.24
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/return-cage-station/recall-post.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.shaft-rail",
+      "owner": "C",
+      "revision": "52d3601e8b8ffdb6",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/return-cage-station/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/shaft-rail-lod0-52d3601e8b8f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/shaft-rail-lod0-52d3601e8b8f.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            5.93,
+            8.93,
+            0.0
+          ],
+          "max": [
+            12.07,
+            15.07,
+            1.24
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/return-cage-station/shaft-rail.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.shaft-well",
+      "owner": "C",
+      "revision": "61820841e560bd15",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/return-cage-station/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/shaft-well-lod0-61820841e560.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/shaft-well-lod0-61820841e560.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            5.84,
+            8.84,
+            -5.0
+          ],
+          "max": [
+            12.16,
+            15.16,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/return-cage-station/shaft-well.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.shell",
+      "owner": "C",
+      "revision": "bee53c3dbe5fbdfa",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/return-cage-station/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/shell-lod0-bee53c3dbe5f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/shell-lod0-bee53c3dbe5f.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.16,
+            -0.16,
+            0.0
+          ],
+          "max": [
+            18.16,
+            18.16,
+            5.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/return-cage-station/shell.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.waiting",
+      "owner": "C",
+      "revision": "db0ca0614612f51e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/return-cage-station/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/waiting-lod0-db0ca0614612.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/waiting-lod1-20d9f8a37665.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            18.0,
+            9.0,
+            3.01
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/return-cage-station/waiting.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.west-bay",
+      "owner": "C",
+      "revision": "cbb2073e9872bde7",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/return-cage-station/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/west-bay-lod0-cbb2073e9872.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/return-cage-station/west-bay-lod0-cbb2073e9872.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            9.0,
+            -0.22
+          ],
+          "max": [
+            6.0,
+            18.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/return-cage-station/west-bay.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "owner": "C",
+      "revision": "3708633ddde939f8",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_Bench",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_bench-3708633ddde9.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_bench-3708633ddde9.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.8999999761581421,
+            -0.4000000059604645,
+            -0.01933881640434265
+          ],
+          "max": [
+            0.8999999761581421,
+            0.4000000059604645,
+            0.9593313932418823
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_bench.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-toolrack",
+      "owner": "C",
+      "revision": "0527ce9b72577e50",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_ToolRack",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack-0527ce9b7257.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack-0527ce9b7257.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.7200000286102295,
+            -0.5216796398162842,
+            -0.019999980926513672
+          ],
+          "max": [
+            0.7200000286102295,
+            0.17000000178813934,
+            1.6200000047683716
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "owner": "C",
+      "revision": "461e79100749ff66",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_LanternPole",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.36000001430511475,
+            -0.36000001430511475,
+            -0.009999999776482582
+          ],
+          "max": [
+            0.36000001430511475,
+            0.36000001430511475,
+            2.0999999046325684
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.shell.cage.i00",
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.cage",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.shell.ceiling.i00",
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.ceiling",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.shell.east-bay.i00",
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.east-bay",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.shell.hoist.i00",
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.hoist",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.shell.landing-gate.i00",
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.landing-gate",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.shell.rear-service.i00",
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.rear-service",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.shell.recall-post.i00",
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.recall-post",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.shell.shaft-rail.i00",
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.shaft-rail",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.shell.shaft-well.i00",
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.shaft-well",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.shell.shell.i00",
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.shell",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.shell.waiting.i00",
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.waiting",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.shell.west-bay.i00",
+      "assetId": "uw.c.native-fusion.return-cage-station.shell.west-bay",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.native.000",
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          3.0,
+          4.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.native.001",
+      "assetId": "uw.c.native-vki.prop-mine-toolrack",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          3.0,
+          7.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.native.002",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          3.0,
+          13.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.native.003",
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          15.0,
+          4.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.native.004",
+      "assetId": "uw.c.native-vki.prop-mine-toolrack",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          15.0,
+          7.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.return-cage-station.native.005",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.return-cage-station",
+      "transform": {
+        "position": [
+          15.0,
+          13.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

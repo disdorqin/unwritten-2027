@@ -1,0 +1,28 @@
+{
+  "key": "915d75f500042c3eed3476efc86f5025209d95aa42e7d1dcd2214e034c1638f3",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/ceiling-lod0-27a83f25f442.glb": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/ceiling.collider.json": "82c1319d49b28910f06bd5247bc77084ca08adb8cf7ee9d10d7390264ba48c8d",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/floor-lod0-09f237f64720.glb": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/floor.collider.json": "38c006d584493ad61a6c0df301067ced95e444fc1589aec3e5821cd49c5b6ad1",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/lamps-lod0-7e2eb699341c.glb": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/lamps-lod1-12e83a6055ca.glb": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/lamps.collider.json": "57feb67a17c47ae3d66fdd97d4b0b91da4028a654629d619b6d62072a8337c0a",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/ornament-lod0-25f3a7de2a23.glb": "25f3a7de2a23e897c3b8228e2432721360839cbf4b18a924a3785ae88a06a4dd",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/ornament.collider.json": "4599504ea9ae696daa1a25c5dc705dc863c7fa090df69baa06ce88ffca541b14",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-E-lod0-1d953750d6ce.glb": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-E.collider.json": "69d2428f540f1d6173f1f0ffd78cfbb12cfbfb319aa476f182e74770565ce483",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-N-lod0-796036f8f4e5.glb": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-N.collider.json": "ee39e1e4f58f8edbbf77dde41c0ff6b6f3a6cc4b4d795db43bad0042f8886d4b",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-S-lod0-e8c3f7c365c7.glb": "e8c3f7c365c7886e9a7965b3ddaf38cda5760730fd8fe21f322f17bfc523cf55",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-S.collider.json": "5f6305f05b6743cc4782811902c5d3229a5c7e650c5a68f4eeb1d99c971edc8f",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-W-lod0-f78a05dacace.glb": "f78a05dacaced00d7e3857c46b191a7c8d7fd012dfa0376fd3a30e2a78ea241f",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/wall-W.collider.json": "92a3256e896bbe7db13a5a3d988b3882b4eb1d87d2d1db214a78b5bdfa3c7ed7",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/workroom-partition-lod0-10a2dea681e0.glb": "10a2dea681e03fc41eeeca56ea172ec26314bd072385e8fb36f38e5e61d15870",
+    "public/models/world-v4/underground/native-fusion/r3-palace-west-archives/workroom-partition.collider.json": "d38edfba69f857791e4235d45811445f0657a8b4271bd4d676831e7e71b74cc4",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json": "56d1473a09909fb59844d0538e9bc4f8f0e4c4ba0e1449c365e6691742b7030f",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json": "008a476b224c79973064cc08c64916b0361a65f0d647f8c19871a18bd42c1959"
+  }
+}

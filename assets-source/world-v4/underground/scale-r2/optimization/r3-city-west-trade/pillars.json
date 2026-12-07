@@ -1,0 +1,30 @@
+{
+  "primitivesBefore": 6,
+  "primitivesAfter": 3,
+  "triangles": 552,
+  "bytes": 88060,
+  "sha256": "609ee4fc825d56ffb9c86c0d82a1dbc105f138700f187703584600e30a5369d7",
+  "boundsRender": [
+    [
+      9.447999954223633,
+      0.0,
+      -10.552000045776367
+    ],
+    [
+      38.551998138427734,
+      9.0,
+      -9.447999954223633
+    ]
+  ],
+  "scene": "r3-city-west-trade",
+  "region": "pillars",
+  "dependencyHash": "4f35318e6825c26959d05aa66d5f573daffd68cce51c251082d69d04ff1bb984",
+  "uri": "/models/world-v4/underground/scale-hlod/r3-city-west-trade/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r3-city-west-trade.native.000",
+    "uw.c.native-fusion.r3-city-west-trade.native.001"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

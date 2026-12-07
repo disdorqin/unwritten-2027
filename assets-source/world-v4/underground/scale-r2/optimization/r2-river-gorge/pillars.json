@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 8,
+  "primitivesAfter": 2,
+  "triangles": 544,
+  "bytes": 76664,
+  "sha256": "5f96ecf0fea0d70f0599a65e4497a93c5fee50fe5811b85fa13e7134a04301b5",
+  "boundsRender": [
+    [
+      9.355999946594238,
+      -0.0546666644513607,
+      -38.61248016357422
+    ],
+    [
+      38.64400100708008,
+      8.145333290100098,
+      -9.387519836425781
+    ]
+  ],
+  "scene": "r2-river-gorge",
+  "region": "pillars",
+  "dependencyHash": "4c381cec25b4a0428e77752879e9f75c2dbda7ada34120d04fac803656cff8f7",
+  "uri": "/models/world-v4/underground/scale-hlod/r2-river-gorge/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r2-river-gorge.native.036",
+    "uw.c.native-fusion.r2-river-gorge.native.037",
+    "uw.c.native-fusion.r2-river-gorge.native.038",
+    "uw.c.native-fusion.r2-river-gorge.native.039"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

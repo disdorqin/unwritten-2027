@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r3-palace-treasury-0-1-extended.shell.relic-wall",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        6,
+        0,
+        -41.2
+      ],
+      "max": [
+        18,
+        4.2,
+        -40.8
+      ]
+    },
+    {
+      "min": [
+        5.8,
+        0,
+        -47
+      ],
+      "max": [
+        6.2,
+        4.2,
+        -41
+      ]
+    },
+    {
+      "min": [
+        17.8,
+        0,
+        -47
+      ],
+      "max": [
+        18.2,
+        4.2,
+        -41
+      ]
+    },
+    {
+      "min": [
+        6,
+        0,
+        -47.2
+      ],
+      "max": [
+        18,
+        4.2,
+        -46.8
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

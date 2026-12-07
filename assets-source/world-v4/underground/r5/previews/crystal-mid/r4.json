@@ -1,0 +1,26 @@
+{
+  "candidateOnly": true,
+  "selection": "mine-r4",
+  "chunks": [
+    "uw.c.connected.r4-crystal-return-linked"
+  ],
+  "packs": [
+    "r4-crystal-return-linked"
+  ],
+  "cameraEyeLocal": [
+    5,
+    9,
+    1.65
+  ],
+  "cameraTargetLocal": [
+    19,
+    9,
+    1.0
+  ],
+  "actualImportedMeshes": 18,
+  "previewOnlyFill": true,
+  "sha256": "9f25fdfa9c712b7e0a743838a96a102c58c3005b40129b567d025471f917895d",
+  "mean": 71.11350868055555,
+  "std": 38.75307852217815,
+  "scope": "real CPU GLB render; not game screenshot"
+}

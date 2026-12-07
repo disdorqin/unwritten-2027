@@ -1,0 +1,126 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 64,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 480,
+    "byType": {
+      "support": 96,
+      "headroom": 96,
+      "sweep": 288
+    },
+    "failed": 0
+  },
+  "regions": {
+    "lamps": [
+      "uw.c.native-fusion.r4-mine-return-elbow.shell.lamps.i00"
+    ],
+    "roof": [
+      "uw.c.native-fusion.r4-mine-return-elbow.shell.roof.i00"
+    ],
+    "walk": [
+      "uw.c.native-fusion.r4-mine-return-elbow.shell.walk.i00"
+    ],
+    "walls": [
+      "uw.c.native-fusion.r4-mine-return-elbow.shell.walls.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/lamps-lod0-fc186a098a57.glb",
+          "file": "lamps-lod0-fc186a098a57.glb",
+          "sha256": "fc186a098a57c82612c45594236b99bd1ca4c0e5dd7cd50fab7086ceb8a76201",
+          "triangles": 24,
+          "materials": 2,
+          "bytes": 4776
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/lamps-lod1-1580be6e43b6.glb",
+          "file": "lamps-lod1-1580be6e43b6.glb",
+          "sha256": "1580be6e43b650a9f51c48b4d9d3fc437bd8918dc9f01cd5686e4534235c0ac4",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2580
+        }
+      ]
+    },
+    {
+      "region": "roof",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/roof-lod0-8a3693fbe81e.glb",
+          "file": "roof-lod0-8a3693fbe81e.glb",
+          "sha256": "8a3693fbe81e02951304026f6710279c7f618d6ae1224f82a1d3bec97d753ad6",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/roof-lod0-8a3693fbe81e.glb",
+          "file": "roof-lod0-8a3693fbe81e.glb",
+          "sha256": "8a3693fbe81e02951304026f6710279c7f618d6ae1224f82a1d3bec97d753ad6",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "walk",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/walk-lod0-70acb5bca805.glb",
+          "file": "walk-lod0-70acb5bca805.glb",
+          "sha256": "70acb5bca805258d0844e52efb3503f981dc2f024e2420d2576412f0da5aae51",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3280
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/walk-lod0-70acb5bca805.glb",
+          "file": "walk-lod0-70acb5bca805.glb",
+          "sha256": "70acb5bca805258d0844e52efb3503f981dc2f024e2420d2576412f0da5aae51",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3280
+        }
+      ]
+    },
+    {
+      "region": "walls",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/walls-lod0-645e8f6e13f5.glb",
+          "file": "walls-lod0-645e8f6e13f5.glb",
+          "sha256": "645e8f6e13f558e28760e746ace405de06f630074d68689ff2a35d1d6c16af9c",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5636
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/walls-lod0-645e8f6e13f5.glb",
+          "file": "walls-lod0-645e8f6e13f5.glb",
+          "sha256": "645e8f6e13f558e28760e746ace405de06f630074d68689ff2a35d1d6c16af9c",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5636
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

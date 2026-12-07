@@ -1,0 +1,178 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 936,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 7020,
+    "byType": {
+      "support": 1404,
+      "headroom": 1404,
+      "sweep": 4212
+    },
+    "failed": 0
+  },
+  "regions": {
+    "dry-pipe": [
+      "uw.c.native-fusion.r4-river-east-dry-gallery.shell.dry-pipe.i00"
+    ],
+    "lantern": [
+      "uw.c.native-fusion.r4-river-east-dry-gallery.shell.lantern.i00"
+    ],
+    "ribs": [
+      "uw.c.native-fusion.r4-river-east-dry-gallery.shell.ribs.i00"
+    ],
+    "roof": [
+      "uw.c.native-fusion.r4-river-east-dry-gallery.shell.roof.i00"
+    ],
+    "walk": [
+      "uw.c.native-fusion.r4-river-east-dry-gallery.shell.walk.i00"
+    ],
+    "wall": [
+      "uw.c.native-fusion.r4-river-east-dry-gallery.shell.wall.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "dry-pipe",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/dry-pipe-lod0-4a129a3c4eea.glb",
+          "file": "dry-pipe-lod0-4a129a3c4eea.glb",
+          "sha256": "4a129a3c4eeadfde159268c3005464f7043340265c85b2b6018de496779fb885",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 10980
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/dry-pipe-lod0-4a129a3c4eea.glb",
+          "file": "dry-pipe-lod0-4a129a3c4eea.glb",
+          "sha256": "4a129a3c4eeadfde159268c3005464f7043340265c85b2b6018de496779fb885",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 10980
+        }
+      ]
+    },
+    {
+      "region": "lantern",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/lantern-lod0-47b4c3841f42.glb",
+          "file": "lantern-lod0-47b4c3841f42.glb",
+          "sha256": "47b4c3841f42573ed013addeb5e1f39ae6651d17480eee3188c270f0a5c76ffa",
+          "triangles": 168,
+          "materials": 2,
+          "bytes": 19208
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/lantern-lod1-275709bc9cb9.glb",
+          "file": "lantern-lod1-275709bc9cb9.glb",
+          "sha256": "275709bc9cb95ce4cfe0bbf1cedf93a4febadc74b0603f4dca5d66f0ef0f1061",
+          "triangles": 84,
+          "materials": 1,
+          "bytes": 9808
+        }
+      ]
+    },
+    {
+      "region": "ribs",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/ribs-lod0-1a340abd3867.glb",
+          "file": "ribs-lod0-1a340abd3867.glb",
+          "sha256": "1a340abd3867bf33d5b134db15174786ba4fb536a7f57e2cccc29b97b133a97e",
+          "triangles": 252,
+          "materials": 1,
+          "bytes": 27144
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/ribs-lod0-1a340abd3867.glb",
+          "file": "ribs-lod0-1a340abd3867.glb",
+          "sha256": "1a340abd3867bf33d5b134db15174786ba4fb536a7f57e2cccc29b97b133a97e",
+          "triangles": 252,
+          "materials": 1,
+          "bytes": 27144
+        }
+      ]
+    },
+    {
+      "region": "roof",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/roof-lod0-454cd42e0a08.glb",
+          "file": "roof-lod0-454cd42e0a08.glb",
+          "sha256": "454cd42e0a08014a1000e2ea2b3f15b2949f33f8ec388965e4635f3ec692a65a",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/roof-lod0-454cd42e0a08.glb",
+          "file": "roof-lod0-454cd42e0a08.glb",
+          "sha256": "454cd42e0a08014a1000e2ea2b3f15b2949f33f8ec388965e4635f3ec692a65a",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "walk",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/walk-lod0-712f516e6480.glb",
+          "file": "walk-lod0-712f516e6480.glb",
+          "sha256": "712f516e6480d3ea970bcedfb59ae89937bfd71a4a00c999f2fdb7d4371d1cb4",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/walk-lod0-712f516e6480.glb",
+          "file": "walk-lod0-712f516e6480.glb",
+          "sha256": "712f516e6480d3ea970bcedfb59ae89937bfd71a4a00c999f2fdb7d4371d1cb4",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "wall",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/wall-lod0-62ea9f70c790.glb",
+          "file": "wall-lod0-62ea9f70c790.glb",
+          "sha256": "62ea9f70c7908621b25eb8d3fb6dabd50385532e2d17bf67dd858bdd27f92484",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4472
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/wall-lod0-62ea9f70c790.glb",
+          "file": "wall-lod0-62ea9f70c790.glb",
+          "sha256": "62ea9f70c7908621b25eb8d3fb6dabd50385532e2d17bf67dd858bdd27f92484",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4472
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

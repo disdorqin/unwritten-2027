@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r3-palace-east-ritual.shell.wall-E",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        47.82,
+        0.0,
+        -48.0
+      ],
+      "max": [
+        48.18,
+        8.5,
+        -0.0
+      ]
+    }
+  ]
+}

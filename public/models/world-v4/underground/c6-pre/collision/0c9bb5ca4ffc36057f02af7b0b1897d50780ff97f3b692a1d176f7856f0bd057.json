@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r5-palace-sealed-ship.shell.floor",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        0,
+        -0.22,
+        -28
+      ],
+      "max": [
+        29,
+        0,
+        0
+      ]
+    },
+    {
+      "min": [
+        0,
+        -0.22,
+        -44
+      ],
+      "max": [
+        29,
+        0,
+        -28
+      ]
+    },
+    {
+      "min": [
+        0,
+        -0.22,
+        -48
+      ],
+      "max": [
+        29,
+        0,
+        -44
+      ]
+    },
+    {
+      "min": [
+        29,
+        -0.22,
+        -28
+      ],
+      "max": [
+        44,
+        0,
+        0
+      ]
+    },
+    {
+      "min": [
+        29,
+        -0.22,
+        -48
+      ],
+      "max": [
+        44,
+        0,
+        -44
+      ]
+    },
+    {
+      "min": [
+        44,
+        -0.22,
+        -28
+      ],
+      "max": [
+        48,
+        0,
+        0
+      ]
+    },
+    {
+      "min": [
+        44,
+        -0.22,
+        -44
+      ],
+      "max": [
+        48,
+        0,
+        -28
+      ]
+    },
+    {
+      "min": [
+        44,
+        -0.22,
+        -48
+      ],
+      "max": [
+        48,
+        0,
+        -44
+      ]
+    }
+  ],
+  "colliders": [],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

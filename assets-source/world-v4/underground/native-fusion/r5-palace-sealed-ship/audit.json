@@ -1,0 +1,599 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 1458,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 10830,
+    "byType": {
+      "support": 2166,
+      "headroom": 2166,
+      "sweep": 6498
+    },
+    "failed": 0
+  },
+  "regions": {
+    "airlock-frame": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.airlock-frame.i00"
+    ],
+    "airlock-light": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.airlock-light.i00"
+    ],
+    "ceiling": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.ceiling.i00"
+    ],
+    "engine-cap": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.engine-cap.i00"
+    ],
+    "engine-cowling": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.engine-cowling.i00"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.floor.i00"
+    ],
+    "hull-armor": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.hull-armor.i00"
+    ],
+    "hull-ribs": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.hull-ribs.i00"
+    ],
+    "hull-trim": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.hull-trim.i00"
+    ],
+    "interior-conduit": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.interior-conduit.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.lamps.i00"
+    ],
+    "locked-ship-gate": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.locked-ship-gate.i00"
+    ],
+    "ship-deck": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.ship-deck.i00"
+    ],
+    "ship-equipment": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.ship-equipment.i00"
+    ],
+    "ship-hull": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.ship-hull.i00"
+    ],
+    "ship-light": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.ship-light.i00"
+    ],
+    "ship-roof": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.ship-roof.i00"
+    ],
+    "ship-spine": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.ship-spine.i00"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.wall-E.i00"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.wall-N.i00"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.wall-S.i00"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.shell.wall-W.i00"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r5-palace-sealed-ship.native.000",
+      "uw.c.native-fusion.r5-palace-sealed-ship.native.001",
+      "uw.c.native-fusion.r5-palace-sealed-ship.native.002"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "airlock-frame",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/airlock-frame-lod0-d6451c902378.glb",
+          "file": "airlock-frame-lod0-d6451c902378.glb",
+          "sha256": "d6451c9023783f7ab09cee6208eae7ffb2d48a7279e542e16459c35900e6ba63",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5640
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/airlock-frame-lod0-d6451c902378.glb",
+          "file": "airlock-frame-lod0-d6451c902378.glb",
+          "sha256": "d6451c9023783f7ab09cee6208eae7ffb2d48a7279e542e16459c35900e6ba63",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5640
+        }
+      ]
+    },
+    {
+      "region": "airlock-light",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/airlock-light-lod0-e0cb746f0832.glb",
+          "file": "airlock-light-lod0-e0cb746f0832.glb",
+          "sha256": "e0cb746f0832cf3dc8f38f765e77b4569015da079c9954a92c818843839ae990",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5004
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/airlock-light-lod0-e0cb746f0832.glb",
+          "file": "airlock-light-lod0-e0cb746f0832.glb",
+          "sha256": "e0cb746f0832cf3dc8f38f765e77b4569015da079c9954a92c818843839ae990",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5004
+        }
+      ]
+    },
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ceiling-lod0-64fb23a695df.glb",
+          "file": "ceiling-lod0-64fb23a695df.glb",
+          "sha256": "64fb23a695dfbbbeec508e6edc3fd8905773854e1a50543cc21e2aca68b50ae7",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ceiling-lod0-64fb23a695df.glb",
+          "file": "ceiling-lod0-64fb23a695df.glb",
+          "sha256": "64fb23a695dfbbbeec508e6edc3fd8905773854e1a50543cc21e2aca68b50ae7",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        }
+      ]
+    },
+    {
+      "region": "engine-cap",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/engine-cap-lod0-73c9bbd90b4d.glb",
+          "file": "engine-cap-lod0-73c9bbd90b4d.glb",
+          "sha256": "73c9bbd90b4d103cdc6328c742b8d0f2ec41a17fd7ac0d0a6fad9a011f68f385",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 8304
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/engine-cap-lod0-73c9bbd90b4d.glb",
+          "file": "engine-cap-lod0-73c9bbd90b4d.glb",
+          "sha256": "73c9bbd90b4d103cdc6328c742b8d0f2ec41a17fd7ac0d0a6fad9a011f68f385",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 8304
+        }
+      ]
+    },
+    {
+      "region": "engine-cowling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/engine-cowling-lod0-7542a4a142c2.glb",
+          "file": "engine-cowling-lod0-7542a4a142c2.glb",
+          "sha256": "7542a4a142c23e4f13133ca7ea2a29529ffcfca2a08b67f6600512d30e2af6bc",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 3832
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/engine-cowling-lod0-7542a4a142c2.glb",
+          "file": "engine-cowling-lod0-7542a4a142c2.glb",
+          "sha256": "7542a4a142c23e4f13133ca7ea2a29529ffcfca2a08b67f6600512d30e2af6bc",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 3832
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/floor-lod0-5e58d59636d0.glb",
+          "file": "floor-lod0-5e58d59636d0.glb",
+          "sha256": "5e58d59636d05968833f0781134c084a0e913bea79428b5d70886804ca4b2530",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11680
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/floor-lod0-5e58d59636d0.glb",
+          "file": "floor-lod0-5e58d59636d0.glb",
+          "sha256": "5e58d59636d05968833f0781134c084a0e913bea79428b5d70886804ca4b2530",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11680
+        }
+      ]
+    },
+    {
+      "region": "hull-armor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/hull-armor-lod0-89ae15b46328.glb",
+          "file": "hull-armor-lod0-89ae15b46328.glb",
+          "sha256": "89ae15b4632827241c8ee7c9d0207e4885a96f5cab3a48d12b5058a2d7c0b03f",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 7004
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/hull-armor-lod0-89ae15b46328.glb",
+          "file": "hull-armor-lod0-89ae15b46328.glb",
+          "sha256": "89ae15b4632827241c8ee7c9d0207e4885a96f5cab3a48d12b5058a2d7c0b03f",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 7004
+        }
+      ]
+    },
+    {
+      "region": "hull-ribs",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/hull-ribs-lod0-8e29c45ce049.glb",
+          "file": "hull-ribs-lod0-8e29c45ce049.glb",
+          "sha256": "8e29c45ce049011b37d0c202e49e05128a5b80e521f59084790eee60f75cecfd",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 16492
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/hull-ribs-lod0-8e29c45ce049.glb",
+          "file": "hull-ribs-lod0-8e29c45ce049.glb",
+          "sha256": "8e29c45ce049011b37d0c202e49e05128a5b80e521f59084790eee60f75cecfd",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 16492
+        }
+      ]
+    },
+    {
+      "region": "hull-trim",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/hull-trim-lod0-d308ad5a59dc.glb",
+          "file": "hull-trim-lod0-d308ad5a59dc.glb",
+          "sha256": "d308ad5a59dc6d4f163053fae0ee779d79aec7a9b0f0e51601156ff7cba9317f",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 9252
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/hull-trim-lod0-d308ad5a59dc.glb",
+          "file": "hull-trim-lod0-d308ad5a59dc.glb",
+          "sha256": "d308ad5a59dc6d4f163053fae0ee779d79aec7a9b0f0e51601156ff7cba9317f",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 9252
+        }
+      ]
+    },
+    {
+      "region": "interior-conduit",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/interior-conduit-lod0-3008d36bea9b.glb",
+          "file": "interior-conduit-lod0-3008d36bea9b.glb",
+          "sha256": "3008d36bea9b2d8464cce8ca5fe655b761414af63efb93764ac179ee19196d52",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 8668
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/interior-conduit-lod0-3008d36bea9b.glb",
+          "file": "interior-conduit-lod0-3008d36bea9b.glb",
+          "sha256": "3008d36bea9b2d8464cce8ca5fe655b761414af63efb93764ac179ee19196d52",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 8668
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "locked-ship-gate",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/locked-ship-gate-lod0-9e5e421f822b.glb",
+          "file": "locked-ship-gate-lod0-9e5e421f822b.glb",
+          "sha256": "9e5e421f822b21ad95644b3ddd3dd563f44693f1a22dc15e28bae853d6512942",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2568
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/locked-ship-gate-lod0-9e5e421f822b.glb",
+          "file": "locked-ship-gate-lod0-9e5e421f822b.glb",
+          "sha256": "9e5e421f822b21ad95644b3ddd3dd563f44693f1a22dc15e28bae853d6512942",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2568
+        }
+      ]
+    },
+    {
+      "region": "ship-deck",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-deck-lod0-30187e98c336.glb",
+          "file": "ship-deck-lod0-30187e98c336.glb",
+          "sha256": "30187e98c3368fe7bc70b0936eaeeb08f633d789ead6984873ca96cac7ea7dd8",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2616
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-deck-lod0-30187e98c336.glb",
+          "file": "ship-deck-lod0-30187e98c336.glb",
+          "sha256": "30187e98c3368fe7bc70b0936eaeeb08f633d789ead6984873ca96cac7ea7dd8",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2616
+        }
+      ]
+    },
+    {
+      "region": "ship-equipment",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-equipment-lod0-d2c9ba1ccd92.glb",
+          "file": "ship-equipment-lod0-d2c9ba1ccd92.glb",
+          "sha256": "d2c9ba1ccd92d5c4519e10ed4043e2ab554ee2f79f88e8c52a0ad6da9dc3749c",
+          "triangles": 108,
+          "materials": 2,
+          "bytes": 13856
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-equipment-lod0-d2c9ba1ccd92.glb",
+          "file": "ship-equipment-lod0-d2c9ba1ccd92.glb",
+          "sha256": "d2c9ba1ccd92d5c4519e10ed4043e2ab554ee2f79f88e8c52a0ad6da9dc3749c",
+          "triangles": 108,
+          "materials": 2,
+          "bytes": 13856
+        }
+      ]
+    },
+    {
+      "region": "ship-hull",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-hull-lod0-e1b2a4c9bef7.glb",
+          "file": "ship-hull-lod0-e1b2a4c9bef7.glb",
+          "sha256": "e1b2a4c9bef77860cecbea5273dcdd2a968fb12a5a1c1a3e148037db3c781414",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 8628
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-hull-lod0-e1b2a4c9bef7.glb",
+          "file": "ship-hull-lod0-e1b2a4c9bef7.glb",
+          "sha256": "e1b2a4c9bef77860cecbea5273dcdd2a968fb12a5a1c1a3e148037db3c781414",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 8628
+        }
+      ]
+    },
+    {
+      "region": "ship-light",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-light-lod0-711c36dfb48f.glb",
+          "file": "ship-light-lod0-711c36dfb48f.glb",
+          "sha256": "711c36dfb48fe9974cf0e3f1f84178c6719fc3a5913bbd911a38a72e0c565e02",
+          "triangles": 72,
+          "materials": 2,
+          "bytes": 9560
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-light-lod1-27fee890e921.glb",
+          "file": "ship-light-lod1-27fee890e921.glb",
+          "sha256": "27fee890e921eb4aaf0a63cf42e9971c094498c15eaa12cef5d051a74dfbd4fb",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 4988
+        }
+      ]
+    },
+    {
+      "region": "ship-roof",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-roof-lod0-2b98cb85749c.glb",
+          "file": "ship-roof-lod0-2b98cb85749c.glb",
+          "sha256": "2b98cb85749c821e28e780de8dfabee421ab647b56da81bc5f3e112089ed1dec",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2628
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-roof-lod0-2b98cb85749c.glb",
+          "file": "ship-roof-lod0-2b98cb85749c.glb",
+          "sha256": "2b98cb85749c821e28e780de8dfabee421ab647b56da81bc5f3e112089ed1dec",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2628
+        }
+      ]
+    },
+    {
+      "region": "ship-spine",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-spine-lod0-75533559eca8.glb",
+          "file": "ship-spine-lod0-75533559eca8.glb",
+          "sha256": "75533559eca849526ddf23ff9dd51fc230cdac18a9ea01329d6acb8d6762446a",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3288
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/ship-spine-lod0-75533559eca8.glb",
+          "file": "ship-spine-lod0-75533559eca8.glb",
+          "sha256": "75533559eca849526ddf23ff9dd51fc230cdac18a9ea01329d6acb8d6762446a",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3288
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/wall-E-lod0-835ddbd0270b.glb",
+          "file": "wall-E-lod0-835ddbd0270b.glb",
+          "sha256": "835ddbd0270b6f2de7f72712f8eeeadd45b91b2293bf328da7d490b3e0a42045",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/wall-E-lod0-835ddbd0270b.glb",
+          "file": "wall-E-lod0-835ddbd0270b.glb",
+          "sha256": "835ddbd0270b6f2de7f72712f8eeeadd45b91b2293bf328da7d490b3e0a42045",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/wall-N-lod0-851a7ff85313.glb",
+          "file": "wall-N-lod0-851a7ff85313.glb",
+          "sha256": "851a7ff8531387e4909ee9946fbf2ba202150d17cf93a56498f9676b71afd900",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/wall-N-lod0-851a7ff85313.glb",
+          "file": "wall-N-lod0-851a7ff85313.glb",
+          "sha256": "851a7ff8531387e4909ee9946fbf2ba202150d17cf93a56498f9676b71afd900",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/wall-S-lod0-86a7b72e84ed.glb",
+          "file": "wall-S-lod0-86a7b72e84ed.glb",
+          "sha256": "86a7b72e84edb332d01546c4e1be3494cd454d0cbbfb9809878e132e1be62379",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8092
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/wall-S-lod0-86a7b72e84ed.glb",
+          "file": "wall-S-lod0-86a7b72e84ed.glb",
+          "sha256": "86a7b72e84edb332d01546c4e1be3494cd454d0cbbfb9809878e132e1be62379",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8092
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/wall-W-lod0-394dc349d762.glb",
+          "file": "wall-W-lod0-394dc349d762.glb",
+          "sha256": "394dc349d7622d4fbfbfe3fa1145f00b56d48917175eb550b0ed1d132fdca699",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3264
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-sealed-ship/wall-W-lod0-394dc349d762.glb",
+          "file": "wall-W-lod0-394dc349d762.glb",
+          "sha256": "394dc349d7622d4fbfbfe3fa1145f00b56d48917175eb550b0ed1d132fdca699",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3264
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 1,
+  "nativeInstances": 3,
+  "nativeInstanceTriangles": 828,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

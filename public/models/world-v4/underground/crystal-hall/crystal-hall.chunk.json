@@ -1,0 +1,691 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.underground.crystal-hall",
+  "domainId": "underground/crystal",
+  "bounds": {
+    "min": [
+      -0.2,
+      -0.2,
+      -0.68
+    ],
+    "max": [
+      24.2,
+      18.2,
+      7.4
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.crystal-hall.bridge",
+      "owner": "C",
+      "revision": "705cf271946710d1",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/crystal-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "bridge-lod0-705cf2719467.glb"
+          },
+          {
+            "level": 1,
+            "uri": "bridge-lod0-705cf2719467.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            10.0,
+            8.0,
+            -0.22
+          ],
+          "max": [
+            14.0,
+            10.0,
+            1.22
+          ]
+        }
+      },
+      "collision": {
+        "uri": "bridge.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.crystal-hall.ceiling",
+      "owner": "C",
+      "revision": "9018ca41a77c6cb4",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/crystal-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "ceiling-lod0-9018ca41a77c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "ceiling-lod0-9018ca41a77c.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            7.0
+          ],
+          "max": [
+            24.0,
+            18.0,
+            7.4
+          ]
+        }
+      },
+      "collision": {
+        "uri": "ceiling.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.crystal-hall.east",
+      "owner": "C",
+      "revision": "48d6452332819a66",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/crystal-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "east-lod0-48d645233281.glb"
+          },
+          {
+            "level": 1,
+            "uri": "east-lod1-5fa4aeec550c.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            14.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            24.0,
+            18.0,
+            3.31
+          ]
+        }
+      },
+      "collision": {
+        "uri": "east.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.crystal-hall.north",
+      "owner": "C",
+      "revision": "3e9c9e2d78f6e6a9",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/crystal-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "north-lod0-3e9c9e2d78f6.glb"
+          },
+          {
+            "level": 1,
+            "uri": "north-lod0-3e9c9e2d78f6.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            10.0,
+            13.0,
+            -0.22
+          ],
+          "max": [
+            14.0,
+            18.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "north.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.crystal-hall.pool-edge",
+      "owner": "C",
+      "revision": "aef1586ed705c72e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/crystal-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "pool-edge-lod0-aef1586ed705.glb"
+          },
+          {
+            "level": 1,
+            "uri": "pool-edge-lod0-aef1586ed705.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            10.15763,
+            4.85752,
+            -0.35
+          ],
+          "max": [
+            13.88,
+            13.14248,
+            0.19
+          ]
+        }
+      },
+      "collision": {
+        "uri": "pool-edge.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.crystal-hall.rock-dressing",
+      "owner": "C",
+      "revision": "59e85e48ddbb3c71",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/crystal-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "rock-dressing-lod0-59e85e48ddbb.glb"
+          },
+          {
+            "level": 1,
+            "uri": "rock-dressing-lod0-59e85e48ddbb.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            1.72427,
+            1.8663,
+            0.0
+          ],
+          "max": [
+            23.15,
+            16.1337,
+            0.45
+          ]
+        }
+      },
+      "collision": {
+        "uri": "rock-dressing.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.crystal-hall.shell",
+      "owner": "C",
+      "revision": "573ce1b4839a5716",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/crystal-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "shell-lod0-573ce1b4839a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "shell-lod0-573ce1b4839a.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            -0.2,
+            -0.2,
+            0.0
+          ],
+          "max": [
+            24.2,
+            18.2,
+            7.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "shell.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.crystal-hall.south",
+      "owner": "C",
+      "revision": "bbbb6f83f3ee87af",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/crystal-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "south-lod0-bbbb6f83f3ee.glb"
+          },
+          {
+            "level": 1,
+            "uri": "south-lod0-bbbb6f83f3ee.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            10.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            14.0,
+            5.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "south.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.crystal-hall.water",
+      "owner": "C",
+      "revision": "c21da9b35b79c0bb",
+      "kind": "continuous-visual",
+      "source": {
+        "path": "assets-source/world-v4/underground/crystal-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "water-lod0-c21da9b35b79.glb"
+          },
+          {
+            "level": 1,
+            "uri": "water-lod0-c21da9b35b79.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            10.0,
+            5.0,
+            -0.68
+          ],
+          "max": [
+            14.0,
+            13.0,
+            -0.62
+          ]
+        }
+      },
+      "collision": {
+        "uri": "water.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.crystal-hall.west",
+      "owner": "C",
+      "revision": "a405ee6d281ce104",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/crystal-hall/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "west-lod0-a405ee6d281c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "west-lod1-973ccc5c4558.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            10.0,
+            18.0,
+            3.31
+          ]
+        }
+      },
+      "collision": {
+        "uri": "west.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.underground.crystal-hall.bridge.i00",
+      "assetId": "uw.c.underground.crystal-hall.bridge",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.underground.crystal-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.crystal-hall.ceiling.i00",
+      "assetId": "uw.c.underground.crystal-hall.ceiling",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.underground.crystal-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.crystal-hall.east.i00",
+      "assetId": "uw.c.underground.crystal-hall.east",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.underground.crystal-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.crystal-hall.north.i00",
+      "assetId": "uw.c.underground.crystal-hall.north",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.underground.crystal-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.crystal-hall.pool-edge.i00",
+      "assetId": "uw.c.underground.crystal-hall.pool-edge",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.underground.crystal-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.crystal-hall.rock-dressing.i00",
+      "assetId": "uw.c.underground.crystal-hall.rock-dressing",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.underground.crystal-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.crystal-hall.shell.i00",
+      "assetId": "uw.c.underground.crystal-hall.shell",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.underground.crystal-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.crystal-hall.south.i00",
+      "assetId": "uw.c.underground.crystal-hall.south",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.underground.crystal-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.crystal-hall.water.i00",
+      "assetId": "uw.c.underground.crystal-hall.water",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.underground.crystal-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.crystal-hall.west.i00",
+      "assetId": "uw.c.underground.crystal-hall.west",
+      "domainId": "underground/crystal",
+      "chunkId": "uw.c.underground.crystal-hall",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

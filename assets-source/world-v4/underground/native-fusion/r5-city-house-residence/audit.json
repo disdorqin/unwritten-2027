@@ -1,0 +1,439 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 370,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 1380,
+    "byType": {
+      "support": 276,
+      "headroom": 276,
+      "sweep": 828
+    },
+    "failed": 0,
+    "steppedRouteRays": 108
+  },
+  "regions": {
+    "door-arch": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.door-arch.i00"
+    ],
+    "door-leaf": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.door-leaf.i00"
+    ],
+    "eaves": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.eaves.i00"
+    ],
+    "facade": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.facade.i00"
+    ],
+    "facade-quoins": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.facade-quoins.i00"
+    ],
+    "gable": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.gable.i00"
+    ],
+    "gable-timber": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.gable-timber.i00"
+    ],
+    "lintel-emblem": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.lintel-emblem.i00"
+    ],
+    "lower": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.lower.i00"
+    ],
+    "pitched-roof": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.pitched-roof.i00"
+    ],
+    "porch": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.porch.i00"
+    ],
+    "roof": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.roof.i00"
+    ],
+    "roof-courses": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.roof-courses.i00"
+    ],
+    "roof-ridge": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.roof-ridge.i00"
+    ],
+    "stair": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.stair.i00"
+    ],
+    "upper": [
+      "uw.c.native-fusion.r5-city-house-residence.shell.upper.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "door-arch",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/door-arch-lod0-08c936eb615a.glb",
+          "file": "door-arch-lod0-08c936eb615a.glb",
+          "sha256": "08c936eb615a442941906e2fdaa25ae37c789ddb01bd6c74193235192962f59c",
+          "triangles": 276,
+          "materials": 1,
+          "bytes": 29728
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/door-arch-lod0-08c936eb615a.glb",
+          "file": "door-arch-lod0-08c936eb615a.glb",
+          "sha256": "08c936eb615a442941906e2fdaa25ae37c789ddb01bd6c74193235192962f59c",
+          "triangles": 276,
+          "materials": 1,
+          "bytes": 29728
+        }
+      ]
+    },
+    {
+      "region": "door-leaf",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/door-leaf-lod0-40da9acd8b2b.glb",
+          "file": "door-leaf-lod0-40da9acd8b2b.glb",
+          "sha256": "40da9acd8b2b070d973ddc45984099ec76ba2170aab1e90e8218e3f4c89fb975",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3208
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/door-leaf-lod0-40da9acd8b2b.glb",
+          "file": "door-leaf-lod0-40da9acd8b2b.glb",
+          "sha256": "40da9acd8b2b070d973ddc45984099ec76ba2170aab1e90e8218e3f4c89fb975",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3208
+        }
+      ]
+    },
+    {
+      "region": "eaves",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/eaves-lod0-182c42fa015d.glb",
+          "file": "eaves-lod0-182c42fa015d.glb",
+          "sha256": "182c42fa015d97879c641310359a9f8484ccee4e65ebdbba2e08aca5f4fd487d",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4404
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/eaves-lod0-182c42fa015d.glb",
+          "file": "eaves-lod0-182c42fa015d.glb",
+          "sha256": "182c42fa015d97879c641310359a9f8484ccee4e65ebdbba2e08aca5f4fd487d",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4404
+        }
+      ]
+    },
+    {
+      "region": "facade",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/facade-lod0-69772192f7a7.glb",
+          "file": "facade-lod0-69772192f7a7.glb",
+          "sha256": "69772192f7a75cda14345658093115b7c75cb2120a0baf13c847be0369e8c1e5",
+          "triangles": 288,
+          "materials": 2,
+          "bytes": 32436
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/facade-lod0-69772192f7a7.glb",
+          "file": "facade-lod0-69772192f7a7.glb",
+          "sha256": "69772192f7a75cda14345658093115b7c75cb2120a0baf13c847be0369e8c1e5",
+          "triangles": 288,
+          "materials": 2,
+          "bytes": 32436
+        }
+      ]
+    },
+    {
+      "region": "facade-quoins",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/facade-quoins-lod0-b52ccd46229f.glb",
+          "file": "facade-quoins-lod0-b52ccd46229f.glb",
+          "sha256": "b52ccd46229f5187527d271646b608a2f9476cd9b01799de9ab16c3114f1fbdd",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26100
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/facade-quoins-lod0-b52ccd46229f.glb",
+          "file": "facade-quoins-lod0-b52ccd46229f.glb",
+          "sha256": "b52ccd46229f5187527d271646b608a2f9476cd9b01799de9ab16c3114f1fbdd",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26100
+        }
+      ]
+    },
+    {
+      "region": "gable",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/gable-lod0-3d6125a9c89c.glb",
+          "file": "gable-lod0-3d6125a9c89c.glb",
+          "sha256": "3d6125a9c89c941b546743ec753bbfba8b91b24238b52137bdb27f7027d8b576",
+          "triangles": 16,
+          "materials": 1,
+          "bytes": 3900
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/gable-lod0-3d6125a9c89c.glb",
+          "file": "gable-lod0-3d6125a9c89c.glb",
+          "sha256": "3d6125a9c89c941b546743ec753bbfba8b91b24238b52137bdb27f7027d8b576",
+          "triangles": 16,
+          "materials": 1,
+          "bytes": 3900
+        }
+      ]
+    },
+    {
+      "region": "gable-timber",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/gable-timber-lod0-7d03e9e8f4da.glb",
+          "file": "gable-timber-lod0-7d03e9e8f4da.glb",
+          "sha256": "7d03e9e8f4daebabde3b64ff4cfdcbe87b3906e55cd22f84db102bc2b9f44b91",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6912
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/gable-timber-lod0-7d03e9e8f4da.glb",
+          "file": "gable-timber-lod0-7d03e9e8f4da.glb",
+          "sha256": "7d03e9e8f4daebabde3b64ff4cfdcbe87b3906e55cd22f84db102bc2b9f44b91",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6912
+        }
+      ]
+    },
+    {
+      "region": "lintel-emblem",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/lintel-emblem-lod0-3931ad377ccf.glb",
+          "file": "lintel-emblem-lod0-3931ad377ccf.glb",
+          "sha256": "3931ad377ccfd3d1e37f77bddba950a8378e675be1af663e92dd2ef2fe127711",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2636
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/lintel-emblem-lod0-3931ad377ccf.glb",
+          "file": "lintel-emblem-lod0-3931ad377ccf.glb",
+          "sha256": "3931ad377ccfd3d1e37f77bddba950a8378e675be1af663e92dd2ef2fe127711",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2636
+        }
+      ]
+    },
+    {
+      "region": "lower",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/lower-lod0-a0685f4e2884.glb",
+          "file": "lower-lod0-a0685f4e2884.glb",
+          "sha256": "a0685f4e2884e26b992aac17418fec6e3c895f2192841875d7d6953b73c3d31b",
+          "triangles": 660,
+          "materials": 8,
+          "bytes": 77104
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/lower-lod1-c677611db01d.glb",
+          "file": "lower-lod1-c677611db01d.glb",
+          "sha256": "c677611db01d6daa27c2b8b35756a3d307159cae7c47aa88575fa2497b0a951f",
+          "triangles": 564,
+          "materials": 7,
+          "bytes": 66504
+        }
+      ]
+    },
+    {
+      "region": "pitched-roof",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/pitched-roof-lod0-5b9298ef9596.glb",
+          "file": "pitched-roof-lod0-5b9298ef9596.glb",
+          "sha256": "5b9298ef9596bf42651b5d48132e80e769215e24bf4b973466eec62eaf599da2",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4520
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/pitched-roof-lod0-5b9298ef9596.glb",
+          "file": "pitched-roof-lod0-5b9298ef9596.glb",
+          "sha256": "5b9298ef9596bf42651b5d48132e80e769215e24bf4b973466eec62eaf599da2",
+          "triangles": 24,
+          "materials": 1,
+          "bytes": 4520
+        }
+      ]
+    },
+    {
+      "region": "porch",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/porch-lod0-8deeb1a692d4.glb",
+          "file": "porch-lod0-8deeb1a692d4.glb",
+          "sha256": "8deeb1a692d4903c7a9807e9e42336ec69e6bd6737dccadeb1d3cf60360043c2",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3264
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/porch-lod0-8deeb1a692d4.glb",
+          "file": "porch-lod0-8deeb1a692d4.glb",
+          "sha256": "8deeb1a692d4903c7a9807e9e42336ec69e6bd6737dccadeb1d3cf60360043c2",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3264
+        }
+      ]
+    },
+    {
+      "region": "roof",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/roof-lod0-1f7cb68e6ee1.glb",
+          "file": "roof-lod0-1f7cb68e6ee1.glb",
+          "sha256": "1f7cb68e6ee1a88c3b92d77b260f881d0a7fa1ced3588a8dfefa3678ab82e075",
+          "triangles": 36,
+          "materials": 2,
+          "bytes": 7280
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/roof-lod0-1f7cb68e6ee1.glb",
+          "file": "roof-lod0-1f7cb68e6ee1.glb",
+          "sha256": "1f7cb68e6ee1a88c3b92d77b260f881d0a7fa1ced3588a8dfefa3678ab82e075",
+          "triangles": 36,
+          "materials": 2,
+          "bytes": 7280
+        }
+      ]
+    },
+    {
+      "region": "roof-courses",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/roof-courses-lod0-73409a6934fb.glb",
+          "file": "roof-courses-lod0-73409a6934fb.glb",
+          "sha256": "73409a6934fb458f54eae3b58aa42569f275a5b1a005214ffee0704ad6d4b5d1",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21324
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/roof-courses-lod0-73409a6934fb.glb",
+          "file": "roof-courses-lod0-73409a6934fb.glb",
+          "sha256": "73409a6934fb458f54eae3b58aa42569f275a5b1a005214ffee0704ad6d4b5d1",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21324
+        }
+      ]
+    },
+    {
+      "region": "roof-ridge",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/roof-ridge-lod0-e666c53ee20c.glb",
+          "file": "roof-ridge-lod0-e666c53ee20c.glb",
+          "sha256": "e666c53ee20c6287662f03bd3d059fd6025be45c8405af07926d89e767223ff5",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3300
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/roof-ridge-lod0-e666c53ee20c.glb",
+          "file": "roof-ridge-lod0-e666c53ee20c.glb",
+          "sha256": "e666c53ee20c6287662f03bd3d059fd6025be45c8405af07926d89e767223ff5",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3300
+        }
+      ]
+    },
+    {
+      "region": "stair",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/stair-lod0-495403e24438.glb",
+          "file": "stair-lod0-495403e24438.glb",
+          "sha256": "495403e24438c67e18cb153f3223943b7ee4e723c31e4dfde8c935ecbe027d12",
+          "triangles": 432,
+          "materials": 2,
+          "bytes": 46628
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/stair-lod0-495403e24438.glb",
+          "file": "stair-lod0-495403e24438.glb",
+          "sha256": "495403e24438c67e18cb153f3223943b7ee4e723c31e4dfde8c935ecbe027d12",
+          "triangles": 432,
+          "materials": 2,
+          "bytes": 46628
+        }
+      ]
+    },
+    {
+      "region": "upper",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/upper-lod0-1429b6c7be2f.glb",
+          "file": "upper-lod0-1429b6c7be2f.glb",
+          "sha256": "1429b6c7be2fba246a7a8319a40c5561d74f792f7e518506ac16bf61a4051c5a",
+          "triangles": 468,
+          "materials": 7,
+          "bytes": 56596
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-city-house-residence/upper-lod1-3b2ce47b8379.glb",
+          "file": "upper-lod1-3b2ce47b8379.glb",
+          "sha256": "3b2ce47b837945a5c63c1b99bbd0a4a7a23d29c4372460030b603e14a66ad11a",
+          "triangles": 372,
+          "materials": 6,
+          "bytes": 46024
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

@@ -176,6 +176,7 @@ export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string
       canonicalId: placementId,
       sourceCanonicalId: `${sidecar.assetId}:${kind}:${i}`,
       ...(placed.polygon ? { polygon: placed.polygon } : {}),
+      ...(scope.domainId ? { domainId: scope.domainId } : {}),
       ...(box.roomId ?? scope.roomId ? { roomId: box.roomId ?? scope.roomId } : {}),
       ...(box.layerId ?? scope.layerId ? { layerId: box.layerId ?? scope.layerId } : {}),
       footprint,

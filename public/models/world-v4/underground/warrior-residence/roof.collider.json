@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.underground.warrior-residence.roof",
+  "source": "C offline independent support primitives; local render XYZ",
+  "floors": [
+    {
+      "min": [
+        -0.25,
+        5.83,
+        -10.25
+      ],
+      "max": [
+        8.25,
+        6.15,
+        0.25
+      ]
+    }
+  ],
+  "colliders": []
+}

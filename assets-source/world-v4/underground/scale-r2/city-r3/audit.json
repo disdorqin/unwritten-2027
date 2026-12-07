@@ -1,0 +1,603 @@
+{
+  "candidateOnly": true,
+  "newCells": 6,
+  "newChunks": 10,
+  "seams": [
+    {
+      "a": "r3-city-market-0-0-extended",
+      "b": "r3-city-civic-1-0-extended",
+      "point": [
+        -3.5,
+        -72.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -4.8,
+          -72.0,
+          0
+        ],
+        [
+          -2.2,
+          -72.0,
+          0
+        ],
+        [
+          -4.8,
+          -72.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-market-0-0-extended",
+      "b": "r3-city-residential-0-1-extended",
+      "point": [
+        -27.5,
+        -48.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -27.5,
+          -49.3,
+          0
+        ],
+        [
+          -27.5,
+          -46.7,
+          0
+        ],
+        [
+          -27.5,
+          -49.3,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-residential-0-1-extended",
+      "b": "r2-city-civic-1-1",
+      "point": [
+        -3.5,
+        -24.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -4.8,
+          -24.0,
+          0
+        ],
+        [
+          -2.2,
+          -24.0,
+          0
+        ],
+        [
+          -4.8,
+          -24.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-civic-1-0-extended",
+      "b": "r2-city-gate-2-0",
+      "point": [
+        44.5,
+        -72.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          43.2,
+          -72.0,
+          0
+        ],
+        [
+          45.8,
+          -72.0,
+          0
+        ],
+        [
+          43.2,
+          -72.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-civic-1-0-extended",
+      "b": "r2-city-civic-1-1",
+      "point": [
+        20.5,
+        -48.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          20.5,
+          -49.3,
+          0
+        ],
+        [
+          20.5,
+          -46.7,
+          0
+        ],
+        [
+          20.5,
+          -49.3,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-market-0-0-extended",
+      "b": "r2-city-market-0-0-house-0",
+      "point": [
+        -43.5,
+        -66.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -43.5,
+          -67.8,
+          0
+        ],
+        [
+          -43.5,
+          -65.2,
+          0
+        ],
+        [
+          -43.5,
+          -67.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-market-0-0-extended",
+      "b": "r2-city-market-0-0-house-1",
+      "point": [
+        -11.5,
+        -66.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -11.5,
+          -67.8,
+          0
+        ],
+        [
+          -11.5,
+          -65.2,
+          0
+        ],
+        [
+          -11.5,
+          -67.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-residential-0-1-extended",
+      "b": "r2-city-residential-0-1-house-0",
+      "point": [
+        -44.0,
+        -18.5,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          -44.0,
+          -19.8,
+          0
+        ],
+        [
+          -44.0,
+          -17.2,
+          0
+        ],
+        [
+          -44.0,
+          -19.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-residential-0-1-extended",
+      "b": "r2-city-residential-0-1-house-1",
+      "point": [
+        -12.0,
+        -18.5,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          -12.0,
+          -19.8,
+          0
+        ],
+        [
+          -12.0,
+          -17.2,
+          0
+        ],
+        [
+          -12.0,
+          -19.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-civic-1-0-extended",
+      "b": "r2-city-civic-1-0-house-0",
+      "point": [
+        4.5,
+        -66.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          4.5,
+          -67.8,
+          0
+        ],
+        [
+          4.5,
+          -65.2,
+          0
+        ],
+        [
+          4.5,
+          -67.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-civic-1-0-extended",
+      "b": "r2-city-civic-1-0-house-1",
+      "point": [
+        36.5,
+        -66.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          36.5,
+          -67.8,
+          0
+        ],
+        [
+          36.5,
+          -65.2,
+          0
+        ],
+        [
+          36.5,
+          -67.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-market-0-0-extended",
+      "b": "r3-city-west-trade",
+      "point": [
+        -51.5,
+        -72.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -50.2,
+          -72.0,
+          0
+        ],
+        [
+          -52.8,
+          -72.0,
+          0
+        ],
+        [
+          -50.2,
+          -72.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-west-trade",
+      "b": "r3-city-west-trade-house-0",
+      "point": [
+        -91.5,
+        -66.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -91.5,
+          -67.8,
+          0
+        ],
+        [
+          -91.5,
+          -65.2,
+          0
+        ],
+        [
+          -91.5,
+          -67.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-west-trade",
+      "b": "r3-city-west-trade-house-1",
+      "point": [
+        -59.5,
+        -66.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -59.5,
+          -67.8,
+          0
+        ],
+        [
+          -59.5,
+          -65.2,
+          0
+        ],
+        [
+          -59.5,
+          -67.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-residential-0-1-extended",
+      "b": "r3-city-west-residential",
+      "point": [
+        -51.5,
+        -24.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -50.2,
+          -24.0,
+          0
+        ],
+        [
+          -52.8,
+          -24.0,
+          0
+        ],
+        [
+          -50.2,
+          -24.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-west-residential",
+      "b": "r3-city-west-residential-house-0",
+      "point": [
+        -92.0,
+        -18.5,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          -92.0,
+          -19.8,
+          0
+        ],
+        [
+          -92.0,
+          -17.2,
+          0
+        ],
+        [
+          -92.0,
+          -19.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-west-residential",
+      "b": "r3-city-west-residential-house-1",
+      "point": [
+        -59.5,
+        -18.5,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          -59.5,
+          -19.8,
+          0
+        ],
+        [
+          -59.5,
+          -17.2,
+          0
+        ],
+        [
+          -59.5,
+          -19.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-city-civic-1-0-extended",
+      "b": "r3-city-south-civic",
+      "point": [
+        20.5,
+        -96,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          20.5,
+          -94.7,
+          0
+        ],
+        [
+          20.5,
+          -97.3,
+          0
+        ],
+        [
+          20.5,
+          -94.7,
+          0
+        ]
+      ]
+    }
+  ],
+  "bounds": {
+    "min": [
+      -99.68,
+      -144.18,
+      -3.025
+    ],
+    "max": [
+      135.88176000595092,
+      70.16,
+      17.9
+    ]
+  },
+  "totalCost": {
+    "uniqueResources": 330,
+    "uniqueBytes": 10778119,
+    "instances": 364,
+    "triangleInstances": 165880,
+    "primitiveInstances": 1210
+  },
+  "cellCosts": [
+    {
+      "pack": "r3-city-market-0-0-extended",
+      "uniqueResources": 32,
+      "uniqueBytes": 3598504,
+      "instances": 14,
+      "triangleInstances": 4964,
+      "primitiveInstances": 43
+    },
+    {
+      "pack": "r3-city-residential-0-1-extended",
+      "uniqueResources": 24,
+      "uniqueBytes": 1857729,
+      "instances": 13,
+      "triangleInstances": 4644,
+      "primitiveInstances": 30
+    },
+    {
+      "pack": "r3-city-civic-1-0-extended",
+      "uniqueResources": 32,
+      "uniqueBytes": 3603938,
+      "instances": 14,
+      "triangleInstances": 5012,
+      "primitiveInstances": 43
+    },
+    {
+      "pack": "r3-city-west-trade",
+      "uniqueResources": 29,
+      "uniqueBytes": 2575002,
+      "instances": 14,
+      "triangleInstances": 4788,
+      "primitiveInstances": 31
+    },
+    {
+      "pack": "r3-city-west-residential",
+      "uniqueResources": 29,
+      "uniqueBytes": 2580476,
+      "instances": 14,
+      "triangleInstances": 4836,
+      "primitiveInstances": 31
+    },
+    {
+      "pack": "r3-city-south-civic",
+      "uniqueResources": 29,
+      "uniqueBytes": 2558737,
+      "instances": 16,
+      "triangleInstances": 5196,
+      "primitiveInstances": 37
+    }
+  ],
+  "scope": "real local per-cell routes and actual two-mesh seams; not runtime or full-world walk",
+  "preservedR2Seams": 6,
+  "actualNewOrChangedCells": 6,
+  "newPhysicalCells": 3,
+  "selectedNativeSupportRecords": 33
+}

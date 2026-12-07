@@ -1,0 +1,437 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "1bfc9764cef2a6a4c180a1b2202d2cd39c8f7132",
+  "rows": [
+    {
+      "house": "house-220",
+      "sourceUri": "/models/world-v4/underground/c6-pre/collision/9c40ec48a109e37294d25de1dbff147fb9ed50c58307a6d23b32610efe2b5002.json",
+      "sourceSha256": "9c40ec48a109e37294d25de1dbff147fb9ed50c58307a6d23b32610efe2b5002",
+      "outerTransformOnly": {
+        "position": [
+          512.201572373381,
+          281.886086328209,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "floor": {
+        "id": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+        "canonicalId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+        "sourceCanonicalId": "uw.c.c6-pre.donor-support.house-220:floor:0",
+        "polygon": [
+          [
+            585.1017554511589,
+            275.5226216292228
+          ],
+          [
+            591.6650394549409,
+            274.140050765452
+          ],
+          [
+            593.3545154637505,
+            282.160262353848
+          ],
+          [
+            586.7912314599685,
+            283.5428332176188
+          ]
+        ],
+        "footprint": {
+          "west": 585.1017554511589,
+          "east": 593.3545154637505,
+          "south": 274.140050765452,
+          "north": 283.5428332176188
+        },
+        "topH": -165,
+        "bottomH": -165.08,
+        "walkable": true
+      },
+      "tread": {
+        "id": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:9",
+        "canonicalId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:9",
+        "sourceCanonicalId": "uw.c.c6-pre.donor-support.house-220:floor:9",
+        "polygon": [
+          [
+            586.8538841833215,
+            281.80275771962783
+          ],
+          [
+            589.0584393799012,
+            281.3383630994028
+          ],
+          [
+            589.1266771135852,
+            281.66229848505134
+          ],
+          [
+            586.9221219170055,
+            282.1266931052764
+          ]
+        ],
+        "footprint": {
+          "west": 586.8538841833215,
+          "east": 589.1266771135852,
+          "south": 281.3383630994028,
+          "north": 282.1266931052764
+        },
+        "topH": -164.83333333333334,
+        "bottomH": -165,
+        "walkable": true
+      },
+      "start": {
+        "east": 588.8255178724573,
+        "north": 282.1236772530638,
+        "height": -165,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "goal": [
+        588.7072607176874,
+        281.58149591636925,
+        -164.83333333333334
+      ],
+      "next": [
+        588.798879934141,
+        282.0015485494669
+      ],
+      "probes": [
+        {
+          "east": 588.798879934141,
+          "north": 282.0015485494669,
+          "hit": {
+            "colliderId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+            "canonicalId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+            "topH": -165,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "drop": 0.4300000000000068
+          }
+        },
+        {
+          "east": 588.5288799341411,
+          "north": 282.0015485494669,
+          "hit": {
+            "colliderId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+            "canonicalId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+            "topH": -165,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "drop": 0.4300000000000068
+          }
+        },
+        {
+          "east": 589.068879934141,
+          "north": 282.0015485494669,
+          "hit": {
+            "colliderId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+            "canonicalId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+            "topH": -165,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "drop": 0.4300000000000068
+          }
+        },
+        {
+          "east": 588.798879934141,
+          "north": 281.73154854946694,
+          "hit": {
+            "colliderId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+            "canonicalId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+            "topH": -165,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "drop": 0.4300000000000068
+          }
+        },
+        {
+          "east": 588.798879934141,
+          "north": 282.2715485494669,
+          "hit": {
+            "colliderId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+            "canonicalId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+            "topH": -165,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "drop": 0.4300000000000068
+          }
+        }
+      ],
+      "nearestTreadDistance": 0.26439629505368345,
+      "nearestTreadPoint": [
+        588.7443803157655,
+        281.74283018437654
+      ],
+      "actualNearbyTreadProbe": {
+        "point": [
+          588.744359702913,
+          281.74273233188393
+        ],
+        "hit": {
+          "colliderId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:9",
+          "canonicalId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:9",
+          "topH": -164.83333333333334,
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "drop": 0.26333333333334963
+        }
+      },
+      "blockedFrames": 12,
+      "result": {
+        "east": 588.8255178724573,
+        "north": 282.1236772530638,
+        "height": -165,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "stepHeight": 0.43,
+      "radius": 0.27
+    },
+    {
+      "house": "house-246",
+      "sourceUri": "/models/world-v4/underground/c6-pre/collision/f934b0311b043af09ac20091f202d3d327b64cc86a144afefc723c3c32a5a258.json",
+      "sourceSha256": "f934b0311b043af09ac20091f202d3d327b64cc86a144afefc723c3c32a5a258",
+      "outerTransformOnly": {
+        "position": [
+          512.201572373381,
+          281.886086328209,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.1036220870644074,
+          0.9946167418017939
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "floor": {
+        "id": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+        "canonicalId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+        "sourceCanonicalId": "uw.c.c6-pre.donor-support.house-246:floor:0",
+        "polygon": [
+          [
+            604.3777168842262,
+            271.46206039874806
+          ],
+          [
+            611.5300606899631,
+            269.9554027335022
+          ],
+          [
+            613.4331568057696,
+            278.9897029793977
+          ],
+          [
+            606.2808130000327,
+            280.4963606446436
+          ]
+        ],
+        "footprint": {
+          "west": 604.3777168842262,
+          "east": 613.4331568057696,
+          "south": 269.9554027335022,
+          "north": 280.4963606446436
+        },
+        "topH": -165,
+        "bottomH": -165.08,
+        "walkable": true
+      },
+      "tread": {
+        "id": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:9",
+        "canonicalId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:9",
+        "sourceCanonicalId": "uw.c.c6-pre.donor-support.house-246:floor:9",
+        "polygon": [
+          [
+            606.1184873626349,
+            277.68801855904627
+          ],
+          [
+            608.1079180645788,
+            277.2689404081673
+          ],
+          [
+            608.175604082151,
+            277.5902567095971
+          ],
+          [
+            606.1861733802072,
+            278.0093348604761
+          ]
+        ],
+        "footprint": {
+          "west": 606.1184873626349,
+          "east": 608.175604082151,
+          "south": 277.2689404081673,
+          "north": 278.0093348604761
+        },
+        "topH": -164.83333333333334,
+        "bottomH": -165,
+        "walkable": true
+      },
+      "start": {
+        "east": 607.8746946952208,
+        "north": 278.056076455698,
+        "height": -165,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "goal": [
+        607.7564667060119,
+        277.5107565419247,
+        -164.83333333333334
+      ],
+      "next": [
+        607.8482094060207,
+        277.93391455715357
+      ],
+      "probes": [
+        {
+          "east": 607.8482094060207,
+          "north": 277.93391455715357,
+          "hit": {
+            "colliderId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+            "canonicalId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+            "topH": -165,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "drop": 0.4300000000000068
+          }
+        },
+        {
+          "east": 607.5782094060207,
+          "north": 277.93391455715357,
+          "hit": {
+            "colliderId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+            "canonicalId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+            "topH": -165,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "drop": 0.4300000000000068
+          }
+        },
+        {
+          "east": 608.1182094060207,
+          "north": 277.93391455715357,
+          "hit": {
+            "colliderId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+            "canonicalId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+            "topH": -165,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "drop": 0.4300000000000068
+          }
+        },
+        {
+          "east": 607.8482094060207,
+          "north": 277.6639145571536,
+          "hit": {
+            "colliderId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+            "canonicalId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+            "topH": -165,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "drop": 0.4300000000000068
+          }
+        },
+        {
+          "east": 607.8482094060207,
+          "north": 278.20391455715355,
+          "hit": {
+            "colliderId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+            "canonicalId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+            "topH": -165,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "drop": 0.4300000000000068
+          }
+        }
+      ],
+      "nearestTreadDistance": 0.2687923881406029,
+      "nearestTreadPoint": [
+        607.7928036274604,
+        277.6708945054
+      ],
+      "actualNearbyTreadProbe": {
+        "point": [
+          607.792783014608,
+          277.67079665290737
+        ],
+        "hit": {
+          "colliderId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:9",
+          "canonicalId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:9",
+          "topH": -164.83333333333334,
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "drop": 0.26333333333334963
+        }
+      },
+      "blockedFrames": 12,
+      "result": {
+        "east": 607.8746946952208,
+        "north": 278.056076455698,
+        "height": -165,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "stepHeight": 0.43,
+      "radius": 0.27
+    }
+  ],
+  "rootCause": "actual circular body overlap with rotated walkable riser occurs before cardinal probes select it; pair-only replay reproduces 12/12 blocked frames. A true contact-supported step remedy belongs to AB, not C asset expansion.",
+  "scope": "no AB changes, no authorization; preserve unrelated upper decks and walls as blockers"
+}

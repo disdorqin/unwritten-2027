@@ -1,0 +1,409 @@
+{
+  "candidateOnly": true,
+  "authority": "unbound",
+  "group": "river",
+  "oldDomain": "underground/mine-2",
+  "selection": "scale-r2/river-r5/assembly.json",
+  "replacement": {
+    "chunkId": "uw.c.connected.r3-river-west-depot",
+    "oldPack": "r3-river-west-depot",
+    "newPack": "r4-legacy-mouth-river",
+    "localOffset": [
+      -96,
+      0,
+      0
+    ]
+  },
+  "localToOld": {
+    "rotation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation": [
+      169,
+      116,
+      0
+    ]
+  },
+  "localToWorld": {
+    "rotation": [
+      [
+        -0.20612852522940536,
+        0.9785249261448328,
+        0.0
+      ],
+      [
+        -0.9785249261448328,
+        -0.20612852522940536,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation": [
+      84.2017402398771,
+      -39.79915376479326,
+      -140.0
+    ],
+    "controls": [
+      {
+        "local": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          84.2017402398771,
+          -39.79915376479326,
+          -140.0
+        ]
+      },
+      {
+        "local": [
+          1,
+          0,
+          0
+        ],
+        "world": [
+          83.9956117146477,
+          -40.777678690938096,
+          -140.0
+        ]
+      },
+      {
+        "local": [
+          0,
+          1,
+          0
+        ],
+        "world": [
+          85.18026516602193,
+          -40.00528229002266,
+          -140.0
+        ]
+      },
+      {
+        "local": [
+          0,
+          0,
+          1
+        ],
+        "world": [
+          84.2017402398771,
+          -39.79915376479326,
+          -139.0
+        ]
+      },
+      {
+        "local": [
+          -96,
+          24,
+          0
+        ],
+        "world": [
+          127.474676889376,
+          49.19215453960496,
+          -140.0
+        ]
+      }
+    ]
+  },
+  "oldFoot": [
+    55,
+    140,
+    0
+  ],
+  "oldWorld": [
+    131.18499034350532,
+    66.80560321021196,
+    -140.0
+  ],
+  "newBoundaryWorld": [
+    127.47467688937601,
+    49.19215453960497,
+    -140.0
+  ],
+  "corridorLength": 18,
+  "segments": [
+    {
+      "pack": "r4-legacy-bridge-river-0",
+      "localToOld": {
+        "rotation": [
+          [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ],
+          [
+            -1.0,
+            6.123233995736766e-17,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation": [
+          55.0,
+          140.0,
+          0.0
+        ]
+      },
+      "world": {
+        "rotation": [
+          [
+            -0.9785249261448328,
+            -0.2061285252294053,
+            0.0
+          ],
+          [
+            0.2061285252294053,
+            -0.9785249261448328,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation": [
+          131.18499034350532,
+          66.80560321021196,
+          -140.0
+        ]
+      },
+      "support": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-river-0/placement-support.json"
+    }
+  ],
+  "actualOldTriangleCount": 876,
+  "actualClippedTriangleCount": 896,
+  "cut": {
+    "min": [
+      53,
+      138,
+      0
+    ],
+    "max": [
+      58,
+      141,
+      3
+    ],
+    "affectedSourceTriangles": {
+      "bypass-east/wall/6523": 10,
+      "bypass-east/wall/6524": 10,
+      "bypass-east/wall/6525": 8,
+      "bypass-east/wall/6526": 2,
+      "bypass-east/wall/6530": 12,
+      "bypass-east/wall/6531": 12,
+      "bypass-east/wall/6532": 10,
+      "bypass-east/wall/6533": 2,
+      "bypass-east/wall/6537": 10,
+      "bypass-east/wall/6538": 10,
+      "bypass-east/wall/6539": 8,
+      "bypass-east/wall/6540": 2
+    }
+  },
+  "closedOriginalRays": 9,
+  "oldSideSourceSamples": [
+    {
+      "point": [
+        54.35,
+        139,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        54.35,
+        140,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        54.35,
+        141,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        54,
+        139,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        54,
+        140,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        54,
+        141,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        53.5,
+        139,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        53.5,
+        140,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        53.5,
+        141,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        53,
+        139,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        53,
+        140,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        53,
+        141,
+        0
+      ],
+      "accepted": true
+    }
+  ],
+  "openTrialRayAudit": {
+    "rays": 2910,
+    "byType": {
+      "support": 582,
+      "headroom": 582,
+      "sweep": 1746
+    },
+    "failed": 0
+  },
+  "returnRoute": {
+    "id": "old-clipped-candidate-to-R5-return",
+    "points": [
+      [
+        54.35,
+        140.0,
+        0.0
+      ],
+      [
+        73.65,
+        140.0,
+        0.0
+      ],
+      [
+        54.35,
+        140.0,
+        0.0
+      ]
+    ]
+  },
+  "placementScreen": [
+    {
+      "length": 12,
+      "conflicts": [
+        {
+          "chunk": "uw.c.connected.r3-river-west-workshop",
+          "oldReserve": "river",
+          "area": 0.5295209454605398,
+          "heightOverlap": 7.88000002702077
+        }
+      ]
+    },
+    {
+      "length": 18,
+      "conflicts": []
+    }
+  ],
+  "worldBounds": {
+    "min": [
+      64.13796989040966,
+      -163.69548623517608,
+      -143.05
+    ],
+    "max": [
+      319.3231544420815,
+      54.414671072555194,
+      -131.4
+    ]
+  },
+  "registryCandidate": {
+    "existing": {
+      "id": "underground/mine-2",
+      "width": 240,
+      "depth": 190,
+      "height": 26,
+      "origin": {
+        "east": -20,
+        "north": 30,
+        "height": -155
+      }
+    },
+    "candidateOrigin": [
+      -20.0,
+      -165.0,
+      -155.0
+    ],
+    "candidateSize": [
+      341.0,
+      385.0,
+      26.0
+    ],
+    "withinUnsignedCm65535": true,
+    "requiresCheckpointReencode": true,
+    "authority": "unbound; no registry edit"
+  },
+  "limitations": "old wall cut only offline; old source geometry outside sampled neighbourhood, dynamic encounters, original transport and actual live loader unverified. Never mount until total-control approval. No new domain or reward."
+}

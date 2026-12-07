@@ -1,0 +1,44 @@
+✔ portable content hash matches Node SHA256 and WebCrypto on boundaries (31.4966ms)
+C17_BROWSER_BUNDLE {"bundleBytes":91900,"actualPatchHash":"83454ee59153ab14c5afa7eee2d9bd08a4005db4e613ac4fd0d18112e423c978","siteMeshHash":"5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102","sourceDigest":"98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947","coveredCells":121,"borderCells":44,"parentSplit":4,"atomicCommitRevision":166,"rollbackRevision":167,"oldScopeRejected":true,"workerThreadAdapter":true,"mountAllowed":false}
+✔ browser bundle transfers actual fixed Cosmos mesh and atomic V/S owner switches (6464.6086ms)
+﹣ real Chromium Web Worker consumes canonical patch and one authored site (0.2614ms) # SKIP
+C17 red-gravel corner 0 edge 0.00010735741372464284 unit normal error 3.271644277713648e-8 min radial dot 0.889114884641223 patch bytes 167476
+C17 floating-garden corner 0 edge 0.00008532680145447659 unit normal error 2.981272562152526e-8 min radial dot 0.9937057401766969 patch bytes 167476
+C17 silent-signal corner 0 edge 0.00004449222693087123 unit normal error 3.2046135078900306e-8 min radial dot 0.9360384188837207 patch bytes 167476
+✔ canonical actual triangle normal and multi-edge stitch on each authored planet (247.1084ms)
+landform inertialref red-gravel contrast M 39.238736152648926 global edge M 0.02209708691207961 paired 124
+landform cosmos red-gravel contrast M 39.0458984375 global edge M 0.02209708691207961 paired 124
+landform inertialref floating-garden contrast M 13.04693603515625 global edge M 0.02209708691207961 paired 124
+landform cosmos floating-garden contrast M 13.273681640625 global edge M 0.02209708691207961 paired 124
+landform inertialref silent-signal contrast M 40.87274932861328 global edge M 0.02209708691207961 paired 124
+landform cosmos silent-signal contrast M 43.6343994140625 global edge M 0.02209708691207961 paired 124
+✔ six-face cube edges and matched authored landforms (560.714ms)
+✔ all fixed source blobs and WASM payload remain exact, offline (111.8181ms)
+stitched edge max M red-gravel 0.00008552126669262385 0.0001355036028602173
+stitched edge max M floating-garden 0.00008382591780310338 0.00007428557613640102
+stitched edge max M silent-signal 0.00004197666499196041 0.00002178713473633962
+legacy-ground alien-red-landing 88.24602508544922 88.24602508544922
+legacy-ground alien-red-quarry 75.8570556640625 72.24725341796875
+legacy-ground alien-garden-dome 42.52898406982422 42.352787017822266
+legacy-ground alien-garden-isles 57.8808708190918 57.13731384277344
+legacy-ground alien-signal-relay 42.08064651489258 41.425689697265625
+legacy-ground alien-signal-observatory 52.33842468261719 52.13751220703125
+✔ fixed real WASM and TS produce finite deterministic tiles for three matched profiles (357.9178ms)
+✔ actual mixed-LOD edge converges to emitted coarse segment and maintains support (158.0082ms)
+✔ cache eviction, parent retention and no far/unready support (34.3352ms)
+✔ six old domains remain in exact original local triangle provider; new sphere is denied (38.0958ms)
+worker cosmos red-gravel cold roundtrip 487.36 warm roundtrip 9.85
+worker inertialref red-gravel cold roundtrip 85.05 warm roundtrip 10.41
+worker cosmos floating-garden cold roundtrip 11.09 warm roundtrip 10.35
+worker inertialref floating-garden cold roundtrip 292.7 warm roundtrip 9.86
+worker cosmos silent-signal cold roundtrip 9.99 warm roundtrip 10.15
+worker inertialref silent-signal cold roundtrip 67.1 warm roundtrip 10.02
+✔ actual separate worker returns transfer arrays and retains cache on second request (1310.0536ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 1
+ℹ todo 0
+ℹ duration_ms 7782.4486

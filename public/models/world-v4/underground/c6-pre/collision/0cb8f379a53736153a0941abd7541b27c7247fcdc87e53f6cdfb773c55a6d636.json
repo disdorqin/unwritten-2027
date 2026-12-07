@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-vki.prop-crystals",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.3746582269668579,
+        -0.10260692238807678,
+        -0.3108462989330292
+      ],
+      "max": [
+        0.39251160621643066,
+        0.9966046214103699,
+        0.33656004071235657
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

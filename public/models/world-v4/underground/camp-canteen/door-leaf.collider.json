@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.underground.camp-canteen.door-leaf",
+  "source": "C offline independent support primitives; local render XYZ",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        3.76,
+        0.0,
+        -1.39
+      ],
+      "max": [
+        3.88,
+        2.2,
+        0.01
+      ]
+    }
+  ]
+}

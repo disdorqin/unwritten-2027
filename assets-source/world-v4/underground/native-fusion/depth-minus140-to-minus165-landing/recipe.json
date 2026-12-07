@@ -1,0 +1,259 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_mine.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "walk",
+      "mat": "stone",
+      "c": [
+        0.0,
+        1.0,
+        -0.12
+      ],
+      "s": [
+        3.4,
+        2.0,
+        0.24
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        -1.86,
+        1.0,
+        1.76
+      ],
+      "s": [
+        0.32,
+        2.0,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        1.86,
+        1.0,
+        1.76
+      ],
+      "s": [
+        0.32,
+        2.0,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        0,
+        1.0,
+        3.7
+      ],
+      "s": [
+        3.72,
+        2.0,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [
+    {
+      "region": "walk",
+      "sourceId": "Prop_Mine_Set_Lamp",
+      "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+      "position": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.11,
+        1,
+        1.3218390804597702
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.11,
+          1.3218390804597702,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          -1.665,
+          0.8700000047683716,
+          -0.04277963512416544
+        ],
+        [
+          1.665,
+          1.1299999952316284,
+          3.4499998613335623
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -1.554,
+            0.88,
+            0.0
+          ],
+          [
+            -1.2654000000000003,
+            1.12,
+            3.040229885057471
+          ]
+        ],
+        [
+          [
+            1.2654000000000003,
+            0.88,
+            0.0
+          ],
+          [
+            1.554,
+            1.12,
+            3.040229885057471
+          ]
+        ],
+        [
+          [
+            -1.665,
+            0.87,
+            3.040229885057471
+          ],
+          [
+            1.665,
+            1.13,
+            3.45
+          ]
+        ]
+      ],
+      "tag": "support"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "walk",
+      "bounds": [
+        [
+          -1.7,
+          0,
+          -0.0
+        ],
+        [
+          1.7,
+          2.0,
+          3.5
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "in",
+      "b": "walk",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "walk",
+      "b": "out",
+      "point": [
+        0,
+        2.0,
+        -0.0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "in": [
+      0,
+      1.0,
+      -0.0
+    ],
+    "out": [
+      0,
+      1.0,
+      -0.0
+    ]
+  },
+  "routes": [
+    {
+      "id": "module-walk",
+      "points": [
+        [
+          0,
+          0.4,
+          0
+        ],
+        [
+          0,
+          1.6,
+          0
+        ],
+        [
+          0,
+          0.4,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      1.1,
+      1.0,
+      2.55
+    ]
+  ],
+  "extra": {
+    "oldSource": "town-c-r30-deep-layer-contract.ts",
+    "authority": "unplaced; no old ramp replacement",
+    "profile": {
+      "run": 2.0,
+      "rise": 0.0,
+      "count": 1,
+      "length": 2.0
+    }
+  }
+}

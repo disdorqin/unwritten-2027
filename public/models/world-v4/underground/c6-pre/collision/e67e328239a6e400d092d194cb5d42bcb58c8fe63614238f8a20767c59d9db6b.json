@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r4-return-station-rear-linked.shell.hoist",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        5.6,
+        4.8,
+        -12.175
+      ],
+      "max": [
+        12.4,
+        5.2,
+        -11.825
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

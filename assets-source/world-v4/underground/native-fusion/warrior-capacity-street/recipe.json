@@ -1,0 +1,1685 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_dwarf.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "street-0",
+      "mat": "stone",
+      "c": [
+        30.0,
+        1.0,
+        -0.11
+      ],
+      "s": [
+        60.0,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-0",
+      "mat": "stone",
+      "c": [
+        30.0,
+        15.0,
+        -0.11
+      ],
+      "s": [
+        60.0,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-0",
+      "mat": "stone",
+      "c": [
+        3.0,
+        9.0,
+        -0.11
+      ],
+      "s": [
+        6.0,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-0",
+      "mat": "stone",
+      "c": [
+        4.4,
+        3.0,
+        -0.11
+      ],
+      "s": [
+        8.8,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-0",
+      "mat": "stone",
+      "c": [
+        17.0,
+        9.0,
+        -0.11
+      ],
+      "s": [
+        6.0,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-0",
+      "mat": "stone",
+      "c": [
+        17.0,
+        3.0,
+        -0.11
+      ],
+      "s": [
+        11.6,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-0",
+      "mat": "stone",
+      "c": [
+        31.0,
+        9.0,
+        -0.11
+      ],
+      "s": [
+        6.0,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-0",
+      "mat": "stone",
+      "c": [
+        31.0,
+        3.0,
+        -0.11
+      ],
+      "s": [
+        11.6,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-0",
+      "mat": "stone",
+      "c": [
+        45.0,
+        9.0,
+        -0.11
+      ],
+      "s": [
+        6.0,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-0",
+      "mat": "stone",
+      "c": [
+        45.0,
+        3.0,
+        -0.11
+      ],
+      "s": [
+        11.6,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-0",
+      "mat": "stone",
+      "c": [
+        58.0,
+        9.0,
+        -0.11
+      ],
+      "s": [
+        4.0,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-0",
+      "mat": "stone",
+      "c": [
+        56.6,
+        3.0,
+        -0.11
+      ],
+      "s": [
+        6.8,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-1",
+      "mat": "stone",
+      "c": [
+        30.0,
+        17.0,
+        -0.11
+      ],
+      "s": [
+        60.0,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-1",
+      "mat": "stone",
+      "c": [
+        30.0,
+        31.0,
+        -0.11
+      ],
+      "s": [
+        60.0,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-1",
+      "mat": "stone",
+      "c": [
+        3.0,
+        25.0,
+        -0.11
+      ],
+      "s": [
+        6.0,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-1",
+      "mat": "stone",
+      "c": [
+        4.4,
+        19.0,
+        -0.11
+      ],
+      "s": [
+        8.8,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-1",
+      "mat": "stone",
+      "c": [
+        17.0,
+        25.0,
+        -0.11
+      ],
+      "s": [
+        6.0,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-1",
+      "mat": "stone",
+      "c": [
+        17.0,
+        19.0,
+        -0.11
+      ],
+      "s": [
+        11.6,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-1",
+      "mat": "stone",
+      "c": [
+        31.0,
+        25.0,
+        -0.11
+      ],
+      "s": [
+        6.0,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-1",
+      "mat": "stone",
+      "c": [
+        31.0,
+        19.0,
+        -0.11
+      ],
+      "s": [
+        11.6,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-1",
+      "mat": "stone",
+      "c": [
+        45.0,
+        25.0,
+        -0.11
+      ],
+      "s": [
+        6.0,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-1",
+      "mat": "stone",
+      "c": [
+        45.0,
+        19.0,
+        -0.11
+      ],
+      "s": [
+        11.6,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-1",
+      "mat": "stone",
+      "c": [
+        58.0,
+        25.0,
+        -0.11
+      ],
+      "s": [
+        4.0,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street-1",
+      "mat": "stone",
+      "c": [
+        56.6,
+        19.0,
+        -0.11
+      ],
+      "s": [
+        6.8,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "outer",
+      "mat": "rock",
+      "c": [
+        30.0,
+        0,
+        4.5
+      ],
+      "s": [
+        60.0,
+        0.35,
+        9
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "outer",
+      "mat": "rock",
+      "c": [
+        30.0,
+        32.0,
+        4.5
+      ],
+      "s": [
+        60.0,
+        0.35,
+        9
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        2,
+        16,
+        9.2
+      ],
+      "s": [
+        4,
+        32,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        6,
+        16,
+        9.2
+      ],
+      "s": [
+        4,
+        32,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        10,
+        16,
+        9.2
+      ],
+      "s": [
+        4,
+        32,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        14,
+        16,
+        9.2
+      ],
+      "s": [
+        4,
+        32,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        18,
+        16,
+        9.2
+      ],
+      "s": [
+        4,
+        32,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        22,
+        16,
+        9.2
+      ],
+      "s": [
+        4,
+        32,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        26,
+        16,
+        9.2
+      ],
+      "s": [
+        4,
+        32,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        30,
+        16,
+        9.2
+      ],
+      "s": [
+        4,
+        32,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        34,
+        16,
+        9.2
+      ],
+      "s": [
+        4,
+        32,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        38,
+        16,
+        9.2
+      ],
+      "s": [
+        4,
+        32,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        42,
+        16,
+        9.2
+      ],
+      "s": [
+        4,
+        32,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        46,
+        16,
+        9.2
+      ],
+      "s": [
+        4,
+        32,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        50,
+        16,
+        9.2
+      ],
+      "s": [
+        4,
+        32,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        54,
+        16,
+        9.2
+      ],
+      "s": [
+        4,
+        32,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        58,
+        16,
+        9.2
+      ],
+      "s": [
+        4,
+        32,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [
+    {
+      "region": "street-0",
+      "sourceId": "Prop_Mine_LanternPole",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "position": [
+        3.0,
+        8.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          3.0,
+          8.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          2.6399999856948853,
+          7.639999985694885,
+          -0.009999999776482582
+        ],
+        [
+          3.3600000143051147,
+          8.360000014305115,
+          2.0999999046325684
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            2.6399999856948853,
+            7.639999985694885,
+            -0.009999999776482582
+          ],
+          [
+            3.3600000143051147,
+            8.360000014305115,
+            2.0999999046325684
+          ]
+        ]
+      ],
+      "tag": "lamp"
+    },
+    {
+      "region": "street-0",
+      "sourceId": "Prop_Mine_LanternPole",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "position": [
+        17.0,
+        8.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          17.0,
+          8.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          16.639999985694885,
+          7.639999985694885,
+          -0.009999999776482582
+        ],
+        [
+          17.360000014305115,
+          8.360000014305115,
+          2.0999999046325684
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            16.639999985694885,
+            7.639999985694885,
+            -0.009999999776482582
+          ],
+          [
+            17.360000014305115,
+            8.360000014305115,
+            2.0999999046325684
+          ]
+        ]
+      ],
+      "tag": "lamp"
+    },
+    {
+      "region": "street-0",
+      "sourceId": "Prop_Mine_LanternPole",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "position": [
+        31.0,
+        8.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          31.0,
+          8.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          30.639999985694885,
+          7.639999985694885,
+          -0.009999999776482582
+        ],
+        [
+          31.360000014305115,
+          8.360000014305115,
+          2.0999999046325684
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            30.639999985694885,
+            7.639999985694885,
+            -0.009999999776482582
+          ],
+          [
+            31.360000014305115,
+            8.360000014305115,
+            2.0999999046325684
+          ]
+        ]
+      ],
+      "tag": "lamp"
+    },
+    {
+      "region": "street-0",
+      "sourceId": "Prop_Mine_LanternPole",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "position": [
+        45.0,
+        8.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          45.0,
+          8.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          44.639999985694885,
+          7.639999985694885,
+          -0.009999999776482582
+        ],
+        [
+          45.360000014305115,
+          8.360000014305115,
+          2.0999999046325684
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            44.639999985694885,
+            7.639999985694885,
+            -0.009999999776482582
+          ],
+          [
+            45.360000014305115,
+            8.360000014305115,
+            2.0999999046325684
+          ]
+        ]
+      ],
+      "tag": "lamp"
+    },
+    {
+      "region": "street-0",
+      "sourceId": "Prop_Mine_LanternPole",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "position": [
+        58.0,
+        8.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          58.0,
+          8.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          57.639999985694885,
+          7.639999985694885,
+          -0.009999999776482582
+        ],
+        [
+          58.360000014305115,
+          8.360000014305115,
+          2.0999999046325684
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            57.639999985694885,
+            7.639999985694885,
+            -0.009999999776482582
+          ],
+          [
+            58.360000014305115,
+            8.360000014305115,
+            2.0999999046325684
+          ]
+        ]
+      ],
+      "tag": "lamp"
+    },
+    {
+      "region": "street-1",
+      "sourceId": "Prop_Mine_LanternPole",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "position": [
+        3.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          3.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          2.6399999856948853,
+          23.639999985694885,
+          -0.009999999776482582
+        ],
+        [
+          3.3600000143051147,
+          24.360000014305115,
+          2.0999999046325684
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            2.6399999856948853,
+            23.639999985694885,
+            -0.009999999776482582
+          ],
+          [
+            3.3600000143051147,
+            24.360000014305115,
+            2.0999999046325684
+          ]
+        ]
+      ],
+      "tag": "lamp"
+    },
+    {
+      "region": "street-1",
+      "sourceId": "Prop_Mine_LanternPole",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "position": [
+        17.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          17.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          16.639999985694885,
+          23.639999985694885,
+          -0.009999999776482582
+        ],
+        [
+          17.360000014305115,
+          24.360000014305115,
+          2.0999999046325684
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            16.639999985694885,
+            23.639999985694885,
+            -0.009999999776482582
+          ],
+          [
+            17.360000014305115,
+            24.360000014305115,
+            2.0999999046325684
+          ]
+        ]
+      ],
+      "tag": "lamp"
+    },
+    {
+      "region": "street-1",
+      "sourceId": "Prop_Mine_LanternPole",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "position": [
+        31.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          31.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          30.639999985694885,
+          23.639999985694885,
+          -0.009999999776482582
+        ],
+        [
+          31.360000014305115,
+          24.360000014305115,
+          2.0999999046325684
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            30.639999985694885,
+            23.639999985694885,
+            -0.009999999776482582
+          ],
+          [
+            31.360000014305115,
+            24.360000014305115,
+            2.0999999046325684
+          ]
+        ]
+      ],
+      "tag": "lamp"
+    },
+    {
+      "region": "street-1",
+      "sourceId": "Prop_Mine_LanternPole",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "position": [
+        45.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          45.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          44.639999985694885,
+          23.639999985694885,
+          -0.009999999776482582
+        ],
+        [
+          45.360000014305115,
+          24.360000014305115,
+          2.0999999046325684
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            44.639999985694885,
+            23.639999985694885,
+            -0.009999999776482582
+          ],
+          [
+            45.360000014305115,
+            24.360000014305115,
+            2.0999999046325684
+          ]
+        ]
+      ],
+      "tag": "lamp"
+    },
+    {
+      "region": "street-1",
+      "sourceId": "Prop_Mine_LanternPole",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "position": [
+        58.0,
+        24.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          58.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          57.639999985694885,
+          23.639999985694885,
+          -0.009999999776482582
+        ],
+        [
+          58.360000014305115,
+          24.360000014305115,
+          2.0999999046325684
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            57.639999985694885,
+            23.639999985694885,
+            -0.009999999776482582
+          ],
+          [
+            58.360000014305115,
+            24.360000014305115,
+            2.0999999046325684
+          ]
+        ]
+      ],
+      "tag": "lamp"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "street-0",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          60.0,
+          16,
+          9
+        ]
+      ]
+    },
+    {
+      "id": "street-1",
+      "bounds": [
+        [
+          0,
+          16,
+          0
+        ],
+        [
+          60.0,
+          32,
+          9
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "street-0",
+      "b": "house-0-0",
+      "point": [
+        10.0,
+        2.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "street-0",
+      "b": "house-0-1",
+      "point": [
+        24.0,
+        2.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "street-0",
+      "b": "house-0-2",
+      "point": [
+        38.0,
+        2.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "street-0",
+      "b": "house-0-3",
+      "point": [
+        52.0,
+        2.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "street-1",
+      "b": "house-1-0",
+      "point": [
+        10.0,
+        18.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "street-1",
+      "b": "house-1-1",
+      "point": [
+        24.0,
+        18.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "street-1",
+      "b": "house-1-2",
+      "point": [
+        38.0,
+        18.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "street-1",
+      "b": "house-1-3",
+      "point": [
+        52.0,
+        18.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "street-0",
+      "b": "street-1",
+      "point": [
+        0.65,
+        16,
+        0
+      ],
+      "width": 2,
+      "height": 9,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "entry": [
+      0.65,
+      1,
+      0
+    ],
+    "east": [
+      59.35,
+      1,
+      0
+    ],
+    "return": [
+      0.65,
+      1,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "cell-street-return",
+      "points": [
+        [
+          0.65,
+          1,
+          0
+        ],
+        [
+          59.35,
+          1,
+          0
+        ],
+        [
+          59.35,
+          17,
+          0
+        ],
+        [
+          0.65,
+          17,
+          0
+        ],
+        [
+          0.65,
+          1,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      3,
+      8,
+      2.3
+    ],
+    [
+      17,
+      8,
+      2.3
+    ],
+    [
+      31,
+      8,
+      2.3
+    ],
+    [
+      45,
+      8,
+      2.3
+    ],
+    [
+      58,
+      8,
+      2.3
+    ],
+    [
+      3,
+      24,
+      2.3
+    ],
+    [
+      17,
+      24,
+      2.3
+    ],
+    [
+      31,
+      24,
+      2.3
+    ],
+    [
+      45,
+      24,
+      2.3
+    ],
+    [
+      58,
+      24,
+      2.3
+    ]
+  ],
+  "extra": {
+    "materialProfile": {
+      "floor": [
+        "T_VKI_Flagstone",
+        3.0
+      ]
+    },
+    "homes": [
+      {
+        "id": "house-0-0",
+        "offset": [
+          6.0,
+          4,
+          0
+        ],
+        "entry": [
+          10.0,
+          2.6,
+          0
+        ]
+      },
+      {
+        "id": "house-0-1",
+        "offset": [
+          20.0,
+          4,
+          0
+        ],
+        "entry": [
+          24.0,
+          2.6,
+          0
+        ]
+      },
+      {
+        "id": "house-0-2",
+        "offset": [
+          34.0,
+          4,
+          0
+        ],
+        "entry": [
+          38.0,
+          2.6,
+          0
+        ]
+      },
+      {
+        "id": "house-0-3",
+        "offset": [
+          48.0,
+          4,
+          0
+        ],
+        "entry": [
+          52.0,
+          2.6,
+          0
+        ]
+      },
+      {
+        "id": "house-1-0",
+        "offset": [
+          6.0,
+          20,
+          0
+        ],
+        "entry": [
+          10.0,
+          18.6,
+          0
+        ]
+      },
+      {
+        "id": "house-1-1",
+        "offset": [
+          20.0,
+          20,
+          0
+        ],
+        "entry": [
+          24.0,
+          18.6,
+          0
+        ]
+      },
+      {
+        "id": "house-1-2",
+        "offset": [
+          34.0,
+          20,
+          0
+        ],
+        "entry": [
+          38.0,
+          18.6,
+          0
+        ]
+      },
+      {
+        "id": "house-1-3",
+        "offset": [
+          48.0,
+          20,
+          0
+        ],
+        "entry": [
+          52.0,
+          18.6,
+          0
+        ]
+      }
+    ],
+    "candidateOnly": true,
+    "scope": "capacity benchmark only"
+  }
+}

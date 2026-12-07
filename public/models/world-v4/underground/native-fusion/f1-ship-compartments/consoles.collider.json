@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.f1-ship-compartments.shell.consoles",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        34.4,
+        0.0,
+        -29.6
+      ],
+      "max": [
+        36.6,
+        0.9,
+        -28.8
+      ]
+    },
+    {
+      "min": [
+        34.4,
+        0.0,
+        -43.2
+      ],
+      "max": [
+        36.6,
+        0.9,
+        -42.4
+      ]
+    }
+  ]
+}

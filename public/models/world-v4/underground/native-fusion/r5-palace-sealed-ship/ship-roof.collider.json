@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r5-palace-sealed-ship.shell.ship-roof",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        29.0,
+        4.4,
+        -44.0
+      ],
+      "max": [
+        44.0,
+        4.8,
+        -28.0
+      ]
+    }
+  ]
+}

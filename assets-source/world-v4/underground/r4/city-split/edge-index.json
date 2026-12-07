@@ -1,0 +1,1333 @@
+{
+  "candidateOnly": true,
+  "previousIndex": "scale-r2/city-r3/review-index.json",
+  "edges": [
+    {
+      "a": "uw.c.connected.r3-city-market-0-0-extended",
+      "b": "uw.c.connected.r3-city-civic-1-0-extended",
+      "kind": "actual-tested-seam",
+      "point": [
+        -3.5,
+        -72.0,
+        0
+      ],
+      "route": [
+        [
+          -4.8,
+          -72.0,
+          0
+        ],
+        [
+          -2.2,
+          -72.0,
+          0
+        ],
+        [
+          -4.8,
+          -72.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-city-market-0-0-extended",
+      "b": "uw.c.connected.r3-city-residential-0-1-extended",
+      "kind": "actual-tested-seam",
+      "point": [
+        -27.5,
+        -48.0,
+        0
+      ],
+      "route": [
+        [
+          -27.5,
+          -49.3,
+          0
+        ],
+        [
+          -27.5,
+          -46.7,
+          0
+        ],
+        [
+          -27.5,
+          -49.3,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-city-residential-0-1-extended",
+      "b": "uw.c.connected.r2-city-civic-1-1",
+      "kind": "actual-tested-seam",
+      "point": [
+        -3.5,
+        -24.0,
+        0
+      ],
+      "route": [
+        [
+          -4.8,
+          -24.0,
+          0
+        ],
+        [
+          -2.2,
+          -24.0,
+          0
+        ],
+        [
+          -4.8,
+          -24.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-city-civic-1-0-extended",
+      "b": "uw.c.connected.r2-city-gate-2-0",
+      "kind": "actual-tested-seam",
+      "point": [
+        44.5,
+        -72.0,
+        0
+      ],
+      "route": [
+        [
+          43.2,
+          -72.0,
+          0
+        ],
+        [
+          45.8,
+          -72.0,
+          0
+        ],
+        [
+          43.2,
+          -72.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-city-civic-1-0-extended",
+      "b": "uw.c.connected.r2-city-civic-1-1",
+      "kind": "actual-tested-seam",
+      "point": [
+        20.5,
+        -48.0,
+        0
+      ],
+      "route": [
+        [
+          20.5,
+          -49.3,
+          0
+        ],
+        [
+          20.5,
+          -46.7,
+          0
+        ],
+        [
+          20.5,
+          -49.3,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-city-market-0-0-extended",
+      "b": "uw.c.connected.r2-city-market-0-0-house-0",
+      "kind": "actual-tested-seam",
+      "point": [
+        -43.5,
+        -66.5,
+        0
+      ],
+      "route": [
+        [
+          -43.5,
+          -68.15,
+          0
+        ],
+        [
+          -43.5,
+          -64.85,
+          0
+        ],
+        [
+          -43.5,
+          -68.15,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 1.4,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 510,
+      "extendedPhysicalProof": {
+        "samples": 70,
+        "rays": 510,
+        "failed": 0,
+        "route": [
+          [
+            -43.5,
+            -68.15,
+            0
+          ],
+          [
+            -43.5,
+            -64.85,
+            0
+          ],
+          [
+            -43.5,
+            -68.15,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "a": "uw.c.connected.r3-city-market-0-0-extended",
+      "b": "uw.c.connected.r2-city-market-0-0-house-1",
+      "kind": "actual-tested-seam",
+      "point": [
+        -11.5,
+        -66.5,
+        0
+      ],
+      "route": [
+        [
+          -11.5,
+          -68.15,
+          0
+        ],
+        [
+          -11.5,
+          -64.85,
+          0
+        ],
+        [
+          -11.5,
+          -68.15,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 1.4,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 510,
+      "extendedPhysicalProof": {
+        "samples": 70,
+        "rays": 510,
+        "failed": 0,
+        "route": [
+          [
+            -11.5,
+            -68.15,
+            0
+          ],
+          [
+            -11.5,
+            -64.85,
+            0
+          ],
+          [
+            -11.5,
+            -68.15,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "a": "uw.c.connected.r3-city-residential-0-1-extended",
+      "b": "uw.c.connected.r2-city-residential-0-1-house-0",
+      "kind": "actual-tested-seam",
+      "point": [
+        -44.0,
+        -18.5,
+        0
+      ],
+      "route": [
+        [
+          -44.0,
+          -20.15,
+          0
+        ],
+        [
+          -44.0,
+          -16.85,
+          0
+        ],
+        [
+          -44.0,
+          -20.15,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 1.4,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 510,
+      "extendedPhysicalProof": {
+        "samples": 68,
+        "rays": 510,
+        "failed": 0,
+        "route": [
+          [
+            -44.0,
+            -20.15,
+            0
+          ],
+          [
+            -44.0,
+            -16.85,
+            0
+          ],
+          [
+            -44.0,
+            -20.15,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "a": "uw.c.connected.r3-city-residential-0-1-extended",
+      "b": "uw.c.connected.r2-city-residential-0-1-house-1",
+      "kind": "actual-tested-seam",
+      "point": [
+        -12.0,
+        -18.5,
+        0
+      ],
+      "route": [
+        [
+          -12.0,
+          -20.15,
+          0
+        ],
+        [
+          -12.0,
+          -16.85,
+          0
+        ],
+        [
+          -12.0,
+          -20.15,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 1.4,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 510,
+      "extendedPhysicalProof": {
+        "samples": 68,
+        "rays": 510,
+        "failed": 0,
+        "route": [
+          [
+            -12.0,
+            -20.15,
+            0
+          ],
+          [
+            -12.0,
+            -16.85,
+            0
+          ],
+          [
+            -12.0,
+            -20.15,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "a": "uw.c.connected.r3-city-civic-1-0-extended",
+      "b": "uw.c.connected.r2-city-civic-1-0-house-0",
+      "kind": "actual-tested-seam",
+      "point": [
+        4.5,
+        -66.5,
+        0
+      ],
+      "route": [
+        [
+          4.5,
+          -68.15,
+          0
+        ],
+        [
+          4.5,
+          -64.85,
+          0
+        ],
+        [
+          4.5,
+          -68.15,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 1.4,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 510,
+      "extendedPhysicalProof": {
+        "samples": 70,
+        "rays": 510,
+        "failed": 0,
+        "route": [
+          [
+            4.5,
+            -68.15,
+            0
+          ],
+          [
+            4.5,
+            -64.85,
+            0
+          ],
+          [
+            4.5,
+            -68.15,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "a": "uw.c.connected.r3-city-civic-1-0-extended",
+      "b": "uw.c.connected.r2-city-civic-1-0-house-1",
+      "kind": "actual-tested-seam",
+      "point": [
+        36.5,
+        -66.5,
+        0
+      ],
+      "route": [
+        [
+          36.5,
+          -68.15,
+          0
+        ],
+        [
+          36.5,
+          -64.85,
+          0
+        ],
+        [
+          36.5,
+          -68.15,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 1.4,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 510,
+      "extendedPhysicalProof": {
+        "samples": 70,
+        "rays": 510,
+        "failed": 0,
+        "route": [
+          [
+            36.5,
+            -68.15,
+            0
+          ],
+          [
+            36.5,
+            -64.85,
+            0
+          ],
+          [
+            36.5,
+            -68.15,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "a": "uw.c.connected.r3-city-market-0-0-extended",
+      "b": "uw.c.connected.r3-city-west-trade",
+      "kind": "actual-tested-seam",
+      "point": [
+        -51.5,
+        -72.0,
+        0
+      ],
+      "route": [
+        [
+          -50.2,
+          -72.0,
+          0
+        ],
+        [
+          -52.8,
+          -72.0,
+          0
+        ],
+        [
+          -50.2,
+          -72.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-city-west-trade",
+      "b": "uw.c.connected.r3-city-west-trade-house-0",
+      "kind": "actual-tested-seam",
+      "point": [
+        -91.5,
+        -66.5,
+        0
+      ],
+      "route": [
+        [
+          -91.5,
+          -68.15,
+          0
+        ],
+        [
+          -91.5,
+          -64.85,
+          0
+        ],
+        [
+          -91.5,
+          -68.15,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 1.4,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 510,
+      "extendedPhysicalProof": {
+        "samples": 70,
+        "rays": 510,
+        "failed": 0,
+        "route": [
+          [
+            -91.5,
+            -68.15,
+            0
+          ],
+          [
+            -91.5,
+            -64.85,
+            0
+          ],
+          [
+            -91.5,
+            -68.15,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "a": "uw.c.connected.r3-city-west-trade",
+      "b": "uw.c.connected.r3-city-west-trade-house-1",
+      "kind": "actual-tested-seam",
+      "point": [
+        -59.5,
+        -66.5,
+        0
+      ],
+      "route": [
+        [
+          -59.5,
+          -68.15,
+          0
+        ],
+        [
+          -59.5,
+          -64.85,
+          0
+        ],
+        [
+          -59.5,
+          -68.15,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 1.4,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 510,
+      "extendedPhysicalProof": {
+        "samples": 70,
+        "rays": 510,
+        "failed": 0,
+        "route": [
+          [
+            -59.5,
+            -68.15,
+            0
+          ],
+          [
+            -59.5,
+            -64.85,
+            0
+          ],
+          [
+            -59.5,
+            -68.15,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "a": "uw.c.connected.r3-city-residential-0-1-extended",
+      "b": "uw.c.connected.r3-city-west-residential",
+      "kind": "actual-tested-seam",
+      "point": [
+        -51.5,
+        -24.0,
+        0
+      ],
+      "route": [
+        [
+          -50.2,
+          -24.0,
+          0
+        ],
+        [
+          -52.8,
+          -24.0,
+          0
+        ],
+        [
+          -50.2,
+          -24.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r3-city-west-residential",
+      "b": "uw.c.connected.r3-city-west-residential-house-0",
+      "kind": "actual-tested-seam",
+      "point": [
+        -92.0,
+        -18.5,
+        0
+      ],
+      "route": [
+        [
+          -92.0,
+          -20.15,
+          0
+        ],
+        [
+          -92.0,
+          -16.85,
+          0
+        ],
+        [
+          -92.0,
+          -20.15,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 1.4,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 510,
+      "extendedPhysicalProof": {
+        "samples": 68,
+        "rays": 510,
+        "failed": 0,
+        "route": [
+          [
+            -92.0,
+            -20.15,
+            0
+          ],
+          [
+            -92.0,
+            -16.85,
+            0
+          ],
+          [
+            -92.0,
+            -20.15,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "a": "uw.c.connected.r3-city-west-residential",
+      "b": "uw.c.connected.r3-city-west-residential-house-1",
+      "kind": "actual-tested-seam",
+      "point": [
+        -59.5,
+        -18.5,
+        0
+      ],
+      "route": [
+        [
+          -59.5,
+          -20.15,
+          0
+        ],
+        [
+          -59.5,
+          -16.85,
+          0
+        ],
+        [
+          -59.5,
+          -20.15,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 1.4,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 510,
+      "extendedPhysicalProof": {
+        "samples": 68,
+        "rays": 510,
+        "failed": 0,
+        "route": [
+          [
+            -59.5,
+            -20.15,
+            0
+          ],
+          [
+            -59.5,
+            -16.85,
+            0
+          ],
+          [
+            -59.5,
+            -20.15,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "a": "uw.c.connected.r3-city-civic-1-0-extended",
+      "b": "uw.c.connected.r3-city-south-civic",
+      "kind": "actual-tested-seam",
+      "point": [
+        20.5,
+        -96,
+        0
+      ],
+      "route": [
+        [
+          20.5,
+          -94.7,
+          0
+        ],
+        [
+          20.5,
+          -97.3,
+          0
+        ],
+        [
+          20.5,
+          -94.7,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r2-city-civic-1-1",
+      "b": "uw.c.connected.r2-city-market-2-1",
+      "kind": "actual-tested-seam",
+      "point": [
+        44.5,
+        -24.0,
+        0
+      ],
+      "route": [
+        [
+          43.2,
+          -24.0,
+          0
+        ],
+        [
+          45.8,
+          -24.0,
+          0
+        ],
+        [
+          43.2,
+          -24.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r2-city-gate-2-0",
+      "b": "uw.c.connected.r2-city-market-2-1",
+      "kind": "actual-tested-seam",
+      "point": [
+        68.5,
+        -48.0,
+        0
+      ],
+      "route": [
+        [
+          68.5,
+          -49.3,
+          0
+        ],
+        [
+          68.5,
+          -46.7,
+          0
+        ],
+        [
+          68.5,
+          -49.3,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r2-city-market-2-1",
+      "b": "uw.c.connected.r2-city-market-2-1-house-0",
+      "kind": "actual-tested-seam",
+      "point": [
+        52.5,
+        -18.5,
+        0
+      ],
+      "route": [
+        [
+          52.5,
+          -20.15,
+          0
+        ],
+        [
+          52.5,
+          -16.85,
+          0
+        ],
+        [
+          52.5,
+          -20.15,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 1.4,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 510,
+      "extendedPhysicalProof": {
+        "samples": 68,
+        "rays": 510,
+        "failed": 0,
+        "route": [
+          [
+            52.5,
+            -20.15,
+            0
+          ],
+          [
+            52.5,
+            -16.85,
+            0
+          ],
+          [
+            52.5,
+            -20.15,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "a": "uw.c.connected.r2-city-market-2-1",
+      "b": "uw.c.connected.r2-city-market-2-1-house-1",
+      "kind": "actual-tested-seam",
+      "point": [
+        84.5,
+        -18.5,
+        0
+      ],
+      "route": [
+        [
+          84.5,
+          -20.15,
+          0
+        ],
+        [
+          84.5,
+          -16.85,
+          0
+        ],
+        [
+          84.5,
+          -20.15,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 1.4,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 510,
+      "extendedPhysicalProof": {
+        "samples": 68,
+        "rays": 510,
+        "failed": 0,
+        "route": [
+          [
+            84.5,
+            -20.15,
+            0
+          ],
+          [
+            84.5,
+            -16.85,
+            0
+          ],
+          [
+            84.5,
+            -20.15,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "a": "uw.c.connected.r2-city-civic-1-1",
+      "b": "uw.c.connected.r4-city-core-west",
+      "kind": "actual-tested-seam",
+      "point": [
+        20.5,
+        0,
+        0
+      ],
+      "route": [
+        [
+          20.5,
+          -1.3,
+          0
+        ],
+        [
+          20.5,
+          1.3,
+          0
+        ],
+        [
+          20.5,
+          -1.3,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r2-city-gate-2-0",
+      "b": "uw.c.connected.dwarf-column-hall",
+      "kind": "actual-tested-seam",
+      "point": [
+        92.5,
+        -72,
+        0
+      ],
+      "route": [
+        [
+          91.2,
+          -72.0,
+          0
+        ],
+        [
+          93.8,
+          -72.0,
+          0
+        ],
+        [
+          91.2,
+          -72.0,
+          0
+        ]
+      ],
+      "localRouteGap": [
+        0.0,
+        0.0
+      ],
+      "nominalWidth": 5.0,
+      "verifiedCapsuleRadius": 0.27,
+      "verifiedHeight": 1.8,
+      "rays": 390,
+      "extendedPhysicalProof": null
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-west",
+      "b": "uw.c.connected.city-0-0",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/warrior-city-connected/route-audit.json"
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-west",
+      "b": "uw.c.connected.city-0-1",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/warrior-city-connected/route-audit.json"
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-east",
+      "b": "uw.c.connected.city-0-2",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/warrior-city-connected/route-audit.json"
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-west",
+      "b": "uw.c.connected.city-1-0",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/warrior-city-connected/route-audit.json"
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-west",
+      "b": "uw.c.connected.city-1-1",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/warrior-city-connected/route-audit.json"
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-east",
+      "b": "uw.c.connected.city-1-2",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/warrior-city-connected/route-audit.json"
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-west",
+      "b": "uw.c.connected.city-2-0",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/warrior-city-connected/route-audit.json"
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-west",
+      "b": "uw.c.connected.city-2-1",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/warrior-city-connected/route-audit.json"
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-east",
+      "b": "uw.c.connected.city-2-2",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/warrior-city-connected/route-audit.json"
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-west",
+      "b": "uw.c.connected.wall",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/warrior-city-connected/route-audit.json"
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-east",
+      "b": "uw.c.connected.annex",
+      "kind": "retained-verified-assembly",
+      "receipt": "native-assembly/warrior-city-connected/route-audit.json"
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-west",
+      "b": "uw.c.connected.r4-city-core-east",
+      "kind": "actual-split-crossing",
+      "receipt": "r4/city-split/audit.json",
+      "route": [
+        [
+          31.35,
+          0.65,
+          0
+        ],
+        [
+          34.65,
+          0.65,
+          0
+        ],
+        [
+          31.35,
+          0.65,
+          0
+        ]
+      ],
+      "rays": 510
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-west",
+      "b": "uw.c.connected.r4-city-core-east",
+      "kind": "actual-split-crossing",
+      "receipt": "r4/city-split/audit.json",
+      "route": [
+        [
+          31.35,
+          16.65,
+          3
+        ],
+        [
+          34.65,
+          16.65,
+          3
+        ],
+        [
+          31.35,
+          16.65,
+          3
+        ]
+      ],
+      "rays": 510
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-west",
+      "b": "uw.c.connected.r4-city-core-east",
+      "kind": "actual-split-crossing",
+      "receipt": "r4/city-split/audit.json",
+      "route": [
+        [
+          31.35,
+          32.65,
+          6
+        ],
+        [
+          34.65,
+          32.65,
+          6
+        ],
+        [
+          31.35,
+          32.65,
+          6
+        ]
+      ],
+      "rays": 510
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-west",
+      "b": "uw.c.connected.r4-city-core-east",
+      "kind": "actual-split-crossing",
+      "receipt": "r4/city-split/audit.json",
+      "route": [
+        [
+          31.35,
+          14.5,
+          0
+        ],
+        [
+          34.65,
+          14.5,
+          0
+        ],
+        [
+          31.35,
+          14.5,
+          0
+        ]
+      ],
+      "rays": 510
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-west",
+      "b": "uw.c.connected.r4-city-core-east",
+      "kind": "actual-split-crossing",
+      "receipt": "r4/city-split/audit.json",
+      "route": [
+        [
+          31.35,
+          30.5,
+          3
+        ],
+        [
+          34.65,
+          30.5,
+          3
+        ],
+        [
+          31.35,
+          30.5,
+          3
+        ]
+      ],
+      "rays": 510
+    },
+    {
+      "a": "uw.c.connected.r4-city-core-west",
+      "b": "uw.c.connected.r4-city-core-east",
+      "kind": "actual-split-crossing",
+      "receipt": "r4/city-split/audit.json",
+      "route": [
+        [
+          31.35,
+          46.5,
+          6
+        ],
+        [
+          34.65,
+          46.5,
+          6
+        ],
+        [
+          31.35,
+          46.5,
+          6
+        ]
+      ],
+      "rays": 510
+    }
+  ],
+  "scope": "local verified geometry; no runtime grant"
+}

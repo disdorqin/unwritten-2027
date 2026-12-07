@@ -1,0 +1,30 @@
+{
+  "key": "42eb3be336a860914ea49ed4b2a57b29a3762ffc4caef26525b795d6cbd4fdb5",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/ceiling-lod0-27a83f25f442.glb": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/ceiling.collider.json": "1556fcce2b1a97fb52444a88d86ed196380d84dab3748f40cfa8746f85b01fa2",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/floor-lod0-09f237f64720.glb": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/floor.collider.json": "3753aa650b234e4bac9054408c043701d0e1310a3ca8ab3c986768651aa2d412",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/lamps-lod0-7e2eb699341c.glb": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/lamps-lod1-12e83a6055ca.glb": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/lamps.collider.json": "1b110b7323217d9884c23ac1ce94dcafc17ee59b2f2ed6e71677a044b997e67d",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/relic-vault-lod0-3348ff96e3c3.glb": "3348ff96e3c37c15b0efb2d43a16a22aac38dfb92e9925546dc7103a2f1c292d",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/relic-vault.collider.json": "f7609ec73a746e6a55748f66d539d8fd885fb7d8e5c7719e2b2b50b97145aa17",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/relic-wall-lod0-ea59f3fa58df.glb": "ea59f3fa58dffc967de5c388873c244775bb2e342af5412eb7536edbd4832886",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/relic-wall.collider.json": "eeee9bfd089650cd19ed0669eb2b353588dce389e6fc0d979737ed59ff461858",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/wall-E-lod0-1d953750d6ce.glb": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/wall-E.collider.json": "6f2810f26f471f08c8d96070f891ad0264fda46100dbaae051de950626b29c0f",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/wall-N-lod0-796036f8f4e5.glb": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/wall-N.collider.json": "6932fc348d38a84326fa3d5a0deeea5dedd2075124b9976a2c94da53189a3ffd",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/wall-S-lod0-50d70e526dda.glb": "50d70e526ddaea1ddd073c252e7246f28fbd50b0a6d8f59ea0742b4e545c8255",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/wall-S.collider.json": "385c1c234b746bd5704efb9a1ab5fcf5304e6d16d4f197411b0925b491dc67fb",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/wall-W-lod0-f78a05dacace.glb": "f78a05dacaced00d7e3857c46b191a7c8d7fd012dfa0376fd3a30e2a78ea241f",
+    "public/models/world-v4/underground/native-fusion/r2-palace-treasury-0-1/wall-W.collider.json": "4e0e668d15baf17ee8684cf47d3f697bc3b3fbcf130d7f3a6bf8c5a57b5fd1c2",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json": "56d1473a09909fb59844d0538e9bc4f8f0e4c4ba0e1449c365e6691742b7030f",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json": "008a476b224c79973064cc08c64916b0361a65f0d647f8c19871a18bd42c1959",
+    "public/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb": "ec4ff83d95ae4eb10f758e5e61102037931d0447c0e18896b84687322e585880",
+    "public/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking.collider.json": "74766813f9cbbf7785f1ba8958ec1fe00cfa091b4df53f4b5f208ef4d333960d"
+  }
+}

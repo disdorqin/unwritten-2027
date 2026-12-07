@@ -1,0 +1,70 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 0,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 0,
+    "byType": {},
+    "failed": 0
+  },
+  "regions": {
+    "iron-brace": [
+      "uw.c.native-fusion.c03-crystal-east-shared-cap.shell.iron-brace.i00"
+    ],
+    "rock-bulkhead": [
+      "uw.c.native-fusion.c03-crystal-east-shared-cap.shell.rock-bulkhead.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "iron-brace",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/iron-brace-lod0-fd50c8c36a7e.glb",
+          "file": "iron-brace-lod0-fd50c8c36a7e.glb",
+          "sha256": "fd50c8c36a7e4cd0d3984ccfb370905cf868d7b20b7f27fa10289e3ff2dd64c1",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6180
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/iron-brace-lod0-fd50c8c36a7e.glb",
+          "file": "iron-brace-lod0-fd50c8c36a7e.glb",
+          "sha256": "fd50c8c36a7e4cd0d3984ccfb370905cf868d7b20b7f27fa10289e3ff2dd64c1",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6180
+        }
+      ]
+    },
+    {
+      "region": "rock-bulkhead",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/rock-bulkhead-lod0-182ec3dd5115.glb",
+          "file": "rock-bulkhead-lod0-182ec3dd5115.glb",
+          "sha256": "182ec3dd51156fd45c23fb426b5cce7ea01fa7e405f9813ebddc3b9e78c73cd0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3228
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/rock-bulkhead-lod0-182ec3dd5115.glb",
+          "file": "rock-bulkhead-lod0-182ec3dd5115.glb",
+          "sha256": "182ec3dd51156fd45c23fb426b5cce7ea01fa7e405f9813ebddc3b9e78c73cd0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3228
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

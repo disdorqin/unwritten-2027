@@ -1,0 +1,557 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.underground.warrior-terraces",
+  "domainId": "underground/warrior-city",
+  "bounds": {
+    "min": [
+      -0.24,
+      -0.25,
+      -0.22
+    ],
+    "max": [
+      66.24,
+      48.25,
+      14.4
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-terraces.city-ceiling",
+      "owner": "C",
+      "revision": "d7205a17dbe07270",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-terraces/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "city-ceiling-lod0-d7205a17dbe0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "city-ceiling-lod0-d7205a17dbe0.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            14.0
+          ],
+          "max": [
+            64.0,
+            48.0,
+            14.4
+          ]
+        }
+      },
+      "collision": {
+        "uri": "city-ceiling.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-terraces.city-gate",
+      "owner": "C",
+      "revision": "013a31474adc8700",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-terraces/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "city-gate-lod0-013a31474adc.glb"
+          },
+          {
+            "level": 1,
+            "uri": "city-gate-lod1-c815b64cf168.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            16.71,
+            0.25,
+            0.0
+          ],
+          "max": [
+            24.29,
+            1.35,
+            6.8
+          ]
+        }
+      },
+      "collision": {
+        "uri": "city-gate.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-terraces.city-shell",
+      "owner": "C",
+      "revision": "9b30637bdd880fa5",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-terraces/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "city-shell-lod0-9b30637bdd88.glb"
+          },
+          {
+            "level": 1,
+            "uri": "city-shell-lod0-9b30637bdd88.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            -0.24,
+            -0.25,
+            0.0
+          ],
+          "max": [
+            66.24,
+            48.25,
+            14.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "city-shell.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-terraces.stairs-1",
+      "owner": "C",
+      "revision": "d8616e1de7cff47f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-terraces/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "stairs-1-lod0-d8616e1de7cf.glb"
+          },
+          {
+            "level": 1,
+            "uri": "stairs-1-lod0-d8616e1de7cf.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            18.97,
+            10.6,
+            -0.00333
+          ],
+          "max": [
+            22.03,
+            16.0,
+            3.92
+          ]
+        }
+      },
+      "collision": {
+        "uri": "stairs-1.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-terraces.stairs-2",
+      "owner": "C",
+      "revision": "e80565f48fdaad0c",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-terraces/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "stairs-2-lod0-e80565f48fda.glb"
+          },
+          {
+            "level": 1,
+            "uri": "stairs-2-lod0-e80565f48fda.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            18.97,
+            26.6,
+            2.99667
+          ],
+          "max": [
+            22.03,
+            32.0,
+            6.92
+          ]
+        }
+      },
+      "collision": {
+        "uri": "stairs-2.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-terraces.terrace-1",
+      "owner": "C",
+      "revision": "d96c867d9293cf6c",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-terraces/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "terrace-1-lod0-d96c867d9293.glb"
+          },
+          {
+            "level": 1,
+            "uri": "terrace-1-lod1-211f499c8ef1.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            66.0,
+            16.14,
+            13.89
+          ]
+        }
+      },
+      "collision": {
+        "uri": "terrace-1.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-terraces.terrace-2",
+      "owner": "C",
+      "revision": "ce3f2cd239308e1b",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-terraces/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "terrace-2-lod0-ce3f2cd23930.glb"
+          },
+          {
+            "level": 1,
+            "uri": "terrace-2-lod1-290cf96c7419.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            16.0,
+            2.78
+          ],
+          "max": [
+            66.0,
+            32.14,
+            13.89
+          ]
+        }
+      },
+      "collision": {
+        "uri": "terrace-2.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.warrior-terraces.terrace-3",
+      "owner": "C",
+      "revision": "9f80597ffba0f236",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/warrior-terraces/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "terrace-3-lod0-9f80597ffba0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "terrace-3-lod1-8f06bb10d1d6.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            32.0,
+            5.78
+          ],
+          "max": [
+            66.0,
+            48.0,
+            13.89
+          ]
+        }
+      },
+      "collision": {
+        "uri": "terrace-3.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.underground.warrior-terraces.city-ceiling.i00",
+      "assetId": "uw.c.underground.warrior-terraces.city-ceiling",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-terraces",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.warrior-terraces.city-gate.i00",
+      "assetId": "uw.c.underground.warrior-terraces.city-gate",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-terraces",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.warrior-terraces.city-shell.i00",
+      "assetId": "uw.c.underground.warrior-terraces.city-shell",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-terraces",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.warrior-terraces.stairs-1.i00",
+      "assetId": "uw.c.underground.warrior-terraces.stairs-1",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-terraces",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.warrior-terraces.stairs-2.i00",
+      "assetId": "uw.c.underground.warrior-terraces.stairs-2",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-terraces",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.warrior-terraces.terrace-1.i00",
+      "assetId": "uw.c.underground.warrior-terraces.terrace-1",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-terraces",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.warrior-terraces.terrace-2.i00",
+      "assetId": "uw.c.underground.warrior-terraces.terrace-2",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-terraces",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.warrior-terraces.terrace-3.i00",
+      "assetId": "uw.c.underground.warrior-terraces.terrace-3",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.underground.warrior-terraces",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

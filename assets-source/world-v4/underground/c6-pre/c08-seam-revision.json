@@ -1,0 +1,2987 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceReceiptSha256": "b32ae65b95dd44b98bd17100b93841c596f602ff85ad03ce4c46f27d12fc0296",
+  "groups": [
+    {
+      "group": "river",
+      "domainId": "underground/mine-2",
+      "oldFrame": {
+        "rotation": [
+          [
+            -0.20612852522940536,
+            0.9785249261448328,
+            0.0
+          ],
+          [
+            -0.9785249261448328,
+            -0.20612852522940536,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation": [
+          5.528569570846008,
+          149.48246768029452,
+          -140.0
+        ]
+      },
+      "sourcePatch": {
+        "pack": "c08-river-source-jamb-r2",
+        "manifest": "public/models/world-v4/underground/native-fusion/c08-river-source-jamb-r2/c08-river-source-jamb-r2.candidate.chunk.json",
+        "manifestSha256": "2efb6faa46360273e4e7097bb05b6c752e15cd30d6ab97758e5cdf01d593ed13",
+        "dependencies": {
+          "/models/world-v4/underground/native-fusion/c08-river-source-jamb-r2/jambs.collider.v2.json": {
+            "kind": "S",
+            "sha256": "f8a6e6998533a0eb1d5d228069dc95f5025120365cf82f18e669b2764cef115e",
+            "bytes": 1934
+          },
+          "/models/world-v4/underground/native-fusion/c08-river-source-jamb-r2/jambs-lod0-c3840721801a.glb": {
+            "kind": "V",
+            "sha256": "c3840721801a413bf1c0c940668fee625f03f3dbde05f7860519438287e6b0ee",
+            "bytes": 17944
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+            "kind": "V",
+            "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+            "bytes": 379110
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+            "kind": "V",
+            "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+            "bytes": 39680
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+            "kind": "V",
+            "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+            "bytes": 588001
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png": {
+            "kind": "V",
+            "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+            "bytes": 361441
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png": {
+            "kind": "V",
+            "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+            "bytes": 154031
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png": {
+            "kind": "V",
+            "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+            "bytes": 419682
+          },
+          "/models/world-v4/underground/native-fusion/c08-river-source-jamb-r2/rail-remnants.collider.v2.json": {
+            "kind": "S",
+            "sha256": "611af5487063e3fa0b5d7ed6e2ae474714c7dc6afbf76982cd9eb6752c61e492",
+            "bytes": 597
+          },
+          "/models/world-v4/underground/native-fusion/c08-river-source-jamb-r2/rail-remnants-lod0-1f4011522f3b.glb": {
+            "kind": "V",
+            "sha256": "1f4011522f3b7f8467bf5816f68a15aea026021e462db174b5f8f3976e7141ee",
+            "bytes": 3796
+          }
+        },
+        "oldOrigin": [
+          55.0,
+          140.0,
+          0.0
+        ],
+        "sourceReplacement": [
+          {
+            "sourceId": "bypass-east/wall/6523",
+            "original": {
+              "min": [
+                55,
+                137.5999999999999,
+                0
+              ],
+              "max": [
+                55.64,
+                139.2399999999999,
+                1.04
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  55.0,
+                  137.5999999999999,
+                  0.0
+                ],
+                "max": [
+                  55.64,
+                  138.3,
+                  1.04
+                ]
+              }
+            ],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "bypass-east/wall/6524",
+            "original": {
+              "min": [
+                55,
+                137.5999999999999,
+                1
+              ],
+              "max": [
+                55.64,
+                139.2399999999999,
+                2.04
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  55.0,
+                  137.5999999999999,
+                  1.0
+                ],
+                "max": [
+                  55.64,
+                  138.3,
+                  2.04
+                ]
+              }
+            ],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "bypass-east/wall/6525",
+            "original": {
+              "min": [
+                55,
+                137.5999999999999,
+                2
+              ],
+              "max": [
+                55.64,
+                139.2399999999999,
+                3.04
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  55.0,
+                  137.5999999999999,
+                  2.0
+                ],
+                "max": [
+                  55.64,
+                  138.3,
+                  3.04
+                ]
+              }
+            ],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "bypass-east/wall/6526",
+            "original": {
+              "min": [
+                55,
+                137.5999999999999,
+                3
+              ],
+              "max": [
+                55.64,
+                139.2399999999999,
+                4.04
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  55.0,
+                  137.5999999999999,
+                  3.0
+                ],
+                "max": [
+                  55.64,
+                  138.3,
+                  4.04
+                ]
+              },
+              {
+                "min": [
+                  55.0,
+                  138.3,
+                  3.5
+                ],
+                "max": [
+                  55.64,
+                  139.2399999999999,
+                  4.04
+                ]
+              }
+            ],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "bypass-east/wall/6530",
+            "original": {
+              "min": [
+                55,
+                139.1999999999999,
+                0
+              ],
+              "max": [
+                55.64,
+                140.8399999999999,
+                1.04
+              ]
+            },
+            "fragments": [],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "bypass-east/wall/6531",
+            "original": {
+              "min": [
+                55,
+                139.1999999999999,
+                1
+              ],
+              "max": [
+                55.64,
+                140.8399999999999,
+                2.04
+              ]
+            },
+            "fragments": [],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "bypass-east/wall/6532",
+            "original": {
+              "min": [
+                55,
+                139.1999999999999,
+                2
+              ],
+              "max": [
+                55.64,
+                140.8399999999999,
+                3.04
+              ]
+            },
+            "fragments": [],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "bypass-east/wall/6533",
+            "original": {
+              "min": [
+                55,
+                139.1999999999999,
+                3
+              ],
+              "max": [
+                55.64,
+                140.8399999999999,
+                4.04
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  55.0,
+                  139.1999999999999,
+                  3.5
+                ],
+                "max": [
+                  55.64,
+                  140.8399999999999,
+                  4.04
+                ]
+              }
+            ],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "bypass-east/wall/6537",
+            "original": {
+              "min": [
+                55,
+                140.7999999999999,
+                0
+              ],
+              "max": [
+                55.64,
+                142.43999999999988,
+                1.04
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  55.0,
+                  141.7,
+                  0.0
+                ],
+                "max": [
+                  55.64,
+                  142.43999999999988,
+                  1.04
+                ]
+              }
+            ],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "bypass-east/wall/6538",
+            "original": {
+              "min": [
+                55,
+                140.7999999999999,
+                1
+              ],
+              "max": [
+                55.64,
+                142.43999999999988,
+                2.04
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  55.0,
+                  141.7,
+                  1.0
+                ],
+                "max": [
+                  55.64,
+                  142.43999999999988,
+                  2.04
+                ]
+              }
+            ],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "bypass-east/wall/6539",
+            "original": {
+              "min": [
+                55,
+                140.7999999999999,
+                2
+              ],
+              "max": [
+                55.64,
+                142.43999999999988,
+                3.04
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  55.0,
+                  141.7,
+                  2.0
+                ],
+                "max": [
+                  55.64,
+                  142.43999999999988,
+                  3.04
+                ]
+              }
+            ],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "bypass-east/wall/6540",
+            "original": {
+              "min": [
+                55,
+                140.7999999999999,
+                3
+              ],
+              "max": [
+                55.64,
+                142.43999999999988,
+                4.04
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  55.0,
+                  141.7,
+                  3.0
+                ],
+                "max": [
+                  55.64,
+                  142.43999999999988,
+                  4.04
+                ]
+              },
+              {
+                "min": [
+                  55.0,
+                  140.7999999999999,
+                  3.5
+                ],
+                "max": [
+                  55.64,
+                  141.7,
+                  4.04
+                ]
+              }
+            ],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "second-mine/dry-bypass/east-post/138.5",
+            "original": {
+              "min": [
+                54.529999999999994,
+                138.41,
+                0
+              ],
+              "max": [
+                54.71,
+                138.59,
+                1.3
+              ]
+            },
+            "fragments": [],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "second-mine/dry-bypass/east-rail/138.5",
+            "original": {
+              "min": [
+                54.544999999999995,
+                137.725,
+                1.075
+              ],
+              "max": [
+                54.695,
+                139.275,
+                1.2249999999999999
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  54.544999999999995,
+                  137.725,
+                  1.075
+                ],
+                "max": [
+                  54.695,
+                  138.3,
+                  1.2249999999999999
+                ]
+              }
+            ],
+            "solid": false,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "second-mine/dry-bypass/east-post/140",
+            "original": {
+              "min": [
+                54.529999999999994,
+                139.91,
+                0
+              ],
+              "max": [
+                54.71,
+                140.09,
+                1.3
+              ]
+            },
+            "fragments": [],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "second-mine/dry-bypass/east-rail/140",
+            "original": {
+              "min": [
+                54.544999999999995,
+                139.225,
+                1.075
+              ],
+              "max": [
+                54.695,
+                140.775,
+                1.2249999999999999
+              ]
+            },
+            "fragments": [],
+            "solid": false,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "second-mine/dry-bypass/east-post/141.5",
+            "original": {
+              "min": [
+                54.529999999999994,
+                141.41,
+                0
+              ],
+              "max": [
+                54.71,
+                141.59,
+                1.3
+              ]
+            },
+            "fragments": [],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "second-mine/dry-bypass/east-rail/141.5",
+            "original": {
+              "min": [
+                54.544999999999995,
+                140.725,
+                1.075
+              ],
+              "max": [
+                54.695,
+                142.275,
+                1.2249999999999999
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  54.544999999999995,
+                  141.7,
+                  1.075
+                ],
+                "max": [
+                  54.695,
+                  142.275,
+                  1.2249999999999999
+                ]
+              }
+            ],
+            "solid": false,
+            "retainedOverheadBlocker": true
+          }
+        ],
+        "cut": {
+          "min": [
+            54.4,
+            138.3,
+            -0.01
+          ],
+          "max": [
+            56.5,
+            141.7,
+            3.5
+          ]
+        },
+        "oldDefaultClosed": true,
+        "selectors": [
+          {
+            "meshName": "town-c2-r30-enclosure/single-static-batch",
+            "meshIndex": 0,
+            "instanceId": 6523,
+            "matrix": [
+              0.6399999856948853,
+              0,
+              0,
+              0,
+              0,
+              1.0399999618530273,
+              0,
+              0,
+              0,
+              0,
+              1.6399999856948853,
+              0,
+              55.31999969482422,
+              0.5199999809265137,
+              -138.4199981689453,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.999999701976776,
+                137.59999817609787,
+                0
+              ],
+              "max": [
+                55.63999968767166,
+                139.23999816179276,
+                1.0399999618530273
+              ]
+            },
+            "sourceId": "bypass-east/wall/6523",
+            "triangleCount": 12,
+            "triangleSha256": "fd9e3ab2df4cda81893afbb2cb6ae26a9e5a4c42d7eff631c168d7fb43cf23e3",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "town-c2-r30-enclosure/single-static-batch",
+            "meshIndex": 0,
+            "instanceId": 6524,
+            "matrix": [
+              0.6399999856948853,
+              0,
+              0,
+              0,
+              0,
+              1.0399999618530273,
+              0,
+              0,
+              0,
+              0,
+              1.6399999856948853,
+              0,
+              55.31999969482422,
+              1.5199999809265137,
+              -138.4199981689453,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.999999701976776,
+                137.59999817609787,
+                1
+              ],
+              "max": [
+                55.63999968767166,
+                139.23999816179276,
+                2.0399999618530273
+              ]
+            },
+            "sourceId": "bypass-east/wall/6524",
+            "triangleCount": 12,
+            "triangleSha256": "2fc3e444c8e86778044cd2036839f79d98e38d8b60ef59aee295f69615ac4cb3",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "town-c2-r30-enclosure/single-static-batch",
+            "meshIndex": 0,
+            "instanceId": 6525,
+            "matrix": [
+              0.6399999856948853,
+              0,
+              0,
+              0,
+              0,
+              1.0399999618530273,
+              0,
+              0,
+              0,
+              0,
+              1.6399999856948853,
+              0,
+              55.31999969482422,
+              2.5199999809265137,
+              -138.4199981689453,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.999999701976776,
+                137.59999817609787,
+                2
+              ],
+              "max": [
+                55.63999968767166,
+                139.23999816179276,
+                3.0399999618530273
+              ]
+            },
+            "sourceId": "bypass-east/wall/6525",
+            "triangleCount": 12,
+            "triangleSha256": "aa4aa88c65774a53a1985716194f59c50562b50cbb8bbb5af1a1815a6e72437f",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "town-c2-r30-enclosure/single-static-batch",
+            "meshIndex": 0,
+            "instanceId": 6526,
+            "matrix": [
+              0.6399999856948853,
+              0,
+              0,
+              0,
+              0,
+              1.0399999618530273,
+              0,
+              0,
+              0,
+              0,
+              1.6399999856948853,
+              0,
+              55.31999969482422,
+              3.5199999809265137,
+              -138.4199981689453,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.999999701976776,
+                137.59999817609787,
+                3
+              ],
+              "max": [
+                55.63999968767166,
+                139.23999816179276,
+                4.039999961853027
+              ]
+            },
+            "sourceId": "bypass-east/wall/6526",
+            "triangleCount": 12,
+            "triangleSha256": "f7f3b83761f849efac162feaaa0db2797a44e98f4c8b63d858dc9299ee6a3b9e",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "town-c2-r30-enclosure/single-static-batch",
+            "meshIndex": 0,
+            "instanceId": 6530,
+            "matrix": [
+              0.6399999856948853,
+              0,
+              0,
+              0,
+              0,
+              1.0399999618530273,
+              0,
+              0,
+              0,
+              0,
+              1.6399999856948853,
+              0,
+              55.31999969482422,
+              0.5199999809265137,
+              -140.02000427246094,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.999999701976776,
+                139.2000042796135,
+                0
+              ],
+              "max": [
+                55.63999968767166,
+                140.84000426530838,
+                1.0399999618530273
+              ]
+            },
+            "sourceId": "bypass-east/wall/6530",
+            "triangleCount": 12,
+            "triangleSha256": "2bf02056a081950f37bcd792477d14284dbc825bbeb22554f6153c7ff18a3815",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "town-c2-r30-enclosure/single-static-batch",
+            "meshIndex": 0,
+            "instanceId": 6531,
+            "matrix": [
+              0.6399999856948853,
+              0,
+              0,
+              0,
+              0,
+              1.0399999618530273,
+              0,
+              0,
+              0,
+              0,
+              1.6399999856948853,
+              0,
+              55.31999969482422,
+              1.5199999809265137,
+              -140.02000427246094,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.999999701976776,
+                139.2000042796135,
+                1
+              ],
+              "max": [
+                55.63999968767166,
+                140.84000426530838,
+                2.0399999618530273
+              ]
+            },
+            "sourceId": "bypass-east/wall/6531",
+            "triangleCount": 12,
+            "triangleSha256": "9db09686549475b9d5c118aeeb50282e6ee02a7a18b8c455f963f74a8b607bda",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "town-c2-r30-enclosure/single-static-batch",
+            "meshIndex": 0,
+            "instanceId": 6532,
+            "matrix": [
+              0.6399999856948853,
+              0,
+              0,
+              0,
+              0,
+              1.0399999618530273,
+              0,
+              0,
+              0,
+              0,
+              1.6399999856948853,
+              0,
+              55.31999969482422,
+              2.5199999809265137,
+              -140.02000427246094,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.999999701976776,
+                139.2000042796135,
+                2
+              ],
+              "max": [
+                55.63999968767166,
+                140.84000426530838,
+                3.0399999618530273
+              ]
+            },
+            "sourceId": "bypass-east/wall/6532",
+            "triangleCount": 12,
+            "triangleSha256": "38e6cc7ba9f93b7d1d395db742e742406c70aba160afb8483e6bad2e66ade8ed",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "town-c2-r30-enclosure/single-static-batch",
+            "meshIndex": 0,
+            "instanceId": 6533,
+            "matrix": [
+              0.6399999856948853,
+              0,
+              0,
+              0,
+              0,
+              1.0399999618530273,
+              0,
+              0,
+              0,
+              0,
+              1.6399999856948853,
+              0,
+              55.31999969482422,
+              3.5199999809265137,
+              -140.02000427246094,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.999999701976776,
+                139.2000042796135,
+                3
+              ],
+              "max": [
+                55.63999968767166,
+                140.84000426530838,
+                4.039999961853027
+              ]
+            },
+            "sourceId": "bypass-east/wall/6533",
+            "triangleCount": 12,
+            "triangleSha256": "8c4f27e59edda2c0778559667552f55d061e4f71013d2e1d0c913a653621eafe",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "town-c2-r30-enclosure/single-static-batch",
+            "meshIndex": 0,
+            "instanceId": 6537,
+            "matrix": [
+              0.6399999856948853,
+              0,
+              0,
+              0,
+              0,
+              1.0399999618530273,
+              0,
+              0,
+              0,
+              0,
+              1.6399999856948853,
+              0,
+              55.31999969482422,
+              0.5199999809265137,
+              -141.6199951171875,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.999999701976776,
+                140.79999512434006,
+                0
+              ],
+              "max": [
+                55.63999968767166,
+                142.43999511003494,
+                1.0399999618530273
+              ]
+            },
+            "sourceId": "bypass-east/wall/6537",
+            "triangleCount": 12,
+            "triangleSha256": "f7b75c7b55416c81127d5b8854bdfa8e772c1aa0479a8fbd17344bd91497bc5f",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "town-c2-r30-enclosure/single-static-batch",
+            "meshIndex": 0,
+            "instanceId": 6538,
+            "matrix": [
+              0.6399999856948853,
+              0,
+              0,
+              0,
+              0,
+              1.0399999618530273,
+              0,
+              0,
+              0,
+              0,
+              1.6399999856948853,
+              0,
+              55.31999969482422,
+              1.5199999809265137,
+              -141.6199951171875,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.999999701976776,
+                140.79999512434006,
+                1
+              ],
+              "max": [
+                55.63999968767166,
+                142.43999511003494,
+                2.0399999618530273
+              ]
+            },
+            "sourceId": "bypass-east/wall/6538",
+            "triangleCount": 12,
+            "triangleSha256": "b166eaa2a88859ce65383469ca0cd59b6dc9b35b98577042f46b1b07606188ab",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "town-c2-r30-enclosure/single-static-batch",
+            "meshIndex": 0,
+            "instanceId": 6539,
+            "matrix": [
+              0.6399999856948853,
+              0,
+              0,
+              0,
+              0,
+              1.0399999618530273,
+              0,
+              0,
+              0,
+              0,
+              1.6399999856948853,
+              0,
+              55.31999969482422,
+              2.5199999809265137,
+              -141.6199951171875,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.999999701976776,
+                140.79999512434006,
+                2
+              ],
+              "max": [
+                55.63999968767166,
+                142.43999511003494,
+                3.0399999618530273
+              ]
+            },
+            "sourceId": "bypass-east/wall/6539",
+            "triangleCount": 12,
+            "triangleSha256": "9de03399d39fa5c7596f83940364c477de9174bbd37bd13028f0dc37b6b9f196",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "town-c2-r30-enclosure/single-static-batch",
+            "meshIndex": 0,
+            "instanceId": 6540,
+            "matrix": [
+              0.6399999856948853,
+              0,
+              0,
+              0,
+              0,
+              1.0399999618530273,
+              0,
+              0,
+              0,
+              0,
+              1.6399999856948853,
+              0,
+              55.31999969482422,
+              3.5199999809265137,
+              -141.6199951171875,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.999999701976776,
+                140.79999512434006,
+                3
+              ],
+              "max": [
+                55.63999968767166,
+                142.43999511003494,
+                4.039999961853027
+              ]
+            },
+            "sourceId": "bypass-east/wall/6540",
+            "triangleCount": 12,
+            "triangleSha256": "ed4951c07d06f63412f44de4391909f3d6ab36f1b06fda8881be712c220ed3d2",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "",
+            "meshIndex": 39,
+            "instanceId": 317,
+            "matrix": [
+              0.18000000715255737,
+              0,
+              0,
+              0,
+              0,
+              1.2999999523162842,
+              0,
+              0,
+              0,
+              0,
+              0.18000000715255737,
+              0,
+              54.619998931884766,
+              0.6499999761581421,
+              -138.5,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.52999892830849,
+                138.40999999642372,
+                0
+              ],
+              "max": [
+                54.709998935461044,
+                138.59000000357628,
+                1.2999999523162842
+              ]
+            },
+            "sourceId": "second-mine/dry-bypass/east-post/138.5",
+            "triangleCount": 12,
+            "triangleSha256": "c34d6b5702f742cd7c06556229ed1cb0b7de454832bebe3aa009b9106dccdc50",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "",
+            "meshIndex": 39,
+            "instanceId": 318,
+            "matrix": [
+              0.15000000596046448,
+              0,
+              0,
+              0,
+              0,
+              0.15000000596046448,
+              0,
+              0,
+              0,
+              0,
+              1.5499999523162842,
+              0,
+              54.619998931884766,
+              1.149999976158142,
+              -138.5,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.54499892890453,
+                137.72500002384186,
+                1.0749999731779099
+              ],
+              "max": [
+                54.694998934865,
+                139.27499997615814,
+                1.2249999791383743
+              ]
+            },
+            "sourceId": "second-mine/dry-bypass/east-rail/138.5",
+            "triangleCount": 12,
+            "triangleSha256": "60a55a6b31721d09728db0db6d5fd70c7dd9094082d272bf020cb92f1edc577f",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "",
+            "meshIndex": 39,
+            "instanceId": 321,
+            "matrix": [
+              0.18000000715255737,
+              0,
+              0,
+              0,
+              0,
+              1.2999999523162842,
+              0,
+              0,
+              0,
+              0,
+              0.18000000715255737,
+              0,
+              54.619998931884766,
+              0.6499999761581421,
+              -140,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.52999892830849,
+                139.90999999642372,
+                0
+              ],
+              "max": [
+                54.709998935461044,
+                140.09000000357628,
+                1.2999999523162842
+              ]
+            },
+            "sourceId": "second-mine/dry-bypass/east-post/140",
+            "triangleCount": 12,
+            "triangleSha256": "00e0a4ecee55257b4a2223c07053ee6247e53bb0093e37fa2738d4bd43b150a8",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "",
+            "meshIndex": 39,
+            "instanceId": 322,
+            "matrix": [
+              0.15000000596046448,
+              0,
+              0,
+              0,
+              0,
+              0.15000000596046448,
+              0,
+              0,
+              0,
+              0,
+              1.5499999523162842,
+              0,
+              54.619998931884766,
+              1.149999976158142,
+              -140,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.54499892890453,
+                139.22500002384186,
+                1.0749999731779099
+              ],
+              "max": [
+                54.694998934865,
+                140.77499997615814,
+                1.2249999791383743
+              ]
+            },
+            "sourceId": "second-mine/dry-bypass/east-rail/140",
+            "triangleCount": 12,
+            "triangleSha256": "0269e797f2d56049cf61b293f0846ae87ca050681d79bbb8116035cce47187e9",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "",
+            "meshIndex": 39,
+            "instanceId": 325,
+            "matrix": [
+              0.18000000715255737,
+              0,
+              0,
+              0,
+              0,
+              1.2999999523162842,
+              0,
+              0,
+              0,
+              0,
+              0.18000000715255737,
+              0,
+              54.619998931884766,
+              0.6499999761581421,
+              -141.5,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.52999892830849,
+                141.40999999642372,
+                0
+              ],
+              "max": [
+                54.709998935461044,
+                141.59000000357628,
+                1.2999999523162842
+              ]
+            },
+            "sourceId": "second-mine/dry-bypass/east-post/141.5",
+            "triangleCount": 12,
+            "triangleSha256": "734d5f5b46248c8649a5b90a4e37ad6173030495255899caf0c911d3e9ea03e8",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "",
+            "meshIndex": 39,
+            "instanceId": 326,
+            "matrix": [
+              0.15000000596046448,
+              0,
+              0,
+              0,
+              0,
+              0.15000000596046448,
+              0,
+              0,
+              0,
+              0,
+              1.5499999523162842,
+              0,
+              54.619998931884766,
+              1.149999976158142,
+              -141.5,
+              1
+            ],
+            "bounds": {
+              "min": [
+                54.54499892890453,
+                140.72500002384186,
+                1.0749999731779099
+              ],
+              "max": [
+                54.694998934865,
+                142.27499997615814,
+                1.2249999791383743
+              ]
+            },
+            "sourceId": "second-mine/dry-bypass/east-rail/141.5",
+            "triangleCount": 12,
+            "triangleSha256": "4a2b7947336f79ce1bc4c6d743abcc448954452d6ba832d7928d82bc81dd7838",
+            "exactCuboid": true
+          }
+        ]
+      },
+      "connector": {
+        "pack": "r4-legacy-bridge-river-0",
+        "manifest": "public/models/world-v4/underground/native-fusion/r4-legacy-bridge-river-0/r4-legacy-bridge-river-0.c08-candidate.chunk.json",
+        "manifestSha256": "4ac9e83555b426c7d6364122901699f5773cae5a74a9da9ea517644b0ff53f8b",
+        "dependencies": {
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-river-0/floor.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "d885cce9c19149f78cbe1702e1335fb5336f4d79fd91742bebe6caf6ef45cb01",
+            "bytes": 421
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-river-0/floor-lod0-d81995602f41.glb": {
+            "kind": "V",
+            "sha256": "d81995602f41710ce6d3284c5a94ce970159b4892bc6f57694a644667103b567",
+            "bytes": 3280
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png": {
+            "kind": "V",
+            "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+            "bytes": 361441
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png": {
+            "kind": "V",
+            "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+            "bytes": 154031
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png": {
+            "kind": "V",
+            "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+            "bytes": 419682
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-river-0/lamps.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "de4578d03da29bee51e08b4cc2a21cf26667a11370176c879295147b044a619c",
+            "bytes": 264
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-river-0/lamps-lod0-aa9e2f1d4056.glb": {
+            "kind": "V",
+            "sha256": "aa9e2f1d40560faa43406c09887ac02fa83509407757301a0c9b1a7bde70a180",
+            "bytes": 9584
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-river-0/lamps-lod1-43d25589109f.glb": {
+            "kind": "V",
+            "sha256": "43d25589109faf0e2d6f18acc28e009c9975c399bfc6f8cd9613043a71fb5c6c",
+            "bytes": 5000
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-river-0/ribs.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "dada5e84abc23d9c9b7bcc2d0d95e50ac6dc0e85fbd7a3dc36f2c8b60735d433",
+            "bytes": 2628
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-river-0/ribs-lod0-bca3bd72ff5e.glb": {
+            "kind": "V",
+            "sha256": "bca3bd72ff5ee4731c8f85f29c19aabfe93551746ee183b0e89d078376c29fe7",
+            "bytes": 22388
+          },
+          "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png": {
+            "kind": "V",
+            "sha256": "7fc9ae1d292de28926e85c3cef5954708c98372f603655594c65112f1c2e277d",
+            "bytes": 279484
+          },
+          "/models/world-v4/underground/native-materials/T_VK_Wood_R.png": {
+            "kind": "V",
+            "sha256": "525a1f43586355686f530ab0474a9ca28b1e3b62da44f3b583e7d80d90861ffb",
+            "bytes": 98244
+          },
+          "/models/world-v4/underground/native-materials/T_VK_Wood_N.png": {
+            "kind": "V",
+            "sha256": "897eaf05ad8fde3c2e75345669f5b3153d37fec08815682e3c9dd171d44d17cb",
+            "bytes": 321174
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-river-0/roof.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "884da8c8fcfc9027686f6e2c22d04f87fe8544c7b18164b9ce0bc9634bd14347",
+            "bytes": 421
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-river-0/roof-lod0-eb684ddd93e0.glb": {
+            "kind": "V",
+            "sha256": "eb684ddd93e0188b3e3936b09cfbb319178b147ecc15d9971488151c77473a21",
+            "bytes": 3284
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+            "kind": "V",
+            "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+            "bytes": 379110
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+            "kind": "V",
+            "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+            "bytes": 39680
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+            "kind": "V",
+            "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+            "bytes": 588001
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-river-0/walls.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "455a070f2963bb9d020b62958717b4662b3799b868f8114d76dfd72741c12aa4",
+            "bytes": 573
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-river-0/walls-lod0-d1cd1219943a.glb": {
+            "kind": "V",
+            "sha256": "d1cd1219943a79d64f839f9f6ecd6456e650a7aa9e8240bebfa2eb691a62f21e",
+            "bytes": 4468
+          }
+        },
+        "reuse": true,
+        "oldOrigin": [
+          55.0,
+          140.0,
+          0.0
+        ]
+      },
+      "existingNewMouth": {
+        "chunkId": "uw.c.connected.r3-river-west-depot",
+        "oldPack": "r3-river-west-depot",
+        "newPack": "r4-legacy-mouth-river",
+        "localOffset": [
+          -96,
+          0,
+          0
+        ]
+      },
+      "mouthManifest": {
+        "pack": "r4-legacy-mouth-river",
+        "manifest": "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/r4-legacy-mouth-river.c08-candidate.chunk.json",
+        "manifestSha256": "a74e23d1f690f32f75ebcdbb3e6bbea902839c57be604a9bfc05969bd338c9f3",
+        "dependencies": {
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/ceiling.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "7dc288e65382fed21be69a3d555a555893387f967a0e8821db7bde5498eaca8e",
+            "bytes": 2722
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/ceiling-lod0-e562aa9b2ef7.glb": {
+            "kind": "V",
+            "sha256": "e562aa9b2ef70f3fdf7eec2a354885687a2adf3142713e6277dad6fe3072ce18",
+            "bytes": 21284
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+            "kind": "V",
+            "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+            "bytes": 379110
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+            "kind": "V",
+            "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+            "bytes": 39680
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+            "kind": "V",
+            "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+            "bytes": 588001
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/fixtures.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "a9f41a78878dd4b1fb5f9b4788f4e372ea3370065bdff20c04e56aad05826caf",
+            "bytes": 1883
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/fixtures-lod0-8085a26f7f87.glb": {
+            "kind": "V",
+            "sha256": "8085a26f7f8701055187587e3a3ea6987c4f125a74ba6c8333e32c65ef8e550d",
+            "bytes": 14004
+          },
+          "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png": {
+            "kind": "V",
+            "sha256": "7fc9ae1d292de28926e85c3cef5954708c98372f603655594c65112f1c2e277d",
+            "bytes": 279484
+          },
+          "/models/world-v4/underground/native-materials/T_VK_Wood_R.png": {
+            "kind": "V",
+            "sha256": "525a1f43586355686f530ab0474a9ca28b1e3b62da44f3b583e7d80d90861ffb",
+            "bytes": 98244
+          },
+          "/models/world-v4/underground/native-materials/T_VK_Wood_N.png": {
+            "kind": "V",
+            "sha256": "897eaf05ad8fde3c2e75345669f5b3153d37fec08815682e3c9dd171d44d17cb",
+            "bytes": 321174
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/floor.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "4d0f19f39eeb4979b5dc1349e7c326bf205f4f3ee03268e853fc5cdc9475254d",
+            "bytes": 418
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/floor-lod0-bde7bf9215e3.glb": {
+            "kind": "V",
+            "sha256": "bde7bf9215e35598c4221b11d004345327cd934f302879116265f1a9c930286c",
+            "bytes": 3284
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png": {
+            "kind": "V",
+            "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+            "bytes": 361441
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png": {
+            "kind": "V",
+            "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+            "bytes": 154031
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png": {
+            "kind": "V",
+            "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+            "bytes": 419682
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/lamps.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "7e997272351fb81e4709f6703915e428b4f32853343f4adb7d19502d78037488",
+            "bytes": 261
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/lamps-lod0-7e2eb699341c.glb": {
+            "kind": "V",
+            "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+            "bytes": 11968
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/lamps-lod1-12e83a6055ca.glb": {
+            "kind": "V",
+            "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+            "bytes": 6192
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/wall-E.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "4d835d6adc17b176bd7e78f8aaaf5a439e7a3d361170cd46776688b22d0ed6cc",
+            "bytes": 1048
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/wall-E-lod0-ad8aab9239c3.glb": {
+            "kind": "V",
+            "sha256": "ad8aab9239c39ae5a3222a13445ff022b932dcfaadfd72bdd0f87410ad8d54c5",
+            "bytes": 9664
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/wall-N.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "6d541308a2ec137470af6260d756bad08032c43208b0ba9c6e5556b49751f776",
+            "bytes": 1048
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/wall-N-lod0-13d03786474c.glb": {
+            "kind": "V",
+            "sha256": "13d03786474cb50b003d2abee6ba056afc7272fc7ad4f1a91e1162a3c50f45a3",
+            "bytes": 9664
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/wall-S.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "89cc931be98ade63fefbf14694294de6c4064df44337853a566c2383e37e8950",
+            "bytes": 417
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/wall-S-lod0-9771701c76e3.glb": {
+            "kind": "V",
+            "sha256": "9771701c76e3737c34645f44b012892800fbdcdfd50ff12a3132f94f446d064f",
+            "bytes": 3264
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/wall-W.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "ddafbfb47a4bffdb9a5050796fddb9caa3ae9ca1a3c12e2a7fe316368e2866a8",
+            "bytes": 729
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/wall-W-lod0-9782af1a2b63.glb": {
+            "kind": "V",
+            "sha256": "9782af1a2b63754bb9fe6725399d300d5b609a92e5f6ef0ad742eaf26b75192b",
+            "bytes": 5688
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/workroom-partition.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "33401eb997ee755263b1e84dd55c70e590bd6d21e62b7b4da5ec14df2f80491c",
+            "bytes": 899
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-river/workroom-partition-lod0-0915e60ba680.glb": {
+            "kind": "V",
+            "sha256": "0915e60ba680d37d890ec93d4980e7f82f6f1ba6e2c6cfe9b2c8d77ce6b132d5",
+            "bytes": 6880
+          },
+          "/models/world-v4/underground/c6-pre/collision/5f5cff7d8575c85f7cbc0be7b0799068a02d590f6c56f635bdabc8d4b032decc.json": {
+            "kind": "S",
+            "sha256": "5f5cff7d8575c85f7cbc0be7b0799068a02d590f6c56f635bdabc8d4b032decc",
+            "bytes": 442
+          },
+          "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb": {
+            "kind": "V",
+            "sha256": "edf4c6528b93b1461536c9418752e723faa2489718d7d3303edd92528bc54469",
+            "bytes": 25248
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveTop_BC.png": {
+            "kind": "V",
+            "sha256": "d1be0103fff876115f67f799c6570f6c36e264862007b09bf2b873a1117cdb68",
+            "bytes": 424517
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveTop_R.png": {
+            "kind": "V",
+            "sha256": "59a1354aaa70925f21a960e939809f0e7be7c4995adeda7db77c2aad97855608",
+            "bytes": 266462
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveTop_N.png": {
+            "kind": "V",
+            "sha256": "ce11410ff273cde9b288a7182ae38928a774ad71e73d5bf63135ba465c0451c0",
+            "bytes": 664062
+          },
+          "/models/world-v4/underground/c6-pre/collision/26a6617021ac8157b4315c7e3f3e4e0709d815cb216375a98cc03d711faa7fe4.json": {
+            "kind": "S",
+            "sha256": "26a6617021ac8157b4315c7e3f3e4e0709d815cb216375a98cc03d711faa7fe4",
+            "bytes": 443
+          },
+          "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a-251769eb0e3d.glb": {
+            "kind": "V",
+            "sha256": "251769eb0e3d0076d1bcbef1063a1f49266a1b56c233724fe8f8afa093e32e6d",
+            "bytes": 25252
+          },
+          "/models/world-v4/underground/c6-pre/collision/d4978e474fd5cf09cc70add14e3beab190cc237a0805ad98a56c90c354e06ad3.json": {
+            "kind": "S",
+            "sha256": "d4978e474fd5cf09cc70add14e3beab190cc237a0805ad98a56c90c354e06ad3",
+            "bytes": 443
+          },
+          "/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b-d67eb01260c9.glb": {
+            "kind": "V",
+            "sha256": "d67eb01260c9d5763c0df55603c262f961144060f421e1c682b6633a1bb63a2c",
+            "bytes": 28316
+          },
+          "/models/world-v4/underground/c6-pre/collision/5bbd2a602c53c36302d2c95ecf68a5a5488d04c4b801a27668b2f79ad4b7bda6.json": {
+            "kind": "S",
+            "sha256": "5bbd2a602c53c36302d2c95ecf68a5a5488d04c4b801a27668b2f79ad4b7bda6",
+            "bytes": 508
+          },
+          "/models/world-v4/underground/native-vki/compiled/prop_rockpillar_full-743547ac8665.glb": {
+            "kind": "V",
+            "sha256": "743547ac866556dffe4ced93ff7681d0e34ebf3447e9c3d19c3347a03284f93c",
+            "bytes": 16232
+          },
+          "/models/world-v4/underground/c6-pre/collision/743b53a41eaf7f3c0ce2809f1f5fe9ade1bc7b73843f52ff4a78d72430864587.json": {
+            "kind": "S",
+            "sha256": "743b53a41eaf7f3c0ce2809f1f5fe9ade1bc7b73843f52ff4a78d72430864587",
+            "bytes": 501
+          },
+          "/models/world-v4/underground/native-vki/compiled/prop_mine_orepile-ee06727f713e.glb": {
+            "kind": "V",
+            "sha256": "ee06727f713ee2b858eb15764feb9713de389bbd98ba49bcd1b8c8f170fc87f6",
+            "bytes": 74024
+          },
+          "/models/world-v4/underground/c6-pre/collision/921ec40fbfac7676fe4c1fa33e3e3dc51c00f108631156eb81edc5f85f5a8057.json": {
+            "kind": "S",
+            "sha256": "921ec40fbfac7676fe4c1fa33e3e3dc51c00f108631156eb81edc5f85f5a8057",
+            "bytes": 502
+          },
+          "/models/world-v4/underground/native-vki/compiled/prop_mine_cart_ore-8a950a283dec.glb": {
+            "kind": "V",
+            "sha256": "8a950a283decc3534624b055276dae807c6155d642909d7846beff5c847f92db",
+            "bytes": 88224
+          }
+        }
+      },
+      "existingAdapterSha256": "bcc385eb73e1e89627a6869f3a62caa07bb4202ac517e9de5ccf92a100cef9fb",
+      "originalClosedRays": 9,
+      "openTriangleAudit": {
+        "rays": 4050,
+        "byType": {
+          "support": 810,
+          "headroom": 810,
+          "sweep": 2430
+        },
+        "failed": 0
+      },
+      "oldLocalRoute": [
+        [
+          54,
+          140,
+          0
+        ],
+        [
+          55,
+          140,
+          0
+        ],
+        [
+          81,
+          140,
+          0
+        ],
+        [
+          54,
+          140,
+          0
+        ]
+      ],
+      "worldRoute": [
+        [
+          131.3911188687347,
+          67.7841281363568,
+          -140.0
+        ],
+        [
+          131.18499034350532,
+          66.80560321021196,
+          -140.0
+        ],
+        [
+          125.82564868754076,
+          41.363955130446314,
+          -140.0
+        ],
+        [
+          131.3911188687347,
+          67.7841281363568,
+          -140.0
+        ]
+      ],
+      "mountAllowed": false
+    },
+    {
+      "group": "city",
+      "domainId": "underground/warrior-city",
+      "oldFrame": {
+        "rotation": [
+          [
+            0.9785249261448328,
+            0.20612852522940542,
+            0.0
+          ],
+          [
+            -0.20612852522940542,
+            0.9785249261448328,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation": [
+          327.463270272496,
+          81.66618287982016,
+          -165.0
+        ]
+      },
+      "sourcePatch": {
+        "pack": "c08-city-source-jamb-r2",
+        "manifest": "public/models/world-v4/underground/native-fusion/c08-city-source-jamb-r2/c08-city-source-jamb-r2.candidate.chunk.json",
+        "manifestSha256": "84f3b6fb541f85ce6499abc5da67bcbe8d137fd97accafc08f9aaa1c1b82b64f",
+        "dependencies": {
+          "/models/world-v4/underground/native-fusion/c08-city-source-jamb-r2/jambs.collider.v2.json": {
+            "kind": "S",
+            "sha256": "7b043035e769791e7f82a1f3592509606baafa245fbd5be0d45c68cbbcdb6b2a",
+            "bytes": 1900
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-source-jamb-r2/jambs-lod0-af3e7663e866.glb": {
+            "kind": "V",
+            "sha256": "af3e7663e86667e592f6571af0aa65b4c9e35441840ddcbac34acc31f01790da",
+            "bytes": 15828
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+            "kind": "V",
+            "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+            "bytes": 379110
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+            "kind": "V",
+            "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+            "bytes": 39680
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+            "kind": "V",
+            "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+            "bytes": 588001
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png": {
+            "kind": "V",
+            "sha256": "75b793c2b9e9318d344c4ecc40621401d2e85aae822b8fb0444c47589aa46b67",
+            "bytes": 173058
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png": {
+            "kind": "V",
+            "sha256": "9b9046b5f8dfa5453de6561a58803f89f468aaaf97bddadec7bf6cced05f31c9",
+            "bytes": 250619
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png": {
+            "kind": "V",
+            "sha256": "31492ca5bc8b7127c6777dae771f794d757be5957a62e02cb7a18fc41a3589d1",
+            "bytes": 282419
+          }
+        },
+        "oldOrigin": [
+          76.5,
+          30.0,
+          0.0
+        ],
+        "sourceReplacement": [
+          {
+            "sourceId": "cave-wall/1/75/0",
+            "original": {
+              "min": [
+                73.985,
+                29.751127757696718,
+                -0.030000000000000027
+              ],
+              "max": [
+                76.015,
+                32.15112775769672,
+                2.0300000000000002
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  73.985,
+                  29.751127757696718,
+                  -0.030000000000000027
+                ],
+                "max": [
+                  74.8,
+                  32.15112775769672,
+                  2.0300000000000002
+                ]
+              },
+              {
+                "min": [
+                  74.8,
+                  29.751127757696718,
+                  -0.030000000000000027
+                ],
+                "max": [
+                  76.015,
+                  32.15112775769672,
+                  -0.01
+                ]
+              }
+            ],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "cave-wall/1/75/1",
+            "original": {
+              "min": [
+                73.985,
+                30.309275083986417,
+                1.97
+              ],
+              "max": [
+                76.015,
+                32.70927508398642,
+                4.03
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  73.985,
+                  30.309275083986417,
+                  1.97
+                ],
+                "max": [
+                  74.8,
+                  32.70927508398642,
+                  4.03
+                ]
+              },
+              {
+                "min": [
+                  74.8,
+                  30.309275083986417,
+                  3.5
+                ],
+                "max": [
+                  76.015,
+                  32.70927508398642,
+                  4.03
+                ]
+              }
+            ],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "cave-wall/1/77/0",
+            "original": {
+              "min": [
+                75.985,
+                29.840007422475253,
+                -0.030000000000000027
+              ],
+              "max": [
+                78.015,
+                32.24000742247525,
+                2.0300000000000002
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  75.985,
+                  29.840007422475253,
+                  -0.030000000000000027
+                ],
+                "max": [
+                  78.015,
+                  32.24000742247525,
+                  -0.01
+                ]
+              }
+            ],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "cave-wall/1/77/1",
+            "original": {
+              "min": [
+                75.985,
+                30.329688596891195,
+                1.97
+              ],
+              "max": [
+                78.015,
+                32.729688596891194,
+                4.03
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  75.985,
+                  30.329688596891195,
+                  3.5
+                ],
+                "max": [
+                  78.015,
+                  32.729688596891194,
+                  4.03
+                ]
+              }
+            ],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "cave-wall/1/79/0",
+            "original": {
+              "min": [
+                77.985,
+                29.91285754379757,
+                -0.030000000000000027
+              ],
+              "max": [
+                80.015,
+                32.31285754379757,
+                2.0300000000000002
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  78.2,
+                  29.91285754379757,
+                  -0.030000000000000027
+                ],
+                "max": [
+                  80.015,
+                  32.31285754379757,
+                  2.0300000000000002
+                ]
+              },
+              {
+                "min": [
+                  77.985,
+                  29.91285754379757,
+                  -0.030000000000000027
+                ],
+                "max": [
+                  78.2,
+                  32.31285754379757,
+                  -0.01
+                ]
+              }
+            ],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          },
+          {
+            "sourceId": "cave-wall/1/79/1",
+            "original": {
+              "min": [
+                77.985,
+                30.318080375242086,
+                1.97
+              ],
+              "max": [
+                80.015,
+                32.71808037524209,
+                4.03
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  78.2,
+                  30.318080375242086,
+                  1.97
+                ],
+                "max": [
+                  80.015,
+                  32.71808037524209,
+                  4.03
+                ]
+              },
+              {
+                "min": [
+                  77.985,
+                  30.318080375242086,
+                  3.5
+                ],
+                "max": [
+                  78.2,
+                  32.71808037524209,
+                  4.03
+                ]
+              }
+            ],
+            "solid": true,
+            "retainedOverheadBlocker": true
+          }
+        ],
+        "cut": {
+          "min": [
+            74.8,
+            29.5,
+            -0.01
+          ],
+          "max": [
+            78.2,
+            33.6,
+            3.5
+          ]
+        },
+        "oldDefaultClosed": true,
+        "selectors": [
+          {
+            "meshName": "",
+            "meshIndex": 2,
+            "instanceId": 456,
+            "matrix": [
+              2.0299999713897705,
+              0,
+              0,
+              0,
+              0,
+              2.059999942779541,
+              0,
+              0,
+              0,
+              0,
+              2.4000000953674316,
+              0,
+              75,
+              1,
+              -30.951128005981445,
+              1
+            ],
+            "bounds": {
+              "min": [
+                73.98500001430511,
+                29.75112795829773,
+                -0.029999971389770508
+              ],
+              "max": [
+                76.01499998569489,
+                32.15112805366516,
+                2.0299999713897705
+              ]
+            },
+            "sourceId": "cave-wall/1/75/0",
+            "triangleCount": 12,
+            "triangleSha256": "4268c6f63308e2f85f7b0cf9c4662e16d618171b3692991078bdbc2375613215",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "",
+            "meshIndex": 2,
+            "instanceId": 460,
+            "matrix": [
+              2.0299999713897705,
+              0,
+              0,
+              0,
+              0,
+              2.059999942779541,
+              0,
+              0,
+              0,
+              0,
+              2.4000000953674316,
+              0,
+              79,
+              3,
+              -31.51807975769043,
+              1
+            ],
+            "bounds": {
+              "min": [
+                77.98500001430511,
+                30.318079710006714,
+                1.9700000286102295
+              ],
+              "max": [
+                80.01499998569489,
+                32.718079805374146,
+                4.0299999713897705
+              ]
+            },
+            "sourceId": "cave-wall/1/79/1",
+            "triangleCount": 12,
+            "triangleSha256": "5f99cf54554583849f6ca42e78c462cc9ad762716334f420f28d2cd301f5d58d",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "",
+            "meshIndex": 8,
+            "instanceId": 269,
+            "matrix": [
+              2.0299999713897705,
+              0,
+              0,
+              0,
+              0,
+              2.059999942779541,
+              0,
+              0,
+              0,
+              0,
+              2.4000000953674316,
+              0,
+              75,
+              3,
+              -31.509275436401367,
+              1
+            ],
+            "bounds": {
+              "min": [
+                73.98500001430511,
+                30.30927538871765,
+                1.9700000286102295
+              ],
+              "max": [
+                76.01499998569489,
+                32.70927548408508,
+                4.0299999713897705
+              ]
+            },
+            "sourceId": "cave-wall/1/75/1",
+            "triangleCount": 12,
+            "triangleSha256": "4d2b01f812d72bc07334161149440a76df217cdb45720289a60cf473c372d00c",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "",
+            "meshIndex": 8,
+            "instanceId": 281,
+            "matrix": [
+              2.0299999713897705,
+              0,
+              0,
+              0,
+              0,
+              2.059999942779541,
+              0,
+              0,
+              0,
+              0,
+              2.4000000953674316,
+              0,
+              77,
+              1,
+              -31.040006637573242,
+              1
+            ],
+            "bounds": {
+              "min": [
+                75.98500001430511,
+                29.840006589889526,
+                -0.029999971389770508
+              ],
+              "max": [
+                78.01499998569489,
+                32.24000668525696,
+                2.0299999713897705
+              ]
+            },
+            "sourceId": "cave-wall/1/77/0",
+            "triangleCount": 12,
+            "triangleSha256": "61df2466b5731cc1a3988a0bbc541bc75123a1f1b3b1797ca24e016d3fb4ae2d",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "",
+            "meshIndex": 8,
+            "instanceId": 282,
+            "matrix": [
+              2.0299999713897705,
+              0,
+              0,
+              0,
+              0,
+              2.059999942779541,
+              0,
+              0,
+              0,
+              0,
+              2.4000000953674316,
+              0,
+              77,
+              3,
+              -31.529687881469727,
+              1
+            ],
+            "bounds": {
+              "min": [
+                75.98500001430511,
+                30.32968783378601,
+                1.9700000286102295
+              ],
+              "max": [
+                78.01499998569489,
+                32.72968792915344,
+                4.0299999713897705
+              ]
+            },
+            "sourceId": "cave-wall/1/77/1",
+            "triangleCount": 12,
+            "triangleSha256": "4470d794a69325246285d049aa04b12a6abe4ff2c3f6b3d3392a138abd21c063",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "",
+            "meshIndex": 8,
+            "instanceId": 293,
+            "matrix": [
+              2.0299999713897705,
+              0,
+              0,
+              0,
+              0,
+              2.059999942779541,
+              0,
+              0,
+              0,
+              0,
+              2.4000000953674316,
+              0,
+              79,
+              1,
+              -31.112857818603516,
+              1
+            ],
+            "bounds": {
+              "min": [
+                77.98500001430511,
+                29.9128577709198,
+                -0.029999971389770508
+              ],
+              "max": [
+                80.01499998569489,
+                32.31285786628723,
+                2.0299999713897705
+              ]
+            },
+            "sourceId": "cave-wall/1/79/0",
+            "triangleCount": 12,
+            "triangleSha256": "50eaf319945c9505767caf45ec4d03ee308e31c159eabfc41649faf24c1342cb",
+            "exactCuboid": true
+          },
+          {
+            "meshName": "",
+            "meshIndex": 9,
+            "instanceId": 0,
+            "matrix": [
+              180,
+              0,
+              0,
+              0,
+              0,
+              0.9800000190734863,
+              0,
+              0,
+              0,
+              0,
+              60,
+              0,
+              90,
+              -0.4909999966621399,
+              0,
+              1
+            ],
+            "bounds": {
+              "min": [
+                0,
+                -30,
+                -0.9810000061988831
+              ],
+              "max": [
+                180,
+                30,
+                -0.0009999871253967285
+              ]
+            },
+            "sourceId": null,
+            "triangleCount": 12,
+            "triangleSha256": "c7829658624bdda2665edc5cc2915e394cc016ca0411444b8dcca392f66fc56a",
+            "exactCuboid": true
+          }
+        ]
+      },
+      "connector": {
+        "pack": "c08-city-dogleg-r2",
+        "manifest": "public/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/c08-city-dogleg-r2.candidate.chunk.json",
+        "manifestSha256": "79eeeb54dbcab738a1dd2b7d35d1b44e0a5b404cf1f932188d053329c54631f7",
+        "dependencies": {
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/corner-masonry.collider.v2.json": {
+            "kind": "S",
+            "sha256": "768f01dd895b888897397780becbdb86a0bef0f00124da06be4bdae1ff716f61",
+            "bytes": 886
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/corner-masonry-lod0-31f229491e1f.glb": {
+            "kind": "V",
+            "sha256": "31f229491e1f5b93a5d0326e61a6507a0e09347eda927e27d27669bf5f184b12",
+            "bytes": 6896
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+            "kind": "V",
+            "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+            "bytes": 379110
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+            "kind": "V",
+            "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+            "bytes": 39680
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+            "kind": "V",
+            "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+            "bytes": 588001
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "dabe54e0d91ce7af449f747570d662e8d230e60f40d001b9a4e0c30771e43d8e",
+            "bytes": 416
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-0-lod0-bc28863acf9a.glb": {
+            "kind": "V",
+            "sha256": "bc28863acf9ae1d09a78aabddffa56b62c3888fca26643e7bd91beca54cf2644",
+            "bytes": 3268
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png": {
+            "kind": "V",
+            "sha256": "75b793c2b9e9318d344c4ecc40621401d2e85aae822b8fb0444c47589aa46b67",
+            "bytes": 173058
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png": {
+            "kind": "V",
+            "sha256": "9b9046b5f8dfa5453de6561a58803f89f468aaaf97bddadec7bf6cced05f31c9",
+            "bytes": 250619
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png": {
+            "kind": "V",
+            "sha256": "31492ca5bc8b7127c6777dae771f794d757be5957a62e02cb7a18fc41a3589d1",
+            "bytes": 282419
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-1.collider.v2.json": {
+            "kind": "S",
+            "sha256": "ab5e304da741a3b117422f0136f4e8bef301473a73e67e715263afb8e6e4ccc3",
+            "bytes": 416
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-1-lod0-729b804d3270.glb": {
+            "kind": "V",
+            "sha256": "729b804d32705d570017fb0e8143916aaa5cc66ca9a1c76b405a12af85209179",
+            "bytes": 3268
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-2.collider.v2.json": {
+            "kind": "S",
+            "sha256": "faa4032252a2279b0be961dd1c9878fcac8bc2a225d1dbc5376154e38e053337",
+            "bytes": 416
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-2-lod0-50b214575ec7.glb": {
+            "kind": "V",
+            "sha256": "50b214575ec73ea61e12c76036ada6afcb1b1357370a8c18496def074f834eb0",
+            "bytes": 3284
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-3.collider.v2.json": {
+            "kind": "S",
+            "sha256": "056fea7941d17095b624bee488216bf3a92cc35607ab56dd14a2a3208cf6a04f",
+            "bytes": 417
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-3-lod0-70526a71a8d9.glb": {
+            "kind": "V",
+            "sha256": "70526a71a8d9e7a34ef1bd76590d763a0139fd9b265c5878e0b3601c487fd017",
+            "bytes": 3268
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-4.collider.v2.json": {
+            "kind": "S",
+            "sha256": "e4515eb85e2e77ec1faa12d5216f96b61b4a8322cf40471c15c04700e4280d95",
+            "bytes": 417
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-4-lod0-5c37fa286f2b.glb": {
+            "kind": "V",
+            "sha256": "5c37fa286f2bc091b261722bd4a9876d84e4bb1ae595785f409007f81e93e4f6",
+            "bytes": 3288
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-5.collider.v2.json": {
+            "kind": "S",
+            "sha256": "3b7aeb65259686479623764e949ff0c94cd67641fff01725b715e9f6cfe5c855",
+            "bytes": 417
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-5-lod0-20c85c7d1b5b.glb": {
+            "kind": "V",
+            "sha256": "20c85c7d1b5b2bb7f626b287896cda727d1b1003239710375949620c4f5d994b",
+            "bytes": 3268
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-6.collider.v2.json": {
+            "kind": "S",
+            "sha256": "da0f6dfa687e7ef3fe06ef3fbda53f71b4c703ef130e0a4749db483b42e313d1",
+            "bytes": 418
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-6-lod0-7e41e4388ee7.glb": {
+            "kind": "V",
+            "sha256": "7e41e4388ee79ac3535fbc224c724946b05f2e7262037068643483594b4b46c0",
+            "bytes": 3268
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/lamps.collider.v2.json": {
+            "kind": "S",
+            "sha256": "da5e91d2e311249b619432961d13a1844495ee92ddfd0fcdee9059995cc2f13c",
+            "bytes": 258
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/lamps-lod0-7de278e8a9cf.glb": {
+            "kind": "V",
+            "sha256": "7de278e8a9cf5974b2fa4323fa3d8ba937f7aa0d0f0f837b172311a6b734cb68",
+            "bytes": 33620
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/lamps-lod1-b1d131f77443.glb": {
+            "kind": "V",
+            "sha256": "b1d131f774430ab62bf5f5c91641337d82665ec70dbcd04dce789f43b7b60741",
+            "bytes": 17024
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/ribs.collider.v2.json": {
+            "kind": "S",
+            "sha256": "73c1176ee0e71aa678884f3951f044c839db28703149cb0ee0c7772d804f8db9",
+            "bytes": 4260
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/ribs-lod0-bdd5cbe4c66f.glb": {
+            "kind": "V",
+            "sha256": "bdd5cbe4c66fbedb89b721d253d52b8e977587da7cd9d4549960b154e62845fc",
+            "bytes": 33248
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "ef56cb9afa1d8236d3652814128863b0829837d66aa2147f40ccc8120d69ff60",
+            "bytes": 414
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-0-lod0-374028533b5c.glb": {
+            "kind": "V",
+            "sha256": "374028533b5ce9fd196785deacff97e8965a5a97e23d22116ae9fb46e78c0b6a",
+            "bytes": 3284
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-1.collider.v2.json": {
+            "kind": "S",
+            "sha256": "eea44b3e07a2855496229b800c97388aea9c90e426e7a3935197c5ff6958d8d6",
+            "bytes": 414
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-1-lod0-855c27748158.glb": {
+            "kind": "V",
+            "sha256": "855c27748158c30ff978fc3149b85ede95e75f91d0c8606576e1373936b56018",
+            "bytes": 3280
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-2.collider.v2.json": {
+            "kind": "S",
+            "sha256": "b0337cd8f38c564bb5062d5229785a0458b3096609cb3b46f0722cf1279a27ca",
+            "bytes": 414
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-2-lod0-9bcba027d1f5.glb": {
+            "kind": "V",
+            "sha256": "9bcba027d1f53f7a2085a1a3fae754b46e606544ab87e8221c0a40cb6b4947a0",
+            "bytes": 3248
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-3.collider.v2.json": {
+            "kind": "S",
+            "sha256": "9836dff5a28f5154c96d32bf30049265d3805acb6ed86e9999f403f3cbd12108",
+            "bytes": 415
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-3-lod0-8375acf208da.glb": {
+            "kind": "V",
+            "sha256": "8375acf208da720e5fb64cfba0bc68e1197d8014ae4f4d8975241bbed13b1479",
+            "bytes": 3232
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-4.collider.v2.json": {
+            "kind": "S",
+            "sha256": "83fdc6e2896985d458bcff1fafb61c6ece9ac81a153efd49902e43733d5b08ad",
+            "bytes": 415
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-4-lod0-02eefcdcbed0.glb": {
+            "kind": "V",
+            "sha256": "02eefcdcbed00a0bbe1bfa0777dc3f62d015bc5a8d339a522a2013463e3d1f72",
+            "bytes": 3308
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-5.collider.v2.json": {
+            "kind": "S",
+            "sha256": "e930afddba32a6f0dfcfd6085a188bf925ec40ce128892e3060a4756dc7cc377",
+            "bytes": 415
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-5-lod0-0c29a19d089f.glb": {
+            "kind": "V",
+            "sha256": "0c29a19d089f9020926204a354e225f1e6e7b0f2a68633129b731c818e86fa46",
+            "bytes": 3284
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-6.collider.v2.json": {
+            "kind": "S",
+            "sha256": "f8eb8aaa547887b924ab100083a15ce37ee83f63beace61336f4cdad8a6d370d",
+            "bytes": 416
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-6-lod0-65f706f20674.glb": {
+            "kind": "V",
+            "sha256": "65f706f20674c190bd4b991420fc31d05d188531e99ec3733ebc126253dda2f5",
+            "bytes": 3280
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-0-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "80147e081b49949d1f6f0d462ca3951b21c0f6f00dff65a63bb93e00c5da0557",
+            "bytes": 418
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-0-0-lod0-83d04e623d2b.glb": {
+            "kind": "V",
+            "sha256": "83d04e623d2b5d008b22c09386242f6731e6486b54d6502592f0011fec6bb9ae",
+            "bytes": 3284
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-1-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "7cdb2f326d3bc21e742a991610ec23843afa14c17c544092b18f2f58554c29ec",
+            "bytes": 418
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-1-0-lod0-aad3218db4f8.glb": {
+            "kind": "V",
+            "sha256": "aad3218db4f8e2099436c92387edfe41c59a879824bd2104eb8b4e232138137c",
+            "bytes": 3284
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-10-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "35ad54a5e082cb9640a33ffabf2c972a2aed4ea0eda44770f98bf8ceffbab01f",
+            "bytes": 419
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-10-0-lod0-d49da13dc3e4.glb": {
+            "kind": "V",
+            "sha256": "d49da13dc3e4c600954328ff363e9acd262552528b57284c74137e3dd23874f7",
+            "bytes": 3284
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-11-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "2d10e466489a03a0c39b235c11c008ddc38aec691eb2c655f705697d47ac6307",
+            "bytes": 419
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-11-0-lod0-38f8d0dcbb10.glb": {
+            "kind": "V",
+            "sha256": "38f8d0dcbb102f2a956c65be177a6e728b16f26b1946c425954cc2f1f80f8b6f",
+            "bytes": 3308
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-12-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "f81c9ca2a9bcf71e8531dc70d460eff6b7ddad40c1616eb98f815f22e59a94d3",
+            "bytes": 419
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-12-0-lod0-8db36094e0eb.glb": {
+            "kind": "V",
+            "sha256": "8db36094e0eb93030b7199d02f8de810c5364c2834f43ac127668d48dc0e774f",
+            "bytes": 3232
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-13-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "edecf954b2dc87e9f674c10d44550974d6d922eed9c22b10aa88f259c77dfaac",
+            "bytes": 418
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-13-0-lod0-079b37cbe465.glb": {
+            "kind": "V",
+            "sha256": "079b37cbe465045f05523be90351581e2bf7c78471478659a6df133fcb8032ac",
+            "bytes": 3248
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-14-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "d295ecce419fa26d6504387d74814bc6ec879f9e917b055b38a7e88c0231faef",
+            "bytes": 417
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-14-0-lod0-9cd761e2b1d3.glb": {
+            "kind": "V",
+            "sha256": "9cd761e2b1d359d70bbfe27c14d051bccd1e8fb6b45b857a31aa40e1438624bf",
+            "bytes": 3284
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-2-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "253c911a1e03f2be70487484409dbcc8b1733c9b91dc7459a3c8bb76c896acaa",
+            "bytes": 418
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-2-0-lod0-a65824a0bdb6.glb": {
+            "kind": "V",
+            "sha256": "a65824a0bdb6a334b33fa3ccb276f0f238c8c9276d885c833ad93e6f0318150b",
+            "bytes": 3268
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-3-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "e712d6aca4831cff5b7c1d127998ba3466b9557368e4e4fca7a88ab456927928",
+            "bytes": 418
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-3-0-lod0-a43e106ded5a.glb": {
+            "kind": "V",
+            "sha256": "a43e106ded5a2e7a8db06949606450e51b7da7cb7325cf5c1fd2c417de57e3e2",
+            "bytes": 3284
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-4-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "2eb5e9ad08872b09c43e99437c9701ba9b9c6b9b649bc38168f8a8584424fa2f",
+            "bytes": 419
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-4-0-lod0-29cb2328c8dc.glb": {
+            "kind": "V",
+            "sha256": "29cb2328c8dc5c93a310168d3c1513059822fdbd99a5d479eae2b98aead70c41",
+            "bytes": 3272
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-5-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "a90881bd8361c825da222e0a181028c063d8e306781cd45414524155fc18b9c2",
+            "bytes": 419
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-5-0-lod0-c009aab81b31.glb": {
+            "kind": "V",
+            "sha256": "c009aab81b316c016f3448ded86e931afcd960e7479b37f9465f1cd9e4681cf4",
+            "bytes": 3296
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-6-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "19a3cf302c0a7af4e9fe7e18d6cb546f452acdc8d4d0b9beec9ab2e597922b64",
+            "bytes": 419
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-6-0-lod0-e2cc44e511c3.glb": {
+            "kind": "V",
+            "sha256": "e2cc44e511c3ad071e7870c46317ab730545713f2c802a5c4cadba4638cbfa3e",
+            "bytes": 3272
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-8-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "f73ad4c0f58230bab6ef7e2ab8b73cab634139050ff60d310dbbd378d71b30df",
+            "bytes": 419
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-8-0-lod0-6bc3114d1f78.glb": {
+            "kind": "V",
+            "sha256": "6bc3114d1f78efebcf404af2178e77f447ecd851b69f3cb5e231604b39e18da6",
+            "bytes": 3272
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-9-0.collider.v2.json": {
+            "kind": "S",
+            "sha256": "926c7141d2a450ab72f6b6065bfa7f5dc87fde714065b560c0528b48d3f36e15",
+            "bytes": 418
+          },
+          "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-9-0-lod0-f40ff5a45e51.glb": {
+            "kind": "V",
+            "sha256": "f40ff5a45e517afa47c23435d4df1201fafd5e3aa6b1cf76084d93f3ebbfebaf",
+            "bytes": 3268
+          }
+        },
+        "oldOrigin": [
+          76.5,
+          30.0,
+          0.0
+        ],
+        "oldCentreline": [
+          [
+            76.5,
+            30,
+            0
+          ],
+          [
+            76.5,
+            38,
+            0
+          ],
+          [
+            160,
+            38,
+            0
+          ],
+          [
+            160,
+            42,
+            0
+          ]
+        ],
+        "lengthM": 95.5,
+        "oldReserveConflicts": [],
+        "ownOldReserveOnlyEntranceOverlapM2": 17.85680000000005,
+        "newChunkConflicts": [],
+        "allowedMouthOverlap": [
+          [
+            "uw.c.connected.r4-city-palace-road",
+            2.0200000000000107
+          ]
+        ],
+        "roomCount": 7,
+        "portalCount": 8
+      },
+      "existingNewMouth": {
+        "chunkId": "uw.c.connected.r4-city-palace-road",
+        "oldPack": "r4-city-palace-road",
+        "newPack": "r4-legacy-mouth-city",
+        "localOffset": [
+          -3.5,
+          -192.0,
+          0.0
+        ]
+      },
+      "mouthManifest": {
+        "pack": "r4-legacy-mouth-city",
+        "manifest": "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/r4-legacy-mouth-city.c08-candidate.chunk.json",
+        "manifestSha256": "b91b51279076dfbb87abc4d8f21c02aa2b152da2b5cc0c3c302e2db020deb15d",
+        "dependencies": {
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/ceiling.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "87ac51807f9be65d4e5d4cf1f4a1198cf1f61f53a973fae25198b269312ce4ac",
+            "bytes": 2753
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/ceiling-lod0-d40dafb3e94e.glb": {
+            "kind": "V",
+            "sha256": "d40dafb3e94e339b1106d13ebf5bbb76330857d0d838d707641f2039247c56ca",
+            "bytes": 21300
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png": {
+            "kind": "V",
+            "sha256": "75b793c2b9e9318d344c4ecc40621401d2e85aae822b8fb0444c47589aa46b67",
+            "bytes": 173058
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png": {
+            "kind": "V",
+            "sha256": "9b9046b5f8dfa5453de6561a58803f89f468aaaf97bddadec7bf6cced05f31c9",
+            "bytes": 250619
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png": {
+            "kind": "V",
+            "sha256": "31492ca5bc8b7127c6777dae771f794d757be5957a62e02cb7a18fc41a3589d1",
+            "bytes": 282419
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/floor.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "9760d03304e242f7655f2cb9e341520b448b79212da465c6bcae8ebe17836fac",
+            "bytes": 417
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/floor-lod0-b8287b1ee0c4.glb": {
+            "kind": "V",
+            "sha256": "b8287b1ee0c4e335d2129858ac980d23d96256098f5d32881a6b4e59178213e4",
+            "bytes": 3264
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/gate-arch.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "674b387c51528a14fb993780d1d5a9568ce1ab4e34506016a95476f5da095c00",
+            "bytes": 14393
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/gate-arch-lod0-d3340b340fc7.glb": {
+            "kind": "V",
+            "sha256": "d3340b340fc72b0d4196587c7b98d329a79447f522b318f33f1c51d97e2eeee0",
+            "bytes": 106516
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/guard-station.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "c6be69e450f1c0ab16cc94ea55b95dc085b15d58f780bec9fe43b45f44814020",
+            "bytes": 3485
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/guard-station-lod0-212481ccc5b8.glb": {
+            "kind": "V",
+            "sha256": "212481ccc5b86cc404bc88a14e69103fd74f795e080164084e940d869d9eb934",
+            "bytes": 26008
+          },
+          "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png": {
+            "kind": "V",
+            "sha256": "7fc9ae1d292de28926e85c3cef5954708c98372f603655594c65112f1c2e277d",
+            "bytes": 279484
+          },
+          "/models/world-v4/underground/native-materials/T_VK_Wood_R.png": {
+            "kind": "V",
+            "sha256": "525a1f43586355686f530ab0474a9ca28b1e3b62da44f3b583e7d80d90861ffb",
+            "bytes": 98244
+          },
+          "/models/world-v4/underground/native-materials/T_VK_Wood_N.png": {
+            "kind": "V",
+            "sha256": "897eaf05ad8fde3c2e75345669f5b3153d37fec08815682e3c9dd171d44d17cb",
+            "bytes": 321174
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/lamps.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "2eb32c4a24038a7d40bb2379f7cb85eab33d0dd1a496a32a80fa5bf01a44830b",
+            "bytes": 260
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/lamps-lod0-7e2eb699341c.glb": {
+            "kind": "V",
+            "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+            "bytes": 11968
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/lamps-lod1-12e83a6055ca.glb": {
+            "kind": "V",
+            "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+            "bytes": 6192
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/street-border.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "cd521112838cd3cae7f6ab871e9e17ba480554e55aabe40adf78e7c91bce06f9",
+            "bytes": 268
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/street-border-lod0-9a6b6c800a85.glb": {
+            "kind": "V",
+            "sha256": "9a6b6c800a850508b05b04aad32b4d25c45a61c4b32f310f06e831236b43e4aa",
+            "bytes": 28492
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-E.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "5a186fd18802cfa901505d1057979196c921ddcc26c3db54a2b9f323a2877256",
+            "bytes": 420
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-E-lod0-52864874ca54.glb": {
+            "kind": "V",
+            "sha256": "52864874ca549aad9b0f93923aaee16129a0d365678625b5e52b4c210a80443f",
+            "bytes": 3272
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-N.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "943916b8bf1ffe377f5144278897b35b8fa00c811e589a516b164843e43e7f3c",
+            "bytes": 1050
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-N-lod0-912a19dae39d.glb": {
+            "kind": "V",
+            "sha256": "912a19dae39d1fa79035120cc388cc8732b62ef90bea33ee3f69544263955f59",
+            "bytes": 8080
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-S.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "764bf4916b41a91cacb1b4749a8b95e3c0c4af3482824121d8fc1bddfda66aae",
+            "bytes": 725
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-S-lod0-d5c0206b8992.glb": {
+            "kind": "V",
+            "sha256": "d5c0206b899297d72bed9e02f9cd539094390bcc63c69e51c5dbd8e51309ec17",
+            "bytes": 5672
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-W.collider.c08-v2.json": {
+            "kind": "S",
+            "sha256": "4a89bf5e04c0ebcd23b80585088c4a65cbe04e9640731f855d8e8a2588736d64",
+            "bytes": 419
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-W-lod0-a195a6c4f319.glb": {
+            "kind": "V",
+            "sha256": "a195a6c4f319ca51ef79d57eda103ca1eb9d8cc4fbaab5491666b8aa40234e8d",
+            "bytes": 3268
+          },
+          "/models/world-v4/underground/c6-pre/collision/ccfa2fbebf777a6348ccb3759dbbd5f99b89467e9e56ebfb5e68a1a20522e98f.json": {
+            "kind": "S",
+            "sha256": "ccfa2fbebf777a6348ccb3759dbbd5f99b89467e9e56ebfb5e68a1a20522e98f",
+            "bytes": 475
+          },
+          "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": {
+            "kind": "V",
+            "sha256": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+            "bytes": 33032
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png": {
+            "kind": "V",
+            "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+            "bytes": 361441
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png": {
+            "kind": "V",
+            "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+            "bytes": 154031
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png": {
+            "kind": "V",
+            "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+            "bytes": 419682
+          },
+          "/models/world-v4/underground/c6-pre/collision/2f200fc13faca17970d73e0113bb49c27d112a58390cd36e30f23dfadd90ec58.json": {
+            "kind": "S",
+            "sha256": "2f200fc13faca17970d73e0113bb49c27d112a58390cd36e30f23dfadd90ec58",
+            "bytes": 483
+          },
+          "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb": {
+            "kind": "V",
+            "sha256": "ec4ff83d95ae4eb10f758e5e61102037931d0447c0e18896b84687322e585880",
+            "bytes": 119784
+          },
+          "/models/world-v4/underground/c6-pre/collision/4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b.json": {
+            "kind": "S",
+            "sha256": "4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b",
+            "bytes": 488
+          },
+          "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb": {
+            "kind": "V",
+            "sha256": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+            "bytes": 95720
+          }
+        }
+      },
+      "existingAdapterSha256": "b1a360e3dafcdc8c5bfaed6f02a9e89e7b1f0f172e0439fcf140c5d7212bdfa9",
+      "originalClosedRays": 9,
+      "openTriangleAudit": {
+        "rays": 15060,
+        "byType": {
+          "support": 3012,
+          "headroom": 3012,
+          "sweep": 9036
+        },
+        "failed": 0
+      },
+      "oldLocalRoute": [
+        [
+          76.5,
+          29.35,
+          0
+        ],
+        [
+          76.5,
+          38,
+          0
+        ],
+        [
+          160,
+          38,
+          0
+        ],
+        [
+          160,
+          46,
+          0
+        ],
+        [
+          160,
+          38,
+          0
+        ],
+        [
+          76.5,
+          38,
+          0
+        ],
+        [
+          76.5,
+          29.35,
+          0
+        ]
+      ],
+      "worldRoute": [
+        [
+          408.37029933805877,
+          94.61705728212148,
+          -165.0
+        ],
+        [
+          410.1533110812931,
+          103.0812978932743,
+          -165.0
+        ],
+        [
+          491.8601424143867,
+          85.86956603661893,
+          -165.0
+        ],
+        [
+          493.5091706162219,
+          93.69776544577759,
+          -165.0
+        ],
+        [
+          491.8601424143867,
+          85.86956603661893,
+          -165.0
+        ],
+        [
+          410.1533110812931,
+          103.0812978932743,
+          -165.0
+        ],
+        [
+          408.37029933805877,
+          94.61705728212148,
+          -165.0
+        ]
+      ],
+      "mountAllowed": false
+    }
+  ],
+  "scope": "Actual emitted V/S candidate fragments + frozen new mouth. Original source selector and collision replacement must be consumed atomically by AB/host after approval. Original floor kept; no old geometry, domain or permissions modified. City dogleg replaces previous straight bridge only in open-review selection."
+}

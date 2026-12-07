@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.c03-crystal-west-mine-cap.shell.iron-brace",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.18,
+        0.0,
+        1.44
+      ],
+      "max": [
+        0.18,
+        3.65,
+        1.56
+      ]
+    },
+    {
+      "min": [
+        -0.18,
+        0.0,
+        -1.56
+      ],
+      "max": [
+        0.18,
+        3.65,
+        -1.44
+      ]
+    },
+    {
+      "min": [
+        -0.18,
+        0.33,
+        -2.46
+      ],
+      "max": [
+        0.18,
+        0.47,
+        2.46
+      ]
+    },
+    {
+      "min": [
+        -0.18,
+        2.73,
+        -2.46
+      ],
+      "max": [
+        0.18,
+        2.87,
+        2.46
+      ]
+    }
+  ]
+}

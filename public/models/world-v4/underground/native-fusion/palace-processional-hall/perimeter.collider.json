@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.palace-processional-hall.shell.perimeter",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.21,
+        0.0,
+        -40.0
+      ],
+      "max": [
+        0.21,
+        7.8,
+        -0.0
+      ]
+    },
+    {
+      "min": [
+        27.79,
+        0.0,
+        -40.0
+      ],
+      "max": [
+        28.21,
+        7.8,
+        -0.0
+      ]
+    },
+    {
+      "min": [
+        0.0,
+        0.0,
+        -40.21
+      ],
+      "max": [
+        28.0,
+        7.8,
+        -39.79
+      ]
+    },
+    {
+      "min": [
+        0.0,
+        0.0,
+        -0.21
+      ],
+      "max": [
+        12.0,
+        7.8,
+        0.21
+      ]
+    },
+    {
+      "min": [
+        16.0,
+        0.0,
+        -0.21
+      ],
+      "max": [
+        28.0,
+        7.8,
+        0.21
+      ]
+    }
+  ]
+}
