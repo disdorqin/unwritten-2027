@@ -1637,6 +1637,33 @@ test('A34 mounted visual recovery stages the new device generation without dupli
   assert.equal(d.support.size, originalSupportSize, 'failed generation rebuild leaves source S registered');
 });
 
+test('A34 recovery cannot remount an exited domain or publish mixed device generations', async () => {
+  let epoch=0;
+  const uri='collision/uw.town.town-core.town-fill-pinewood.01.collision.json';
+  const d=makeDeps({sidecars:new Map([[uri,pinewoodSidecar]]),resourceIdentity:()=>({deviceGeneration:epoch})});
+  const registry=miniRegistry({collisionUri:uri});
+  const other=structuredClone(registry.chunks[0]!);other.chunkId='town-second';
+  other.instances[0]!.chunkId=other.chunkId;other.instances[0]!.instanceId='second-placement';
+  registry.chunks.push(other);d.loader.index(registry);
+  await d.loader.mountChunk('town-core');await d.loader.mountChunk(other.chunkId);
+  const real=d.containers.load.bind(d.containers);
+  let release!:()=>void,started!:()=>void;
+  const wait=new Promise<void>(r=>release=r),entered=new Promise<void>(r=>started=r);
+  d.containers.load=async(k,o)=>{started();await wait;return real(k,o)};
+  epoch=1;const recovering=d.loader.refreshMountedResources();await entered;
+  d.loader.exitDomain('town');release();await recovering;
+  assert.equal(d.support.size,0);assert.equal(d.loader.report().runtime.chunks,0);
+  assert.equal(d.containers.calls.length,3,'second captured chunk never remounts after exit');
+  d.containers.load=real;await d.loader.mountChunk('town-core');
+  const source=d.support.size;epoch=2;
+  d.containers.load=async(k,o)=>{const v=await real(k,o);epoch=3;return v};
+  const failed=await d.loader.refreshMountedResources();
+  assert.equal(failed[0]?.state,'mounted');assert.match(failed[0]?.error??'',/superseded/);
+  assert.equal(d.support.size,source);
+  d.containers.load=real;assert.equal((await d.loader.refreshMountedResources())[0]?.state,'mounted');
+  d.loader.exitDomain('town');assert.equal(d.support.size,0);
+});
+
 test('K06 DomainLoader applies manifest placement room/layer scope to legacy sidecar support', async () => {
   const uri = 'collision/placement-scope-v1.json';
   const id = 'uw.town.town-core.town-fill-pinewood.01';
