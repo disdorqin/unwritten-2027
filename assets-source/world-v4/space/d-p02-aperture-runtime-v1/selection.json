@@ -1,0 +1,136 @@
+{
+  "id": "d-p02-aperture-only",
+  "sourceSelectionSha256": "bd3e428cd841fe128f5eb5515050e74594bd978a7f82e384222d36defbc6e3b6",
+  "structuralSelectionSha256": "152f0b1f44c3f6fc594bf17ca36712e34a154883257d760734fc7c8aab433f55",
+  "entryAllowed": false,
+  "authority": "none",
+  "totalPlacements": 45,
+  "adaptedPlacements": 33,
+  "converted": [
+    {
+      "assetId": "uw.alien.shared-r2.entry-frame",
+      "source": "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+      "sourceSha256": "b70744ed2bd4663cc724fffc19c039c7988c5aab19a2ba2aee88bdac30ff1e99",
+      "placements": [
+        "expedition-outfit-8"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      "reason": "exact source mesh body/low-support consumption required",
+      "path": "assets-source/world-v4/space/d-p02-aperture-runtime-v1/uw.alien.shared-r2.entry-frame.json",
+      "sha256": "6d096daf92c56c3152a585e00b90124411a16caf8270a8baededb4a65d710acb",
+      "sourceVisualSha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516",
+      "exactBoxProof": "assets-source/world-v4/space/d12-facility-aperture-v1/entry-frame.support.json",
+      "exactBoxProofSha256": "71248d0ccc51f47119b5b91f0758e41db58bae538b105fb0abee6545234ba383",
+      "solidComponents": 8,
+      "floors": 1,
+      "blockers": 7
+    },
+    {
+      "assetId": "uw.alien.shared-r2.entry-landing",
+      "source": "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+      "sourceSha256": "818f093ad1c63c0ff63a12e549e9390900b1da01b607ccc3ddc2079de531d1a9",
+      "placements": [
+        "expedition-outfit-9"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      "reason": "exact source mesh body/low-support consumption required",
+      "path": "assets-source/world-v4/space/d-p02-aperture-runtime-v1/uw.alien.shared-r2.entry-landing.json",
+      "sha256": "3a7945a44410792320c7f51b52dcec0e7725fc1112116292cdeca8778d3cee96",
+      "sourceVisualSha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919",
+      "exactBoxProof": "assets-source/world-v4/space/d12-facility-aperture-v1/entry-landing.support.json",
+      "exactBoxProofSha256": "fa7d20ee8e2ab3bb4a560eb07e6c7dd0e9b886d522f48439d99e8f8c99bca27c",
+      "solidComponents": 3,
+      "floors": 1,
+      "blockers": 2
+    },
+    {
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "source": "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+      "sourceSha256": "fc1bab60f417874af8f4e900d80440eca9a80aff7624cf7c112dca3959d9db7e",
+      "placements": [
+        "engine-reserve-15",
+        "expedition-outfit-15",
+        "cargo-sorting-15",
+        "repair-tools-15"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      "reason": "exact source mesh body/low-support consumption required",
+      "path": "assets-source/world-v4/space/d-p02-aperture-runtime-v1/uw.alien.shared-r2.entry-leaf.json",
+      "sha256": "da8405ee096a8a058a766d22b1c9b73dcf508506f81cb3c3976d415eb14c91a0",
+      "sourceVisualSha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+      "exactBoxProof": "assets-source/world-v4/space/d12-facility-aperture-v1/entry-leaf.support.json",
+      "exactBoxProofSha256": "269d5abb2fc2ef9758042a14ca468a8fe9acd066eee00dcdfbec0e968581cd87",
+      "solidComponents": 3,
+      "floors": 0,
+      "blockers": 3
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rear-endcap",
+      "source": "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json",
+      "sourceSha256": "b4728f63d87c73803eb6378ac7108f3c2879ecf825c0367604b7d86cf0d7ac6e",
+      "placements": [
+        "expedition-outfit-10"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      "reason": "exact source mesh body/low-support consumption required",
+      "path": "assets-source/world-v4/space/d-p02-aperture-runtime-v1/uw.alien.shared-r2.rear-endcap.json",
+      "sha256": "838edf8a2a6590a55bc90a06a6fb0b09b2e77d50ba45b49c60df8f9514735f99",
+      "sourceVisualSha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd",
+      "exactBoxProof": "assets-source/world-v4/space/d12-facility-aperture-v1/rear-endcap.support.json",
+      "exactBoxProofSha256": "e972f9e94e01598efa1f948c3d3d70c2ef5c07d97f419274f9db2f17f5a8e2a9",
+      "solidComponents": 3,
+      "floors": 0,
+      "blockers": 3
+    }
+  ],
+  "excluded": [
+    {
+      "assetId": "uw.alien.shared-r2.crate_a",
+      "source": "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+      "sourceSha256": "d45d780b515c5fe3669be058cb46239ae187263af99a8a9b8194f99f44d657f5",
+      "placements": [
+        "expedition-outfit-14"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/crate_a.glb",
+      "reason": "exact source mesh body/low-support consumption required"
+    },
+    {
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "source": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "sourceSha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+      "placements": [
+        "expedition-outfit-0",
+        "expedition-outfit-1",
+        "expedition-outfit-2",
+        "expedition-outfit-3",
+        "expedition-outfit-4",
+        "expedition-outfit-5",
+        "expedition-outfit-6",
+        "expedition-outfit-7"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "reason": "exact source mesh body/low-support consumption required"
+    },
+    {
+      "assetId": "uw.alien.shared-r2.locker",
+      "source": "assets-source/world-v4/alien/shared-r2/locker.support.json",
+      "sourceSha256": "f1199ea45ceb9afe048e15e4d2e89fe7710d39c8cc0a7c6d94a6b17db5edc10d",
+      "placements": [
+        "expedition-outfit-11",
+        "expedition-outfit-12"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/locker.glb",
+      "reason": "exact source mesh body/low-support consumption required"
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rack",
+      "source": "assets-source/world-v4/alien/shared-r2/rack.support.json",
+      "sourceSha256": "5393526355f647e605d9802828e9d6303b89530e0c5f26b2baa611a35093142e",
+      "placements": [
+        "expedition-outfit-13"
+      ],
+      "geometryUri": "/models/world-v4/space/tls-v1/rack.glb",
+      "reason": "exact source mesh body/low-support consumption required"
+    }
+  ]
+}
