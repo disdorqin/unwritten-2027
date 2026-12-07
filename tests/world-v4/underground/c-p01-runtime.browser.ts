@@ -20,9 +20,9 @@ async function run(routes:{id:string;points:number[][]}[],frontiers:{worldOrigin
  try{
   const {envelope,registry}=await loadCandidateRegistry(pin);
   loader.index(registry);
-  const partition=await loadCandidatePartition({uri:root+'c-p01-closed.partition.json',sha256:'c910d77f104a1cea5d12364079d017e4de8933af013b823241e7dfd32a59561f'},envelope);
+  const partition=await loadCandidatePartition({uri:root+'c-p01-closed.partition-v2.json',sha256:'912818706f4503f0b19615cca4c42156a5408839a168d1cd97ff9d4cbe3ad196'},envelope);
   loader.indexPartition(partition);
-  assert(loader.partitionDiagnostics.rooms===22&&loader.partitionDiagnostics.portals===10,'P01 partition missing');
+  assert(loader.partitionDiagnostics.rooms===22&&loader.partitionDiagnostics.portals===19,'P01 partition missing');
   const at=foot(routes[0].points[0]);
   const activeDomains=new Set(['underground/mine']);
   const first=await loader.updateFromFoot(at,{activeDomains,domainFeet:new Map([['underground/mine',at]])});
@@ -89,9 +89,9 @@ async function runFull(){
  const totals={clusters:0,instances:0,meshInstancesBefore:0,meshInstancesAfter:0,bufferBytes:0};
  try{
   loader.index(registry);
-  const partition=await loadCandidatePartition({uri:root+'c-full-closed-r2.partition.json',sha256:'a9d707ee1a374d95d28a15bea4f614112bf3352652803b69ae0edc7e7a11189a'},envelope);
+  const partition=await loadCandidatePartition({uri:root+'c-full-closed-r2.partition-v2.json',sha256:'b814d3070db308e7c276fde097d0a139904e74dbfad69f013f5ecc26a265b077'},envelope);
   loader.indexPartition(partition);
-  assert(loader.partitionDiagnostics.rooms===195&&loader.partitionDiagnostics.portals===121,'full partition missing');
+  assert(loader.partitionDiagnostics.rooms===195&&loader.partitionDiagnostics.portals===151,'full partition missing');
   for(const room of partition.rooms){const [e,n,h]=room.origin.map((v,i)=>v+room.axes.reduce((s,a,j)=>s+a[i]*room.size[j]/2,0));assert(loader.getRoomsAt(room.domainId,e,n,h).some(x=>x.id===room.id),'real room lookup '+room.id);}
   for(const domainId of envelope.domains){
    const chunks=registry.chunks.filter(c=>c.domainId===domainId);
