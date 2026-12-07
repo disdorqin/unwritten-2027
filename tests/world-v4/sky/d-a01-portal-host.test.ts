@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { exactPortalLanding, hostGroundingMode, resolveHostGrounding, findReadyDomainPortal, requestPreparedPortalTransfer, type DomainPortalBinding } from '../../../src/client/engine/world/domain-portal-transfer';
+import { exactPortalLanding, hostGroundingMode, resolveHostGrounding, findReadyDomainPortal, requestPreparedPortalTransfer, retainCurrentPortalLease, type DomainPortalBinding } from '../../../src/client/engine/world/domain-portal-transfer';
 import { DomainTransitionWorksets } from '../../../src/client/engine/world/domain-transition-worksets';
 
 const portal: DomainPortalBinding = { portalId: 'original-summit-sky', fromDomain: 'summit', toDomain: 'sky',
@@ -50,6 +50,28 @@ test('target S failure releases speculative destination without sending authorit
   });
   assert.equal(reply.kind, 'rejected'); assert.equal(requested, 0); assert.equal(released, 1);
   assert.deepEqual([...worksets.activeDomains('summit')], ['summit']);
+});
+test('late preparation after hide, reconnect or device loss never overwrites a current lease or sends a request', async () => {
+  const worksets = new DomainTransitionWorksets();
+  let owner = new AbortController();
+  const old = owner;
+  let complete!: (lease: { release(): void }) => void;
+  const staged = new Promise<{ release(): void }>(resolve => { complete = resolve; });
+  let staleReleased = 0, currentReleased = 0, requests = 0;
+  const next = { release: () => { currentReleased++; } };
+  const attempt = requestPreparedPortalTransfer({
+    worksets, currentDomain: 'summit', currentFoot: portal.sourceAnchor, sourceReady: true, portal,
+    prepareTarget: async () => !!retainCurrentPortalLease(await staged, () => owner === old && !old.signal.aborted),
+    request: async () => { requests++; throw Error('must not send'); },
+  });
+  old.abort(); owner = new AbortController();
+  assert.equal(retainCurrentPortalLease(next, () => !owner.signal.aborted), next);
+  complete({ release: () => { staleReleased++; } });
+  assert.equal((await attempt).kind, 'rejected');
+  assert.equal(staleReleased, 1); assert.equal(currentReleased, 0); assert.equal(requests, 0);
+  assert.deepEqual([...worksets.activeDomains('summit')], ['summit']);
+  assert.throws(() => retainCurrentPortalLease({ release: () => { staleReleased++; } }, () => { throw Error('source validation failed'); }), /source validation failed/);
+  assert.equal(staleReleased, 2);
 });
 test('actual accepted footprint retains source until exact target readiness', async () => {
   const worksets = new DomainTransitionWorksets();

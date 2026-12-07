@@ -187,3 +187,4 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 ## 2026-12-07 D-A01 / A23 目标工作集取消传输补强
 - 已核D实际起点 cadcb30e5、origin同SHA、316cf5bae及3a6d7fb70均为祖先，未重复合旧主干；无DevSpace在飞Codex任务，历史未跟踪源/证据保留。收C固定已推2bbd0642a（公共碰撞按消费者取消及实际可步行支撑判据），正常无冲突合并8bd9fe1a0。
 - D唯一Host原自定义legacy JSON fetch未传公共AbortSignal，造成最后消费者取消后真实HTTP可能继续读取。新host-sidecar-fetch.ts保留原相对/绝对路径与HTTP错误行为，向native fetch转交同一signal，读取后拒绝取消代际；完整性固定字节仍由C公共DomainLoader负责，不复制资源管理器。实际localhost HTTP半包取消关闭响应，下一请求可正常读取；预取消不发请求、迟到响应拒绝及路径兼容。三项专项+原实际WS/POLL域事务夹具回归4/4，完整项目TS1247文件0诊断（固定AB PlayCanvas 2.24.3），server tsc PASS。无新真实浏览器入域/资源性能结论，D-A01/A23仍PARTIAL；现有合法入口/全S/authority及实游硬门不降低。
+- 第二工包 D-A01/A22：实际唯一宿主增加目标准备代际所有权验证；隐藏只取消正在准备的工作集，不取消已发送权威事务。迟到lease在写入宿主前检查controller身份、abort、连接恢复、设备/页面及源脚位有效性，失败仅释放该lease。目标未就绪/迟到/源校验异常不发服务端请求，已accepted仍保原源直至精确目标可走。专项与HTTP/真实WS+POLL域事务夹具10/10，完整TS1247文件0诊断，diff check通过。未实测新域浏览器入域；A22部分完成，保持原合法准入与存档门。

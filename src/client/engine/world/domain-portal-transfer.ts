@@ -50,6 +50,18 @@ export function exactPortalLanding(
   return hit.topH;
 }
 
+/** Adopt a staged target only while its original preparation still owns the
+ * host. A late result must release itself, not overwrite a newer lease. */
+export function retainCurrentPortalLease<T extends { release(): void }>(lease: T, isCurrent: () => boolean): T | undefined {
+  let retained = false;
+  try {
+    retained = isCurrent();
+    return retained ? lease : undefined;
+  } finally {
+    if (!retained) lease.release();
+  }
+}
+
 /** A restored authority checkpoint is never an approximate spawn hint. Only
  * an unpositioned revision-zero town join may search the nearby spawn floor. */
 export type HostGroundingMode = 'unresolved' | 'initial-town-spawn' | 'authoritative';

@@ -44,7 +44,7 @@ import {createTownEnvironmentHost} from './world/town-environment-host';
 import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
 import {loadFullClosedHlod,prepareFullClosedHlod} from './world/closed-full-hlod-intake';
 import { loadClosedHlod, preparePreferredClosedHlod } from './world/closed-hlod-intake';
-import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findReadyDomainPortal, exactPortalLanding, hostGroundingMode, resolveHostGrounding, type HostGroundingMode, type DomainPortalBinding } from './world/domain-portal-transfer';
+import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findReadyDomainPortal, exactPortalLanding, hostGroundingMode, resolveHostGrounding, retainCurrentPortalLease, type HostGroundingMode, type DomainPortalBinding } from './world/domain-portal-transfer';
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
@@ -428,6 +428,9 @@ async function main(): Promise<void> {
     host.device.on('devicerestored', onDeviceRestored);
     host.deferCleanup(() => host.device.off('devicelost', onDeviceLost));
     host.deferCleanup(() => host.device.off('devicerestored', onDeviceRestored));
+    // Cancel only an in-flight preparation on hide, never an already sent
+    // authority transaction whose durable result still needs reconciliation.
+    let preparingPortal: AbortController | undefined;
     let pageVisible = !document.hidden;
     let visibilityResumed = false;
     streaming.setPaused(!pageVisible);
@@ -436,6 +439,7 @@ async function main(): Promise<void> {
       pageVisible = !document.hidden;
       if (wasVisible !== pageVisible) adaptiveBudget.resetWindow();
       if (!wasVisible && pageVisible) visibilityResumed = true;
+      if (!pageVisible) preparingPortal?.abort();
       streaming.setPaused(!pageVisible||contextLost);
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
@@ -735,7 +739,7 @@ async function main(): Promise<void> {
         height => !support.bodyBlocked({ ...query, standH: height, supportHeight: height, radius: 0.27 }));
     };
     const portalSourceStillReady = (portal: DomainPortalBinding): boolean => {
-      if (recoveringAuthority || presence.legacyTransportLocked || !worldGroundReady || !sim.pose.grounded || deviceWasLost || presence.currentDomain !== portal.fromDomain) return false;
+      if (disposed || document.hidden || recoveringAuthority || presence.legacyTransportLocked || !worldGroundReady || !sim.pose.grounded || deviceWasLost || presence.currentDomain !== portal.fromDomain) return false;
       const currentScope = loader.getSpatialScopeAt(portal.fromDomain, sim.pose.east, sim.pose.north, sim.pose.height);
       const anchorScope = loader.getSpatialScopeAt(portal.fromDomain, portal.sourceAnchor.east,
         portal.sourceAnchor.north, portal.sourceAnchor.height ?? sim.pose.height);
@@ -752,7 +756,7 @@ async function main(): Promise<void> {
         sim.pose.north - portal.sourceAnchor.north, dh) <= portal.radius;
     };
     const prepareDomainTarget = async (targetDomain:string,foot:DomainPortalBinding['targetFoot'],validateSource:()=>boolean): Promise<boolean> => {
-      if (deviceWasLost || document.hidden || !validateSource() || !admittedDomains.has(targetDomain) || foot.height === undefined) return false;
+      if (disposed || recoveringAuthority || deviceWasLost || document.hidden || !validateSource() || !admittedDomains.has(targetDomain) || foot.height === undefined) return false;
       const targetScope = loader.getSpatialScopeAt(targetDomain,foot.east,foot.north,foot.height);
       if (!targetScope) return false;
       for (const key of ['frameId', 'roomId', 'layerId'] as const) {
@@ -761,18 +765,22 @@ async function main(): Promise<void> {
       const targetFoot = { ...foot, ...targetScope, height: foot.height, domainId: targetDomain };
       const controller = new AbortController();
       portalAbort = controller;
+      preparingPortal = controller;
+      const current = () => !disposed && !recoveringAuthority && !deviceWasLost && !document.hidden
+        && portalAbort === controller && !controller.signal.aborted && validateSource();
       const timer = setTimeout(() => controller.abort(), 20_000);
       const endLoading = sampler.beginLoading();
       try {
         while (streamBusy && !controller.signal.aborted) await new Promise(resolve => setTimeout(resolve, 16));
-        if (controller.signal.aborted || !validateSource()) return false;
+        if (!current()) return false;
         const ids = loader.getChunkStatesAt(targetDomain, targetFoot.east, targetFoot.north, targetFoot.height).map(c => c.chunkId);
         if (!ids.length) return false;
-        const lease = await loader.stageWorkset(ids, controller.signal);
+        const lease = retainCurrentPortalLease(await loader.stageWorkset(ids, controller.signal), current);
+        if (!lease) return false;
         portalLease = lease;
         state.report = loader.report();
         syncTerrainLeases(new Set(state.report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
-        return !document.hidden && validateSource()
+        return current()
           && lease.ready() && lease.query(targetFoot)
           && certifiedPortalFoot(targetDomain, targetFoot) !== undefined;
       } catch (error) {
@@ -780,6 +788,7 @@ async function main(): Promise<void> {
         return false;
       } finally {
         clearTimeout(timer);
+        if (preparingPortal === controller) preparingPortal = undefined;
         endLoading();
       }
     };
