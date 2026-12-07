@@ -29,7 +29,7 @@ import { FormalPresenceClient, type RemoteActor } from './network/formal-presenc
 import { DomainLoader, type CompiledRegistry, type DomainLoadReport } from './world/domain-loader';
 import { AdaptiveStreamingBudget, predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
-import { requestPreparedPortalTransfer, type DomainPortalBinding } from './world/domain-portal-transfer';
+import { requestPreparedPortalTransfer, findReadyDomainPortal, exactPortalLanding, type DomainPortalBinding } from './world/domain-portal-transfer';
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
@@ -421,6 +421,15 @@ async function main(): Promise<void> {
     presence.connect();
     host.deferCleanup(() => presence.close());
     const triggerInteraction = () => {
+      if (recoveringAuthority || !worldGroundReady || pendingTransferDomain || state.domainWorksets.pending) return false;
+      const portal = findReadyDomainPortal(loader.getPortals(presence.currentDomain), presence.currentDomain, portalSourceStillReady);
+      if (portal) {
+        void requestPortalTransfer(portal).then(reply => {
+          if (reply.kind === 'rejected') say(state, '入口未通过：' + reply.reason);
+        }).catch(error => say(state, '入口异常：' + String(error)));
+        return true;
+      }
+      if (presence.currentDomain !== 'town') return false;
       const binding = state.nearbyInteraction;
       if (!binding || binding.actionId !== 'bell-start') return false;
       const queued = presence.requestBellStart();
@@ -471,8 +480,22 @@ async function main(): Promise<void> {
       },
       reset: () => { sampler.reset(); streaming.resetDiagnostics(); containers.resetDiagnostics(); },
     };
+    const certifiedPortalFoot = (domainId: string, foot: DomainPortalBinding['targetFoot']): number | undefined => {
+      if (foot.height === undefined) return undefined;
+      const scope = loader.getSpatialScopeAt(domainId, foot.east, foot.north, foot.height);
+      if (!scope) return undefined;
+      for (const key of ['frameId', 'roomId', 'layerId'] as const) {
+        if (foot[key] !== undefined && foot[key] !== scope[key]) return undefined;
+      }
+      if (!loader.hasTraversableChunkAt(domainId, foot.east, foot.north, foot.height + 0.12)) return undefined;
+      const query = { east: foot.east, north: foot.north, domainId,
+        ...(scope.roomId ? { roomId: scope.roomId } : {}),
+        ...(scope.layerId ? { layerId: scope.layerId } : {}) };
+      return exactPortalLanding(foot.height, (heightH, maxDrop) => support.query({ ...query, heightH, maxDrop }),
+        height => !support.bodyBlocked({ ...query, standH: height, supportHeight: height, radius: 0.27 }));
+    };
     const portalSourceStillReady = (portal: DomainPortalBinding): boolean => {
-      if (recoveringAuthority || !worldGroundReady || presence.currentDomain !== portal.fromDomain) return false;
+      if (recoveringAuthority || !worldGroundReady || !sim.pose.grounded || deviceWasLost || presence.currentDomain !== portal.fromDomain) return false;
       const currentScope = loader.getSpatialScopeAt(portal.fromDomain, sim.pose.east, sim.pose.north, sim.pose.height);
       const anchorScope = loader.getSpatialScopeAt(portal.fromDomain, portal.sourceAnchor.east,
         portal.sourceAnchor.north, portal.sourceAnchor.height ?? sim.pose.height);
@@ -482,8 +505,8 @@ async function main(): Promise<void> {
           && (portal.sourceAnchor[key] !== currentScope[key] || portal.sourceAnchor[key] !== anchorScope[key])) return false;
         if (currentScope[key] !== anchorScope[key]) return false;
       }
-      if (!loader.hasTraversableChunkAt(portal.fromDomain,
-        sim.pose.east, sim.pose.north, sim.pose.height + 2)) return false;
+      if (certifiedPortalFoot(portal.fromDomain, { ...sim.pose, ...currentScope }) === undefined) return false;
+      if (certifiedPortalFoot(portal.fromDomain, portal.sourceAnchor) === undefined) return false;
       const dh = portal.sourceAnchor.height === undefined ? 0 : sim.pose.height - portal.sourceAnchor.height;
       return Math.hypot(sim.pose.east - portal.sourceAnchor.east,
         sim.pose.north - portal.sourceAnchor.north, dh) <= portal.radius;
@@ -493,6 +516,10 @@ async function main(): Promise<void> {
       const targetScope = loader.getSpatialScopeAt(portal.toDomain,
         portal.targetFoot.east, portal.targetFoot.north, portal.targetFoot.height ?? 0);
       if (!targetScope) return false;
+      if (portal.targetFoot.height === undefined) return false;
+      for (const key of ['frameId', 'roomId', 'layerId'] as const) {
+        if (portal.targetFoot[key] !== undefined && portal.targetFoot[key] !== targetScope[key]) return false;
+      }
       const targetFoot = { ...portal.targetFoot, ...targetScope };
       const deadline = performance.now() + 20_000;
       while (performance.now() < deadline) {
@@ -518,8 +545,7 @@ async function main(): Promise<void> {
         }
         state.report = report;
         syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
-        if (loader.hasTraversableChunkAt(portal.toDomain,
-          targetFoot.east, targetFoot.north, (targetFoot.height ?? 0) + 6)) return true;
+        if (certifiedPortalFoot(portal.toDomain, targetFoot) !== undefined) return true;
         const atLanding = loader.getChunkStatesAt(portal.toDomain,
           targetFoot.east, targetFoot.north, targetFoot.height ?? 0);
         if (atLanding.length > 0 && atLanding.every(chunk =>
@@ -533,6 +559,7 @@ async function main(): Promise<void> {
         return Promise.resolve({ kind: 'rejected' as const, requestId: '', reason: 'transition-in-progress' });
       }
       pendingTransferDomain = portal.toDomain;
+      input.release();
       const sourceScope = loader.getSpatialScopeAt(portal.fromDomain,
         sim.pose.east, sim.pose.north, sim.pose.height);
       const mountedBefore = new Set(loader.report().chunks
@@ -550,6 +577,9 @@ async function main(): Promise<void> {
         prepareTarget: () => preparePortalTarget(portal),
         validateSource: () => portalSourceStillReady(portal),
         releasePreparedTarget: () => {
+          // An ambiguous commit is resolved by the original durable checkpoint;
+          // do not destroy a potentially authoritative destination during recovery.
+          if (recoveringAuthority || presence.currentDomain === portal.toDomain) return;
           const mountedAfter = new Set(loader.report().chunks
             .filter(chunk => chunk.domainId === portal.toDomain && chunk.state === 'mounted')
             .map(chunk => chunk.chunkId));
@@ -615,7 +645,15 @@ async function main(): Promise<void> {
       // Client-led frame: real input -> local physics -> camera + publish.
       const walk = walkInputFrom(input.state, dt, KEY);
       sim.setDomainId(presence.currentDomain);
-      if (!worldGroundReady && loader.hasTraversableChunkAt(presence.currentDomain,
+      if (!recoveringAuthority && !worldGroundReady && state.domainWorksets.pending) {
+        const landingH = certifiedPortalFoot(presence.currentDomain, sim.pose);
+        if (landingH !== undefined) {
+          sim.teleport({ ...sim.pose, height: landingH });
+          worldGroundReady = true;
+          state.domainWorksets.completeWhenTargetReady(presence.currentDomain, true);
+        }
+      }
+      if (!recoveringAuthority && !worldGroundReady && !state.domainWorksets.pending && loader.hasTraversableChunkAt(presence.currentDomain,
         sim.pose.east, sim.pose.north, sim.pose.height + 6)) {
         const scope = loader.getSpatialScopeAt(presence.currentDomain, sim.pose.east,
           sim.pose.north, sim.pose.height + 6);
@@ -634,7 +672,7 @@ async function main(): Promise<void> {
       // Freeze input while the source pose is used by an outstanding portal
       // request. The local sim remains the only walking owner otherwise.
       const pose = worldGroundReady && !recoveringAuthority && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
-      if (frame - lastStreamFrame >= 12 && !streamBusy) {
+      if (!recoveringAuthority && frame - lastStreamFrame >= 12 && !streamBusy && !pendingTransferDomain) {
         lastStreamFrame = frame;
         const elapsed = Math.max(Number.isFinite(dt) ? dt : 0, streamElapsedSeconds);
         streamElapsedSeconds = 0;
@@ -669,10 +707,14 @@ async function main(): Promise<void> {
           }
         }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
       }
-      state.nearbyInteraction = findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height);
+      const canInteract = worldGroundReady && !recoveringAuthority && !pendingTransferDomain && !state.domainWorksets.pending;
+      state.nearbyInteraction = canInteract && presence.currentDomain === 'town'
+        ? findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height) : null;
       if (sceneInteract) {
-        sceneInteract.hidden = !state.nearbyInteraction;
-        sceneInteract.textContent = state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
+        const portal = canInteract ? findReadyDomainPortal(loader.getPortals(presence.currentDomain),
+          presence.currentDomain, portalSourceStillReady) : undefined;
+        sceneInteract.hidden = !portal && !state.nearbyInteraction;
+        sceneInteract.textContent = portal ? 'E · 前往 ' + portal.toDomain : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
       }
       applyWalkCamera(camera, pose, 'first');
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,

@@ -25,6 +25,30 @@ function matchesPortalSourceScope(current: DomainFoot2D, anchor: DomainFoot2D): 
     && (anchor.layerId === undefined || current.layerId === anchor.layerId);
 }
 
+/** Only an unambiguous, currently reachable authored portal is offered to
+ * keyboard/touch. Overlapping entries are not resolved by array order. */
+export function findReadyDomainPortal(portals: readonly DomainPortalBinding[],
+  currentDomain: string, ready: (portal: DomainPortalBinding) => boolean): DomainPortalBinding | undefined {
+  const candidates = portals.filter(p => p.fromDomain === currentDomain && p.toDomain !== currentDomain
+    && !!p.portalId && finiteFoot(p.sourceAnchor) && finiteFoot(p.targetFoot)
+    && Number.isFinite(p.sourceAnchor.height) && Number.isFinite(p.targetFoot.height)
+    && Number.isFinite(p.radius) && p.radius > 0 && ready(p));
+  return candidates.length === 1 ? candidates[0] : undefined;
+}
+
+/** Resolve an exact authored foot, not an arbitrary floor up to six metres
+ * below it. Callers consume the existing mounted S/body index, never create
+ * their own collision geometry. */
+export function exactPortalLanding(
+  height: number | undefined, query: (heightH: number, maxDrop: number) => { topH: number } | null | undefined,
+  bodyClear: (height: number) => boolean,
+): number | undefined {
+  if (height === undefined || !Number.isFinite(height)) return undefined;
+  const hit = query(height + 0.12, 0.24);
+  if (!hit || !Number.isFinite(hit.topH) || Math.abs(hit.topH - height) > 0.12 || !bodyClear(hit.topH)) return undefined;
+  return hit.topH;
+}
+
 /** Validate an authored portal, prepare its predicted target workset, then
  * request the existing server authority. Rejection/transport failure cancels
  * only this speculative target; acceptance is committed by the normal
