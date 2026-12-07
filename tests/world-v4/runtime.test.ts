@@ -1131,6 +1131,8 @@ test('K06 v2 exact triangle S sidecar is transformed once, scoped, and released 
     domainId: 'sky/house-220', roomId: 'shared-stairwell', layerId: 'L1' });
   assert.ok(hit);
   assert.ok(Math.hypot(hit.normal[0], hit.normal[1]) > 0.01, 'inclined surface returns a real upward-facing slope normal');
+  assert.equal(hit.chunkId, 'house-220');
+  assert.equal(hit.instanceId, 'house-220/ramp');
   assert.equal(support.query({ east: 100, north: 50, heightH: -164.7, maxDrop: 0.2, domainId: 'other-domain' }), null);
   assert.equal(support.bodyBlocked({ east: 100, north: 50, radius: 0.1, standH: -164.7, bodyHeight: 1.8,
     domainId: 'sky/house-220', roomId: 'shared-stairwell', layerId: 'L1', supportHeight: hit.topH }), true,
@@ -1216,7 +1218,15 @@ test('K06 DomainLoader mounts exact S triangles and releases them on chunk unloa
   assert.equal(mounted.state, 'mounted');
   assert.equal(mounted.runtime.colliders, 1);
   const hit = d.support.query({ east: 200, north: 475, heightH: 24, maxDrop: 1, domainId: 'town', roomId: 'tavern/main', layerId: 'ground' });
-  assert.ok(hit?.surfaceId?.includes(':surface:slope'));
+  assert.ok(hit);
+  assert.ok(hit.surfaceId?.includes(':surface:slope'));
+  assert.equal(hit.chunkId, 'town-core');
+  assert.equal(hit.instanceId, reg.chunks[0]!.instances[0]!.instanceId);
+  const workset = await d.loader.stageWorkset(['town-core']);
+  assert.equal(workset.query({ domainId: 'town', east: 200, north: 475, height: hit.topH }), true);
+  assert.equal(workset.query({ domainId: 'town', east: 200, north: 475, height: hit.topH + 1 }), false);
+  assert.equal(workset.query({ domainId: 'other', east: 200, north: 475, height: hit.topH }), false);
+  workset.release();
   assert.equal(d.loader.unmountChunk('town-core'), true);
   assert.equal(d.support.query({ east: 200, north: 475, heightH: 24, maxDrop: 1, domainId: 'town' }), null);
 });

@@ -501,7 +501,10 @@ export class DomainLoader {
     });
     const query = (foot: {domainId: string; east: number; north: number; height: number}) => {
       if (!ready()) return false;
-      const p = this.deps.support.query({ ...foot, heightH: foot.height + .05, maxDrop: .1 });
+      if (![foot.east, foot.north, foot.height].every(Number.isFinite)) return false;
+      const scope = this.getSpatialScopeAt(foot.domainId, foot.east, foot.north, foot.height);
+      if (!scope) return false;
+      const p = this.deps.support.query({ ...foot, ...scope, heightH: foot.height + .05, maxDrop: .1 });
       return !!p && !!p.chunkId && ids.includes(p.chunkId) &&
         this.hasTraversableChunkAt(foot.domainId,foot.east,foot.north,foot.height + .05);
     };
@@ -617,7 +620,9 @@ export class DomainLoader {
           const support = await this.resolveSupport(asset, inst.instanceId, inst.transform, {
             domainId: chunk.domainId, roomId: inst.roomId ?? chunk.roomId, layerId: inst.layerId ?? chunk.layerId,
           }, chunk.sidecarBaseUrl ?? this.defaultSidecarBaseUrl);
-          staged.supportSurfaces.push(...support.surfaces);
+          staged.supportSurfaces.push(...support.surfaces.map(surface => ({
+            ...surface, chunkId: chunk.chunkId, instanceId: inst.instanceId,
+          })));
           staged.colliders.push(...[...support.floors, ...support.blockers].map((collider) => ({
             ...collider, domainId: chunk.domainId, chunkId: chunk.chunkId, instanceId: inst.instanceId,
           })));

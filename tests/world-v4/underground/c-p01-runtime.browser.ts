@@ -1,4 +1,5 @@
 import { Application, NullGraphicsDevice } from 'playcanvas';
+import './cosmos-pc-runtime.browser';
 import { DomainLoader } from '../../../src/client/engine/world/domain-loader';
 import { loadCandidateRegistry } from '../../../src/client/engine/world/candidate-registry';
 import { ContainerRegistry } from '../../../src/client/engine/assets/registry';

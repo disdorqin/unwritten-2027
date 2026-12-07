@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "canonicalRevision": "10d95a4bb477e03b532bb0da8b4ddf492a323554",
+  "mainSha256": "521323181113b56da14ac76169278a66545974636c931099eacd06328fa548b4",
+  "worker": {
+    "uri": "/models/world-v4/terrain/cosmos-worker-a871d9babac11ee1.js",
+    "sha256": "a871d9babac11ee186fb21c7b15b76dc3637af3f50b3960d31aad99f8c0a18ce",
+    "bytes": 49609
+  },
+  "wasm": {
+    "uri": "/models/world-v4/terrain/cosmos-5527114c5ab508e6.wasm",
+    "sha256": "5527114c5ab508e692b5028f6d08bd12bde431ce8fa2d4087f38418c49c80a9d",
+    "bytes": 50954
+  },
+  "authority": "none",
+  "candidateOnly": true
+}

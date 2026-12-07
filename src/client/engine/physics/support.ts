@@ -26,6 +26,8 @@ export interface SurfaceSample {
 export interface SupportSurfaceProvider {
   id: string;
   domainId: string;
+  chunkId?: string;
+  instanceId?: string;
   roomId?: string;
   layerId?: string;
   /**
@@ -105,6 +107,14 @@ export function createWorldTriangleSurfaceProvider(def: Omit<TriangleSurfaceDefi
 /** Build an exact piecewise-planar S provider from the source triangle mesh.
  * Up-facing, non-degenerate triangles only; no resampling or tile/AABB fit. */
 export function createTriangleSurfaceProvider(def: TriangleSurfaceDefinition): SupportSurfaceProvider {
+  const builder = beginTriangleSurfaceProvider(def);
+  builder.step(Math.max(1,def.triangles.length));
+  return builder.finish();
+}
+
+/** Same exact triangle index, incrementally prepared off-scene by the existing
+ * frame-budget queue. A partial index is never published as a support provider. */
+export function beginTriangleSurfaceProvider(def: TriangleSurfaceDefinition) {
   type Triangle = { id: string; footprint: Footprint; vertices: [typeof def.vertices[number], typeof def.vertices[number], typeof def.vertices[number]];
     bounds: SurfaceBounds; normal: readonly [number, number, number] };
   const index = new CollisionSpatialIndex<Triangle>();
@@ -119,8 +129,12 @@ export function createTriangleSurfaceProvider(def: TriangleSurfaceDefinition): S
     south: Math.min(...vertices.map((v) => v[1])), north: Math.max(...vertices.map((v) => v[1])),
     bottomH: Math.min(...vertices.map((v) => v[2])), topH: Math.max(...vertices.map((v) => v[2])),
   };
-  let triangleNo = 0;
-  for (const ids of def.triangles) {
+  let triangleNo = 0, cursor = 0;
+  const step = (maxTriangles: number) => {
+    if (!Number.isSafeInteger(maxTriangles) || maxTriangles < 1) throw new RangeError('invalid triangle batch');
+    const stop = Math.min(def.triangles.length,cursor+maxTriangles);
+    for (; cursor < stop; cursor++) {
+    const ids = def.triangles[cursor];
     if (ids.some((i) => !Number.isInteger(i) || i < 0 || i >= vertices.length)) {
       throw new RangeError(`invalid triangle index in ${def.id}`);
     }
@@ -143,7 +157,9 @@ export function createTriangleSurfaceProvider(def: TriangleSurfaceDefinition): S
     const t: Triangle = { id: `${def.id}:triangle:${triangleNo++}`, footprint, vertices: vs,
       bounds: { ...footprint, bottomH: Math.min(a[2], b[2], c[2]), topH: Math.max(a[2], b[2], c[2]) }, normal };
     index.insert(t.id, footprint, t);
-  }
+    }
+    return cursor === def.triangles.length;
+  };
   const sample = (east: number, north: number): SurfaceSample | null => {
     let best: SurfaceSample | null = null;
     for (const ref of index.queryRadius(east, north, 0)) {
@@ -160,8 +176,11 @@ export function createTriangleSurfaceProvider(def: TriangleSurfaceDefinition): S
     }
     return best;
   };
-  return { id: def.id, domainId: def.domainId, roomId: def.roomId, layerId: def.layerId,
-    bounds, polygon: def.polygon, sample };
+  return { step, get remaining(){ return def.triangles.length-cursor; }, finish(): SupportSurfaceProvider {
+    if (cursor !== def.triangles.length) throw new Error('triangle support index incomplete');
+    return { id: def.id, domainId: def.domainId, roomId: def.roomId, layerId: def.layerId,
+      bounds, polygon: def.polygon, sample };
+  }};
 }
 
 export interface SupportCollider {
@@ -391,7 +410,8 @@ export class SupportIndex {
       if (!best || sample.heightH > best.topH) {
         best = {
           colliderId: surface.id, canonicalId: surface.id, surfaceId: surface.id,
-          domainId: surface.domainId, roomId: surface.roomId, layerId: surface.layerId,
+          domainId: surface.domainId, chunkId: surface.chunkId, instanceId: surface.instanceId,
+          roomId: surface.roomId, layerId: surface.layerId,
           topH: sample.heightH,
           normal: [sample.normal[0] / length, sample.normal[1] / length, sample.normal[2] / length],
           drop: Math.max(0, drop),

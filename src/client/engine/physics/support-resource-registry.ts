@@ -109,7 +109,7 @@ export class SupportResourceRegistry {
       }
       for (const collider of colliders) this.support.insert(collider);
       for (const surface of resolved.surfaces) {
-        surfaceLeases.push(this.support.registerSurface(surface));
+        surfaceLeases.push(this.support.registerSurface({ ...surface, chunkId: spec.chunkId, instanceId: spec.instanceId }));
         surfaceIds.push(surface.id);
       }
     } catch (error) {
@@ -159,7 +159,7 @@ export class SupportResourceRegistry {
       provider = createSourceBspCellProvider({ id: `source-bsp:${key}`, domainId: spec.domainId,
         collision, cells, cell: spec.cell, assembly: spec.assembly, roomId: spec.roomId, layerId: spec.layerId });
       if (spec.signal?.aborted) throw new Error('BSP S-only resource request aborted during validation');
-      releaseSurface = this.support.registerSurface(provider);
+      releaseSurface = this.support.registerSurface(Object.assign(provider, {chunkId: spec.chunkId, instanceId: spec.instanceId}));
     } catch (error) { this.trimIdleBspSources(); throw error; }
     cached.refs++;
     let released = false;
@@ -201,7 +201,7 @@ export class SupportResourceRegistry {
         motionPathENH: spec.motionPathENH,
         roomId: spec.roomId, layerId: spec.layerId });
       if (spec.signal?.aborted) throw new Error('BSP moving resource request aborted during validation');
-      releaseSurface = this.support.registerSurface(moving.provider);
+      releaseSurface = this.support.registerSurface(Object.assign(moving.provider, {chunkId: spec.chunkId, instanceId: spec.instanceId}));
     } catch (error) { this.trimIdleBspSources(); throw error; }
     cached.refs++;
     let released = false;

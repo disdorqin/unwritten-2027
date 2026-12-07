@@ -41,6 +41,10 @@ test('C-P01 actual browser PlayCanvas asset decode, DomainLoader V/S, walk, caps
    assert.equal(full.results.reduce((n,d)=>n+d.mounted,0),94);
    assert.equal(full.results.reduce((n,d)=>n+d.instances,0),3533);
    assert.equal(full.supportAfter,0);
+   const terrain=await page.evaluate(()=>window.runCosmosPc());
+   console.log('C_COSMOS_PC '+JSON.stringify(terrain));
+   assert.equal(terrain.split.active,4);assert.equal(terrain.released.bytes,0);
+   assert.deepEqual(missing,[],'Cosmos runtime artifacts must resolve');
   }
  }finally{await browser?.close();await new Promise(r=>server.close(r))}
 });
