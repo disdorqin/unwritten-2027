@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "adapter": "q1-real-collision-capture",
+  "generatedAt": "2026-12-05T12:59:25.485Z",
+  "sourceUrl": "http://127.0.0.1:3191/tools/voxel-tavern/town-blockout.html?bCapture=1",
+  "liveSupportGroupCount": 24,
+  "emitted": [
+    {
+      "assetId": "uw.crater.meteor-crater.floor-worklight.01",
+      "chunkId": "meteor-crater",
+      "floors": 0,
+      "colliders": 18,
+      "captureKeys": [
+        "bR30PhysicalSolids"
+      ],
+      "sha16": "d5416d43f3c09082",
+      "outPath": "assets-source/world-v4/legacy/q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json"
+    },
+    {
+      "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
+      "chunkId": "underground-crystal",
+      "floors": 0,
+      "colliders": 2,
+      "captureKeys": [
+        "bQ1CaptureColliders"
+      ],
+      "sha16": "1b6acc83aa6ec53f",
+      "outPath": "assets-source/world-v4/legacy/q1/collision/uw.underground.underground-crystal.warrior-forge-dressing.01.collision.json"
+    }
+  ],
+  "blocked": [],
+  "honestyNote": "Only exact, reviewed node bindings with an explicit capture-only projection key and real non-empty AABBs are emitted. Unmatched sources (other 16 frozen-missing assets) remain unresolved and are NOT represented here. Outputs are AB-promotion candidates; no chunk/registry/authority was modified."
+}

@@ -24,7 +24,7 @@ for (const blocked of [false,true]) {
   const westDomain=defaultPresenceWorldDomains.find(d=>d.id==='west')!;
   // Genuine west walker, with controlled terrain to isolate an 8 m ledge.
   const west=createMountedPresenceWestWalk({
-   road:{fenceBlocks:()=>false} as Parameters<typeof createMountedPresenceWestWalk>[0]['road'],
+   road:{fenceBlocks:()=>false},
    assembly:{historic:{route:[],supportedHeight:()=>undefined},productionReady:false,dispose(){}},
    groups:[],readyAt:()=>true,groundAt:(_e,n)=>n<180.3?12:4,
   });

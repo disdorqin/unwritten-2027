@@ -11,10 +11,15 @@ test('client transfer request sends only registered target and request id; accep
   assert.deepEqual(JSON.parse(sent[0]!), { type: 'event', kind: 'world-domain-transfer',
     requestId: 'world-xfer-0001', targetDomain: 'alien-garden-isles' });
   assert.equal(client.pending(), 1);
+  assert.deepEqual(await client.request('town'), { kind: 'rejected', requestId: '', reason: 'transfer-in-flight' });
+  assert.equal(sent.length, 1, 'a second request cannot race the pending accepted transaction');
   const accepted = { type: 'world-domain-transfer-result', requestId: 'world-xfer-0001', kind: 'accepted',
     domain: 'alien-garden-isles', revision: 3,
     landing: { east: 64, north: 64, height: 12, yaw: Math.PI / 4 } };
-  assert.equal(client.receive(accepted), true);
+  assert.deepEqual(client.receive(accepted), {
+    kind: 'accepted', requestId: 'world-xfer-0001', domain: 'alien-garden-isles', revision: 3,
+    landing: { east: 64, north: 64, height: 12, yaw: Math.PI / 4 },
+  });
   assert.equal(client.receive(accepted), false, 'duplicate response must not mutate accepted client state twice');
   assert.deepEqual(await pending, { kind: 'accepted', requestId: 'world-xfer-0001', domain: 'alien-garden-isles',
     revision: 3, landing: { east: 64, north: 64, height: 12, yaw: Math.PI / 4 } });
@@ -27,7 +32,8 @@ test('rejection, offline send and disconnect preserve source by returning reject
   assert.deepEqual(await offline.request('weiyang-hub'), { kind: 'rejected', requestId: 'request-10000', reason: 'offline' });
   const client = createWorldDomainTransferClient(() => true, { requestId: () => `request-${++id}0000`, timeoutMs: 100 });
   const rejected = client.request('weiyang-hub');
-  assert.equal(client.receive({ type: 'world-domain-transfer-result', requestId: 'request-20000', kind: 'rejected', reason: 'locked' }), true);
+  assert.deepEqual(client.receive({ type: 'world-domain-transfer-result', requestId: 'request-20000', kind: 'rejected', reason: 'locked' }),
+    { kind: 'rejected', requestId: 'request-20000', reason: 'locked' });
   assert.deepEqual(await rejected, { kind: 'rejected', requestId: 'request-20000', reason: 'locked' });
   const lost = client.request('alien-red-landing');
   client.disconnect();
@@ -43,4 +49,19 @@ test('malformed replies and invalid targets are ignored without accepting client
     domain: 'alien-red-landing', revision: 1, landing: { east: 0, north: NaN, height: 1, yaw: 0 } }), false);
   client.disconnect();
   assert.equal((await pending).kind, 'rejected');
+});
+
+test('accepted transfer response must match the exact requested domain', async () => {
+  const sent: string[] = [];
+  const client = createWorldDomainTransferClient(message => { sent.push(message); return true; }, {
+    requestId: () => 'world-xfer-mismatch-1', timeoutMs: 100,
+  });
+  const pending = client.request('mountain');
+  assert.deepEqual(client.receive({
+    type: 'world-domain-transfer-result', requestId: 'world-xfer-mismatch-1', kind: 'accepted',
+    domain: 'sky', revision: 4, landing: { east: 1, north: 2, height: 3, yaw: 0 },
+  }), { kind: 'rejected', requestId: 'world-xfer-mismatch-1', reason: 'domain-mismatch' });
+  assert.deepEqual(await pending, { kind: 'rejected', requestId: 'world-xfer-mismatch-1', reason: 'domain-mismatch' });
+  assert.equal(client.pending(), 0);
+  assert.equal(JSON.parse(sent[0]!).targetDomain, 'mountain');
 });

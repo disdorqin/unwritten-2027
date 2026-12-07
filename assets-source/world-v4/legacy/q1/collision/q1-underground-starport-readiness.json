@@ -1,0 +1,2306 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "tools/asset-pipeline/export-legacy/q1/q1-underground-starport-readiness.mjs",
+  "line": "Q1",
+  "task": "Q1-04/05",
+  "frozenAt": "2026-12-05T10:17:09.295Z",
+  "scope": "underground (10) + starport (2) collision-missing assets that must not be fabricated",
+  "summary": {
+    "targets": 12,
+    "expected": 12,
+    "byStatus": {
+      "decorative-no-authored-collision": 1,
+      "adapter-external-world-model": 1,
+      "decorative-canonical-authority": 4,
+      "adapter-missing-key": 4,
+      "needs-ab-ruling": 1,
+      "candidate-not-production": 1
+    },
+    "sidecarsEmitted": 0,
+    "unresolvedRemain": 12
+  },
+  "adapterEvidence": {
+    "captureAdapter": "tools/voxel-tavern/town-blockout/legacy-capture-adapter.ts",
+    "supportDataReads": [
+      "userData.floors",
+      "userData.colliders",
+      "userData.anchors"
+    ],
+    "terrainHook": "terrainAt(east, north) -> { height, walkable, ready }",
+    "conclusion": "Of 12 targets, 6 keep canonical authority elsewhere (decorative/external/candidate), 5 need AB to expose internal solids/bounds through userData, 1 (dynamic lift) needs an AB ruling. No sidecar is emitted here."
+  },
+  "hookPatchRequest": {
+    "owner": "AB",
+    "file": "tools/voxel-tavern/town-blockout/legacy-capture-adapter.ts",
+    "minimalChange": "In supportData(), also project new opt-in userData.bDressingSolids arrays (warrior-forge, crystal-side-art, crystal-support, crystal-vestibule) into world-space colliders, and expose crystalRouteFloor/crystalRoutePassage via userData.bRouteFloor. Capture-gated by ?bCapture=1. No production behavior change.",
+    "artifacts": [
+      "assets-source/world-v4/legacy/q1/collision/q1-underground-starport-hook-patch-request.md"
+    ]
+  },
+  "assets": [
+    {
+      "assetId": "uw.starport.starport.carry-formation.01",
+      "domainId": "starport",
+      "chunkId": "starport",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/starport-cooperation-procession.ts",
+      "sourceExists": true,
+      "sourceLines": 82,
+      "glbUri": "glb/uw.starport.starport.carry-formation.01.glb",
+      "glbSha256_16": "a676bf1949207ac3",
+      "registryRevision": "a676bf1949207ac3",
+      "collisionUri": "unresolved://legacy-collision/uw.starport.starport.carry-formation.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.starport.starport.carry-formation.01",
+      "instancePositionENH": [
+        0,
+        0,
+        0
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -0.6899999864399433,
+          -1.399999976158142,
+          -0.5
+        ],
+        "max": [
+          0.6899999864399433,
+          1.399999976158142,
+          0.5
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          -0.69,
+          -1.4,
+          -0.5
+        ],
+        "max": [
+          0.69,
+          1.4,
+          0.5
+        ]
+      },
+      "authoredCollision": {
+        "kind": "visual-procession-no-authored-collision",
+        "symbols": [
+          {
+            "name": "starportCarryNames",
+            "line": 9,
+            "category": "export"
+          },
+          {
+            "name": "buildStarportCarryMountainRoute",
+            "line": 16,
+            "category": "function"
+          },
+          {
+            "name": "buildStarportCarryMountainRoute",
+            "line": 16,
+            "category": "export"
+          },
+          {
+            "name": "sampleStarportCarryRoute",
+            "line": 23,
+            "category": "function"
+          },
+          {
+            "name": "sampleStarportCarryRoute",
+            "line": 23,
+            "category": "export"
+          },
+          {
+            "name": "mountStarportCarryFormation",
+            "line": 31,
+            "category": "export"
+          }
+        ],
+        "dependencies": [
+          {
+            "sourcePath": "src/shared/town-combine-flags.ts",
+            "symbols": [
+              {
+                "name": "combineIgnitionWindowMs",
+                "line": 23,
+                "category": "export"
+              },
+              {
+                "name": "createCombineFlags",
+                "line": 43,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/front-ridge-switchback-road.ts",
+            "symbols": [
+              {
+                "name": "hostGridAt",
+                "line": 16,
+                "category": "export"
+              },
+              {
+                "name": "buildSwitchbackCenterline",
+                "line": 52,
+                "category": "export"
+              },
+              {
+                "name": "buildEntryApproach",
+                "line": 259,
+                "category": "export"
+              },
+              {
+                "name": "createFrontRidgeSwitchbackRoad",
+                "line": 302,
+                "category": "export"
+              },
+              {
+                "name": "noBatch",
+                "line": 684,
+                "category": "userData"
+              },
+              {
+                "name": "STATION_BOARD_TEXTS",
+                "line": 744,
+                "category": "export"
+              },
+              {
+                "name": "createStationBoards",
+                "line": 756,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/town-voxel-person.ts",
+            "symbols": [
+              {
+                "name": "voxelPersonParts",
+                "line": 4,
+                "category": "export"
+              }
+            ]
+          }
+        ]
+      },
+      "captureReadiness": {
+        "status": "decorative-no-authored-collision",
+        "hookKey": null,
+        "action": "AB rules decorative; source states D visual only, A owns town leg, C the return cage, B supplies accepted snapshot. No collider authored here.",
+        "ruling": "do not invent collision for the carry actors; route metres come from buildStarportCarryMountainRoute (visual sampling), not a physics surface"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.starport.starport.flight-site.01",
+      "domainId": "starport",
+      "chunkId": "starport",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/starport-flight-site.ts",
+      "sourceExists": true,
+      "sourceLines": 151,
+      "glbUri": "glb/uw.starport.starport.flight-site.01.glb",
+      "glbSha256_16": "6e88c201787f9eba",
+      "registryRevision": "6e88c201787f9eba",
+      "collisionUri": "unresolved://legacy-collision/uw.starport.starport.flight-site.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.starport.starport.flight-site.01",
+      "instancePositionENH": [
+        310.145,
+        670,
+        348.395
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -21.944999999999983,
+          -12.09,
+          -1.3949999999999818
+        ],
+        "max": [
+          21.945000000000018,
+          12.09,
+          1.3950000000000136
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          288.2,
+          657.91,
+          347
+        ],
+        "max": [
+          332.09,
+          682.09,
+          349.79
+        ]
+      },
+      "authoredCollision": {
+        "kind": "external-aircraft-world-model",
+        "symbols": [
+          {
+            "name": "starportFlightSite",
+            "line": 11,
+            "category": "export"
+          },
+          {
+            "name": "townFlightRunwayCandidates",
+            "line": 20,
+            "category": "export"
+          },
+          {
+            "name": "createStarportReviewWorld",
+            "line": 33,
+            "category": "export"
+          },
+          {
+            "name": "surfaceAt",
+            "line": 49,
+            "category": "function"
+          },
+          {
+            "name": "mountStarportFlightSite",
+            "line": 93,
+            "category": "export"
+          }
+        ],
+        "dependencies": [
+          {
+            "sourcePath": "src/shared/aircraft-flight.ts",
+            "symbols": [
+              {
+                "name": "aircraftFlightSpec",
+                "line": 11,
+                "category": "export"
+              },
+              {
+                "name": "aircraftChapterGateOpen",
+                "line": 25,
+                "category": "export"
+              },
+              {
+                "name": "assembleAircraftAtStarport",
+                "line": 36,
+                "category": "export"
+              },
+              {
+                "name": "aircraftAirspaceAt",
+                "line": 52,
+                "category": "export"
+              },
+              {
+                "name": "surveyAircraftRunway",
+                "line": 94,
+                "category": "export"
+              },
+              {
+                "name": "createAircraftFlight",
+                "line": 145,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/flight-equipment-visuals.ts",
+            "symbols": [
+              {
+                "name": "flightEquipmentMounts",
+                "line": 11,
+                "category": "export"
+              },
+              {
+                "name": "createSnowWingVisual",
+                "line": 83,
+                "category": "export"
+              },
+              {
+                "name": "createFlightBoosterVisual",
+                "line": 131,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/north-ridge-350-terrain.ts",
+            "symbols": [
+              {
+                "name": "northRidgeFrame",
+                "line": 6,
+                "category": "export"
+              },
+              {
+                "name": "northRidgeSummit",
+                "line": 7,
+                "category": "export"
+              },
+              {
+                "name": "northRidgeMidStation",
+                "line": 8,
+                "category": "export"
+              },
+              {
+                "name": "northRidgeNorthWall",
+                "line": 9,
+                "category": "export"
+              },
+              {
+                "name": "northRidgeCableAnchors",
+                "line": 10,
+                "category": "export"
+              },
+              {
+                "name": "northRidgeProfileHeight",
+                "line": 41,
+                "category": "export"
+              },
+              {
+                "name": "sampleNorthRidge350",
+                "line": 51,
+                "category": "function"
+              },
+              {
+                "name": "sampleNorthRidge350",
+                "line": 51,
+                "category": "export"
+              },
+              {
+                "name": "isNorthRidgeNorthWall",
+                "line": 60,
+                "category": "export"
+              },
+              {
+                "name": "sampleNorthRidgeOverTerrain",
+                "line": 65,
+                "category": "function"
+              },
+              {
+                "name": "sampleNorthRidgeOverTerrain",
+                "line": 65,
+                "category": "export"
+              },
+              {
+                "name": "createNorthRidge350Block",
+                "line": 77,
+                "category": "export"
+              },
+              {
+                "name": "createNorthRidge350NorthernExtension",
+                "line": 84,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/starport-assembly-site.ts",
+            "symbols": [
+              {
+                "name": "starportAssemblyEnvelopeAt",
+                "line": 16,
+                "category": "export"
+              },
+              {
+                "name": "mountStarportAssemblySite",
+                "line": 22,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/terrain.ts",
+            "symbols": [
+              {
+                "name": "riverX",
+                "line": 86,
+                "category": "export"
+              },
+              {
+                "name": "waterHeight",
+                "line": 102,
+                "category": "export"
+              },
+              {
+                "name": "isWater",
+                "line": 104,
+                "category": "export"
+              },
+              {
+                "name": "bridgeAt",
+                "line": 111,
+                "category": "export"
+              },
+              {
+                "name": "gridStep",
+                "line": 125,
+                "category": "export"
+              },
+              {
+                "name": "sample",
+                "line": 129,
+                "category": "function"
+              },
+              {
+                "name": "sampleTerrainGrid",
+                "line": 172,
+                "category": "function"
+              },
+              {
+                "name": "sampleTerrainGrid",
+                "line": 172,
+                "category": "export"
+              },
+              {
+                "name": "createTerrainGrid",
+                "line": 200,
+                "category": "export"
+              },
+              {
+                "name": "canEnter",
+                "line": 256,
+                "category": "export"
+              }
+            ]
+          }
+        ]
+      },
+      "captureReadiness": {
+        "status": "adapter-external-world-model",
+        "hookKey": "world.surfaceAt + world.sweep from createStarportReviewWorld",
+        "action": "AB consumes createStarportReviewWorld().world (surfaceAt/sweep/recoveryAt) for support; mountStarportFlightSite only draws visual boxes",
+        "ruling": "surface truth is terrain grid + sampleNorthRidge350 + plot envelopes; never promote the drawn pad/runway boxes to colliders"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.underground.underground-crystal.crystal-vault.01",
+      "domainId": "underground",
+      "chunkId": "underground-crystal",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/goal-a-crystal-vault.ts",
+      "sourceExists": true,
+      "sourceLines": 70,
+      "glbUri": "glb/uw.underground.underground-crystal.crystal-vault.01.glb",
+      "glbSha256_16": "c0496a1dad0e10ec",
+      "registryRevision": "c0496a1dad0e10ec",
+      "collisionUri": "unresolved://legacy-collision/uw.underground.underground-crystal.crystal-vault.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.underground.underground-crystal.crystal-vault.01",
+      "instancePositionENH": [
+        1.5,
+        52.65552616119385,
+        18.33082675933838
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -72.28817749023438,
+          -65.05725765228271,
+          -10.330826759338379
+        ],
+        "max": [
+          72.28817749023438,
+          65.05725765228271,
+          10.330826759338379
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          -70.788177,
+          -12.401731,
+          8
+        ],
+        "max": [
+          73.788177,
+          117.712784,
+          28.661654
+        ]
+      },
+      "authoredCollision": {
+        "kind": "decorative-replaces-only-canonical-collision",
+        "symbols": [
+          {
+            "name": "goalAVaultReplaces",
+            "line": 6,
+            "category": "export"
+          },
+          {
+            "name": "mountGoalACrystalVault",
+            "line": 36,
+            "category": "export"
+          }
+        ],
+        "dependencies": [
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/underground-crystal-cavern.ts",
+            "symbols": [
+              {
+                "name": "CRYSTAL_CAVERN_CANT_RAD",
+                "line": 32,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernPlan",
+                "line": 33,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernTrailEast",
+                "line": 46,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernTrailHeight",
+                "line": 61,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernToWorld",
+                "line": 66,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernArchitecture",
+                "line": 455,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernR30Pieces",
+                "line": 471,
+                "category": "export"
+              },
+              {
+                "name": "mountUndergroundCrystalCavern",
+                "line": 545,
+                "category": "export"
+              },
+              {
+                "name": "solids",
+                "line": 560,
+                "category": "solids"
+              }
+            ]
+          }
+        ]
+      },
+      "captureReadiness": {
+        "status": "decorative-canonical-authority",
+        "hookKey": "canonical underground-crystal-cavern blocks",
+        "action": "AB keeps canonical low rock walls/floor/gates/quay/path from underground-crystal-cavern; this module only replaces high decorative u3/vault boxes (goalAVaultReplaces)",
+        "ruling": "source comment explicitly says actual collision remains canonical; do not capture this GLB as a collider source"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.underground.underground-crystal.palace-dressing.01",
+      "domainId": "underground",
+      "chunkId": "underground-crystal",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/underground-palace-dressing.ts",
+      "sourceExists": true,
+      "sourceLines": 486,
+      "glbUri": "glb/uw.underground.underground-crystal.palace-dressing.01.glb",
+      "glbSha256_16": "8f8d58321be519a3",
+      "registryRevision": "8f8d58321be519a3",
+      "collisionUri": "unresolved://legacy-collision/uw.underground.underground-crystal.palace-dressing.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.underground.underground-crystal.palace-dressing.01",
+      "instancePositionENH": [
+        0,
+        63.25500060617924,
+        5.44625006057322
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -21.97499915957451,
+          -63.185000613331795,
+          -7.993750052526593
+        ],
+        "max": [
+          21.97499915957451,
+          63.185000613331795,
+          7.993750052526593
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          -21.974999,
+          0.07,
+          -2.5475
+        ],
+        "max": [
+          21.974999,
+          126.440001,
+          13.44
+        ]
+      },
+      "authoredCollision": {
+        "kind": "purely-visual-additive-layer",
+        "symbols": [
+          {
+            "name": "undergroundPalaceDressing",
+            "line": 408,
+            "category": "export"
+          },
+          {
+            "name": "mountUndergroundPalaceDressing",
+            "line": 439,
+            "category": "export"
+          }
+        ],
+        "dependencies": []
+      },
+      "captureReadiness": {
+        "status": "decorative-canonical-authority",
+        "hookKey": "Window D existing shell / U-4-U-15 authority",
+        "action": "AB keeps canonical scene host physics; source explicitly does not publish a domain, claim colliders, open gates or register interactables",
+        "ruling": "world location/depth from U-4/U-15 authority only; no sidecar for additive dressing"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
+      "domainId": "underground",
+      "chunkId": "underground-crystal",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/underground-warrior-forge-dressing.ts",
+      "sourceExists": true,
+      "sourceLines": 153,
+      "glbUri": "glb/uw.underground.underground-crystal.warrior-forge-dressing.01.glb",
+      "glbSha256_16": "e1d9bd931f9a249b",
+      "registryRevision": "e1d9bd931f9a249b",
+      "collisionUri": "unresolved://legacy-collision/uw.underground.underground-crystal.warrior-forge-dressing.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.underground.underground-crystal.warrior-forge-dressing.01",
+      "instancePositionENH": [
+        0,
+        4.85125008225441,
+        1.6249999403953552
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -4.860000133514404,
+          -4.521250069141388,
+          -1.6249999403953552
+        ],
+        "max": [
+          4.860000133514404,
+          4.521250069141388,
+          1.6249999403953552
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          -4.86,
+          0.33,
+          0
+        ],
+        "max": [
+          4.86,
+          9.3725,
+          3.25
+        ]
+      },
+      "authoredCollision": {
+        "kind": "internal-solid-array",
+        "symbols": [
+          {
+            "name": "solids",
+            "line": 24,
+            "category": "solids"
+          },
+          {
+            "name": "warriorForgeDressing",
+            "line": 110,
+            "category": "export"
+          },
+          {
+            "name": "solids",
+            "line": 111,
+            "category": "solids"
+          },
+          {
+            "name": "mountWarriorForgeDressing",
+            "line": 128,
+            "category": "export"
+          }
+        ],
+        "dependencies": []
+      },
+      "captureReadiness": {
+        "status": "adapter-missing-key",
+        "hookKey": "userData.bDressingSolids (new) from warriorForgeDressing.solids",
+        "action": "AB exposes warriorForgeDressing.solids (quench trough + repair stand) via userData for world-space capture; hall wall colliders stay the only traversal authority",
+        "ruling": "the two authored solids are physical props; capture them, but do not treat decorative trim courses as new traversal colliders"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-endcaps.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-endcaps.ts",
+      "sourceExists": true,
+      "sourceLines": 101,
+      "glbUri": "glb/uw.underground.underground-mine.crystal-endcaps.01.glb",
+      "glbSha256_16": "124c112131524f97",
+      "registryRevision": "124c112131524f97",
+      "collisionUri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-endcaps.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-endcaps.01",
+      "instancePositionENH": [
+        -2.384185791015625e-7,
+        48.92499923706055,
+        14.500000357627869
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -90.00000238418579,
+          -61.92499923706055,
+          -19.000000476837158
+        ],
+        "max": [
+          90.00000238418579,
+          61.92499923706055,
+          19.000000476837158
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          -90.000003,
+          -13,
+          -4.5
+        ],
+        "max": [
+          90.000002,
+          110.849998,
+          33.500001
+        ]
+      },
+      "authoredCollision": {
+        "kind": "visual-endcap-no-new-traversal",
+        "symbols": [
+          {
+            "name": "mountR30CrystalEndcaps",
+            "line": 9,
+            "category": "export"
+          }
+        ],
+        "dependencies": [
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-camp-art.ts",
+            "symbols": [
+              {
+                "name": "makeCampGrain",
+                "line": 4,
+                "category": "export"
+              },
+              {
+                "name": "applyR30CampRock",
+                "line": 20,
+                "category": "export"
+              },
+              {
+                "name": "mountR30CampHearthGlow",
+                "line": 76,
+                "category": "export"
+              },
+              {
+                "name": "mountR30CampRoof",
+                "line": 113,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/underground-crystal-cavern.ts",
+            "symbols": [
+              {
+                "name": "CRYSTAL_CAVERN_CANT_RAD",
+                "line": 32,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernPlan",
+                "line": 33,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernTrailEast",
+                "line": 46,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernTrailHeight",
+                "line": 61,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernToWorld",
+                "line": 66,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernArchitecture",
+                "line": 455,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernR30Pieces",
+                "line": 471,
+                "category": "export"
+              },
+              {
+                "name": "mountUndergroundCrystalCavern",
+                "line": 545,
+                "category": "export"
+              },
+              {
+                "name": "solids",
+                "line": 560,
+                "category": "solids"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-support.ts",
+            "symbols": [
+              {
+                "name": "r30CrystalDomain",
+                "line": 5,
+                "category": "export"
+              },
+              {
+                "name": "r30CrystalMouth",
+                "line": 6,
+                "category": "export"
+              },
+              {
+                "name": "r30CrystalReturnSwitch",
+                "line": 7,
+                "category": "export"
+              },
+              {
+                "name": "r30CrystalSideTrail",
+                "line": 13,
+                "category": "export"
+              },
+              {
+                "name": "crystalSideTrailNorth",
+                "line": 20,
+                "category": "export"
+              },
+              {
+                "name": "crystalRouteFloor",
+                "line": 25,
+                "category": "function"
+              },
+              {
+                "name": "crystalRouteFloor",
+                "line": 25,
+                "category": "export"
+              },
+              {
+                "name": "solids",
+                "line": 36,
+                "category": "solids"
+              },
+              {
+                "name": "crystalRoutePassage",
+                "line": 40,
+                "category": "function"
+              },
+              {
+                "name": "crystalRoutePassage",
+                "line": 40,
+                "category": "export"
+              },
+              {
+                "name": "crystalLocal",
+                "line": 52,
+                "category": "export"
+              },
+              {
+                "name": "makeR30CrystalFrame",
+                "line": 56,
+                "category": "export"
+              },
+              {
+                "name": "crystalThreshold",
+                "line": 61,
+                "category": "export"
+              },
+              {
+                "name": "mountR30CrystalSupport",
+                "line": 64,
+                "category": "export"
+              },
+              {
+                "name": "cutR30CrystalEndWall",
+                "line": 126,
+                "category": "export"
+              }
+            ]
+          }
+        ]
+      },
+      "captureReadiness": {
+        "status": "decorative-canonical-authority",
+        "hookKey": "canonical crystal cavern route",
+        "action": "AB keeps crystal cavern route collision; source states no pickup/ore/new traversal authority",
+        "ruling": "endcaps are visual; no sidecar"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-side-art.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-side-art.ts",
+      "sourceExists": true,
+      "sourceLines": 87,
+      "glbUri": "glb/uw.underground.underground-mine.crystal-side-art.01.glb",
+      "glbSha256_16": "c58de8a8175550a5",
+      "registryRevision": "c58de8a8175550a5",
+      "collisionUri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-side-art.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-side-art.01",
+      "instancePositionENH": [
+        -22.57874970138073,
+        58.700487369671464,
+        -0.758749857544899
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -29.24624954164028,
+          -6.050070500001311,
+          -1.6671219617128372
+        ],
+        "max": [
+          29.24624954164028,
+          6.050070500001311,
+          1.6671219617128372
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          -51.824999,
+          52.650417,
+          -2.425872
+        ],
+        "max": [
+          6.6675,
+          64.750558,
+          0.908372
+        ]
+      },
+      "authoredCollision": {
+        "kind": "internal-bounds-array",
+        "symbols": [
+          {
+            "name": "mountR30CrystalSideArt",
+            "line": 8,
+            "category": "export"
+          },
+          {
+            "name": "bounds",
+            "line": 12,
+            "category": "solids"
+          }
+        ],
+        "dependencies": [
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-camp-art.ts",
+            "symbols": [
+              {
+                "name": "makeCampGrain",
+                "line": 4,
+                "category": "export"
+              },
+              {
+                "name": "applyR30CampRock",
+                "line": 20,
+                "category": "export"
+              },
+              {
+                "name": "mountR30CampHearthGlow",
+                "line": 76,
+                "category": "export"
+              },
+              {
+                "name": "mountR30CampRoof",
+                "line": 113,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/underground-crystal-cavern.ts",
+            "symbols": [
+              {
+                "name": "CRYSTAL_CAVERN_CANT_RAD",
+                "line": 32,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernPlan",
+                "line": 33,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernTrailEast",
+                "line": 46,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernTrailHeight",
+                "line": 61,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernToWorld",
+                "line": 66,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernArchitecture",
+                "line": 455,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernR30Pieces",
+                "line": 471,
+                "category": "export"
+              },
+              {
+                "name": "mountUndergroundCrystalCavern",
+                "line": 545,
+                "category": "export"
+              },
+              {
+                "name": "solids",
+                "line": 560,
+                "category": "solids"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-support.ts",
+            "symbols": [
+              {
+                "name": "r30CrystalDomain",
+                "line": 5,
+                "category": "export"
+              },
+              {
+                "name": "r30CrystalMouth",
+                "line": 6,
+                "category": "export"
+              },
+              {
+                "name": "r30CrystalReturnSwitch",
+                "line": 7,
+                "category": "export"
+              },
+              {
+                "name": "r30CrystalSideTrail",
+                "line": 13,
+                "category": "export"
+              },
+              {
+                "name": "crystalSideTrailNorth",
+                "line": 20,
+                "category": "export"
+              },
+              {
+                "name": "crystalRouteFloor",
+                "line": 25,
+                "category": "function"
+              },
+              {
+                "name": "crystalRouteFloor",
+                "line": 25,
+                "category": "export"
+              },
+              {
+                "name": "solids",
+                "line": 36,
+                "category": "solids"
+              },
+              {
+                "name": "crystalRoutePassage",
+                "line": 40,
+                "category": "function"
+              },
+              {
+                "name": "crystalRoutePassage",
+                "line": 40,
+                "category": "export"
+              },
+              {
+                "name": "crystalLocal",
+                "line": 52,
+                "category": "export"
+              },
+              {
+                "name": "makeR30CrystalFrame",
+                "line": 56,
+                "category": "export"
+              },
+              {
+                "name": "crystalThreshold",
+                "line": 61,
+                "category": "export"
+              },
+              {
+                "name": "mountR30CrystalSupport",
+                "line": 64,
+                "category": "export"
+              },
+              {
+                "name": "cutR30CrystalEndWall",
+                "line": 126,
+                "category": "export"
+              }
+            ]
+          }
+        ]
+      },
+      "captureReadiness": {
+        "status": "adapter-missing-key",
+        "hookKey": "userData.bDressingSolids (new) from mount return bounds",
+        "action": "AB exposes mountR30CrystalSideArt().bounds dry-stone shoulders/end stop via userData; centre aperture stays an uninterrupted view, not a reward trigger",
+        "ruling": "bounding solids are authored real stone shoulders; capture them but keep the route aperture clear"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-support.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "kind": "fixed-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-support.ts",
+      "sourceExists": true,
+      "sourceLines": 138,
+      "glbUri": "glb/uw.underground.underground-mine.crystal-support.01.glb",
+      "glbSha256_16": "efb6c5d86ec49cd7",
+      "registryRevision": "efb6c5d86ec49cd7",
+      "collisionUri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-support.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-support.01",
+      "instancePositionENH": [
+        -8.600000381469727,
+        44.20000076293945,
+        0.2380000352859497
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -42.60000038146973,
+          -54.70000076293945,
+          -3.1980000734329224
+        ],
+        "max": [
+          42.60000038146973,
+          54.70000076293945,
+          3.1980000734329224
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          -51.200001,
+          -10.5,
+          -2.96
+        ],
+        "max": [
+          34,
+          98.900002,
+          3.436
+        ]
+      },
+      "authoredCollision": {
+        "kind": "internal-route-functions-and-solids",
+        "symbols": [
+          {
+            "name": "r30CrystalDomain",
+            "line": 5,
+            "category": "export"
+          },
+          {
+            "name": "r30CrystalMouth",
+            "line": 6,
+            "category": "export"
+          },
+          {
+            "name": "r30CrystalReturnSwitch",
+            "line": 7,
+            "category": "export"
+          },
+          {
+            "name": "r30CrystalSideTrail",
+            "line": 13,
+            "category": "export"
+          },
+          {
+            "name": "crystalSideTrailNorth",
+            "line": 20,
+            "category": "export"
+          },
+          {
+            "name": "crystalRouteFloor",
+            "line": 25,
+            "category": "function"
+          },
+          {
+            "name": "crystalRouteFloor",
+            "line": 25,
+            "category": "export"
+          },
+          {
+            "name": "solids",
+            "line": 36,
+            "category": "solids"
+          },
+          {
+            "name": "crystalRoutePassage",
+            "line": 40,
+            "category": "function"
+          },
+          {
+            "name": "crystalRoutePassage",
+            "line": 40,
+            "category": "export"
+          },
+          {
+            "name": "crystalLocal",
+            "line": 52,
+            "category": "export"
+          },
+          {
+            "name": "makeR30CrystalFrame",
+            "line": 56,
+            "category": "export"
+          },
+          {
+            "name": "crystalThreshold",
+            "line": 61,
+            "category": "export"
+          },
+          {
+            "name": "mountR30CrystalSupport",
+            "line": 64,
+            "category": "export"
+          },
+          {
+            "name": "cutR30CrystalEndWall",
+            "line": 126,
+            "category": "export"
+          }
+        ],
+        "dependencies": [
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/underground-crystal-cavern.ts",
+            "symbols": [
+              {
+                "name": "CRYSTAL_CAVERN_CANT_RAD",
+                "line": 32,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernPlan",
+                "line": 33,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernTrailEast",
+                "line": 46,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernTrailHeight",
+                "line": 61,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernToWorld",
+                "line": 66,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernArchitecture",
+                "line": 455,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernR30Pieces",
+                "line": 471,
+                "category": "export"
+              },
+              {
+                "name": "mountUndergroundCrystalCavern",
+                "line": 545,
+                "category": "export"
+              },
+              {
+                "name": "solids",
+                "line": 560,
+                "category": "solids"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-camp-art.ts",
+            "symbols": [
+              {
+                "name": "makeCampGrain",
+                "line": 4,
+                "category": "export"
+              },
+              {
+                "name": "applyR30CampRock",
+                "line": 20,
+                "category": "export"
+              },
+              {
+                "name": "mountR30CampHearthGlow",
+                "line": 76,
+                "category": "export"
+              },
+              {
+                "name": "mountR30CampRoof",
+                "line": 113,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/underground-crystal-gate.ts",
+            "symbols": [
+              {
+                "name": "r30GateSwitchBlocks",
+                "line": 88,
+                "category": "export"
+              },
+              {
+                "name": "createUndergroundCrystalReturnSwitch",
+                "line": 95,
+                "category": "export"
+              },
+              {
+                "name": "createUndergroundCrystalGate",
+                "line": 200,
+                "category": "export"
+              }
+            ]
+          }
+        ]
+      },
+      "captureReadiness": {
+        "status": "adapter-missing-key",
+        "hookKey": "userData.bRouteFloor/solids from crystalRouteFloor + internal solids",
+        "action": "AB exposes crystalRouteFloor/crystalRoutePassage and the conservative AABBs for tall non-solid decorations through userData; mouth/return-switch/side-trail constants are the domain contract",
+        "ruling": "rotated crystals use conservative actual AABBs; do not emit terrain-only floors that erase the authored solids"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-vestibule.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-vestibule.ts",
+      "sourceExists": true,
+      "sourceLines": 105,
+      "glbUri": "glb/uw.underground.underground-mine.crystal-vestibule.01.glb",
+      "glbSha256_16": "f045e7dbe68b26d0",
+      "registryRevision": "f045e7dbe68b26d0",
+      "collisionUri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-vestibule.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-vestibule.01",
+      "instancePositionENH": [
+        5.150909073650837,
+        43.05249980092049,
+        0.25938453525304794
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -8.244090922176838,
+          -52.65750017762184,
+          -3.1698175594210625
+        ],
+        "max": [
+          8.244090922176838,
+          52.65750017762184,
+          3.1698175594210625
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          -3.093182,
+          -9.605,
+          -2.910433
+        ],
+        "max": [
+          13.395,
+          95.71,
+          3.429202
+        ]
+      },
+      "authoredCollision": {
+        "kind": "internal-bounds-array",
+        "symbols": [
+          {
+            "name": "mountR30CrystalVestibule",
+            "line": 11,
+            "category": "export"
+          },
+          {
+            "name": "bounds",
+            "line": 26,
+            "category": "solids"
+          },
+          {
+            "name": "bounds",
+            "line": 77,
+            "category": "solids"
+          }
+        ],
+        "dependencies": [
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-camp-art.ts",
+            "symbols": [
+              {
+                "name": "makeCampGrain",
+                "line": 4,
+                "category": "export"
+              },
+              {
+                "name": "applyR30CampRock",
+                "line": 20,
+                "category": "export"
+              },
+              {
+                "name": "mountR30CampHearthGlow",
+                "line": 76,
+                "category": "export"
+              },
+              {
+                "name": "mountR30CampRoof",
+                "line": 113,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/underground-crystal-cavern.ts",
+            "symbols": [
+              {
+                "name": "CRYSTAL_CAVERN_CANT_RAD",
+                "line": 32,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernPlan",
+                "line": 33,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernTrailEast",
+                "line": 46,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernTrailHeight",
+                "line": 61,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernToWorld",
+                "line": 66,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernArchitecture",
+                "line": 455,
+                "category": "export"
+              },
+              {
+                "name": "crystalCavernR30Pieces",
+                "line": 471,
+                "category": "export"
+              },
+              {
+                "name": "mountUndergroundCrystalCavern",
+                "line": 545,
+                "category": "export"
+              },
+              {
+                "name": "solids",
+                "line": 560,
+                "category": "solids"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-support.ts",
+            "symbols": [
+              {
+                "name": "r30CrystalDomain",
+                "line": 5,
+                "category": "export"
+              },
+              {
+                "name": "r30CrystalMouth",
+                "line": 6,
+                "category": "export"
+              },
+              {
+                "name": "r30CrystalReturnSwitch",
+                "line": 7,
+                "category": "export"
+              },
+              {
+                "name": "r30CrystalSideTrail",
+                "line": 13,
+                "category": "export"
+              },
+              {
+                "name": "crystalSideTrailNorth",
+                "line": 20,
+                "category": "export"
+              },
+              {
+                "name": "crystalRouteFloor",
+                "line": 25,
+                "category": "function"
+              },
+              {
+                "name": "crystalRouteFloor",
+                "line": 25,
+                "category": "export"
+              },
+              {
+                "name": "solids",
+                "line": 36,
+                "category": "solids"
+              },
+              {
+                "name": "crystalRoutePassage",
+                "line": 40,
+                "category": "function"
+              },
+              {
+                "name": "crystalRoutePassage",
+                "line": 40,
+                "category": "export"
+              },
+              {
+                "name": "crystalLocal",
+                "line": 52,
+                "category": "export"
+              },
+              {
+                "name": "makeR30CrystalFrame",
+                "line": 56,
+                "category": "export"
+              },
+              {
+                "name": "crystalThreshold",
+                "line": 61,
+                "category": "export"
+              },
+              {
+                "name": "mountR30CrystalSupport",
+                "line": 64,
+                "category": "export"
+              },
+              {
+                "name": "cutR30CrystalEndWall",
+                "line": 126,
+                "category": "export"
+              }
+            ]
+          }
+        ]
+      },
+      "captureReadiness": {
+        "status": "adapter-missing-key",
+        "hookKey": "userData.bDressingSolids (new) from mount return bounds",
+        "action": "AB exposes mountR30CrystalVestibule().bounds posts/lintel via userData; existing switch mesh and authority still own handle/state",
+        "ruling": "capture real stone bounds only; handle/state is authority-owned, not visual"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.underground.underground-mine.first-mine-deep-works.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-first-mine-deep-works.ts",
+      "sourceExists": true,
+      "sourceLines": 99,
+      "glbUri": "glb/uw.underground.underground-mine.first-mine-deep-works.01.glb",
+      "glbSha256_16": "5f890ccacce7ccda",
+      "registryRevision": "5f890ccacce7ccda",
+      "collisionUri": "unresolved://legacy-collision/uw.underground.underground-mine.first-mine-deep-works.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.underground.underground-mine.first-mine-deep-works.01",
+      "instancePositionENH": [
+        -20.094999991357327,
+        -92.89574603363872,
+        -89.17750030010939
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -67.39500000327826,
+          -43.805747862905264,
+          -1.8225024417042732
+        ],
+        "max": [
+          67.39500000327826,
+          43.805747862905264,
+          1.8225024417042732
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          -87.49,
+          -136.701494,
+          -91.000003
+        ],
+        "max": [
+          47.3,
+          -49.089998,
+          -87.354998
+        ]
+      },
+      "authoredCollision": {
+        "kind": "visual-deep-works-shared-envelope",
+        "symbols": [
+          {
+            "name": "mountFirstMineDeepWorks",
+            "line": 7,
+            "category": "export"
+          }
+        ],
+        "dependencies": [
+          {
+            "sourcePath": "src/shared/town-c-first-mine-deep-works.ts",
+            "symbols": [
+              {
+                "name": "firstMineDeepWorks",
+                "line": 4,
+                "category": "export"
+              },
+              {
+                "name": "isCanonicalDeepWorks",
+                "line": 23,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "src/shared/town-c-first-mine-shallow-works.ts",
+            "symbols": [
+              {
+                "name": "firstMineShallowWorks",
+                "line": 4,
+                "category": "export"
+              }
+            ]
+          }
+        ]
+      },
+      "captureReadiness": {
+        "status": "decorative-canonical-authority",
+        "hookKey": "canonical mine envelope from src/shared/town-c-first-mine-deep-works",
+        "action": "AB keeps canonical mine collision; source states flushed snow tracks have no false ore or collision, shared solid envelope leaves x=-40 approach clear",
+        "ruling": "visual layered alcoves/rubble only; no sidecar"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.underground.underground-mine.interlayer-lift.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-interlayer-lift.ts",
+      "sourceExists": true,
+      "sourceLines": 230,
+      "glbUri": "glb/uw.underground.underground-mine.interlayer-lift.01.glb",
+      "glbSha256_16": "163d1136681a59e1",
+      "registryRevision": "163d1136681a59e1",
+      "collisionUri": "unresolved://legacy-collision/uw.underground.underground-mine.interlayer-lift.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.underground.underground-mine.interlayer-lift.01",
+      "instancePositionENH": [
+        7.485619423135674,
+        149.0702106298357,
+        -113.76874995231628
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -1.6585148389850182,
+          -1.6585148389850182,
+          -26.231250047683716
+        ],
+        "max": [
+          1.6585148389850182,
+          1.6585148389850182,
+          26.231250047683716
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          5.827105,
+          147.411696,
+          -140
+        ],
+        "max": [
+          9.144134,
+          150.728725,
+          -87.5375
+        ]
+      },
+      "authoredCollision": {
+        "kind": "dynamic-lift-authority-not-static",
+        "symbols": [
+          {
+            "name": "r30InterlayerLiftSite",
+            "line": 8,
+            "category": "export"
+          },
+          {
+            "name": "splitR30LiftAperture",
+            "line": 32,
+            "category": "export"
+          },
+          {
+            "name": "sampleR30InterlayerRide",
+            "line": 46,
+            "category": "function"
+          },
+          {
+            "name": "sampleR30InterlayerRide",
+            "line": 46,
+            "category": "export"
+          },
+          {
+            "name": "r30InterlayerRiderView",
+            "line": 63,
+            "category": "export"
+          },
+          {
+            "name": "mountR30InterlayerLift",
+            "line": 137,
+            "category": "export"
+          }
+        ],
+        "dependencies": [
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-camp-art.ts",
+            "symbols": [
+              {
+                "name": "makeCampGrain",
+                "line": 4,
+                "category": "export"
+              },
+              {
+                "name": "applyR30CampRock",
+                "line": 20,
+                "category": "export"
+              },
+              {
+                "name": "mountR30CampHearthGlow",
+                "line": 76,
+                "category": "export"
+              },
+              {
+                "name": "mountR30CampRoof",
+                "line": 113,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "src/shared/underground-second-mine-presence-domain.ts",
+            "symbols": [
+              {
+                "name": "firstMineConnectionDatum",
+                "line": 7,
+                "category": "export"
+              },
+              {
+                "name": "firstMineDownFootLocal",
+                "line": 12,
+                "category": "export"
+              },
+              {
+                "name": "firstMineDownFoot",
+                "line": 18,
+                "category": "export"
+              },
+              {
+                "name": "secondMineDomainId",
+                "line": 19,
+                "category": "export"
+              },
+              {
+                "name": "secondMinePresencePath",
+                "line": 20,
+                "category": "export"
+              },
+              {
+                "name": "secondMinePresenceEndpoint",
+                "line": 21,
+                "category": "export"
+              },
+              {
+                "name": "secondMineWorldFrame",
+                "line": 30,
+                "category": "export"
+              },
+              {
+                "name": "secondMineToWorld",
+                "line": 34,
+                "category": "export"
+              },
+              {
+                "name": "secondMineToLocal",
+                "line": 37,
+                "category": "export"
+              },
+              {
+                "name": "secondMinePresenceOrigin",
+                "line": 41,
+                "category": "export"
+              },
+              {
+                "name": "secondMinePresenceBounds",
+                "line": 42,
+                "category": "export"
+              },
+              {
+                "name": "isSecondMinePresenceFoot",
+                "line": 45,
+                "category": "export"
+              },
+              {
+                "name": "toSecondMinePresencePose",
+                "line": 50,
+                "category": "export"
+              },
+              {
+                "name": "fromSecondMinePresencePose",
+                "line": 55,
+                "category": "export"
+              },
+              {
+                "name": "secondMineRegisteredFeet",
+                "line": 60,
+                "category": "export"
+              },
+              {
+                "name": "secondMineConnections",
+                "line": 61,
+                "category": "export"
+              },
+              {
+                "name": "secondMineProductionRegistration",
+                "line": 70,
+                "category": "export"
+              },
+              {
+                "name": "resolveRegisteredSecondMine",
+                "line": 86,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract.ts",
+            "symbols": [
+              {
+                "name": "r30LayerWorld",
+                "line": 9,
+                "category": "export"
+              },
+              {
+                "name": "r30LayerLocal",
+                "line": 13,
+                "category": "export"
+              },
+              {
+                "name": "r30DeepLocalFeet",
+                "line": 30,
+                "category": "export"
+              },
+              {
+                "name": "r30DeepFrames",
+                "line": 47,
+                "category": "export"
+              },
+              {
+                "name": "r30DeepWorldFeet",
+                "line": 48,
+                "category": "export"
+              },
+              {
+                "name": "r30DepthLinks",
+                "line": 61,
+                "category": "export"
+              },
+              {
+                "name": "r30LinkFloor",
+                "line": 65,
+                "category": "function"
+              },
+              {
+                "name": "r30LinkFloor",
+                "line": 65,
+                "category": "export"
+              },
+              {
+                "name": "r30LinkPoint",
+                "line": 70,
+                "category": "export"
+              },
+              {
+                "name": "r30RibProfile",
+                "line": 77,
+                "category": "export"
+              },
+              {
+                "name": "r30LinkRibs",
+                "line": 78,
+                "category": "export"
+              },
+              {
+                "name": "r30GuideLantern",
+                "line": 85,
+                "category": "export"
+              },
+              {
+                "name": "r30LinkLanternStations",
+                "line": 86,
+                "category": "export"
+              },
+              {
+                "name": "r30LinkPassage",
+                "line": 91,
+                "category": "function"
+              },
+              {
+                "name": "r30LinkPassage",
+                "line": 91,
+                "category": "export"
+              },
+              {
+                "name": "r30DeepRoomProposals",
+                "line": 118,
+                "category": "export"
+              },
+              {
+                "name": "validateR30DeepReceivingFeet",
+                "line": 125,
+                "category": "export"
+              },
+              {
+                "name": "r30CheckExistingSecondFrame",
+                "line": 134,
+                "category": "export"
+              }
+            ]
+          }
+        ]
+      },
+      "captureReadiness": {
+        "status": "needs-ab-ruling",
+        "hookKey": "r30InterlayerLiftSite + splitR30LiftAperture (shared floor/ceiling aperture)",
+        "action": "AB rules lift as dynamic authority: sampleR30InterlayerRide/riderView own endpoints and revision, mount only creates instance visuals; aperture geometry is shared floor/ceiling, not a static collider",
+        "ruling": "do not freeze a dynamic lift into a static sidecar; disconnect/reconnect revision reconciliation is a wiring blocker"
+      },
+      "sidecarEmitted": false
+    },
+    {
+      "assetId": "uw.underground.underground-mine.return-relocation-candidate.01",
+      "domainId": "underground",
+      "chunkId": "underground-mine",
+      "kind": "repeated-static",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-return-relocation-candidate.ts",
+      "sourceExists": true,
+      "sourceLines": 158,
+      "glbUri": "glb/uw.underground.underground-mine.return-relocation-candidate.01.glb",
+      "glbSha256_16": "85637519155c8135",
+      "registryRevision": "85637519155c8135",
+      "collisionUri": "unresolved://legacy-collision/uw.underground.underground-mine.return-relocation-candidate.01",
+      "chunkCollisionUri": "unresolved://legacy-collision/uw.underground.underground-mine.return-relocation-candidate.01",
+      "instancePositionENH": [
+        -8.48800277709961,
+        -7.44582736492157,
+        -88.02228927612305
+      ],
+      "identityRotation": true,
+      "visualLocalBounds": {
+        "min": [
+          -6.488002777099609,
+          -9.954172253608704,
+          -2.2477073669433594
+        ],
+        "max": [
+          6.488002777099609,
+          9.954172253608704,
+          2.2477073669433594
+        ]
+      },
+      "worldAabbENH": {
+        "min": [
+          -14.976006,
+          -17.4,
+          -90.269997
+        ],
+        "max": [
+          -2,
+          2.508345,
+          -85.774582
+        ]
+      },
+      "authoredCollision": {
+        "kind": "unapproved-candidate-no-live-cut",
+        "symbols": [
+          {
+            "name": "r30ReturnRelocationCandidate",
+            "line": 22,
+            "category": "export"
+          },
+          {
+            "name": "surveyR30ReturnRelocation",
+            "line": 37,
+            "category": "export"
+          },
+          {
+            "name": "mountR30ReturnRelocationCandidate",
+            "line": 48,
+            "category": "export"
+          },
+          {
+            "name": "passageAt",
+            "line": 133,
+            "category": "function"
+          }
+        ],
+        "dependencies": [
+          {
+            "sourcePath": "src/shared/underground-second-mine-presence-domain.ts",
+            "symbols": [
+              {
+                "name": "firstMineConnectionDatum",
+                "line": 7,
+                "category": "export"
+              },
+              {
+                "name": "firstMineDownFootLocal",
+                "line": 12,
+                "category": "export"
+              },
+              {
+                "name": "firstMineDownFoot",
+                "line": 18,
+                "category": "export"
+              },
+              {
+                "name": "secondMineDomainId",
+                "line": 19,
+                "category": "export"
+              },
+              {
+                "name": "secondMinePresencePath",
+                "line": 20,
+                "category": "export"
+              },
+              {
+                "name": "secondMinePresenceEndpoint",
+                "line": 21,
+                "category": "export"
+              },
+              {
+                "name": "secondMineWorldFrame",
+                "line": 30,
+                "category": "export"
+              },
+              {
+                "name": "secondMineToWorld",
+                "line": 34,
+                "category": "export"
+              },
+              {
+                "name": "secondMineToLocal",
+                "line": 37,
+                "category": "export"
+              },
+              {
+                "name": "secondMinePresenceOrigin",
+                "line": 41,
+                "category": "export"
+              },
+              {
+                "name": "secondMinePresenceBounds",
+                "line": 42,
+                "category": "export"
+              },
+              {
+                "name": "isSecondMinePresenceFoot",
+                "line": 45,
+                "category": "export"
+              },
+              {
+                "name": "toSecondMinePresencePose",
+                "line": 50,
+                "category": "export"
+              },
+              {
+                "name": "fromSecondMinePresencePose",
+                "line": 55,
+                "category": "export"
+              },
+              {
+                "name": "secondMineRegisteredFeet",
+                "line": 60,
+                "category": "export"
+              },
+              {
+                "name": "secondMineConnections",
+                "line": 61,
+                "category": "export"
+              },
+              {
+                "name": "secondMineProductionRegistration",
+                "line": 70,
+                "category": "export"
+              },
+              {
+                "name": "resolveRegisteredSecondMine",
+                "line": 86,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "src/shared/underground-mine-presence-domain.ts",
+            "symbols": [
+              {
+                "name": "minePresencePath",
+                "line": 12,
+                "category": "export"
+              },
+              {
+                "name": "minePresenceEndpoint",
+                "line": 14,
+                "category": "export"
+              },
+              {
+                "name": "minePresenceOrigin",
+                "line": 20,
+                "category": "export"
+              },
+              {
+                "name": "minePresenceBounds",
+                "line": 21,
+                "category": "export"
+              },
+              {
+                "name": "mineWorldHeightLimit",
+                "line": 22,
+                "category": "export"
+              },
+              {
+                "name": "isMinePresenceFoot",
+                "line": 26,
+                "category": "export"
+              },
+              {
+                "name": "bounds",
+                "line": 28,
+                "category": "solids"
+              },
+              {
+                "name": "toMinePresencePose",
+                "line": 35,
+                "category": "export"
+              },
+              {
+                "name": "fromMinePresencePose",
+                "line": 42,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "src/shared/town-c-r30-return-bay.ts",
+            "symbols": [
+              {
+                "name": "r30ReturnBay",
+                "line": 4,
+                "category": "export"
+              },
+              {
+                "name": "r30ReturnBayFixtures",
+                "line": 9,
+                "category": "export"
+              },
+              {
+                "name": "r30ReturnBayFloor",
+                "line": 15,
+                "category": "export"
+              },
+              {
+                "name": "r30ReturnBayBlocks",
+                "line": 16,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-return-bay.ts",
+            "symbols": [
+              {
+                "name": "mountR30ReturnBay",
+                "line": 9,
+                "category": "export"
+              }
+            ]
+          },
+          {
+            "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-camp-art.ts",
+            "symbols": [
+              {
+                "name": "makeCampGrain",
+                "line": 4,
+                "category": "export"
+              },
+              {
+                "name": "applyR30CampRock",
+                "line": 20,
+                "category": "export"
+              },
+              {
+                "name": "mountR30CampHearthGlow",
+                "line": 76,
+                "category": "export"
+              },
+              {
+                "name": "mountR30CampRoof",
+                "line": 113,
+                "category": "export"
+              }
+            ]
+          }
+        ]
+      },
+      "captureReadiness": {
+        "status": "candidate-not-production",
+        "hookKey": "r30ReturnRelocationCandidate (productionReady=false)",
+        "action": "AB rules candidate only; source states candidate geometry, no live wall cut, required B-certified axis / A-public collision transfer / approved west-wall cut / single lift authority",
+        "ruling": "productionReady=false; never capture a proposal as a production collider"
+      },
+      "sidecarEmitted": false
+    }
+  ]
+}

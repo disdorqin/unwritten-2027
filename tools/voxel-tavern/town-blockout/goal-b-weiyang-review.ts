@@ -219,5 +219,23 @@ function frame(now:number){
   if(!disposed)raf=requestAnimationFrame(frame);
 }
 raf=requestAnimationFrame(frame);
+
+// B-R05: loopback-only read-only capture hook for the legacy Weiyang ship.
+// Review behavior is unchanged unless ?bCapture=1 is passed on localhost.
+if(['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).has('bCapture')){
+  void import('./legacy-capture-adapter').then(({installLegacyCapture})=>installLegacyCapture({
+    scene,camera,renderer,
+    grid:{heightAt:()=>foot.height},
+    presence:{},
+    supportAt:()=>null,
+    canEnter:()=>false,
+    scenery:{blocked:()=>false},districts:{blocked:()=>false},forest:{blocked:()=>false},streetscape:{blocked:()=>false},
+    foot:()=>({east:foot.east,north:foot.north,height:foot.height,yaw}),
+    worldDomains:()=>[],
+    domainSupport:()=>({height:foot.height}),
+    diagnostics:()=>({deck,foot,yaw,rooms:ship.lifeBand.rooms.map(({id})=>id)}),
+  }));
+}
+
 addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
 addEventListener('pagehide',()=>{if(disposed)return;disposed=true;cancelAnimationFrame(raf);keys.clear();look.release();ship.dispose();artKit?.dispose();texture.dispose();renderer.dispose();});

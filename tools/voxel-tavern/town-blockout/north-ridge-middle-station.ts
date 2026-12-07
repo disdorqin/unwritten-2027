@@ -97,6 +97,19 @@ export function mountNorthRidgeMiddleStation(parent:Object3D){
     add('brass',s*4.55,-3.21,2.34,.43,.43,.10);
   }
   bay=0;
+  // Export the exact canonical support/blocker volumes consumed by this same
+  // builder. The GLB is asset-localized for rendering, but these source
+  // coordinates are already world ENH and therefore must not be transformed.
+  const collisionSidecar = {
+    schemaVersion: 2 as const,
+    assetId: 'uw.mountain.north-ridge.middle-station.01',
+    source: 'north-ridge-middle-station.ts exact surfaceAt platform and solids[] body-blocking boxes',
+    frame: { space: 'world' as const, axes: 'ENH' as const },
+    floors: [{ min: [station.east - 6, station.north - 4, station.height] as [number, number, number],
+      max: [station.east + 6, station.north + 4, station.height] as [number, number, number] }],
+    colliders: solids.map(s => ({ min: [s.e - s.w / 2, s.n - s.d / 2, s.y - s.h / 2] as [number, number, number],
+      max: [s.e + s.w / 2, s.n + s.d / 2, s.y + s.h / 2] as [number, number, number] })),
+  };
   for(const [f,matrices]of parts){
     const material=new MeshLambertMaterial({color:palette[f]});materials.set(f,material);
     const mesh=new InstancedMesh(geom,material,matrices.length);
@@ -121,7 +134,7 @@ export function mountNorthRidgeMiddleStation(parent:Object3D){
       board.position.set(station.east+5.60,station.height+2.08,-station.north-2.05);group.add(board);
     }
   }
-  return {group,surfaceAt:middleStationSurfaceAt,waiting:middleStationWaitingPoints,
+  return {group,surfaceAt:middleStationSurfaceAt,waiting:middleStationWaitingPoints,collisionSidecar,
     blocked(e:number,n:number,feet:number,radius:number,bodyHeight=1.8){
       return solids.some(s=>feet+bodyHeight>s.y-s.h/2&&feet<s.y+s.h/2&&
         Math.hypot(Math.max(0,Math.abs(e-s.e)-s.w/2),Math.max(0,Math.abs(n-s.n)-s.d/2))<radius);

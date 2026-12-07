@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.mountain.front-ridge.ridge-proxy.01",
+  "source": "tools/voxel-tavern/town-blockout/town-front-ridge-proxy.ts explicitly documents this shell as visual geometry only; mountain support is a separate terrain source",
+  "frame": {
+    "space": "instance-local",
+    "axes": "ENH"
+  },
+  "floors": [],
+  "colliders": []
+}

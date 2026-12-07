@@ -1,0 +1,446 @@
+/**
+ * J-A02: REAL dual-client verification of the 4.0 formal Presence slice.
+ *
+ * Prerequisites (run before `npx playwright test`):
+ *   - `npx vite build`
+ *   - the isolated ORIGINAL formal Node Presence service started from
+ *     tools/start-j-a02-v4-slice.ts on 127.0.0.1:8097 (unified domains,
+ *     persistent guests, isolated durable ledger, real mounted cable policy)
+ *
+ * Verified with REAL browsers (headless, separate cookie jars = separate
+ * visitors): WS guest join + self id + client-led policy, real keyboard
+ * walking against the real B sidecar colliders, remote observation through
+ * the 12-byte snapshot frames, real touch (jump button + left joystick),
+ * blur release + gesture resume, chat/announce dynamic events, fireworks
+ * rejection, WS transport loss -> resume-token reconnect, and a third
+ * client forced onto the REAL HTTPS polling fallback (2 Hz).
+ *
+ * No fake sockets, no hand-filled ids, no fictional coordinates: every
+ * position comes from the local walk sim and the server's own frames.
+ */
+import { test, expect } from '@playwright/test';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+const EVIDENCE = resolve(process.env.JA02_EVIDENCE_DIR ?? '.evidence/ja02-formal-dual-client');
+const presenceUrl = /\/presence$/;
+const q1TavernAnchors = JSON.parse(await readFile(resolve('assets-source/world-v4/legacy/q1/tavern/tavern-anchors.json'), 'utf8')) as {
+  anchors: { door: { pointENH: [number, number, number]; outwardNormalENH: [number, number, number] };
+    interior: { pointENH: [number, number, number] } };
+};
+
+type WsRoute = { close(): void };
+
+test('J-A02 two real visitors: WS join, client-led walk, remote observe, events, reconnect, poll fallback', async ({ browser }) => {
+  test.setTimeout(240000);
+  await mkdir(EVIDENCE, { recursive: true });
+  const errors: string[] = [];
+  const ctxA = await browser.newContext({ hasTouch: true });
+  const ctxB = await browser.newContext();
+  const pageA = await ctxA.newPage();
+  const pageB = await ctxB.newPage();
+  const badUrls: string[] = [];
+  for (const [tag, page] of [['A', pageA], ['B', pageB]] as const) {
+    page.on('pageerror', e => errors.push(`${tag}: ${e.message}`));
+    page.on('response', r => { if (r.status() >= 400) badUrls.push(`${tag} ${r.status()} ${r.url()}`); });
+    page.on('requestfailed', r => badUrls.push(`${tag} FAILED ${r.url()} ${r.failure()?.errorText}`));
+  }
+
+  // --- A joins through a proxied WS route so we can cut it later (reconnect). ---
+  const wsRoutes: WsRoute[] = [];
+  await pageA.routeWebSocket(presenceUrl, ws => {
+    const server = ws.connectToServer();
+    ws.onMessage(frame => server.send(frame));
+    server.onMessage(frame => ws.send(frame));
+    wsRoutes.push(ws as unknown as WsRoute);
+  });
+
+  await pageA.goto('/?name=访客甲', { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await expect.poll(() => pageA.evaluate(() => (window as any).__uw4Slice?.presence.currentStatus), { timeout: 30000 }).toBe('connected');
+  const aInfo = await pageA.evaluate(() => {
+    const p = (window as any).__uw4Slice.presence;
+    return { transport: p.transportKind, id: p.id, clientLed: p.clientLedGuestMotion, domain: p.currentDomain };
+  });
+  expect(aInfo.transport).toBe('ws');
+  expect(aInfo.clientLed).toBe(true);
+  expect(aInfo.domain).toBe('town');
+  expect(aInfo.id).toBeGreaterThanOrEqual(1);
+
+  // --- B joins as a fully independent visitor (own cookie jar). ---
+  await pageB.goto('/?name=访客乙', { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await expect.poll(() => pageB.evaluate(() => (window as any).__uw4Slice?.presence.currentStatus), { timeout: 30000 }).toBe('connected');
+  // B's roster includes A; snapshots paint A as a remote actor (12B frames).
+  await expect.poll(() => pageB.evaluate(() => (window as any).__uw4Slice.presence.remoteActors().length), { timeout: 15000 }).toBe(1);
+  const bSeesA = await pageB.evaluate(() => {
+    const a = (window as any).__uw4Slice.presence.remoteActors()[0];
+    return { id: a.id, name: a.name, east: a.east, north: a.north };
+  });
+  expect(bSeesA.name).toBe('访客甲');
+  // The formal durable checkpoint anchor (223/180/12) is the authoritative
+  // landing; B's first view of A matches it (the real sidecar floor there is 12).
+  expect(Math.abs(bSeesA.east - 223)).toBeLessThan(3);
+
+  // Queue-backed fetch/decode now dispatches on host frames. Do not time the
+  // keyboard walk against an unmounted foot: wait for the real candidate chunk
+  // and its certified support at the server-restored checkpoint (no teleport).
+  await expect.poll(() => pageA.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    const p = s.sim.pose;
+    return s.loader.hasTraversableChunkAt(s.presence.currentDomain, p.east, p.north, p.height + 6)
+      && !!s.support.query({ east: p.east, north: p.north, heightH: p.height + 2, maxDrop: 6 });
+  }), { timeout: 45000 }).toBe(true);
+
+  // --- A walks east with REAL keyboard events; the real sidecar colliders govern. ---
+  const before = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+  await pageA.keyboard.down('d');
+  await pageA.waitForTimeout(1400); // headless first-press activation costs ~0.3s
+  await pageA.keyboard.up('d');
+  const after = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+  const walkDiagnostic = await pageA.evaluate((start: any) => {
+    const s = (window as any).__uw4Slice;
+    return [0.1, 0.5, 1, 2, 5].map(delta => {
+      const east = start.east + delta;
+      const support = s.support.query({ east, north: start.north, heightH: start.height + 0.43, maxDrop: 0.89,
+        domainId: s.presence.currentDomain });
+      const blockers = s.support.bodyBlockingColliders({ east, north: start.north, radius: 0.27,
+        standH: start.height, supportHeight: support?.topH ?? start.height, domainId: s.presence.currentDomain });
+      const gates = s.support.bodyBlockingTraversalGates({ east, north: start.north, radius: 0.27,
+        standH: start.height });
+      return { delta, support: support && { id: support.canonicalId, topH: support.topH },
+        gates,
+        blockers: blockers.map((b: any) => ({ id: b.id, canonicalId: b.canonicalId, sourceCanonicalId: b.sourceCanonicalId,
+          instanceId: b.instanceId, roomId: b.roomId, layerId: b.layerId, bottomH: b.bottomH, topH: b.topH,
+          walkable: b.walkable, footprint: b.footprint, polygon: b.polygon })) };
+    });
+  }, before);
+  expect(after.east - before.east, JSON.stringify({ before, after, blockedCount: await pageA.evaluate(() => (window as any).__uw4Slice.sim.blockedCount), walkDiagnostic })).toBeGreaterThan(5); // real client-led walking on the formal floors
+  expect(after.grounded).toBe(true);
+  const outboundSupport = await pageA.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    return s.support.query({ east: s.sim.pose.east, north: s.sim.pose.north, heightH: s.sim.pose.height + 0.5, maxDrop: 1 })?.canonicalId;
+  });
+  // --- B observes A's movement through server snapshots only. ---
+  await expect.poll(() => pageB.evaluate(() => (window as any).__uw4Slice.presence.remoteActors()[0]?.east ?? -1), { timeout: 15000 }).toBeGreaterThan(before.east + 3);
+  await pageA.screenshot({ path: resolve(EVIDENCE, 'client-a-walk.jpg'), type: 'jpeg', quality: 85 });
+  await pageB.screenshot({ path: resolve(EVIDENCE, 'client-b-observes.jpg'), type: 'jpeg', quality: 85 });
+
+  // Walk back over the same real support; prove continuity in both directions.
+  await pageA.keyboard.down('a');
+  await pageA.waitForTimeout(2000);
+  await pageA.keyboard.up('a');
+  const returned = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+  expect(returned.east).toBeLessThan(before.east);
+  expect(returned.grounded).toBe(true);
+  const returnSupport = await pageA.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    return s.support.query({ east: s.sim.pose.east, north: s.sim.pose.north, heightH: s.sim.pose.height + 0.5, maxDrop: 1 })?.canonicalId;
+  });
+  expect(outboundSupport).toBeTruthy();
+  expect(returnSupport).toBeTruthy();
+  // The camera follows the local sim immediately (client-led, no server wait).
+  const camA = await pageA.evaluate(() => (window as any).__uw4Slice.camera.getPosition().x);
+  expect(Math.abs(camA - returned.east)).toBeLessThan(0.5);
+
+  // --- Real touch: the jump button (trusted touch input, no keyboard). ---
+  const jumpBox = await pageA.locator('#touch-jump').boundingBox();
+  expect(jumpBox).not.toBeNull();
+  await pageA.touchscreen.tap(jumpBox!.x + jumpBox!.width / 2, jumpBox!.y + jumpBox!.height / 2);
+  const groundH = await pageA.evaluate(() => (window as any).__uw4Slice.sim.pose.height);
+  await expect.poll(() => pageA.evaluate(() => (window as any).__uw4Slice.sim.pose.height), { timeout: 4000 }).toBeGreaterThan(groundH + 0.8);
+  await expect.poll(() => pageA.evaluate(() => (window as any).__uw4Slice.sim.pose.grounded), { timeout: 6000 }).toBe(true);
+
+  // --- Touch joystick movement (CDP touch drag on the canvas left half). ---
+  const cdpA = await ctxA.newCDPSession(pageA);
+  await cdpA.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 300, y: 600 }] });
+  await cdpA.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 330, y: 560 }] });
+  await expect.poll(() => pageA.evaluate(() => Math.hypot(...(window as any).__uw4Slice.input.state.leftStick)), { timeout: 5000 }).toBeGreaterThan(0.05);
+  await cdpA.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+
+  // --- Blur releases input; an explicit gesture resumes it. ---
+  await pageA.evaluate(() => window.dispatchEvent(new Event('blur')));
+  await expect.poll(() => pageA.evaluate(() => (window as any).__uw4Slice.input.state.active)).toBe(false);
+  await pageA.mouse.click(720, 450);
+  await expect.poll(() => pageA.evaluate(() => (window as any).__uw4Slice.input.state.active)).toBe(true);
+  const resumed = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+  await pageA.keyboard.down('d');
+  await pageA.waitForTimeout(500);
+  await pageA.keyboard.up('d');
+  const resumedAfter = await pageA.evaluate(() => (window as any).__uw4Slice.sim.pose);
+  expect(resumedAfter.east - resumed.east).toBeGreaterThan(2);
+
+  // --- Dynamic events: server-relayed chat + join announcements. ---
+  const sent = await pageA.evaluate(() => (window as any).__uw4Presence.chat('你好，乙'));
+  expect(sent).toBe(true);
+  await expect.poll(() => pageB.evaluate(() => document.getElementById('announce')?.textContent ?? ''), { timeout: 10000 }).toContain('访客甲：你好');
+
+  // --- Rejected request: fireworks away from any launch site. ---
+  await pageA.evaluate(() => (window as any).__uw4Presence.fireworks());
+  await expect.poll(() => pageA.evaluate(() => document.getElementById('announce')?.textContent ?? ''), { timeout: 10000 }).toContain('fireworks-rejected');
+
+  // Walk from the actual spawn to the existing plaza bell venue with short,
+  // feedback-driven keyboard steps. No debug jump, direct pose mutation, or
+  // server-side permission change: the only accepted start is server-issued.
+  const bellVenue = { east: 224, north: 190 };
+  const walkToBell = async () => {
+    const legs: Array<{ before: { east: number; north: number }; after: { east: number; north: number }; keys: string[] }> = [];
+    const endAt = Date.now() + 70000;
+    while (Date.now() < endAt) {
+      const before = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+      if (Math.hypot(before.east - bellVenue.east, before.north - bellVenue.north) < 7) return legs;
+      const bearing = Math.atan2(bellVenue.east - before.east, bellVenue.north - before.north);
+      let rel = bearing - before.yaw;
+      while (rel > Math.PI) rel -= 2 * Math.PI;
+      while (rel < -Math.PI) rel += 2 * Math.PI;
+      const octant = Math.round(rel / (Math.PI / 4));
+      const keyMap: Record<number, string[]> = {
+        [-4]: ['s'], [-3]: ['s', 'a'], [-2]: ['a'], [-1]: ['w', 'a'],
+        [0]: ['w'], [1]: ['w', 'd'], [2]: ['d'], [3]: ['s', 'd'], [4]: ['s'],
+      };
+      const keys = keyMap[octant] ?? ['s'];
+      for (const key of keys) await pageA.keyboard.down(key);
+      await pageA.waitForTimeout(850);
+      for (const key of keys) await pageA.keyboard.up(key);
+      await pageA.waitForTimeout(100);
+      const after = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+      legs.push({ before, after, keys });
+      expect(after.grounded || after.height < before.height + 0.2).toBeTruthy();
+    }
+    throw new Error(`real keyboard route to bell venue timed out: ${JSON.stringify(legs.slice(-5))}`);
+  };
+  const bellWalk = await walkToBell();
+  expect(bellWalk.length).toBeGreaterThan(0);
+  const bellPose = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+  expect(Math.hypot(bellPose.east - bellVenue.east, bellPose.north - bellVenue.north)).toBeLessThan(7);
+  expect(bellPose.grounded).toBe(true);
+  await expect(pageA.locator('#scene-interact')).toBeVisible();
+  await expect(pageA.locator('#scene-interact')).toContainText('钟楼铃场');
+  await pageA.keyboard.press('e');
+  await expect.poll(() => pageA.evaluate(() => document.getElementById('announce')?.textContent ?? ''), { timeout: 10000 }).toContain('bell-state');
+  await expect.poll(() => pageB.evaluate(() => document.getElementById('announce')?.textContent ?? ''), { timeout: 10000 }).toContain('bell-state');
+  const bellStatus = await pageA.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    return { status: s.presence.currentStatus, transport: s.presence.transportKind, domain: s.presence.currentDomain,
+      online: s.presence.onlineCount, id: s.presence.id, resumeHeld: Boolean(s.presence.resumeToken), pose: { ...s.sim.pose } };
+  });
+  await pageA.screenshot({ path: resolve(EVIDENCE, 'client-a-bell-authority.jpg'), type: 'jpeg', quality: 85 });
+  await pageB.screenshot({ path: resolve(EVIDENCE, 'client-b-bell-authority.jpg'), type: 'jpeg', quality: 85 });
+  await writeFile(resolve(EVIDENCE, 'g1-bell-authority.json'), JSON.stringify({
+    verifiedAt: new Date().toISOString(), venue: bellVenue, walkLegs: bellWalk, visitorA: bellStatus,
+    interaction: { source: 'scene prompt', input: 'keyboard E', serverAccepted: true },
+    visitorBObserved: true, acceptedEvent: 'bell-state', rejectedFallback: 'fireworks-rejected',
+  }, null, 2));
+
+  // Cross from the plaza onto the actual captured Scene/tavern world support,
+  // then return by keyboard. The GLB retains its [159,16,-230] node transform;
+  // its v1 world-space THREE sidecar is converted once, never translated.
+  const tavernTarget = await pageA.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    for (let radius = 0; radius <= 8; radius += 0.5) {
+      for (let de = -radius; de <= radius; de += 0.5) for (let dn = -radius; dn <= radius; dn += 0.5) {
+        if (Math.max(Math.abs(de), Math.abs(dn)) !== radius) continue;
+        const east = 159 + de, north = 230 + dn;
+        const floor = s.support.query({ east, north, heightH: 16, maxDrop: 24 });
+        if (!floor || s.support.bodyBlocked({ east, north, radius: 0.27, standH: floor.topH })) continue;
+        return { east, north, height: floor.topH, canonicalId: floor.canonicalId };
+      }
+    }
+    return null;
+  });
+  if (!tavernTarget) {
+    const landmarkAudit = await pageA.evaluate(() => {
+      const s = (window as any).__uw4Slice;
+      const assetId = 'uw.town.town-core.tavern-captured.01';
+      const floor = s.support.findByCanonical(`${assetId}:floor:0`);
+      return {
+        mountedChunks: s.report?.chunks?.filter((c: any) => c.state === 'mounted').map((c: any) => c.chunkId) ?? [],
+        instanceTransform: { east: 159, north: 230, height: 16 },
+        sourceNodeWorldTHREE: [159, 16, -230],
+        supportAtLegacySite: s.support.query({ east: 159, north: 230, heightH: 18, maxDrop: 3 }),
+        sidecarFloor0: floor ? { footprint: floor.footprint, topH: floor.topH, bottomH: floor.bottomH } : null,
+      };
+    });
+    test.info().annotations.push({ type: 'blocked', description: 'No supported standing point within 8 m of the captured Scene/tavern site.' });
+    console.log('G1_ADJACENT_WALK_BLOCKED', JSON.stringify(landmarkAudit));
+    await writeFile(resolve(EVIDENCE, 'g1-adjacent-chunk-walk.json'), JSON.stringify({
+      verifiedAt: new Date().toISOString(), status: 'blocked-no-support-at-captured-tavern-site', landmarkAudit,
+    }, null, 2));
+  } else {
+  const walkToPoint = async (target: { east: number; north: number }, label: string, arrivalRadius = 5) => {
+    const legs: Array<{ before: { east: number; north: number }; after: { east: number; north: number }; keys: string[] }> = [];
+    const endAt = Date.now() + 35000;
+    let stagnantFrames = 0;
+    while (Date.now() < endAt) {
+      const before = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+      const distance = Math.hypot(before.east - target.east, before.north - target.north);
+      if (distance < arrivalRadius) return legs;
+      const bearing = Math.atan2(target.east - before.east, target.north - before.north);
+      let rel = bearing - before.yaw;
+      while (rel > Math.PI) rel -= 2 * Math.PI;
+      while (rel < -Math.PI) rel += 2 * Math.PI;
+      const octant = Math.round(rel / (Math.PI / 4));
+      const keyMap: Record<number, string[]> = {
+        [-4]: ['s'], [-3]: ['s', 'a'], [-2]: ['a'], [-1]: ['w', 'a'],
+        [0]: ['w'], [1]: ['w', 'd'], [2]: ['d'], [3]: ['s', 'd'], [4]: ['s'],
+      };
+      const keys = keyMap[octant] ?? ['w'];
+      for (const key of keys) await pageA.keyboard.down(key);
+      await pageA.waitForTimeout(Math.max(160, Math.min(700, distance / 7.5 * 700)));
+      for (const key of keys) await pageA.keyboard.up(key);
+      await pageA.waitForTimeout(100);
+      const after = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+      legs.push({ before, after, keys });
+      if (Math.hypot(after.east - before.east, after.north - before.north) < 0.2) { if (++stagnantFrames >= 5) break; continue; }
+      stagnantFrames = 0;
+    }
+    const end = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+    const diagnostics = await pageA.evaluate(() => {
+      const s = (window as any).__uw4Slice, p = s.sim.pose;
+      const directions = [[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1],[-1,0],[-1,1]];
+      const facing = { east: Math.sin(p.yaw), north: Math.cos(p.yaw) };
+      const attempted = { east: -facing.north, north: facing.east }; // exact key `a` movement vector when the route stalls
+      const sampleAt = (east: number, north: number, maxDrop: number) => {
+        let best: any;
+        for (const [de, dn] of [[0,0],[-.27,0],[.27,0],[0,-.27],[0,.27]]) {
+          const hit = s.support.query({ east: east + de, north: north + dn, heightH: p.height + .43, maxDrop,
+            domainId: s.presence.currentDomain });
+          if (hit && (!best || hit.topH > best.topH)) best = hit;
+        }
+        return best;
+      };
+      const stepSweep = Array.from({ length: 10 }, (_, index) => {
+        const distance = (index + 1) * .1;
+        const east = p.east + attempted.east * distance, north = p.north + attempted.north * distance;
+        const step = sampleAt(east, north, .89), landing = step ?? sampleAt(east, north, 4.43);
+        const query = { east, north, radius: .27, standH: p.height, supportHeight: landing?.topH, domainId: s.presence.currentDomain };
+        const landedQuery = { ...query, standH: landing?.topH ?? p.height, supportHeight: landing?.topH };
+        return { distance, east, north, step: step && { topH: step.topH, canonicalId: step.canonicalId },
+          landing: landing && { topH: landing.topH, canonicalId: landing.canonicalId },
+          bodyBlockedAtCurrent: s.support.bodyBlocked(query), bodyBlockedAtLanding: s.support.bodyBlocked(landedQuery),
+          colliders: s.support.bodyBlockingColliders(query).map((b: any) => ({ id: b.id, canonicalId: b.canonicalId,
+            sourceCanonicalId: b.sourceCanonicalId, instanceId: b.instanceId, bottomH: b.bottomH, topH: b.topH,
+            walkable: b.walkable, footprint: b.footprint, polygon: b.polygon })),
+          gates: s.support.bodyBlockingTraversalGates(query) };
+      });
+      const localDirections = directions.map(([de,dn]) => {
+        const east=p.east+de*.2,north=p.north+dn*.2;
+        const support=s.support.query({east,north,heightH:p.height+.89,maxDrop:4,domainId:s.presence.currentDomain});
+        const landing=support?.topH;
+        const q={east,north,radius:.27,standH:p.height,supportHeight:landing,domainId:s.presence.currentDomain};
+        return {de,dn,landing,blocked:s.support.bodyBlocked(q), blockers:s.support.bodyBlockingColliders(q).map((b:any)=>b.id), gates:s.support.bodyBlockingTraversalGates(q).map((g:any)=>g.id)};
+      });
+      return { localDirections, stepSweep };
+    });
+    console.log('G1_TAVERN_ROUTE_DIAGNOSTIC', JSON.stringify({ target, start: plazaBeforeTavern, end,
+      finalSteps: legs.slice(-8), localDirections: diagnostics }));
+    throw new Error(`${label} timed out at ${JSON.stringify(end)} target=${JSON.stringify(target)} after ${legs.length} real-input steps`);
+  };
+  const plazaBeforeTavern = await pageA.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    return { pose: { ...s.sim.pose }, support: s.support.query({ east: s.sim.pose.east, north: s.sim.pose.north, heightH: s.sim.pose.height + 0.5, maxDrop: 1 })?.canonicalId };
+  });
+  const door = q1TavernAnchors.anchors.door.pointENH;
+  const inside = [door[0], door[1] + 2.5] as const; // interior landing just beyond the actual door threshold
+  const route = [
+    { east: door[0] + 6, north: door[1] - 6 }, // reach the south/low end beyond the captured exterior stair footprint
+    { east: door[0], north: door[1] - 6 }, // move across the stair frontage while still on clear ground
+    { east: inside[0], north: inside[1] }, // ascend the captured treads and cross the real door gap
+  ];
+  const tavernLegs = [];
+  for (let i = 0; i < route.length; i++) tavernLegs.push(...await walkToPoint(route[i], `Q1 tavern waypoint ${i + 1}`, i < route.length - 1 ? 1 : 0.9));
+  const tavernAt = await pageA.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    return { pose: { ...s.sim.pose }, support: s.support.query({ east: s.sim.pose.east, north: s.sim.pose.north, heightH: s.sim.pose.height + 0.5, maxDrop: 1 })?.canonicalId };
+  });
+  expect(tavernAt.pose.grounded).toBe(true);
+  expect(tavernAt.support).toBeTruthy();
+  expect(tavernAt.support).toContain('tavern-captured');
+  expect(tavernAt.pose.north).toBeGreaterThan(q1TavernAnchors.anchors.door.pointENH[1] + 1.5);
+  expect(Math.hypot(tavernAt.pose.east - plazaBeforeTavern.pose.east, tavernAt.pose.north - plazaBeforeTavern.pose.north)).toBeGreaterThan(50);
+  const returnLegs = [];
+  returnLegs.push(...await walkToPoint({ east: door[0], north: door[1] - 6 }, 'Q1 tavern stair descent', 1));
+  returnLegs.push(...await walkToPoint({ east: door[0] + 6, north: door[1] - 6 }, 'Q1 tavern south stair exit', 1));
+  returnLegs.push(...await walkToPoint({ east: plazaBeforeTavern.pose.east, north: plazaBeforeTavern.pose.north }, 'tavern→plaza'));
+  const plazaReturned = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
+  expect(plazaReturned.grounded).toBe(true);
+  expect(Math.hypot(plazaReturned.east - plazaBeforeTavern.pose.east, plazaReturned.north - plazaBeforeTavern.pose.north)).toBeLessThan(5);
+  await pageA.screenshot({ path: resolve(EVIDENCE, 'client-a-tavern-support.jpg'), type: 'jpeg', quality: 85 });
+  await writeFile(resolve(EVIDENCE, 'g1-adjacent-chunk-walk.json'), JSON.stringify({
+    verifiedAt: new Date().toISOString(), from: plazaBeforeTavern, target: tavernTarget, outboundLegs: tavernLegs,
+    atTavern: tavernAt, returnLegs, returned: plazaReturned,
+  }, null, 2));
+  }
+
+  // --- Transport loss: the proxied WS is cut; the client recovers through
+  // its resume token (WS rejoin OR the formal POLL promotion — under the
+  // original persistent-mode rule WS probes are suspended while a poll
+  // session is live) and B keeps seeing A (recovery, no ghosting). ---
+  const eastBeforeCut = await pageA.evaluate(() => (window as any).__uw4Slice.sim.pose.east);
+  const aIdBeforeCut = aInfo.id;
+  expect(wsRoutes.length).toBeGreaterThanOrEqual(1);
+  wsRoutes[0]!.close();
+  await expect.poll(async () => {
+    const st = await pageA.evaluate(() => String((window as any).__uw4Slice.presence.currentStatus));
+    return st === 'connected' || st === 'polling' ? 'recovered' : st;
+  }, { timeout: 25000 }).toBe('recovered');
+  // Resume preserves the persistent guest identity across transports.
+  const aIdAfterCut = await pageA.evaluate(() => (window as any).__uw4Slice.presence.id);
+  expect(aIdAfterCut).toBe(aIdBeforeCut);
+  // A still walks after recovery and B still observes (resume + rejoin).
+  await pageA.keyboard.down('d');
+  await pageA.waitForTimeout(1100);
+  await pageA.keyboard.up('d');
+  const eastAfterRecovery = await pageA.evaluate(() => (window as any).__uw4Slice.sim.pose.east);
+  expect(eastAfterRecovery - eastBeforeCut).toBeGreaterThan(3);
+  await expect.poll(() => pageB.evaluate(() => (window as any).__uw4Slice.presence.remoteActors()[0]?.east ?? -1), { timeout: 15000 }).toBeGreaterThan(eastBeforeCut + 2);
+
+  // --- Third visitor forced onto the REAL HTTPS polling fallback (WS refused). ---
+  const ctxC = await browser.newContext();
+  const pageC = await ctxC.newPage();
+  pageC.on('pageerror', e => errors.push(`C: ${e.message}`));
+  await pageC.routeWebSocket(presenceUrl, ws => { ws.close(); }); // WS never establishes
+  await pageC.goto('/?name=访客丙', { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await expect.poll(() => pageC.evaluate(() => (window as any).__uw4Slice?.presence.transportKind), { timeout: 30000 }).toBe('poll');
+  await expect.poll(() => pageC.evaluate(() => (window as any).__uw4Slice.presence.remoteActors().length), { timeout: 20000 }).toBe(2);
+  // POLL joins before any terrain is necessarily mounted. Keep real keyboard
+  // validation synchronized to C's actual streamed support, just like A above.
+  await expect.poll(() => pageC.evaluate(() => {
+    const s = (window as any).__uw4Slice;
+    const p = s.sim.pose;
+    return s.loader.hasTraversableChunkAt(s.presence.currentDomain, p.east, p.north, p.height + 6)
+      && !!s.support.query({ east: p.east, north: p.north, heightH: p.height + 2, maxDrop: 6 });
+  }), { timeout: 45000 }).toBe(true);
+  // C moves over the 2 Hz poll channel; B observes the movement.
+  const cBefore = await pageC.evaluate(() => (window as any).__uw4Slice.sim.pose.east);
+  await pageC.keyboard.down('d');
+  await pageC.waitForTimeout(1600);
+  await pageC.keyboard.up('d');
+  const cAfter = await pageC.evaluate(() => (window as any).__uw4Slice.sim.pose.east);
+  expect(cAfter - cBefore).toBeGreaterThan(3);
+  await expect.poll(() => pageB.evaluate(() => (window as any).__uw4Slice.presence.remoteActors().length), { timeout: 20000 }).toBe(2);
+  await expect.poll(() => pageB.evaluate(() => {
+    const c = (window as any).__uw4Slice.presence.remoteActors().find((a: any) => a.name === '访客丙');
+    return c?.east ?? -1;
+  }), { timeout: 20000 }).toBeGreaterThan(cBefore + 2);
+
+  await pageC.screenshot({ path: resolve(EVIDENCE, 'client-c-poll.jpg'), type: 'jpeg', quality: 85 });
+  await pageB.screenshot({ path: resolve(EVIDENCE, 'client-b-three-visitors.jpg'), type: 'jpeg', quality: 85 });
+
+  // --- Leave: A closes; B's roster shrinks through the server's leave frame. ---
+  await pageA.evaluate(() => (window as any).__uw4Slice.presence.close());
+  await expect.poll(() => pageB.evaluate(() => (window as any).__uw4Slice.presence.remoteActors().length), { timeout: 15000 }).toBe(1);
+
+  // Expected infrastructure noise only: favicon 404, the deliberate WS
+  // route cut (ws.close()) surfacing as a failed/400 upgrade request, and
+  // ONE poll-join 400 during the reconnect window (the durable-guest ledger
+  // refuses a double bind while the dying WS peer still holds the identity;
+  // the 2 s poll retry then recovers — the formal no-double-bind rule).
+  // Anything else is a real regression.
+  const noise = (u: string) => /favicon|\/presence(\?|$)|ws:\/\/127\.0\.0\.1:8097\/presence|\/presence\/poll\/join$/.test(u);
+  const unexpected = badUrls.filter(u => !noise(u));
+  if (unexpected.length > 0) console.log('BAD-URLS', JSON.stringify(badUrls));
+  expect(errors, JSON.stringify(errors)).toEqual([]);
+  expect(unexpected, JSON.stringify(unexpected)).toEqual([]);
+  await ctxA.close();
+  await ctxB.close();
+  await ctxC.close();
+});

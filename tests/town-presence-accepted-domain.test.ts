@@ -10,9 +10,9 @@ test('presence snapshots are written only after validated accepted transfer and 
   const accept = source.slice(source.indexOf('acceptWorldDomainTransfer(reply:'), source.indexOf('onAcceptedWorldDomainSnapshotChange(handler:'));
   const disconnect = source.slice(source.indexOf('function disconnect(graceful: boolean)'), source.indexOf('function switchDomain('));
   assert.match(accept, /!haveId[\s\S]*reply\.revision <= domainRevision/);
-  assert.match(accept, /local\.east = localLanding\.east;[\s\S]*local\.north = localLanding\.north;[\s\S]*local\.height = localLanding\.height;/,
-    'canonical resolver coordinates must be converted to room-local movement/codec coordinates');
-  assert.match(accept, /return Object\.freeze\(\{ \.\.\.localLanding, yaw: reply\.landing\.yaw \}\)/,
+  assert.match(accept, /const viewerLanding\s*=\s*reply\.domain\.startsWith\('alien-'\)\s*\?\s*localLanding\s*:\s*reply\.landing;[\s\S]*local\.east\s*=\s*viewerLanding\.east;[\s\S]*local\.north\s*=\s*viewerLanding\.north;[\s\S]*local\.height\s*=\s*viewerLanding\.height;/,
+    'validated room coordinates must be adapted for the selected viewer frame');
+  assert.match(accept, /return Object\.freeze\(\{ \.\.\.viewerLanding, yaw: reply\.landing\.yaw \}\)/,
     'the viewer must receive the validated room-local landing');
   assert.match(accept, /acceptedDomainSnapshot = Object\.freeze\(\{ domainId: reply\.domain, revision: reply\.revision \}\)/);
   assert.match(accept, /try \{ onAcceptedDomainSnapshotChange\?\.\(acceptedDomainSnapshot\);/);
@@ -57,10 +57,9 @@ test('central-domain pose sync stays in the registered local wire frame while se
   const source = await readFile(sourceUrl, 'utf8');
   const sendPose = source.slice(source.indexOf('function sendPose(dt: number)'), source.indexOf('function sendChat('));
   const snapshot = source.slice(source.indexOf('const valid = visitPresenceSnapshot'), source.indexOf('function connect()'));
-  assert.match(sendPose, /if \(!registration \|\| !validLocalPresenceFoot\(registration, local\)\) return;[\s\S]*writePresencePose\(local, seq, outgoing\)/);
-  assert.doesNotMatch(sendPose, /centralDomainTransfer\)[\s\S]*worldFootToPresenceLocal\(registration, local\)/);
-  assert.match(snapshot, /centralDomainTransfer && registration\s*\?\s*\{ east: localEast, north: localNorth, height: localHeight \}/,
-    'peers in one registered room must be rendered in the same room-local scene frame');
+  assert.match(sendPose, /const wire\s*=\s*registration\s*&&\s*\(domain\.startsWith\('alien-'\)\s*\?\s*local\s*:\s*worldFootToPresenceLocal\(registration,\s*local\)\);[\s\S]*validLocalPresenceFoot\(registration,\s*wire\)[\s\S]*writePresencePose\(\{\.\.\.wire,\s*yaw:local\.yaw\},seq,outgoing\)/);
+  assert.match(snapshot, /centralDomainTransfer && registration[\s\S]*presenceLocalFootToWorld\(registration,\s*\{\s*east:\s*localEast,\s*north:\s*localNorth,\s*height:\s*localHeight\s*\}\)/,
+    'registered central-domain wire frames must be converted through the active domain frame');
 });
 
 test('an unmatched transfer reply cannot produce an accepted result for the presence adapter', async () => {
@@ -74,7 +73,7 @@ test('an unmatched transfer reply cannot produce an accepted result for the pres
     domain: 'alien-red-landing', revision: 8, landing: { east: 10, north: 12, height: 2, yaw: 0.5 } };
   assert.equal(client.receive(accepted), false);
   assert.equal(client.pending(), 1);
-  assert.equal(client.receive({ ...accepted, requestId: request.requestId }), true);
+  assert.equal((client.receive({ ...accepted, requestId: request.requestId }) as { kind?: string }).kind, 'accepted');
   assert.deepEqual(await pending, {
     kind: 'accepted', requestId: request.requestId, domain: 'alien-red-landing', revision: 8,
     landing: { east: 10, north: 12, height: 2, yaw: 0.5 },

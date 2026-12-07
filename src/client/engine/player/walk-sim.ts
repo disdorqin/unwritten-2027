@@ -1,0 +1,235 @@
+/**
+ * J-A01: client-led local locomotion for the 4.0 PlayCanvas candidate host.
+ *
+ * Ordinary town movement is CLIENT-LED (the negotiated formal policy): the
+ * host runs the REAL walking rules locally — the same constants and probe
+ * shape as the formal viewer (tools/voxel-tavern/town-blockout/viewer.ts):
+ *   walk 7.5 m/s, sprint 11.3 m/s, gravity 22, jump impulse sqrt(2*g*1.255)
+ *   (a 1.255 m hop), step height 0.43 m, body capsule radius 0.27 m,
+ *   5-point ground probing, horizontal blocking on unsupported cells —
+ * and publishes the resulting foot through the formal Presence client.
+ *
+ * Hard boundaries (第三轮联合总装令 J-A01):
+ *   - SINGLE motion owner: this sim is the only thing that moves the local
+ *     player; snapshots never re-project the local player;
+ *   - NO forced snapback: the server's client-led policy means ordinary
+ *     walking is never corrected back (Muse's rebound fix preserved);
+ *   - NO second physics engine: support queries read the SAME canonical
+ *     collider sidecars (SupportIndex) — no Ammo actor drives the player;
+ *   - camera follows the local sim IMMEDIATELY (no per-frame server wait).
+ */
+import type { SupportIndex } from '../physics/support';
+import type { PlayerInputState } from './input';
+
+/** Constants copied from the formal viewer's ordinary walking rules. */
+export const WALK_METRES_PER_SECOND = 7.5;
+export const SPRINT_METRES_PER_SECOND = 11.3;
+export const GRAVITY = 22;
+export const JUMP_VELOCITY = Math.sqrt(2 * GRAVITY * 1.255);
+export const STEP_HEIGHT = 0.43;
+export const BODY_RADIUS = 0.27;
+/** A ledge may start a natural fall only when a loaded walkable landing is
+ * within this drop. Deeper voids/unloaded areas stay blocked, not teleported. */
+export const MAX_WALK_OFF_DROP = 4;
+export const EYE_HEIGHT = 1.6;
+export const LOOK_SENSITIVITY = 0.002;
+export const PITCH_LIMIT = 1.5;
+
+export interface WalkInput {
+  /** -1..1 forward intent (keys + touch stick, clamped). */
+  forward: number;
+  /** -1..1 strafe intent (right positive). */
+  right: number;
+  /** Raw look deltas this frame (pixels). */
+  lookDx: number;
+  lookDy: number;
+  jumpPressed: boolean;
+  sprintHeld: boolean;
+}
+
+export interface WalkPose {
+  east: number;
+  north: number;
+  height: number;
+  yaw: number;
+  pitch: number;
+  grounded: boolean;
+}
+
+/**
+ * The local walk simulation. `update` runs one frame of the real rules and
+ * returns the new pose; the host owns rendering and Presence publishing.
+ */
+export class LocalWalkSim {
+  private east: number;
+  private north: number;
+  private height: number;
+  private yaw = 0;
+  private pitch = 0;
+  private riseSpeed = 0;
+  private grounded = true;
+  private jumpWasPressed = false;
+  /** Diagnostics: frames the horizontal probe blocked movement. */
+  private blockedFrames = 0;
+  private domainId?: string;
+
+  constructor(spawn: { east: number; north: number; height: number }, private readonly support: SupportIndex) {
+    this.east = spawn.east;
+    this.north = spawn.north;
+    this.height = spawn.height;
+  }
+
+  get pose(): WalkPose {
+    return {
+      east: this.east, north: this.north, height: this.height,
+      yaw: this.yaw, pitch: this.pitch, grounded: this.grounded,
+    };
+  }
+  get blockedCount(): number { return this.blockedFrames; }
+
+  setDomainId(domainId: string | undefined): void { this.domainId = domainId; }
+
+  teleport(foot: { east: number; north: number; height: number }): void {
+    // Only for server-accepted landings (restored checkpoints / transfers),
+    // never a client invention: the host gates every call.
+    this.east = foot.east;
+    this.north = foot.north;
+    this.height = foot.height;
+    this.riseSpeed = 0;
+    this.grounded = true;
+  }
+
+  /** 5-point ground probe with the viewer's step allowance. */
+  private surfaceAt(east: number, north: number, maxDrop = STEP_HEIGHT + 0.46): number | undefined {
+    let best: number | undefined;
+    const probe = (e: number, n: number) => {
+      const hit = this.support.query({ east: e, north: n, heightH: this.height + STEP_HEIGHT, maxDrop, domainId: this.domainId });
+      if (hit && (best === undefined || hit.topH > best)) best = hit.topH;
+    };
+    probe(east, north);
+    probe(east - BODY_RADIUS, north);
+    probe(east + BODY_RADIUS, north);
+    probe(east, north - BODY_RADIUS);
+    probe(east, north + BODY_RADIUS);
+    return best;
+  }
+
+  update(dt: number, input: WalkInput): WalkPose {
+    // Look: same sign/clamp as the formal desktop look (yaw -= dx, pitch += dy).
+    this.yaw -= input.lookDx * LOOK_SENSITIVITY;
+    this.pitch = Math.max(-PITCH_LIMIT, Math.min(PITCH_LIMIT, this.pitch + input.lookDy * LOOK_SENSITIVITY));
+    this.yaw = ((this.yaw % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+
+    // Movement intent in the ENH plane; facing = (sin yaw, cos yaw).
+    const magnitude = Math.min(1, Math.hypot(input.forward, input.right));
+    const speed = input.sprintHeld && input.forward > 0.12 ? SPRINT_METRES_PER_SECOND : WALK_METRES_PER_SECOND;
+    if (magnitude > 1e-4) {
+      const sin = Math.sin(this.yaw), cos = Math.cos(this.yaw);
+      // Intent axes: forward along facing, right = facing rotated +90° (E,N).
+      const dirE = (sin * input.forward + cos * input.right) / Math.max(1, Math.hypot(input.forward, input.right));
+      const dirN = (cos * input.forward - sin * input.right) / Math.max(1, Math.hypot(input.forward, input.right));
+      const candidateE = this.east + dirE * speed * magnitude * dt;
+      const candidateN = this.north + dirN * speed * magnitude * dt;
+      // Viewer rule: (1) candidate must have walkable support within the
+      // 0.43 m step allowance; (2) no collider AABB may intersect the body
+      // capsule standing at that support height.
+      const surface = this.surfaceAt(candidateE, candidateN);
+      const landing = surface === undefined
+        ? this.surfaceAt(candidateE, candidateN, MAX_WALK_OFF_DROP + STEP_HEIGHT)
+        : surface;
+      const blockedAtCurrentHeight = this.support.bodyBlocked({
+        east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: this.height, supportHeight: landing, domainId: this.domainId,
+      });
+      const blockedAtLanding = landing !== undefined && this.support.bodyBlocked({
+        east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: landing, supportHeight: landing, domainId: this.domainId,
+      });
+      if ((!this.grounded && blockedAtCurrentHeight) || blockedAtLanding || landing === undefined) {
+        this.blockedFrames++;
+      } else {
+        this.east = candidateE;
+        this.north = candidateN;
+        if (this.grounded && surface !== undefined) {
+          this.height = surface; // follow steps/slopes within the 0.43 m rule
+        } else if (this.grounded && landing !== undefined) {
+          // Leave the ledge under normal gravity. Do not snap to a lower floor;
+          // the vertical integrator lands only after physically traversing it.
+          this.grounded = false;
+          this.riseSpeed = 0;
+        }
+      }
+    }
+
+    // Vertical: real gravity + 1.255 m jump impulse. Trapezoid integration
+    // keeps the 1.255 m apex exact for linear velocity (semi-implicit Euler
+    // loses ~5% at 60 Hz).
+    if (this.grounded && input.jumpPressed && !this.jumpWasPressed) {
+      this.riseSpeed = JUMP_VELOCITY;
+      this.grounded = false;
+    }
+    this.jumpWasPressed = input.jumpPressed;
+    if (!this.grounded) {
+      const before = this.riseSpeed;
+      this.riseSpeed -= GRAVITY * dt;
+      this.height += ((before + this.riseSpeed) / 2) * dt;
+      const ground = this.surfaceAt(this.east, this.north);
+      if (this.riseSpeed <= 0 && ground !== undefined && this.height <= ground) {
+        this.height = ground;
+        this.riseSpeed = 0;
+        this.grounded = true;
+      }
+    } else {
+      // Walking off an edge: no support below within the drop allowance.
+      const ground = this.surfaceAt(this.east, this.north);
+      if (ground === undefined) {
+        this.grounded = false;
+        this.riseSpeed = 0;
+      }
+    }
+    return this.pose;
+  }
+}
+
+/** Camera placement for the PlayCanvas host: ENH foot -> render XYZ. */
+export function applyWalkCamera(
+  camera: { setPosition(x: number, y: number, z: number): void; setEulerAngles(x: number, y: number, z: number): void },
+  pose: WalkPose,
+  mode: 'first' | 'third' = 'first',
+): void {
+  // Render frame: X=E, Y=H, Z=-N (coordinates.ts contract).
+  const eye = pose.height + EYE_HEIGHT;
+  if (mode === 'first') {
+    camera.setPosition(pose.east, eye, -pose.north);
+  } else {
+    const back = 4;
+    camera.setPosition(
+      pose.east - Math.sin(pose.yaw) * back,
+      eye + 1.2,
+      -pose.north + Math.cos(pose.yaw) * back,
+    );
+  }
+  // Camera default look is -Z (= +N). Facing (sin yaw, -cos yaw) in render XYZ
+  // needs a Y rotation of -yaw; pitch sign matches the viewer (dy positive = up).
+  camera.setEulerAngles(pose.pitch * 180 / Math.PI, -pose.yaw * 180 / Math.PI, 0);
+}
+
+/** Touch look rate at full joystick deflection (radians/second). */
+export const TOUCH_LOOK_RATE = 2;
+
+/** Translate InputBridge state into a WalkInput frame (keys + touch + look). */
+export function walkInputFrom(state: PlayerInputState, dt: number, keyCode: Record<string, number> = {} as Record<string, number>): WalkInput {
+  const k = (code: string) => state.keys[keyCode[code] ?? -1] ?? 0;
+  const [stickX = 0, stickY = 0] = state.leftStick;
+  const [lookX = 0, lookY = 0] = state.rightStick;
+  const keyboardForward = (k('W') || k('UP') ? 1 : 0) - (k('S') || k('DOWN') ? 1 : 0);
+  const keyboardRight = (k('D') || k('RIGHT') ? 1 : 0) - (k('A') || k('LEFT') ? 1 : 0);
+  return {
+    forward: Math.max(-1, Math.min(1, keyboardForward + stickY)),
+    right: Math.max(-1, Math.min(1, keyboardRight + stickX)),
+    // Desktop mouse deltas are pixels (LOOK_SENSITIVITY applies inside the
+    // sim); touch joystick positions become a radian/second look rate.
+    lookDx: (state.mouse[0] ?? 0) + lookX * TOUCH_LOOK_RATE * dt,
+    lookDy: (state.mouse[1] ?? 0) + lookY * TOUCH_LOOK_RATE * dt,
+    jumpPressed: state.jump > 0 || state.touchJump,
+    sprintHeld: k('SHIFT') > 0,
+  };
+}

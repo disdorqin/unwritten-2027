@@ -140,6 +140,16 @@ export function buildCloudStoneRing() {
   const luminous=mats.find((m)=>m instanceof MeshBasicMaterial)as MeshBasicMaterial;
   let disposed=false;
   let touched=0;
+  // Q1 capture-only projection: the ring's REAL left/right massive stone feet,
+  // expressed in this group's local space (the group is already positioned at
+  // cloudStoneRingAnchor, so these coordinates match the blocked() predicate
+  // below: |x| 2.35..3.65, |z|<.76, relY<1.35). The plinth is a walkable low
+  // step and is deliberately NOT projected as a blocking wall.
+  group.userData.bQ1CaptureColliders = [-1, 1].map(side => ({
+    id: 'cloud-stone-ring/foot/' + (side < 0 ? 'west' : 'east'),
+    min: [side < 0 ? -3.65 : 2.35, 0, -.76],
+    max: [side < 0 ? -2.35 : 3.65, 1.35, .76],
+  }));
   function blocked(east:number,north:number,feet:number,radius:number,height:number){
     if(disposed||![east,north,feet,radius,height].every(Number.isFinite))return false;
     const x=east-cloudStoneRingAnchor.east, z=-(north-cloudStoneRingAnchor.north);

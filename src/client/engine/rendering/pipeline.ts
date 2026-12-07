@@ -1,0 +1,535 @@
+/**
+ * A-R06 rendering port: PlayCanvas-native material families, clustered lighting,
+ * static instancing/merge decisions (from engine-perf pure core), shader first-use
+ * warmup, and REAL frame sampling (CPU ms, GPU timer query when available,
+ * draws/triangles from app.stats).
+ *
+ * Reuses engine-perf's renderer-independent `decideCompile` and the installed
+ * official PlayCanvas Skills' conventions. It does NOT implement a second
+ * renderer, and a SwiftShader/software backend is always labelled as such —
+ * never presented as RTX4060 performance.
+ */
+import {
+  StandardMaterial,
+  Color,
+  LIGHTTYPE_DIRECTIONAL,
+  SEMANTIC_TEXCOORD1,
+  type Application,
+  type Entity,
+  type GraphicsDevice,
+} from 'playcanvas';
+import { decideCompile, type CompileDecision } from './materials';
+import { FrameWindow, type SamplePhase } from '../diagnostics/q2/frame-window';
+import { StageWindow } from '../diagnostics/q2/stage-window';
+import { detectTimingCapabilities, type TimingCapabilities } from '../diagnostics/q2/capabilities';
+import { assessBottleneck, formatLocalReport, type BottleneckAssessment } from '../diagnostics/q2/report';
+import { detectPcCapabilities, inventoryFromScene, PcShaderCompilePort, WebglProgramProbe,
+  type PcGraphicsDevicePort, type PcSceneMaterialPort } from './q2/pc-shader-adapter';
+import { createWarmupSession, planWarmup, requestWarmupCancel, stepWarmup,
+  type WarmupSession } from './q2/shader-warmup';
+import type { BatchDescriptor } from '../../../../tools/voxel-tavern/town-blockout/engine-perf/rendering/batching';
+
+export interface RenderProfile {
+  clusteredLighting: boolean;
+  shadows: boolean;
+  dayNight: boolean;
+  weather: 'none' | 'snow' | 'rain';
+  backend: string;
+}
+
+export interface FrameSample {
+  frame: number;
+  /** Interval between PlayCanvas application ticks; includes time outside engine. */
+  frameMs: number;
+  /** PlayCanvas update and render CPU phases, sampled after frameend. */
+  cpuUpdateMs: number;
+  cpuRenderMs: number;
+  /** Asynchronous PlayCanvas profiler reading; not paired to this sample's frame id. */
+  gpuMs: number | null;
+  draws: number;
+  triangles: number | null;
+  /** PlayCanvas GPU-resource estimate, not an OS/device allocation query. */
+  vramEstimatedBytes: number | null;
+  vramBreakdownEstimatedBytes: { textures: number | null; vertexBuffers: number | null;
+    indexBuffers: number | null; uniformBuffers: number | null; storageBuffers: number | null };
+  /** Backward-compatible alias for vramEstimatedBytes. */
+  vramBytes: number | null;
+  t: number;
+}
+
+export interface PerfSummary {
+  backend: string;
+  /** null means the browser/backend did not expose a classifiable renderer. */
+  software: boolean | null;
+  frames: number;
+  frameMs: { p50: number; p95: number; p99: number; max: number };
+  cpuUpdateMs: { p50: number; p95: number; p99: number; max: number };
+  cpuRenderMs: { p50: number; p95: number; p99: number; max: number };
+  /** Backward-compatible alias for CPU update time; not whole-frame time. */
+  cpuMs: { p50: number; p95: number; p99: number; max: number };
+  /** Unpaired asynchronous PlayCanvas timer results in the current sample window. */
+  gpuMs: { p50: number; p95: number; p99: number; max: number } | null;
+  gpuSamples: number;
+  draws: number;
+  triangles: number | null;
+  /** Last PlayCanvas GPU-resource estimate, not a device allocation query. */
+  vramEstimatedBytes: number | null;
+  vramBreakdownEstimatedBytes: FrameSample['vramBreakdownEstimatedBytes'];
+  vramBytes: number | null;
+  /** True PC 60FPS / mobile 30FPS gate can only be judged on real hardware. */
+  targetEvaluable: boolean;
+  /** Q2 fixed-bucket report fed by actual PlayCanvas frame and BudgetQueue observations. */
+  q2: { frame: ReturnType<FrameWindow['summary']>; stage: ReturnType<StageWindow['summary']>;
+    capabilities: TimingCapabilities; assessment: BottleneckAssessment; report: string };
+}
+
+export interface ShaderWarmupResult {
+  status: 'rendered' | 'skipped';
+  cameraCount: number;
+  renderCpuMs: number | null;
+  draws: number | null;
+  q2?: Q2ShaderEvidenceSummary;
+}
+
+export interface Q2ShaderEvidenceSummary {
+  backend: 'webgl2' | 'webgpu' | 'unknown';
+  renderer: string | null;
+  software: boolean | null;
+  variants: number;
+  ready: number;
+  failed: number;
+  unverifiable: number;
+  skipped: number;
+  scheduledSteps: number;
+  realReady: boolean;
+  unknownInputCount: number;
+  unknownInputs: readonly string[];
+  versionMismatchCount: number;
+  versionMismatches: readonly string[];
+}
+
+const Q2_DIAGNOSTIC_SAMPLE_LIMIT = 64;
+
+export type ScheduleShaderEvidenceStep = (id: string, run: () => void, signal: AbortSignal) => Promise<void>;
+
+type Q2ShaderPortDevice = PcGraphicsDevicePort & { renderer?: string; gl?: WebGL2RenderingContext | null;
+  extParallelShaderCompile?: { COMPLETION_STATUS_KHR: number } | null };
+
+/** Enumerate only shader programs attached to actual mounted PlayCanvas render/model components. */
+function inspectRenderedMaterials(app: Application): { materials: PcSceneMaterialPort[];
+  programsByMaterial: Map<string, Set<WebGLProgram>>; chunksVersion: string | null;
+  glslCustomChunks: boolean; wgslCustomChunks: boolean } {
+  const root = app.root as unknown as { findComponents?: (type: string) => unknown[] } | undefined;
+  const components = [...(root?.findComponents?.('render') ?? []), ...(root?.findComponents?.('model') ?? [])] as unknown as Array<{
+    meshInstances?: Array<Record<string, any>>;
+    model?: { meshInstances?: Array<Record<string, any>> };
+  }>;
+  const seen = new Set<object>();
+  const materials: PcSceneMaterialPort[] = [];
+  const programsByMaterial = new Map<string, Set<WebGLProgram>>();
+  const customVersions: string[] = [];
+  let customCount = 0;
+  let glslCustomChunks = true;
+  let wgslCustomChunks = true;
+  const sceneLightCount = (app.scene as unknown as { lights?: unknown[] }).lights?.length;
+  for (const component of components) {
+    for (const instance of component.meshInstances ?? component.model?.meshInstances ?? []) {
+      if (!instance || seen.has(instance)) continue;
+      seen.add(instance);
+      const material = instance.material as Record<string, any> | undefined;
+      if (!material) continue;
+      const materialId = `mesh-instance:${String(instance.id ?? materials.length)}:material:${String(material.id ?? material.name ?? 'unnamed')}`;
+      const formatElements = instance.mesh?.vertexBuffer?.format?.elements as Array<{ semantic?: string }> | undefined;
+      const hasUv1 = formatElements?.some((element) => element.semantic === SEMANTIC_TEXCOORD1) === true;
+      const features: string[] = [];
+      if (instance.instancingData) features.push('instancing');
+      if (instance.skinInstance) features.push('skin');
+      if (instance.morphInstance) features.push('morph');
+      if (hasUv1) features.push('uv2');
+      if (material.lightMap) features.push('lightmap');
+      const textureSlots = ['diffuseMap', 'normalMap', 'emissiveMap', 'opacityMap', 'metalnessMap', 'aoMap', 'lightMap']
+        .filter((key) => material[key] != null);
+      const customChunks = material.hasShaderChunks === true;
+      if (customChunks) {
+        customCount++;
+        const version = material.shaderChunksVersion;
+        customVersions.push(typeof version === 'string' ? version : 'unknown');
+        glslCustomChunks &&= (material.shaderChunks?.glsl?.size ?? 0) > 0;
+        wgslCustomChunks &&= (material.shaderChunks?.wgsl?.size ?? 0) > 0;
+      }
+      const alpha = typeof material.alphaTest === 'number' && material.alphaTest > 0
+        ? 'test' : typeof material.blendType === 'number' ? (material.blendType === 0 ? 'opaque' : 'blend') : 'unknown';
+      materials.push({ materialId, pass: 'unknown', alpha,
+        lightCount: Number.isFinite(sceneLightCount) ? sceneLightCount! : 0,
+        shadows: app.scene.lighting?.shadowsEnabled === true,
+        clusteredLighting: app.scene.clusteredLightingEnabled === true,
+        vertexFeatures: features, textureSlots, customChunks,
+      });
+      const programSet = new Set<WebGLProgram>();
+      const shaderCache = instance._shaderCache;
+      if (shaderCache && typeof shaderCache.values === 'function') {
+        for (const cached of shaderCache.values() as Iterable<Record<string, any>>) {
+          const program = cached?.shader?.impl?.glProgram as WebGLProgram | undefined;
+          if (program) programSet.add(program);
+        }
+      }
+      programsByMaterial.set(materialId, programSet);
+    }
+  }
+  const distinctVersions = [...new Set(customVersions)];
+  return { materials, programsByMaterial,
+    chunksVersion: customCount === 0 ? '2.24' : distinctVersions.length === 1 ? distinctVersions[0]! : null,
+    glslCustomChunks: customCount > 0 && glslCustomChunks,
+    wgslCustomChunks: customCount > 0 && wgslCustomChunks };
+}
+
+async function verifyRenderedQ2Shaders(app: Application, signal: AbortSignal,
+  scheduleStep?: ScheduleShaderEvidenceStep): Promise<Q2ShaderEvidenceSummary> {
+  const controller = new AbortController();
+  const abortFromOwner = () => controller.abort();
+  if (signal.aborted) controller.abort();
+  else signal.addEventListener('abort', abortFromOwner, { once: true });
+  const device = app.graphicsDevice as unknown as Q2ShaderPortDevice;
+  const inspected = inspectRenderedMaterials(app);
+  const caps = detectPcCapabilities(device, { shaderChunksVersion: inspected.chunksVersion,
+    hasGlslChunks: inspected.glslCustomChunks, hasWgslChunks: inspected.wgslCustomChunks });
+  const inventory = inventoryFromScene(inspected.materials, caps);
+  const programForVariant = new Map<string, WebGLProgram | null>();
+  for (const variant of inventory.variants) {
+    const programs = new Set<WebGLProgram>();
+    for (const id of variant.sourceMaterialIds) for (const program of inspected.programsByMaterial.get(id) ?? []) programs.add(program);
+    programForVariant.set(variant.key, programs.size === 1 ? [...programs][0]! : null);
+  }
+  const port = new PcShaderCompilePort({ backend: caps.backend,
+    parallelCompileAvailable: caps.parallelCompileAvailable,
+    createProbe: (variant) => {
+      const program = programForVariant.get(variant.key);
+      if (caps.backend === 'webgl2' && device.gl && program) return new WebglProgramProbe(device, program);
+      // There is no exact material→program mapping (or per-variant WebGPU submit
+      // trace). Keep the attempt visible but unverifiable instead of borrowing a
+      // different draw's currently-bound program.
+      return { isComplete: () => true, evidence: () => ({ linkStatus: null, submitted: false,
+        source: null, error: null }) };
+    },
+  });
+  const plan = planWarmup(inventory, port, { maxAttemptsPerStep: 1 });
+  let session: WarmupSession = createWarmupSession(plan);
+  let step = 0;
+  let scheduledSteps = 0;
+  const deadline = performance.now() + 8000;
+  try {
+    while (session.phase !== 'done' && session.phase !== 'cancelled' && !controller.signal.aborted && performance.now() < deadline) {
+      const advance = () => {
+        scheduledSteps += 1;
+        session = stepWarmup(session, plan, port, { remainingAttempts: 1 });
+      };
+      if (scheduleStep) {
+        let timeoutId: ReturnType<typeof setTimeout> | undefined;
+        const timedOut = await Promise.race([
+          scheduleStep(`q2-shader-evidence:${++step}`, advance, controller.signal).then(() => false),
+          new Promise<boolean>((resolve) => { timeoutId = setTimeout(() => resolve(true), Math.max(1, deadline - performance.now())); }),
+        ]);
+        if (timeoutId !== undefined) clearTimeout(timeoutId);
+        if (timedOut) { controller.abort(); break; }
+      }
+      else advance();
+    }
+  } catch { /* queue cancellation/teardown leaves pending variants unverifiable */ }
+  signal.removeEventListener('abort', abortFromOwner);
+  if (session.phase !== 'done' && !controller.signal.aborted) controller.abort();
+  if (session.phase !== 'done') session = requestWarmupCancel(session, port);
+  return { backend: caps.backend, renderer: caps.renderer, software: caps.software,
+    variants: plan.totalVariants,
+    ready: session.records.filter((record) => record.verdict === 'ready').length,
+    failed: session.records.filter((record) => record.verdict === 'failed').length,
+    unverifiable: session.records.filter((record) => record.verdict === 'unverifiable').length + Math.max(0, plan.totalVariants - session.records.length),
+    skipped: plan.skipped.length, scheduledSteps, realReady: session.realReady,
+    unknownInputCount: inventory.unknownInputs.length,
+    unknownInputs: inventory.unknownInputs.slice(0, Q2_DIAGNOSTIC_SAMPLE_LIMIT),
+    versionMismatchCount: inventory.versionMismatches.length,
+    versionMismatches: inventory.versionMismatches.slice(0, Q2_DIAGNOSTIC_SAMPLE_LIMIT) };
+}
+
+export function isSoftwareBackend(device: GraphicsDevice): boolean | null {
+  const raw = device as unknown as { renderer?: string; gl?: WebGL2RenderingContext };
+  let renderer = String(raw.renderer ?? '');
+  if (!renderer && raw.gl) {
+    try {
+      const extension = raw.gl.getExtension('WEBGL_debug_renderer_info') as { UNMASKED_RENDERER_WEBGL?: number } | null;
+      const value = extension?.UNMASKED_RENDERER_WEBGL;
+      if (value !== undefined) renderer = String(raw.gl.getParameter(value) ?? '');
+    } catch { /* renderer disclosure is optional and privacy-restricted */ }
+  }
+  if (/swiftshader|llvmpipe|software|microsoft basic render|warp/i.test(renderer)) return true;
+  if (/nvidia|geforce|radeon|amd|intel|apple|mali|adreno|qualcomm|arm/i.test(renderer)) return false;
+  return null;
+}
+
+export function percentile(sorted: number[], p: number): number {
+  if (sorted.length === 0) return 0;
+  const i = Math.min(sorted.length - 1, Math.max(0, Math.ceil(sorted.length * p) - 1));
+  return sorted[i];
+}
+
+/** PlayCanvas-native render configuration. Call once at host startup. */
+export class RenderPipeline {
+  private readonly materials = new Map<string, StandardMaterial>();
+  private readonly decisions = new Map<string, CompileDecision>();
+  private warmupPromise: Promise<ShaderWarmupResult> | null = null;
+  private cancelWarmup: (() => void) | null = null;
+  readonly software: boolean | null;
+
+  constructor(private readonly app: Application, profile: RenderProfile) {
+    this.software = isSoftwareBackend(app.graphicsDevice);
+    // Clustered lighting is the modern PlayCanvas default for many lights.
+    this.app.scene.clusteredLightingEnabled = profile.clusteredLighting;
+    // Shadow policy lives on Scene.lighting (LightingParams) in Engine 2.24.
+    if (profile.clusteredLighting && profile.shadows) {
+      this.app.scene.lighting.shadowsEnabled = true;
+    }
+    this.app.scene.ambientLight = new Color(0.22, 0.24, 0.28);
+    this.app.scene.exposure = profile.dayNight ? 1.0 : 1.0;
+    // Shadows are per-light; the host adds lights and this profile only sets policy.
+    this.configureDecodersHint();
+  }
+
+  private configureDecodersHint(): void {
+    // Decoder init stays the owner's one-time call in assets/registry; this is
+    // only a marker so a future profiler can correlate shader warmup with GPU upload.
+  }
+
+  /** Resolve a material family to a native StandardMaterial (cached, cloned-safe). */
+  material(spec: {
+    id: string; color: number; roughness: number; metalness: number;
+    transparent?: boolean; emissive?: number;
+  }): StandardMaterial {
+    const existing = this.materials.get(spec.id);
+    if (existing) return existing;
+    const mat = new StandardMaterial();
+    if (spec.metalness > 0) mat.useMetalness = true;
+    mat.diffuse.set(
+      ((spec.color >> 16) & 0xff) / 255,
+      ((spec.color >> 8) & 0xff) / 255,
+      (spec.color & 0xff) / 255,
+    );
+    mat.gloss = 1 - spec.roughness;
+    mat.metalness = spec.metalness;
+    if (spec.transparent) { mat.blendType = 2; mat.opacity = 0.5; }
+    if (spec.emissive !== undefined) {
+      mat.emissive.set(
+        ((spec.emissive >> 16) & 0xff) / 255,
+        ((spec.emissive >> 8) & 0xff) / 255,
+        (spec.emissive & 0xff) / 255,
+      );
+    }
+    mat.update();
+    this.materials.set(spec.id, mat);
+    return mat;
+  }
+
+  /** Record the compile decision for an asset kind (delegated to pure core). */
+  decide(assetId: string, kind: string, desc: BatchDescriptor): CompileDecision {
+    const decision = decideCompile(kind, desc);
+    this.decisions.set(assetId, decision);
+    return decision;
+  }
+
+  /**
+   * Shader first-use warmup. PlayCanvas compiles lazily; forcing a first render
+   * of the scene before the measured window avoids charging long-frame shader
+   * linking to the first gameplay frame. Uses the device's real program cache.
+   */
+  warmShaders(cameras: Entity[], scheduleEvidenceStep?: ScheduleShaderEvidenceStep): Promise<ShaderWarmupResult> {
+    if (this.warmupPromise) return this.warmupPromise;
+    const active = cameras.filter((entity) => entity.enabled && entity.camera?.enabled !== false);
+    if (active.length === 0) return Promise.resolve({ status: 'skipped', cameraCount: 0, renderCpuMs: null, draws: null });
+
+    // Ask PlayCanvas' normal frame loop for exactly one render. This exercises
+    // the real visible camera/layers/material/pass variants in the device's
+    // program cache; it never calls app.render() beside the host render loop.
+    const wasAutoRender = this.app.autoRender;
+    const wasRenderNextFrame = this.app.renderNextFrame;
+    const evidenceAbort = new AbortController();
+    this.warmupPromise = new Promise((resolve) => {
+      let settled = false;
+      const restoreRenderPolicy = (clearCancel = true) => {
+        this.app.off('frameend', onFrameEnd);
+        this.app.autoRender = wasAutoRender;
+        this.app.renderNextFrame = wasRenderNextFrame;
+        if (clearCancel) this.cancelWarmup = null;
+      };
+      const finish = (result: ShaderWarmupResult) => {
+        if (settled) return;
+        settled = true;
+        restoreRenderPolicy();
+        this.warmupPromise = null;
+        resolve(result);
+      };
+      const onFrameEnd = () => {
+        const stats = this.app.stats as unknown as { cpuRenderTime?: number; drawCallCount?: number };
+        const renderCpuMs = typeof stats.cpuRenderTime === 'number' && Number.isFinite(stats.cpuRenderTime)
+          ? stats.cpuRenderTime : null;
+        const draws = typeof stats.drawCallCount === 'number' && Number.isFinite(stats.drawCallCount) && stats.drawCallCount > 0
+          ? stats.drawCallCount : null;
+        // Keep the cancellation hook alive while Q2 evidence steps are still
+        // queued; destroy() must abort those tasks after the render completes.
+        restoreRenderPolicy(false);
+        void verifyRenderedQ2Shaders(this.app, evidenceAbort.signal, scheduleEvidenceStep)
+          .then((q2) => finish({ status: 'rendered', cameraCount: active.length, renderCpuMs, draws, q2 }))
+          .catch(() => finish({ status: 'rendered', cameraCount: active.length, renderCpuMs, draws }));
+      };
+      this.cancelWarmup = () => {
+        evidenceAbort.abort();
+        finish({ status: 'skipped', cameraCount: active.length, renderCpuMs: null, draws: null });
+      };
+      this.app.on('frameend', onFrameEnd);
+      this.app.autoRender = false;
+      this.app.renderNextFrame = true;
+    });
+    return this.warmupPromise;
+  }
+
+  destroy(): void {
+    this.cancelWarmup?.();
+    for (const m of this.materials.values()) m.destroy();
+    this.materials.clear();
+  }
+}
+
+/** Real frame sampler — CPU wall time + GPU timer query when the build exposes it. */
+export class FrameSampler {
+  private readonly samples: FrameSample[] = [];
+  private readonly frameWindow = new FrameWindow(4096);
+  private readonly stageWindow = new StageWindow();
+  private phase: SamplePhase = 'active';
+  private readonly loadingActivities = new Set<symbol>();
+  private frame = 0;
+  private readonly gpuProfiler: { enabled: boolean } | null;
+  private readonly previousProfilerEnabled: boolean;
+  private destroyed = false;
+  private readonly onFrameEnd = () => this.record();
+
+  constructor(private readonly app: Application) {
+    const gp = (app.graphicsDevice as unknown as { gpuProfiler?: { enabled: boolean } }).gpuProfiler;
+    this.gpuProfiler = gp ?? null;
+    this.previousProfilerEnabled = this.gpuProfiler?.enabled ?? false;
+    if (this.gpuProfiler) this.gpuProfiler.enabled = true;
+    this.app.on('frameend', this.onFrameEnd);
+  }
+
+  /** `frameend` is after PlayCanvas update/render; phase stats refer to real engine phases. */
+  record(): void {
+    if (this.destroyed) return;
+    const stats = this.app.stats as unknown as {
+      frameTime?: number; cpuUpdateTime?: number; cpuRenderTime?: number; gpuFrameTime?: number;
+      drawCallCount?: number; primitiveCount?: number; vramTotalBytes?: number;
+      vramTextureBytes?: number; vramVertexBufferBytes?: number; vramIndexBufferBytes?: number;
+      vramUniformBufferBytes?: number; vramStorageBufferBytes?: number;
+    };
+    const finite = (value: number | undefined): number | null =>
+      typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
+    const frameMs = finite(stats.frameTime);
+    const cpuUpdateMs = finite(stats.cpuUpdateTime);
+    const cpuRenderMs = finite(stats.cpuRenderTime);
+    if (frameMs === null || cpuUpdateMs === null || cpuRenderMs === null) return;
+    const gpu = this.gpuProfiler?.enabled ? finite(stats.gpuFrameTime) : null;
+    const frame = this.frame++;
+    const hidden = typeof document !== 'undefined' && document.visibilityState === 'hidden';
+    const phase = hidden ? 'hidden' : this.loadingActivities.size > 0 ? 'loading' : this.phase;
+    const draws = Number.isFinite(stats.drawCallCount) ? stats.drawCallCount! : 0;
+    const triangles = finite(stats.primitiveCount);
+    this.samples.push({
+      frame,
+      frameMs,
+      cpuUpdateMs,
+      cpuRenderMs,
+      // PlayCanvas GPU time resolves asynchronously and may describe an older frame.
+      gpuMs: gpu !== null && gpu > 0 ? gpu : null,
+      draws,
+      triangles,
+      vramEstimatedBytes: finite(stats.vramTotalBytes),
+      vramBreakdownEstimatedBytes: {
+        textures: finite(stats.vramTextureBytes),
+        vertexBuffers: finite(stats.vramVertexBufferBytes),
+        indexBuffers: finite(stats.vramIndexBufferBytes),
+        uniformBuffers: finite(stats.vramUniformBufferBytes),
+        storageBuffers: finite(stats.vramStorageBufferBytes),
+      },
+      vramBytes: finite(stats.vramTotalBytes),
+      t: performance.now(),
+    });
+    // Q2 does not attach PlayCanvas' asynchronous profiler value to the current
+    // frame: no public frame ID proves that pairing, so its GPU bucket stays null.
+    this.frameWindow.record({ frame, frameMs, cpuUpdateMs, cpuRenderMs, draws, triangles, phase,
+      t: performance.now() });
+    if (this.samples.length > 4096) this.samples.shift();
+  }
+
+  setPhase(phase: SamplePhase): void { this.phase = phase; }
+
+  /** Mark real asynchronous host work as loading; overlapping work cannot
+   * prematurely return the frame classification to active. */
+  beginLoading(): () => void {
+    const activity = Symbol('frame-sampler-loading');
+    this.loadingActivities.add(activity);
+    let ended = false;
+    return () => {
+      if (ended) return;
+      ended = true;
+      this.loadingActivities.delete(activity);
+    };
+  }
+
+  recordStreamingFrame(input: { elapsedMs: number; overshootMs: number; completed: number; failed: number;
+    pending: number; budget: { samples: number; completed: number; failed: number; p95DrainMs: number; p95OvershootMs: number } }): void {
+    this.stageWindow.recordStage({ stage: 'staging', ms: Math.max(0, input.elapsedMs) });
+    this.stageWindow.recordQueueDepth(input.pending);
+    this.stageWindow.recordOvershoot(input.overshootMs);
+    this.stageWindow.ingestBudgetSummary(input.budget);
+  }
+
+  reset(): void { this.samples.length = 0; this.frame = 0; this.frameWindow.reset(); this.stageWindow.reset(); }
+
+  destroy(): void {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.app.off('frameend', this.onFrameEnd);
+    if (this.gpuProfiler) this.gpuProfiler.enabled = this.previousProfilerEnabled;
+  }
+
+  /** Summarise real tick, update, render and asynchronous GPU measurements. */
+  summarize(backend: string, software: boolean | null): PerfSummary {
+    const frames = this.samples.map((s) => s.frameMs).sort((a, b) => a - b);
+    const updates = this.samples.map((s) => s.cpuUpdateMs).sort((a, b) => a - b);
+    const renders = this.samples.map((s) => s.cpuRenderMs).sort((a, b) => a - b);
+    const gpus = this.samples.map((s) => s.gpuMs).filter((v): v is number => v !== null && v > 0).sort((a, b) => a - b);
+    const last = this.samples[this.samples.length - 1];
+    const stats = (values: number[]) => ({
+      p50: percentile(values, 0.5), p95: percentile(values, 0.95),
+      p99: percentile(values, 0.99), max: values[values.length - 1] ?? 0,
+    });
+    const frameWindow = this.frameWindow.summary();
+    const stageWindow = this.stageWindow.summary();
+    const capabilities = detectTimingCapabilities({ device: this.app.graphicsDevice as unknown as Record<string, unknown>,
+      windowLike: globalThis as unknown as Record<string, unknown> });
+    const reportInput = { frame: frameWindow, stage: stageWindow, capabilities, software, buildId: 'uw4-playcanvas-2.24.3' };
+    return {
+      backend, software,
+      frames: this.samples.length,
+      frameMs: stats(frames), cpuUpdateMs: stats(updates), cpuRenderMs: stats(renders),
+      cpuMs: stats(updates),
+      gpuMs: gpus.length > 0 ? stats(gpus) : null,
+      gpuSamples: gpus.length,
+      draws: last?.draws ?? 0,
+      triangles: last?.triangles ?? null,
+      vramEstimatedBytes: last?.vramEstimatedBytes ?? null,
+      vramBreakdownEstimatedBytes: last?.vramBreakdownEstimatedBytes ?? {
+        textures: null, vertexBuffers: null, indexBuffers: null, uniformBuffers: null, storageBuffers: null,
+      },
+      vramBytes: last?.vramEstimatedBytes ?? null,
+      targetEvaluable: software === false,
+      q2: { frame: frameWindow, stage: stageWindow, capabilities,
+        assessment: assessBottleneck(reportInput), report: formatLocalReport(reportInput) },
+    };
+  }
+}

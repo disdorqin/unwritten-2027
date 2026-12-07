@@ -1,0 +1,38 @@
+{
+  "capturedAt": "2026-12-04T05:16:29.806Z",
+  "errors": [],
+  "results": [
+    {
+      "domain": "alien-garden-dome",
+      "url": "http://127.0.0.1:3187/tools/voxel-tavern/goal-b-floating-garden-review.html?bCapture=1&terrain=ga21",
+      "diagnostics": {
+        "room": "alien-garden-dome",
+        "canonical": true,
+        "appearance": "garden"
+      },
+      "nodes": 4000,
+      "meshes": 9683,
+      "instances": 9683,
+      "exported": {
+        "bytes": 12374936,
+        "nodes": 48
+      }
+    },
+    {
+      "domain": "alien-garden-isles",
+      "url": "http://127.0.0.1:3187/tools/voxel-tavern/goal-b-floating-garden-review.html?bCapture=1&terrain=ga21&room=isles",
+      "diagnostics": {
+        "room": "alien-garden-isles",
+        "canonical": true,
+        "appearance": "garden"
+      },
+      "nodes": 2075,
+      "meshes": 4804,
+      "instances": 6584,
+      "exported": {
+        "bytes": 10453892,
+        "nodes": 48
+      }
+    }
+  ]
+}

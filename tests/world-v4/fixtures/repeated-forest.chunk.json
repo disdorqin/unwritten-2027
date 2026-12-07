@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.legacy.town.forest.c03",
+  "domainId": "town",
+  "bounds": { "min": [128, 0, 0], "max": [192, 48, 64] },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.legacy.town.forest.pine.01",
+      "owner": "B",
+      "revision": "fixture-repeated-forest-r1",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/legacy/town/pine.blend",
+        "licenseId": "local-original",
+        "sourceRevision": "fixture"
+      },
+      "visual": {
+        "lods": [
+          { "level": 0, "uri": "pine-l0.glb" },
+          { "level": 1, "uri": "pine-l1.glb" }
+        ],
+        "materialFamily": "foliage-bark",
+        "bounds": { "min": [-1.5, 0, -1.5], "max": [1.5, 12, 1.5] }
+      },
+      "collision": { "uri": "pine.collider.json", "supportRequired": false },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.legacy.town.forest.pine.01.i00",
+      "assetId": "uw.legacy.town.forest.pine.01",
+      "domainId": "town",
+      "chunkId": "uw.legacy.town.forest.c03",
+      "transform": { "position": [140, 0, 12], "rotation": [0, 0, 0, 1], "scale": [1, 1, 1] }
+    },
+    {
+      "instanceId": "uw.legacy.town.forest.pine.01.i01",
+      "assetId": "uw.legacy.town.forest.pine.01",
+      "domainId": "town",
+      "chunkId": "uw.legacy.town.forest.c03",
+      "transform": { "position": [152, 0, 20], "rotation": [0, 0.3826834, 0, 0.9238795], "scale": [1.1, 1, 1.1] }
+    },
+    {
+      "instanceId": "uw.legacy.town.forest.pine.01.i02",
+      "assetId": "uw.legacy.town.forest.pine.01",
+      "domainId": "town",
+      "chunkId": "uw.legacy.town.forest.c03",
+      "transform": { "position": [168, 0, 44], "rotation": [0, 0, 0, 1], "scale": [0.9, 1, 0.9] }
+    }
+  ]
+}

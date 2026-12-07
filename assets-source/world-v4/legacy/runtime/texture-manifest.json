@@ -1,0 +1,939 @@
+{
+  "schemaVersion": 1,
+  "adapter": "b-runtime-materials",
+  "capturedAt": "2026-12-04T05:03:26.089Z",
+  "sourceUrl": "http://127.0.0.1:3187/tools/voxel-tavern/town-blockout.html?bCapture=1",
+  "renderer": {
+    "canvas": {
+      "width": 1280,
+      "height": 720
+    },
+    "vendor": "Google Inc. (NVIDIA)",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "honestyNote": "Pixels are read from the real mounted scene in headless Chrome. No offline shader or texture synthesis is substituted.",
+  "textures": [
+    {
+      "uuid": "6ab38fb9-c2d8-4198-9ed0-b918bcf0805b",
+      "name": "",
+      "canvas": true,
+      "width": 544,
+      "height": 145,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/970fee4fc59464db.png",
+      "bytes": 7617,
+      "sha256": "970fee4fc59464db5c74c83f3dcba640dc4a052442d1b542e3f0a9a5f82b6a09",
+      "usedBy": [
+        "Scene",
+        "Scene/Group",
+        "Scene/Group/松林营地",
+        "Scene/Group/松林营地/Museum sign atlas"
+      ]
+    },
+    {
+      "uuid": "04b84ae5-a5cf-4fb5-86fb-15bbfbe31399",
+      "name": "",
+      "canvas": true,
+      "width": 544,
+      "height": 145,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/b081db5cca649627.png",
+      "bytes": 11135,
+      "sha256": "b081db5cca6496275d49cff0c411a91b38d8a77e2cfb5f61a0b2b520ad095b63",
+      "usedBy": [
+        "Scene",
+        "Scene/Group",
+        "Scene/Group/松林营地",
+        "Scene/Group/松林营地/Museum sign atlas"
+      ]
+    },
+    {
+      "uuid": "ac69cf92-9560-4735-a2c0-aadbe83e95e2",
+      "name": "",
+      "canvas": true,
+      "width": 544,
+      "height": 128,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/09a6c4126117b559.png",
+      "bytes": 9473,
+      "sha256": "09a6c4126117b55910358ec95dba27c2322d0527cbb847a8562e23f018f8bafb",
+      "usedBy": [
+        "Scene",
+        "Scene/Group",
+        "Scene/Group/松林营地",
+        "Scene/Group/松林营地/Museum sign atlas"
+      ]
+    },
+    {
+      "uuid": "c148a853-7080-48c8-8914-3596f62dc114",
+      "name": "",
+      "canvas": true,
+      "width": 544,
+      "height": 128,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/b80833e181188de8.png",
+      "bytes": 6349,
+      "sha256": "b80833e181188de8ff9eebd207caf49438b6d355381abf464e8fc8eae93fdd50",
+      "usedBy": [
+        "Scene",
+        "Scene/Group",
+        "Scene/Group/松林营地",
+        "Scene/Group/松林营地/Museum sign atlas"
+      ]
+    },
+    {
+      "uuid": "d9c67d38-34eb-4c55-bdc9-7a53e941f063",
+      "name": "",
+      "canvas": true,
+      "width": 544,
+      "height": 145,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/5072a30035198a3c.png",
+      "bytes": 10593,
+      "sha256": "5072a30035198a3c70e4ee5d5f8b79ac2e43e26e293ab758b468373cc3dc95c4",
+      "usedBy": [
+        "Scene",
+        "Scene/Group",
+        "Scene/Group/松林营地",
+        "Scene/Group/松林营地/Museum sign atlas"
+      ]
+    },
+    {
+      "uuid": "54bc7c7c-a8ca-42cb-8d83-667d4623ff55",
+      "name": "",
+      "canvas": true,
+      "width": 544,
+      "height": 145,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/7da244b56199431f.png",
+      "bytes": 10914,
+      "sha256": "7da244b56199431f3a7ddec8e3a28008e0cd5c91895512abfda652f3bc1baee4",
+      "usedBy": [
+        "Scene",
+        "Scene/Group",
+        "Scene/Group/松林营地",
+        "Scene/Group/松林营地/Museum sign atlas"
+      ]
+    },
+    {
+      "uuid": "0776e803-36e3-4439-8251-9a41b03a0b6d",
+      "name": "",
+      "canvas": true,
+      "width": 544,
+      "height": 145,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/f143e5b4ed67f07a.png",
+      "bytes": 6539,
+      "sha256": "f143e5b4ed67f07a88df2a96e46a9fce35f2f551606fc018be78a4e6a8223338",
+      "usedBy": [
+        "Scene",
+        "Scene/Group",
+        "Scene/Group/Museum sign atlas"
+      ]
+    },
+    {
+      "uuid": "1989e203-a5b5-414a-8b57-8bb5f320538e",
+      "name": "",
+      "canvas": true,
+      "width": 64,
+      "height": 64,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/16d4f6fa2a6ee400.png",
+      "bytes": 7410,
+      "sha256": "16d4f6fa2a6ee400304240ed22d87db78b83c4444c6d54494a492c8988066e44",
+      "usedBy": [
+        "Scene",
+        "Scene/Group",
+        "Scene/Group/Street lamp glows"
+      ]
+    },
+    {
+      "uuid": "adc9a3c1-2f8c-4262-8f77-8c476bc05ffd",
+      "name": "",
+      "canvas": true,
+      "width": 544,
+      "height": 616,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/4e17cabd4cee0218.png",
+      "bytes": 299250,
+      "sha256": "4e17cabd4cee021888436f9ac2d9ffe84ab507f33101cd066d43a9c42bf77595",
+      "usedBy": [
+        "Scene",
+        "Scene/Group",
+        "Scene/Group/Riverside and roadside scenery",
+        "Scene/Group/Riverside and roadside scenery/Museum sign atlas"
+      ]
+    },
+    {
+      "uuid": "c8b7bf83-f213-4691-9be6-aaf411da4358",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 128,
+      "colorSpace": "",
+      "file": "assets-source/world-v4/legacy/runtime/textures/6a438749978b11a1.png",
+      "bytes": 132505,
+      "sha256": "6a438749978b11a16d34cef580353eec30495f33cd7c85d07b32ba65610a1b04",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "14658231-7142-4933-978b-608e76aed303",
+      "name": "",
+      "canvas": true,
+      "width": 640,
+      "height": 1408,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/8f86e46ed71567f7.png",
+      "bytes": 276780,
+      "sha256": "8f86e46ed71567f753bd4526fc7aafacb63c05ab264a3a6ce860154e9cac9fab",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "35b388e8-b515-4568-8a49-71b46783b527",
+      "name": "",
+      "canvas": true,
+      "width": 128,
+      "height": 64,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/4ed87e8388898291.png",
+      "bytes": 4786,
+      "sha256": "4ed87e8388898291447c88531880ea52b143708270a05d67e0deb1f9f9ac8735",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "38556afa-f4b7-4083-bf2c-76f376dac894",
+      "name": "",
+      "canvas": true,
+      "width": 128,
+      "height": 64,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/6027e34673496e66.png",
+      "bytes": 3768,
+      "sha256": "6027e34673496e669188996ef07009cc4af52f4af3eb68a6f0bae57517ba0ed8",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "2e6f512e-8b83-407e-bbae-b6b8f318ab04",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 159,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/12bb0e0e8fcfa9f5.png",
+      "bytes": 11176,
+      "sha256": "12bb0e0e8fcfa9f53347b6808ee4348c5e26a2f67f00dfae90115e0fb046dada",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "8e7d9836-3c3d-4ecb-aecf-335db095fe2c",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 131,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/ed4c8931c8769ac6.png",
+      "bytes": 11044,
+      "sha256": "ed4c8931c8769ac6c2ecb4f9cb3224cde5adb5ec9413684478dffdcc84f6a4d3",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "e891d97b-1446-4fcc-8e83-445409f47495",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 176,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/8e676612ea9315de.png",
+      "bytes": 8723,
+      "sha256": "8e676612ea9315de6a67538c64e316efc2243d3f35479385280ceb8d4245b2b4",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "4d683571-1ec6-4dc9-9068-de9d620a7d84",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 176,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/8e676612ea9315de.png",
+      "bytes": 8723,
+      "sha256": "8e676612ea9315de6a67538c64e316efc2243d3f35479385280ceb8d4245b2b4",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "1ea3d7fb-4221-40f5-85df-608edd6438f6",
+      "name": "",
+      "canvas": true,
+      "width": 256,
+      "height": 192,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/abbf19e6e1e1d7f3.png",
+      "bytes": 19255,
+      "sha256": "abbf19e6e1e1d7f3640a26093d4ca0a02fa0a5a3175e7e9f7a454281ff1bdbb6",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "c47e41db-2c55-44f8-9aa3-64a8f7b16e48",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 320,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/03810b84eab0cc6a.png",
+      "bytes": 17714,
+      "sha256": "03810b84eab0cc6ae37bdae9b3244a1f5c8b79d032654298b022ac1e107abeb5",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "5c09eff1-3bf9-42bc-a18d-429b6642603d",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 320,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/7258254e329dec5c.png",
+      "bytes": 15908,
+      "sha256": "7258254e329dec5cb406d22a7ba5f734ff68288c9c27323973e71dc8f85cb74d",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "5680471f-908f-47a8-902d-8ab00d4293c0",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 320,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/db89b0cb581cc837.png",
+      "bytes": 25473,
+      "sha256": "db89b0cb581cc8371fbe3ede105698b9668b564c3cb9d7cb1f14991b446c278a",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "d2bc49d0-9582-4894-a0e9-bd2e5947222d",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 320,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/e70e63ecab3ff575.png",
+      "bytes": 14908,
+      "sha256": "e70e63ecab3ff57555af68691b089913cc6ee603190baed9e59a6d1b5baf9c10",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "db601fbb-0451-45f6-bb72-64a8583fad34",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 320,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/5bf140a6120650d7.png",
+      "bytes": 24312,
+      "sha256": "5bf140a6120650d79d9696b1d801957abba10c332de1df2da62dbc215ae6bb5a",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "49137bf7-a6ba-4a7d-a02f-78ed467a80a4",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 320,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/24e40f3b3a547f9f.png",
+      "bytes": 9442,
+      "sha256": "24e40f3b3a547f9f30fca5381ec03815a4b104f00061c68a79c841814e5a245e",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "ae0fe6d3-68ad-4b17-bfb4-c69d163df0fa",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 320,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/e3351d692d48f5c1.png",
+      "bytes": 31202,
+      "sha256": "e3351d692d48f5c1d40b54272b9466494f80c6a9b77088a27cdfc4cd15b46b28",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "2ea62fa3-a63c-41f8-9b38-444ee9d6e6a0",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 300,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/d45129d8c2ad1e66.png",
+      "bytes": 64672,
+      "sha256": "d45129d8c2ad1e6643384586e4df109545b1433cfe5b2564c549cca7e98beb07",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "88efa573-e43f-499f-a44c-47681b869db5",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 167,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/347e11bf99349e2d.png",
+      "bytes": 13701,
+      "sha256": "347e11bf99349e2d318ce0779d4685193a9f92015e8e27396c12626ada8a2e50",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "c9ff54cc-d952-4308-a281-6d6700059deb",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 649,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/151b7a215405ed3c.png",
+      "bytes": 36553,
+      "sha256": "151b7a215405ed3c6ac1bdc8287cb6566e27f1e21c7b14642e9f1c8956551cc8",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "10517af3-adfa-4105-ab2f-ec784b83841a",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 154,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/d18da8822b7e61d7.png",
+      "bytes": 11119,
+      "sha256": "d18da8822b7e61d7f0119b4834010ff75238d5dfcca53b6158532a16c122c6e4",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "80423a13-94ae-4601-ae36-a0aede1e0eff",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 186,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/8f85b643e64dfbfe.png",
+      "bytes": 11096,
+      "sha256": "8f85b643e64dfbfec1e151ee27f74e56b675c67ac79e8b0588ce88334317e33c",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "c1edec67-606f-493d-a933-8bf8630c8c07",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 167,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/8c6b861b8e9a295c.png",
+      "bytes": 27155,
+      "sha256": "8c6b861b8e9a295c87bf9957daa333b12740db850c995d5bfcaa2a3f27f8c17c",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "0005adcf-5f2e-4208-9afb-02b98f8a7d20",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 610,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/4e563472110a584b.png",
+      "bytes": 47489,
+      "sha256": "4e563472110a584be7c2ff645c3f874ff6e4ca419365fd8196b5fe32c44ab26d",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "1d08b823-132a-4ac1-bd44-401b7075801f",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 171,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/88256c206a4df4f8.png",
+      "bytes": 9015,
+      "sha256": "88256c206a4df4f8d224e7bcabb6eba4a51eea25ad569a966b74e2ea11e0d767",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "b1388b54-8fc0-4096-8254-d81801d8ec4a",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 192,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/38f917c3d7bbe616.png",
+      "bytes": 12366,
+      "sha256": "38f917c3d7bbe61625097f99c4234b20415d90f0cfdd61347e9007952a71975c",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "18862e9c-b650-4581-9d5c-9cd9a6b8af70",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 341,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/f490288248454081.png",
+      "bytes": 24136,
+      "sha256": "f490288248454081bef8f263394159a5f474ba774ede1a7c55b46b44bd44a2f4",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "f4c1a31b-6e31-4638-8c69-ab227baf1cb2",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 171,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/8e88e7eb990867cc.png",
+      "bytes": 8103,
+      "sha256": "8e88e7eb990867cc21dc50bb320c95137188076f9fde34d8276a032a8abdf55f",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "58474ec5-a2e0-49fb-a4c6-fca1979099d4",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 224,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/89a9337d3ccfa31d.png",
+      "bytes": 7635,
+      "sha256": "89a9337d3ccfa31d95cc9fbae3eee8b1353cca1d7d7fb5c2ef993fa2035d0fea",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "4df3aa73-2864-489a-b564-733a7ce23702",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 224,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/ff02babb4822e629.png",
+      "bytes": 7579,
+      "sha256": "ff02babb4822e6297b7c4150660cf544e3c0768b4582d35dcdfaee63533a20aa",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "62d3275d-9688-447e-a30e-376b73d855b9",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 224,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/f5be8313cd3b4ed8.png",
+      "bytes": 8431,
+      "sha256": "f5be8313cd3b4ed8c3c1505678945f655d9da0444355479d85f3122cbc41b218",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "ac63711d-9605-45b3-9680-cf5074148d52",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 140,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/7c766d1aae8166d2.png",
+      "bytes": 7907,
+      "sha256": "7c766d1aae8166d269d9fb5df3d76bd99decf7a219896a6bf7718e54a88d7bfc",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "e48da80f-3ef5-46aa-bde1-44832a794839",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 649,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/7cc0092e343ca0f8.png",
+      "bytes": 59107,
+      "sha256": "7cc0092e343ca0f8478015b86b29c330e5b09a00f5e793aa62e5af2c22d202e6",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "cb9fcd81-9969-465d-9d21-63f778840b6f",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 154,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/47ed0e6eba9c17fc.png",
+      "bytes": 10890,
+      "sha256": "47ed0e6eba9c17fc5e2440cfd4b40d398ebc84bf46666c46085581d622ceaa9b",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "eec1acd5-65c0-45e2-853c-2719c1eade69",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 172,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/ffdc31bc47abdcec.png",
+      "bytes": 6966,
+      "sha256": "ffdc31bc47abdceca5266a3d7fe731e5d8081565bd24537270c167a26e6818b9",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "2d1124c0-22ac-47a4-8c07-317b1dda26c4",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 378,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/d2c362aaaf84abe1.png",
+      "bytes": 29548,
+      "sha256": "d2c362aaaf84abe179c134e0b9762829f91de9da4d7e69180b0db91a36922954",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "e1736ee9-c29d-4b8a-8917-57ac8148f707",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 378,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/84db9e71e2d13b02.png",
+      "bytes": 30807,
+      "sha256": "84db9e71e2d13b02b04b5b9803baf8657f28f44835eb23b044e4ba47d536f698",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "67ddba39-dffc-407a-b3ec-c28c93833a82",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 219,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/51650a88db0910e5.png",
+      "bytes": 8467,
+      "sha256": "51650a88db0910e51beac3cdb1dd08edbc0b4629a28897e8a7ff114bc3103530",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "5916bd47-d1c1-4e22-bb70-0127b25bcbeb",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 320,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/972be63775280c9e.png",
+      "bytes": 10167,
+      "sha256": "972be63775280c9ea029d8f80ceb219b9a80f645b335248a0d66355080afac1e",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "6bf2ab62-add7-4698-9331-c05075773101",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 171,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/556700aeb19fdb45.png",
+      "bytes": 18763,
+      "sha256": "556700aeb19fdb45779e7f6e5ea20641178ed1d3171e3b6fa9c2e2703b74133a",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "30abacd8-bbcc-4ae7-8bb6-c76775ae9412",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 181,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/aacbaeee21ea2c28.png",
+      "bytes": 5470,
+      "sha256": "aacbaeee21ea2c28a1cb85996252197790a2b10d8b0e8193b8508c2a6b4ceb51",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "d7b56603-cb20-4a69-bd3b-8692a2fc6f8f",
+      "name": "",
+      "canvas": true,
+      "width": 256,
+      "height": 192,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/2289a0bdae785927.png",
+      "bytes": 4479,
+      "sha256": "2289a0bdae78592758f12248506bd4ee54a501cf6278d4c9a76b703db0662efd",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "1ca76d90-73ad-4132-8430-dd2e4b764fa5",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 128,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/c91204b039000227.png",
+      "bytes": 16302,
+      "sha256": "c91204b03900022794ff73dc6a8ed6ebb81876c6c01f8b0c55dc69b7930cfa0e",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "5b877a68-472d-4384-9798-87864b4f9c5d",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 128,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/4b777b4b9b765ba7.png",
+      "bytes": 13480,
+      "sha256": "4b777b4b9b765ba7d10d5c1d5f721f10996ddd5af42096987d7ef00b2960113d",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "136f202b-3d59-4d67-b77c-edc170e7afb7",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 128,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/bce86df1202b64c4.png",
+      "bytes": 4802,
+      "sha256": "bce86df1202b64c4cbfb61e611cb0586054f6349257374c125e3ead56af9be8a",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "fa91c048-7d37-4ead-ace2-3a6c8cdedbff",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 128,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/feffe71eeb26003e.png",
+      "bytes": 8521,
+      "sha256": "feffe71eeb26003ec5deb91ef0d47a1a72c64045f022c9847e7ed2763b864c7e",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "1fff6f21-013e-426e-93ea-1add05a0c66f",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 128,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/bf1f484ee7a70d77.png",
+      "bytes": 5772,
+      "sha256": "bf1f484ee7a70d7712af1e756e09e0a3d496160cd564457df4ea2beb069bbf0f",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "3f1e612d-c2f5-464d-8972-c4fff6f8aed0",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 128,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/4176b13b043e8ceb.png",
+      "bytes": 13317,
+      "sha256": "4176b13b043e8ceb2eea7ac978b493e27ad0111a44fe60b5746694a512ef6427",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "603d8bbb-3348-49e0-be18-77b5b978e02e",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 278,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/cff7798975c3dc2c.png",
+      "bytes": 9449,
+      "sha256": "cff7798975c3dc2cc131cbd70ea28613f00182efb8cab1a1c917ab641e679bc7",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "59a881cc-5046-45b4-9b72-bb63b31a50c7",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 128,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/322f1d1375d64d53.png",
+      "bytes": 11187,
+      "sha256": "322f1d1375d64d5379f80275a6391407ded68c1b7ec02cf1162d0a3899c9449b",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "bab96a4f-d442-4074-bed7-914206a8d338",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 128,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/2173aae9712fc418.png",
+      "bytes": 14625,
+      "sha256": "2173aae9712fc41818ba1bdf33cbc78ad3fa35224ececc759614723d98ba14f4",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "a55a78ac-5923-4817-9738-5f9a534feb0d",
+      "name": "",
+      "canvas": true,
+      "width": 256,
+      "height": 160,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/5e2c0d6623f91b67.png",
+      "bytes": 4636,
+      "sha256": "5e2c0d6623f91b67c9c9bb92d17485c42d640679d33debbc88c3adde574c8bb5",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "d5f2f875-7860-4d1f-927c-0ffff3e1799b",
+      "name": "",
+      "canvas": true,
+      "width": 256,
+      "height": 160,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/8000711860311542.png",
+      "bytes": 3563,
+      "sha256": "8000711860311542aa605e9bac60e3e3406bf6ce181691be6e8e865b659bd3e8",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "d35e50f1-161b-495e-b47c-ed07ecb9b110",
+      "name": "",
+      "canvas": true,
+      "width": 256,
+      "height": 96,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/60137b718da6efe2.png",
+      "bytes": 5608,
+      "sha256": "60137b718da6efe237347a20a1a764cf03dc541609ce363725dbdb33f188fce9",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "be1b213b-4b70-4fdd-b44b-87838def5783",
+      "name": "",
+      "canvas": true,
+      "width": 256,
+      "height": 96,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/32a33834519c5101.png",
+      "bytes": 5293,
+      "sha256": "32a33834519c5101e52edea4ad8f69719d7451a1bf171498e03dd9867470d3ad",
+      "usedBy": [
+        "Scene"
+      ]
+    },
+    {
+      "uuid": "eaac05a1-69dc-4baa-a997-23865a6129a0",
+      "name": "",
+      "canvas": true,
+      "width": 512,
+      "height": 192,
+      "colorSpace": "srgb",
+      "file": "assets-source/world-v4/legacy/runtime/textures/92a1239072f75aae.png",
+      "bytes": 7398,
+      "sha256": "92a1239072f75aae66dc206a61fdfcceb1d36d4181aaae7fea1496ad3388ca9e",
+      "usedBy": [
+        "Scene",
+        "Scene"
+      ]
+    }
+  ]
+}

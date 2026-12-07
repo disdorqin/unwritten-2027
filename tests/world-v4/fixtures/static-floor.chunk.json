@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.legacy.town.plaza.c00",
+  "domainId": "town",
+  "bounds": { "min": [0, 0, 0], "max": [64, 32, 64] },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.legacy.town.plaza.floor.01",
+      "owner": "B",
+      "revision": "fixture-static-floor-r1",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/legacy/town/plaza-floor.blend",
+        "licenseId": "local-original",
+        "sourceRevision": "fixture"
+      },
+      "visual": {
+        "lods": [{ "level": 0, "uri": "plaza-floor.glb" }],
+        "materialFamily": "wood-stone",
+        "bounds": { "min": [-8, 0, -8], "max": [8, 0.4, 8] }
+      },
+      "collision": { "uri": "plaza-floor.collider.json", "supportRequired": true },
+      "anchors": [{ "id": "spawn", "position": [0, 0, 0] }],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.legacy.town.plaza.floor.01.i00",
+      "assetId": "uw.legacy.town.plaza.floor.01",
+      "domainId": "town",
+      "chunkId": "uw.legacy.town.plaza.c00",
+      "transform": { "position": [32, 0, 32], "rotation": [0, 0, 0, 1], "scale": [1, 1, 1] }
+    }
+  ]
+}

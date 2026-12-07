@@ -1,0 +1,1750 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "tools/asset-pipeline/export-legacy/q1/q1-activity-bindings.mjs",
+  "line": "Q1",
+  "task": "Q1-06",
+  "frozenAt": "2026-12-05T10:13:11.149Z",
+  "adapter": "b-activity-port-map",
+  "aFixedSHA": "54889ab30390d96bbffe83863d5be694feebf302",
+  "honestyNote": "Prepared mapping only. Actual wiring requires control-room authorisation to merge A SHA into B candidate branch. No activity is claimed playable in 4.0 here.",
+  "summary": {
+    "bindings": 15,
+    "expected": 15,
+    "resolvedFromViewer": 12,
+    "wired": 0,
+    "withRevisionField": 4,
+    "withGuardSignals": 6
+  },
+  "blockedForWiring": [
+    "DomainLoader accepted-domain entry for sky/weiyang/alien (real review pages captured geometry, not authority)",
+    "Two-client real Presence walk-through of a G1 adjacent-chunk slice",
+    "Disconnect/reconnect revision reconciliation for return shaft and lift",
+    "Control-room authorisation to merge A fixed SHA into v4-legacy-migration"
+  ],
+  "bindings": [
+    {
+      "semanticId": "cable.front.ride",
+      "domainHint": "mountain/front-ridge",
+      "port": "activities+presence",
+      "actionId": "presence.cable-ride.request",
+      "radius": 2,
+      "stateSource": "cableRideSnapshot",
+      "source": "viewer.ts:1221 cableController.requestRideAction",
+      "evidence": {
+        "resolution": "hint-line",
+        "file": "tools/voxel-tavern/town-blockout/viewer.ts",
+        "sourceExists": true,
+        "lines": [
+          1221
+        ],
+        "hintLines": [
+          1221
+        ],
+        "lineDrift": 0,
+        "excerpt": [
+          {
+            "line": 1217,
+            "text": "}"
+          },
+          {
+            "line": 1218,
+            "text": "function runCableAction(id:string){"
+          },
+          {
+            "line": 1219,
+            "text": "if(id==='exit'||id==='board-0'||id==='board-1'){"
+          },
+          {
+            "line": 1220,
+            "text": "const feet={east:x,north:n,height:ground};"
+          },
+          {
+            "line": 1221,
+            "text": "void cableController.requestRideAction(id,feet).then(result=>{"
+          },
+          {
+            "line": 1222,
+            "text": "if(!result.accepted){if(result.notice)announceActivity(result.notice);return;}"
+          },
+          {
+            "line": 1223,
+            "text": "cableAudio.repair(id,true,weatherAudioToggle.checked&&!document.hidden);"
+          },
+          {
+            "line": 1224,
+            "text": "if(id.startsWith('board-')){"
+          },
+          {
+            "line": 1225,
+            "text": "resetMovement();airHeight=undefined;riseSpeed=0;"
+          },
+          {
+            "line": 1226,
+            "text": "if(!cloudRoute.active())presence.setFrontCableRideDomain(scene);"
+          },
+          {
+            "line": 1227,
+            "text": "}"
+          },
+          {
+            "line": 1228,
+            "text": "if(result.landing){"
+          },
+          {
+            "line": 1229,
+            "text": "x=result.landing.east;n=result.landing.north;ground=result.landing.height;"
+          },
+          {
+            "line": 1230,
+            "text": "cableFrame=undefined;airHeight=undefined;riseSpeed=0;stopTravel();"
+          },
+          {
+            "line": 1231,
+            "text": "storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);"
+          }
+        ]
+      },
+      "anchorEvidence": null,
+      "interface": {
+        "request": {
+          "actionId": "presence.cable-ride.request",
+          "radius": 2,
+          "payloadFields": []
+        },
+        "accept": {
+          "stateSource": "cableRideSnapshot",
+          "revisionField": null,
+          "revisionRequired": false,
+          "revisionFields": [],
+          "stateFields": [
+            "cableController",
+            "accepted",
+            "cableAudio",
+            "cableFrame"
+          ]
+        },
+        "deny": {
+          "signals": [],
+          "guardSignals": [],
+          "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
+        },
+        "return": {
+          "signals": [
+            "exit",
+            "return"
+          ],
+          "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
+        },
+        "anchor": {
+          "start": null,
+          "end": null,
+          "note": "exact start/end anchors are owned by the AB runtime; not guessed here"
+        }
+      },
+      "wired": false,
+      "owner": "AB",
+      "status": "prepared-only"
+    },
+    {
+      "semanticId": "underground.returnShaft.depart",
+      "domainHint": "underground",
+      "port": "activities+presence",
+      "actionId": "return-shaft/depart",
+      "radius": 1.6,
+      "stateSource": "undergroundRuntime.read().returnShaft (expectedRevision)",
+      "source": "viewer.ts:3652 formalReturnShaftAction",
+      "evidence": {
+        "resolution": "hint-line",
+        "file": "tools/voxel-tavern/town-blockout/viewer.ts",
+        "sourceExists": true,
+        "lines": [
+          3652,
+          3214,
+          3220,
+          3222
+        ],
+        "hintLines": [
+          3652
+        ],
+        "lineDrift": 0,
+        "excerpt": [
+          {
+            "line": 3648,
+            "text": "if(host?.kind!=='ready'||!host.returnShaft||!f||!r||undergroundTransferPending||airHeight!==undefined)return;"
+          },
+          {
+            "line": 3649,
+            "text": "if(r.ownRide&&r.ride){"
+          },
+          {
+            "line": 3650,
+            "text": "if(presence.serverNow()<r.ride.departedAt+r.ride.travelMs)return {label:'返程升降笼运行中',run(){}};"
+          },
+          {
+            "line": 3651,
+            "text": "return {label:'返程升降笼到站 · 下笼',run(){requestFormalUndergroundTransfer(r.ride!.toDomain);}};"
+          },
+          {
+            "line": 3652,
+            "text": "}"
+          },
+          {
+            "line": 3653,
+            "text": "if(!host.returnShaft.supportsDeparture(f)||!r.eligible)return;"
+          },
+          {
+            "line": 3654,
+            "text": "if(r.ride)return {label:'等待返程升降笼到站',run(){}};"
+          },
+          {
+            "line": 3655,
+            "text": "if(r.boardReady||r.callReady)return {label:r.boardReady?'乘坐返程升降笼':'呼叫返程升降笼',run(){presence.undergroundRuntime.send({action:'return-shaft',operation:'depart',expectedRevision:r.revision});}};"
+          },
+          {
+            "line": 3656,
+            "text": "}"
+          },
+          {
+            "line": 3657,
+            "text": "function formalUndergroundAction(){"
+          },
+          {
+            "line": 3658,
+            "text": "const host=undergroundDomain,room=formalUndergroundRoom(),accepted=presence.acceptedWorldDomainFoot();"
+          },
+          {
+            "line": 3659,
+            "text": "if(host?.kind!=='ready'||!room||!accepted||accepted.domainId!==room||undergroundTransferPending||airHeight!==undefined)return;"
+          },
+          {
+            "line": 3660,
+            "text": "if(Math.hypot(x-accepted.east,n-accepted.north,ground-accepted.height)>.6)return;"
+          },
+          {
+            "line": 3661,
+            "text": "const live=presence.undergroundRuntime.read();"
+          },
+          {
+            "line": 3662,
+            "text": "if(live?.survival?.spawn)return {label:live.survival.spawn.kind==='wake'?'醒来 · 返回小镇':'恢复 · 返回篝火',run(){requestFormalUndergroundTransfer(live.survival!.spawn!.point.layer);}};"
+          }
+        ]
+      },
+      "anchorEvidence": null,
+      "interface": {
+        "request": {
+          "actionId": "return-shaft/depart",
+          "radius": 1.6,
+          "payloadFields": [
+            "expectedRevision",
+            "domainId"
+          ]
+        },
+        "accept": {
+          "stateSource": "undergroundRuntime.read().returnShaft (expectedRevision)",
+          "revisionField": "expectedRevision",
+          "revisionRequired": true,
+          "revisionFields": [
+            "expectedRevision",
+            "revision"
+          ],
+          "stateFields": [
+            "returnShaft",
+            "accepted",
+            "acceptedWorldDomainFoot"
+          ]
+        },
+        "deny": {
+          "signals": [],
+          "guardSignals": [
+            "supportsDeparture"
+          ],
+          "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
+        },
+        "return": {
+          "signals": [
+            "return",
+            "depart"
+          ],
+          "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
+        },
+        "anchor": {
+          "start": null,
+          "end": null,
+          "note": "exact start/end anchors are owned by the AB runtime; not guessed here"
+        }
+      },
+      "wired": false,
+      "owner": "AB",
+      "status": "prepared-only"
+    },
+    {
+      "semanticId": "underground.interlayer.depart",
+      "domainHint": "underground",
+      "port": "activities+presence",
+      "actionId": "lift/depart",
+      "radius": 1.6,
+      "stateSource": "host.interlayerDeparture(target)",
+      "source": "viewer.ts:3763 formalInterlayerAction",
+      "evidence": {
+        "resolution": "hint-line",
+        "file": "tools/voxel-tavern/town-blockout/viewer.ts",
+        "sourceExists": true,
+        "lines": [
+          3763
+        ],
+        "hintLines": [
+          3763
+        ],
+        "lineDrift": 0,
+        "excerpt": [
+          {
+            "line": 3759,
+            "text": "presence.undergroundRuntime.send({action:'combat',operation:'strike',targetId:id});"
+          },
+          {
+            "line": 3760,
+            "text": "}};"
+          },
+          {
+            "line": 3761,
+            "text": "}"
+          },
+          {
+            "line": 3762,
+            "text": "}"
+          },
+          {
+            "line": 3763,
+            "text": "}"
+          },
+          {
+            "line": 3764,
+            "text": "if(live&&live.lift?.lowerOpeningCertified&&(room==='underground/mine'||room==='underground/mine-2')){"
+          },
+          {
+            "line": 3765,
+            "text": "const target=room==='underground/mine'?'underground/mine-2':'underground/mine';"
+          },
+          {
+            "line": 3766,
+            "text": "if(host.interlayerDeparture(target))return {label:'乘坐层间升降笼',run(){if(host.interlayerDeparture(target))presence.undergroundRuntime.send({action:'lift',operation:'depart',targetDomain:target});}};"
+          },
+          {
+            "line": 3767,
+            "text": "}"
+          },
+          {
+            "line": 3768,
+            "text": "const targets=[...new Set(r30DeepTransitContracts.flatMap(c=>[c.entry.domainId,c.exit.domainId,c.domainId]))];"
+          },
+          {
+            "line": 3769,
+            "text": "for(const target of targets){"
+          },
+          {
+            "line": 3770,
+            "text": "const transfer=host.deepAssembly.resolveHandoff(accepted,target);"
+          },
+          {
+            "line": 3771,
+            "text": "if(!transfer||Math.hypot(x-transfer.from.east,n-transfer.from.north,ground-transfer.from.height)>.45)continue;"
+          },
+          {
+            "line": 3772,
+            "text": "return {label:'沿已认证地下通道换区',run(){"
+          },
+          {
+            "line": 3773,
+            "text": "const latest=presence.acceptedWorldDomainFoot();"
+          }
+        ]
+      },
+      "anchorEvidence": null,
+      "interface": {
+        "request": {
+          "actionId": "lift/depart",
+          "radius": 1.6,
+          "payloadFields": [
+            "target",
+            "domainId"
+          ]
+        },
+        "accept": {
+          "stateSource": "host.interlayerDeparture(target)",
+          "revisionField": null,
+          "revisionRequired": false,
+          "revisionFields": [],
+          "stateFields": [
+            "interlayerDeparture",
+            "accepted",
+            "acceptedWorldDomainFoot"
+          ]
+        },
+        "deny": {
+          "signals": [],
+          "guardSignals": [],
+          "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
+        },
+        "return": {
+          "signals": [
+            "return",
+            "depart",
+            "exit"
+          ],
+          "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
+        },
+        "anchor": {
+          "start": null,
+          "end": null,
+          "note": "exact start/end anchors are owned by the AB runtime; not guessed here"
+        }
+      },
+      "wired": false,
+      "owner": "AB",
+      "status": "prepared-only"
+    },
+    {
+      "semanticId": "underground.firstShaft.depart",
+      "domainHint": "underground",
+      "port": "activities+presence",
+      "actionId": "first-shaft/depart",
+      "radius": 1.5,
+      "stateSource": "firstShaft snapshot revision",
+      "source": "viewer.ts:3789",
+      "evidence": {
+        "resolution": "hint-line",
+        "file": "tools/voxel-tavern/town-blockout/viewer.ts",
+        "sourceExists": true,
+        "lines": [
+          3789
+        ],
+        "hintLines": [
+          3789
+        ],
+        "lineDrift": 0,
+        "excerpt": [
+          {
+            "line": 3785,
+            "text": "const atWinch=port.supportsWinch(accepted),atMouth=port.supportsDeparture(accepted);"
+          },
+          {
+            "line": 3786,
+            "text": "if(!atWinch&&!atMouth)return;"
+          },
+          {
+            "line": 3787,
+            "text": "if(!live)return {label:'井口等待正式受理',run(){announceActivity('井口尚未收到服务端开井凭证。');}};"
+          },
+          {
+            "line": 3788,
+            "text": "if(live.receipt)return {label:'入梦升降笼运行中',run(){}};"
+          },
+          {
+            "line": 3789,
+            "text": "if(!live.coverOpen&&atWinch)return {label:'长按 E 转绞盘',run(){announceActivity('保持长按 · 由服务端确认开井');}};"
+          },
+          {
+            "line": 3790,
+            "text": "if(live.coverOpen&&(live.canFirstFall??live.firstFallPending)&&atMouth)return {label:'跃入井口',run(){"
+          },
+          {
+            "line": 3791,
+            "text": "const s=presence.undergroundRuntime.read()?.firstShaft,f=presence.acceptedWorldDomainFoot();"
+          },
+          {
+            "line": 3792,
+            "text": "if(s?.coverOpen&&(s.canFirstFall??s.firstFallPending)&&f&&port.supportsDeparture(f))presence.undergroundRuntime.send({action:'first-shaft',operation:'depart',expectedRevision:s.revision});"
+          },
+          {
+            "line": 3793,
+            "text": "}};"
+          },
+          {
+            "line": 3794,
+            "text": "return {label:'返程井尚未认证',run(){announceActivity('原返程站仍封闭，不提供无凭证升降。');}};"
+          },
+          {
+            "line": 3795,
+            "text": "}"
+          },
+          {
+            "line": 3796,
+            "text": "const zodiacNames=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];"
+          },
+          {
+            "line": 3797,
+            "text": "function zodiacAction(){"
+          },
+          {
+            "line": 3798,
+            "text": "const s=presence.zodiacStars.read(),f=presence.acceptedWorldDomainFoot();if(!s||!f||airHeight!==undefined||cableController.riding())return;"
+          },
+          {
+            "line": 3799,
+            "text": "const near=(p:{east:number;north:number;height:number},r:number)=>Math.abs(f.height-p.height)<.55&&Math.hypot(f.east-p.east,f.north-p.north)<r;"
+          }
+        ]
+      },
+      "anchorEvidence": null,
+      "interface": {
+        "request": {
+          "actionId": "first-shaft/depart",
+          "radius": 1.5,
+          "payloadFields": [
+            "expectedRevision"
+          ]
+        },
+        "accept": {
+          "stateSource": "firstShaft snapshot revision",
+          "revisionField": "expectedRevision",
+          "revisionRequired": true,
+          "revisionFields": [
+            "expectedRevision",
+            "revision"
+          ],
+          "stateFields": [
+            "accepted",
+            "firstShaft",
+            "acceptedWorldDomainFoot",
+            "zodiacNames",
+            "zodiacAction",
+            "zodiacStars",
+            "cableController"
+          ]
+        },
+        "deny": {
+          "signals": [],
+          "guardSignals": [
+            "supportsWinch",
+            "supportsDeparture"
+          ],
+          "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
+        },
+        "return": {
+          "signals": [
+            "return",
+            "depart"
+          ],
+          "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
+        },
+        "anchor": {
+          "start": null,
+          "end": null,
+          "note": "exact start/end anchors are owned by the AB runtime; not guessed here"
+        }
+      },
+      "wired": false,
+      "owner": "AB",
+      "status": "prepared-only"
+    },
+    {
+      "semanticId": "weiyang.elevator.ride",
+      "domainHint": "weiyang",
+      "port": "activities+state",
+      "actionId": "ride",
+      "radius": 1.4,
+      "stateSource": "presence.goalBElevator",
+      "source": "viewer.ts:700",
+      "evidence": {
+        "resolution": "hint-line",
+        "file": "tools/voxel-tavern/town-blockout/viewer.ts",
+        "sourceExists": true,
+        "lines": [
+          700,
+          60,
+          230,
+          781
+        ],
+        "hintLines": [
+          700
+        ],
+        "lineDrift": 0,
+        "excerpt": [
+          {
+            "line": 696,
+            "text": "elevatorPanel.hidden=true;elevatorPanel.setAttribute('aria-label','未央号电梯');"
+          },
+          {
+            "line": 697,
+            "text": "Object.assign(elevatorPanel.style,{position:'fixed',right:'12px',bottom:'110px',zIndex:'40',padding:'8px',background:'#182b3be8',borderRadius:'8px',color:'#fff'});"
+          },
+          {
+            "line": 698,
+            "text": "const elevatorButtons=(['lower','middle','upper'] as const).map((deck,i)=>{"
+          },
+          {
+            "line": 699,
+            "text": "const button=document.createElement('button');button.type='button';button.textContent=['下层','中层','上层'][i]!;"
+          },
+          {
+            "line": 700,
+            "text": "button.addEventListener('click',()=>{if(presence.currentRoom()==='weiyang-hub')presence.goalBElevator.request({action:'ride',target:deck});});"
+          },
+          {
+            "line": 701,
+            "text": "elevatorPanel.append(button);return {button,deck};"
+          },
+          {
+            "line": 702,
+            "text": "});"
+          },
+          {
+            "line": 703,
+            "text": "document.body.append(elevatorPanel);"
+          },
+          {
+            "line": 704,
+            "text": "let elevatorPresented=false;"
+          },
+          {
+            "line": 705,
+            "text": "let skyWingPresented=false;"
+          },
+          {
+            "line": 706,
+            "text": "const skyWingExit=document.createElement('button');skyWingExit.type='button';skyWingExit.textContent='结束滑翔 · 确认落地';"
+          },
+          {
+            "line": 707,
+            "text": "Object.assign(skyWingExit.style,{position:'fixed',right:'12px',bottom:'110px',zIndex:'40',padding:'8px'});"
+          },
+          {
+            "line": 708,
+            "text": "skyWingExit.hidden=true;skyWingExit.addEventListener('click',()=>void requestWingArrival());document.body.append(skyWingExit);"
+          },
+          {
+            "line": 709,
+            "text": "const releaseFlightControls=()=>{flightInput.reset();presence.goalBFlight.release();presence.goalBSkyWing.release();};"
+          },
+          {
+            "line": 710,
+            "text": "window.addEventListener('blur',releaseFlightControls);"
+          }
+        ]
+      },
+      "anchorEvidence": null,
+      "interface": {
+        "request": {
+          "actionId": "ride",
+          "radius": 1.4,
+          "payloadFields": [
+            "target"
+          ]
+        },
+        "accept": {
+          "stateSource": "presence.goalBElevator",
+          "revisionField": null,
+          "revisionRequired": false,
+          "revisionFields": [],
+          "stateFields": [
+            "goalBElevator",
+            "goalBFlight",
+            "goalBSkyWing"
+          ]
+        },
+        "deny": {
+          "signals": [],
+          "guardSignals": [],
+          "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
+        },
+        "return": {
+          "signals": [
+            "return"
+          ],
+          "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
+        },
+        "anchor": {
+          "start": null,
+          "end": null,
+          "note": "exact start/end anchors are owned by the AB runtime; not guessed here"
+        }
+      },
+      "wired": false,
+      "owner": "AB",
+      "status": "prepared-only"
+    },
+    {
+      "semanticId": "weiyang.elevator.call",
+      "domainHint": "weiyang",
+      "port": "activities+state",
+      "actionId": "call",
+      "radius": 1.4,
+      "stateSource": "car.frame.deck",
+      "source": "viewer.ts:3901",
+      "evidence": {
+        "resolution": "hint-line",
+        "file": "tools/voxel-tavern/town-blockout/viewer.ts",
+        "sourceExists": true,
+        "lines": [
+          3901,
+          420,
+          3904,
+          4724
+        ],
+        "hintLines": [
+          3901
+        ],
+        "lineDrift": 0,
+        "excerpt": [
+          {
+            "line": 3897,
+            "text": "if(presence.persistentGuestMode()){"
+          },
+          {
+            "line": 3898,
+            "text": "const foot={east:x,north:n,height:ground};"
+          },
+          {
+            "line": 3899,
+            "text": "if(presence.currentRoom()==='weiyang-hub'){"
+          },
+          {
+            "line": 3900,
+            "text": "const car=presence.goalBElevator.snapshot();"
+          },
+          {
+            "line": 3901,
+            "text": "if(presence.goalBElevator.locked())return car?.actionReady&&car.complete&&car.passengerFoot?{label:'电梯停稳 · E 下车',run:()=>{presence.goalBElevator.request({action:'exit'});}}:undefined;"
+          },
+          {
+            "line": 3902,
+            "text": "const near=weiyangViewerHost.elevatorApproach(foot);"
+          },
+          {
+            "line": 3903,
+            "text": "if(car?.actionReady&&near&&!car.frame.occupied&&!car.frame.target){"
+          },
+          {
+            "line": 3904,
+            "text": "if(near.kind==='call'&&car.frame.deck!==near.deck)return {label:'E · 呼叫电梯到本层',run:()=>{presence.goalBElevator.request({action:'call',target:near.deck});}};"
+          },
+          {
+            "line": 3905,
+            "text": "if(near.kind==='car')return {label:'电梯 · 选择目标楼层',run:()=>{elevatorPanel.hidden=false;desktopLook.release();}};"
+          },
+          {
+            "line": 3906,
+            "text": "}"
+          },
+          {
+            "line": 3907,
+            "text": "}"
+          },
+          {
+            "line": 3908,
+            "text": "if(presence.currentRoom()==='sky'&&skyCityHost.atOrbitalApproach(foot))"
+          },
+          {
+            "line": 3909,
+            "text": "return {label:'星台 · 请求开启太空门',run:()=>void requestOrbitalGate('weiyang-hub')};"
+          },
+          {
+            "line": 3910,
+            "text": "if(presence.currentRoom()==='weiyang-hub'&&weiyangHostReady&&weiyangViewerHost.atDockingApproach(foot))"
+          },
+          {
+            "line": 3911,
+            "text": "return {label:'对接环 · 请求返回天空城',run:()=>void requestOrbitalGate('sky')};"
+          }
+        ]
+      },
+      "anchorEvidence": null,
+      "interface": {
+        "request": {
+          "actionId": "call",
+          "radius": 1.4,
+          "payloadFields": [
+            "target"
+          ]
+        },
+        "accept": {
+          "stateSource": "car.frame.deck",
+          "revisionField": null,
+          "revisionRequired": false,
+          "revisionFields": [],
+          "stateFields": [
+            "goalBElevator",
+            "snapshot",
+            "car.frame.occupied",
+            "car.frame.target",
+            "car.frame.deck"
+          ]
+        },
+        "deny": {
+          "signals": [],
+          "guardSignals": [
+            "actionReady",
+            "complete"
+          ],
+          "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
+        },
+        "return": {
+          "signals": [
+            "return",
+            "exit"
+          ],
+          "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
+        },
+        "anchor": {
+          "start": null,
+          "end": null,
+          "note": "exact start/end anchors are owned by the AB runtime; not guessed here"
+        }
+      },
+      "wired": false,
+      "owner": "AB",
+      "status": "prepared-only"
+    },
+    {
+      "semanticId": "goalB.flight.launch",
+      "domainHint": "sky",
+      "port": "activities+presence",
+      "actionId": "launch",
+      "radius": 2.2,
+      "stateSource": "goalBFlight.launchReady",
+      "source": "viewer.ts:3885",
+      "evidence": {
+        "resolution": "hint-line",
+        "file": "tools/voxel-tavern/town-blockout/viewer.ts",
+        "sourceExists": true,
+        "lines": [
+          3885,
+          139,
+          3884,
+          3888
+        ],
+        "hintLines": [
+          3885
+        ],
+        "lineDrift": 0,
+        "excerpt": [
+          {
+            "line": 3881,
+            "text": "if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open || dreamControlsLocked || dreamTripActive) return undefined;"
+          },
+          {
+            "line": 3882,
+            "text": "const wing=presence.goalBSkyWing.snapshot();"
+          },
+          {
+            "line": 3883,
+            "text": "if(presence.goalBSkyWing.locked())return wing?.arrivalDomain?{label:'雪翼停稳 · E 确认落地',run:()=>void requestWingArrival()}:undefined;"
+          },
+          {
+            "line": 3884,
+            "text": "if(presence.currentRoom()==='sky'&&wing?.launchReady)return {label:'雪翼 · 从天空城南缘滑翔返航',run:()=>{releaseFlightControls();presence.goalBSkyWing.request({action:'launch'});}};"
+          },
+          {
+            "line": 3885,
+            "text": "const flight=presence.goalBFlight.snapshot();"
+          },
+          {
+            "line": 3886,
+            "text": "if(presence.goalBFlight.locked())return flight?.awaitingSky?{label:'停稳 · 下机进入天空城',run:()=>void requestSkyDomain('sky')}:undefined;"
+          },
+          {
+            "line": 3887,
+            "text": "if(presence.persistentGuestMode()&&presence.currentRoom()==='mountain'&&flight&&!cableController.riding()&&airHeight===undefined){"
+          },
+          {
+            "line": 3888,
+            "text": "if(flight.launchReady)return {label:'登机 · 41米跑道起飞',run:()=>{releaseFlightControls();presence.goalBFlight.request({action:'launch'});}};"
+          },
+          {
+            "line": 3889,
+            "text": "const target=productionRidge?.terrace?.starport.aim({east:x,north:n,height:ground},yaw,pitch,eye);"
+          },
+          {
+            "line": 3890,
+            "text": "if(target==='ignition'&&flight.assembly&&!flight.assembly.ignited&&flight.assembly.installed.length===3)return {label:'点火 · 请求服务端校验钥匙与重叠窗口',run:()=>{presence.goalBFlight.request({action:'ignite'});}};"
+          },
+          {
+            "line": 3891,
+            "text": "if(target&&target!=='ignition'&&flight.assembly?.carried.includes(target))return {label:'安装 '+({'snow-wing':'雪翼',booster:'助推器','navigation-core':'导航芯'}[target]),run:()=>{presence.goalBFlight.request({action:'place',part:target});}};"
+          },
+          {
+            "line": 3892,
+            "text": "}"
+          },
+          {
+            "line": 3893,
+            "text": "const returnAction=formalReturnShaftAction();if(returnAction)return returnAction;"
+          },
+          {
+            "line": 3894,
+            "text": "const starAction=zodiacAction();if(starAction)return starAction;"
+          },
+          {
+            "line": 3895,
+            "text": "if(formalUndergroundRoom())return formalUndergroundAction();"
+          }
+        ]
+      },
+      "anchorEvidence": null,
+      "interface": {
+        "request": {
+          "actionId": "launch",
+          "radius": 2.2,
+          "payloadFields": [
+            "target"
+          ]
+        },
+        "accept": {
+          "stateSource": "goalBFlight.launchReady",
+          "revisionField": null,
+          "revisionRequired": false,
+          "revisionFields": [],
+          "stateFields": [
+            "goalBSkyWing",
+            "snapshot",
+            "launchReady",
+            "goalBFlight",
+            "cableController",
+            "assembly.ignited",
+            "assembly.installed.length",
+            "zodiacAction"
+          ]
+        },
+        "deny": {
+          "signals": [],
+          "guardSignals": [
+            "launchReady"
+          ],
+          "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
+        },
+        "return": {
+          "signals": [
+            "return"
+          ],
+          "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
+        },
+        "anchor": {
+          "start": null,
+          "end": null,
+          "note": "exact start/end anchors are owned by the AB runtime; not guessed here"
+        }
+      },
+      "wired": false,
+      "owner": "AB",
+      "status": "prepared-only"
+    },
+    {
+      "semanticId": "goalB.flight.ignite",
+      "domainHint": "sky",
+      "port": "activities+presence",
+      "actionId": "ignite",
+      "radius": 2.2,
+      "stateSource": "assembly.installed.length===3",
+      "source": "viewer.ts:3887",
+      "evidence": {
+        "resolution": "hint-line",
+        "file": "tools/voxel-tavern/town-blockout/viewer.ts",
+        "sourceExists": true,
+        "lines": [
+          3887,
+          3890
+        ],
+        "hintLines": [
+          3887
+        ],
+        "lineDrift": 0,
+        "excerpt": [
+          {
+            "line": 3883,
+            "text": "if(presence.goalBSkyWing.locked())return wing?.arrivalDomain?{label:'雪翼停稳 · E 确认落地',run:()=>void requestWingArrival()}:undefined;"
+          },
+          {
+            "line": 3884,
+            "text": "if(presence.currentRoom()==='sky'&&wing?.launchReady)return {label:'雪翼 · 从天空城南缘滑翔返航',run:()=>{releaseFlightControls();presence.goalBSkyWing.request({action:'launch'});}};"
+          },
+          {
+            "line": 3885,
+            "text": "const flight=presence.goalBFlight.snapshot();"
+          },
+          {
+            "line": 3886,
+            "text": "if(presence.goalBFlight.locked())return flight?.awaitingSky?{label:'停稳 · 下机进入天空城',run:()=>void requestSkyDomain('sky')}:undefined;"
+          },
+          {
+            "line": 3887,
+            "text": "if(presence.persistentGuestMode()&&presence.currentRoom()==='mountain'&&flight&&!cableController.riding()&&airHeight===undefined){"
+          },
+          {
+            "line": 3888,
+            "text": "if(flight.launchReady)return {label:'登机 · 41米跑道起飞',run:()=>{releaseFlightControls();presence.goalBFlight.request({action:'launch'});}};"
+          },
+          {
+            "line": 3889,
+            "text": "const target=productionRidge?.terrace?.starport.aim({east:x,north:n,height:ground},yaw,pitch,eye);"
+          },
+          {
+            "line": 3890,
+            "text": "if(target==='ignition'&&flight.assembly&&!flight.assembly.ignited&&flight.assembly.installed.length===3)return {label:'点火 · 请求服务端校验钥匙与重叠窗口',run:()=>{presence.goalBFlight.request({action:'ignite'});}};"
+          },
+          {
+            "line": 3891,
+            "text": "if(target&&target!=='ignition'&&flight.assembly?.carried.includes(target))return {label:'安装 '+({'snow-wing':'雪翼',booster:'助推器','navigation-core':'导航芯'}[target]),run:()=>{presence.goalBFlight.request({action:'place',part:target});}};"
+          },
+          {
+            "line": 3892,
+            "text": "}"
+          },
+          {
+            "line": 3893,
+            "text": "const returnAction=formalReturnShaftAction();if(returnAction)return returnAction;"
+          },
+          {
+            "line": 3894,
+            "text": "const starAction=zodiacAction();if(starAction)return starAction;"
+          },
+          {
+            "line": 3895,
+            "text": "if(formalUndergroundRoom())return formalUndergroundAction();"
+          },
+          {
+            "line": 3896,
+            "text": "const firstShaftAction=formalFirstShaftAction();if(firstShaftAction)return firstShaftAction;"
+          },
+          {
+            "line": 3897,
+            "text": "if(presence.persistentGuestMode()){"
+          }
+        ]
+      },
+      "anchorEvidence": null,
+      "interface": {
+        "request": {
+          "actionId": "ignite",
+          "radius": 2.2,
+          "payloadFields": [
+            "target"
+          ]
+        },
+        "accept": {
+          "stateSource": "assembly.installed.length===3",
+          "revisionField": null,
+          "revisionRequired": false,
+          "revisionFields": [],
+          "stateFields": [
+            "goalBSkyWing",
+            "launchReady",
+            "goalBFlight",
+            "snapshot",
+            "cableController",
+            "assembly.ignited",
+            "assembly.installed.length",
+            "zodiacAction",
+            "firstShaftAction"
+          ]
+        },
+        "deny": {
+          "signals": [],
+          "guardSignals": [
+            "launchReady"
+          ],
+          "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
+        },
+        "return": {
+          "signals": [
+            "return"
+          ],
+          "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
+        },
+        "anchor": {
+          "start": null,
+          "end": null,
+          "note": "exact start/end anchors are owned by the AB runtime; not guessed here"
+        }
+      },
+      "wired": false,
+      "owner": "AB",
+      "status": "prepared-only"
+    },
+    {
+      "semanticId": "goalB.skyWing.launch",
+      "domainHint": "sky",
+      "port": "activities+presence",
+      "actionId": "launch",
+      "radius": 2,
+      "stateSource": "skyWing.launchReady",
+      "source": "viewer.ts:3881",
+      "evidence": {
+        "resolution": "hint-line",
+        "file": "tools/voxel-tavern/town-blockout/viewer.ts",
+        "sourceExists": true,
+        "lines": [
+          3881,
+          139,
+          3884,
+          3888
+        ],
+        "hintLines": [
+          3881
+        ],
+        "lineDrift": 0,
+        "excerpt": [
+          {
+            "line": 3877,
+            "text": "}"
+          },
+          {
+            "line": 3878,
+            "text": "}"
+          },
+          {
+            "line": 3879,
+            "text": "}"
+          },
+          {
+            "line": 3880,
+            "text": "function currentAction() {"
+          },
+          {
+            "line": 3881,
+            "text": "if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open || dreamControlsLocked || dreamTripActive) return undefined;"
+          },
+          {
+            "line": 3882,
+            "text": "const wing=presence.goalBSkyWing.snapshot();"
+          },
+          {
+            "line": 3883,
+            "text": "if(presence.goalBSkyWing.locked())return wing?.arrivalDomain?{label:'雪翼停稳 · E 确认落地',run:()=>void requestWingArrival()}:undefined;"
+          },
+          {
+            "line": 3884,
+            "text": "if(presence.currentRoom()==='sky'&&wing?.launchReady)return {label:'雪翼 · 从天空城南缘滑翔返航',run:()=>{releaseFlightControls();presence.goalBSkyWing.request({action:'launch'});}};"
+          },
+          {
+            "line": 3885,
+            "text": "const flight=presence.goalBFlight.snapshot();"
+          },
+          {
+            "line": 3886,
+            "text": "if(presence.goalBFlight.locked())return flight?.awaitingSky?{label:'停稳 · 下机进入天空城',run:()=>void requestSkyDomain('sky')}:undefined;"
+          },
+          {
+            "line": 3887,
+            "text": "if(presence.persistentGuestMode()&&presence.currentRoom()==='mountain'&&flight&&!cableController.riding()&&airHeight===undefined){"
+          },
+          {
+            "line": 3888,
+            "text": "if(flight.launchReady)return {label:'登机 · 41米跑道起飞',run:()=>{releaseFlightControls();presence.goalBFlight.request({action:'launch'});}};"
+          },
+          {
+            "line": 3889,
+            "text": "const target=productionRidge?.terrace?.starport.aim({east:x,north:n,height:ground},yaw,pitch,eye);"
+          },
+          {
+            "line": 3890,
+            "text": "if(target==='ignition'&&flight.assembly&&!flight.assembly.ignited&&flight.assembly.installed.length===3)return {label:'点火 · 请求服务端校验钥匙与重叠窗口',run:()=>{presence.goalBFlight.request({action:'ignite'});}};"
+          },
+          {
+            "line": 3891,
+            "text": "if(target&&target!=='ignition'&&flight.assembly?.carried.includes(target))return {label:'安装 '+({'snow-wing':'雪翼',booster:'助推器','navigation-core':'导航芯'}[target]),run:()=>{presence.goalBFlight.request({action:'place',part:target});}};"
+          }
+        ]
+      },
+      "anchorEvidence": null,
+      "interface": {
+        "request": {
+          "actionId": "launch",
+          "radius": 2,
+          "payloadFields": [
+            "target"
+          ]
+        },
+        "accept": {
+          "stateSource": "skyWing.launchReady",
+          "revisionField": null,
+          "revisionRequired": false,
+          "revisionFields": [],
+          "stateFields": [
+            "goalBSkyWing",
+            "snapshot",
+            "launchReady",
+            "goalBFlight",
+            "cableController",
+            "assembly.ignited",
+            "assembly.installed.length"
+          ]
+        },
+        "deny": {
+          "signals": [],
+          "guardSignals": [
+            "launchReady"
+          ],
+          "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
+        },
+        "return": {
+          "signals": [
+            "return"
+          ],
+          "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
+        },
+        "anchor": {
+          "start": null,
+          "end": null,
+          "note": "exact start/end anchors are owned by the AB runtime; not guessed here"
+        }
+      },
+      "wired": false,
+      "owner": "AB",
+      "status": "prepared-only"
+    },
+    {
+      "semanticId": "world.domainTransfer",
+      "domainHint": "cross-domain",
+      "port": "domain+presence",
+      "actionId": "requestWorldDomainTransfer",
+      "radius": 2,
+      "stateSource": "accepted snapshot / seam certificate",
+      "source": "viewer.ts:861/910/969",
+      "evidence": {
+        "resolution": "hint-line",
+        "file": "tools/voxel-tavern/town-blockout/viewer.ts",
+        "sourceExists": true,
+        "lines": [
+          861,
+          544,
+          897,
+          917
+        ],
+        "hintLines": [
+          861
+        ],
+        "lineDrift": 0,
+        "excerpt": [
+          {
+            "line": 857,
+            "text": "if (skyTransferPending) return;"
+          },
+          {
+            "line": 858,
+            "text": "skyTransferPending = true;"
+          },
+          {
+            "line": 859,
+            "text": "desktopLook.release();"
+          },
+          {
+            "line": 860,
+            "text": "try {"
+          },
+          {
+            "line": 861,
+            "text": "const reply = await presence.requestWorldDomainTransfer(target);"
+          },
+          {
+            "line": 862,
+            "text": "if (reply.kind !== 'accepted') {"
+          },
+          {
+            "line": 863,
+            "text": "const now = performance.now();"
+          },
+          {
+            "line": 864,
+            "text": "if (now - skyTransferHintAt > 1800) {"
+          },
+          {
+            "line": 865,
+            "text": "skyTransferHintAt = now;"
+          },
+          {
+            "line": 866,
+            "text": "announceActivity(reply.reason === 'locked'"
+          },
+          {
+            "line": 867,
+            "text": "? '星港转场尚未获服务端授权，当前保持原地。'"
+          },
+          {
+            "line": 868,
+            "text": ": '转场未受理，仍留在当前区域。');"
+          },
+          {
+            "line": 869,
+            "text": "}"
+          },
+          {
+            "line": 870,
+            "text": "return;"
+          },
+          {
+            "line": 871,
+            "text": "}"
+          }
+        ]
+      },
+      "anchorEvidence": null,
+      "interface": {
+        "request": {
+          "actionId": "requestWorldDomainTransfer",
+          "radius": 2,
+          "payloadFields": [
+            "target"
+          ]
+        },
+        "accept": {
+          "stateSource": "accepted snapshot / seam certificate",
+          "revisionField": null,
+          "revisionRequired": false,
+          "revisionFields": [],
+          "stateFields": [
+            "accepted"
+          ]
+        },
+        "deny": {
+          "signals": [],
+          "guardSignals": [],
+          "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
+        },
+        "return": {
+          "signals": [
+            "return"
+          ],
+          "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
+        },
+        "anchor": {
+          "start": null,
+          "end": null,
+          "note": "exact start/end anchors are owned by the AB runtime; not guessed here"
+        }
+      },
+      "wired": false,
+      "owner": "AB",
+      "status": "prepared-only"
+    },
+    {
+      "semanticId": "zodiac.stone.pickup",
+      "domainHint": "town/underground",
+      "port": "activities+state",
+      "actionId": "pickup",
+      "radius": 1.1,
+      "stateSource": "zodiacStars.read()",
+      "source": "viewer.ts:3802",
+      "evidence": {
+        "resolution": "hint-line",
+        "file": "tools/voxel-tavern/town-blockout/viewer.ts",
+        "sourceExists": true,
+        "lines": [
+          3802,
+          51,
+          386,
+          2501
+        ],
+        "hintLines": [
+          3802
+        ],
+        "lineDrift": 0,
+        "excerpt": [
+          {
+            "line": 3798,
+            "text": "const s=presence.zodiacStars.read(),f=presence.acceptedWorldDomainFoot();if(!s||!f||airHeight!==undefined||cableController.riding())return;"
+          },
+          {
+            "line": 3799,
+            "text": "const near=(p:{east:number;north:number;height:number},r:number)=>Math.abs(f.height-p.height)<.55&&Math.hypot(f.east-p.east,f.north-p.north)<r;"
+          },
+          {
+            "line": 3800,
+            "text": "const held=s.carried[0];if(held&&s.domainId===s.ring.layer&&near(s.ring,1.2))return {label:'归环 · '+zodiacNames[zodiacStarStoneIds.indexOf(held.id)]+'石 ('+s.ringCount+'/12)',run:()=>presence.zodiacStars.send({action:'deposit',...held})};"
+          },
+          {
+            "line": 3801,
+            "text": "if(held)return;"
+          },
+          {
+            "line": 3802,
+            "text": "if(s.story?.canHandoff&&near(s.story.point,1.2))return {label:'小未 · 见证金铃交付羊石',run:()=>presence.zodiacStars.send({action:'handoff',id:'goat',revision:0})};"
+          },
+          {
+            "line": 3803,
+            "text": "for(const stone of s.stones){"
+          },
+          {
+            "line": 3804,
+            "text": "const site=s.sites.find(p=>p.id===stone.id);"
+          },
+          {
+            "line": 3805,
+            "text": "if(stone.phase==='dropped'&&stone.dropPosition&&near(stone.dropPosition,1.1))return {label:'拾回遗落星石',run:()=>presence.zodiacStars.send({action:'pickup',id:stone.id,revision:stone.revision})};"
+          },
+          {
+            "line": 3806,
+            "text": "if(stone.phase==='origin'&&site?.available&&site.prepareStand&&site.prepared<site.steps){"
+          },
+          {
+            "line": 3807,
+            "text": "if(site.preparationKind==='guide'){"
+          },
+          {
+            "line": 3808,
+            "text": "if(near(site.prepareStand,.8))return {label:site.verb,run:()=>{presence.zodiacStars.send({action:'prepare',id:stone.id,revision:stone.revision});announceActivity('沿楼梯下到地窖，寻找旧登记簿箱。');}};"
+          },
+          {
+            "line": 3809,
+            "text": "continue;"
+          },
+          {
+            "line": 3810,
+            "text": "}"
+          },
+          {
+            "line": 3811,
+            "text": "if(site.resting)return near(site.prepareStand,1.2)?{label:'小屋休息中 · 等待晨光',run(){}}:undefined;"
+          },
+          {
+            "line": 3812,
+            "text": "if(near(site.prepareStand,.8))return {label:site.canRest?'在小屋休息至天亮':'入夜后再休息',run:()=>{if(site.canRest)presence.zodiacStars.send({action:'prepare',id:stone.id,revision:stone.revision});}};"
+          }
+        ]
+      },
+      "anchorEvidence": null,
+      "interface": {
+        "request": {
+          "actionId": "pickup",
+          "radius": 1.1,
+          "payloadFields": [
+            "domainId"
+          ]
+        },
+        "accept": {
+          "stateSource": "zodiacStars.read()",
+          "revisionField": "revision",
+          "revisionRequired": true,
+          "revisionFields": [
+            "revision"
+          ],
+          "stateFields": [
+            "zodiacStars",
+            "acceptedWorldDomainFoot",
+            "cableController",
+            "zodiacNames",
+            "zodiacStarStoneIds"
+          ]
+        },
+        "deny": {
+          "signals": [],
+          "guardSignals": [],
+          "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
+        },
+        "return": {
+          "signals": [
+            "return"
+          ],
+          "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
+        },
+        "anchor": {
+          "start": null,
+          "end": null,
+          "note": "exact start/end anchors are owned by the AB runtime; not guessed here"
+        }
+      },
+      "wired": false,
+      "owner": "AB",
+      "status": "prepared-only"
+    },
+    {
+      "semanticId": "zodiac.stone.deposit",
+      "domainHint": "town/underground",
+      "port": "activities+state",
+      "actionId": "deposit",
+      "radius": 1.2,
+      "stateSource": "zodiacStars.read()",
+      "source": "viewer.ts:3797",
+      "evidence": {
+        "resolution": "hint-line",
+        "file": "tools/voxel-tavern/town-blockout/viewer.ts",
+        "sourceExists": true,
+        "lines": [
+          3797,
+          3800
+        ],
+        "hintLines": [
+          3797
+        ],
+        "lineDrift": 0,
+        "excerpt": [
+          {
+            "line": 3793,
+            "text": "}};"
+          },
+          {
+            "line": 3794,
+            "text": "return {label:'返程井尚未认证',run(){announceActivity('原返程站仍封闭，不提供无凭证升降。');}};"
+          },
+          {
+            "line": 3795,
+            "text": "}"
+          },
+          {
+            "line": 3796,
+            "text": "const zodiacNames=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];"
+          },
+          {
+            "line": 3797,
+            "text": "function zodiacAction(){"
+          },
+          {
+            "line": 3798,
+            "text": "const s=presence.zodiacStars.read(),f=presence.acceptedWorldDomainFoot();if(!s||!f||airHeight!==undefined||cableController.riding())return;"
+          },
+          {
+            "line": 3799,
+            "text": "const near=(p:{east:number;north:number;height:number},r:number)=>Math.abs(f.height-p.height)<.55&&Math.hypot(f.east-p.east,f.north-p.north)<r;"
+          },
+          {
+            "line": 3800,
+            "text": "const held=s.carried[0];if(held&&s.domainId===s.ring.layer&&near(s.ring,1.2))return {label:'归环 · '+zodiacNames[zodiacStarStoneIds.indexOf(held.id)]+'石 ('+s.ringCount+'/12)',run:()=>presence.zodiacStars.send({action:'deposit',...held})};"
+          },
+          {
+            "line": 3801,
+            "text": "if(held)return;"
+          },
+          {
+            "line": 3802,
+            "text": "if(s.story?.canHandoff&&near(s.story.point,1.2))return {label:'小未 · 见证金铃交付羊石',run:()=>presence.zodiacStars.send({action:'handoff',id:'goat',revision:0})};"
+          },
+          {
+            "line": 3803,
+            "text": "for(const stone of s.stones){"
+          },
+          {
+            "line": 3804,
+            "text": "const site=s.sites.find(p=>p.id===stone.id);"
+          },
+          {
+            "line": 3805,
+            "text": "if(stone.phase==='dropped'&&stone.dropPosition&&near(stone.dropPosition,1.1))return {label:'拾回遗落星石',run:()=>presence.zodiacStars.send({action:'pickup',id:stone.id,revision:stone.revision})};"
+          },
+          {
+            "line": 3806,
+            "text": "if(stone.phase==='origin'&&site?.available&&site.prepareStand&&site.prepared<site.steps){"
+          },
+          {
+            "line": 3807,
+            "text": "if(site.preparationKind==='guide'){"
+          }
+        ]
+      },
+      "anchorEvidence": null,
+      "interface": {
+        "request": {
+          "actionId": "deposit",
+          "radius": 1.2,
+          "payloadFields": [
+            "domainId"
+          ]
+        },
+        "accept": {
+          "stateSource": "zodiacStars.read()",
+          "revisionField": "revision",
+          "revisionRequired": true,
+          "revisionFields": [
+            "revision"
+          ],
+          "stateFields": [
+            "zodiacNames",
+            "zodiacAction",
+            "zodiacStars",
+            "acceptedWorldDomainFoot",
+            "cableController",
+            "zodiacStarStoneIds"
+          ]
+        },
+        "deny": {
+          "signals": [],
+          "guardSignals": [],
+          "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
+        },
+        "return": {
+          "signals": [
+            "return"
+          ],
+          "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
+        },
+        "anchor": {
+          "start": null,
+          "end": null,
+          "note": "exact start/end anchors are owned by the AB runtime; not guessed here"
+        }
+      },
+      "wired": false,
+      "owner": "AB",
+      "status": "prepared-only"
+    },
+    {
+      "semanticId": "mirror.lake.rotatingDisplay",
+      "domainHint": "mirror-lake",
+      "port": "state",
+      "actionId": "visual-only",
+      "radius": 0,
+      "stateSource": "snapshot props",
+      "source": "mirror-lake-core.chunk anchors",
+      "evidence": {
+        "resolution": "chunk-anchors",
+        "file": "assets-source/world-v4/legacy/mirror-lake-core.chunk.json",
+        "sourceExists": true,
+        "lines": [],
+        "hintLines": [],
+        "lineDrift": null,
+        "excerpt": null
+      },
+      "anchorEvidence": {
+        "file": "assets-source/world-v4/legacy/mirror-lake-core.chunk.json",
+        "keys": [
+          "anchors"
+        ],
+        "resolution": "chunk-anchors"
+      },
+      "interface": {
+        "request": {
+          "actionId": "visual-only",
+          "radius": 0,
+          "payloadFields": []
+        },
+        "accept": {
+          "stateSource": "snapshot props",
+          "revisionField": null,
+          "revisionRequired": false,
+          "revisionFields": [],
+          "stateFields": []
+        },
+        "deny": {
+          "signals": [],
+          "guardSignals": [],
+          "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
+        },
+        "return": {
+          "signals": [],
+          "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
+        },
+        "anchor": {
+          "start": null,
+          "end": null,
+          "note": "exact start/end anchors are owned by the AB runtime; not guessed here"
+        }
+      },
+      "wired": false,
+      "owner": "AB",
+      "status": "prepared-only"
+    },
+    {
+      "semanticId": "mirror.lake.tigerStoneFootpoint",
+      "domainHint": "mirror-lake",
+      "port": "state",
+      "actionId": "visual-only",
+      "radius": 0,
+      "stateSource": "resolveMirrorTigerCue",
+      "source": "mirror-lake-core.chunk anchors",
+      "evidence": {
+        "resolution": "chunk-anchors",
+        "file": "assets-source/world-v4/legacy/mirror-lake-core.chunk.json",
+        "sourceExists": true,
+        "lines": [],
+        "hintLines": [],
+        "lineDrift": null,
+        "excerpt": null
+      },
+      "anchorEvidence": {
+        "file": "assets-source/world-v4/legacy/mirror-lake-core.chunk.json",
+        "keys": [
+          "anchors"
+        ],
+        "resolution": "chunk-anchors"
+      },
+      "interface": {
+        "request": {
+          "actionId": "visual-only",
+          "radius": 0,
+          "payloadFields": []
+        },
+        "accept": {
+          "stateSource": "resolveMirrorTigerCue",
+          "revisionField": null,
+          "revisionRequired": false,
+          "revisionFields": [],
+          "stateFields": []
+        },
+        "deny": {
+          "signals": [],
+          "guardSignals": [],
+          "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
+        },
+        "return": {
+          "signals": [],
+          "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
+        },
+        "anchor": {
+          "start": null,
+          "end": null,
+          "note": "exact start/end anchors are owned by the AB runtime; not guessed here"
+        }
+      },
+      "wired": false,
+      "owner": "AB",
+      "status": "prepared-only"
+    },
+    {
+      "semanticId": "tavern.interiorVisibility",
+      "domainHint": "town/town-core",
+      "port": "state",
+      "actionId": "visual-only",
+      "radius": 0,
+      "stateSource": "presence tavern door state",
+      "source": "real Scene/tavern userData",
+      "evidence": {
+        "resolution": "q1-anchor-file",
+        "file": "assets-source/world-v4/legacy/q1/tavern/tavern-anchors.json",
+        "sourceExists": true,
+        "lines": [],
+        "hintLines": [],
+        "lineDrift": null,
+        "excerpt": null
+      },
+      "anchorEvidence": {
+        "file": "assets-source/world-v4/legacy/q1/tavern/tavern-anchors.json",
+        "keys": [
+          "door",
+          "interior",
+          "stairs"
+        ],
+        "resolution": "q1-derived"
+      },
+      "interface": {
+        "request": {
+          "actionId": "visual-only",
+          "radius": 0,
+          "payloadFields": []
+        },
+        "accept": {
+          "stateSource": "presence tavern door state",
+          "revisionField": null,
+          "revisionRequired": false,
+          "revisionFields": [],
+          "stateFields": []
+        },
+        "deny": {
+          "signals": [],
+          "guardSignals": [],
+          "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
+        },
+        "return": {
+          "signals": [],
+          "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
+        },
+        "anchor": {
+          "start": null,
+          "end": null,
+          "note": "exact start/end anchors are owned by the AB runtime; not guessed here"
+        }
+      },
+      "wired": false,
+      "owner": "AB",
+      "status": "prepared-only"
+    }
+  ]
+}

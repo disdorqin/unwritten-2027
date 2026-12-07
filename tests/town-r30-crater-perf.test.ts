@@ -6,7 +6,7 @@ import {mountZa31CraterLampRoom} from '../tools/voxel-tavern/town-blockout/town-
 import {createTerrainGrid,worldBounds} from '../tools/voxel-tavern/town-blockout/terrain';
 import {mountWestCraterRoad} from '../tools/voxel-tavern/town-blockout/town-za22-crater-road';
 import {batchCraterLampRoom,installCraterRenderPerf} from '../tools/voxel-tavern/town-blockout/town-r30-crater-perf';
-import {certifyCraterWallRing,sphereBehindCraterWall,createCraterExteriorOcclusion,applyCraterUndergroundRenderGate} from '../tools/voxel-tavern/town-blockout/town-r30-crater-perf-occlusion';
+import {attributeVersion,certifyCraterWallRing,sphereBehindCraterWall,createCraterExteriorOcclusion,applyCraterUndergroundRenderGate} from '../tools/voxel-tavern/town-blockout/town-r30-crater-perf-occlusion';
 
 function geometry(root:Group){
  root.updateMatrixWorld(true);let draws=0,tris=0;const positions:string[]=[];
@@ -119,4 +119,12 @@ test('underground gate preserves unknown, opened and transition states',()=>{
  const state={known:true,inMine:false,transition:false,coverOpen:false};
  assert.equal(applyCraterUndergroundRenderGate(u,state),false);
  for(const s of [{...state,known:false},{...state,inMine:true},{...state,transition:true},{...state,coverOpen:true}])assert.equal(applyCraterUndergroundRenderGate(u,s),true);
+});
+test('attribute version probe survives cross-bundle attributes without a backing data object',()=>{
+ const plain={version:7} as unknown as Parameters<typeof attributeVersion>[0];
+ const interleaved={data:{version:11}} as unknown as Parameters<typeof attributeVersion>[0];
+ const structurallyValidLegacy={} as Parameters<typeof attributeVersion>[0];
+ assert.equal(attributeVersion(plain),7);
+ assert.equal(attributeVersion(interleaved),11);
+ assert.equal(attributeVersion(structurallyValidLegacy),0);
 });

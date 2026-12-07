@@ -97,6 +97,15 @@ export function mountR30CrystalVestibule(parent:Group){
   }
   if(!resources.some(r=>r.mat===mat)){mat.dispose();map?.dispose()}
  }
+ // Q1 capture-only projection: real dry-stone post/lintel and low curb bounds
+ // in this group's local space (THREE z = -north, matching the mesh matrices).
+ // The switch mesh and its state authority are unchanged; the aperture and
+ // transition foot stay clear. No promotion unless AB mounts the crystal host.
+ group.userData.bQ1CaptureColliders=bounds.map((b,i)=>({
+  id:'crystal-vestibule/'+i,
+  min:[b.e-b.w/2,b.minY,-b.n-b.d/2],
+  max:[b.e+b.w/2,b.maxY,-b.n+b.d/2],
+ }));
  function blocks(e:number,n:number,y:number,r:number,h:number){
   return bounds.some(b=>b.maxY>y+.025&&b.minY<y+h&&Math.hypot(Math.max(0,Math.abs(e-b.e)-b.w/2),Math.max(0,Math.abs(n-b.n)-b.d/2))<r);
  }

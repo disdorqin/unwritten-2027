@@ -1,0 +1,401 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "tools/asset-pipeline/export-legacy/q1/q1-entry-crossdomain-capture.mjs",
+  "line": "Q1",
+  "task": "Q1-02 real-entry revalidation",
+  "capturedAt": "2026-12-05T13:03:46.636Z",
+  "sourceUrl": "http://127.0.0.1:3191/tools/voxel-tavern/town-blockout.html?bCapture=1",
+  "entryIdentity": {
+    "assetId": "uw.town.town-core.tavern-captured.01",
+    "glbUri": "runtime/Scene_tavern-local.glb",
+    "glbSha256_16": "43e03f5147e1ec63",
+    "collisionSha256_16": "2181012fe8a38fc4",
+    "anchorSourceBlobSha": "4b5c4bcffde08021be99c97f8729bf2206319d20",
+    "door": {
+      "kind": "door",
+      "pointENH": [
+        159,
+        225,
+        16.9
+      ],
+      "width": 2.485876,
+      "height": 2.7,
+      "headENH": [
+        159,
+        225,
+        19.6
+      ],
+      "outwardNormalENH": [
+        0,
+        0,
+        -1
+      ],
+      "derivedFrom": "front-wall collider gap at THREE z=-225, y 16.9..19.6"
+    },
+    "stairs": {
+      "kind": "stairs",
+      "stepCount": 20,
+      "baseENH": [
+        165.214689,
+        227.3125,
+        17.125
+      ],
+      "topENH": [
+        165.214689,
+        234.4375,
+        21.4
+      ],
+      "monotonicRise": true,
+      "derivedFrom": "small floor slabs, east 164.3..166.1, rising 16.9..21.4"
+    },
+    "upperFloor": {
+      "kind": "upper-floor",
+      "pointENH": [
+        159,
+        230,
+        21.4
+      ],
+      "boxENH": {
+        "min": [
+          150.299435,
+          223,
+          20.5
+        ],
+        "max": [
+          167.700565,
+          237,
+          21.4
+        ]
+      },
+      "derivedFrom": "floor cluster y 20.5..21.4"
+    },
+    "derivedFrom": "real collision sidecar (world-space), not guessed"
+  },
+  "rejectionOfTread9": {
+    "abFailedProbe": {
+      "east": 156.554,
+      "north": 220.927,
+      "height": 16
+    },
+    "reason": "tread9 is not the south-wall gap; real gap centre is E159/N225/H16.9, width 2.485876, height 2.7"
+  },
+  "samples": [
+    {
+      "label": "outside-s2",
+      "east": 159,
+      "north": 221,
+      "terrain": 16,
+      "canEnter": true,
+      "supportAtHighLimit": 16,
+      "blocked": {
+        "scenery": false,
+        "districts": false,
+        "forest": false,
+        "streetscape": false
+      },
+      "terrainAt": {
+        "height": 16,
+        "walkable": true,
+        "ready": true
+      },
+      "obstructedAtHighLimit": {
+        "supported": true,
+        "obstructed": false,
+        "ground": 16
+      },
+      "domain": {
+        "townHeight": 16,
+        "westReady": false,
+        "surface": 16,
+        "support": 16,
+        "fenceBlocks": false
+      }
+    },
+    {
+      "label": "outside-s1",
+      "east": 159,
+      "north": 223.5,
+      "terrain": 16,
+      "canEnter": true,
+      "supportAtHighLimit": 21.4,
+      "blocked": {
+        "scenery": false,
+        "districts": false,
+        "forest": false,
+        "streetscape": false
+      },
+      "terrainAt": {
+        "height": 16,
+        "walkable": true,
+        "ready": true
+      },
+      "obstructedAtHighLimit": {
+        "supported": true,
+        "obstructed": false,
+        "ground": 21.4
+      },
+      "domain": {
+        "townHeight": 16,
+        "westReady": false,
+        "surface": 16,
+        "support": 21.4,
+        "fenceBlocks": false
+      }
+    },
+    {
+      "label": "door-approach-south",
+      "east": 159,
+      "north": 224.5,
+      "terrain": 16,
+      "canEnter": true,
+      "supportAtHighLimit": 21.4,
+      "blocked": {
+        "scenery": false,
+        "districts": false,
+        "forest": false,
+        "streetscape": false
+      },
+      "terrainAt": {
+        "height": 16,
+        "walkable": true,
+        "ready": true
+      },
+      "obstructedAtHighLimit": {
+        "supported": true,
+        "obstructed": false,
+        "ground": 21.4
+      },
+      "domain": {
+        "townHeight": 16,
+        "westReady": false,
+        "surface": 16,
+        "support": 21.4,
+        "fenceBlocks": false
+      }
+    },
+    {
+      "label": "door-gap-south-wall",
+      "east": 159,
+      "north": 225,
+      "terrain": 16,
+      "canEnter": true,
+      "supportAtHighLimit": 21.4,
+      "blocked": {
+        "scenery": false,
+        "districts": false,
+        "forest": false,
+        "streetscape": false
+      },
+      "terrainAt": {
+        "height": 16,
+        "walkable": true,
+        "ready": true
+      },
+      "obstructedAtHighLimit": {
+        "supported": true,
+        "obstructed": false,
+        "ground": 21.4
+      },
+      "domain": {
+        "townHeight": 16,
+        "westReady": false,
+        "surface": 16,
+        "support": 21.4,
+        "fenceBlocks": false
+      }
+    },
+    {
+      "label": "door-inner",
+      "east": 159,
+      "north": 225.6,
+      "terrain": 16,
+      "canEnter": true,
+      "supportAtHighLimit": 21.4,
+      "blocked": {
+        "scenery": false,
+        "districts": false,
+        "forest": false,
+        "streetscape": false
+      },
+      "terrainAt": {
+        "height": 16,
+        "walkable": true,
+        "ready": true
+      },
+      "obstructedAtHighLimit": {
+        "supported": true,
+        "obstructed": false,
+        "ground": 21.4
+      },
+      "domain": {
+        "townHeight": 16,
+        "westReady": false,
+        "surface": 16,
+        "support": 21.4,
+        "fenceBlocks": false
+      }
+    },
+    {
+      "label": "interior-front",
+      "east": 159,
+      "north": 227,
+      "terrain": 16,
+      "canEnter": true,
+      "supportAtHighLimit": 21.4,
+      "blocked": {
+        "scenery": false,
+        "districts": false,
+        "forest": false,
+        "streetscape": false
+      },
+      "terrainAt": {
+        "height": 16,
+        "walkable": true,
+        "ready": true
+      },
+      "obstructedAtHighLimit": {
+        "supported": true,
+        "obstructed": false,
+        "ground": 21.4
+      },
+      "domain": {
+        "townHeight": 16,
+        "westReady": false,
+        "surface": 16,
+        "support": 21.4,
+        "fenceBlocks": false
+      }
+    },
+    {
+      "label": "interior-centre",
+      "east": 159,
+      "north": 230,
+      "terrain": 16,
+      "canEnter": true,
+      "supportAtHighLimit": 21.4,
+      "blocked": {
+        "scenery": false,
+        "districts": false,
+        "forest": false,
+        "streetscape": false
+      },
+      "terrainAt": {
+        "height": 16,
+        "walkable": true,
+        "ready": true
+      },
+      "obstructedAtHighLimit": {
+        "supported": true,
+        "obstructed": true,
+        "ground": 21.4
+      },
+      "domain": {
+        "townHeight": 16,
+        "westReady": false,
+        "surface": 16,
+        "support": 21.4,
+        "fenceBlocks": false
+      }
+    },
+    {
+      "label": "stair-base",
+      "east": 165.214689,
+      "north": 227.3125,
+      "terrain": 16,
+      "canEnter": true,
+      "supportAtHighLimit": 17.35,
+      "blocked": {
+        "scenery": false,
+        "districts": false,
+        "forest": false,
+        "streetscape": false
+      },
+      "terrainAt": {
+        "height": 16,
+        "walkable": true,
+        "ready": true
+      },
+      "obstructedAtHighLimit": {
+        "supported": true,
+        "obstructed": false,
+        "ground": 17.35
+      },
+      "domain": {
+        "townHeight": 16,
+        "westReady": false,
+        "surface": 16,
+        "support": 17.35,
+        "fenceBlocks": false
+      }
+    },
+    {
+      "label": "stair-mid",
+      "east": 165.214689,
+      "north": 231,
+      "terrain": 16,
+      "canEnter": true,
+      "supportAtHighLimit": 19.6,
+      "blocked": {
+        "scenery": false,
+        "districts": false,
+        "forest": false,
+        "streetscape": false
+      },
+      "terrainAt": {
+        "height": 16,
+        "walkable": true,
+        "ready": true
+      },
+      "obstructedAtHighLimit": {
+        "supported": true,
+        "obstructed": false,
+        "ground": 19.6
+      },
+      "domain": {
+        "townHeight": 16,
+        "westReady": false,
+        "surface": 16,
+        "support": 19.6,
+        "fenceBlocks": false
+      }
+    },
+    {
+      "label": "stair-top",
+      "east": 165.214689,
+      "north": 234.4375,
+      "terrain": 16,
+      "canEnter": true,
+      "supportAtHighLimit": 21.4,
+      "blocked": {
+        "scenery": false,
+        "districts": false,
+        "forest": false,
+        "streetscape": false
+      },
+      "terrainAt": {
+        "height": 16,
+        "walkable": true,
+        "ready": true
+      },
+      "obstructedAtHighLimit": {
+        "supported": true,
+        "obstructed": true,
+        "ground": 21.4
+      },
+      "domain": {
+        "townHeight": 16,
+        "westReady": false,
+        "surface": 16,
+        "support": 21.4,
+        "fenceBlocks": false
+      }
+    }
+  ],
+  "caveats": [
+    "viewer supportAt(e,n,limit=500) returns the HIGHEST support at that column; inside the tavern that is the 20.5..21.4 upper slab, not the 16.9 ground floor.",
+    "obstructedAt uses the same high-limit support, so `true` at interior/stair-top reflects upper-layer obstruction and does NOT prove the ground-floor entry is blocked.",
+    "terrainAt reports outdoor surface only (16 / walkable) and does not by itself prove an interior walker can cross the door.",
+    "AB must revalidate with the real body/sweep at feet=16.9 through the south-wall gap; this file is evidence for routing, not a host-ready acceptance."
+  ],
+  "honesty": "Read-only sampled evidence. No mount, permission, save, production entry or authority changed. Not a G1/G2 pass claim."
+}

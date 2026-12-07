@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "underground-crystal",
+  "domainId": "underground",
+  "bounds": {
+    "min": [
+      -70.78817749023438,
+      -12.401731491088867,
+      -2.547499991953373
+    ],
+    "max": [
+      73.78817749023438,
+      126.44000121951103,
+      28.661653518676758
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.underground.underground-crystal.crystal-vault.01",
+      "owner": "B/legacy-migration",
+      "revision": "c0496a1dad0e10ec",
+      "kind": "fixed-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/goal-a-crystal-vault.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "4b528b0d4adfb42e"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.underground.underground-crystal.crystal-vault.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -72.28817749023438,
+            -65.05725765228271,
+            -10.330826759338379
+          ],
+          "max": [
+            72.28817749023438,
+            65.05725765228271,
+            10.330826759338379
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.crystal-vault.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.underground.underground-crystal.palace-dressing.01",
+      "owner": "B/legacy-migration",
+      "revision": "8f8d58321be519a3",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/underground-palace-dressing.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "87f347c650395549"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.underground.underground-crystal.palace-dressing.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -21.97499915957451,
+            -63.185000613331795,
+            -7.993750052526593
+          ],
+          "max": [
+            21.97499915957451,
+            63.185000613331795,
+            7.993750052526593
+          ]
+        }
+      },
+      "collision": {
+        "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.palace-dressing.01",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
+      "owner": "B/legacy-migration",
+      "revision": "e1d9bd931f9a249b",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/underground-warrior-forge-dressing.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "43cf2dbd4f16537c"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.underground.underground-crystal.warrior-forge-dressing.01.glb"
+          }
+        ],
+        "materialFamily": "MeshStandardMaterial",
+        "bounds": {
+          "min": [
+            -4.860000133514404,
+            -4.521250069141388,
+            -1.6249999403953552
+          ],
+          "max": [
+            4.860000133514404,
+            4.521250069141388,
+            1.6249999403953552
+          ]
+        }
+      },
+      "collision": {
+        "uri": "q1/collision/uw.underground.underground-crystal.warrior-forge-dressing.01.collision.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.underground.underground-crystal.crystal-vault.01.i01",
+      "assetId": "uw.underground.underground-crystal.crystal-vault.01",
+      "domainId": "underground",
+      "chunkId": "underground-crystal",
+      "transform": {
+        "position": [
+          1.5,
+          52.65552616119385,
+          18.33082675933838
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.underground.underground-crystal.palace-dressing.01.i01",
+      "assetId": "uw.underground.underground-crystal.palace-dressing.01",
+      "domainId": "underground",
+      "chunkId": "underground-crystal",
+      "transform": {
+        "position": [
+          0,
+          63.25500060617924,
+          5.44625006057322
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.underground.underground-crystal.warrior-forge-dressing.01.i01",
+      "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
+      "domainId": "underground",
+      "chunkId": "underground-crystal",
+      "transform": {
+        "position": [
+          0,
+          4.85125008225441,
+          1.6249999403953552
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

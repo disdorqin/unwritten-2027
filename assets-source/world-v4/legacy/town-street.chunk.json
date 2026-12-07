@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "town-street",
+  "domainId": "town",
+  "bounds": {
+    "min": [
+      60.88499999791384,
+      60.853068992651366,
+      5.224447727203369
+    ],
+    "max": [
+      413.55000019073486,
+      325.7499997019768,
+      129.125
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.town.town-street.original-town-walk.01",
+      "owner": "B/legacy-migration",
+      "revision": "b2a99c68d293ea28",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/mounted-original-town-walk.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "ade32b7c6014365d"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.town.town-street.original-town-walk.01.glb"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
+        "bounds": {
+          "min": [
+            -176.3325000964105,
+            -132.4484653546627,
+            -60.44249999523163
+          ],
+          "max": [
+            176.3325000964105,
+            132.44846535466272,
+            60.44249999523163
+          ]
+        }
+      },
+      "collision": {
+        "uri": "collision/uw.town.town-street.original-town-walk.01.collision.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.town.town-street.street-props.01",
+      "owner": "B/legacy-migration",
+      "revision": "e49b5dd0578762f6",
+      "kind": "fixed-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-za32-street-props.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "b6780f106f1884eb"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.town.town-street.street-props.01.glb"
+          }
+        ],
+        "materialFamily": "MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -130.06080441253627,
+            -57.93685323521159,
+            -4.706624784469605
+          ],
+          "max": [
+            130.06080441253627,
+            57.93685323521158,
+            4.706624784469604
+          ]
+        }
+      },
+      "collision": {
+        "uri": "collision/uw.town.town-street.street-props.01.collision.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.town.town-street.original-town-walk.01.i01",
+      "assetId": "uw.town.town-street.original-town-walk.01",
+      "domainId": "town",
+      "chunkId": "town-street",
+      "transform": {
+        "position": [
+          237.21750009432435,
+          193.30153434731406,
+          68.68250000476837
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.town.town-street.street-props.01.i01",
+      "assetId": "uw.town.town-street.street-props.01",
+      "domainId": "town",
+      "chunkId": "town-street",
+      "transform": {
+        "position": [
+          192.88809214367163,
+          143.0368532352116,
+          9.931072511672975
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

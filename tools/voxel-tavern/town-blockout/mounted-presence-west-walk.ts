@@ -6,10 +6,14 @@ import {ar30HistoricSupport,type AR30SurfaceAssembly} from './town-a-r30-unified
 import type {mountWestCraterRoad} from './town-za22-crater-road';
 type Foot=Readonly<{east:number;north:number;height:number}>;
 type Road=ReturnType<typeof mountWestCraterRoad>;
+/** The west walker consumes exactly one road capability: fence collision.
+ * Narrowing to Pick keeps the production road (full WestCraterRoad) valid
+ * while public tests construct a type-correct minimal fixture — no casts. */
+type RoadFence=Pick<Road,'fenceBlocks'>;
 /** Canonical west carrier, final collision arrays and actual historic deck.
  * Uses the viewer's step/clearance rules. No fallback to invisible terrain. */
 export function createMountedPresenceWestWalk(options:Readonly<{
- road:Road; groups:readonly Group[]; assembly:AR30SurfaceAssembly;
+ road:RoadFence; groups:readonly Group[]; assembly:AR30SurfaceAssembly;
  readyAt:(e:number,n:number)=>boolean; groundAt:(e:number,n:number)=>number|undefined;
 }>){
  const radius=.27,body=1.8,cellSize=8;
