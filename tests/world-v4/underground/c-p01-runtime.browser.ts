@@ -1,7 +1,7 @@
 import { Application, NullGraphicsDevice } from 'playcanvas';
 import './cosmos-pc-runtime.browser';
 import { DomainLoader } from '../../../src/client/engine/world/domain-loader';
-import { loadCandidateRegistry } from '../../../src/client/engine/world/candidate-registry';
+import { loadCandidateRegistry, loadCandidatePartition } from '../../../src/client/engine/world/candidate-registry';
 import { ContainerRegistry } from '../../../src/client/engine/assets/registry';
 import { SupportIndex } from '../../../src/client/engine/physics/support';
 import { ChunkStreamPlanner } from '../../../src/client/engine/world/streaming';
@@ -20,6 +20,13 @@ async function run(routes:{id:string;points:number[][]}[],frontiers:{worldOrigin
  try{
   const {envelope,registry}=await loadCandidateRegistry(pin);
   loader.index(registry);
+  const partition=await loadCandidatePartition({uri:root+'c-p01-closed.partition.json',sha256:'c910d77f104a1cea5d12364079d017e4de8933af013b823241e7dfd32a59561f'},envelope);
+  loader.indexPartition(partition);
+  assert(loader.partitionDiagnostics.rooms===22&&loader.partitionDiagnostics.portals===10,'P01 partition missing');
+  const at=foot(routes[0].points[0]);
+  const activeDomains=new Set(['underground/mine']);
+  const first=await loader.updateFromFoot(at,{activeDomains,domainFeet:new Map([['underground/mine',at]])});
+  assert(first.runtime.chunks===1,'one real stream transition');
   const start=performance.now();
   const lease=await loader.stageWorkset(envelope.chunkIds);
   const elapsedMs=performance.now()-start,report=loader.report();
@@ -82,6 +89,10 @@ async function runFull(){
  const totals={clusters:0,instances:0,meshInstancesBefore:0,meshInstancesAfter:0,bufferBytes:0};
  try{
   loader.index(registry);
+  const partition=await loadCandidatePartition({uri:root+'c-full-closed-r2.partition.json',sha256:'a9d707ee1a374d95d28a15bea4f614112bf3352652803b69ae0edc7e7a11189a'},envelope);
+  loader.indexPartition(partition);
+  assert(loader.partitionDiagnostics.rooms===195&&loader.partitionDiagnostics.portals===121,'full partition missing');
+  for(const room of partition.rooms){const [e,n,h]=room.origin.map((v,i)=>v+room.axes.reduce((s,a,j)=>s+a[i]*room.size[j]/2,0));assert(loader.getRoomsAt(room.domainId,e,n,h).some(x=>x.id===room.id),'real room lookup '+room.id);}
   for(const domainId of envelope.domains){
    const chunks=registry.chunks.filter(c=>c.domainId===domainId);
    let mounted=0,instances=0,colliders=0,peak=0,elapsedMs=0;
@@ -115,7 +126,7 @@ async function runFull(){
   }
   containers.clear();
   assert(totals.clusters>0&&totals.meshInstancesAfter<totals.meshInstancesBefore,'no actual Q2 clusters consumed');
-  return {results,failures,counts:envelope.counts,instancing:totals,afterExit:containers.residencyDiagnostics,supportAfter:support.size};
+  return {results,failures,counts:envelope.counts,partition:loader.partitionDiagnostics,instancing:totals,afterExit:containers.residencyDiagnostics,supportAfter:support.size};
  }finally{app.destroy()}
 }
 Object.assign(window,{runCP01:run,runCFull:runFull});

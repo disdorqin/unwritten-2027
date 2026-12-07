@@ -1,6 +1,7 @@
 /** Content-pinned candidate intake. This never grants entry or changes the host.
  * The caller must explicitly pin an approved envelope, and retain server authority. */
 import type { CompiledRegistry } from './domain-loader';
+import type { PartitionManifest } from './world-partition';
 
 export interface CandidateEnvelope {
   schemaVersion: 1;
@@ -63,4 +64,12 @@ export async function loadCandidateRegistry(pin: { envelopeUri: string; envelope
     for (const lod of a.visual.lods) check(lod.uri,'V',lod.sha256,lod.byteLength);
   }
   return {envelope:e,registry:r};
+}
+/** A separate pin preserves the accepted envelope/registry bytes. */
+export async function loadCandidatePartition(pin:{uri:string;sha256:string},envelope:CandidateEnvelope,
+ options:{signal?:AbortSignal;fetchBytes?:typeof fetchBytes}={}):Promise<PartitionManifest>{
+ const m=await verified(pin.uri,pin.sha256,undefined,options.fetchBytes??fetchBytes,options.signal) as PartitionManifest;
+ if(m.schemaVersion!==1||m.authority!=='none'||m.selectionId!==envelope.selectionId||m.registrySha256!==envelope.registrySha256)
+   throw Error('partition selection mismatch');
+ return m;
 }
