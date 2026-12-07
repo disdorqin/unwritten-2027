@@ -5,7 +5,7 @@ import {BLEND_NONE,BoundingBox,Mat4,StandardMaterial,VertexBuffer,VertexFormat,t
 import {buildInstancingPlan} from './q2/instancing-plan';
 import type {CompiledChunk,CompiledAsset,CompiledInstance} from '../world/domain-loader';
 export interface InstancingStats {clusters:number;instances:number;meshInstancesBefore:number;meshInstancesAfter:number;bufferBytes:number}
-export interface InstancingLease { readonly stats:InstancingStats; release():void }
+export interface InstancingLease { readonly stats:InstancingStats; readonly members:readonly string[]; release():void }
 type Item={instance:CompiledInstance;components:RenderComponent[];meshes:MeshInstance[]};
 const zero=()=>({clusters:0,instances:0,meshInstancesBefore:0,meshInstancesAfter:0,bufferBytes:0});
 // Engine 2.24.3 uses mat3(modelMatrix) for instanced normals, exact
@@ -27,8 +27,8 @@ function same(a:MeshInstance,b:MeshInstance){
 }
 const scope=(i:CompiledInstance)=>JSON.stringify([i.roomId??null,i.layerId??null]);
 export async function stageStaticInstancing(app:Application,chunk:CompiledChunk&{assets:CompiledAsset[]},
- roots:readonly Entity[],signal:AbortSignal,yieldFrame:()=>Promise<void>):Promise<InstancingLease>{
- const stats=zero(),releases:(()=>void)[]=[],items=new Map<string,Item>();
+ roots:readonly Entity[],signal:AbortSignal,yieldFrame:()=>Promise<void>,excluded:ReadonlySet<string>=new Set()):Promise<InstancingLease>{
+ const stats=zero(),releases:(()=>void)[]=[],items=new Map<string,Item>(),members:string[]=[];
  let released=false;
  const release=()=>{if(released)return;released=true;for(const f of releases.reverse())f()};
  const rootById=new Map(roots.map(r=>[r.name,r]));
@@ -38,7 +38,7 @@ export async function stageStaticInstancing(app:Application,chunk:CompiledChunk&
  const reorder=(p:readonly number[])=>[p[0],p[2],p[1]];
  for(const i of chunk.instances){
   const a=assetById.get(i.assetId),root=rootById.get(i.instanceId);
-  if(a?.kind!=='repeated-static'||a.stateBinding||a.anchors?.length||i.stateBinding||!root||typeof root.findComponents!=='function')continue;
+  if(excluded.has(i.instanceId)||a?.kind!=='repeated-static'||a.stateBinding||a.anchors?.length||i.stateBinding||!root||typeof root.findComponents!=='function')continue;
   if(['anim','animation','model','light','particlesystem','script'].some(t=>root.findComponents(t).length))continue;
   const components=root.findComponents('render') as RenderComponent[];
   const meshes=components.flatMap(c=>c.meshInstances??[]);
@@ -75,11 +75,12 @@ export async function stageStaticInstancing(app:Application,chunk:CompiledChunk&
      }
      for(const item of group.slice(1))for(const c of item.components){c.enabled=false;groupReleases.push(()=>{c.enabled=true})}
      releases.push(()=>{for(const f of groupReleases.reverse())f()});
+     members.push(...group.map(x=>x.instance.instanceId));
      stats.clusters++;stats.instances+=group.length;stats.meshInstancesBefore+=group.length*n;stats.meshInstancesAfter+=n;stats.bufferBytes+=bytes;
     }catch{for(const f of groupReleases.reverse())f();/* keep original V fallback */}
    }
    await yieldFrame();
   }
-  signal.throwIfAborted();return {stats,release};
+  signal.throwIfAborted();return {stats,members:Object.freeze([...members]),release};
  }catch(e){release();throw e}
 }

@@ -1,7 +1,11 @@
+import {runCosmosGpu} from './cosmos-gpu-runtime.browser';
+import {runLightmap} from './lightmap-runtime.browser';
+import {runHybridVisuals} from './hybrid-visual-runtime.browser';
+import {runDecodedBudget} from './decoded-budget-runtime.browser';
 import {Application,Color,Entity,createGraphicsDevice,DEVICETYPE_WEBGL2,Vec3,type RenderComponent} from 'playcanvas';
 import {DomainLoader} from '../../../src/client/engine/world/domain-loader';
 import {loadCandidateRegistry,loadCandidateHlod} from '../../../src/client/engine/world/candidate-registry';
-import {ContainerRegistry} from '../../../src/client/engine/assets/registry';
+import {ContainerRegistry,configureDecoders} from '../../../src/client/engine/assets/registry';
 import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {ChunkStreamPlanner} from '../../../src/client/engine/world/streaming';
 const check=(x:unknown,m:string)=>{if(!x)throw Error(m)};
@@ -266,4 +270,64 @@ async function runDeviceRecovery(){
   return {renderer,epoch,lost:true,restored:true,initial,recovered,released,drawsBefore:before.draws,drawsAfter:after.draws,largeDiffFraction,meanMaxChannelDelta};
  }finally{loader.cancelVisualRecovery();loader.exitDomain(domain);containers.clear();app.destroy()}
 }
-Object.assign(window,{runInstancingPixels:runPixels,runHlodSet,runDeviceRecovery});
+async function runMeshoptSet(route:number[][]){
+ const canvas=document.createElement('canvas');canvas.width=320;canvas.height=180;document.body.appendChild(canvas);
+ const device=await createGraphicsDevice(canvas,{deviceTypes:[DEVICETYPE_WEBGL2],antialias:false,alpha:false});
+ const app=new Application(canvas,{graphicsDevice:device});
+ app.autoRender=false;app.scene.ambientLight=new Color(.7,.7,.7);app.scene.clusteredLightingEnabled=false;
+ const camera=new Entity('meshopt-camera');camera.addComponent('camera',{clearColor:new Color(.03,.04,.06),nearClip:.1,farClip:200,fov:75});app.root.addChild(camera);
+ const light=new Entity('meshopt-light');light.addComponent('light',{type:'directional',color:new Color(1,1,1),intensity:.9,castShadows:false});light.setEulerAngles(45,35,0);app.root.addChild(light);
+ const gl=(device as unknown as {gl:WebGL2RenderingContext}).gl;
+ const ext=gl.getExtension('WEBGL_debug_renderer_info'),renderer=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)):String(gl.getParameter(gl.RENDERER));
+ const support=new SupportIndex(),containers=new ContainerRegistry(app,0,0);
+ const {registry,envelope}=await loadCandidateRegistry(pin);
+ const raw=await loadCandidateHlod({uri:'/models/world-v4/underground/runtime/c-p01-closed.hlod-verified.json',sha256:'7f5fb7b13a9ddbc4a41a1da607b45d26376c5ac7729831bd34beaa65f9d5883e'},envelope);
+ const compressed=await loadCandidateHlod({uri:'/models/world-v4/underground/runtime/c-p01-closed.hlod-meshopt.json',sha256:'e6744106bf55f76ae31c7280eeadc161fa351fa52d8e921e7c26a7a6694c99d4'},envelope);
+ const loader=new DomainLoader({app,support,containers,planner:new ChunkStreamPlanner(),assetBaseUrl:'/models',yieldFrame:async()=>{},maxInstancesPerFrame:32,
+  worksetBudget:{visualBytes:32*1024*1024,supportBytes:8*1024*1024,predictedBytes:0,predictedChunks:0}});
+ loader.index(registry);app.start();
+ const capture=()=>new Promise<{pixels:Uint8Array;draws:number}>(resolve=>{
+  app.once('frameend',()=>{const pixels=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4);gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+   resolve({pixels,draws:(device as unknown as {_drawCallsPerFrame:number})._drawCallsPerFrame})});app.renderNextFrame=true;
+ });
+ const views=[0,2,4,6,8,10].map(i=>{const a=route[i],b=route[i+1];return {pos:new Vec3(a[0],a[2]+1.6,-a[1]),target:new Vec3(b[0],b[2]+1.6,-b[1])}});
+ const at=async(v:typeof views[number])=>{camera.setPosition(v.pos);camera.lookAt(v.target);await capture();return capture()};
+ const warm=async(parent:Entity,signal:AbortSignal)=>{
+   parent.enabled=true;const frame=await capture();parent.enabled=false;signal.throwIfAborted();
+   const program=gl.getParameter(gl.CURRENT_PROGRAM) as WebGLProgram|null;
+   return frame.draws>0&&!!program&&gl.getProgramParameter(program,gl.LINK_STATUS)===true;
+ };
+ const workset=await loader.stageWorkset(envelope.chunkIds);
+ const baseBytes=loader.worksetBudgetDiagnostics!.visualBytes,sourceS=support.size,sourceV=containers.residencyDiagnostics.liveInstances;
+ try{
+  const baseline=await at(views[0]);
+  let decoderDenied=false;
+  try{const unsupported=await loader.prepareHlodGroup(compressed.groups[0],warm);unsupported.release()}catch{decoderDenied=true}
+  check(decoderDenied,'compressed HLOD decoded without configured decoder');
+  check(support.size===sourceS&&containers.residencyDiagnostics.liveInstances===sourceV&&loader.worksetBudgetDiagnostics!.visualBytes===baseBytes,'decoder failure damaged source');
+  const baselineAfter=await at(views[0]);check(baselineAfter.pixels.every((v,i)=>v===baseline.pixels[i]),'decoder failure changed original pixels');
+  async function variant(manifest:typeof raw){
+   const leases=[],start=performance.now();
+   for(const group of manifest.groups)leases.push(await loader.prepareHlodGroup(group,warm));
+   const stageMs=performance.now()-start;
+   const view={distance:30,fovY:75*Math.PI/180,viewportHeight:180};
+   check(leases.every(l=>l.update(view)==='parent'),'HLOD selection incomplete');
+   const frames:Awaited<ReturnType<typeof capture>>[]=[];for(const v of views)frames.push(await at(v));
+   const extraBytes=loader.worksetBudgetDiagnostics!.visualBytes-baseBytes;
+   check(sourceS===1027&&sourceV===322&&support.size===sourceS&&containers.residencyDiagnostics.liveInstances===sourceV+12,'V/S changed');
+   check(extraBytes===manifest.groups.reduce((n,g)=>n+g.bytes,0),'wrong encoded-byte accounting');
+   for(const l of leases)l.release();
+   check(support.size===sourceS&&containers.residencyDiagnostics.liveInstances===sourceV&&loader.worksetBudgetDiagnostics!.visualBytes===baseBytes,'release leaked parent');
+   const restored=await at(views[0]);
+   check(restored.pixels.every((v,i)=>v===baseline.pixels[i]),'original V did not restore');
+   return {frames,extraBytes,stageMs};
+  }
+  const uncompressed=await variant(raw);
+  await configureDecoders({meshopt:{bundled:true}});
+  const encoded=await variant(compressed);
+  const parity=uncompressed.frames.map((f,i)=>({drawsRaw:f.draws,drawsMeshopt:encoded.frames[i].draws,exact:f.pixels.every((v,j)=>v===encoded.frames[i].pixels[j])}));
+  check(parity.every(p=>p.exact&&p.drawsRaw===p.drawsMeshopt),'compressed actual pixels or draw count changed');
+  return {renderer,decoderDenied,sourceS,sourceV,rawBytes:uncompressed.extraBytes,meshoptBytes:encoded.extraBytes,stageMsRaw:uncompressed.stageMs,stageMsMeshopt:encoded.stageMs,parity};
+ }finally{workset.release();containers.clear();check(support.size===0&&loader.worksetBudgetDiagnostics!.reservations===0&&containers.residencyDiagnostics.liveInstances===0,'meshopt exit leaked');app.destroy()}
+}
+Object.assign(window,{runInstancingPixels:runPixels,runHlodSet,runDeviceRecovery,runCosmosGpu,runMeshoptSet,runLightmap,runHybridVisuals,runDecodedBudget});

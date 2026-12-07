@@ -3,6 +3,7 @@
 import type { CompiledRegistry } from './domain-loader';
 import type { PartitionManifest } from './world-partition';
 import type { HlodManifest } from '../rendering/static-hlod';
+import {validateLightmapSpec,type LightmapGroup} from '../rendering/static-lightmap';
 
 export interface CandidateEnvelope {
   schemaVersion: 1;
@@ -81,4 +82,17 @@ export async function loadCandidateHlod(pin:{uri:string;sha256:string},envelope:
  if(m.schemaVersion!==1||m.candidateOnly!==true||m.authority!=='none'||m.selectionId!==envelope.selectionId||m.registrySha256!==envelope.registrySha256||!Array.isArray(m.groups))
    throw Error('HLOD selection mismatch');
  return m;
+}
+/** Lighting is separately pinned and only consumed under an explicit
+ * static-lighting policy; the original registry remains the fallback. */
+export async function loadCandidateLightmap(pin:{uri:string;sha256:string},envelope:CandidateEnvelope,
+ options:{signal?:AbortSignal;fetchBytes?:typeof fetchBytes}={}):Promise<LightmapGroup[]>{
+ const m=await loadCandidateHlod(pin,envelope,options);
+ return m.groups.map(g=>{
+  if(!('lightmap' in g)||!g.lightmap||typeof g.lightmap!=='object')throw Error('missing lightmap sidecar');
+  const group=g as LightmapGroup;
+  validateLightmapSpec(group.lightmap);
+  if(group.members.length!==1||group.dependencyHash!==group.lightmap.sourceReceiptSha256||!envelope.chunkIds.includes(group.chunkId))throw Error('lightmap candidate mismatch');
+  return group;
+ });
 }

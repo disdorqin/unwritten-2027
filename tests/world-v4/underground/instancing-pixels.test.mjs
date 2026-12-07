@@ -35,3 +35,22 @@ test('real WebGL2 context loss and recovery preserves mine V/S',{timeout:90000},
  const recovery=await page.evaluate(()=>window.runDeviceRecovery());console.log('C_DEVICE_RECOVERY '+JSON.stringify(recovery));
  assert.equal(recovery.epoch,1);assert.equal(recovery.restored,true);assert.deepEqual(missing,[]);
 }));
+test('actual WebGL2 Cosmos cross-face mixed LOD V/S atomicity',{timeout:120000},()=>withBrowser(async(page,missing)=>{
+ const terrain=await page.evaluate(()=>window.runCosmosGpu());console.log('C_COSMOS_GPU '+JSON.stringify(terrain));
+ assert.equal(terrain.refined.active,6);assert.equal(terrain.eastFine.active,9);assert.equal(terrain.released.bytes,0);assert.deepEqual(missing,[]);
+}));
+test('actual WebGL2 Meshopt HLOD decode and raw fallback',{timeout:120000},()=>withBrowser(async(page,missing)=>{
+ const routes=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/first-item-mine-camp.json','utf8')).offline.routes;
+ const result=await page.evaluate(route=>window.runMeshoptSet(route),routes[0].points);
+ console.log('C_HLOD_MESHOPT '+JSON.stringify(result));assert.equal(result.decoderDenied,true);assert.equal(result.rawBytes,10468776);assert.equal(result.meshoptBytes,4011980);assert.ok(result.parity.every(p=>p.exact));assert.deepEqual(missing,[]);
+}));
+test('actual WebGL2 offline UV2 lightmap binding and rollback',{timeout:90000},()=>withBrowser(async(page,missing)=>{
+ const result=await page.evaluate(()=>window.runLightmap());console.log('C_LIGHTMAP '+JSON.stringify(result));assert.equal(result.restored.exact,true);assert.equal(result.after,0);assert.deepEqual(missing,[]);
+}));
+test('actual WebGL2 disjoint HLOD and instancing ownership',{timeout:120000},()=>withBrowser(async(page,missing)=>{
+ const routes=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/first-item-mine-camp.json','utf8')).offline.routes;
+ const result=await page.evaluate(route=>window.runHybridVisuals(route),routes[0].points);console.log('C_HYBRID '+JSON.stringify(result));assert.equal(result.after,0);assert.equal(result.hlodFirst.selected.length,12);assert.deepEqual(missing,[]);
+}));
+test('actual WebGL2 decoded resource budget and five reentries',{timeout:120000},()=>withBrowser(async(page,missing)=>{
+ const result=await page.evaluate(()=>window.runDecodedBudget());console.log('C_DECODED_BUDGET '+JSON.stringify(result));assert.equal(result.cycles.length,5);assert.equal(result.after.gpuEstimatedBytes,0);assert.deepEqual(missing,[]);
+}));

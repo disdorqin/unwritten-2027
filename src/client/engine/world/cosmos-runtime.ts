@@ -20,8 +20,24 @@ const cross=(a:Vec,b:Vec):Vec=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1
 const sub=(a:Vec,b:Vec):Vec=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const key=(r:Region)=>[r.face,r.level,r.i,r.j].join('/');
 const validVec=(v:Vec)=>v.length===3&&v.every(Number.isFinite);
-async function verifiedBytes(asset:{uri:string;sha256:string;bytes:number}){
- const response=await fetch(asset.uri+'?v='+asset.sha256);
+function linkedSignal(lifecycle:AbortSignal,external?:AbortSignal){
+ if(!external)return {signal:lifecycle,release:()=>{}};
+ const c=new AbortController(),abort=()=>c.abort();
+ lifecycle.addEventListener('abort',abort,{once:true});external.addEventListener('abort',abort,{once:true});
+ if(lifecycle.aborted||external.aborted)abort();
+ return {signal:c.signal,release:()=>{lifecycle.removeEventListener('abort',abort);external.removeEventListener('abort',abort)}};
+}
+async function abortable<T>(work:Promise<T>,signal:AbortSignal):Promise<T>{
+ signal.throwIfAborted();
+ return new Promise((resolve,reject)=>{
+  const abort=()=>{cleanup();reject(new DOMException('terrain operation cancelled','AbortError'))};
+  const cleanup=()=>signal.removeEventListener('abort',abort);
+  signal.addEventListener('abort',abort,{once:true});
+  work.then(v=>{cleanup();resolve(v)},e=>{cleanup();reject(e)});
+ });
+}
+async function verifiedBytes(asset:{uri:string;sha256:string;bytes:number},signal:AbortSignal){
+ const response=await fetch(asset.uri+'?v='+asset.sha256,{signal});
  if(!response.ok)throw Error('Cosmos runtime HTTP '+response.status);
  const b=await response.arrayBuffer(),sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
  if(b.byteLength!==asset.bytes||sha!==asset.sha256)throw Error('Cosmos runtime artifact mismatch');
@@ -39,7 +55,11 @@ export class CosmosTerrainRuntime {
  private readonly material:Material;
  private readonly ownsMaterial:boolean;
  private closed=false;
+ private readonly lifecycle=new AbortController();
+ private initializing?:Promise<void>;
  private preparing=false;
+ private preparationDone?:Promise<void>;
+ private shutdown?:Promise<void>;
  private readonly frame:Frame;
  private readonly maxBytes:number;
  private readonly derived?:Pick<DerivedDataCache,'get'|'put'>;
@@ -65,22 +85,37 @@ export class CosmosTerrainRuntime {
  private assertOpen(){if(this.closed)throw Error('terrain runtime released')}
  async initialize(){
   this.assertOpen();
-  if(this.worker)throw Error('terrain already initialized');
-  const [code,wasm]=await Promise.all([verifiedBytes(artifacts.worker),verifiedBytes(artifacts.wasm)]);
-  this.assertOpen();
-  this.objectUrl=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
-  this.worker=new Worker(this.objectUrl);
-  this.worker.onmessage=e=>{const r=e.data as Reply,p=this.pending.get(r.requestId);if(!p)return;clearTimeout(p.timer);this.pending.delete(r.requestId);p.resolve(r)};
-  this.worker.onerror=e=>{for(const p of this.pending.values()){clearTimeout(p.timer);p.reject(new Error(e.message))}this.pending.clear()};
-  try{const r=await this.send({op:'init',wasm:new Uint8Array(wasm)},[wasm]);if(!r.ok)throw Error(r.error??'Cosmos worker init failed')}catch(e){this.stopWorker();throw e}
+  if(this.worker||this.initializing)throw Error('terrain already initialized or initializing');
+  const signal=this.lifecycle.signal;
+  const run=async()=>{
+   try{
+    const [code,wasm]=await Promise.all([verifiedBytes(artifacts.worker,signal),verifiedBytes(artifacts.wasm,signal)]);
+    this.assertOpen();signal.throwIfAborted();
+    this.objectUrl=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+    this.worker=new Worker(this.objectUrl);
+    this.worker.onmessage=e=>{const r=e.data as Reply,p=this.pending.get(r.requestId);if(!p)return;clearTimeout(p.timer);this.pending.delete(r.requestId);p.resolve(r)};
+    this.worker.onerror=e=>{for(const p of this.pending.values()){clearTimeout(p.timer);p.reject(new Error(e.message))}this.pending.clear()};
+    const r=await this.send({op:'init',wasm:new Uint8Array(wasm)},[wasm],signal);
+    if(!r.ok)throw Error(r.error??'Cosmos worker init failed');
+   }catch(e){this.stopWorker();throw e}
+  };
+  const pending=run();this.initializing=pending;
+  try{await pending}finally{if(this.initializing===pending)this.initializing=undefined}
  }
- private send(data:Record<string,unknown>,transfer:Transferable[]=[]):Promise<Reply>{
+ private send(data:Record<string,unknown>,transfer:Transferable[]=[],signal?:AbortSignal):Promise<Reply>{
   if(!this.worker)return Promise.reject(Error('terrain worker unavailable'));
+  if(signal?.aborted)return Promise.reject(new DOMException('terrain Worker request cancelled','AbortError'));
   const requestId='r'+(++this.seq);
   return new Promise((resolve,reject)=>{
-   const timer=setTimeout(()=>{this.pending.delete(requestId);reject(Error('terrain Worker timeout'))},30000);
-   this.pending.set(requestId,{resolve,reject,timer});
-   try{this.worker!.postMessage({...data,requestId},transfer)}catch(e){clearTimeout(timer);this.pending.delete(requestId);reject(e)}
+   const cleanup=()=>{clearTimeout(timer);this.pending.delete(requestId);signal?.removeEventListener('abort',abort)};
+   const fail=(e:unknown)=>{cleanup();reject(e)};
+   const done=(r:Reply)=>{cleanup();resolve(r)};
+   const abort=()=>fail(new DOMException('terrain Worker request cancelled','AbortError'));
+   const timer=setTimeout(()=>fail(Error('terrain Worker timeout')),30000);
+   this.pending.set(requestId,{resolve:done,reject:fail,timer});
+   signal?.addEventListener('abort',abort,{once:true});
+   if(signal?.aborted){abort();return}
+   try{this.worker!.postMessage({...data,requestId},transfer)}catch(e){fail(e)}
   });
  }
  private async patch(region:Region,generation:number,signal?:AbortSignal){
@@ -88,7 +123,7 @@ export class CosmosTerrainRuntime {
   if(!this.worker)throw Error('terrain worker unavailable');
   const cacheKey=cosmosPatchCacheKey(this.opts.planetId,region);
   let cached:ReturnType<typeof decodeCosmosPatch>;
-  try{const bytes=await this.derived?.get(cacheKey);if(bytes)cached=decodeCosmosPatch(bytes,this.opts.planetId,region)}catch{/* optional cache */}
+  try{const bytes=this.derived?await abortable(this.derived.get(cacheKey),signal??this.lifecycle.signal):undefined;if(bytes)cached=decodeCosmosPatch(bytes,this.opts.planetId,region)}catch{/* optional cache */}
   signal?.throwIfAborted();this.assertOpen();
   if(cached){
    const id={key:cached.patch.key,meshHash:cached.meshHash,generation};
@@ -100,12 +135,12 @@ export class CosmosTerrainRuntime {
   const cancel=()=>{void this.send({...base,op:'cancel',generation:++this.generation}).catch(()=>{})};
   signal?.addEventListener('abort',cancel,{once:true});
   try{
-   const r=await this.send({...base,op:'patch',region,generation:epoch,res:65});
+   const r=await this.send({...base,op:'patch',region,generation:epoch,res:65},[],signal);
    signal?.throwIfAborted();this.assertOpen();
    if(!r.ok||r.generation!==epoch||!r.patch||!r.meshHash||key(r.patch.region)!==key(region)||hashPatch(r.patch)!==r.meshHash)throw Error(r.error??'stale/invalid Cosmos patch');
    const p=r.patch,id={key:p.key,meshHash:r.meshHash,generation};
    this.workerPatches++;
-   try{if(this.derived)await this.derived.put(cacheKey,encodeCosmosPatch(p,r.meshHash))}catch{/* cache failure must not block */}
+   try{if(this.derived)await abortable(this.derived.put(cacheKey,encodeCosmosPatch(p,r.meshHash)),signal??this.lifecycle.signal)}catch{/* cache failure must not block */}
    signal?.throwIfAborted();this.assertOpen();
    return {patch:p,meshHash:r.meshHash,generation,ready:{visual:id,support:id}} satisfies NativeResource;
   }finally{signal?.removeEventListener('abort',cancel)}
@@ -152,7 +187,9 @@ export class CosmosTerrainRuntime {
  async prepare(region:Region,generation:number,coarse:readonly CosmosPrepared[]=[],signal?:AbortSignal):Promise<CosmosPrepared>{
   this.assertOpen();
   if(this.preparing||!Number.isSafeInteger(generation)||generation<0)throw Error('one terrain preparation at a time / invalid generation');
+  const link=linkedSignal(this.lifecycle.signal,signal);signal=link.signal;
   this.preparing=true;
+  let finish!:()=>void;this.preparationDone=new Promise<void>(r=>finish=r);
   let raw:Prepared|undefined,stitched:Prepared|undefined;
   try{
    const resource=await this.patch(region,generation,signal);
@@ -167,7 +204,7 @@ export class CosmosTerrainRuntime {
    stitched=await this.allocate(next,signal);
    await this.selection.verifyStitchedNative(next,resource,neighbors);signal?.throwIfAborted();
    this.drop(raw);return {resource:next};
-  }catch(e){if(stitched)this.drop(stitched);if(raw)this.drop(raw);throw e}finally{this.preparing=false}
+  }catch(e){if(stitched)this.drop(stitched);if(raw)this.drop(raw);throw e}finally{this.preparing=false;link.release();finish();this.preparationDone=undefined}
  }
  private drop(p:Prepared){if(p.state==='released')return;p.releaseS?.();p.releaseS=undefined;p.root.destroy();p.mesh.destroy();p.state='released';this.prepared.delete(p.resource)}
  /** All V/S objects are staged before a single existing frame-queue task.
@@ -175,7 +212,8 @@ export class CosmosTerrainRuntime {
  private async transaction(handles:readonly CosmosPrepared[],publish:(s:TerrainSelection)=>SelectionSnapshot,signal?:AbortSignal){
   const incoming=handles.map(h=>this.get(h,'staged'));
   if(new Set(incoming).size!==incoming.length||!this.selection)throw Error('invalid terrain transaction');
-  return this.opts.streaming.scheduleFrameTask({priority:100,bytes:0,estimatedMs:1,signal,run:()=>{
+  const link=linkedSignal(this.lifecycle.signal,signal);signal=link.signal;
+  try{return await this.opts.streaming.scheduleFrameTask({priority:100,bytes:0,estimatedMs:1,signal,run:()=>{
    this.assertOpen();signal?.throwIfAborted();
    if(incoming.some(p=>p.state!=='staged'))throw Error('terrain stage superseded');
    const attached:Prepared[]=[];
@@ -188,7 +226,7 @@ export class CosmosTerrainRuntime {
    for(const p of incoming){p.root.enabled=true;p.state='active'}
    for(const p of [...this.prepared.values()])if(p.state==='active'&&!active.has(p.resource))this.drop(p);
    return snapshot;
-  }});
+  }});}finally{link.release()}
  }
  install(handles:readonly CosmosPrepared[],signal?:AbortSignal){return this.transaction(handles,s=>s.installNativeBatch(handles.map(h=>h.resource)),signal)}
  split(parent:Region,children:CosmosPrepared[],restitch:CosmosPrepared[]=[],signal?:AbortSignal){return this.transaction([...children,...restitch],s=>s.replaceParent(parent,children.map(h=>h.resource),restitch.map(h=>h.resource)),signal)}
@@ -202,10 +240,17 @@ export class CosmosTerrainRuntime {
  private stopWorker(){this.worker?.terminate();this.worker=undefined;if(this.objectUrl)URL.revokeObjectURL(this.objectUrl);this.objectUrl=undefined;for(const p of this.pending.values()){clearTimeout(p.timer);p.reject(Error('terrain worker released'))}this.pending.clear()}
  async dispose(occupants:number){
   if(occupants!==0)throw Error('occupied terrain release denied');
-  if(this.closed)return;
-  this.closed=true;
-  for(const p of [...this.prepared.values()])this.drop(p);
-  this.provider?.dispose();this.ownedCache?.close();if(this.ownsMaterial)this.material.destroy();
-  try{if(this.worker){const r=await this.send({op:'release',domainId:this.opts.domainId,stream:'lifecycle',generation:++this.generation});if(!r.ok||!r.released||r.ownedCacheBytes!==0)throw Error('worker release not acknowledged')}}finally{this.stopWorker()}
+  if(this.shutdown)return this.shutdown;
+  this.closed=true;this.lifecycle.abort();
+  this.shutdown=(async()=>{
+   // The lifecycle signal cancels queued mesh/index/commit jobs even when
+   // the host has stopped pumping frames. Wait for raw staged mesh cleanup.
+   await this.initializing?.catch(()=>{});
+   await this.preparationDone;
+   for(const p of [...this.prepared.values()])this.drop(p);
+   this.provider?.dispose();this.ownedCache?.close();if(this.ownsMaterial)this.material.destroy();
+   try{if(this.worker){const r=await this.send({op:'release',domainId:this.opts.domainId,stream:'lifecycle',generation:++this.generation});if(!r.ok||!r.released||r.ownedCacheBytes!==0)throw Error('worker release not acknowledged')}}finally{this.stopWorker()}
+  })();
+  return this.shutdown;
  }
 }
