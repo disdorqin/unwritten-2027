@@ -1,4 +1,4 @@
-import {Application,Color,Entity,createGraphicsDevice,DEVICETYPE_WEBGL2,Vec3} from 'playcanvas';
+import {Application,Color,Entity,createGraphicsDevice,DEVICETYPE_WEBGL2,Vec3,type RenderComponent} from 'playcanvas';
 import {DomainLoader} from '../../../src/client/engine/world/domain-loader';
 import {loadCandidateRegistry,loadCandidateHlod} from '../../../src/client/engine/world/candidate-registry';
 import {ContainerRegistry} from '../../../src/client/engine/assets/registry';
@@ -111,4 +111,107 @@ async function runPixels(){
   return {renderer,backend:device.deviceType,stats:optimized.stats,results,hlod:{group:parent.group,results:parentResults,restoredExact:true},colliders:optimized.colliders,after:support.size};
  }finally{app.destroy()}
 }
-Object.assign(window,{runInstancingPixels:runPixels});
+/** All 13 source-matched P01 groups, isolated per chunk. A failed pixel
+ * or culling gate is an explicit hold, not an automatic selection. */
+async function runHlodSet(route:number[][]){
+ const canvas=document.createElement('canvas');canvas.width=320;canvas.height=180;document.body.appendChild(canvas);
+ const device=await createGraphicsDevice(canvas,{deviceTypes:[DEVICETYPE_WEBGL2],antialias:false,alpha:false});
+ const app=new Application(canvas,{graphicsDevice:device});
+ app.autoRender=false;app.scene.ambientLight=new Color(.7,.7,.7);app.scene.clusteredLightingEnabled=false;
+ const camera=new Entity('hlod-set-camera');camera.addComponent('camera',{clearColor:new Color(.03,.04,.06),nearClip:.1,farClip:200,fov:75});app.root.addChild(camera);
+ const light=new Entity('hlod-set-light');light.addComponent('light',{type:'directional',color:new Color(1,1,1),intensity:.9,castShadows:false});light.setEulerAngles(45,35,0);app.root.addChild(light);
+ const gl=(device as unknown as {gl:WebGL2RenderingContext}).gl;
+ const ext=gl.getExtension('WEBGL_debug_renderer_info'),renderer=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)):String(gl.getParameter(gl.RENDERER));
+ const support=new SupportIndex(),containers=new ContainerRegistry(app,0,0);
+ const {registry,envelope}=await loadCandidateRegistry(pin);
+ const manifest=await loadCandidateHlod({uri:'/models/world-v4/underground/runtime/c-p01-closed.hlod-review.json',sha256:'07564c749693f4cec51edf273d19bb76aea19f9da296f1ac37efe23a05ca39b1'},envelope);
+ const loader=new DomainLoader({app,support,containers,planner:new ChunkStreamPlanner(),assetBaseUrl:'/models',yieldFrame:async()=>{},maxInstancesPerFrame:32,
+  worksetBudget:{visualBytes:32*1024*1024,supportBytes:8*1024*1024,predictedBytes:0,predictedChunks:0}});
+ loader.index(registry);app.start();
+ const capture=async()=>new Promise<{pixels:Uint8Array;draws:number}>(resolve=>{
+  app.once('frameend',()=>{const pixels=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4);gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+   resolve({pixels,draws:(device as unknown as {_drawCallsPerFrame:number})._drawCallsPerFrame})});app.renderNextFrame=true;
+ });
+ const rows:{id:string;pass:boolean;parity:boolean;benefit:boolean;restoredExact:boolean;members:number;primitivesBefore:number;primitivesAfter:number;worldErrorM:number;sourceS:number;results:{before:number;after:number;largeDiffFraction:number;meanMaxChannelDelta:number;nonBackground:number}[]}[]=[];
+ try{
+  for(const group of manifest.groups){
+   const lease=await loader.stageWorkset([group.chunkId]);const sourceS=support.size,sourceV=containers.residencyDiagnostics.liveInstances,base=loader.worksetBudgetDiagnostics!.visualBytes;
+   try{
+    const roots=loader.getSlot(group.chunkId)!.mounted!.roots.filter(r=>group.members.some(m=>m.instanceId===r.name));
+    const meshes=roots.flatMap(r=>(r.findComponents('render') as RenderComponent[]).flatMap(c=>c.meshInstances??[]));
+    check(meshes.length===group.primitivesBefore,'unexpected source primitive count '+group.id);
+    const bounds=meshes.reduce((b,m)=>{b.add(m.aabb);return b},meshes[0].aabb.clone());
+    const center=bounds.center,half=bounds.halfExtents,floor=bounds.getMin().y;
+    const x=Math.max(2,half.x*.7),z=Math.max(2,half.z*.7),y=floor+1.55;
+    const views=[
+      {pos:new Vec3(center.x-x,y,center.z+z*.2),target:new Vec3(center.x+x,y-.1,center.z-z*.2)},
+      {pos:new Vec3(center.x+x*.2,y,center.z-z),target:new Vec3(center.x-x*.2,y-.2,center.z+z)},
+      {pos:new Vec3(center.x+x*1.25,center.y+Math.max(2,half.y*.8),center.z+z*1.25),target:center.clone()}
+    ];
+    const frameAt=async(v:typeof views[number])=>{camera.setPosition(v.pos);camera.lookAt(v.target);await capture();return capture()};
+    const before:Awaited<ReturnType<typeof capture>>[]=[];for(const v of views)before.push(await frameAt(v));
+    const candidate=await loader.prepareHlodGroup(group,async(parent,signal)=>{
+     parent.enabled=true;const frame=await capture();parent.enabled=false;signal.throwIfAborted();
+     const program=gl.getParameter(gl.CURRENT_PROGRAM) as WebGLProgram|null;
+     return frame.draws>0&&!!program&&gl.getProgramParameter(program,gl.LINK_STATUS)===true;
+    });
+    const selected=candidate.update({distance:30,fovY:75*Math.PI/180,viewportHeight:180});
+    check(selected==='parent','parent did not select '+group.id);
+    const after:Awaited<ReturnType<typeof capture>>[]=[];for(const v of views)after.push(await frameAt(v));
+    candidate.update({distance:30,fovY:75*Math.PI/180,viewportHeight:180,forceChildren:true});
+    const restored=await frameAt(views[0]);
+    const exact=restored.pixels.every((v,i)=>v===before[0].pixels[i]);
+    const results=before.map((b,i)=>{
+     let big=0,sum=0,nonBackground=0;const a=after[i];
+     for(let j=0;j<b.pixels.length;j+=4){
+      const diff=Math.max(...[0,1,2].map(k=>Math.abs(b.pixels[j+k]-a.pixels[j+k])));if(diff>8)big++;sum+=diff;
+      if(Math.max(...[0,1,2].map(k=>Math.abs(b.pixels[j+k]-b.pixels[k])))>8)nonBackground++;
+     }
+     return {before:b.draws,after:a.draws,largeDiffFraction:big/(b.pixels.length/4),meanMaxChannelDelta:sum/(b.pixels.length/4),nonBackground};
+    });
+    const parity=exact&&results.every(r=>r.largeDiffFraction<.005&&r.meanMaxChannelDelta<.5);
+    const beforeDraws=results.reduce((n,r)=>n+r.before,0),afterDraws=results.reduce((n,r)=>n+r.after,0);
+    const benefit=beforeDraws>afterDraws&&results.some(r=>r.before>r.after&&r.nonBackground>500);
+    check(support.size===sourceS&&containers.residencyDiagnostics.liveInstances===sourceV+1,'HLOD changed source S/V');
+    check(loader.worksetBudgetDiagnostics!.visualBytes===base+group.bytes,'HLOD budget not counted');
+    candidate.release();
+    check(support.size===sourceS&&containers.residencyDiagnostics.liveInstances===sourceV&&loader.worksetBudgetDiagnostics!.visualBytes===base,'HLOD release damaged source');
+    rows.push({id:group.id,pass:parity&&benefit,parity,benefit,restoredExact:exact,members:group.members.length,primitivesBefore:group.primitivesBefore,primitivesAfter:group.primitivesAfter,worldErrorM:group.worldErrorM,sourceS,results});
+   }finally{lease.release();containers.clear();check(support.size===0&&loader.worksetBudgetDiagnostics!.reservations===0,'HLOD set exit leaked')}
+  }
+  const selected=await loadCandidateHlod({uri:'/models/world-v4/underground/runtime/c-p01-closed.hlod-verified.json',sha256:'7f5fb7b13a9ddbc4a41a1da607b45d26376c5ac7729831bd34beaa65f9d5883e'},envelope);
+  check(selected.groups.length===12&&selected.groups.every(g=>rows.some(r=>r.id===g.id&&r.pass)),'selected HLOD group lost its pixel gate');
+  const workset=await loader.stageWorkset(envelope.chunkIds);
+  let combined:unknown;
+  try{
+   const sourceS=support.size,sourceV=containers.residencyDiagnostics.liveInstances,baseBytes=loader.worksetBudgetDiagnostics!.visualBytes;
+   const views=[0,2,4,6,8,10].map(i=>{const a=route[i],b=route[i+1];return {pos:new Vec3(a[0],a[2]+1.6,-a[1]),target:new Vec3(b[0],b[2]+1.6,-b[1])}});
+   const at=async(v:typeof views[number])=>{camera.setPosition(v.pos);camera.lookAt(v.target);await capture();return capture()};
+   const before:Awaited<ReturnType<typeof capture>>[]=[];for(const v of views)before.push(await at(v));
+   const leases=[];
+   for(const g of selected.groups)leases.push(await loader.prepareHlodGroup(g,async(parent,signal)=>{
+     parent.enabled=true;const frame=await capture();parent.enabled=false;signal.throwIfAborted();
+     const program=gl.getParameter(gl.CURRENT_PROGRAM) as WebGLProgram|null;
+     return frame.draws>0&&!!program&&gl.getProgramParameter(program,gl.LINK_STATUS)===true;
+   }));
+   const view={distance:30,fovY:75*Math.PI/180,viewportHeight:180};
+   check(leases.every(l=>l.update(view)==='parent'),'combined HLOD selection incomplete');
+   const after:Awaited<ReturnType<typeof capture>>[]=[];for(const v of views)after.push(await at(v));
+   for(const l of leases)l.update({...view,forceChildren:true});
+   const restored=await at(views[0]);
+   const results=before.map((b,i)=>{
+    let big=0,sum=0;const a=after[i];
+    for(let j=0;j<b.pixels.length;j+=4){const d=Math.max(...[0,1,2].map(k=>Math.abs(b.pixels[j+k]-a.pixels[j+k])));if(d>8)big++;sum+=d}
+    return {before:b.draws,after:a.draws,largeDiffFraction:big/(b.pixels.length/4),meanMaxChannelDelta:sum/(b.pixels.length/4)};
+   });
+   const restoredExact=restored.pixels.every((v,i)=>v===before[0].pixels[i]);
+   check(sourceS===1027&&sourceV===322&&support.size===sourceS&&containers.residencyDiagnostics.liveInstances===sourceV+12,'combined HLOD source V/S mismatch');
+   check(loader.worksetBudgetDiagnostics!.visualBytes===baseBytes+selected.groups.reduce((n,g)=>n+g.bytes,0),'combined parent overlap budget');
+   const pass=restoredExact&&results.every(r=>r.largeDiffFraction<.005&&r.meanMaxChannelDelta<.5)&&results.reduce((n,r)=>n+r.after,0)<results.reduce((n,r)=>n+r.before,0);
+   combined={pass,restoredExact,sourceS,sourceV,parentCount:leases.length,extraEncodedBytes:loader.worksetBudgetDiagnostics!.visualBytes-baseBytes,results};
+   for(const l of leases)l.update(view); // release while selected
+  }finally{workset.release();containers.clear();check(support.size===0&&loader.worksetBudgetDiagnostics!.reservations===0&&containers.residencyDiagnostics.liveInstances===0,'combined HLOD exit leaked')}
+  return {renderer,groups:rows,combined,after:support.size};
+ }finally{app.destroy()}
+}
+Object.assign(window,{runInstancingPixels:runPixels,runHlodSet});

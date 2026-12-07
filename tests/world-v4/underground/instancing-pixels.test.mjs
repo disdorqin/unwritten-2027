@@ -22,5 +22,9 @@ test('real WebGL2 software render parity for public Q2 instancing path',{timeout
   const result=await page.evaluate(()=>window.runInstancingPixels());
   console.log('C_Q2_WEBGL '+JSON.stringify(result));
   assert.match(result.renderer,/SwiftShader/i);assert.equal(result.after,0);assert.deepEqual(missing,[]);
+  const routes=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/first-item-mine-camp.json','utf8')).offline.routes;
+  const set=await page.evaluate(route=>window.runHlodSet(route),routes[0].points);
+  console.log('C_HLOD_SET '+JSON.stringify(set));
+  assert.match(set.renderer,/SwiftShader/i);assert.equal(set.groups.length,13);assert.equal(set.after,0);assert.deepEqual(set.groups.filter(g=>!g.pass).map(g=>g.id),['uw.c.connected.camp-return-link/passage']);assert.equal(set.combined.parentCount,12);assert.equal(set.combined.pass,true);assert.equal(set.combined.restoredExact,true);assert.deepEqual(missing,[]);
  }finally{await browser?.close();await new Promise(r=>server.close(r))}
 });

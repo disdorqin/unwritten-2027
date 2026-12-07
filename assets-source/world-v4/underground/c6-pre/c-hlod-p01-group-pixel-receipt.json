@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "reviewSha256": "07564c749693f4cec51edf273d19bb76aea19f9da296f1ac37efe23a05ca39b1",
+  "run": "run-3269742ea0d74b05b19cc35d9b7f184c",
+  "backend": "WebGL2 ANGLE Vulkan SwiftShader software",
+  "viewsPerGroup": 3,
+  "gate": {
+    "maxLargeDiffFraction": 0.005,
+    "maxMeanChannelDelta": 0.5,
+    "restoredExact": true,
+    "positiveTotalDrawBenefit": true
+  },
+  "rows": [
+    {
+      "id": "uw.c.connected.camp-campus-return-linked/rear",
+      "members": 5,
+      "primitivesBefore": 22,
+      "primitivesAfter": 7,
+      "beforeDraws": [
+        134,
+        143,
+        137
+      ],
+      "afterDraws": [
+        124,
+        133,
+        122
+      ],
+      "maxLargeDiffFraction": 0,
+      "maxMeanChannelDelta": 0,
+      "restoredExact": true,
+      "pass": true
+    },
+    {
+      "id": "uw.c.connected.camp-campus-return-linked/shell",
+      "members": 65,
+      "primitivesBefore": 129,
+      "primitivesAfter": 3,
+      "beforeDraws": [
+        106,
+        154,
+        197
+      ],
+      "afterDraws": [
+        50,
+        58,
+        74
+      ],
+      "maxLargeDiffFraction": 0.00003472222222222222,
+      "maxMeanChannelDelta": 0.0011631944444444443,
+      "restoredExact": true,
+      "pass": true
+    },
+    {
+      "id": "uw.c.connected.camp-campus-return-linked/street",
+      "members": 9,
+      "primitivesBefore": 47,
+      "primitivesAfter": 12,
+      "beforeDraws": [
+        79,
+        142,
+        187
+      ],
+      "afterDraws": [
+        59,
+        114,
+        152
+      ],
+      "maxLargeDiffFraction": 0,
+      "maxMeanChannelDelta": 0.00006944444444444444,
+      "restoredExact": true,
+      "pass": true
+    },
+    {
+      "id": "uw.c.connected.camp-return-link/passage",
+      "members": 11,
+      "primitivesBefore": 24,
+      "primitivesAfter": 7,
+      "beforeDraws": [
+        17,
+        14,
+        24
+      ],
+      "afterDraws": [
+        7,
+        5,
+        7
+      ],
+      "maxLargeDiffFraction": 0.00829861111111111,
+      "maxMeanChannelDelta": 0.22335069444444444,
+      "restoredExact": true,
+      "pass": false
+    },
+    {
+      "id": "uw.c.connected.camp-tool-house/interior",
+      "members": 5,
+      "primitivesBefore": 31,
+      "primitivesAfter": 8,
+      "beforeDraws": [
+        30,
+        36,
+        44
+      ],
+      "afterDraws": [
+        20,
+        21,
+        21
+      ],
+      "maxLargeDiffFraction": 0,
+      "maxMeanChannelDelta": 0.00006944444444444444,
+      "restoredExact": true,
+      "pass": true
+    },
+    {
+      "id": "uw.c.connected.mine-camp-link/passage",
+      "members": 11,
+      "primitivesBefore": 24,
+      "primitivesAfter": 7,
+      "beforeDraws": [
+        16,
+        18,
+        24
+      ],
+      "afterDraws": [
+        7,
+        7,
+        7
+      ],
+      "maxLargeDiffFraction": 0,
+      "maxMeanChannelDelta": 0.004357638888888889,
+      "restoredExact": true,
+      "pass": true
+    },
+    {
+      "id": "uw.c.connected.mine-m1/crystal",
+      "members": 23,
+      "primitivesBefore": 46,
+      "primitivesAfter": 5,
+      "beforeDraws": [
+        143,
+        285,
+        89
+      ],
+      "afterDraws": [
+        123,
+        258,
+        48
+      ],
+      "maxLargeDiffFraction": 0.00015625,
+      "maxMeanChannelDelta": 0.00375,
+      "restoredExact": true,
+      "pass": true
+    },
+    {
+      "id": "uw.c.connected.mine-m1/gold",
+      "members": 32,
+      "primitivesBefore": 69,
+      "primitivesAfter": 10,
+      "beforeDraws": [
+        324,
+        130,
+        298
+      ],
+      "afterDraws": [
+        286,
+        87,
+        241
+      ],
+      "maxLargeDiffFraction": 0.0003298611111111111,
+      "maxMeanChannelDelta": 0.009878472222222223,
+      "restoredExact": true,
+      "pass": true
+    },
+    {
+      "id": "uw.c.connected.mine-m1/haul-east",
+      "members": 29,
+      "primitivesBefore": 62,
+      "primitivesAfter": 12,
+      "beforeDraws": [
+        113,
+        313,
+        166
+      ],
+      "afterDraws": [
+        82,
+        271,
+        118
+      ],
+      "maxLargeDiffFraction": 0.00024305555555555555,
+      "maxMeanChannelDelta": 0.04157986111111111,
+      "restoredExact": true,
+      "pass": true
+    },
+    {
+      "id": "uw.c.connected.mine-m1/haul-west",
+      "members": 31,
+      "primitivesBefore": 66,
+      "primitivesAfter": 12,
+      "beforeDraws": [
+        244,
+        148,
+        349
+      ],
+      "afterDraws": [
+        213,
+        102,
+        297
+      ],
+      "maxLargeDiffFraction": 0.00006944444444444444,
+      "maxMeanChannelDelta": 0.02309027777777778,
+      "restoredExact": true,
+      "pass": true
+    },
+    {
+      "id": "uw.c.connected.mine-m1/iron",
+      "members": 23,
+      "primitivesBefore": 50,
+      "primitivesAfter": 10,
+      "beforeDraws": [
+        50,
+        311,
+        152
+      ],
+      "afterDraws": [
+        20,
+        286,
+        112
+      ],
+      "maxLargeDiffFraction": 0.00015625,
+      "maxMeanChannelDelta": 0.009548611111111112,
+      "restoredExact": true,
+      "pass": true
+    },
+    {
+      "id": "uw.c.connected.mine-m1/shaft",
+      "members": 17,
+      "primitivesBefore": 36,
+      "primitivesAfter": 8,
+      "beforeDraws": [
+        65,
+        205,
+        267
+      ],
+      "afterDraws": [
+        47,
+        186,
+        239
+      ],
+      "maxLargeDiffFraction": 0.00003472222222222222,
+      "maxMeanChannelDelta": 0.004409722222222222,
+      "restoredExact": true,
+      "pass": true
+    },
+    {
+      "id": "uw.c.connected.mine-m1/store",
+      "members": 17,
+      "primitivesBefore": 35,
+      "primitivesAfter": 5,
+      "beforeDraws": [
+        74,
+        66,
+        369
+      ],
+      "afterDraws": [
+        53,
+        48,
+        339
+      ],
+      "maxLargeDiffFraction": 0.0006423611111111111,
+      "maxMeanChannelDelta": 0.031961805555555556,
+      "restoredExact": true,
+      "pass": true
+    }
+  ],
+  "accepted": {
+    "groups": 12,
+    "members": 267,
+    "primitivesBefore": 617,
+    "primitivesAfter": 99,
+    "drawsBefore": 5608,
+    "drawsAfter": 4425
+  },
+  "scope": "isolated per-group pixel/culling review; not full scene, hardware, memory or production FPS"
+}
