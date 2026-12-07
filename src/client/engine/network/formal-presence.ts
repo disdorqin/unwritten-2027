@@ -42,6 +42,7 @@ import {
   createWorldDomainTransferClient, type WorldDomainTransferReply,
 } from '../../../../tools/voxel-tavern/town-blockout/world-domain-transfer-client';
 import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
+import { defaultPresenceWorldDomains, validatePresenceWorldDomains, worldFootToPresenceLocal, presenceLocalFootToWorld } from '../../../../src/presence/world-domain-registry';
 
 export type PresenceStatus =
   | 'idle' | 'connecting' | 'connected' | 'polling' | 'reconnecting' | 'closed' | 'error';
@@ -122,6 +123,9 @@ const retryDelays = [1000, 2000, 5000, 10000, 30000] as const;
 const maximumBufferedBytes = 1024;
 
 const defaultDomain = 'town';
+// Same canonical v1 domain table as the sole Node server. Expanded frames
+// require explicit version negotiation; never silently widen/clamp v1.
+const wireDomains = validatePresenceWorldDomains(defaultPresenceWorldDomains);
 const validDomainId = (value: unknown): value is string => typeof value === 'string'
   && value.length <= 64 && /^[a-z0-9][a-z0-9-]*(?:\/[a-z0-9][a-z0-9-]*)*$/.test(value);
 
@@ -158,6 +162,7 @@ export class FormalPresenceClient {
   private remaining = 0;
   private lastPosition = -1;
   private lastHeightYaw = -1;
+  private lastPoseSentAt = -Infinity;
   private moving = false;
 
   private readonly roster = new Map<number, string>();
@@ -168,6 +173,7 @@ export class FormalPresenceClient {
   private snapshotEpoch = 0;
 
   private inRoom = false;
+  private publishReady = true;
   private retryTimer: ReturnType<typeof setTimeout> | undefined;
   private retryAt: number | undefined;
   private retryIndex = 0;
@@ -223,6 +229,8 @@ export class FormalPresenceClient {
   get guestMode(): 'persistent' | 'legacy' | undefined { return this.guestHandshake.mode(); }
   get resumeToken(): string | undefined { return this.worldResumeToken; }
   get restoredWorldFoot(): PresencePose | undefined { return this.restoredFoot; }
+  /** Re-read the durable server checkpoint after an ambiguous accepted result. */
+  recoverAuthority(): void { if (this.active && !this.disposed) this.connectionLost(); }
   remoteActors(): readonly RemoteActor[] { return [...this.actors.values()]; }
   transferPending(): number { return this.transfer.pending(); }
 
@@ -332,11 +340,7 @@ export class FormalPresenceClient {
     this.selfId = null;
     this.joinedName = undefined;
     this.clientLed = false;
-    this.roster.clear();
-    this.actorSamples.clear();
-    this.actorPose.clear();
-    this.actors.clear();
-    this.options.onRosterChange?.();
+    this.clearRemoteState();
     if (active) {
       try {
         if (graceful && active.readyState === OPEN) active.send(JSON.stringify({ type: 'leave' }));
@@ -361,12 +365,21 @@ export class FormalPresenceClient {
 
   private receiveMessage(message: Record<string, unknown>): void {
     if (message.type === 'world-domain-transfer-result') {
-      const result = this.transfer.receive(message, reply => validDomainId(reply.domain)
-        && this.knownDomains.has(reply.domain) && reply.revision > this.domainRevision);
+      const result = this.transfer.receive(message, reply => {
+        const registration = wireDomains.get(reply.domain);
+        return validDomainId(reply.domain) && this.knownDomains.has(reply.domain) && !!registration
+          && !!worldFootToPresenceLocal(registration, reply.landing) && reply.revision === this.domainRevision + 1;
+      });
       if (result && result.kind === 'accepted') {
         const reply = result;
+        // Both the target wire frame and the roster change at the server
+        // commit boundary. Never reinterpret a source sample in a target frame.
+        if (reply.domain !== this.domain) this.clearRemoteState();
+        if (this.poll) this.poll.pendingState = undefined;
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
+        // The server consumes one sequence for the authoritative landing.
+        this.seq = (this.seq + 1) & 65535;
         Object.assign(this.local, reply.landing);
         this.lastPosition = this.lastHeightYaw = -1;
         this.remaining = 0;
@@ -384,9 +397,10 @@ export class FormalPresenceClient {
       const foot = (message as { foot?: PresencePose }).foot;
       const domain = (message as { domain?: string }).domain;
       const revision = (message as { revision?: number }).revision;
+      const registration = wireDomains.get(this.domain);
       if (this.haveId && this.guestHandshake.mode() === 'persistent' &&
-          domain === this.domain && revision === this.domainRevision && foot &&
-          [foot.east, foot.north, foot.height, foot.yaw].every(Number.isFinite)) {
+          domain === this.domain && revision === this.domainRevision && foot && registration &&
+          Number.isFinite(foot.yaw) && worldFootToPresenceLocal(registration, foot)) {
         Object.assign(this.local, foot, { yaw: this.local.yaw });
         this.lastPosition = this.lastHeightYaw = -1;
         this.remaining = 0;
@@ -448,7 +462,8 @@ export class FormalPresenceClient {
   private acceptSelfJoin(message: Record<string, unknown>): void {
     const id = message.id as number;
     const joinedDomain = message.worldDomain ?? (this.guestHandshake.mode() === 'persistent' ? undefined : defaultDomain);
-    if (!validDomainId(joinedDomain) || !this.knownDomains.has(joinedDomain)) {
+    const registration = typeof joinedDomain === 'string' ? wireDomains.get(joinedDomain) : undefined;
+    if (!validDomainId(joinedDomain) || !this.knownDomains.has(joinedDomain) || !registration) {
       this.connectionLost();
       return;
     }
@@ -458,17 +473,18 @@ export class FormalPresenceClient {
         this.connectionLost();
         return;
       }
+      if (joinedDomain !== this.domain) this.clearRemoteState();
       this.domain = joinedDomain;
       this.domainRevision = Number(message.worldRevision);
+      this.restoredFoot = undefined;
       const restored = message.restoredWorldFoot as PresencePose | undefined;
       if (restored) {
-        if (![restored.east, restored.north, restored.height, restored.yaw].every(Number.isFinite)) {
+        if (!Number.isFinite(restored.yaw) || !worldFootToPresenceLocal(registration, restored)) {
           this.connectionLost();
           return;
         }
         this.restoredFoot = { ...restored };
-        // The town domain maps the wire frame 1:1; adopt the server's durable
-        // checkpoint as the new local foot so a resumed guest does not ghost.
+        // Durable checkpoints are already world ENH, not wire-local metres.
         Object.assign(this.local, restored);
       }
     }
@@ -507,18 +523,35 @@ export class FormalPresenceClient {
     });
   }
 
+  private clearRemoteState(): void {
+    this.snapshotEpoch++;
+    this.roster.clear(); this.actorSamples.clear(); this.actorPose.clear(); this.actors.clear();
+    this.options.onRosterChange?.();
+  }
+
   private receiveSnapshot(data: ArrayBuffer): void {
     const stamp = ++this.snapshotEpoch;
     const time = this.now();
+    const registration = wireDomains.get(this.domain);
+    if (!registration) return;
+    const seen = new Set<number>();
     const valid = visitPresenceSnapshot(data, (id, east, north, height, yaw, sequence) => {
       if (id === MASCOT_ACTOR_ID) return; // no mascot rendering in the G1 slice
       const name = this.roster.get(id);
       if (name === undefined) return; // unknown peers are not painted
+      const world = presenceLocalFootToWorld(registration, { east, north, height });
+      if (!world) return;
+      seen.add(id);
       let history = this.actorSamples.get(id);
       if (!history) { history = []; this.actorSamples.set(id, history); }
-      pushPresenceSample(history, { east, north, height, yaw, seq: sequence, time });
+      pushPresenceSample(history, { ...world, yaw, seq: sequence, time });
     });
     if (!valid) return;
+    // A snapshot is a full interest-set replacement. A peer outside AOI
+    // is not a ghost avatar at its last location, even if roster remains.
+    for (const id of this.actorSamples.keys()) if (!seen.has(id)) {
+      this.actorSamples.delete(id); this.actorPose.delete(id); this.actors.delete(id);
+    }
     for (const [id, history] of this.actorSamples) {
       if (!history.length) { this.actorSamples.delete(id); continue; }
       let pose = this.actorPose.get(id);
@@ -539,8 +572,9 @@ export class FormalPresenceClient {
   // ------------------------------------------------------------- pose publish
 
   /** Host publishes the local foot each frame (client-led motion). */
-  sample(active: boolean, east: number, north: number, height: number, yaw: number): void {
-    if (active) {
+  sample(active: boolean, east: number, north: number, height: number, yaw: number, ready = true): void {
+    this.publishReady = ready;
+    if (active && ready && this.transfer.pending() === 0) {
       this.local.east = east;
       this.local.north = north;
       this.local.height = height;
@@ -557,28 +591,33 @@ export class FormalPresenceClient {
     this.sendPose(dt);
   }
 
-  private sendPose(dt: number): void {
+  private sendPose(dt: number, force = false): boolean {
     const active = this.socket;
-    if (!this.haveId || (!this.poll && active?.readyState !== OPEN)) return;
+    if (!this.haveId || !this.publishReady || this.transfer.pending() > 0 || (!this.poll && active?.readyState !== OPEN)) return false;
     this.remaining -= dt;
     const interval = this.poll ? pollSampleIntervalSeconds : sampleInterval;
-    if (this.remaining > 0 || (!this.poll && (active?.bufferedAmount ?? 0) > maximumBufferedBytes)) return;
+    if ((!force && this.remaining > 0) || (!this.poll && (active?.bufferedAmount ?? 0) > maximumBufferedBytes)) return false;
     this.remaining = this.remaining > -interval ? this.remaining + interval : interval;
-    // G1 host lives in the town room: the 12-byte local frame IS world ENH.
-    writePresencePose(this.local, this.seq, this.outgoing);
+    const registration = wireDomains.get(this.domain);
+    const wire = registration && worldFootToPresenceLocal(registration, this.local);
+    if (!wire || !Number.isFinite(this.local.yaw)) return false;
+    writePresencePose({ ...wire, yaw: this.local.yaw }, this.seq, this.outgoing);
     const position = this.outgoing.getUint32(2, true);
     const heightYaw = this.outgoing.getUint32(6, true);
     const changed = position !== this.lastPosition || heightYaw !== this.lastHeightYaw;
-    if (!changed && !this.moving) return;
+    if (force && !changed && this.now() - this.lastPoseSentAt < 500) return true;
+    if (!force && !changed && !this.moving) return false;
     if (this.poll) this.poll.pendingState = this.outgoing.buffer.slice(0);
     else {
-      try { active!.send(this.outgoing.buffer as ArrayBuffer); }
-      catch { this.connectionLost(); return; }
+      try { active!.send(this.outgoing.buffer.slice(0) as ArrayBuffer); }
+      catch { this.connectionLost(); return false; }
     }
     this.seq = (this.seq + 1) & 65535;
     this.moving = changed && this.lastPosition !== -1;
     this.lastPosition = position;
     this.lastHeightYaw = heightYaw;
+    this.lastPoseSentAt = this.now();
+    return true;
   }
 
   // ---------------------------------------------------------------- events
@@ -609,10 +648,20 @@ export class FormalPresenceClient {
 
   /** Server-owned domain transfer; only an 'accepted' result ever moves us. */
   requestWorldDomainTransfer(targetDomain: string): Promise<WorldDomainTransferReply> {
-    if (!validDomainId(targetDomain) || !this.knownDomains.has(targetDomain)) {
+    if (!validDomainId(targetDomain) || !this.knownDomains.has(targetDomain) || !wireDomains.has(targetDomain)) {
       return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'unknown-domain' });
     }
-    return this.transfer.request(targetDomain);
+    if (this.transfer.pending() > 0) return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'transfer-in-flight' });
+    // Refresh the exact source record immediately before the request. WS
+    // preserves frame order; POLL processes pendingState before events.
+    // Thereafter no new source record races the server's commit CAS.
+    if (!this.sendPose(0, true)) return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'source-pose-not-ready' });
+    return this.transfer.request(targetDomain).then(reply => {
+      // Timeout is ambiguous: the server may already have committed. Recover
+      // via the original durable guest/resume handshake, never client rollback.
+      if (reply.kind === 'rejected' && ['timeout','domain-mismatch','invalid-accepted-result'].includes(reply.reason) && this.haveId && this.active) this.connectionLost();
+      return reply;
+    });
   }
 
   // ---------------------------------------------------------------- polling

@@ -336,11 +336,11 @@ test('A21 server-accepted transfer updates the active domain, revision, and serv
   const request = JSON.parse(h.socket.sent.at(-1) as string) as { requestId: string };
   h.socket.deliver(JSON.stringify({
     type: 'world-domain-transfer-result', kind: 'accepted', requestId: request.requestId,
-    domain: 'mountain', revision: 1, landing: { east: 12, north: 34, height: -5, yaw: 1.25 },
+    domain: 'mountain', revision: 1, landing: { east: 12, north: 574, height: 5, yaw: 1.25 },
   }));
   assert.deepEqual(await replyPromise, {
     kind: 'accepted', requestId: request.requestId, domain: 'mountain', revision: 1,
-    landing: { east: 12, north: 34, height: -5, yaw: 1.25 },
+    landing: { east: 12, north: 574, height: 5, yaw: 1.25 },
   });
   assert.equal(h.client.currentDomain, 'mountain');
   assert.equal(h.client.domainRevisionValue, 1);
@@ -362,7 +362,7 @@ test('A21 stale accepted revision resolves as rejection without mutating domain 
   const first = h.client.requestWorldDomainTransfer('mountain');
   const firstRequest = JSON.parse(h.socket.sent.at(-1) as string) as { requestId: string };
   h.socket.deliver(JSON.stringify({ type: 'world-domain-transfer-result', kind: 'accepted', requestId: firstRequest.requestId,
-    domain: 'mountain', revision: 1, landing: { east: 12, north: 34, height: -5, yaw: 1.25 } }));
+    domain: 'mountain', revision: 1, landing: { east: 12, north: 574, height: 5, yaw: 1.25 } }));
   assert.equal((await first).kind, 'accepted');
 
   const second = h.client.requestWorldDomainTransfer('town');

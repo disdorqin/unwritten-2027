@@ -1669,6 +1669,7 @@ export async function createPresenceServer(options: Options = {}) {
     }catch{send(peer,JSON.stringify({type:'world-domain-transfer-result',requestId,kind:'rejected',reason:'unavailable'}));return;}
     const requestKey = String(peer.id);
     let reply: Readonly<Record<string, unknown>>;
+    let committedRoster = false;
     try {
       reply = await transferReplies.run(requestKey, requestId, `domain-transfer:${targetDomain}`, async () => {
         const domain = worldDomains.get(targetDomain);
@@ -1752,6 +1753,7 @@ export async function createPresenceServer(options: Options = {}) {
         syncWorldResumeTicket(peer);
         peer.version++;
         peer.visible = [];
+        committedRoster = true;
         for (const recipient of peers.values()) {
           if (recipient !== peer && recipient.name && recipient.worldDomain === targetDomain) {
             send(recipient, JSON.stringify({ type: 'join', id: peer.id, name: peer.name }));
@@ -1771,7 +1773,20 @@ export async function createPresenceServer(options: Options = {}) {
       // Publish after the domain-result frame, never before the client
       // installs the new accepted revision. Reconcile the durable well
       // arrival here so the first inventory view is immediately usable.
-      if(reply.kind==='accepted')refreshUnderground(peer,true);
+      if(reply.kind==='accepted'){
+        // The moving visitor needs the destination roster as well as the
+        // destination peers needing its join. Order after accepted so the
+        // client never decodes a destination snapshot in its source frame.
+        // Do not repeat roster changes on idempotent request replay.
+        if (committedRoster && sourceDomain !== peer.worldDomain) {
+          for (const other of peers.values()) {
+            if (other === peer || !other.name) continue;
+            if (other.worldDomain === sourceDomain) send(peer, JSON.stringify({ type: 'leave', id: other.id }));
+            if (other.worldDomain === peer.worldDomain) send(peer, JSON.stringify({ type: 'join', id: other.id, name: other.name, pose: other.pose, ...(other.id === crownOwner ? { crowned: true } : {}) }));
+          }
+        }
+        refreshUnderground(peer,true);
+      }
     }
   }
 

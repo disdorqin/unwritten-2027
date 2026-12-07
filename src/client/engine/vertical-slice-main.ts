@@ -345,15 +345,28 @@ async function main(): Promise<void> {
     // in onSelfJoin before the client can issue a transfer.
     let streamedDomain = 'town';
     let pendingTransferDomain: string | undefined;
+    let joinedRevision = -1;
+    let recoveringAuthority = true;
     // Existing plaza bell action; the server remains the authority for start,
     // capacity and rejection. This is UI affordance only, not local gameplay.
     state.activities.register({ semanticId: 'plaza.bell.start', actionId: 'bell-start', radius: 7 });
     const presence = new FormalPresenceClient({
       name: params.get('name') ?? `小镇游客${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`,
       knownDomains: new Set(registry.chunks.map((chunk) => chunk.domainId)),
-      onStatus: (status, detail) => { if (status === 'error') say(state, `连接错误：${detail ?? ''}`); },
+      onStatus: (status, detail) => {
+        if (status === 'error') say(state, `连接错误：${detail ?? ''}`);
+        if (status !== 'connected' && status !== 'polling') {
+          recoveringAuthority = true;
+          input.release();
+        }
+      },
       onSelfJoin: info => {
+        const changedAuthority = streamedDomain !== info.worldDomain || joinedRevision !== info.worldRevision || recoveringAuthority;
         streamedDomain = info.worldDomain;
+        joinedRevision = info.worldRevision;
+        recoveringAuthority = false;
+        if (changedAuthority) { state.domainWorksets.clear(); worldGroundReady = false; }
+        sim.setDomainId(streamedDomain);
         say(state, `已入镇 #${info.id}（${info.clientLedGuestMotion ? 'client-led' : 'server-led'}，rev ${info.worldRevision}）`);
         // A server-restored durable checkpoint repositions the player (the
         // ONLY non-local landing source; ordinary walking never teleports).
@@ -370,11 +383,12 @@ async function main(): Promise<void> {
       onWorldDomainTransferAccepted: reply => {
         // Server acceptance is the only source of this transition. Keep the
         // source foot/workset resident while the target landing obtains real S.
+        const sourceScope = loader.getSpatialScopeAt(streamedDomain, sim.pose.east, sim.pose.north, sim.pose.height);
         const targetScope = loader.getSpatialScopeAt(reply.domain, reply.landing.east,
           reply.landing.north, reply.landing.height);
         const accepted = state.domainWorksets.accept({
           sourceDomain: streamedDomain,
-          sourceFoot: { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height },
+          sourceFoot: { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height, ...sourceScope },
           targetDomain: reply.domain,
           ...(targetScope ? { targetFoot: { east: reply.landing.east, north: reply.landing.north,
             height: reply.landing.height, ...targetScope } } : {}),
@@ -383,10 +397,17 @@ async function main(): Promise<void> {
         // must not partially mutate the local authority view. The transfer
         // state machine owns the only commit point for the visual/physics host.
         if (!accepted) {
-          say(state, `域转场接受事件未提交：source=${streamedDomain} target=${reply.domain}（事务状态不匹配）`);
+          // The server has already committed; reconcile via its resume
+          // handshake instead of locally inventing a source rollback.
+          recoveringAuthority = true;
+          input.release();
+          presence.recoverAuthority();
+          say(state, `域转场已获服务器接受但本地事务不匹配，恢复权威检查点。`);
           return;
         }
         streamedDomain = reply.domain;
+        joinedRevision = reply.revision;
+        input.release();
         sim.setDomainId(reply.domain);
         sim.teleport(reply.landing);
         previousStreamPose = { east: reply.landing.east, north: reply.landing.north, height: reply.landing.height };
@@ -451,7 +472,7 @@ async function main(): Promise<void> {
       reset: () => { sampler.reset(); streaming.resetDiagnostics(); containers.resetDiagnostics(); },
     };
     const portalSourceStillReady = (portal: DomainPortalBinding): boolean => {
-      if (presence.currentDomain !== portal.fromDomain) return false;
+      if (recoveringAuthority || !worldGroundReady || presence.currentDomain !== portal.fromDomain) return false;
       const currentScope = loader.getSpatialScopeAt(portal.fromDomain, sim.pose.east, sim.pose.north, sim.pose.height);
       const anchorScope = loader.getSpatialScopeAt(portal.fromDomain, portal.sourceAnchor.east,
         portal.sourceAnchor.north, portal.sourceAnchor.height ?? sim.pose.height);
@@ -508,7 +529,7 @@ async function main(): Promise<void> {
       return false;
     };
     const requestPortalTransfer = (portal: DomainPortalBinding) => {
-      if (pendingTransferDomain || state.domainWorksets.pending) {
+      if (recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) {
         return Promise.resolve({ kind: 'rejected' as const, requestId: '', reason: 'transition-in-progress' });
       }
       pendingTransferDomain = portal.toDomain;
@@ -610,7 +631,9 @@ async function main(): Promise<void> {
           state.domainWorksets.completeWhenTargetReady(presence.currentDomain, true);
         }
       }
-      const pose = worldGroundReady ? sim.update(dt, walk) : sim.pose;
+      // Freeze input while the source pose is used by an outstanding portal
+      // request. The local sim remains the only walking owner otherwise.
+      const pose = worldGroundReady && !recoveringAuthority && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
       if (frame - lastStreamFrame >= 12 && !streamBusy) {
         lastStreamFrame = frame;
         const elapsed = Math.max(Number.isFinite(dt) ? dt : 0, streamElapsedSeconds);
@@ -652,7 +675,8 @@ async function main(): Promise<void> {
         sceneInteract.textContent = state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
       }
       applyWalkCamera(camera, pose, 'first');
-      presence.sample(true, pose.east, pose.north, pose.height, pose.yaw);
+      presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
+        worldGroundReady && !recoveringAuthority && streamedDomain === presence.currentDomain);
       presence.update(dt);
       remotes.sync(presence.remoteActors());
       if (++frame % 30 === 0) renderDiag(state);

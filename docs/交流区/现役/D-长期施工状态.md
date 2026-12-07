@@ -105,3 +105,8 @@
 ## 2026-12-06 D线独立候选最终收件（正式联合收工待准入）
 - 唯一增量入口 `assets-source/world-v4/review-d6-pre/d-final-independent-candidate-v2.json`，复验 `node tests/world-v4/space/verify-d-final-candidate-intake.mjs`。固定D证据源3d5e9c03611783c9694f7163458457e1462e4280、AB观察38898b53421cc8fb94284827e71f40526af6718e（11项实际消费源码逐SHA一致）、C c8531bf1c1537cbef12c19dbd521e3327c1fca2d；80文件哈希记录，完整重算与已写索引深相等，索引SHA256 8a68f76441bcf3d75fa00ac1fcddb05c77bd8dd61393c6975902c98fc1ac7ec8。原D13 704chunk/2537placement/813asset冻结摘要不变，三份独占新增变体、四份真实容器，默认未选。六站实际室内→原生→室内累计8616.537m/25960帧/117374地形查询（60刻意拒绝，正常缺失0），新增X02的211陡坡查询由独立实体步道支撑，不是修改原地形。最终六站6/6、原入口与D12/D19/D20/D22联合12/12。D线独立候选收件完成。
 - 剩余门槛明确跨线：D02六门独立通过，旧双宅旋转楼梯仍需AB/C；X02新实体步道需总控/C独立复核并明确选择；D23–26需AB唯一正式宿主、P/V/S/N原子选件、真实门压/占用/输入/时钟/权威账本、双访客与回滚；D27需AB/Q2真实浏览器/GPU、PC/手机及64在线验证。未授权正式挂载、整合发布、部署；无真GPU性能或真实多人通过声明。mountAllowed=false，releaseReady=false。D线本批可交接，不冒称4.0正式发布收工。
+
+## 2026-12-07 AB接任 / D-A01 第一工包（实际网络权威）
+- 原D 2444ddede 与开发主干316cf5bae 正常合并为 ba54992cd（包含AB 3a6d7fb70），已push；原未跟踪证据全部保全。依新执行令，D唯一Host/Node/Network/Input/Interaction/事务owner；C独占Physics/Assets/Compiler/DomainLoader/Streaming/Pipeline。原D80文件收件及mountAllowed=false冻结证据不改，隔离候选准入另记。
+- A21/A22/A24/A25/A26（D子门，PARTIAL）：实际 FormalPresence 与唯一Node共用正典v1域坐标表，天空负E/N及H796正确变换12B，越界拒绝而非截断；AOI完整集合、转场名册、源脚位发送冻结、严格revision+1，断线/不确定commit使用同游客服务端恢复，不私自回滚。Host冻结未就绪移动与发布，保全源scope。实际Node+WS/POLL双访客、同cookie恢复与返回测试通过；测试锚点策略为隔离fixture，非天空正式玩法。服务器回归22/22（managed run-cd0b4d92be754c68afdf912c1e7cbf8a，临时清理成功），客户端/事务23/23（测试复用AB已装PlayCanvas 2.24.3，未另装）。
+- A03/A23/A27、D-A02/A03（PARTIAL）：下一项为真实manifest入口、E/触屏交互、目标精确S与源退租、天空8区块及原核心真实接入；A71–76、D-A04/A05（WAIT）依赖真实Host/地形/旧活动与GPU数据。现阶段实际新区域玩家渲染验收0，不把网络夹具计作已迁地图。全线禁止部署和改集成/发布分支。
