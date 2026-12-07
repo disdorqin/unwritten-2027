@@ -23,6 +23,8 @@ export interface AbFrameSample {
   cpuUpdateMs: number;
   cpuRenderMs: number;
   gpuMs: number | null;
+  /** Actual submitted frame of the resolved GPU query, if known to the host. */
+  gpuFrame?: number | null;
   draws: number;
   triangles: number | null;
   vramBytes: number | null;
@@ -60,6 +62,7 @@ export function mapAbFrames(
   const seen = new Set<number>();
   const rejected: { frame: number; reason: string }[] = [];
   let accepted = 0;
+  const gpuResults = new Map<number, number>();
 
   for (const sample of samples) {
     const frame = sample?.frame;
@@ -88,7 +91,6 @@ export function mapAbFrames(
       frameMs: sample.frameMs,
       cpuUpdateMs: sample.cpuUpdateMs,
       cpuRenderMs: sample.cpuRenderMs,
-      gpuMs: finite(sample.gpuMs) ? sample.gpuMs : null,
       draws: finite(sample.draws) ? sample.draws : 0,
       triangles: finite(sample.triangles) ? sample.triangles : null,
       phase: options.phaseOf?.(sample) ?? 'active',
@@ -99,9 +101,14 @@ export function mapAbFrames(
       rejected.push({ frame, reason: 'frame-window-rejected' });
       continue;
     }
+    if (Number.isSafeInteger(sample.gpuFrame) && sample.gpuFrame! >= 0 &&
+        finite(sample.gpuMs) && sample.gpuMs > 0 && !gpuResults.has(sample.gpuFrame!)) {
+      gpuResults.set(sample.gpuFrame!, sample.gpuMs);
+    }
     accepted += 1;
   }
 
+  for (const [frame, ms] of gpuResults) window.ingestGpu(frame, ms);
   return { accepted, rejected, summary: window.summary() };
 }
 

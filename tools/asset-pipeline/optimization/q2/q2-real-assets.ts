@@ -9,9 +9,10 @@
  * draw/tri/upload/cold-first-turn evidence comes from the separate real
  * browser harness (q2-gpu-harness).
  */
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
-import { resolve, dirname, join } from 'node:path';
+import { resolve, dirname, join, posix } from 'node:path';
 import {
   readGlbFacts,
   glbFactsToChunkInput,
@@ -37,7 +38,13 @@ import {
   type HlodStateInput,
 } from '../../../../src/client/engine/rendering/q2/hlod-sse';
 
-const read = (p: string): Uint8Array => new Uint8Array(readFileSync(p));
+const C_PINNED_REF = 'c8531bf1c1537cbef12c19dbd521e3327c1fca2d';
+const read = (p: string): Uint8Array => {
+  if (p.startsWith(`${C_PINNED_REF}:`)) {
+    return new Uint8Array(execFileSync('git', ['show', p], { maxBuffer: 64 << 20 }));
+  }
+  return new Uint8Array(readFileSync(p));
+};
 const hash = (b: Uint8Array): string => createHash('sha256').update(b).digest('hex');
 
 export interface RealAssetEntry {
@@ -50,16 +57,46 @@ function factsFor(label: string, source: string): RealAssetEntry {
   return { label, source, facts: readGlbFacts(source, { readFile: read, hash }) };
 }
 
-function discoverNativeLighting(base: string): { dir: string; glb: string; png: string }[] {
-  const out: { dir: string; glb: string; png: string }[] = [];
-  if (!existsSync(base)) return out;
-  for (const dir of readdirSync(base)) {
-    const full = join(base, dir);
-    if (!statSync(full).isDirectory()) continue;
-    const files = readdirSync(full);
-    const glb = files.find((f) => f.endsWith('-uv2.glb'));
-    const png = files.find((f) => f.endsWith('-lightmap-linear.png'));
-    if (glb && png) out.push({ dir: full, glb: join(full, glb), png: join(full, png) });
+function discoverNativeLighting(base: string, q2Root: string): { dir: string; glb: string; png: string; pngExists: boolean }[] {
+  const out: { dir: string; glb: string; png: string; pngExists: boolean }[] = [];
+  if (existsSync(base)) {
+    for (const dir of readdirSync(base)) {
+      const full = join(base, dir);
+      if (!statSync(full).isDirectory()) continue;
+      const files = readdirSync(full);
+      const glb = files.find((f) => f.endsWith('-uv2.glb'));
+      const png = files.find((f) => f.endsWith('-lightmap-linear.png'));
+      if (glb && png) out.push({ dir: full, glb: join(full, glb), png: join(full, png), pngExists: true });
+    }
+    return out;
+  }
+  const treePrefix = 'public/models/world-v4/underground/native-lighting';
+  const listed = execFileSync('git', ['ls-tree', '-r', '--name-only', C_PINNED_REF, treePrefix], {
+    cwd: q2Root,
+    encoding: 'utf8',
+    maxBuffer: 16 << 20,
+  }).trim().split(/\r?\n/).filter(Boolean);
+  const byDir = new Map<string, { glbs: string[]; pngs: string[] }>();
+  for (const rel of listed) {
+    const dir = posix.dirname(rel);
+    const name = posix.basename(rel);
+    const entry = byDir.get(dir) ?? { glbs: [], pngs: [] };
+    if (name.endsWith('-uv2.glb')) entry.glbs.push(rel);
+    else if (name.endsWith('-lightmap-linear.png')) entry.pngs.push(rel);
+    byDir.set(dir, entry);
+  }
+  for (const [dir, entry] of byDir) {
+    for (const glbRel of entry.glbs) {
+      const stem = posix.basename(glbRel, '-uv2.glb');
+      const pngRel = entry.pngs.find((p) => posix.basename(p).startsWith(`${stem}-lightmap-linear.png`)) ?? entry.pngs[0];
+      if (!pngRel) continue;
+      out.push({
+        dir,
+        glb: `${C_PINNED_REF}:${glbRel}`,
+        png: `${C_PINNED_REF}:${pngRel}`,
+        pngExists: true,
+      });
+    }
   }
   return out;
 }
@@ -101,9 +138,9 @@ export function buildRealAssetReport(opts: {
     if (existsSync(p)) assets.push(factsFor(`forest-${name}`, p));
   }
 
-  // 3) Shared housing: C-line baked residential UV2 GLBs (first two real ones)
+  // 3) Shared housing: C-line baked residential UV2 GLBs (first three real ones)
   const lightingBase = resolve(opts.cRoot, 'public/models/world-v4/underground/native-lighting');
-  const sidecars = discoverNativeLighting(lightingBase);
+  const sidecars = discoverNativeLighting(lightingBase, q2);
   const housingDirs = sidecars.filter((s) => /dormitory|house|residence|canteen/i.test(s.dir));
   for (const s of housingDirs.slice(0, 3)) {
     assets.push(factsFor(`housing-${basenameOf(s.dir)}`, s.glb));
@@ -124,9 +161,9 @@ export function buildRealAssetReport(opts: {
 
   // Lightmap bindings from REAL sidecars + REAL TEXCOORD_1 GLBs.
   const bindings: ReturnType<typeof decideLightmapBinding>[] = [];
-  const pngCount = sidecars.reduce((n, s) => n + (existsSync(s.png) ? 1 : 0), 0);
+  const pngCount = sidecars.reduce((n, s) => n + (s.pngExists ? 1 : 0), 0);
   for (const s of sidecars) {
-    if (!existsSync(s.glb)) continue;
+    if (!s.glb.startsWith(`${C_PINNED_REF}:`) && !existsSync(s.glb)) continue;
     const facts = readGlbFacts(s.glb, { readFile: read, hash });
     if (!facts.hasUv2) continue;
     const input: LightmapBindingInput = {

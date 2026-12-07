@@ -3,3 +3,4 @@ export * from './frame-window';
 export * from './stage-window';
 export * from './capabilities';
 export * from './report';
+export * from './scenario-capture';

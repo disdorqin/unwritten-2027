@@ -49,6 +49,13 @@ test('dedupes frame indices (no double counting)', () => {
   assert.equal(result.rejected[0].reason, 'duplicate-frame');
 });
 
+test('asynchronous GPU results require the submitted frame identity across phase boundaries', () => {
+  const mapping = mapAbFrames([sample(1), { ...sample(2), gpuMs: 6000 },
+    { ...sample(3), gpuFrame: 1, gpuMs: 42 }], { phaseOf: f => f.frame === 1 ? 'loading' : 'active' });
+  assert.equal(mapping.summary.gpu.matched, 1);
+  assert.equal(mapping.summary.active.gpuMs, null);
+});
+
 test('phase mapping preserves AB loading/active phases', () => {
   const result = mapAbFrames([sample(1), sample(2)], {
     phaseOf: (s) => (s.frame === 1 ? 'loading' : 'active'),
