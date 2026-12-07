@@ -62,6 +62,7 @@ export class VerifiedTexturePool {
    if(u.origin!==location.origin||u.search||u.hash||!p||!p.uri.endsWith('.png'))throw Error('unverified external GLB image '+im.uri);
    unique.set(u.pathname,p);
   }
+  if(key.verifiedPins&&this.pins.size!==unique.size+1)throw Error('load-local GLB closure has unused pins');
   const urls=new Map<string,string>(),hashes=new Map<string,string>();
   let closed=false;
   const dispose=()=>{if(closed)return;closed=true;for(const u of urls.values())URL.revokeObjectURL(u);urls.clear();hashes.clear()};
