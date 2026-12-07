@@ -78,7 +78,9 @@ export class SupportResourceRegistry {
     private readonly support: SupportIndex,
     private readonly fetchSidecar: (uri: string, signal?: AbortSignal) => Promise<unknown>,
     private readonly maxIdleSidecars = 24,
-  ) {}
+  ) {
+    if (!Number.isSafeInteger(maxIdleSidecars) || maxIdleSidecars < 0) throw new RangeError('invalid S-only idle cache cap');
+  }
 
   async acquire(spec: SupportResourceSpec): Promise<SupportResourceLease> {
     if (!spec.assetId || !spec.revision || !spec.uri || !spec.domainId || !spec.chunkId || !spec.instanceId) {
@@ -262,6 +264,13 @@ export class SupportResourceRegistry {
 
   get activeLeaseCount(): number { return this.leases.size; }
   get parsedSidecarCount(): number { return this.parsed.size; }
+  /** Identity-accounting diagnostics, not decoded heap byte estimates. */
+  get cacheDiagnostics() {
+    return { parsed: this.parsed.size, referencedSources: this.sidecarRefs.size,
+      pendingSources: this.pendingSources.size, useEntries: this.sidecarUse.size,
+      pendingPlacements: this.pendingPlacements.size, activeLeases: this.leases.size,
+      bspSources: this.bspSources.size };
+  }
 
   private releaseSidecarRef(cacheKey: string): void {
     const refs = this.sidecarRefs.get(cacheKey) ?? 0;
@@ -283,6 +292,11 @@ export class SupportResourceRegistry {
     while (idle.length > this.maxIdleSidecars) {
       const key = idle.shift()!;
       this.parsed.delete(key); this.sidecarUse.delete(key);
+    }
+    // Rejected and final-consumer-aborted sources have no parsed cache row.
+    // Retaining their LRU stamp forever would bypass the idle cache cap.
+    for (const key of this.sidecarUse.keys()) {
+      if (!this.parsed.has(key) && !this.sidecarRefs.has(key) && !this.pendingSources.has(key)) this.sidecarUse.delete(key);
     }
   }
 }
