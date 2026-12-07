@@ -46,12 +46,20 @@ export class VerifiedTexturePool {
   * External dependencies must be separately pinned or preparation fails. */
  async prepare(key:LoadKey,signal:AbortSignal):Promise<PreparedImages|undefined>{
   const at=resolve(document.baseURI,key.uri),pin=this.pins.get(at.pathname);
-  if(at.origin!==location.origin||!pin||!pin.uri.endsWith('.glb'))return;
-  if(pin.sha256!==key.contentHash||pin.bytes!==key.byteLength)throw Error('verified GLB pin mismatch '+pin.uri);
+  if(at.origin!==location.origin||!pin||!(/\.(glb|gltf)$/.test(pin.uri)))return;
+  if(pin.sha256!==key.contentHash||pin.bytes!==key.byteLength)throw Error('verified visual pin mismatch '+pin.uri);
   const glb=await this.fetchPin(pin,signal),data=new DataView(glb);
-  if(glb.byteLength<20||data.getUint32(0,true)!==0x46546c67||data.getUint32(4,true)!==2||data.getUint32(8,true)!==glb.byteLength||data.getUint32(16,true)!==0x4e4f534a)throw Error('invalid verified GLB');
-  const jsonLength=data.getUint32(12,true);if(jsonLength>glb.byteLength-20)throw Error('invalid verified GLB JSON');
-  const doc=JSON.parse(new TextDecoder().decode(new Uint8Array(glb,20,jsonLength))) as Gltf;
+  let doc:Gltf;
+  if(pin.uri.endsWith('.gltf')){
+   // The JSON container must be self-contained or have separately pinned PNGs.
+   // PlayCanvas receives these same checked bytes, not a second URL fetch.
+   doc=JSON.parse(new TextDecoder().decode(glb)) as Gltf;
+   if((doc.buffers??[]).some(b=>!b.uri||!b.uri.startsWith('data:')))throw Error('unverified external glTF buffer');
+  }else{
+   if(glb.byteLength<20||data.getUint32(0,true)!==0x46546c67||data.getUint32(4,true)!==2||data.getUint32(8,true)!==glb.byteLength||data.getUint32(16,true)!==0x4e4f534a)throw Error('invalid verified GLB');
+   const jsonLength=data.getUint32(12,true);if(jsonLength>glb.byteLength-20)throw Error('invalid verified GLB JSON');
+   doc=JSON.parse(new TextDecoder().decode(new Uint8Array(glb,20,jsonLength))) as Gltf;
+  }
   const images=doc.images??[],used=new Set((doc.textures??[]).map(t=>t.source));
   if((doc.buffers??[]).some(b=>b.uri&&!b.uri.startsWith('data:')))throw Error('unverified external GLB buffer');
   const shareable=images.every((im,i)=>!!im.uri&&!im.uri.startsWith('data:')&&used.has(i))&&(doc.textures??[]).every(t=>!t.extensions&&Number.isInteger(t.source)&&t.source!>=0&&t.source!<images.length);

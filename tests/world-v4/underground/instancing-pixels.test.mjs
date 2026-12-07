@@ -1,7 +1,9 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {createServer} from 'node:http';import {readFile,stat} from 'node:fs/promises';
 import path from 'node:path';import {build} from 'esbuild';import {chromium} from 'playwright';
-async function withBrowser(run){
+import {createHash} from 'node:crypto';
+import {buildCompiledRegistry} from '../../../tools/asset-pipeline/export-legacy/compile-legacy-world.mjs';
+async function withBrowser(run,fixtures=new Map()){
  const code=(await build({entryPoints:['tests/world-v4/underground/instancing-pixels.browser.ts'],bundle:true,write:false,platform:'browser',format:'iife'})).outputFiles[0].text;
  const root=path.resolve('public'),missing=[];
  const server=createServer(async(req,res)=>{
@@ -10,6 +12,7 @@ async function withBrowser(run){
    if(u.pathname==='/'){res.setHeader('Content-Type','text/html');res.end('<!doctype html><html><body><script src="/test.js"></script></body></html>');return}
    if(u.pathname==='/test.js'){res.setHeader('Content-Type','text/javascript');res.end(code);return}
    if(u.pathname==='/favicon.ico'){res.statusCode=204;res.end();return}
+   const fixture=fixtures.get(u.pathname);if(fixture){res.setHeader('Content-Type',fixture.type);res.end(fixture.bytes);return}
    const file=path.resolve(root,'.'+decodeURIComponent(u.pathname));if(!file.startsWith(root+path.sep)||!(await stat(file)).isFile())throw Error('not file');
    res.setHeader('Content-Type',({'.png':'image/png','.json':'application/json','.glb':'model/gltf-binary'})[path.extname(file)]??'application/octet-stream');res.end(await readFile(file));
   }catch{missing.push(req.url);res.statusCode=404;res.end('not found')}
@@ -84,6 +87,22 @@ for(const domain of ['crystal','mine','mine-2','warrior-city','palace'])test('ac
  console.log('C_FULL_ROUTES '+JSON.stringify({...result,rows:result.rows.map(r=>[r.chunkId,r.id,r.pass,r.frames,r.metres,r.maxHeightError,r.nonflat,r.blocked]),failures:result.rows.filter(r=>!r.pass)}));
  assert.equal(result.rows.length,routes.length);assert.deepEqual(result.rows.filter(r=>!r.pass),[]);assert.equal(result.summary.blocked,0);assert.equal(result.after,0);assert.equal(result.summary.visible,result.counts.chunks);assert.deepEqual(missing,[]);
 }));
+test('actual WebGL2 D X02 pinned ridge walkway independent C review',{timeout:120000},async()=>{
+ const d=path.resolve('../window-d'),source='assets-source/world-v4/space/d18-x02-ridge-walkway-v1/',review='assets-source/world-v4/review-d6-pre/';
+ const verified=async(file,hash)=>{const bytes=await readFile(path.join(d,file));assert.equal(createHash('sha256').update(bytes).digest('hex'),hash);return bytes};
+ const variant=JSON.parse(await verified(source+'variant.json','0ff595a5bf6414420e51517d818d366cf0b412c79e9725063aa15c2cd991e223'));
+ assert.equal(variant.mountAllowed,false);assert.equal(variant.defaultSelection,null);assert.equal(variant.requiresTotalControlAndCReview,true);
+ const v=await verified('public'+variant.uri,variant.sha256),s=await verified(variant.sidecar,variant.sidecarSha256);
+ await verified(variant.design,variant.designSha256);
+ const receipt=JSON.parse(await readFile(path.join(d,review+'d18-x02-ridge-ab-compiler-receipt.json')));
+ assert.equal(receipt.mountAllowed,false);assert.deepEqual(receipt.chunk.instances[0].transform,variant.transform);
+ const compiled=buildCompiledRegistry([receipt.chunk],{assetRoot:d,publicRoot:path.join(d,'public/models'),sidecarRoot:d,sidecarBaseUrl:'/x02-fixture',includeCollisionIntegrity:true});
+ const asset=compiled.sharedAssets[variant.assetId];assert.equal(asset.visual.lods[0].sha256,variant.sha256);assert.equal(asset.collision.sha256,variant.sidecarSha256);
+ const pin={uri:variant.uri,sha256:variant.sha256,bytes:v.length,kind:'V'};
+ await withBrowser(async(page,missing)=>{
+  const result=await page.evaluate(([r,p])=>window.runX02Walkway(r,p),[compiled,pin]);console.log('C_X02_WALKWAY '+JSON.stringify(result));assert.equal(result.blocked,0);assert.equal(result.after,0);assert.equal(result.verified,1);assert.ok(result.metres>370);assert.deepEqual(missing,[]);
+ },new Map([[variant.uri,{bytes:v,type:'model/gltf+json'}],['/x02-fixture/'+variant.sidecar,{bytes:s,type:'application/json'}]]));
+});
 test('actual WebGL2 camp doors atomic dynamic V/S endpoints',{timeout:120000},()=>withBrowser(async(page,missing)=>{
  const source=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/registry-candidate.json','utf8'));
  const routes=source.regions.find(g=>g.group==='mine').rooms.filter(c=>/camp-(dormitory|canteen|tool-house|infirmary)$/.test(c.chunkId)).map(c=>({chunkId:c.chunkId,points:c.routes[0].worldPoints}));
