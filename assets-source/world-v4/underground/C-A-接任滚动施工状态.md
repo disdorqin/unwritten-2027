@@ -18,4 +18,10 @@
 ### C-A02 独立 S 资源缓存故障回收（本轮）
 修复 S-only Registry 在失败 fetch / 最后一消费者取消后遗留 LRU stamp 的无限增长风险，限制参数必须为非负安全整数，新增源/引用/在飞/租约/BSP 独立计数接口。64 个不同失败 URI 后解析缓存、引用、在飞及 LRU 元数据全部归零；8 个成功源在 2 项 idle cap 下只保留 2 个解析项和 2 个 stamp；与 D 固定真实 BSP cell/动态门 provider 回归合计 6/6 PASS、直接锁版 tsc PASS、git diff --check PASS。此处是资源身份计数，不是进程堆字节或显卡实测。
 
+### C-A02 固定 GLB 完整性闭环（续轮）
+全闭合选件真实 GLB 审计：898 个不同 V GLB（169 无纹理、729 外部 PNG）、2940 个外部 PNG 引用均有固定 pin，无外部 buffer。公共 verified-texture-pool/ContainerRegistry 原本在无可共享纹理时可能丢弃已核验 GLB，再走普通网络加载；缺失外部图像 pin 时亦可能降级。现固定 GLB 一律把已哈希核验字节交给实际 PC decoder，嵌入数据随 GLB 哈希覆盖，外部 buffer 或未知图像依赖明确拒绝；共享只在已验证适用材质路径生效，未固定旧资源保留原路径。真实 WebGL2 run-8770c133439e4f259f2cfd8407ea1f08 PASS（缺 pin 拒绝、无纹理真实 gate 解码、原像素精确、错误哈希、设备恢复、共享取消、实际 buffer/texture 归零）；全94 run-943eb494c26a4ec39a70d42eff4805b1 PASS（3533V/9017S、94可见帧、4420哈希核验、3152共享、峰值30898140B容器GPU估算、退出0）；两 run scratch_removed=true；直接锁版 tsc、diff check PASS。SwiftShader，非 RTX/mobile 性能认证；外部非 PNG 与外部 buffer 仍需独立适配后准入。
+
+### C-A03 HLOD/Meshopt/UV2 资源真实解码完整性（续轮）
+HLOD、Meshopt 及 UV2 替代资源原先先核验 GLB/PNG 再让 PC 重新下载；现在统一通过 ContainerRegistry 的单次加载局部固定闭包，直接消费核验后的原始字节及 blob 图像，不改全局纹理池，依赖 pin 进入物理缓存键，拒绝缺失/未知/冗余外部依赖。真实 WebGL2 run-8a6bfe5c60874bebb13ad51ec2fd83f7：Meshopt 原始/压缩 12组6视角逐像素一致，10,468,776→4,011,980B（仅 GLB）；缺 PNG pin、错误 PNG SHA、未配置 Meshopt decoder 三项真实拒绝，原322V/1027S及预算不变。UV2 静态照明实际采样、预算/取消、原像素恢复通过。HLOD 与实例化混合 7/12 组两策略和 6视角均通过，1920附近的原绘制总量（准确1919）→1126/807，退出0；3/3浏览器测试、tsc、diff check PASS，scratch_removed=true。仍非硬件GPU性能终验；外部图片字节尚未纳入现有 GLB/S 编码驻留预算。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。

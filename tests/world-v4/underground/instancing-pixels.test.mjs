@@ -42,7 +42,7 @@ test('actual WebGL2 Cosmos cross-face mixed LOD V/S atomicity',{timeout:120000},
 test('actual WebGL2 Meshopt HLOD decode and raw fallback',{timeout:120000},()=>withBrowser(async(page,missing)=>{
  const routes=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/first-item-mine-camp.json','utf8')).offline.routes;
  const result=await page.evaluate(route=>window.runMeshoptSet(route),routes[0].points);
- console.log('C_HLOD_MESHOPT '+JSON.stringify(result));assert.equal(result.decoderDenied,true);assert.equal(result.rawBytes,10468776);assert.equal(result.meshoptBytes,4011980);assert.ok(result.parity.every(p=>p.exact));assert.deepEqual(missing,[]);
+ console.log('C_HLOD_MESHOPT '+JSON.stringify(result));assert.equal(result.decoderDenied,true);assert.equal(result.closureRejects.length,2);assert.equal(result.rawBytes,10468776);assert.equal(result.meshoptBytes,4011980);assert.ok(result.parity.every(p=>p.exact));assert.deepEqual(missing,[]);
 }));
 test('actual WebGL2 offline UV2 lightmap binding and rollback',{timeout:90000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runLightmap());console.log('C_LIGHTMAP '+JSON.stringify(result));assert.equal(result.restored.exact,true);assert.equal(result.after,0);assert.deepEqual(missing,[]);
@@ -55,7 +55,7 @@ test('actual WebGL2 decoded resource budget and five reentries',{timeout:120000}
  const result=await page.evaluate(()=>window.runDecodedBudget());console.log('C_DECODED_BUDGET '+JSON.stringify(result));assert.equal(result.cycles.length,5);assert.equal(result.after.gpuEstimatedBytes,0);assert.deepEqual(missing,[]);
 }));
 test('actual WebGL2 verified texture sharing and device recovery',{timeout:120000},()=>withBrowser(async(page,missing)=>{
- const result=await page.evaluate(()=>window.runVerifiedTextures());console.log('C_TEXTURE_POOL '+JSON.stringify(result));assert.equal(result.restoredExact,true);assert.equal(result.poolAfter.references,0);assert.deepEqual(missing,[]);
+ const result=await page.evaluate(()=>window.runVerifiedTextures());console.log('C_TEXTURE_POOL '+JSON.stringify(result));assert.equal(result.restoredExact,true);assert.equal(result.missingPin,true);assert.equal(result.verifiedTextureless,true);assert.equal(result.poolAfter.references,0);assert.deepEqual(missing,[]);
 }));
 test('actual WebGL2 all 94 closed underground chunks texture ownership',{timeout:240000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runFullTextures());console.log('C_FULL_TEXTURES '+JSON.stringify(result));assert.equal(result.domains.reduce((n,d)=>n+d.mounted,0),94);assert.equal(result.domains.reduce((n,d)=>n+d.instances,0),3533);assert.equal(result.domains.reduce((n,d)=>n+d.visibleFrames,0),94);assert.equal(result.pool.references,0);assert.deepEqual(missing,[]);

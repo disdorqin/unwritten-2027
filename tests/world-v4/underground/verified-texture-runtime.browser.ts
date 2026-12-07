@@ -83,6 +83,24 @@ export async function runVerifiedTextures(){
   try{await bad.load(key)}catch(e){badHash=String(e).includes('integrity mismatch')}
   check(badHash&&bad.loadedCount===0&&bad.textureSharingDiagnostics!.references===0,'bad image hash did not fail closed');
   bad.clear();
+  // Removing a dependency pin must not silently switch to unverified PC loading.
+  const missing=new ContainerRegistry(app,0,0);
+  missing.enableVerifiedTextureSharing(envelope.resources.filter(p=>!p.uri.endsWith('/T_VKI_CaveRock_BC.png')));
+  let missingPin=false;
+  try{await missing.load(key)}catch(e){missingPin=String(e).includes('unverified external GLB image')}
+  check(missingPin&&missing.loadedCount===0&&missing.textureSharingDiagnostics!.references===0,'missing image pin fell back to network decode');
+  missing.clear();
+  // Textureless GLBs previously fetched verified bytes then discarded them.
+  // The bytes provided to the real decoder must now be those same bytes.
+  const plain=registry.sharedAssets!['uw.c.native-fusion.r4-return-station-rear-linked.shell.landing-gate'];
+  const plainLod=plain.visual.lods.find(l=>l.level===0)!;
+  const plainKey={assetId:plain.assetId,revision:plain.revision,level:0,uri:plainLod.uri,contentHash:plainLod.sha256,byteLength:plainLod.byteLength};
+  const plainBefore=d.containers.textureSharingDiagnostics!.verifiedResources;
+  const plainEntry=await d.containers.load(plainKey);
+  check(d.containers.acquire(plainKey),'verified textureless GLB not loaded');
+  const plainInstance=plainEntry.instantiate('verified-textureless-gate');
+  d.containers.disposeInstance(plainEntry,plainInstance);d.containers.release(plainKey);
+  check(d.containers.textureSharingDiagnostics!.verifiedResources===plainBefore+1,'textureless GLB verification count');
   let pinMismatch=false;
   try{await d.containers.load({...key,contentHash:'0'.repeat(64)})}catch(e){pinMismatch=String(e).includes('pin mismatch')}
   check(pinMismatch,'wrong GLB pin silently fell back');
@@ -100,6 +118,6 @@ export async function runVerifiedTextures(){
   d.containers.clear();
   const extraTextures=[...device.textures].filter(t=>!initialTextures.has(t)).length,extraBuffers=[...device.buffers].filter(b=>!initialBuffers.has(b)).length;
   check(extraTextures===0&&extraBuffers===0,'actual shared resources leaked '+JSON.stringify({extraTextures,extraBuffers}));
-  return {renderer,baseline,shared,sharedPool,both,poolBeforeExit,targetOnly,poolTarget,recovered,poolRecovered,restoredExact:true,badHash,pinMismatch,coalescedCancellation:true,after,poolAfter,extraTextures,extraBuffers};
+  return {renderer,baseline,shared,sharedPool,both,poolBeforeExit,targetOnly,poolTarget,recovered,poolRecovered,restoredExact:true,badHash,missingPin,verifiedTextureless:true,pinMismatch,coalescedCancellation:true,after,poolAfter,extraTextures,extraBuffers};
  }finally{app.destroy()}
 }

@@ -71,6 +71,9 @@ export interface LoadKey {
   byteLength?: number;
   /** Exact SHA-256 of the encoded resource. Enables physical-resource sharing. */
   contentHash?: string;
+  /** Optional load-local reviewed closure (e.g. an exact HLOD alternative).
+   * Included in the physical cache key; not a global pin registry mutation. */
+  verifiedPins?: readonly VerifiedVisualPin[];
   /** Resource identity scopes: decoder config, graphics backend, and device recovery epoch. */
   decoderGeneration?: string;
   backendGeneration?: string;
@@ -78,7 +81,8 @@ export interface LoadKey {
 }
 
 export function loadKeyOf(key: LoadKey): string {
-  const scope = [key.decoderGeneration ?? 'default', key.backendGeneration ?? 'default', key.deviceGeneration ?? 0];
+  const scope: unknown[] = [key.decoderGeneration ?? 'default', key.backendGeneration ?? 'default', key.deviceGeneration ?? 0];
+  if(key.verifiedPins)scope.push(key.verifiedPins.map(p=>JSON.stringify([p.uri,p.sha256,p.bytes,p.kind??'V'])).sort());
   if (key.contentHash && /^[a-f\d]{64}$/i.test(key.contentHash)) {
     // Physical GPU/container resources can be shared between logical assets
     // only for the same immutable URL+content and the same runtime generation.
@@ -328,6 +332,7 @@ export class ContainerRegistry {
    * asset is disposed and the promise rejects with LoadCancelledError.
    */
   load(key: LoadKey, options: { generation?: number; signal?: AbortSignal } = {}): Promise<LoadedContainer> {
+    key={...key, ...(key.verifiedPins?{verifiedPins:key.verifiedPins.map(p=>({...p}))}:{})};
     const id = loadKeyOf(key);
     const captured = options.generation ?? this.generation;
     const signal = options.signal;
@@ -355,12 +360,13 @@ export class ContainerRegistry {
       };
       const promise = new Promise<LoadedContainer>((resolve, reject) => {
       const attempt=String(++pcContainerAttempt),decodeUrl=ownedDecodeUrl(key.uri,attempt);
+      const verificationPool=key.verifiedPins?new VerifiedTexturePool(key.verifiedPins):this.texturePool;
       let imageIndex=0,verifiedInputs:PreparedImages|undefined,decodeStarted=false;
       const ownedSubassets=new Set<Asset>();let abandoned=false;
       // The pinned GLB parser consumes image.preprocess; Asset's public
       // declaration narrows its options to crossOrigin despite this hook.
       const parserOptions = { image: {preprocess:(image:{uri?:string})=>{
-        if(verifiedInputs){if(!image.uri)throw Error('verified GLB missing external image');image.uri=verifiedInputs.imageUrl(image.uri)}
+        if(verifiedInputs){if(image.uri&&!image.uri.startsWith('data:'))image.uri=verifiedInputs.imageUrl(image.uri)}
         else if(image.uri&&!/^(data:|blob:)/i.test(image.uri))image.uri=ownedDecodeUrl(image.uri,attempt+'-'+(++imageIndex));
       }}};
       const asset = new Asset(id, 'container', { url: decodeUrl }, undefined, parserOptions as unknown as ConstructorParameters<typeof Asset>[4]);
@@ -423,7 +429,7 @@ export class ContainerRegistry {
         if (!resource) { settled = true; record.settled = true; recordOutcome('failed'); this.releaseAssetLoadSlot(dispatch!); controller.signal.removeEventListener('abort', onAbort); disposeAsset(); finishVerified(false); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
         let footprint:DecodedContainerFootprint;
         try{
-          if(verifiedInputs)this.texturePool!.adopt(resource,verifiedInputs.hashes,key);
+          if(verifiedInputs?.shareable&&!key.verifiedPins)this.texturePool!.adopt(resource,verifiedInputs.hashes,key);
           footprint=inspectDecodedContainer(resource);
           if(!this.admitDecoded(footprint))throw Error('decoded static resource budget denied');
         }catch(e){
@@ -480,9 +486,10 @@ export class ContainerRegistry {
           if(settled||controller.signal.aborted){finishVerified(false);return}
           try{decodeStarted=true;this.app.assets.load(asset)}catch(error){decodeStarted=false;cancel(`asset ${key.assetId} load dispatch failed: ${String(error)}`)}
         };
-        if(!this.texturePool){decode();return}
-        void this.texturePool.prepare(key,controller.signal).then(inputs=>{
+        if(!verificationPool){decode();return}
+        void verificationPool.prepare(key,controller.signal).then(inputs=>{
           if(settled||controller.signal.aborted){inputs?.dispose();return}
+          if(key.verifiedPins&&!inputs)throw Error('load-local verified GLB pin missing');
           verifiedInputs=inputs;
           if(inputs){asset.file={url:decodeUrl,contents:inputs.glb};this.app.assets.on('add',trackSubasset)}
           decode();

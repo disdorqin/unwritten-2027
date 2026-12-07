@@ -26,7 +26,7 @@ import type { DomainPortalBinding } from './domain-portal-transfer';
 import {stageStaticInstancing,type InstancingLease,type InstancingStats} from '../rendering/static-instancing';
 import {WorldPartitionIndex,type PartitionManifest} from './world-partition';
 import {WorksetBudget,type WorksetBudgetLimits,type WorksetReservation,type WorksetResource} from './workset-budget';
-import {createHlodLease,verifyHlodBytes,validHlodHash,validHlodUri,type HlodGroup,type HlodLease,type OwnedHlodLease} from '../rendering/static-hlod';
+import {createHlodLease,validHlodHash,validHlodUri,type HlodGroup,type HlodLease,type OwnedHlodLease} from '../rendering/static-hlod';
 import {bindStaticLightmap,validateLightmapSpec,type LightmapGroup,type LightmapLease,type BoundLightmap} from '../rendering/static-lightmap';
 import {validateDynamicBlocker,type DynamicBlockerSpec,type DynamicBlockerState,type DynamicBlockerBinding} from './dynamic-blocker';
 
@@ -671,7 +671,8 @@ export class DomainLoader {
         ||asset.visual.lods.find(l=>l.level===0)?.sha256!==m.sourceSha256||stableRecord(inst.transform)!==stableRecord(m.transform))throw Error('HLOD member mismatch '+m.instanceId);
       children.push(visual);
     }
-    const key:LoadKey={assetId:'hlod:'+group.id,revision:group.sha256,level:0,uri:versionedResourceUrl(group.uri,group.sha256),contentHash:group.sha256,byteLength:group.bytes,...this.deps.resourceIdentity?.()};
+    const key:LoadKey={assetId:'hlod:'+group.id,revision:group.sha256,level:0,uri:versionedResourceUrl(group.uri,group.sha256),contentHash:group.sha256,byteLength:group.bytes,
+      verifiedPins:[{uri:group.uri,sha256:group.sha256,bytes:group.bytes,kind:'V'},...group.images.map(p=>({...p,kind:'V'}))],...this.deps.resourceIdentity?.()};
     const textureBytes=lighting?.lightmap.decodedTextureBytes??0;
     if(textureBytes+this.lightmapTextureBytes>(this.deps.maxLightmapTextureBytes??0)&&lighting)throw Error('lightmap decoded texture budget denied');
     const resources:WorksetResource[]=[{kind:'V',key:loadKeyOf(key),bytes:group.bytes}];
@@ -696,8 +697,8 @@ export class DomainLoader {
     const check=()=>{controller.signal.throwIfAborted();if(slot.mounted!==tier||slot.inFlight||resourceIdentity!==stableRecord(this.deps.resourceIdentity?.()??{}))throw Error('static replacement tier superseded')};
     controller.signal.addEventListener('abort',dispose,{once:true});
     try{
-      check();await verifyHlodBytes(group.uri,group.sha256,group.bytes,controller.signal);
-      for(const image of group.images)await verifyHlodBytes(image.uri,image.sha256,image.bytes,controller.signal);
+      // ContainerRegistry verifies the exact local closure and feeds those
+      // same GLB/image bytes into PlayCanvas; no verify-then-refetch gap.
       check();container=await this.deps.containers.load(key,{generation:this.deps.containers.currentGeneration,signal:controller.signal});
       check();
       if(!this.deps.containers.acquire(key))throw Error('HLOD lease unavailable');acquired=true;

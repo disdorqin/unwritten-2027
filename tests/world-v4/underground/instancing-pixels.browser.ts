@@ -304,6 +304,18 @@ async function runMeshoptSet(route:number[][]){
  const baseBytes=loader.worksetBudgetDiagnostics!.visualBytes,sourceS=support.size,sourceV=containers.residencyDiagnostics.liveInstances;
  try{
   const baseline=await at(views[0]);
+  const validGroup=raw.groups[0];
+  check(validGroup.images.length>0,'fixture missing external HLOD images');
+  const invalidGroups=[
+   {...validGroup,images:validGroup.images.slice(1)},
+   {...validGroup,images:validGroup.images.map((p,i)=>i===0?{...p,sha256:'0'.repeat(64)}:p)},
+  ];
+  const closureRejects:string[]=[];
+  for(const g of invalidGroups){
+   try{const invalid=await loader.prepareHlodGroup(g,warm);invalid.release()}catch(e){closureRejects.push(String(e))}
+  }
+  check(closureRejects.length===2&&closureRejects[0].includes('unverified external GLB image')&&closureRejects[1].includes('integrity mismatch'),'HLOD closure not enforced '+JSON.stringify(closureRejects));
+  check(support.size===sourceS&&containers.residencyDiagnostics.liveInstances===sourceV&&loader.worksetBudgetDiagnostics!.visualBytes===baseBytes,'HLOD closure refusal damaged source');
   let decoderDenied=false;
   try{const unsupported=await loader.prepareHlodGroup(compressed.groups[0],warm);unsupported.release()}catch{decoderDenied=true}
   check(decoderDenied,'compressed HLOD decoded without configured decoder');
@@ -330,7 +342,7 @@ async function runMeshoptSet(route:number[][]){
   const encoded=await variant(compressed);
   const parity=uncompressed.frames.map((f,i)=>({drawsRaw:f.draws,drawsMeshopt:encoded.frames[i].draws,exact:f.pixels.every((v,j)=>v===encoded.frames[i].pixels[j])}));
   check(parity.every(p=>p.exact&&p.drawsRaw===p.drawsMeshopt),'compressed actual pixels or draw count changed');
-  return {renderer,decoderDenied,sourceS,sourceV,rawBytes:uncompressed.extraBytes,meshoptBytes:encoded.extraBytes,stageMsRaw:uncompressed.stageMs,stageMsMeshopt:encoded.stageMs,parity};
+  return {renderer,decoderDenied,closureRejects,sourceS,sourceV,rawBytes:uncompressed.extraBytes,meshoptBytes:encoded.extraBytes,stageMsRaw:uncompressed.stageMs,stageMsMeshopt:encoded.stageMs,parity};
  }finally{workset.release();containers.clear();check(support.size===0&&loader.worksetBudgetDiagnostics!.reservations===0&&containers.residencyDiagnostics.liveInstances===0,'meshopt exit leaked');app.destroy()}
 }
 Object.assign(window,{runInstancingPixels:runPixels,runHlodSet,runDeviceRecovery,runCosmosGpu,runMeshoptSet,runLightmap,runHybridVisuals,runDecodedBudget,runVerifiedTextures,runFullTextures,runCampDoors});
