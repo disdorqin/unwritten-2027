@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {createHash} from 'node:crypto';
-import {createCP01PinnedJson,exactPinnedJson,cP01EnvelopeUri,cP01EnvelopeSha} from '../../src/server/c-p01-pinned-json.mjs';
+import {createCP01PinnedJson,createCFullPinnedJson,exactPinnedJson,cP01EnvelopeUri,cP01EnvelopeSha} from '../../src/server/c-p01-pinned-json.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 test('exact content pin admits LF checkout recovery only when bytes reproduce the frozen SHA',()=>{
  const original=Buffer.from('{"x":1}\n'),crlf=Buffer.from('{"x":1}\r\n');
@@ -24,4 +24,10 @@ test('actual C checkout yields all 69 pinned JSON resources with exact source id
  assert.equal(sha(raw),'7f5fb7b13a9ddbc4a41a1da607b45d26376c5ac7729831bd34beaa65f9d5883e');
  assert.equal(sha(compressed),'e6744106bf55f76ae31c7280eeadc161fa351fa52d8e921e7c26a7a6694c99d4');
  assert.equal(JSON.parse(compressed).uncompressedCompanionSha256,sha(raw));
+});
+test('full closed-r2 exact JSON closure and v3 pin',()=>{
+ const f=createCFullPinnedJson('public/models');assert.equal(f.size,799);
+ const e=JSON.parse(f.get('/models/world-v4/underground/runtime/c-full-closed-r2.envelope.json'));
+ for(const r of e.resources.filter(x=>x.kind==='S')){assert.equal(f.get(r.uri).length,r.bytes);assert.equal(sha(f.get(r.uri)),r.sha256);}
+ const p=JSON.parse(f.get('/models/world-v4/underground/runtime/c-full-closed-r2.partition-v3.json'));assert.equal(p.rooms.length,209);assert.equal(p.portals.length,178);assert.ok(p.portals.every(x=>x.authority==='none'&&x.prefetchOnly&&!x.transferAllowed));
 });

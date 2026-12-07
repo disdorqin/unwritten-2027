@@ -33,6 +33,7 @@ import { DomainLoader, type CompiledRegistry, type DomainLoadReport, type Prepar
 import { AdaptiveStreamingBudget, predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
 import { closedPreparationId, loadClosedPreparation, prepareClosedSelection } from './world/closed-candidate-intake';
+import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
 import { loadClosedHlod, preparePreferredClosedHlod } from './world/closed-hlod-intake';
 import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findReadyDomainPortal, exactPortalLanding, type DomainPortalBinding } from './world/domain-portal-transfer';
 import { MaterialFamilyRegistry } from './rendering/materials';
@@ -72,7 +73,7 @@ interface SliceState {
   shaderWarmup: ShaderWarmupResult | null;
   deviceRecovery: {phase:'ready'|'lost'|'rebuilding'|'failed';generation:number;expected:number;rebuilt:number;cancelledFresh:string[]};
   /** Explicit local closed-resource preparation; never an authority grant. */
-  closedPreparation?: {status: 'preparing' | 'prepared' | 'rejected'; result?: Awaited<ReturnType<typeof prepareClosedSelection>>; residual?: number; error?: string};
+  closedPreparation?: {status: 'preparing' | 'prepared' | 'rejected'; progress?:unknown; result?: Awaited<ReturnType<typeof prepareClosedSelection>>; residual?: number; error?: string};
 }
 
 const SPAWN = { east: 240, north: 470, height: 5.6 }; // pinewood floor region (real B sidecar support)
@@ -187,14 +188,21 @@ async function main(): Promise<void> {
     // Explicit diagnostic only: the reviewed pins must be configured before
     // the first decode. Legacy town resources are not in the shared pool.
     const textureDiagnostic=params.get('prepare')==='c-p01-textures';
+    const fullDiagnostic=params.get('prepare')==='c-full-closed';
+    let fullSelection:Awaited<ReturnType<typeof loadFullClosedUnderground>>|undefined;
     let textureSelection:Awaited<ReturnType<typeof loadClosedHlod>>|undefined,textureError:string|undefined;
     if(textureDiagnostic){
       try{textureSelection=await loadClosedHlod(AbortSignal.timeout(15_000),true);}
       catch(error){textureError=String(error);}
     }
-    const containers = new ContainerRegistry(host.app, textureSelection?0:12, textureSelection?0:64 * 1024 * 1024,
+    if(fullDiagnostic){
+      try{fullSelection=await loadFullClosedUnderground(AbortSignal.timeout(20_000));}
+      catch(error){textureError=String(error);}
+    }
+    const sharedSelection=fullSelection??textureSelection;
+    const containers = new ContainerRegistry(host.app, sharedSelection?0:12, sharedSelection?0:64 * 1024 * 1024,
       (task) => streaming.scheduleFrameTask(task));
-    if(textureSelection)containers.enableVerifiedTextureSharing(textureSelection.envelope.resources);
+    if(sharedSelection)containers.enableVerifiedTextureSharing(sharedSelection.envelope.resources);
     let deviceGeneration = 0;
     let deviceWasLost = false;
     let contextLost=false,disposed=false;
@@ -924,10 +932,18 @@ async function main(): Promise<void> {
       const controller = new AbortController();
       closedPreparationAbort=controller;
       host.deferCleanup(() => controller.abort());
-      const timeout = setTimeout(() => controller.abort(), 90_000);
+      const timeout = setTimeout(() => controller.abort(), fullDiagnostic?190_000:90_000);
       state.closedPreparation = {status:'preparing'};
       const endLoading = sampler.beginLoading();
       void (async () => {
+        if(fullDiagnostic){
+          if(!fullSelection)throw Error('full closed underground selection unavailable: '+textureError);
+          const result=await prepareFullClosedUnderground(loader,containers,support,fullSelection,controller.signal,progress=>{
+            if(state.closedPreparation?.status==='preparing')state.closedPreparation.progress=progress;
+          });
+          const residual=loader.report().chunks.filter(c=>fullSelection!.envelope.chunkIds.includes(c.chunkId)&&c.runtime.lod>=0).length;
+          state.closedPreparation={status:'prepared',result,residual};return;
+        }
         const shared=preparationId==='c-p01-textures';
         const compressed=preparationId==='c-p01-hlod-meshopt'||shared;
         if(shared&&!textureSelection)throw Error('verified texture selection unavailable: '+textureError);
@@ -947,7 +963,7 @@ async function main(): Promise<void> {
         const ids = new Set(candidate.chunks.map(c=>c.chunkId));
         const residual = loader.report().chunks.filter(c=>ids.has(c.chunkId)&&c.state==='mounted').length;
         state.closedPreparation={status:'prepared',result,residual};
-      })().catch(error=>{state.closedPreparation={status:'rejected',error:String(error)};})
+      })().catch(error=>{state.closedPreparation={status:'rejected',progress:state.closedPreparation?.progress,error:String(error)};})
         .finally(()=>{closedPreparationAbort=undefined;clearTimeout(timeout);endLoading();state.report=loader.report();renderDiag(state);});
     }
   } catch (err) {

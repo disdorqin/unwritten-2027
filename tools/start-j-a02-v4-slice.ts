@@ -4,7 +4,7 @@ import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createDP01ClosedPreparation } from '../src/server/d-p01-closed-preparation.mjs';
 import { createDP02ClosedPreparation } from '../src/server/d-p02-closed-preparation.mjs';
-import { createCP01PinnedJson } from '../src/server/c-p01-pinned-json.mjs';
+import { createCP01PinnedJson,createCFullPinnedJson } from '../src/server/c-p01-pinned-json.mjs';
 import { startPresence } from '../src/presence/start.js';
 import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
 
@@ -33,6 +33,7 @@ const modelsRoot = prepareEnabled ? await realpath(resolve(projectRoot, 'public/
 const dP01 = prepareEnabled ? createDP01ClosedPreparation(projectRoot) : undefined;
 const dP02 = prepareEnabled ? createDP02ClosedPreparation(projectRoot) : undefined;
 const cP01Json = modelsRoot ? createCP01PinnedJson(modelsRoot,true) : undefined;
+const cFullJson = modelsRoot&&process.env.UW4_CANDIDATE_FULL==='on' ? createCFullPinnedJson(modelsRoot) : undefined;
 
 const media: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
@@ -58,7 +59,7 @@ const server = await startPresence((req, res) => {
     res.writeHead(200, {'content-type':'application/json','cache-control':'no-store','content-length':dP02.bytes.length});
     res.end(req.method === 'HEAD' ? undefined : dP02.bytes);return;
   }
-  const canonical = cP01Json?.get(pathname);
+  const canonical = cFullJson?.get(pathname)??cP01Json?.get(pathname);
   if (canonical) {
     res.writeHead(200, {'content-type':'application/json', 'cache-control':'no-store', 'content-length':canonical.length});
     res.end(req.method === 'HEAD' ? undefined : canonical);

@@ -1,0 +1,143 @@
+{
+  "schema": "uw.d.c-full-closed.actual-host.v1",
+  "sourceC": "d5b2e140717f1b5e22041a7108af718a86549c1e",
+  "baseD": "7e4742c0cb818dbed2bf087e9c3dca3561d84ffb",
+  "envelopeSha256": "9a1f894376db386284c9ba7c24a411994099774fcd5151a9f32f640418bb08d8",
+  "partitionSha256": "640e959017865171048ca155bfcb2212548cdb30f171c886e36c448472953e35",
+  "run": "run-9bd6da043818442e950a1a02eb1cf6c4",
+  "status": "PASS",
+  "exit": 0,
+  "elapsedSeconds": 158.24,
+  "evidenceSha256": "2eec62c0ad9283ddda43c8924e799c0f5068a8aa28bd54f2aa8b8c96e1cf25cf",
+  "cleanup": "CLOSED",
+  "bytesReclaimed": 12678304,
+  "result": {
+    "actual": {
+      "preparation": {
+        "status": "prepared",
+        "result": {
+          "id": "c-full-closed",
+          "chunks": 94,
+          "instances": 3533,
+          "colliders": 959,
+          "blockers": 8058,
+          "probes": [],
+          "diagnostic": {
+            "domains": [
+              {
+                "domainId": "underground/crystal",
+                "chunks": 1,
+                "instances": 31,
+                "colliders": 5,
+                "blockers": 67,
+                "peakSharedTextures": 9,
+                "peakSharedBytes": 12582900,
+                "sharedHits": 34,
+                "batches": 1
+              },
+              {
+                "domainId": "underground/mine",
+                "chunks": 25,
+                "instances": 1716,
+                "colliders": 221,
+                "blockers": 2381,
+                "peakSharedTextures": 21,
+                "peakSharedBytes": 29360100,
+                "sharedHits": 831,
+                "batches": 5
+              },
+              {
+                "domainId": "underground/mine-2",
+                "chunks": 14,
+                "instances": 754,
+                "colliders": 127,
+                "blockers": 1518,
+                "peakSharedTextures": 15,
+                "peakSharedBytes": 20971500,
+                "sharedHits": 540,
+                "batches": 3
+              },
+              {
+                "domainId": "underground/palace",
+                "chunks": 18,
+                "instances": 392,
+                "colliders": 37,
+                "blockers": 1147,
+                "peakSharedTextures": 15,
+                "peakSharedBytes": 20971500,
+                "sharedHits": 465,
+                "batches": 3
+              },
+              {
+                "domainId": "underground/warrior-city",
+                "chunks": 36,
+                "instances": 640,
+                "colliders": 569,
+                "blockers": 2945,
+                "peakSharedTextures": 21,
+                "peakSharedBytes": 29360100,
+                "sharedHits": 1282,
+                "batches": 6
+              }
+            ],
+            "roomCenters": 209,
+            "portalHints": 78,
+            "partitionRooms": 209,
+            "partitionPortals": 178,
+            "unresolved": 4,
+            "supportZones": 14,
+            "doorStates": 13,
+            "texturePoolAfter": {
+              "textures": 0,
+              "references": 0,
+              "gpuEstimatedBytes": 0,
+              "hits": 3152,
+              "adopted": 275,
+              "verifiedResources": 4420
+            },
+            "scope": "full-closed-batched-host",
+            "simultaneousFullMap": false
+          },
+          "entryAllowed": false,
+          "authority": "none"
+        },
+        "residual": 0
+      },
+      "backend": "webgpu",
+      "domain": "town",
+      "revision": 0,
+      "pose": {
+        "east": 240,
+        "north": 470,
+        "height": 5.72,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "mounted": 0,
+      "partition": {
+        "chunks": 106,
+        "rooms": 209,
+        "portals": 178
+      },
+      "pool": {
+        "textures": 0,
+        "references": 0,
+        "gpuEstimatedBytes": 0,
+        "hits": 3152,
+        "adopted": 275,
+        "verifiedResources": 4420
+      }
+    },
+    "errors": [],
+    "httpErrors": []
+  },
+  "limits": [
+    "Same real D host/PlayCanvas application, explicitly isolated preparation-only Node, at most six candidate chunks simultaneously; no new player entry or authority.",
+    "C independently verified one nonempty frame per chunk; D verifies real resource mount and retirement, not per-chunk pixel parity.",
+    "Partition remains metadata only; unresolved portals not admitted. Four camp door states remain source-open.",
+    "Pool estimate not total actual GPU memory or FPS. Full-world normal host budgets remain unresolved."
+  ],
+  "entryAllowed": false,
+  "authority": "none"
+}

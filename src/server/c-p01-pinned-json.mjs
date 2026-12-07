@@ -39,3 +39,26 @@ export function createCP01PinnedJson(root,includeVerifiedHlod=false){
   }
   return files;
 }
+
+/** Explicit full C candidate closure, separate from the ordinary P01 route.
+ * Read exact canonical JSON; never bless a modified sidecar. */
+export function createCFullPinnedJson(root){
+  root=realpathSync(root);
+  const files=new Map();
+  const read=(uri,hash,bytes)=>{
+    if(!/^\/models\/world-v4\/underground\/[a-zA-Z0-9_./-]+\.json$/.test(uri)||uri.split('/').some(p=>p==='..'||p==='.'))throw Error('unapproved C-full JSON');
+    const p=realpathSync(resolve(root,uri.slice('/models/'.length)));
+    if(!p.startsWith(root+sep))throw Error('C-full path escape');
+    const canonical=exactPinnedJson(readFileSync(p),hash,bytes);
+    const old=files.get(uri);
+    if(old&&!old.equals(canonical))throw Error('conflicting C-full JSON pin');
+    files.set(uri,canonical);return JSON.parse(canonical);
+  };
+  const e=read('/models/world-v4/underground/runtime/c-full-closed-r2.envelope.json','9a1f894376db386284c9ba7c24a411994099774fcd5151a9f32f640418bb08d8',375079);
+  if(e.selectionId!=='c-full-closed-r2'||e.entryAllowed!==false||e.authority!=='none'||e.counts.chunks!==94||e.counts.instances!==3533||e.counts.resources!==1727)throw Error('C-full envelope scope mismatch');
+  read(e.registryUri,e.registrySha256,e.registryBytes);
+  for(const r of e.resources.filter(x=>x.kind==='S'))read(r.uri,r.sha256,r.bytes);
+  const partition=read('/models/world-v4/underground/runtime/c-full-closed-r2.partition-v3.json','640e959017865171048ca155bfcb2212548cdb30f171c886e36c448472953e35',233941);
+  if(partition.selectionId!==e.selectionId||partition.registrySha256!==e.registrySha256||partition.authority!=='none'||partition.rooms.length!==209||partition.portals.length!==178||partition.unresolved.length!==4||files.size!==799)throw Error('C-full partition closure mismatch');
+  return files;
+}
