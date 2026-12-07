@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "authority": "none",
+  "oldChunkHash": "d408fab903efb66401bb0d4f02f0faa2f8d9843da674b9d2cad24ee62bc324ed",
+  "origin": [
+    484,
+    72,
+    12
+  ],
+  "track": [
+    [
+      462.4,
+      49.95,
+      14.28
+    ],
+    [
+      462.4,
+      49.5,
+      14.27
+    ],
+    [
+      462.4,
+      48.4,
+      14.01
+    ],
+    [
+      462.4,
+      47.4,
+      13.73
+    ],
+    [
+      462.4,
+      46.2,
+      13.394
+    ],
+    [
+      462.4,
+      45,
+      13.058
+    ],
+    [
+      462.4,
+      43.8,
+      12.722
+    ],
+    [
+      462.4,
+      42.6,
+      12.386
+    ],
+    [
+      462.4,
+      41.55,
+      12.12
+    ],
+    [
+      462.4,
+      40.25,
+      12.12
+    ]
+  ],
+  "rows": [
+    {
+      "assetId": "uw.mirror-lake.ice-palace.forecourt.01",
+      "kind": "forecourt",
+      "sourceHash": "47a295cf0e55a2ac6d7162f4cdda54ecc9dc86bcb45118308a116de095c2f60b",
+      "vHash": "8791904ee328b94e4fb21d3f64626ba4b0c47a765fc656e3e0af6374dc09d08d",
+      "oldSidecarHash": "9d1b94444597ab903ee77606bd3fa50fa14a38dc24eb1467204cdf4548be725b",
+      "sidecarUri": "runtime/c-ice-palace-forecourt-r2.collision.json",
+      "sidecarSha256": "a207ccfd1b3b31d2bde46eb968417a571101c7bffc5608406e53d1a9c680bbb6",
+      "floors": 1,
+      "blockers": 100,
+      "ramps": 0,
+      "compiledPosition": [
+        484.00000026635826,
+        46,
+        13.100000002682208
+      ],
+      "sourceBoundsSize": [
+        48.00000053271651,
+        2.439999994635582,
+        14
+      ]
+    },
+    {
+      "assetId": "uw.mirror-lake.ice-palace.ice-slide.01",
+      "kind": "slide",
+      "sourceHash": "a29b6bf140641a4d4f910b467a751ba544d53ab3f7bba5d491fc33e4079a31ab",
+      "vHash": "640a2647dc8391c2c21d1702fe231c623ffc2197fbeda68560d4ea61c522c1de",
+      "oldSidecarHash": "31697caf072ad42fc2f8f1d98379f41df45db137f1e375b2d2765d0a84667297",
+      "sidecarUri": "runtime/c-ice-palace-slide-r2.collision.json",
+      "sidecarSha256": "b38bee5fa48d709ef28e30d303fb326c2e70c1e720cb63c0852cfa1e2e2431fc",
+      "floors": 13,
+      "blockers": 36,
+      "ramps": 8,
+      "compiledPosition": [
+        462.42999978363514,
+        45.17749984562397,
+        13.438750046305358
+      ],
+      "sourceBoundsSize": [
+        4.740000337362289,
+        2.9975001011043787,
+        10.744998961687088
+      ]
+    }
+  ],
+  "chunk": {
+    "schemaVersion": 1,
+    "chunkId": "ice-palace",
+    "domainId": "mirror-lake",
+    "bounds": {
+      "min": [
+        460,
+        39,
+        11.880000005364417
+      ],
+      "max": [
+        508.0000005327165,
+        53,
+        14.937500096857548
+      ]
+    },
+    "assets": [
+      {
+        "schemaVersion": 1,
+        "assetId": "uw.mirror-lake.ice-palace.forecourt.01",
+        "owner": "B/legacy-migration",
+        "revision": "8791904ee328b94e-frame-r2",
+        "kind": "repeated-static",
+        "source": {
+          "path": "tools/voxel-tavern/town-blockout/ice-palace-forecourt.ts",
+          "licenseId": "MIT",
+          "sourceRevision": "47a295cf0e55a2ac"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "glb/uw.mirror-lake.ice-palace.forecourt.01.glb"
+            }
+          ],
+          "materialFamily": "MeshLambertMaterial",
+          "bounds": {
+            "min": [
+              -24.000000266358256,
+              -7,
+              -1.219999997317791
+            ],
+            "max": [
+              24.000000266358256,
+              7,
+              1.2199999973177909
+            ]
+          }
+        },
+        "collision": {
+          "uri": "runtime/c-ice-palace-forecourt-r2.collision.json",
+          "supportRequired": true
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      {
+        "schemaVersion": 1,
+        "assetId": "uw.mirror-lake.ice-palace.ice-slide.01",
+        "owner": "B/legacy-migration",
+        "revision": "640a2647dc8391c2-frame-r2",
+        "kind": "repeated-static",
+        "source": {
+          "path": "tools/voxel-tavern/town-blockout/ice-palace-slide.ts",
+          "licenseId": "MIT",
+          "sourceRevision": "a29b6bf140641a4d"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "glb/uw.mirror-lake.ice-palace.ice-slide.01.glb"
+            }
+          ],
+          "materialFamily": "MeshLambertMaterial",
+          "bounds": {
+            "min": [
+              -2.3700001686811447,
+              -5.372499480843544,
+              -1.4987500505521894
+            ],
+            "max": [
+              2.3700001686811447,
+              5.372499480843544,
+              1.4987500505521894
+            ]
+          }
+        },
+        "collision": {
+          "uri": "runtime/c-ice-palace-slide-r2.collision.json",
+          "supportRequired": true
+        },
+        "anchors": [],
+        "dependencies": []
+      }
+    ],
+    "instances": [
+      {
+        "instanceId": "uw.mirror-lake.ice-palace.forecourt.01.i01",
+        "assetId": "uw.mirror-lake.ice-palace.forecourt.01",
+        "domainId": "mirror-lake",
+        "chunkId": "ice-palace",
+        "transform": {
+          "position": [
+            484.00000026635826,
+            46,
+            13.100000002682208
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "instanceId": "uw.mirror-lake.ice-palace.ice-slide.01.i01",
+        "assetId": "uw.mirror-lake.ice-palace.ice-slide.01",
+        "domainId": "mirror-lake",
+        "chunkId": "ice-palace",
+        "transform": {
+          "position": [
+            462.42999978363514,
+            45.17749984562397,
+            13.438750046305358
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ]
+  }
+}

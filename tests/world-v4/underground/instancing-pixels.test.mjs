@@ -128,6 +128,15 @@ test('actual WebGL2 legacy mirror lake frame correction and tiger approach',{tim
  for(const a of [asset,Object.values(oldRegistry.sharedAssets)[0]]){const bytes=await readFile(path.join(root,a.collision.uri));assert.equal(createHash('sha256').update(bytes).digest('hex'),a.collision.sha256);fixtures.set('/models/legacy-fixture/'+a.collision.uri,{bytes,type:'application/json'})}
  await withBrowser(async(page,missing)=>{const result=await page.evaluate(([r,o,p])=>window.runMirrorLake(r,o,p),[registry,oldRegistry,pin]);console.log('C_MIRROR_LAKE '+JSON.stringify(result));assert.equal(result.blocked,0);assert.equal(result.after,0);assert.equal(result.visualExact,true);assert.deepEqual(missing,[])},fixtures);
 });
+test('actual WebGL2 legacy ice palace forecourt and slide source frame',{timeout:180000},async()=>{
+ const root=path.resolve('assets-source/world-v4/legacy'),review=JSON.parse(await readFile(path.join(root,'runtime/c-ice-palace-frame-r2.review.json'),'utf8'));
+ const registry=buildCompiledRegistry([review.chunk],{assetRoot:root,publicRoot:root,sidecarRoot:root,includeCollisionIntegrity:true,sidecarBaseUrl:'/models/legacy-fixture'}),fixtures=new Map(),pins=[];
+ for(const a of Object.values(registry.sharedAssets)){const row=review.rows.find(r=>r.assetId===a.assetId),l=a.visual.lods[0],v=await readFile(path.join(root,l.uri)),s=await readFile(path.join(root,a.collision.uri));
+ assert.equal(l.sha256,row.vHash);assert.equal(a.collision.sha256,row.sidecarSha256);
+ const uri='/models/legacy-fixture/'+l.uri;pins.push({uri,sha256:l.sha256,bytes:v.length,kind:'V'});fixtures.set(uri,{bytes:v,type:'model/gltf-binary'});fixtures.set('/models/legacy-fixture/'+a.collision.uri,{bytes:s,type:'application/json'});
+ }
+ await withBrowser(async(page,missing)=>{const result=await page.evaluate(([r,p,t])=>window.runIcePalace(r,p,t),[registry,pins,review.track]);console.log('C_ICE_PALACE '+JSON.stringify(result));assert.equal(result.blocked,0);assert.equal(result.after,0);assert.deepEqual(missing,[])},fixtures);
+});
 test('actual WebGL2 camp doors atomic dynamic V/S endpoints',{timeout:120000},()=>withBrowser(async(page,missing)=>{
  const source=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/registry-candidate.json','utf8'));
  const routes=source.regions.find(g=>g.group==='mine').rooms.filter(c=>/camp-(dormitory|canteen|tool-house|infirmary)$/.test(c.chunkId)).map(c=>({chunkId:c.chunkId,points:c.routes[0].worldPoints}));
