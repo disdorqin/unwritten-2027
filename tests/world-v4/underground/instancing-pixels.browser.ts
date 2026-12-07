@@ -1,4 +1,5 @@
 import {runCosmosGpu} from './cosmos-gpu-runtime.browser';
+import {runLightmap} from './lightmap-runtime.browser';
 import {Application,Color,Entity,createGraphicsDevice,DEVICETYPE_WEBGL2,Vec3,type RenderComponent} from 'playcanvas';
 import {DomainLoader} from '../../../src/client/engine/world/domain-loader';
 import {loadCandidateRegistry,loadCandidateHlod} from '../../../src/client/engine/world/candidate-registry';
@@ -327,4 +328,4 @@ async function runMeshoptSet(route:number[][]){
   return {renderer,decoderDenied,sourceS,sourceV,rawBytes:uncompressed.extraBytes,meshoptBytes:encoded.extraBytes,stageMsRaw:uncompressed.stageMs,stageMsMeshopt:encoded.stageMs,parity};
  }finally{workset.release();containers.clear();check(support.size===0&&loader.worksetBudgetDiagnostics!.reservations===0&&containers.residencyDiagnostics.liveInstances===0,'meshopt exit leaked');app.destroy()}
 }
-Object.assign(window,{runInstancingPixels:runPixels,runHlodSet,runDeviceRecovery,runCosmosGpu,runMeshoptSet});
+Object.assign(window,{runInstancingPixels:runPixels,runHlodSet,runDeviceRecovery,runCosmosGpu,runMeshoptSet,runLightmap});
