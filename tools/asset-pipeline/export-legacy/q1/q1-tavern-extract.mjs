@@ -117,7 +117,9 @@ function deriveCollision(collision) {
     width: round(gapMaxX - gapMinX),
     height: round(doorHeadY - mainFloor.max[1]),
     headENH: [round((gapMinX + gapMaxX) / 2), round(225), round(doorHeadY)],
-    outwardNormalENH: [0, 0, -1],
+    // ENH axes are [east, north, height]; the front wall at THREE z=-225
+    // opens outward toward decreasing north, not along the height axis.
+    outwardNormalENH: [0, -1, 0],
     derivedFrom: 'front-wall collider gap at THREE z=-225, y 16.9..19.6',
   };
   const interior = {

@@ -289,6 +289,7 @@ test('J-A01 POLL fallback: WS loss -> real poll join/flush body format', async (
           { status: 200, headers: { 'content-type': 'application/json' } });
       }
       if (path === '/presence/poll') {
+        time += 7; // deterministic successful transport RTT fixture
         polls.push(String(init?.body ?? ''));
         return new Response(JSON.stringify({ messages: [] }), { status: 200, headers: { 'content-type': 'application/json' } });
       }
@@ -305,6 +306,9 @@ test('J-A01 POLL fallback: WS loss -> real poll join/flush body format', async (
   client.sample(true, 3, 4, 1, 0);
   client.update(0.5); // 2 Hz poll cadence -> pendingState armed
   await new Promise(r => setTimeout(r, pollIntervalMs + 120)); // real 2 Hz interval flush
+  assert.ok(client.networkDiagnostics.pollRttMs.samples >= 1);
+  assert.equal(client.networkDiagnostics.pollRttMs.p50, 7);
+  assert.equal(client.networkDiagnostics.transport, 'poll');
   client.close();
   assert.ok(polls.length >= 1, `polls=${polls.length}`);
   const body = JSON.parse(polls.at(-1)!) as { state?: string };
@@ -350,6 +354,25 @@ test('A21 server-accepted transfer updates the active domain, revision, and serv
   assert.equal((await backPromise).kind, 'accepted');
   assert.equal(h.client.currentDomain, 'town');
   assert.equal(h.client.domainRevisionValue, 2);
+  h.client.close();
+});
+
+test('A21 stale accepted revision resolves as rejection without mutating domain state', async () => {
+  const h = await joinedHarness();
+  const first = h.client.requestWorldDomainTransfer('mountain');
+  const firstRequest = JSON.parse(h.socket.sent.at(-1) as string) as { requestId: string };
+  h.socket.deliver(JSON.stringify({ type: 'world-domain-transfer-result', kind: 'accepted', requestId: firstRequest.requestId,
+    domain: 'mountain', revision: 1, landing: { east: 12, north: 34, height: -5, yaw: 1.25 } }));
+  assert.equal((await first).kind, 'accepted');
+
+  const second = h.client.requestWorldDomainTransfer('town');
+  const secondRequest = JSON.parse(h.socket.sent.at(-1) as string) as { requestId: string };
+  h.socket.deliver(JSON.stringify({ type: 'world-domain-transfer-result', kind: 'accepted', requestId: secondRequest.requestId,
+    domain: 'town', revision: 1, landing: { east: 90, north: 90, height: 2, yaw: 0 } }));
+  assert.deepEqual(await second, { kind: 'rejected', requestId: secondRequest.requestId, reason: 'invalid-accepted-result' });
+  assert.equal(h.client.currentDomain, 'mountain');
+  assert.equal(h.client.domainRevisionValue, 1);
+  assert.deepEqual(h.rejections.at(-1), { kind: 'world-domain-transfer-result', reason: 'invalid-accepted-result' });
   h.client.close();
 });
 

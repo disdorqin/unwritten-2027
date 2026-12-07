@@ -73,6 +73,24 @@ export function validateChunk(chunk: ChunkManifest): ValidationReport {
   if (!chunk.chunkId || !chunk.domainId) err('chunkId/domainId', 'required');
   if (!validBounds(chunk.bounds)) err('bounds', 'invalid (finite min<=max required)');
 
+  const portalIds = new Set<string>();
+  for (const [i, portal] of (chunk.portals ?? []).entries()) {
+    const p = `portals/${i}`;
+    if (!portal.id || portalIds.has(portal.id)) err(p, 'portal id required and unique within its chunk');
+    portalIds.add(portal.id);
+    if (!portal.toDomain || portal.toDomain === chunk.domainId) err(`${p}.toDomain`, 'must name a different target domain');
+    if (!Number.isFinite(portal.radius) || portal.radius <= 0) err(`${p}.radius`, 'must be a positive finite trigger radius');
+    for (const [anchorName, anchor] of [['source', portal.source], ['target', portal.target]] as const) {
+      if (!isFiniteVec3(anchor?.position)) err(`${p}.${anchorName}.position`, 'must be finite [e,n,h]');
+      for (const scopeName of ['frameId', 'roomId', 'layerId'] as const) {
+        const scope = anchor?.[scopeName];
+        if (scope !== undefined && (typeof scope !== 'string' || !scope.trim())) {
+          err(`${p}.${anchorName}.${scopeName}`, 'must be a non-empty string when present');
+        }
+      }
+    }
+  }
+
   const byKind: Partial<Record<AssetKind, number>> = {};
   const assetIds = new Set<string>();
   for (const asset of chunk.assets ?? []) {

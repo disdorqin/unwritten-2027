@@ -39,6 +39,10 @@ function fixture(tweak = () => {}) {
 
 test('compiler deduplicates identical shared definitions and resolves independent roots', (t) => {
   const f = fixture(); t.after(() => rmSync(f.temp, { recursive: true, force: true }));
+  f.chunkA.frameId = 'tower-frame'; f.chunkA.roomId = 'upper-room'; f.chunkA.layerId = 'L2';
+  f.chunkA.portals = [{ id: 'tower-to-sky', toDomain: 'sky', radius: 1.5,
+    source: { position: [1, 2, 3], frameId: 'tower-frame', roomId: 'upper-room', layerId: 'L2' },
+    target: { position: [10, 20, 30], frameId: 'sky-frame', roomId: 'landing', layerId: 'upper' } }];
   const registry = buildCompiledRegistry([f.chunkA, f.chunkB], {
     assetRoot: f.temp, publicRoot: f.publicRoot, sidecarRoot: f.sidecarRoot, sidecarBaseUrl: '/c-collision/',
   });
@@ -48,7 +52,22 @@ test('compiler deduplicates identical shared definitions and resolves independen
   assert.equal(registry.sharedAssetDigests['uw.fixture.shared'].length, 64);
   assert.equal(registry.sharedAssets['uw.fixture.shared'].visual.lods[0].byteLength,
     Buffer.byteLength('glTF fixture'), 'compiler records exact encoded visual resource bytes');
+  assert.match(registry.sharedAssets['uw.fixture.shared'].visual.lods[0].sha256, /^[a-f\d]{64}$/,
+    'compiler emits a per-LOD physical content hash');
   assert.equal(registry.sidecarBaseUrl, '/c-collision/');
+  assert.deepEqual([registry.chunks[0].frameId, registry.chunks[0].roomId, registry.chunks[0].layerId],
+    ['tower-frame', 'upper-room', 'L2'], 'compiled spatial scope survives metadata-only indexing');
+  assert.deepEqual(registry.chunks[0].portals, f.chunkA.portals,
+    'the compiler retains canonical source/target portal anchors and their spatial scope');
+});
+
+test('compiler rejects malformed portal anchors and radius', (t) => {
+  const f = fixture(); t.after(() => rmSync(f.temp, { recursive: true, force: true }));
+  f.chunkA.portals = [{ id: 'broken', toDomain: 'other', radius: 0,
+    source: { position: [0, 0, Number.NaN] }, target: { position: [1, 2, 3] } }];
+  assert.throws(() => buildCompiledRegistry([f.chunkA], {
+    assetRoot: f.temp, publicRoot: f.publicRoot, sidecarRoot: f.sidecarRoot,
+  }), /invalid chunk/);
 });
 
 test('compiler fails closed on mismatched shared revision and root escape, and fingerprints resource bytes', (t) => {

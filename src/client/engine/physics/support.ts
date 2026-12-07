@@ -220,6 +220,14 @@ export interface TraversalGate {
   bottomH: number; topH: number;
 }
 
+export interface SupportDiagnostics {
+  colliders: number;
+  walkableColliders: number;
+  blockers: number;
+  analyticSurfaces: number;
+  traversalGates: number;
+}
+
 /**
  * Client-side support index. Insert colliders from the asset sidecar (not from
  * the rendered mesh); query returns the highest walkable surface at/below the
@@ -261,6 +269,24 @@ export class SupportIndex {
 
   insert(collider: SupportCollider): void {
     if (!collider.canonicalId) throw new Error('canonicalId required');
+    const existing = this.index.value(collider.id);
+    if (existing && (existing.canonicalId !== collider.canonicalId
+      || existing.sourceCanonicalId !== collider.sourceCanonicalId
+      || existing.domainId !== collider.domainId
+      || existing.chunkId !== collider.chunkId
+      || existing.instanceId !== collider.instanceId
+      || existing.roomId !== collider.roomId
+      || existing.layerId !== collider.layerId)) {
+      // IDs are lease identities, not last-writer-wins slots. A dynamic state
+      // update may replace geometry only when it is still the same placement
+      // and semantic source; otherwise one domain's unload could erase another
+      // owner's support or blocker.
+      throw new Error(`support collider identity conflict: ${collider.id}`);
+    }
+    const canonicalOwner = this.byCanonical.get(collider.canonicalId);
+    if (canonicalOwner && canonicalOwner.id !== collider.id) {
+      throw new Error(`support canonical identity conflict: ${collider.canonicalId}`);
+    }
     this.remove(collider.id);
     this.byCanonical.set(collider.canonicalId, collider);
     if (collider.sourceCanonicalId) {
@@ -284,6 +310,14 @@ export class SupportIndex {
     return this.index.remove(id);
   }
   get size(): number { return this.index.size; }
+  /** Exact logical counts for local diagnostics; no geometry or player data is exposed. */
+  get diagnostics(): SupportDiagnostics {
+    let walkableColliders = 0;
+    for (const collider of this.byCanonical.values()) if (collider.walkable) walkableColliders++;
+    return { colliders: this.index.size, walkableColliders,
+      blockers: this.index.size - walkableColliders, analyticSurfaces: this.surfaces.size,
+      traversalGates: this.traversalGates.size };
+  }
 
   /** Register a source-backed continuous S surface. The returned idempotent
    * lease removes only this provider, so stale unloads cannot remove a newer
@@ -402,14 +436,30 @@ export class SupportIndex {
   }
 
   /** Read-only diagnostics for the exact registered coverage gates intersecting a body query. */
-  bodyBlockingTraversalGates(q: { east: number; north: number; radius: number; standH: number; bodyHeight?: number }): TraversalGate[] {
+  bodyBlockingTraversalGates(q: { east: number; north: number; radius: number; standH: number; bodyHeight?: number;
+    domainId?: string; roomId?: string; layerId?: string }): TraversalGate[] {
     const body = q.bodyHeight ?? 1.8;
+    // Chunk AABBs can overlap heavily (for example a broad terrain chunk and
+    // a localized landmark chunk). An unloaded chunk's fail-closed gate must
+    // not erase independently leased S that already certifies the exact
+    // candidate point. Only clear the gate when the centre has real indexed S
+    // within the same ordinary step envelope used by locomotion; nearby/peri-
+    // capsule support or a deep fall is not enough to open an uncertified gap.
     const out: TraversalGate[] = [];
     for (const gate of this.traversalGates.values()) {
       const vertical = gate.topH > q.standH + 0.025 && gate.bottomH < q.standH + body - 0.025;
       const horizontal = q.east + q.radius > gate.west && q.east - q.radius < gate.east
         && q.north + q.radius > gate.south && q.north - q.radius < gate.north;
-      if (vertical && horizontal) out.push(gate);
+      if (!vertical || !horizontal) continue;
+      const gateChunkId = gate.id.startsWith('domain-loader:') ? gate.id.slice('domain-loader:'.length) : undefined;
+      const support = q.domainId ? this.query({ east: q.east, north: q.north,
+        heightH: q.standH + 0.43, maxDrop: 0.89, domainId: q.domainId, roomId: q.roomId, layerId: q.layerId }) : null;
+      // Broad legacy chunk bounds can overlap. A different, exact mounted S
+      // chunk may certify this point; that must not be shadowed by an unrelated
+      // unloaded chunk's AABB gate. S owned by the gated chunk itself cannot
+      // mask its incomplete-coverage gate.
+      if (gateChunkId && support && support.domainId === q.domainId && support.chunkId && support.chunkId !== gateChunkId) continue;
+      out.push(gate);
     }
     return out;
   }

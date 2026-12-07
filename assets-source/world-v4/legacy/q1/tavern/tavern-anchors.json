@@ -129,8 +129,8 @@
       ],
       "outwardNormalENH": [
         0,
-        0,
-        -1
+        -1,
+        0
       ],
       "derivedFrom": "front-wall collider gap at THREE z=-225, y 16.9..19.6"
     },

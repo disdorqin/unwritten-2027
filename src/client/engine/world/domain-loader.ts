@@ -16,17 +16,19 @@
  */
 import { Entity, type Application } from 'playcanvas';
 import { chunkBoundsToFootprint, enToRender, quatToRender } from '../../../shared/world-v4/coordinates';
-import type { Bounds, Quat, Transform, Vec3 } from '../../../shared/world-v4/schema';
+import type { Bounds, DomainPortalSpec, Quat, Transform, Vec3 } from '../../../shared/world-v4/schema';
 import { ChunkStreamPlanner, type ResidencyPlan } from './streaming';
 import { SupportIndex, type SupportCollider, type SupportSurfaceProvider } from '../physics/support';
 import { isUnresolvedUri, parseCollisionSidecar, toSupportColliders, type CollisionSidecar, type ResolvedSupport } from '../physics/collision-sidecar';
-import { ContainerRegistry, createSemanticRoot, LoadCancelledError, type LoadedContainer } from '../assets/registry';
+import { ContainerRegistry, createSemanticRoot, LoadCancelledError, loadKeyOf,
+  type LoadedContainer, type LoadKey } from '../assets/registry';
+import type { DomainPortalBinding } from './domain-portal-transfer';
 
 export interface CompiledAsset {
   assetId: string;
   kind: string;
   revision: string;
-  visual: { lods: Array<{ level: number; uri: string; byteLength?: number }>; materialFamily: string; bounds?: Bounds };
+  visual: { lods: Array<{ level: number; uri: string; byteLength?: number; sha256?: string }>; materialFamily: string; bounds?: Bounds };
   collision: { uri: string; supportRequired: boolean };
   anchors?: Array<{ id: string; position: Vec3 }>;
   stateBinding?: string;
@@ -44,7 +46,13 @@ export interface CompiledInstance {
 export interface CompiledChunk {
   chunkId: string;
   domainId: string;
+  /** Registry-local collision resource root, retained per indexed chunk. */
+  sidecarBaseUrl?: string | null;
   bounds: Bounds;
+  frameId?: string;
+  roomId?: string;
+  layerId?: string;
+  portals?: DomainPortalSpec[];
   assets?: CompiledAsset[];
   assetIds?: string[];
   instances: CompiledInstance[];
@@ -58,10 +66,13 @@ export interface CompiledRegistry {
   sidecarBaseUrl?: string | null;
 }
 
+export interface DomainSpatialScope { frameId?: string; roomId?: string; layerId?: string }
+
 export type ChunkState = 'indexed' | 'loading' | 'mounted' | 'blocked' | 'failed' | 'unloaded';
 
 export interface ChunkRuntime {
   chunkId: string;
+  domainId: string;
   state: ChunkState;
   /** Structural counts come from the manifest; runtime counts are real scene facts. */
   structural: { assets: number; instances: number };
@@ -87,7 +98,7 @@ export interface DomainLoaderDeps {
   /** Optional independent relative URI base for collision/S resources. */
   sidecarBaseUrl?: string;
   /** Fetch a sidecar by manifest URI; injected for tests / custom transports. */
-  fetchSidecar?: (uri: string) => Promise<unknown>;
+  fetchSidecar?: (uri: string, baseUrl?: string) => Promise<unknown>;
   /** Highest visual LOD level we are willing to build (default 2). */
   maxLod?: number;
   /** Yield when staging a large chunk so scene commits are bounded per frame. */
@@ -96,13 +107,15 @@ export interface DomainLoaderDeps {
   /** Optional frame-budgeted PlayCanvas entity instantiation stage. */
   scheduleVisualInstance?: (task: { id: string; priority: number; bytes: number; estimatedMs: number;
     signal: AbortSignal; run: () => Entity }) => Promise<Entity>;
+  /** Actual runtime identity context; bumped on decoder/backend/device generation changes. */
+  resourceIdentity?: () => Pick<LoadKey, 'decoderGeneration' | 'backendGeneration' | 'deviceGeneration'>;
 }
 
 export interface DomainStreamRequest {
   activeDomains?: ReadonlySet<string>;
-  /** Current/predicted feet for each active or transition domain. */
-  domainFeet?: ReadonlyMap<string, { east: number; north: number }>;
-  predictedFeet?: ReadonlyArray<{ domainId: string; east: number; north: number }>;
+  /** Current/predicted E/N/H feet plus optional canonical frame/room/layer scope. */
+  domainFeet?: ReadonlyMap<string, { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }>;
+  predictedFeet?: ReadonlyArray<{ domainId: string; east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }>;
   protectedChunkIds?: ReadonlySet<string>;
 }
 
@@ -116,6 +129,14 @@ interface StagedTier {
   surfaceLeases: Array<() => void>;
   loads: Array<{ key: Parameters<ContainerRegistry['load']>[0]; entry: LoadedContainer; visual: Entity }>;
 }
+
+interface SidecarCacheEntry {
+  promise: Promise<CollisionSidecar>;
+  /** Pending fetches are never evicted; the cap applies once values are reusable. */
+  settled: boolean;
+}
+
+const MAX_RESOLVED_SIDECAR_CACHE_ENTRIES = 64;
 
 interface ChunkSlot {
   chunk: CompiledChunk & { assets: CompiledAsset[] };
@@ -137,6 +158,27 @@ function joinUrl(base: string, uri: string): string {
   return `${base.replace(/\/$/, '')}/${uri.replace(/^\//, '')}`;
 }
 
+function versionedResourceUrl(uri: string, contentHash?: string): string {
+  if (!contentHash || !/^[a-f\d]{64}$/i.test(contentHash)) return uri;
+  const hashAt = uri.indexOf('#');
+  const resource = hashAt < 0 ? uri : uri.slice(0, hashAt);
+  const fragment = hashAt < 0 ? '' : uri.slice(hashAt);
+  const queryAt = resource.indexOf('?');
+  const path = queryAt < 0 ? resource : resource.slice(0, queryAt);
+  const query = new URLSearchParams(queryAt < 0 ? '' : resource.slice(queryAt + 1));
+  query.set('v', contentHash.toLowerCase());
+  return `${path}?${query.toString()}${fragment}`;
+}
+
+function stableRecord(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(stableRecord).join(',')}]`;
+  if (value && typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+    return `{${Object.keys(record).sort().map((key) => `${JSON.stringify(key)}:${stableRecord(record[key])}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+
 /** Tier -> desired visual LOD. Near is always full detail. */
 function tierToLod(tier: ResidencyPlan['tier'], maxLod: number): number {
   if (tier === 'near') return 0;
@@ -150,11 +192,12 @@ function tierToLod(tier: ResidencyPlan['tier'], maxLod: number): number {
  */
 export class DomainLoader {
   private readonly slots = new Map<string, ChunkSlot>();
+  private readonly indexedAssetDigests = new Map<string, string>();
   private readonly maxLod: number;
   private readonly maxInstancesPerFrame: number;
-  private readonly fetchSidecar: (uri: string) => Promise<unknown>;
-  private readonly sidecarCache = new Map<string, Promise<CollisionSidecar>>();
-  private sidecarBaseUrl: string;
+  private readonly fetchSidecar: (uri: string, baseUrl?: string) => Promise<unknown>;
+  private readonly sidecarCache = new Map<string, SidecarCacheEntry>();
+  private readonly defaultSidecarBaseUrl: string;
   private readonly sceneRoot: Entity;
   /** Only gates owned by this loader may be replaced/removed by a stream tick. */
   private readonly traversalGateIds = new Set<string>();
@@ -165,9 +208,9 @@ export class DomainLoader {
     this.maxLod = deps.maxLod ?? 2;
     this.maxInstancesPerFrame = Math.max(1, Math.floor(deps.maxInstancesPerFrame ?? 4));
     this.sceneRoot = deps.app.root;
-    this.sidecarBaseUrl = deps.sidecarBaseUrl ?? deps.assetBaseUrl;
-    this.fetchSidecar = deps.fetchSidecar ?? (async (uri) => {
-      const res = await fetch(joinUrl(this.sidecarBaseUrl, uri));
+    this.defaultSidecarBaseUrl = deps.sidecarBaseUrl ?? deps.assetBaseUrl;
+    this.fetchSidecar = deps.fetchSidecar ?? (async (uri, baseUrl) => {
+      const res = await fetch(joinUrl(baseUrl ?? this.defaultSidecarBaseUrl, uri));
       if (!res.ok) throw new Error(`sidecar fetch ${uri} -> HTTP ${res.status}`);
       return res.json();
     });
@@ -176,14 +219,28 @@ export class DomainLoader {
   /** Index a compiled registry. NO network, NO scene mutation. */
   index(registry: CompiledRegistry): void {
     if (registry.schemaVersion !== 1) throw new Error(`unsupported registry schema ${registry.schemaVersion}`);
-    this.sidecarBaseUrl = registry.sidecarBaseUrl ?? this.deps.sidecarBaseUrl ?? this.deps.assetBaseUrl;
     const shared = new Map(Object.entries(registry.sharedAssets ?? {}));
     const footprint = (chunk: CompiledChunk) => chunkBoundsToFootprint(chunk.bounds);
+    const indexedAssets = new Map<string, CompiledAsset>();
+    const indexedPortalOwners = new Map<string, string>();
+    for (const slot of this.slots.values()) {
+      for (const asset of slot.chunk.assets) indexedAssets.set(asset.assetId, asset);
+      for (const portal of slot.chunk.portals ?? []) indexedPortalOwners.set(portal.id, slot.chunk.chunkId);
+    }
+    const additions: Array<CompiledChunk & { assets: CompiledAsset[] }> = [];
+    const seenChunkIds = new Set<string>();
+    const incomingDigests = new Map(Object.entries(registry.sharedAssetDigests ?? {}));
+    for (const [assetId, digest] of incomingDigests) {
+      if (!/^[a-f\d]{64}$/i.test(digest)) throw new Error(`invalid shared asset digest ${assetId}`);
+      const prior = this.indexedAssetDigests.get(assetId);
+      if (prior && prior !== digest) throw new Error(`conflicting indexed dependency digest ${assetId}`);
+    }
     for (const rawChunk of registry.chunks) {
-      if (this.slots.has(rawChunk.chunkId)) continue; // idempotent re-index
+      if (seenChunkIds.has(rawChunk.chunkId)) throw new Error(`duplicate chunk id in registry ${rawChunk.chunkId}`);
+      seenChunkIds.add(rawChunk.chunkId);
       for (const asset of rawChunk.assets ?? []) {
         const prior = shared.get(asset.assetId);
-        if (prior && JSON.stringify(prior) !== JSON.stringify(asset)) throw new Error(`conflicting shared asset ${asset.assetId}`);
+        if (prior && stableRecord(prior) !== stableRecord(asset)) throw new Error(`conflicting shared asset ${asset.assetId}`);
         shared.set(asset.assetId, asset);
       }
       const assets = rawChunk.assetIds
@@ -193,12 +250,58 @@ export class DomainLoader {
           return asset;
         })
         : rawChunk.assets ?? [];
-      const chunk = { ...rawChunk, assets };
+      const chunk = { ...rawChunk, assets,
+        sidecarBaseUrl: registry.sidecarBaseUrl ?? this.deps.sidecarBaseUrl ?? this.deps.assetBaseUrl };
+      for (const portal of chunk.portals ?? []) {
+        const ownerChunkId = indexedPortalOwners.get(portal.id);
+        if (ownerChunkId && ownerChunkId !== chunk.chunkId) {
+          throw new Error(`conflicting indexed portal id ${portal.id}`);
+        }
+        indexedPortalOwners.set(portal.id, chunk.chunkId);
+      }
+      for (const asset of assets) {
+        const prior = indexedAssets.get(asset.assetId);
+        if (prior && stableRecord(prior) !== stableRecord(asset)) {
+          throw new Error(`conflicting indexed asset ${asset.assetId}`);
+        }
+        indexedAssets.set(asset.assetId, asset);
+        const indexedDigest = this.indexedAssetDigests.get(asset.assetId);
+        if (indexedDigest && !incomingDigests.has(asset.assetId)) {
+          throw new Error(`missing indexed dependency digest ${asset.assetId}`);
+        }
+      }
+      const existing = this.slots.get(chunk.chunkId);
+      if (existing) {
+        if (stableRecord(existing.chunk) !== stableRecord(chunk)) {
+          throw new Error(`conflicting indexed chunk id ${chunk.chunkId}`);
+        }
+        continue; // exact re-index is idempotent; changed contents are not.
+      }
+      additions.push(chunk);
+    }
+
+    const plannerIds = new Set(this.deps.planner.list().map((chunk) => JSON.stringify([chunk.owner, chunk.id])));
+    for (const chunk of additions) {
+      if (!chunk.domainId || !chunk.chunkId) throw new Error('compiled chunk requires domainId/chunkId');
+      // DomainLoader owns planner entries for its chunks. Detect a collision
+      // before registering any part of a batch; ChunkRegistry.register is
+      // intentionally strict and would otherwise throw after earlier entries
+      // had already mutated the shared planner.
+      if (plannerIds.has(JSON.stringify([chunk.domainId, chunk.chunkId]))) {
+        throw new Error(`conflicting planner chunk identity ${chunk.domainId}/${chunk.chunkId}`);
+      }
+    }
+
+    // Do not mutate planner/slots until every duplicate ID and shared
+    // definition in this registry has passed the identity preflight.
+    for (const chunk of additions) {
       this.deps.planner.register({
         owner: chunk.domainId,
         id: chunk.chunkId,
         revision: 'compiled',
         ...footprint(chunk),
+        bottomH: chunk.bounds.min[2], topH: chunk.bounds.max[2],
+        frameId: chunk.frameId, roomId: chunk.roomId, layerId: chunk.layerId,
         staticGeometry: chunk.assets.every((a) => a.kind !== 'dynamic-interactive'),
         // Residency pinning belongs to the active streaming workset; a
         // resolved sidecar must not pin every inactive world chunk forever.
@@ -208,27 +311,93 @@ export class DomainLoader {
         chunk, state: 'indexed', generation: 0, blocked: [], lastLod: -1, retryAfterMs: 0,
       });
     }
+    for (const [assetId, digest] of incomingDigests) this.indexedAssetDigests.set(assetId, digest);
   }
 
   getSlot(chunkId: string): ChunkSlot | undefined { return this.slots.get(chunkId); }
 
-  /** True only when a complete chunk owns this point in the requested domain. */
-  hasTraversableChunkAt(domainId: string, east: number, north: number): boolean {
-    return [...this.slots.values()].some((slot) => slot.chunk.domainId === domainId
+  /** Runtime state of all chunks that can certify a point in one canonical scope. */
+  getChunkStatesAt(domainId: string, east: number, north: number, height: number): ChunkRuntime[] {
+    const scope = this.getSpatialScopeAt(domainId, east, north, height);
+    if (!scope) return [];
+    return [...this.slots.values()].filter(({ chunk }) => chunk.domainId === domainId
+      && east >= chunk.bounds.min[0] && east <= chunk.bounds.max[0]
+      && north >= chunk.bounds.min[1] && north <= chunk.bounds.max[1]
+      && chunk.frameId === scope.frameId && chunk.roomId === scope.roomId && chunk.layerId === scope.layerId)
+      .map(slot => this.reportChunk(slot));
+  }
+
+  /** Read-only normalized portals from authored registry metadata. Returning
+   * copies prevents a UI/test caller from mutating the indexed contract. */
+  getPortals(fromDomain: string): DomainPortalBinding[] {
+    const portals: DomainPortalBinding[] = [];
+    for (const slot of this.slots.values()) {
+      if (slot.chunk.domainId !== fromDomain) continue;
+      for (const portal of slot.chunk.portals ?? []) {
+        portals.push({
+          portalId: portal.id,
+          fromDomain,
+          toDomain: portal.toDomain,
+          radius: portal.radius,
+          sourceAnchor: { east: portal.source.position[0], north: portal.source.position[1], height: portal.source.position[2],
+            frameId: portal.source.frameId, roomId: portal.source.roomId, layerId: portal.source.layerId },
+          targetFoot: { east: portal.target.position[0], north: portal.target.position[1], height: portal.target.position[2],
+            frameId: portal.target.frameId, roomId: portal.target.roomId, layerId: portal.target.layerId },
+        });
+      }
+    }
+    return portals.map(portal => ({ ...portal, sourceAnchor: { ...portal.sourceAnchor }, targetFoot: { ...portal.targetFoot } }));
+  }
+
+  /** Resolve a server landing to a unique indexed scope. Prefer chunks whose
+   * authored vertical bounds contain the point; if exact independent S extends
+   * beyond visual chunk height, use the XY candidates only when their scopes
+   * agree. Conflicting overlap never selects by registry order. */
+  getSpatialScopeAt(domainId: string, east: number, north: number, height: number): DomainSpatialScope | undefined {
+    if (![east, north, height].every(Number.isFinite)) return undefined;
+    const horizontal = [...this.slots.values()].filter(({ chunk }) => chunk.domainId === domainId
+      && east >= chunk.bounds.min[0] && east <= chunk.bounds.max[0]
+      && north >= chunk.bounds.min[1] && north <= chunk.bounds.max[1]);
+    const vertical = horizontal.filter(({ chunk }) => height >= chunk.bounds.min[2] && height <= chunk.bounds.max[2]);
+    const matches = vertical.length ? vertical : horizontal;
+    if (!matches.length) return undefined;
+    const key = (chunk: CompiledChunk) => stableRecord({ frameId: chunk.frameId, roomId: chunk.roomId, layerId: chunk.layerId });
+    const first = key(matches[0]!.chunk);
+    if (matches.some(({ chunk }) => key(chunk) !== first)) return undefined;
+    const { frameId, roomId, layerId } = matches[0]!.chunk;
+    return { ...(frameId ? { frameId } : {}), ...(roomId ? { roomId } : {}), ...(layerId ? { layerId } : {}) };
+  }
+
+  /** True only when a mounted chunk covers this point and the shared S index
+   * provides a real, clear landing in the same domain. Visual-only coverage
+   * (including an explicitly empty collision sidecar) is never traversal-ready. */
+  hasTraversableChunkAt(domainId: string, east: number, north: number, heightH: number): boolean {
+    if (![east, north, heightH].every(Number.isFinite)) return false;
+    const scope = this.getSpatialScopeAt(domainId, east, north, heightH);
+    if (!scope) return false;
+    const chunkReady = [...this.slots.values()].some((slot) => slot.chunk.domainId === domainId
       && slot.state === 'mounted' && !!slot.mounted
       && east >= slot.chunk.bounds.min[0] && east <= slot.chunk.bounds.max[0]
-      && north >= slot.chunk.bounds.min[1] && north <= slot.chunk.bounds.max[1]);
+      && north >= slot.chunk.bounds.min[1] && north <= slot.chunk.bounds.max[1]
+      && slot.chunk.frameId === scope.frameId && slot.chunk.roomId === scope.roomId
+      && slot.chunk.layerId === scope.layerId);
+    if (!chunkReady) return false;
+    const landing = this.deps.support.query({ east, north, heightH, maxDrop: 6, domainId,
+      ...(scope.roomId ? { roomId: scope.roomId } : {}), ...(scope.layerId ? { layerId: scope.layerId } : {}) });
+    return !!landing && !this.deps.support.bodyBlocked({ east, north, radius: 0.27,
+      standH: landing.topH, supportHeight: landing.topH, domainId,
+      ...(scope.roomId ? { roomId: scope.roomId } : {}), ...(scope.layerId ? { layerId: scope.layerId } : {}) });
   }
 
   /**
    * Mount (or hot-swap) one chunk at the requested LOD. Returns the resulting
    * runtime state; callers that need to observe rejection await this promise.
    */
-  async mountChunk(chunkId: string, options: { lod?: number; signal?: AbortSignal } = {}): Promise<ChunkRuntime> {
+  async mountChunk(chunkId: string, options: { lod?: number; signal?: AbortSignal; forceReload?: boolean } = {}): Promise<ChunkRuntime> {
     const slot = this.slots.get(chunkId);
     if (!slot) throw new Error(`chunk ${chunkId} not indexed`);
     const lod = Math.min(options.lod ?? 0, this.maxLod);
-    if (slot.state === 'mounted' && slot.lastLod === lod) return this.reportChunk(slot);
+    if (!options.forceReload && slot.state === 'mounted' && slot.lastLod === lod) return this.reportChunk(slot);
 
     // Cancel a stale in-flight attempt for this chunk only.
     slot.inFlight?.abort();
@@ -240,9 +409,11 @@ export class DomainLoader {
     slot.state = 'loading';
     slot.blocked = slot.mounted ? [...previousBlocked] : [];
     slot.error = undefined;
-    if (options.signal) {
-      if (options.signal.aborted) controller.abort();
-      else options.signal.addEventListener('abort', () => controller.abort(), { once: true });
+    const externalSignal = options.signal;
+    const forwardAbort = () => controller.abort();
+    if (externalSignal) {
+      if (externalSignal.aborted) controller.abort();
+      else externalSignal.addEventListener('abort', forwardAbort, { once: true });
     }
 
     const staged: StagedTier = {
@@ -275,8 +446,23 @@ export class DomainLoader {
       else if (!slot.mounted) slot.retryAfterMs = Date.now() + 3_000;
       return this.reportChunk(slot);
     } finally {
+      externalSignal?.removeEventListener('abort', forwardAbort);
       if (slot.inFlight === controller) slot.inFlight = undefined;
     }
+  }
+
+  /** Rebuild currently mounted V tiers against the latest device/resource identity.
+   * Serial staging limits recovery pressure; each chunk keeps its previous V/S
+   * until its replacement commits, and a failed rebuild leaves that tier live. */
+  async refreshMountedResources(): Promise<ChunkRuntime[]> {
+    const mounted = [...this.slots.values()]
+      .filter((slot) => !!slot.mounted)
+      .map((slot) => ({ chunkId: slot.chunk.chunkId, lod: slot.lastLod }));
+    const reports: ChunkRuntime[] = [];
+    for (const entry of mounted) {
+      reports.push(await this.mountChunk(entry.chunkId, { lod: entry.lod, forceReload: true }));
+    }
+    return reports;
   }
 
   /** Build everything off-scene. Any failure aborts the whole tier. */
@@ -295,8 +481,8 @@ export class DomainLoader {
       // A-R05: the manifest LOD uri is relative to assetBaseUrl. PlayCanvas Asset
       // resolves a bare relative url against the PAGE, so we must hand it the
       // fully-qualified url (the token key still uses the manifest uri for dedupe).
-      const resolvedKey = { ...key, uri: joinUrl(this.deps.assetBaseUrl, key.uri) };
-      const keyId = JSON.stringify([resolvedKey.assetId, resolvedKey.revision, resolvedKey.level, resolvedKey.uri]);
+      const resolvedKey = { ...key, uri: versionedResourceUrl(joinUrl(this.deps.assetBaseUrl, key.uri), key.contentHash) };
+      const keyId = loadKeyOf(resolvedKey);
 
       let containerPromise = containerCache.get(keyId);
       if (!containerPromise) {
@@ -310,6 +496,7 @@ export class DomainLoader {
       try {
         container = await containerPromise;
       } catch (err) {
+        if (slot.mounted) throw err;
         slot.blocked.push(`${asset.assetId}: ${String(err)}`);
         continue;
       }
@@ -356,7 +543,9 @@ export class DomainLoader {
       // supportRequired=false. Floors and blockers have independent readiness.
       if (!isUnresolvedUri(asset.collision.uri)) {
         try {
-          const support = await this.resolveSupport(asset, inst.instanceId, inst.transform, inst);
+          const support = await this.resolveSupport(asset, inst.instanceId, inst.transform, {
+            domainId: chunk.domainId, roomId: inst.roomId ?? chunk.roomId, layerId: inst.layerId ?? chunk.layerId,
+          }, chunk.sidecarBaseUrl ?? this.defaultSidecarBaseUrl);
           staged.supportSurfaces.push(...support.surfaces);
           staged.colliders.push(...support.floors, ...support.blockers.map((collider) => ({
             ...collider, domainId: chunk.domainId, chunkId: chunk.chunkId, instanceId: inst.instanceId,
@@ -400,20 +589,50 @@ export class DomainLoader {
     const chosen = exact ?? lods.filter((l) => l.level <= desired).pop() ?? lods[0];
     if (!chosen) return undefined;
     return { assetId: asset.assetId, revision: asset.revision, level: chosen.level, uri: chosen.uri,
-      byteLength: chosen.byteLength };
+      byteLength: chosen.byteLength, contentHash: chosen.sha256, ...this.deps.resourceIdentity?.() };
   }
 
   private async resolveSupport(asset: CompiledAsset, instanceId: string, transform: Transform,
-    scope: Readonly<{ domainId?: string; roomId?: string; layerId?: string }> = {}): Promise<ResolvedSupport> {
-    const cacheKey = JSON.stringify([asset.assetId, asset.revision, asset.collision.uri]);
-    let pending = this.sidecarCache.get(cacheKey);
-    if (!pending) {
-      pending = this.fetchSidecar(asset.collision.uri).then((raw) => parseCollisionSidecar(raw, asset.assetId));
-      this.sidecarCache.set(cacheKey, pending);
-      void pending.catch(() => { if (this.sidecarCache.get(cacheKey) === pending) this.sidecarCache.delete(cacheKey); });
+    scope: Readonly<{ domainId?: string; roomId?: string; layerId?: string }> = {}, baseUrl = this.defaultSidecarBaseUrl): Promise<ResolvedSupport> {
+    const cacheKey = JSON.stringify([asset.assetId, asset.revision, asset.collision.uri, baseUrl]);
+    let entry = this.sidecarCache.get(cacheKey);
+    if (entry) {
+      // Map insertion order is the small LRU: hot sidecars stay reusable while
+      // traversing many domains does not retain every parsed collision forever.
+      this.sidecarCache.delete(cacheKey);
+      this.sidecarCache.set(cacheKey, entry);
+    } else {
+      let created!: SidecarCacheEntry;
+      const promise = this.fetchSidecar(asset.collision.uri, baseUrl)
+        .then((raw) => parseCollisionSidecar(raw, asset.assetId))
+        .then((sidecar) => {
+          created.settled = true;
+          if (this.sidecarCache.get(cacheKey) === created) {
+            this.sidecarCache.delete(cacheKey);
+            this.sidecarCache.set(cacheKey, created);
+            this.pruneSidecarCache();
+          }
+          return sidecar;
+        }, (error: unknown) => {
+          if (this.sidecarCache.get(cacheKey) === created) this.sidecarCache.delete(cacheKey);
+          throw error;
+        });
+      created = { settled: false, promise };
+      entry = created;
+      this.sidecarCache.set(cacheKey, created);
     }
-    const sidecar = await pending;
+    const sidecar = await entry.promise;
     return toSupportColliders(sidecar, instanceId, transform, { domainId: scope.domainId, roomId: scope.roomId, layerId: scope.layerId });
+  }
+
+  private pruneSidecarCache(): void {
+    while (this.sidecarCache.size > MAX_RESOLVED_SIDECAR_CACHE_ENTRIES) {
+      const oldestResolved = [...this.sidecarCache].find(([, entry]) => entry.settled);
+      // A burst of in-flight requests may temporarily exceed the cap. Their
+      // completion path calls this method again; pending shared loads survive.
+      if (!oldestResolved) return;
+      this.sidecarCache.delete(oldestResolved[0]);
+    }
   }
 
   private applyTransform(root: Entity, t: Transform): void {
@@ -448,11 +667,18 @@ export class DomainLoader {
         for (const collider of previous.colliders) this.deps.support.remove(collider.id);
         for (const release of previous.surfaceLeases.splice(0)) release();
       }
+      const insertedColliderIds: string[] = [];
       try {
-        for (const collider of staged.colliders) this.deps.support.insert(collider);
+        for (const collider of staged.colliders) {
+          this.deps.support.insert(collider);
+          insertedColliderIds.push(collider.id);
+        }
         for (const surface of staged.supportSurfaces) staged.surfaceLeases.push(this.deps.support.registerSurface(surface));
       } catch (error) {
-        for (const collider of staged.colliders) this.deps.support.remove(collider.id);
+        // A failed insert may mean that this ID belongs to another owner.
+        // Remove only entries this transaction actually installed; blindly
+        // removing every staged ID would erase the conflicting owner's lease.
+        for (const id of insertedColliderIds) this.deps.support.remove(id);
         for (const release of staged.surfaceLeases.splice(0)) release();
         if (previous) {
           for (const collider of previous.colliders) this.deps.support.insert(collider);
@@ -523,7 +749,7 @@ export class DomainLoader {
   }
 
   /** One bounded streaming pump; call from the host frame loop. */
-  updateFromFoot(foot: { east: number; north: number }, request: DomainStreamRequest = {}): Promise<DomainLoadReport> {
+  updateFromFoot(foot: { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }, request: DomainStreamRequest = {}): Promise<DomainLoadReport> {
     if (this.updateInFlight) {
       this.cancelObsoleteMounts(foot, request);
       return this.updateInFlight;
@@ -538,11 +764,11 @@ export class DomainLoader {
     const desiredIds = new Set<string>();
     for (const domain of active) {
       const at = request.domainFeet?.get(domain) ?? foot;
-      for (const p of this.deps.planner.plan(at, new Set([domain]))) if (p.tier !== 'unloaded') desiredIds.add(p.chunkId);
+      for (const p of this.deps.planner.observe(at, new Set([domain]))) if (p.tier !== 'unloaded') desiredIds.add(p.chunkId);
     }
     for (const p of request.predictedFeet ?? []) {
       if (!active.has(p.domainId)) continue;
-      for (const plan of this.deps.planner.plan(p, new Set([p.domainId]))) if (plan.tier !== 'unloaded') desiredIds.add(plan.chunkId);
+      for (const plan of this.deps.planner.observe(p, new Set([p.domainId]))) if (plan.tier !== 'unloaded') desiredIds.add(plan.chunkId);
     }
     for (const slot of this.slots.values()) {
       if (slot.inFlight && (!active.has(slot.chunk.domainId) || (!desiredIds.has(slot.chunk.chunkId)
@@ -550,32 +776,44 @@ export class DomainLoader {
     }
   }
 
-  private async updateStreamTick(foot: { east: number; north: number }, request: DomainStreamRequest): Promise<DomainLoadReport> {
+  private async updateStreamTick(foot: { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }, request: DomainStreamRequest): Promise<DomainLoadReport> {
     const descriptors = this.deps.planner.list();
     const activeDomains = request.activeDomains ?? new Set(descriptors.map((d) => d.owner));
     const desired = new Map<string, ResidencyPlan>();
-    const feet = new Map<string, { east: number; north: number }>();
+    const feet = new Map<string, { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }>();
     for (const domain of activeDomains) feet.set(domain, request.domainFeet?.get(domain) ?? foot);
     const tierRank = { near: 0, middle: 1, far: 2, unloaded: 3 } as const;
     for (const [domain, at] of feet) {
-      for (const plan of this.deps.planner.plan(at, new Set([domain]))) {
+      for (const plan of this.deps.planner.observe(at, new Set([domain]))) {
         const old = desired.get(plan.chunkId);
         if (!old || tierRank[plan.tier] < tierRank[old.tier]) desired.set(plan.chunkId, plan);
       }
     }
     for (const predicted of request.predictedFeet ?? []) {
       if (!activeDomains.has(predicted.domainId)) continue;
-      for (const plan of this.deps.planner.plan(predicted, new Set([predicted.domainId]))) {
+      for (const plan of this.deps.planner.observe(predicted, new Set([predicted.domainId]))) {
         const old = desired.get(plan.chunkId);
         if (!old || tierRank[plan.tier] < tierRank[old.tier]) desired.set(plan.chunkId, plan);
       }
     }
 
+    // Current and predicted positions are observations of one desired state.
+    // Merge first, then update planner hysteresis exactly once per chunk.
+    for (const plan of desired.values()) {
+      const slot = this.slots.get(plan.chunkId);
+      if (slot) this.deps.planner.commit(slot.chunk.domainId, plan);
+    }
+
     const protectedIds = new Set(request.protectedChunkIds ?? []);
     for (const slot of this.slots.values()) {
-      if (activeDomains.has(slot.chunk.domainId)
-        && foot.east >= slot.chunk.bounds.min[0] && foot.east <= slot.chunk.bounds.max[0]
-        && foot.north >= slot.chunk.bounds.min[1] && foot.north <= slot.chunk.bounds.max[1]) {
+      const at = feet.get(slot.chunk.domainId);
+      if (activeDomains.has(slot.chunk.domainId) && at
+        && (!slot.chunk.frameId || slot.chunk.frameId === at.frameId)
+        && (!slot.chunk.roomId || slot.chunk.roomId === at.roomId)
+        && (!slot.chunk.layerId || slot.chunk.layerId === at.layerId)
+        && at.east >= slot.chunk.bounds.min[0] && at.east <= slot.chunk.bounds.max[0]
+        && at.north >= slot.chunk.bounds.min[1] && at.north <= slot.chunk.bounds.max[1]
+        && (at.height === undefined || (at.height >= slot.chunk.bounds.min[2] && at.height <= slot.chunk.bounds.max[2]))) {
         protectedIds.add(slot.chunk.chunkId);
       }
       if (!activeDomains.has(slot.chunk.domainId)) slot.inFlight?.abort();
@@ -622,6 +860,7 @@ export class DomainLoader {
     const m = slot.mounted;
     return {
       chunkId: slot.chunk.chunkId,
+      domainId: slot.chunk.domainId,
       state: slot.state,
       structural: { assets: slot.chunk.assets.length, instances: slot.chunk.instances.length },
       runtime: {
@@ -657,4 +896,3 @@ export class DomainLoader {
 }
 
 // Local type alias kept out of the public surface to avoid a circular import.
-type LoadKey = Parameters<ContainerRegistry['load']>[0];

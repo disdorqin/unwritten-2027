@@ -24,7 +24,7 @@
       "source": {
         "path": "tools/voxel-tavern/town-blockout/north-ridge-middle-station.ts",
         "licenseId": "MIT",
-        "sourceRevision": "12beda93b6120ea5"
+        "sourceRevision": "62b7665eb59381cd"
       },
       "visual": {
         "lods": [
@@ -48,7 +48,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.mountain.north-ridge.middle-station.01",
+        "uri": "collision/uw.mountain.north-ridge.middle-station.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],

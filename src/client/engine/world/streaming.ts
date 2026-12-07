@@ -31,6 +31,21 @@ export interface ResidencyPlan {
   distance: number;
 }
 
+export interface StreamFoot2D { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }
+
+/** Predict only from the real elapsed interval between submitted stream plans. */
+export function predictStreamFoot(current: StreamFoot2D, previous: StreamFoot2D,
+  elapsedSeconds: number, horizonSeconds = 1.5): StreamFoot2D {
+  if (![current.east, current.north, previous.east, previous.north, elapsedSeconds, horizonSeconds].every(Number.isFinite)
+    || elapsedSeconds <= 0 || horizonSeconds < 0) return { ...current };
+  const east = current.east + (current.east - previous.east) / elapsedSeconds * horizonSeconds;
+  const north = current.north + (current.north - previous.north) / elapsedSeconds * horizonSeconds;
+  const height = Number.isFinite(current.height) && Number.isFinite(previous.height)
+    ? current.height! + (current.height! - previous.height!) / elapsedSeconds * horizonSeconds : current.height;
+  return Number.isFinite(east) && Number.isFinite(north)
+    ? { ...current, east, north, ...(height === undefined ? {} : { height }) } : { ...current };
+}
+
 export interface StreamingWorldOptions {
   policy?: PerfPolicy;
   cacheBytes: number;
@@ -44,6 +59,53 @@ export interface FrameBudgetSummary {
   failed: number;
   p95DrainMs: number;
   p95OvershootMs: number;
+}
+
+/** Windowed, bounded budget controller. It reacts only to caller-supplied
+ * active-frame intervals; hidden/loading frames must be excluded by caller. */
+export class AdaptiveStreamingBudget {
+  private readonly samples: number[] = [];
+  private current: FrameBudget;
+  private readonly max: FrameBudget;
+  private readonly min: FrameBudget;
+  constructor(initial: FrameBudget, private readonly targetFrameMs = 16.67,
+    bounds: { minMs?: number; minBytes?: number; maxMs?: number; maxBytes?: number } = {}) {
+    if (![initial.ms, initial.bytes, targetFrameMs].every(Number.isFinite) || initial.ms <= 0 || initial.bytes < 0 || targetFrameMs <= 0) {
+      throw new RangeError('invalid adaptive streaming budget');
+    }
+    this.min = { ms: bounds.minMs ?? Math.min(0.25, initial.ms), bytes: bounds.minBytes ?? Math.min(64 * 1024, initial.bytes) };
+    this.max = { ms: bounds.maxMs ?? initial.ms, bytes: bounds.maxBytes ?? initial.bytes };
+    if (![this.min.ms, this.min.bytes, this.max.ms, this.max.bytes].every(Number.isFinite)
+      || this.min.ms <= 0 || this.min.bytes < 0 || this.max.ms < initial.ms || this.max.bytes < initial.bytes
+      || this.min.ms > initial.ms || this.min.bytes > initial.bytes) throw new RangeError('invalid adaptive streaming budget bounds');
+    this.current = { ms: initial.ms, bytes: initial.bytes };
+  }
+
+  get budget(): FrameBudget { return { ...this.current }; }
+  reset(): void { this.samples.length = 0; this.current = { ...this.max }; }
+  /** Drop an incomplete observation window without changing the chosen budget.
+   * Use across visibility/device suspension so pre-suspension frames cannot be
+   * combined with unrelated post-resume samples. */
+  resetWindow(): void { this.samples.length = 0; }
+
+  observe(frameMs: number, active = true): FrameBudget {
+    if (!active || !Number.isFinite(frameMs) || frameMs <= 0) return this.budget;
+    this.samples.push(frameMs);
+    if (this.samples.length < 30) return this.budget;
+    const slow = this.samples.filter((sample) => sample > this.targetFrameMs).length;
+    const fast = this.samples.filter((sample) => sample < this.targetFrameMs * 0.65).length;
+    if (slow >= 9) this.scale(0.8);
+    else if (fast >= 27) this.scale(1.05);
+    this.samples.length = 0;
+    return this.budget;
+  }
+
+  private scale(factor: number): void {
+    this.current = {
+      ms: Math.max(this.min.ms, Math.min(this.max.ms, this.current.ms * factor)),
+      bytes: Math.max(this.min.bytes, Math.min(this.max.bytes, Math.round(this.current.bytes * factor))),
+    };
+  }
 }
 
 const wallClock: Clock = { now: () => (typeof performance !== 'undefined' ? performance.now() : Date.now()) };
@@ -67,15 +129,30 @@ export class ChunkStreamPlanner {
 
   list(): readonly ChunkDescriptor[] { return this.registry.list(); }
 
-  /** Plan every chunk from the player's E/N foot position; returns desired tiers. */
-  plan(foot: PerfFoot, owners?: ReadonlySet<string>): ResidencyPlan[] {
+  /** Observe from the last committed state without mutating hysteresis. */
+  observe(foot: PerfFoot, owners?: ReadonlySet<string>): ResidencyPlan[] {
     return this.registry.list().filter((c) => !owners || owners.has(c.owner)).map((c) => {
       const key = JSON.stringify([c.owner, c.id]);
       const previous = this.tiers.get(key) ?? 'unloaded';
       const result = planChunk(c, foot as PerfFoot, previous, this.policy);
-      this.tiers.set(key, result.tier);
       return { chunkId: c.id, tier: result.tier, simulate: result.simulate, distance: result.distance };
     });
+  }
+
+  /** Commit the merged desired state once after current/predicted observations. */
+  commit(owner: string, plan: Pick<ResidencyPlan, 'chunkId' | 'tier'>): void {
+    if (!owner || !this.registry.list().some((chunk) => chunk.owner === owner && chunk.id === plan.chunkId)) {
+      throw new Error(`unknown planner chunk ${owner}/${plan.chunkId}`);
+    }
+    this.tiers.set(JSON.stringify([owner, plan.chunkId]), plan.tier);
+  }
+
+  /** Compatibility helper for one-foot callers: observe and commit atomically. */
+  plan(foot: PerfFoot, owners?: ReadonlySet<string>): ResidencyPlan[] {
+    const chunks = this.registry.list().filter((c) => !owners || owners.has(c.owner));
+    const result = this.observe(foot, owners);
+    result.forEach((plan, index) => this.commit(chunks[index]!.owner, plan));
+    return result;
   }
 
   /** Direct residency helper for a single chunk (uses engine-perf hysteresis). */
@@ -92,14 +169,15 @@ export class ChunkStreamPlanner {
 export class StreamingResources<T> {
   readonly cache: ResourceCache<T>;
   readonly queue: BudgetQueue;
-  readonly budget: FrameBudget;
+  private activeBudget: FrameBudget;
+  private paused = false;
   private sequence = 0;
   private lastDrainResult: ReturnType<BudgetQueue['drain']> | null = null;
   private readonly frameHistory: Array<{ elapsedMs: number; overshootMs: number; completed: number; failed: number }> = [];
 
   constructor(options: StreamingWorldOptions) {
     this.cache = new ResourceCache<T>(options.cacheBytes);
-    this.budget = options.frameBudget;
+    this.activeBudget = { ...options.frameBudget };
     this.queue = new BudgetQueue(options.clock ?? wallClock);
   }
 
@@ -108,13 +186,23 @@ export class StreamingResources<T> {
 
   /** Drain cooperative work under this frame's budget; reports real overshoot. */
   drainFrame() {
-    this.lastDrainResult = this.queue.drain(this.budget);
+    if (this.paused) return { completed: 0, bytes: 0, elapsedMs: 0, overshootMs: 0,
+      pending: this.queue.pending, failures: [] as string[] };
+    this.lastDrainResult = this.queue.drain(this.activeBudget);
     this.frameHistory.push({ elapsedMs: this.lastDrainResult.elapsedMs,
       overshootMs: this.lastDrainResult.overshootMs, completed: this.lastDrainResult.completed,
       failed: this.lastDrainResult.failures.length });
     if (this.frameHistory.length > 120) this.frameHistory.shift();
     return this.lastDrainResult;
   }
+
+  setFrameBudget(budget: FrameBudget): void {
+    if (![budget.ms, budget.bytes].every(Number.isFinite) || budget.ms < 0 || budget.bytes < 0) throw new RangeError('invalid frame budget');
+    this.activeBudget = { ms: budget.ms, bytes: budget.bytes };
+  }
+  get budget(): FrameBudget { return { ...this.activeBudget }; }
+  setPaused(paused: boolean): void { this.paused = paused; }
+  get isPaused(): boolean { return this.paused; }
 
   /**
    * Run a synchronous, indivisible engine stage at a frame boundary. Network
@@ -179,6 +267,8 @@ export class StreamingResources<T> {
       p95OvershootMs: percentile(this.frameHistory.map(sample => sample.overshootMs)),
     };
   }
+  /** Reset sampled scheduler diagnostics without cancelling queued work or evicting resources. */
+  resetDiagnostics(): void { this.lastDrainResult = null; this.frameHistory.length = 0; }
   clear(): void { this.queue.clear(); this.cache.clear(); this.lastDrainResult = null; this.frameHistory.length = 0; }
 }
 

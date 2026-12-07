@@ -179,6 +179,7 @@ export class FormalPresenceClient {
   } | undefined;
   private pollRetryTimer: ReturnType<typeof setTimeout> | undefined;
   private receivingFrom: 'ws' | 'poll' = 'ws';
+  private readonly pollRttSamples: number[] = [];
 
   constructor(private readonly options: FormalPresenceOptions) {
     this.getName = typeof options.name === 'function' ? options.name : () => options.name as string;
@@ -205,6 +206,14 @@ export class FormalPresenceClient {
     if (this.socketJoined) return 'ws';
     if (this.poll && this.haveId) return 'poll';
     return 'off';
+  }
+  /** Client-observed successful POLL request/response latency; WS RTT is not inferred. */
+  get networkDiagnostics(): { transport: 'ws' | 'poll' | 'off'; pollRttMs: { samples: number; p50: number | null; p95: number | null; last: number | null } } {
+    const sorted = [...this.pollRttSamples].sort((a, b) => a - b);
+    const at = (p: number) => sorted.length ? sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * p) - 1)]! : null;
+    return { transport: this.transportKind, pollRttMs: {
+      samples: sorted.length, p50: at(0.5), p95: at(0.95), last: this.pollRttSamples.at(-1) ?? null,
+    } };
   }
   get id(): number | null { return this.selfId; }
   get clientLedGuestMotion(): boolean { return this.clientLed; }
@@ -352,13 +361,10 @@ export class FormalPresenceClient {
 
   private receiveMessage(message: Record<string, unknown>): void {
     if (message.type === 'world-domain-transfer-result') {
-      const result = this.transfer.receive(message);
+      const result = this.transfer.receive(message, reply => validDomainId(reply.domain)
+        && this.knownDomains.has(reply.domain) && reply.revision > this.domainRevision);
       if (result && result.kind === 'accepted') {
         const reply = result;
-        if (!validDomainId(reply.domain) || !this.knownDomains.has(reply.domain) || reply.revision <= this.domainRevision) {
-          this.options.onRejection?.({ kind: 'world-domain-transfer-result', reason: 'unknown-domain-or-stale-revision' });
-          return;
-        }
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
         Object.assign(this.local, reply.landing);
@@ -366,6 +372,8 @@ export class FormalPresenceClient {
         this.remaining = 0;
         this.moving = false;
         this.options.onWorldDomainTransferAccepted?.(reply);
+      } else if (result && result.kind === 'rejected') {
+        this.options.onRejection?.({ kind: 'world-domain-transfer-result', reason: result.reason });
       }
       return;
     }
@@ -686,6 +694,7 @@ export class FormalPresenceClient {
     channel.pendingState = undefined;
     const events = channel.outEvents;
     channel.outEvents = [];
+    const requestStartedAt = this.now();
     try {
       const response = await this.fetchImpl(this.presenceOrigin() + POLL_URL, {
         method: 'POST',
@@ -708,6 +717,11 @@ export class FormalPresenceClient {
       }
       if (!response.ok) throw new Error('poll failed');
       const payload: unknown = await response.json();
+      const elapsed = this.now() - requestStartedAt;
+      if (Number.isFinite(elapsed) && elapsed >= 0) {
+        this.pollRttSamples.push(elapsed);
+        if (this.pollRttSamples.length > 120) this.pollRttSamples.shift();
+      }
       if (this.poll === channel && !this.feedPollMessages(payload)) throw new Error('invalid poll messages');
     } catch {
       if (this.poll === channel) {

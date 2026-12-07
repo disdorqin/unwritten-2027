@@ -23,17 +23,24 @@ import {
   toSupportColliders,
 } from '../../src/client/engine/physics/collision-sidecar';
 import { createTriangleSurfaceProvider, createWorldTriangleSurfaceProvider, SupportIndex } from '../../src/client/engine/physics/support';
-import { createSourceBspCellProvider, parseSourceBspCellMap, parseSourceBspCollision } from '../../src/client/engine/physics/source-bsp';
+import { createSourceBspCellProvider, createSourceBspModelProvider, parseSourceBspCellMap, parseSourceBspCollision } from '../../src/client/engine/physics/source-bsp';
 import { createLegacyTownTerrainSupportFactory } from '../../src/client/engine/physics/legacy-town-terrain';
+import { createNorthRidgeTerrainSupportProvider } from '../../src/client/engine/physics/north-ridge-terrain';
 import { createLegacyR30RampSupport } from '../../src/client/engine/physics/legacy-r30-ramp';
 import { r30DepthLinks, r30LinkPassage, r30LinkPoint } from '../../tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract';
 import { createTerrainGrid, worldBounds } from '../../tools/voxel-tavern/town-blockout/terrain';
+import { sampleNorthRidge350 } from '../../tools/voxel-tavern/town-blockout/north-ridge-350-terrain';
+import { mountNorthRidgeMiddleStation } from '../../tools/voxel-tavern/town-blockout/north-ridge-middle-station';
 import { SupportResourceRegistry } from '../../src/client/engine/physics/support-resource-registry';
+import { DomainTransitionWorksets } from '../../src/client/engine/world/domain-transition-worksets';
+import { requestPreparedPortalTransfer, type DomainPortalBinding } from '../../src/client/engine/world/domain-portal-transfer';
 import { DomainLoader, type CompiledAsset, type CompiledRegistry } from '../../src/client/engine/world/domain-loader';
-import { ChunkStreamPlanner, StreamingResources } from '../../src/client/engine/world/streaming';
+import { AdaptiveStreamingBudget, ChunkStreamPlanner, predictStreamFoot, StreamingResources } from '../../src/client/engine/world/streaming';
 import { initialPerfPolicy } from '../../tools/voxel-tavern/town-blockout/engine-perf/residency';
-import { ContainerRegistry, LoadCancelledError, loadKeyOf, type LoadedContainer } from '../../src/client/engine/assets/registry';
+import { ContainerRegistry, LoadCancelledError, loadKeyOf, matchAssetResourceTiming, type LoadedContainer } from '../../src/client/engine/assets/registry';
 import { CleanupScope } from '../../src/client/engine/lifecycle';
+import { detectPcCapabilities, inventoryFromScene, PcShaderCompilePort } from '../../src/client/engine/rendering/q2/pc-shader-adapter';
+import { createWarmupSession, planWarmup, stepWarmup } from '../../src/client/engine/rendering/q2/shader-warmup';
 
 const B_LEGACY = resolve('D:/computer learning/game_exe/kuanian/.worktrees/window-b/assets-source/world-v4/legacy');
 const realTownRegistry = JSON.parse(readFileSync(`${B_LEGACY}/town.registry.json`, 'utf8')) as CompiledRegistry;
@@ -45,6 +52,42 @@ const realLegacyWorldRegistry = {
     assets: chunk.assets ?? chunk.assetIds?.map((assetId) => rawLegacyWorldRegistry.sharedAssets?.[assetId] as CompiledAsset) ?? [],
   })),
 } as CompiledRegistry;
+
+test('Q2 fixed-SHA PlayCanvas compile port requires backend-specific first-hand evidence', () => {
+  const gl = { getExtension: (name: string) => name === 'KHR_parallel_shader_compile' ? { COMPLETION_STATUS_KHR: 7 } : null };
+  const caps = detectPcCapabilities({ isWebGL2: true, isWebGPU: false, gl } as never,
+    { shaderChunksVersion: '2.24', hasGlslChunks: true, hasWgslChunks: true, renderer: 'NVIDIA GeForce RTX 4060' });
+  assert.equal(caps.backend, 'webgl2');
+  assert.equal(caps.parallelCompileAvailable, true);
+  assert.equal(caps.software, false);
+  let complete = false;
+  const port = new PcShaderCompilePort({ backend: caps.backend,
+    parallelCompileAvailable: caps.parallelCompileAvailable,
+    createProbe: () => ({ isComplete: () => complete,
+      evidence: () => ({ linkStatus: true, submitted: false, source: 'webgl2-link-status', error: null }) }),
+  });
+  const inventory = inventoryFromScene([{ materialId: 'real-material:floor', pass: 'forward', alpha: 'opaque',
+    lightCount: 1, shadows: false, vertexFeatures: ['uv2'], textureSlots: ['diffuse'] }], caps);
+  const plan = planWarmup(inventory, port, { maxAttemptsPerStep: 1 });
+  let session = createWarmupSession(plan);
+  session = stepWarmup(session, plan, port, { remainingAttempts: 1 });
+  assert.equal(session.records[0]?.status, 'pending');
+  assert.equal(session.realReady, false, 'dispatch alone is never compile evidence');
+  complete = true;
+  session = stepWarmup(session, plan, port, { remainingAttempts: 1 });
+  assert.equal(session.records[0]?.verdict, 'ready');
+  assert.equal(session.realReady, true);
+
+  const noSubmit = new PcShaderCompilePort({ backend: 'webgpu', parallelCompileAvailable: false,
+    createProbe: () => ({ isComplete: () => true,
+      evidence: () => ({ linkStatus: null, submitted: false, source: 'webgpu-pipeline-submit', error: null }) }),
+  });
+  const webgpuPlan = planWarmup(inventory, noSubmit);
+  let webgpu = stepWarmup(createWarmupSession(webgpuPlan), webgpuPlan, noSubmit, { remainingAttempts: 1 });
+  webgpu = stepWarmup(webgpu, webgpuPlan, noSubmit, { remainingAttempts: 1 });
+  assert.equal(webgpu.records[0]?.verdict, 'unverifiable', 'WebGPU without a real submit never flips ready');
+  assert.equal(webgpu.realReady, false);
+});
 
 test('A13 source BSP convex cell provides exact transformed floor and body clip through the shared SupportIndex', () => {
   const collision = parseSourceBspCollision({
@@ -59,6 +102,7 @@ test('A13 source BSP convex cell provides exact transformed floor and body clip 
     cell: [0, 0, -1], assembly: { translationENH: [10, 20, 5], yawRadians: Math.PI / 2 } });
   const index = new SupportIndex();
   const release = index.registerSurface(surface);
+  assert.deepEqual(index.diagnostics, { colliders: 0, walkableColliders: 0, blockers: 0, analyticSurfaces: 1, traversalGates: 0 });
   const floor = index.query({ east: 9.5, north: 20.5, heightH: 5.2, maxDrop: 0.5, domainId: 'ship' });
   assert.equal(floor?.surfaceId, 'source-bsp:test-cell');
   assert.ok(Math.abs(floor!.topH - 5) < 1e-6);
@@ -70,6 +114,7 @@ test('A13 source BSP convex cell provides exact transformed floor and body clip 
   assert.equal(index.bodyBlocked({ east: 9.5, north: 21.5, radius: 0.27, standH: 4, bodyHeight: 1.8, domainId: 'ship' }), false,
     'the transformed outside point stays clear; no expanded AABB is substituted');
   release();
+  assert.equal(index.diagnostics.analyticSurfaces, 0, 'releasing an S-only provider is observable');
   assert.equal(index.query({ east: 9.5, north: 20.5, heightH: 5.2, maxDrop: 0.5, domainId: 'ship' }), null);
   assert.equal(index.bodyBlockingSurfaces({ east: 9.5, north: 20.5, radius: 0.27, standH: 4, domainId: 'ship' }).length, 0);
   assert.throws(() => parseSourceBspCollision({ ...collision, space: 'THREE source data' }), /frame/);
@@ -141,6 +186,302 @@ test('A14 failed shared BSP placement validation does not consume another lease 
   assert.equal(cache.size, 0, 'last domain release trims the idle shared source');
   assert.equal(lease.release(), false);
 });
+
+test('A14 BSP motion path accepts only authored piecewise-linear translation and covers intermediate poses', () => {
+  const collision = parseSourceBspCollision({ kind: 'source-bsp-convex-halfspaces',
+    space: 'ENH source datum, metre; inside dot(n,p)<=d', planes: [[0, 0, 1, 1], [0, 0, -1, 0],
+      [1, 0, 0, 1], [-1, 0, 0, 0], [0, 1, 0, 1], [0, -1, 0, 0]],
+    models: [{ model: 1, brushes: [{ brush: 77, contents: 1, planes: [0, 1, 2, 3, 4, 5] }] }] });
+  const moving = createSourceBspModelProvider({ id: 'lift-path', domainId: 'ship', collision, modelId: 1, brushIds: [77],
+    supportBrushIds: [77], assembly: { translationENH: [0, 0, 0], yawRadians: 0 }, closedOffsetENH: [0, 0, 0],
+    openOffsetENH: [1, 0, 2], motionPathENH: [[0, 0, 0], [1, 0, 0], [1, 0, 2]] });
+  assert.throws(() => createSourceBspModelProvider({ id: 'bad-lift-path', domainId: 'ship', collision, modelId: 1,
+    brushIds: [77], assembly: { translationENH: [0, 0, 0], yawRadians: 0 }, closedOffsetENH: [0, 0, 0],
+    openOffsetENH: [1, 0, 2], motionPathENH: [[0, 0, 0], [0.5, 0, 1]] }), /match the authored closed\/open/);
+  moving.setMotionOffsetFromAuthority([1, 0, 1]);
+  assert.equal(moving.provider.sample(1.5, 0.5)?.heightH, 2, 'support follows a point in the second authored path segment');
+  assert.equal(moving.provider.blocksBody?.({ east: 1.5, north: 0.5, standH: 1, radius: 0.2, bodyHeight: 1.7 }), true,
+    'the broadphase bounds contain the intermediate translated blocker');
+  assert.throws(() => moving.setMotionOffsetFromAuthority([0.5, 0, 1]), /outside authored/);
+  assert.equal(moving.provider.sample(1.5, 0.5)?.heightH, 2, 'invalid off-path state preserves prior support and clip');
+});
+
+test('A22 speculative target workset prewarms explicit portal scope and rejection cancels without changing authority', () => {
+  const worksets = new DomainTransitionWorksets();
+  assert.equal(worksets.prepareTarget('town', { targetDomain: 'sky', targetFoot: { east: 12, north: 34, height: Number.NaN } }), false,
+    'a malformed optional 3D coordinate cannot enter the predictive workset');
+  assert.equal(worksets.prepareTarget('town', { targetDomain: 'sky',
+    targetFoot: { east: 12, north: 34, height: 15, frameId: 'sky-frame', roomId: 'east-wing', layerId: 'upper' } }), true);
+  assert.deepEqual([...worksets.activeDomains('town')].sort(), ['sky', 'town']);
+  assert.deepEqual(worksets.domainFeet('town', { east: 1, north: 2 }).get('sky'),
+    { east: 12, north: 34, height: 15, frameId: 'sky-frame', roomId: 'east-wing', layerId: 'upper' });
+  const exposed = worksets.preparedTarget!; exposed.targetFoot.east = -999;
+  assert.deepEqual(worksets.preparedTarget?.targetFoot,
+    { east: 12, north: 34, height: 15, frameId: 'sky-frame', roomId: 'east-wing', layerId: 'upper' },
+    'readers cannot mutate the staged portal anchor or drop its 3D scope');
+  assert.equal(worksets.cancelPreparedTarget('underground'), false);
+  assert.equal(worksets.cancelPreparedTarget('sky'), true);
+  assert.deepEqual([...worksets.activeDomains('town')], ['town']);
+  assert.equal(worksets.pending, undefined, 'preflight does not create an accepted transition');
+});
+
+test('A22 accepted transfer replaces speculative foot with server landing and retains source until certified target S', () => {
+  const worksets = new DomainTransitionWorksets();
+  assert.equal(worksets.prepareTarget('town', { targetDomain: 'sky', targetFoot: { east: 12, north: 34 } }), true);
+  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: 5, north: 6, height: 7,
+    frameId: 'town-frame', roomId: 'plaza', layerId: 'ground' }, targetDomain: 'sky' }), true);
+  assert.equal(worksets.preparedTarget, undefined);
+  assert.deepEqual(worksets.domainFeet('sky', { east: 90, north: 91 }).get('town'),
+    { east: 5, north: 6, height: 7, frameId: 'town-frame', roomId: 'plaza', layerId: 'ground' });
+  assert.deepEqual(worksets.domainFeet('sky', { east: 90, north: 91 }).get('sky'), { east: 90, north: 91 });
+  assert.equal(worksets.completeWhenTargetReady('sky', false), undefined);
+  assert.deepEqual([...worksets.activeDomains('sky')].sort(), ['sky', 'town']);
+  assert.equal(worksets.completeWhenTargetReady('sky', true)?.sourceDomain, 'town');
+  assert.deepEqual([...worksets.activeDomains('sky')], ['sky']);
+});
+
+test('A22 accepted target keeps server landing scope while streaming coordinates follow the visitor', () => {
+  const worksets = new DomainTransitionWorksets();
+  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: 5, north: 6, height: 7 }, targetDomain: 'sky',
+    targetFoot: { east: 100, north: 200, height: 30, frameId: 'sky-frame', roomId: 'arrival', layerId: 'upper' } }), true);
+  const exposed = worksets.pending!;
+  exposed.targetFoot!.roomId = 'mutated';
+  assert.equal(worksets.pending?.targetFoot?.roomId, 'arrival', 'pending snapshots do not expose mutable scope');
+  assert.deepEqual(worksets.domainFeet('sky', { east: 101, north: 203, height: 31 }).get('sky'),
+    { east: 101, north: 203, height: 31, frameId: 'sky-frame', roomId: 'arrival', layerId: 'upper' },
+    'server landing selects the target partition, but the target workset follows current movement');
+});
+
+test('A22 duplicate or invalid accepted events cannot partially commit a domain transition', () => {
+  const worksets = new DomainTransitionWorksets();
+  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: 5, north: 6, height: 7 }, targetDomain: 'sky' }), true);
+  const before = worksets.pending;
+  assert.equal(worksets.accept({ sourceDomain: 'sky', sourceFoot: { east: 90, north: 91 }, targetDomain: 'underground' }), false,
+    'a second accepted event cannot replace the currently prepared transaction');
+  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: Number.NaN, north: 6 }, targetDomain: 'underground' }), false,
+    'non-finite server coordinates cannot create a transaction');
+  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: { east: 5, north: 6, height: Number.POSITIVE_INFINITY }, targetDomain: 'underground' }), false,
+    'non-finite 3D source height cannot pin a corrupt source workset');
+  assert.deepEqual(worksets.pending, before);
+  assert.deepEqual([...worksets.activeDomains('sky')].sort(), ['sky', 'town']);
+  assert.deepEqual([...worksets.activeDomains('underground')], ['underground']);
+});
+
+test('A23 portal request prewarms only at a ready authored source and preserves server commit ownership', async () => {
+  const worksets = new DomainTransitionWorksets();
+  const portal: DomainPortalBinding = { portalId: 'town-to-sky', fromDomain: 'town', toDomain: 'sky', radius: 1.5,
+    sourceAnchor: { east: 10, north: 20, height: 3, frameId: 'town-frame', roomId: 'plaza', layerId: 'ground' },
+    targetFoot: { east: 200, north: 300, height: 40, frameId: 'sky-frame', roomId: 'entry', layerId: 'upper' } };
+  let requested = '';
+  const notAtPortal = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: { east: 50, north: 50, height: 3 }, sourceReady: true, portal,
+    request: async domain => { requested = domain; return { kind: 'rejected', requestId: 'r1', reason: 'too-far' }; } });
+  assert.equal(notAtPortal.kind, 'rejected');
+  assert.equal(requested, '', 'a remote target is rejected before any server transfer request');
+  assert.equal(worksets.preparedTarget, undefined);
+
+  const unready = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: false, portal,
+    request: async domain => { requested = domain; return { kind: 'rejected', requestId: 'r2', reason: 'unused' }; } });
+  assert.equal(unready.kind, 'rejected');
+  assert.equal(requested, '', 'missing certified source support cannot initiate transfer');
+
+  const wrongRoom = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: { ...portal.sourceAnchor, roomId: 'adjacent-room' }, sourceReady: true, portal,
+    request: async domain => { requested = domain; return { kind: 'rejected', requestId: 'wrong-room', reason: 'unused' }; } });
+  assert.equal(wrongRoom.kind, 'rejected');
+  assert.equal(wrongRoom.kind === 'rejected' && wrongRoom.reason, 'portal-source-scope-mismatch');
+  assert.equal(requested, '', 'a same-coordinate portal in another room never reaches authority');
+  assert.equal(worksets.preparedTarget, undefined);
+
+  const missingScope = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: { east: portal.sourceAnchor.east, north: portal.sourceAnchor.north, height: portal.sourceAnchor.height },
+    sourceReady: true, portal,
+    request: async domain => { requested = domain; return { kind: 'rejected', requestId: 'missing-scope', reason: 'unused' }; } });
+  assert.equal(missingScope.kind === 'rejected' && missingScope.reason, 'portal-source-scope-mismatch');
+  assert.equal(requested, '', 'missing canonical scope cannot be treated as a wildcard');
+
+  const rejected = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: true, portal,
+    request: async domain => { requested = domain; return { kind: 'rejected', requestId: 'r3', reason: 'locked' }; } });
+  assert.equal(requested, 'sky');
+  assert.equal(rejected.kind, 'rejected');
+  assert.equal(worksets.preparedTarget, undefined, 'server rejection releases only speculative target residency');
+  assert.equal(worksets.pending, undefined, 'a rejected request never creates an accepted transition');
+
+  const accepted = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: true, portal,
+    request: async domain => ({ kind: 'accepted', requestId: 'r4', domain, revision: 7,
+      landing: { east: 201, north: 301, height: 41, yaw: 0 } }) });
+  assert.equal(accepted.kind, 'accepted');
+  const preparedAfterAcceptance = () => worksets.preparedTarget;
+  assert.deepEqual(preparedAfterAcceptance()?.targetFoot, portal.targetFoot,
+    'preflight predicts authored anchor but does not commit a server landing');
+  assert.equal(worksets.pending, undefined);
+  assert.equal(worksets.accept({ sourceDomain: 'town', sourceFoot: portal.sourceAnchor, targetDomain: 'sky' }), true,
+    'only the normal server-accepted callback creates the transition transaction');
+  assert.equal(worksets.preparedTarget, undefined);
+  assert.deepEqual(worksets.domainFeet('sky', accepted.kind === 'accepted' ? accepted.landing : portal.targetFoot).get('town'),
+    portal.sourceAnchor, 'accepted transition retains the source workset until target support commits');
+  assert.equal(worksets.completeWhenTargetReady('sky', false), undefined);
+  assert.ok(worksets.pending, 'target support miss does not retire source residency');
+  assert.equal(worksets.completeWhenTargetReady('sky', true)?.sourceDomain, 'town');
+});
+
+test('A22 target V/S preparation completes before server authority commits a portal transfer', async () => {
+  const portal: DomainPortalBinding = { portalId: 'town-to-sky-ready', fromDomain: 'town', toDomain: 'sky', radius: 2,
+    sourceAnchor: { east: 10, north: 20, height: 3 }, targetFoot: { east: 200, north: 300, height: 40 } };
+  const worksets = new DomainTransitionWorksets();
+  const order: string[] = [];
+  let released = 0;
+  const noSupport = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: true, portal,
+    prepareTarget: async () => { order.push('target-prepared'); return false; },
+    releasePreparedTarget: () => { released++; },
+    request: async () => { order.push('server-request'); return { kind: 'rejected', requestId: 'unused', reason: 'unused' }; },
+  });
+  assert.equal(noSupport.kind, 'rejected');
+  assert.equal(noSupport.kind === 'rejected' && noSupport.reason, 'target-not-ready');
+  assert.deepEqual(order, ['target-prepared'], 'missing target S never asks the server to commit');
+  assert.equal(worksets.preparedTarget, undefined, 'failed target preparation releases only its speculative residency');
+  assert.equal(released, 1, 'failed preparation synchronously releases resources staged by this attempt');
+
+  const changedSource = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: true, portal,
+    prepareTarget: async () => { order.push('target-ready'); return true; },
+    validateSource: () => false,
+    releasePreparedTarget: () => { released++; },
+    request: async () => { order.push('server-request'); return { kind: 'rejected', requestId: 'unused', reason: 'unused' }; },
+  });
+  assert.equal(changedSource.kind, 'rejected');
+  assert.equal(changedSource.kind === 'rejected' && changedSource.reason, 'source-changed-during-prepare');
+  assert.deepEqual(order, ['target-prepared', 'target-ready'], 'source drift is caught before server commit');
+  assert.equal(worksets.preparedTarget, undefined);
+  assert.equal(released, 2, 'source drift releases its speculative resources');
+
+  const serverDenied = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: true, portal,
+    prepareTarget: async () => true,
+    releasePreparedTarget: () => { released++; },
+    request: async () => ({ kind: 'rejected', requestId: 'r-denied', reason: 'permission-denied' }),
+  });
+  assert.equal(serverDenied.kind, 'rejected');
+  assert.equal(serverDenied.kind === 'rejected' && serverDenied.reason, 'permission-denied');
+  assert.equal(released, 3, 'server denial immediately releases only this attempt’s speculative target');
+
+  const sourceReadFailed = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: true, portal,
+    prepareTarget: async () => true,
+    validateSource: () => { throw new Error('source scope disappeared'); },
+    releasePreparedTarget: () => { released++; },
+    request: async () => { throw new Error('must not reach authority'); },
+  });
+  assert.equal(sourceReadFailed.kind, 'rejected');
+  assert.equal(sourceReadFailed.kind === 'rejected' && sourceReadFailed.reason, 'source-validation-failed');
+  assert.equal(released, 4, 'source revalidation exceptions also roll back speculative target resources');
+
+  const accepted = await requestPreparedPortalTransfer({ worksets, currentDomain: 'town',
+    currentFoot: portal.sourceAnchor, sourceReady: true, portal,
+    prepareTarget: async () => { order.push('target-ready'); return true; },
+    validateSource: () => true,
+    releasePreparedTarget: () => { released++; },
+    request: async domain => { order.push('server-commit'); return { kind: 'accepted', requestId: 'r1', domain,
+      revision: 4, landing: { east: 201, north: 301, height: 41, yaw: 0 } }; },
+  });
+  assert.equal(accepted.kind, 'accepted');
+  assert.deepEqual(order, ['target-prepared', 'target-ready', 'target-ready', 'server-commit']);
+  assert.equal(worksets.pending, undefined, 'preparation itself never mutates authority state');
+  assert.equal(released, 4, 'accepted authority keeps prepared resources resident for landing');
+});
+
+test('A32 predicted streaming foot uses actual elapsed time and fails closed on invalid intervals', () => {
+  assert.deepEqual(predictStreamFoot({ east: 12, north: 6 }, { east: 0, north: 0 }, 1.2, 1.5),
+    { east: 27, north: 13.5 });
+  assert.deepEqual(predictStreamFoot({ east: 12, north: 6 }, { east: 0, north: 0 }, 0),
+    { east: 12, north: 6 });
+  assert.deepEqual(predictStreamFoot({ east: 12, north: 6 }, { east: 0, north: 0 }, 1, -1),
+    { east: 12, north: 6 });
+  assert.deepEqual(predictStreamFoot({ east: 12, north: 6, height: 20, frameId: 'tower' },
+    { east: 0, north: 0, height: 8, frameId: 'tower' }, 1, 1.5),
+  { east: 30, north: 15, height: 38, frameId: 'tower' });
+});
+
+test('A39 adaptive budget reduces on sustained slow frames, recovers with hysteresis, and ignores inactive samples', () => {
+  const adaptive = new AdaptiveStreamingBudget({ ms: 2, bytes: 512 * 1024 }, 16.67);
+  for (let i = 0; i < 29; i++) adaptive.observe(25);
+  assert.deepEqual(adaptive.budget, { ms: 2, bytes: 512 * 1024 }, 'one incomplete window cannot thrash budget');
+  const reduced = adaptive.observe(25);
+  assert.deepEqual(reduced, { ms: 1.6, bytes: Math.round(512 * 1024 * 0.8) });
+  const paused = adaptive.observe(2, false);
+  assert.deepEqual(paused, reduced, 'hidden/inactive frames do not count toward recovery');
+  let recovered = reduced;
+  for (let i = 0; i < 120; i++) recovered = adaptive.observe(8);
+  assert.ok(recovered.ms > reduced.ms && recovered.bytes > reduced.bytes, 'sustained headroom restores budget gradually');
+  assert.ok(recovered.ms <= 2 && recovered.bytes <= 512 * 1024, 'recovery never exceeds the authored baseline');
+});
+
+test('A39 visibility suspension discards a partial adaptation window without resetting the active budget', () => {
+  const adaptive = new AdaptiveStreamingBudget({ ms: 2, bytes: 512 * 1024 }, 16.67);
+  for (let i = 0; i < 29; i++) adaptive.observe(25);
+  const beforeSuspend = adaptive.budget;
+  adaptive.resetWindow();
+  assert.deepEqual(adaptive.budget, beforeSuspend, 'suspension preserves the tuned budget');
+  adaptive.observe(2);
+  assert.deepEqual(adaptive.budget, beforeSuspend, 'a resumed sample cannot complete the stale pre-suspend window');
+  for (let i = 0; i < 28; i++) adaptive.observe(25);
+  assert.deepEqual(adaptive.budget, beforeSuspend, 'the post-resume window must independently reach its threshold');
+  assert.deepEqual(adaptive.observe(25), { ms: 1.6, bytes: Math.round(512 * 1024 * 0.8) });
+});
+
+test('A39 hidden-page queue pause retains pending jobs and resumes within the next frame budget', async () => {
+  const streaming = new StreamingResources<unknown>({ cacheBytes: 1024, frameBudget: { ms: 2, bytes: 64 }, clock: { now: () => 0 } });
+  let executed = 0;
+  const pending = streaming.scheduleFrameTask({ id: 'visibility-paused', priority: 1, bytes: 8, estimatedMs: 0.1, run: () => ++executed });
+  streaming.setPaused(true);
+  const paused = streaming.drainFrame();
+  assert.equal(executed, 0);
+  assert.equal(paused.pending, 1);
+  streaming.setPaused(false);
+  streaming.drainFrame();
+  assert.equal(await pending, 1);
+  assert.equal(executed, 1);
+  streaming.clear();
+});
+
+test('A46 diagnostic reset clears frame history while preserving queued work and resource leases', async () => {
+  const streaming = new StreamingResources<unknown>({ cacheBytes: 1024, frameBudget: { ms: 2, bytes: 64 }, clock: { now: () => 0 } });
+  const key = 'pinned-resource';
+  assert.equal(streaming.put(key, { value: {}, bytes: 16, dispose: () => undefined }), true);
+  const lease = streaming.acquire(key);
+  assert.ok(lease);
+  const sampled = streaming.scheduleFrameTask({ id: 'sampled', priority: 1, bytes: 1, estimatedMs: 0, run: () => undefined });
+  streaming.drainFrame();
+  await sampled;
+  assert.equal(streaming.frameBudgetSummary.samples, 1);
+  const queued = streaming.scheduleFrameTask({ id: 'retained', priority: 1, bytes: 1, estimatedMs: 0, run: () => undefined });
+  const settled = queued.catch(() => undefined);
+  streaming.resetDiagnostics();
+  assert.deepEqual(streaming.frameBudgetSummary, { samples: 0, completed: 0, failed: 0, p95DrainMs: 0, p95OvershootMs: 0 });
+  assert.equal(streaming.pending, 1, 'reset is observational and does not cancel scheduled work');
+  assert.equal(streaming.cache.bytes, 16);
+  assert.equal(lease.bytes, 16, 'existing resource lease remains valid across diagnostic reset');
+  lease.release();
+  streaming.clear();
+  await settled;
+});
+
+test('A31 residency observations do not mutate hysteresis until one merged plan is committed', () => {
+  const planner = new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 384, far: 1536, hysteresis: 32 });
+  planner.register({ owner: 'domain-a', id: 'stacked', revision: 'r1', west: 0, east: 64, south: 0, north: 64,
+    bottomH: 0, topH: 8, staticGeometry: true, coverageRequired: true });
+  assert.equal(planner.observe({ east: 32, north: 32, height: 4 })[0]?.tier, 'near');
+  // If the observation above committed implicitly, the 150m sample would be
+  // held in near by hysteresis. Since it is only observed, it starts unloaded
+  // and must choose middle.
+  assert.equal(planner.observe({ east: 214, north: 32, height: 4 })[0]?.tier, 'middle');
+  planner.commit('domain-a', { chunkId: 'stacked', tier: 'middle' });
+  assert.equal(planner.observe({ east: 214, north: 32, height: 4 })[0]?.tier, 'middle');
+});
 const pinewoodSidecar = JSON.parse(readFileSync(`${B_LEGACY}/collision/uw.town.town-core.town-fill-pinewood.01.collision.json`, 'utf8'));
 
 test('A03 engine cleanup scope releases owned resources in reverse order once and survives disposer faults', () => {
@@ -175,6 +516,19 @@ test('A33 ContainerRegistry.clear force-releases its own active leases, instance
     asset: { unload: () => { unloaded++; } } as unknown as Asset,
     instantiate: () => entity,
   };
+
+test('A35 Resource Timing records only the exact primary asset request and preserves opaque byte sizes', () => {
+  const entries = [
+    { name: 'http://localhost/models/a.glb', startTime: 11, duration: 18, transferSize: 140, encodedBodySize: 100, decodedBodySize: 120 },
+    { name: 'http://localhost/models/a.bin', startTime: 12, duration: 55, transferSize: 0, encodedBodySize: 0, decodedBodySize: 0 },
+  ] as PerformanceResourceTiming[];
+  assert.deepEqual(matchAssetResourceTiming('/models/a.glb', 10, 40, entries),
+    { durationMs: 18, transferBytes: 140, encodedBodyBytes: 100, decodedBodyBytes: 120 });
+  assert.deepEqual(matchAssetResourceTiming('/models/a.bin', 10, 40, entries),
+    { durationMs: 55, transferBytes: null, encodedBodyBytes: null, decodedBodyBytes: null });
+  assert.equal(matchAssetResourceTiming('/models/a.glb', 50, 70, entries), undefined,
+    'stale unrelated Resource Timing entries cannot be attributed to a later load');
+});
   const internals = registry as unknown as {
     loaded: Map<string, LoadedContainer>;
     leases: Map<string, number>;
@@ -217,12 +571,16 @@ test('A34 ContainerRegistry evicts idle containers by encoded-byte LRU without e
   const recent = add('recent-idle', 6, 1, 3);
   assert.equal(registry.loadedResourceBytes, 21);
   assert.equal(registry.unknownResourceSizeCount, 0);
+  assert.deepEqual(registry.residencyDiagnostics, { loadedContainers: 3, pendingLoads: 0,
+    leasedContainers: 3, leaseReferences: 3, liveInstances: 0, encodedResourceBytes: 21, unknownSizeContainers: 0 });
   assert.equal(registry.release(old), true);
   assert.equal(registry.get(old), undefined, 'oldest idle resource is evicted to satisfy the byte budget');
   assert.ok(registry.get(pinned), 'an active lease is never evicted to satisfy idle budget');
   assert.ok(registry.get(recent), 'the newer resource remains warm until its own lease is released');
   assert.deepEqual(removed, [loadKeyOf(old)]);
   assert.equal(registry.loadedResourceBytes, 14, 'diagnostic counts remaining loaded resource bytes, including pinned');
+  assert.deepEqual(registry.residencyDiagnostics, { loadedContainers: 2, pendingLoads: 0,
+    leasedContainers: 2, leaseReferences: 2, liveInstances: 0, encodedResourceBytes: 14, unknownSizeContainers: 0 });
   registry.release(recent);
   assert.equal(registry.get(recent), undefined, 'idle byte cap is enforced when a lease is released');
   assert.ok(registry.get(pinned));
@@ -254,6 +612,60 @@ test('A33 shared container load lets one consumer cancel without aborting anothe
   const loaded = await second;
   assert.equal(loaded.assetId, key.assetId);
   assert.equal(registry.loadedCount, 1);
+  assert.equal(registry.assetLoadDiagnostics.samples, 1, 'shared physical load is sampled once, not once per consumer');
+  assert.equal(registry.assetLoadDiagnostics.succeeded, 1);
+  assert.equal(Number.isFinite(registry.assetLoadDiagnostics.p95Ms), true);
+  assert.equal(registry.acquire(key), true);
+  assert.equal(registry.release(key), true);
+  registry.resetDiagnostics();
+  assert.equal(registry.loadedCount, 1, 'reset clears observations without dropping a resident container');
+  assert.equal(registry.residencyDiagnostics.leaseReferences, 0, 'reset leaves lease ownership unchanged');
+  assert.deepEqual(registry.residencyHistory, []);
+  assert.equal(registry.assetLoadDiagnostics.samples, 0);
+  assert.equal(registry.assetNetworkDiagnostics.samples, 0);
+  assert.equal(registry.unload(key), true);
+  const unloadHistory = registry.residencyHistory as ReadonlyArray<{ kind: string; loadedContainers: number; encodedResourceBytes: number }>;
+  assert.deepEqual(unloadHistory.map((event) => event.kind), ['unloaded']);
+  assert.equal(unloadHistory.at(-1)?.loadedContainers, 0);
+  assert.equal(unloadHistory.at(-1)?.encodedResourceBytes, 0);
+});
+
+test('A34 identical physical GLBs share one container across logical IDs but isolate runtime generations', async () => {
+  let loads = 0;
+  let removed = 0;
+  let asset: Asset | undefined;
+  const app = { assets: {
+    add: (value: Asset) => { asset = value; },
+    load: () => { loads++; },
+    remove: () => { removed++; },
+  } } as unknown as Application;
+  const registry = new ContainerRegistry(app, 12, 0);
+  const hash = 'a'.repeat(64);
+  const firstKey = { assetId: 'logical-a', revision: 'r1', level: 0, uri: '/models/shared.glb',
+    contentHash: hash, byteLength: 14, decoderGeneration: 'meshopt-v1', backendGeneration: 'webgl2', deviceGeneration: 3 };
+  const aliasKey = { ...firstKey, assetId: 'logical-b', revision: 'r9', level: 2 };
+  assert.equal(loadKeyOf(firstKey), loadKeyOf(aliasKey));
+  const first = registry.load(firstKey);
+  const alias = registry.load(aliasKey);
+  assert.equal(loads, 1, 'same immutable URL/hash/runtime identity should share one PlayCanvas container');
+  Object.defineProperty(asset!, 'resource', { value: { instantiateRenderEntity: () => new Entity('shared-physical') }, configurable: true });
+  asset!.fire('load');
+  const [loadedA, loadedB] = await Promise.all([first, alias]);
+  assert.equal(loadedA.key, loadedB.key);
+  assert.equal(registry.get(aliasKey)?.key, loadedA.key);
+  assert.equal(registry.acquire(firstKey), true);
+  assert.equal(registry.acquire(aliasKey), true);
+  assert.equal(registry.release(firstKey), true);
+  assert.equal(registry.release(aliasKey), true);
+  assert.equal(registry.loadedCount, 0, 'physical alias retirement resolves the original resource key');
+  assert.equal(removed, 1);
+
+  for (const key of [
+    { ...firstKey, contentHash: 'b'.repeat(64) },
+    { ...firstKey, decoderGeneration: 'meshopt-v2' },
+    { ...firstKey, backendGeneration: 'webgpu' },
+    { ...firstKey, deviceGeneration: 4 },
+  ]) assert.notEqual(loadKeyOf(firstKey), loadKeyOf(key));
 });
 
 test('A35 PlayCanvas Asset network/decode load is dispatched by the frame queue and stale dispatch cancels', async () => {
@@ -291,6 +703,61 @@ test('A35 PlayCanvas Asset network/decode load is dispatched by the frame queue 
   frame.clear();
 });
 
+test('A35 caps concurrent PlayCanvas asset pipelines and releases slots on success, error and abort', async () => {
+  const registered: Asset[] = [];
+  const started: Asset[] = [];
+  const app = { assets: {
+    add: (asset: Asset) => { registered.push(asset); },
+    load: (asset: Asset) => { started.push(asset); },
+    remove: () => undefined,
+  } } as unknown as Application;
+  const registry = new ContainerRegistry(app, 12, 1024, undefined, 1);
+  const first = registry.load({ assetId: 'cap-first', revision: 'r1', level: 0, uri: '/models/cap-first.glb' });
+  const second = registry.load({ assetId: 'cap-second', revision: 'r1', level: 0, uri: '/models/cap-second.glb' });
+  const aborter = new AbortController();
+  const third = registry.load({ assetId: 'cap-third', revision: 'r1', level: 0, uri: '/models/cap-third.glb' }, { signal: aborter.signal });
+  assert.equal(registered.length, 3);
+  assert.equal(started.length, 1, 'only one underlying PlayCanvas network/decode pipeline is dispatched');
+  aborter.abort();
+  await assert.rejects(third, /aborted/);
+  assert.equal(started.length, 1, 'cancelled queued work is removed before it reaches PlayCanvas');
+
+  const succeed = (asset: Asset, id: string) => {
+    Object.defineProperty(asset, 'resource', { value: { instantiateRenderEntity: () => new Entity(id) }, configurable: true });
+    asset.fire('load');
+  };
+  succeed(started[0]!, 'first');
+  assert.equal((await first).assetId, 'cap-first');
+  assert.equal(started.length, 2, 'success releases exactly one slot for the FIFO waiter');
+  started[1]!.fire('error', new Error('fixture decode failure'));
+  await assert.rejects(second, /fixture decode failure/);
+  assert.equal(started.length, 2, 'failure releases a slot without dispatching the cancelled waiter');
+
+  const fourthAborter = new AbortController();
+  const fourth = registry.load({ assetId: 'cap-fourth', revision: 'r1', level: 0, uri: '/models/cap-fourth.glb' }, { signal: fourthAborter.signal });
+  assert.equal(started.length, 3);
+  fourthAborter.abort();
+  await assert.rejects(fourth, /aborted/);
+  const fifth = registry.load({ assetId: 'cap-fifth', revision: 'r1', level: 0, uri: '/models/cap-fifth.glb' });
+  assert.equal(started.length, 4, 'active abort releases its slot without poisoning later loads');
+  succeed(started[3]!, 'fifth');
+  assert.equal((await fifth).assetId, 'cap-fifth');
+  registry.clear();
+
+  const generationStarted: Asset[] = [];
+  const generationRegistry = new ContainerRegistry({ assets: {
+    add: () => undefined, load: (asset: Asset) => { generationStarted.push(asset); }, remove: () => undefined,
+  } } as unknown as Application, 12, 1024, undefined, 1);
+  const staleA = generationRegistry.load({ assetId: 'generation-a', revision: 'r1', level: 0, uri: '/models/generation-a.glb' });
+  const staleB = generationRegistry.load({ assetId: 'generation-b', revision: 'r1', level: 0, uri: '/models/generation-b.glb' });
+  assert.equal(generationStarted.length, 1);
+  generationRegistry.nextGeneration();
+  await assert.rejects(staleA, /aborted/);
+  await assert.rejects(staleB, /aborted/);
+  assert.equal(generationStarted.length, 1, 'generation teardown does not dispatch a stale waiter while aborting peers');
+  generationRegistry.clear();
+});
+
 test('A33 final shared-load consumer cancellation aborts and removes the pending asset', async () => {
   let removed = 0;
   let unloaded = 0;
@@ -315,8 +782,24 @@ test('A33 final shared-load consumer cancellation aborts and removes the pending
   await assert.rejects(second, LoadCancelledError);
   assert.equal(removed, 1, 'shared underlying asset is removed after last consumer leaves');
   assert.equal(unloaded, 1);
+  const diagnostics = registry.assetLoadDiagnostics;
+  assert.deepEqual([diagnostics.samples, diagnostics.succeeded, diagnostics.failed, diagnostics.cancelled], [1, 0, 0, 1]);
+  assert.ok(diagnostics.p50Ms >= 0 && diagnostics.p95Ms >= diagnostics.p50Ms && diagnostics.maxMs >= diagnostics.p95Ms);
   asset!.fire('load');
   assert.equal(registry.loadedCount, 0, 'late load event cannot resurrect a cancelled asset');
+});
+
+test('A35 bounded Asset load diagnostics classify real PlayCanvas error events separately', async () => {
+  let asset: Asset | undefined;
+  const app = { assets: { add: (value: Asset) => { asset = value; }, load: () => undefined, remove: () => undefined } } as unknown as Application;
+  const registry = new ContainerRegistry(app);
+  const pending = registry.load({ assetId: 'failed-load', revision: 'r1', level: 0, uri: '/models/fail.glb' });
+  asset!.fire('error', new Error('fixture network failure'));
+  await assert.rejects(pending, /fixture network failure/);
+  const diagnostics = registry.assetLoadDiagnostics;
+  assert.deepEqual([diagnostics.samples, diagnostics.succeeded, diagnostics.failed, diagnostics.cancelled], [1, 0, 1, 0]);
+  assert.ok(diagnostics.p50Ms >= 0 && diagnostics.p95Ms >= diagnostics.p50Ms && diagnostics.maxMs >= diagnostics.p95Ms);
+  registry.clear();
 });
 
 test('R01 chunk bounds read ENH indices 0/1 (NOT index 2 as north)', () => {
@@ -840,10 +1323,12 @@ class FakeContainers {
 
 function makeDeps(opts: {
   sidecars?: Map<string, unknown>;
+  fetchSidecar?: (uri: string, baseUrl?: string) => Promise<unknown>;
   containers?: FakeContainers;
   maxLod?: number;
   maxInstancesPerFrame?: number;
   yieldFrame?: () => Promise<void>;
+  resourceIdentity?: () => { decoderGeneration?: string; backendGeneration?: string; deviceGeneration?: number };
 } = {}) {
   const { app } = makeFakeApp();
   const planner = new ChunkStreamPlanner({ ...initialPerfPolicy, near: 1e9, middle: 2e9, far: 3e9 });
@@ -855,10 +1340,11 @@ function makeDeps(opts: {
     app, planner, support, containers: containers as never,
     assetBaseUrl: 'http://localhost/legacy', maxLod: opts.maxLod,
     maxInstancesPerFrame: opts.maxInstancesPerFrame, yieldFrame: opts.yieldFrame,
-    fetchSidecar: async (uri) => {
+    resourceIdentity: opts.resourceIdentity,
+    fetchSidecar: opts.fetchSidecar ?? (async (uri) => {
       if (sidecars.has(uri)) return sidecars.get(uri);
       throw new Error(`sidecar ${uri} not found`);
-    },
+    }),
   });
   return { loader, planner, support, containers, resources };
 }
@@ -879,6 +1365,202 @@ test('K05-4 compiled legacy-world registry indexes all current domains in one ho
   assert.equal(report.structural.assets, 39);
   assert.equal(report.structural.instances, 39);
   assert.ok(report.chunks.every((chunk) => chunk.state === 'indexed'));
+});
+
+test('A16 DomainLoader accepts exact registry re-index but rejects chunk identity drift atomically', () => {
+  const d = makeDeps();
+  const original = miniRegistry({ collisionUri: 'collision/original.json' });
+  original.sharedAssetDigests = { [original.chunks[0]!.assets![0]!.assetId]: 'a'.repeat(64) };
+  d.loader.index(original);
+  assert.doesNotThrow(() => d.loader.index(structuredClone(original)), 'byte-equivalent metadata re-index is idempotent');
+
+  const changedDependencyClosure = structuredClone(original);
+  changedDependencyClosure.sharedAssetDigests![original.chunks[0]!.assets![0]!.assetId] = 'b'.repeat(64);
+  assert.throws(() => d.loader.index(changedDependencyClosure), /conflicting indexed dependency digest/,
+    'same direct asset metadata cannot silently alias a different transitive dependency closure');
+  const digestDowngrade = structuredClone(original);
+  delete digestDowngrade.sharedAssetDigests;
+  assert.throws(() => d.loader.index(digestDowngrade), /missing indexed dependency digest/,
+    'a later registry cannot silently downgrade an indexed immutable asset to unknown dependencies');
+
+  const newChunk = structuredClone(original.chunks[0]!);
+  newChunk.chunkId = 'would-be-partial-addition';
+  newChunk.instances[0]!.chunkId = newChunk.chunkId;
+  newChunk.instances[0]!.instanceId = 'would-be-partial-addition/i01';
+  const conflictingExisting = structuredClone(original.chunks[0]!);
+  conflictingExisting.bounds.max[0] += 1;
+  const registry = { ...original, chunks: [newChunk, conflictingExisting] };
+  assert.throws(() => d.loader.index(registry), /conflicting indexed chunk id town-core/,
+    'reusing a chunk ID for different bounds/placements is an identity conflict, not a stale no-op');
+  assert.equal(d.loader.getSlot('would-be-partial-addition'), undefined,
+    'all duplicate identities preflight before planner or slot registration mutates');
+  assert.equal(d.loader.getSlot('town-core')!.chunk.bounds.max[0], original.chunks[0]!.bounds.max[0],
+    'the first indexed registry remains untouched after a conflicting re-index');
+
+  d.planner.register({ owner: 'town', id: 'would-be-partial-addition', revision: 'foreign-seed',
+    west: 1, east: 2, south: 1, north: 2, bottomH: 0, topH: 1, staticGeometry: true, coverageRequired: false });
+  assert.throws(() => d.loader.index({ ...original, chunks: [newChunk] }), /conflicting planner chunk identity/,
+    'a shared planner collision is found before any loader slot is registered');
+  assert.equal(d.loader.getSlot('would-be-partial-addition'), undefined);
+
+  const duplicateId = structuredClone(newChunk);
+  assert.throws(() => d.loader.index({ ...original, chunks: [newChunk, duplicateId] }), /duplicate chunk id in registry/,
+    'duplicate chunk IDs inside one candidate registry fail before either copy is installed');
+  assert.equal(d.loader.getSlot('would-be-partial-addition'), undefined);
+});
+
+test('A23 DomainLoader exposes only immutable authored portal metadata', () => {
+  const d = makeDeps();
+  const registry = miniRegistry({ collisionUri: 'collision/portal.json' });
+  registry.chunks[0]!.portals = [{ id: 'town-to-sky', toDomain: 'sky', radius: 1.5,
+    source: { position: [200, 476, 24], frameId: 'town-frame', roomId: 'plaza', layerId: 'ground' },
+    target: { position: [10, 20, 30], frameId: 'sky-frame', roomId: 'landing', layerId: 'upper' } }];
+  d.loader.index(registry);
+  const portals = d.loader.getPortals('town');
+  assert.equal(portals.length, 1);
+  assert.deepEqual(portals[0], { portalId: 'town-to-sky', fromDomain: 'town', toDomain: 'sky', radius: 1.5,
+    sourceAnchor: { east: 200, north: 476, height: 24, frameId: 'town-frame', roomId: 'plaza', layerId: 'ground' },
+    targetFoot: { east: 10, north: 20, height: 30, frameId: 'sky-frame', roomId: 'landing', layerId: 'upper' } });
+  portals[0]!.targetFoot.east = 999;
+  assert.equal(d.loader.getPortals('town')[0]!.targetFoot.east, 10, 'portal callers cannot mutate indexed metadata');
+  assert.deepEqual(d.loader.getPortals('sky'), []);
+
+  const duplicate = structuredClone(registry.chunks[0]!);
+  duplicate.chunkId = 'second-town-chunk';
+  duplicate.instances[0]!.chunkId = duplicate.chunkId;
+  duplicate.instances[0]!.instanceId = 'second-town-chunk/i01';
+  assert.throws(() => d.loader.index({ ...registry, chunks: [duplicate] }), /conflicting indexed portal id/,
+    'a portal ID already owned by another chunk cannot be shadowed during later index calls');
+  assert.equal(d.loader.getSlot('second-town-chunk'), undefined);
+});
+
+test('A23 DomainLoader resolves a unique spatial scope and fails closed on conflicting overlaps', () => {
+  const d = makeDeps();
+  const registry = miniRegistry({ collisionUri: 'collision/scope-resolve.json' });
+  registry.chunks[0]!.frameId = 'town-frame';
+  registry.chunks[0]!.roomId = 'main';
+  registry.chunks[0]!.layerId = 'ground';
+  d.loader.index(registry);
+  assert.deepEqual(d.loader.getSpatialScopeAt('town', 200, 476, 24),
+    { frameId: 'town-frame', roomId: 'main', layerId: 'ground' });
+  assert.equal(d.loader.getSpatialScopeAt('town', -1, 476, 24), undefined);
+  assert.equal(d.loader.getSpatialScopeAt('town', Number.NaN, 476, 24), undefined);
+
+  const overlap = structuredClone(registry.chunks[0]!);
+  overlap.chunkId = 'town-overlap';
+  overlap.roomId = 'annex';
+  overlap.instances[0]!.chunkId = overlap.chunkId;
+  overlap.instances[0]!.instanceId = 'town-overlap/i01';
+  d.loader.index({ ...registry, chunks: [overlap] });
+  assert.equal(d.loader.getSpatialScopeAt('town', 200, 476, 24), undefined,
+    'overlapping chunks with different canonical scopes cannot select a registry-order winner');
+});
+
+test('A11 visual-only mounted chunk is not traversal-ready without independent scoped support', async () => {
+  const id = 'uw.fixture.visual-only-shell';
+  const sidecarUri = 'collision/visual-only-shell.json';
+  const d = makeDeps({ sidecars: new Map([[sidecarUri, { schemaVersion: 2, assetId: id, source: 'authored-visual-only',
+    frame: { space: 'instance-local', axes: 'ENH' }, floors: [], colliders: [] }]]) });
+  const registry = miniRegistry({ collisionUri: sidecarUri });
+  const asset = registry.chunks[0]!.assets![0]!;
+  const instance = registry.chunks[0]!.instances[0]!;
+  asset.assetId = id;
+  instance.assetId = id;
+  instance.instanceId = `${id}.i01`;
+  asset.collision.supportRequired = false;
+  d.loader.index(registry);
+  assert.equal((await d.loader.mountChunk('town-core')).state, 'mounted', 'complete empty sidecar allows V mount without inventing S');
+  assert.equal(d.loader.hasTraversableChunkAt('town', 200.28, 476.74, 25), false,
+    'visual chunk state alone must not mark missing support as traversal-ready');
+  const release = d.support.registerSurface({ id: 'independent-ground', domainId: 'town',
+    bounds: { west: 198, east: 202, south: 474, north: 479, bottomH: 23.5, topH: 23.5 },
+    sample: () => ({ heightH: 23.5, normal: [0, 0, 1] }) });
+  assert.equal(d.loader.hasTraversableChunkAt('town', 200.28, 476.74, 25), true,
+    'separately registered canonical S makes the same visible region ready');
+  d.support.insert({ id: 'blocking-door', canonicalId: 'blocking-door', domainId: 'town', walkable: false,
+    footprint: { west: 199.8, east: 200.8, south: 476.2, north: 477.2 }, topH: 25, bottomH: 23.5 });
+  assert.equal(d.loader.hasTraversableChunkAt('town', 200.28, 476.74, 25), false,
+    'independent S does not bypass a real blocker');
+  release();
+});
+
+test('A11 legacy front-ridge shell mounts as V-only while route readiness remains closed without mountain S', async () => {
+  const assetId = 'uw.mountain.front-ridge.ridge-proxy.01';
+  const uri = 'collision/uw.mountain.front-ridge.ridge-proxy.01.visual-only.json';
+  const sidecar = JSON.parse(readFileSync(`${B_LEGACY}/${uri}`, 'utf8'));
+  const definition = rawLegacyWorldRegistry.sharedAssets?.[assetId] as CompiledAsset;
+  assert.equal(definition.collision.uri, uri);
+  assert.equal(definition.collision.supportRequired, false);
+  assert.deepEqual([sidecar.floors.length, sidecar.colliders.length], [0, 0],
+    'the source builder expressly declares a scenic shell, not a mountain floor/wall');
+  const d = makeDeps({ sidecars: new Map([[uri, sidecar]]) });
+  d.loader.index(rawLegacyWorldRegistry);
+  const mounted = await d.loader.mountChunk('front-ridge');
+  assert.equal(mounted.state, 'mounted');
+  assert.equal(mounted.runtime.sceneEntities, 1, 'visual root is mounted through the shared DomainLoader');
+  assert.equal(mounted.runtime.colliders, 0, 'the scenic proxy contributes no fake support');
+  assert.equal(d.loader.hasTraversableChunkAt('mountain', 320, 746, 170.84), false,
+    'no mountain support provider means no entry readiness, even though the visual shell is mounted');
+});
+
+test('A11 north-ridge middle station mounts source-exact S and blocks only authored station solids', async () => {
+  const assetId = 'uw.mountain.north-ridge.middle-station.01';
+  const uri = 'collision/uw.mountain.north-ridge.middle-station.01.collision.json';
+  const sidecar = JSON.parse(readFileSync(`${B_LEGACY}/${uri}`, 'utf8'));
+  const definition = rawLegacyWorldRegistry.sharedAssets?.[assetId] as CompiledAsset;
+  assert.equal(definition.collision.uri, uri);
+  assert.equal(definition.collision.supportRequired, true);
+
+  const source = mountNorthRidgeMiddleStation(new (await import('three')).Group());
+  assert.deepEqual(sidecar, source.collisionSidecar,
+    'checked-in world ENH sidecar must be the exact output of the same source builder used for visuals');
+  assert.equal(sidecar.floors.length, 1);
+  assert.equal(sidecar.colliders.length, 52);
+
+  const d = makeDeps({ sidecars: new Map([[uri, sidecar]]) });
+  d.loader.index(rawLegacyWorldRegistry);
+  const mounted = await d.loader.mountChunk('north-ridge');
+  assert.equal(mounted.state, 'mounted');
+  assert.equal(mounted.runtime.colliders, 1, 'runtime support count reports walkable floors');
+  assert.equal(mounted.runtime.blockers, 52, 'all 52 authored wall/solid boxes are registered separately');
+  assert.equal(d.loader.hasTraversableChunkAt('mountain', 440, 520, 146), true,
+    'the authored H=140 platform is accepted as real S under the mounted domain');
+  assert.equal(d.support.bodyBlocked({ east: 440, north: 520, radius: 0.27, standH: 140, bodyHeight: 1.8, domainId: 'mountain' }), false,
+    'boarding centerline stays clear');
+  assert.equal(d.support.bodyBlocked({ east: 434.29, north: 516.9, radius: 0.27, standH: 140, bodyHeight: 1.8, domainId: 'mountain' }), true,
+    'the authored west shelter wall blocks the same volume the builder uses');
+  assert.equal(source.blocked(434.29, 516.9, 140, 0.27), true,
+    'the runtime blocker agrees with the source builder at the wall sample');
+  assert.equal(d.support.bodyBlocked({ east: 440, north: 525, radius: 0.27, standH: 140, bodyHeight: 1.8, domainId: 'mountain' }), false,
+    'outside the station remains clear; no enlarged AABB is substituted');
+  source.dispose();
+  d.loader.unmountChunk('north-ridge');
+  assert.equal(d.support.query({ east: 440, north: 520, heightH: 140.2, maxDrop: 1, domainId: 'mountain' }), null,
+    'unload releases the station support lease with its visual chunk');
+});
+
+test('A11 north-ridge support adapter samples the canonical continuous mountain height and slope normal', () => {
+  const chunk = rawLegacyWorldRegistry.chunks.find(row => row.chunkId === 'north-ridge')!;
+  const provider = createNorthRidgeTerrainSupportProvider('north-ridge', {
+    west: chunk.bounds.min[0], east: chunk.bounds.max[0], south: chunk.bounds.min[1], north: chunk.bounds.max[1], bottomH: 18, topH: 350,
+  });
+  const station = provider.sample(440, 520);
+  assert.equal(station?.heightH, sampleNorthRidge350(440, 520));
+  assert.equal(station?.heightH, 140, 'midstation terrace comes from the source terrain function');
+  const slopeProvider = createNorthRidgeTerrainSupportProvider('north-ridge-slope-probe', {
+    west: 490, east: 510, south: 510, north: 530, bottomH: 18, topH: 350,
+  });
+  const slope = slopeProvider.sample(500, 520);
+  assert.equal(slope?.heightH, sampleNorthRidge350(500, 520));
+  assert.ok(slope && (Math.abs(slope.normal[0]) + Math.abs(slope.normal[1])) > 0,
+    'continuous slope returns its sampled source normal rather than a flat tile top');
+  assert.equal(provider.sample(600, 520), null, 'outside exact profile domain is not extrapolated');
+  const index = new SupportIndex();
+  const release = index.registerSurface(slopeProvider);
+  assert.equal(index.query({ east: 500, north: 520, heightH: slope!.heightH + 0.1, maxDrop: 0.2, domainId: 'mountain' })?.topH, slope!.heightH);
+  release();
+  assert.equal(index.query({ east: 500, north: 520, heightH: slope!.heightH + 0.1, maxDrop: 0.2, domainId: 'mountain' }), null,
+    'the source provider is removed with its mounted-chunk lease');
 });
 
 function miniRegistry(opts: { collisionUri: string; quat?: [number, number, number, number] }): CompiledRegistry {
@@ -916,6 +1598,35 @@ test('R02 real sidecar => mounted with real scene entities and support colliders
   assert.equal(d.support.query({ east: 230, north: 470, heightH: 6, maxDrop: 2 })?.topH, 5.72);
 });
 
+test('A34 mounted visual recovery stages the new device generation without duplicating or dropping S', async () => {
+  let deviceGeneration = 0;
+  const uri = 'collision/uw.town.town-core.town-fill-pinewood.01.collision.json';
+  const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]),
+    resourceIdentity: () => ({ decoderGeneration: 'decoder-r1', backendGeneration: 'webgl2', deviceGeneration }) });
+  d.loader.index(miniRegistry({ collisionUri: uri }));
+  const first = await d.loader.mountChunk('town-core');
+  assert.equal(first.state, 'mounted');
+  const originalSupportSize = d.support.size;
+  const originalResourceKey = d.containers.calls[0];
+
+  deviceGeneration = 1;
+  const recovered = await d.loader.refreshMountedResources();
+  assert.equal(recovered.length, 1);
+  assert.equal(recovered[0]!.state, 'mounted');
+  assert.notEqual(d.containers.calls[1], originalResourceKey,
+    'a restored graphics device cannot reuse a container keyed to the lost device generation');
+  assert.equal(d.support.size, originalSupportSize, 'atomic V rebuild retains the original independently leased S');
+  assert.equal(d.containers.acquireCount, d.containers.releaseCount + 1,
+    'the replacement V is held once and the previous generation lease is released once');
+
+  deviceGeneration = 2;
+  d.containers.load = async () => { throw new Error('restored-generation fetch failure'); };
+  const failed = (await d.loader.refreshMountedResources())[0]!;
+  assert.equal(failed.state, 'mounted', 'failed generation rebuild retains the prior ready V tier');
+  assert.equal(failed.runtime.sceneEntities, recovered[0]!.runtime.sceneEntities);
+  assert.equal(d.support.size, originalSupportSize, 'failed generation rebuild leaves source S registered');
+});
+
 test('K06 DomainLoader applies manifest placement room/layer scope to legacy sidecar support', async () => {
   const uri = 'collision/placement-scope-v1.json';
   const id = 'uw.town.town-core.town-fill-pinewood.01';
@@ -931,6 +1642,41 @@ test('K06 DomainLoader applies manifest placement room/layer scope to legacy sid
   assert.equal(hit?.layerId, 'ground');
   assert.equal(d.loader.unmountChunk('town-core'), true);
   assert.equal(d.support.size, 0, 'placement-scoped support is released with its chunk lease');
+});
+
+test('A23 traversability gate queries certified support in the unique indexed room/layer scope', async () => {
+  const id = 'uw.fixture.scoped-landing';
+  const uri = 'collision/scoped-landing.json';
+  const empty = { schemaVersion: 2, assetId: id, source: 'scope-gate-fixture', frame: { space: 'instance-local', axes: 'ENH' },
+    floors: [], colliders: [] };
+  const d = makeDeps({ sidecars: new Map([[uri, empty]]) });
+  const registry = miniRegistry({ collisionUri: uri });
+  registry.chunks[0]!.roomId = 'atrium';
+  registry.chunks[0]!.layerId = 'L2';
+  registry.chunks[0]!.assets![0]!.assetId = id;
+  registry.chunks[0]!.assets![0]!.collision.supportRequired = false;
+  registry.chunks[0]!.instances[0]!.assetId = id;
+  registry.chunks[0]!.instances[0]!.instanceId = `${id}.i01`;
+  d.loader.index(registry);
+  assert.equal((await d.loader.mountChunk('town-core')).state, 'mounted');
+  d.support.registerSurface({ id: 'atrium-l2-exact-floor', domainId: 'town', roomId: 'atrium', layerId: 'L2',
+    bounds: { west: 199, east: 201, south: 475, north: 477, bottomH: 24, topH: 24 },
+    sample: () => ({ heightH: 24, normal: [0, 0, 1] }) });
+  assert.deepEqual(d.loader.getSpatialScopeAt('town', 200, 476, 24), { roomId: 'atrium', layerId: 'L2' });
+  assert.equal(d.support.query({ east: 200, north: 476, heightH: 24, maxDrop: 6, domainId: 'town', roomId: 'atrium', layerId: 'L2' })?.topH, 24);
+  assert.deepEqual(d.support.bodyBlockingTraversalGates({ east: 200, north: 476, radius: 0.27, standH: 24, domainId: 'town', roomId: 'atrium', layerId: 'L2' }), []);
+  assert.deepEqual(d.support.bodyBlockingColliders({ east: 200, north: 476, radius: 0.27, standH: 24, domainId: 'town', roomId: 'atrium', layerId: 'L2' }), []);
+  assert.equal(d.loader.hasTraversableChunkAt('town', 200, 476, 24), true,
+    'both support and clearance certification use the resolved room/layer rather than another deck');
+  const overlap = structuredClone(registry.chunks[0]!);
+  overlap.chunkId = 'town-conflicting-scope';
+  overlap.roomId = 'annex';
+  overlap.instances[0]!.chunkId = overlap.chunkId;
+  overlap.instances[0]!.instanceId = 'town-conflicting-scope/i01';
+  d.loader.index({ ...registry, chunks: [overlap] });
+  assert.equal(d.loader.hasTraversableChunkAt('town', 200, 476, 24), false,
+    'a conflicting overlapping frame/room/layer scope closes traversal instead of using registry order');
+  assert.equal(d.loader.unmountChunk('town-core'), true);
 });
 
 test('R04 blocker-only sidecar is consumed even when supportRequired=false', async () => {
@@ -953,10 +1699,11 @@ test('K05-1 root-relative C/D visual URI stays in public namespace', async () =>
   const d = makeDeps();
   const reg = miniRegistry({ collisionUri: 'unresolved://fixture/no-collider' });
   reg.chunks[0].assets![0].visual.lods[0]!.uri = '/models/world-v4/alien/x01/terrain-lod0.glb';
+  reg.chunks[0].assets![0].visual.lods[0]!.sha256 = 'a'.repeat(64);
   d.loader.index(reg);
   await d.loader.mountChunk('town-core');
-  assert.ok(d.containers.calls[0]?.includes('/models/world-v4/alien/x01/terrain-lod0.glb'),
-    `root-relative public visual path must remain unchanged; got ${d.containers.calls[0]}`);
+  assert.equal(JSON.parse(d.containers.calls[0]!)[2], `/models/world-v4/alien/x01/terrain-lod0.glb?v=${'a'.repeat(64)}`,
+    'root-relative path stays in public namespace and its verified content hash versions the request URL');
 });
 
 test('K06-2 repeated visual placements acquire, dispose, and release one lease each', async () => {
@@ -995,6 +1742,61 @@ test('K06-2 active-domain streaming pumps one chunk and gates incomplete coverag
     'domain exit removes its traversal gates as well as visual and S leases');
 });
 
+test('A11 overlapping unloaded chunk gate yields to exact S leased by a different chunk only', () => {
+  const support = new SupportIndex();
+  const floor = { id: 'town-core-floor', canonicalId: 'town-core-floor', domainId: 'town', chunkId: 'town-core',
+    footprint: { west: 10, east: 12, south: 10, north: 12 }, topH: 5, bottomH: 4.8,
+    walkable: true };
+  support.insert(floor);
+  support.setTraversalGate({ id: 'domain-loader:town-street', west: 0, east: 20, south: 0, north: 20,
+    bottomH: 0, topH: 20 });
+  const q = { east: 11, north: 11, radius: 0.27, standH: 5, domainId: 'town' };
+  assert.equal(support.bodyBlocked(q), false,
+    'exact S from a separate mounted chunk prevents an oversized overlapping gate from blocking valid ground');
+  support.remove(floor.id);
+  assert.equal(support.bodyBlocked(q), true, 'no exact S remains fail-closed inside the unavailable chunk bounds');
+  support.insert({ ...floor, chunkId: 'town-street' });
+  assert.equal(support.bodyBlocked(q), true, 'the gated chunk cannot self-certify its incomplete coverage');
+});
+
+test('A22 dual-domain current-foot protection uses each domain frame instead of target world coordinates', async () => {
+  const d = makeDeps();
+  const source = miniRegistry({ collisionUri: 'unresolved://fixture/source' });
+  const target = structuredClone(source);
+  for (const [registry, domain, chunkId, frameId, roomId, west] of [
+    [source, 'domain-source', 'source-scope', 'frame-source', 'source-room', 4_000_000_000],
+    [target, 'domain-target', 'target-scope', 'frame-target', 'target-room', 4_000_000_000],
+  ] as const) {
+    registry.domainId = domain;
+    const chunk = registry.chunks[0]!;
+    chunk.chunkId = chunkId; chunk.domainId = domain;
+    chunk.bounds = { min: [west, 0, 0], max: [west + 100, 100, 40] };
+    chunk.frameId = frameId; chunk.roomId = roomId; chunk.layerId = 'L0';
+    for (const instance of chunk.instances) {
+      instance.chunkId = chunkId; instance.domainId = domain; instance.instanceId = `${chunkId}/instance`;
+    }
+  }
+  d.loader.index(source); d.loader.index(target);
+  await d.loader.mountChunk('source-scope');
+  await d.loader.mountChunk('target-scope');
+  assert.ok(d.loader.getSlot('source-scope')!.mounted);
+  assert.equal(d.planner.observe({ east: 0, north: 20, height: 12, frameId: 'frame-source', roomId: 'source-room', layerId: 'L0' },
+    new Set(['domain-source']))[0]?.tier, 'unloaded');
+  await d.loader.updateFromFoot({ east: 4_000_000_050, north: 20, height: 12, frameId: 'frame-target', roomId: 'target-room', layerId: 'L0' }, {
+    activeDomains: new Set(['domain-source', 'domain-target']),
+    domainFeet: new Map([
+      ['domain-source', { east: 0, north: 20, height: 12, frameId: 'frame-source', roomId: 'source-room', layerId: 'L0' }],
+      ['domain-target', { east: 4_000_000_050, north: 20, height: 12, frameId: 'frame-target', roomId: 'target-room', layerId: 'L0' }],
+    ]),
+  });
+  assert.equal(!!d.loader.getSlot('source-scope')!.mounted, false, JSON.stringify({
+    state: d.loader.getSlot('source-scope')!.state,
+    targetMounted: !!d.loader.getSlot('target-scope')!.mounted,
+  }));
+  assert.ok(d.loader.getSlot('target-scope')!.mounted, 'the target chunk remains current and resident');
+  d.loader.exitDomain('domain-source'); d.loader.exitDomain('domain-target');
+});
+
 test('A15 DomainLoader replaces only its own traversal gates and preserves other owners', async () => {
   const d = makeDeps();
   d.loader.index(realLegacyWorldRegistry);
@@ -1019,6 +1821,27 @@ test('R04 repeated placements have unique canonical IDs and independent unmount'
   assert.equal(support.remove(a.floors[0].id), true);
   assert.equal(support.size, 1);
   assert.equal(support.findByCanonical(a.floors[0].sourceCanonicalId!)?.id, b.floors[0].id);
+});
+
+test('A15 support collider IDs reject cross-owner replacement but allow same-placement state updates', () => {
+  const support = new SupportIndex();
+  const original = { id: 'shared-collider-id', canonicalId: 'asset:door-leaf', sourceCanonicalId: 'asset',
+    domainId: 'sky', chunkId: 'sky-east', instanceId: 'door-placement-a', roomId: 'entry', layerId: 'ground',
+    footprint: { west: 0, east: 1, south: 0, north: 1 }, topH: 2, bottomH: 0, walkable: false };
+  support.insert(original);
+  assert.throws(() => support.insert({ ...original, domainId: 'town', chunkId: 'town-core',
+    instanceId: 'unrelated-placement', topH: 99 }), /support collider identity conflict/,
+  'an unrelated domain/placement cannot steal an existing collider lease by reusing its ID');
+  assert.throws(() => support.insert({ ...original, id: 'second-collider-id', topH: 99 }),
+    /support canonical identity conflict/,
+  'a second collider cannot shadow the canonical lookup of an existing placement');
+  assert.equal(support.bodyBlocked({ east: 0.5, north: 0.5, radius: 0.1, standH: 0, domainId: 'sky' }), true,
+    'rejected collision leaves the original blocker queryable');
+  support.insert({ ...original, footprint: { west: 2, east: 3, south: 2, north: 3 } });
+  assert.equal(support.bodyBlocked({ east: 0.5, north: 0.5, radius: 0.1, standH: 0, domainId: 'sky' }), false,
+    'same canonical placement can still atomically replace a dynamic geometry state');
+  assert.equal(support.bodyBlocked({ east: 2.5, north: 2.5, radius: 0.1, standH: 0, domainId: 'sky' }), true);
+  assert.equal(support.size, 1);
 });
 
 test('K06 room/layer placement scope binds legacy unscoped sidecars without overriding sidecar subscopes', () => {
@@ -1063,6 +1886,80 @@ test('R02 missing sidecar file => blocked, not silently skipped', async () => {
   assert.equal(r.state, 'blocked');
   assert.ok(r.blocked.some((b) => b.includes('not found')));
   assert.equal(r.runtime.colliders, 0);
+});
+
+test('A15 parsed sidecar cache is bounded and evicts least-recently-used resolved entries', async () => {
+  let fetches = 0;
+  const assetIds = new Map<string, string>();
+  const d = makeDeps({ fetchSidecar: async (_uri, _baseUrl) => {
+    fetches++;
+    return { ...pinewoodSidecar, assetId: assetIds.get(_uri) };
+  } });
+  const resolveSupport = (d.loader as unknown as { resolveSupport: (
+    asset: CompiledAsset, instanceId: string, transform: CompiledRegistry['chunks'][number]['instances'][number]['transform'],
+    scope?: { domainId?: string; roomId?: string; layerId?: string }, baseUrl?: string,
+  ) => Promise<unknown> }).resolveSupport.bind(d.loader);
+  const cache = (d.loader as unknown as { sidecarCache: Map<string, { settled: boolean }> }).sidecarCache;
+  const base = miniRegistry({ collisionUri: 'collision/cache-0.json' }).chunks[0]!.assets![0]!;
+  const transform = miniRegistry({ collisionUri: 'collision/cache-0.json' }).chunks[0]!.instances[0]!.transform;
+  for (let i = 0; i < 70; i++) {
+    const asset = structuredClone(base);
+    asset.assetId = `uw.test.cache.asset-${i}`;
+    asset.collision.uri = `collision/cache-${i}.json`;
+    assetIds.set(asset.collision.uri, asset.assetId);
+    await resolveSupport(asset, `uw.test.cache.instance-${i}`, transform, { domainId: 'town' });
+  }
+  assert.equal(fetches, 70);
+  assert.equal(cache.size, 64, 'resolved parsed sidecars are retained only within the fixed cache budget');
+  assert.equal([...cache.values()].every((entry) => entry.settled), true);
+
+  const first = structuredClone(base);
+  first.assetId = 'uw.test.cache.asset-0';
+  first.collision.uri = 'collision/cache-0.json';
+  assetIds.set(first.collision.uri, first.assetId);
+  await resolveSupport(first, 'uw.test.cache.instance-0-revisit', transform, { domainId: 'town' });
+  assert.equal(fetches, 71, 'least-recently-used resolved sidecar was evicted and is fetched again');
+  assert.equal(cache.size, 64);
+});
+
+test('A16 each indexed registry retains its own sidecar resource root', async () => {
+  const calls: Array<{ uri: string; baseUrl?: string }> = [];
+  const d = makeDeps({ fetchSidecar: async (uri, baseUrl) => {
+    calls.push({ uri, baseUrl });
+    const assetId = uri.includes('crater')
+      ? 'uw.crater.fixture.crater-floor'
+      : 'uw.town.town-core.town-fill-pinewood.01';
+    return { ...pinewoodSidecar, assetId };
+  } });
+  const town = miniRegistry({ collisionUri: 'collision/town.json' });
+  town.sidecarBaseUrl = 'https://assets.example.test/town';
+  const crater = structuredClone(town);
+  crater.domainId = 'crater';
+  crater.sidecarBaseUrl = 'https://assets.example.test/crater';
+  const chunk = crater.chunks[0]!;
+  const originalAssetId = chunk.assets![0]!.assetId;
+  const craterAssetId = 'uw.crater.fixture.crater-floor';
+  chunk.domainId = 'crater';
+  chunk.chunkId = 'crater-core';
+  chunk.assets![0]!.assetId = craterAssetId;
+  chunk.assets![0]!.collision.uri = 'collision/crater.json';
+  chunk.instances[0]!.domainId = 'crater';
+  chunk.instances[0]!.chunkId = 'crater-core';
+  chunk.instances[0]!.instanceId = 'uw.crater.fixture.crater-floor.i01';
+  chunk.instances[0]!.assetId = craterAssetId;
+  assert.notEqual(originalAssetId, craterAssetId);
+
+  d.loader.index(town);
+  d.loader.index(crater);
+  assert.equal((await d.loader.mountChunk('town-core')).state, 'mounted');
+  assert.equal((await d.loader.mountChunk('crater-core')).state, 'mounted');
+  assert.deepEqual(calls, [
+    { uri: 'collision/town.json', baseUrl: 'https://assets.example.test/town' },
+    { uri: 'collision/crater.json', baseUrl: 'https://assets.example.test/crater' },
+  ], 'indexing a later package must not redirect earlier collision resources');
+  assert.equal(d.loader.unmountChunk('town-core'), true);
+  assert.equal(d.loader.unmountChunk('crater-core'), true);
+  assert.equal(d.support.size, 0, 'both package S leases are released independently');
 });
 
 test('R02 hot-swap keeps old tier until new is ready, then atomically replaces', async () => {
@@ -1134,6 +2031,35 @@ test('A15 failed collision commit restores the mounted source visuals and S', as
   externalRelease();
 });
 
+test('A15 collision commit conflict rollback never releases the conflicting owner lease', async () => {
+  const uri = 'collision/atomic-owner-source.json';
+  const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]) });
+  d.loader.index(miniRegistry({ collisionUri: uri }));
+  assert.equal((await d.loader.mountChunk('town-core')).state, 'mounted');
+  const slot = d.loader.getSlot('town-core')! as unknown as { mounted: Record<string, unknown>; state: string };
+  const previous = slot.mounted;
+  const beforeSupport = d.support.size;
+  const external = { id: 'externally-owned-id', canonicalId: 'external:wall', sourceCanonicalId: 'external',
+    domainId: 'sky', chunkId: 'sky-east', instanceId: 'external-placement', roomId: 'hall', layerId: 'ground',
+    footprint: { west: 40, east: 41, south: 40, north: 41 }, topH: 2, bottomH: 0, walkable: false };
+  d.support.insert(external);
+  const stage = { chunkId: 'town-core', lod: 1, roots: [new Entity('conflicting-tier')], entities: [],
+    colliders: [{ ...external, domainId: 'town', chunkId: 'town-core', instanceId: 'town-placement' }],
+    supportSurfaces: [], surfaceLeases: [], loads: [] };
+  const internals = d.loader as unknown as {
+    atomicSwap: (target: unknown, candidate: unknown, generation: number) => void;
+    rollback: (candidate: unknown) => void;
+  };
+  assert.throws(() => internals.atomicSwap(slot, stage, 101), /support collider identity conflict/);
+  internals.rollback(stage);
+  assert.equal(slot.mounted, previous, 'source tier remains the mounted tier');
+  assert.equal(d.support.size, beforeSupport + 1, 'the failed stage leaves only original S plus the independent owner');
+  assert.equal(d.support.bodyBlocked({ east: 40.5, north: 40.5, radius: 0.1, standH: 0, domainId: 'sky' }), true,
+    'failed rollback cannot remove the colliding external owner entry');
+  assert.equal(d.support.bodyBlocked({ east: 230, north: 470, radius: 0.1, standH: 5.5, domainId: 'town' }), true,
+    'restored source S remains queryable');
+});
+
 test('R02 unmount + re-entry has no scene/support leak', async () => {
   const uri = `collision/uw.town.town-core.town-fill-pinewood.01.collision.json`;
   const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]) });
@@ -1146,6 +2072,21 @@ test('R02 unmount + re-entry has no scene/support leak', async () => {
     d.loader.unmountChunk('town-core');
     assert.equal(d.support.size, 0);
   }
+});
+
+test('A15 external mount cancellation listener is detached after a successful transaction', async () => {
+  const uri = 'collision/external-abort-lease.json';
+  const d = makeDeps({ sidecars: new Map([[uri, pinewoodSidecar]]) });
+  d.loader.index(miniRegistry({ collisionUri: uri }));
+  const listeners = new Set<EventListenerOrEventListenerObject>();
+  const signal = {
+    aborted: false,
+    addEventListener(_type: string, listener: EventListenerOrEventListenerObject) { listeners.add(listener); },
+    removeEventListener(_type: string, listener: EventListenerOrEventListenerObject) { listeners.delete(listener); },
+  } as unknown as AbortSignal;
+  assert.equal((await d.loader.mountChunk('town-core', { signal })).state, 'mounted');
+  assert.equal(listeners.size, 0, 'settled mount must not retain a listener on a caller-owned long-lived signal');
+  d.loader.unmountChunk('town-core');
 });
 
 test('R02 cancel a load before sidecar resolves keeps old tier and restores neutral residency', async () => {

@@ -6,8 +6,8 @@
  * configured once by the owner; Meshopt is supported from Engine 2.24.
  *
  * A-R03 fixes from the first-pass port:
- *  - dedupe key is (assetId, revision, level, uri), not a bare assetId — the
- *    same asset can have multiple live LODs/revisions during a hot swap;
+ *  - immutable content+URL+runtime generation deduplicates physical resources;
+ *    absent a verified content hash, identity falls back to assetId/revision/LOD/URI;
  *  - in-flight loads are coalesced through a pending Promise map, so 20
  *    concurrent requests for one GLB produce ONE asset load;
  *  - a generation token lets domain exit cancel stale loads: a late resolve
@@ -58,10 +58,22 @@ export interface LoadKey {
   uri: string;
   /** Encoded resource bytes from the compiled manifest; excludes it from identity. */
   byteLength?: number;
+  /** Exact SHA-256 of the encoded resource. Enables physical-resource sharing. */
+  contentHash?: string;
+  /** Resource identity scopes: decoder config, graphics backend, and device recovery epoch. */
+  decoderGeneration?: string;
+  backendGeneration?: string;
+  deviceGeneration?: number;
 }
 
 export function loadKeyOf(key: LoadKey): string {
-  return JSON.stringify([key.assetId, key.revision ?? '', key.level ?? 0, key.uri]);
+  const scope = [key.decoderGeneration ?? 'default', key.backendGeneration ?? 'default', key.deviceGeneration ?? 0];
+  if (key.contentHash && /^[a-f\d]{64}$/i.test(key.contentHash)) {
+    // Physical GPU/container resources can be shared between logical assets
+    // only for the same immutable URL+content and the same runtime generation.
+    return JSON.stringify(['physical', key.contentHash.toLowerCase(), key.uri, ...scope]);
+  }
+  return JSON.stringify(['logical', key.assetId, key.revision ?? '', key.level ?? 0, key.uri, ...scope]);
 }
 
 export interface LoadedContainer {
@@ -71,9 +83,71 @@ export interface LoadedContainer {
   uri: string;
   byteLength?: number;
   key: string;
+  /** Original full key is needed to release physical aliases with the same identity. */
+  resourceKey?: LoadKey;
   asset: Asset;
   /** Instantiate a fresh render entity from this container. */
   instantiate(name: string): Entity;
+}
+
+export interface ContainerResidencyDiagnostics {
+  loadedContainers: number;
+  pendingLoads: number;
+  leasedContainers: number;
+  leaseReferences: number;
+  liveInstances: number;
+  encodedResourceBytes: number;
+  unknownSizeContainers: number;
+}
+
+export type ContainerResidencyEventKind = 'loaded' | 'lease-acquired' | 'lease-released' | 'instance-disposed' | 'unloaded';
+export interface ContainerResidencyEvent {
+  kind: ContainerResidencyEventKind;
+  atMs: number;
+  loadedContainers: number;
+  leaseReferences: number;
+  liveInstances: number;
+  encodedResourceBytes: number;
+}
+
+export interface AssetLoadDiagnostics {
+  samples: number;
+  succeeded: number;
+  failed: number;
+  cancelled: number;
+  p50Ms: number;
+  p95Ms: number;
+  maxMs: number;
+}
+
+export interface AssetNetworkSample {
+  durationMs: number;
+  /** null means opaque/unreported by the browser, not zero bytes. */
+  transferBytes: number | null;
+  encodedBodyBytes: number | null;
+  decodedBodyBytes: number | null;
+}
+export interface AssetNetworkDiagnostics {
+  samples: number;
+  sizeOpaque: number;
+  p50Ms: number;
+  p95Ms: number;
+  transferBytes: number | null;
+  encodedBodyBytes: number | null;
+  decodedBodyBytes: number | null;
+}
+
+/** Match only the requested GLB's own Resource Timing entry; dependencies and decode/upload are not inferred. */
+export function matchAssetResourceTiming(uri: string, startedAt: number, endedAt: number,
+  entries: readonly PerformanceResourceTiming[], baseUri = 'http://localhost/'): AssetNetworkSample | undefined {
+  let requested: string;
+  try { requested = new URL(uri, baseUri).href; } catch { return undefined; }
+  const entry = [...entries].reverse().find((candidate) => candidate.name === requested
+    && candidate.startTime >= startedAt - 1 && candidate.startTime <= endedAt + 1);
+  if (!entry) return undefined;
+  const bytes = (value: number) => Number.isFinite(value) && value > 0 ? value : null;
+  return { durationMs: Math.max(0, entry.duration), transferBytes: bytes(entry.transferSize),
+    encodedBodyBytes: bytes(entry.encodedBodySize), decodedBodyBytes: bytes(entry.decodedBodySize) };
 }
 
 interface PendingLoad {
@@ -82,6 +156,16 @@ interface PendingLoad {
   controller: AbortController;
   consumers: number;
   settled: boolean;
+}
+
+interface PendingAssetDispatch {
+  id: string;
+  priority: number;
+  signal: AbortSignal;
+  run: () => void;
+  onScheduleError: (error: unknown) => void;
+  cancelled: boolean;
+  ownsSlot: boolean;
 }
 
 /** Error thrown when a load is cancelled by generation or AbortSignal. */
@@ -99,23 +183,102 @@ export class ContainerRegistry {
   private readonly leases = new Map<string, number>();
   private readonly instances = new Map<string, Set<Entity>>();
   private readonly lastUsed = new Map<string, number>();
+  private readonly assetLoadSamples: Array<{ outcome: 'succeeded' | 'failed' | 'cancelled'; elapsedMs: number }> = [];
+  private readonly assetNetworkSamples: AssetNetworkSample[] = [];
+  private readonly residencyEvents: ContainerResidencyEvent[] = [];
+  private readonly assetDispatchQueue: PendingAssetDispatch[] = [];
+  private activeAssetLoads = 0;
+  private resettingGeneration = false;
   private useStamp = 0;
   private generation = 0;
 
+  private recordResidencyEvent(kind: ContainerResidencyEventKind): void {
+    const current = this.residencyDiagnostics;
+    this.residencyEvents.push({ kind,
+      atMs: typeof performance !== 'undefined' ? performance.now() : Date.now(),
+      loadedContainers: current.loadedContainers, leaseReferences: current.leaseReferences,
+      liveInstances: current.liveInstances, encodedResourceBytes: current.encodedResourceBytes });
+    if (this.residencyEvents.length > 120) this.residencyEvents.shift();
+  }
+
+  /** Bounded logical residency transitions; byte counts are encoded-source estimates, not CPU/GPU allocations. */
+  get residencyHistory(): readonly ContainerResidencyEvent[] { return this.residencyEvents.map((event) => ({ ...event })); }
+
+  /** Clear observation windows only; live assets, leases and in-flight loads remain untouched. */
+  resetDiagnostics(): void {
+    this.assetLoadSamples.length = 0;
+    this.assetNetworkSamples.length = 0;
+    this.residencyEvents.length = 0;
+  }
+
   constructor(private readonly app: Application, private readonly maxIdleContainers = 12,
     private readonly maxIdleBytes = 64 * 1024 * 1024,
-    private readonly scheduleAssetLoad?: AssetLoadScheduler) {
+    private readonly scheduleAssetLoad?: AssetLoadScheduler,
+    private readonly maxConcurrentAssetLoads = 4) {
     if (!Number.isSafeInteger(maxIdleContainers) || maxIdleContainers < 0) throw new RangeError('maxIdleContainers');
     if (!Number.isSafeInteger(maxIdleBytes) || maxIdleBytes < 0) throw new RangeError('maxIdleBytes');
+    if (!Number.isSafeInteger(maxConcurrentAssetLoads) || maxConcurrentAssetLoads < 1) throw new RangeError('maxConcurrentAssetLoads');
+  }
+
+  private releaseAssetLoadSlot(dispatch: PendingAssetDispatch): void {
+    if (!dispatch.ownsSlot) return;
+    dispatch.ownsSlot = false;
+    this.activeAssetLoads = Math.max(0, this.activeAssetLoads - 1);
+    this.pumpAssetDispatchQueue();
+  }
+
+  private cancelAssetDispatch(dispatch: PendingAssetDispatch | undefined): void {
+    if (!dispatch) return;
+    dispatch.cancelled = true;
+    const queued = this.assetDispatchQueue.indexOf(dispatch);
+    if (queued >= 0) this.assetDispatchQueue.splice(queued, 1);
+    this.releaseAssetLoadSlot(dispatch);
+  }
+
+  private enqueueAssetDispatch(dispatch: PendingAssetDispatch): void {
+    if (dispatch.cancelled || dispatch.signal.aborted) return;
+    if (this.activeAssetLoads >= this.maxConcurrentAssetLoads) {
+      this.assetDispatchQueue.push(dispatch);
+      return;
+    }
+    dispatch.ownsSlot = true;
+    this.activeAssetLoads += 1;
+    const run = () => {
+      if (dispatch.cancelled || dispatch.signal.aborted) {
+        this.cancelAssetDispatch(dispatch);
+        return;
+      }
+      try { dispatch.run(); } catch (error) { dispatch.onScheduleError(error); }
+    };
+    if (this.scheduleAssetLoad) {
+      void this.scheduleAssetLoad({ id: dispatch.id, priority: dispatch.priority, bytes: 0,
+        estimatedMs: 0.2, signal: dispatch.signal, run })
+        .catch((error) => dispatch.onScheduleError(error));
+    } else run();
+  }
+
+  private pumpAssetDispatchQueue(): void {
+    if (this.resettingGeneration) return;
+    while (this.activeAssetLoads < this.maxConcurrentAssetLoads && this.assetDispatchQueue.length > 0) {
+      const next = this.assetDispatchQueue.shift()!;
+      if (next.cancelled || next.signal.aborted) continue;
+      this.enqueueAssetDispatch(next);
+    }
   }
 
   /** Advance the generation and cancel all shared loads owned by the old one. */
   nextGeneration(): number {
     this.generation++;
-    for (const [id, pending] of this.pending) {
-      this.pending.delete(id);
-      pending.controller.abort();
+    this.resettingGeneration = true;
+    try {
+      for (const [id, pending] of this.pending) {
+        this.pending.delete(id);
+        pending.controller.abort();
+      }
+    } finally {
+      this.resettingGeneration = false;
     }
+    this.pumpAssetDispatchQueue();
     return this.generation;
   }
   get currentGeneration(): number { return this.generation; }
@@ -154,11 +317,32 @@ export class ContainerRegistry {
       const promise = new Promise<LoadedContainer>((resolve, reject) => {
       const asset = new Asset(id, 'container', { url: key.uri });
       let settled = false;
+      let loadStartedAt: number | undefined;
+      let dispatch: PendingAssetDispatch | undefined;
+      const recordOutcome = (outcome: 'succeeded' | 'failed' | 'cancelled') => {
+        if (loadStartedAt === undefined) return;
+        const endedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        const elapsedMs = Math.max(0, endedAt - loadStartedAt);
+        this.assetLoadSamples.push({ outcome, elapsedMs });
+        if (this.assetLoadSamples.length > 120) this.assetLoadSamples.shift();
+        if (typeof performance !== 'undefined') {
+          const baseUri = typeof document !== 'undefined' ? document.baseURI : 'http://localhost/';
+          const sample = matchAssetResourceTiming(key.uri, loadStartedAt, endedAt,
+            performance.getEntriesByType('resource') as PerformanceResourceTiming[], baseUri);
+          if (sample) {
+            this.assetNetworkSamples.push(sample);
+            if (this.assetNetworkSamples.length > 120) this.assetNetworkSamples.shift();
+          }
+        }
+        loadStartedAt = undefined;
+      };
       const disposeAsset = () => { this.app.assets.remove(asset); asset.unload(); };
       const cancel = (reason: string) => {
         if (settled) return;
         settled = true;
+        recordOutcome('cancelled');
         record.settled = true;
+        this.cancelAssetDispatch(dispatch);
         controller.signal.removeEventListener('abort', onAbort);
         disposeAsset();
         reject(new LoadCancelledError(reason));
@@ -170,7 +354,7 @@ export class ContainerRegistry {
         if (settled) return;
         const resource = asset.resource as { instantiateRenderEntity(options: object): Entity } | undefined;
         if (captured !== this.generation) { cancel(`load ${key.assetId} superseded by generation ${this.generation}`); return; }
-        if (!resource) { settled = true; record.settled = true; controller.signal.removeEventListener('abort', onAbort); disposeAsset(); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
+        if (!resource) { settled = true; record.settled = true; recordOutcome('failed'); this.releaseAssetLoadSlot(dispatch!); controller.signal.removeEventListener('abort', onAbort); disposeAsset(); reject(new Error(`asset ${key.assetId} loaded without a container resource`)); return; }
         const entry: LoadedContainer = {
           assetId: key.assetId,
           revision: key.revision ?? '',
@@ -178,6 +362,7 @@ export class ContainerRegistry {
           uri: key.uri,
           byteLength: key.byteLength,
           key: id,
+          resourceKey: { ...key },
           asset,
           instantiate: (name: string) => {
             const entity = resource.instantiateRenderEntity({ name });
@@ -190,8 +375,11 @@ export class ContainerRegistry {
         this.loaded.set(id, entry);
         this.leases.set(id, 0);
         this.lastUsed.set(id, ++this.useStamp);
+        this.recordResidencyEvent('loaded');
         settled = true;
         record.settled = true;
+        recordOutcome('succeeded');
+        this.releaseAssetLoadSlot(dispatch!);
         controller.signal.removeEventListener('abort', onAbort);
         resolve(entry);
       });
@@ -199,6 +387,8 @@ export class ContainerRegistry {
         if (settled) return;
         settled = true;
         record.settled = true;
+        recordOutcome('failed');
+        this.releaseAssetLoadSlot(dispatch!);
         controller.signal.removeEventListener('abort', onAbort);
         disposeAsset();
         reject(new Error(`asset ${key.assetId} failed: ${String(err)}`));
@@ -206,21 +396,16 @@ export class ContainerRegistry {
       // PlayCanvas requires the asset to be registered BEFORE load(), otherwise
       // its internal `registry` is null and the loader lookup throws. (A-R05 fix)
       this.app.assets.add(asset);
-      const startLoad = () => this.app.assets.load(asset);
-      if (this.scheduleAssetLoad) {
-        void this.scheduleAssetLoad({
-          id: `asset-load:${captured}:${id}`,
-          priority: (key.level ?? 0) === 0 ? 100 : 10,
-          // This queues the network/decode pipeline's dispatch, not its unknown
-          // wire size or GPU upload. Encoded bytes are accounted separately.
-          bytes: 0,
-          estimatedMs: 0.2,
-          signal: controller.signal,
-          run: startLoad,
-        }).catch((err) => cancel(`asset ${key.assetId} load dispatch failed: ${String(err)}`));
-      } else {
-        try { startLoad(); } catch (err) { cancel(`asset ${key.assetId} load dispatch failed: ${String(err)}`); }
-      }
+      const startLoad = () => {
+        if (settled || controller.signal.aborted) return;
+        loadStartedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
+        try { this.app.assets.load(asset); } catch (error) { cancel(`asset ${key.assetId} load dispatch failed: ${String(error)}`); }
+      };
+      dispatch = { id: `asset-load:${captured}:${id}`, priority: (key.level ?? 0) === 0 ? 100 : 10,
+        signal: controller.signal, run: startLoad,
+        onScheduleError: (error) => cancel(`asset ${key.assetId} load dispatch failed: ${String(error)}`),
+        cancelled: false, ownsSlot: false };
+      this.enqueueAssetDispatch(dispatch);
       });
 
       record.promise = promise;
@@ -282,12 +467,60 @@ export class ContainerRegistry {
     return count;
   }
 
+  /** Local logical residency counters. Bytes are encoded source estimates, not decoded/GPU memory. */
+  get residencyDiagnostics(): ContainerResidencyDiagnostics {
+    let leasedContainers = 0;
+    let leaseReferences = 0;
+    for (const references of this.leases.values()) {
+      if (references > 0) leasedContainers++;
+      leaseReferences += references;
+    }
+    let liveInstances = 0;
+    for (const instances of this.instances.values()) liveInstances += instances.size;
+    return {
+      loadedContainers: this.loaded.size,
+      pendingLoads: this.pending.size,
+      leasedContainers,
+      leaseReferences,
+      liveInstances,
+      encodedResourceBytes: this.loadedResourceBytes,
+      unknownSizeContainers: this.unknownResourceSizeCount,
+    };
+  }
+
+  /** Bounded dispatch-to-terminal PlayCanvas Asset load duration; aggregate only, not a network/decode/GPU split. */
+  get assetLoadDiagnostics(): AssetLoadDiagnostics {
+    const samples = this.assetLoadSamples;
+    const times = samples.map(sample => sample.elapsedMs).sort((a, b) => a - b);
+    const percentile = (p: number) => times.length ? times[Math.max(0, Math.ceil(times.length * p) - 1)]! : 0;
+    return { samples: samples.length,
+      succeeded: samples.filter(sample => sample.outcome === 'succeeded').length,
+      failed: samples.filter(sample => sample.outcome === 'failed').length,
+      cancelled: samples.filter(sample => sample.outcome === 'cancelled').length,
+      p50Ms: percentile(0.5), p95Ms: percentile(0.95), maxMs: times.at(-1) ?? 0 };
+  }
+
+  /** Browser timing for the primary GLB request only; it does not attribute decode, dependencies or GPU upload. */
+  get assetNetworkDiagnostics(): AssetNetworkDiagnostics {
+    const samples = this.assetNetworkSamples;
+    const times = samples.map((sample) => sample.durationMs).sort((a, b) => a - b);
+    const percentile = (p: number) => times.length ? times[Math.max(0, Math.ceil(times.length * p) - 1)]! : 0;
+    const sum = (field: 'transferBytes' | 'encodedBodyBytes' | 'decodedBodyBytes') => {
+      const reported = samples.map((sample) => sample[field]).filter((value): value is number => value !== null);
+      return reported.length ? reported.reduce((a, b) => a + b, 0) : null;
+    };
+    return { samples: samples.length, sizeOpaque: samples.filter((sample) => sample.transferBytes === null).length,
+      p50Ms: percentile(0.5), p95Ms: percentile(0.95), transferBytes: sum('transferBytes'),
+      encodedBodyBytes: sum('encodedBodyBytes'), decodedBodyBytes: sum('decodedBodyBytes') };
+  }
+
   /** Pin a loaded container; pinned assets cannot be unloaded while in use. */
   acquire(key: LoadKey): boolean {
     const id = loadKeyOf(key);
     if (!this.loaded.has(id)) return false;
     this.leases.set(id, (this.leases.get(id) ?? 0) + 1);
     this.lastUsed.set(id, ++this.useStamp);
+    this.recordResidencyEvent('lease-acquired');
     return true;
   }
 
@@ -298,6 +531,7 @@ export class ContainerRegistry {
     if (n <= 0) return false;
     this.leases.set(id, n - 1);
     this.lastUsed.set(id, ++this.useStamp);
+    this.recordResidencyEvent('lease-released');
     this.trimIdle();
     return true;
   }
@@ -312,7 +546,7 @@ export class ContainerRegistry {
       const id = idle.shift()!;
       const entry = this.loaded.get(id);
       if (entry) {
-        this.unload({ assetId: entry.assetId, revision: entry.revision, level: entry.level, uri: entry.uri });
+        this.unload(entry.resourceKey ?? { assetId: entry.assetId, revision: entry.revision, level: entry.level, uri: entry.uri });
         idleBytes -= entry.byteLength ?? 0;
       }
     }
@@ -321,7 +555,7 @@ export class ContainerRegistry {
   /** Destroy one instantiated visual entity and forget it. */
   disposeInstance(entry: LoadedContainer, entity: Entity): void {
     const set = this.instances.get(entry.key);
-    if (set?.delete(entity)) entity.destroy();
+    if (set?.delete(entity)) { entity.destroy(); this.recordResidencyEvent('instance-disposed'); }
   }
 
   /** Remove an asset and free its GPU resource. Refused while leased/instanced. */
@@ -339,6 +573,7 @@ export class ContainerRegistry {
     this.leases.delete(id);
     this.lastUsed.delete(id);
     this.pending.delete(id);
+    this.recordResidencyEvent('unloaded');
     return true;
   }
 
@@ -353,7 +588,7 @@ export class ContainerRegistry {
       // active domain leases are being torn down with this owner. Drop pins
       // first so unload actually removes the Asset and its live instances.
       this.leases.set(id, 0);
-      this.unload({ assetId: entry.assetId, revision: entry.revision, level: entry.level, uri: entry.uri });
+      this.unload(entry.resourceKey ?? { assetId: entry.assetId, revision: entry.revision, level: entry.level, uri: entry.uri });
     }
     this.loaded.clear();
     this.pending.clear();

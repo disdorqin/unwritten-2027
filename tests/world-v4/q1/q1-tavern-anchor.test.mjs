@@ -14,6 +14,9 @@ const collisionPath = resolve(repoRoot, 'assets-source/world-v4/legacy', record.
 const glbBuffer = readFileSync(glbPath);
 const collisionBuffer = readFileSync(collisionPath);
 const collision = JSON.parse(collisionBuffer.toString('utf8'));
+const capturedCollisionBuffer = readFileSync(resolve(repoRoot,
+  'assets-source/world-v4/legacy/q1/tavern/tavern-collision-capture.json'));
+const capturedCollision = JSON.parse(capturedCollisionBuffer.toString('utf8'));
 
 const sha16 = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 16);
 const area = (b) => (b.max[0] - b.min[0]) * (b.max[2] - b.min[2]);
@@ -34,8 +37,13 @@ test('frozen tavern receipt pins the exact captured GLB and collision sidecar', 
   assert.equal(record.glbBytes, glbBuffer.length);
   assert.equal(sha16(glbBuffer), record.glbSha256_16);
   assert.equal(record.glbSha256_16, record.registryRevision);
-  assert.equal(record.collisionBytes, collisionBuffer.length);
-  assert.equal(sha16(collisionBuffer), record.collisionSha256_16);
+  // Q1's immutable receipt is the original pretty-printed capture. AB's
+  // canonical sidecar was safely minified later; validate exact source bytes
+  // separately, then require geometry arrays to remain structure-identical.
+  assert.equal(record.collisionBytes, capturedCollisionBuffer.length);
+  assert.equal(sha16(capturedCollisionBuffer), record.collisionSha256_16);
+  assert.deepEqual(collision.floors, capturedCollision.floors);
+  assert.deepEqual(collision.colliders, capturedCollision.colliders);
   assert.deepEqual(record.instanceOriginENH, [159, 230, 16]);
 });
 
@@ -85,7 +93,7 @@ test('door anchor is derived from the real front-wall collider gap', () => {
   assert.equal(door.pointENH[1], 225);
   assert.ok(door.width > 2 && door.width < 3.2, `width=${door.width}`);
   assert.ok(door.height > 2.4 && door.height < 3.0, `height=${door.height}`);
-  assert.deepEqual(door.outwardNormalENH, [0, 0, -1]);
+  assert.deepEqual(door.outwardNormalENH, [0, -1, 0], 'ENH uses [east,north,height], so the front-door normal is horizontal');
   assert.ok(near(door.headENH[2] - door.pointENH[2], door.height, 1e-5));
 });
 

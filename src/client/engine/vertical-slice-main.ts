@@ -20,15 +20,18 @@
 import { Color, Entity, KeyboardMouseSource } from 'playcanvas';
 import { bootstrap, type EngineHost } from './bootstrap';
 import { SupportIndex } from './physics/support';
-import { createLegacyTownTerrainSupportFactory, LEGACY_TOWN_TERRAIN_SOURCES } from './physics/legacy-town-terrain';
+import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision, LEGACY_TOWN_TERRAIN_SOURCES, prepareLegacyTownTerrainSamples } from './physics/legacy-town-terrain';
+import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-terrain';
 import { ContainerRegistry } from './assets/registry';
 import { InputBridge } from './player/input';
 import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
 import { DomainLoader, type CompiledRegistry, type DomainLoadReport } from './world/domain-loader';
+import { AdaptiveStreamingBudget, predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
+import { requestPreparedPortalTransfer, type DomainPortalBinding } from './world/domain-portal-transfer';
 import { MaterialFamilyRegistry } from './rendering/materials';
-import { RenderPipeline, FrameSampler, type PerfSummary } from './rendering/pipeline';
+import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
 import { enToRender } from '../../../src/shared/world-v4/coordinates';
 import { initialPerfPolicy } from '../../../tools/voxel-tavern/town-blockout/engine-perf/residency';
@@ -60,6 +63,7 @@ interface SliceState {
   nearbyInteraction: ReturnType<typeof findInteractable>;
   domainWorksets: DomainTransitionWorksets;
   streaming: StreamingResources<unknown>;
+  shaderWarmup: ShaderWarmupResult | null;
 }
 
 const SPAWN = { east: 240, north: 470, height: 5.6 }; // pinewood floor region (real B sidecar support)
@@ -103,6 +107,17 @@ function renderDiag(s: SliceState): void {
   diag.innerHTML += `\nframe-stage: pending=${s.streaming.pending} total=${budget.completed} failed=${budget.failed} `
     + `p95Drain=${budget.p95DrainMs.toFixed(2)}ms p95Over=${budget.p95OvershootMs.toFixed(2)}ms `
     + `last=${queue?.completed ?? 0}/${queue?.failures.length ?? 0}`;
+  const warm = s.shaderWarmup;
+  diag.innerHTML += `\nshader-warmup: ${warm ? `${warm.status} cameras=${warm.cameraCount} draws=${warm.draws ?? 'n/a'} cpu=${warm.renderCpuMs?.toFixed(2) ?? 'n/a'}ms` : 'pending'}`;
+  if (warm?.q2) diag.innerHTML += `\nQ2 shader-port: backend=${warm.q2.backend} renderer=${warm.q2.renderer ?? 'unknown'} `
+    + `variants=${warm.q2.variants} ready=${warm.q2.ready} failed=${warm.q2.failed} `
+    + `unverifiable=${warm.q2.unverifiable} skipped=${warm.q2.skipped} steps=${warm.q2.scheduledSteps} `
+    + `unknown=${warm.q2.unknownInputCount} versionMismatch=${warm.q2.versionMismatchCount} `
+    + `software=${warm.q2.software === null ? 'unknown' : warm.q2.software} `
+    + `realReady=${warm.q2.realReady}`;
+  const q2 = s.sampler.summarize(s.host.backend, s.render.software).q2;
+  diag.innerHTML += `\nQ2 local: ${q2.frame.phases.active} active/${q2.frame.phases.loading} loading/${q2.frame.phases.hidden} hidden; `
+    + `staging n=${q2.stage.stages.staging?.count ?? 0} gpuPaired=${q2.frame.gpu.matched}; ${q2.assessment.kind}`;
 }
 
 function setupCamera(host: EngineHost): Entity {
@@ -159,8 +174,11 @@ async function main(): Promise<void> {
     const support = new SupportIndex();
     const streaming = new StreamingResources<unknown>({ cacheBytes: 32 * 1024 * 1024,
       frameBudget: { ms: 2, bytes: 512 * 1024 } });
+    const adaptiveBudget = new AdaptiveStreamingBudget(streaming.budget, 16.67);
     const containers = new ContainerRegistry(host.app, 12, 64 * 1024 * 1024,
       (task) => streaming.scheduleFrameTask(task));
+    let deviceGeneration = 0;
+    let deviceWasLost = false;
     const materials = new MaterialFamilyRegistry(host.app);
     const render = new RenderPipeline(host.app, {
       clusteredLighting: true, shadows: true, dayNight: false, weather: 'none', backend: host.backend,
@@ -179,9 +197,13 @@ async function main(): Promise<void> {
       support,
       containers,
       scheduleVisualInstance: (task) => streaming.scheduleFrameTask(task),
+      resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
+        backendGeneration: host.backend, deviceGeneration }),
       assetBaseUrl: sliceBase,
-      fetchSidecar: async (uri) => {
-        const res = await fetch(`${sliceBase.replace(/\/$/, '')}/${uri}`);
+      fetchSidecar: async (uri, baseUrl) => {
+        const resolvedUri = uri.startsWith('/') ? uri
+          : `${(baseUrl ?? sliceBase).replace(/\/$/, '')}/${uri.replace(/^\//, '')}`;
+        const res = await fetch(resolvedUri);
         if (!res.ok) throw new Error(`sidecar ${uri} -> HTTP ${res.status}`);
         return res.json();
       },
@@ -193,6 +215,13 @@ async function main(): Promise<void> {
     if (!regRes.ok) throw new Error(`registry fetch -> HTTP ${regRes.status}`);
     const registry = await regRes.json() as CompiledRegistry;
     loader.index(registry);
+
+    // The exact canonical 1m S grid is a reproducible CPU-derived artifact.
+    // Hydrate it from bounded IndexedDB before the first town chunk can mount;
+    // cache failure falls back to the builder's original sampler.
+    const terrainSourceRevision = legacyTownTerrainSourceRevision(registry);
+    const preparedTownTerrain = await prepareLegacyTownTerrainSamples({ sourceRevision: terrainSourceRevision });
+    console.info(`[terrain-cache] ${preparedTownTerrain.cacheHit ? 'hit' : terrainSourceRevision ? 'source' : 'source-unversioned'} samples=${preparedTownTerrain.samples.elevation.length}`);
 
     // S is sourced from the original 1 m Float32 town height triangles, not
     // the legacy 4 m horizontal AABB tiles. Each exact provider is leased to
@@ -209,14 +238,30 @@ async function main(): Promise<void> {
     }));
     let makeTerrainProvider: ReturnType<typeof createLegacyTownTerrainSupportFactory> | null = null;
     const terrainLeases = new Map<string, () => void>();
+    const northRidgeScopes = new Map(registry.chunks.flatMap(chunk => {
+      // Only the authored station chunk currently carries visible station
+      // geometry and a matching sidecar. The scenic front-ridge proxy is V-only;
+      // do not attach hidden ground to it before the terrain mesh is mounted.
+      if (chunk.domainId !== 'mountain' || chunk.chunkId !== 'north-ridge') return [];
+      return [[chunk.chunkId, { west: chunk.bounds.min[0], east: chunk.bounds.max[0],
+        south: chunk.bounds.min[1], north: chunk.bounds.max[1], bottomH: 18, topH: 350 }] as const];
+    }));
+    const northRidgeLeases = new Map<string, () => void>();
     const syncTerrainLeases = (mountedIds: ReadonlySet<string>) => {
       for (const [chunkId, release] of terrainLeases) {
         if (!mountedIds.has(chunkId)) { release(); terrainLeases.delete(chunkId); }
       }
       for (const [chunkId, scope] of terrainScopes) {
         if (!mountedIds.has(chunkId) || terrainLeases.has(chunkId)) continue;
-        makeTerrainProvider ??= createLegacyTownTerrainSupportFactory();
+        makeTerrainProvider ??= createLegacyTownTerrainSupportFactory(preparedTownTerrain.samples);
         terrainLeases.set(chunkId, support.registerSurface(makeTerrainProvider(scope)));
+      }
+      for (const [chunkId, release] of northRidgeLeases) {
+        if (!mountedIds.has(chunkId)) { release(); northRidgeLeases.delete(chunkId); }
+      }
+      for (const [chunkId, bounds] of northRidgeScopes) {
+        if (!mountedIds.has(chunkId) || northRidgeLeases.has(chunkId)) continue;
+        northRidgeLeases.set(chunkId, support.registerSurface(createNorthRidgeTerrainSupportProvider(chunkId, bounds)));
       }
     };
     host.deferCleanup(() => syncTerrainLeases(new Set()));
@@ -258,6 +303,9 @@ async function main(): Promise<void> {
     // Client-led local motion: the sim is the single owner of the local player.
     const sim = new LocalWalkSim(SPAWN, support);
     let worldGroundReady = false;
+    let previousStreamPose = { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height };
+    let streamElapsedSeconds = 0;
+    let lastStreamFrame = -12;
 
     // FORMAL Presence (persistent guest + WS + 12B + POLL fallback).
     const state: SliceState = {
@@ -265,8 +313,34 @@ async function main(): Promise<void> {
       presence: null as unknown as FormalPresenceClient,
       report: null, sliceBase, log: [], activities: new ActivityRegistry(), anchors: new Map(), nearbyInteraction: null,
       domainWorksets: new DomainTransitionWorksets(),
-      streaming,
+      streaming, shaderWarmup: null,
     };
+    const onDeviceLost = () => { deviceWasLost = true; deviceGeneration++; };
+    const onDeviceRestored = () => {
+      if (!deviceWasLost) return;
+      deviceWasLost = false;
+      void loader.refreshMountedResources().then((chunks) => {
+        const failed = chunks.filter((chunk) => !!chunk.error || chunk.state === 'failed').length;
+        const rebuilt = chunks.length - failed;
+        say(state, `GPU恢复：资源代际=${deviceGeneration}，重建=${rebuilt}/${chunks.length}，旧V/S回退=${failed}`);
+      }).catch((error) => say(state, `GPU恢复重建异常：${String(error)}`));
+    };
+    host.device.on('devicelost', onDeviceLost);
+    host.device.on('devicerestored', onDeviceRestored);
+    host.deferCleanup(() => host.device.off('devicelost', onDeviceLost));
+    host.deferCleanup(() => host.device.off('devicerestored', onDeviceRestored));
+    let pageVisible = !document.hidden;
+    let visibilityResumed = false;
+    streaming.setPaused(!pageVisible);
+    const onVisibilityChange = () => {
+      const wasVisible = pageVisible;
+      pageVisible = !document.hidden;
+      if (wasVisible !== pageVisible) adaptiveBudget.resetWindow();
+      if (!wasVisible && pageVisible) visibilityResumed = true;
+      streaming.setPaused(!pageVisible);
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    host.deferCleanup(() => document.removeEventListener('visibilitychange', onVisibilityChange));
     // The saved/resumed authoritative domain replaces this initial spawn value
     // in onSelfJoin before the client can issue a transfer.
     let streamedDomain = 'town';
@@ -296,14 +370,28 @@ async function main(): Promise<void> {
       onWorldDomainTransferAccepted: reply => {
         // Server acceptance is the only source of this transition. Keep the
         // source foot/workset resident while the target landing obtains real S.
-        state.domainWorksets.accept({
+        const targetScope = loader.getSpatialScopeAt(reply.domain, reply.landing.east,
+          reply.landing.north, reply.landing.height);
+        const accepted = state.domainWorksets.accept({
           sourceDomain: streamedDomain,
-          sourceFoot: { east: sim.pose.east, north: sim.pose.north },
+          sourceFoot: { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height },
           targetDomain: reply.domain,
+          ...(targetScope ? { targetFoot: { east: reply.landing.east, north: reply.landing.north,
+            height: reply.landing.height, ...targetScope } } : {}),
         });
+        // A duplicate, stale, same-domain, or otherwise invalid accepted event
+        // must not partially mutate the local authority view. The transfer
+        // state machine owns the only commit point for the visual/physics host.
+        if (!accepted) {
+          say(state, `域转场接受事件未提交：source=${streamedDomain} target=${reply.domain}（事务状态不匹配）`);
+          return;
+        }
         streamedDomain = reply.domain;
         sim.setDomainId(reply.domain);
         sim.teleport(reply.landing);
+        previousStreamPose = { east: reply.landing.east, north: reply.landing.north, height: reply.landing.height };
+        streamElapsedSeconds = 0;
+        lastStreamFrame = -12;
         worldGroundReady = false;
       },
       onRosterChange: () => { /* avatars re-sync each frame from snapshots */ },
@@ -330,21 +418,141 @@ async function main(): Promise<void> {
     const remotes = new RemoteAvatarHost(host.app.root);
     host.deferCleanup(() => remotes.clear());
     (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = state;
-    (window as unknown as { __uw4Perf?: { summary: () => PerfSummary; reset: () => void } }).__uw4Perf = {
-      summary: () => sampler.summarize(host.backend, render.software),
-      reset: () => sampler.reset(),
+    (window as unknown as { __uw4Perf?: { summary: () => PerfSummary & { streaming: typeof state.streaming.frameBudgetSummary;
+      residency: ContainerRegistry['residencyDiagnostics'];
+      residencyHistory: ContainerRegistry['residencyHistory'];
+      assetLoad: ContainerRegistry['assetLoadDiagnostics'];
+      assetNetwork: ContainerRegistry['assetNetworkDiagnostics'];
+      support: SupportIndex['diagnostics'];
+      world: { chunks: number; mounted: number; blocked: number; failed: number; sceneEntities: number; colliders: number; blockers: number;
+        chunkStates: Array<{ chunkId: string; domainId: string; state: string; lod: number; sceneEntities: number; colliders: number; blockers: number }> };
+      shaderWarmup: ShaderWarmupResult | null;
+      network: FormalPresenceClient['networkDiagnostics'] }; reset: () => void } }).__uw4Perf = {
+      summary: () => {
+        const world = loader.report();
+        return { ...sampler.summarize(host.backend, render.software),
+          streaming: state.streaming.frameBudgetSummary,
+          residency: containers.residencyDiagnostics,
+          residencyHistory: containers.residencyHistory,
+          assetLoad: containers.assetLoadDiagnostics,
+          assetNetwork: containers.assetNetworkDiagnostics,
+          support: support.diagnostics,
+          world: { chunks: world.structural.chunks, mounted: world.runtime.chunks,
+            blocked: world.chunks.filter((chunk) => chunk.state === 'blocked').length,
+            failed: world.chunks.filter((chunk) => chunk.state === 'failed').length,
+            sceneEntities: world.runtime.sceneEntities, colliders: world.runtime.colliders,
+            blockers: world.chunks.reduce((count, chunk) => count + chunk.runtime.blockers, 0),
+            chunkStates: world.chunks.map((chunk) => ({ chunkId: chunk.chunkId,
+              domainId: chunk.domainId, state: chunk.state,
+              lod: chunk.runtime.lod, sceneEntities: chunk.runtime.sceneEntities,
+              colliders: chunk.runtime.colliders, blockers: chunk.runtime.blockers })) },
+          shaderWarmup: state.shaderWarmup, network: presence.networkDiagnostics };
+      },
+      reset: () => { sampler.reset(); streaming.resetDiagnostics(); containers.resetDiagnostics(); },
     };
-    (window as unknown as { __uw4Presence?: { chat: (t: string) => boolean; fireworks: () => boolean; bell: () => boolean; transfer: (d: string) => Promise<unknown> } }).__uw4Presence = {
+    const portalSourceStillReady = (portal: DomainPortalBinding): boolean => {
+      if (presence.currentDomain !== portal.fromDomain) return false;
+      const currentScope = loader.getSpatialScopeAt(portal.fromDomain, sim.pose.east, sim.pose.north, sim.pose.height);
+      const anchorScope = loader.getSpatialScopeAt(portal.fromDomain, portal.sourceAnchor.east,
+        portal.sourceAnchor.north, portal.sourceAnchor.height ?? sim.pose.height);
+      if (!currentScope || !anchorScope) return false;
+      for (const key of ['frameId', 'roomId', 'layerId'] as const) {
+        if (portal.sourceAnchor[key] !== undefined
+          && (portal.sourceAnchor[key] !== currentScope[key] || portal.sourceAnchor[key] !== anchorScope[key])) return false;
+        if (currentScope[key] !== anchorScope[key]) return false;
+      }
+      if (!loader.hasTraversableChunkAt(portal.fromDomain,
+        sim.pose.east, sim.pose.north, sim.pose.height + 2)) return false;
+      const dh = portal.sourceAnchor.height === undefined ? 0 : sim.pose.height - portal.sourceAnchor.height;
+      return Math.hypot(sim.pose.east - portal.sourceAnchor.east,
+        sim.pose.north - portal.sourceAnchor.north, dh) <= portal.radius;
+    };
+    const preparePortalTarget = async (portal: DomainPortalBinding): Promise<boolean> => {
+      if (document.hidden || presence.currentDomain !== portal.fromDomain) return false;
+      const targetScope = loader.getSpatialScopeAt(portal.toDomain,
+        portal.targetFoot.east, portal.targetFoot.north, portal.targetFoot.height ?? 0);
+      if (!targetScope) return false;
+      const targetFoot = { ...portal.targetFoot, ...targetScope };
+      const deadline = performance.now() + 20_000;
+      while (performance.now() < deadline) {
+        if (document.hidden || presence.currentDomain !== portal.fromDomain || !portalSourceStillReady(portal)) return false;
+        if (streamBusy) {
+          await new Promise(resolve => setTimeout(resolve, 16));
+          continue;
+        }
+        streamBusy = true;
+        const endLoading = sampler.beginLoading();
+        let report: DomainLoadReport;
+        try {
+          report = await loader.updateFromFoot(sim.pose, {
+            activeDomains: state.domainWorksets.activeDomains(portal.fromDomain),
+            domainFeet: state.domainWorksets.domainFeet(portal.fromDomain, sim.pose),
+            predictedFeet: [{ domainId: portal.toDomain, ...targetFoot }],
+          });
+        } catch {
+          return false;
+        } finally {
+          endLoading();
+          streamBusy = false;
+        }
+        state.report = report;
+        syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
+        if (loader.hasTraversableChunkAt(portal.toDomain,
+          targetFoot.east, targetFoot.north, (targetFoot.height ?? 0) + 6)) return true;
+        const atLanding = loader.getChunkStatesAt(portal.toDomain,
+          targetFoot.east, targetFoot.north, targetFoot.height ?? 0);
+        if (atLanding.length > 0 && atLanding.every(chunk =>
+          chunk.state === 'blocked' || chunk.state === 'failed' || chunk.state === 'mounted')) return false;
+        await new Promise(resolve => setTimeout(resolve, 16));
+      }
+      return false;
+    };
+    const requestPortalTransfer = (portal: DomainPortalBinding) => {
+      if (pendingTransferDomain || state.domainWorksets.pending) {
+        return Promise.resolve({ kind: 'rejected' as const, requestId: '', reason: 'transition-in-progress' });
+      }
+      pendingTransferDomain = portal.toDomain;
+      const sourceScope = loader.getSpatialScopeAt(portal.fromDomain,
+        sim.pose.east, sim.pose.north, sim.pose.height);
+      const mountedBefore = new Set(loader.report().chunks
+        .filter(chunk => chunk.domainId === portal.toDomain && chunk.state === 'mounted')
+        .map(chunk => chunk.chunkId));
+      return requestPreparedPortalTransfer({
+        worksets: state.domainWorksets,
+        currentDomain: presence.currentDomain,
+        currentFoot: { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height,
+          ...(sourceScope?.frameId ? { frameId: sourceScope.frameId } : {}),
+          ...(sourceScope?.roomId ? { roomId: sourceScope.roomId } : {}),
+          ...(sourceScope?.layerId ? { layerId: sourceScope.layerId } : {}) },
+        sourceReady: portalSourceStillReady(portal),
+        portal,
+        prepareTarget: () => preparePortalTarget(portal),
+        validateSource: () => portalSourceStillReady(portal),
+        releasePreparedTarget: () => {
+          const mountedAfter = new Set(loader.report().chunks
+            .filter(chunk => chunk.domainId === portal.toDomain && chunk.state === 'mounted')
+            .map(chunk => chunk.chunkId));
+          for (const chunkId of mountedAfter) {
+            if (!mountedBefore.has(chunkId)) loader.unmountChunk(chunkId);
+          }
+          const remaining = new Set(loader.report().chunks
+            .filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId));
+          syncTerrainLeases(remaining);
+        },
+        request: domain => presence.requestWorldDomainTransfer(domain),
+      }).finally(() => { pendingTransferDomain = undefined; });
+    };
+    const requestPortalById = (portalId: string) => {
+      const portal = loader.getPortals(presence.currentDomain).find(candidate => candidate.portalId === portalId);
+      if (!portal) return Promise.resolve({ kind: 'rejected' as const, requestId: '', reason: 'unknown-authored-portal' });
+      return requestPortalTransfer(portal);
+    };
+    (window as unknown as { __uw4Presence?: { chat: (t: string) => boolean; fireworks: () => boolean;
+      bell: () => boolean; transfer: (portalId: string) => Promise<unknown> } }).__uw4Presence = {
       chat: text => presence.sendChat(text),
       fireworks: () => presence.requestFireworks(),
       bell: () => presence.requestBellStart(),
-      transfer: domain => {
-        if (pendingTransferDomain || state.domainWorksets.pending) {
-          return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'transition-in-progress' });
-        }
-        pendingTransferDomain = domain;
-        return presence.requestWorldDomainTransfer(domain).finally(() => { pendingTransferDomain = undefined; });
-      },
+      transfer: requestPortalById,
     };
     host.deferCleanup(() => {
       const globals = window as unknown as Record<string, unknown>;
@@ -368,17 +576,31 @@ async function main(): Promise<void> {
 
     let frame = 0;
     let streamBusy = false;
-    let lastStreamFrame = -12;
-    let previousStreamPose = { east: sim.pose.east, north: sim.pose.north };
     const KEY = KeyboardMouseSource.keyCode;
     const onUpdate = (dt: number) => {
-      state.streaming.drainFrame();
+      if (visibilityResumed) {
+        previousStreamPose = { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height };
+        streamElapsedSeconds = 0;
+        lastStreamFrame = -12;
+        visibilityResumed = false;
+      }
+      if (pageVisible) streamElapsedSeconds += Number.isFinite(dt) && dt > 0 ? dt : 0;
+      if (pageVisible) streaming.setFrameBudget(adaptiveBudget.observe(dt * 1000, true));
+      const drain = state.streaming.drainFrame();
+      if (pageVisible) sampler.recordStreamingFrame({ elapsedMs: drain.elapsedMs, overshootMs: drain.overshootMs,
+        completed: drain.completed, failed: drain.failures.length, pending: state.streaming.pending,
+        budget: state.streaming.frameBudgetSummary });
       input.update();
       // Client-led frame: real input -> local physics -> camera + publish.
       const walk = walkInputFrom(input.state, dt, KEY);
       sim.setDomainId(presence.currentDomain);
-      if (!worldGroundReady && loader.hasTraversableChunkAt(presence.currentDomain, sim.pose.east, sim.pose.north)) {
-        const certified = support.query({ east: sim.pose.east, north: sim.pose.north, heightH: sim.pose.height + 6, maxDrop: 12 });
+      if (!worldGroundReady && loader.hasTraversableChunkAt(presence.currentDomain,
+        sim.pose.east, sim.pose.north, sim.pose.height + 6)) {
+        const scope = loader.getSpatialScopeAt(presence.currentDomain, sim.pose.east,
+          sim.pose.north, sim.pose.height + 6);
+        const certified = scope && support.query({ east: sim.pose.east, north: sim.pose.north,
+          heightH: sim.pose.height + 6, maxDrop: 12, domainId: presence.currentDomain,
+          ...(scope.roomId ? { roomId: scope.roomId } : {}), ...(scope.layerId ? { layerId: scope.layerId } : {}) });
         if (certified) {
           // Ground only against already-mounted certified S. Hold the server
           // checkpoint in place while its region streams; never fall through
@@ -389,30 +611,40 @@ async function main(): Promise<void> {
         }
       }
       const pose = worldGroundReady ? sim.update(dt, walk) : sim.pose;
-      if (frame - lastStreamFrame >= 12) {
+      if (frame - lastStreamFrame >= 12 && !streamBusy) {
         lastStreamFrame = frame;
-        const elapsed = Math.max(dt, (frame - lastStreamFrame + 12) * dt);
-        const predicted = {
-          east: pose.east + (pose.east - previousStreamPose.east) / elapsed * 1.5,
-          north: pose.north + (pose.north - previousStreamPose.north) / elapsed * 1.5,
-        };
-        previousStreamPose = { east: pose.east, north: pose.north };
+        const elapsed = Math.max(Number.isFinite(dt) ? dt : 0, streamElapsedSeconds);
+        streamElapsedSeconds = 0;
+        const predicted = predictStreamFoot(pose, previousStreamPose, elapsed, 1.5);
+        previousStreamPose = { east: pose.east, north: pose.north, height: pose.height };
         const streamUpdate = loader.updateFromFoot(pose, {
           activeDomains: state.domainWorksets.activeDomains(presence.currentDomain),
           domainFeet: state.domainWorksets.domainFeet(presence.currentDomain, pose),
           predictedFeet: [{ domainId: presence.currentDomain, ...predicted }],
         });
-        if (!streamBusy) {
-          streamBusy = true;
-          void streamUpdate.then(report => {
-            state.report = report;
-            syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
-            if (!state.anchors.has('plaza.bell.start')) {
-              const bellFloor = support.query({ east: 224, north: 190, heightH: 64, maxDrop: 64 });
-              if (bellFloor) state.anchors.set('plaza.bell.start', [224, 190, bellFloor.topH]);
-            }
-          }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { streamBusy = false; });
-        }
+        streamBusy = true;
+        const endStreamLoading = sampler.beginLoading();
+        void streamUpdate.then(report => {
+          state.report = report;
+          syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
+          if (!state.shaderWarmup && report.chunks.some(chunk => chunk.state === 'mounted' && chunk.runtime.sceneEntities > 0)) {
+            // Warm actual loaded scene materials through PlayCanvas' one-shot
+            // frame loop before beginning the measured gameplay sample window.
+            const endWarmupLoading = sampler.beginLoading();
+            void render.warmShaders([camera], (id, run, signal) => streaming.scheduleFrameTask({
+              id, priority: 5, bytes: 0, estimatedMs: 0.05, signal, run,
+            })).then(result => {
+              state.shaderWarmup = result;
+              endWarmupLoading();
+              sampler.reset();
+              renderDiag(state);
+            }).catch(err => { endWarmupLoading(); say(state, `Shader warmup error: ${String(err)}`); });
+          }
+          if (!state.anchors.has('plaza.bell.start')) {
+            const bellFloor = support.query({ east: 224, north: 190, heightH: 64, maxDrop: 64 });
+            if (bellFloor) state.anchors.set('plaza.bell.start', [224, 190, bellFloor.topH]);
+          }
+        }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
       }
       state.nearbyInteraction = findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height);
       if (sceneInteract) {

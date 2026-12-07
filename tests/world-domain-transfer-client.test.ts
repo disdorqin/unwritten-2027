@@ -11,6 +11,8 @@ test('client transfer request sends only registered target and request id; accep
   assert.deepEqual(JSON.parse(sent[0]!), { type: 'event', kind: 'world-domain-transfer',
     requestId: 'world-xfer-0001', targetDomain: 'alien-garden-isles' });
   assert.equal(client.pending(), 1);
+  assert.deepEqual(await client.request('town'), { kind: 'rejected', requestId: '', reason: 'transfer-in-flight' });
+  assert.equal(sent.length, 1, 'a second request cannot race the pending accepted transaction');
   const accepted = { type: 'world-domain-transfer-result', requestId: 'world-xfer-0001', kind: 'accepted',
     domain: 'alien-garden-isles', revision: 3,
     landing: { east: 64, north: 64, height: 12, yaw: Math.PI / 4 } };

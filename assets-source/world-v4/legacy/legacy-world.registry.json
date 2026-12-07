@@ -17,7 +17,8 @@
           {
             "level": 0,
             "uri": "glb/uw.crater.meteor-crater.floor-worklight.01.glb",
-            "byteLength": 17896
+            "byteLength": 17896,
+            "sha256": "80075de261851544f6429e95abcf1bb9ce5a4239a16b94c72b53ff012ea5d01f"
           }
         ],
         "materialFamily": "MeshStandardMaterial",
@@ -35,8 +36,8 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.floor-worklight.01",
-        "supportRequired": true
+        "uri": "q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json",
+        "supportRequired": false
       },
       "anchors": [],
       "dependencies": []
@@ -56,7 +57,8 @@
           {
             "level": 0,
             "uri": "glb/uw.crater.meteor-crater.interior-dressing.01.glb",
-            "byteLength": 250544
+            "byteLength": 250544,
+            "sha256": "377916c92a436a2309321e59733344778ee3bf9fffb72cf63175ac41dba24c1d"
           }
         ],
         "materialFamily": "MeshStandardMaterial",
@@ -95,7 +97,8 @@
           {
             "level": 0,
             "uri": "glb/uw.mirror-lake.ice-palace.forecourt.01.glb",
-            "byteLength": 27232
+            "byteLength": 27232,
+            "sha256": "8791904ee328b94e4fb21d3f64626ba4b0c47a765fc656e3e0af6374dc09d08d"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -134,7 +137,8 @@
           {
             "level": 0,
             "uri": "glb/uw.mirror-lake.ice-palace.ice-slide.01.glb",
-            "byteLength": 9260
+            "byteLength": 9260,
+            "sha256": "640a2647dc8391c2c21d1702fe231c623ffc2197fbeda68560d4ea61c522c1de"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -173,7 +177,8 @@
           {
             "level": 0,
             "uri": "glb/uw.mirror-lake.mirror-lake-core.sculpture-island.01.glb",
-            "byteLength": 22004
+            "byteLength": 22004,
+            "sha256": "f8c3460f56e2cfd0e090896c45e095054b41cd6f23d44eb2205348fa0dc48e37"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -229,7 +234,8 @@
           {
             "level": 0,
             "uri": "glb/uw.mountain.front-ridge.ridge-proxy.01.glb",
-            "byteLength": 766164
+            "byteLength": 766164,
+            "sha256": "e8f38a577e8a0616f0f62dbb57300d8b9c219e6392b64b84b2de734968babb2a"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -247,8 +253,8 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.mountain.front-ridge.ridge-proxy.01",
-        "supportRequired": true
+        "uri": "collision/uw.mountain.front-ridge.ridge-proxy.01.visual-only.json",
+        "supportRequired": false
       },
       "anchors": [],
       "dependencies": []
@@ -268,7 +274,8 @@
           {
             "level": 0,
             "uri": "glb/uw.mountain.main-summit.cloud-terrace-art.01.glb",
-            "byteLength": 82876
+            "byteLength": 82876,
+            "sha256": "ab94609d4cf6e5a6c9b2957f6e8175451d073b51b9ade74b8b9a91dcf7e75a8b"
           }
         ],
         "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
@@ -307,7 +314,8 @@
           {
             "level": 0,
             "uri": "glb/uw.mountain.main-summit.wing-rack.01.glb",
-            "byteLength": 14344
+            "byteLength": 14344,
+            "sha256": "1bf67dd816ec0f3aa1d810e58c8aa60524bb894b3427085b018b6903d8481f73"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -339,14 +347,15 @@
       "source": {
         "path": "tools/voxel-tavern/town-blockout/north-ridge-middle-station.ts",
         "licenseId": "MIT",
-        "sourceRevision": "12beda93b6120ea5"
+        "sourceRevision": "62b7665eb59381cd"
       },
       "visual": {
         "lods": [
           {
             "level": 0,
             "uri": "glb/uw.mountain.north-ridge.middle-station.01.glb",
-            "byteLength": 22500
+            "byteLength": 22500,
+            "sha256": "cb5038b245d0931e16c18a3da4c1191a2fc75df6701088349296896182d7578f"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -364,7 +373,7 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.mountain.north-ridge.middle-station.01",
+        "uri": "collision/uw.mountain.north-ridge.middle-station.01.collision.json",
         "supportRequired": true
       },
       "anchors": [],
@@ -385,7 +394,8 @@
           {
             "level": 0,
             "uri": "glb/uw.starport.starport.carry-formation.01.glb",
-            "byteLength": 7744
+            "byteLength": 7744,
+            "sha256": "a676bf1949207ac3ece17c7682045668bfb26bbaaabd9d560068660783c2842e"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -424,7 +434,8 @@
           {
             "level": 0,
             "uri": "glb/uw.starport.starport.flight-site.01.glb",
-            "byteLength": 19740
+            "byteLength": 19740,
+            "sha256": "6e88c201787f9eba088a8a5324942f8652192cc2a4b24479fcfd5d78eef79c0e"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -463,7 +474,8 @@
           {
             "level": 0,
             "uri": "runtime/Scene_tavern-local.glb",
-            "byteLength": 16371592
+            "byteLength": 16371592,
+            "sha256": "43e03f5147e1ec636e50eb07cd166e241e775b2c7051623ddc83c708c614ed3b"
           }
         ],
         "materialFamily": "captured-legacy-scene",
@@ -502,7 +514,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-core.town-fill-b1.01.glb",
-            "byteLength": 310316
+            "byteLength": 310316,
+            "sha256": "67909865566bbd97235f12feef64c4606f952038a7a6b5b4d5908e86dfd02cb5"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -541,7 +554,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-core.town-fill-b3.01.glb",
-            "byteLength": 384580
+            "byteLength": 384580,
+            "sha256": "76bdd7d15d0812358cdd696906ea55f323782d50ced8fa49cc332fcafd7db751"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -580,7 +594,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-core.town-fill-b3x.01.glb",
-            "byteLength": 122440
+            "byteLength": 122440,
+            "sha256": "d9415d2f0c212869936db3226ad8cd2554965c0aeb8ee6a0f7be62afae2b65b7"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -619,7 +634,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-core.town-fill-b6.01.glb",
-            "byteLength": 127200
+            "byteLength": 127200,
+            "sha256": "d2bf606ad3d7690423c9b54ffe85b95b94cd2e79ddd94d02d45d98aa359a7750"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -658,7 +674,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-core.town-fill-east.01.glb",
-            "byteLength": 388176
+            "byteLength": 388176,
+            "sha256": "cbb026dd26dd793bb20459a86c815fcd1539e227c1adba07d3117f6eef59d9a2"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -697,7 +714,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-core.town-fill-lake-east.01.glb",
-            "byteLength": 29848
+            "byteLength": 29848,
+            "sha256": "d1f98e6d3087bfaf047281e81d255b9a6cf43688f08f6de5728d5beff0be629c"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -736,7 +754,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-core.town-fill-north-west.01.glb",
-            "byteLength": 14104
+            "byteLength": 14104,
+            "sha256": "ac1c4a9b72bc541d6af466b4a645a21a5ce5d63018a2bbca480443cfe8016d2c"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -775,7 +794,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-core.town-fill-north.01.glb",
-            "byteLength": 407492
+            "byteLength": 407492,
+            "sha256": "f32cd37d477eb53015993d10e329c990b1e8bc1456d9c58682a4705008d2dd46"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -814,7 +834,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-core.town-fill-pinewood.01.glb",
-            "byteLength": 4178044
+            "byteLength": 4178044,
+            "sha256": "6d93560f6d6bd39958ab9ec163bb0ea94add32b86825a56cbdb37b9f93c8c7ab"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -853,7 +874,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-core.town-fill-plum-slope.01.glb",
-            "byteLength": 11920
+            "byteLength": 11920,
+            "sha256": "e78f1e561e15ee5d8c13d2d860f4fa7df8d6f0efe516cce1cc1c66152f2585f7"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -892,7 +914,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-core.town-fill-reed-marsh.01.glb",
-            "byteLength": 13592
+            "byteLength": 13592,
+            "sha256": "ff0c0e9efaaf1e437756d93e03bbd854d9fea00490943641feebc0df59022adc"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -931,7 +954,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-core.town-fill-rime-grove.01.glb",
-            "byteLength": 14012
+            "byteLength": 14012,
+            "sha256": "1aedd13b274f99f175c7b5282db990817118b3591fe2561952a9083ee652cdc0"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -970,7 +994,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-core.town-fill-south-gate.01.glb",
-            "byteLength": 14072
+            "byteLength": 14072,
+            "sha256": "1f60745978ee65025c2aa3324ff1c3191f2fedb1acbc77897a7ec697f339171e"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -1009,7 +1034,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-landmark.coaster-station.01.glb",
-            "byteLength": 16784
+            "byteLength": 16784,
+            "sha256": "a4ff771d478524164eee9d6a5f7ac3546d7ef0271197cc88d6cd492d14ecf365"
           }
         ],
         "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
@@ -1048,7 +1074,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-landmark.railway-station.01.glb",
-            "byteLength": 122856
+            "byteLength": 122856,
+            "sha256": "a6d610aeb0e7d9e693241f779b3d6d82d7959030939e7bdfc7a389e47c4fbdb5"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -1087,7 +1114,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-street.original-town-walk.01.glb",
-            "byteLength": 26885880
+            "byteLength": 26885880,
+            "sha256": "b2a99c68d293ea28bf785102b3b7b0e73c888193fee8a87f5e7ab2cd877ef14d"
           }
         ],
         "materialFamily": "MeshBasicMaterial+MeshLambertMaterial+MeshStandardMaterial+ShaderMaterial",
@@ -1126,7 +1154,8 @@
           {
             "level": 0,
             "uri": "glb/uw.town.town-street.street-props.01.glb",
-            "byteLength": 19932
+            "byteLength": 19932,
+            "sha256": "e49b5dd0578762f6d1c5e1d98bca5dac4592e4df0ab35da887ee5925bfbed8d6"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -1165,7 +1194,8 @@
           {
             "level": 0,
             "uri": "glb/uw.underground.underground-crystal.crystal-vault.01.glb",
-            "byteLength": 217020
+            "byteLength": 217020,
+            "sha256": "c0496a1dad0e10eca94e916910549d8ba7e229fb11520b5bc8fdb4c1ec63ef5c"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -1204,7 +1234,8 @@
           {
             "level": 0,
             "uri": "glb/uw.underground.underground-crystal.palace-dressing.01.glb",
-            "byteLength": 496900
+            "byteLength": 496900,
+            "sha256": "8f8d58321be519a312b12c3b6b884e114c17e6dc3d62bf266b9051d308092a1e"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -1243,7 +1274,8 @@
           {
             "level": 0,
             "uri": "glb/uw.underground.underground-crystal.warrior-forge-dressing.01.glb",
-            "byteLength": 30612
+            "byteLength": 30612,
+            "sha256": "e1d9bd931f9a249b1f03d70d478f07a380f684dba7553541e95c50220cf3072e"
           }
         ],
         "materialFamily": "MeshStandardMaterial",
@@ -1261,8 +1293,8 @@
         }
       },
       "collision": {
-        "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.warrior-forge-dressing.01",
-        "supportRequired": true
+        "uri": "q1/collision/uw.underground.underground-crystal.warrior-forge-dressing.01.collision.json",
+        "supportRequired": false
       },
       "anchors": [],
       "dependencies": []
@@ -1282,7 +1314,8 @@
           {
             "level": 0,
             "uri": "glb/uw.underground.underground-mine.crystal-endcaps.01.glb",
-            "byteLength": 52412
+            "byteLength": 52412,
+            "sha256": "124c112131524f971e2ffbd5df08ce6c282671bac447e8b41c9c958c079e1b50"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -1321,7 +1354,8 @@
           {
             "level": 0,
             "uri": "glb/uw.underground.underground-mine.crystal-side-art.01.glb",
-            "byteLength": 19376
+            "byteLength": 19376,
+            "sha256": "c58de8a8175550a5021732ab06bff4fe197a2a73d66080b0ab09bf081766d635"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -1360,7 +1394,8 @@
           {
             "level": 0,
             "uri": "glb/uw.underground.underground-mine.crystal-support.01.glb",
-            "byteLength": 96340
+            "byteLength": 96340,
+            "sha256": "efb6c5d86ec49cd7af607d79e30be796c87aa14087435423871df8814af51667"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -1399,7 +1434,8 @@
           {
             "level": 0,
             "uri": "glb/uw.underground.underground-mine.crystal-vestibule.01.glb",
-            "byteLength": 30092
+            "byteLength": 30092,
+            "sha256": "f045e7dbe68b26d04552f7525c1d7f4eadcb75df1cda8ed276e9b0cb2077cbcd"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -1438,7 +1474,8 @@
           {
             "level": 0,
             "uri": "glb/uw.underground.underground-mine.first-mine-deep-works.01.glb",
-            "byteLength": 191956
+            "byteLength": 191956,
+            "sha256": "5f890ccacce7ccdadb0b3af02302a67bb15a14aa807607d83940d2013fb3b028"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -1477,7 +1514,8 @@
           {
             "level": 0,
             "uri": "glb/uw.underground.underground-mine.interlayer-lift.01.glb",
-            "byteLength": 65824
+            "byteLength": 65824,
+            "sha256": "163d1136681a59e1f582ac301729ea926cf7ca28d9bc5fcb5ce4c3475a8163c1"
           }
         ],
         "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
@@ -1516,7 +1554,8 @@
           {
             "level": 0,
             "uri": "glb/uw.underground.underground-mine.return-relocation-candidate.01.glb",
-            "byteLength": 35696
+            "byteLength": 35696,
+            "sha256": "85637519155c813559a9340f83b8c72e430df9ddaf1eb115b5406aa7edce16b2"
           }
         ],
         "materialFamily": "MeshLambertMaterial",
@@ -1542,45 +1581,45 @@
     }
   },
   "sharedAssetDigests": {
-    "uw.crater.meteor-crater.floor-worklight.01": "fded986af62588cd82648eee920eb9ca76ee7200afd07b782b6457c84c3d76c4",
-    "uw.crater.meteor-crater.interior-dressing.01": "1dbcf823a41aba201396291f14e78429d240461e3ce9fc4b83a46c4059a3e1bd",
-    "uw.mirror-lake.ice-palace.forecourt.01": "b9eaadecf35ee517a96c4ed6a6b8234dc90b8d73bec5acdb9853ddbc046c31c2",
-    "uw.mirror-lake.ice-palace.ice-slide.01": "a47a23aa90ef4c5e49857ea23fa39ddccc49cbec33cb6779dc6e8b5fb6960852",
-    "uw.mirror-lake.mirror-lake-core.sculpture-island.01": "5b91282590b1518a03f6153d1e32dafa8c1e06df2a880619a1fd1320505646d1",
-    "uw.mountain.front-ridge.ridge-proxy.01": "a6eba5735c3fbbf717a31d48d861fdbc7de39078c9e8d303881f2d7277c73794",
-    "uw.mountain.main-summit.cloud-terrace-art.01": "68301512163b01d6ca2fada0548528125ea200bf50b60aab51412775fa176ff2",
-    "uw.mountain.main-summit.wing-rack.01": "9fc58e3550da0360c0b2bb277dbf59b1ad5ceb9e26244f237c17a6d501617904",
-    "uw.mountain.north-ridge.middle-station.01": "0f7d2a5857284ba87c94062794cd55fe21e01774d4cb1b7d594a6d77fbcb5076",
-    "uw.starport.starport.carry-formation.01": "8e700a0969fed9a2e4edc1f56100d0b9e2e31e60739e90c66425ff15746e7d4a",
-    "uw.starport.starport.flight-site.01": "a3a2cf27e53c2ef3490a9af35e84c11b096e2e29166c037533e72b59d3ef75e5",
-    "uw.town.town-core.tavern-captured.01": "10cb96d6bb31ee738bd13d9795ba35bf564f9bc270e9361fde2f9a6980eada46",
-    "uw.town.town-core.town-fill-b1.01": "a420956440225d61f0dc8557599daee12bd9706039ce490cc84d07df6d18afcf",
-    "uw.town.town-core.town-fill-b3.01": "c66e203f8630fcaf7f009a57a965020448de9d088556716b1cdf3e2e96804ca2",
-    "uw.town.town-core.town-fill-b3x.01": "16702d42fa84fdba4837124a2a4f1e4134b6c5a0a325aaa967cc047f9961520f",
-    "uw.town.town-core.town-fill-b6.01": "701c49af38f936d1c238d8a5318c703355edc4af448d59f5338ecf8a2ad80de2",
-    "uw.town.town-core.town-fill-east.01": "5796799a87e408005dc82397e138ccc09917d51654c4024c06d8f812c8d5d78a",
-    "uw.town.town-core.town-fill-lake-east.01": "79326b05934785b57ca82c560b716274cb38cf13dfd5bb120fdb5213fcc66bd7",
-    "uw.town.town-core.town-fill-north-west.01": "d50340c75c7f5cb260c6dcd676790bf4526ed1f5538d525c756cf150a279d642",
-    "uw.town.town-core.town-fill-north.01": "131b0e2d8d9a90bf828f2d7e56e18d8669511cdd591d77955b4d687485e0de37",
-    "uw.town.town-core.town-fill-pinewood.01": "687edf1ddba48e1e1c88691c51cbda1925afafe683239c90790c35310b1fbc11",
-    "uw.town.town-core.town-fill-plum-slope.01": "446e92058c94dea3fb7cbb15644a10975649c5113e8ad3c66227673a37b83979",
-    "uw.town.town-core.town-fill-reed-marsh.01": "b2e72f19e6798d55bdb5758cf3a324cfba4882832960dab60cd42c3586ccaa0d",
-    "uw.town.town-core.town-fill-rime-grove.01": "38e6b222e92c8ddd0f6d1083f7b2a678ea2e79de8b4e13efb8003794feb6334d",
-    "uw.town.town-core.town-fill-south-gate.01": "e56461f6b8ecaba7b4ba8cb7203f1e5718fd47536e2dc6a9f62c0e18955cc53f",
-    "uw.town.town-landmark.coaster-station.01": "a716366e6adc5a704684eca4f363016e73fe9bee3bdd94377fd18e1087f2710f",
-    "uw.town.town-landmark.railway-station.01": "688c3718bc83558844445912a3564b360049842cffb15882e246489eee8a3b5c",
-    "uw.town.town-street.original-town-walk.01": "b8cfeaa62c722e142a59426c23d2b3ebf4ea6a2dd65adb6aad5e7699aaa857c1",
-    "uw.town.town-street.street-props.01": "559fdf3c0a9a28f8c75a5cef479592b41c5486074cc9bf11be650ead913fad1f",
-    "uw.underground.underground-crystal.crystal-vault.01": "cbfb4af25d1b8d209b0bd8888ff5ab4c5b4e6a66f705c3c8ba3a5a415ec9efc5",
-    "uw.underground.underground-crystal.palace-dressing.01": "c779bc4caaf6f5f18bdee034a85cdc8d5e3a5a52a167b9d7f438f12d31bb6f7b",
-    "uw.underground.underground-crystal.warrior-forge-dressing.01": "d21b2d1fe06241a124f87f700ea18d71f4fd3e3bb5e19e53900cbee9584e9645",
-    "uw.underground.underground-mine.crystal-endcaps.01": "2fc24d44bb68b97622f2edec1c328ae2f69b5cae411008c90cf14555ef180d3d",
-    "uw.underground.underground-mine.crystal-side-art.01": "5e3e1d1a8e9dd92e946c7204fba33f36c3ecb819ad1d87981a5d66441c9ab030",
-    "uw.underground.underground-mine.crystal-support.01": "fa7573f0588905532c43a8acdcd05f081432877cb8ab3e38083a6c19f3b5946f",
-    "uw.underground.underground-mine.crystal-vestibule.01": "1377a223a6c780a8bb96fc460c0fbd254e30278d401d573e3ea7b1a4ec62f4a7",
-    "uw.underground.underground-mine.first-mine-deep-works.01": "a067afc26c0fb444af2e4d3e61d922cb426a67997b87b9ba53bef054f860d93c",
-    "uw.underground.underground-mine.interlayer-lift.01": "5ec907656ef9634f990217cddf47971698894b3f2fa3748b51ed1d068b24407f",
-    "uw.underground.underground-mine.return-relocation-candidate.01": "29dd536a9b5ac280925329b6fb5783d2db12f8cff276291bd5e9db5d8f57900d"
+    "uw.crater.meteor-crater.floor-worklight.01": "9dbe75441d41e109d0c01ca6040da4d51f61cf2a494eeb2dbb3dce48e6f198fc",
+    "uw.crater.meteor-crater.interior-dressing.01": "6584d365f313f6e13f70837771b8310f857f0a0e7239de045e276edea836d979",
+    "uw.mirror-lake.ice-palace.forecourt.01": "2f8059cc9a9f1124c3627748f65fe003413a1c1d957954171aa77e0bc49749c2",
+    "uw.mirror-lake.ice-palace.ice-slide.01": "a9a38a2aef6a3e591b0426312c0d24f49cf24b2d1125523fd101803c661fd5b1",
+    "uw.mirror-lake.mirror-lake-core.sculpture-island.01": "d8e3532042fcb4c06c6d01d2b38c0a7bc202357df7069c072852ab8946b5402c",
+    "uw.mountain.front-ridge.ridge-proxy.01": "25b0521adc4fc06ac87e44a7fd487efa28ebb1ed4d09d9e627c65c31be6c2f0b",
+    "uw.mountain.main-summit.cloud-terrace-art.01": "d4a80e0ceb04748939423d1106c1cb698e6cd6cb33200f76ff38fa9c5e49c065",
+    "uw.mountain.main-summit.wing-rack.01": "dddc81bcb141155ff34f5a1e1c8900b89af057392ba547ee7bc4727be03fb620",
+    "uw.mountain.north-ridge.middle-station.01": "450f0170d819bf62d5d042702cd06339c7fbcd05162ed99b1f06ce7d00866189",
+    "uw.starport.starport.carry-formation.01": "2ebdafd324e5d943b05e06e9ff1c1631696be04061052f03a6ec84c81bb1b826",
+    "uw.starport.starport.flight-site.01": "8eaaefe106dd1a76f1d8a66dc9f2988705ca3754c729f522fcb613bae9c5ebf8",
+    "uw.town.town-core.tavern-captured.01": "b2d20c5d86b26c4698fd1b06cf98be0c52849afcfb3c7f475819a8a5035f10ab",
+    "uw.town.town-core.town-fill-b1.01": "3da5510cb099373d154859b2af60f4f821862a43802e61b5d649f002c042b9d0",
+    "uw.town.town-core.town-fill-b3.01": "5231f4ebaeffeed48c15cd79db11f57d889975613e169c5e21bc6b63fb0d5a31",
+    "uw.town.town-core.town-fill-b3x.01": "7b3a08d47b0c8d9545966e5229d47392c5a9f979baecc25148b5975d1f30b75b",
+    "uw.town.town-core.town-fill-b6.01": "8ad1c47d0b7c24fdf6ffc380f66bfed69ef23df2c7cd09a34c0e70d3a873b8d7",
+    "uw.town.town-core.town-fill-east.01": "986d4a36032ceaa6e67776288d2a8c10a15f3e50cefbbcebc58652b7fcb91045",
+    "uw.town.town-core.town-fill-lake-east.01": "e0080aab32b90f527d9955dc27e7dc3af7ad588627ff8a56a3f5399a8a1603ea",
+    "uw.town.town-core.town-fill-north-west.01": "878f3a1790e0f6d18ca3f0fd077db4a4c9d7515c927c8fa4493bbe42859f476b",
+    "uw.town.town-core.town-fill-north.01": "071238eb60bfb6d197db68857d777d47850e084b1f1915bd3d0b018be65c623c",
+    "uw.town.town-core.town-fill-pinewood.01": "ed9de1365d711fc6cf78fd361d59a111f5bb5b1354158b584730b854a46da9f3",
+    "uw.town.town-core.town-fill-plum-slope.01": "0eedcddba66274d7150b70efd9fad5cb79cd311b56810b82e1c97b21186b175e",
+    "uw.town.town-core.town-fill-reed-marsh.01": "8085f55604a3e0319b0436c275af36d281d82a85526dbc7b34d5a70a76026cfb",
+    "uw.town.town-core.town-fill-rime-grove.01": "5bc5d7cffa8fc146c20ccd982229b67965ad001b0a1d38d1fc625a544980aa91",
+    "uw.town.town-core.town-fill-south-gate.01": "304eb4ce77b23c84f5260e68171ac16958ed59be31bbc861175fe11582e821d5",
+    "uw.town.town-landmark.coaster-station.01": "b807d356b456aaa72dbe06be9b7ef4d2f24a41a10c10a9f70890faa334d22939",
+    "uw.town.town-landmark.railway-station.01": "90f5c52ec89e624439b34f4e5fa7ed426b1321ae5ad07591e71de1beb3ca823b",
+    "uw.town.town-street.original-town-walk.01": "6a16e80fea93cf34ab5937696e38c9ac45c49f653cfa0a2579cecbf514ddfb20",
+    "uw.town.town-street.street-props.01": "ecf8b998c75fbfe79c43652dc59d7366a35603885e39505ea31223607c09b2e9",
+    "uw.underground.underground-crystal.crystal-vault.01": "00edf74897f88527f82dd5ef59fc92d9b329915b7c32032a98078d4641146a85",
+    "uw.underground.underground-crystal.palace-dressing.01": "d43c28b6d991f59fba0c500270ff902c68dd5e449725a27e1fb623b225719496",
+    "uw.underground.underground-crystal.warrior-forge-dressing.01": "cb8d31287c7f58ec92001f3f3b3ae4c7b0149ec472d8adff630ba0f4291912d5",
+    "uw.underground.underground-mine.crystal-endcaps.01": "85884379810221b6d1e824a75466d77b7609e8c4cc439ef88a73babaa1955e90",
+    "uw.underground.underground-mine.crystal-side-art.01": "7655091069e0836a426ecc5538f1cf72e3d61bf28452d321aef56b18965f7fae",
+    "uw.underground.underground-mine.crystal-support.01": "d88b218dceba4d9044c1749bb0edac6fcd811b8a461a0d05d30d8083d40f0783",
+    "uw.underground.underground-mine.crystal-vestibule.01": "9d0a9a649026cc3d628456688877eca22a3694eb8d5de099e874234068c035b8",
+    "uw.underground.underground-mine.first-mine-deep-works.01": "3349337ef6d745176a8dc420ba2e0bf2a34cad99ce48a123aefbd670b2842347",
+    "uw.underground.underground-mine.interlayer-lift.01": "344ac3a83e67582fa0fd89e5a6a1120392ff89e471dd72e4dc067734c27a395d",
+    "uw.underground.underground-mine.return-relocation-candidate.01": "c115a5908cd0782587009f7d3769c8c50f30aae8fa422281fe2ce27f572c22c3"
   },
   "sidecarBaseUrl": null,
   "chunks": [

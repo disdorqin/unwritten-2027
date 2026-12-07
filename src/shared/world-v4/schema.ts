@@ -53,6 +53,23 @@ export interface Anchor {
   position: Vec3;
 }
 
+/** Server-authorized domain seam. Target coordinates are a client prewarm
+ * prediction only; the transfer reply supplies the authoritative landing. */
+export interface DomainPortalAnchor {
+  position: Vec3;
+  frameId?: string;
+  roomId?: string;
+  layerId?: string;
+}
+
+export interface DomainPortalSpec {
+  id: string;
+  toDomain: string;
+  source: DomainPortalAnchor;
+  target: DomainPortalAnchor;
+  radius: number;
+}
+
 export interface AssetSource {
   path: string;
   licenseId: string;
@@ -93,6 +110,12 @@ export interface ChunkManifest {
   domainId: string;
   /** Bounds of this chunk in E/N/H metres; also drives streaming hysteresis. */
   bounds: Bounds;
+  /** Optional spatial hierarchy labels. Omitted on legacy manifests. */
+  frameId?: string;
+  roomId?: string;
+  layerId?: string;
+  /** Authored cross-domain portal anchors; absent legacy manifests stay unchanged. */
+  portals?: DomainPortalSpec[];
   assets: AssetDefinition[];
   instances: InstanceRecord[];
 }
