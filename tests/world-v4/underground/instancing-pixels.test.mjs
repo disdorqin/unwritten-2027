@@ -35,3 +35,7 @@ test('real WebGL2 context loss and recovery preserves mine V/S',{timeout:90000},
  const recovery=await page.evaluate(()=>window.runDeviceRecovery());console.log('C_DEVICE_RECOVERY '+JSON.stringify(recovery));
  assert.equal(recovery.epoch,1);assert.equal(recovery.restored,true);assert.deepEqual(missing,[]);
 }));
+test('actual WebGL2 Cosmos cross-face mixed LOD V/S atomicity',{timeout:120000},()=>withBrowser(async(page,missing)=>{
+ const terrain=await page.evaluate(()=>window.runCosmosGpu());console.log('C_COSMOS_GPU '+JSON.stringify(terrain));
+ assert.equal(terrain.refined.active,6);assert.equal(terrain.eastFine.active,9);assert.equal(terrain.released.bytes,0);assert.deepEqual(missing,[]);
+}));

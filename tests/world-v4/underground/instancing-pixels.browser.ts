@@ -1,3 +1,4 @@
+import {runCosmosGpu} from './cosmos-gpu-runtime.browser';
 import {Application,Color,Entity,createGraphicsDevice,DEVICETYPE_WEBGL2,Vec3,type RenderComponent} from 'playcanvas';
 import {DomainLoader} from '../../../src/client/engine/world/domain-loader';
 import {loadCandidateRegistry,loadCandidateHlod} from '../../../src/client/engine/world/candidate-registry';
@@ -266,4 +267,4 @@ async function runDeviceRecovery(){
   return {renderer,epoch,lost:true,restored:true,initial,recovered,released,drawsBefore:before.draws,drawsAfter:after.draws,largeDiffFraction,meanMaxChannelDelta};
  }finally{loader.cancelVisualRecovery();loader.exitDomain(domain);containers.clear();app.destroy()}
 }
-Object.assign(window,{runInstancingPixels:runPixels,runHlodSet,runDeviceRecovery});
+Object.assign(window,{runInstancingPixels:runPixels,runHlodSet,runDeviceRecovery,runCosmosGpu});
