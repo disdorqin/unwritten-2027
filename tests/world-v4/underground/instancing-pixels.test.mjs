@@ -54,3 +54,6 @@ test('actual WebGL2 disjoint HLOD and instancing ownership',{timeout:120000},()=
 test('actual WebGL2 decoded resource budget and five reentries',{timeout:120000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runDecodedBudget());console.log('C_DECODED_BUDGET '+JSON.stringify(result));assert.equal(result.cycles.length,5);assert.equal(result.after.gpuEstimatedBytes,0);assert.deepEqual(missing,[]);
 }));
+test('actual WebGL2 verified texture sharing and device recovery',{timeout:120000},()=>withBrowser(async(page,missing)=>{
+ const result=await page.evaluate(()=>window.runVerifiedTextures());console.log('C_TEXTURE_POOL '+JSON.stringify(result));assert.equal(result.restoredExact,true);assert.equal(result.poolAfter.references,0);assert.deepEqual(missing,[]);
+}));
