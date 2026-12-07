@@ -26,7 +26,7 @@ import { ContainerRegistry } from './assets/registry';
 import { InputBridge } from './player/input';
 import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
-import { DomainLoader, type CompiledRegistry, type DomainLoadReport } from './world/domain-loader';
+import { DomainLoader, type CompiledRegistry, type DomainLoadReport, type PreparedWorkset } from './world/domain-loader';
 import { AdaptiveStreamingBudget, predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
 import { requestPreparedPortalTransfer, findReadyDomainPortal, exactPortalLanding, type DomainPortalBinding } from './world/domain-portal-transfer';
@@ -345,6 +345,13 @@ async function main(): Promise<void> {
     // in onSelfJoin before the client can issue a transfer.
     let streamedDomain = 'town';
     let pendingTransferDomain: string | undefined;
+    let portalLease: PreparedWorkset | undefined;
+    let portalAbort: AbortController | undefined;
+    const releasePortalLease = () => {
+      portalAbort?.abort(); portalAbort = undefined;
+      portalLease?.release(); portalLease = undefined;
+    };
+    host.deferCleanup(releasePortalLease);
     let joinedRevision = -1;
     let recoveringAuthority = true;
     // Existing plaza bell action; the server remains the authority for start,
@@ -357,6 +364,7 @@ async function main(): Promise<void> {
         if (status === 'error') say(state, `连接错误：${detail ?? ''}`);
         if (status !== 'connected' && status !== 'polling') {
           recoveringAuthority = true;
+          portalAbort?.abort();
           input.release();
         }
       },
@@ -365,7 +373,11 @@ async function main(): Promise<void> {
         streamedDomain = info.worldDomain;
         joinedRevision = info.worldRevision;
         recoveringAuthority = false;
-        if (changedAuthority) { state.domainWorksets.clear(); worldGroundReady = false; }
+        if (changedAuthority) {
+          if (info.restoredWorldFoot) portalLease?.commit({domainId: info.worldDomain, ...info.restoredWorldFoot});
+          releasePortalLease();
+          state.domainWorksets.clear(); worldGroundReady = false;
+        }
         sim.setDomainId(streamedDomain);
         say(state, `已入镇 #${info.id}（${info.clientLedGuestMotion ? 'client-led' : 'server-led'}，rev ${info.worldRevision}）`);
         // A server-restored durable checkpoint repositions the player (the
@@ -512,47 +524,37 @@ async function main(): Promise<void> {
         sim.pose.north - portal.sourceAnchor.north, dh) <= portal.radius;
     };
     const preparePortalTarget = async (portal: DomainPortalBinding): Promise<boolean> => {
-      if (document.hidden || presence.currentDomain !== portal.fromDomain) return false;
+      if (document.hidden || presence.currentDomain !== portal.fromDomain || portal.targetFoot.height === undefined) return false;
       const targetScope = loader.getSpatialScopeAt(portal.toDomain,
-        portal.targetFoot.east, portal.targetFoot.north, portal.targetFoot.height ?? 0);
+        portal.targetFoot.east, portal.targetFoot.north, portal.targetFoot.height);
       if (!targetScope) return false;
-      if (portal.targetFoot.height === undefined) return false;
       for (const key of ['frameId', 'roomId', 'layerId'] as const) {
         if (portal.targetFoot[key] !== undefined && portal.targetFoot[key] !== targetScope[key]) return false;
       }
-      const targetFoot = { ...portal.targetFoot, ...targetScope };
-      const deadline = performance.now() + 20_000;
-      while (performance.now() < deadline) {
-        if (document.hidden || presence.currentDomain !== portal.fromDomain || !portalSourceStillReady(portal)) return false;
-        if (streamBusy) {
-          await new Promise(resolve => setTimeout(resolve, 16));
-          continue;
-        }
-        streamBusy = true;
-        const endLoading = sampler.beginLoading();
-        let report: DomainLoadReport;
-        try {
-          report = await loader.updateFromFoot(sim.pose, {
-            activeDomains: state.domainWorksets.activeDomains(portal.fromDomain),
-            domainFeet: state.domainWorksets.domainFeet(portal.fromDomain, sim.pose),
-            predictedFeet: [{ domainId: portal.toDomain, ...targetFoot }],
-          });
-        } catch {
-          return false;
-        } finally {
-          endLoading();
-          streamBusy = false;
-        }
-        state.report = report;
-        syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
-        if (certifiedPortalFoot(portal.toDomain, targetFoot) !== undefined) return true;
-        const atLanding = loader.getChunkStatesAt(portal.toDomain,
-          targetFoot.east, targetFoot.north, targetFoot.height ?? 0);
-        if (atLanding.length > 0 && atLanding.every(chunk =>
-          chunk.state === 'blocked' || chunk.state === 'failed' || chunk.state === 'mounted')) return false;
-        await new Promise(resolve => setTimeout(resolve, 16));
+      const targetFoot = { ...portal.targetFoot, ...targetScope, height: portal.targetFoot.height, domainId: portal.toDomain };
+      const controller = new AbortController();
+      portalAbort = controller;
+      const timer = setTimeout(() => controller.abort(), 20_000);
+      const endLoading = sampler.beginLoading();
+      try {
+        while (streamBusy && !controller.signal.aborted) await new Promise(resolve => setTimeout(resolve, 16));
+        if (controller.signal.aborted || !portalSourceStillReady(portal)) return false;
+        const ids = loader.getChunkStatesAt(portal.toDomain, targetFoot.east, targetFoot.north, targetFoot.height).map(c => c.chunkId);
+        if (!ids.length) return false;
+        const lease = await loader.stageWorkset(ids, controller.signal);
+        portalLease = lease;
+        state.report = loader.report();
+        syncTerrainLeases(new Set(state.report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
+        return !document.hidden && portalSourceStillReady(portal)
+          && lease.ready() && lease.query(targetFoot)
+          && certifiedPortalFoot(portal.toDomain, targetFoot) !== undefined;
+      } catch (error) {
+        say(state, '目标工作集未就绪：' + String(error));
+        return false;
+      } finally {
+        clearTimeout(timer);
+        endLoading();
       }
-      return false;
     };
     const requestPortalTransfer = (portal: DomainPortalBinding) => {
       if (recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) {
@@ -562,9 +564,6 @@ async function main(): Promise<void> {
       input.release();
       const sourceScope = loader.getSpatialScopeAt(portal.fromDomain,
         sim.pose.east, sim.pose.north, sim.pose.height);
-      const mountedBefore = new Set(loader.report().chunks
-        .filter(chunk => chunk.domainId === portal.toDomain && chunk.state === 'mounted')
-        .map(chunk => chunk.chunkId));
       return requestPreparedPortalTransfer({
         worksets: state.domainWorksets,
         currentDomain: presence.currentDomain,
@@ -580,12 +579,7 @@ async function main(): Promise<void> {
           // An ambiguous commit is resolved by the original durable checkpoint;
           // do not destroy a potentially authoritative destination during recovery.
           if (recoveringAuthority || presence.currentDomain === portal.toDomain) return;
-          const mountedAfter = new Set(loader.report().chunks
-            .filter(chunk => chunk.domainId === portal.toDomain && chunk.state === 'mounted')
-            .map(chunk => chunk.chunkId));
-          for (const chunkId of mountedAfter) {
-            if (!mountedBefore.has(chunkId)) loader.unmountChunk(chunkId);
-          }
+          releasePortalLease();
           const remaining = new Set(loader.report().chunks
             .filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId));
           syncTerrainLeases(remaining);
@@ -648,9 +642,18 @@ async function main(): Promise<void> {
       if (!recoveringAuthority && !worldGroundReady && state.domainWorksets.pending) {
         const landingH = certifiedPortalFoot(presence.currentDomain, sim.pose);
         if (landingH !== undefined) {
-          sim.teleport({ ...sim.pose, height: landingH });
-          worldGroundReady = true;
-          state.domainWorksets.completeWhenTargetReady(presence.currentDomain, true);
+          portalLease?.commit({domainId: presence.currentDomain, ...sim.pose});
+          releasePortalLease();
+          // A different accepted landing may not belong to the reserved
+          // target chunk. Re-check after release, since rollback can remove S.
+          state.report = loader.report();
+          syncTerrainLeases(new Set(state.report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
+          const retainedH = certifiedPortalFoot(presence.currentDomain, sim.pose);
+          if (retainedH !== undefined) {
+            sim.teleport({ ...sim.pose, height: retainedH });
+            worldGroundReady = true;
+            state.domainWorksets.completeWhenTargetReady(presence.currentDomain, true);
+          }
         }
       }
       if (!recoveringAuthority && !worldGroundReady && !state.domainWorksets.pending && loader.hasTraversableChunkAt(presence.currentDomain,
