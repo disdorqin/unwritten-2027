@@ -45,6 +45,7 @@ export function buildCompiledRegistry(chunksIn, options) {
     chunkIds.add(raw.chunkId);
     const assets = raw.assets.map((asset) => {
       const resourceHashes = {};
+      let collision = asset.collision;
       const compiledLods = asset.visual.lods.map((lod) => {
         const path = resourceFile(lod.uri, 'visual', options, `${raw.chunkId}/${asset.assetId} LOD${lod.level}`);
         const bytes = readFileSync(path);
@@ -53,7 +54,9 @@ export function buildCompiledRegistry(chunksIn, options) {
       });
       if (!asset.collision.uri.startsWith('unresolved://')) {
         const path = resourceFile(asset.collision.uri, 'sidecar', options, `${raw.chunkId}/${asset.assetId} collision`);
-        resourceHashes.collision = createHash('sha256').update(readFileSync(path)).digest('hex');
+        const bytes = readFileSync(path);
+        resourceHashes.collision = createHash('sha256').update(bytes).digest('hex');
+        if (options.includeCollisionIntegrity) collision = { ...asset.collision, sha256: resourceHashes.collision, byteLength: bytes.byteLength };
       }
       const dependencies = [...asset.dependencies].sort();
       if (dependencies.some((dep) => typeof dep !== 'string' || !dep.trim())
@@ -63,7 +66,7 @@ export function buildCompiledRegistry(chunksIn, options) {
       const definition = {
         assetId: asset.assetId, owner: asset.owner, kind: asset.kind, revision: asset.revision,
         source: asset.source,
-        visual: { ...asset.visual, lods: compiledLods }, collision: asset.collision, anchors: asset.anchors ?? [],
+        visual: { ...asset.visual, lods: compiledLods }, collision, anchors: asset.anchors ?? [],
         dependencies, stateBinding: asset.stateBinding,
       };
       const digest = createHash('sha256').update(stable({ definition, resourceHashes })).digest('hex');

@@ -1,0 +1,66 @@
+/** Content-pinned candidate intake. This never grants entry or changes the host.
+ * The caller must explicitly pin an approved envelope, and retain server authority. */
+import type { CompiledRegistry } from './domain-loader';
+
+export interface CandidateEnvelope {
+  schemaVersion: 1;
+  selectionId: string;
+  candidateOnly: true;
+  authority: 'none';
+  scope: 'isolated-preparation' | 'indexed-review-only';
+  entryAllowed: false;
+  openApertures: false;
+  registryUri: string;
+  registrySha256: string;
+  registryBytes: number;
+  chunkIds: string[];
+  domains: string[];
+  counts: { chunks: number; instances: number; assets: number; resources: number };
+  resources: { uri: string; kind: 'S' | 'V'; sha256: string; bytes: number }[];
+}
+const hex = (s: unknown): s is string => typeof s === 'string' && /^[a-f0-9]{64}$/.test(s);
+const safe = (s: unknown): s is string => typeof s === 'string' && /^\/models\/[a-zA-Z0-9_./-]+$/.test(s) && !s.split('/').some(v => v === '..' || v === '.');
+const positive = (n: number) => Number.isSafeInteger(n) && n > 0;
+async function fetchBytes(uri: string, signal?: AbortSignal) {
+  const response = await fetch(uri, { signal });
+  if (!response.ok) throw new Error(`candidate fetch HTTP ${response.status}: ${uri}`);
+  return response.arrayBuffer();
+}
+async function verified(uri: string, hash: string, bytes: number | undefined, get: typeof fetchBytes, signal?: AbortSignal) {
+  if (!safe(uri) || !hex(hash)) throw new Error('invalid candidate identity');
+  signal?.throwIfAborted();
+  const raw = await get(`${uri}?v=${hash}`, signal);
+  signal?.throwIfAborted();
+  if (bytes !== undefined && raw.byteLength !== bytes) throw new Error('candidate length mismatch');
+  const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', raw)), b => b.toString(16).padStart(2,'0')).join('');
+  if (digest !== hash) throw new Error('candidate hash mismatch');
+  signal?.throwIfAborted();
+  return JSON.parse(new TextDecoder().decode(raw));
+}
+export async function loadCandidateRegistry(pin: { envelopeUri: string; envelopeSha256: string; selectionId: string },
+  options: { signal?: AbortSignal; fetchBytes?: typeof fetchBytes } = {}): Promise<{ envelope: CandidateEnvelope; registry: CompiledRegistry }> {
+  const get = options.fetchBytes ?? fetchBytes;
+  const e = await verified(pin.envelopeUri,pin.envelopeSha256,undefined,get,options.signal) as CandidateEnvelope;
+  if (e.schemaVersion !== 1 || e.selectionId !== pin.selectionId || e.candidateOnly !== true || e.authority !== 'none'
+      || e.entryAllowed !== false || e.openApertures !== false || !['isolated-preparation','indexed-review-only'].includes(e.scope)
+      || !positive(e.registryBytes)) throw new Error('candidate scope not admitted');
+  const r = await verified(e.registryUri,e.registrySha256,e.registryBytes,get,options.signal) as CompiledRegistry;
+  if (r.schemaVersion !== 1 || !r.sharedAssets || !r.sharedAssetDigests || r.chunks.length !== e.counts.chunks
+      || Object.keys(r.sharedAssets).length !== e.counts.assets || r.chunks.reduce((n,c)=>n+c.instances.length,0) !== e.counts.instances
+      || JSON.stringify(r.chunks.map(c=>c.chunkId)) !== JSON.stringify(e.chunkIds)
+      || new Set(e.chunkIds).size !== e.chunkIds.length
+      || JSON.stringify([...new Set(r.chunks.map(c=>c.domainId))].sort()) !== JSON.stringify([...e.domains].sort())) throw new Error('candidate selection mismatch');
+  const resources = new Map(e.resources.map(v=>[v.uri,v]));
+  if (resources.size !== e.counts.resources || resources.size !== e.resources.length
+      || e.resources.some(v=>!safe(v.uri)||!hex(v.sha256)||!positive(v.bytes)||!['V','S'].includes(v.kind))) throw new Error('candidate resource closure invalid');
+  const check = (uri:string, kind:'S'|'V', hash?:string, bytes?:number) => {
+    const v = resources.get(uri);
+    if (!v || v.kind!==kind || v.sha256!==hash || v.bytes!==bytes) throw new Error(`unlisted candidate resource: ${uri}`);
+  };
+  for (const [id,a] of Object.entries(r.sharedAssets)) {
+    if (a.assetId!==id || !hex(r.sharedAssetDigests[id])) throw new Error('candidate asset identity mismatch');
+    check(a.collision.uri,'S',a.collision.sha256,a.collision.byteLength);
+    for (const lod of a.visual.lods) check(lod.uri,'V',lod.sha256,lod.byteLength);
+  }
+  return {envelope:e,registry:r};
+}

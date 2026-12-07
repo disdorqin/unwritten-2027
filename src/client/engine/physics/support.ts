@@ -216,6 +216,9 @@ export interface SupportHit {
 
 export interface TraversalGate {
   id: string;
+  domainId?: string;
+  roomId?: string;
+  layerId?: string;
   west: number; east: number; south: number; north: number;
   bottomH: number; topH: number;
 }
@@ -471,6 +474,9 @@ export class SupportIndex {
     // capsule support or a deep fall is not enough to open an uncertified gap.
     const out: TraversalGate[] = [];
     for (const gate of this.traversalGates.values()) {
+      if ((q.domainId && gate.domainId && q.domainId !== gate.domainId)
+        || (q.roomId && gate.roomId && q.roomId !== gate.roomId)
+        || (q.layerId && gate.layerId && q.layerId !== gate.layerId)) continue;
       const vertical = gate.topH > q.standH + 0.025 && gate.bottomH < q.standH + body - 0.025;
       const horizontal = q.east + q.radius > gate.west && q.east - q.radius < gate.east
         && q.north + q.radius > gate.south && q.north - q.radius < gate.north;
