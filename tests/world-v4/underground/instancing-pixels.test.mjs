@@ -138,6 +138,10 @@ test('actual WebGL2 legacy ice palace forecourt and slide source frame',{timeout
  }
  await withBrowser(async(page,missing)=>{const result=await page.evaluate(([r,p,t])=>window.runIcePalace(r,p,t),[registry,pins,review.track]);console.log('C_ICE_PALACE '+JSON.stringify(result));assert.equal(result.blocked,0);assert.equal(result.after,0);assert.deepEqual(missing,[])},fixtures);
 });
+test('actual WebGL2 original B C return shaft visual and source clock',{timeout:180000},async()=>{
+ const p=await readFile('assets-source/world-v4/legacy/runtime/c-original-return-room-policy-r1.json');
+ await withBrowser(async(page,missing)=>{const result=await page.evaluate(()=>window.runOriginalReturnShaft());console.log('C_ORIGINAL_RETURN_SHAFT '+JSON.stringify(result));assert.equal(result.blocked,0);assert.equal(result.after,0);assert.equal(result.clock,502);assert.equal(result.extraTextures,0);assert.ok(result.extraBuffers<=1);assert.deepEqual(missing,[])},new Map([['/models/world-v4/legacy/c-original-return-room-policy-r1.json',{bytes:p,type:'application/json'}]]));
+});
 test('actual WebGL2 D fixed original sky core and C source policy routes',{timeout:180000},async()=>{
  const uri='/models/world-v4/sky/original-core-r1/original-core.glb',policyUri='/models/world-v4/legacy/c-original-sky-core-policy-r1.json';
  // Exact already-reviewed D commit; never consume a mutable peer working copy.

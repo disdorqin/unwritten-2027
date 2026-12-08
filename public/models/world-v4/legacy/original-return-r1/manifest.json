@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "entryAllowed": false,
+  "authority": "none",
+  "source": {
+    "tools/voxel-tavern/town-blockout/town-c-r30-return-shaft-production.ts": "eb0240d72cb803bd05326f8370a09246bb5508ad",
+    "tools/voxel-tavern/town-blockout/town-c-r30-return-shaft-trial.ts": "359c2d71ccb036c410a7745ea5c175dca571a17d",
+    "tools/voxel-tavern/town-blockout/town-b-r30-return-headframe.ts": "6be30bf465004ac4424a36cc196ee8f99e8869d8",
+    "tools/voxel-tavern/town-blockout/town-c-r30-return-relocation-candidate.ts": "e48320a8eb5d81852f1f93dd830ffede401481a9",
+    "tools/voxel-tavern/town-blockout/underground-domain-host.ts": "86e9c4ccdf3eabdeea391150d0ed4e379c37aae9",
+    "tools/voxel-tavern/town-blockout/underground-domain-scene.ts": "dd394f4bf7eb925d86f353b8bc698212e5db0929",
+    "tools/voxel-tavern/town-blockout/mounted-presence-west-walk.ts": "515115aff6dcd17b89a96af9a2dd266264dc45e4",
+    "tools/voxel-tavern/town-blockout/mounted-presence-underground.ts": "a64275bd104c2eb6862b70824c0120a17101de50",
+    "src/shared/underground-mine-layout.ts": "222cab93cf9dcf2c4330fd4deb521a67bc177bac",
+    "src/presence/underground-return-transport.ts": "5fa3fe021d067502680bf8e82ae5f8073ce3a23e"
+  },
+  "q1": "c71d1549a3034087df9352ad4adb532ecdde3fa6",
+  "policySha256": "6b609fc68c0ebffd8e23349134c9f1094d6024d5370ccf69b2ad2a6bf8c16ce8",
+  "geometry": {
+    "axis": {
+      "east": -124.5,
+      "north": 177,
+      "height": -24.222694396972656
+    },
+    "bottom": {
+      "east": -124.5,
+      "north": 177.00000000000003,
+      "height": -89.35458276044781
+    },
+    "yaw": 1.3631794670708894,
+    "span": 65.13188836347516,
+    "upper": {
+      "east": -124.8922405728251,
+      "north": 178.91014327552406,
+      "height": -24.222694396972656
+    },
+    "lower": {
+      "east": -123.83645353074365,
+      "north": 178.59753124637282,
+      "height": -89.3705827604478
+    },
+    "removedSurface": 4.839999999999997,
+    "removedWall": 11.199999332427979,
+    "worldBoxes": [
+      {
+        "min": [
+          -126.25636732453842,
+          -24.232694396972658,
+          -176.2915268646535
+        ],
+        "max": [
+          -125.82989208204368,
+          -23.972694396972656,
+          -175.86505162215875
+        ]
+      },
+      {
+        "min": [
+          -126.21593509636647,
+          -24.102694396972655,
+          -176.25495661848612
+        ],
+        "max": [
+          -125.87032431021564,
+          -21.142694396972658,
+          -175.90162186832612
+        ]
+      },
+      {
+        "min": [
+          -123.67306151951605,
+          -24.232694396972658,
+          -175.74734755804786
+        ],
+        "max": [
+          -123.24658627702134,
+          -23.972694396972656,
+          -175.32087231555312
+        ]
+      },
+      {
+        "min": [
+          -123.6326292913441,
+          -24.102694396972655,
+          -175.7107773118805
+        ],
+        "max": [
+          -123.28701850519329,
+          -21.142694396972658,
+          -175.3574425617205
+        ]
+      },
+      {
+        "min": [
+          -125.81731356579978,
+          -24.232694396972658,
+          -178.37578495734198
+        ],
+        "max": [
+          -125.39083832330506,
+          -23.972694396972656,
+          -177.94930971484726
+        ]
+      },
+      {
+        "min": [
+          -125.77688133762783,
+          -24.102694396972655,
+          -178.3392147111746
+        ],
+        "max": [
+          -125.43127055147701,
+          -21.142694396972658,
+          -177.98587996101463
+        ]
+      },
+      {
+        "min": [
+          -123.23400776077743,
+          -24.232694396972658,
+          -177.83160565073635
+        ],
+        "max": [
+          -122.8075325182827,
+          -23.972694396972656,
+          -177.40513040824163
+        ]
+      },
+      {
+        "min": [
+          -123.19357553260548,
+          -24.102694396972655,
+          -177.79503540456898
+        ],
+        "max": [
+          -122.84796474645465,
+          -21.142694396972658,
+          -177.441700654409
+        ]
+      },
+      {
+        "min": [
+          -126.10364189561203,
+          -23.512694396972655,
+          -178.16126781634236
+        ],
+        "max": [
+          -125.54356375223145,
+          -23.412694396972658,
+          -176.0795687631584
+        ]
+      },
+      {
+        "min": [
+          -123.52033609058967,
+          -23.512694396972655,
+          -177.61708850973673
+        ],
+        "max": [
+          -122.96025794720909,
+          -23.412694396972658,
+          -175.53538945655276
+        ]
+      },
+      {
+        "min": [
+          -125.96228866969494,
+          -23.437694396972656,
+          -176.04582985636944
+        ],
+        "max": [
+          -123.56952292539692,
+          -23.307694396972657,
+          -175.4295758341769
+        ]
+      },
+      {
+        "min": [
+          -125.96228866969494,
+          -23.857694396972658,
+          -176.04582985636944
+        ],
+        "max": [
+          -123.56952292539692,
+          -23.747694396972655,
+          -175.4295758341769
+        ]
+      }
+    ]
+  },
+  "assets": [
+    {
+      "id": "surface-cut",
+      "uri": "/models/world-v4/legacy/original-return-r1/surface-cut.glb",
+      "sha256": "2518a60e649f2f49ef604e6318c7d18d135ffd9b73a26e647f559451ed629410",
+      "bytes": 16664668,
+      "kind": "V",
+      "meshes": 1,
+      "instances": 0,
+      "bounds": {
+        "min": [
+          -189.89396482861122,
+          115.10630360514075,
+          -24.222694396972656
+        ],
+        "max": [
+          -50.105702058512236,
+          254.89448387440348,
+          10.777305603027344
+        ]
+      },
+      "embeddedImages": 0,
+      "nodes": 2
+    },
+    {
+      "id": "mine-cut",
+      "uri": "/models/world-v4/legacy/original-return-r1/mine-cut.glb",
+      "sha256": "067d4bdca976ca860c9ea26b00414a3c6bd5b436f47c581bf65053f3aa943ffd",
+      "bytes": 1216604,
+      "kind": "V",
+      "meshes": 1,
+      "instances": 0,
+      "bounds": {
+        "min": [
+          -141.56990237523019,
+          62.701770903858815,
+          -91.19999694824219
+        ],
+        "max": [
+          36.64929233092742,
+          287.2647496649421,
+          -83.80000305175781
+        ]
+      },
+      "embeddedImages": 0,
+      "nodes": 2
+    },
+    {
+      "id": "receiving-room",
+      "uri": "/models/world-v4/legacy/original-return-r1/receiving-room.glb",
+      "sha256": "3669970522cc0f1b5e196c3e6d4d7a41c9a414e0fe2d1ffd062751c18d237ea2",
+      "bytes": 50620,
+      "kind": "V",
+      "meshes": 7,
+      "instances": 332,
+      "bounds": {
+        "min": [
+          -126.49850978795249,
+          171.17122606123155,
+          -90.2699966430664
+        ],
+        "max": [
+          -105.33239052152307,
+          183.2753287987069,
+          -85.77458190917969
+        ]
+      },
+      "embeddedImages": 7,
+      "nodes": 11
+    },
+    {
+      "id": "shaft-headframe",
+      "uri": "/models/world-v4/legacy/original-return-r1/shaft-headframe.glb",
+      "sha256": "135e721a3416c34280fba9140b68419209ddef2f374f1c6cbcc44ba0f4fea021",
+      "bytes": 213388,
+      "kind": "V",
+      "meshes": 15,
+      "instances": 376,
+      "bounds": {
+        "min": [
+          -126.25636731962393,
+          175.30156244727547,
+          -89.4745827577656
+        ],
+        "max": [
+          -122.77661323753249,
+          178.658514838985,
+          -20.312694311141968
+        ]
+      },
+      "embeddedImages": 15,
+      "nodes": 21
+    }
+  ],
+  "sourceClock": {
+    "uri": "/models/world-v4/legacy/original-return-r1/source-clock.json",
+    "sha256": "2ecf42375810f43e6447cacdaba1bd4b901568d15ada603fa1dd9a421a3656ea",
+    "bytes": 63851,
+    "count": 502
+  },
+  "replacementOwners": [
+    "surface-cut",
+    "mine-cut"
+  ],
+  "additiveOwners": [
+    "receiving-room",
+    "shaft-headframe"
+  ],
+  "note": "Exact detached original joined trial, not production registration. Cut surface and cut mine are mutually exclusive with their original visual owners. Original mine-cut material is the authored trial rock material, not the entire legacy mine art."
+}
