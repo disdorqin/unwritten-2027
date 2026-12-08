@@ -1,0 +1,6 @@
+# Exact-byte runtime resources: Windows autocrlf must not change SHA-256.
+assets-source/world-v4/legacy/runtime/c-original-sky-core-policy-r1.json text eol=lf
+assets-source/world-v4/legacy/runtime/c-original-return-room-policy-r1.json text eol=lf
+public/models/world-v4/legacy/original-return-r1/*.json text eol=lf
+public/models/world-v4/legacy/original-first-shaft-r1/*.json text eol=lf
+public/models/world-v4/underground/runtime/*.json text eol=lf
