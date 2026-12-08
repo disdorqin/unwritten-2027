@@ -41,6 +41,8 @@ export interface SupportSurfaceProvider {
   bounds: SurfaceBounds;
   polygon?: readonly Point2[];
   sample(east: number, north: number): SurfaceSample | null;
+  /** Optional reviewed source-specific grounded step selection. Undefined = outside its ownership; null = owned but no legal step. Used only for scoped grounded locomotion, never to grant a landing or authority. */
+  walkSupport?(q: { east: number; north: number; standH: number; radius: number }): number | null | undefined;
   /** Optional exact source-backed convex-volume test, evaluated by the same
    * canonical support index for static/dynamic brush collision. */
   blocksBody?(q: { east: number; north: number; radius: number; standH: number; bodyHeight: number }): boolean;
@@ -450,6 +452,25 @@ export class SupportIndex {
     const removed = this.surfaces.delete(id);
     if (removed) this.surfaceIndex.remove(id);
     return removed;
+  }
+
+  /** An explicitly authored step selector takes precedence over generic five
+   * point probes only inside its own reviewed domain and footprint. Competing
+   * claims fail closed; generic support and airborne landing remain unchanged. */
+  queryAuthoredWalk(q: { east: number; north: number; standH: number; radius: number; maxStep: number; domainId?: string }): number | null | undefined {
+    if (!q.domainId) return undefined;
+    if (![q.east,q.north,q.standH,q.radius,q.maxStep].every(Number.isFinite)||q.radius<0||q.maxStep<0) throw RangeError('invalid authored walk query');
+    let result: number | null | undefined;
+    for (const ref of this.surfaceIndex.queryRadius(q.east,q.north,0)) {
+      const s=this.surfaceIndex.value(ref.id);
+      if (!s?.walkSupport || s.domainId!==q.domainId || s.roomId || s.layerId ||
+        (s.polygon&&!pointInPolygon(q.east,q.north,s.polygon))) continue;
+      const h=s.walkSupport(q);
+      if(h===undefined)continue;
+      if(result!==undefined)return null;
+      result=h!==null&&Number.isFinite(h)&&h>=s.bounds.bottomH-1e-6&&h<=s.bounds.topH+1e-6&&Math.abs(h-q.standH)<=q.maxStep+1e-6?h:null;
+    }
+    return result;
   }
 
   /** Highest walkable top surface at/below feet within maxDrop, or null. */

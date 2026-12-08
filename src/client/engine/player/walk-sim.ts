@@ -101,6 +101,10 @@ export class LocalWalkSim {
 
   /** 5-point ground probe with the viewer's step allowance. */
   private surfaceAt(east: number, north: number, maxDrop = STEP_HEIGHT + 0.46): number | undefined {
+    if(this.grounded){
+      const authored=this.support.queryAuthoredWalk({east,north,standH:this.height,radius:BODY_RADIUS,maxStep:STEP_HEIGHT,domainId:this.domainId});
+      if(authored!==undefined)return authored===null?undefined:authored;
+    }
     let best: number | undefined;
     const probe = (e: number, n: number) => {
       const hit = this.support.query({ east: e, north: n, heightH: this.height + STEP_HEIGHT, maxDrop, domainId: this.domainId });

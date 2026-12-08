@@ -1,0 +1,95 @@
+{
+  "run": "run-05589dfefb364b5cbad04ab4b102fd2d",
+  "sourceDCommit": "cadcb30e5b05e7762c1136e93f45cbae06d6d291",
+  "visualSha256": "437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b",
+  "policySha256": "b284f9bb63b03c0d9c37984ea71075b1b09bfdb2cab89d7da92ae369414ab9d5",
+  "renderer": "SwiftShader WebGL2",
+  "renders": 279,
+  "meshInstances": 279,
+  "parity": {
+    "edge": 54740,
+    "obstacle": 82110,
+    "vertical": 68088
+  },
+  "source": {
+    "rails": 46,
+    "treeSegments": 46,
+    "buildingSolids": 90,
+    "districtSolids": 256,
+    "towerSolids": 4,
+    "hallSolids": 35,
+    "towerSteps": 46,
+    "hallSteps": 25
+  },
+  "routes": [
+    {
+      "route": "dorm",
+      "metres": 51,
+      "frames": 410,
+      "reached": 12,
+      "terminal": [
+        -27.8,
+        -15.5,
+        750
+      ],
+      "returned": [
+        -13,
+        -12,
+        750
+      ],
+      "views": [
+        245,
+        236
+      ]
+    },
+    {
+      "route": "tower",
+      "metres": 113.58417971977835,
+      "frames": 964,
+      "reached": 102,
+      "terminal": [
+        0,
+        34.65,
+        763.8
+      ],
+      "returned": [
+        0,
+        25,
+        750
+      ],
+      "views": [
+        74,
+        65
+      ]
+    },
+    {
+      "route": "hall",
+      "metres": 32.29996609185133,
+      "frames": 264,
+      "reached": 56,
+      "terminal": [
+        18,
+        6,
+        754.055
+      ],
+      "returned": [
+        16,
+        -1,
+        750
+      ],
+      "views": [
+        103,
+        209
+      ]
+    }
+  ],
+  "metres": 196.88414581162968,
+  "frames": 1638,
+  "blocked": 0,
+  "after": 0,
+  "sharedDefaultBuffers": 0,
+  "scratch_removed": true,
+  "scope": "actual isolated D fixed original-core V plus C six original builder source policy, no production or cross-domain authority, no additional sky extensions or activities",
+  "authority": "none",
+  "entryAllowed": false
+}
