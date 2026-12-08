@@ -1,0 +1,25 @@
+{
+  "manifestSha256": "9473ea4028a9e0e2cbdd7e46a7d62fe6688cf68881b05a82139cf5f8a434e396",
+  "supportSha256": "efa799edbafc0899787cad87e47c64457711cd59de2fbde18494f4f896d6ce34",
+  "bytes": 780775,
+  "groundTriangles": 3823,
+  "coverTriangles": 96,
+  "bedTriangles": 2,
+  "sourceBoxes": 4,
+  "departureWinchChecks": 5040,
+  "positiveChecks": 137,
+  "sweptStepChecks": 5040,
+  "approaches": 32,
+  "bedH": -91.19999694824217,
+  "firstFall": {
+    "nightGate": true,
+    "travelMs": 25000,
+    "earlyReject": true,
+    "wrongGuestReject": true,
+    "recoveredStore": true,
+    "eligibilityAfterLedgerCommit": true
+  },
+  "scope": "Original source S and original first shaft runtime isolated fixture; no host grant, no walkable water, no full route to return station",
+  "authority": "none",
+  "entryAllowed": false
+}

@@ -1,0 +1,26 @@
+{
+  "returnManifestSha256": "ea468e1f3a29922e0ae76f16868bf1d4158cb85eafcd9fe75a84140063c506a9",
+  "firstManifestSha256": "9473ea4028a9e0e2cbdd7e46a7d62fe6688cf68881b05a82139cf5f8a434e396",
+  "sourceLayoutGitBlob": "222cab93cf9dcf2c4330fd4deb521a67bc177bac",
+  "oracleSamples": 2475,
+  "maxOracleResidualM": 1.4210854715202004e-14,
+  "runtime": "run-b78269c4e555483b8e71c2c5a688f600",
+  "renderer": "SwiftShader WebGL2",
+  "realVisualSupportSamples": 431,
+  "maxVisualResidualM": 0.0000030517578011313162,
+  "naturalBedContactFrames": 21,
+  "walkFrames": 678,
+  "metres": 84.00870158708742,
+  "blocked": 0,
+  "draws": [
+    19,
+    18,
+    18,
+    18
+  ],
+  "extraBuffers": 0,
+  "extraTextures": 0,
+  "scratch_removed": true,
+  "authority": "none",
+  "scope": "Scoped old mine floor route: first-fall datum to actual bed, dry slope, old gallery, original relocated receiving room and return call; physical isolated roundtrip, not actual swimming or sole Host admission. Original rail strip is original floor alongside cut rock; water excluded from ordinary S."
+}

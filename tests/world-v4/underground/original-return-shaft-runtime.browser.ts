@@ -1,8 +1,10 @@
 import {Application,Color,Entity,createGraphicsDevice,DEVICETYPE_WEBGL2,Vec3,type RenderComponent} from 'playcanvas';
-import {ContainerRegistry} from '../../../src/client/engine/assets/registry';
+import {ContainerRegistry,type LoadKey} from '../../../src/client/engine/assets/registry';
 import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {LocalWalkSim,WALK_METRES_PER_SECOND} from '../../../src/client/engine/player/walk-sim';
 import {createOriginalReturnRoom} from '../../../src/client/engine/physics/original-return-room';
+import {createOriginalMineReturnLink} from '../../../src/client/engine/physics/original-mine-return-link';
+import {verifyOriginalFirstShaftManifest,originalFirstShaftManifestPin} from '../../../src/client/engine/world/original-first-shaft';
 import {originalReturnUpperPin,leaseOriginalReturnUpper} from '../../../src/client/engine/physics/original-return-upper';
 import {prepareOriginalReturnShaftReview,originalReturnShaftManifestPin} from '../../../src/client/engine/world/original-return-shaft';
 const check=(v:unknown,msg:string)=>{if(!v)throw Error(msg)};
@@ -105,7 +107,47 @@ export async function runOriginalReturnShaft(){
    check(support.bodyBlocked({east:up.axis.east,north:up.axis.north,standH:up.axis.height,radius:.27,domainId:'west'}),'well ordinary movement not blocked');
    check(support.query({east:up.axis.east,north:up.axis.north,heightH:up.axis.height+.1,maxDrop:.5,domainId:'west'})===null,'well false support');
    check(support.query({east:up.approach.east,north:up.approach.north,heightH:up.approach.height+.1,maxDrop:.5,domainId:'underground/mine'})===null,'upper wrong domain');
-   const stats={renderer,renders:renders.length,clock:clock.length,maxError,views:[lower.draws,mid.draws,upper.draws],holeRays,topResidual,floorSamples,maxFloorResidual,metres,frames,upperFrames,upperMetres,maxUpperResidual,blocked:0,authority:'none'};
+   // Join the exact original mine-cut rock to the original pool art and
+   // relocated receiving room. No second rock, fake shore or floor proxy.
+   const first=await verifyOriginalFirstShaftManifest(await bytes(originalFirstShaftManifestPin.uri)),pin=first.assets.find(p=>p.id==='pool-rail-wreck')!;
+   const poolKey:LoadKey={assetId:'review:old-pool-rail-wreck',uri:pin.uri,revision:pin.sha256,contentHash:pin.sha256,byteLength:pin.bytes,verifiedPins:[pin]};
+   const poolContainer=await containers.load(poolKey);
+   check(containers.acquire(poolKey),'pool V lease unavailable');
+   const poolEntity=poolContainer.instantiate('actual-old-pool-rail-wreck');
+   staged.parent.addChild(poolEntity);
+   // The original gallery floorStrip alternates rock and actual rail faces.
+   // At rail gauge ±0.5m the rail is the original floor, not a decoration
+   // or a proxy. Do not include water or wreck meshes in S correspondence.
+   const rail=poolEntity.findByName('underground-mine-rail') as Entity;check(rail,'original rail floor strips missing');
+   const linkFloorTriangles=[...floorTriangles,...readTriangles(rail)];
+   const link=createOriginalMineReturnLink(staged.policy,'return-review'),releaseLink=support.registerSurface(link.provider);
+   let linkFrames=0,linkMetres=0,fallFrames=0,linkSamples=0,maxLinkResidual=0;
+   const linkViews:number[]=[];
+   try{
+    const route=link.waypoints;
+    for(let k=1;k<route.length;k++){
+     const a=route[k-1],b=route[k],count=Math.ceil(Math.hypot(b.east-a.east,b.north-a.north)/.1);
+     for(let j=0;j<=count;j++){
+      const t=j/count,e=a.east+(b.east-a.east)*t,n=a.north+(b.north-a.north)*t;
+      const hit=support.query({east:e,north:n,heightH:Math.max(a.height,b.height)+.1,maxDrop:2,domainId:'underground/mine'});
+      check(hit,'old link missing S');
+      const residual=Math.min(...heights(linkFloorTriangles,e,n).map(h=>Math.abs(h-hit!.topH)));
+      check(residual<.002,'old link decoded floor mismatch '+JSON.stringify({e,n,residual}));maxLinkResidual=Math.max(maxLinkResidual,residual);linkSamples++;
+     }
+    }
+    const ls=new LocalWalkSim(first.geometry.pool,support);ls.setDomainId('underground/mine');
+    const idle={forward:0,right:0,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false};
+    for(let k=0;k<120;k++){ls.update(1/60,idle);fallFrames++;if(ls.pose.grounded&&Math.abs(ls.pose.height-link.poolBed.height)<.001)break}
+    check(ls.pose.grounded&&Math.abs(ls.pose.height-link.poolBed.height)<.001,'pool bed contact absent');
+    for(const target of [...route.slice(1),...route.slice(0,-1).reverse()]){
+     for(let k=0;k<3000;k++){const p=ls.pose,dx=target.east-p.east,dn=target.north-p.north,d=Math.hypot(dx,dn);if(d<.005)break;const m=Math.sqrt(Math.min(1,d/(WALK_METRES_PER_SECOND/60)));const q=ls.update(1/60,{...idle,forward:dn/d*m,right:dx/d*m});linkFrames++;linkMetres+=Math.hypot(q.east-p.east,q.north-p.north);check(ls.blockedCount===0,'old link blocked '+JSON.stringify(q))}
+     check(Math.hypot(ls.pose.east-target.east,ls.pose.north-target.north)<.005&&Math.abs(ls.pose.height-target.height)<.001,'old link endpoint mismatch');
+    }
+    for(const [i,j] of [[0,1],[1,2],[2,3],[3,4]]){
+     const a=route[i],b=route[j];linkViews.push((await view(a.east,a.north,a.height+1.6,new Vec3(b.east,b.height+1,-b.north))).draws);
+    }
+   }finally{releaseLink();containers.disposeInstance(poolContainer,poolEntity);containers.release(poolKey);containers.unload(poolKey)}
+   const stats={renderer,renders:renders.length,clock:clock.length,maxError,views:[lower.draws,mid.draws,upper.draws],holeRays,topResidual,floorSamples,maxFloorResidual,metres,frames,upperFrames,upperMetres,maxUpperResidual,linkFrames,linkMetres,fallFrames,linkSamples,maxLinkResidual,linkViews,blocked:0,authority:'none'};
    staged.release();await capture();check(support.diagnostics.analyticSurfaces===0&&containers.residencyDiagnostics.liveInstances===0&&app.root.children.length===roots,'return retirement leaked');
    const extraBuffers=[...device.buffers].filter(b=>!buffers.has(b)),extraTextures=[...device.textures].filter(t=>!textures.has(t));
    // Actual second preparation: partial S conflict must roll back only the
