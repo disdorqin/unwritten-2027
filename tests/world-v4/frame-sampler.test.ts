@@ -56,6 +56,18 @@ test('A41 samples engine tick/update/render/GPU/memory separately at frameend an
   assert.equal(sampler.summarize('webgpu', false).frames, 0);
 });
 
+test('A41 locked PC frameend samples current device draws and zero CPU render on skipped render ticks',()=>{
+ const listeners=new Map<string,()=>void>();
+ const device={gpuProfiler:{enabled:false},_drawCallsPerFrame:3};
+ const stats={frameTime:16,cpuUpdateTime:2,cpuRenderTime:7,drawCallCount:99,primitiveCount:123};
+ const app={stats,graphicsDevice:device,on:(event:string,cb:()=>void)=>listeners.set(event,cb),off:(event:string)=>listeners.delete(event)} as unknown as Application;
+ const sampler=new FrameSampler(app);
+ listeners.get('postrender')?.();listeners.get('frameend')?.();
+ const actual=sampler.summarize('webgl2',false);assert.equal(actual.draws,3);assert.equal(actual.cpuRenderMs.p50,7);assert.equal(actual.triangles,null);
+ sampler.reset();device._drawCallsPerFrame=0;listeners.get('frameend')?.();
+ const idle=sampler.summarize('webgl2',false);assert.equal(idle.draws,0);assert.equal(idle.cpuRenderMs.p50,0);
+ sampler.destroy();assert.equal(listeners.size,0);
+});
 test('A41 unknown graphics identity remains unevaluable; known software is classified', () => {
   const noIdentity = { renderer: '' } as unknown as GraphicsDevice;
   const software = { renderer: 'ANGLE (Google, Vulkan 1.3, SwiftShader Device)' } as unknown as GraphicsDevice;

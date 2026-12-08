@@ -4,7 +4,7 @@ import path from 'node:path';import {build} from 'esbuild';import {chromium} fro
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {buildCompiledRegistry} from '../../../tools/asset-pipeline/export-legacy/compile-legacy-world.mjs';
-async function withBrowser(run,fixtures=new Map()){
+async function withBrowser(run,fixtures=new Map(),hardware=false){
  const code=(await build({entryPoints:['tests/world-v4/underground/instancing-pixels.browser.ts'],bundle:true,write:false,platform:'browser',format:'iife'})).outputFiles[0].text;
  const root=path.resolve('public'),missing=[];
  const server=createServer(async(req,res)=>{
@@ -20,8 +20,8 @@ async function withBrowser(run,fixtures=new Map()){
  });await new Promise(r=>server.listen(0,'127.0.0.1',r));
  let browser;
  try{
-  browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
-  const page=await browser.newPage();page.on('console',m=>{if(m.type()==='error')console.error(m.text())});
+  browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:hardware?['--enable-gpu','--use-angle=d3d11','--force_high_performance_gpu']:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+  const page=await browser.newPage(hardware?{viewport:{width:1920,height:1080},deviceScaleFactor:1}:{});page.on('console',m=>{if(m.type()==='error')console.error(m.text())});
   await page.goto('http://127.0.0.1:'+server.address().port+'/');
   await run(page,missing);
  }finally{await browser?.close();await new Promise(r=>server.close(r))}
@@ -64,6 +64,12 @@ test('actual WebGL2 verified texture sharing and device recovery',{timeout:12000
 test('actual WebGL2 all 94 closed underground chunks texture ownership',{timeout:240000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runFullTextures());console.log('C_FULL_TEXTURES '+JSON.stringify(result));assert.equal(result.domains.reduce((n,d)=>n+d.mounted,0),94);assert.equal(result.domains.reduce((n,d)=>n+d.instances,0),3533);assert.equal(result.domains.reduce((n,d)=>n+d.visibleFrames,0),94);assert.equal(result.pool.references,0);assert.equal(result.dependencyDenied,true);assert.equal(result.peakEncoded,7971185);assert.deepEqual(missing,[]);
 }));
+test('RTX4060 hardware candidate 1080p cold and warm turns, 60s real route and five reentries',{timeout:240000,skip:process.env.UW_RTX_ACCEPTANCE!=='1'},()=>withBrowser(async(page,missing)=>{
+ const route=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/first-item-mine-camp.json','utf8')).offline.routes[0].points;
+ const cycles=[];
+ for(let i=0;i<3;i++){const r=await page.evaluate(([route,i])=>window.runRtxSoak(route,i,i===2?60000:0),[route,i]);console.log('C_RTX_SOAK '+JSON.stringify(r));cycles.push(r);assert.match(r.renderer,/NVIDIA.*RTX 4060/i);assert.equal(r.after,0);assert.deepEqual(r.resolution,[1920,1080]);}
+ assert.equal(cycles[2].reentries.length,5);assert.equal(cycles[2].active.blocked,0);assert.equal(cycles[2].hlodCount,12);assert.ok(cycles[2].active.elapsedMs>=60000);assert.deepEqual(missing,[]);
+},new Map(),true));
 test('actual WebGL2 all 94 four-open underground chunks texture ownership',{timeout:240000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runFullTextures(true));console.log('C_FULL_OPEN_TEXTURES '+JSON.stringify(result));assert.equal(result.domains.reduce((n,d)=>n+d.mounted,0),94);assert.equal(result.domains.reduce((n,d)=>n+d.instances,0),3584);assert.deepEqual(result.partition,{chunks:94,rooms:219,portals:188});assert.equal(result.connectorZones,10);assert.equal(result.domains.reduce((n,d)=>n+d.visibleFrames,0),94);assert.equal(result.pool.references,0);assert.equal(result.dependencyDenied,true);assert.equal(result.after.gpuEstimatedBytes,0);assert.deepEqual(missing,[]);
 }));
