@@ -73,14 +73,17 @@ for (const [id, a] of after) {
   }
   const prewarm = a.prewarm;
   if (prewarm) {
+    const steps = prewarm.steps ?? [];
+    const withDriver = steps.filter(s => s.driver);
     row.prewarm = {
-      groups: prewarm.plan.groups, instances: prewarm.plan.instances, steps: prewarm.steps.length,
+      groups: prewarm.plan.groups, instances: prewarm.plan.instances, steps: steps.length,
       wallMs: prewarm.wallMs,
-      maxStepRenderMs: Math.max(...prewarm.steps.map(s => s.renderMs)),
-      maxStepFrameMs: Math.max(...prewarm.steps.map(s => s.frameMs ?? 0)),
+      maxStepRenderMs: steps.length ? Math.max(...steps.map(s => s.renderMs)) : null,
+      // frameMs and per-step driver attribution only exist on newer evidence; report null, not 0.
+      maxStepFrameMs: steps.some(s => typeof s.frameMs === 'number') ? Math.max(...steps.map(s => s.frameMs ?? 0)) : null,
       drain: prewarm.drain,
-      pipelinesPerStep: prewarm.steps.map(s => s.driver.renderPipelineCalls),
-      uploadsPerStep: prewarm.steps.map(s => s.driver.uploadCalls),
+      pipelinesPerStep: withDriver.length === steps.length && steps.length ? steps.map(s => s.driver.renderPipelineCalls) : null,
+      uploadsPerStep: withDriver.length === steps.length && steps.length ? steps.map(s => s.driver.uploadCalls) : null,
     };
   }
   rows.push(row);
@@ -108,5 +111,5 @@ for (const row of rows) {
   const b = row.before?.coldTurn, a = row.after?.coldTurn;
   console.log(`${row.id}  cold max ${b?.max?.toFixed?.(1)} -> ${a?.max?.toFixed?.(1)} ms  >100ms ${b?.over100} -> ${a?.over100}` +
     `  pixels ${row.pixels ? row.pixels.changedPixels : 'n/a'}` +
-    (row.prewarm ? `  prewarm ${row.prewarm.steps} steps, max step frame ${row.prewarm.maxStepFrameMs.toFixed(1)} ms` : ''));
+    (row.prewarm ? `  prewarm ${row.prewarm.steps} steps, max step frame ${row.prewarm.maxStepFrameMs === null ? 'n/a' : row.prewarm.maxStepFrameMs.toFixed(1)} ms` : ''));
 }
