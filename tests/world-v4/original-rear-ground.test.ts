@@ -43,7 +43,8 @@ test('original rear selection: all GLB faces equal sidecars, actual loader pins 
  },acquire(key:LoadKey){const id=loadKeyOf(key);leases.set(id,(leases.get(id)??0)+1);return true},
  release(key:LoadKey){const id=loadKeyOf(key),n=leases.get(id)!;assert(n>0);if(n===1)leases.delete(id);else leases.set(id,n-1);return true},
  disposeInstance(_entry:unknown,e:Entity){instances.delete(e);e.destroy()}};
- const loader=new DomainLoader({app,support,containers:containers as never,planner:new ChunkStreamPlanner(),assetBaseUrl:'/',fetchSidecarBytes:bytes,visualDependencies:new Map([...visualDependencies,...entry.visualDependencies]),yieldFrame:async()=>{},
+ let abortAtYield:AbortController|undefined,abortYields=0;
+ const loader=new DomainLoader({app,support,containers:containers as never,planner:new ChunkStreamPlanner(),assetBaseUrl:'/',fetchSidecarBytes:bytes,visualDependencies:new Map([...visualDependencies,...entry.visualDependencies]),yieldFrame:async()=>{if(abortAtYield){abortYields++;abortAtYield.abort()}},
  worksetBudget:{visualBytes:8*1024*1024,supportBytes:10*1024*1024,predictedBytes:0,predictedChunks:0}});
  loader.index(registry);loader.index(entry.registry);
  const lease=await loader.stageWorkset([...registry.chunks,...entry.registry.chunks].map(c=>c.chunkId));
@@ -74,6 +75,14 @@ test('original rear selection: all GLB faces equal sidecars, actual loader pins 
   console.log('C_REAR_GROUND_RUNTIME '+JSON.stringify({chunks:105,triangles,vertices,samples,frames,gateDressingRoundTripMetres:88,budget:loader.worksetBudgetDiagnostics,authority:'none'}));
  }finally{lease.release();loader.exitDomain('summit')}
  assert.equal(instances.size,0);assert.equal(leases.size,0);assert.equal(support.diagnostics.analyticSurfaces,0);assert.equal(support.diagnostics.blockers,0);assert.equal(loader.worksetBudgetDiagnostics?.reservations,0);
+ // Cancel a real rear tile during a 512-triangle off-scene index slice.
+ const target=registry.chunks.find(c=>c.chunkId.endsWith('/tile-001'))!.chunkId;
+ abortAtYield=new AbortController();
+ await assert.rejects(loader.stageWorkset([target],abortAtYield.signal),/abort|workset blocked|superseded/i);
+ abortAtYield=undefined;assert.equal(abortYields,1);
+ assert.equal(support.diagnostics.analyticSurfaces,0);assert.equal(instances.size,0);assert.equal(leases.size,0);assert.equal(loader.worksetBudgetDiagnostics?.reservations,0);
+ const retry=await loader.stageWorkset([target]);assert(retry.ready());assert.equal(support.diagnostics.analyticSurfaces,1);retry.release();
+ assert.equal(support.diagnostics.analyticSurfaces,0);assert.equal(instances.size,0);assert.equal(leases.size,0);
  await assert.rejects(loadOriginalRearGround({fetchBytes:async uri=>{const b=await bytes(uri);if(uri.includes('envelope.json'))new Uint8Array(b)[0]^=1;return b}}),/hash mismatch/);
  assert.equal(envelope.entryAllowed,false);
 });

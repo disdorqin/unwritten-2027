@@ -19,7 +19,7 @@ import { chunkBoundsToFootprint, enToRender, quatToRender } from '../../../share
 import type { Bounds, DomainPortalSpec, Quat, Transform, Vec3 } from '../../../shared/world-v4/schema';
 import { ChunkStreamPlanner, type ResidencyPlan } from './streaming';
 import { SupportIndex, type SupportCollider, type SupportSurfaceProvider } from '../physics/support';
-import { isUnresolvedUri, parseCollisionSidecar, toSupportColliders, type CollisionSidecar, type ResolvedSupport } from '../physics/collision-sidecar';
+import { isUnresolvedUri, parseCollisionSidecar, toSupportCollidersCooperative, type CollisionSidecar, type ResolvedSupport } from '../physics/collision-sidecar';
 import { ContainerRegistry, createSemanticRoot, LoadCancelledError, loadKeyOf,
   type LoadedContainer, type LoadKey } from '../assets/registry';
 import type { DomainPortalBinding } from './domain-portal-transfer';
@@ -1018,7 +1018,7 @@ export class DomainLoader {
         if (signal?.aborted) onAbort();
       });
       signal?.throwIfAborted();
-      return toSupportColliders(sidecar, instanceId, transform, { domainId: scope.domainId, roomId: scope.roomId, layerId: scope.layerId });
+      return await toSupportCollidersCooperative(sidecar, instanceId, transform, { domainId: scope.domainId, roomId: scope.roomId, layerId: scope.layerId },{yieldFrame:()=>this.yieldFrame(),signal});
     } finally {
       entry.consumers--;
       if (!entry.settled && entry.consumers === 0) {
