@@ -274,3 +274,10 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 - RTX WebGPU真实正常Host鼠石回归 `run-6373d7a0e8694678a209ae1b96cdbe1f`：Q2 248输入mesh中33 eligible、31静态源→6组、6ms；实际shader 5/5 ready、63/63 draw已观察且提交、无software/unknown/version mismatch，首帧render CPU 59.9ms。该次活动回归FAILED：引导已接受、实际走到地窖正确脚位195.7498/232.2998/H9，但权威prepared变回0，未拾取/归环；17路线点、0页面/HTTP错误，不删除失败证据，不放宽原guide/contact权限。证据 d3566c7ae9682711932a4459c51d76e2482ab519c2679ba6ad1aabe43085964b；cleanup CLOSED。
 - 实际双访客正常入口酒馆完整往返 `run-f0f195b067c9499d85a5c87edeac50f5` PASS，111.991s：Q2 31→6合批组、6.7ms；原酒馆S入门16.9、6个内部端点含二层21.4/下楼16.9全部原Node脚位回显确认，原路回广场H12，bell/chat、键盘/模拟触屏、断线恢复、第三POLL均通过。证据3056a0ffebe72850533b280bd8c18f82cc8b6c4af74fbb81b7947ae8fdee0fd8 / bd775f2d191df570d3139f6b1446ce7f9ce543e8f3cc124822275cf28fa90b52；scratch_removed=true。1326 TS零诊断、server tsc、diff check通过。新Q2合批仅精确酒馆，不外推整个地图或全域帧时。
 - 最终状态 NOT_READY：DF1部分实游通过，鼠石最新合流间歇性回归需排查，P0旧域/15活动未全验；DF2地下/天空/未央/六外星区域尚未完成合法玩家逐域进出；DF3真实舰船租约、乘员、实际登舰/落地/战斗/返航不具备正式宿主验收；DF4 64同机协议压力和Q2局部实游通过但100ms红线、全域1080p长跑、真机手机、全量回归未签。仅候选分支，禁止发布。
+
+## 2026-12-08 DF1 镜湖原镇域接入及 DF4 最新 C/Q2 收件
+- 上次文档 e3add8713 TLS 遗留已补推。C c4091ef15 合流 79cd5f635，含原镇地形Worker、解码预算、shader等待解耦；C局部性能回执不等于D实际宿主重测。
+- D 75fe0c486 已推：仅隔离正常候选 runtime=legacy-final / UW4_CANDIDATE_LEGACY_FINAL=on，原冰雕岛、冰宫前庭及滑道3 V+3 S固定源取代旧镜湖两chunk，在同一town权威域原子索引；原其他域/资产不改，未新增入口或权限。Q1原虎石视觉提示、原Node orbit三匝/拾取/归环接口，合法权威准备期间本地走速上限保留，非自动绕圈。双游客出生→镜湖→虎石三匝→拾取→返回镇公所归环实际输入测试已写，尚未运行。
+- 6/6 SHA和字节长度校验，源选择及缺失/重复/错owner/坏hash拒绝专项2/2通过；1330 TS检查零诊断（最终小改前），server tsc及diff通过。不得把资源接线记为实游PASS。
+- C 0db4bf526（含Q2 a02ce4287）无冲突合流 1ce06f8a1。公共covered prewarm/GPU drain/frame budget接口，B固定PlayCanvas 2.24.3 ESM解析后专项19/19 PASS，server tsc及diff通过；D尚未开真实loading/input lock入口，未声称实际首转性能达标。直接执行测试因D无playcanvas模块失败，固定B解析已复跑解决。
+- 真实浏览器复测被共享managed-temp拒绝 UNVERIFIED_SCRATCH_INVENTORY。run-2a5b725dd8f74b44b305362536ee3ade 仅见wps目录，缺合法marker且FileNotFoundError，非本线可认领证据，未删除或绕过保护。须由总控/原owner恢复该run的合法收据或处置后重新managed运行。旧鼠石间歇失败保留。DF1–4仍NOT_READY；C逐项账D原27项仅7项已核定范围完成（含纯模块，不代表最终实游百分比），未达到最终任务30%验收目标。
