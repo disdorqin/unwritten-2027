@@ -23,10 +23,12 @@ import { FrameWindow, type SamplePhase } from '../diagnostics/q2/frame-window';
 import { StageWindow } from '../diagnostics/q2/stage-window';
 import { detectTimingCapabilities, type TimingCapabilities } from '../diagnostics/q2/capabilities';
 import { assessBottleneck, formatLocalReport, type BottleneckAssessment } from '../diagnostics/q2/report';
-import { detectPcCapabilities, inventoryFromScene, PcShaderCompilePort, WebglProgramProbe,
+import { detectPcCapabilities, inventoryFromScene, PcShaderCompilePort, WebglProgramProbe, readPcCapabilities, observePcShaderFrame,
   type PcGraphicsDevicePort, type PcSceneMaterialPort } from './q2/pc-shader-adapter';
 import { createWarmupSession, planWarmup, requestWarmupCancel, stepWarmup,
   type WarmupSession } from './q2/shader-warmup';
+import {summarizeScenario, type ScenarioInput} from '../diagnostics/q2/scenario-capture';
+import {observeDriverCalls} from '../../../../tools/voxel-tavern/q2-gpu-harness-frame';
 import type { BatchDescriptor } from '../../../../tools/voxel-tavern/town-blockout/engine-perf/rendering/batching';
 
 export interface RenderProfile {
@@ -39,6 +41,7 @@ export interface RenderProfile {
 
 export interface FrameSample {
   frame: number;
+  phase?: SamplePhase;
   /** Interval between PlayCanvas application ticks; includes time outside engine. */
   frameMs: number;
   /** PlayCanvas update and render CPU phases, sampled after frameend. */
@@ -106,6 +109,8 @@ export interface Q2ShaderEvidenceSummary {
   unknownInputs: readonly string[];
   versionMismatchCount: number;
   versionMismatches: readonly string[];
+  /** Exact observed frame scope, not all possible future shader variants. */
+  nativeFrame?: {frame:number;observedDraws:number;submittedDraws:number|null;driver:{upload:{calls:number;cpuMs:number};compile:{calls:number;cpuMs:number}};unobservedDraws:number|null};
 }
 
 const Q2_DIAGNOSTIC_SAMPLE_LIMIT = 64;
@@ -350,12 +355,33 @@ export class RenderPipeline {
     const wasAutoRender = this.app.autoRender;
     const wasRenderNextFrame = this.app.renderNextFrame;
     const evidenceAbort = new AbortController();
+    const graphics=this.app.graphicsDevice;
+    // The locked Friend Q2 adapter observes only the requested actual host
+    // frame. No extra render, and no stale _shaderCache program attribution.
+    // Structural test devices retain the old explicitly unverifiable path.
+    const realDevice=(graphics.isWebGL2||graphics.isWebGPU)&&typeof (graphics as unknown as {draw?:unknown}).draw==='function';
+    let observation:ReturnType<typeof observePcShaderFrame>|undefined;
+    let stopDriver:ReturnType<typeof observeDriverCalls>|undefined;
+    let captureFailure:string|undefined;
+    const startEvidence=()=>{
+      if(!realDevice||observation||captureFailure)return;
+      try{
+        observation=observePcShaderFrame(graphics,this.app.frame);
+        stopDriver=observeDriverCalls(graphics);
+      }catch(e){captureFailure=String(e);observation?.finish(e);stopDriver?.()}
+    };
+    const stopEvidence=(error?:unknown)=>{
+      this.app.off('framerender',startEvidence);
+      observation?.finish(error);
+      return stopDriver?.()??{upload:{calls:0,cpuMs:0},compile:{calls:0,cpuMs:0}};
+    };
     this.warmupPromise = new Promise((resolve) => {
       let settled = false;
+      let policyRestored=false;
       const restoreRenderPolicy = (clearCancel = true) => {
         this.app.off('frameend', onFrameEnd);
-        this.app.autoRender = wasAutoRender;
-        this.app.renderNextFrame = wasRenderNextFrame;
+        this.app.off('framerender',startEvidence);
+        if(!policyRestored){this.app.autoRender=wasAutoRender;this.app.renderNextFrame=wasRenderNextFrame;policyRestored=true}
         if (clearCancel) this.cancelWarmup = null;
       };
       const finish = (result: ShaderWarmupResult) => {
@@ -374,19 +400,63 @@ export class RenderPipeline {
         // Keep the cancellation hook alive while Q2 evidence steps are still
         // queued; destroy() must abort those tasks after the render completes.
         restoreRenderPolicy(false);
-        void verifyRenderedQ2Shaders(this.app, evidenceAbort.signal, scheduleEvidenceStep)
+        const driver=stopEvidence();
+        const nativeEvidence=async():Promise<Q2ShaderEvidenceSummary>=>{
+          const caps=readPcCapabilities(graphics);
+          const rows=observation&&!captureFailure?await observation.results():[];
+          const observedDraws=rows.reduce((n,r)=>n+r.draws,0);
+          const submittedDraws=caps.backend==='webgpu'?rows.reduce((n,r)=>n+(r.submittedDraws??0),0):null;
+          const ready=rows.filter(r=>!r.error&&r.linkStatus===true&&(caps.backend==='webgl2'?r.source==='webgl2-link-status':r.source==='webgpu-pipeline-submit'&&r.submitted===true&&r.submittedDraws===r.draws)).length;
+          const failed=rows.filter(r=>r.error||r.linkStatus===false).length;
+          const unobservedDraws=draws===null?null:Math.max(0,draws-observedDraws);
+          const unknownInputs=captureFailure?[captureFailure]:!rows.length?['no-native-draw-evidence']:[];
+          return {backend:caps.backend,renderer:caps.renderer,software:caps.software,variants:rows.length,ready,failed,unverifiable:rows.length-ready-failed,skipped:0,scheduledSteps:0,
+            realReady:!evidenceAbort.signal.aborted&&rows.length>0&&ready===rows.length&&draws!==null&&observedDraws===draws,
+            unknownInputCount:unknownInputs.length,unknownInputs,versionMismatchCount:caps.versionMatchesLock===false?1:0,versionMismatches:caps.versionMatchesLock===false?[String(caps.engineVersion)]:[],
+            nativeFrame:{frame:observation?.frame??this.app.frame,observedDraws,submittedDraws,driver,unobservedDraws}};
+        };
+        void (realDevice?nativeEvidence():verifyRenderedQ2Shaders(this.app, evidenceAbort.signal, scheduleEvidenceStep))
           .then((q2) => finish({ status: 'rendered', cameraCount: active.length, renderCpuMs, draws, q2 }))
           .catch(() => finish({ status: 'rendered', cameraCount: active.length, renderCpuMs, draws }));
       };
       this.cancelWarmup = () => {
         evidenceAbort.abort();
+        stopEvidence('cancelled');
         finish({ status: 'skipped', cameraCount: active.length, renderCpuMs: null, draws: null });
       };
+      if(realDevice)this.app.on('framerender',startEvidence);
       this.app.on('frameend', onFrameEnd);
       this.app.autoRender = false;
       this.app.renderNextFrame = true;
     });
     return this.warmupPromise;
+  }
+
+  /** Warm the actual host's approved view set while its loading cover and input
+   * guard are still active. No extra camera, no extra application, no teleport
+   * or authority change; restore the original pose on every exit. The caller
+   * chooses a small source-authored route, not arbitrary whole-map rendering. */
+  async warmShaderCoverage(camera:Entity, views:readonly {position:readonly [number,number,number];target:readonly [number,number,number]}[],
+    options:{signal:AbortSignal;isLoadingCovered:()=>boolean;onViewReady?:(index:number,result:ShaderWarmupResult)=>void}) {
+    const {signal,isLoadingCovered,onViewReady}=options;
+    if(this.warmupPromise||!views.length||views.length>8||!camera.camera||!camera.enabled||!isLoadingCovered())throw Error('shader coverage requires an idle covered host camera');
+    if(views.some(v=>![...v.position,...v.target].every(Number.isFinite)||v.position.every((x,i)=>x===v.target[i])))throw Error('invalid shader coverage view');
+    const position=camera.getLocalPosition().clone(),rotation=camera.getLocalRotation().clone();
+    const rows:ShaderWarmupResult[]=[];
+    const abort=()=>this.cancelWarmup?.();
+    signal.throwIfAborted();signal.addEventListener('abort',abort,{once:true});
+    try{
+      for(let i=0;i<views.length;i++){
+        signal.throwIfAborted();if(!isLoadingCovered())throw Error('shader coverage lost input/loading guard');
+        const v=views[i];camera.setPosition(...v.position);camera.lookAt(...v.target);
+        const row=await this.warmShaders([camera]);
+        signal.throwIfAborted();if(!isLoadingCovered()||row.status!=='rendered')throw Error('shader coverage cancelled');
+        rows.push(row);onViewReady?.(i,row);
+      }
+      return {rows,observedOnly:true as const,ready:rows.every(r=>r.q2?.realReady===true)};
+    }finally{
+      signal.removeEventListener('abort',abort);camera.setLocalPosition(position);camera.setLocalRotation(rotation);
+    }
   }
 
   destroy(): void {
@@ -450,6 +520,7 @@ export class FrameSampler {
     const triangles = nativeFrame?null:finite(stats.primitiveCount);
     this.samples.push({
       frame,
+      phase,
       frameMs,
       cpuUpdateMs,
       cpuRenderMs,
@@ -473,6 +544,12 @@ export class FrameSampler {
     this.frameWindow.record({ frame, frameMs, cpuUpdateMs, cpuRenderMs, draws, triangles, phase,
       t: performance.now() });
     if (this.samples.length > 4096) this.samples.shift();
+  }
+
+  /** Q2 local exact-rank capture, only on demand after measurement; no RUM or
+   * asynchronous profiler values are attributed to an unpaired frame. */
+  captureScenario(input:Omit<ScenarioInput,'frames'|'gpuSamples'>) {
+    return summarizeScenario({...input,frames:this.samples.map(s=>({frame:s.frame,frameMs:s.frameMs,cpuUpdateMs:s.cpuUpdateMs,cpuRenderMs:s.cpuRenderMs,draws:s.draws,triangles:s.triangles,vramBytes:s.vramEstimatedBytes,phase:s.phase}))});
   }
 
   setPhase(phase: SamplePhase): void { this.phase = phase; }

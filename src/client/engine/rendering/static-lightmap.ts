@@ -1,6 +1,7 @@
 /** External offline irradiance consumption. Uses PC's native lightMap path;
  * no custom shader or global scene mutation. Isolated candidate only. */
-import {Texture,FloatPacking,PIXELFORMAT_RGBA16F,FILTER_LINEAR,ADDRESS_CLAMP_TO_EDGE,StandardMaterial,BLEND_NONE,SEMANTIC_TEXCOORD1,type GraphicsDevice,type Entity,type RenderComponent} from 'playcanvas';
+import {Texture,StandardMaterial,BLEND_NONE,SEMANTIC_TEXCOORD1,type GraphicsDevice,type Entity,type RenderComponent} from 'playcanvas';
+import {makeIrradianceTexture,bindStaticIrradiance} from './q2/baked-material';
 import {decideLightmapBinding,detectDoubleLighting} from './q2/lightmap-compression';
 import {validHlodUri,validHlodHash,type HlodGroup} from './static-hlod';
 export interface LightmapSpec {
@@ -49,37 +50,26 @@ export async function bindStaticLightmap(device:GraphicsDevice,root:Entity,group
   i+=12+length;
  }
  const image=await createImageBitmap(new Blob([bytes],{type:'image/png'}),{colorSpaceConversion:'none',premultiplyAlpha:'none'});
- let texture:Texture|undefined;const materials:StandardMaterial[]=[];
+ let texture:Texture|undefined;let unbind:(()=>void)|undefined;
  try{
   signal.throwIfAborted();
   if(image.width!==size||image.height!==size)throw Error('lightmap decoded dimensions mismatch');
   const canvas=new OffscreenCanvas(size,size),ctx=canvas.getContext('2d',{willReadFrequently:true});
   if(!ctx)throw Error('RGB8 decode unavailable');
   ctx.drawImage(image,0,0);const rgba=ctx.getImageData(0,0,size,size).data;
-  const half=new Uint16Array(rgba.length);
-  for(let i=0;i<rgba.length;i+=4){
-   if(rgba[i+3]!==255)throw Error('lightmap alpha not opaque');
-   for(let k=0;k<3;k++)half[i+k]=FloatPacking.float2Half(rgba[i+k]*spec.linearScale/255);
-   half[i+3]=0x3c00;
-  }
-  texture=new Texture(device,{name:'uw-static-lightmap:'+group.id,width:size,height:size,format:PIXELFORMAT_RGBA16F,
-   mipmaps:false,minFilter:FILTER_LINEAR,magFilter:FILTER_LINEAR,addressU:ADDRESS_CLAMP_TO_EDGE,addressV:ADDRESS_CLAMP_TO_EDGE});
-  (texture.lock() as Uint16Array).set(half);texture.unlock();
-  // Per-placement clones: never mutate shared source material or lightmap
-  // other instances. Disable runtime lights and environment only on this
-  // baked static V; host must opt out when local lighting changes.
-  const cloned=new Map<StandardMaterial,StandardMaterial>();
-  for(const mesh of meshes){
-   const source=mesh.material as StandardMaterial;let mat=cloned.get(source);
-   if(!mat){
-    mat=source.clone();materials.push(mat);cloned.set(source,mat);
-    mat.lightMap=texture;mat.lightMapUv=1;mat.lightMapChannel='rgb';
-    mat.useLighting=false;mat.useSkybox=false;mat.update();
-   }
-   mesh.material=mat;
+  for(let i=3;i<rgba.length;i+=4)if(rgba[i]!==255)throw Error('lightmap alpha not opaque');
+  // Reuse Friend Q2's exact RGB8-to-linear-half conversion and receiver
+  // lease. Our content pin, PNG integrity, budget, and static-only guard
+  // remain the single C-side admission authority.
+  texture=makeIrradianceTexture(device,{texCoord:1,encoding:'linear RGB8',linearScale:spec.linearScale,atlasSize:size},rgba);
+  unbind=bindStaticIrradiance(meshes,texture);
+  // The frozen C irradiance includes static lighting. Do not double light.
+  // Q2 owns cloned receivers; the original material is restored on release.
+  for(const mat of new Set(meshes.map(m=>m.material as StandardMaterial))){
+   mat.useLighting=false;mat.useSkybox=false;mat.update();
   }
   let released=false;
-  return {decodedBytes:half.byteLength,release(){if(released)return;released=true;for(const m of materials)m.destroy();texture!.destroy()}};
- }catch(e){for(const m of materials)m.destroy();texture?.destroy();throw e}
+  return {decodedBytes:spec.decodedTextureBytes,release(){if(released)return;released=true;unbind?.();texture!.destroy()}};
+ }catch(e){unbind?.();texture?.destroy();throw e}
  finally{image.close()}
 }

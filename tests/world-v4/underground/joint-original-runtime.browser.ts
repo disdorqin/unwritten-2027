@@ -30,7 +30,7 @@ export async function runJointOriginalRuntime(town:CompiledRegistry,townPins:Ver
  const controller=new AbortController();
  let corruptUri:string|undefined;
  const loader=new DomainLoader({app,support,containers,planner:new ChunkStreamPlanner(),assetBaseUrl:'/models/legacy-fixture',visualDependencies:dependencies,yieldFrame:async()=>{},maxInstancesPerFrame:32,worksetBudget:{visualBytes:96*1024*1024,supportBytes:32*1024*1024,predictedBytes:0,predictedChunks:0},fetchSidecarBytes:async(uri,base,signal)=>{
-  const url=uri.startsWith('/')?uri:base.replace(/\/$/,'')+'/'+uri;
+  const url=uri.startsWith('/')?uri:(base??'/models/legacy-fixture').replace(/\/$/,'')+'/'+uri;
   const response=await fetch(url,{signal});if(!response.ok)throw Error('joint S HTTP '+response.status);
   const bytes=await response.arrayBuffer();if(uri.split('?')[0]===corruptUri)new Uint8Array(bytes)[0]^=1;return bytes;
  }});

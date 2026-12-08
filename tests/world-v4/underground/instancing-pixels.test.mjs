@@ -48,6 +48,9 @@ test('actual WebGL2 Meshopt HLOD decode and raw fallback',{timeout:120000},()=>w
  const result=await page.evaluate(route=>window.runMeshoptSet(route),routes[0].points);
  console.log('C_HLOD_MESHOPT '+JSON.stringify(result));assert.equal(result.decoderDenied,true);assert.equal(result.closureRejects.length,2);assert.equal(result.rawBytes,10468776);assert.equal(result.meshoptBytes,4011980);assert.ok(result.parity.every(p=>p.exact));assert.deepEqual(missing,[]);
 }));
+test('actual WebGL2 Q2 public pipeline exact native shader evidence',{timeout:120000},()=>withBrowser(async(page,missing)=>{
+ const r=await page.evaluate(()=>window.runQ2PublicPipeline());console.log('C_Q2_PUBLIC_PIPELINE '+JSON.stringify(r));assert.equal(r.rows.length,6);assert.ok(r.rows.every(x=>x.result.q2.nativeFrame.observedDraws>0&&x.result.q2.ready>0&&x.result.q2.failed===0));assert.equal(r.after.res,0);assert.deepEqual(missing,[]);
+}));
 test('actual WebGL2 offline UV2 lightmap binding and rollback',{timeout:90000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runLightmap());console.log('C_LIGHTMAP '+JSON.stringify(result));assert.equal(result.restored.exact,true);assert.equal(result.after,0);assert.deepEqual(missing,[]);
 }));

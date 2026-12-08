@@ -20,6 +20,7 @@ import {runOriginalReturnShaft} from './original-return-shaft-runtime.browser';
 import {runOriginalR30Corridors} from './original-r30-corridors.browser';
 import {runOriginalTownOffice} from './original-town-office.browser';
 import {runJointOriginalRuntime} from './joint-original-runtime.browser';
+import {runQ2PublicPipeline} from './q2-public-pipeline.browser';
 import {runOriginalFirstShaft} from './original-first-shaft-runtime.browser';
 import {Application,Color,Entity,createGraphicsDevice,DEVICETYPE_WEBGL2,Vec3,type RenderComponent} from 'playcanvas';
 import {DomainLoader} from '../../../src/client/engine/world/domain-loader';
@@ -361,4 +362,4 @@ async function runMeshoptSet(route:number[][]){
   return {renderer,decoderDenied,closureRejects,sourceS,sourceV,rawBytes:uncompressed.extraBytes,meshoptBytes:encoded.extraBytes,stageMsRaw:uncompressed.stageMs,stageMsMeshopt:encoded.stageMs,parity};
  }finally{workset.release();containers.clear();check(support.size===0&&loader.worksetBudgetDiagnostics!.reservations===0&&containers.residencyDiagnostics.liveInstances===0,'meshopt exit leaked');app.destroy()}
 }
-Object.assign(window,{runInstancingPixels:runPixels,runHlodSet,runDeviceRecovery,runCosmosGpu,runMeshoptSet,runLightmap,runHybridVisuals,runDecodedBudget,runVerifiedTextures,runFullTextures,runCampDoors,runScaleHlod,runApertureReview,runJoinedUndergroundSelection,runRtxSoak,runRtxFullDomain,runFullRoutes,runX02Walkway,runLegacyTownRoute,runMirrorLake,runIcePalace,runOriginalSkyCore,runOriginalReturnShaft,runOriginalFirstShaft,runOriginalR30Corridors,runOriginalTownOffice,runJointOriginalRuntime});
+Object.assign(window,{runInstancingPixels:runPixels,runHlodSet,runDeviceRecovery,runCosmosGpu,runMeshoptSet,runLightmap,runHybridVisuals,runDecodedBudget,runVerifiedTextures,runFullTextures,runCampDoors,runScaleHlod,runApertureReview,runJoinedUndergroundSelection,runRtxSoak,runRtxFullDomain,runFullRoutes,runX02Walkway,runLegacyTownRoute,runMirrorLake,runIcePalace,runOriginalSkyCore,runOriginalReturnShaft,runOriginalFirstShaft,runOriginalR30Corridors,runOriginalTownOffice,runJointOriginalRuntime,runQ2PublicPipeline});

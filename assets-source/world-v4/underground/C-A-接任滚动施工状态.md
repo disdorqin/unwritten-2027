@@ -189,4 +189,10 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 ### CF1/CF2 保全并完成在飞联合测试（2026-12-08）
 以212aba2d3休假令为准。原两个未提交像素测试及其依赖joint-original-runtime.browser.ts保全。run-4baaf9593d174e5ba79b70b88c27d616 PASS：同一app/loader/SupportIndex/容器/预算，索引100块，真实同时200V/36959盒S/14解析S/14 reservations，57,696,644B V/6,372,576B S，8视角；坏S拒绝、取消保源、错域拒绝、按序释放均通过。四个原坡道接收侧脚位在本次实际挂载范围未支持（0/4，非最终旧房间复验），保持HOLD。残留1 UBO经真实对象身份核对属于GLB parser共享default material，不是场景资产，重复加载无增长；其余全部0。失败run保留，c6-pre/c-joint-original-runtime-receipt.json。未冒称正式Host/权威。
 
+### CF1/CF3 朋友固定收件与公共Pipeline真接线（2026-12-08）
+- Q2 79f11ed6c 整支正常合入020c18923，实际75/75；Q1 c71d1549a 正常合入0d8461b5b，19 component+11 GLB直接核原commit SHA/length 30/30，晶洞/山顶适配3/3。Q1原候选仍mountAllowed=false，非全图准入；原Q1/Q2分支未写。
+- 公共RenderPipeline真实framerender→Q2 observePcShaderFrame→frameend恢复hook，实际GL program/WebGPU queue证据替代旧真实设备shaderCache推断；driver compile/upload区间测量仅请求帧启用。FrameSampler.captureScenario复用Q2 exact-rank，GPU未配对继续null；RUM off。warmShaderCoverage为D原Host提供最多8个明确合法视角，必须加载cover/input guard，原相机还原，不另开Host，不自动设长时间loading。
+- 同一公共loader实际矿井m1 175V/607S，run-451ebd2b281e41ef9bdd4f8235ba30c9 WebGL2 SwiftShader 320x180：3 cold +3 hot 5 native programs/view 全部实证且draw逐帧完整，cold wall 48/303.9/42.2ms、CPU render43.3/3/1.5ms，cold compile15/0/0 calls，upload52/8/1；hot wall23.8/28.3/31ms、compile0、V/S与相机不变，stage1280.8ms，ready2354.7ms含预热，30活跃软件帧P95 50ms/P99 66.6ms，不能签G-F3。第二冷视角无compile却303.9ms，GPU/driver/RAF分解仍需真Host；不能把搬到遮盖层当解决。
+- C既有UV2 pin/budget/PNG/静态光照政策保留，实际使用Q2 makeIrradianceTexture/bindStaticIrradiance，恢复源材质而非重复clone。原真实测试采样26752变化、直接/环境光变化0、真sampler34490变化、退出像素精确、取消/预算拒绝/释放0。两WebGL2回归PASS、17专项PASS、tsc PASS。receipt c6-pre/c-cf3-q2-public-intake-receipt.json。D可以立即消费固定合流，原Q1/Q2文件不重写。WebGPU/正式宿主/手机未验。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
