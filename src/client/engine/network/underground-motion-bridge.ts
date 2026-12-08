@@ -2,7 +2,7 @@ import type { ProtectedArrival } from './legacy-transport-bridge';
 import {parseUndergroundDepartureOffer,sameUndergroundDeparture,undergroundDepartureIntent,type UndergroundDepartureOffer} from '../../../shared/underground-protected-wire';
 
 import {parseWinchOffer,sameWinchOffer,type WinchOffer} from './underground-winch-wire';
-import {parseUndergroundTripPresentation,sameUndergroundTrip,type UndergroundTripPresentation} from '../../../shared/underground-trip-presentation';
+import {parseUndergroundTripPresentation,sameUndergroundTrip,parseReturnCabinPresentation,sameReturnCabinState,type ReturnCabinPresentation,type UndergroundTripPresentation} from '../../../shared/underground-trip-presentation';
 
 const underground=(d:string)=>d==='west'||d.startsWith('underground/');
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -12,16 +12,17 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
  let domain='',revision=-1,version=0,enabled=false,connected=false,awaiting=false,owned=false,recovering=false;
  let target:ProtectedArrival|undefined,receivedAt=-Infinity;
  let trip:UndergroundTripPresentation|undefined,tripAt=-Infinity;
+ let cabin:ReturnCabinPresentation|undefined,cabinAt=-Infinity;
  let offers:UndergroundDepartureOffer[]=[],sequence=0;
  let winch:WinchOffer|undefined,heldWinchRevision:number|undefined;
  let pending:{sequence:number;until:number;mode:UndergroundDepartureOffer['mode']}|undefined;
  function join(d:string,r:number,supported:boolean,resetSequence=false){
   domain=d;revision=r;version=0;enabled=supported&&underground(d);connected=true;
   awaiting=enabled;owned=false;recovering=false;target=undefined;receivedAt=-Infinity;offers=[];pending=undefined;winch=undefined;heldWinchRevision=undefined;
-  trip=undefined;tripAt=-Infinity;
+  trip=undefined;tripAt=-Infinity;cabin=undefined;cabinAt=-Infinity;
   if(resetSequence)sequence=0;
  }
- function disconnect(){connected=false;target=undefined;offers=[];winch=undefined;heldWinchRevision=undefined;trip=undefined;tripAt=-Infinity;}
+ function disconnect(){connected=false;target=undefined;offers=[];winch=undefined;heldWinchRevision=undefined;trip=undefined;tripAt=-Infinity;cabin=undefined;cabinAt=-Infinity;}
  function receive(raw:unknown){
   if(!connected||!enabled||!object(raw)||raw.domainId!==domain||raw.domainRevision!==revision||
     !Number.isSafeInteger(raw.version)||Number(raw.version)<=version||!object(raw.protectedMotion))return {accepted:false,recover:false};
@@ -57,6 +58,11 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
   if(consistent&&(!trip||sameUndergroundTrip(trip,projected)&&projected.elapsedMs>=trip.elapsedMs)){
    trip=projected;tripAt=receivedAt;
   }else{trip=undefined;tripAt=-Infinity;}
+  const observed=parseReturnCabinPresentation(raw.returnCabin,domain,revision);
+  if(observed&&(!cabin||observed.revision>cabin.revision||
+    sameReturnCabinState(cabin,observed)&&observed.elapsedMs>=cabin.elapsedMs)){
+   cabin=observed;cabinAt=receivedAt;
+  }else if(raw.returnCabin===undefined){cabin=undefined;cabinAt=-Infinity;}
   offers=[];
   winch=!owned&&domain==='west'&&object(raw.firstShaft)&&raw.firstShaft.coverOpen===false?parseWinchOffer(raw.firstShaft.winch,validFoot):undefined;
   if(!owned&&Array.isArray(raw.departures)&&raw.departures.length<=3){
@@ -93,6 +99,12 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
    const age=now()-tripAt;
    return connected&&owned&&!pending&&!recovering&&trip&&Number.isFinite(age)&&age>=0&&age<=5000?
     Object.freeze({...trip,elapsedMs:Math.min(trip.travelMs,trip.elapsedMs+Math.min(1500,age))}):undefined;
+  },
+  returnCabinPresentation(){
+   const age=now()-cabinAt;
+   if(!connected||recovering||!cabin||!Number.isFinite(age)||age<0||age>5000)return;
+   const elapsedMs=cabin.ride?Math.min(cabin.ride.travelMs,cabin.elapsedMs+Math.min(1500,age)):0;
+   return Object.freeze({...cabin,elapsedMs,now:cabin.ride?cabin.ride.departedAt+elapsedMs:0});
   },
   needsRecovery:()=>connected&&!!pending&&now()>=pending.until,
   arrival:()=>connected&&owned&&!pending&&!recovering&&now()-receivedAt<=5000?target:undefined};

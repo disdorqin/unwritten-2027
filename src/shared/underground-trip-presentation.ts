@@ -2,6 +2,27 @@
 export type UndergroundTripKind='first-shaft'|'return-shaft'|'lift';
 export type UndergroundTripPresentation=Readonly<{kind:UndergroundTripKind;tripId:number;sourceDomain:string;sourceRevision:number;targetDomain:string;elapsedMs:number;travelMs:25000}>;
 export const undergroundTripDuration=25000;
+type CabinDomain='west'|'underground/mine';
+type CabinRide=Readonly<{id:number;fromDomain:CabinDomain;toDomain:CabinDomain;departedAt:number;travelMs:25000}>;
+export type ReturnCabinPresentation=Readonly<{domainId:CabinDomain;domainRevision:number;revision:number;dock:CabinDomain;ride?:CabinRide;elapsedMs:number}>;
+const cabinDomain=(d:unknown):d is CabinDomain=>d==='west'||d==='underground/mine';
+/** Public cage motion, including empty calls. No rider identity or permission. */
+export function parseReturnCabinPresentation(raw:unknown,domain:string,revision:number):ReturnCabinPresentation|undefined{
+ if(!cabinDomain(domain)||!obj(raw)||raw.domainId!==domain||raw.domainRevision!==revision||
+ !Number.isSafeInteger(revision)||revision<0||!Number.isSafeInteger(raw.revision)||Number(raw.revision)<0||
+ !cabinDomain(raw.dock)||typeof raw.elapsedMs!=='number'||!Number.isFinite(raw.elapsedMs)||raw.elapsedMs<0||raw.elapsedMs>25000)return;
+ let ride:CabinRide|undefined;
+ if(raw.ride!==undefined){
+  const r=raw.ride;
+  if(!obj(r)||r.fromDomain!==raw.dock||!cabinDomain(r.toDomain)||r.toDomain===raw.dock||
+   !Number.isSafeInteger(r.id)||Number(r.id)<1||!Number.isSafeInteger(r.departedAt)||Number(r.departedAt)<0||r.travelMs!==25000)return;
+  ride=Object.freeze({id:Number(r.id),fromDomain:raw.dock,toDomain:r.toDomain,departedAt:Number(r.departedAt),travelMs:25000});
+ }else if(raw.elapsedMs!==0)return;
+ return Object.freeze({domainId:domain,domainRevision:revision,revision:Number(raw.revision),dock:raw.dock,ride,elapsedMs:raw.elapsedMs});
+}
+export function sameReturnCabinState(a:ReturnCabinPresentation,b:ReturnCabinPresentation){
+ return a.revision===b.revision&&a.dock===b.dock&&a.ride?.id===b.ride?.id&&a.ride?.departedAt===b.ride?.departedAt&&a.ride?.toDomain===b.ride?.toDomain;
+}
 const obj=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 export function parseUndergroundTripPresentation(raw:unknown,domain:string,revision:number):UndergroundTripPresentation|undefined{
  if(!obj(raw)||raw.sourceDomain!==domain||raw.sourceRevision!==revision||!Number.isSafeInteger(revision)||revision<0||

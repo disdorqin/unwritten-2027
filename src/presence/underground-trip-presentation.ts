@@ -1,6 +1,15 @@
 import type {UndergroundContext,UndergroundProtectedArrival} from './underground-interlayer-transport.js';
-import {parseUndergroundTripPresentation,undergroundTripDuration,type UndergroundTripKind,type UndergroundTripPresentation} from '../shared/underground-trip-presentation.js';
+import {parseUndergroundTripPresentation,parseReturnCabinPresentation,undergroundTripDuration,type UndergroundTripKind,type UndergroundTripPresentation} from '../shared/underground-trip-presentation.js';
 const obj=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
+/** Same durable cabin snapshot for every authenticated observer, not just the rider. */
+export function projectReturnCabin(c:UndergroundContext,state:Readonly<Record<string,unknown>>){
+ const s=state.returnShaft;
+ if(!obj(s)||!Number.isFinite(c.now))return;
+ const ride=s.ride;
+ if(ride!==undefined&&(!obj(ride)||typeof ride.departedAt!=='number'||!Number.isSafeInteger(ride.departedAt)||ride.departedAt>c.now))return;
+ return parseReturnCabinPresentation({domainId:c.domainId,domainRevision:c.domainRevision,revision:s.revision,dock:s.dock,ride,
+  elapsedMs:obj(ride)?Math.min(undergroundTripDuration,c.now-Number(ride.departedAt)):0},c.domainId,c.domainRevision);
+}
 /** Derive a read-only trip from the existing durable owner's private snapshot.
  * Empty calls, competing owners, and malformed/foreign receipts cannot animate a passenger.
  * No storage, clock, action handler, or transfer permission is introduced here. */

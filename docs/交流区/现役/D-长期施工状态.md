@@ -199,3 +199,8 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 - D新增原zodiac-star-runtime私有快照解析（同活动transport、持久guest、域/revision、3500ms寿命、最多12石/11原site/1携带），原zodiac-star-action在真实脚位上报之后发送，独立Host准入回调默认拒绝；错域/旧revision/重复/过期/未知活动拒绝。原Node reducer、故事、星环、文件及权限无改动。
 - 唯一Host挂入原遗落星石.25/.34/.14金色box动态V（原+.16m），仅当前已登记域、精确S/body、原server掉落位置与3s拾取锁确认，E/触屏重验当前地面/距离/唯一候选/实际marker；失效/变域/失联/隐藏/设备丢失清marker。暂只允许遗落石，不虚开星环、地窖、虎石环道、劈柴或雪坪；原静态场景仍需C/Q1证据。
 - 原Node+真实WS/POLL持久游客夹具，A拾取→离开触发原掉落→锁期拒绝→B拾回→原归环并实际写store；3/3专项含原runtime，run-c5a5cef5d3154e29914105e9bff301cb PASS 7.031s，scratch_removed=true。真实唯一Host原mounted Node双游客WebGPU均实际收到四原town site及ring坐标，rev0同步，0未授权掉落marker，4.374m实际键盘、.795m触屏跳/恢复、0 page/HTTP错误；run-68ba8a4f798d4bc9914c4b3498c20a44 PASS68.255s，证据SHA4dde57f8c20fb35f0592fe6ce38f6368dffd814a7aa8d2f846cb45b071327a35，scratch_removed=true。协议几何夹具与真实原场景浏览器分别记录，未声称浏览器实际捡石或归环。
+
+## 2026-12-08 D-A02/A55 原返程井空笼与载客共时钟投影
+- 原ReturnShaftTransport唯一耐久快照新增returnCabin只读投影；空笼和载客共享25s原行程ID/方向/时钟，不含乘客身份、不另建账本。
+- FormalPresence拒绝旧revision、错域、同revision冲突；外推上限1500ms，5000ms失效，断线/换域清除。returnCabinPresentation供C原视觉updateAccepted消费，不改变乘客锁、arrival或权限。
+- 原持久store夹具双端空笼/停靠/载客与运输回归11/11，完整1262 TS文件0诊断，server tsc/diff check PASS。west/mine正式registry及原源替换未就绪，实际返程井挂载与玩家往返仍待，不冒称实游完成。
