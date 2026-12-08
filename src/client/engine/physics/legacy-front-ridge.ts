@@ -9,18 +9,33 @@ export const LEGACY_FRONT_RIDGE_SOURCE = Object.freeze({
   supportSha256: '922d82cfccb2eb37440a3048e7647a4f5f461c5e56bfc65b08d447504ee27503',
   supportBytes: 1403916,
 });
+/** Separate, mutually exclusive original connector variant. The old owner
+ * stays frozen; both variants create the same per-tile S lease identity. */
+export const LEGACY_FRONT_RIDGE_CONNECTOR_SOURCE=Object.freeze({
+  reviewUri:'/models/world-v4/legacy/original-front-ridge-connector-r2/review.json',
+  reviewSha256:'d889624bb062244fc183e91f2eabb6e3136142110d6cc01e71b99102c97f5ef3',
+  supportUri:'/models/world-v4/legacy/original-front-ridge-connector-r2/support.bin',
+  supportSha256:'5d3cfc2dcde9c7f1b54c60326181cf4b157324f92f4922b95d332d9282974818',supportBytes:1403916,
+});
 const WEST=0,SOUTH=270,W=641,H=531,C=W-1,R=H-1,HEADER=32;
 const HEIGHT_BYTES=W*H*4,MASK_BYTES=Math.ceil(C*R/8);
 
 /** Verify once and share the exact one-metre triangle field across cheap
  * chunk views. No per-LOD collision rebuild, no unowned cells filled in. */
 export async function prepareLegacyFrontRidgeSupport(bytes:ArrayBuffer, visualSha256:string) {
-  if(visualSha256!==LEGACY_FRONT_RIDGE_SOURCE.visualSha256 || bytes.byteLength!==LEGACY_FRONT_RIDGE_SOURCE.supportBytes)
-    throw Error('front ridge source pair mismatch');
+  if(visualSha256!==LEGACY_FRONT_RIDGE_SOURCE.visualSha256)throw Error('front ridge source pair mismatch');
+  return preparePinnedRidgeGrid(bytes,LEGACY_FRONT_RIDGE_SOURCE);
+}
+export async function prepareLegacyFrontRidgeConnectorSupport(bytes:ArrayBuffer,reviewSha256:string){
+  if(reviewSha256!==LEGACY_FRONT_RIDGE_CONNECTOR_SOURCE.reviewSha256)throw Error('front ridge connector pair mismatch');
+  return preparePinnedRidgeGrid(bytes,LEGACY_FRONT_RIDGE_CONNECTOR_SOURCE);
+}
+async function preparePinnedRidgeGrid(bytes:ArrayBuffer,pin:{supportBytes:number;supportSha256:string}){
+  if(bytes.byteLength!==pin.supportBytes)throw Error('front ridge source pair mismatch');
   const snapshot=bytes.slice(0);
   const digest=await crypto.subtle.digest('SHA-256',snapshot);
   const hex=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
-  if(hex!==LEGACY_FRONT_RIDGE_SOURCE.supportSha256)throw Error('front ridge support hash mismatch');
+  if(hex!==pin.supportSha256)throw Error('front ridge support hash mismatch');
   const d=new DataView(snapshot);
   if(d.getUint32(0,false)!==0x43525331||d.getUint32(4,true)!==1||d.getInt32(8,true)!==WEST
     ||d.getInt32(12,true)!==SOUTH||d.getUint32(16,true)!==W||d.getUint32(20,true)!==H
