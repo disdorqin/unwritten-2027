@@ -8,12 +8,13 @@ import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {ChunkStreamPlanner} from '../../../src/client/engine/world/streaming';
 const check=(x:unknown,m:string)=>{if(!x)throw Error(m)};
 import {loadJoinedUndergroundSelection} from '../../../src/client/engine/world/joined-underground-selection';
+import {loadJoinedUndergroundPartition} from '../../../src/client/engine/world/joined-underground-partition';
 export async function runFullTextures(open=false){
  const base='/models/world-v4/underground/runtime/';
  const closed=await loadCandidateRegistry({envelopeUri:base+'c-full-closed-r2.envelope.json',envelopeSha256:'9a1f894376db386284c9ba7c24a411994099774fcd5151a9f32f640418bb08d8',selectionId:'c-full-closed-r2'});
  const joined=open?await loadJoinedUndergroundSelection(['mine','river','city','palace']):undefined;
  const {envelope}=closed,registry=joined?.registry??closed.registry;
- const partition=open?undefined:await loadCandidatePartition({uri:base+'c-full-closed-r2.partition-v3.json',sha256:'640e959017865171048ca155bfcb2212548cdb30f171c886e36c448472953e35'},envelope);
+ const partition=joined?await loadJoinedUndergroundPartition(joined):await loadCandidatePartition({uri:base+'c-full-closed-r2.partition-v3.json',sha256:'640e959017865171048ca155bfcb2212548cdb30f171c886e36c448472953e35'},envelope);
  const visualDependencies=joined?.visualDependencies??await loadCandidateVisualDependencies({uri:base+'c-full-closed-r2.visual-dependencies.json',sha256:'6536e32784e7a709bcef0a043ade6064c88bdb477bf22b323831bf5b76d07a91'},envelope);
  check(open?visualDependencies.size>899:visualDependencies.size===899,'full dependency index incomplete');
  const canvas=document.createElement('canvas');canvas.width=256;canvas.height=144;document.body.appendChild(canvas);
@@ -42,7 +43,7 @@ export async function runFullTextures(open=false){
  app.start();
  try{
   await capture();const baseline=await capture(),buffers=new Set(device.buffers),textures=new Set(device.textures);
-  const domains=[];let supportZones=0,doorStates=0,peakEncoded=0,peakImageBytes=0;
+  const domains=[];let supportZones=0,doorStates=0,connectorZones=0,peakEncoded=0,peakImageBytes=0;
   // A primary-only budget must refuse before any actual GLB/PNG fetch.
   const mine='uw.c.connected.mine-m1',minePins=expectedPins([mine]);
   check(minePins.imageBytes>0,'mine fixture has no external texture bytes');
@@ -50,7 +51,7 @@ export async function runFullTextures(open=false){
   strict.index(registry);let dependencyDenied=false;
   try{const lease=await strict.stageWorkset([mine]);lease.release()}catch{dependencyDenied=true}
   check(dependencyDenied&&containers.loadedCount===0&&containers.textureSharingDiagnostics!.verifiedResources===0&&support.size===0&&strict.worksetBudgetDiagnostics!.reservations===0,'primary-only budget admitted textured GLB');
-  if(!open)check(loader.partitionDiagnostics.rooms===209&&loader.partitionDiagnostics.portals===178,'v3 physical partition incomplete');
+  check(loader.partitionDiagnostics.rooms===(open?219:209)&&loader.partitionDiagnostics.portals===(open?188:178),'selection-specific partition incomplete');
   for(const domainId of envelope.domains){
    const chunks=registry.chunks.filter(c=>c.domainId===domainId);let mounted=0,instances=0,colliders=0,draws=0,peakGpu=0,peakTextures=0,frames=0,visibleFrames=0,incomplete=0;
    const start=performance.now();
@@ -77,6 +78,11 @@ export async function runFullTextures(open=false){
        check(blocked===(r.domainId!=='underground/mine'),'door state changed by v3 '+r.id);doorStates++;
       }
      }
+     for(const r of partition.rooms.slice(209).filter(r=>ids.includes(r.chunkId))){
+      const [east,north,height]=r.origin.map((v,i)=>v+.5*r.axes[0][i]*r.size[0]+.5*r.axes[1][i]*r.size[1]);
+      const q={east,north,domainId:r.domainId,heightH:height+.02,maxDrop:.04};
+      check(support.query(q)&&!support.bodyBlocked({...q,standH:height,radius:.27,bodyHeight:1.8})&&loader.getRoomsAt(r.domainId,east,north,height+.1).some(x=>x.id===r.id),'joined connector S/index mismatch '+r.id);connectorZones++;
+     }
      const residency=containers.decodedResidencyDiagnostics,pool=containers.textureSharingDiagnostics!;
      peakGpu=Math.max(peakGpu,residency.gpuEstimatedBytes);peakTextures=Math.max(peakTextures,residency.textures);incomplete+=residency.incompleteContainers;
      check(pool.references>=pool.textures&&pool.textures<=residency.textures,'inconsistent pool ownership');
@@ -101,7 +107,7 @@ export async function runFullTextures(open=false){
    }
    domains.push({domainId,mounted,instances,colliders,draws,frames,visibleFrames,peakGpu,peakTextures,incomplete,elapsedMs:performance.now()-start});
   }
-  if(!open)check(supportZones===14&&doorStates===13,'v3 zone coverage incomplete');
-  return {renderer,domains,supportZones,doorStates,dependencyDenied,minePins,peakEncoded,peakImageBytes,partition:loader.partitionDiagnostics,pool:containers.textureSharingDiagnostics,after:containers.decodedResidencyDiagnostics,counts:joined?.counts??envelope.counts,selection:open?'four-open-review':'closed'};
+  check(supportZones===14&&doorStates===13&&connectorZones===(open?10:0),'selection zone coverage incomplete');
+  return {renderer,domains,supportZones,doorStates,connectorZones,dependencyDenied,minePins,peakEncoded,peakImageBytes,partition:loader.partitionDiagnostics,pool:containers.textureSharingDiagnostics,after:containers.decodedResidencyDiagnostics,counts:joined?.counts??envelope.counts,selection:open?'four-open-review':'closed'};
  }finally{for(const d of envelope.domains)loader.exitDomain(d);containers.clear();app.destroy()}
 }

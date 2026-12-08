@@ -42,7 +42,7 @@ export async function loadJoinedUndergroundSelection(open:readonly UndergroundAp
   const source=group==='mine'?await verifyOriginalMineApertureOwner(bytes):await verifyOriginalDeepApertureOwner(group,bytes);
   if(source.ownerChunk!==alt.envelope.ownerChunk||source.domainId!==alt.envelope.domainId||source.apertureEnvelopeSha256!==hash||!same(source.oldSafeFoot,alt.envelope.links[1].oldSafeFoot)||!same(source.boundary,alt.envelope.links[1].point))throw Error('joined old source binding mismatch '+group);
   const scoped=group==='mine'?createOriginalMineApertureOwner(source as Awaited<ReturnType<typeof verifyOriginalMineApertureOwner>>,'joined:'+group,'open-review'):createOriginalDeepApertureOwner(source as Awaited<ReturnType<typeof verifyOriginalDeepApertureOwner>>,'joined:'+group,'open-review');
-  oldSources.push({group,ownerChunk:source.ownerChunk,domainId:source.domainId,supportPin:p,visual:scoped.visual,closedVisual:source.oldV,oldSafeFoot:source.oldSafeFoot,boundary:source.boundary,worldRoute:alt.envelope.worldRoute,lease:scoped.lease});
+  oldSources.push({group,ownerChunk:source.ownerChunk,domainId:source.domainId,supportPin:p,visual:scoped.visual,closedVisual:source.oldV,oldSafeFoot:source.oldSafeFoot,boundary:source.boundary,worldRoute:alt.envelope.worldRoute,links:alt.envelope.links,lease:scoped.lease});
   chunks.set(alt.envelope.ownerChunk,alt.registry.chunks[0]);
   for(const [assetId,a] of Object.entries(alt.registry.sharedAssets!)){
    if(assets.has(assetId)&&!same(assets.get(assetId),a))throw Error('joined asset conflict '+assetId);
@@ -64,7 +64,7 @@ export async function loadJoinedUndergroundSelection(open:readonly UndergroundAp
  }
  const counts={chunks:registry.chunks.length,instances:registry.chunks.reduce((n,c)=>n+c.instances.length,0),assets:ids.size,resources:resources.size};
  if(counts.chunks!==94||selection.length===0&&(counts.instances!==3533||counts.assets!==796||counts.resources!==1727)||selection.length===4&&(counts.instances!==3584||counts.assets!==848||counts.resources!==1835))throw Error('joined selection closure mismatch '+JSON.stringify(counts));
- return {candidateOnly:true as const,entryAllowed:false as const,authority:'none' as const,selection,registry,visualDependencies:dependencies,resources:[...resources.values()].sort((a,b)=>a.uri<b.uri?-1:a.uri>b.uri?1:0),oldSources,counts};
+ return {candidateOnly:true as const,entryAllowed:false as const,authority:'none' as const,selection,baseEnvelope:base.envelope,registry,visualDependencies:dependencies,resources:[...resources.values()].sort((a,b)=>a.uri<b.uri?-1:a.uri>b.uri?1:0),oldSources,counts};
 }
 type Source=Awaited<ReturnType<typeof loadJoinedUndergroundSelection>>['oldSources'][number];
 /** Prepare original source companions without publishing V or S. Caller

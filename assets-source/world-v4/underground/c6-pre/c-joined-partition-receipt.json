@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "sourcePartitionSha256": "640e959017865171048ca155bfcb2212548cdb30f171c886e36c448472953e35",
+  "selectionCombinations": 16,
+  "allOpen": {
+    "chunks": 94,
+    "rooms": 219,
+    "portals": 188,
+    "unresolved": 8,
+    "addedConnectorVolumes": 10,
+    "addedInternalAndMouthPortals": 10,
+    "originalOwnerFrontiers": 4
+  },
+  "scope": "Exact selected connector support sidecars and immutable base rooms; new portals prefetchOnly, transferAllowed=false. Four old owner frontiers remain unresolved until formal host transaction. No fake old room.",
+  "offlineTests": 2,
+  "run": "run-13fd82aa5f6b443cb21cfc9bce883f7a",
+  "renderer": "SwiftShader WebGL2",
+  "actual": {
+    "chunks": 94,
+    "instances": 3584,
+    "colliders": 9166,
+    "visibleFrames": 94,
+    "openZones": 14,
+    "doorStates": 13,
+    "connectorZones": 10,
+    "peakEncoded": 7971185,
+    "peakGpuEstimate": 30898140,
+    "remainingGpuBytes": 0
+  },
+  "scratchRemoved": true,
+  "authority": "none",
+  "entryAllowed": false
+}
