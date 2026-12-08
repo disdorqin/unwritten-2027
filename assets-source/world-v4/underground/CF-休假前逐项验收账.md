@@ -162,4 +162,6 @@
 
 2026-12-08 本轮增量：73750b89f、240b23b48、53e610833已推送；原前山固定资源SHA b30affeb0f77c2a4b52e3c5d221cc30153525812e401d3f44ea68d8af48fb3ce，209 GLB+共享PNG全部独立校验。新增 tests/world-v4/legacy-front-ridge-walk.test.ts 使用真实原mountProductionRidge障碍谓词、固定一米S及现有LocalWalkSim，六方向18918帧、2232.1832m，0阻塞、0掉落、原坡度约束无失败，中心高度与五点支撑最大差0.022874m；退出S为0。非完整宿主和GPU实游，rear/transport/cloud域仍闭。联合116/116、tsc、diff通过。R29受管temp仍阻塞，禁止绕过。原122任务状态不扩大，不将局部专项倍率、资源数量或测试数计作剩余80%闭合。未改D/Q独占或集成发布分支。
 
+2026-12-08 最新硬门增量：主干e87acc6cb/Q1 0e69b0b8f合流0ffd146e6；35e0eaeb5修THREE真实水平面Y-up校验，联合106/106；c0c06aecc实际D2四战区原安装72地形（9切割）+32原A/B路面，104块、158513三角、11985源采样最大0.0283mm。原双山接缝及独立回环8/8，分别验收，不修改前山冻结78块及权限。后续南门装饰实际7批9108面/190 authored blockers，5130源谓词对照一致，后山105块独立loader/S及原门洞至广场往返704帧、88m；北壁原倒置支柱-0.02777m严格HOLD，前山原门栏、山门基座、全域道路/站台/其他原障碍尚缺。以上均非最新正式宿主及GPU实游，122项状态不变、CF1–CF4/G-F1–5不得签闭。详C-A滚动施工状态与对应固定选件review。
+
 C功能修复 `ee61b9ae3`：真实异步verified-input结束后，native-dispatch回同一帧队列，取消不会进入原生decode，实际run-a80ee1c50e2b43a88fd67a0af319abdf PASS（清理完毕），tsc及88/88 runtime PASS。新增阶段是verified-input wall时间（含fetch/hash/依赖）、native-dispatch CPU同步段和instantiate CPU同步段；不是独立decode/upload/GPU计时。原生异步回调仍可能长帧，正式Host尚未复跑此提交。依照owner边界将本账及固定接口交D审合；不另起第二宿主、不将局部通过当作收工候选。
