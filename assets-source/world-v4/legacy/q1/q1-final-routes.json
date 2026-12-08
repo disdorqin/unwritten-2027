@@ -620,6 +620,11 @@
         "sha256LF": "d24bda9c352c93c6d98db2770919b2190dc41ce6353dfdfc9129bfc5aab332fc",
         "pointer": "/cable"
       },
+      "authorityMountedCertification": {
+        "file": "assets-source/world-v4/legacy/q1/q1-upper-cable-source.json",
+        "sha256LF": "da3fdbb8a1eeb84c57f1ed159d007905534fa2c5423331c15af33f0db06d27c5",
+        "pointer": "/cable"
+      },
       "closedUnless": [
         "input.cableAuthority installed",
         "rear.cableState().boardable and upper.service.physical",
@@ -648,10 +653,15 @@
         "sha256LF": "a448be980a89e6647036f0d09c23594ffa5e21375aa35ca60a393c7c4e464fa4",
         "pointer": "/registration"
       },
+      "controlledSourceReplay": {
+        "file": "assets-source/world-v4/legacy/q1/q1-practice-glide.json",
+        "sha256LF": "2dd562d70397ee52be391b887043a0d4eff079c7e79478a52e9d8e8f3f58e512",
+        "pointer": "/controlled"
+      },
       "closedUnless": [
         "native survey returns a real supported touchdown and D accepts its flight/return owner"
       ],
-      "reason": "Native target=null; neutral trace exits the source terrain and has no touchdown. Sky-wing return is a different route and cannot substitute for this target."
+      "reason": "Neutral target remains null. Controlled source replay is a separate candidate and requires final mounted terrain/body clearance and D registration. Sky-wing return cannot substitute for this target."
     },
     {
       "id": "goalB.flight",

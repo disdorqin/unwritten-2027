@@ -28,8 +28,12 @@
       "sha256LF": "d24bda9c352c93c6d98db2770919b2190dc41ce6353dfdfc9129bfc5aab332fc"
     },
     {
+      "path": "assets-source/world-v4/legacy/q1/q1-upper-cable-source.json",
+      "sha256LF": "da3fdbb8a1eeb84c57f1ed159d007905534fa2c5423331c15af33f0db06d27c5"
+    },
+    {
       "path": "assets-source/world-v4/legacy/q1/q1-final-routes.json",
-      "sha256LF": "94251a065495301c8f510ec989487835467ecfcab18429aa52ece1045db7521b"
+      "sha256LF": "c7df55c6b86abbc57160230ce6b5aa1fe4228929c3d65da3c38ed923eee34a31"
     },
     {
       "path": "assets-source/world-v4/legacy/q1/q1-north-ridge-source-closure.json",
@@ -52,6 +56,14 @@
       "sha256LF": "77b96da816d6cbb2f98d33a293bc9e7451a38ba27c1539a56a868acbca82b8ce"
     }
   ],
+  "southSupportPatch": {
+    "path": "tools/asset-pipeline/export-legacy/q1/q1-south-support.patch",
+    "sha256LF": "39f42a3fbb3a071c45d062160c3dd728659fb765d4f2c8f0a48abf1b47396603"
+  },
+  "practiceGlide": {
+    "path": "assets-source/world-v4/legacy/q1/q1-practice-glide.json",
+    "sha256LF": "2dd562d70397ee52be391b887043a0d4eff079c7e79478a52e9d8e8f3f58e512"
+  },
   "counts": {
     "domains": 6,
     "chunks": 12,
@@ -129,7 +141,7 @@
         "state": "prepare/update/active; keep old skyline until certified",
         "lod": "near/skyline selected by public route owner"
       },
-      "remaining": "Original route and local gate rejection/return captured in q1-public-summit-route.json; C/D must integrate support and authenticated handoff, certify full-player hiking and upper cable ride.",
+      "remaining": "Original route and local gate rejection/return captured in q1-public-summit-route.json; authority-mounted upper cable geometry now certifies in q1-upper-cable-source.json. D must supply live clock/repair state and certify real players; C must review q1-south-support.patch for excavated ground/deck selection.",
       "productionResolution": null,
       "remainingOwner": "C-D-integration"
     },
@@ -386,7 +398,7 @@
         "state": "instantiate only when surveySummitGlidePracticeTarget returns a target",
         "lod": "target display only"
       },
-      "remaining": "Original flight trace leaves terrain before landing; target remains null. C/D must repair and certify the actual landing/return; sky-wing return cannot substitute for the practice target.",
+      "remaining": "Neutral survey remains null; q1-practice-glide.json provides a controlled original-source touchdown candidate with unchanged 8m safety test. C must certify final mounted body sweep/landing/return and D must register actual practice input and accepted touchdown; sky-wing return cannot substitute.",
       "productionResolution": null,
       "remainingOwner": "C-D-integration"
     },

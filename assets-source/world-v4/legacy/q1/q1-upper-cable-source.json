@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "Real A31 production geometry certification. Service round trip uses explicit local reducer/clock fixtures, not authenticated Node or browser traversal.",
+  "sources": [
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-a31-public-summit.ts",
+      "sha256LF": "a21694d53f744ef95d567d6c3e1e666a9388d7e1870b83b22ea37584ca8d0403"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-a31-cable-binding.ts",
+      "sha256LF": "d2ab96fc6559012c4da9a32ab720bcdeb1c1a8d8ab497a0e5d6492c3d84c51f6"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-d2-r30-production-host.ts",
+      "sha256LF": "139d9ef47e0f03b100207316491a57d608d606a6d6bcd3a21fcd0817c2152125"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-night-b-public-rear-cable.ts",
+      "sha256LF": "3e6810c8fe92eb5768a5a6801e71d253202ab4f9fc1a7192507f07cec1f308d6"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-night-b-summit-upper-install.ts",
+      "sha256LF": "0c4d06550171864376bb9da77c8f3efd051b998453c6abddc1cc4844c5f811a9"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-night-b-summit-line2-service.ts",
+      "sha256LF": "5864dcbb3731a7d2b615ebf6e9920a3ed65412883fedc57e8990886d435b5d25"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-night-b-rear-cable-access.ts",
+      "sha256LF": "b947f6fc532ccb2b21de4a544fef8d731e4f05ae1fee3f91b88d0629655b4666"
+    }
+  ],
+  "ready": true,
+  "installed": [
+    "A",
+    "B",
+    "C2"
+  ],
+  "sectorSamples": [
+    238,
+    220,
+    240,
+    160
+  ],
+  "cable": {
+    "installed": true,
+    "certified": true,
+    "boardable": true,
+    "tickOwner": "b-controller"
+  },
+  "audit": {
+    "samples": 487620,
+    "minClearance": -5.684341886080802e-14,
+    "minMoving": 0.3666048478138464,
+    "groundHits": 0,
+    "obstacleHits": 0,
+    "missingHeights": 0,
+    "externalSurveyed": true,
+    "candidateEnvelopeClear": true
+  },
+  "docks": [
+    {
+      "station": "cloud-deck",
+      "cabin": 0,
+      "board": {
+        "east": -14.23582355189122,
+        "north": 8.901040219672222,
+        "height": 347
+      },
+      "approach": {
+        "east": -13.420702007241855,
+        "north": 11.995483120655924,
+        "height": 347
+      }
+    },
+    {
+      "station": "cloud-deck",
+      "cabin": 1,
+      "board": {
+        "east": -15.76417644810878,
+        "north": 3.098959780327779,
+        "height": 347
+      },
+      "approach": {
+        "east": -16.579297992758146,
+        "north": 0.004516879344076408,
+        "height": 347
+      }
+    },
+    {
+      "station": "summit",
+      "cabin": 0,
+      "board": {
+        "east": 25.341640786499873,
+        "north": 996.3167184270003,
+        "height": 800
+      },
+      "approach": {
+        "east": 26.772724292099742,
+        "north": 993.4545514158006,
+        "height": 800
+      }
+    },
+    {
+      "station": "summit",
+      "cabin": 1,
+      "board": {
+        "east": 22.658359213500127,
+        "north": 1001.6832815729997,
+        "height": 800
+      },
+      "approach": {
+        "east": 21.227275707900265,
+        "north": 1004.5454485841994,
+        "height": 800
+      }
+    }
+  ],
+  "legMs": 254292,
+  "fixtureRoundTrip": [
+    {
+      "from": "cloud-deck",
+      "to": "summit",
+      "start": {
+        "east": -14.23582355189122,
+        "north": 8.901040219672222,
+        "height": 347
+      },
+      "startedAt": 600292,
+      "arrivedAt": 854584,
+      "midpoint": {
+        "east": -672,
+        "north": 448.1842900820225,
+        "height": 507.54000060003943
+      },
+      "exit": {
+        "east": 26.772724292099742,
+        "north": 993.4545514158006,
+        "height": 800
+      }
+    },
+    {
+      "from": "summit",
+      "to": "cloud-deck",
+      "start": {
+        "east": 25.341640786499873,
+        "north": 996.3167184270003,
+        "height": 800
+      },
+      "startedAt": 1200584,
+      "arrivedAt": 1454876,
+      "midpoint": {
+        "east": -672,
+        "north": 513.5576993787329,
+        "height": 538.788034361027
+      },
+      "exit": {
+        "east": -13.420702007241855,
+        "north": 11.995483120655924,
+        "height": 347
+      }
+    }
+  ],
+  "negativeChecks": [
+    "unsynchronized-authority",
+    "dormant-line",
+    "wrong-height",
+    "moving-exit",
+    "clock-loss",
+    "night"
+  ],
+  "frame": {
+    "space": "summit-local ENH",
+    "worldEastOffset": 300,
+    "worldNorthOffset": 676,
+    "heightOffset": 0
+  },
+  "finding": "Old Q1 installed=false was an authority-free probe; actual source certifies when passed original authority contract after all sectors and details mount. boardable means physical certification, not current permission.",
+  "consumer": "D must pass live nightBProductionAuthority(presence,2), consume the existing upperOperation and original controller; preserve epoch, repair state, domain revision, supported docks and Node acceptance.",
+  "remaining": [
+    "D authenticated boarding/ride/exit and reverse ride with actual clients",
+    "C exact station terrain/body support and mounted-source consumption",
+    "D disconnect recovery and source retirement on actual Host"
+  ]
+}
