@@ -28,7 +28,7 @@
 |A33|VERIFIED|C|ee61b9ae3 88/88；run-a80ee1c...实际GLB合并消费者取消、代际、device restore、零退场|公共组件范围；全Host长跑另A84|
 |A34|PARTIAL|C|ce181d6a1、435a74b2e、ee61b9ae3；物理键、编码LRU、容器GPU估算、纹理108→15|异步原生解码峰值、GPU真分配、统一全部资源预算|
 |A35|PARTIAL|C|ee61b9ae3 verified GLB原生dispatch回到同一BudgetQueue，实际browser取消/下一次drain，88/88|异步原生decode/upload回调不可抢占；阶段耗时仅实测wall/CPU，不签所有帧红线|
-|A36|PARTIAL|C|C17/R7单Worker+IDB损坏重建；固定GLB/PNG闭包|所有域HTTP immutable及移动实测、CPU/GPU资源闭包|
+|A36|PARTIAL|C|C17/R7单Worker+IDB损坏重建；旧镇原1m地形真实Vite Worker/IDB逐字节一致、取消PASS（c-cf2-town-terrain-worker-receipt）；固定GLB/PNG闭包|所有域HTTP immutable及移动实测、CPU/GPU资源闭包|
 |A37|PARTIAL|C/Q2|787c9ce5c、d2eb93dfb，真实HLOD 100+15及P01 12/13，Meshopt 1919→807、字节闭包；C17真实跨面|实际Host SSE/PVS、远舰/跨区；保失败父件|
 |A38|PARTIAL|C/D|a2a356f4d、C17现有policy|未央门/梯PVS、天空岛图与全部旧域的同一调度|
 |A39|PARTIAL|C|既有adaptive-budget和可见性回归、ee61b9ae3取消保源；真实硬件局部|手机质量档与正式Host失焦恢复/正常帧红线|
@@ -149,7 +149,7 @@
 |门|状态|真实缺口与证据|
 |---|---|---|
 |CF1|PARTIAL|已收固定Q1/Q2、原镇公所/走廊、七旧块budget、四开94实证。14 unresolved S、16 D语义HOLD、8未解析边界、四坡接收侧及全部旧域owner未闭。|
-|CF2|PARTIAL|单公共loader/SupportIndex/队列、纹理与编码解码预算、C17 Worker/IDB、取消与设备恢复/实际回收；全域V/S/P/N及正式跨域事务不足。|
+|CF2|PARTIAL|单公共loader/SupportIndex/队列、纹理与编码解码预算、C17与旧镇Worker/IDB、取消与设备恢复/实际回收；全域V/S/P/N及正式跨域事务不足。旧镇单次实测主线程心跳最大间隔952.4→11.6ms，非呈现延迟。|
 |CF3|PARTIAL|最新Q2 shader/native draw、覆盖视角入口、UV2、实际Host酒馆合批；冷首转/实际呈现、森林/城/矿/天空/未央大场景、全局环境及MSAA质量档仍未验。|
 |CF4|PARTIAL|RTX4060独立94五域60s、最新公共双后端局部真机及D真实双客酒馆；最新同一Host全域/5次往返/真手机欠验。|
 |G-F1|BLOCKED|原旧12块39资产不是全地图分母；7块/23资产精确预算、14未解析S。新C94四开3584V/9166S真机分域；D704/2537/813冻结非全量正式挂载。六态、全旧域及大域真实准入缺口。|

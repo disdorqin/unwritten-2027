@@ -1,0 +1,36 @@
+{
+  "scope": "canonical original town support grid, actual Chrome Vite dev module worker; not full production Host",
+  "run": "run-0896f959e35b48b2a0007ed5fd6f1f10",
+  "status": "PASS",
+  "scratchRemoved": true,
+  "source": "unchanged sampleTerrainGrid",
+  "samples": 513441,
+  "bytes": 2567205,
+  "sha256": "86781fab60a8ea302f4952dd0d68afae698504efbf85bea5addaa66521fc8bde",
+  "baseline": {
+    "wallMs": 952,
+    "heartbeatMaxGapMs": 952.4,
+    "heartbeatCount": 3
+  },
+  "coldWorker": {
+    "wallMs": 1036.9,
+    "computeMs": 993,
+    "heartbeatMaxGapMs": 11.6,
+    "heartbeatCount": 105
+  },
+  "hotIdb": {
+    "wallMs": 21.9,
+    "heartbeatMaxGapMs": 11.6,
+    "heartbeatCount": 4
+  },
+  "allThreeBytesExact": true,
+  "abortPassed": true,
+  "nodeCacheRegression": "3/3",
+  "typecheck": "PASS",
+  "limits": [
+    "single local run; heartbeat is main-thread timer gap, not displayed frame latency",
+    "no algorithm or terrain geometry change",
+    "worker may fail and use exact synchronous fallback",
+    "D must merge and verify the normal Host cold start; no full G-F3 gate claimed"
+  ]
+}

@@ -206,4 +206,8 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 - ee61b9ae3：真实GLB校验/依赖异步完成后，native Asset dispatch重新进入原StreamingResources帧队列，不另起调度器；取消可撤第二队列，未调度不解码。新增本地512条阶段样本，verified-input为fetch/hash/依赖准备wall时间，native-dispatch/instantiate为同步CPU时间，不冒称独立decode/upload/GPU时间。88/88 runtime、tsc、run-a80ee1c50e2b43a88fd67a0af319abdf真实WebGL2：校验后取消/下一drain才decode、纹理108→15与恢复像素一致，所有场景资源退0，受管scratch清理。两次TLS握手失败未冒称远端已更新，待实际push核验。
 - 新 `CF-休假前逐项验收账.md` 与212aba2d3原池机器对比：61 AB +47 CD +14 Q1/Q2=122 unique ID逐项证据与缺口，17 VERIFIED（限所述范围）、92 PARTIAL、12 BLOCKED、1 HOLD。C/D不是已收工。D只读固定e3add8713真实Host酒馆双客回环PASS，但最新鼠石权威回退FAIL；64同机near WS gap P95 134.46ms、角色149.17ms，未达100ms。四工包及G-F1–5均未齐，严禁发布。D实际已经启用C固定tavern静态合批，消费SHA 92bac7b5b；未声称D已经合入最新C的timing/队列增量。
 
+### CF2 旧镇原支持地形冷计算移出主线程（2026-12-08）
+- 原 `sampleTerrainGrid` 不变，新增同源Vite module Worker，转移 Float32 elevation / Uint8 surfaces 两个ArrayBuffer，严格尺寸/有限值验证，超时/失败终止并保原算法fallback；外部Abort不回退同步计算。原prepareLegacyTownTerrainSamples默认自动消费，IDB算法版本更新、原完整源指纹保留。D无需新Host或另建地形owner。
+- 真实Chrome+Vite run-0896f959e35b48b2a0007ed5fd6f1f10 PASS，513441采样/2567205B，同步原算法、Worker、实际IDB缓存SHA全同86781fab60a8ea302f4952dd0d68afae698504efbf85bea5addaa66521fc8bde；同步952ms/心跳最大间隔952.4ms，cold worker 1036.9ms（compute993ms）/心跳最大11.6ms、105次；warm IDB21.9ms/11.6ms；Worker实际取消通过。3/3 Node cache regression、tsc/diff PASS，scratch_removed=true。详情c6-pre/c-cf2-town-terrain-worker-receipt.json。单次主线程心跳并非GPU/显示输入延迟，不缩短本次冷计算总耗时，不签G-F3。D正常Host合入后需复验加载cover与实际首入。122任务状态不变。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
