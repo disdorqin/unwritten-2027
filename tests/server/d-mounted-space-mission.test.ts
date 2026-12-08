@@ -9,6 +9,8 @@ import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import type {IncomingMessage} from 'node:http';
 import {WebSocket} from 'ws';
+import {FormalPresenceClient,type WebSocketLike} from '../../src/client/engine/network/formal-presence';
+import {createSpaceMissionBridge} from '../../src/client/engine/network/space-mission-bridge';
 import {createPresenceServer} from '../../src/presence/server';
 import {createAnonymousGuestLedger} from '../../src/presence/anonymous-guest-ledger';
 import {defaultPresenceWorldDomains} from '../../src/presence/world-domain-registry';
@@ -65,6 +67,17 @@ test('accepted mounted combat reaches terminal once, with actual impacts and ord
  assert.ok(f.events.every(e=>e.owner===owner&&e.hostTick===100+e.event.tick));assert.equal(f.runtime.tick(c,400000),false);assert.equal(f.states.get(owner),end);
  console.log('D22_MOUNTED_TERMINAL '+JSON.stringify({outcome:end.arena.mission.battle.outcome,ticks:end.arena.mission.battle.tick,events:f.events.length,playerHits:end.arena.mission.battle.playerHits,fixtureHullAndCAS:true}));
 });
+test('snapshot bridge denies stale/wrong generation and never releases walking on expiry',()=>{
+ const f=fixture(),owner='d'.repeat(32),c:SpaceMissionContact={principalId:owner,domainId:domain,domainRevision:1,connected:true,fresh:true};f.states.set(owner,initial(owner));
+ let time=100;const b=createSpaceMissionBridge(()=>time);b.join(domain,1,true,true);
+ assert.ok(b.locked());assert.equal(b.read(),undefined);const s=f.runtime.snapshot(c) as Record<string,unknown>;
+ assert.ok(b.receive({version:1,state:s}));assert.equal(b.read()?.hostTick,100);assert.equal(b.receive({version:2,state:{...s,generation:2}}),false);
+ assert.equal(b.receive({version:1,state:s}),false);const sent:string[]=[];assert.equal(b.send(pilot,m=>{sent.push(m);return true;},false),false);
+ assert.ok(b.send(pilot,m=>{sent.push(m);return true;},true));assert.equal(b.send(pilot,()=>true,true),false);
+ assert.ok(b.send(undefined,m=>{sent.push(m);return true;},false));assert.equal(JSON.parse(sent[1]!).intent.sequence,2);
+ time+=1501;assert.equal(b.read(),undefined);assert.equal(b.locked(),true);b.disconnect();assert.equal(b.locked(),true);
+ b.join(domain,1,true,false);assert.equal(b.locked(),false);
+});
 test('actual Node WS and POLL use one 20Hz loop, separate authenticated D22 journals and reject walk/transfer',{timeout:20000},async()=>{
  const dir=await mkdtemp(join(tmpdir(),'uw-space-mission-')),ledger=createAnonymousGuestLedger(dir,{secureCookie:false}),f=fixture();
  let time=1000;let ws:WebSocket|undefined;
@@ -118,6 +131,23 @@ test('actual Node WS and POLL use one 20Hz loop, separate authenticated D22 jour
   await wait(()=>server.stats().online===2);await step(2);
   assert.equal(state(a.id).inputSequence,1);assert.deepEqual(state(a.id).arena.mission.commands.at(-1)!.pilot,{move:zero,turn:zero,fire:false});
   assert.equal(new Set(f.events.map(e=>e.eventId)).size,f.events.length);
+  // The actual FormalPresence client restores the same authority, rather
+  // than a test-only browser-side movement controller.
+  ws.close();await once(ws,'close');await wait(()=>server.stats().online===1);
+  const formalSockets:WebSocket[]=[];let granted=false,visible=true;
+  const client=new FormalPresenceClient({name:'D22-formal',origin:base,knownDomains:new Set([domain,'town']),visibility:()=>visible?'visible':'hidden',
+   now:()=>time,allowSpaceMissionControl:()=>granted,
+   fetchImpl:async(input,init)=>{const headers=new Headers(init?.headers);headers.set('cookie',a.cookie);return fetch(typeof input==='string'?new URL(input,base):input,{...init,headers});},
+   socketFactory:url=>{const s=new WebSocket(url,{headers:{cookie:a.cookie}});formalSockets.push(s);return s as unknown as WebSocketLike;}});
+  try{
+   client.connect();await wait(()=>client.spaceMissionPresentation!==undefined);assert.equal(client.transportKind,'ws');assert.equal(client.spaceMissionLocked,true);
+   assert.equal(client.controlSpaceMission(pilot),false);granted=true;visible=false;assert.equal(client.controlSpaceMission(pilot),false);visible=true;
+   assert.equal((await client.requestWorldDomainTransfer('town')).kind,'rejected');
+   await step(2);assert.ok(client.controlSpaceMission(pilot));await wait(()=>state(a.id).inputSequence===2);await step(2);
+   assert.deepEqual(state(a.id).arena.mission.commands.at(-1)!.pilot,pilot);assert.ok(client.releaseSpaceMission());await wait(()=>state(a.id).inputSequence===3);await step();
+   assert.deepEqual(state(a.id).arena.mission.commands.at(-1)!.pilot,{move:zero,turn:zero,fire:false});
+   client.sample(true,260,256,0,0,true);client.update(.6);assert.deepEqual(ledger.checkpointForPrincipal(a.id)?.foot,foot);
+  }finally{client.close();for(const s of formalSockets)s.terminate();}
   console.log('D22_MOUNTED_NODE '+JSON.stringify({ws:true,poll:true,sharedLoopHz:20,guestCount:2,privateSnapshots:true,slowPollCoalesced:true,staleControlsDenied:true,walkAndTransferDenied:true,disconnectPause:true,rejoinSequenceRetained:true,checks:f.checks,events:f.events.length,fixtureDepartureHullAndCAS:true}));
  }finally{ws?.terminate();await server.close();await rm(dir,{recursive:true,force:true});}
 });

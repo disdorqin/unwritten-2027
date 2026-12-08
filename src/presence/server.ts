@@ -2424,7 +2424,7 @@ export async function createPresenceServer(options: Options = {}) {
       // A v4 client must not publish restored walk feet before the first
       // accepted owner snapshot in one of these domains. Older viewers
       // ignore this additive field; it grants no permission.
-      ...(peer.guestPrincipal&&spaceRuntime?{spaceMissionSupported:true}:{}),
+      ...(peer.guestPrincipal&&spaceRuntime?{spaceMissionSupported:true,spaceMissionActive:spaceBlocks(peer)}:{}),
       ...(peer.guestPrincipal ? {protectedTransportDomains:[
         ...(mountedFlight?['mountain']:[]),
         ...(mountedGoalB?['sky','weiyang-hub']:[]),

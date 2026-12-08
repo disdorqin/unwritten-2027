@@ -64,7 +64,7 @@ export function createMountedSpaceMissionRuntime(port:MountedSpaceMissionPort):M
    const b=s.arena.mission.battle,f=s.arena.flight;
    // Reducer state and journal stay server-side. Public projection is scoped
    // to the owner, never conveys capture/reward permission.
-   return {domainId:s.domainId,domainRevision:s.domainRevision,missionId:s.identity.header.missionId,shipId:s.identity.header.shipId,inputSequence:s.inputSequence,hostTick:f.tick,missionTick:b.tick,outcome:b.outcome,role:f.role,fuel:f.fuel,body:f.body,actors:b.actors.map(a=>({id:a.id,role:a.role,team:a.team,position:a.position,orientation:a.orientation,shield:a.shield,hull:a.hull})),bolts:b.bolts.map(a=>({id:a.id,position:a.position,velocity:a.velocity,team:a.team})),wave:b.wave};
+   return {domainId:s.domainId,domainRevision:s.domainRevision,missionId:s.identity.header.missionId,shipId:s.identity.header.shipId,generation:s.identity.generation,departureEventId:s.identity.departureEventId,inputSequence:s.inputSequence,hostTick:f.tick,missionTick:b.tick,outcome:b.outcome,role:f.role,fuel:f.fuel,body:f.body,actors:b.actors.map(a=>({id:a.id,role:a.role,team:a.team,position:a.position,orientation:a.orientation,shield:a.shield,hull:a.hull})),bolts:b.bolts.map(a=>({id:a.id,position:a.position,velocity:a.velocity,team:a.team})),wave:b.wave};
   },
   disconnect(id:string){inputs.delete(id);}
  };

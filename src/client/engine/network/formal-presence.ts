@@ -45,6 +45,8 @@ import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
 import { createCableTransportBridge } from './cable-transport-bridge';
 import {createTownEnvironmentBridge} from './town-environment-bridge';
 import {createZodiacActivityBridge,type ZodiacIntent} from './zodiac-activity-bridge';
+import {createSpaceMissionBridge,isSpaceMissionAction,type SpaceMissionPresentation} from './space-mission-bridge';
+import type {SpaceMissionPilot} from '../../../presence/mounted-space-mission';
 import { createUndergroundMotionBridge } from './underground-motion-bridge';
 import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../shared/underground-protected-wire';
 import { sameWinchOffer,type WinchOffer } from './underground-winch-wire';
@@ -120,6 +122,8 @@ export interface FormalPresenceOptions {
   allowFirstShaftWinch?(offer:WinchOffer):boolean;
   /** Host must verify the actual mounted activity and current grounded foot. */
   allowZodiacAction?(intent:ZodiacIntent):boolean;
+  /** Exact admitted PC ship/scene lease; absence denies mission controls. */
+  allowSpaceMissionControl?(state:SpaceMissionPresentation):boolean;
 }
 
 export interface WebSocketLike {
@@ -163,6 +167,7 @@ export class FormalPresenceClient {
   private readonly undergroundMotion:ReturnType<typeof createUndergroundMotionBridge>;
   private readonly environment:ReturnType<typeof createTownEnvironmentBridge>;
   private readonly zodiac:ReturnType<typeof createZodiacActivityBridge>;
+  private readonly spaceMission:ReturnType<typeof createSpaceMissionBridge>;
 
   private status: PresenceStatus = 'idle';
   private socket: WebSocketLike | undefined;
@@ -222,6 +227,7 @@ export class FormalPresenceClient {
     this.now = options.now ?? (() => performance.now());
     this.environment=createTownEnvironmentBridge(this.now,message=>this.sendEvent(message));
     this.zodiac=createZodiacActivityBridge(this.now);
+    this.spaceMission=createSpaceMissionBridge(this.now);
     this.visibility = options.visibility ?? (() => document.visibilityState);
     this.knownDomains = options.knownDomains ?? new Set([defaultDomain]);
     this.guestHandshake = createPersistentGuestHandshake(this.fetchImpl as typeof fetch);
@@ -282,12 +288,25 @@ export class FormalPresenceClient {
   transferPending(): number { return this.transfer.pending(); }
   get legacyTransportState() { return this.legacyTransport.snapshot(); }
   get cableRideState(){return this.cable.snapshot();}
-  get legacyTransportLocked(): boolean { return this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked(); }
-  get legacyTransportPresentation() { return this.cable.locked()?this.cable.presentation():this.legacyTransport.presentation(); }
-  get legacyTransportControlOwner() { return this.cable.locked()?undefined:this.legacyTransport.controlOwner(); }
-  get legacyTransportStreamPoint() { return this.cable.locked()?this.cable.streamPoint():this.legacyTransport.streamPoint(); }
-  get protectedArrival() { return this.cable.locked()?undefined:this.undergroundMotion.locked()?this.undergroundMotion.arrival():this.legacyTransport.arrival(); }
-  get undergroundProtectedTrip(){return this.cable.locked()||this.legacyTransport.locked()?undefined:this.undergroundMotion.presentation();}
+  get legacyTransportLocked(): boolean { return this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked(); }
+  get spaceMissionPresentation(){return this.spaceMission.read();}
+  get spaceMissionLocked(){return this.spaceMission.locked();}
+  controlSpaceMission(pilot:SpaceMissionPilot):boolean{
+    const s=this.spaceMission.read();if(!s||!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked()||this.options.allowSpaceMissionControl?.(s)!==true)return false;
+    if(this.poll?.inFlight)return false;
+    const sent=this.spaceMission.send(pilot,m=>this.sendEvent(m),true);
+    if(sent&&this.poll)void this.flushPoll(this.poll);return sent;
+  }
+  releaseSpaceMission():boolean{
+    if(!this.haveId)return false;
+    const sent=this.spaceMission.send(undefined,m=>this.sendEvent(m),false);
+    if(sent&&this.poll&&!this.poll.inFlight)void this.flushPoll(this.poll);return sent;
+  }
+  get legacyTransportPresentation() { return this.spaceMission.locked()?undefined:this.cable.locked()?this.cable.presentation():this.legacyTransport.presentation(); }
+  get legacyTransportControlOwner() { return this.spaceMission.locked()||this.cable.locked()?undefined:this.legacyTransport.controlOwner(); }
+  get legacyTransportStreamPoint() { return this.spaceMission.locked()?undefined:this.cable.locked()?this.cable.streamPoint():this.legacyTransport.streamPoint(); }
+  get protectedArrival() { return this.spaceMission.locked()||this.cable.locked()?undefined:this.undergroundMotion.locked()?this.undergroundMotion.arrival():this.legacyTransport.arrival(); }
+  get undergroundProtectedTrip(){return this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()?undefined:this.undergroundMotion.presentation();}
   get returnCabinPresentation(){return this.undergroundMotion.returnCabinPresentation();}
   get firstShaftPresentation(){return this.undergroundMotion.firstShaftPresentation();}
   get firstShaftWinchOffer(){return this.legacyTransportLocked?undefined:this.undergroundMotion.winchOffer();}
@@ -317,12 +336,12 @@ export class FormalPresenceClient {
     return this.undergroundMotion.request(offer,message=>this.sendEvent(message));
   }
   requestCableRide(action:CableRideAction,line:CableRideLine,cabin:CableRideCabin){
-    const allowed=this.haveId&&this.guestHandshake.mode()==='persistent'&&!this.transfer.pending()&&!this.legacyTransport.locked()&&!this.undergroundMotion.locked()&&this.options.allowCableRide?.(action,line,cabin)===true;
+    const allowed=this.haveId&&this.guestHandshake.mode()==='persistent'&&!this.transfer.pending()&&!this.spaceMission.locked()&&!this.legacyTransport.locked()&&!this.undergroundMotion.locked()&&this.options.allowCableRide?.(action,line,cabin)===true;
     const ready=allowed&&action==='board'&&!this.cable.locked()&&this.sendPose(0,true);
     return this.cable.request(action,line,cabin,allowed,ready);
   }
   requestLegacyTransport(action: LegacyTransportIntent): boolean {
-    if (!this.haveId || this.guestHandshake.mode() !== 'persistent' || this.transfer.pending() || this.cable.locked() || this.undergroundMotion.locked()) return false;
+    if (!this.haveId || this.guestHandshake.mode() !== 'persistent' || this.transfer.pending() || this.spaceMission.locked() || this.cable.locked() || this.undergroundMotion.locked()) return false;
     const allowed = this.options.allowLegacyTransport?.(action) === true;
     if (!allowed && action.intent.action !== 'release') return false;
     const sourcePoseReady = !this.legacyTransport.locked() && this.sendPose(0, true);
@@ -331,7 +350,7 @@ export class FormalPresenceClient {
     return this.legacyTransport.request(action, allowed, sourcePoseReady);
   }
   controlLegacyTransport(input: {pitch:number;turn:number;throttle:'off'|'cruise'|'full'}): boolean {
-    return this.haveId && !this.transfer.pending() && !this.cable.locked() && !this.undergroundMotion.locked()
+    return this.haveId && !this.transfer.pending() && !this.spaceMission.locked() && !this.cable.locked() && !this.undergroundMotion.locked()
       && this.legacyTransport.control(input, this.options.allowLegacyTransport?.('controls') === true);
   }
   releaseLegacyTransport(): boolean { return this.legacyTransport.release(); }
@@ -423,6 +442,7 @@ export class FormalPresenceClient {
   }
 
   close(): void {
+    this.releaseSpaceMission();
     this.releaseLegacyTransport();
     this.disposed = true;
     this.active = false;
@@ -434,6 +454,7 @@ export class FormalPresenceClient {
   private teardown(graceful: boolean): void {
     this.environment.disconnect();
     this.zodiac.disconnect();
+    this.spaceMission.disconnect();
     this.legacyTransport.disconnect();
     this.undergroundMotion.disconnect();
     this.cable.disconnect();
@@ -491,6 +512,7 @@ export class FormalPresenceClient {
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
         this.zodiac.join(this.domain,this.domainRevision);
+        this.spaceMission.join(this.domain,this.domainRevision,this.spaceMission.enabled(),false);
         this.cable.join(this.domain,this.domainRevision,this.cable.supported(),null);
         this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported);
         this.legacyTransport.join(this.domain, this.domainRevision, this.protectedTransportDomains.has(this.domain));
@@ -503,6 +525,12 @@ export class FormalPresenceClient {
         this.options.onWorldDomainTransferAccepted?.(reply);
       } else if (result && result.kind === 'rejected') {
         this.options.onRejection?.({ kind: 'world-domain-transfer-result', reason: result.reason });
+      }
+      return;
+    }
+    if(message.type==='event'&&message.kind==='space-mission-runtime'){
+      if(this.haveId&&this.guestHandshake.mode()==='persistent'&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined)&&this.spaceMission.receive(message)){
+        this.publishReady=false;if(this.poll)this.poll.pendingState=undefined;
       }
       return;
     }
@@ -658,6 +686,8 @@ export class FormalPresenceClient {
     this.haveId = true;
     this.environment.join(message);
     this.zodiac.join(this.domain,this.domainRevision);
+    this.spaceMission.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.spaceMissionSupported===true,message.spaceMissionActive===true);
+    if(this.spaceMission.locked())this.publishReady=false;
     this.undergroundMotionSupported=message.persistentGuest===true&&message.undergroundMotionSupported===true;
     this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported,true);
     if(this.cable.locked()||this.undergroundMotion.locked())this.publishReady=false;
@@ -794,6 +824,7 @@ export class FormalPresenceClient {
   sendEvent(bytes: string | Uint8Array): boolean {
     if (!this.haveId) return false;
     if (this.poll) {
+      if(isSpaceMissionAction(bytes))this.poll.outEvents=this.poll.outEvents.filter(e=>!isSpaceMissionAction(e));
       pushPollEvent(this.poll.outEvents, bytes);
       return true;
     }
@@ -951,8 +982,9 @@ export class FormalPresenceClient {
       if (this.poll !== channel) return;
       if (response.status === 401 || response.status === 410) {
         // Session recycled: replay safe events and re-join the room.
-        requeuePollEvents(channel.outEvents, retryablePollEvents(events));
-        channel.outEvents = retryablePollEvents(channel.outEvents);
+        requeuePollEvents(channel.outEvents, retryablePollEvents(events).filter(e=>!isSpaceMissionAction(e)));
+        channel.outEvents = retryablePollEvents(channel.outEvents).filter(e=>!isSpaceMissionAction(e));
+        this.spaceMission.disconnect();
         this.transfer.disconnect();
         channel.session = '';
         this.haveId = false;
@@ -972,8 +1004,8 @@ export class FormalPresenceClient {
       if (this.poll === channel && !this.feedPollMessages(payload)) throw new Error('invalid poll messages');
     } catch {
       if (this.poll === channel) {
-        requeuePollEvents(channel.outEvents, retryablePollEvents(events));
-        channel.outEvents = retryablePollEvents(channel.outEvents);
+        requeuePollEvents(channel.outEvents, retryablePollEvents(events).filter(e=>!isSpaceMissionAction(e)));
+        channel.outEvents = retryablePollEvents(channel.outEvents).filter(e=>!isSpaceMissionAction(e));
       }
     } finally { channel.inFlight = false; }
   }

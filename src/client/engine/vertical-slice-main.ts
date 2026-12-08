@@ -624,6 +624,7 @@ async function main(): Promise<void> {
     let winchPointer:number|undefined;
     const stopWinch=()=>{winchInput.stop();winchPointer=undefined;};
     const releaseProtectedControls = () => {
+      presence.releaseSpaceMission();
       stopWinch();
       const wasArmed=pilotInput.armed();pilotInput.disarm();
       if(!wasArmed)presence.releaseLegacyTransport();
