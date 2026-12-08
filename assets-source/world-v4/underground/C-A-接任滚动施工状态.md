@@ -229,4 +229,7 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 ### CF2 真实旧镇流送报告增量计数（2026-12-08）
 - DomainLoader在首次S staging结束计算walkableColliderCount，LOD复用同一S数组及计数，动态门仅原blocker-only同拓扑替换；reportChunk不再每次filter两遍全部碰撞体。hasTraversableChunkAt复用原WorldPartitionIndex的精确XY候选，仍要求同frame/room/layer、实际mounted和原S/实体阻挡判定，未改权限。原18实例36341 S固定源用真实sidecar SHA/bytes（Windows测试读取原LF）及假视觉容器挂载，旧全扫描逐项同账、LOD原S引用不变、原酒馆入口/错域/退域拒绝。2000轮旧两次filter纯扫描2119.814ms、新完整report 2.687ms；独立联合复跑2110.5931/2.2021ms。仅CPU诊断微基准（788.9x/958.4x），非GPU/实际帧率。联合110/110、tsc/diff通过；真实浏览器仍被R29残留阻塞。
 
+### CF2 公共容器驻留计数与退场防旧句柄（2026-12-08）
+- ContainerRegistry在原loaded/acquire/release/instantiate/dispose/unload/clear生命周期增量维护encoded bytes、unknown、leased containers/refs、live instances。unleased count/bytes仅作为idle真实集合的保守上界，能证明两cap均满足才跳过全扫描；否则完整原LRU/eligible条件保留，不改GPU decoded准入及纹理共享。旧entry退休后拒绝instantiate，禁止孤立旧V复活；拒负/非整数编码长度。原两个测试从直接注入私有Map改为调用实际load/acquire/instantiate，保原断言并增强clear零计数。冻结C94 796 assets/3533 placements + 1 unknown通过实际ContainerRegistry逻辑生命周期、真实PC Entity/假Asset decode，797 containers/3534 refs/3533 instances/13153880B，逐项同旧scan；物理alias、销毁/倒序释放、LRU、reset、stale、退出全0。2000次诊断三批旧39.8907/23.9542/25.738ms、新0.4375/0.1563/0.1863ms，中位138.15x（纯逻辑账、非实际GPU/FPS）。90/90、tsc/diff通过。真实浏览器仍待共享temp恢复。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。

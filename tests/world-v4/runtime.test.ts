@@ -500,22 +500,20 @@ test('A03 engine cleanup scope releases owned resources in reverse order once an
     'late registrations are released immediately after scope closure');
 });
 
-test('A33 ContainerRegistry.clear force-releases its own active leases, instances, and assets', () => {
+test('A33 ContainerRegistry.clear force-releases its own active leases, instances, and assets', async () => {
   let removed = 0;
   let unloaded = 0;
   let destroyed = 0;
-  const app = { assets: { remove: () => { removed++; } } } as unknown as Application;
+  let asset:Asset|undefined;
+  const app = { assets: { add:(a:Asset)=>{asset=a},load:()=>{},remove: () => { removed++; } } } as unknown as Application;
   const registry = new ContainerRegistry(app);
   const key = { assetId: 'owned', revision: 'r1', level: 0, uri: '/models/owned.glb' };
-  const keyId = loadKeyOf(key);
   const entity = new Entity('owned:visual');
   entity.destroy = () => { destroyed++; };
-  const entry: LoadedContainer = {
-    ...key,
-    key: keyId,
-    asset: { unload: () => { unloaded++; } } as unknown as Asset,
-    instantiate: () => entity,
-  };
+  const pending=registry.load(key);
+  Object.defineProperty(asset!, 'resource', {value:{instantiateRenderEntity:()=>entity},configurable:true});
+  asset!.unload=()=>{unloaded++};asset!.fire('load');
+  const entry=await pending;
 
 test('A35 Resource Timing records only the exact primary asset request and preserves opaque byte sizes', () => {
   const entries = [
@@ -529,46 +527,34 @@ test('A35 Resource Timing records only the exact primary asset request and prese
   assert.equal(matchAssetResourceTiming('/models/a.glb', 50, 70, entries), undefined,
     'stale unrelated Resource Timing entries cannot be attributed to a later load');
 });
-  const internals = registry as unknown as {
-    loaded: Map<string, LoadedContainer>;
-    leases: Map<string, number>;
-    instances: Map<string, Set<Entity>>;
-    lastUsed: Map<string, number>;
-  };
-  internals.loaded.set(keyId, entry);
-  internals.leases.set(keyId, 1);
-  internals.instances.set(keyId, new Set([entity]));
-  internals.lastUsed.set(keyId, 1);
-
+  assert.equal(registry.acquire(key),true);
+  assert.equal(entry.instantiate('owned:visual'),entity);
+  assert.equal(registry.residencyDiagnostics.liveInstances,1);
   registry.clear();
+  assert.deepEqual(registry.residencyDiagnostics,{loadedContainers:0,pendingLoads:0,leasedContainers:0,leaseReferences:0,liveInstances:0,encodedResourceBytes:0,unknownSizeContainers:0});
+  assert.throws(()=>entry.instantiate('retired'),LoadCancelledError);
   assert.equal(removed, 1, 'owned Asset is removed from PlayCanvas registry');
   assert.equal(unloaded, 1, 'owned GPU/container resource is unloaded');
   assert.equal(destroyed, 1, 'live placement entity is destroyed even while its old lease was held');
   assert.equal(registry.loadedCount, 0);
 });
 
-test('A34 ContainerRegistry evicts idle containers by encoded-byte LRU without evicting pinned entries', () => {
+test('A34 ContainerRegistry evicts idle containers by encoded-byte LRU without evicting pinned entries', async () => {
   const removed: unknown[] = [];
-  const app = { assets: { remove: (asset: Asset) => { removed.push(asset.id); } } } as unknown as Application;
+  const identities=new Map<number,string>();let asset:Asset|undefined;
+  const app = { assets: { add:(a:Asset)=>{asset=a},load:()=>{},remove: (a: Asset) => { removed.push(identities.get(a.id)); } } } as unknown as Application;
   const registry = new ContainerRegistry(app, 12, 5);
-  const internals = registry as unknown as {
-    loaded: Map<string, LoadedContainer>;
-    leases: Map<string, number>;
-    instances: Map<string, Set<Entity>>;
-    lastUsed: Map<string, number>;
-  };
-  const add = (assetId: string, byteLength: number, lease: number, stamp: number) => {
+  const add = async (assetId: string, byteLength: number) => {
     const key = { assetId, revision: 'r1', level: 0, uri: `/${assetId}.glb`, byteLength };
-    const id = loadKeyOf(key);
-    internals.loaded.set(id, { ...key, key: id, asset: { id, unload() {} } as unknown as Asset, instantiate: () => new Entity(assetId) });
-    internals.leases.set(id, lease);
-    internals.instances.set(id, new Set());
-    internals.lastUsed.set(id, stamp);
-    return key;
+    const pending=registry.load(key);
+    identities.set(asset!.id,loadKeyOf(key));
+    Object.defineProperty(asset!,'resource',{value:{instantiateRenderEntity:()=>new Entity(assetId)},configurable:true});
+    asset!.unload=()=>{};asset!.fire('load');await pending;
+    assert.equal(registry.acquire(key),true);return key;
   };
-  const pinned = add('pinned', 8, 1, 1);
-  const old = add('old-idle', 7, 1, 2);
-  const recent = add('recent-idle', 6, 1, 3);
+  const pinned = await add('pinned', 8);
+  const old = await add('old-idle', 7);
+  const recent = await add('recent-idle', 6);
   assert.equal(registry.loadedResourceBytes, 21);
   assert.equal(registry.unknownResourceSizeCount, 0);
   assert.deepEqual(registry.residencyDiagnostics, { loadedContainers: 3, pendingLoads: 0,
