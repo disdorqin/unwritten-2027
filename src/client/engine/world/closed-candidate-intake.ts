@@ -7,11 +7,12 @@ const minePin = { envelopeUri: '/models/world-v4/underground/runtime/c-p01-close
   envelopeSha256: '5f9194fa48f118aae437fc7df4ba916156abe01c88bb4866e0cc876f776479ce', selectionId:'c-p01-closed' };
 const stationPin='383117ef03361be7b9694ea718ec4759e1420b767c5552bf4ae753ef4df77bde';
 const exactStationPin='8b961ce4600aa9f6231216cbb0f28184d653121e20690640b0246cec10ae501c';
-export type ClosedPreparationId = 'd-p01-sky' | 'c-p01-closed' | 'd-p02-station' | 'd-p02-station-exact' | 'c-p01-hlod' | 'c-p01-hlod-meshopt' | 'c-p01-textures' | 'c-full-closed' | 'c-full-hlod-scale' | 'c-full-hlod-legacy' | 'd-p01-core-visual';
+export type ClosedPreparationId = 'd-p01-sky' | 'c-p01-closed' | 'd-p02-station' | 'd-p02-station-exact' | 'c-p01-hlod' | 'c-p01-hlod-meshopt' | 'c-p01-textures' | 'c-full-closed' | 'c-full-hlod-scale' | 'c-full-hlod-legacy' | 'd-p01-core-visual' | 'c-joined-host';
 export function closedPreparationId(value: string | null): ClosedPreparationId | undefined {
-  return value==='d-p01-sky'||value==='c-p01-closed'||value==='d-p02-station'||value==='d-p02-station-exact'||value==='c-p01-hlod'||value==='c-p01-hlod-meshopt'||value==='c-p01-textures'||value==='c-full-closed'||value==='c-full-hlod-scale'||value==='c-full-hlod-legacy'||value==='d-p01-core-visual'?value:undefined;
+  return value==='d-p01-sky'||value==='c-p01-closed'||value==='d-p02-station'||value==='d-p02-station-exact'||value==='c-p01-hlod'||value==='c-p01-hlod-meshopt'||value==='c-p01-textures'||value==='c-full-closed'||value==='c-full-hlod-scale'||value==='c-full-hlod-legacy'||value==='d-p01-core-visual'||value==='c-joined-host'?value:undefined;
 }
 export async function loadClosedPreparation(id: ClosedPreparationId, signal?: AbortSignal): Promise<CompiledRegistry> {
+  if(id==='c-joined-host')throw Error('joined host requires exact town budget and companion intake');
   if (id==='c-p01-closed'||id==='c-p01-hlod'||id==='c-p01-hlod-meshopt'||id==='c-p01-textures') return (await loadCandidateRegistry(minePin,{signal})).registry;
   const exactStation=id==='d-p02-station-exact';
   const station=id==='d-p02-station'||exactStation;

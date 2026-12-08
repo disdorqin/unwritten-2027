@@ -46,6 +46,7 @@ import { AdaptiveStreamingBudget, predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
 import { closedPreparationId, loadClosedPreparation, prepareClosedSelection } from './world/closed-candidate-intake';
 import {prepareClosedSkyCoreVisual} from './world/closed-sky-core-visual';
+import {loadJoinedHostIntake,prepareJoinedHost} from './world/d-joined-host-intake';
 import {createTownEnvironmentHost} from './world/town-environment-host';
 import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
 import {loadFullClosedHlod,prepareFullClosedHlod} from './world/closed-full-hlod-intake';
@@ -210,6 +211,8 @@ async function main(): Promise<void> {
     // the first decode. Legacy town resources are not in the shared pool.
     const textureDiagnostic=params.get('prepare')==='c-p01-textures';
     const fullDiagnostic=params.get('prepare')==='c-full-closed';
+    const joinedDiagnostic=params.get('prepare')==='c-joined-host';
+    const joinedIntake=joinedDiagnostic?await loadJoinedHostIntake(AbortSignal.timeout(30_000)):undefined;
     const fullHlodKind=params.get('prepare')==='c-full-hlod-scale'?'scale':params.get('prepare')==='c-full-hlod-legacy'?'legacy':undefined;
     let fullHlodSelection:Awaited<ReturnType<typeof loadFullClosedHlod>>|undefined;
     let fullSelection:Awaited<ReturnType<typeof loadFullClosedUnderground>>|undefined;
@@ -227,9 +230,10 @@ async function main(): Promise<void> {
       catch(error){textureError=String(error);}
     }
     const sharedSelection=fullHlodSelection??fullSelection??textureSelection;
-    const containers = new ContainerRegistry(host.app, sharedSelection?0:12, sharedSelection?0:64 * 1024 * 1024,
+    const containers = new ContainerRegistry(host.app, sharedSelection||joinedIntake?0:12, sharedSelection||joinedIntake?0:64 * 1024 * 1024,
       (task) => streaming.scheduleFrameTask(task));
     if(sharedSelection)containers.enableVerifiedTextureSharing(sharedSelection.envelope.resources);
+    if(joinedIntake)containers.enableVerifiedTextureSharing(joinedIntake.selection.resources);
     let deviceGeneration = 0;
     let deviceWasLost = false;
     let contextLost=false,disposed=false;
@@ -253,7 +257,8 @@ async function main(): Promise<void> {
       planner: new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 }),
       support,
       containers,
-      visualDependencies:sharedSelection?.visualDependencies,
+      visualDependencies:joinedIntake?.selection.visualDependencies??sharedSelection?.visualDependencies,
+      worksetBudget:joinedIntake?.budget,
       scheduleVisualInstance: (task) => streaming.scheduleFrameTask(task),
       resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
         backendGeneration: host.backend, deviceGeneration }),
@@ -263,9 +268,11 @@ async function main(): Promise<void> {
 
     // One PlayCanvas host indexes every currently manifested captured domain.
     // Authority remains per-domain/server; this only unifies legacy rendering.
-    const regRes = await fetch(`${sliceBase.replace(/\/$/, '')}/legacy-world.registry.json`);
-    if (!regRes.ok) throw new Error(`registry fetch -> HTTP ${regRes.status}`);
-    const registry = await regRes.json() as CompiledRegistry;
+    const registry:CompiledRegistry=joinedIntake?.town??await (async()=>{
+      const regRes = await fetch(`${sliceBase.replace(/\/$/, '')}/legacy-world.registry.json`);
+      if (!regRes.ok) throw new Error(`registry fetch -> HTTP ${regRes.status}`);
+      return await regRes.json() as CompiledRegistry;
+    })();
     // Candidate metadata is not a permission. On a mobile viewer never index
     // new PC-only space chunks or their V/S resource dependencies.
     if(!browserAllowsNewSpaceResources())registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
@@ -1170,6 +1177,14 @@ async function main(): Promise<void> {
       state.closedPreparation = {status:'preparing'};
       const endLoading = sampler.beginLoading();
       void (async () => {
+        if(joinedIntake){
+          const deadline=performance.now()+40_000;
+          while(!worldGroundReady||streamBusy||loader.report().chunks.filter(c=>c.domainId==='town'&&c.state==='mounted').length!==3){
+            controller.signal.throwIfAborted();if(performance.now()>=deadline)throw Error('pinned town source did not mount');await new Promise(r=>setTimeout(r,20));
+          }
+          const result=await prepareJoinedHost({app:host.app,loader,containers,support,intake:joinedIntake,signal:controller.signal});
+          state.closedPreparation={status:'prepared',result,residual:result.diagnostic.residual};return;
+        }
         if(preparationId==='d-p01-core-visual'){
           const result=await prepareClosedSkyCoreVisual(host.app,containers,support,controller.signal,{backendGeneration:host.backend,deviceGeneration});
           const residual=host.app.root.findByName('d-p01-original-core-diagnostic')?1:0;

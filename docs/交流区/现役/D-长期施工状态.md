@@ -246,3 +246,10 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 - `d-p02-exact-mesh-preparation.mjs` 复用C公共编译器及v2 obstacle/surface：原4个TLS GLB 38580三角、8 hab放置保留1273真实低位floor面、12原放置恢复，未改旧33及原资产；全8块45放置28资产，固定registry 43191B SHA `8b961ce4600aa9f6231216cbb0f28184d653121e20690640b0246cec10ae501c`。原28 sidecar共176320放置三角、1259真实面体碰撞采样、错域拒绝、28次fetch及零残留；篡改拒绝。1289 TS零诊断、server tsc、diff check通过。
 - 唯一实际WebGPU Host显式闭选端口、原Node WS：45/45放置、32 colliders（含20原mesh provider）、356 blockers、原crate阻挡/错域净空、60资源请求、town rev0、不准入、0残留、0页面/HTTP错误；移动端在新资源请求前拒绝，2/2浏览器测试通过。managed run `run-f72132cb402a4b6ebd2485bde584924e` PASS，证据 SHA `7efeb83f055d4ea7833537b32fdac1a976ee22d0589a41c179e4901c6f220084` / `59dc9f9ba06f1e33a56a599fa1536d766d8af63108ae7b5fc781b6407cfa3b85`，scratch_removed=true。第一次实际2/2通过但证据目录参数错误，`run-ca00a7d833fe44a38a7ac75eabbd65bb` 保留供受管回收，不绕过证据门。
 - 这是完整45放置首件闭选V/S，不是完整未央、四舰乘员合法贯通或真实PvE准入；继续独立解决公共旧源预算和原域入口缺口。
+
+## 2026-12-08 D-A02 同一实际Host四开口联合资源账
+- 正常合入 C `10ad30746`（含 `a2a356f4d`，merge `6f6d221f3`），消费选定分区219 rooms/188 portals/8 unresolved及原伴随资源生命周期，未另建loader。
+- 原旧legacy完整replay发现北岭middle-station摘要不一致（LF/CRLF均无法重现）；其余36/37摘要匹配LF。严格隔离模式仅复现3 town块18资产全部历史传递摘要及放置，不改变旧入口/registry/文件。新镇预算registry 24368B SHA `9238db70072e14d448b38842cbf8a111426ec4514f0396089e0cde0fee28aee5`，49,432,840 V / 4,186,180 S bytes；预算采用原镇上界+C原32MiB/8MiB目标（非实际VRAM），未知字节仍拒绝。正式全域旧源预算仍需公共owner确认北岭及其余旧域选择。
+- WebGPU实际唯一Host+原Node WS，原访客在town rev0；C94块/3584放置/1835资源索引，四选定owner 175放置、17 colliders/474 blockers、4原source companion同时挂载。四段隔离LocalWalkSim输入路线2665帧/332.382369m/3348支撑采样/零阻挡；预算57,128,952 V / 4,489,102 S、11租约；workset释放后精确恢复原镇49,432,840 V /4,186,180 S、3租约，地下0残留、纹理0引用、0页面/HTTP错误。
+- `run-8795116c0eb94b948b4d5716a21112c7` PASS、证据 SHA `f09dfc344c17f6481885119dc155f03ffa98b1ac9dd6c530dd9e3ec42bbf8518`，scratch_removed=true。D pinned16组合/新镇摘要/45站资源联合3/3、1295TS零诊断、server tsc与diff通过。原直接Node测试缺本地PC包；复用B冻结2.24.3路径挂钩复验D pinned通过。C自身raw测试未冒充此处通过，实际浏览器已消费新分区和lifecycle。
+- 真实资源同宿主阻塞解除（四开口），仍是显式preparation-only：合法入口、原域生产owner替换、玩家完整转场与返程不能据此认定完成。

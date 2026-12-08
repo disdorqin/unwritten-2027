@@ -7,6 +7,7 @@ import { createDP02ClosedPreparation } from '../src/server/d-p02-closed-preparat
 import { createDP02ExactMeshPreparation } from '../src/server/d-p02-exact-mesh-preparation.mjs';
 import { createCP01PinnedJson,createCFullPinnedJson,createOriginalPolicyPinnedJson } from '../src/server/c-p01-pinned-json.mjs';
 import { createCJoinedPinnedJson } from '../src/server/c-joined-pinned-json.mjs';
+import { createLegacyBudgetPreparation } from '../src/server/d-legacy-budget-preparation.mjs';
 import { loadFullDoorCatalogue } from '../src/server/c-full-door-catalogue.js';
 import { startPresence } from '../src/presence/start.js';
 import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
@@ -42,6 +43,7 @@ const cP01Json = modelsRoot ? createCP01PinnedJson(modelsRoot,true) : undefined;
 const originalPolicyJson = prepareEnabled ? createOriginalPolicyPinnedJson(assetRoot) : undefined;
 const cJoinedEnabled = process.env.UW4_CANDIDATE_JOINED==='on';
 if(cJoinedEnabled&&(!modelsRoot||!preparationOnly))throw Error('Joined aperture resources require explicit isolated preparation-only mode');
+const joinedTown=cJoinedEnabled?createLegacyBudgetPreparation(projectRoot,ledger):undefined;
 const cFullJson = modelsRoot&&(process.env.UW4_CANDIDATE_FULL==='on'||cJoinedEnabled) ? (cJoinedEnabled?createCJoinedPinnedJson(modelsRoot):createCFullPinnedJson(modelsRoot)) : undefined;
 // Verify the fixed dynamic leaf identities and their continuous occupancy
 // envelopes before exposing the full closed selection. Still no action grant.
@@ -71,7 +73,7 @@ const server = await startPresence((req, res) => {
     res.writeHead(200, {'content-type':'application/json','cache-control':'no-store','content-length':dP02.bytes.length});
     res.end(req.method === 'HEAD' ? undefined : dP02.bytes);return;
   }
-  const canonical = (pathname==='/__uw4/prepare/d-p02-station-exact'?dP02Exact?.bytes:dP02Exact?.sourceBytes.get(pathname))??originalPolicyJson?.get(pathname)??cFullJson?.get(pathname)??cP01Json?.get(pathname);
+  const canonical = (pathname==='/__uw4/prepare/d-p02-station-exact'?dP02Exact?.bytes:dP02Exact?.sourceBytes.get(pathname))??(pathname==='/__uw4/prepare/legacy-town-budget'?joinedTown?.bytes:joinedTown?.sourceBytes.get(pathname))??originalPolicyJson?.get(pathname)??cFullJson?.get(pathname)??cP01Json?.get(pathname);
   if (canonical) {
     res.writeHead(200, {'content-type':'application/json', 'cache-control':'no-store', 'content-length':canonical.length});
     res.end(req.method === 'HEAD' ? undefined : canonical);
