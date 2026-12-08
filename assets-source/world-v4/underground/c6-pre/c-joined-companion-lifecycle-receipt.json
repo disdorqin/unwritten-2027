@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "run": "run-95d28b3616444c3896dc774eb03c341e",
+  "renderer": "SwiftShader WebGL2",
+  "worksetHandle": "actual DomainLoader-issued frozen handle only",
+  "sameIdsForgedHandleDenied": true,
+  "wrongOwnerDenied": true,
+  "duplicateDenied": true,
+  "lateOwnerRetirementDenied": true,
+  "externalCancel": true,
+  "automaticWorksetRelease": true,
+  "reentryModes": [
+    "exit",
+    "device-lifecycle-cancel",
+    "release",
+    "exit",
+    "release"
+  ],
+  "reentries": 5,
+  "frames": 2665,
+  "metres": 332.38236870098285,
+  "samples": 3348,
+  "blocked": 0,
+  "after": 0,
+  "regression": 92,
+  "scratchRemoved": true,
+  "scope": "Isolated review lifecycle, not formal authority. Device lifecycle cancellation and generation bump, not a new physical WebGL context loss test. Previously certified context loss evidence retained."
+}

@@ -253,6 +253,8 @@ export class DomainLoader {
   private domainGeneration = 0;
   private readonly preparingChunks = new Map<string, symbol>();
   private readonly worksetReleases = new Map<symbol, () => void>();
+  private readonly worksetCompanions=new WeakMap<PreparedWorkset,Set<()=>void>>();
+  private readonly scopedCompanions=new Map<string,Set<()=>void>>();
   private updateInFlight?: Promise<DomainLoadReport>;
   private visualRecovery?: {controller:AbortController;promise:Promise<ChunkRuntime[]>};
 
@@ -540,12 +542,15 @@ export class DomainLoader {
     const generations = new Map<string, number>();
     const fresh = new Set<string>();
     let released = false, committed = false;
+    const companions=new Set<()=>void>();
     for (const id of ids) this.preparingChunks.set(id, owner);
     const release = () => {
       if (released) return;
       released = true;
       signal?.removeEventListener('abort', release);
       this.worksetReleases.delete(owner);
+      // Scoped review V/S is subordinate to the actual prepared workset.
+      for(const retire of [...companions])retire();companions.clear();
       for (const id of ids) {
         if (this.preparingChunks.get(id) !== owner) continue;
         this.preparingChunks.delete(id);
@@ -582,7 +587,8 @@ export class DomainLoader {
         } else generations.set(id,slot.generation);
       }
       if (!ready()) throw new Error('workset superseded');
-      return {chunkIds:ids,ready,query,commit:foot=>{if(!query(foot))return false;for(const id of ids)this.slots.get(id)?.mounted?.reservation?.setPredicted(false);committed=true;return true;},release};
+      const handle:PreparedWorkset={chunkIds:ids,ready,query,commit:foot=>{if(!query(foot))return false;for(const id of ids)this.slots.get(id)?.mounted?.reservation?.setPredicted(false);committed=true;return true;},release};
+      this.worksetCompanions.set(handle,companions);return Object.freeze(handle);
     } catch (error) { release(); throw error; }
   }
 
@@ -758,7 +764,11 @@ export class DomainLoader {
     return promise;
   }
   /** Host may call on device loss or teardown to interrupt an old epoch. */
-  cancelVisualRecovery():void{this.visualRecovery?.controller.abort()}
+  cancelVisualRecovery():void{this.visualRecovery?.controller.abort();
+    // A scoped review cannot survive a graphics identity change as an
+    // untracked visual. Retire its workset and require explicit reprepare.
+    for(const id of [...this.scopedCompanions.keys()])this.unmountChunk(id);
+  }
 
   /** Build everything off-scene. Any failure aborts the whole tier. */
   private async buildTier(slot: ChunkSlot, staged: StagedTier, signal: AbortSignal, generation: number): Promise<void> {
@@ -896,6 +906,21 @@ export class DomainLoader {
   }
   private imageBudgetResources(key:LoadKey):WorksetResource[]{
     return (key.verifiedPins??[]).filter(p=>p.uri.endsWith('.png')).map(p=>({kind:'V',key:JSON.stringify(['encoded-image',p.uri,p.sha256]),bytes:p.bytes}));
+  }
+  /** Track detached and active scoped review resources before starting I/O.
+   * Explicit owner retirement cancels pending loads as well as active V/S. */
+  trackScopedCompanion(chunkId:string,retire:()=>void):()=>void{
+    if(!this.slots.has(chunkId))throw Error('scoped companion owner not indexed');
+    let callbacks=this.scopedCompanions.get(chunkId);
+    if(!callbacks){callbacks=new Set();this.scopedCompanions.set(chunkId,callbacks)}
+    callbacks.add(retire);
+    return ()=>{callbacks!.delete(retire);if(!callbacks!.size&&this.scopedCompanions.get(chunkId)===callbacks)this.scopedCompanions.delete(chunkId)};
+  }
+  /** Reject foreign or fabricated workset handles even if their IDs match. */
+  bindScopedCompanionWorkset(chunkId:string,workset:PreparedWorkset,retire:()=>void):()=>void{
+    const callbacks=this.worksetCompanions.get(workset);
+    if(!callbacks||!workset.ready()||!workset.chunkIds.includes(chunkId)||!this.scopedCompanions.get(chunkId)?.has(retire))throw Error('scoped companion owner not ready');
+    callbacks.add(retire);return ()=>callbacks.delete(retire);
   }
   /** Reviewed source companion uses the SAME encoded V/S admission ledger
    * as the candidate owner. Caller owns its explicit detached/active lease.
@@ -1113,6 +1138,7 @@ export class DomainLoader {
       this.preparingChunks.delete(chunkId);
       this.worksetReleases.get(owner)?.();
     }
+    for(const retire of [...(this.scopedCompanions.get(chunkId)??[])])retire();
     slot.inFlight?.abort();
     slot.generation++;
     if (slot.mounted) {

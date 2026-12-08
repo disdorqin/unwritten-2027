@@ -72,22 +72,26 @@ type Source=Awaited<ReturnType<typeof loadJoinedUndergroundSelection>>['oldSourc
  * Explicit isolated activation requires the matching prepared owner workset;
  * there is deliberately no production cutover or permission API here. */
 export async function prepareJoinedApertureSource(o:{source:Source;app:Application;loader:DomainLoader;containers:ContainerRegistry;support:SupportIndex;signal:AbortSignal}){
- const {source,signal}=o,p=source.visual;
- signal.throwIfAborted();
+ const {source,signal:external}=o,p=source.visual;
+ external.throwIfAborted();
+ const controller=new AbortController(),signal=controller.signal;
+ const generation=o.containers.currentGeneration;
  const key:LoadKey={assetId:'review:joined-original:'+source.group,revision:p.sha256,uri:p.uri,byteLength:p.bytes,contentHash:p.sha256,verifiedPins:[p]};
  const reservation=o.loader.reserveScopedCompanion(source.ownerChunk,key,source.supportPin);
- let entry:LoadedContainer|undefined,entity:Entity|undefined,acquired=false,released=false,releaseS:(()=>void)|undefined;
- const release=()=>{if(released)return;released=true;signal.removeEventListener('abort',release);releaseS?.();if(entry&&entity)o.containers.disposeInstance(entry,entity);if(acquired)o.containers.release(key);if(entry)o.containers.unload(key);reservation.release()};
- signal.addEventListener('abort',release,{once:true});
+ let entry:LoadedContainer|undefined,entity:Entity|undefined,acquired=false,released=false,releaseS:(()=>void)|undefined,untrack:(()=>void)|undefined,unbind:(()=>void)|undefined;
+ const release=()=>{if(released)return;released=true;external.removeEventListener('abort',release);controller.abort();unbind?.();untrack?.();releaseS?.();if(entry&&entity)o.containers.disposeInstance(entry,entity);if(acquired)o.containers.release(key);if(entry)o.containers.unload(key);reservation.release()};
  try{
-  entry=await o.containers.load(key,{signal,generation:o.containers.currentGeneration});
+  untrack=o.loader.trackScopedCompanion(source.ownerChunk,release);
+  external.addEventListener('abort',release,{once:true});external.throwIfAborted();
+  entry=await o.containers.load(key,{signal,generation});
   if(released||signal.aborted){o.containers.unload(key);throw Error('scoped companion cancelled')}
   if(!o.containers.acquire(key))throw Error('scoped companion V lease unavailable');acquired=true;
   entity=entry.instantiate('joined-original-'+source.group);entity.enabled=false;
   signal.throwIfAborted();
   const activateIsolatedReview=(workset:PreparedWorkset)=>{
-   if(released||releaseS||entity!.parent||!workset.ready()||!workset.chunkIds.includes(source.ownerChunk))throw Error('scoped companion owner not ready');
+   if(released||releaseS||entity!.parent||generation!==o.containers.currentGeneration)throw Error('scoped companion owner not ready');
    signal.throwIfAborted();
+   unbind=o.loader.bindScopedCompanionWorkset(source.ownerChunk,workset,release);
    try{releaseS=source.lease(o.support);o.app.root.addChild(entity!);entity!.enabled=true}
    catch(e){release();throw e}
   };

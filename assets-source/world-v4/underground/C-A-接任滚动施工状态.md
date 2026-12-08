@@ -153,4 +153,7 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 ### C-A02/C-A04 四开专用3D分区（2026-12-08最终轮）
 新增 loadJoinedUndergroundPartition(selection)：复用固定closed-v3及各实际S sidecar、选中owner transform/双侧固定link，16组合逐个构建，旧209房室及178门户逐字节对象不变；四开增10实际连接廊S体积及10内部/新mouth portal=219/188，旧4未解析+新4原侧owner frontier仍拒绝。旧mouth原recipe实际位置/大小、dogleg 6原portal坐标独立核对，真实S采样及域/高度隔离、坏S/取消拒绝2/2。D无需新增静态JSON白名单（已消费closed-v3、open S）；唯一Host应在索引前await loadJoinedUndergroundPartition(joined)并indexPartition，不能叠加closed-v3。真实WebGL2全94四开回归 run-13fd82aa5f6b443cb21cfc9bce883f7a：3584 V/9166 S、94实际可见帧、14旧支撑区/13原门状态/10新区全部通过，预算peak7971185B、GPU估算30898140B、退出0，scratch_removed=true。详c-joined-partition-receipt.json。非授权、旧侧完整owner事务仍由D实际Host完成。
 
+### C-A02/C-A04 旧侧companion工作集所有权及退场（最终轮）
+公共DomainLoader trackScopedCompanion/bindScopedCompanionWorkset，真实冻结工作集句柄WeakMap绑定，伪造同IDs/错owner拒绝。预加载在真实owner退域前跟踪，内部AbortController取消最后消费者；workset.release、owner unmount/exit、device lifecycle cancel自动清理旧侧V/S和共同预算，迟到不能复活。仅隔离review lifetime，正式Host旧owner事务独立。实际WebGL2 run-95d28b3616444c3896dc774eb03c341e 四处同宿主332.382m/2665帧/3348脚位零阻；5次重新进入（退域/设备代际取消/释放/退域/释放），每轮资源0；伪同ID、重复、错误owner、迟到退域、外部取消/预算拒绝均PASS。公共92/92、tsc PASS，scratch_removed=true。设备代际取消不是新增物理context loss认证，原真实device loss证据仍保留。详c-joined-companion-lifecycle-receipt.json。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
