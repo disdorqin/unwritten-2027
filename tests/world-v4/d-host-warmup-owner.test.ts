@@ -20,6 +20,12 @@ test('device/authority generation invalidation retires exactly its own lease and
  assert(start());generation++;jobs[2]!.reject(Error('obsolete'));await flush();assert.deepEqual(errors,[]);assert.equal(owner.pending(),false);
  assert(start());jobs[3]!.reject(Error('live failure'));await flush();assert.equal(errors.length,1);assert.equal(ends,loads);assert.equal(cancels,1);
 });
+test('native cancellation and diagnostic callback failures retire their own loading leases',async()=>{
+ let releases=0,errors=0,finish!:(v:number)=>void;
+ const o=createHostWarmupOwner({beginLoading:()=>()=>{releases++},start:()=>new Promise<number>(r=>{finish=r}),cancelNative:()=>{throw Error('driver fault')},accept:()=>{throw Error('diagnostic fault')},error:()=>{errors++}});
+ assert(o.start(()=>true));const stale=finish;assert.doesNotThrow(o.cancel);assert.equal(releases,1);assert.equal(errors,1);
+ assert(o.start(()=>true));stale(1);finish(2);await flush();assert.equal(releases,2);assert.equal(errors,2);assert(!o.pending());
+});
 test('actual RenderPipeline ordinary cancellation restores render policy, then retries one native frame',async()=>{
  const listeners=new Map<string,()=>void>();
  const app={autoRender:true,renderNextFrame:false,stats:{cpuRenderTime:2.75,drawCallCount:12},graphicsDevice:{renderer:'test-gpu'},scene:{clusteredLightingEnabled:false,lighting:{shadowsEnabled:false},ambientLight:{},exposure:1},on:(k:string,f:()=>void)=>listeners.set(k,f),off:(k:string,f:()=>void)=>{if(listeners.get(k)===f)listeners.delete(k)}} as unknown as Application;

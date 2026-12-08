@@ -12,7 +12,9 @@ export function createHostWarmupOwner<T>(o:{
  function cancel(){
   const task=active;if(!task)return;
   active=undefined;
-  try{o.cancelNative()}finally{task.end()}
+  // A driver/observer cancellation fault must not abort the Host's device
+  // loss, visibility, or authority recovery handler.
+  try{o.cancelNative()}catch(error){o.error(error)}finally{task.end()}
  }
  function start(current:()=>boolean){
   if(active||!current())return false;
@@ -22,7 +24,7 @@ export function createHostWarmupOwner<T>(o:{
    active=undefined;task.end();return current();
   };
   try{
-   void o.start().then(value=>{if(settle())o.accept(value)},error=>{if(settle())o.error(error)});
+   void o.start().then(value=>{if(settle())try{o.accept(value)}catch(error){o.error(error)}},error=>{if(settle())o.error(error)});
   }catch(error){if(settle())o.error(error)}
   return true;
  }
