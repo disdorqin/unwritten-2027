@@ -1,6 +1,6 @@
 # C｜4.0 休假前逐项验收账（2026-12-08，C职责范围）
 
-以现役收工令及两份长期池固定 Git 对象 `212aba2d3` 为准。C功能证据截止 `ee61b9ae39796c5ff800ca19f34336549feadc47`（当时本地提交，TLS推送失败须复核远端），D仅只读观察本地固定提交 `e3add87139b4ac7a238ea3e407006ed0c4e0f0bc`；非正式四线固定release。Q1=`c71d1549a3034087df9352ad4adb532ecdde3fa6`，Q2=`79f11ed6c321560b22bd7ee52380b43195b4546d`。AB原冻结 `9bcb18760` 保留。C未修改D/朋友独占文件、integration/release、生产存档或真实权限。所有证据源为Git提交、C接任滚动状态/c6-pre实测凭据、D固定长期状态与D-FINAL-HANDOFF、朋友固定长期状态；D和Q证据为只读交付观察，不冒称C独立复跑。VERIFIED仅限列出的本任务实际范围，绝不把纯计算/独立资源签成实游；PARTIAL为有实际子门证据但未闭合，BLOCKED为已知真实缺口/联合依赖，HOLD为不得开放/发布。不得删除原任务或以此文件授予准入。
+以现役收工令及两份长期池固定 Git 对象 `212aba2d3` 为准。C功能证据更新至已推送 `623ce06f9`，D原实游只读固定 `e3add87139b4ac7a238ea3e407006ed0c4e0f0bc`（增量 `7a6a86527` 为只读候选/阻塞证据，不扩大实游结论）；非正式四线固定release。Q1=`c71d1549a3034087df9352ad4adb532ecdde3fa6`，Q2=`79f11ed6c321560b22bd7ee52380b43195b4546d`。AB原冻结 `9bcb18760` 保留。C未修改D/朋友独占文件、integration/release、生产存档或真实权限。所有证据源为Git提交、C接任滚动状态/c6-pre实测凭据、D固定长期状态与D-FINAL-HANDOFF、朋友固定长期状态；D和Q证据为只读交付观察，不冒称C独立复跑。VERIFIED仅限列出的本任务实际范围，绝不把纯计算/独立资源签成实游；PARTIAL为有实际子门证据但未闭合，BLOCKED为已知真实缺口/联合依赖，HOLD为不得开放/发布。不得删除原任务或以此文件授予准入。
 
 ## AB 61项
 
@@ -9,7 +9,7 @@
 |A01|VERIFIED|C|4d256330c、020c18923、0d8461b5b：原树、在飞文件、固定祖先和30/30 Q1资源核验|工作树/收件范围；最终冻结另见A85|
 |A02|PARTIAL|C/Q1|927ee62bb；Q1 c71d1549a，39旧资产、12块6域、7块23资产精确预算；19+11固定收件|旧760源可达闭包未逐域落地；14项S未解析，完整旧地图分母待实物账|
 |A03|PARTIAL|D|30de2af0d、92bac7b5b、e3add8713；原唯一实际候选Host、Node和旧入口保留|全域入口和最终回滚未验|
-|A11|PARTIAL|C|d9ec6fb8d、7ec378658、e88b0273e、387074394：精确S、真实旋转踏面、两原坡、94块286路线|旧坡四接收侧0/4在当前局部owner，旧整域/山体/晶洞接续|
+|A11|PARTIAL|C|d9ec6fb8d、7ec378658、e88b0273e、387074394：精确S、真实旋转踏面、两原坡、94块286路线；623ce06f9原前山229581精确S格，6196原路采样|旧坡四接收侧0/4在当前局部owner；前山S候选未与V/全部障碍接入Host，旧整域/山体/晶洞接续|
 |A12|PARTIAL|C|e2c8a028e：50源1184放置；精确障碍 provider|D实际源语义及连续扫掠、旧坑/山实体覆盖|
 |A13|PARTIAL|C|a469a527b 59 BSP；4c13ad88b model5局部货梯|model6/7及上下客、机库/泊位正式scope|
 |A14|PARTIAL|C/D|C25门、D六门v2、4c13ad88b货梯；当前LocalWalkSim两住宅实走|实际门/交通占用及服务器联锁未全接；保关闭|
@@ -23,26 +23,26 @@
 |A25|PARTIAL|D|e3add8713实际键盘/模拟触屏及双访客酒馆回环|所有环境、真实手机及运输/驾驶owner|
 |A26|PARTIAL|C/D|927ab0da3、3a77854c7、77e173252、7efae019a、e88b0273e；D首落/返程25s语义|原真实乘车/井/缆车/铁路/雪翼/驾驶及权威，非夹具|
 |A27|PARTIAL|D|D e645642f4 65拒503、持久重连、旧wire保留|全域旧存档回滚、真实正式快照；生产数据禁止触碰|
-|A31|PARTIAL|C|a2a356f4d 219/188/8；观测与滞回commit分离|天空/未央/空间3D全部实际Host索引|
-|A32|PARTIAL|C/D|10ad30746、4d256330c双工作集及预测独立预算|全域V/S/P/N分层、D真实网络owner和转场|
+|A31|PARTIAL|C|a2a356f4d 219/188/8；观测与滞回commit分离；b1a1780ea提交直接原registry键查询，不改滞回|天空/未央/空间3D全部实际Host索引|
+|A32|PARTIAL|C/D|10ad30746、4d256330c双工作集及预测独立预算；b1a1780ea精确增量V/S/P，5000差分、94块租约计数同旧|全域V/S/P/N分层、D真实网络owner和转场|
 |A33|VERIFIED|C|ee61b9ae3 88/88；run-a80ee1c...实际GLB合并消费者取消、代际、device restore、零退场|公共组件范围；全Host长跑另A84|
-|A34|PARTIAL|C|ce181d6a1、435a74b2e、ee61b9ae3；物理键、编码LRU、容器GPU估算、纹理108→15|异步原生解码峰值、GPU真分配、统一全部资源预算|
+|A34|PARTIAL|C|ce181d6a1、435a74b2e、ee61b9ae3；物理键、编码LRU、容器GPU估算、纹理108→15；b1a1780ea真实94块清单V/S/P精确引用账|异步原生解码峰值、GPU真分配、统一全部资源预算|
 |A35|PARTIAL|C|ee61b9ae3 verified GLB原生dispatch回到同一BudgetQueue，实际browser取消/下一次drain，88/88|异步原生decode/upload回调不可抢占；阶段耗时仅实测wall/CPU，不签所有帧红线|
 |A36|PARTIAL|C|C17/R7单Worker+IDB损坏重建；旧镇原1m地形真实Vite Worker/IDB逐字节一致、取消PASS（c-cf2-town-terrain-worker-receipt）；固定GLB/PNG闭包|所有域HTTP immutable及移动实测、CPU/GPU资源闭包|
 |A37|PARTIAL|C/Q2|787c9ce5c、d2eb93dfb，真实HLOD 100+15及P01 12/13，Meshopt 1919→807、字节闭包；C17真实跨面|实际Host SSE/PVS、远舰/跨区；保失败父件|
 |A38|PARTIAL|C/D|a2a356f4d、C17现有policy|未央门/梯PVS、天空岛图与全部旧域的同一调度|
 |A39|PARTIAL|C|既有adaptive-budget和可见性回归、ee61b9ae3取消保源；真实硬件局部|手机质量档与正式Host失焦恢复/正常帧红线|
 |A41|PARTIAL|C/Q2|14177c238、73d4822ab、e03d752b9：同帧draw、native GL/WG、phase分离|GPU异步配对未得则null，真实输入/显示响应与全宿主采样|
-|A42|PARTIAL|C/Q2/D|73d4822ab、e03d752b9：矿井三视角两后端真program/pipeline；D e3add8713 5/5,63/63 draw提交|WebGPU首次证据636.5ms（帧结束后582ms）；实际全域加载盖层、冷首转<=100ms未签|
+|A42|PARTIAL|C/Q2/D|73d4822ab、e03d752b9：矿井三视角两后端真program/pipeline；D e3add8713 5/5,63/63 draw提交；0db4bf526消费Q2新分批预热与GPU排空候选|WebGPU首次证据636.5ms（帧结束后582ms）；分批候选真实GPU受临时目录准入阻塞，实际全域加载盖层、冷首转<=100ms未签|
 |A43|PARTIAL|C/Q2/D|18f82ab80、D92bac7b5b：酒馆31→6原生合批、8像素SHA相同，实际Host启用；矿井HLOD/Meshopt|森林固定Q2包尚未正式选择，勇士城/矿井/天空/未央大场景优化未完|
 |A44|PARTIAL|C/Q2|73d4822ab真实Q2 UV2线性贴图，像素回归及原材质恢复|全部C/D烘焙和旧环境/天气/动态材质实际接入|
 |A45|PARTIAL|C/Q2|ee61b9ae3 真GLB/PNG精确pin、108→15纹理、像素及恢复；真实Meshopt decoder|完整Host、首次上传与实际GPU带宽；未验KTX2保PNG|
-|A46|PARTIAL|C/Q2|73d4822ab exact-rank scenario、e03d752b9 native frame timing、ee61b9ae3 bounded stage记录|同Host完整stage/GPU/RTT配对与诊断开销|
+|A46|PARTIAL|C/Q2|73d4822ab exact-rank scenario、e03d752b9 native frame timing、ee61b9ae3 bounded stage记录；f20b5b44d真实36341S诊断计数O(1)微基准2913x|同Host完整stage/GPU/RTT配对与诊断开销；微基准不是整游FPS|
 |A47|PARTIAL|D/Q2|79f11ed6c 本地匿名/限流/白名单候选，RUM off|真实同源接收开销与长跑；未授权线上，默认关|
 |A48|PARTIAL|C/D|73d4822ab、18f82ab80保原材质与像素|所有环境状态/雪水/舷窗/透明/动态及画风全域复审|
 |A51|PARTIAL|C/D/Q1|c0410678b、30e312f2d、18f82ab80；D e3add8713 111.991s双访客原酒馆二层回环PASS|镇公所鼠石最新实游FAIL；其余市场/博物馆/钟楼等完整旧源实玩|
 |A52|BLOCKED|C/D/Q1|Q1固定源分类；floor-worklight原S保留，旧interior-dressing候选非R30完整真实owner|R30真实地形/原材质shader/西路、N159门和栅栏连续V/S、双向实际宿主；禁止挂旧散件冒充|
-|A53|PARTIAL|C/D/Q1|927ee62bb 北脊源实际1floor/52 blockers，Q1三山道6196采样、主峰34点4491采样|前山仍V-only无连续S，后山/南路/峰/星港实际合法路径|
+|A53|PARTIAL|C/D/Q1|927ee62bb 北脊源实际1floor/52 blockers，Q1三山道6196采样、主峰34点4491采样；623ce06f9原前山V 78块305630顶点精确对照与229581 owned cell的连续S固定资源|正式原V/全部障碍未接入；后山/南路/峰/星港实际合法路径|
 |A54|BLOCKED|D/Q1/C|Q1山道/站脚位与原transport合同；旧缆车19/19 resolver夹具|上缆车未认证、南路未通、实际上下行、旧交通完整V/S|
 |A55|PARTIAL|C/D|e88b0273e两原坡12路线1519m；首井/返程V/S、ff625ef42旧矿道；四旧接缝332m；435a74b2e四开94|旧五域完整owner、四坡接收脚位、原活动/交通及合法跨域|
 |A56|PARTIAL|C/D/Q1|de4e931ea、b6291c620真实镜湖/冰宫frame及虎石脚位|原礼仪、权威/双访客真实往返；修正版唯一选择|
@@ -131,7 +131,7 @@
 |---|---|---|---|
 |Q1-01|PARTIAL|c71d1549a固定旧账761/760、39/12/6及15+15；30个pin核验|旧全地图六态实际迁移未完|
 |Q1-02|PARTIAL|C c0410678b、D e3add8713真实酒馆回环|原镇区活动及全旧入口|
-|Q1-03|PARTIAL|北脊原S核验、原山道6196点、主峰4491点/34点、镜湖冰宫实物|后山/南路/坑门/栅栏/云台翼架唯一owner/真实缆车|
+|Q1-03|PARTIAL|北脊原S核验、原山道6196点、主峰4491点/34点、镜湖冰宫实物；623ce06f9前山原S精确候选、保护109619格、三路6196/6196|前山正式V/S/障碍、后山/南路/坑门/栅栏/云台翼架唯一owner/真实缆车|
 |Q1-04|PARTIAL|首井/返程双端V/S、原双坡、四旧开口实际|原五旧域全owner及活动、跨域实玩|
 |Q1-05|BLOCKED|原星港捕获、旧六锚保持|天空/未央/六旧星域完整实际Host|
 |Q1-06|PARTIAL|15活动纯端口；D bell/chat实际；鼠石失败保留|全15活动真实E/触屏+权威+双客|
@@ -148,8 +148,8 @@
 
 |门|状态|真实缺口与证据|
 |---|---|---|
-|CF1|PARTIAL|已收固定Q1/Q2、原镇公所/走廊、七旧块budget、四开94实证。14 unresolved S、16 D语义HOLD、8未解析边界、四坡接收侧及全部旧域owner未闭。|
-|CF2|PARTIAL|单公共loader/SupportIndex/队列、纹理与编码解码预算、C17与旧镇Worker/IDB、取消与设备恢复/实际回收；全域V/S/P/N及正式跨域事务不足。旧镇单次实测主线程心跳最大间隔952.4→11.6ms，非呈现延迟。|
+|CF1|PARTIAL|已收固定Q1/Q2、原镇公所/走廊、七旧块budget、四开94实证；623ce06f9前山精确S候选。14 unresolved S原冻结账、16 D语义HOLD、8未解析边界、四坡接收侧及全部旧域owner未闭。|
+|CF2|PARTIAL|单公共loader/SupportIndex/队列、纹理与编码解码预算、C17与旧镇Worker/IDB、取消与设备恢复/实际回收；全域V/S/P/N及正式跨域事务不足。旧镇单次实测主线程心跳最大间隔952.4→11.6ms，非呈现延迟。f20b5b44d、b1a1780ea精确热路径微基准2913x/4087x，非整体帧率。|
 |CF3|PARTIAL|最新Q2 shader/native draw、覆盖视角入口、UV2、实际Host酒馆合批；冷首转/实际呈现、森林/城/矿/天空/未央大场景、全局环境及MSAA质量档仍未验。|
 |CF4|PARTIAL|RTX4060独立94五域60s、最新公共双后端局部真机及D真实双客酒馆；最新同一Host全域/5次往返/真手机欠验。|
 |G-F1|BLOCKED|原旧12块39资产不是全地图分母；7块/23资产精确预算、14未解析S。新C94四开3584V/9166S真机分域；D704/2537/813冻结非全量正式挂载。六态、全旧域及大域真实准入缺口。|
@@ -157,5 +157,7 @@
 |G-F3|PARTIAL|435a74b2e 独立五域RTX 1080p各60s P95 17.1–17.4ms，max59ms；e03d752b9局部WebGL2/WG冷首帧结束56.2/54.5ms，证据完成58.6/636.5ms，非实际显示延迟；30活跃帧两后端P95 16.8ms，非统一Host全域验收。当前真实手机未接入，MSAA像素初测失败保留。|
 |G-F4|PARTIAL|D e645642f4/e3add8713 64同机56WS+8POLL 60.343s，near WS gap P95 134.46ms、near角色149.17ms，65拒及重连；无公网真实RTT、64真人、全域战斗/独立CPU/长跑。|
 |G-F5|BLOCKED|AB61/CD47/Q14逐项账已齐，不等于通过；当前四线联合固定release、整库build/check/test、G-F1–4、完整回滚包仍未闭。A86 HOLD。|
+
+2026-12-08 增量核验至 `623ce06f9`：C新3工包（f20b5b44d/b1a1780ea/623ce06f9）已推送；联合115/115 runtime、walk、S lease、workset、Q1/前山专项通过，tsc及diff通过。原122任务状态不扩大，不能认70%已闭合、全游戏100倍。真实浏览器受管temp `run-2a5b725dd8f74b44b305362536ee3ade` 再现无marker，owner为DevSpace R29/WPS已回收运行目录，C不擅自认领或删除；D `7a6a86527`同阻塞，原D实游验收证据不扩展。前山候选无自动挂载，须D接同一Host、原V/S/全部障碍与路线真实验收。回弹/跳跃/台阶/深落差/输入和退出回收仍用原规则，未动D独占文件。
 
 C功能修复 `ee61b9ae3`：真实异步verified-input结束后，native-dispatch回同一帧队列，取消不会进入原生decode，实际run-a80ee1c50e2b43a88fd67a0af319abdf PASS（清理完毕），tsc及88/88 runtime PASS。新增阶段是verified-input wall时间（含fetch/hash/依赖）、native-dispatch CPU同步段和instantiate CPU同步段；不是独立decode/upload/GPU计时。原生异步回调仍可能长帧，正式Host尚未复跑此提交。依照owner边界将本账及固定接口交D审合；不另起第二宿主、不将局部通过当作收工候选。

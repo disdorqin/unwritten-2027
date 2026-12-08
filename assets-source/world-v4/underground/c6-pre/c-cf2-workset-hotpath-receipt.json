@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "base": "f20b5b44d",
+  "scope": "pure shared WorksetBudget CPU accounting, actual frozen C94 resource manifest; not mounted full scene, not FPS",
+  "source": {
+    "selection": "c-full-closed-r2",
+    "envelopeSha256": "9a1f894376db386284c9ba7c24a411994099774fcd5151a9f32f640418bb08d8",
+    "dependenciesSha256": "6536e32784e7a709bcef0a043ade6064c88bdb477bf22b323831bf5b76d07a91",
+    "chunks": 94,
+    "assets": 796,
+    "instances": 3533,
+    "glbDependencyEntries": 899
+  },
+  "accounting": {
+    "visualBytes": 21724726,
+    "supportBytes": 1031611,
+    "reservations": 94,
+    "predictedBytes": 0,
+    "predictedChunks": 0
+  },
+  "benchmark": {
+    "ticks": 20,
+    "unchangedCurrentConfirmationsPerTick": 94,
+    "baselineMs": [
+      1618.2331,
+      1748.5503,
+      1504.3946
+    ],
+    "optimizedMs": [
+      0.506,
+      0.3665,
+      0.3959
+    ],
+    "medianSpeedup": 4087.479413998299
+  },
+  "differential": {
+    "randomOperations": 5000,
+    "all94PromoteAndReleaseParity": true,
+    "bytesAfter": 0,
+    "invalidIdentityDenied": true
+  },
+  "planner": "direct existing ChunkRegistry.has, no change to planning/hysteresis",
+  "tests": {
+    "existing": "17/17",
+    "new": "2/2",
+    "tsc": "PASS"
+  },
+  "limits": [
+    "Actual encoded source manifest and exact dependency pin accounting, but 94 simultaneous reservations are a stress fixture, not actual simultaneous resident V/S.",
+    "Large fixture isolates repeated no-op setPredicted(false), not CPU render time, overall runtime or FPS.",
+    "No production quality policy, eviction policy, authority, or V/S content changed."
+  ]
+}

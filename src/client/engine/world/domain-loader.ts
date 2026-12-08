@@ -1334,11 +1334,14 @@ export class DomainLoader {
   }
 
   private syncTraversalGates(activeDomains: ReadonlySet<string>): void {
-    for (const id of this.traversalGateIds) this.deps.support.removeTraversalGate(id);
-    this.traversalGateIds.clear();
+    const previous=new Set(this.traversalGateIds);
     for (const slot of this.slots.values()) {
       if (!activeDomains.has(slot.chunk.domainId) || (slot.mounted && slot.state !== 'blocked')) continue;
       const id = `domain-loader:${slot.chunk.chunkId}`;
+      previous.delete(id);
+      // Indexed chunk bounds are immutable for a slot's lifetime. Existing
+      // gates already have the identical source geometry and scope.
+      if(this.traversalGateIds.has(id))continue;
       this.deps.support.setTraversalGate({
         id, domainId: slot.chunk.domainId, roomId: slot.chunk.roomId, layerId: slot.chunk.layerId,
         west: slot.chunk.bounds.min[0], east: slot.chunk.bounds.max[0],
@@ -1347,6 +1350,7 @@ export class DomainLoader {
       });
       this.traversalGateIds.add(id);
     }
+    for(const id of previous){this.deps.support.removeTraversalGate(id);this.traversalGateIds.delete(id)}
   }
 
   getInstancingMembers(chunkId:string):readonly string[]{const tier=this.slots.get(chunkId)?.mounted;return [...(tier?.instancing?.members??[]),...(tier?.pinnedQ2?.map(l=>l.member)??[])]}

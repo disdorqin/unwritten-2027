@@ -141,7 +141,7 @@ export class ChunkStreamPlanner {
 
   /** Commit the merged desired state once after current/predicted observations. */
   commit(owner: string, plan: Pick<ResidencyPlan, 'chunkId' | 'tier'>): void {
-    if (!owner || !this.registry.list().some((chunk) => chunk.owner === owner && chunk.id === plan.chunkId)) {
+    if (!owner || !this.registry.has(owner,plan.chunkId)) {
       throw new Error(`unknown planner chunk ${owner}/${plan.chunkId}`);
     }
     this.tiers.set(JSON.stringify([owner, plan.chunkId]), plan.tier);
