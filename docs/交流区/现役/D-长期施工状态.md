@@ -231,3 +231,7 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 ## 2026-12-08 D-A02/A55 原首井→池底→返程笼单次权威闭环
 - C `77e7dad5f` 正常合入 `47b140c9d`：四处原深层开口原V/S闭-开-闭独立浏览器review共3334帧/332.382m/1677次支撑全通过/0阻挡/0残留，非原域生产owner切换。C修共享旋转边界数值等值，不扩足迹，独立复验通过。
 - `tests/server/v4-underground-roundtrip.test.ts` 使用原westWalk、mounted-presence-underground、原first/return/interlayer store、单Node真实WS、唯一router/ledger CAS；C固定首井S、返程室、池底旧矿道与上部S，原LocalWalkSim输入步行，不注入矿内脚位。隔离west绞盘初始checkpoint→白昼拒绝→夜间75+采样开启→原井口走到→first-shaft 25秒(受控时钟)→真实water H-90→21帧自然落床→原矿道走到返程站→return-shaft 25秒→原west合法上部landing rev3。43.2735m/350步行帧/143个Node实际受理脚位/两次提前转场拒绝；原首落资格与返程停靠均确认。首次测试遗漏服务端转场消耗的一个12B seq，已修测试并复验，未修改生产协议。联合9/9、1280TS零诊断、server tsc、diff check通过。仅隔离WS+真实物理/权威闭环，初始西区checkpoint与快进时钟为夹具，非4.0浏览器V/S正式准入或小镇到西区的完整实游。正式registry当前仍为旧crater/underground粗域，不能映射假同源场景。
+
+## 2026-12-08 D-A03/A63 原天空城阶梯厘米协议边界修复
+- 原C固定sky policy b284f9bb...、D原核心V 437d2ba8...，复用C原六个builder碰撞及LocalWalkSim。首次实际Node联验在原塔楼第一踏步(-.0015645,27.17862,750)失败：V1厘米取整变为(0,27.18,750)，原服务端判为0.30m踏步而拒绝，非模型缺楼梯。D新增`original-sky-wire-foot.ts`，仅已挂载原sky provider同owner及同一真实高度，四个相邻可编码格点择最近，必须再过C真实authoredWalk和0.28m体净空；不改本地玩家、服务端容差、帧协议或原源。无合法编码点则不发布权威脚位，未知owner保持原逻辑；闭星门负例与旧取整复现通过。
+- 实际原mounted-presence-sky + 原Node WS/持久账本 + C真实S三个隔离恢复路线：宿舍51m/410帧/70受理、塔楼113.584m/964帧/162受理、观测厅32.300m/264帧/46受理；合196.884m/1638帧/278受理/0拒绝，6次改变厘米格点，最大调整8.55mm，不是改真实位置。1282 TS零诊断、server tsc、diff check通过。原固定policy工作树CRLF已按HEAD blob恢复39958B（不修改Git内容）；尚非4.0浏览器真实入口/返程或新天空扩区准入。

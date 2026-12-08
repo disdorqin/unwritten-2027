@@ -34,6 +34,7 @@ import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim'
 import {createUndergroundTripHud} from './player/underground-trip-hud';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
 import { createHostSidecarFetch } from './network/host-sidecar-fetch';
+import {originalSkyWireFoot} from './network/original-sky-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
 import {createZodiacDropVisual} from './interaction/zodiac-drop-visual';
 import {createZodiacOxSite} from './interaction/zodiac-ox-site';
@@ -1145,8 +1146,10 @@ async function main(): Promise<void> {
           !params.has('prepare')&&worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!transportLocked&&!!scope,scope?.roomId);
         state.townEnvironment=townEnvironmentHost.current();
       }
-      presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
-        (worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
+      const skyWire=presence.currentDomain==='sky'&&pose.grounded&&worldGroundReady&&!transportLocked&&!deviceWasLost&&!recoveringAuthority?originalSkyWireFoot(pose,support):undefined;
+      const wireFoot=skyWire?.foot??pose;
+      presence.sample(true, wireFoot.east, wireFoot.north, wireFoot.height, pose.yaw,
+        (!skyWire?.original||!!skyWire.foot)&&(worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
       winchInput.update();
       presence.update(dt);
       remotes.sync(presence.remoteActors());
