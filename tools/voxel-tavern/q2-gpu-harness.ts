@@ -3,7 +3,8 @@ import { observePcShaderFrame, readPcCapabilities } from '../../src/client/engin
 import { applyStaticClusters, harnessStaticRoom, getStaticVisualBounds } from '../../src/client/engine/rendering/q2/pc-static-clusters';
 import { bindStaticIrradiance, makeIrradianceTexture, Q2ResourcePool, type BakedIrradiance } from '../../src/client/engine/rendering/q2/baked-material';
 import { profileAssetRoute, createAssetVisitHooks } from './q2-gpu-harness-route';
-import { observeDraws, observeDriverCalls, startGpuTimer } from './q2-gpu-harness-frame';
+import { observeDraws, observeDriverCalls, drainGpuWork, startGpuTimer, type DriverDelta } from './q2-gpu-harness-frame';
+import { collectSceneDrawInstances, createPrewarmSession, planFirstTurnPrewarm, stepPrewarm, type PrewarmStepResult } from '../../src/client/engine/rendering/q2/first-turn-prewarm';
 
 const params = new URLSearchParams(location.search);
 const canvas = document.querySelector<HTMLCanvasElement>('#app-canvas')!;
@@ -134,12 +135,43 @@ async function main() {
       return { cpuRenderMs: performance.now() - start, cpuUpdateMs, ...counts };
     };
     await raf();
+    // Production path: the budgeted prewarm REPLACES the single full-scene warm frame, so the
+    // cold pipeline creation and uploads really are spread across steps. The timed warm frame
+    // below then only measures an already draw-ready scene.
+    const prewarmStarted = performance.now();
+    const prewarmPlan = params.has('prewarm') ? planFirstTurnPrewarm(collectSceneDrawInstances(app)) : null;
+    const prewarmSteps: Array<PrewarmStepResult & { driver: DriverDelta; frameMs: number }> = [];
+    if (prewarmPlan) {
+      const session = createPrewarmSession(prewarmPlan);
+      const maxGroups = Number(params.get('prewarmGroups') ?? 2);
+      let mark = await raf();
+      while (!session.done) {
+        stopDriver.mark();
+        const step = stepPrewarm(session, { render, budget: { maxGroups } });
+        const driver = stopDriver.mark();
+        // The rAF interval containing this step: a long frame here would freeze the loading UI.
+        const next = await raf();
+        prewarmSteps.push({ ...step, driver, frameMs: next - mark });
+        mark = next;
+      }
+    }
+    const prewarmDrain = prewarmPlan ? await drainGpuWork(device) : null;
+    const prewarm = prewarmPlan ? {
+      plan: { groups: prewarmPlan.groups.length, instances: prewarmPlan.totalInstances, skipped: prewarmPlan.skipped,
+        geometryBytes: prewarmPlan.geometryBytes, textureBytes: prewarmPlan.textureBytes },
+      steps: prewarmSteps,
+      drain: prewarmDrain,
+      wallMs: performance.now() - prewarmStarted,
+    } : null;
     const endTimer = startGpuTimer(device);
     releases.push(endTimer.dispose);
     const warm = render();
     const gpuResult = endTimer();
-    const driver = stopDriver();
+    const warmDriver = stopDriver.mark();
     const firstPresentRequested = performance.now();
+    // Experiment switch: settle the GPU process before the measured turn begins.
+    const drain = params.has('drain') ? await drainGpuWork(device) : null;
+    const drainedAt = performance.now();
     const iteration = Number(params.get('iteration') ?? 1);
     const route = createAssetVisitHooks({ app, home: entity, homeAsset: asset, camera,
       destinationUrl: label === 'tavern' ? '/models/tavern.glb' : '/assets-source/world-v4/legacy/runtime/Scene_tavern-local.glb' });
@@ -147,7 +179,9 @@ async function main() {
       app, render, pose, sessionId: crypto.randomUUID(), conditionId: [label, params.get('mode'), caps.backend, caps.renderer, '960x540-orbit'].join('/'),
       iteration, steady: iteration === 3, roundtrips: iteration === 3, ...route,
       beginGpuTimer: () => startGpuTimer(device),
+      driverMark: () => stopDriver.mark(),
     }) : [];
+    const driver = stopDriver();
     pose(Math.PI / 4);
     const gpuMs = await gpuResult();
     await raf();
@@ -178,7 +212,7 @@ async function main() {
       load: { bytes: bytes.byteLength, renderResources, renderComponents: renders.length, meshInstances: meshes.length,
         fetchMs: fetched - t0, containerParseAndDependenciesMs: parsed - fetched, instantiateMs: instantiated - parsed,
         prepareMs: prepared - instantiated, firstSubmissionWallMs: firstPresentRequested - t0, decodeOnlyMs: null },
-      warm, gpuMs, driver, programs, clusterStats, lightmapReceivers: sidecar ? meshes.length : 0,
+      warm, gpuMs, driver, warmDriver, drain, prewarm, drainedAtMs: drainedAt - t0, programs, clusterStats, lightmapReceivers: sidecar ? meshes.length : 0,
       memory: { before, occupied, afterRelease: memory() }, screenshotDataUrl, detailScreenshotDataUrl, scenarios };
   } finally { try { releaseAll(); } finally { app.destroy(); } }
 }

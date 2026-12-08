@@ -1,7 +1,7 @@
 import { Asset, type Application, type ContainerResource, type Entity, type RenderComponent } from 'playcanvas';
 import { getStaticVisualBounds } from '../../src/client/engine/rendering/q2/pc-static-clusters';
 import {
-  summarizeScenario, type MemoryCheckpoint, type ScenarioFrame, type ScenarioInput, type ScenarioSummary,
+  summarizeScenario, type DriverSample, type MemoryCheckpoint, type ScenarioFrame, type ScenarioInput, type ScenarioSummary,
 } from '../../src/client/engine/diagnostics/q2/scenario-capture';
 
 type RenderSample = Omit<ScenarioFrame, 'frame' | 'frameMs' | 'phase'>;
@@ -29,6 +29,8 @@ export interface AssetRouteOptions {
   memory?: () => MemorySample;
   /** Bracket a real draw, return a deferred non-blocking readback. Only sampled every 30 frames. */
   beginGpuTimer?: () => () => () => Promise<number | null>;
+  /** Reset-and-read driver attribution. Called once before and once after every draw. */
+  driverMark?: () => DriverSample;
   /** Called only on a transition error, including partially mounted visits. */
   disposeVisit?: () => Promise<void>;
 }
@@ -149,10 +151,14 @@ export async function profileAssetRoute(options: AssetRouteOptions): Promise<Sce
       const frame = ++sequence;
       const hidden = document.hidden;
       const end = frames.length % 30 === 0 ? options.beginGpuTimer?.() : undefined;
+      // Discard anything attributed to the gap before this draw, then keep only this draw's calls.
+      options.driverMark?.();
       let stats: RenderSample;
+      let driver: DriverSample | undefined;
       try {
         stats = options.render();
       } finally {
+        driver = options.driverMark?.();
         if (end) pending.push({ frame, read: end() });
       }
       const next = await nextFrame();
@@ -160,7 +166,7 @@ export async function profileAssetRoute(options: AssetRouteOptions): Promise<Sce
       t = next;
       const phase = hidden || document.hidden ? 'hidden' : visibilityChanged ? 'recovering' : 'active';
       visibilityChanged = false;
-      frames.push({ ...stats, frame, frameMs, phase });
+      frames.push({ ...stats, frame, frameMs, phase, driver });
       if (phase === 'active') active += frameMs;
     };
     let extra;
