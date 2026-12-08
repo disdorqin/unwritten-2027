@@ -219,6 +219,12 @@ export class ContainerRegistry {
   private readonly leases = new Map<string, number>();
   private readonly instances = new Map<string, Set<Entity>>();
   private readonly lastUsed = new Map<string, number>();
+  private encodedBytes=0;
+  private unleasedBytes=0;
+  private unknownSizes=0;
+  private leasedCount=0;
+  private leaseRefs=0;
+  private instanceCount=0;
   private readonly assetLoadSamples: Array<{ outcome: 'succeeded' | 'failed' | 'cancelled'; elapsedMs: number }> = [];
   private readonly assetNetworkSamples: AssetNetworkSample[] = [];
   private readonly assetStageSamples: AssetStageSample[] = [];
@@ -348,6 +354,7 @@ export class ContainerRegistry {
    */
   load(key: LoadKey, options: { generation?: number; signal?: AbortSignal } = {}): Promise<LoadedContainer> {
     key={...key, ...(key.verifiedPins?{verifiedPins:key.verifiedPins.map(p=>({...p}))}:{})};
+    if(key.byteLength!==undefined&&(!Number.isSafeInteger(key.byteLength)||key.byteLength<0))return Promise.reject(new RangeError('invalid encoded resource bytes'));
     const id = loadKeyOf(key);
     const captured = options.generation ?? this.generation;
     const signal = options.signal;
@@ -463,17 +470,21 @@ export class ContainerRegistry {
           decodedFootprint:footprint,
           asset,
           instantiate: (name: string) => {
+            if(this.loaded.get(id)!==entry)throw new LoadCancelledError('container retired before instantiate');
             const startedAt = performance.now();
             let entity: Entity;
             try { entity = resource.instantiateRenderEntity({ name }); }
             finally { this.recordStage(key.assetId, 'instantiate', startedAt); }
             let set = this.instances.get(id);
             if (!set) { set = new Set(); this.instances.set(id, set); }
-            set.add(entity);
+            if(!set.has(entity)){set.add(entity);this.instanceCount++;}
             return entity;
           },
         };
         this.loaded.set(id, entry);
+        this.encodedBytes+=entry.byteLength??0;
+        this.unleasedBytes+=entry.byteLength??0;
+        if(entry.byteLength===undefined)this.unknownSizes++;
         this.leases.set(id, 0);
         this.lastUsed.set(id, ++this.useStamp);
         this.recordResidencyEvent('loaded');
@@ -583,33 +594,17 @@ export class ContainerRegistry {
   get pendingCount(): number { return this.pending.size; }
   get loadedCount(): number { return this.loaded.size; }
   /** Encoded source-byte residency estimate; it is not decoded/GPU memory. */
-  get loadedResourceBytes(): number {
-    let bytes = 0;
-    for (const entry of this.loaded.values()) bytes += entry.byteLength ?? 0;
-    return bytes;
-  }
-  get unknownResourceSizeCount(): number {
-    let count = 0;
-    for (const entry of this.loaded.values()) if (entry.byteLength === undefined) count++;
-    return count;
-  }
+  get loadedResourceBytes(): number { return this.encodedBytes; }
+  get unknownResourceSizeCount(): number { return this.unknownSizes; }
 
   /** Local logical residency counters. Bytes are encoded source estimates, not decoded/GPU memory. */
   get residencyDiagnostics(): ContainerResidencyDiagnostics {
-    let leasedContainers = 0;
-    let leaseReferences = 0;
-    for (const references of this.leases.values()) {
-      if (references > 0) leasedContainers++;
-      leaseReferences += references;
-    }
-    let liveInstances = 0;
-    for (const instances of this.instances.values()) liveInstances += instances.size;
     return {
       loadedContainers: this.loaded.size,
       pendingLoads: this.pending.size,
-      leasedContainers,
-      leaseReferences,
-      liveInstances,
+      leasedContainers:this.leasedCount,
+      leaseReferences:this.leaseRefs,
+      liveInstances:this.instanceCount,
       encodedResourceBytes: this.loadedResourceBytes,
       unknownSizeContainers: this.unknownResourceSizeCount,
     };
@@ -641,11 +636,21 @@ export class ContainerRegistry {
       encodedBodyBytes: sum('encodedBodyBytes'), decodedBodyBytes: sum('decodedBodyBytes') };
   }
 
+  /** One accounting path for ordinary lease changes and final owner teardown. */
+  private setLeaseCount(id:string,count:number):void{
+    const previous=this.leases.get(id)??0;
+    const change=Number(count>0)-Number(previous>0);
+    this.leasedCount+=change;
+    this.unleasedBytes-=change*(this.loaded.get(id)?.byteLength??0);
+    this.leaseRefs+=count-previous;
+    this.leases.set(id,count);
+  }
+
   /** Pin a loaded container; pinned assets cannot be unloaded while in use. */
   acquire(key: LoadKey): boolean {
     const id = loadKeyOf(key);
     if (!this.loaded.has(id)) return false;
-    this.leases.set(id, (this.leases.get(id) ?? 0) + 1);
+    this.setLeaseCount(id, (this.leases.get(id) ?? 0) + 1);
     this.lastUsed.set(id, ++this.useStamp);
     this.recordResidencyEvent('lease-acquired');
     return true;
@@ -656,7 +661,7 @@ export class ContainerRegistry {
     const id = loadKeyOf(key);
     const n = this.leases.get(id) ?? 0;
     if (n <= 0) return false;
-    this.leases.set(id, n - 1);
+    this.setLeaseCount(id, n - 1);
     this.lastUsed.set(id, ++this.useStamp);
     this.recordResidencyEvent('lease-released');
     this.trimIdle();
@@ -692,6 +697,10 @@ export class ContainerRegistry {
 
   /** Keep a small byte-bounded hot set; never evict leased or instanced containers. */
   private trimIdle(): void {
+    // Unleased resources include pending and instanced assets, so this is
+    // a conservative upper bound on eligible idle resources. The old LRU
+    // and exact eligibility test remain unchanged when either cap may fail.
+    if(this.loaded.size-this.leasedCount<=this.maxIdleContainers&&this.unleasedBytes<=this.maxIdleBytes)return;
     const idle = [...this.loaded.keys()].filter((id) => !this.pending.has(id)&&(this.leases.get(id) ?? 0) === 0
       && (this.instances.get(id)?.size ?? 0) === 0)
       .sort((a, b) => (this.lastUsed.get(a) ?? 0) - (this.lastUsed.get(b) ?? 0));
@@ -709,7 +718,7 @@ export class ContainerRegistry {
   /** Destroy one instantiated visual entity and forget it. */
   disposeInstance(entry: LoadedContainer, entity: Entity): void {
     const set = this.instances.get(entry.key);
-    if (set?.delete(entity)) { entity.destroy(); this.recordResidencyEvent('instance-disposed'); }
+    if (set?.delete(entity)) { this.instanceCount--; entity.destroy(); this.recordResidencyEvent('instance-disposed'); }
   }
 
   /** Remove an asset and free its GPU resource. Refused while leased/instanced. */
@@ -724,6 +733,9 @@ export class ContainerRegistry {
     this.app.assets.remove(entry.asset);
     entry.asset.unload();
     this.loaded.delete(id);
+    this.encodedBytes-=entry.byteLength??0;
+    this.unleasedBytes-=entry.byteLength??0;
+    if(entry.byteLength===undefined)this.unknownSizes--;
     this.leases.delete(id);
     this.lastUsed.delete(id);
     this.pending.delete(id);
@@ -741,7 +753,7 @@ export class ContainerRegistry {
       // clear() is the registry owner's final teardown, unlike unload():
       // active domain leases are being torn down with this owner. Drop pins
       // first so unload actually removes the Asset and its live instances.
-      this.leases.set(id, 0);
+      this.setLeaseCount(id, 0);
       for(const entity of this.instances.get(id)??[])this.disposeInstance(entry,entity);
       this.unload(entry.resourceKey ?? { assetId: entry.assetId, revision: entry.revision, level: entry.level, uri: entry.uri });
     }
@@ -750,6 +762,7 @@ export class ContainerRegistry {
     this.leases.clear();
     this.instances.clear();
     this.lastUsed.clear();
+    this.encodedBytes=0;this.unleasedBytes=0;this.unknownSizes=0;this.leasedCount=0;this.leaseRefs=0;this.instanceCount=0;
   }
 }
 
