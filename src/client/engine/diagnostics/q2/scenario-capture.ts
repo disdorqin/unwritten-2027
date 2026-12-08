@@ -4,6 +4,31 @@ import { STAGE_NAMES, StageWindow, type BudgetSummaryInput, type StageSample } f
 export type ScenarioPhase = 'cold-start' | 'cold-turn' | 'hot-turn' | 'steady' | 'roundtrip';
 type Reading = number | null | undefined;
 
+/**
+ * Driver calls issued by this frame alone. WebGPU render-pipeline creation and shader-module
+ * creation stay apart because only the former blocks the draw that needs it.
+ * CPU time here is only the JS call into the command buffer, never the GPU-process cost.
+ */
+export interface DriverSample {
+  uploadCalls?: Reading;
+  uploadCpuMs?: Reading;
+  compileCalls?: Reading;
+  compileCpuMs?: Reading;
+  shaderModuleCalls?: Reading;
+  renderPipelineCalls?: Reading;
+  writeBufferCalls?: Reading;
+  writeTextureCalls?: Reading;
+  externalImageCalls?: Reading;
+  bufferDataCalls?: Reading;
+  texImageCalls?: Reading;
+  glCompileCalls?: Reading;
+}
+
+export const DRIVER_SAMPLE_KEYS = [
+  'uploadCalls', 'uploadCpuMs', 'compileCalls', 'compileCpuMs', 'shaderModuleCalls', 'renderPipelineCalls',
+  'writeBufferCalls', 'writeTextureCalls', 'externalImageCalls', 'bufferDataCalls', 'texImageCalls', 'glCompileCalls',
+] as const satisfies readonly (keyof DriverSample)[];
+
 export interface ScenarioFrame {
   frame: number;
   frameMs: number;
@@ -14,6 +39,7 @@ export interface ScenarioFrame {
   triangles?: Reading;
   vramBytes?: Reading;
   rttMs?: Reading;
+  driver?: DriverSample;
 }
 
 export interface MemoryCheckpoint {
@@ -61,6 +87,8 @@ function distribution(readings: readonly Reading[]) {
 function summarizeFrames(frames: readonly ScenarioFrame[], gpu: ReadonlyMap<number, number>) {
   const frameMs = distribution(frames.map(f => f.frameMs));
   const over = (ms: number) => frames.filter(f => f.frameMs > ms).length;
+  const driver = Object.fromEntries(DRIVER_SAMPLE_KEYS.map(key =>
+    [key, distribution(frames.map(f => f.driver?.[key]))])) as Record<keyof DriverSample, ReturnType<typeof distribution>>;
   return {
     count: frames.length, frameMs, fps: frameMs && frameMs.sum > 0 ? 1000 * frames.length / frameMs.sum : null,
     cpuUpdateMs: distribution(frames.map(f => f.cpuUpdateMs)), cpuRenderMs: distribution(frames.map(f => f.cpuRenderMs)),
@@ -68,6 +96,11 @@ function summarizeFrames(frames: readonly ScenarioFrame[], gpu: ReadonlyMap<numb
     triangles: distribution(frames.map(f => f.triangles)), vramBytes: distribution(frames.map(f => f.vramBytes)),
     rttMs: distribution(frames.map(f => f.rttMs)),
     longFrames: { over25: over(25), over50: over(50), over100: over(100), over1000: over(1000) },
+    driver,
+    /** Frames that issued any compile/pipeline call, and the worst frame by wall time. */
+    framesWithCompileCalls: frames.filter(f => (f.driver?.compileCalls ?? 0) > 0).length,
+    framesWithUploadCalls: frames.filter(f => (f.driver?.uploadCalls ?? 0) > 0).length,
+    worstFrame: frames.reduce<ScenarioFrame | null>((worst, f) => (!worst || f.frameMs > worst.frameMs ? f : worst), null),
   };
 }
 

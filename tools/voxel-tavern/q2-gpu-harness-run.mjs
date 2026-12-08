@@ -103,6 +103,9 @@ try {
           page.on('response', res => { if (res.status() >= 400) issues.push(res.status() + ' ' + res.url()); });
           const query = new URLSearchParams({ ...source, label: asset.label, backend: requested, mode, iteration: String(iteration) });
           if (process.env.Q2_PROFILE === '1') query.set('profile','1');
+          if (process.env.Q2_DRAIN === '1') query.set('drain','1');
+          if (process.env.Q2_PREWARM === '1') query.set('prewarm','1');
+          if (process.env.Q2_PREWARM_GROUPS) query.set('prewarmGroups', process.env.Q2_PREWARM_GROUPS);
           await page.goto(base + 'q2-gpu-harness.html?' + query);
           await page.waitForFunction(() => window.__Q2_HARNESS__, undefined, { timeout: 150000 });
           const envelope = await page.evaluate(() => window.__Q2_HARNESS__);

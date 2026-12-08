@@ -28,6 +28,7 @@ import { detectPcCapabilities, inventoryFromScene, PcShaderCompilePort, WebglPro
 import { createWarmupSession, planWarmup, requestWarmupCancel, stepWarmup,
   type WarmupSession } from './q2/shader-warmup';
 import {summarizeScenario, type ScenarioInput} from '../diagnostics/q2/scenario-capture';
+import {runCoveredPrewarm,drainCoveredGpu,type CoveredPrewarmOptions} from './covered-prewarm';
 import {observeDriverCalls} from '../../../../tools/voxel-tavern/q2-gpu-harness-frame';
 import type { BatchDescriptor } from '../../../../tools/voxel-tavern/town-blockout/engine-perf/rendering/batching';
 
@@ -284,6 +285,8 @@ export class RenderPipeline {
   private readonly decisions = new Map<string, CompileDecision>();
   private warmupPromise: Promise<ShaderWarmupResult> | null = null;
   private cancelWarmup: (() => void) | null = null;
+  private coveredPrewarmAbort: AbortController | null = null;
+  private coveredFinalFrame=false;
   readonly software: boolean | null;
 
   constructor(private readonly app: Application, profile: RenderProfile) {
@@ -348,6 +351,7 @@ export class RenderPipeline {
    */
   warmShaders(cameras: Entity[], scheduleEvidenceStep?: ScheduleShaderEvidenceStep): Promise<ShaderWarmupResult> {
     if (this.warmupPromise) return this.warmupPromise;
+    if(this.coveredPrewarmAbort&&!this.coveredFinalFrame)return Promise.resolve({status:'skipped',cameraCount:0,renderCpuMs:null,draws:null});
     const active = cameras.filter((entity) => entity.enabled && entity.camera?.enabled !== false);
     if (active.length === 0) return Promise.resolve({ status: 'skipped', cameraCount: 0, renderCpuMs: null, draws: null });
 
@@ -439,6 +443,26 @@ export class RenderPipeline {
     return this.warmupPromise;
   }
 
+  /** Budgeted Q2 draw-readiness and actual GPU completion under the host's
+   * loading/input guard. The final full frame remains the ordinary warmShaders
+   * frame so per-frame native evidence is never inferred from the plan. */
+  async warmCoveredFirstTurn(camera:Entity, options:CoveredPrewarmOptions){
+    if(this.coveredPrewarmAbort||this.warmupPromise||!camera.camera||!camera.enabled||!options.isLoadingCovered())throw Error('covered first turn requires idle covered host');
+    const abort=new AbortController();
+    const fromOwner=()=>{abort.abort(options.signal.reason);this.cancelWarmup?.()};
+    options.signal.throwIfAborted();options.signal.addEventListener('abort',fromOwner,{once:true});this.coveredPrewarmAbort=abort;
+    try{
+      const prewarm=await runCoveredPrewarm(this.app,{...options,signal:abort.signal});
+      abort.signal.throwIfAborted();if(!options.isLoadingCovered())throw Error('loading guard lost before full frame');
+      this.coveredFinalFrame=true;
+      const pending=this.warmShaders([camera]);this.coveredFinalFrame=false;
+      const finalFrame=await pending;
+      abort.signal.throwIfAborted();if(!options.isLoadingCovered()||finalFrame.status!=='rendered')throw Error('covered first-turn full frame cancelled');
+      const finalDrain=await drainCoveredGpu(this.app,{...options,signal:abort.signal});
+      return {prewarm,finalFrame,finalDrain,ready:finalFrame.q2?.realReady===true&&finalDrain.status==='drained'};
+    }finally{options.signal.removeEventListener('abort',fromOwner);this.coveredPrewarmAbort=null}
+  }
+
   /** Warm the actual host's approved view set while its loading cover and input
    * guard are still active. No extra camera, no extra application, no teleport
    * or authority change; restore the original pose on every exit. The caller
@@ -446,7 +470,7 @@ export class RenderPipeline {
   async warmShaderCoverage(camera:Entity, views:readonly {position:readonly [number,number,number];target:readonly [number,number,number]}[],
     options:{signal:AbortSignal;isLoadingCovered:()=>boolean;onViewReady?:(index:number,result:ShaderWarmupResult)=>void}) {
     const {signal,isLoadingCovered,onViewReady}=options;
-    if(this.warmupPromise||!views.length||views.length>8||!camera.camera||!camera.enabled||!isLoadingCovered())throw Error('shader coverage requires an idle covered host camera');
+    if(this.coveredPrewarmAbort||this.warmupPromise||!views.length||views.length>8||!camera.camera||!camera.enabled||!isLoadingCovered())throw Error('shader coverage requires an idle covered host camera');
     if(views.some(v=>![...v.position,...v.target].every(Number.isFinite)||v.position.every((x,i)=>x===v.target[i])))throw Error('invalid shader coverage view');
     const position=camera.getLocalPosition().clone(),rotation=camera.getLocalRotation().clone();
     const rows:ShaderWarmupResult[]=[];
@@ -467,6 +491,7 @@ export class RenderPipeline {
   }
 
   destroy(): void {
+    this.coveredPrewarmAbort?.abort();
     this.cancelWarmup?.();
     for (const m of this.materials.values()) m.destroy();
     this.materials.clear();

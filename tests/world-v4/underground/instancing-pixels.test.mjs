@@ -54,6 +54,14 @@ test('actual WebGL2 Q2 public pipeline exact native shader evidence',{timeout:12
 for(const backend of ['webgl2','webgpu'])test('hardware native Q2 public pipeline '+backend,{timeout:150000,skip:process.env.UW_RTX_ACCEPTANCE!=='1'},()=>withBrowser(async(page,missing)=>{
  const r=await page.evaluate(b=>window.runQ2PublicPipeline(b,true),backend);console.log('C_Q2_RTX_PIPELINE '+JSON.stringify(r));assert.equal(r.rows.length,6);assert.ok(r.rows.every(x=>x.result.q2.nativeFrame.observedDraws>0&&x.result.q2.ready>0&&x.result.q2.failed===0));assert.ok(r.rows.every(x=>x.result.q2.software!==true));assert.match(r.rows[0].result.q2.renderer??'',backend==='webgl2'?/NVIDIA.*RTX 4060/i:/nvidia.*lovelace|NVIDIA.*RTX 4060/i);assert.ok(r.rows.every(x=>x.result.q2.nativeFrame.timing.requestToEvidenceMs>=x.result.q2.nativeFrame.timing.requestToFrameEndMs));assert.equal(r.after.res,0);assert.deepEqual(missing,[]);
 },new Map(),true));
+test('actual WebGL2 Q2 covered budgeted prewarm and drain',{timeout:120000},()=>withBrowser(async(page,missing)=>{
+ const r=await page.evaluate(()=>window.runQ2PublicPipeline('webgl2',false,true));
+ console.log('C_COVERED_PREWARM '+JSON.stringify(r));assert.equal(r.cancelled,true);assert.equal(r.prewarm.ready,true);assert.equal(r.prewarm.prewarm.drain.status,'drained');assert.equal(r.after.res,0);assert.deepEqual(missing,[]);
+}));
+test('hardware WebGPU Q2 covered budgeted prewarm and drain',{timeout:150000,skip:process.env.UW_RTX_ACCEPTANCE!=='1'},()=>withBrowser(async(page,missing)=>{
+ const r=await page.evaluate(()=>window.runQ2PublicPipeline('webgpu',true,true));
+ console.log('C_COVERED_RTX '+JSON.stringify(r));assert.equal(r.cancelled,true);assert.equal(r.prewarm.ready,true);assert.equal(r.prewarm.prewarm.drain.status,'drained');assert.equal(r.after.res,0);assert.match(r.rows[0].result.q2.renderer??'',/nvidia.*lovelace|NVIDIA.*RTX 4060/i);assert.deepEqual(missing,[]);
+},new Map(),true));
 test('actual WebGL2 offline UV2 lightmap binding and rollback',{timeout:90000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runLightmap());console.log('C_LIGHTMAP '+JSON.stringify(result));assert.equal(result.restored.exact,true);assert.equal(result.after,0);assert.deepEqual(missing,[]);
 }));

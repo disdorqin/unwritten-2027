@@ -6,3 +6,5 @@ export * from './lightmap-compression';
 export * from './pc-shader-adapter';
 export * from './pc-static-clusters';
 export * from './baked-material';
+export * from './gpu-drain';
+export * from './first-turn-prewarm';

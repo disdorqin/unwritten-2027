@@ -1,6 +1,7 @@
 /** Same public RenderPipeline and FrameSampler used by the candidate host.
  * Actual PC frame/driver evidence and source-preserving warm views; no separate renderer. */
 import {Application,Color,Entity,Vec3,createGraphicsDevice,DEVICETYPE_WEBGL2,DEVICETYPE_WEBGPU} from 'playcanvas';
+import {collectSceneDrawInstances} from '../../../src/client/engine/rendering/q2/first-turn-prewarm';
 import {RenderPipeline,FrameSampler} from '../../../src/client/engine/rendering/pipeline';
 import {loadCandidateRegistry,loadCandidateVisualDependencies} from '../../../src/client/engine/world/candidate-registry';
 import {ContainerRegistry} from '../../../src/client/engine/assets/registry';
@@ -9,7 +10,7 @@ import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {ChunkStreamPlanner} from '../../../src/client/engine/world/streaming';
 const check=(v:unknown,m:string)=>{if(!v)throw Error(m)};
 const path='/models/world-v4/underground/runtime/';
-export async function runQ2PublicPipeline(backend:'webgl2'|'webgpu'='webgl2',hardware=false){
+export async function runQ2PublicPipeline(backend:'webgl2'|'webgpu'='webgl2',hardware=false,prewarmEnabled=false){
  const t0=performance.now(),canvas=document.createElement('canvas');
  canvas.width=hardware?1920:320;canvas.height=hardware?1080:180;document.body.appendChild(canvas);
  const device=await createGraphicsDevice(canvas,{deviceTypes:[backend==='webgpu'?DEVICETYPE_WEBGPU:DEVICETYPE_WEBGL2],antialias:false,alpha:false});
@@ -34,7 +35,20 @@ export async function runQ2PublicPipeline(backend:'webgl2'|'webgpu'='webgl2',har
   const lease=await loader.stageWorkset(['uw.c.connected.mine-m1']);
   try{
    const stageMs=performance.now()-tStage,source=snapshot(),rows=[];
-   const origDraw=device.draw;
+   const origDraw=device.draw,origRender=app.render;
+   let prewarm:Awaited<ReturnType<RenderPipeline['warmCoveredFirstTurn']>>|undefined;
+   let cancelled=false;
+   if(prewarmEnabled){
+    pose(0);
+    const captureState=()=>collectSceneDrawInstances(app).map(m=>[m,m.visible,m.cull] as const);
+    const before=captureState();
+    const verifyState=()=>check(before.every(([m,v,c])=>m.visible===v&&m.cull===c)&&app.render===origRender&&device.draw===origDraw&&JSON.stringify(snapshot())===JSON.stringify(source),'prewarm changed source or leaked hook');
+    const abort=new AbortController();
+    try{await render.warmCoveredFirstTurn(camera,{signal:abort.signal,isLoadingCovered:()=>true,maxSteps:256,onStep:()=>abort.abort()})}catch(e){cancelled=abort.signal.aborted}
+    check(cancelled,'covered prewarm did not cancel');verifyState();
+    prewarm=await render.warmCoveredFirstTurn(camera,{signal:new AbortController().signal,isLoadingCovered:()=>true,maxSteps:256});
+    verifyState();check(prewarm.ready&&prewarm.prewarm.drain.status==='drained'&&prewarm.prewarm.steps.length>0,'covered prewarm not verified '+JSON.stringify(prewarm));
+   }
    // Only run on the same camera before any player input; target views are
    // fixed by the source reviewer, not guessed or a teleport.
    for(const phase of ['cold','hot'] as const){
@@ -67,7 +81,7 @@ export async function runQ2PublicPipeline(backend:'webgl2'|'webgpu'='webgl2',har
    // WebGPU view and dynamic allocators can remain app-owned; disclose
    // exact count separately from per-asset registry residues.
    if(backend==='webgl2')check(nonDefault.length===0,'unexpected WebGL2 buffer after release '+JSON.stringify(nonDefault.map(b=>b.constructor.name)));
-   return {backend,hardware,stageMs,readyMs,rows,source,scenario,activeMs,after,extraBuffers:extraBuffers.length,extraTextures:extraTextures.length,parserDefaultBuffers:extraBuffers.length-nonDefault.length};
+   return {backend,hardware,stageMs,readyMs,rows,prewarm,cancelled,source,scenario,activeMs,after,extraBuffers:extraBuffers.length,extraTextures:extraTextures.length,parserDefaultBuffers:extraBuffers.length-nonDefault.length};
   }finally{endLoading();lease.release();containers.clear()}
  }finally{sampler.destroy();render.destroy();app.destroy();canvas.remove()}
 }
