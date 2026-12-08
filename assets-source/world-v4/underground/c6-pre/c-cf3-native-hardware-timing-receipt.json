@@ -1,0 +1,145 @@
+{
+  "scope": "public loader/RenderPipeline native coverage, mine-m1 only, not final Host G-F3",
+  "run": "run-9a5ecb40fdf1466c911fcdf211a002ba",
+  "initialRun": {
+    "id": "run-d7b2998bcf8142e3b2e02cc8e3236480",
+    "webgl2Passed": true,
+    "webgpuFailed": "browser exposes nvidia lovelace rather than exact device model",
+    "webgpuFirstEvidenceMs": 888.4
+  },
+  "hardware": {
+    "os": "Windows",
+    "nvidia": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "pciDevice": "10DE:28E0",
+    "driver": "32.0.15.6094",
+    "webgl2": "ANGLE NVIDIA RTX 4060 Laptop GPU Direct3D11",
+    "webgpu": "nvidia lovelace (browser-masked model; OS has one NVIDIA adapter)",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "driverCacheCleared": false
+  },
+  "source": {
+    "v": 175,
+    "s": 607,
+    "res": 1
+  },
+  "webgl2": {
+    "stageMs": 1237.4,
+    "readyMs": 2350.2,
+    "cold": [
+      {
+        "frameEnd": 56.2,
+        "evidence": 58.6,
+        "postFrame": 2.4,
+        "draws": 286
+      },
+      {
+        "frameEnd": 3.3,
+        "evidence": 4,
+        "postFrame": 0.7,
+        "draws": 257
+      },
+      {
+        "frameEnd": 4.7,
+        "evidence": 5.5,
+        "postFrame": 0.8,
+        "draws": 313
+      }
+    ],
+    "hot": [
+      {
+        "frameEnd": 15.2,
+        "evidence": 16
+      },
+      {
+        "frameEnd": 16,
+        "evidence": 16.6
+      },
+      {
+        "frameEnd": 17.1,
+        "evidence": 17.6
+      }
+    ],
+    "active": {
+      "frames": 30,
+      "fps": 60,
+      "p95": 16.8,
+      "p99": 16.9,
+      "over25": 0,
+      "drawP95": 313
+    },
+    "nativeProgramsPerView": 5
+  },
+  "webgpu": {
+    "stageMs": 1363.3,
+    "readyMs": 3106.1,
+    "cold": [
+      {
+        "frameEnd": 54.5,
+        "evidence": 636.5,
+        "postFrame": 582,
+        "draws": 286,
+        "submitted": 286
+      },
+      {
+        "frameEnd": 14.8,
+        "evidence": 19.7,
+        "postFrame": 4.9,
+        "draws": 257,
+        "submitted": 257
+      },
+      {
+        "frameEnd": 8.8,
+        "evidence": 12.9,
+        "postFrame": 4.1,
+        "draws": 313,
+        "submitted": 313
+      }
+    ],
+    "hot": [
+      {
+        "frameEnd": 11.7,
+        "evidence": 16
+      },
+      {
+        "frameEnd": 12.7,
+        "evidence": 16.9
+      },
+      {
+        "frameEnd": 11.6,
+        "evidence": 13.9
+      }
+    ],
+    "active": {
+      "frames": 30,
+      "fps": 60.012,
+      "p95": 16.8,
+      "p99": 16.9,
+      "over25": 0,
+      "drawP95": 313
+    },
+    "nativePipelinesPerView": 6
+  },
+  "both": {
+    "actualNativeDrawCoverage": true,
+    "failedVariants": 0,
+    "pairedGpuMs": null,
+    "after": {
+      "v": 0,
+      "s": 0,
+      "res": 0,
+      "buffers": 0,
+      "textures": 0
+    }
+  },
+  "notes": [
+    "FrameEnd is CPU/submit milestone, not actual presentation or input latency.",
+    "Post-frame evidence wait includes queue.onSubmittedWorkDone and validation; 582ms is not GPU timer execution nor resolved performance.",
+    "Three views per backend in a fresh app, not three independent cold browser+driver cache cycles.",
+    "D must consume covered views before input, no arbitrary delay or quality decrease.",
+    "G-F3 still HOLD for latest actual host full routes/60s/5 returns, mobile and cold display latency."
+  ],
+  "scratchRemoved": true
+}

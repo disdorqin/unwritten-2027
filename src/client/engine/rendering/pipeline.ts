@@ -110,7 +110,9 @@ export interface Q2ShaderEvidenceSummary {
   versionMismatchCount: number;
   versionMismatches: readonly string[];
   /** Exact observed frame scope, not all possible future shader variants. */
-  nativeFrame?: {frame:number;observedDraws:number;submittedDraws:number|null;driver:{upload:{calls:number;cpuMs:number};compile:{calls:number;cpuMs:number}};unobservedDraws:number|null};
+  nativeFrame?: {frame:number;observedDraws:number;submittedDraws:number|null;driver:{upload:{calls:number;cpuMs:number};compile:{calls:number;cpuMs:number}};unobservedDraws:number|null;
+    /** CPU wall milestones, not display-present timestamps or GPU timer queries. */
+    timing:{requestToRenderStartMs:number|null;renderStartToFrameEndMs:number|null;requestToFrameEndMs:number;evidenceAfterFrameEndMs:number;requestToEvidenceMs:number}};
 }
 
 const Q2_DIAGNOSTIC_SAMPLE_LIMIT = 64;
@@ -356,6 +358,7 @@ export class RenderPipeline {
     const wasRenderNextFrame = this.app.renderNextFrame;
     const evidenceAbort = new AbortController();
     const graphics=this.app.graphicsDevice;
+    const requestedAt=performance.now();let renderStartedAt:number|null=null;
     // The locked Friend Q2 adapter observes only the requested actual host
     // frame. No extra render, and no stale _shaderCache program attribution.
     // Structural test devices retain the old explicitly unverifiable path.
@@ -365,6 +368,7 @@ export class RenderPipeline {
     let captureFailure:string|undefined;
     const startEvidence=()=>{
       if(!realDevice||observation||captureFailure)return;
+      renderStartedAt=performance.now();
       try{
         observation=observePcShaderFrame(graphics,this.app.frame);
         stopDriver=observeDriverCalls(graphics);
@@ -392,6 +396,7 @@ export class RenderPipeline {
         resolve(result);
       };
       const onFrameEnd = () => {
+        const endedAt=performance.now();
         const stats = this.app.stats as unknown as { cpuRenderTime?: number; drawCallCount?: number };
         const renderCpuMs = typeof stats.cpuRenderTime === 'number' && Number.isFinite(stats.cpuRenderTime)
           ? stats.cpuRenderTime : null;
@@ -409,11 +414,13 @@ export class RenderPipeline {
           const ready=rows.filter(r=>!r.error&&r.linkStatus===true&&(caps.backend==='webgl2'?r.source==='webgl2-link-status':r.source==='webgpu-pipeline-submit'&&r.submitted===true&&r.submittedDraws===r.draws)).length;
           const failed=rows.filter(r=>r.error||r.linkStatus===false).length;
           const unobservedDraws=draws===null?null:Math.max(0,draws-observedDraws);
+          const evidenceAt=performance.now();
           const unknownInputs=captureFailure?[captureFailure]:!rows.length?['no-native-draw-evidence']:[];
           return {backend:caps.backend,renderer:caps.renderer,software:caps.software,variants:rows.length,ready,failed,unverifiable:rows.length-ready-failed,skipped:0,scheduledSteps:0,
             realReady:!evidenceAbort.signal.aborted&&rows.length>0&&ready===rows.length&&draws!==null&&observedDraws===draws,
             unknownInputCount:unknownInputs.length,unknownInputs,versionMismatchCount:caps.versionMatchesLock===false?1:0,versionMismatches:caps.versionMatchesLock===false?[String(caps.engineVersion)]:[],
-            nativeFrame:{frame:observation?.frame??this.app.frame,observedDraws,submittedDraws,driver,unobservedDraws}};
+            nativeFrame:{frame:observation?.frame??this.app.frame,observedDraws,submittedDraws,driver,unobservedDraws,
+              timing:{requestToRenderStartMs:renderStartedAt===null?null:renderStartedAt-requestedAt,renderStartToFrameEndMs:renderStartedAt===null?null:endedAt-renderStartedAt,requestToFrameEndMs:endedAt-requestedAt,evidenceAfterFrameEndMs:evidenceAt-endedAt,requestToEvidenceMs:evidenceAt-requestedAt}}};
         };
         void (realDevice?nativeEvidence():verifyRenderedQ2Shaders(this.app, evidenceAbort.signal, scheduleEvidenceStep))
           .then((q2) => finish({ status: 'rendered', cameraCount: active.length, renderCpuMs, draws, q2 }))
