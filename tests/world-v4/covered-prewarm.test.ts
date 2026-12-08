@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {EventEmitter} from 'node:events';
+import type {Application} from 'playcanvas';
+import {runCoveredPrewarm} from '../../src/client/engine/rendering/covered-prewarm';
+
+// Structural frame-loop regression only. Real native GPU/visual coverage is
+// separately gated in instancing-pixels.test.mjs.
+function fixture(){
+ const material=(id:number)=>({id}),mesh={primitive:[{type:4}],vertexBuffer:{numBytes:128,format:{renderingHash:7}},indexBuffer:[{numBytes:48,format:1}]};
+ const instances=[{material:material(1),mesh,visible:true,cull:true},{material:material(2),mesh,visible:true,cull:false},{material:material(3),mesh,visible:false,cull:true}];
+ const draws:number[][]=[];
+ const queue={onSubmittedWorkDone:()=>Promise.resolve(),writeBuffer:()=>{}};
+ const events=new EventEmitter();
+ let inFrame=false;
+ const host={
+  scene:{layers:{layerList:[{enabled:true,meshInstancesSet:new Set(instances)}]}},
+  graphicsDevice:{isWebGPU:true,contextLost:false,wgpu:{queue},_drawCallsPerFrame:0},
+  autoRender:true,renderNextFrame:false,
+  on:(name:string,f:()=>void)=>events.on(name,f),off:(name:string,f:()=>void)=>events.off(name,f),
+  render(){assert.equal(inFrame,true,'must never render outside host tick');draws.push(instances.flatMap((m,i)=>m.visible?[i]:[]));host.graphicsDevice._drawCallsPerFrame=draws.at(-1)!.length;queue.writeBuffer()},
+  tick(){inFrame=true;try{if(host.autoRender||host.renderNextFrame){host.render();host.renderNextFrame=false}events.emit('frameend')}finally{inFrame=false}},
+ };
+ return {host,app:host as unknown as Application,instances,draws,events,queue};
+}
+
+test('covered Q2 bridge draws budgeted groups only inside existing frame loop and restores state',async(t)=>{
+ let nextId=0;const frames=new Map<number,ReturnType<typeof setTimeout>>();
+ Object.defineProperty(globalThis,'requestAnimationFrame',{configurable:true,value:(f:FrameRequestCallback)=>{const id=++nextId;frames.set(id,setTimeout(()=>{frames.delete(id);f(performance.now())},1));return id}});
+ Object.defineProperty(globalThis,'cancelAnimationFrame',{configurable:true,value:(id:number)=>{const timer=frames.get(id);if(timer)clearTimeout(timer);frames.delete(id)}});
+ t.after(()=>{for(const timer of frames.values())clearTimeout(timer);Reflect.deleteProperty(globalThis,'requestAnimationFrame');Reflect.deleteProperty(globalThis,'cancelAnimationFrame')});
+ const {host,app,instances,draws,events,queue}=fixture(),original=host.render,writeBuffer=queue.writeBuffer;
+ const state=instances.map(m=>[m.visible,m.cull]);
+ const p=runCoveredPrewarm(app,{signal:new AbortController().signal,isLoadingCovered:()=>true,budget:{maxGroups:1},timeoutMs:2000});
+ assert.equal(draws.length,0);host.tick();await Promise.resolve();host.tick();
+ const r=await p;
+ assert.deepEqual(draws,[[0],[1]]);
+ assert.equal(r.groups,2);assert.equal(r.drain.status,'drained');
+ assert.deepEqual(r.steps.map(s=>s.draws),[1,1]);
+ assert.deepEqual(r.steps.map(s=>s.driver.upload.calls),[1,1]);
+ assert.deepEqual(instances.map(m=>[m.visible,m.cull]),state);
+ assert.equal(host.render,original);assert.equal(queue.writeBuffer,writeBuffer);
+ assert.equal(host.autoRender,true);assert.equal(host.renderNextFrame,false);assert.equal(events.listenerCount('frameend'),0);
+});
+test('covered Q2 bridge cancels before render, rejects lost guard, and does not warm changed draw set',async()=>{
+ for(const mode of ['abort','cover','scene'] as const){
+  const {host,app,instances,draws,events}=fixture(),original=host.render,abort=new AbortController();
+  let covered=true;
+  const p=runCoveredPrewarm(app,{signal:abort.signal,isLoadingCovered:()=>covered,timeoutMs:2000});
+  if(mode==='abort')abort.abort();else if(mode==='cover'){covered=false;host.tick()}else{host.scene.layers.layerList[0].meshInstancesSet.delete(instances[0]);host.tick()}
+  await assert.rejects(p);assert.equal(draws.length,0);assert.equal(host.render,original);assert.equal(host.autoRender,true);assert.equal(events.listenerCount('frameend'),0);
+ }
+});
