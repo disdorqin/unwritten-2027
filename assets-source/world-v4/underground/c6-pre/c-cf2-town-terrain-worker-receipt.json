@@ -25,6 +25,17 @@
   },
   "allThreeBytesExact": true,
   "abortPassed": true,
+  "productionModuleBuild": {
+    "run": "run-fde67ddbff3c42198b97c4fe1489c6f5",
+    "status": "PASS",
+    "emittedWorker": "/assets/legacy-town-terrain.worker-BhFD64Al.js",
+    "computeMs": 898.1,
+    "wallMs": 908,
+    "bytes": 2567205,
+    "sameSha256": true,
+    "scratchRemoved": true,
+    "scope": "Vite production module build in memory, not complete game build"
+  },
   "nodeCacheRegression": "3/3",
   "typecheck": "PASS",
   "limits": [
