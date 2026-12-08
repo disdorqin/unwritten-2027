@@ -215,4 +215,8 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 - 新 public RenderPipeline.warmCoveredFirstTurn(camera,{signal,isLoadingCovered,budget,maxSteps,timeoutMs,onStep})，消费原collectSceneDrawInstances/planFirstTurnPrewarm/stepPrewarm/createGpuDrain/awaitGpuDrain；只包装原Host下一次实际render调用、同步恢复visible/cull/driver hook，不另起renderer，不另调用app.render；按帧最多2组/估算8MiB（单大组仍可超限，真实耗时记录），工作集draw集合变化/取消/guard丢失/timeout拒绝，完成分批后真实drain，原完整warmShaders帧及最后实际drain。显式候选入口，D需在真实loading/input guard下调用，失败不能冒认ready。
 - 92/92 Q2，8/8公共frame-loop结构模拟/既有FrameSampler专项、tsc/diff-check PASS。结构模拟仅验证调用顺序/取消、可见性与原hook恢复，不是GPU证据。新增真实浏览器WebGL2及1080p WebGPU候选用例；受管temp admission明确BLOCKED: UNVERIFIED_SCRATCH_INVENTORY，run-2a5b725dd8f74b44b305362536ee3ade protected_or_unreadable/FileNotFoundError，D同时在飞，不清理别线或绕过保护，未跑实际浏览器、未签首次转向改善，默认旧入口不变。D已经本地正常合入前C c4091ef15（79cd5f635），本增量交审。
 
+### CF2 公共物理热路径小改动（2026-12-08）
+- SupportIndex仅在有显式source replacement的provider集合查替代，不改变source namespace/坡面/实体窄相；walkable计数随现有insert/remove lease更新，避免diagnostics逐次扫描；同一次重叠门禁共用精确脚位S查询，不跨帧缓存；DomainLoader保持未变化的门禁，按差分增删，其他owner不受影响。未改LocalWalkSim、输入、回弹、跳跃、旋转踏面、原坡道/门的几何。
+- 实际旧镇原三块 36341 S/36217 walkable；3批每批2000次诊断原扫描224.4513/230.734/283.9657ms，新0.0266/0.0792/0.3049ms，中位约2913x（单CPU计数微基准，不是游戏FPS）；真实旧镇42.1m/342帧、0 blocked、二层21.4m、原墙阻挡、结束回到159/220.9/16，退出S0。100个重叠门禁结构负例同点查询100→1，当前gated chunk及独立门禁仍阻挡，无S全部拒绝。原100/100 runtime+walk、3/3新回归、tsc/diff通过。receipt c6-pre/c-cf2-support-hotpath-receipt.json。实际D Host/GPU/手机门保持原状态。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。

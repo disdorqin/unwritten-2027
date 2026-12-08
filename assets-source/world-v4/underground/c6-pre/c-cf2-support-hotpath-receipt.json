@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "base": "0db4bf526",
+  "scope": "actual original town CPU SupportIndex, no rendering or host FPS claim",
+  "source": "assets-source/world-v4/legacy/runtime/c-legacy-budget-r1.registry.json",
+  "colliders": 36341,
+  "walkable": 36217,
+  "baseline": {
+    "operation": "original byCanonical.values walkable count",
+    "iterationsPerBatch": 2000,
+    "ms": [
+      224.4513,
+      230.734,
+      283.9657
+    ]
+  },
+  "optimized": {
+    "operation": "public diagnostics incremental walkable IDs",
+    "ms": [
+      0.0266,
+      0.0792,
+      0.3049
+    ],
+    "medianSpeedup": 2913.308080807553
+  },
+  "gates": {
+    "scope": "synthetic overlapping gates regression",
+    "domainLoaderGates": 100,
+    "independentGates": 1,
+    "exactSupportQueriesBefore": 100,
+    "exactSupportQueriesAfter": 1,
+    "sameOwnerAndIndependentRemainBlocked": true,
+    "missingSupportAllBlocked": true
+  },
+  "route": {
+    "frames": 342,
+    "metres": 42.1,
+    "blocked": 0,
+    "upperLanding": 21.4,
+    "final": [
+      159,
+      220.9,
+      16
+    ],
+    "originalWallBlocked": true,
+    "retiredColliders": 0
+  },
+  "tests": {
+    "runtimeAndWalk": "100/100",
+    "hotpath": "3/3",
+    "tsc": "PASS"
+  },
+  "limits": [
+    "Microbenchmark of diagnostic count only, not game latency or FPS.",
+    "Timing is noisy; test checks exact parity, not timing threshold.",
+    "Gate count comparison is structural, not GPU or real scenario speedup.",
+    "Actual CPU route uses source sidecars; browser visuals and actual D host still require managed-temp admission."
+  ]
+}

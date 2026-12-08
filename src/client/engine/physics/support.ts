@@ -329,12 +329,14 @@ export class SupportIndex {
   private readonly byCanonical = new Map<string, SupportCollider>();
   private readonly bySourceCanonical = new Map<string, Map<string, SupportCollider>>();
   private readonly traversalGates = new Map<string, TraversalGate>();
+  private readonly replacementSurfaces = new Set<SupportSurfaceProvider>();
+  private readonly walkableIds = new Set<string>();
 
   private replacementApplies(c: SupportCollider, east: number, north: number, domainId?: string,
     roomId?: string, layerId?: string): boolean {
     if (!c.walkable || !c.sourceCanonicalId) return false;
     const sourceCanonicalId = c.sourceCanonicalId;
-    for (const surface of this.surfaces.values()) {
+    for (const surface of this.replacementSurfaces) {
       // Sidecar collider IDs are emitted as `<assetId>:<kind>:<ordinal>`,
       // while replacement declarations name the canonical source asset. Match
       // that explicit source namespace (not arbitrary string prefixes) so an
@@ -384,6 +386,7 @@ export class SupportIndex {
       this.bySourceCanonical.set(collider.sourceCanonicalId, placements);
     }
     this.index.insert(collider.id, collider.footprint, collider);
+    if(collider.walkable)this.walkableIds.add(collider.id);
   }
 
   /** Replace exact current placement-owned collider objects together. The
@@ -412,14 +415,14 @@ export class SupportIndex {
         if (!placements?.size) this.bySourceCanonical.delete(c.sourceCanonicalId);
       }
     }
+    this.walkableIds.delete(id);
     return this.index.remove(id);
   }
   hasCollider(id: string): boolean { return this.index.value(id) !== undefined; }
   get size(): number { return this.index.size; }
   /** Exact logical counts for local diagnostics; no geometry or player data is exposed. */
   get diagnostics(): SupportDiagnostics {
-    let walkableColliders = 0;
-    for (const collider of this.byCanonical.values()) if (collider.walkable) walkableColliders++;
+    const walkableColliders=this.walkableIds.size;
     return { colliders: this.index.size, walkableColliders,
       blockers: this.index.size - walkableColliders, analyticSurfaces: this.surfaces.size,
       traversalGates: this.traversalGates.size };
@@ -437,6 +440,7 @@ export class SupportIndex {
     }
     if (this.surfaces.has(provider.id)) throw new Error(`support surface already registered: ${provider.id}`);
     this.surfaces.set(provider.id, provider);
+    if(provider.replacesSourceCanonicalIds?.length)this.replacementSurfaces.add(provider);
     this.surfaceIndex.insert(provider.id, {
       west: b.west, east: b.east, south: b.south, north: b.north,
     }, provider);
@@ -449,7 +453,9 @@ export class SupportIndex {
   }
 
   unregisterSurface(id: string): boolean {
+    const old=this.surfaces.get(id);
     const removed = this.surfaces.delete(id);
+    if (old) this.replacementSurfaces.delete(old);
     if (removed) this.surfaceIndex.remove(id);
     return removed;
   }
@@ -596,6 +602,9 @@ export class SupportIndex {
     // within the same ordinary step envelope used by locomotion; nearby/peri-
     // capsule support or a deep fall is not enough to open an uncertified gap.
     const out: TraversalGate[] = [];
+    // All overlapping gates ask the exact same centre-foot query. Resolve it
+    // only once per call (never cache across geometry/state changes).
+    let support: SupportHit | null | undefined;
     for (const gate of this.traversalGates.values()) {
       if ((q.domainId && gate.domainId && q.domainId !== gate.domainId)
         || (q.roomId && gate.roomId && q.roomId !== gate.roomId)
@@ -605,7 +614,7 @@ export class SupportIndex {
         && q.north + q.radius > gate.south && q.north - q.radius < gate.north;
       if (!vertical || !horizontal) continue;
       const gateChunkId = gate.id.startsWith('domain-loader:') ? gate.id.slice('domain-loader:'.length) : undefined;
-      const support = q.domainId ? this.query({ east: q.east, north: q.north,
+      if(gateChunkId&&support===undefined) support = q.domainId ? this.query({ east: q.east, north: q.north,
         heightH: q.standH + 0.43, maxDrop: 0.89, domainId: q.domainId, roomId: q.roomId, layerId: q.layerId }) : null;
       // Broad legacy chunk bounds can overlap. A different, exact mounted S
       // chunk may certify this point; that must not be shadowed by an unrelated
