@@ -33,13 +33,15 @@ const prepareEnabled = process.env.UW4_CANDIDATE_PREPARE === 'on';
 const preparationOnly = process.env.UW4_PREPARATION_ONLY === 'on';
 if (preparationOnly && !prepareEnabled) throw Error('Preparation-only requires explicit candidate intake.');
 const projectRoot = await realpath(fileURLToPath(new URL('../', import.meta.url)));
-const modelsRoot = prepareEnabled ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
+const officeEnabled=process.env.UW4_CANDIDATE_OFFICE==='on';
+if(officeEnabled&&preparationOnly)throw Error('Office runtime requires original mounted authority');
+const modelsRoot = prepareEnabled||officeEnabled ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
 const dP01 = prepareEnabled ? createDP01ClosedPreparation(projectRoot) : undefined;
 const dP02 = prepareEnabled ? createDP02ClosedPreparation(projectRoot) : undefined;
 const exactStationEnabled=process.env.UW4_CANDIDATE_STATION_EXACT==='on';
 if(exactStationEnabled&&(!prepareEnabled||!preparationOnly))throw Error('Exact station selection requires isolated preparation-only mode');
 const dP02Exact=exactStationEnabled?createDP02ExactMeshPreparation(projectRoot,ledger):undefined;
-const cP01Json = modelsRoot ? createCP01PinnedJson(modelsRoot,true) : undefined;
+const cP01Json = prepareEnabled&&modelsRoot ? createCP01PinnedJson(modelsRoot,true) : undefined;
 const originalPolicyJson = prepareEnabled ? createOriginalPolicyPinnedJson(assetRoot) : undefined;
 const cJoinedEnabled = process.env.UW4_CANDIDATE_JOINED==='on';
 if(cJoinedEnabled&&(!modelsRoot||!preparationOnly))throw Error('Joined aperture resources require explicit isolated preparation-only mode');
@@ -84,7 +86,7 @@ const server = await startPresence((req, res) => {
   const isDP01Source = pathname.startsWith('/d-p01-source/');
   const isDP02Source = pathname.startsWith('/d-p02-source/');
   const source = dP01?.sourceFiles.get(pathname) ?? dP02?.sourceFiles.get(pathname);
-  if ((isModel && !modelsRoot) || ((isDP01Source || isDP02Source) && !source)) { res.writeHead(404).end(); return; }
+  if ((isModel && (!modelsRoot||!prepareEnabled&&(!officeEnabled||!/^\/models\/world-v4\/legacy\/original-town-office-r1\/(?:envelope\.json|registry\.json|office\.collision\.json|office\.glb)$/.test(pathname)))) || ((isDP01Source || isDP02Source) && !source)) { res.writeHead(404).end(); return; }
   const routeRoot = isDP01Source || isDP02Source ? projectRoot : isModel ? modelsRoot! : isLegacyAsset ? assetRoot : root;
   const routePath = isModel ? pathname.slice('/models/'.length) : isLegacyAsset ? pathname.slice('/vertical-slice/'.length) : pathname === '/' ? 'v4-slice.html' : pathname.slice(1);
   const path = source ?? resolve(routeRoot, routePath);

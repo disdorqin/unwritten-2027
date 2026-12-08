@@ -39,6 +39,8 @@ import {originalSkyWireFoot} from './network/original-sky-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
 import {createZodiacDropVisual} from './interaction/zodiac-drop-visual';
 import {createZodiacOxSite} from './interaction/zodiac-ox-site';
+import {createZodiacOfficeSite} from './interaction/zodiac-office-site';
+import {loadOriginalTownOffice} from './world/original-town-office';
 import type {StarStoneLocation} from '../../shared/zodiac-star-stones';
 import { sameProtectedArrival, type ProtectedArrival } from './network/legacy-transport-bridge';
 import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../src/shared/underground-protected-wire';
@@ -213,6 +215,7 @@ async function main(): Promise<void> {
     // the first decode. Legacy town resources are not in the shared pool.
     const textureDiagnostic=params.get('prepare')==='c-p01-textures';
     const fullDiagnostic=params.get('prepare')==='c-full-closed';
+    const officeSelection=params.get('runtime')==='office'&&!params.has('prepare')?await loadOriginalTownOffice({signal:AbortSignal.timeout(20_000)}):undefined;
     const joinedDiagnostic=params.get('prepare')==='c-joined-host';
     const joinedIntake=joinedDiagnostic?await loadJoinedHostIntake(AbortSignal.timeout(30_000)):undefined;
     const fullHlodKind=params.get('prepare')==='c-full-hlod-scale'?'scale':params.get('prepare')==='c-full-hlod-legacy'?'legacy':undefined;
@@ -259,7 +262,7 @@ async function main(): Promise<void> {
       planner: new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 }),
       support,
       containers,
-      visualDependencies:joinedIntake?.selection.visualDependencies??sharedSelection?.visualDependencies,
+      visualDependencies:officeSelection?.visualDependencies??joinedIntake?.selection.visualDependencies??sharedSelection?.visualDependencies,
       worksetBudget:joinedIntake?.budget,
       scheduleVisualInstance: (task) => streaming.scheduleFrameTask(task),
       resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
@@ -279,6 +282,7 @@ async function main(): Promise<void> {
     // new PC-only space chunks or their V/S resource dependencies.
     if(!browserAllowsNewSpaceResources())registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
     loader.index(registry);
+    if(officeSelection)loader.index(officeSelection.registry);
 
     // The exact canonical 1m S grid is a reproducible CPU-derived artifact.
     // Hydrate it from bounded IndexedDB before the first town chunk can mount;
@@ -478,6 +482,8 @@ async function main(): Promise<void> {
     host.deferCleanup(zodiacDrops.dispose);
     const zodiacOx=createZodiacOxSite(host.app,support);
     host.deferCleanup(zodiacOx.dispose);
+    const zodiacOffice=createZodiacOfficeSite(host.app,officeSelection);
+    host.deferCleanup(zodiacOffice.dispose);
     const releasePortalLease = () => {
       portalAbort?.abort(); portalAbort = undefined;
       portalLease?.release(); portalLease = undefined;
@@ -664,13 +670,13 @@ async function main(): Promise<void> {
       p.layer===presence.currentDomain&&admittedDomains.has(p.layer)&&certifiedPortalFoot(p.layer,p)!==undefined;
     const eligibleZodiac=()=>{
       const view=presence.zodiacActivity;
-      if(!view?.stones.some(s=>s.phase==='dropped'&&s.drop&&zodiacDrops.has(s.id)||s.id==='ox'&&s.phase==='origin'))return;
+      if(!view)return;
       if(disposed||document.hidden||recoveringAuthority||deviceWasLost||!worldGroundReady||!sim.pose.grounded||
         presence.legacyTransportLocked||pendingTransferDomain||state.domainWorksets.pending||!admittedDomains.has(presence.currentDomain)||
         certifiedPortalFoot(presence.currentDomain,sim.pose)===undefined)return;
       const p=sim.pose;
       return findZodiacAction(view,{layer:presence.currentDomain,east:p.east,north:p.north,height:p.height},
-        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point))&&zodiacDropReady(point),presence.townEnvironment?.epochMs);
+        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind))&&zodiacDropReady(point),presence.townEnvironment?.epochMs);
     };
     const triggerInteraction = () => {
       if (disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
@@ -1129,6 +1135,7 @@ async function main(): Promise<void> {
         return hit?.canonicalId==='legacy-town.canonical-terrain.v1:town-core'&&Math.abs(hit.topH-point.height)<.025;
       });
       zodiacDrops.sync(zodiacView,zodiacDropReady);
+      zodiacOffice.sync(zodiacView,loader.getSlot('uw.c.legacy.town-office')?.state==='mounted',zodiacDropReady);
       const zodiac=canInteract?eligibleZodiac():undefined;
       const winch=canInteract?eligibleWinch():undefined;
       if(shaftWinch){shaftWinch.hidden=!winch;shaftWinch.textContent=winch?'长按 E / 按住绞盘 · '+Math.floor(winch.turns*100/3)+'%':'';}

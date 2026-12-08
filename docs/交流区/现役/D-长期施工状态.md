@@ -258,3 +258,8 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 - 合入 C `14177c238`：独立RTX4060 1080p 9块矿井60s/3601帧/449.1m、60.01 FPS、P95 17.1ms/P99 17.4ms，五次重新挂载零残留；非全域及手机。修正实际frameend draw/CPU计数。
 - `space-mission-input.ts` 六轴键盘适配及精确任务/舰/世代/出港/域revision场景租约要求，资源撤销、失焦、陈旧快照、身份变化清空按键。正式候选仅消费任务状态HUD，不具备真实战斗场景租约前控制保持关闭。实际Node WS/POLL及输入回归7/7（departure/hull/CAS与场景租约仍为测试夹具）；公共frame sampler通过固定B PC2.24.3解析6/6；1298 TS零诊断、server tsc。
 - 实际原权威双访客WebGPU回归1/1，4.5m键盘移动及触屏跳跃，零飞行/战斗控制报文、零页面/HTTP错误；run-dbf9eccdec544ca7b9ee4079ced7806a PASS，证据SHA 942de9334c776ebe6478b94cbbd955c04e8503f53a07b9ce565ff4d2f85cf472，scratch_removed=true。不是正式PvE准入。
+
+## 2026-12-08 DF1 休假前实际镇公所鼠石完整纵切
+- 正常合入总控 `212aba2d3`（`da30132cd`）及C固定 `30e312f2d`（`ef7de714e`）；原七块预算、两走廊、镇公所固定源均收件。Q1/Q2按总控owner约定等待C语义收件，不直接覆盖公共底座。
+- 同一正式候选Host新增显式 `runtime=office` 正常玩家流送入口，非prepare；只读消费C原镇公所registry/V/S（2108放置、17实例批、21floor/106blocker、12阶/12槽）。原Node不改权限/旧存档。原鼠石guide/拾取及归环须固定source、实际mounted及精确S，旧权威返回的ring状态按原12槽绘制，缺资源/断线/错域/设备失效不开放动作。
+- 实际双WebGPU浏览器+原mounted Node独立游客，甲从正常出生点223/180/12键鼠行走30个路线端点至原建筑，入厅→引导→下12阶地窖H9→E拾取→原楼梯返H12.36→E归环→出门H12；乙实际收到held及ring marker，三个原zodiac action prepare/pickup/deposit，无脚位/时间/权限夹具。0页面/HTTP错误。run-e00c5b441d24410e874803169c59c6c9 PASS，107.6s，证据SHA b48ac74c4199d1c43afe3cd2fa42ccbcff5c76e1931774cce5a912e831c76bce，scratch_removed=true；1305TS零诊断/server tsc/diff通过。此为鼠石完整正式候选纵切，不代表15旧活动或整个镇已验。候选开关只允许本地原Node，未部署。
