@@ -96,7 +96,7 @@ test('actual WebGL2 joined original mine aperture owner',{timeout:180000},()=>wi
 }));
 test('actual WebGL2 all four joined apertures in one shared loader and budget',{timeout:180000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runJoinedUndergroundSelection());console.log('C_JOINED_SELECTION '+JSON.stringify(result));
- assert.equal(result.counts.chunks,94);assert.equal(result.rows.length,4);assert.ok(result.rows.every(r=>r.blocked===0));assert.ok(result.duplicateDenied&&result.wrongOwnerDenied&&result.forgedDenied&&result.pendingDenied&&result.cancelRollback&&result.budgetDenied);assert.equal(result.reentries,5);assert.equal(result.after,0);assert.deepEqual(missing,[]);
+ assert.equal(result.counts.chunks,94);assert.equal(result.rows.length,4);assert.ok(result.rows.every(r=>r.blocked===0));assert.ok(result.closedDenied&&result.contextDenied&&result.sourceDenied&&result.duplicateDenied&&result.wrongOwnerDenied&&result.forgedDenied&&result.pendingDenied&&result.cancelRollback&&result.budgetDenied);assert.equal(result.reentries,5);assert.equal(result.after,0);assert.deepEqual(missing,[]);
 }));
 test('actual WebGL2 four isolated aperture alternative owners',{timeout:180000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runApertureReview());console.log('C_APERTURE_RUNTIME '+JSON.stringify(result));
