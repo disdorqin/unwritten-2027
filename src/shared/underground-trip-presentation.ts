@@ -24,6 +24,22 @@ export function sameReturnCabinState(a:ReturnCabinPresentation,b:ReturnCabinPres
  return a.revision===b.revision&&a.dock===b.dock&&a.ride?.id===b.ride?.id&&a.ride?.departedAt===b.ride?.departedAt&&a.ride?.toDomain===b.ride?.toDomain;
 }
 const obj=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
+type FirstShaftRide=Readonly<{id:number;first:true;departedAt:number;travelMs:25000}>;
+export type FirstShaftPresentation=Readonly<{domainId:'west';domainRevision:number;revision:number;coverOpen:boolean;ride?:FirstShaftRide;elapsedMs:number}>;
+/** Exact original shaft public visual state, not the passenger receipt. */
+export function parseFirstShaftPresentation(raw:unknown,domain:string,revision:number):FirstShaftPresentation|undefined{
+ if(domain!=='west'||!Number.isSafeInteger(revision)||revision<0||!obj(raw)||!Number.isSafeInteger(raw.revision)||Number(raw.revision)<0||typeof raw.coverOpen!=='boolean')return;
+ const r=raw.visualRide;
+ let ride:FirstShaftRide|undefined,elapsedMs=0;
+ if(r!==undefined){
+  if(!raw.coverOpen||!obj(r)||r.first!==true||!Number.isSafeInteger(r.id)||Number(r.id)<1||!Number.isSafeInteger(r.departedAt)||Number(r.departedAt)<0||r.travelMs!==undergroundTripDuration||typeof r.elapsedMs!=='number'||!Number.isFinite(r.elapsedMs)||r.elapsedMs<0||r.elapsedMs>undergroundTripDuration)return;
+  ride=Object.freeze({id:Number(r.id),first:true,departedAt:Number(r.departedAt),travelMs:25000});elapsedMs=r.elapsedMs;
+ }
+ return Object.freeze({domainId:'west',domainRevision:revision,revision:Number(raw.revision),coverOpen:raw.coverOpen,ride,elapsedMs});
+}
+export function sameFirstShaftState(a:FirstShaftPresentation,b:FirstShaftPresentation){
+ return a.revision===b.revision&&a.coverOpen===b.coverOpen&&a.ride?.id===b.ride?.id&&a.ride?.departedAt===b.ride?.departedAt;
+}
 export function parseUndergroundTripPresentation(raw:unknown,domain:string,revision:number):UndergroundTripPresentation|undefined{
  if(!obj(raw)||raw.sourceDomain!==domain||raw.sourceRevision!==revision||!Number.isSafeInteger(revision)||revision<0||
     !Number.isSafeInteger(raw.tripId)||Number(raw.tripId)<1||raw.travelMs!==undergroundTripDuration||

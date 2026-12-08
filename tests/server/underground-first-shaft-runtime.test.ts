@@ -108,6 +108,13 @@ test('first well stays night-locked; accepted crank, 25s first fall and domain C
  assert.equal(state.firstShaft.receipt.travelMs,25_000);
  assert.equal(state.firstShaft.receipt.riderId,binding.principal);
  assert.deepEqual(state.protectedMotion,{locked:true,arrival:null});
+ // Same public animation clock for another certified west contact, while
+ // the private receipt, motion lock and arrival remain exclusive to rider.
+ const observer=policy.runtime.snapshot({...otherContext,now}).firstShaft as any;
+ assert.equal(observer.receipt,undefined);
+ assert.deepEqual(observer.visualRide,state.firstShaft.visualRide);
+ assert.deepEqual(Object.keys(observer.visualRide).sort(),['departedAt','elapsedMs','first','id','travelMs']);
+ assert.equal(policy.runtime.blocksMotion({...otherContext,now}),false);
  const earlyId='first-shaft-early-transfer-0001';socket.send(JSON.stringify({type:'event',kind:'world-domain-transfer',requestId:earlyId,targetDomain:'underground/mine'}));
  const early=await eventually(()=>frames.find(x=>x.type==='world-domain-transfer-result'&&x.requestId===earlyId));assert.equal(early.kind,'rejected');
  assert.equal(early.reason,'lift-in-transit');
@@ -142,6 +149,7 @@ test('first well stays night-locked; accepted crank, 25s first fall and domain C
  secondSocket.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:1,sequence:1,intent:{action:'first-shaft',operation:'depart',expectedRevision:secondState.firstShaft.revision}}));
  const secondRide=await eventually(()=>frames2.filter(x=>x.type==='event'&&x.kind==='underground-runtime').map(x=>x.state).find(s=>s.firstShaft?.receipt?.riderId===binding2.principal));
  assert.equal(secondRide.firstShaft.receipt.travelMs,25000);
+ assert.equal(secondRide.firstShaft.visualRide.first,true,'each guest uses the original first-fall cinematic, not only the opener');
  assert.notEqual(secondRide.firstShaft.receipt.id,state.firstShaft.receipt.id);
  now+=25001;
  const secondLand='second-shaft-land-0001';secondSocket.send(JSON.stringify({type:'event',kind:'world-domain-transfer',requestId:secondLand,targetDomain:'underground/mine'}));

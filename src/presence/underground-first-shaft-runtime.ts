@@ -175,6 +175,9 @@ export function createUndergroundFirstShaftRuntime(host:Host){
       const ready=state.well.kind==='covered'&&!r&&host.nightWindowOpen()&&finite(context.foot)&&Number.isFinite(context.foot.yaw)&&
         port.supportsWinch({playerId:context.principalId,domainId:SURFACE,east:context.foot.east,north:context.foot.north,height:context.foot.height});
       return {held:null,firstShaft:{coverOpen:state.well.kind==='open',firstFallPending:state.well.kind==='open'&&state.well.firstFallPending,
+        // Public visual clock only. The private receipt and protected motion
+        // remain rider-specific; no principal or departure foot is exposed.
+        ...(r?{visualRide:{id:r.id,first:true,departedAt:r.departedAt,travelMs:r.travelMs,elapsedMs:Math.max(0,Math.min(r.travelMs,at-r.departedAt))}}:{}),
         canFirstFall:!!entry.pendingFirstFall(context.principalId)&&(!r||r.riderId===context.principalId),revision:durable.revision,...(ownReceipt?{receipt:ownReceipt}:{}),
         winch:ready?{sourceFoot:{...context.foot},handle:{east:port.winch.east,north:port.winch.north,height:port.winch.height},revision:durable.revision,busy:!!winding&&winding.principalId!==context.principalId,
           turns:winding?.principalId===context.principalId?winding.turns:0}:null}};

@@ -289,6 +289,7 @@ export class FormalPresenceClient {
   get protectedArrival() { return this.cable.locked()?undefined:this.undergroundMotion.locked()?this.undergroundMotion.arrival():this.legacyTransport.arrival(); }
   get undergroundProtectedTrip(){return this.cable.locked()||this.legacyTransport.locked()?undefined:this.undergroundMotion.presentation();}
   get returnCabinPresentation(){return this.undergroundMotion.returnCabinPresentation();}
+  get firstShaftPresentation(){return this.undergroundMotion.firstShaftPresentation();}
   get firstShaftWinchOffer(){return this.legacyTransportLocked?undefined:this.undergroundMotion.winchOffer();}
   holdFirstShaftWinch(offer:WinchOffer):boolean{
     if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.legacyTransportLocked||

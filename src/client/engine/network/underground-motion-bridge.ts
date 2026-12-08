@@ -2,7 +2,7 @@ import type { ProtectedArrival } from './legacy-transport-bridge';
 import {parseUndergroundDepartureOffer,sameUndergroundDeparture,undergroundDepartureIntent,type UndergroundDepartureOffer} from '../../../shared/underground-protected-wire';
 
 import {parseWinchOffer,sameWinchOffer,type WinchOffer} from './underground-winch-wire';
-import {parseUndergroundTripPresentation,sameUndergroundTrip,parseReturnCabinPresentation,sameReturnCabinState,type ReturnCabinPresentation,type UndergroundTripPresentation} from '../../../shared/underground-trip-presentation';
+import {parseUndergroundTripPresentation,sameUndergroundTrip,parseReturnCabinPresentation,sameReturnCabinState,parseFirstShaftPresentation,sameFirstShaftState,type FirstShaftPresentation,type ReturnCabinPresentation,type UndergroundTripPresentation} from '../../../shared/underground-trip-presentation';
 
 const underground=(d:string)=>d==='west'||d.startsWith('underground/');
 const object=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -13,16 +13,17 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
  let target:ProtectedArrival|undefined,receivedAt=-Infinity;
  let trip:UndergroundTripPresentation|undefined,tripAt=-Infinity;
  let cabin:ReturnCabinPresentation|undefined,cabinAt=-Infinity;
+ let first:FirstShaftPresentation|undefined,firstAt=-Infinity;
  let offers:UndergroundDepartureOffer[]=[],sequence=0;
  let winch:WinchOffer|undefined,heldWinchRevision:number|undefined;
  let pending:{sequence:number;until:number;mode:UndergroundDepartureOffer['mode']}|undefined;
  function join(d:string,r:number,supported:boolean,resetSequence=false){
   domain=d;revision=r;version=0;enabled=supported&&underground(d);connected=true;
   awaiting=enabled;owned=false;recovering=false;target=undefined;receivedAt=-Infinity;offers=[];pending=undefined;winch=undefined;heldWinchRevision=undefined;
-  trip=undefined;tripAt=-Infinity;cabin=undefined;cabinAt=-Infinity;
+  trip=undefined;tripAt=-Infinity;cabin=undefined;cabinAt=-Infinity;first=undefined;firstAt=-Infinity;
   if(resetSequence)sequence=0;
  }
- function disconnect(){connected=false;target=undefined;offers=[];winch=undefined;heldWinchRevision=undefined;trip=undefined;tripAt=-Infinity;cabin=undefined;cabinAt=-Infinity;}
+ function disconnect(){connected=false;target=undefined;offers=[];winch=undefined;heldWinchRevision=undefined;trip=undefined;tripAt=-Infinity;cabin=undefined;cabinAt=-Infinity;first=undefined;firstAt=-Infinity;}
  function receive(raw:unknown){
   if(!connected||!enabled||!object(raw)||raw.domainId!==domain||raw.domainRevision!==revision||
     !Number.isSafeInteger(raw.version)||Number(raw.version)<=version||!object(raw.protectedMotion))return {accepted:false,recover:false};
@@ -63,6 +64,10 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
     sameReturnCabinState(cabin,observed)&&observed.elapsedMs>=cabin.elapsedMs)){
    cabin=observed;cabinAt=receivedAt;
   }else if(raw.returnCabin===undefined){cabin=undefined;cabinAt=-Infinity;}
+  const shaft=parseFirstShaftPresentation(raw.firstShaft,domain,revision);
+  if(shaft&&(!first||shaft.revision>first.revision||sameFirstShaftState(first,shaft)&&shaft.elapsedMs>=first.elapsedMs)){
+   first=shaft;firstAt=receivedAt;
+  }else if(raw.firstShaft===undefined){first=undefined;firstAt=-Infinity;}
   offers=[];
   winch=!owned&&domain==='west'&&object(raw.firstShaft)&&raw.firstShaft.coverOpen===false?parseWinchOffer(raw.firstShaft.winch,validFoot):undefined;
   if(!owned&&Array.isArray(raw.departures)&&raw.departures.length<=3){
@@ -99,6 +104,12 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
    const age=now()-tripAt;
    return connected&&owned&&!pending&&!recovering&&trip&&Number.isFinite(age)&&age>=0&&age<=5000?
     Object.freeze({...trip,elapsedMs:Math.min(trip.travelMs,trip.elapsedMs+Math.min(1500,age))}):undefined;
+  },
+  firstShaftPresentation(){
+   const age=now()-firstAt;
+   if(!connected||recovering||!first||!Number.isFinite(age)||age<0||age>5000)return;
+   const elapsedMs=first.ride?Math.min(first.ride.travelMs,first.elapsedMs+Math.min(1500,age)):0;
+   return Object.freeze({...first,elapsedMs,now:first.ride?first.ride.departedAt+elapsedMs:0});
   },
   returnCabinPresentation(){
    const age=now()-cabinAt;
