@@ -897,6 +897,17 @@ export class DomainLoader {
   private imageBudgetResources(key:LoadKey):WorksetResource[]{
     return (key.verifiedPins??[]).filter(p=>p.uri.endsWith('.png')).map(p=>({kind:'V',key:JSON.stringify(['encoded-image',p.uri,p.sha256]),bytes:p.bytes}));
   }
+  /** Reviewed source companion uses the SAME encoded V/S admission ledger
+   * as the candidate owner. Caller owns its explicit detached/active lease.
+   * This reserves resources only; it cannot authorize entry or publish S. */
+  reserveScopedCompanion(chunkId:string,key:LoadKey,supportPin:{uri:string;sha256:string;bytes:number}):WorksetReservation {
+    if(!this.slots.has(chunkId)||!this.worksetBudget)throw Error('scoped companion requires indexed owner and shared workset budget');
+    const primary=key.verifiedPins?.find(p=>p.uri===key.uri&&p.sha256===key.contentHash&&p.bytes===key.byteLength);
+    if(!primary||!/^\/models\/[a-zA-Z0-9_./-]+$/.test(supportPin.uri)||!/^[a-f0-9]{64}$/.test(supportPin.sha256)||!Number.isSafeInteger(supportPin.bytes)||supportPin.bytes<=0)throw Error('scoped companion pin invalid');
+    const reservation=this.worksetBudget.reserve(chunkId,[{kind:'V',key:loadKeyOf(key),bytes:key.byteLength},...this.imageBudgetResources(key),{kind:'S',key:JSON.stringify(['encoded-scoped-support',supportPin.uri,supportPin.sha256]),bytes:supportPin.bytes}]);
+    if(!reservation)throw Error('scoped companion workset budget denied');
+    return reservation;
+  }
   get worksetBudgetDiagnostics(){return this.worksetBudget?.diagnostics}
   private pickLod(asset: CompiledAsset, desired: number): LoadKey | undefined {
     const lods = [...asset.visual.lods].sort((a, b) => a.level - b.level);
