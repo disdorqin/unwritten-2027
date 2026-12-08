@@ -36,6 +36,7 @@ import {createUndergroundTripHud} from './player/underground-trip-hud';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
 import { createHostSidecarFetch } from './network/host-sidecar-fetch';
 import {originalSkyWireFoot} from './network/original-sky-wire-foot';
+import {originalOfficeWireFoot} from './network/original-office-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
 import {createZodiacDropVisual} from './interaction/zodiac-drop-visual';
 import {createZodiacOxSite} from './interaction/zodiac-ox-site';
@@ -1246,10 +1247,11 @@ async function main(): Promise<void> {
           !params.has('prepare')&&worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!transportLocked&&!!scope,scope?.roomId);
         state.townEnvironment=townEnvironmentHost.current();
       }
-      const skyWire=presence.currentDomain==='sky'&&pose.grounded&&worldGroundReady&&!transportLocked&&!deviceWasLost&&!recoveringAuthority?originalSkyWireFoot(pose,support):undefined;
-      const wireFoot=skyWire?.foot??pose;
+      const ordinaryGrounded=pose.grounded&&worldGroundReady&&!transportLocked&&!deviceWasLost&&!recoveringAuthority;
+      const exactWire=ordinaryGrounded?(presence.currentDomain==='sky'?originalSkyWireFoot(pose,support):presence.currentDomain==='town'&&officeSelection&&loader.getSlot('uw.c.legacy.town-office')?.state==='mounted'?originalOfficeWireFoot(pose,support):undefined):undefined;
+      const wireFoot=exactWire?.foot??pose;
       presence.sample(true, wireFoot.east, wireFoot.north, wireFoot.height, pose.yaw,
-        (!skyWire?.original||!!skyWire.foot)&&(worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
+        (!exactWire?.original||!!exactWire.foot)&&(worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
       winchInput.update();
       presence.update(dt);
       // No per-frame roster copy or entity walk while the published
