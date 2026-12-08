@@ -3,7 +3,8 @@
 import {Application,Color,Entity,createGraphicsDevice,DEVICETYPE_WEBGL2,Vec3,type RenderComponent} from 'playcanvas';
 import {loadCandidateRegistry,loadCandidateApertureReview,loadCandidateVisualDependencies} from '../../../src/client/engine/world/candidate-registry';
 import {DomainLoader,type PreparedWorkset,type CompiledRegistry} from '../../../src/client/engine/world/domain-loader';
-import {ContainerRegistry} from '../../../src/client/engine/assets/registry';
+import {ContainerRegistry,type LoadKey} from '../../../src/client/engine/assets/registry';
+import {originalMineAperturePin,verifyOriginalMineApertureOwner,createOriginalMineApertureOwner} from '../../../src/client/engine/physics/original-mine-aperture-owner';
 import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {ChunkStreamPlanner} from '../../../src/client/engine/world/streaming';
 import {LocalWalkSim,WALK_METRES_PER_SECOND} from '../../../src/client/engine/player/walk-sim';
@@ -17,7 +18,7 @@ const pins=[
 ];
 const foot=(p:number[])=>({east:p[0],north:p[1],height:p[2]});
 const dist=(p:number[],q:number[])=>Math.hypot(p[0]-q[0],p[1]-q[1]);
-export async function runApertureReview(){
+export async function runApertureReview(joinOldMine=false){
  const base=await loadCandidateRegistry({envelopeUri:root+'c-full-closed-r2.envelope.json',envelopeSha256:'9a1f894376db386284c9ba7c24a411994099774fcd5151a9f32f640418bb08d8',selectionId:'c-full-closed-r2'});
  const deps=await loadCandidateVisualDependencies({uri:root+'c-full-closed-r2.visual-dependencies.json',sha256:'6536e32784e7a709bcef0a043ade6064c88bdb477bf22b323831bf5b76d07a91'},base.envelope);
  const canvas=document.createElement('canvas');canvas.width=256;canvas.height=144;document.body.appendChild(canvas);
@@ -34,7 +35,7 @@ export async function runApertureReview(){
  try{
   await capture();const background=(await capture()).pixels,initialBuffers=new Set(device.buffers),initialTextures=new Set(device.textures),initialRoots=app.root.children.length;
   const rows=[];
-  for(const [group,hash] of pins){
+  for(const [group,hash] of (joinOldMine?pins.slice(0,1):pins)){
    const selectionId='c-aperture-'+group+'-review',pin={selectionId,envelopeUri:root+selectionId+'.envelope.json',envelopeSha256:hash};
    let normalDenied=false,wrongBaseDenied=false;
    try{await loadCandidateRegistry(pin)}catch(e){normalDenied=String(e).includes('scope not admitted')}
@@ -44,6 +45,8 @@ export async function runApertureReview(){
    const oldRegistry:CompiledRegistry={...base.registry,chunks:base.registry.chunks.filter(c=>c.chunkId===owner)};
    const newRegistry=review.registry;
    const support=new SupportIndex();
+   const oldSource=joinOldMine?await verifyOriginalMineApertureOwner(await (await fetch(originalMineAperturePin.uri)).arrayBuffer()):undefined;
+   let closedWallBlocked=false,openWallClear=false,sourceFootReady=false,sourceRollback=false;
    const limits={visualBytes:32*1024*1024,supportBytes:8*1024*1024,predictedBytes:0,predictedChunks:0};
    // No global source mutation or concurrent owner copies. All three mounts
    // use the same App, real V/S and explicit retirement.
@@ -55,10 +58,23 @@ export async function runApertureReview(){
     const lease=await loader.stageWorkset([owner]);
     check(lease.ready(),'owner not ready '+group);
     const roots=loader.getSlot(owner)!.mounted!.roots;
+    let retireSource=()=>{};
+    if(oldSource){
+     const source=createOriginalMineApertureOwner(oldSource,'old-mine',open?'open-review':'closed'),p=source.visual;
+     const key:LoadKey={assetId:'review:old-mine-rock',uri:p.uri,revision:p.sha256,contentHash:p.sha256,byteLength:p.bytes,verifiedPins:[p]};
+     const entry=await containers.load(key);check(containers.acquire(key),'old source V missing');
+     const node=entry.instantiate('actual-old-mine-rock');const release=source.lease(support);app.root.addChild(node);
+     retireSource=()=>{release();containers.disposeInstance(entry,node);containers.release(key);containers.unload(key)};
+     const q={...foot([...source.boundary]),standH:source.boundary[2],radius:.27,bodyHeight:1.8,domainId};
+     const blocked=support.bodyBlocked(q);
+     if(open)openWallClear=!blocked;else closedWallBlocked=blocked;
+     sourceFootReady=!!support.query({...foot([...source.oldSafeFoot]),heightH:source.oldSafeFoot[2]+.02,maxDrop:.04,domainId});
+     check(sourceFootReady,'actual old source foot missing');
+    }
     const stats={v:containers.residencyDiagnostics.liveInstances,s:support.size,encoded:loader.worksetBudgetDiagnostics!.visualBytes};
-    check(roots.length===stats.v&&stats.v===(open?newRegistry:oldRegistry).chunks[0].instances.length&&stats.s>0,'owner V/S identity');
+    check(roots.length+(oldSource?1:0)===stats.v&&stats.v===(open?newRegistry:oldRegistry).chunks[0].instances.length+(oldSource?1:0)&&stats.s>0,'owner V/S identity');
     const retire=()=>{
-     lease.release();containers.clear();
+     retireSource();lease.release();containers.clear();
      check(!lease.ready()&&support.size===0&&loader.worksetBudgetDiagnostics!.reservations===0&&containers.residencyDiagnostics.liveInstances===0&&containers.textureSharingDiagnostics!.references===0&&app.root.children.length===initialRoots,'owner retirement leaked '+group);
      check([...device.buffers].every(b=>initialBuffers.has(b))&&[...device.textures].every(t=>initialTextures.has(t)),'device retirement leaked '+group);
     };
@@ -84,11 +100,12 @@ export async function runApertureReview(){
     const a=forward[i-1],b=forward[i],n=Math.max(1,Math.ceil(dist(a,b)/.1));
     for(let j=0;j<=n;j++)samples.push(a.map((v,k)=>v+(b[k]-v)*j/n));
    }
-   const supported=(p:number[])=>opened.lease.query({...foot(p),domainId})&&!support.bodyBlocked({domainId,east:p[0],north:p[1],standH:p[2],radius:.27,bodyHeight:1.8});
+   const supported=(p:number[])=>(oldSource?!!support.query({...foot(p),heightH:p[2]+.02,maxDrop:.04,domainId}):opened.lease.query({...foot(p),domainId}))&&!support.bodyBlocked({domainId,east:p[0],north:p[1],standH:p[2],radius:.27,bodyHeight:1.8});
    let best:number[][]=[],run:number[][]=[];
    for(const p of samples){if(supported(p)){run.push(p);if(run.length>best.length)best=run.slice()}else run=[]}
    // Keep away from a bare edge: query point support is not a full capsule.
-   const selected=best.slice(4,-4);
+   const selected=oldSource?samples:best.slice(4,-4);
+   if(oldSource)check(best.length===samples.length&&openWallClear&&closedWallBlocked,'joined old source route not completely supported '+JSON.stringify({best:best.length,samples:samples.length,openWallClear,closedWallBlocked}));
    check(selected.length>20,'no candidate-only continuous route '+group+' '+JSON.stringify({samples:samples.length,best:best.length}));
    const routePoints=[...selected,...selected.slice(0,-1).reverse()],sim=new LocalWalkSim(foot(routePoints[0]),support);sim.setDomainId(domainId);
    let frames=0,metres=0,maxHeightError=0,walkError='';
@@ -97,7 +114,7 @@ export async function runApertureReview(){
     for(let j=0;j<30;j++){
      const p=sim.pose,dx=target[0]-p.east,dy=target[1]-p.north,d=Math.hypot(dx,dy);
      if(d<.005){reached=true;break}
-     const mag=Math.min(1,d/(WALK_METRES_PER_SECOND/60));
+     const mag=Math.sqrt(Math.min(1,d/(WALK_METRES_PER_SECOND/60)));
      sim.update(1/60,{forward:dy/d*mag,right:dx/d*mag,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false});
      const q=sim.pose;frames++;metres+=Math.hypot(q.east-p.east,q.north-p.north);
      maxHeightError=Math.max(maxHeightError,Math.abs(q.height-target[2]));
@@ -113,9 +130,10 @@ export async function runApertureReview(){
    const oldFootReady=opened.lease.query({...foot(e.links[1].oldSafeFoot!),domainId});
    opened.retire();
    const again=await mount(false),restored=same(prior.pixels,(await show(pos,center)).pixels);
+   if(oldSource)sourceRollback=closedWallBlocked&&restored&&sourceFootReady;
    check(restored&&again.stats.v===old.stats.v&&again.stats.s===old.stats.s&&again.stats.encoded===old.stats.encoded,'closed rollback not exact');
    again.retire();
-   rows.push({group,normalDenied,wrongBaseDenied,collisionDenied,closed:old.stats,open:opened.stats,closedBoundaryReady,oldFootReady,sourceSelectorCount:e.sourceSelectors.length,sourceReplacementCount:e.sourceReplacement.length,frames,metres,maxHeightError,blocked:sim.blockedCount,walkPass,walkError,samples:samples.length,supportedSamples:best.length,routeStart:routePoints[0],routeEnd:selected.at(-1),draws:frame.draws,restored});
+   rows.push({group,closedWallBlocked,openWallClear,sourceFootReady,sourceRollback,normalDenied,wrongBaseDenied,collisionDenied,closed:old.stats,open:opened.stats,closedBoundaryReady,oldFootReady,sourceSelectorCount:e.sourceSelectors.length,sourceReplacementCount:e.sourceReplacement.length,frames,metres,maxHeightError,blocked:sim.blockedCount,walkPass,walkError,samples:samples.length,supportedSamples:best.length,routeStart:routePoints[0],routeEnd:selected.at(-1),draws:frame.draws,restored});
   }
   return {renderer,rows,after:app.root.children.length-initialRoots,authority:'none'};
  }finally{app.destroy();canvas.remove()}
