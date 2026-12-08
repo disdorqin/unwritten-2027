@@ -1,0 +1,64 @@
+{
+  "scope": "C shared loader review, not sole production host or authority",
+  "run": "run-4baaf9593d174e5ba79b70b88c27d616",
+  "renderer": "SwiftShader WebGL2",
+  "indexed": 100,
+  "partition": {
+    "rooms": 219,
+    "portals": 188
+  },
+  "base": {
+    "v": 18,
+    "s": 36341,
+    "analytic": 2,
+    "visualBytes": 49432840,
+    "supportBytes": 4186180,
+    "reservations": 3
+  },
+  "peak": {
+    "v": 200,
+    "s": 36959,
+    "analytic": 14,
+    "visualBytes": 57696644,
+    "supportBytes": 6372576,
+    "reservations": 14
+  },
+  "views": [
+    223,
+    223,
+    169,
+    199,
+    177,
+    298,
+    181,
+    181
+  ],
+  "badDenied": true,
+  "cancelRollback": true,
+  "foreignDomainDenied": true,
+  "receivingFeet": {
+    "tested": 4,
+    "supported": 0,
+    "scope": "only four aperture owners and original corridor; actual old receiving room owner still required"
+  },
+  "after": {
+    "v": 0,
+    "s": 0,
+    "analytic": 0,
+    "reservations": 0,
+    "visualBytes": 0,
+    "supportBytes": 0,
+    "extraAssetBuffers": 0,
+    "extraTextures": 0,
+    "retainedParserDefaultMaterialUBO": 1,
+    "repeatNoGrowth": true
+  },
+  "failedRuns": [
+    "run-ec58d7368c5549ad9b6f15895150eb37",
+    "run-3ca345739b0442b2a224c17df4285141",
+    "run-5ccab975194f4587938f670c60cd7d7c"
+  ],
+  "decision": "Residual identified by exact identity with PlayCanvas GLB handler parser _defaultMaterial.uniformBuffer; do not destroy shared parser material per chunk. No unowned buffer allowance.",
+  "scratchRemoved": true,
+  "authority": "none"
+}

@@ -186,4 +186,7 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 - WebGL2 软件渲染复验 run-cd41b9cffe1d419da1e409c1a0b526a6 2/2 PASS，独立 26.561m/218帧；同原小镇18V/36341S/3 reservations 与原 terrain provider 连续室外→门厅→星环→NPC→地窖→返程 69.469m/566帧/6视角，零阻挡，旧租约保留，最终归零。旧源测试5/5（Three跨模块 isGroup 类型判定），tsc PASS。详细 receipt: c6-pre/c-original-town-office-runtime-receipt.json。
 - D 接入唯一宿主、活动/权限/实际多人回环仍待，不冒充正式实游。禁止自动准入。
 
+### CF1/CF2 保全并完成在飞联合测试（2026-12-08）
+以212aba2d3休假令为准。原两个未提交像素测试及其依赖joint-original-runtime.browser.ts保全。run-4baaf9593d174e5ba79b70b88c27d616 PASS：同一app/loader/SupportIndex/容器/预算，索引100块，真实同时200V/36959盒S/14解析S/14 reservations，57,696,644B V/6,372,576B S，8视角；坏S拒绝、取消保源、错域拒绝、按序释放均通过。四个原坡道接收侧脚位在本次实际挂载范围未支持（0/4，非最终旧房间复验），保持HOLD。残留1 UBO经真实对象身份核对属于GLB parser共享default material，不是场景资产，重复加载无增长；其余全部0。失败run保留，c6-pre/c-joint-original-runtime-receipt.json。未冒称正式Host/权威。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
