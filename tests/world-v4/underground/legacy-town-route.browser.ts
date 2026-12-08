@@ -8,7 +8,7 @@ import {ChunkStreamPlanner} from '../../../src/client/engine/world/streaming';
 import {LocalWalkSim,WALK_METRES_PER_SECOND} from '../../../src/client/engine/player/walk-sim';
 import type {VerifiedVisualPin} from '../../../src/client/engine/assets/verified-texture-pool';
 const check=(x:unknown,m:string)=>{if(!x)throw Error(m)};
-export async function runLegacyTownRoute(registry:CompiledRegistry,pins:VerifiedVisualPin[]){
+export async function runLegacyTownRoute(registry:CompiledRegistry,pins:VerifiedVisualPin[],q2=false){
  const canvas=document.createElement('canvas');canvas.width=320;canvas.height=180;document.body.appendChild(canvas);
  const device=await createGraphicsDevice(canvas,{deviceTypes:[DEVICETYPE_WEBGL2],antialias:false,alpha:false});
  const app=new Application(canvas,{graphicsDevice:device});app.autoRender=false;app.scene.ambientLight=new Color(.7,.7,.7);app.scene.clusteredLightingEnabled=false;
@@ -16,7 +16,7 @@ export async function runLegacyTownRoute(registry:CompiledRegistry,pins:Verified
  const light=new Entity('legacy-route-light');light.addComponent('light',{type:'directional',intensity:.9,castShadows:false});light.setEulerAngles(45,35,0);app.root.addChild(light);
  const gl=(device as unknown as {gl:WebGL2RenderingContext}).gl,ext=gl.getExtension('WEBGL_debug_renderer_info'),renderer=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)):String(gl.getParameter(gl.RENDERER));
  const support=new SupportIndex(),containers=new ContainerRegistry(app,0,0);containers.enableVerifiedTextureSharing(pins);
- const loader=new DomainLoader({app,support,containers,planner:new ChunkStreamPlanner(),assetBaseUrl:'/models/legacy-fixture',yieldFrame:async()=>{},maxInstancesPerFrame:16,
+ const loader=new DomainLoader({app,support,containers,planner:new ChunkStreamPlanner(),assetBaseUrl:'/models/legacy-fixture',enablePinnedQ2Clusters:q2,yieldFrame:async()=>{},maxInstancesPerFrame:16,
  worksetBudget:{visualBytes:64*1024*1024,supportBytes:32*1024*1024,predictedBytes:0,predictedChunks:0}});
  loader.index(registry);
  const capture=()=>new Promise<{pixels:Uint8Array;draws:number}>(resolve=>{app.once('frameend',()=>{const pixels=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4);gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,pixels);resolve({pixels,draws:(device as unknown as {_drawCallsPerFrame:number})._drawCallsPerFrame})});app.renderNextFrame=true});
@@ -27,6 +27,8 @@ export async function runLegacyTownRoute(registry:CompiledRegistry,pins:Verified
   try{
    check(lease.ready(),'legacy town not ready');
    const defaults=app.assets.list().filter(a=>a.type==='container').map(a=>(a.resource as any)?._defaultMaterial).filter(Boolean);
+   const clusters=loader.pinnedQ2Diagnostics;
+   check(q2?clusters.some(x=>x.staticBatchGroups>0):clusters.length===0,'pinned Q2 binding '+JSON.stringify(clusters));
    const counts={v:containers.residencyDiagnostics.liveInstances,s:support.size,encoded:loader.worksetBudgetDiagnostics!.visualBytes,verified:containers.textureSharingDiagnostics!.verifiedResources};
    check(counts.v===18&&counts.s===36341&&counts.verified===18,'legacy V/S counts '+JSON.stringify(counts));
    const origin={east:159,north:220.9,height:16},sim=new LocalWalkSim(origin,support);sim.setDomainId('town');
@@ -47,7 +49,8 @@ export async function runLegacyTownRoute(registry:CompiledRegistry,pins:Verified
     camera.setPosition(p.east,p.height+1.6,-p.north);camera.lookAt(new Vec3(p.east,p.height+1.5,-p.north-2*direction));
     await capture();const f=await capture();
     check(f.draws>0&&f.pixels.some((v,i)=>v!==blank[i]),'route view absent');
-    rows.push({pose:p,draws:f.draws});
+    const pixels=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new Uint8Array(f.pixels)))).map(x=>x.toString(16).padStart(2,'0')).join('');
+    rows.push({pose:p,draws:f.draws,pixels});
    }
    // Source wall, known upper floor, and scoped exit negative controls.
    check(support.bodyBlocked({east:160.8,north:225.5,standH:16.9,radius:.27,domainId:'town'}),'south wall not blocked');
@@ -61,7 +64,8 @@ export async function runLegacyTownRoute(registry:CompiledRegistry,pins:Verified
    try{check(second.ready(),'reentry unavailable');camera.setPosition(159,17.6,-220.9);camera.lookAt(new Vec3(159,17.5,-225));await capture();await capture();}finally{second.release();containers.clear()}
    await capture();check([...device.buffers].every(b=>stable.has(b))&&device.buffers.size===stable.size&&[...device.textures].every(t=>initialTextures.has(t)),'reentry increased device cache');
    check(support.size===0&&containers.residencyDiagnostics.liveInstances===0&&loader.worksetBudgetDiagnostics!.reservations===0,'reentry leaked V/S');
-   return {renderer,counts,rows,metres,frames,blocked:sim.blockedCount,after:0,sharedDefaultBuffers:sharedDefault.length,sharedDefaultBytes:sharedDefault.reduce((n,b)=>n+((b as any).format?.byteSize??0),0),authority:'none'};
+   check(loader.pinnedQ2Diagnostics.length===0,'Q2 cluster lease leaked');
+   return {renderer,counts,clusters,rows,metres,frames,blocked:sim.blockedCount,after:0,sharedDefaultBuffers:sharedDefault.length,sharedDefaultBytes:sharedDefault.reduce((n,b)=>n+((b as any).format?.byteSize??0),0),authority:'none'};
 
 
   }finally{lease.release();containers.clear()}

@@ -25,6 +25,7 @@ import { ContainerRegistry, createSemanticRoot, LoadCancelledError, loadKeyOf,
 import type { DomainPortalBinding } from './domain-portal-transfer';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import {stageStaticInstancing,type InstancingLease,type InstancingStats} from '../rendering/static-instancing';
+import {bindPinnedQ2Clusters,withPinnedQ2Verification,type PinnedQ2Lease} from '../rendering/q2-pinned-clusters';
 import {WorldPartitionIndex,type PartitionManifest} from './world-partition';
 import {WorksetBudget,type WorksetBudgetLimits,type WorksetReservation,type WorksetResource} from './workset-budget';
 import {createHlodLease,validHlodHash,validHlodUri,type HlodGroup,type HlodLease,type OwnedHlodLease} from '../rendering/static-hlod';
@@ -112,6 +113,8 @@ export interface DomainLoaderDeps {
   maxLod?: number;
   /** Explicit candidate opt-in until hardware/pixel parity admission. */
   enableStaticInstancing?: boolean;
+  /** Only exact reviewed source GLBs; disabled until host selects this quality-preserving adapter. */
+  enablePinnedQ2Clusters?: boolean;
   /** Explicit preselected static replacement member IDs excluded from instance clusters. */
   preferStaticReplacementMembers?:readonly string[];
   /** Optional encoded V/S + speculative admission limits for pinned content. */
@@ -158,6 +161,7 @@ interface StagedTier {
   supportSurfaces: SupportSurfaceProvider[];
   surfaceLeases: Array<() => void>;
   instancing?: InstancingLease;
+  pinnedQ2?: PinnedQ2Lease[];
   reservation?: WorksetReservation;
   hlod?: Map<string,OwnedHlodLease>;
   hlodPending?: Map<string,AbortController>;
@@ -672,7 +676,7 @@ export class DomainLoader {
     // overlap is not resolved until the first candidate has returned.
     if(existing.has(group.id)||pending.size)throw Error('HLOD group already staged or pending');
     const members=new Set(group.members.map(m=>m.instanceId));
-    if(members.size!==group.members.length||[...existing.values()].some(l=>l.members.some(m=>members.has(m)))||tier.instancing?.members.some(m=>members.has(m)))throw Error('static replacement member overlap');
+    if(members.size!==group.members.length||[...existing.values()].some(l=>l.members.some(m=>members.has(m)))||tier.instancing?.members.some(m=>members.has(m))||tier.pinnedQ2?.some(m=>members.has(m.member)))throw Error('static replacement member overlap');
     const children:Entity[]=[];
     for(const m of group.members){
       const inst=slot.chunk.instances.find(i=>i.instanceId===m.instanceId),asset=slot.chunk.assets.find(a=>a.assetId===m.assetId);
@@ -951,8 +955,9 @@ export class DomainLoader {
     if (!chosen) return undefined;
     const pins=this.deps.visualDependencies?.get(chosen.uri);
     if(pins&&!pins.some(p=>p.uri===chosen.uri&&p.sha256===chosen.sha256&&p.bytes===chosen.byteLength))throw Error('visual dependency primary mismatch '+chosen.uri);
-    return { assetId: asset.assetId, revision: asset.revision, level: chosen.level, uri: chosen.uri,
+    const key:LoadKey={ assetId: asset.assetId, revision: asset.revision, level: chosen.level, uri: chosen.uri,
       byteLength: chosen.byteLength, contentHash: chosen.sha256, ...(pins?{verifiedPins:pins}:{}), ...this.deps.resourceIdentity?.() };
+    return this.deps.enablePinnedQ2Clusters?withPinnedQ2Verification(asset,key,joinUrl(this.deps.assetBaseUrl,key.uri)):key;
   }
 
   private async resolveSupport(asset: CompiledAsset, instanceId: string, transform: Transform,
@@ -1063,7 +1068,23 @@ export class DomainLoader {
     const attached: Entity[] = [];
     try {
       for (const root of staged.roots) { this.sceneRoot.addChild(root); attached.push(root); }
+      // Q2's static batcher requires attached source entities. Bind in this
+      // synchronous atomic swap and retire the lease before destroying roots.
+      // Only reviewed, byte-pinned tavern props are admitted.
+      if(this.deps.enablePinnedQ2Clusters&&!slot.blocked.length){
+        staged.pinnedQ2=[];
+        for(const inst of slot.chunk.instances){
+          if(inst.assetId!=='uw.town.town-core.tavern-captured.01'||this.preferredReplacementMembers.has(inst.instanceId)||staged.instancing?.members.includes(inst.instanceId))continue;
+          const asset=slot.chunk.assets.find(a=>a.assetId===inst.assetId);
+          const root=staged.roots.find(r=>r.name===inst.instanceId);
+          const load=staged.loads.find(l=>l.visual.parent?.parent===root);
+          if(!asset||!root||!load)continue;
+          try{const lease=bindPinnedQ2Clusters(this.deps.app,root,asset,inst,load.key);if(lease)staged.pinnedQ2.push(lease)}
+          catch{/* Q2 transaction restores the original V on failure. */}
+        }
+      }
     } catch (error) {
+      staged.pinnedQ2?.splice(0).reverse().forEach(l=>l.release());
       staged.instancing?.release();
       for (const root of attached) { this.sceneRoot.removeChild(root); root.destroy(); }
       throw error;
@@ -1094,6 +1115,7 @@ export class DomainLoader {
           for (const collider of previous.colliders) this.deps.support.insert(collider);
           for (const surface of previous.supportSurfaces) previous.surfaceLeases.push(this.deps.support.registerSurface(surface));
         }
+        staged.pinnedQ2?.splice(0).reverse().forEach(l=>l.release());
         staged.instancing?.release();
         for (const root of attached) { this.sceneRoot.removeChild(root); root.destroy(); }
         throw error;
@@ -1113,6 +1135,7 @@ export class DomainLoader {
 
   /** Destroy an uncommitted tier; the old mounted tier is untouched. */
   private rollback(staged: StagedTier): void {
+    staged.pinnedQ2?.splice(0).reverse().forEach(l=>l.release());
     staged.instancing?.release();
     staged.reservation?.release();
     for (const release of staged.surfaceLeases.splice(0)) release();
@@ -1130,6 +1153,7 @@ export class DomainLoader {
   private releaseVisualTier(tier: StagedTier): void {
     for(const c of tier.hlodPending?.values()??[])c.abort();
     for(const lease of tier.hlod?.values()??[])lease.release();
+    tier.pinnedQ2?.splice(0).reverse().forEach(l=>l.release());
     tier.instancing?.release();
     tier.reservation?.release();
     for (const l of tier.loads) this.deps.containers.disposeInstance(l.entry, l.visual);
@@ -1325,7 +1349,8 @@ export class DomainLoader {
     }
   }
 
-  getInstancingMembers(chunkId:string):readonly string[]{return this.slots.get(chunkId)?.mounted?.instancing?.members??[]}
+  getInstancingMembers(chunkId:string):readonly string[]{const tier=this.slots.get(chunkId)?.mounted;return [...(tier?.instancing?.members??[]),...(tier?.pinnedQ2?.map(l=>l.member)??[])]}
+  get pinnedQ2Diagnostics(){return [...this.slots.values()].flatMap(s=>s.mounted?.pinnedQ2?.map(l=>({member:l.member,ms:l.ms,...l.stats}))??[])}
   get instancingDiagnostics(): InstancingStats {
     const stats:InstancingStats={clusters:0,instances:0,meshInstancesBefore:0,meshInstancesAfter:0,bufferBytes:0};
     for(const slot of this.slots.values()){

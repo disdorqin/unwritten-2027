@@ -169,7 +169,7 @@ test('actual WebGL2 legacy tavern entry upper floor and return',{timeout:180000}
   }
   const bytes=await readFile(path.join(root,a.collision.uri));assert.equal(createHash('sha256').update(bytes).digest('hex'),a.collision.sha256);fixtures.set('/models/legacy-fixture/'+a.collision.uri,{bytes,type:'application/json'});
  }
- await withBrowser(async(page,missing)=>{const result=await page.evaluate(([r,p])=>window.runLegacyTownRoute(r,p),[registry,pins]);console.log('C_LEGACY_TAVERN '+JSON.stringify(result));assert.equal(result.blocked,0);assert.equal(result.after,0);assert.equal(result.rows[3].pose.height,21.4);assert.deepEqual(missing,[])},fixtures);
+ await withBrowser(async(page,missing)=>{const result=await page.evaluate(([r,p])=>window.runLegacyTownRoute(r,p),[registry,pins]);console.log('C_LEGACY_TAVERN '+JSON.stringify(result));assert.equal(result.blocked,0);assert.equal(result.after,0);assert.equal(result.rows[3].pose.height,21.4);const opt=await page.evaluate(([r,p])=>window.runLegacyTownRoute(r,p,true),[registry,pins]);console.log('C_Q2_TAVERN '+JSON.stringify(opt));assert.equal(opt.blocked,0);assert.equal(opt.after,0);assert.deepEqual(opt.rows.map(x=>x.pixels),result.rows.map(x=>x.pixels));assert.ok(opt.rows.reduce((n,x)=>n+x.draws,0)<result.rows.reduce((n,x)=>n+x.draws,0));assert.deepEqual(missing,[])},fixtures);
 });
 test('actual WebGL2 legacy mirror lake frame correction and tiger approach',{timeout:180000},async()=>{
  const root=path.resolve('assets-source/world-v4/legacy'),read=async p=>JSON.parse(await readFile(path.join(root,p),'utf8'));
