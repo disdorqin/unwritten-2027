@@ -64,6 +64,9 @@ test('actual WebGL2 verified texture sharing and device recovery',{timeout:12000
 test('actual WebGL2 all 94 closed underground chunks texture ownership',{timeout:240000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runFullTextures());console.log('C_FULL_TEXTURES '+JSON.stringify(result));assert.equal(result.domains.reduce((n,d)=>n+d.mounted,0),94);assert.equal(result.domains.reduce((n,d)=>n+d.instances,0),3533);assert.equal(result.domains.reduce((n,d)=>n+d.visibleFrames,0),94);assert.equal(result.pool.references,0);assert.equal(result.dependencyDenied,true);assert.equal(result.peakEncoded,7971185);assert.deepEqual(missing,[]);
 }));
+test('actual WebGL2 all 94 four-open underground chunks texture ownership',{timeout:240000},()=>withBrowser(async(page,missing)=>{
+ const result=await page.evaluate(()=>window.runFullTextures(true));console.log('C_FULL_OPEN_TEXTURES '+JSON.stringify(result));assert.equal(result.domains.reduce((n,d)=>n+d.mounted,0),94);assert.equal(result.domains.reduce((n,d)=>n+d.instances,0),3584);assert.equal(result.domains.reduce((n,d)=>n+d.visibleFrames,0),94);assert.equal(result.pool.references,0);assert.equal(result.dependencyDenied,true);assert.equal(result.after.gpuEstimatedBytes,0);assert.deepEqual(missing,[]);
+}));
 test('actual WebGL2 city doors atomic dynamic V/S endpoints',{timeout:240000},()=>withBrowser(async(page,missing)=>{
  const source=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/registry-candidate.json','utf8'));
  const doors=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/c05-doors.json','utf8'));
