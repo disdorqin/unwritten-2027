@@ -61,10 +61,13 @@ test('Q2-02 inventory deduplicates shared programs and flags custom chunk contra
   assert.ok(inventory.unknownInputs.some((item) => item.includes('bad-input')));
 });
 
-test('Q2-02 working set is part of the variant identity (current warms before predicted)', () => {
+test('Q2-02 current and predicted share the same program and current takes priority', () => {
   const current = buildVariantSignature(spec({ materialId: 'a', workingSet: 'current' }));
   const predicted = buildVariantSignature(spec({ materialId: 'a', workingSet: 'predicted' }));
-  assert.notEqual(current.key, predicted.key);
+  assert.equal(current.key, predicted.key);
+  const { variants } = inventoryVariants([spec({ workingSet: 'predicted' }), spec({ workingSet: 'current' })]);
+  assert.equal(variants.length, 1);
+  assert.equal(variants[0].workingSet, 'current');
   assert.equal(current.workingSet, 'current');
   assert.equal(predicted.workingSet, 'predicted');
 });

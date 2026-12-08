@@ -1,140 +1,146 @@
-/**
- * Q2 GPU harness runner (Node/Playwright). Serial GPU: one browser, one page,
- * one asset at a time. Uses the project Vite dev server (npm run dev) started
- * by Playwright webServer, opens an ISOLATED headless Chrome context on the
- * harness page and collects window.__Q2_HARNESS__ evidence to disk.
- *
- * This is an independent one-shot API validation scene, NOT production FPS.
- * Device/renderer is recorded verbatim; software backends are labelled.
- */
 import { chromium } from '@playwright/test';
-import { writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
-import { resolve, dirname, basename } from 'node:path';
-import { spawn } from 'node:child_process';
+import { createServer } from 'vite';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, posix, resolve } from 'node:path';
 
-const PORT = Number(process.env.Q2_HARNESS_PORT ?? 3199);
-const ROOT = process.cwd();
-// artifacts/ is gitignored: real GPU evidence is archived but never committed,
-// per the project's no-outputs-committed rule.
-const OUT = resolve(ROOT, 'artifacts/q2-gpu-harness');
-const SERVE = resolve(OUT, 'assets');
-mkdirSync(SERVE, { recursive: true });
-
-/**
- * C-line baked assets live in a different git worktree and are NOT tracked in
- * Q2. Copy the real UV2 GLB + lightmap PNG into gitignored artifacts/ so Vite
- * can serve them at /artifacts/q2-gpu-harness/assets/... without crossing
- * worktrees in the browser URL. Source is always the real C-line file.
- */
-const C_BAKED = process.env.Q2_C_BAKED_ROOT
-  ?? resolve(ROOT, '../window-c/public/models/world-v4/underground/native-lighting');
-const BAKED_COPIES = [
-  { src: 'camp-dormitory/lower-uv2.glb', dst: 'c-camp-dormitory-lower-uv2.glb', label: 'c-baked-dormitory-uv2' },
-  { src: 'camp-dormitory/lower-lightmap-linear.png', dst: 'c-camp-dormitory-lower-lightmap.png', label: null },
+const root = process.cwd();
+const require = createRequire(import.meta.url);
+const { PNG } = require(resolve(dirname(require.resolve('playwright-core/package.json')), 'lib/utilsBundle.js'));
+const out = resolve(root, 'artifacts/q2-gpu-harness', new Date().toISOString().replace(/:/g, '-'));
+mkdirSync(out, { recursive: true });
+const cRef = 'c8531bf1c1537cbef12c19dbd521e3327c1fca2d';
+const dRef = '2a18b61f63f28cdd4143b94f2b337d471dbb4731';
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const native = 'underground/native-lighting/';
+const assets = [
+  { label: 'tavern', path: 'assets-source/world-v4/legacy/runtime/Scene_tavern-local.glb' },
+  { label: 'forest-isles', path: 'assets-source/world-v4/legacy/runtime/garden/alien-garden-isles.glb' },
+  { label: 'shared-tavern-public', path: 'public/models/tavern.glb' },
+  { label: 'residence', ref: cRef, path: native + 'r5-city-house-bath/interior-uv2.glb', bake: 'interior-bake.json' },
+  { label: 'c-baked-dormitory-uv2', ref: cRef, path: native + 'camp-dormitory/lower-uv2.glb', bake: 'lower-bake.json' },
+  { label: 'underground', ref: cRef, path: 'underground/hlod/camp-campus/street.glb', compressed: 'underground/hlod/camp-campus/street.meshopt.glb' },
+  { label: 'd-stair', ref: dRef, path: 'space/weiyang-service-r2/stair-entry-landing-lod0.glb' },
 ];
-for (const item of BAKED_COPIES) {
-  const src = resolve(C_BAKED, item.src);
-  if (existsSync(src)) copyFileSync(src, resolve(SERVE, item.dst));
-  else console.error('[c-baked-missing]', src);
-}
-// C-line UV2 GLB embeds external URIs like ../../native-materials/T_VK_Wood_BC.png.
-// From /artifacts/q2-gpu-harness/assets/ that resolves to /artifacts/native-materials/.
-// Copy the REAL C-line textures there (gitignored); never fabricate placeholders.
-const C_MATERIALS = resolve(C_BAKED, '../native-materials');
-const SERVE_MATERIALS = resolve(ROOT, 'artifacts/native-materials');
-mkdirSync(SERVE_MATERIALS, { recursive: true });
-if (existsSync(C_MATERIALS)) {
-  let copied = 0;
-  for (const file of readdirSync(C_MATERIALS)) {
-    if (file.toLowerCase().endsWith('.png')) {
-      copyFileSync(resolve(C_MATERIALS, file), resolve(SERVE_MATERIALS, file));
-      copied += 1;
-    }
+function prepare(asset, mode) {
+  const file = mode === 'optimized' && asset.compressed ? asset.compressed : asset.path;
+  if (!asset.ref) return { glb: '/' + file.replace(/^public\//, ''), sha256: hash(readFileSync(resolve(root, file))) };
+  const prefix = 'artifacts/q2-gpu-harness/sources/' + asset.ref + '/';
+  const read = (tree, relative) => {
+    if (relative.startsWith('/') || relative.split('/').includes('..') || relative.includes(':')) throw Error('invalid source ' + relative);
+    const bytes = execFileSync('git', ['show', asset.ref + ':' + tree + '/world-v4/' + relative], { maxBuffer: 64 << 20 });
+    const dest = resolve(root, prefix, relative);
+    mkdirSync(dirname(dest), { recursive: true });
+    writeFileSync(dest, bytes);
+    return bytes;
+  };
+  const bytes = read('public/models', file);
+  const directory = posix.dirname(file);
+  const gltf = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
+  const uris = [...(gltf.buffers ?? []), ...(gltf.images ?? [])].map(item => item.uri).filter(uri => uri && !uri.startsWith('data:'));
+  for (const uri of new Set(uris)) read('public/models', posix.join(directory, decodeURIComponent(uri)));
+  const info = { glb: '/' + prefix + file, sha256: hash(bytes) };
+  if (asset.bake) {
+    const relative = posix.join(directory, asset.bake);
+    const sidecar = JSON.parse(read('assets-source', relative));
+    const png = read('public/models', posix.join(directory, sidecar.texture));
+    if (sidecar.uv2Sha256 !== info.sha256 || sidecar.sha256 !== hash(png)) throw Error('sidecar hash mismatch');
+    info.bake = '/' + prefix + relative;
   }
-  console.log(`[c-baked] copied ${copied} real textures to artifacts/native-materials`);
-} else {
-  console.error('[c-materials-missing]', C_MATERIALS);
-}
-const ASSETS = [
-  { glb: '/assets-source/world-v4/legacy/runtime/Scene_tavern-local.glb', label: 'tavern' },
-  { glb: '/assets-source/world-v4/legacy/runtime/garden/alien-garden-isles.glb', label: 'forest-isles' },
-  { glb: '/models/tavern.glb', label: 'shared-tavern-public' },
-  { glb: '/artifacts/q2-gpu-harness/assets/c-camp-dormitory-lower-uv2.glb', label: 'c-baked-dormitory-uv2' },
-];
-
-function waitForHttp(url, timeoutMs = 60_000) {
-  const start = Date.now();
-  return new Promise((resolve, reject) => {
-    const tick = async () => {
-      try {
-        const r = await fetch(url);
-        if (r.ok) return resolve();
-      } catch { /* not ready */ }
-      if (Date.now() - start > timeoutMs) return reject(new Error('vite-timeout'));
-      setTimeout(tick, 500);
-    };
-    tick();
-  });
+  return info;
 }
 
-async function main() {
-  // Start the project's own Vite dev server on an isolated port (no second renderer).
-  const vite = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--port', String(PORT), '--host', '127.0.0.1', '--strictPort'], {
-    cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env },
-  });
-  let viteLog = '';
-  vite.stdout.on('data', (d) => { viteLog += d.toString(); });
-  vite.stderr.on('data', (d) => { viteLog += d.toString(); });
-
-  let browser;
-  try {
-    await waitForHttp(`http://127.0.0.1:${PORT}/q2-gpu-harness.html`);
-    // Default Chrome GPU path is verified to yield the real RTX 4060 via
-    // ANGLE/D3D11 plus KHR_parallel_shader_compile. Forcing --use-angle=gl
-    // produces FRAMEBUFFER_UNSUPPORTED / CONTEXT_LOST_WEBGL headless, so do
-    // NOT add GL backend overrides here.
-    browser = await chromium.launch({ channel: 'chrome', headless: true });
-    const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
-    const page = await context.newPage();
-    page.on('console', (m) => { if (m.type() === 'error') console.error('[browser:error]', m.text().slice(0, 200)); });
-    page.on('response', (r) => { if (r.status() === 404) console.error('[browser:404]', r.url()); });
-
-    const qs = ASSETS.map((a) => `glb=${encodeURIComponent(a.glb)}&label=${encodeURIComponent(a.label)}`).join('&');
-    await page.goto(`http://127.0.0.1:${PORT}/q2-gpu-harness.html?${qs}`, { waitUntil: 'domcontentloaded' });
-    try {
-      await page.waitForFunction(() => Boolean((window).__Q2_HARNESS__), undefined, { timeout: 120_000 });
-    } catch (e) {
-      const diagText = await page.locator('#diag').textContent().catch(() => '<no diag>');
-      console.error('[harness-timeout] diag=', diagText);
-      throw e;
+function compare(a, b) {
+  const x = PNG.sync.read(a);
+  const y = PNG.sync.read(b);
+  if (x.width !== y.width || x.height !== y.height) throw Error('frame sizes differ');
+  let changed = 0, foreground = 0, maxDelta = 0, sum = 0;
+  for (let i = 0; i < x.data.length; i += 4) {
+    let delta = 0;
+    for (let k = 0; k < 4; k++) {
+      const diff = Math.abs(x.data[i+k] - y.data[i+k]);
+      delta = Math.max(delta, diff);
+      sum += diff;
     }
-    const result = await page.evaluate(() => (window).__Q2_HARNESS__);
+    if (delta) changed++;
+    if ([0,1,2].some(k => x.data[i+k] !== x.data[k])) foreground++;
+    maxDelta = Math.max(delta, maxDelta);
+  }
+  return { changedPixels: changed, pixels: x.width*x.height, foregroundPixelsRelativeToCorner: foreground,
+    maxChannelDelta: maxDelta, meanAbsoluteChannelDelta: sum / x.data.length };
+}
 
-    const reportPath = resolve(OUT, 'evidence.json');
-    writeFileSync(reportPath, JSON.stringify(result, null, 2), 'utf8');
-
-    // Save pixel evidence screenshots (strip data URL prefix).
-    if (result.ok && Array.isArray(result.results)) {
-      for (const ev of result.results) {
-        if (ev.screenshotDataUrl?.startsWith('data:image/png;base64,')) {
-          const b64 = ev.screenshotDataUrl.slice('data:image/png;base64,'.length);
-          const imgPath = resolve(OUT, `frame-${ev.label}.png`);
-          writeFileSync(imgPath, Buffer.from(b64, 'base64'));
-          ev.screenshotDataUrl = `frame-${ev.label}.png`;
+const selected = process.env.Q2_ASSETS?.split(',') ?? assets.map(a => a.label);
+if (selected.some(label => !assets.some(a => a.label === label))) throw Error('unknown Q2_ASSETS label');
+const requested = process.env.Q2_BACKEND ?? 'auto';
+const sourceFiles = execFileSync('git', ['ls-files', '-co', '--exclude-standard', '--', 'src/client/engine/rendering/q2', 'src/client/engine/diagnostics/q2', 'tools/voxel-tavern/q2-gpu-harness*'], { encoding: 'utf8' }).trim().split(/\r?\n/).sort();
+const sourceDigest = hash(Buffer.from(sourceFiles.map(file => file + ':' + hash(readFileSync(file))).join('\n')));
+const iterations = Number(process.env.Q2_ITERATIONS ?? 1);
+if (!Number.isInteger(iterations) || iterations <= 0) throw Error('invalid Q2_ITERATIONS');
+const server = await createServer({ configFile: false, root, optimizeDeps: { include: ['playcanvas', 'meshoptimizer'] },
+  server: { host: '127.0.0.1', port: Number(process.env.Q2_HARNESS_PORT ?? 3199), strictPort: true, watch: null }, logLevel: 'error' });
+const report = { handoff: 'a12732045', head: execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
+  sourceDigest, requestedBackend: requested, localTimeUtc: new Date().toISOString(), sourceScope: 'isolated inspection; fresh browser profile per sample; OS/driver caches uncontrolled',
+  results: [], comparisons: [] };
+try {
+  await server.listen();
+  const base = server.resolvedUrls.local[0];
+  for (const asset of assets.filter(a => selected.includes(a.label))) {
+    for (let iteration = 1; iteration <= iterations; iteration++) {
+      let reference;
+      for (const mode of ['baseline', 'optimized']) {
+        let browser;
+        const record = { label: asset.label, ref: asset.ref ?? report.head, iteration, mode };
+        try {
+          const { sha256, ...source } = prepare(asset, mode);
+          browser = await chromium.launch({ channel: process.env.Q2_BROWSER_CHANNEL ?? 'chrome', headless: true });
+          const page = await browser.newPage({ viewport: { width: 960, height: 540 } });
+          const issues = [];
+          page.on('pageerror', e => issues.push(String(e)));
+          page.on('console', msg => { if (msg.type() === 'error') issues.push(msg.text().slice(0,400)); });
+          page.on('response', res => { if (res.status() >= 400) issues.push(res.status() + ' ' + res.url()); });
+          const query = new URLSearchParams({ ...source, label: asset.label, backend: requested, mode, iteration: String(iteration) });
+          if (process.env.Q2_PROFILE === '1') query.set('profile','1');
+          await page.goto(base + 'q2-gpu-harness.html?' + query);
+          await page.waitForFunction(() => window.__Q2_HARNESS__, undefined, { timeout: 150000 });
+          const envelope = await page.evaluate(() => window.__Q2_HARNESS__);
+          if (!envelope.ok) throw Error(envelope.error + ' ' + (envelope.stack ?? ''));
+          const { screenshotDataUrl, detailScreenshotDataUrl, ...result } = envelope.result;
+          const pixels = Buffer.from(screenshotDataUrl.split(',')[1], 'base64');
+          const detailPixels = detailScreenshotDataUrl ? Buffer.from(detailScreenshotDataUrl.split(',')[1], 'base64') : null;
+          const screenshot = [asset.label, iteration, mode].join('-') + '.png';
+          writeFileSync(resolve(out,screenshot), pixels);
+          if (detailPixels) writeFileSync(resolve(out, 'detail-' + screenshot), detailPixels);
+          Object.assign(record, { ...result, screenshot, sha256, issues, browserVersion: browser.version() });
+          if (mode === 'baseline') reference = { pixels, detailPixels, device: JSON.stringify(result.device) };
+          else if (reference && reference.device === JSON.stringify(result.device)) {
+            const diff = compare(reference.pixels,pixels);
+            report.comparisons.push({ label: asset.label, iteration, ...diff });
+            if (reference.detailPixels && detailPixels) {
+              const detailDiff = compare(reference.detailPixels, detailPixels);
+              report.comparisons.push({ label: asset.label + '-detail', iteration, ...detailDiff });
+              if (detailDiff.changedPixels) throw Error('detail pixel parity failed');
+            }
+            if (!diff.foregroundPixelsRelativeToCorner) throw Error('uniform baseline framebuffer');
+            if (diff.changedPixels > 0) throw Error('pixel parity failed');
+          }
+          if (mode === 'optimized' && (!reference || reference.device !== JSON.stringify(result.device))) throw Error('device comparison inconclusive');
+          if (!result.programs.length || result.programs.some(p => p.error || p.linkStatus !== true)) throw Error('shader evidence incomplete');
+          if (issues.length || !result.warm.draws) throw Error('render validation failed: ' + issues.join(' | '));
+          console.log(asset.label, mode, result.device.backend, result.warm.draws, 'draws', result.load.bytes, 'GLB bytes');
+        } catch (error) {
+          record.error = String(error);
+          console.error(asset.label, mode, record.error);
+          process.exitCode = 1;
+        } finally {
+          await browser?.close();
+          report.results.push(record);
+          writeFileSync(resolve(out,'evidence.json'), JSON.stringify(report,null,2));
         }
       }
-      writeFileSync(reportPath, JSON.stringify(result, null, 2), 'utf8');
     }
-
-    console.log('=== Q2 GPU HARNESS EVIDENCE ===');
-    console.log(JSON.stringify(result, null, 2).slice(0, 6000));
-    console.log(`\nreport: ${reportPath}`);
-    if (!result.ok) process.exitCode = 2;
-  } finally {
-    if (browser) await browser.close();
-    vite.kill('SIGTERM');
-    setTimeout(() => { if (!vite.killed) vite.kill('SIGKILL'); }, 2000);
   }
-}
-
-main().catch((err) => { console.error('harness-runner failed:', err); process.exitCode = 1; });
+} finally { await server.close(); }
+console.log('Evidence', out);

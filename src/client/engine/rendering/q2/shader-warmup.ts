@@ -13,6 +13,7 @@
  * Work is chunked by a budget port so no active frame warms the whole scene.
  */
 
+import { REQUIRED_SHADER_VERSION } from './shader-variants';
 import type { ShaderLanguage, VariantInventory, VariantSignature } from './shader-variants';
 
 export type WarmupBackend = 'webgl2' | 'webgpu' | 'unknown';
@@ -46,6 +47,7 @@ export interface ShaderCompilePort {
   evidence(attempt: CompileAttempt): ShaderCompileEvidence;
   /** Abort an in-flight attempt on cancel. */
   cancel(attempt: CompileAttempt): void;
+  release?(attempt: CompileAttempt): void;
 }
 
 export interface WarmupPlanOptions {
@@ -113,6 +115,10 @@ export function planWarmup(inventory: VariantInventory, port: ShaderCompilePort,
       skipped.push({ variant, reason: `custom chunk declares no ${language.toUpperCase()} source (WebGL2/WebGPU both required)` });
       continue;
     }
+    if (variant.customChunks && variant.shaderChunksVersion !== REQUIRED_SHADER_VERSION) {
+      skipped.push({ variant, reason: 'custom chunk API version mismatch' });
+      continue;
+    }
     if (variant.workingSet === 'predicted') predicted.push(variant);
     else current.push(variant);
   }
@@ -151,7 +157,7 @@ export function stepWarmup(
   budget: { remainingAttempts: number },
 ): WarmupSession {
   if (session.phase === 'done' || session.phase === 'cancelled') return session;
-  if (!Number.isFinite(budget.remainingAttempts) || budget.remainingAttempts <= 0) return session;
+
 
   const language: ShaderLanguage = plan.backend === 'webgpu' ? 'wgsl' : 'glsl';
   const records = [...session.records];
@@ -163,7 +169,8 @@ export function stepWarmup(
     if (record.status !== 'pending') continue;
     const status = port.poll(record.attempt);
     if (status === 'pending') continue;
-    const evidence = status === 'complete' ? port.evidence(record.attempt) : null;
+    const evidence = port.evidence(record.attempt);
+    port.release?.(record.attempt);
     records[i] = {
       ...record,
       status,
@@ -173,7 +180,9 @@ export function stepWarmup(
   }
 
   // 2) dispatch new work, flattened current-before-predicted, bounded by budget.
-  let slots = Math.min(budget.remainingAttempts, plan.maxAttemptsPerStep);
+  let slots = Number.isFinite(budget.remainingAttempts) ? Math.min(Math.floor(budget.remainingAttempts), plan.maxAttemptsPerStep) : 0;
+  const inFlight = records.reduce((count, record) => count + Number(record.status === 'pending'), 0);
+  slots = Math.min(slots, plan.maxAttemptsPerStep - inFlight);
   const dispatched = new Set(records.map((record) => record.attempt.variantKey));
   for (const stage of plan.stages) {
     for (const variant of stage.variants) {
@@ -191,7 +200,7 @@ export function stepWarmup(
 
   const allResolved = records.length === plan.totalVariants
     && records.every((record) => record.status !== 'pending');
-  const realReady = allResolved && records.length === plan.totalVariants && plan.totalVariants > 0
+  const realReady = allResolved && plan.skipped.length === 0 && records.length === plan.totalVariants && plan.totalVariants > 0
     && records.every((record) => record.verdict === 'ready');
 
   return {

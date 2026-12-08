@@ -48,6 +48,9 @@ test('actual WebGL2 Meshopt HLOD decode and raw fallback',{timeout:120000},()=>w
  const result=await page.evaluate(route=>window.runMeshoptSet(route),routes[0].points);
  console.log('C_HLOD_MESHOPT '+JSON.stringify(result));assert.equal(result.decoderDenied,true);assert.equal(result.closureRejects.length,2);assert.equal(result.rawBytes,10468776);assert.equal(result.meshoptBytes,4011980);assert.ok(result.parity.every(p=>p.exact));assert.deepEqual(missing,[]);
 }));
+test('actual WebGL2 Q2 public pipeline exact native shader evidence',{timeout:120000},()=>withBrowser(async(page,missing)=>{
+ const r=await page.evaluate(()=>window.runQ2PublicPipeline());console.log('C_Q2_PUBLIC_PIPELINE '+JSON.stringify(r));assert.equal(r.rows.length,6);assert.ok(r.rows.every(x=>x.result.q2.nativeFrame.observedDraws>0&&x.result.q2.ready>0&&x.result.q2.failed===0));assert.equal(r.after.res,0);assert.deepEqual(missing,[]);
+}));
 test('actual WebGL2 offline UV2 lightmap binding and rollback',{timeout:90000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runLightmap());console.log('C_LIGHTMAP '+JSON.stringify(result));assert.equal(result.restored.exact,true);assert.equal(result.after,0);assert.deepEqual(missing,[]);
 }));
@@ -107,13 +110,21 @@ test('actual WebGL2 original R30 corridor V/S two domains and independent releas
 test('actual WebGL2 original town office V/S and cellar route',{timeout:90000},()=>withBrowser(async(page,missing)=>{
  const r=await page.evaluate(()=>window.runOriginalTownOffice());console.log('C_ORIGINAL_TOWN_OFFICE '+JSON.stringify(r));assert.equal(r.placements,2108);assert.equal(r.blocked,0);assert.equal(r.after,0);assert.deepEqual(missing,[]);
 }));
-test('actual WebGL2 original town office with base town terrain and shared budget',{timeout:90000},async()=>{
+async function originalTownFixture(){
  const root=path.resolve('assets-source/world-v4/legacy'),original=JSON.parse(await readFile(path.join(root,'runtime/c-legacy-budget-r1.registry.json'),'utf8')),chunks=original.chunks.filter(c=>c.domainId==='town'),ids=new Set(chunks.flatMap(c=>c.assetIds));
  const registry={...original,chunks,sharedAssets:Object.fromEntries([...ids].map(id=>[id,original.sharedAssets[id]])),sharedAssetDigests:Object.fromEntries([...ids].map(id=>[id,original.sharedAssetDigests[id]])),sidecarBaseUrl:'/models/legacy-fixture'};
  const fixtures=new Map(),pins=[];
  for(const a of Object.values(registry.sharedAssets)){for(const l of a.visual.lods){const bytes=await readFile(path.join(root,l.uri)),uri='/models/legacy-fixture/'+l.uri;assert.equal(createHash('sha256').update(bytes).digest('hex'),l.sha256);fixtures.set(uri,{bytes,type:'model/gltf-binary'});pins.push({uri,sha256:l.sha256,bytes:bytes.length,kind:'V'})}
  const bytes=Buffer.from((await readFile(path.join(root,a.collision.uri),'utf8')).replace(/\r\n/g,'\n'));assert.equal(createHash('sha256').update(bytes).digest('hex'),a.collision.sha256);fixtures.set('/models/legacy-fixture/'+a.collision.uri,{bytes,type:'application/json'})}
+ return {registry,pins,fixtures};
+}
+test('actual WebGL2 original town office with base town terrain and shared budget',{timeout:90000},async()=>{
+ const {registry,pins,fixtures}=await originalTownFixture();
  await withBrowser(async(page,missing)=>{const r=await page.evaluate(([b,p])=>window.runOriginalTownOffice(b,p),[registry,pins]);console.log('C_ORIGINAL_TOWN_OFFICE_JOINED '+JSON.stringify(r));assert.equal(r.baseV,18);assert.equal(r.placements,2108);assert.equal(r.blocked,0);assert.equal(r.after,0);assert.deepEqual(missing,[])},fixtures);
+});
+test('actual WebGL2 joint original town transit and four-aperture resource lifecycle',{timeout:180000},async()=>{
+ const {registry,pins,fixtures}=await originalTownFixture();
+ await withBrowser(async(page,missing)=>{const r=await page.evaluate(([b,p])=>window.runJointOriginalRuntime(b,p),[registry,pins]);console.log('C_JOINT_ORIGINAL_RUNTIME '+JSON.stringify(r));assert.equal(r.indexed,100);assert.equal(r.rooms,219);assert.equal(r.portals,188);assert.equal(r.peak.budget.reservations,14);assert.equal(r.views.length,8);assert.equal(r.receivingFeet.length,4);assert.ok(r.badDenied&&r.cancelRollback&&r.foreignDomainDenied);assert.equal(r.after.budget.reservations,0);assert.equal(r.extraBuffers+r.extraTextures,0);assert.equal(r.authority,'none');assert.deepEqual(missing,[])},fixtures);
 });
 test('actual WebGL2 all four joined apertures in one shared loader and budget',{timeout:180000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runJoinedUndergroundSelection());console.log('C_JOINED_SELECTION '+JSON.stringify(result));
@@ -158,7 +169,7 @@ test('actual WebGL2 legacy tavern entry upper floor and return',{timeout:180000}
   }
   const bytes=await readFile(path.join(root,a.collision.uri));assert.equal(createHash('sha256').update(bytes).digest('hex'),a.collision.sha256);fixtures.set('/models/legacy-fixture/'+a.collision.uri,{bytes,type:'application/json'});
  }
- await withBrowser(async(page,missing)=>{const result=await page.evaluate(([r,p])=>window.runLegacyTownRoute(r,p),[registry,pins]);console.log('C_LEGACY_TAVERN '+JSON.stringify(result));assert.equal(result.blocked,0);assert.equal(result.after,0);assert.equal(result.rows[3].pose.height,21.4);assert.deepEqual(missing,[])},fixtures);
+ await withBrowser(async(page,missing)=>{const result=await page.evaluate(([r,p])=>window.runLegacyTownRoute(r,p),[registry,pins]);console.log('C_LEGACY_TAVERN '+JSON.stringify(result));assert.equal(result.blocked,0);assert.equal(result.after,0);assert.equal(result.rows[3].pose.height,21.4);const opt=await page.evaluate(([r,p])=>window.runLegacyTownRoute(r,p,true),[registry,pins]);console.log('C_Q2_TAVERN '+JSON.stringify(opt));assert.equal(opt.blocked,0);assert.equal(opt.after,0);assert.deepEqual(opt.rows.map(x=>x.pixels),result.rows.map(x=>x.pixels));assert.ok(opt.rows.reduce((n,x)=>n+x.draws,0)<result.rows.reduce((n,x)=>n+x.draws,0));assert.deepEqual(missing,[])},fixtures);
 });
 test('actual WebGL2 legacy mirror lake frame correction and tiger approach',{timeout:180000},async()=>{
  const root=path.resolve('assets-source/world-v4/legacy'),read=async p=>JSON.parse(await readFile(path.join(root,p),'utf8'));

@@ -14,6 +14,7 @@
  *  - software/SwiftShader backends are labelled, never sold as RTX4060;
  *  - claim-only results stay unverifiable and never flip visualReadyClaimed.
  */
+import { ShaderChunks, version as pcVersion, type GraphicsDevice, type Shader } from 'playcanvas';
 import {
   REQUIRED_SHADER_VERSION,
   buildVariantSignature,
@@ -49,10 +50,12 @@ export interface PcCapabilities {
   webgpu: boolean;
   renderer: string | null;
   software: boolean | null;
+  fallbackAdapter: boolean | null;
+  engineVersion: string | null;
   shaderChunksVersion: string | null;
-  glslChunksDeclared: boolean;
-  wgslChunksDeclared: boolean;
-  versionMatchesLock: boolean;
+  glslChunksDeclared: boolean | null;
+  wgslChunksDeclared: boolean | null;
+  versionMatchesLock: boolean | null;
 }
 
 function detectSoftware(renderer: string | null): boolean | null {
@@ -70,6 +73,7 @@ function detectSoftware(renderer: string | null): boolean | null {
 export function detectPcCapabilities(
   device: PcGraphicsDevicePort,
   options: {
+    engineVersion?: string | null;
     shaderChunksVersion?: string | null;
     hasGlslChunks?: boolean;
     hasWgslChunks?: boolean;
@@ -92,12 +96,37 @@ export function detectPcCapabilities(
     webgl2: device.isWebGL2 === true,
     webgpu: device.isWebGPU === true,
     renderer: options.renderer ?? device.renderer ?? null,
+    fallbackAdapter: null,
     software: detectSoftware(options.renderer ?? device.renderer ?? null),
+    engineVersion: options.engineVersion ?? null,
     shaderChunksVersion: version,
-    glslChunksDeclared: options.hasGlslChunks === true,
-    wgslChunksDeclared: options.hasWgslChunks === true,
-    versionMatchesLock: version === REQUIRED_SHADER_VERSION,
+    glslChunksDeclared: options.hasGlslChunks ?? null,
+    wgslChunksDeclared: options.hasWgslChunks ?? null,
+    versionMatchesLock: options.engineVersion == null ? null : options.engineVersion === '2.24.3',
   };
+}
+
+/** The engine registers its language-specific chunk source maps in AppBase.init.
+ * The API contract is the running engine major.minor. Individual material overrides
+ * carry their own declaration and are checked separately in the inventory. */
+export function readPcCapabilities(device: GraphicsDevice, renderer?: string | null): PcCapabilities {
+  const languageHasSources = (language: ShaderLanguage): boolean =>
+    Array.from(ShaderChunks.get(device, language).values()).some((source) => typeof source === 'string' && source.length > 0);
+  const native = device as unknown as PcGraphicsDevicePort & {
+    gpuAdapter?: { info?: { description?: string; vendor?: string; architecture?: string; isFallbackAdapter?: boolean } };
+  };
+  const info = native.gpuAdapter?.info;
+  const gl = native.gl;
+  const debug = gl?.getExtension('WEBGL_debug_renderer_info');
+  const disclosed = debug && gl ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : null;
+  const identity = info?.description || [info?.vendor, info?.architecture].filter(Boolean).join(' ') || null;
+  const caps = detectPcCapabilities(native, {
+    renderer: renderer || disclosed || identity, engineVersion: pcVersion,
+    shaderChunksVersion: /^\d+\.\d+/.exec(pcVersion)?.[0] ?? null,
+    hasGlslChunks: languageHasSources('glsl'), hasWgslChunks: languageHasSources('wgsl'),
+  });
+  caps.fallbackAdapter = info?.isFallbackAdapter ?? null;
+  return caps;
 }
 
 /** A real material/entity surface we read to build variant signatures. */
@@ -111,6 +140,10 @@ export interface PcSceneMaterialPort {
   vertexFeatures: readonly string[];
   textureSlots: readonly string[];
   customChunks?: boolean;
+  shaderChunksVersion?: string;
+  glslChunksDeclared?: boolean;
+  wgslChunksDeclared?: boolean;
+  programKey?: string;
   workingSet?: ShaderMaterialSpec['workingSet'];
 }
 
@@ -130,9 +163,10 @@ export function specsFromSceneMaterials(
       ['instancing', 'skin', 'morph', 'uv2', 'lightmap', 'unknown'].includes(f)),
     textureSlots: m.textureSlots,
     customChunks: m.customChunks,
-    shaderChunksVersion: caps.shaderChunksVersion ?? undefined,
-    glslChunksDeclared: caps.glslChunksDeclared || !m.customChunks,
-    wgslChunksDeclared: caps.wgslChunksDeclared || !m.customChunks,
+    programKey: m.programKey,
+    shaderChunksVersion: m.customChunks ? m.shaderChunksVersion : caps.shaderChunksVersion ?? undefined,
+    glslChunksDeclared: m.customChunks ? m.glslChunksDeclared : caps.glslChunksDeclared === true,
+    wgslChunksDeclared: m.customChunks ? m.wgslChunksDeclared : caps.wgslChunksDeclared === true,
     workingSet: m.workingSet,
   }));
 }
@@ -157,6 +191,7 @@ export interface RealEvidenceProbe {
   /** True only after a real render/submit produced first-hand evidence. */
   isComplete(): boolean;
   evidence(): ShaderCompileEvidence;
+  cancel?(): void;
 }
 
 export interface PcPortOptions {
@@ -175,6 +210,8 @@ export interface PcPortOptions {
 export class PcShaderCompilePort implements ShaderCompilePort {
   private readonly probes = new Map<string, RealEvidenceProbe>();
 
+  private nextAttempt = 0;
+
   constructor(private readonly options: PcPortOptions) {}
 
   backend(): WarmupBackend { return this.options.backend; }
@@ -183,14 +220,11 @@ export class PcShaderCompilePort implements ShaderCompilePort {
 
   beginCompile(variant: VariantSignature, language: ShaderLanguage): CompileAttempt {
     const attempt: CompileAttempt = {
-      id: `pc-${this.options.backend}-${language}-${variant.key}`,
+      id: `pc-${this.options.backend}-${++this.nextAttempt}`,
       variantKey: variant.key,
       language,
     };
-    // Idempotent: a variant already dispatched keeps its real probe.
-    if (!this.probes.has(attempt.id)) {
-      this.probes.set(attempt.id, this.options.createProbe(variant, language));
-    }
+    this.probes.set(attempt.id, this.options.createProbe(variant, language));
     return attempt;
   }
 
@@ -210,7 +244,12 @@ export class PcShaderCompilePort implements ShaderCompilePort {
   }
 
   cancel(attempt: CompileAttempt): void {
+    this.probes.get(attempt.id)?.cancel?.();
     this.options.onCancel?.(attempt);
+    this.release(attempt);
+  }
+
+  release(attempt: CompileAttempt): void {
     this.probes.delete(attempt.id);
   }
 }
@@ -223,21 +262,27 @@ export class PcShaderCompilePort implements ShaderCompilePort {
 export class WebglProgramProbe implements RealEvidenceProbe {
   private error: string | null = null;
   private complete = false;
+  private readonly extension;
+  private cached?: ShaderCompileEvidence;
 
   constructor(
     private readonly device: PcGraphicsDevicePort,
     private readonly program: WebGLProgram,
-  ) {}
+  ) {
+    this.extension = device.extParallelShaderCompile ?? device.gl?.getExtension('KHR_parallel_shader_compile');
+  }
 
   isComplete(): boolean {
     if (this.complete) return true;
     const gl = this.device.gl;
     if (!gl) { this.error = 'no-webgl2-context'; this.complete = true; return true; }
-    const ext = this.device.extParallelShaderCompile;
+    const ext = this.extension;
     if (ext) {
       // Non-blocking completion query; no sleep, no synchronous link poll.
-      const done = Boolean(gl.getProgramParameter(this.program, ext.COMPLETION_STATUS_KHR));
-      if (!done) return false;
+      try {
+        if (gl.isContextLost()) this.error = 'context-lost';
+        else if (!gl.getProgramParameter(this.program, ext.COMPLETION_STATUS_KHR)) return false;
+      } catch (err) { this.error = String(err); }
     }
     this.complete = true;
     return true;
@@ -247,14 +292,17 @@ export class WebglProgramProbe implements RealEvidenceProbe {
     const gl = this.device.gl;
     if (!gl) return { linkStatus: null, submitted: false, source: null, error: this.error ?? 'no-webgl2-context' };
     if (!this.complete) return { linkStatus: null, submitted: false, source: null, error: 'probe-incomplete' };
+    if (this.cached) return this.cached;
+    if (this.error) return { linkStatus: null, submitted: false, source: null, error: this.error };
     let linkStatus: boolean | null = null;
     try {
-      linkStatus = Boolean(gl.getProgramParameter(this.program, gl.LINK_STATUS));
+      const status = gl.getProgramParameter(this.program, gl.LINK_STATUS);
+      linkStatus = typeof status === 'boolean' ? status : null;
       if (!linkStatus) this.error = String(gl.getProgramInfoLog(this.program) ?? 'link-failed');
     } catch (err) {
       this.error = String(err);
     }
-    return {
+    return this.cached = {
       linkStatus,
       submitted: false,
       source: 'webgl2-link-status',
@@ -263,25 +311,12 @@ export class WebglProgramProbe implements RealEvidenceProbe {
   }
 }
 
-/**
- * WebGPU first-hand probe: a pipeline is only real after the caller supplies a
- * submit observation captured from the device. No submit => unverifiable.
- */
+/** Compatibility for old boolean-only callers. A boolean cannot identify the submitted pipeline. */
 export class WebgpuSubmitProbe implements RealEvidenceProbe {
-  constructor(
-    private readonly submitted: boolean,
-    private readonly error: string | null = null,
-  ) {}
-
+  constructor(private readonly claimedSubmission: boolean, private readonly error: string | null = null) {}
   isComplete(): boolean { return true; }
-
   evidence(): ShaderCompileEvidence {
-    return {
-      linkStatus: this.submitted ? true : null,
-      submitted: this.submitted,
-      source: 'webgpu-pipeline-submit',
-      error: this.error,
-    };
+    return { linkStatus: null, submitted: false, source: this.claimedSubmission ? 'claim-only' : null, error: this.error };
   }
 }
 
@@ -317,4 +352,36 @@ export function formatPcCapabilities(caps: PcCapabilities): string {
 /** Precompute a variant key without importing playcanvas, for host-side mapping. */
 export function variantKeyFor(spec: ShaderMaterialSpec): string {
   return buildVariantSignature(spec).key;
+}
+
+export { observePcShaderFrame, createPcFrameCompilePort, pcNativeVariantKey } from './pc-shader-frame';
+
+/** Prepare a real PC shader using the host's locked pass, vertex layout and material options.
+ * In 2.24.3 constructing the resulting WebglShader issues compileShader/linkProgram. Poll on
+ * later budget ticks and leave an unverified result when the driver cannot poll non-blockingly.
+ */
+export function createPcWebglPrecompilePort(
+  graphics: GraphicsDevice,
+  prepareShader: (variant: VariantSignature) => Shader | null,
+): PcShaderCompilePort {
+  const device = graphics as unknown as PcGraphicsDevicePort;
+  const parallel = Boolean(device.gl?.getExtension('KHR_parallel_shader_compile'));
+  return new PcShaderCompilePort({
+    backend: device.isWebGL2 ? 'webgl2' : 'unknown',
+    parallelCompileAvailable: parallel,
+    createProbe(variant) {
+      if (parallel && device.isWebGL2) {
+        const shader = prepareShader(variant) as unknown as {
+          device: GraphicsDevice; impl?: { glProgram?: WebGLProgram };
+        } | null;
+        if (shader?.device === graphics && shader.impl?.glProgram) {
+          return new WebglProgramProbe(device, shader.impl.glProgram);
+        }
+      }
+      return {
+        isComplete: () => true,
+        evidence: () => ({ source: null, linkStatus: null, submitted: false, error: null }),
+      };
+    },
+  });
 }

@@ -1,8 +1,8 @@
 import { FixedHistogram, type HistogramStats } from './histogram';
 
-export type StageName = 'fetch' | 'decode' | 'instantiate' | 'upload' | 'staging' | 'other';
+export type StageName = 'fetch' | 'decode' | 'instantiate' | 'upload' | 'compile' | 'staging' | 'other';
 
-export const STAGE_NAMES: readonly StageName[] = ['fetch', 'decode', 'instantiate', 'upload', 'staging', 'other'];
+export const STAGE_NAMES: readonly StageName[] = ['fetch', 'decode', 'instantiate', 'upload', 'compile', 'staging', 'other'];
 
 export interface StageSample {
   stage: StageName;
@@ -51,7 +51,7 @@ export class StageWindow {
       this.stageHistograms.set(sample.stage, histogram);
     }
     histogram.add(sample.ms);
-    if (Number.isFinite(sample.bytes) && sample.bytes! > 0) {
+    if (Number.isSafeInteger(sample.bytes) && sample.bytes! >= 0) {
       this.bytesByStage.set(sample.stage, (this.bytesByStage.get(sample.stage) ?? 0) + sample.bytes!);
     }
     if (typeof sample.assetId === 'string' && sample.assetId.length > 0 && sample.assetId.length <= 128 && this.assetIds.size < 64) {

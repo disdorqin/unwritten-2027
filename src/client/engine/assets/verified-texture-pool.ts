@@ -14,7 +14,7 @@ export interface PreparedImages {
  dispose():void;
 }
 type Entry={texture:Texture;refs:number};
-const valid=(p:VerifiedVisualPin)=>/^\/models\/[a-zA-Z0-9_./-]+$/.test(p.uri)&&!p.uri.split('/').some(s=>s==='.'||s==='..')&&/^[a-f0-9]{64}$/.test(p.sha256)&&Number.isSafeInteger(p.bytes)&&p.bytes>0;
+const valid=(p:VerifiedVisualPin)=>(/^\/models\/[a-zA-Z0-9_./-]+$/.test(p.uri)||(p.uri==='/vertical-slice/runtime/Scene_tavern-local.glb'&&p.sha256==='43e03f5147e1ec636e50eb07cd166e241e775b2c7051623ddc83c708c614ed3b'&&p.bytes===16371592))&&!p.uri.split('/').some(s=>s==='.'||s==='..')&&/^[a-f0-9]{64}$/.test(p.sha256)&&Number.isSafeInteger(p.bytes)&&p.bytes>0;
 const digest=async(b:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),n=>n.toString(16).padStart(2,'0')).join('');
 const materialSlots=Object.getOwnPropertyNames(StandardMaterial.prototype).filter(s=>s.endsWith('Map')&&!s.startsWith('_'));
 const resolve=(base:string,uri:string)=>new URL(uri,new URL(base,document.baseURI));

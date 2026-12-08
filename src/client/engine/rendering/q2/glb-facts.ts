@@ -12,14 +12,16 @@
  * decideHlod / analyseTextureSharing) so decisions are driven by REAL mesh
  * instances, not by chunk single-placement guesses. No data is fabricated.
  */
+import { Mat4, Quat, Vec3 } from 'playcanvas';
 import type { ChunkAsset, ChunkDescriptorInput, ChunkInstance, ChunkAssetVisual } from './instancing-plan';
 
 export interface GlbJsonAccess {
-  bufferViews: readonly { byteLength?: number; byteOffset?: number; byteStride?: number }[];
+  bufferViews: readonly { byteLength?: number; byteOffset?: number; byteStride?: number; buffer?: number; extensions?: Record<string, unknown> }[];
   accessors: readonly {
     count: number;
     type?: string;
     componentType?: number;
+    sparse?: unknown;
     bufferView?: number;
     byteOffset?: number;
   }[];
@@ -38,6 +40,11 @@ export interface GlbJsonAccess {
   nodes?: readonly {
     name?: string;
     mesh?: number;
+    children?: number[];
+    matrix?: number[];
+    translation?: number[];
+    rotation?: number[];
+    scale?: number[];
     extensions?: Record<string, unknown>;
   }[];
   extensionsUsed?: readonly string[];
@@ -66,7 +73,9 @@ export interface GlbNodeFacts {
   meshIndex: number;
   instanceCount: number | null;
   instanced: boolean;
-  /** First real TRANSLATION instance position read from the GLB binary. */
+  /** Instance origins in asset space, including the full glTF parent chain. Null if decoding is unavailable. */
+  positions: readonly (readonly number[])[] | null;
+  /** Retained for existing reports. */
   firstPosition: readonly number[] | null;
   /** Primitive indices of the mesh this node instances (real mesh->primitive map). */
   primitiveIndices: readonly number[];
@@ -84,6 +93,7 @@ export interface GlbFacts {
   imageCount: number;
   primitives: readonly GlbPrimitiveFacts[];
   instancedNodes: readonly GlbNodeFacts[];
+  meshNodes: readonly GlbNodeFacts[];
   extensionsUsed: readonly string[];
   extensionsRequired: readonly string[];
   meshoptRequired: boolean;
@@ -115,29 +125,65 @@ function parseJson(bytes: Uint8Array): { json: GlbJsonAccess; version: number; b
   return { json: JSON.parse(text) as GlbJsonAccess, version, binOffset };
 }
 
-/** Read the first real VEC3 TRANSLATION of an EXT_mesh_gpu_instancing accessor. */
-function firstInstancePosition(
-  bytes: Uint8Array,
-  json: GlbJsonAccess,
-  binOffset: number,
-  accessorIndex: number | undefined,
-): readonly number[] | null {
-  if (accessorIndex === undefined || accessorIndex < 0 || accessorIndex >= json.accessors.length) return null;
-  const accessor = json.accessors[accessorIndex]!;
-  if (accessor.type !== 'VEC3' || accessor.componentType !== 5126 || accessor.bufferView === undefined) return null;
-  const bufferView = json.bufferViews[accessor.bufferView];
-  if (!bufferView) return null;
-  const stride = bufferView.byteStride ?? 12;
-  const offset = binOffset + (bufferView.byteOffset ?? 0) + (accessor.byteOffset ?? 0);
-  if (offset + 12 > bytes.length) return null;
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  return [view.getFloat32(offset, true), view.getFloat32(offset + 4, true), view.getFloat32(offset + 8, true)];
+function nodeTransforms(json: GlbJsonAccess): Map<number, Mat4> {
+  const nodes = json.nodes ?? [];
+  const parents = new Map<number, number>();
+  nodes.forEach((node, i) => node.children?.forEach(child => parents.set(child, i)));
+  const world = new Map<number, Mat4>();
+  const pending = new Set<number>();
+  function visit(i: number): Mat4 {
+    const cached = world.get(i);
+    if (cached) return cached;
+    if (pending.has(i)) throw new Error('cyclic-glTF-node');
+    pending.add(i);
+    const node = nodes[i];
+    const local = new Mat4();
+    if (node.matrix) local.set(node.matrix);
+    else local.setTRS(new Vec3(node.translation ?? [0, 0, 0]),
+      new Quat(node.rotation ?? [0, 0, 0, 1]), new Vec3(node.scale ?? [1, 1, 1]));
+    const parent = parents.get(i);
+    const result = parent === undefined ? local : new Mat4().mul2(visit(parent), local);
+    world.set(i, result);
+    pending.delete(i);
+    return result;
+  }
+  nodes.forEach((_, i) => visit(i));
+  return world;
+}
+
+function instancePositions(bytes: Uint8Array, json: GlbJsonAccess, binOffset: number,
+  accessorIndex: number | undefined, count: number, transform: Mat4): number[][] | null {
+  const point = new Vec3();
+  if (accessorIndex === undefined) {
+    transform.getTranslation(point);
+    return Array.from({length: count}, () => [point.x, point.y, point.z]);
+  }
+  const accessor = json.accessors[accessorIndex];
+  if (!accessor || accessor.type !== 'VEC3' || accessor.componentType !== 5126 || accessor.sparse
+    || accessor.count !== count || accessor.bufferView === undefined) return null;
+  const buffer = json.bufferViews[accessor.bufferView];
+  if (!buffer || (buffer.buffer ?? 0) !== 0 || buffer.extensions?.EXT_meshopt_compression
+    || buffer.byteLength === undefined) return null;
+  const stride = buffer.byteStride ?? 12;
+  const offset = accessor.byteOffset ?? 0;
+  const start = binOffset + (buffer.byteOffset ?? 0);
+  if (stride < 12 || offset < 0 || (count - 1) * stride + offset + 12 > buffer.byteLength
+    || start + buffer.byteLength > bytes.length) return null;
+  const view = new DataView(bytes.buffer, bytes.byteOffset + start, buffer.byteLength);
+  const positions: number[][] = [];
+  for (let i = 0; i < count; i++) {
+    const n = offset + i * stride;
+    point.set(view.getFloat32(n, true), view.getFloat32(n + 4, true), view.getFloat32(n + 8, true));
+    transform.transformPoint(point, point);
+    positions.push([point.x, point.y, point.z]);
+  }
+  return positions;
 }
 
 function accessorCount(json: GlbJsonAccess, index: number | undefined): number | null {
   if (index === undefined || index < 0 || index >= json.accessors.length) return null;
   const accessor = json.accessors[index];
-  return accessor && Number.isFinite(accessor.count) ? accessor.count : null;
+  return accessor && Number.isSafeInteger(accessor.count) && accessor.count > 0 ? accessor.count : null;
 }
 
 function materialFacts(json: GlbJsonAccess, index: number | undefined): {
@@ -198,22 +244,23 @@ export function readGlbFacts(source: string, options: ReadGlbOptions): GlbFacts 
     });
   });
 
-  const instancedNodes: GlbNodeFacts[] = [];
+  const transforms = nodeTransforms(json);
+  const meshNodes: GlbNodeFacts[] = [];
   json.nodes?.forEach((node, nodeIndex) => {
-    const ext = node.extensions?.['EXT_mesh_gpu_instancing'] as Record<string, unknown> | undefined;
-    if (!ext || node.mesh === undefined) return;
-    const attrs = ext.attributes as Record<string, number> | undefined;
-    const instanceCount = accessorCount(json, attrs?.TRANSLATION) ?? 0;
-    instancedNodes.push({
-      nodeIndex,
-      nodeName: node.name ?? `node-${nodeIndex}`,
-      meshIndex: node.mesh,
-      instanceCount,
-      instanced: true,
-      firstPosition: firstInstancePosition(bytes, json, binOffset, attrs?.TRANSLATION),
+    if (node.mesh === undefined) return;
+    const ext = node.extensions?.EXT_mesh_gpu_instancing as {attributes?: Record<string, number>} | undefined;
+    const attrs = ext?.attributes ?? {};
+    const counts = Object.values(attrs).map(i => accessorCount(json, i));
+    const instanceCount = !ext ? 1 : counts.length && counts.every(n => n === counts[0]) ? counts[0] : null;
+    const positions = instanceCount === null ? null
+      : instancePositions(bytes, json, binOffset, attrs.TRANSLATION, instanceCount, transforms.get(nodeIndex)!);
+    meshNodes.push({
+      nodeIndex, nodeName: node.name ?? `node-${nodeIndex}`, meshIndex: node.mesh,
+      instanceCount, instanced: Boolean(ext), positions, firstPosition: positions?.[0] ?? null,
       primitiveIndices: meshPrimitiveIndices.get(node.mesh) ?? [],
     });
   });
+  const instancedNodes = meshNodes.filter(n => n.instanced);
 
   const extensionsUsed = [...(json.extensionsUsed ?? [])];
   const extensionsRequired = [...(json.extensionsRequired ?? [])];
@@ -229,6 +276,7 @@ export function readGlbFacts(source: string, options: ReadGlbOptions): GlbFacts 
     imageCount: json.images?.length ?? 0,
     primitives,
     instancedNodes,
+    meshNodes,
     extensionsUsed,
     extensionsRequired,
     meshoptRequired: extensionsRequired.some((e) => /meshopt/i.test(e)) || extensionsUsed.some((e) => /meshopt/i.test(e)),
@@ -244,6 +292,7 @@ export function glbFactsToChunkInput(facts: GlbFacts, options: { cellSize?: numb
   const assets: ChunkAsset[] = facts.primitives.map((p) => {
     const visual: ChunkAssetVisual = {
       materialFamily: p.materialId.split('#')[0],
+      skinned: p.skin || p.morph,
       transparent: p.alpha === 'blend',
       alphaTest: p.alpha === 'test' ? 0.5 : undefined,
       uv2: p.uv1,
@@ -262,29 +311,16 @@ export function glbFactsToChunkInput(facts: GlbFacts, options: { cellSize?: numb
   });
 
   const instances: ChunkInstance[] = [];
-  if (facts.instancedNodes.length > 0) {
-    // Real GPU instances from EXT_mesh_gpu_instancing. Each real instance gets
-    // the mesh's real primitives as asset. Position uses the FIRST real
-    // TRANSLATION (cell estimate is coarse; per-instance positions require the
-    // full accessor, which the GPU harness reads at runtime).
-    for (const node of facts.instancedNodes) {
-      const primIndices = node.primitiveIndices.length > 0 ? node.primitiveIndices : [node.meshIndex];
-      for (let i = 0; i < (node.instanceCount ?? 0); i += 1) {
-        for (const pi of primIndices) {
-          instances.push({
-            instanceId: `glb:${facts.source}:node${node.nodeIndex}:i${i}:prim${pi}`,
-            assetId: `glb:${facts.source}:prim${pi}`,
-            transform: node.firstPosition ? { position: node.firstPosition } : undefined,
-          });
-        }
+  for (const node of facts.meshNodes) {
+    for (let i = 0; i < (node.instanceCount ?? 0); i++) {
+      for (const pi of node.primitiveIndices) {
+        const position = node.positions?.[i];
+        instances.push({
+          instanceId: `glb:${facts.source}:node${node.nodeIndex}:i${i}:prim${pi}`,
+          assetId: `glb:${facts.source}:prim${pi}`,
+          transform: position ? {position} : undefined,
+        });
       }
-    }
-  } else {
-    for (const p of facts.primitives) {
-      instances.push({
-        instanceId: `glb:${facts.source}:prim${p.primitiveIndex}:single`,
-        assetId: `glb:${facts.source}:prim${p.primitiveIndex}`,
-      });
     }
   }
   return {

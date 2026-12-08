@@ -1,0 +1,117 @@
+{
+  "scope": "public RenderPipeline, one actual PlayCanvas frame loop; not final host G-F3",
+  "friend": {
+    "q1": "c71d1549a3034087df9352ad4adb532ecdde3fa6",
+    "q2": "79f11ed6c321560b22bd7ee52380b43195b4546d",
+    "q1ExactPinnedComponents": 19,
+    "q1ExactPinnedVisuals": 11,
+    "q2Tests": "75/75",
+    "q1FocusedTests": "3/3"
+  },
+  "run": "run-451ebd2b281e41ef9bdd4f8235ba30c9",
+  "renderer": "SwiftShader WebGL2 software, 320x180",
+  "source": {
+    "chunk": "uw.c.connected.mine-m1",
+    "v": 175,
+    "s": 607
+  },
+  "stageMs": 1280.8,
+  "readyMs": 2354.7,
+  "cold": [
+    {
+      "wallMs": 48,
+      "renderCpuMs": 43.3,
+      "draws": 286,
+      "variants": 5,
+      "compileCalls": 15,
+      "uploadCalls": 52
+    },
+    {
+      "wallMs": 303.9,
+      "renderCpuMs": 3,
+      "draws": 257,
+      "variants": 5,
+      "compileCalls": 0,
+      "uploadCalls": 8
+    },
+    {
+      "wallMs": 42.2,
+      "renderCpuMs": 1.5,
+      "draws": 313,
+      "variants": 5,
+      "compileCalls": 0,
+      "uploadCalls": 1
+    }
+  ],
+  "hot": [
+    {
+      "wallMs": 23.8,
+      "renderCpuMs": 2.1,
+      "draws": 286,
+      "variants": 5,
+      "compileCalls": 0,
+      "uploadCalls": 1
+    },
+    {
+      "wallMs": 28.3,
+      "renderCpuMs": 2.5,
+      "draws": 257,
+      "variants": 5,
+      "compileCalls": 0,
+      "uploadCalls": 1
+    },
+    {
+      "wallMs": 31,
+      "renderCpuMs": 1.5,
+      "draws": 313,
+      "variants": 5,
+      "compileCalls": 0,
+      "uploadCalls": 1
+    }
+  ],
+  "nativeCoverage": {
+    "allObserved": true,
+    "failed": 0,
+    "poseRestored": true,
+    "hookRestored": true
+  },
+  "active": {
+    "frames": 30,
+    "fps": 30.512611879576898,
+    "p95": 50,
+    "p99": 66.6,
+    "max": 66.6,
+    "over25": 24,
+    "over50": 1,
+    "over100": 0,
+    "gpuPaired": null
+  },
+  "uv2": {
+    "encodedBytes": 46436,
+    "textureBytes": 2097152,
+    "changedPixels": 26752,
+    "lightingDelta": 0,
+    "samplerChanged": 34490,
+    "restoredExact": true,
+    "budgetDenied": true,
+    "cancelled": true,
+    "after": 0
+  },
+  "after": {
+    "v": 0,
+    "s": 0,
+    "res": 0,
+    "extraBuffers": 0,
+    "extraTextures": 0
+  },
+  "limitations": [
+    "30 software frames are not hardware FPS acceptance",
+    "cold second frame wall 303.9ms despite no compile call; not solved by prewarming alone and not a claim of actual user input latency",
+    "D must consume warmShaderCoverage only while real loading cover/input lock are active, on small current source-authorized view sets; no additional host",
+    "Q1 candidates remain mountAllowed=false; verified receipt is not actual migration",
+    "WebGPU actual, GPU frame pairing, static clusters, full host and phone pending"
+  ],
+  "tsc": "PASS",
+  "focusedTests": "17/17",
+  "scratchRemoved": true
+}
