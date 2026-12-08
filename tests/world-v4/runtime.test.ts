@@ -1361,6 +1361,49 @@ function makeDeps(opts: {
   return { loader, planner, support, containers, resources };
 }
 
+test('real legacy town S reports stay exact through mount, same-source LOD swap and exit without scanning colliders per report', async () => {
+  const base=resolve('assets-source/world-v4/legacy');
+  const registry=JSON.parse(readFileSync(resolve(base,'runtime/c-legacy-budget-r1.registry.json'),'utf8')) as CompiledRegistry;
+  const chunks=registry.chunks.filter(c=>c.domainId==='town');
+  // Source export pins canonical LF JSON; the Windows checkout may use CRLF.
+  const d=makeDeps({fetchSidecarBytes:async uri=>new TextEncoder().encode(readFileSync(resolve(base,uri.split('?')[0]),'utf8').replaceAll('\r\n','\n')).buffer});
+  d.loader.index({...registry,chunks});
+  for(const c of chunks){const r=await d.loader.mountChunk(c.chunkId);assert.equal(r.state,'mounted',JSON.stringify(r));}
+  assert.equal(d.support.size,36341);
+  const check=()=>{
+    const r=d.loader.report();
+    for(const row of r.chunks){
+      const t=d.loader.getSlot(row.chunkId)!.mounted;
+      assert.equal(row.runtime.colliders,(t?.colliders.filter(c=>c.walkable).length??0)+(t?.supportSurfaces.length??0));
+      assert.equal(row.runtime.blockers,t?.colliders.filter(c=>!c.walkable).length??0);
+    }
+    assert.equal(r.runtime.colliders,d.support.diagnostics.walkableColliders+d.support.diagnostics.analyticSurfaces);
+    return r;
+  };
+  const before=check();assert.equal(before.runtime.sceneEntities,18);
+  const start=performance.now();
+  for(let i=0;i<2000;i++)d.loader.report();
+  const nextMs=performance.now()-start;
+  const scanStart=performance.now();
+  for(let i=0;i<2000;i++)for(const c of chunks){
+    const t=d.loader.getSlot(c.chunkId)!.mounted!;
+    assert.equal(t.colliders.filter(c=>c.walkable).length+t.colliders.filter(c=>!c.walkable).length,t.colliders.length);
+  }
+  const scanMs=performance.now()-scanStart;
+  console.log('C_LOADER_REPORT '+JSON.stringify({colliders:d.support.size,iterations:2000,scanMs,nextMs,speedup:scanMs/nextMs}));
+  for(const c of chunks){
+    const original=d.loader.getSlot(c.chunkId)!.mounted!.colliders;
+    assert.equal((await d.loader.mountChunk(c.chunkId,{lod:1})).state,'mounted');
+    assert.equal(d.loader.getSlot(c.chunkId)!.mounted!.colliders,original);
+  }
+  assert.equal(check().runtime.colliders,before.runtime.colliders);
+  assert.equal(d.loader.hasTraversableChunkAt('town',159,220.9,16),true);
+  assert.equal(d.loader.hasTraversableChunkAt('wrong',159,220.9,16),false);
+  d.loader.exitDomain('town');
+  assert.equal(check().runtime.colliders,0);assert.equal(d.support.size,0);
+  assert.equal(d.loader.hasTraversableChunkAt('town',159,220.9,16),false);
+});
+
 test('K05-4 compiled legacy-world registry indexes all current domains in one host', () => {
   const domains = new Set(rawLegacyWorldRegistry.chunks.map((c) => c.domainId));
   const assets = Object.values(rawLegacyWorldRegistry.sharedAssets ?? {});

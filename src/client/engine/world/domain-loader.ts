@@ -158,6 +158,8 @@ interface StagedTier {
   roots: Entity[];
   entities: Entity[];
   colliders: SupportCollider[];
+  /** Computed once at staging; dynamic blockers keep the same non-walkable topology. */
+  walkableColliderCount: number;
   supportSurfaces: SupportSurfaceProvider[];
   surfaceLeases: Array<() => void>;
   instancing?: InstancingLease;
@@ -437,12 +439,11 @@ export class DomainLoader {
     if (![east, north, heightH].every(Number.isFinite)) return false;
     const scope = this.getSpatialScopeAt(domainId, east, north, heightH);
     if (!scope) return false;
-    const chunkReady = [...this.slots.values()].some((slot) => slot.chunk.domainId === domainId
-      && slot.state === 'mounted' && !!slot.mounted
-      && east >= slot.chunk.bounds.min[0] && east <= slot.chunk.bounds.max[0]
-      && north >= slot.chunk.bounds.min[1] && north <= slot.chunk.bounds.max[1]
-      && slot.chunk.frameId === scope.frameId && slot.chunk.roomId === scope.roomId
-      && slot.chunk.layerId === scope.layerId);
+    const chunkReady = this.partition.chunksAt(domainId,east,north).some(chunk => {
+      const slot=this.slots.get(chunk.chunkId);
+      return slot?.state === 'mounted' && !!slot.mounted
+        && chunk.frameId === scope.frameId && chunk.roomId === scope.roomId && chunk.layerId === scope.layerId;
+    });
     if (!chunkReady) return false;
     const landing = this.deps.support.query({ east, north, heightH, maxDrop: 6, domainId,
       ...(scope.roomId ? { roomId: scope.roomId } : {}), ...(scope.layerId ? { layerId: scope.layerId } : {}) });
@@ -491,10 +492,17 @@ export class DomainLoader {
 
     const staged: StagedTier = {
       chunkId, lod, roots: [], entities: [], colliders: slot.mounted?.colliders ?? [],
+      walkableColliderCount: slot.mounted?.walkableColliderCount ?? 0,
       supportSurfaces: slot.mounted?.supportSurfaces ?? [], surfaceLeases: [], loads: [], reservation,
     };
     try {
       await this.buildTier(slot, staged, controller.signal, generation);
+      // Existing S is reused on LOD-only swaps. Count newly built S once,
+      // rather than scanning every mounted collider at every stream/report tick.
+      if(staged.colliders!==slot.mounted?.colliders){
+        staged.walkableColliderCount=0;
+        for(const c of staged.colliders)if(c.walkable)staged.walkableColliderCount++;
+      }
       if(this.deps.enableStaticInstancing&&!slot.blocked.length)
         staged.instancing=await stageStaticInstancing(this.deps.app,slot.chunk,staged.roots,controller.signal,()=>this.yieldFrame(),this.preferredReplacementMembers);
 
@@ -1372,8 +1380,8 @@ export class DomainLoader {
       structural: { assets: slot.chunk.assets.length, instances: slot.chunk.instances.length },
       runtime: {
         sceneEntities: m?.roots.length ?? 0,
-        colliders: (m?.colliders.filter((c) => c.walkable).length ?? 0) + (m?.supportSurfaces.length ?? 0),
-        blockers: m?.colliders.filter((c) => !c.walkable).length ?? 0,
+        colliders: (m?.walkableColliderCount ?? 0) + (m?.supportSurfaces.length ?? 0),
+        blockers: m ? m.colliders.length - m.walkableColliderCount : 0,
         lod: m?.lod ?? -1,
       },
       blocked: [...slot.blocked],
