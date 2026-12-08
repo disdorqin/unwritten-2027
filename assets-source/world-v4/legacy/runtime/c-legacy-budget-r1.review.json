@@ -1,0 +1,867 @@
+{
+  "schemaVersion": 1,
+  "kind": "review-only",
+  "mountAllowed": false,
+  "originalSha256": "84fd827ce43bf8e8c15aae59b244c808d3c0987a7629c5fd3af7a564fcba234a",
+  "fullChunks": [
+    {
+      "chunkId": "front-ridge",
+      "domainId": "mountain",
+      "assets": 1,
+      "instances": 1,
+      "unresolved": []
+    },
+    {
+      "chunkId": "ice-palace",
+      "domainId": "mirror-lake",
+      "assets": 2,
+      "instances": 2,
+      "unresolved": []
+    },
+    {
+      "chunkId": "main-summit",
+      "domainId": "mountain",
+      "assets": 2,
+      "instances": 2,
+      "unresolved": [
+        "uw.mountain.main-summit.cloud-terrace-art.01",
+        "uw.mountain.main-summit.wing-rack.01"
+      ]
+    },
+    {
+      "chunkId": "meteor-crater",
+      "domainId": "crater",
+      "assets": 2,
+      "instances": 2,
+      "unresolved": [
+        "uw.crater.meteor-crater.interior-dressing.01"
+      ]
+    },
+    {
+      "chunkId": "mirror-lake-core",
+      "domainId": "mirror-lake",
+      "assets": 1,
+      "instances": 1,
+      "unresolved": []
+    },
+    {
+      "chunkId": "north-ridge",
+      "domainId": "mountain",
+      "assets": 1,
+      "instances": 1,
+      "unresolved": []
+    },
+    {
+      "chunkId": "starport",
+      "domainId": "starport",
+      "assets": 2,
+      "instances": 2,
+      "unresolved": [
+        "uw.starport.starport.carry-formation.01",
+        "uw.starport.starport.flight-site.01"
+      ]
+    },
+    {
+      "chunkId": "town-core",
+      "domainId": "town",
+      "assets": 14,
+      "instances": 14,
+      "unresolved": []
+    },
+    {
+      "chunkId": "town-landmark",
+      "domainId": "town",
+      "assets": 2,
+      "instances": 2,
+      "unresolved": []
+    },
+    {
+      "chunkId": "town-street",
+      "domainId": "town",
+      "assets": 2,
+      "instances": 2,
+      "unresolved": []
+    },
+    {
+      "chunkId": "underground-crystal",
+      "domainId": "underground",
+      "assets": 3,
+      "instances": 3,
+      "unresolved": [
+        "uw.underground.underground-crystal.crystal-vault.01",
+        "uw.underground.underground-crystal.palace-dressing.01"
+      ]
+    },
+    {
+      "chunkId": "underground-mine",
+      "domainId": "underground",
+      "assets": 7,
+      "instances": 7,
+      "unresolved": [
+        "uw.underground.underground-mine.crystal-endcaps.01",
+        "uw.underground.underground-mine.crystal-side-art.01",
+        "uw.underground.underground-mine.crystal-support.01",
+        "uw.underground.underground-mine.crystal-vestibule.01",
+        "uw.underground.underground-mine.first-mine-deep-works.01",
+        "uw.underground.underground-mine.interlayer-lift.01",
+        "uw.underground.underground-mine.return-relocation-candidate.01"
+      ]
+    }
+  ],
+  "fullAssets": 39,
+  "fullInstances": 39,
+  "fullLedger": [
+    {
+      "uri": "/vertical-slice/q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json",
+      "kind": "S",
+      "bytes": 5659,
+      "sha256": "fc580c5c4b2a6cfa663d0dd78228058cc74061026879678c0cbab345cee3391e"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.crater.meteor-crater.floor-worklight.01.glb",
+      "kind": "V",
+      "bytes": 17896,
+      "sha256": "80075de261851544f6429e95abcf1bb9ce5a4239a16b94c72b53ff012ea5d01f"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.crater.meteor-crater.interior-dressing.01.glb",
+      "kind": "V",
+      "bytes": 250544,
+      "sha256": "377916c92a436a2309321e59733344778ee3bf9fffb72cf63175ac41dba24c1d"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.mirror-lake.ice-palace.forecourt.01.collision.json",
+      "kind": "S",
+      "bytes": 17680,
+      "sha256": "1a650ebbd51ec0dc83825c8e990f8cec5666a75bd8251fe43c2d48066635e49e"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.mirror-lake.ice-palace.forecourt.01.glb",
+      "kind": "V",
+      "bytes": 27232,
+      "sha256": "8791904ee328b94e4fb21d3f64626ba4b0c47a765fc656e3e0af6374dc09d08d"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.mirror-lake.ice-palace.ice-slide.01.collision.json",
+      "kind": "S",
+      "bytes": 8898,
+      "sha256": "af28962951af374e2daf226c7c2daf66a8971194b4f0b9b702c26e860dd6c354"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.mirror-lake.ice-palace.ice-slide.01.glb",
+      "kind": "V",
+      "bytes": 9260,
+      "sha256": "640a2647dc8391c2c21d1702fe231c623ffc2197fbeda68560d4ea61c522c1de"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.mirror-lake.mirror-lake-core.sculpture-island.01.collision.json",
+      "kind": "S",
+      "bytes": 34762,
+      "sha256": "dfd8007b46b582811a0e0f9564bc54b124762abda43278620c5680d37e1a0132"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.mirror-lake.mirror-lake-core.sculpture-island.01.glb",
+      "kind": "V",
+      "bytes": 22004,
+      "sha256": "f8c3460f56e2cfd0e090896c45e095054b41cd6f23d44eb2205348fa0dc48e37"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.mountain.front-ridge.ridge-proxy.01.visual-only.json",
+      "kind": "S",
+      "bytes": 359,
+      "sha256": "3b921b5b6c0dd94bcab2a371d1ad5f524926b513362d3a95c6ab56edc8c8bdb2"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.mountain.front-ridge.ridge-proxy.01.glb",
+      "kind": "V",
+      "bytes": 766164,
+      "sha256": "e8f38a577e8a0616f0f62dbb57300d8b9c219e6392b64b84b2de734968babb2a"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.mountain.main-summit.cloud-terrace-art.01.glb",
+      "kind": "V",
+      "bytes": 82876,
+      "sha256": "ab94609d4cf6e5a6c9b2957f6e8175451d073b51b9ade74b8b9a91dcf7e75a8b"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.mountain.main-summit.wing-rack.01.glb",
+      "kind": "V",
+      "bytes": 14344,
+      "sha256": "1bf67dd816ec0f3aa1d810e58c8aa60524bb894b3427085b018b6903d8481f73"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.mountain.north-ridge.middle-station.01.collision.json",
+      "kind": "S",
+      "bytes": 9494,
+      "sha256": "49383b0d3e93512089f5356dd4d9d9d58f60388c59d5e917734718a8d2c73200"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.mountain.north-ridge.middle-station.01.glb",
+      "kind": "V",
+      "bytes": 22500,
+      "sha256": "cb5038b245d0931e16c18a3da4c1191a2fc75df6701088349296896182d7578f"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.starport.starport.carry-formation.01.glb",
+      "kind": "V",
+      "bytes": 7744,
+      "sha256": "a676bf1949207ac3ece17c7682045668bfb26bbaaabd9d560068660783c2842e"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.starport.starport.flight-site.01.glb",
+      "kind": "V",
+      "bytes": 19740,
+      "sha256": "6e88c201787f9eba088a8a5324942f8652192cc2a4b24479fcfd5d78eef79c0e"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.tavern-captured.01.collision.json",
+      "kind": "S",
+      "bytes": 22572,
+      "sha256": "60f247f00f9f556cded0a98abad33a7d37014299c8f04da5eaa3d61138915f2d"
+    },
+    {
+      "uri": "/vertical-slice/runtime/Scene_tavern-local.glb",
+      "kind": "V",
+      "bytes": 16371592,
+      "sha256": "43e03f5147e1ec636e50eb07cd166e241e775b2c7051623ddc83c708c614ed3b"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-b1.01.collision.json",
+      "kind": "S",
+      "bytes": 456760,
+      "sha256": "47f2d22523301c8c4ebea5737bebffba88f4aada6f00799009a4a20a0f86b983"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-b1.01.glb",
+      "kind": "V",
+      "bytes": 310316,
+      "sha256": "67909865566bbd97235f12feef64c4606f952038a7a6b5b4d5908e86dfd02cb5"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-b3.01.collision.json",
+      "kind": "S",
+      "bytes": 553312,
+      "sha256": "97390555ba226671db91703c7536305ae176bb2c9aa5f8e7e54a1ac8b47cd3b8"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-b3.01.glb",
+      "kind": "V",
+      "bytes": 384580,
+      "sha256": "76bdd7d15d0812358cdd696906ea55f323782d50ced8fa49cc332fcafd7db751"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-b3x.01.collision.json",
+      "kind": "S",
+      "bytes": 562191,
+      "sha256": "c2d925386f593b98ecf8a6d8ceec6dfcf468deb2256d8c2820f836649a11b7f8"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-b3x.01.glb",
+      "kind": "V",
+      "bytes": 122440,
+      "sha256": "d9415d2f0c212869936db3226ad8cd2554965c0aeb8ee6a0f7be62afae2b65b7"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-b6.01.collision.json",
+      "kind": "S",
+      "bytes": 78218,
+      "sha256": "52e8a814e7e81bc48d64bd0e46e2044180410b350e0cce7bb652eaac1d57fe6a"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-b6.01.glb",
+      "kind": "V",
+      "bytes": 127200,
+      "sha256": "d2bf606ad3d7690423c9b54ffe85b95b94cd2e79ddd94d02d45d98aa359a7750"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-east.01.collision.json",
+      "kind": "S",
+      "bytes": 610301,
+      "sha256": "6ee5539c8cfe131ea09719e53d4663aa79b2fcc5229ad641977ffa032cbbfb4f"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-east.01.glb",
+      "kind": "V",
+      "bytes": 388176,
+      "sha256": "cbb026dd26dd793bb20459a86c815fcd1539e227c1adba07d3117f6eef59d9a2"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-lake-east.01.collision.json",
+      "kind": "S",
+      "bytes": 224704,
+      "sha256": "eb8c42d4255a68765de0e5b19d9a1c1a448ab255eb7cc8085b5d69534c9e3a2f"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-lake-east.01.glb",
+      "kind": "V",
+      "bytes": 29848,
+      "sha256": "d1f98e6d3087bfaf047281e81d255b9a6cf43688f08f6de5728d5beff0be629c"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-north-west.01.collision.json",
+      "kind": "S",
+      "bytes": 23884,
+      "sha256": "be2fa6b50737724b7c6c6a35ae5364017f3f8c89d48703e1a7cbccfc287f57a5"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-north-west.01.glb",
+      "kind": "V",
+      "bytes": 14104,
+      "sha256": "ac1c4a9b72bc541d6af466b4a645a21a5ce5d63018a2bbca480443cfe8016d2c"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-north.01.collision.json",
+      "kind": "S",
+      "bytes": 758930,
+      "sha256": "ea4503f8b8266135397c990a2c41fa0444644d68c5ad81292bbb282ef0e2bbf0"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-north.01.glb",
+      "kind": "V",
+      "bytes": 407492,
+      "sha256": "f32cd37d477eb53015993d10e329c990b1e8bc1456d9c58682a4705008d2dd46"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-pinewood.01.collision.json",
+      "kind": "S",
+      "bytes": 5850,
+      "sha256": "0980707d2c8e54a088fdb633046379cf1801cf476b213e649243bd58984cf0ca"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-pinewood.01.glb",
+      "kind": "V",
+      "bytes": 4178044,
+      "sha256": "6d93560f6d6bd39958ab9ec163bb0ea94add32b86825a56cbdb37b9f93c8c7ab"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-plum-slope.01.collision.json",
+      "kind": "S",
+      "bytes": 7474,
+      "sha256": "17cd4fa0a4fc82215750622cd01906be4ea800740d742c5910a2d4bc6133625a"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-plum-slope.01.glb",
+      "kind": "V",
+      "bytes": 11920,
+      "sha256": "e78f1e561e15ee5d8c13d2d860f4fa7df8d6f0efe516cce1cc1c66152f2585f7"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-reed-marsh.01.collision.json",
+      "kind": "S",
+      "bytes": 6212,
+      "sha256": "86d508760991e25d63711c3a0e8b400b718e5c92d62273b7b35210ba56751048"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-reed-marsh.01.glb",
+      "kind": "V",
+      "bytes": 13592,
+      "sha256": "ff0c0e9efaaf1e437756d93e03bbd854d9fea00490943641feebc0df59022adc"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-rime-grove.01.collision.json",
+      "kind": "S",
+      "bytes": 4184,
+      "sha256": "b0d25dc2e1703fad42c20100783af8fa7307a6879d14f9cd48603a550fb33ee4"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-rime-grove.01.glb",
+      "kind": "V",
+      "bytes": 14012,
+      "sha256": "1aedd13b274f99f175c7b5282db990817118b3591fe2561952a9083ee652cdc0"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-south-gate.01.collision.json",
+      "kind": "S",
+      "bytes": 13969,
+      "sha256": "103222bc0a18b48afec3f769ed1358615152cd6cc7b8f82b901852369f0aa5a1"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-south-gate.01.glb",
+      "kind": "V",
+      "bytes": 14072,
+      "sha256": "1f60745978ee65025c2aa3324ff1c3191f2fedb1acbc77897a7ec697f339171e"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-landmark.coaster-station.01.collision.json",
+      "kind": "S",
+      "bytes": 4057,
+      "sha256": "dbdc1a787e4c2d9d5f75cbb39bd9c578ae3ff730977b12b6a0cf738452144073"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-landmark.coaster-station.01.glb",
+      "kind": "V",
+      "bytes": 16784,
+      "sha256": "a4ff771d478524164eee9d6a5f7ac3546d7ef0271197cc88d6cd492d14ecf365"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-landmark.railway-station.01.collision.json",
+      "kind": "S",
+      "bytes": 6380,
+      "sha256": "6237c41876fd91c6e6da7786556194ee6053f45c5185f1983271fe2775ddee55"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-landmark.railway-station.01.glb",
+      "kind": "V",
+      "bytes": 122856,
+      "sha256": "a6d610aeb0e7d9e693241f779b3d6d82d7959030939e7bdfc7a389e47c4fbdb5"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-street.original-town-walk.01.collision.json",
+      "kind": "S",
+      "bytes": 650380,
+      "sha256": "e3600531437930121d00f57277e2f9586ffb78b8e7c107269f19fb3a1fa37099"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-street.original-town-walk.01.glb",
+      "kind": "V",
+      "bytes": 26885880,
+      "sha256": "b2a99c68d293ea28bf785102b3b7b0e73c888193fee8a87f5e7ab2cd877ef14d"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-street.street-props.01.collision.json",
+      "kind": "S",
+      "bytes": 196802,
+      "sha256": "c8eb8eb32a2d675d6cc5f796f8795523049bb8803720fcd3b452c3bc96fdc289"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-street.street-props.01.glb",
+      "kind": "V",
+      "bytes": 19932,
+      "sha256": "e49b5dd0578762f6d1c5e1d98bca5dac4592e4df0ab35da887ee5925bfbed8d6"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.underground.underground-crystal.crystal-vault.01.glb",
+      "kind": "V",
+      "bytes": 217020,
+      "sha256": "c0496a1dad0e10eca94e916910549d8ba7e229fb11520b5bc8fdb4c1ec63ef5c"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.underground.underground-crystal.palace-dressing.01.glb",
+      "kind": "V",
+      "bytes": 496900,
+      "sha256": "8f8d58321be519a312b12c3b6b884e114c17e6dc3d62bf266b9051d308092a1e"
+    },
+    {
+      "uri": "/vertical-slice/q1/collision/uw.underground.underground-crystal.warrior-forge-dressing.01.collision.json",
+      "kind": "S",
+      "bytes": 2027,
+      "sha256": "30539ce5717670194782a88407259f227bb7f07ad306aeedea05b63857b4825c"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.underground.underground-crystal.warrior-forge-dressing.01.glb",
+      "kind": "V",
+      "bytes": 30612,
+      "sha256": "e1d9bd931f9a249b1f03d70d478f07a380f684dba7553541e95c50220cf3072e"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.underground.underground-mine.crystal-endcaps.01.glb",
+      "kind": "V",
+      "bytes": 52412,
+      "sha256": "124c112131524f971e2ffbd5df08ce6c282671bac447e8b41c9c958c079e1b50"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.underground.underground-mine.crystal-side-art.01.glb",
+      "kind": "V",
+      "bytes": 19376,
+      "sha256": "c58de8a8175550a5021732ab06bff4fe197a2a73d66080b0ab09bf081766d635"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.underground.underground-mine.crystal-support.01.glb",
+      "kind": "V",
+      "bytes": 96340,
+      "sha256": "efb6c5d86ec49cd7af607d79e30be796c87aa14087435423871df8814af51667"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.underground.underground-mine.crystal-vestibule.01.glb",
+      "kind": "V",
+      "bytes": 30092,
+      "sha256": "f045e7dbe68b26d04552f7525c1d7f4eadcb75df1cda8ed276e9b0cb2077cbcd"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.underground.underground-mine.first-mine-deep-works.01.glb",
+      "kind": "V",
+      "bytes": 191956,
+      "sha256": "5f890ccacce7ccdadb0b3af02302a67bb15a14aa807607d83940d2013fb3b028"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.underground.underground-mine.interlayer-lift.01.glb",
+      "kind": "V",
+      "bytes": 65824,
+      "sha256": "163d1136681a59e1f582ac301729ea926cf7ca28d9bc5fcb5ce4c3475a8163c1"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.underground.underground-mine.return-relocation-candidate.01.glb",
+      "kind": "V",
+      "bytes": 35696,
+      "sha256": "85637519155c813559a9340f83b8c72e430df9ddaf1eb115b5406aa7edce16b2"
+    }
+  ],
+  "fullBudget": {
+    "visualBytes": 51909372,
+    "supportBytes": 4265059,
+    "visualResources": 39,
+    "supportResources": 25
+  },
+  "candidateChunks": [
+    "front-ridge",
+    "ice-palace",
+    "mirror-lake-core",
+    "north-ridge",
+    "town-core",
+    "town-landmark",
+    "town-street"
+  ],
+  "candidateAssets": 23,
+  "candidateResources": [
+    {
+      "uri": "/vertical-slice/collision/uw.mirror-lake.ice-palace.forecourt.01.collision.json",
+      "kind": "S",
+      "bytes": 17680,
+      "sha256": "1a650ebbd51ec0dc83825c8e990f8cec5666a75bd8251fe43c2d48066635e49e"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.mirror-lake.ice-palace.forecourt.01.glb",
+      "kind": "V",
+      "bytes": 27232,
+      "sha256": "8791904ee328b94e4fb21d3f64626ba4b0c47a765fc656e3e0af6374dc09d08d"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.mirror-lake.ice-palace.ice-slide.01.collision.json",
+      "kind": "S",
+      "bytes": 8898,
+      "sha256": "af28962951af374e2daf226c7c2daf66a8971194b4f0b9b702c26e860dd6c354"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.mirror-lake.ice-palace.ice-slide.01.glb",
+      "kind": "V",
+      "bytes": 9260,
+      "sha256": "640a2647dc8391c2c21d1702fe231c623ffc2197fbeda68560d4ea61c522c1de"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.mirror-lake.mirror-lake-core.sculpture-island.01.collision.json",
+      "kind": "S",
+      "bytes": 34762,
+      "sha256": "dfd8007b46b582811a0e0f9564bc54b124762abda43278620c5680d37e1a0132"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.mirror-lake.mirror-lake-core.sculpture-island.01.glb",
+      "kind": "V",
+      "bytes": 22004,
+      "sha256": "f8c3460f56e2cfd0e090896c45e095054b41cd6f23d44eb2205348fa0dc48e37"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.mountain.front-ridge.ridge-proxy.01.visual-only.json",
+      "kind": "S",
+      "bytes": 359,
+      "sha256": "3b921b5b6c0dd94bcab2a371d1ad5f524926b513362d3a95c6ab56edc8c8bdb2"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.mountain.front-ridge.ridge-proxy.01.glb",
+      "kind": "V",
+      "bytes": 766164,
+      "sha256": "e8f38a577e8a0616f0f62dbb57300d8b9c219e6392b64b84b2de734968babb2a"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.mountain.north-ridge.middle-station.01.collision.json",
+      "kind": "S",
+      "bytes": 9494,
+      "sha256": "49383b0d3e93512089f5356dd4d9d9d58f60388c59d5e917734718a8d2c73200"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.mountain.north-ridge.middle-station.01.glb",
+      "kind": "V",
+      "bytes": 22500,
+      "sha256": "cb5038b245d0931e16c18a3da4c1191a2fc75df6701088349296896182d7578f"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.tavern-captured.01.collision.json",
+      "kind": "S",
+      "bytes": 22572,
+      "sha256": "60f247f00f9f556cded0a98abad33a7d37014299c8f04da5eaa3d61138915f2d"
+    },
+    {
+      "uri": "/vertical-slice/runtime/Scene_tavern-local.glb",
+      "kind": "V",
+      "bytes": 16371592,
+      "sha256": "43e03f5147e1ec636e50eb07cd166e241e775b2c7051623ddc83c708c614ed3b"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-b1.01.collision.json",
+      "kind": "S",
+      "bytes": 456760,
+      "sha256": "47f2d22523301c8c4ebea5737bebffba88f4aada6f00799009a4a20a0f86b983"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-b1.01.glb",
+      "kind": "V",
+      "bytes": 310316,
+      "sha256": "67909865566bbd97235f12feef64c4606f952038a7a6b5b4d5908e86dfd02cb5"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-b3.01.collision.json",
+      "kind": "S",
+      "bytes": 553312,
+      "sha256": "97390555ba226671db91703c7536305ae176bb2c9aa5f8e7e54a1ac8b47cd3b8"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-b3.01.glb",
+      "kind": "V",
+      "bytes": 384580,
+      "sha256": "76bdd7d15d0812358cdd696906ea55f323782d50ced8fa49cc332fcafd7db751"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-b3x.01.collision.json",
+      "kind": "S",
+      "bytes": 562191,
+      "sha256": "c2d925386f593b98ecf8a6d8ceec6dfcf468deb2256d8c2820f836649a11b7f8"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-b3x.01.glb",
+      "kind": "V",
+      "bytes": 122440,
+      "sha256": "d9415d2f0c212869936db3226ad8cd2554965c0aeb8ee6a0f7be62afae2b65b7"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-b6.01.collision.json",
+      "kind": "S",
+      "bytes": 78218,
+      "sha256": "52e8a814e7e81bc48d64bd0e46e2044180410b350e0cce7bb652eaac1d57fe6a"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-b6.01.glb",
+      "kind": "V",
+      "bytes": 127200,
+      "sha256": "d2bf606ad3d7690423c9b54ffe85b95b94cd2e79ddd94d02d45d98aa359a7750"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-east.01.collision.json",
+      "kind": "S",
+      "bytes": 610301,
+      "sha256": "6ee5539c8cfe131ea09719e53d4663aa79b2fcc5229ad641977ffa032cbbfb4f"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-east.01.glb",
+      "kind": "V",
+      "bytes": 388176,
+      "sha256": "cbb026dd26dd793bb20459a86c815fcd1539e227c1adba07d3117f6eef59d9a2"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-lake-east.01.collision.json",
+      "kind": "S",
+      "bytes": 224704,
+      "sha256": "eb8c42d4255a68765de0e5b19d9a1c1a448ab255eb7cc8085b5d69534c9e3a2f"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-lake-east.01.glb",
+      "kind": "V",
+      "bytes": 29848,
+      "sha256": "d1f98e6d3087bfaf047281e81d255b9a6cf43688f08f6de5728d5beff0be629c"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-north-west.01.collision.json",
+      "kind": "S",
+      "bytes": 23884,
+      "sha256": "be2fa6b50737724b7c6c6a35ae5364017f3f8c89d48703e1a7cbccfc287f57a5"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-north-west.01.glb",
+      "kind": "V",
+      "bytes": 14104,
+      "sha256": "ac1c4a9b72bc541d6af466b4a645a21a5ce5d63018a2bbca480443cfe8016d2c"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-north.01.collision.json",
+      "kind": "S",
+      "bytes": 758930,
+      "sha256": "ea4503f8b8266135397c990a2c41fa0444644d68c5ad81292bbb282ef0e2bbf0"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-north.01.glb",
+      "kind": "V",
+      "bytes": 407492,
+      "sha256": "f32cd37d477eb53015993d10e329c990b1e8bc1456d9c58682a4705008d2dd46"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-pinewood.01.collision.json",
+      "kind": "S",
+      "bytes": 5850,
+      "sha256": "0980707d2c8e54a088fdb633046379cf1801cf476b213e649243bd58984cf0ca"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-pinewood.01.glb",
+      "kind": "V",
+      "bytes": 4178044,
+      "sha256": "6d93560f6d6bd39958ab9ec163bb0ea94add32b86825a56cbdb37b9f93c8c7ab"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-plum-slope.01.collision.json",
+      "kind": "S",
+      "bytes": 7474,
+      "sha256": "17cd4fa0a4fc82215750622cd01906be4ea800740d742c5910a2d4bc6133625a"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-plum-slope.01.glb",
+      "kind": "V",
+      "bytes": 11920,
+      "sha256": "e78f1e561e15ee5d8c13d2d860f4fa7df8d6f0efe516cce1cc1c66152f2585f7"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-reed-marsh.01.collision.json",
+      "kind": "S",
+      "bytes": 6212,
+      "sha256": "86d508760991e25d63711c3a0e8b400b718e5c92d62273b7b35210ba56751048"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-reed-marsh.01.glb",
+      "kind": "V",
+      "bytes": 13592,
+      "sha256": "ff0c0e9efaaf1e437756d93e03bbd854d9fea00490943641feebc0df59022adc"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-rime-grove.01.collision.json",
+      "kind": "S",
+      "bytes": 4184,
+      "sha256": "b0d25dc2e1703fad42c20100783af8fa7307a6879d14f9cd48603a550fb33ee4"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-rime-grove.01.glb",
+      "kind": "V",
+      "bytes": 14012,
+      "sha256": "1aedd13b274f99f175c7b5282db990817118b3591fe2561952a9083ee652cdc0"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-core.town-fill-south-gate.01.collision.json",
+      "kind": "S",
+      "bytes": 13969,
+      "sha256": "103222bc0a18b48afec3f769ed1358615152cd6cc7b8f82b901852369f0aa5a1"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-core.town-fill-south-gate.01.glb",
+      "kind": "V",
+      "bytes": 14072,
+      "sha256": "1f60745978ee65025c2aa3324ff1c3191f2fedb1acbc77897a7ec697f339171e"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-landmark.coaster-station.01.collision.json",
+      "kind": "S",
+      "bytes": 4057,
+      "sha256": "dbdc1a787e4c2d9d5f75cbb39bd9c578ae3ff730977b12b6a0cf738452144073"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-landmark.coaster-station.01.glb",
+      "kind": "V",
+      "bytes": 16784,
+      "sha256": "a4ff771d478524164eee9d6a5f7ac3546d7ef0271197cc88d6cd492d14ecf365"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-landmark.railway-station.01.collision.json",
+      "kind": "S",
+      "bytes": 6380,
+      "sha256": "6237c41876fd91c6e6da7786556194ee6053f45c5185f1983271fe2775ddee55"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-landmark.railway-station.01.glb",
+      "kind": "V",
+      "bytes": 122856,
+      "sha256": "a6d610aeb0e7d9e693241f779b3d6d82d7959030939e7bdfc7a389e47c4fbdb5"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-street.original-town-walk.01.collision.json",
+      "kind": "S",
+      "bytes": 650380,
+      "sha256": "e3600531437930121d00f57277e2f9586ffb78b8e7c107269f19fb3a1fa37099"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-street.original-town-walk.01.glb",
+      "kind": "V",
+      "bytes": 26885880,
+      "sha256": "b2a99c68d293ea28bf785102b3b7b0e73c888193fee8a87f5e7ab2cd877ef14d"
+    },
+    {
+      "uri": "/vertical-slice/collision/uw.town.town-street.street-props.01.collision.json",
+      "kind": "S",
+      "bytes": 196802,
+      "sha256": "c8eb8eb32a2d675d6cc5f796f8795523049bb8803720fcd3b452c3bc96fdc289"
+    },
+    {
+      "uri": "/vertical-slice/glb/uw.town.town-street.street-props.01.glb",
+      "kind": "V",
+      "bytes": 19932,
+      "sha256": "e49b5dd0578762f6d1c5e1d98bca5dac4592e4df0ab35da887ee5925bfbed8d6"
+    }
+  ],
+  "candidateBudget": {
+    "visualBytes": 50280000,
+    "supportBytes": 4257373,
+    "visualResources": 23,
+    "supportResources": 23
+  },
+  "candidateRegistrySha256": "dcc3191b4dc45db13c10b207709de38f1bcde8767f3a85bed7501146fb636b52",
+  "historicalDigestCorrection": {
+    "assetId": "uw.mountain.north-ridge.middle-station.01",
+    "historical": "450f0170d819bf62d5d042702cd06339c7fbcd05162ed99b1f06ce7d00866189",
+    "recomputed": "5bbc84f4824182661fdabcc8b5cb56aa31b4d2f287450164088bd91772b451fd",
+    "sourceBuilderSha256": "8a8a5643c174b012d2a9fe2b8afb1ab59354ddff6fbcd9936270485cef0e7afd",
+    "sidecarSha256": "49383b0d3e93512089f5356dd4d9d9d58f60388c59d5e917734718a8d2c73200",
+    "sidecarBytes": 9494,
+    "floors": 1,
+    "blockers": 52
+  },
+  "holds": [
+    {
+      "chunkId": "main-summit",
+      "domainId": "mountain",
+      "assets": 2,
+      "instances": 2,
+      "unresolved": [
+        "uw.mountain.main-summit.cloud-terrace-art.01",
+        "uw.mountain.main-summit.wing-rack.01"
+      ]
+    },
+    {
+      "chunkId": "meteor-crater",
+      "domainId": "crater",
+      "assets": 2,
+      "instances": 2,
+      "unresolved": [
+        "uw.crater.meteor-crater.interior-dressing.01"
+      ]
+    },
+    {
+      "chunkId": "starport",
+      "domainId": "starport",
+      "assets": 2,
+      "instances": 2,
+      "unresolved": [
+        "uw.starport.starport.carry-formation.01",
+        "uw.starport.starport.flight-site.01"
+      ]
+    },
+    {
+      "chunkId": "underground-crystal",
+      "domainId": "underground",
+      "assets": 3,
+      "instances": 3,
+      "unresolved": [
+        "uw.underground.underground-crystal.crystal-vault.01",
+        "uw.underground.underground-crystal.palace-dressing.01"
+      ]
+    },
+    {
+      "chunkId": "underground-mine",
+      "domainId": "underground",
+      "assets": 7,
+      "instances": 7,
+      "unresolved": [
+        "uw.underground.underground-mine.crystal-endcaps.01",
+        "uw.underground.underground-mine.crystal-side-art.01",
+        "uw.underground.underground-mine.crystal-support.01",
+        "uw.underground.underground-mine.crystal-vestibule.01",
+        "uw.underground.underground-mine.first-mine-deep-works.01",
+        "uw.underground.underground-mine.interlayer-lift.01",
+        "uw.underground.underground-mine.return-relocation-candidate.01"
+      ]
+    }
+  ],
+  "authority": "D sole host must explicitly select and authorize; complete means byte closure only, not walkability or production entry"
+}
