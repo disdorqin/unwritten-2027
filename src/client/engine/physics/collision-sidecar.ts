@@ -99,7 +99,10 @@ export function parseCollisionSidecar(raw: unknown, expectedAssetId: string): Co
       const ac = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
       const n = [ab[1] * ac[2] - ab[2] * ac[1], ab[2] * ac[0] - ab[0] * ac[2], ab[0] * ac[1] - ab[1] * ac[0]];
       const length = Math.hypot(...n);
-      return length >= 1e-9 && (obstacle || Math.abs(n[2]) / length >= 1e-5);
+      // Validate in the declared coordinate frame: THREE is Y-up, ENH
+      // is H-up. The old Z-only check rejected real flat THREE tread meshes.
+      const up = s.frame?.axes === 'THREE' ? n[1] : n[2];
+      return length >= 1e-9 && (obstacle || Math.abs(up) / length >= 1e-5);
     });
     if (!hasUsableS) throw new Error(obstacle?`collision obstacle ${surface.id} has no non-degenerate triangles`:`collision surface ${surface.id} has no non-degenerate upward/downward floor triangles`);
     if (surface.roomId !== undefined && (typeof surface.roomId !== 'string' || !surface.roomId.trim())) throw new Error('invalid collision surface roomId');
