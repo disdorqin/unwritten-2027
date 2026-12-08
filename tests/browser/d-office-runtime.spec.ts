@@ -8,9 +8,26 @@ test('original town office: two guests, guide, cellar, mouse pickup, ring deposi
  test.setTimeout(240000);
  const ca=await browser.newContext({viewport:{width:1280,height:800}}),cb=await browser.newContext({hasTouch:true,viewport:{width:1000,height:700}});
  const a=await ca.newPage(),b=await cb.newPage(),errors:string[]=[],http:string[]=[],sent:any[]=[];
- const evidence:any={legs:[]};
+ const evidence:any={legs:[],motion:[],mousePreparation:[]};
+ const started=Date.now();let previousPreparation:number|undefined;
  for(const p of [a,b]){p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))http.push(r.status()+' '+r.url());});}
- a.on('websocket',ws=>ws.on('framesent',f=>{if(typeof f.payload==='string'&&f.payload.includes('zodiac-star-action'))sent.push(JSON.parse(f.payload));}));
+ // Record the actual authority decisions and outbound 12-byte samples, not
+ // just the local feet at the end of a route. This keeps intermittent guide
+ // invalidation distinguishable from collision/presentation and transport.
+ const trace=(item:unknown)=>{evidence.motion.push(item);if(evidence.motion.length>4096)evidence.motion.shift();};
+ a.on('websocket',ws=>{
+  ws.on('framesent',f=>{
+   if(typeof f.payload==='string'){if(f.payload.includes('zodiac-star-action'))sent.push(JSON.parse(f.payload));return;}
+   if(f.payload.byteLength===12)trace({at:Date.now()-started,send:{seq:f.payload.readUInt16LE(10),east:f.payload.readUInt16LE(2)/100,north:f.payload.readUInt16LE(4)/100,height:f.payload.readUInt16LE(6)/100}});
+  });
+  ws.on('framereceived',f=>{
+   if(typeof f.payload!=='string')return;
+   try{const m=JSON.parse(f.payload);
+    if(m.type==='world-domain-motion-status'||m.type==='world-domain-motion-correction'||m.type==='world-domain-foot')trace({at:Date.now()-started,receive:m});
+    if(m.kind==='zodiac-star-runtime'){const p=m.state?.sites?.find((s:any)=>s.id==='mouse')?.prepared;if(p!==previousPreparation){previousPreparation=p;evidence.mousePreparation.push({at:Date.now()-started,prepared:p,domain:m.state?.domainId,revision:m.state?.domainRevision});}}
+   }catch{/* non-JSON frame is not a motion decision */}
+  });
+ });
  const read=(p:Page)=>p.evaluate(()=>{const s=(window as any).__uw4Slice;return {pose:s.sim.pose,status:s.presence.currentStatus,view:s.presence.zodiacActivity,domain:s.presence.currentDomain,revision:s.presence.domainRevisionValue,office:s.loader.getSlot('uw.c.legacy.town-office')?.state,mouse:!!s.host.app.root.findByName('original-office-mouse-stone'),ring:!!s.host.app.root.findByName('original-office-ring:mouse'),log:s.log.slice(-10)};});
  async function face(yaw:number){
   for(let i=0;i<10;i++){

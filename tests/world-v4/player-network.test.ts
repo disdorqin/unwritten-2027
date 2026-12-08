@@ -238,6 +238,39 @@ test('J-A01 pose publish: 10 Hz cadence, stationary dedupe, moving edge', async 
   h.client.close();
 });
 
+test('DF4 stationary overnight and orbit refresh only a live private preparation lease', async () => {
+  for (const kind of ['overnight','orbit'] as const) {
+    const h = await joinedHarness();
+    try {
+      const poses = () => h.socket.sent.filter(d => typeof d !== 'string') as ArrayBuffer[];
+      const point={layer:'town',east:100,north:100,height:12};
+      const id=kind==='overnight'?'pig':'tiger';
+      const site={id,stand:point,origin:point,verb:'test',steps:1,prepared:0,available:true,preparationKind:kind,resting:true,...(kind==='overnight'?{prepareStand:point}:{})};
+      const receive=(resting:boolean,domainRevision=0)=>h.socket.deliver(JSON.stringify({type:'event',kind:'zodiac-star-runtime',state:{domainId:'town',domainRevision,ringCount:0,ring:point,stones:[],sites:[{...site,resting}],carried:[]}}));
+      const advance=(n:number)=>{for(let i=0;i<n;i++){h.tick();h.client.update(.101);}};
+      h.client.sample(true,100,100,12,0);
+      advance(1);
+      assert.equal(poses().length,1);
+      receive(true,1);advance(12);
+      assert.equal(poses().length,1,'wrong revision cannot enable heartbeat');
+      receive(true);advance(30);
+      assert.equal(poses().length,4,'one immediate overdue refresh and two one-second refreshes');
+      assert.ok(poses().every(p=>p.byteLength===presenceRecordBytes));
+      const seqs=poses().map(p=>new DataView(p).getUint16(10,true));
+      assert.equal(new Set(seqs).size,4);
+      advance(6); // the final heartbeat still falls inside the 3500ms lease
+      assert.equal(poses().length,5);
+      advance(50);
+      assert.equal(poses().length,5,'expired activity cannot keep refreshing');
+      receive(true);advance(12);assert.ok(poses().length>5);
+      receive(false);const stopped=poses().length;advance(30);
+      assert.equal(poses().length,stopped,'finished preparation restores stationary dedupe');
+      receive(true);h.client.sample(true,100,100,12,0,false);
+      advance(30);assert.equal(poses().length,stopped,'unready host cannot refresh');
+    } finally {h.client.close();}
+  }
+});
+
 test('J-A01 remote actors: roster-filtered snapshots + leave removal', async () => {
   const h = await joinedHarness();
   h.socket.deliver(JSON.stringify({ type: 'join', id: 9, name: '乙' }));

@@ -829,7 +829,12 @@ export class FormalPresenceClient {
     const heightYaw = this.outgoing.getUint32(6, true);
     const changed = position !== this.lastPosition || heightYaw !== this.lastHeightYaw;
     if (force && !changed && this.now() - this.lastPoseSentAt < 500) return true;
-    if (!force && !changed && !this.moving) return false;
+    // Overnight/orbit preparation requires a fresh certified foot at the server.
+    // Preserve stationary dedupe elsewhere, including ordinary guide/pickup.
+    const activePreparationHeartbeat = !force && !changed && !this.moving &&
+      this.visibility() === 'visible' && this.now() - this.lastPoseSentAt >= 1000 &&
+      this.zodiac.read()?.sites.some(s => s.resting && (s.preparationKind === 'overnight' || s.preparationKind === 'orbit'));
+    if (!force && !changed && !this.moving && !activePreparationHeartbeat) return false;
     if (this.poll) this.poll.pendingState = this.outgoing.buffer.slice(0);
     else {
       try { active!.send(this.outgoing.buffer.slice(0) as ArrayBuffer); }
