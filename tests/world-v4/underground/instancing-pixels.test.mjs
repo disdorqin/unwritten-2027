@@ -101,6 +101,9 @@ test('actual WebGL2 joined original mine aperture owner',{timeout:180000},()=>wi
  const result=await page.evaluate(()=>window.runApertureReview(true));console.log('C_JOINED_MINE_APERTURE '+JSON.stringify(result));
  assert.equal(result.rows.length,1);const row=result.rows[0];assert.ok(row.closedWallBlocked&&row.openWallClear&&row.sourceFootReady&&row.sourceRollback&&row.walkPass);assert.equal(row.samples,row.supportedSamples);assert.equal(row.blocked,0);assert.equal(result.after,0);assert.deepEqual(missing,[]);
 }));
+test('actual WebGL2 original R30 corridor V/S two domains and independent release',{timeout:120000},()=>withBrowser(async(page,missing)=>{
+ const r=await page.evaluate(()=>window.runOriginalR30Corridors());console.log('C_ORIGINAL_R30_CORRIDORS '+JSON.stringify(r));assert.equal(r.rows.length,2);assert.equal(r.rows.reduce((n,x)=>n+x.instances,0),607);assert.equal(r.rows.reduce((n,x)=>n+x.routes.length,0),12);assert.ok(r.rows.every(x=>x.routes.every(y=>y.blocked===0)));assert.ok(r.badDenied&&r.independentRetirement);assert.equal(r.after,0);assert.deepEqual(missing,[]);
+}));
 test('actual WebGL2 all four joined apertures in one shared loader and budget',{timeout:180000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runJoinedUndergroundSelection());console.log('C_JOINED_SELECTION '+JSON.stringify(result));
  assert.equal(result.counts.chunks,94);assert.equal(result.rows.length,4);assert.ok(result.rows.every(r=>r.blocked===0));assert.ok(result.closedDenied&&result.contextDenied&&result.sourceDenied&&result.duplicateDenied&&result.wrongOwnerDenied&&result.forgedDenied&&result.pendingDenied&&result.cancelRollback&&result.budgetDenied);assert.equal(result.reentries,5);assert.equal(result.after,0);assert.deepEqual(missing,[]);
