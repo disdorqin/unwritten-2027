@@ -8,6 +8,7 @@ import {runCampDoors} from './camp-door-runtime.browser';
 import {runScaleHlod} from './scale-hlod-runtime.browser';
 import {runApertureReview} from './aperture-runtime.browser';
 import {runJoinedUndergroundSelection} from './joined-selection-runtime.browser';
+import {runRtxSoak} from './rtx-soak.browser';
 import {runFullRoutes} from './full-route-runtime.browser';
 import {runX02Walkway} from './x02-walkway-runtime.browser';
 import {runLegacyTownRoute} from './legacy-town-route.browser';
@@ -356,4 +357,4 @@ async function runMeshoptSet(route:number[][]){
   return {renderer,decoderDenied,closureRejects,sourceS,sourceV,rawBytes:uncompressed.extraBytes,meshoptBytes:encoded.extraBytes,stageMsRaw:uncompressed.stageMs,stageMsMeshopt:encoded.stageMs,parity};
  }finally{workset.release();containers.clear();check(support.size===0&&loader.worksetBudgetDiagnostics!.reservations===0&&containers.residencyDiagnostics.liveInstances===0,'meshopt exit leaked');app.destroy()}
 }
-Object.assign(window,{runInstancingPixels:runPixels,runHlodSet,runDeviceRecovery,runCosmosGpu,runMeshoptSet,runLightmap,runHybridVisuals,runDecodedBudget,runVerifiedTextures,runFullTextures,runCampDoors,runScaleHlod,runApertureReview,runJoinedUndergroundSelection,runFullRoutes,runX02Walkway,runLegacyTownRoute,runMirrorLake,runIcePalace,runOriginalSkyCore,runOriginalReturnShaft,runOriginalFirstShaft});
+Object.assign(window,{runInstancingPixels:runPixels,runHlodSet,runDeviceRecovery,runCosmosGpu,runMeshoptSet,runLightmap,runHybridVisuals,runDecodedBudget,runVerifiedTextures,runFullTextures,runCampDoors,runScaleHlod,runApertureReview,runJoinedUndergroundSelection,runRtxSoak,runFullRoutes,runX02Walkway,runLegacyTownRoute,runMirrorLake,runIcePalace,runOriginalSkyCore,runOriginalReturnShaft,runOriginalFirstShaft});

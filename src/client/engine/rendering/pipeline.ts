@@ -369,8 +369,8 @@ export class RenderPipeline {
         const stats = this.app.stats as unknown as { cpuRenderTime?: number; drawCallCount?: number };
         const renderCpuMs = typeof stats.cpuRenderTime === 'number' && Number.isFinite(stats.cpuRenderTime)
           ? stats.cpuRenderTime : null;
-        const draws = typeof stats.drawCallCount === 'number' && Number.isFinite(stats.drawCallCount) && stats.drawCallCount > 0
-          ? stats.drawCallCount : null;
+        const currentDraws=(this.app.graphicsDevice as unknown as {_drawCallsPerFrame?:number})._drawCallsPerFrame??stats.drawCallCount;
+        const draws=typeof currentDraws==='number'&&Number.isFinite(currentDraws)&&currentDraws>0?currentDraws:null;
         // Keep the cancellation hook alive while Q2 evidence steps are still
         // queued; destroy() must abort those tasks after the render completes.
         restoreRenderPolicy(false);
@@ -407,18 +407,21 @@ export class FrameSampler {
   private readonly gpuProfiler: { enabled: boolean } | null;
   private readonly previousProfilerEnabled: boolean;
   private destroyed = false;
-  private readonly onFrameEnd = () => this.record();
+  private renderedThisTick=false;
+  private readonly onPostRender=()=>{this.renderedThisTick=true};
+  private readonly onFrameEnd = () => {this.record(this.renderedThisTick);this.renderedThisTick=false};
 
   constructor(private readonly app: Application) {
     const gp = (app.graphicsDevice as unknown as { gpuProfiler?: { enabled: boolean } }).gpuProfiler;
     this.gpuProfiler = gp ?? null;
     this.previousProfilerEnabled = this.gpuProfiler?.enabled ?? false;
     if (this.gpuProfiler) this.gpuProfiler.enabled = true;
+    this.app.on('postrender',this.onPostRender);
     this.app.on('frameend', this.onFrameEnd);
   }
 
   /** `frameend` is after PlayCanvas update/render; phase stats refer to real engine phases. */
-  record(): void {
+  record(renderedThisTick?:boolean): void {
     if (this.destroyed) return;
     const stats = this.app.stats as unknown as {
       frameTime?: number; cpuUpdateTime?: number; cpuRenderTime?: number; gpuFrameTime?: number;
@@ -430,14 +433,21 @@ export class FrameSampler {
       typeof value === 'number' && Number.isFinite(value) && value >= 0 ? value : null;
     const frameMs = finite(stats.frameTime);
     const cpuUpdateMs = finite(stats.cpuUpdateTime);
-    const cpuRenderMs = finite(stats.cpuRenderTime);
+    // PC 2.24.3 copies _drawCallsPerFrame into app.stats at the
+    // beginning of the NEXT tick, then resets the device counter.
+    // At frameend the direct counter describes this frame. No-render
+    // ticks must not reuse the preceding CPU render time.
+    const currentDraws=finite((this.app.graphicsDevice as unknown as {_drawCallsPerFrame?:number})._drawCallsPerFrame);
+    const nativeFrame=currentDraws!==null;
+    const cpuRenderMs = nativeFrame&&renderedThisTick===false?0:finite(stats.cpuRenderTime);
     if (frameMs === null || cpuUpdateMs === null || cpuRenderMs === null) return;
     const gpu = this.gpuProfiler?.enabled ? finite(stats.gpuFrameTime) : null;
     const frame = this.frame++;
     const hidden = typeof document !== 'undefined' && document.visibilityState === 'hidden';
     const phase = hidden ? 'hidden' : this.loadingActivities.size > 0 ? 'loading' : this.phase;
-    const draws = Number.isFinite(stats.drawCallCount) ? stats.drawCallCount! : 0;
-    const triangles = finite(stats.primitiveCount);
+    const draws = currentDraws??(Number.isFinite(stats.drawCallCount)?stats.drawCallCount!:0);
+    // No current-frame primitive getter is exposed by this locked build.
+    const triangles = nativeFrame?null:finite(stats.primitiveCount);
     this.samples.push({
       frame,
       frameMs,
@@ -494,6 +504,7 @@ export class FrameSampler {
     if (this.destroyed) return;
     this.destroyed = true;
     this.app.off('frameend', this.onFrameEnd);
+    this.app.off('postrender',this.onPostRender);
     if (this.gpuProfiler) this.gpuProfiler.enabled = this.previousProfilerEnabled;
   }
 

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "run": "run-d7fdeffec7474034a1d34c0d702a3478",
+  "failedRun": "run-5b7e5804533248459d8335a12047a40f",
+  "reason": "PlayCanvas 2.24.3 drawCallCount reflects previous tick, fixed actual frameend counter and zero CPU render on skipped frames",
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "scene": "c-p01-closed 9 chunks / 322 V / 1027 S, 12 meshopt HLOD parent leases + disjoint actual instancing, original mine-camp route",
+  "freshDevices": 3,
+  "driverCacheCleared": false,
+  "mountMs": [
+    4324.1,
+    4642.1,
+    4413.8
+  ],
+  "firstTurnWallMs": [
+    5.2,
+    2.3,
+    2.5
+  ],
+  "firstTurnDraws": [
+    6,
+    6,
+    6
+  ],
+  "warmTurnWallP95Ms": [
+    20,
+    19.9,
+    29.2
+  ],
+  "warmTurnCpuRenderP95Ms": [
+    4.5,
+    3,
+    2.5
+  ],
+  "active": {
+    "elapsedMs": 60009.8,
+    "frames": 3601,
+    "fps": 60.00686554529725,
+    "wallFrameMs": {
+      "p50": 16.7,
+      "p95": 17.1,
+      "p99": 17.4,
+      "max": 20.3
+    },
+    "renderCpuMs": {
+      "p50": 0.8,
+      "p95": 1.6,
+      "p99": 1.9,
+      "max": 18
+    },
+    "draws": {
+      "p50": 100,
+      "p95": 250,
+      "p99": 273,
+      "max": 283
+    },
+    "walkedM": 449.1,
+    "walkSteps": 3600,
+    "cycles": 1,
+    "blocked": 0,
+    "gpuMsUnpaired": {
+      "p50": 2.315264,
+      "p95": 5.064704,
+      "p99": 16.411648,
+      "max": 19.524608,
+      "samples": 3601
+    },
+    "vramEstimatedBytes": 219817664
+  },
+  "reentryMs": [
+    4480.3,
+    4546.3,
+    4355,
+    4315.7,
+    4781.2
+  ],
+  "peakContainerGpuEstimate": 219686052,
+  "after": 0,
+  "scratchRemoved": true,
+  "scope": "Real PC GPU, isolated candidate 9-chunk route, not full host or mobile. First turn covers fixed low-draw direction, fresh device not cold OS driver cache. GPU profiler values unpaired; no physical VRAM measurement. No formal player permission."
+}
