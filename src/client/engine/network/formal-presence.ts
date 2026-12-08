@@ -287,6 +287,8 @@ export class FormalPresenceClient {
     }
     this.connectionLost();
   }
+  /** Changes only when a published remote actor pose or membership changes. */
+  get remoteActorsRevision():number { return this.remoteStamp; }
   remoteActors(): readonly RemoteActor[] { return [...this.actors.values()]; }
   transferPending(): number { return this.transfer.pending(); }
   get legacyTransportState() { return this.legacyTransport.snapshot(); }
@@ -646,7 +648,7 @@ export class FormalPresenceClient {
       this.roster.delete(id);
       this.actorSamples.delete(id);
       this.actorPose.delete(id);
-      this.actors.delete(id);
+      if(this.actors.delete(id))this.remoteStamp++;
       this.options.onRosterChange?.();
       if (name) this.options.onAnnounce?.(`${name} 离镇了`);
     }
@@ -736,7 +738,8 @@ export class FormalPresenceClient {
 
   private clearRemoteState(): void {
     this.snapshotEpoch++;
-    this.roster.clear(); this.actorSamples.clear(); this.actorPose.clear(); this.actors.clear();
+    this.roster.clear(); this.actorSamples.clear(); this.actorPose.clear();
+    if(this.actors.size){this.actors.clear();this.remoteStamp++;}
     this.options.onRosterChange?.();
   }
 
@@ -761,7 +764,7 @@ export class FormalPresenceClient {
     // A snapshot is a full interest-set replacement. A peer outside AOI
     // is not a ghost avatar at its last location, even if roster remains.
     for (const id of this.actorSamples.keys()) if (!delta&&!seen.has(id)) {
-      this.actorSamples.delete(id); this.actorPose.delete(id); this.actors.delete(id);
+      this.actorSamples.delete(id); this.actorPose.delete(id); if(this.actors.delete(id))this.remoteStamp++;
     }
     for (const [id, history] of this.actorSamples) {
       if (!history.length) { this.actorSamples.delete(id); continue; }
@@ -770,12 +773,15 @@ export class FormalPresenceClient {
       samplePresencePose(history, time, pose);
       const name = this.roster.get(id);
       if (name === undefined) continue;
-      this.actors.set(id, { id, name, east: pose.east, north: pose.north, height: pose.height, yaw: pose.yaw });
+      const old=this.actors.get(id);
+      if(!old||old.name!==name||old.east!==pose.east||old.north!==pose.north||old.height!==pose.height||old.yaw!==pose.yaw){
+        this.actors.set(id, { id, name, east: pose.east, north: pose.north, height: pose.height, yaw: pose.yaw });this.remoteStamp++;
+      }
     }
     if (stamp === this.snapshotEpoch) {
       // Drop actors whose latest snapshot no longer contains them.
       for (const id of [...this.actors.keys()]) {
-        if (!this.actorSamples.has(id) || !this.roster.has(id)) this.actors.delete(id);
+        if (!this.actorSamples.has(id) || !this.roster.has(id)) {if(this.actors.delete(id))this.remoteStamp++;}
       }
     }
   }

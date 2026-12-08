@@ -786,6 +786,7 @@ async function main(): Promise<void> {
     });
 
     const remotes = new RemoteAvatarHost(host.app.root);
+    let remoteActorsRevision=-1;
     host.deferCleanup(() => remotes.clear());
     (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = state;
     (window as unknown as { __uw4Perf?: { summary: () => PerfSummary & { streaming: typeof state.streaming.frameBudgetSummary;
@@ -1251,7 +1252,10 @@ async function main(): Promise<void> {
         (!skyWire?.original||!!skyWire.foot)&&(worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
       winchInput.update();
       presence.update(dt);
-      remotes.sync(presence.remoteActors());
+      // No per-frame roster copy or entity walk while the published
+      // remote actor view is unchanged. Removal/transfer/reconnect changes
+      // the revision too; do not leave stale avatars behind.
+      if(remoteActorsRevision!==presence.remoteActorsRevision){remotes.sync(presence.remoteActors());remoteActorsRevision=presence.remoteActorsRevision;}
       if (++frame % 30 === 0) renderDiag(state);
     };
     host.app.on('update', onUpdate);

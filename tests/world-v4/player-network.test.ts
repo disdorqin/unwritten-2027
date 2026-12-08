@@ -256,6 +256,28 @@ test('J-A01 remote actors: roster-filtered snapshots + leave removal', async () 
   h.client.close();
 });
 
+test('DF4 unchanged remote view is never dirty; AOI, leave and reconnect invalidate the host revision',async()=>{
+ const h=await joinedHarness(),rev=()=>h.client.remoteActorsRevision;
+ try{
+  const empty=rev();
+  h.socket.deliver(JSON.stringify({type:'join',id:9,name:'乙'}));
+  assert.equal(rev(),empty);
+  h.socket.deliver(snapshotFrame([[9,1000,2000,300,0,1]]));
+  const first=rev();assert.ok(first>empty);
+  for(let i=2;i<1002;i++){h.tick();h.socket.deliver(snapshotFrame([[9,1000,2000,300,0,i]]));}
+  assert.equal(rev(),first,'1000 unchanged snapshots must not dirty the host');
+  h.tick();h.socket.deliver(snapshotFrame([[9,3000,2000,300,0,1002]]));
+  const moved=rev();assert.ok(moved>first);assert.equal(h.client.remoteActors()[0]!.east,30);
+  h.socket.deliver(snapshotFrame([]));const outside=rev();
+  assert.ok(outside>moved);assert.equal(h.client.remoteActors().length,0);
+  h.tick();h.socket.deliver(snapshotFrame([[9,3100,2000,300,0,1003]]));const returned=rev();
+  assert.ok(returned>outside);
+  h.socket.deliver(JSON.stringify({type:'leave',id:9}));const left=rev();
+  assert.ok(left>returned);assert.equal(h.client.remoteActors().length,0);
+  h.socket.deliver(JSON.stringify({type:'join',id:10,name:'丙'}));h.socket.deliver(snapshotFrame([[10,3100,2000,300,0,1]]));const beforeClose=rev();
+  h.client.close();assert.ok(rev()>beforeClose);assert.equal(h.client.remoteActors().length,0);
+ }finally{h.client.close()}
+});
 test('DF4 negotiated WS delta preserves full AOI membership and compact echo scope',async()=>{
   const h=harness({candidateMotion:true});h.client.connect();await new Promise(r=>setTimeout(r,0));
   assert.ok(h.socket.sent.some(v=>typeof v==='string'&&JSON.parse(v).candidateMotion===candidateMotionCapability));
