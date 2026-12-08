@@ -270,4 +270,8 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 - beginTriangleSurfaceProvider单次验证顶点及bounds，移除六份临时数组/spread参数上限；collision-sidecar每surface只校验一次不变placement，原四元数/非均匀缩放/坐标运算不变。不改移动控制器、门禁或权威。160000顶点压力输入（真实tile-005顶点复用）、真实南路旋转缩放与非法输入负例通过。104真实后山网格118359顶点、各20轮单独transform/bounds微基准三批旧346.599/343.317/345.715ms、新108.292/108.240/101.973ms，中位3.194x，非完整staging/GPU/FPS。107/107 runtime/walk/sidecar/原后山联合、tsc/diff通过。
 - Q1 south-support/upper cable/practice glide/public summit route、原A32 joint seam及多层支撑联合12/12；原接缝按真实前后owner certify/enter/leave、栏杆侧仍闭、原返程及多层不瞬移通过；不替代D正式Host授权。Q1冻结旧源未写，旧源最小patch待原owner同步重钉。122项状态不扩大。
 
+### P0 西区原围栏与井返程联合回归（2026-12-08）
+- 原mountWestCraterRoad+真实铁路loop/branch+ar30SurfacePort.attach+createMountedPresenceWestWalk原谓词，不改任何源。E-70.5335167栅栏19个N样点，N157.5–160.5七个缺口双向通过；两侧12个均拒绝双向穿栏，保留原障碍。N159直线11个半米采样不支持；用0.5m四邻实际脚位搜索（每边双方原supportsStep扫掠均通过），E-4/N159→E-74/N159找到145点72m路线，途经N159.5/160绕行铁路障碍。4321个可达搜索点，未删碰撞/加平面。不等同原B浏览器失败已修，待D以该真实路径正式宿主验证。
+- 西区+原首井+矿井返程+下接收室+上接收点联合6/6：原首井5040阻挡检查、32 approach、原25000ms回执；矿底到返程678帧84.009m无阻、21帧自然落地；下接收室64800源样点一致、380帧47.009m往返；上接收8064阻挡点/151原脚位/双向原owner运输拒绝错人、提前结束及重复操作。均独立原源/权威fixture，不冒认D实游。ee141c6fd密集三角提交已推送。原122项状态不扩大。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
