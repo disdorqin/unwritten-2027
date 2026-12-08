@@ -41,6 +41,8 @@ import {createZodiacDropVisual} from './interaction/zodiac-drop-visual';
 import {createZodiacOxSite} from './interaction/zodiac-ox-site';
 import {createZodiacOfficeSite} from './interaction/zodiac-office-site';
 import {loadOriginalTownOffice} from './world/original-town-office';
+import {selectOriginalMirrorTown} from './world/original-mirror-town';
+import {createZodiacTigerSite,tigerCircle} from './interaction/zodiac-tiger-site';
 import type {StarStoneLocation} from '../../shared/zodiac-star-stones';
 import { sameProtectedArrival, type ProtectedArrival } from './network/legacy-transport-bridge';
 import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../src/shared/underground-protected-wire';
@@ -215,7 +217,9 @@ async function main(): Promise<void> {
     // the first decode. Legacy town resources are not in the shared pool.
     const textureDiagnostic=params.get('prepare')==='c-p01-textures';
     const fullDiagnostic=params.get('prepare')==='c-full-closed';
-    const officeSelection=params.get('runtime')==='office'&&!params.has('prepare')?await loadOriginalTownOffice({signal:AbortSignal.timeout(20_000)}):undefined;
+    const legacyFinal=params.get('runtime')==='legacy-final'&&!params.has('prepare');
+    const officeSelection=(legacyFinal||params.get('runtime')==='office'&&!params.has('prepare'))?await loadOriginalTownOffice({signal:AbortSignal.timeout(20_000)}):undefined;
+    const activeVisualDependencies=new Map(officeSelection?.visualDependencies??[]);
     const joinedDiagnostic=params.get('prepare')==='c-joined-host';
     const joinedIntake=joinedDiagnostic?await loadJoinedHostIntake(AbortSignal.timeout(30_000)):undefined;
     const fullHlodKind=params.get('prepare')==='c-full-hlod-scale'?'scale':params.get('prepare')==='c-full-hlod-legacy'?'legacy':undefined;
@@ -262,7 +266,7 @@ async function main(): Promise<void> {
       planner: new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 }),
       support,
       containers,
-      visualDependencies:officeSelection?.visualDependencies??joinedIntake?.selection.visualDependencies??sharedSelection?.visualDependencies,
+      visualDependencies:officeSelection?activeVisualDependencies:joinedIntake?.selection.visualDependencies??sharedSelection?.visualDependencies,
       worksetBudget:joinedIntake?.budget,
       // C's reviewed exact-tavern pin: preserves S and falls back to original V.
       enablePinnedQ2Clusters: !params.has('prepare') && params.get('q2') !== 'off',
@@ -275,7 +279,7 @@ async function main(): Promise<void> {
 
     // One PlayCanvas host indexes every currently manifested captured domain.
     // Authority remains per-domain/server; this only unifies legacy rendering.
-    const registry:CompiledRegistry=joinedIntake?.town??await (async()=>{
+    let registry:CompiledRegistry=joinedIntake?.town??await (async()=>{
       const regRes = await fetch(`${sliceBase.replace(/\/$/, '')}/legacy-world.registry.json`);
       if (!regRes.ok) throw new Error(`registry fetch -> HTTP ${regRes.status}`);
       return await regRes.json() as CompiledRegistry;
@@ -283,6 +287,7 @@ async function main(): Promise<void> {
     // Candidate metadata is not a permission. On a mobile viewer never index
     // new PC-only space chunks or their V/S resource dependencies.
     if(!browserAllowsNewSpaceResources())registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
+    if(legacyFinal){const selected=selectOriginalMirrorTown(registry);registry=selected.registry;for(const [uri,pins] of selected.visualDependencies)activeVisualDependencies.set(uri,pins);}
     loader.index(registry);
     if(officeSelection)loader.index(officeSelection.registry);
 
@@ -486,6 +491,8 @@ async function main(): Promise<void> {
     host.deferCleanup(zodiacOx.dispose);
     const zodiacOffice=createZodiacOfficeSite(host.app,officeSelection);
     host.deferCleanup(zodiacOffice.dispose);
+    const zodiacTiger=createZodiacTigerSite(host.app);
+    host.deferCleanup(zodiacTiger.dispose);
     const releasePortalLease = () => {
       portalAbort?.abort(); portalAbort = undefined;
       portalLease?.release(); portalLease = undefined;
@@ -679,7 +686,7 @@ async function main(): Promise<void> {
         certifiedPortalFoot(presence.currentDomain,sim.pose)===undefined)return;
       const p=sim.pose;
       return findZodiacAction(view,{layer:presence.currentDomain,east:p.east,north:p.north,height:p.height},
-        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind))&&zodiacDropReady(point),presence.townEnvironment?.epochMs);
+        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point))&&zodiacDropReady(point),presence.townEnvironment?.epochMs);
     };
     const triggerInteraction = () => {
       if (disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
@@ -990,6 +997,9 @@ async function main(): Promise<void> {
       input.update();
       // Client-led frame: real input -> local physics -> camera + publish.
       const walk = walkInputFrom(input.state, dt, KEY);
+      // The original authority requires <=6m/s while circling. Keep both
+      // keyboard and touch controllable on the actual ring (no auto walk).
+      if(zodiacTiger.orbit()&&Math.hypot(sim.pose.east-tigerCircle.east,sim.pose.north-tigerCircle.north)<3.5&&Math.abs(sim.pose.height-tigerCircle.height)<.12){walk.forward*=.60;walk.right*=.60;walk.sprintHeld=false;}
       sim.setDomainId(presence.currentDomain);
       // Only the original accepted pool-water landing uses this path. It
       // keeps all ordinary input locked until the old server certifies bed
@@ -1139,6 +1149,7 @@ async function main(): Promise<void> {
       });
       zodiacDrops.sync(zodiacView,zodiacDropReady);
       zodiacOffice.sync(zodiacView,loader.getSlot('uw.c.legacy.town-office')?.state==='mounted',zodiacDropReady);
+      zodiacTiger.sync(zodiacView,legacyFinal&&loader.getSlot('mirror-lake-core')?.state==='mounted',zodiacDropReady,pose,state.townEnvironment?.phase==='nightfall'||state.townEnvironment?.phase==='deep-night',presence.townEnvironment?.epochMs??0);
       const zodiac=canInteract?eligibleZodiac():undefined;
       const winch=canInteract?eligibleWinch():undefined;
       if(shaftWinch){shaftWinch.hidden=!winch;shaftWinch.textContent=winch?'长按 E / 按住绞盘 · '+Math.floor(winch.turns*100/3)+'%':'';}

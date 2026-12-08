@@ -1,5 +1,6 @@
 import { createReadStream } from 'node:fs';
-import { mkdir, stat, realpath } from 'node:fs/promises';
+import { mkdir, stat, realpath, readFile } from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createDP01ClosedPreparation } from '../src/server/d-p01-closed-preparation.mjs';
@@ -33,7 +34,26 @@ const prepareEnabled = process.env.UW4_CANDIDATE_PREPARE === 'on';
 const preparationOnly = process.env.UW4_PREPARATION_ONLY === 'on';
 if (preparationOnly && !prepareEnabled) throw Error('Preparation-only requires explicit candidate intake.');
 const projectRoot = await realpath(fileURLToPath(new URL('../', import.meta.url)));
-const officeEnabled=process.env.UW4_CANDIDATE_OFFICE==='on';
+const legacyFinalEnabled=process.env.UW4_CANDIDATE_LEGACY_FINAL==='on';
+const officeEnabled=legacyFinalEnabled||process.env.UW4_CANDIDATE_OFFICE==='on';
+const mirrorFiles=new Map<string,{bytes:Buffer;mime:string}>();
+if(legacyFinalEnabled){
+ if(preparationOnly)throw Error('Mirror runtime requires original authority');
+ const pins=[
+  ['uw.mirror-lake.mirror-lake-core.sculpture-island.01',22004,'f8c3460f56e2cfd0e090896c45e095054b41cd6f23d44eb2205348fa0dc48e37','c-mirror-lake-frame-r2',17111,'ac84bc18243522d2ee18338a4d073fd5659403ae18df6ece396ff667b20fb3ca'],
+  ['uw.mirror-lake.ice-palace.forecourt.01',27232,'8791904ee328b94e4fb21d3f64626ba4b0c47a765fc656e3e0af6374dc09d08d','c-ice-palace-forecourt-r2',5531,'a207ccfd1b3b31d2bde46eb968417a571101c7bffc5608406e53d1a9c680bbb6'],
+  ['uw.mirror-lake.ice-palace.ice-slide.01',9260,'640a2647dc8391c2c21d1702fe231c623ffc2197fbeda68560d4ea61c522c1de','c-ice-palace-slide-r2',4726,'b38bee5fa48d709ef28e30d303fb326c2e70c1e720cb63c0852cfa1e2e2431fc']
+ ] as const;
+ for(const [id,vBytes,vSha,sId,sBytes,sSha] of pins)for(const [uri,name,size,sha,mime] of [
+  ['glb/'+id+'.glb',id+'.glb',vBytes,vSha,'model/gltf-binary'],
+  ['runtime/'+sId+'.collision.json',sId+'.collision.json',sBytes,sSha,'application/json']
+ ] as const){
+  const file=await realpath(resolve(assetRoot,uri));if(!file.startsWith(assetRoot+sep))throw Error('mirror source outside asset root');
+  const raw=await readFile(file),bytes=mime==='application/json'?Buffer.from(raw.toString('utf8').replace(/\r\n/g,'\n')):raw;
+  if(bytes.length!==size||createHash('sha256').update(bytes).digest('hex')!==sha)throw Error('mirror source pin mismatch '+id);
+  mirrorFiles.set('/models/world-v4/legacy/original-mirror-town-r2/'+name,{bytes,mime});
+ }
+}
 if(officeEnabled&&preparationOnly)throw Error('Office runtime requires original mounted authority');
 const modelsRoot = prepareEnabled||officeEnabled ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
 const dP01 = prepareEnabled ? createDP01ClosedPreparation(projectRoot) : undefined;
@@ -81,6 +101,8 @@ const server = await startPresence((req, res) => {
     res.end(req.method === 'HEAD' ? undefined : canonical);
     return;
   }
+  const mirror=mirrorFiles.get(pathname);
+  if(mirror){res.writeHead(200,{'content-type':mirror.mime,'content-length':mirror.bytes.length,'cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:mirror.bytes);return;}
   const isLegacyAsset = pathname.startsWith('/vertical-slice/');
   const isModel = pathname.startsWith('/models/');
   const isDP01Source = pathname.startsWith('/d-p01-source/');
