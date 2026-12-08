@@ -104,6 +104,17 @@ test('actual WebGL2 joined original mine aperture owner',{timeout:180000},()=>wi
 test('actual WebGL2 original R30 corridor V/S two domains and independent release',{timeout:120000},()=>withBrowser(async(page,missing)=>{
  const r=await page.evaluate(()=>window.runOriginalR30Corridors());console.log('C_ORIGINAL_R30_CORRIDORS '+JSON.stringify(r));assert.equal(r.rows.length,2);assert.equal(r.rows.reduce((n,x)=>n+x.instances,0),607);assert.equal(r.rows.reduce((n,x)=>n+x.routes.length,0),12);assert.ok(r.rows.every(x=>x.routes.every(y=>y.blocked===0)));assert.ok(r.badDenied&&r.independentRetirement);assert.equal(r.after,0);assert.deepEqual(missing,[]);
 }));
+test('actual WebGL2 original town office V/S and cellar route',{timeout:90000},()=>withBrowser(async(page,missing)=>{
+ const r=await page.evaluate(()=>window.runOriginalTownOffice());console.log('C_ORIGINAL_TOWN_OFFICE '+JSON.stringify(r));assert.equal(r.placements,2108);assert.equal(r.blocked,0);assert.equal(r.after,0);assert.deepEqual(missing,[]);
+}));
+test('actual WebGL2 original town office with base town terrain and shared budget',{timeout:90000},async()=>{
+ const root=path.resolve('assets-source/world-v4/legacy'),original=JSON.parse(await readFile(path.join(root,'runtime/c-legacy-budget-r1.registry.json'),'utf8')),chunks=original.chunks.filter(c=>c.domainId==='town'),ids=new Set(chunks.flatMap(c=>c.assetIds));
+ const registry={...original,chunks,sharedAssets:Object.fromEntries([...ids].map(id=>[id,original.sharedAssets[id]])),sharedAssetDigests:Object.fromEntries([...ids].map(id=>[id,original.sharedAssetDigests[id]])),sidecarBaseUrl:'/models/legacy-fixture'};
+ const fixtures=new Map(),pins=[];
+ for(const a of Object.values(registry.sharedAssets)){for(const l of a.visual.lods){const bytes=await readFile(path.join(root,l.uri)),uri='/models/legacy-fixture/'+l.uri;assert.equal(createHash('sha256').update(bytes).digest('hex'),l.sha256);fixtures.set(uri,{bytes,type:'model/gltf-binary'});pins.push({uri,sha256:l.sha256,bytes:bytes.length,kind:'V'})}
+ const bytes=Buffer.from((await readFile(path.join(root,a.collision.uri),'utf8')).replace(/\r\n/g,'\n'));assert.equal(createHash('sha256').update(bytes).digest('hex'),a.collision.sha256);fixtures.set('/models/legacy-fixture/'+a.collision.uri,{bytes,type:'application/json'})}
+ await withBrowser(async(page,missing)=>{const r=await page.evaluate(([b,p])=>window.runOriginalTownOffice(b,p),[registry,pins]);console.log('C_ORIGINAL_TOWN_OFFICE_JOINED '+JSON.stringify(r));assert.equal(r.baseV,18);assert.equal(r.placements,2108);assert.equal(r.blocked,0);assert.equal(r.after,0);assert.deepEqual(missing,[])},fixtures);
+});
 test('actual WebGL2 all four joined apertures in one shared loader and budget',{timeout:180000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runJoinedUndergroundSelection());console.log('C_JOINED_SELECTION '+JSON.stringify(result));
  assert.equal(result.counts.chunks,94);assert.equal(result.rows.length,4);assert.ok(result.rows.every(r=>r.blocked===0));assert.ok(result.closedDenied&&result.contextDenied&&result.sourceDenied&&result.duplicateDenied&&result.wrongOwnerDenied&&result.forgedDenied&&result.pendingDenied&&result.cancelRollback&&result.budgetDenied);assert.equal(result.reentries,5);assert.equal(result.after,0);assert.deepEqual(missing,[]);

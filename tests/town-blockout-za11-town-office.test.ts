@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Group, InstancedMesh, Matrix4 } from 'three';
+import { InstancedMesh, Matrix4 } from 'three';
 import { layout } from '../tools/voxel-tavern/town-blockout/terrain';
 import {
   buildTownOfficeLandmark, STAR_RING_CENTER, STAR_RING_GAP, STAR_RING_RADIUS, STAR_RING_SOCKETS, CELLAR_HATCH_LOCAL,
@@ -27,7 +27,8 @@ test('ZA-11: the town-office plot is registered on the civic row between tavern 
 test('ZA-11: the landmark builds with colliders, floors and the five JX-35 spaces', () => {
   assert.ok(plot);
   const model = buildTownOfficeLandmark(plot as never);
-  assert.ok(model instanceof Group);
+  // Three may resolve distinct ESM/CJS constructors in the migrated workspace.
+  assert.equal(model.isGroup, true);
   assert.equal(model.name, 'Town Office');
   const colliders = model.userData.colliders as { min: number[]; max: number[] }[];
   const floors = model.userData.floors as { min: number[]; max: number[] }[];
