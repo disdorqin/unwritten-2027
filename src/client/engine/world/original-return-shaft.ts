@@ -4,6 +4,7 @@ import {Entity,type Application} from 'playcanvas';
 import {ContainerRegistry,type LoadKey,type LoadedContainer} from '../assets/registry';
 import {originalReturnRoomPin,verifyOriginalReturnRoom,leaseOriginalReturnRoom} from '../physics/original-return-room';
 import type {SupportIndex} from '../physics/support';
+import {verifyOriginalReturnUpper,leaseOriginalReturnUpper} from '../physics/original-return-upper';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import type {ReturnDomain,ReturnRide} from '../../../presence/underground-return-transport';
 const root='/models/world-v4/legacy/original-return-r1/';
@@ -41,13 +42,13 @@ export function bindOriginalReturnShaftVisual(entity:Entity,geometry:Manifest['g
 /** Isolated review preparation only. Caller supplies empty detached parent
  * rather than stacking the old cut surface owners. Existing shared registry
  * is the sole decoder; returned release removes only its own V/S leases. */
-export async function prepareOriginalReturnShaftReview(o:{app:Application;containers:ContainerRegistry;support:SupportIndex;policyBytes:ArrayBuffer;manifestBytes:ArrayBuffer;signal:AbortSignal;chunkId:string}){
- const m=await verifyOriginalReturnShaftManifest(o.manifestBytes),policy=await verifyOriginalReturnRoom(o.policyBytes);
+export async function prepareOriginalReturnShaftReview(o:{app:Application;containers:ContainerRegistry;support:SupportIndex;policyBytes:ArrayBuffer;upperBytes:ArrayBuffer;manifestBytes:ArrayBuffer;signal:AbortSignal;chunkId:string}){
+ const m=await verifyOriginalReturnShaftManifest(o.manifestBytes),policy=await verifyOriginalReturnRoom(o.policyBytes),upper=await verifyOriginalReturnUpper(o.upperBytes);
  o.signal.throwIfAborted();
  const parent=new Entity('original-return-shaft-review');parent.enabled=false;
  const entries:{key:LoadKey;entry:LoadedContainer;entity?:Entity;acquired:boolean}[]=[];
- let releaseSupport:(()=>void)|undefined,released=false;
- const release=()=>{if(released)return;released=true;releaseSupport?.();for(const e of entries.reverse()){if(e.entity)o.containers.disposeInstance(e.entry,e.entity);if(e.acquired)o.containers.release(e.key);o.containers.unload(e.key)}parent.destroy()};
+ const supportReleases:(()=>void)[]=[];let released=false;
+ const release=()=>{if(released)return;released=true;o.signal.removeEventListener('abort',release);for(const r of supportReleases.reverse())r();for(const e of entries.reverse()){if(e.entity)o.containers.disposeInstance(e.entry,e.entity);if(e.acquired)o.containers.release(e.key);o.containers.unload(e.key)}parent.destroy()};
  try{
   for(const p of m.assets){
    o.signal.throwIfAborted();
@@ -62,11 +63,12 @@ export async function prepareOriginalReturnShaftReview(o:{app:Application;contai
   // Stage V detached and S absent. Isolated review activation publishes the
   // two together. The production Host must separately select source owners.
   const mountIsolatedReview=()=>{
-   if(released||releaseSupport||parent.parent)throw Error('shaft review not stageable');
+   if(released||supportReleases.length||parent.parent)throw Error('shaft review not stageable');
    o.signal.throwIfAborted();
-   try{releaseSupport=leaseOriginalReturnRoom(o.support,policy,o.chunkId);o.app.root.addChild(parent);parent.enabled=true}
+   try{supportReleases.push(leaseOriginalReturnRoom(o.support,policy,o.chunkId));supportReleases.push(leaseOriginalReturnUpper(o.support,upper,o.chunkId));o.app.root.addChild(parent);parent.enabled=true}
    catch(error){release();throw error}
   };
-  return {parent,visual,manifest:m,policy,mountIsolatedReview,release,authority:'none' as const};
+  o.signal.addEventListener('abort',release,{once:true});
+  return {parent,visual,manifest:m,policy,upper,mountIsolatedReview,release,authority:'none' as const};
  }catch(e){release();throw e}
 }

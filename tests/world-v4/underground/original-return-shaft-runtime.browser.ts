@@ -3,6 +3,7 @@ import {ContainerRegistry} from '../../../src/client/engine/assets/registry';
 import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {LocalWalkSim,WALK_METRES_PER_SECOND} from '../../../src/client/engine/player/walk-sim';
 import {createOriginalReturnRoom} from '../../../src/client/engine/physics/original-return-room';
+import {originalReturnUpperPin,leaseOriginalReturnUpper} from '../../../src/client/engine/physics/original-return-upper';
 import {prepareOriginalReturnShaftReview,originalReturnShaftManifestPin} from '../../../src/client/engine/world/original-return-shaft';
 const check=(v:unknown,msg:string)=>{if(!v)throw Error(msg)};
 export async function runOriginalReturnShaft(){
@@ -18,8 +19,8 @@ export async function runOriginalReturnShaft(){
  const bytes=async(uri:string)=>{const res=await fetch(uri);check(res.ok,'missing '+uri);return res.arrayBuffer()};
  try{
   await capture();const blank=(await capture()).pixels,roots=app.root.children.length,buffers=new Set(device.buffers),textures=new Set(device.textures);
-  const manifestBytes=await bytes(originalReturnShaftManifestPin.uri),policyBytes=await bytes('/models/world-v4/legacy/c-original-return-room-policy-r1.json');
-  const args={app,containers,support,manifestBytes,policyBytes,signal:signal.signal,chunkId:'return-review'};
+  const manifestBytes=await bytes(originalReturnShaftManifestPin.uri),policyBytes=await bytes('/models/world-v4/legacy/c-original-return-room-policy-r1.json'),upperBytes=await bytes(originalReturnUpperPin.uri);
+  const args={app,containers,support,manifestBytes,policyBytes,upperBytes,signal:signal.signal,chunkId:'return-review'};
   const staged=await prepareOriginalReturnShaftReview(args);
   try{
    check(!staged.parent.parent&&support.diagnostics.analyticSurfaces===0,'staging published V/S early');
@@ -29,7 +30,7 @@ export async function runOriginalReturnShaft(){
    check(digest===m.sourceClock.sha256&&clockBytes.byteLength===m.sourceClock.bytes,'source clock pin mismatch');
    const clock=JSON.parse(new TextDecoder().decode(clockBytes));check(clock.length===502,'source clock samples missing');
    staged.mountIsolatedReview();const renders=staged.parent.findComponents('render') as RenderComponent[];
-   check(renders.length>=24&&support.diagnostics.analyticSurfaces===1,'V/S absent');
+   check(renders.length>=24&&support.diagnostics.analyticSurfaces===2,'V/S absent');
    let maxError=0;
    for(const row of clock){
     const dock=row.direction==='up'?'underground/mine':'west',toDomain=dock==='west'?'underground/mine':'west';
@@ -94,10 +95,35 @@ export async function runOriginalReturnShaft(){
     check(Math.hypot(sim.pose.east-target.east,sim.pose.north-target.north)<.005&&Math.abs(sim.pose.height-target.height)<.001,'receiving room endpoint mismatch');
    }
    check(support.query({east:a.east,north:a.north,heightH:a.height+.1,maxDrop:.5,domainId:'west'})===null,'wrong domain admitted');
-   const stats={renderer,renders:renders.length,clock:clock.length,maxError,views:[lower.draws,mid.draws,upper.draws],holeRays,topResidual,floorSamples,maxFloorResidual,metres,frames,blocked:0,authority:'none'};
+   const up=staged.upper,upperSim=new LocalWalkSim(up.bend,support);upperSim.setDomainId('west');
+   let upperFrames=0,upperMetres=0,maxUpperResidual=0;
+   for(const target of [up.approach,up.bend]){
+    for(let k=0;k<3000;k++){const p=upperSim.pose,dx=target.east-p.east,dy=target.north-p.north,d=Math.hypot(dx,dy);if(d<.005)break;const m=Math.sqrt(Math.min(1,d/(WALK_METRES_PER_SECOND/60)));const q=upperSim.update(1/60,{forward:dy/d*m,right:dx/d*m,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false});upperFrames++;upperMetres+=Math.hypot(q.east-p.east,q.north-p.north);check(upperSim.blockedCount===0,'upper approach blocked');maxUpperResidual=Math.max(maxUpperResidual,Math.abs(q.height-target.height))}
+    check(Math.hypot(upperSim.pose.east-target.east,upperSim.pose.north-target.north)<.005,'upper endpoint mismatch');
+   }
+   check(maxUpperResidual<.002,'upper route height mismatch');
+   check(support.bodyBlocked({east:up.axis.east,north:up.axis.north,standH:up.axis.height,radius:.27,domainId:'west'}),'well ordinary movement not blocked');
+   check(support.query({east:up.axis.east,north:up.axis.north,heightH:up.axis.height+.1,maxDrop:.5,domainId:'west'})===null,'well false support');
+   check(support.query({east:up.approach.east,north:up.approach.north,heightH:up.approach.height+.1,maxDrop:.5,domainId:'underground/mine'})===null,'upper wrong domain');
+   const stats={renderer,renders:renders.length,clock:clock.length,maxError,views:[lower.draws,mid.draws,upper.draws],holeRays,topResidual,floorSamples,maxFloorResidual,metres,frames,upperFrames,upperMetres,maxUpperResidual,blocked:0,authority:'none'};
    staged.release();await capture();check(support.diagnostics.analyticSurfaces===0&&containers.residencyDiagnostics.liveInstances===0&&app.root.children.length===roots,'return retirement leaked');
    const extraBuffers=[...device.buffers].filter(b=>!buffers.has(b)),extraTextures=[...device.textures].filter(t=>!textures.has(t));
-   return {...stats,after:0,extraBuffers:extraBuffers.length,extraTextures:extraTextures.length};
+   // Actual second preparation: partial S conflict must roll back only the
+   // new owner, and cancelled detached staging must not survive.
+   const previous=leaseOriginalReturnUpper(support,up,args.chunkId);
+   try{
+    const conflict=await prepareOriginalReturnShaftReview(args);let rejected=false;
+    try{conflict.mountIsolatedReview()}catch{rejected=true}finally{conflict.release()}
+    check(rejected&&support.diagnostics.analyticSurfaces===1&&containers.residencyDiagnostics.liveInstances===0&&app.root.children.length===roots,'partial S conflict leaked or revoked source');
+   }finally{previous()}
+   const cancelled=new AbortController(),pending=await prepareOriginalReturnShaftReview({...args,signal:cancelled.signal});
+   cancelled.abort();let refused=false;try{pending.mountIsolatedReview()}catch{refused=true}
+   check(refused&&support.diagnostics.analyticSurfaces===0&&containers.residencyDiagnostics.liveInstances===0&&app.root.children.length===roots,'cancelled shaft workset leaked');
+   const bad=upperBytes.slice(0);new Uint8Array(bad)[10]^=1;let badRejected=false;
+   try{await prepareOriginalReturnShaftReview({...args,upperBytes:bad})}catch{badRejected=true}
+   check(badRejected&&containers.residencyDiagnostics.liveInstances===0,'tampered upper sidecar admitted');
+   await capture();check([...device.buffers].every(b=>buffers.has(b))&&[...device.textures].every(t=>textures.has(t)),'reentry retirement leaked device resources');
+   return {...stats,after:0,extraBuffers:extraBuffers.length,extraTextures:extraTextures.length,conflictRollback:true,cancelRollback:true,badPinRejected:true};
   }finally{staged.release();containers.clear()}
  }finally{app.destroy();canvas.remove()}
 }
