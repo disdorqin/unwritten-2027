@@ -281,3 +281,12 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 - 6/6 SHA和字节长度校验，源选择及缺失/重复/错owner/坏hash拒绝专项2/2通过；1330 TS检查零诊断（最终小改前），server tsc及diff通过。不得把资源接线记为实游PASS。
 - C 0db4bf526（含Q2 a02ce4287）无冲突合流 1ce06f8a1。公共covered prewarm/GPU drain/frame budget接口，B固定PlayCanvas 2.24.3 ESM解析后专项19/19 PASS，server tsc及diff通过；D尚未开真实loading/input lock入口，未声称实际首转性能达标。直接执行测试因D无playcanvas模块失败，固定B解析已复跑解决。
 - 真实浏览器复测被共享managed-temp拒绝 UNVERIFIED_SCRATCH_INVENTORY。run-2a5b725dd8f74b44b305362536ee3ade 仅见wps目录，缺合法marker且FileNotFoundError，非本线可认领证据，未删除或绕过保护。须由总控/原owner恢复该run的合法收据或处置后重新managed运行。旧鼠石间歇失败保留。DF1–4仍NOT_READY；C逐项账D原27项仅7项已核定范围完成（含纯模块，不代表最终实游百分比），未达到最终任务30%验收目标。
+
+## 2026-12-08 DF4 百倍热路径专项与原BUG保护
+- 用户要求剩余任务70%、最小改写、不破坏已有功能、性能百倍；按原验收门槛执行，不将离线热路径倍率计为实游FPS或任务完成率。C固定aa0a1056f正常合流6851c46b3，含f20b5b44d碰撞统计、b1a1780ea工作集账本与623ce06f9前山地形S候选；后续240b23b48/73750b89f正常合流285e930f1。C前山S 229581 owned/109619 protected，仍须真实V/阻挡/缆车联验；最新C 53e610833前山V/LOD刚到，未抢跑装载。
+- D独立474ecaf52：入口精确距离宽相拒绝后才查真实S、星石仅在近处合法offer后做脚位校验、相同远端变换/DOM不重复写；9/9入口和镜湖专项。6a672cfb1：已有remoteStamp只在公开角色姿态/成员真实变化时增长，宿主跳过无变化的同步；1000相同快照零dirty、离开AOI/返回/断线及旧wire/移动/跳跃/跨域共37/37通过。没有改本地运动常量、碰撞阈值、权限或协议。
+- C本地D复测：实际镇域36341 colliders，2000次walkable诊断原中位226.1822ms→0.0762ms（2968.27x）；100重叠gate重复支持查询100→1，独立gate不开放。真实原酒馆42.1m/342帧、零阻挡/旧门保留。94地下实际manifest工作集固定pin，796资产/3533实例/899 GLB依赖、20轮94重复当前确认中位1429.7333→.2251ms（6351.55x），5000混合事务等价，逐项释放归零。首次直接读Windows checkout hash失败：两个JSON各多1 CR，已独立比对raw/LF/Git blob，canonical SHA完全一致；测试进程仅对该固定资源族以核验一致的Git原字节供原加载器，未修改文件/生产校验；2/2通过。
+- C新增域报告/资源驻留复测90/90（同一PC 2.24.3）：实际镇域36341碰撞体2000报告2309.9296→2.5474ms（906.78x），资源切换、租约回退、精确支持及旋转踏步通过。C94 manifest 3533实例/796资产、测试载入另1未知容器，2000次统计中位33.0665→.1292ms（255.93x）；容器别名/逐步释放零残留。此为CPU微基准/结构载入测试，非GPU全图/网络时延/帧率。
+- 6fadc7790：单宿主显式prewarm=covered，真实loading遮罩、预热期间锁普通输入/交互且禁止抢先整图draw，原公共Q2 native分批调度和GPU drain；真实准备/失败状态，30s边界，设备/隐身/权威变动取消，恢复原渲染与显式用户手势。正常入口默认不变。新增实际1080p A/B browser spec；managed_temp d-df4-covered-prewarm-20261208-v1仍UNVERIFIED_SCRATCH_INVENTORY，未启动浏览器、未签首转改善。
+- d42d26686：原overnight/orbit要求2s新鲜认证脚位，静止普通dedupe会断连续准备；仅server当前域/版本的新鲜resting lease、可见、ready、未锁运动时每1s发原12B心跳，准备完成/过期/失去ready即恢复原dedupe。专项21/21（含旧网络、原活动）；未签真机通关。鼠石旧间歇失败和旧成功实际回执分别恢复核对；以原office C真实S sidecar+LocalWalkSim+原Node mounted policy执行30/60/90/120fps×4相位、10Hz厘米量化逐段662样本0拒绝，16次路径0阻挡终点H9，原front/rear/seam证书true；仅离线几何/策略复验，不能定位实时失败。新增真实WS发出seq/服务器拒绝和鼠石准备变化证据，不放宽准备/碰撞。1343 TS零诊断/server tsc/diff通过；候选代码已推。
+- 最终状态NOT_READY。仍需清理共享scratch保护阻塞（不绕过、不删除他人文件）、真实镜湖/鼠石/酒馆及旧P0移动碰撞复验、合法旧地下/天空/未央及六落区实游、X01真实驾驶乘员战斗、整图PC手机64联机/性能门。原7/27已核定任务口径未变，剩余20项的70%=14项新增验收尚未签；不把本轮局部优化代替最终任务验收。
