@@ -1,0 +1,81 @@
+{
+  "status": "PASS_C_CANDIDATE_ONLY",
+  "authority": "none",
+  "origin": [
+    190,
+    227,
+    12
+  ],
+  "envelopeSha256": "8ae1410df10aaf702170f2c5cd85df544aab44532213995ab4075e3adbf7fbc9",
+  "registrySha256": "5e264e626b281ec530077a76991d9a97440146fc3b410d7f5d6963398cc73735",
+  "visual": {
+    "bytes": 124900,
+    "sha256": "7ce64ff026564ec672595bf1b4f9e87114d1489ea7ecab99b8046e7f3ec7c37d"
+  },
+  "support": {
+    "bytes": 9512,
+    "sha256": "c2973e0416e04171ed952de8f4ebde6fcaaaf3d01a1ddd5135c4865756fe306f"
+  },
+  "placements": 2108,
+  "instancingBatches": 17,
+  "sourceFloors": 21,
+  "sourceBlockers": 106,
+  "cellarSteps": 12,
+  "ringSockets": 12,
+  "sourceMatrixMaxError": 4.533006470186507e-9,
+  "rebuild": {
+    "run": "run-a559f8c4d79e468bb76742e708165d25",
+    "byteIdentical": true
+  },
+  "browser": {
+    "renderer": "WebGL2 SwiftShader",
+    "run": "run-cd41b9cffe1d419da1e409c1a0b526a6",
+    "standalone": {
+      "metres": 26.5611388300842,
+      "frames": 218,
+      "views": [
+        19,
+        19,
+        17,
+        19
+      ],
+      "blocked": 0,
+      "after": 0
+    },
+    "joined": {
+      "run": "run-a30de9d3fe024be2a7c1069e874cec3e",
+      "baseV": 18,
+      "baseS": 36341,
+      "baseVisualBytes": 49432840,
+      "baseSupportBytes": 4186180,
+      "baseReservations": 3,
+      "metres": 69.46851142392522,
+      "frames": 566,
+      "views": [
+        313,
+        313,
+        313,
+        308,
+        130,
+        169
+      ],
+      "blocked": 0,
+      "after": 0,
+      "extraBuffers": 0
+    },
+    "scratchRemoved": true
+  },
+  "sourceTests": "5/5",
+  "tsc": "PASS",
+  "decisions": [
+    "Exact ENH world boxes use existing yawRadians:0 polygon mode; no global collision or character size change.",
+    "Intermediate stair contact permits existing .43 step allowance; final endpoints within .01.",
+    "Hall detour preserves original table.",
+    "Use Three isGroup semantic identity across ESM/CJS constructors; original geometry assertions retained."
+  ],
+  "limitations": [
+    "No formal Host registration or activity authority.",
+    "Shared terrain support uses existing town provider; not a claim of pixel-identical terrain carve.",
+    "Original post office remains distinct; no source or release changes."
+  ]
+}

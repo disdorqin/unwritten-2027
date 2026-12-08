@@ -1,4 +1,16 @@
-# C-A 接任滚动施工状态 — 2026-12-07
+# C-A 接任滚动施工状态 — 2026-12-08
+
+## 最终轮交付截点（12-08 13:48，以下新状态覆盖后文历史截点）
+- C `a2a356f4d`：16种显式开口组合真实分区；四开94块/219房室/188门户，10新增实际连接廊区域，8未解析权限边界保留；run-13fd82aa5f6b443cb21cfc9bce883f7a PASS。
+- C `10ad30746`、`8fae29bd9`：真实workset句柄生命周期，原伴随V/S在退出、取消、设备代际变更同步退休；同ID错误闭合revision、外部support/app/containers上下文及复制源对象均在reserve/I/O前拒绝。run-d135c89f13dc4fc7a959a6d6efd8f107 PASS；四处同时真实挂载2665帧/332.382369m/3348支撑采样、五次重进、零阻挡/零残留。非正式权限。
+- C `14177c238`：修PC当前帧draw/无render tick CPU统计，实际RTX 4060 Laptop 1080p九区块首件（12 Meshopt HLOD+实例簇）60s 60.0069FPS、449.1m、P95 17.1ms、三新设备固定转向/五次重进PASS；`c6-pre/c-rtx4060-soak-receipt.json`。驱动缓存未清，GPU profiler值未配对，不声称完整冷启动或OS VRAM。
+- C `435a74b2e`：同一RTX 4060 D3D11 WebGL2无MSAA，全94真实解码出画3584V/9166S/94帧；五域分别全量挂载及各60s真实闭环，累计18011帧/2245.3796m/零blocked、零退出资源；平均60.017–60.039FPS，P95 17.1–17.4ms，max59ms。真实原侧伴随源只覆盖四处已审接缝；非全旧域。run及完整指标见`c6-pre/c-rtx4060-full-domain-receipt.json`，含初次MSAA像素回读失败、两次合并工具返回中断和独立复验。不把60Hz均值外推为未限帧能力。全域刻意eager加载0.5–17.4s，非首屏优化结论。
+- D 已推送 `b0a799638`（合入10ad30746）：实际唯一候选WebGPU Host+原Node WS、原town rev0；同账3镇块+四选定owner 175放置/17 colliders/474 blockers/4原伴随源，2665帧/332.382369m/3348支撑点零阻，57,128,952V/4,489,102S/11租约，释放后精确恢复镇49,432,840V/4,186,180S/3租约；D run-8795116c0eb94b948b4d5716a21112c7 PASS，0页面/HTTP错误。D `7a100b326` 原真实Node WS首井25s→自然落床→返程25s闭环，143实际受理脚位/350步行帧，初始checkpoint及快进时钟是夹具。不得冒充实际4.0浏览器玩家全线准入。
+- 最终公共回归 runtime/schema/engine/frame-sampler/joined partition/selection/rotated seam/五原政策测试122/122 PASS，锁版tsc通过。未修改D、Q1/Q2或发布分支；保留未跟踪资产。
+
+**验收判定：C候选V/S、分区、公共资源生命周期、全域PC硬件隔离性能证据可收件；联合发布门 HOLD。** 余项不能由候选测试代签：D合法入口/原全域唯一owner替换及双访客正式Host流程（含完整旧玩法）、D北岭旧middle-station传递摘要差异及全域旧源预算、16 D资源语义HOLD/依赖新权威、真实手机物理设备与性能、真实跨端网络和生产Host长时回归。ADB不在PATH，本轮无手机实测，软件/桌面仿真不替代。原封门和旧资产固定SHA保留；新证据不修改mountAllowed，不自行发布。
+
+具体交付：`c6-pre/c-rtx4060-full-domain-receipt.json`、`c6-pre/c-rtx4060-soak-receipt.json`、`c6-pre/c-joined-partition-receipt.json`、`c6-pre/c-joined-companion-lifecycle-receipt.json`、`tests/world-v4/underground/rtx-full-domain.browser.ts`。D `5f3b6ed5f` 已正常合入本线 `435a74b2e`（含此前全部本轮代码和实测）；最终状态文档仅作收件记录。后文历史状态保留供追溯。
 
 本线 v4-underground / .worktrees/window-c。接任源 316cf5bae（含 AB 3a6d7fb70），正常合并 f884761e；保全未跟踪资产，不重新安装。以下均指已验证范围，非收工宣告。
 
@@ -158,5 +170,20 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 
 ### C-A03/C-A05 RTX4060真硬件首件性能与资源稳定性（最终轮）
 硬件探测run-4b56b1a09f8f41fb8d15da3fef9e2bea实际D3D11/Vulkan均NVIDIA RTX4060 Laptop且EXT timer。首次run-5b7e5804533248459d8335a12047a40f失败（重进draw读0）；查锁版PC2.24.3 app-stats.js证实drawCallCount在下一tick起点复制上帧计数，修公共FrameSampler/RenderPipeline取本帧device计数、未render tick CPU render=0，旧primitive getter非本帧则null；6/6回归。新显式UW_RTX_ACCEPTANCE=1硬件harness run-d7fdeffec7474034a1d34c0d702a3478 PASS：D3D11 1920x1080，P01 9块322V/1027S、三新Application/device（驱动cache未清），首次固定低draw(6)转向5.2/2.3/2.5ms wall，12热转各P95 20/19.9/29.2ms；12真实Meshopt HLOD+无冲突instance，60.0098s原路线449.1m/3600 walk steps/0blocked，3601帧60.0069fps，wall P50/P95/P99=16.7/17.1/17.4ms，CPU render P95 1.6ms，draw P95 250，GPU unpaired P95 5.064704ms/3601样本（不配对当前帧），容器GPU估算219686052B。五次全9块重新加载/出画/释放均0（4.32–4.78s重进），真实device对象退0，scratch_removed=true。详c-rtx4060-soak-receipt.json。仅首件真实PC硬件证据，不是正式Host全图、冷driver、输入延迟/手机或网络验收；朋友Q2未修改，D可消费公共采样修复。
+
+### A55/C-A04 原R30两条跨深层斜坡唯一原材质V/S闭包（2026-12-08）
+原固定1f451eec5七源及原ramp-provider-handoff逐字核验，原mountR30DepthCorridor实际构建，254原楼板三角/9752障碍三角/607原放置与原几何逐点0差。锁PC不消费EXT_mesh_gpu_instancing _COLOR_0，按原7颜色簇每廊分组，精确保留材料baseColorFactor与全部TRS，实际解码instancingCount逐簇验。原Float32地宫端面在精确终点脚位S miss（run-824f67.../3580f71...保留失败），改用原r30LinkPoint三段原解析平面12个双精度三角表达S，不扩大几何，原V仍254面/原障碍全保。冻结`/models/world-v4/legacy/original-r30-corridors-r1/envelope.json` SHA 5a065ac32d628eb060043d2fdb408db8a2120d805e483b4b66645517c8ca4e19；registry 7939d5e050a69775433eb5d4168ac0261f7fea385e9d4f1c681659ea6efb8f8d。公共loadOriginalR30Corridors返回正常编译registry、固定V/S资源、embedded图闭包与原link合同，无新入口权限。实际WebGL2 run-af3d1761e13340ad81f916d6f491eed8：两原transit域同一loader同时mount，2 V/S工作集，共V442792B/S1873962B，12路线/12162帧/1519.1416556m/3054脚位零blocked；真实V最大误差1.788µm、S最大5.7e-14m，6画面，每廊7实际instancing批，坏S拒绝、错误域、侧墙、过高身体拒绝、先退出一域不影响另一域、全退0。受管临时已清。D只需消费loadOriginalR30Corridors并合并pins/deps后索引，保原registered link domain、原服务器portal及两端旧接收室，禁止重建或叠加R4 ramp候选；正式源/目标工作集权威事务、原接收室仍需D实游。详c-original-r30-corridors-runtime-receipt.json。
+
+### A83/A84五域全量真机补证及接缝准入加固
+435a74b2e：RTX4060 1080p五域顺序全部94块、3584V/9166S（四域带旧侧companion），全部94画面；五个域各60s，平均FPS 60.017–60.039，P95 17.1–17.4ms，合2245.3796m、18011帧、0blocked、全部退出0。无MSAA，首次MSAA像素回读失败保留，原因未证实；全域eager mount 0.5–17.4s不是生产首入，60Hz均值不等于无上限余量，59ms峰值仍需正式Host优化。详c-rtx4060-full-domain-receipt.json。8fae29bd9：companion必须来自WeakMap核验源、真实选中owner revision、同app/support/registry，闭合owner/伪source/foreign support加载前拒绝，run-d135c89f13dc4fc7a959a6d6efd8f107实际回归PASS。未宣称全图手机/联机/正式owner通过。
+
+### A55 旧世界12块完整字节账本及7块隔离选择（2026-12-08）
+复用公共compileLegacyWorld，旧registry SHA 84fd827... 原12块39资产39实例，39 V 51909372B、25已解析S 4265059B、14 unresolved S绝不填0。历史38/39传递摘要复现；北岭唯一历史450f0170...不符，原a6ab53525建造器SHA 8a8a5643...与当前相同，原S规范LF SHA 49383b0d.../9494B，真实mountNorthRidgeMiddleStation输出1 floor/52 blockers逐字段相同，重算原定义摘要5bbc84f4...；历史registry未改、历史异常未伪称复现。新C隔离候选registry SHA dcc3191b4dc45db13c10b207709de38f1bcde8767f3a85bed7501146fb636b52，front-ridge/ice-palace/mirror-lake-core/north-ridge/town-core/town-landmark/town-street共7块23资产23V 50280000B/23S 4257373B。其余5块（main-summit 2、meteor-crater 1、starport 2、underground-crystal 2、underground-mine 7）14原S未解析，保持hold。所有39 GLB原hash/size及自包含图/缓冲闭包验证；候选原定义与placement不变，S加hash/length；未修改原文件。新工具tools/asset-pipeline/export-legacy/c-legacy-budget-selection.mjs createLegacyBudgetSelection(root,scratchRoot)，可供D调用得到registry/bytes/sha/review/sourceBytes（仅选中规范S字节），冻结assets-source/world-v4/legacy/runtime/c-legacy-budget-r1.{registry,review}.json，重建run-29b5114784774c9d8a06510fb410d5a4逐字节PASS/清理；北岭真实source+loader两回归PASS。候选仅资源闭包，不是原旧域全部walkable或正式入口权限，特别镜湖/冰宫仍应选用此前已验证的frame修正版而非直接叠加。Q1未完成捕获保持hold；D须实际选择/授权/联验，不另建Host。
+
+### C 原镇公所/星环/地窖联合候选验收（2026-12-08）
+- 原 builder 2108 placements、17 instancing batches、21 floors/106 blockers、12级真实地窖台阶、12星环槽，V124900B/S9512B；原矩阵重构最大误差 4.533e-9；原文件未改、邮局不替换。导出重建 run-a559f8c4d79e468bb76742e708165d25 字节一致。
+- 公共 loadOriginalTownOffice 精确闭包，envelope SHA 8ae1410df10aaf702170f2c5cd85df544aab44532213995ab4075e3adbf7fbc9。原 ENH 盒显式 yawRadians:0 使用现有精确 polygon 圆接触，不改全局规则；楼梯接触仍按 .43 步高，最终脚点 .01，绕原桌椅。
+- WebGL2 软件渲染复验 run-cd41b9cffe1d419da1e409c1a0b526a6 2/2 PASS，独立 26.561m/218帧；同原小镇18V/36341S/3 reservations 与原 terrain provider 连续室外→门厅→星环→NPC→地窖→返程 69.469m/566帧/6视角，零阻挡，旧租约保留，最终归零。旧源测试5/5（Three跨模块 isGroup 类型判定），tsc PASS。详细 receipt: c6-pre/c-original-town-office-runtime-receipt.json。
+- D 接入唯一宿主、活动/权限/实际多人回环仍待，不冒充正式实游。禁止自动准入。
 
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
