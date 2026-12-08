@@ -56,7 +56,7 @@ import {createTownEnvironmentHost} from './world/town-environment-host';
 import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
 import {loadFullClosedHlod,prepareFullClosedHlod} from './world/closed-full-hlod-intake';
 import { loadClosedHlod, preparePreferredClosedHlod } from './world/closed-hlod-intake';
-import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findReadyDomainPortal, exactPortalLanding, hostGroundingMode, resolveHostGrounding, retainCurrentPortalLease, type HostGroundingMode, type DomainPortalBinding } from './world/domain-portal-transfer';
+import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findReadyDomainPortal, withinPortalReach, exactPortalLanding, hostGroundingMode, resolveHostGrounding, retainCurrentPortalLease, type HostGroundingMode, type DomainPortalBinding } from './world/domain-portal-transfer';
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
@@ -170,6 +170,7 @@ function setupCamera(host: EngineHost): Entity {
 /** Remote players are painted from snapshots only — never predicted locally. */
 class RemoteAvatarHost {
   private readonly entities = new Map<number, Entity>();
+  private readonly applied = new Map<number, Pick<RemoteActor,'east'|'north'|'height'|'yaw'>>();
   constructor(private readonly root: Entity) {}
   sync(actors: readonly RemoteActor[]): void {
     const seen = new Set<number>();
@@ -183,6 +184,11 @@ class RemoteAvatarHost {
         this.root.addChild(entity);
         this.entities.set(actor.id, entity);
       }
+      const old=this.applied.get(actor.id);
+      // Snapshot pose is immutable between network deliveries. Avoid dirtying
+      // scene transforms/allocating conversion arrays for the same position.
+      if(old&&old.east===actor.east&&old.north===actor.north&&old.height===actor.height&&old.yaw===actor.yaw)continue;
+      this.applied.set(actor.id,{east:actor.east,north:actor.north,height:actor.height,yaw:actor.yaw});
       const [x, y, z] = enToRender([actor.east, actor.height + 0.85, actor.north]);
       entity.setPosition(x, y, z);
       entity.setEulerAngles(0, -actor.yaw * 180 / Math.PI, 0);
@@ -191,6 +197,7 @@ class RemoteAvatarHost {
       if (!seen.has(id)) {
         entity.destroy();
         this.entities.delete(id);
+        this.applied.delete(id);
       }
     }
   }
@@ -198,6 +205,7 @@ class RemoteAvatarHost {
   clear(): void {
     for (const entity of this.entities.values()) entity.destroy();
     this.entities.clear();
+    this.applied.clear();
   }
 }
 
@@ -682,11 +690,13 @@ async function main(): Promise<void> {
       const view=presence.zodiacActivity;
       if(!view)return;
       if(disposed||document.hidden||recoveringAuthority||deviceWasLost||!worldGroundReady||!sim.pose.grounded||
-        presence.legacyTransportLocked||pendingTransferDomain||state.domainWorksets.pending||!admittedDomains.has(presence.currentDomain)||
-        certifiedPortalFoot(presence.currentDomain,sim.pose)===undefined)return;
+        presence.legacyTransportLocked||pendingTransferDomain||state.domainWorksets.pending||!admittedDomains.has(presence.currentDomain))return;
       const p=sim.pose;
-      return findZodiacAction(view,{layer:presence.currentDomain,east:p.east,north:p.north,height:p.height},
+      const offer=findZodiacAction(view,{layer:presence.currentDomain,east:p.east,north:p.north,height:p.height},
         (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point))&&zodiacDropReady(point),presence.townEnvironment?.epochMs);
+      // Most frames are nowhere near an activity. Never traverse the full S
+      // index for an offer that already failed original distance/source gates.
+      return offer&&certifiedPortalFoot(presence.currentDomain,p)!==undefined?offer:undefined;
     };
     const triggerInteraction = () => {
       if (disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
@@ -805,6 +815,7 @@ async function main(): Promise<void> {
     };
     const portalSourceStillReady = (portal: DomainPortalBinding): boolean => {
       if (disposed || document.hidden || recoveringAuthority || presence.legacyTransportLocked || !worldGroundReady || !sim.pose.grounded || deviceWasLost || presence.currentDomain !== portal.fromDomain) return false;
+      if (!withinPortalReach(portal, sim.pose)) return false;
       const currentScope = loader.getSpatialScopeAt(portal.fromDomain, sim.pose.east, sim.pose.north, sim.pose.height);
       const anchorScope = loader.getSpatialScopeAt(portal.fromDomain, portal.sourceAnchor.east,
         portal.sourceAnchor.north, portal.sourceAnchor.height ?? sim.pose.height);
@@ -816,9 +827,7 @@ async function main(): Promise<void> {
       }
       if (certifiedPortalFoot(portal.fromDomain, { ...sim.pose, ...currentScope }) === undefined) return false;
       if (certifiedPortalFoot(portal.fromDomain, portal.sourceAnchor) === undefined) return false;
-      const dh = portal.sourceAnchor.height === undefined ? 0 : sim.pose.height - portal.sourceAnchor.height;
-      return Math.hypot(sim.pose.east - portal.sourceAnchor.east,
-        sim.pose.north - portal.sourceAnchor.north, dh) <= portal.radius;
+      return true; // the unchanged inclusive reach predicate was checked first
     };
     const poolBedReady=(lease?:PreparedWorkset)=>certifyFirstFallBed(firstFallOwner,support,f=>certifiedPortalFoot(f.domainId,f)!==undefined,lease);
     const protectedTargetReady=(kind:string|undefined,domain:string,foot:DomainPortalBinding['targetFoot'],lease:PreparedWorkset)=>{
@@ -1152,7 +1161,7 @@ async function main(): Promise<void> {
       zodiacTiger.sync(zodiacView,legacyFinal&&loader.getSlot('mirror-lake-core')?.state==='mounted',zodiacDropReady,pose,state.townEnvironment?.phase==='nightfall'||state.townEnvironment?.phase==='deep-night',presence.townEnvironment?.epochMs??0);
       const zodiac=canInteract?eligibleZodiac():undefined;
       const winch=canInteract?eligibleWinch():undefined;
-      if(shaftWinch){shaftWinch.hidden=!winch;shaftWinch.textContent=winch?'长按 E / 按住绞盘 · '+Math.floor(winch.turns*100/3)+'%':'';}
+      if(shaftWinch){const label=winch?'长按 E / 按住绞盘 · '+Math.floor(winch.turns*100/3)+'%':'';if(shaftWinch.hidden!==!winch)shaftWinch.hidden=!winch;if(shaftWinch.textContent!==label)shaftWinch.textContent=label;}
       if(!winch||!input.state.active)stopWinch();
       state.nearbyInteraction = canInteract && presence.currentDomain === 'town'
         ? findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height) : null;
@@ -1160,10 +1169,12 @@ async function main(): Promise<void> {
         const portal = canInteract ? findReadyDomainPortal(loader.getPortals(presence.currentDomain),
           presence.currentDomain, portalSourceStillReady) : undefined;
         const arrival=eligibleProtectedArrival(),departure=canInteract?eligibleUndergroundDeparture():undefined;
-        sceneInteract.hidden = !arrival && !departure && !portal && !zodiac && !state.nearbyInteraction;
-        sceneInteract.textContent = arrival ? 'E · 确认受理抵达 ' + arrival.targetDomain :
+        const hide = !arrival && !departure && !portal && !zodiac && !state.nearbyInteraction;
+        if(sceneInteract.hidden!==hide)sceneInteract.hidden=hide;
+        const label = arrival ? 'E · 确认受理抵达 ' + arrival.targetDomain :
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
           portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
+        if(sceneInteract.textContent!==label)sceneInteract.textContent=label;
       }
       if(tripHud&&tripLabel&&tripProgress){
         const presentation=worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!document.hidden?presence.undergroundProtectedTrip:undefined;

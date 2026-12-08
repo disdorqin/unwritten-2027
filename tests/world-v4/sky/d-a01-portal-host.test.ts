@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { exactPortalLanding, hostGroundingMode, resolveHostGrounding, findReadyDomainPortal, requestPreparedPortalTransfer, retainCurrentPortalLease, type DomainPortalBinding } from '../../../src/client/engine/world/domain-portal-transfer';
+import { exactPortalLanding, hostGroundingMode, resolveHostGrounding, findReadyDomainPortal, withinPortalReach, requestPreparedPortalTransfer, retainCurrentPortalLease, type DomainPortalBinding } from '../../../src/client/engine/world/domain-portal-transfer';
 import { DomainTransitionWorksets } from '../../../src/client/engine/world/domain-transition-worksets';
 
 const portal: DomainPortalBinding = { portalId: 'original-summit-sky', fromDomain: 'summit', toDomain: 'sky',
@@ -12,6 +12,21 @@ test('E/touch offers only the unique reachable authored portal', () => {
   assert.equal(findReadyDomainPortal([portal], 'summit', () => false), undefined);
   assert.equal(findReadyDomainPortal([portal, {...portal, portalId: 'duplicate'}], 'summit', () => true), undefined);
   assert.equal(findReadyDomainPortal([{...portal, targetFoot: {east: 1, north: 1}}], 'summit', () => true), undefined);
+});
+test('cheap portal reach rejects remote and wrong-height feet before S, preserves inclusive boundary',()=>{
+  const {east,north,height}=portal.sourceAnchor;
+  const h=height!;
+  for(const d of [0,.2,1.99,2,2.01,20,1000]){
+    for(const dy of [0,.2,2,3]){
+      const p={east:east+d,north,height:h+dy};
+      assert.equal(withinPortalReach(portal,p),Math.hypot(p.east-east,p.north-north,p.height-h)<=portal.radius);
+    }
+  }
+  assert.equal(withinPortalReach(portal,{east,north,height:h+2}),true);
+  assert.equal(withinPortalReach(portal,{east,north,height:h+2.001}),false);
+  assert.equal(withinPortalReach(portal,{east,north}),false);
+  assert.equal(withinPortalReach(portal,{east:NaN,north,height:h}),false);
+  assert.equal(withinPortalReach({...portal,radius:Infinity},{east,north,height:h}),false);
 });
 test('landing requires exact floor and body clearance, never another level', () => {
   const sample = (topH: number) => (h: number, d: number) => {

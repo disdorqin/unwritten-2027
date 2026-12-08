@@ -26,6 +26,15 @@ function matchesPortalSourceScope(current: DomainFoot2D, anchor: DomainFoot2D): 
     && (anchor.layerId === undefined || current.layerId === anchor.layerId);
 }
 
+/** Cheap conservative rejection before touching the indexed scene or S.
+ * Exactly the original 3D reach predicate, inclusive at the radius boundary.
+ * No spatial-scope, floor, body or authority check may be cached by this. */
+export function withinPortalReach(portal: DomainPortalBinding, foot: DomainFoot2D): boolean {
+  if (!finiteFoot(foot) || !finiteFoot(portal.sourceAnchor) || !Number.isFinite(portal.radius) || portal.radius <= 0) return false;
+  const dh = portal.sourceAnchor.height === undefined ? 0 : (foot.height ?? NaN) - portal.sourceAnchor.height;
+  return Math.hypot(foot.east - portal.sourceAnchor.east, foot.north - portal.sourceAnchor.north, dh) <= portal.radius;
+}
+
 /** Only an unambiguous, currently reachable authored portal is offered to
  * keyboard/touch. Overlapping entries are not resolved by array order. */
 export function findReadyDomainPortal(portals: readonly DomainPortalBinding[],
