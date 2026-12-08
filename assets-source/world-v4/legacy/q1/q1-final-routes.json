@@ -1,0 +1,797 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "Q1 source and route adapter closure at frozen C/D review baselines. Code-wired does not imply accepted production traversal.",
+  "revisions": {
+    "q1": "c71d1549a3034087df9352ad4adb532ecdde3fa6",
+    "c": "30e312f2d0b49a6a96cca14ced9ba67545bcc7fb",
+    "d": "5f3b6ed5fe20eec006ae4f6e9e560e9742e121cd",
+    "directive": "212aba2d3c27d24d9bf78353dc3f85eb902804ca"
+  },
+  "license": {
+    "kind": "project-original",
+    "file": "LICENSE",
+    "sha256LF": "4347806d35c6ad16b24bc6dd141fc601a9f0b63cdcc7fdd4a21fccd0590dd9c5"
+  },
+  "sources": {
+    "release": {
+      "path": "tools/start-town-mounted-release.ts",
+      "blob": "60f26a08a6b75561a7d956faaaf3c5cf9654a033",
+      "sha256LF": "8ca83c8b29bbbcd1ad26f633dd70bef5dde987480951d5f318cf4a1a9fa04bbe",
+      "line": 19,
+      "needle": "const mounted=await createGoalBMountedPolicy(context);",
+      "pinnedBlobs": {
+        "q1": "60f26a08a6b75561a7d956faaaf3c5cf9654a033",
+        "c": "60f26a08a6b75561a7d956faaaf3c5cf9654a033",
+        "d": "60f26a08a6b75561a7d956faaaf3c5cf9654a033"
+      },
+      "pinnedLines": {
+        "q1": 19,
+        "c": 19,
+        "d": 19
+      },
+      "sameSourceAtCD": true
+    },
+    "policy": {
+      "path": "tools/voxel-tavern/town-blockout/goal-b-mounted-policy.ts",
+      "blob": "8d35968725fd748b4ebab98911170c7ef5887b05",
+      "sha256LF": "be97eea0eb53ec3690dd9f076937a891c54fb71ccf8ca2f02f5983ce017197d6",
+      "line": 9,
+      "needle": "const base=await createMountedPresenceCablePolicy(context);",
+      "pinnedBlobs": {
+        "q1": "8d35968725fd748b4ebab98911170c7ef5887b05",
+        "c": "8d35968725fd748b4ebab98911170c7ef5887b05",
+        "d": "8d35968725fd748b4ebab98911170c7ef5887b05"
+      },
+      "pinnedLines": {
+        "q1": 9,
+        "c": 9,
+        "d": 9
+      },
+      "sameSourceAtCD": true
+    },
+    "flightFactory": {
+      "path": "tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts",
+      "blob": "2bc341d53def01d5371dd82806475e323178bb47",
+      "sha256LF": "f4f612c499ec7b48625e8b9e4339b0c58dcdb95d145d26d095a23404b6c91780",
+      "line": 428,
+      "needle": "(tx,fuelSeconds)=>createGoalBMountedFlightRuntime(aircraft,createGoalBInventoryFlightHost",
+      "pinnedBlobs": {
+        "q1": "2bc341d53def01d5371dd82806475e323178bb47",
+        "c": "2bc341d53def01d5371dd82806475e323178bb47",
+        "d": "2bc341d53def01d5371dd82806475e323178bb47"
+      },
+      "pinnedLines": {
+        "q1": 428,
+        "c": 428,
+        "d": 428
+      },
+      "sameSourceAtCD": true
+    },
+    "flightMountGuard": {
+      "path": "tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts",
+      "blob": "2bc341d53def01d5371dd82806475e323178bb47",
+      "sha256LF": "f4f612c499ec7b48625e8b9e4339b0c58dcdb95d145d26d095a23404b6c91780",
+      "line": 427,
+      "needle": "const createFlightRuntime:MountedFlightFactory|undefined=inventory&&aircraft?.certificate.ok&&aircraft.assemblySupported?",
+      "pinnedBlobs": {
+        "q1": "2bc341d53def01d5371dd82806475e323178bb47",
+        "c": "2bc341d53def01d5371dd82806475e323178bb47",
+        "d": "2bc341d53def01d5371dd82806475e323178bb47"
+      },
+      "pinnedLines": {
+        "q1": 427,
+        "c": 427,
+        "d": 427
+      },
+      "sameSourceAtCD": true
+    },
+    "boot": {
+      "path": "src/presence/start.ts",
+      "blob": "905512068521b731ff045d282b6a76501f6f75d0",
+      "sha256LF": "aa49c9b624a807e245c01868f4e5af89e5a76a0c3f74325f670d4e327dd7dd8c",
+      "line": 163,
+      "needle": "const flightFactory=undergroundInventory&&cablePolicy?.createFlightRuntime;",
+      "pinnedBlobs": {
+        "q1": "905512068521b731ff045d282b6a76501f6f75d0",
+        "c": "905512068521b731ff045d282b6a76501f6f75d0",
+        "d": "905512068521b731ff045d282b6a76501f6f75d0"
+      },
+      "pinnedLines": {
+        "q1": 163,
+        "c": 163,
+        "d": 163
+      },
+      "sameSourceAtCD": true
+    },
+    "server": {
+      "path": "src/presence/server.ts",
+      "blob": "fab0f51ff423415f38bc320581bdd01905bf0908",
+      "sha256LF": "10dd980aaecad4c0a2b14298ee80a51ca207f746be7db66e67c36d428b591f42",
+      "line": 627,
+      "needle": "const mountedFlight=flightOptions&&flightLedger&&flightOptions.create({",
+      "pinnedBlobs": {
+        "q1": "fab0f51ff423415f38bc320581bdd01905bf0908",
+        "c": "fab0f51ff423415f38bc320581bdd01905bf0908",
+        "d": "6ec53fb50f5f325a5dd3069551113302be1fb553"
+      },
+      "pinnedLines": {
+        "q1": 627,
+        "c": 627,
+        "d": 634
+      },
+      "sameSourceAtCD": false
+    },
+    "flight": {
+      "path": "tools/voxel-tavern/town-blockout/goal-b-mounted-flight-runtime.ts",
+      "blob": "64bcb7cf64c45db95b8e2367fbc496eb8f6ff4eb",
+      "sha256LF": "63dfba01b60666d51f02f1f8e6e9151ce715fe71ea284afe2168f87d7ff22570",
+      "line": 36,
+      "needle": "export function createGoalBMountedFlightRuntime(",
+      "pinnedBlobs": {
+        "q1": "64bcb7cf64c45db95b8e2367fbc496eb8f6ff4eb",
+        "c": "64bcb7cf64c45db95b8e2367fbc496eb8f6ff4eb",
+        "d": "64bcb7cf64c45db95b8e2367fbc496eb8f6ff4eb"
+      },
+      "pinnedLines": {
+        "q1": 36,
+        "c": 36,
+        "d": 36
+      },
+      "sameSourceAtCD": true
+    },
+    "transaction": {
+      "path": "tools/voxel-tavern/town-blockout/goal-b-mounted-flight-runtime.ts",
+      "blob": "64bcb7cf64c45db95b8e2367fbc496eb8f6ff4eb",
+      "sha256LF": "63dfba01b60666d51f02f1f8e6e9151ce715fe71ea284afe2168f87d7ff22570",
+      "line": 69,
+      "needle": "return host.commitFlight(id,previous,",
+      "pinnedBlobs": {
+        "q1": "64bcb7cf64c45db95b8e2367fbc496eb8f6ff4eb",
+        "c": "64bcb7cf64c45db95b8e2367fbc496eb8f6ff4eb",
+        "d": "64bcb7cf64c45db95b8e2367fbc496eb8f6ff4eb"
+      },
+      "pinnedLines": {
+        "q1": 69,
+        "c": 69,
+        "d": 69
+      },
+      "sameSourceAtCD": true
+    },
+    "flightLanding": {
+      "path": "tools/voxel-tavern/town-blockout/goal-b-mounted-aircraft-world.ts",
+      "blob": "8b7f2abb56194b3b1c20157d1c01e3f453b30475",
+      "sha256LF": "3afe498a38210f572bd118bcf88ad09fdc58a1016e65185e4c616dc3c055ad04",
+      "line": 71,
+      "needle": "function landing(point:AircraftPoint){",
+      "pinnedBlobs": {
+        "q1": "8b7f2abb56194b3b1c20157d1c01e3f453b30475",
+        "c": "8b7f2abb56194b3b1c20157d1c01e3f453b30475",
+        "d": "8b7f2abb56194b3b1c20157d1c01e3f453b30475"
+      },
+      "pinnedLines": {
+        "q1": 71,
+        "c": 71,
+        "d": 71
+      },
+      "sameSourceAtCD": true
+    },
+    "sky": {
+      "path": "tools/voxel-tavern/town-blockout/mounted-presence-sky.ts",
+      "blob": "2fdbd6f177e629025aed7b61c70ab787ecbe1de2",
+      "sha256LF": "55853e0e60e4f0aa239e21879112718861f43ee1404b57029e83a0f93251fafc",
+      "line": 47,
+      "needle": "const candidate=mountSkyCityHost(root,skyCityApproachSite);",
+      "pinnedBlobs": {
+        "q1": "2fdbd6f177e629025aed7b61c70ab787ecbe1de2",
+        "c": "2fdbd6f177e629025aed7b61c70ab787ecbe1de2",
+        "d": "2fdbd6f177e629025aed7b61c70ab787ecbe1de2"
+      },
+      "pinnedLines": {
+        "q1": 47,
+        "c": 47,
+        "d": 47
+      },
+      "sameSourceAtCD": true
+    },
+    "viewerSky": {
+      "path": "tools/voxel-tavern/town-blockout/viewer.ts",
+      "blob": "336dd2863be02f6ce7189e27cd9bb76857069a57",
+      "sha256LF": "d2bc9a9a6d53a1d081695220159de32936e100a4de3c16b7237f2516cda7a9f0",
+      "line": 721,
+      "needle": "mountSkyCityHost(skyCityScene,skyCityApproachSite)",
+      "pinnedBlobs": {
+        "q1": "336dd2863be02f6ce7189e27cd9bb76857069a57",
+        "c": "336dd2863be02f6ce7189e27cd9bb76857069a57",
+        "d": "336dd2863be02f6ce7189e27cd9bb76857069a57"
+      },
+      "pinnedLines": {
+        "q1": 721,
+        "c": 721,
+        "d": 721
+      },
+      "sameSourceAtCD": true
+    },
+    "skyLanding": {
+      "path": "tools/voxel-tavern/town-blockout/mounted-presence-sky.ts",
+      "blob": "2fdbd6f177e629025aed7b61c70ab787ecbe1de2",
+      "sha256LF": "55853e0e60e4f0aa239e21879112718861f43ee1404b57029e83a0f93251fafc",
+      "line": 60,
+      "needle": "function landingFoot(point:AircraftPoint){",
+      "pinnedBlobs": {
+        "q1": "2fdbd6f177e629025aed7b61c70ab787ecbe1de2",
+        "c": "2fdbd6f177e629025aed7b61c70ab787ecbe1de2",
+        "d": "2fdbd6f177e629025aed7b61c70ab787ecbe1de2"
+      },
+      "pinnedLines": {
+        "q1": 60,
+        "c": 60,
+        "d": 60
+      },
+      "sameSourceAtCD": true
+    },
+    "skyDeparture": {
+      "path": "tools/voxel-tavern/town-blockout/mounted-presence-sky.ts",
+      "blob": "2fdbd6f177e629025aed7b61c70ab787ecbe1de2",
+      "sha256LF": "55853e0e60e4f0aa239e21879112718861f43ee1404b57029e83a0f93251fafc",
+      "line": 84,
+      "needle": "function wingDeparture(){",
+      "pinnedBlobs": {
+        "q1": "2fdbd6f177e629025aed7b61c70ab787ecbe1de2",
+        "c": "2fdbd6f177e629025aed7b61c70ab787ecbe1de2",
+        "d": "2fdbd6f177e629025aed7b61c70ab787ecbe1de2"
+      },
+      "pinnedLines": {
+        "q1": 84,
+        "c": 84,
+        "d": 84
+      },
+      "sameSourceAtCD": true
+    },
+    "skyWing": {
+      "path": "tools/voxel-tavern/town-blockout/goal-b-sky-wing-runtime.ts",
+      "blob": "4a3b8f19e40940b9b40e6ea69a2b9f9f3af2f474",
+      "sha256LF": "ffeaee03deb4676eb5131d5610c5ede213e065447953e0f9f65fcbffdbd75afe",
+      "line": 15,
+      "needle": "export function createGoalBSkyWingRuntime(",
+      "pinnedBlobs": {
+        "q1": "4a3b8f19e40940b9b40e6ea69a2b9f9f3af2f474",
+        "c": "4a3b8f19e40940b9b40e6ea69a2b9f9f3af2f474",
+        "d": "4a3b8f19e40940b9b40e6ea69a2b9f9f3af2f474"
+      },
+      "pinnedLines": {
+        "q1": 15,
+        "c": 15,
+        "d": 15
+      },
+      "sameSourceAtCD": true
+    },
+    "skyWingLanding": {
+      "path": "tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts",
+      "blob": "2bc341d53def01d5371dd82806475e323178bb47",
+      "sha256LF": "f4f612c499ec7b48625e8b9e4339b0c58dcdb95d145d26d095a23404b6c91780",
+      "line": 432,
+      "needle": "if(!f||f.kind==='water'||Math.abs(p.height-f.height)>.03)return;",
+      "pinnedBlobs": {
+        "q1": "2bc341d53def01d5371dd82806475e323178bb47",
+        "c": "2bc341d53def01d5371dd82806475e323178bb47",
+        "d": "2bc341d53def01d5371dd82806475e323178bb47"
+      },
+      "pinnedLines": {
+        "q1": 432,
+        "c": 432,
+        "d": 432
+      },
+      "sameSourceAtCD": true
+    },
+    "runway": {
+      "path": "tools/voxel-tavern/town-blockout/town-za22-cloud-route.ts",
+      "blob": "f4999322770c2cf03d9b157c3441646f5dd1261f",
+      "sha256LF": "97138c9ae5a3bf984e1d35e7aa0d0b585d1e8696535ca0e5d5b8ffa05821833b",
+      "line": 34,
+      "needle": "export const za22CloudRunway = { start: 310.5, end: 351.5, north: 662, width: 4.4 };",
+      "pinnedBlobs": {
+        "q1": "f4999322770c2cf03d9b157c3441646f5dd1261f",
+        "c": "f4999322770c2cf03d9b157c3441646f5dd1261f",
+        "d": "f4999322770c2cf03d9b157c3441646f5dd1261f"
+      },
+      "pinnedLines": {
+        "q1": 34,
+        "c": 34,
+        "d": 34
+      },
+      "sameSourceAtCD": true
+    },
+    "assembly": {
+      "path": "tools/voxel-tavern/town-blockout/town-d-r30-cloud-terrace.ts",
+      "blob": "7dd1188aa12c1159232b8e7c76fd0fe47c6c2595",
+      "sha256LF": "e079f06ae077861f28efb14162ef2b2123bcff6ac7e007edfcecc93f8628447d",
+      "line": 15,
+      "needle": "terminal:cloudTerminal,assembly:{east:324,north:657,height:347}",
+      "pinnedBlobs": {
+        "q1": "7dd1188aa12c1159232b8e7c76fd0fe47c6c2595",
+        "c": "7dd1188aa12c1159232b8e7c76fd0fe47c6c2595",
+        "d": "7dd1188aa12c1159232b8e7c76fd0fe47c6c2595"
+      },
+      "pinnedLines": {
+        "q1": 15,
+        "c": 15,
+        "d": 15
+      },
+      "sameSourceAtCD": true
+    },
+    "landingLane": {
+      "path": "tools/voxel-tavern/town-blockout/sky-city-approach.ts",
+      "blob": "8621f08e0131c90a370179ac35c9362bda10f282",
+      "sha256LF": "7e7c35b526df55b9bebec9ee6fc9290e17998635bfca8bb4d1c1a424fc1e0e3e",
+      "line": 11,
+      "needle": "export const skyCityLandingLane = Object.freeze({ xMin: -16.65, xMax: -11.35, zMin: 16, zMax: 52 });",
+      "pinnedBlobs": {
+        "q1": "8621f08e0131c90a370179ac35c9362bda10f282",
+        "c": "8621f08e0131c90a370179ac35c9362bda10f282",
+        "d": "8621f08e0131c90a370179ac35c9362bda10f282"
+      },
+      "pinnedLines": {
+        "q1": 11,
+        "c": 11,
+        "d": 11
+      },
+      "sameSourceAtCD": true
+    },
+    "southRoad": {
+      "path": "tools/voxel-tavern/town-blockout/town-a32-south-installer.ts",
+      "blob": "717a8634071b6e3e20a68fe32f3e3f0685c49ba2",
+      "sha256LF": "91df097c956ec153c52c7c74ca1583f2db38cd462c1bccc721eed799ac38f20d",
+      "line": 26,
+      "needle": "intervalComplete:true,connected:false",
+      "pinnedBlobs": {
+        "q1": "717a8634071b6e3e20a68fe32f3e3f0685c49ba2",
+        "c": "717a8634071b6e3e20a68fe32f3e3f0685c49ba2",
+        "d": "717a8634071b6e3e20a68fe32f3e3f0685c49ba2"
+      },
+      "pinnedLines": {
+        "q1": 26,
+        "c": 26,
+        "d": 26
+      },
+      "sameSourceAtCD": true
+    },
+    "publicCable": {
+      "path": "tools/voxel-tavern/town-blockout/town-a31-public-summit.ts",
+      "blob": "e52c0eff5c16788f3dc516d5d02dd75f994b7ee4",
+      "sha256LF": "a21694d53f744ef95d567d6c3e1e666a9388d7e1870b83b22ea37584ca8d0403",
+      "line": 83,
+      "needle": "if(input.cableAuthority){",
+      "pinnedBlobs": {
+        "q1": "e52c0eff5c16788f3dc516d5d02dd75f994b7ee4",
+        "c": "e52c0eff5c16788f3dc516d5d02dd75f994b7ee4",
+        "d": "e52c0eff5c16788f3dc516d5d02dd75f994b7ee4"
+      },
+      "pinnedLines": {
+        "q1": 83,
+        "c": 83,
+        "d": 83
+      },
+      "sameSourceAtCD": true
+    },
+    "frontCable": {
+      "path": "tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts",
+      "blob": "2bc341d53def01d5371dd82806475e323178bb47",
+      "sha256LF": "f4f612c499ec7b48625e8b9e4339b0c58dcdb95d145d26d095a23404b6c91780",
+      "line": 150,
+      "needle": "if(f)lines[1]={domain:'town'",
+      "pinnedBlobs": {
+        "q1": "2bc341d53def01d5371dd82806475e323178bb47",
+        "c": "2bc341d53def01d5371dd82806475e323178bb47",
+        "d": "2bc341d53def01d5371dd82806475e323178bb47"
+      },
+      "pinnedLines": {
+        "q1": 150,
+        "c": 150,
+        "d": 150
+      },
+      "sameSourceAtCD": true
+    },
+    "upperCable": {
+      "path": "tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts",
+      "blob": "2bc341d53def01d5371dd82806475e323178bb47",
+      "sha256LF": "f4f612c499ec7b48625e8b9e4339b0c58dcdb95d145d26d095a23404b6c91780",
+      "line": 151,
+      "needle": "if(upper)lines[2]={domain:'summit'",
+      "pinnedBlobs": {
+        "q1": "2bc341d53def01d5371dd82806475e323178bb47",
+        "c": "2bc341d53def01d5371dd82806475e323178bb47",
+        "d": "2bc341d53def01d5371dd82806475e323178bb47"
+      },
+      "pinnedLines": {
+        "q1": 151,
+        "c": 151,
+        "d": 151
+      },
+      "sameSourceAtCD": true
+    },
+    "cableExit": {
+      "path": "src/presence/mounted-cable-policy.ts",
+      "blob": "b9500668f59a483b75632a68c509ddaac2bff5a2",
+      "sha256LF": "ce9618e486e9ae3415491ed70bc8b152ba228725f54d86cb27a75c5333efcfd1",
+      "line": 87,
+      "needle": "reject('not-at-clear-dock')",
+      "pinnedBlobs": {
+        "q1": "b9500668f59a483b75632a68c509ddaac2bff5a2",
+        "c": "b9500668f59a483b75632a68c509ddaac2bff5a2",
+        "d": "714d86a8b1ad9dfa8008887fc529d3ec1fe58165"
+      },
+      "pinnedLines": {
+        "q1": 87,
+        "c": 87,
+        "d": 88
+      },
+      "sameSourceAtCD": false
+    },
+    "practiceSurvey": {
+      "path": "tools/voxel-tavern/town-blockout/town-d2-r30-summit-facilities.ts",
+      "blob": "e8863e31522f3692920eb66cadf71abd9cbd7e46",
+      "sha256LF": "c94d5ee1fb8b905ed03e03d2890fcea606f6df8e729a7df7770c4a3aeef942ca",
+      "line": 706,
+      "needle": "const target = launch ? surveySummitGlidePracticeTarget(launch, heightAt) : undefined;",
+      "pinnedBlobs": {
+        "q1": "e8863e31522f3692920eb66cadf71abd9cbd7e46",
+        "c": "e8863e31522f3692920eb66cadf71abd9cbd7e46",
+        "d": "e8863e31522f3692920eb66cadf71abd9cbd7e46"
+      },
+      "pinnedLines": {
+        "q1": 706,
+        "c": 706,
+        "d": 706
+      },
+      "sameSourceAtCD": true
+    },
+    "practiceMount": {
+      "path": "tools/voxel-tavern/town-blockout/town-d2-r30-summit-facilities.ts",
+      "blob": "e8863e31522f3692920eb66cadf71abd9cbd7e46",
+      "sha256LF": "c94d5ee1fb8b905ed03e03d2890fcea606f6df8e729a7df7770c4a3aeef942ca",
+      "line": 708,
+      "needle": "const visual = mountSummitGlideTargetVisual(group, target);",
+      "pinnedBlobs": {
+        "q1": "e8863e31522f3692920eb66cadf71abd9cbd7e46",
+        "c": "e8863e31522f3692920eb66cadf71abd9cbd7e46",
+        "d": "e8863e31522f3692920eb66cadf71abd9cbd7e46"
+      },
+      "pinnedLines": {
+        "q1": 708,
+        "c": 708,
+        "d": 708
+      },
+      "sameSourceAtCD": true
+    }
+  },
+  "builderResolutions": [
+    {
+      "builder": "createGoalBFlightRuntime",
+      "candidateCallerScope": "isolated-test",
+      "productionResolution": "alternate-existing-owner",
+      "ownerKnown": true,
+      "existingNativeCodeWired": true,
+      "v4HostAcceptance": "pending-D",
+      "productionOwner": "createGoalBMountedFlightRuntime",
+      "productionMount": "createMountedPresenceCablePolicy.createFlightRuntime",
+      "sourceEvidence": [
+        "release",
+        "policy",
+        "flightFactory",
+        "flightMountGuard",
+        "boot",
+        "server",
+        "flight",
+        "transaction"
+      ],
+      "replacementRule": "Use the existing mounted flight factory; never install the isolated createGoalBFlightRuntime as a second flight owner.",
+      "nativePort": "presence.goalBFlight.request",
+      "acceptance": "D owns actual Host installation and accepted inventory/domain CAS."
+    },
+    {
+      "builder": "buildGoalBSkyCityScene",
+      "candidateCallerScope": "isolated-test",
+      "productionResolution": "alternate-existing-owner",
+      "ownerKnown": true,
+      "existingNativeCodeWired": true,
+      "v4HostAcceptance": "pending-D",
+      "productionOwner": "mountSkyCityHost",
+      "productionMount": "createMountedPresenceSky / viewer.skyCityScene",
+      "sourceEvidence": [
+        "sky",
+        "viewerSky",
+        "skyLanding",
+        "skyDeparture"
+      ],
+      "replacementRule": "Use the existing island host and site. Do not mount goal-b-sky-city-candidate alongside the live island.",
+      "nativePort": "presence.requestWorldDomainTransfer",
+      "acceptance": "Accepted sky membership and same-host walking support are required."
+    }
+  ],
+  "routes": [
+    {
+      "id": "summit.hiking",
+      "status": "source-certified-awaiting-host",
+      "frame": {
+        "space": "summit-local ENH",
+        "worldEastOffset": 300,
+        "worldNorthOffset": 676,
+        "heightOffset": 0
+      },
+      "entry": {
+        "east": 300,
+        "north": 669,
+        "height": 347
+      },
+      "approach": {
+        "east": 300,
+        "north": 667.9,
+        "height": 347
+      },
+      "acceptedSide": {
+        "east": 300,
+        "north": 668.1,
+        "height": 347
+      },
+      "forward": {
+        "file": "assets-source/world-v4/legacy/q1/q1-public-summit-route.json",
+        "sha256LF": "d24bda9c352c93c6d98db2770919b2190dc41ce6353dfdfc9129bfc5aab332fc",
+        "pointer": "/hiking/waypoints"
+      },
+      "return": {
+        "kind": "reverse-same-certified-path",
+        "source": {
+          "file": "assets-source/world-v4/legacy/q1/q1-public-summit-route.json",
+          "sha256LF": "d24bda9c352c93c6d98db2770919b2190dc41ce6353dfdfc9129bfc5aab332fc",
+          "pointer": "/hiking/waypoints"
+        }
+      },
+      "closedUnless": [
+        "original gate/handoff supports accepted foot",
+        "D accepts summit membership and return revision"
+      ],
+      "caveat": "Q1 localTransitions used affirmative callbacks; this is not a real Node passage certificate."
+    },
+    {
+      "id": "summit.south-road",
+      "status": "blocked",
+      "sourceEvidence": [
+        "southRoad"
+      ],
+      "geometry": {
+        "file": "assets-source/world-v4/legacy/q1/q1-public-summit-route.json",
+        "sha256LF": "d24bda9c352c93c6d98db2770919b2190dc41ce6353dfdfc9129bfc5aab332fc",
+        "pointer": "/southRoad"
+      },
+      "entry": null,
+      "return": null,
+      "closedUnless": [
+        "C/D certify both road joints against the final mounted support and body sweep"
+      ],
+      "reason": "The original interval is complete but connected=false. Boundary earthwork profiles are not accepted exits."
+    },
+    {
+      "id": "cable.front",
+      "status": "conditional-native-owner",
+      "frame": "world ENH; Presence converts accepted domain-local foot",
+      "domain": "town",
+      "line": 1,
+      "sourceEvidence": [
+        "frontCable",
+        "cableExit"
+      ],
+      "nativePort": "cableController.requestRideAction",
+      "entry": {
+        "provider": "lines[1].board(acceptedFoot,cabin)"
+      },
+      "return": {
+        "provider": "lines[1].exit(cabin)",
+        "support": "lines[1].supported(landing)"
+      },
+      "closedUnless": [
+        "installed line certified",
+        "durable epoch matches",
+        "actual open dock and supported foot",
+        "server accepts current ride/domain revision"
+      ]
+    },
+    {
+      "id": "cable.summit",
+      "status": "conditional-native-owner",
+      "frame": "summit-local ENH transformed by world offset (300,676,0)",
+      "domain": "summit",
+      "line": 2,
+      "sourceEvidence": [
+        "publicCable",
+        "upperCable",
+        "cableExit"
+      ],
+      "entry": {
+        "provider": "upper.service.board(local(acceptedFoot),cabin)"
+      },
+      "return": {
+        "provider": "world(upper.service.exit(cabin))",
+        "support": "rearSupport(landing)"
+      },
+      "sourceProbe": {
+        "file": "assets-source/world-v4/legacy/q1/q1-public-summit-route.json",
+        "sha256LF": "d24bda9c352c93c6d98db2770919b2190dc41ce6353dfdfc9129bfc5aab332fc",
+        "pointer": "/cable"
+      },
+      "closedUnless": [
+        "input.cableAuthority installed",
+        "rear.cableState().boardable and upper.service.physical",
+        "durable epoch and accepted ride revision",
+        "clear supported dock"
+      ],
+      "caveat": "Q1 authority-free public route probe reports installed=false; it does not disprove the separately authority-mounted cable owner."
+    },
+    {
+      "id": "summit.practice-glide",
+      "status": "blocked",
+      "sourceEvidence": [
+        "practiceSurvey",
+        "practiceMount"
+      ],
+      "frame": "summit-local ENH",
+      "entry": {
+        "file": "assets-source/world-v4/legacy/q1/q1-underground-geometry.json",
+        "sha256LF": "a448be980a89e6647036f0d09c23594ffa5e21375aa35ca60a393c7c4e464fa4",
+        "pointer": "/registration/windGround"
+      },
+      "return": null,
+      "landing": null,
+      "registration": {
+        "file": "assets-source/world-v4/legacy/q1/q1-underground-geometry.json",
+        "sha256LF": "a448be980a89e6647036f0d09c23594ffa5e21375aa35ca60a393c7c4e464fa4",
+        "pointer": "/registration"
+      },
+      "closedUnless": [
+        "native survey returns a real supported touchdown and D accepts its flight/return owner"
+      ],
+      "reason": "Native target=null; neutral trace exits the source terrain and has no touchdown. Sky-wing return is a different route and cannot substitute for this target."
+    },
+    {
+      "id": "goalB.flight",
+      "status": "conditional-native-owner",
+      "frame": "world ENH",
+      "domain": "mountain",
+      "sourceEvidence": [
+        "flightFactory",
+        "boot",
+        "server",
+        "flightLanding",
+        "skyLanding",
+        "runway",
+        "assembly",
+        "landingLane"
+      ],
+      "nativePort": "presence.goalBFlight.request",
+      "entry": {
+        "provider": "surveyMountedStarport(front).runway.start",
+        "east": 310.5,
+        "north": 662,
+        "height": 347
+      },
+      "assembly": {
+        "east": 324,
+        "north": 657,
+        "height": 347
+      },
+      "landing": {
+        "provider": "createMountedPresenceSky.landingFoot",
+        "frame": "island-local XYZ",
+        "x": [
+          -16.65,
+          -11.35
+        ],
+        "z": [
+          16,
+          52
+        ],
+        "height": "actual host roof support ±0.025m"
+      },
+      "return": {
+        "provider": "createGoalBMountedAircraftWorld.landing",
+        "domain": "mountain",
+        "condition": "original cloud terrace supported foot and unblocked body; recovery uses original runway.start"
+      },
+      "closedUnless": [
+        "inventory exists and real runway certificate is valid",
+        "accepted three fitted parts, ignition and positive fuel",
+        "fresh authenticated mountain context and domain revision",
+        "real roof touchdown with no recovery plus canEnterSky before sole world-transfer CAS"
+      ]
+    },
+    {
+      "id": "goalB.sky-wing-return",
+      "status": "conditional-native-owner",
+      "frame": "world ENH",
+      "domain": "sky",
+      "sourceEvidence": [
+        "skyDeparture",
+        "skyWing",
+        "skyWingLanding"
+      ],
+      "nativePort": "presence.goalBSkyWing.request",
+      "entry": {
+        "provider": "createMountedPresenceSky.wingDeparture()",
+        "rule": "last supported foot at actual south perimeter opening; no hardcoded off-island departure"
+      },
+      "landing": {
+        "provider": "mountedPresenceCablePolicy.createSkyWingRuntime.landing",
+        "domains": [
+          "town",
+          "mountain",
+          "west",
+          "summit"
+        ],
+        "rule": "non-water surface within 0.03m and final supportsStep(domain,foot,foot,0)"
+      },
+      "return": {
+        "kind": "server-derived-landed-checkpoint",
+        "provider": "createGoalBSkyWingRuntime.transfer"
+      },
+      "closedUnless": [
+        "accepted snow-wing claim and fresh sky domain revision",
+        "same-host supported departure within 0.35m",
+        "real contained airspace and collision sweep",
+        "landed checkpoint recomputes supported target before sole membership CAS"
+      ]
+    }
+  ],
+  "remainingAcceptance": [
+    {
+      "owner": "C",
+      "task": "Certify final south-road joint support/body sweep and the real summit practice touchdown without expanding exported assets.",
+      "routes": [
+        "summit.south-road",
+        "summit.practice-glide"
+      ]
+    },
+    {
+      "owner": "D",
+      "task": "Consume these known native owners in the v4 Host; verify actual accepted gate/return, cable service and flight/sky-wing membership transactions in the real game.",
+      "routes": [
+        "summit.hiking",
+        "cable.front",
+        "cable.summit",
+        "goalB.flight",
+        "goalB.sky-wing-return"
+      ]
+    },
+    {
+      "owner": "D",
+      "task": "Keep south-road and practice-glide entry closed until C support and the final accepted landing/return owner both certify them.",
+      "routes": [
+        "summit.south-road",
+        "summit.practice-glide"
+      ]
+    }
+  ],
+  "remoteDifferences": [
+    {
+      "source": "server",
+      "meaning": "D server adds space-mission exclusion and protected underground dispatch; mounted flight factory remains present. D must retain these newer authority guards when wiring v4."
+    },
+    {
+      "source": "cableExit",
+      "meaning": "D mounted-cable-policy changes protected underground runtime composition; original cable exit validation remains present. Never replace D public policy with the Q1 baseline copy."
+    }
+  ],
+  "validation": {
+    "sourceOnly": true,
+    "productionTraversalProven": false,
+    "commands": [
+      "node tools/asset-pipeline/export-legacy/q1/q1-final-routes.mjs",
+      "node --test tests/world-v4/q1/q1-final-routes.test.mjs"
+    ],
+    "ownerChecks": [
+      "D: tests/goal-b-mounted-aircraft-world.test.ts",
+      "D: tests/server/gd-mounted-flight-ws.test.ts",
+      "C/D: actual south-road joints and summit practice touchdown"
+    ]
+  }
+}

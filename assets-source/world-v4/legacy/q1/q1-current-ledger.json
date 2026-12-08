@@ -28,6 +28,14 @@
       "sha256LF": "d24bda9c352c93c6d98db2770919b2190dc41ce6353dfdfc9129bfc5aab332fc"
     },
     {
+      "path": "assets-source/world-v4/legacy/q1/q1-final-routes.json",
+      "sha256LF": "94251a065495301c8f510ec989487835467ecfcab18429aa52ece1045db7521b"
+    },
+    {
+      "path": "assets-source/world-v4/legacy/q1/q1-north-ridge-source-closure.json",
+      "sha256LF": "6578c85226b6db3aa544e7b18e356719b91186c623eb7bb64f93b49568b1c298"
+    },
+    {
       "path": "assets-source/world-v4/legacy/q1/q1-builder-geometry.json",
       "sha256LF": "4a9b0ab37b3c8dd5764ffb2037739d4c131a809e8aebb70ec847bf5ce68a4a1b"
     },
@@ -41,7 +49,7 @@
     },
     {
       "path": "assets-source/world-v4/legacy/q1/activities/q1-native-activity-ports.json",
-      "sha256LF": "1907fad9130a6193233ef2465b7331c22c4e727dcbcb0ae1c35964288a5b3af6"
+      "sha256LF": "77b96da816d6cbb2f98d33a293bc9e7451a38ba27c1539a56a868acbca82b8ce"
     }
   ],
   "counts": {
@@ -90,6 +98,7 @@
         "lod": "load by certified layer registration"
       },
       "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "productionResolution": null,
       "remainingOwner": "C-D-integration"
     },
     {
@@ -121,6 +130,7 @@
         "lod": "near/skyline selected by public route owner"
       },
       "remaining": "Original route and local gate rejection/return captured in q1-public-summit-route.json; C/D must integrate support and authenticated handoff, certify full-player hiking and upper cable ride.",
+      "productionResolution": null,
       "remainingOwner": "C-D-integration"
     },
     {
@@ -158,6 +168,7 @@
         "lod": "two named visual variants in one LOD0 resource"
       },
       "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "productionResolution": null,
       "remainingOwner": "C-D-integration"
     },
     {
@@ -202,6 +213,7 @@
         "lod": "terrain provider owns height at every visual level"
       },
       "remaining": "Original default host routes, closed fences and return signs captured in q1-ridge-route-capture.json; C/D must consume continuous terrain and original obstacles, install transport and certify rear/domain connection.",
+      "productionResolution": null,
       "remainingOwner": "C-D-integration"
     },
     {
@@ -232,8 +244,31 @@
         "state": "authorizeLaunch / commitDisembark; locked, flight, landing-pending, city, recovery",
         "lod": "no GLB LOD"
       },
-      "remaining": "Only a test caller is evidenced for this builder; production source ownership needs D host confirmation.",
-      "remainingOwner": "D-source-confirmation"
+      "remaining": "Production owner resolved to createGoalBMountedFlightRuntime through mounted Presence factory; D must connect its final Host to the existing owner, never mount this test candidate as a second authority.",
+      "productionResolution": {
+        "builder": "createGoalBFlightRuntime",
+        "candidateCallerScope": "isolated-test",
+        "productionResolution": "alternate-existing-owner",
+        "ownerKnown": true,
+        "existingNativeCodeWired": true,
+        "v4HostAcceptance": "pending-D",
+        "productionOwner": "createGoalBMountedFlightRuntime",
+        "productionMount": "createMountedPresenceCablePolicy.createFlightRuntime",
+        "sourceEvidence": [
+          "release",
+          "policy",
+          "flightFactory",
+          "flightMountGuard",
+          "boot",
+          "server",
+          "flight",
+          "transaction"
+        ],
+        "replacementRule": "Use the existing mounted flight factory; never install the isolated createGoalBFlightRuntime as a second flight owner.",
+        "nativePort": "presence.goalBFlight.request",
+        "acceptance": "D owns actual Host installation and accepted inventory/domain CAS."
+      },
+      "remainingOwner": "D-host-integration"
     },
     {
       "symbol": "buildGoalBSkyCityScene",
@@ -263,8 +298,27 @@
         "state": "candidateOnly; host view and station tier",
         "lod": "full tier controls stations"
       },
-      "remaining": "Only a test caller is evidenced for this builder; production source ownership needs D host confirmation.",
-      "remainingOwner": "D-source-confirmation"
+      "remaining": "Production owner resolved to mountSkyCityHost, shared by original viewer and mounted Presence; D must connect its final Host to the existing island and accepted membership.",
+      "productionResolution": {
+        "builder": "buildGoalBSkyCityScene",
+        "candidateCallerScope": "isolated-test",
+        "productionResolution": "alternate-existing-owner",
+        "ownerKnown": true,
+        "existingNativeCodeWired": true,
+        "v4HostAcceptance": "pending-D",
+        "productionOwner": "mountSkyCityHost",
+        "productionMount": "createMountedPresenceSky / viewer.skyCityScene",
+        "sourceEvidence": [
+          "sky",
+          "viewerSky",
+          "skyLanding",
+          "skyDeparture"
+        ],
+        "replacementRule": "Use the existing island host and site. Do not mount goal-b-sky-city-candidate alongside the live island.",
+        "nativePort": "presence.requestWorldDomainTransfer",
+        "acceptance": "Accepted sky membership and same-host walking support are required."
+      },
+      "remainingOwner": "D-host-integration"
     },
     {
       "symbol": "mountPeanutDish",
@@ -301,6 +355,7 @@
         "lod": "inherits tavern near variant"
       },
       "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "productionResolution": null,
       "remainingOwner": "C-D-integration"
     },
     {
@@ -331,8 +386,9 @@
         "state": "instantiate only when surveySummitGlidePracticeTarget returns a target",
         "lod": "target display only"
       },
-      "remaining": "Original flight trace leaves terrain before landing; a legal source landing and target remain unavailable.",
-      "remainingOwner": "Q1-source-reconciliation"
+      "remaining": "Original flight trace leaves terrain before landing; target remains null. C/D must repair and certify the actual landing/return; sky-wing return cannot substitute for the practice target.",
+      "productionResolution": null,
+      "remainingOwner": "C-D-integration"
     },
     {
       "symbol": "mountR30LiftPresentation",
@@ -369,6 +425,7 @@
         "lod": "keep moving cage separate from shaft"
       },
       "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "productionResolution": null,
       "remainingOwner": "C-D-integration"
     },
     {
@@ -406,6 +463,7 @@
         "lod": "one static visual group"
       },
       "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "productionResolution": null,
       "remainingOwner": "C-D-integration"
     },
     {
@@ -448,6 +506,7 @@
         "lod": "share chamber geometry across visibility states"
       },
       "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "productionResolution": null,
       "remainingOwner": "C-D-integration"
     },
     {
@@ -485,6 +544,7 @@
         "lod": "static prop batches; event actors stay independent"
       },
       "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "productionResolution": null,
       "remainingOwner": "C-D-integration"
     },
     {
@@ -527,6 +587,7 @@
         "lod": "keep fitted equipment and indicator state separate"
       },
       "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "productionResolution": null,
       "remainingOwner": "C-D-integration"
     },
     {
@@ -569,6 +630,7 @@
         "lod": "up to 36 instances, independent of quantity authority"
       },
       "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "productionResolution": null,
       "remainingOwner": "C-D-integration"
     },
     {
@@ -606,6 +668,7 @@
         "lod": "bounded 28 x 8 particles"
       },
       "remaining": "C must integrate resource/support data and D must bind accepted host state and original transforms.",
+      "productionResolution": null,
       "remainingOwner": "C-D-integration"
     }
   ],
@@ -1439,7 +1502,7 @@
   ],
   "activityAdapter": {
     "path": "src/client/world-v4/legacy/q1/activity-adapter.ts",
-    "sha256LF": "3e5be813316a91cc67c7febecd42a5d0f89b54875a4c474288bb02844ceef3df"
+    "sha256LF": "2ff1a91f32c0197856c368ef2f94fba14af78567a937683f7f5fdc9a5bc018e4"
   },
   "globalActivityIds": [
     "world.domainTransfer"
@@ -1452,8 +1515,8 @@
     }
   ],
   "externalDependencies": [
-    "C fixed source and sidecar selection for north ridge, using frozen AB evidence",
-    "C/D summit wing-rack duplicate owner selection",
+    "C consumes its fixed north-ridge source/sidecar pair verified in q1-north-ridge-source-closure.json",
+    "D supplies the unique production wing native handle to q1-summit-wing-owner.ts",
     "C resource, collision and streaming integration",
     "D authoritative state, portal, Node/Presence and host integration",
     "C/D six-domain traversal and return acceptance"

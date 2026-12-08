@@ -25,7 +25,9 @@ test('legacy source mounts do not certify 4.0 runtime, gameplay or traversal', (
     for (const state of ['imported', 'mounted', 'traversal', 'authority', 'realAcceptance']) assert.equal(row.states[state], 'not-verified-in-4.0');
   }
   assert.equal(receipt.builders.find(b => b.symbol === 'mountSummitGlideTargetVisual').states.exported, 'not-delivered');
-  assert.equal(receipt.builders.find(b => b.symbol === 'createGoalBFlightRuntime').remainingOwner, 'D-source-confirmation');
+  assert.equal(receipt.builders.find(b => b.symbol === 'createGoalBFlightRuntime').remainingOwner, 'D-host-integration');
+  assert.equal(receipt.builders.find(b => b.symbol === 'createGoalBFlightRuntime').productionResolution.productionOwner, 'createGoalBMountedFlightRuntime');
+  assert.equal(receipt.builders.find(b => b.symbol === 'buildGoalBSkyCityScene').productionResolution.productionOwner, 'mountSkyCityHost');
   assert.equal(receipt.builders.find(b => b.symbol === 'mountProductionRidge').remainingOwner, 'C-D-integration');
   assert(receipt.evidence.some(row => row.path.endsWith('q1-ridge-route-capture.json')));
   assert(receipt.chunks.every(c => c.frozenHistoricalStates));

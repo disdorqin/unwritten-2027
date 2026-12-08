@@ -1,5 +1,7 @@
 // Produce a content-addressed index of the Q1 migration candidates.
 import { createHash } from 'node:crypto';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,6 +11,9 @@ const files = {
   currentLedger: 'assets-source/world-v4/legacy/q1/q1-current-ledger.json',
   ridgeRoutes: 'assets-source/world-v4/legacy/q1/q1-ridge-route-capture.json',
   publicSummitRoute: 'assets-source/world-v4/legacy/q1/q1-public-summit-route.json',
+  finalRoutes: 'assets-source/world-v4/legacy/q1/q1-final-routes.json',
+  northRidgeSourceClosure: 'assets-source/world-v4/legacy/q1/q1-north-ridge-source-closure.json',
+  summitWingOwner: 'src/client/world-v4/legacy/q1/q1-summit-wing-owner.ts',
   resourceClosure: 'assets-source/world-v4/legacy/q1/q1-resource-closure.json',
   builderAdapters: 'assets-source/world-v4/legacy/q1/q1-builder-adapters.json',
   builderGeometry: 'assets-source/world-v4/legacy/q1/q1-builder-geometry.json',
@@ -28,21 +33,62 @@ const files = {
 };
 function digest(path) {
   const bytes = readFileSync(resolve(root, path));
-  const normalized = path.endsWith('.glb') ? bytes : Buffer.from(bytes.toString('utf8').replaceAll('\r\n', '\n'));
-  return { path, sha256: createHash('sha256').update(normalized).digest('hex'), bytes: normalized.length };
+  const text = /\.(json|ts|mjs|md|txt)$/i.test(path) || path === 'LICENSE';
+  const normalized = text ? Buffer.from(bytes.toString('utf8').replaceAll('\r\n', '\n')) : bytes;
+  return { path, sha256: createHash('sha256').update(normalized).digest('hex'), bytes: normalized.length,
+    encoding: text ? 'utf8-lf' : 'binary' };
 }
 const geometry = JSON.parse(readFileSync(resolve(root, files.builderGeometry), 'utf8'));
 const underground = JSON.parse(readFileSync(resolve(root, files.undergroundGeometry), 'utf8'));
 const caveVaultTiger = JSON.parse(readFileSync(resolve(root, files.caveVaultTiger), 'utf8'));
+const closure = JSON.parse(readFileSync(resolve(root, files.resourceClosure), 'utf8'));
+const builders = JSON.parse(readFileSync(resolve(root, files.builderAdapters), 'utf8'));
+const north = JSON.parse(readFileSync(resolve(root, files.northRidgeSourceClosure), 'utf8'));
+const northSidecar = Buffer.from(execFileSync('git', ['show', `${north.consumerRevision}:${north.sidecarPath}`], { cwd: root, windowsHide: true }).toString('utf8').replaceAll('\r\n', '\n'));
+assert.equal(createHash('sha256').update(northSidecar).digest('hex'), north.sidecarSha256);
+const inventory = new Map();
+function register(path, licenseId, referencedBy, expectedSha) {
+  const record = digest(path);
+  if (expectedSha) assert.equal(record.sha256, expectedSha, path + ' content changed');
+  const entry = inventory.get(path) ?? { ...record, licenseIds: [], referencedBy: [] };
+  if (!entry.licenseIds.includes(licenseId)) entry.licenseIds.push(licenseId);
+  if (!entry.referencedBy.includes(referencedBy)) entry.referencedBy.push(referencedBy);
+  inventory.set(path, entry);
+}
+for (const [id, asset] of Object.entries(closure.assets)) {
+  for (const lod of asset.lods) {
+    register(lod.path, asset.licenseId, id, lod.sha256);
+    for (const dependency of lod.dependencies) register(dependency.path, asset.licenseId, id, dependency.sha256);
+  }
+  if (asset.collision.path) register(asset.collision.path, asset.licenseId, id, asset.collision.sha256);
+}
+for (const [id, capture] of Object.entries(builders.captures)) register(capture.path, 'project-original', id, capture.sha256);
+for (const key of ['craterCollision', 'forgeCollision']) register(files[key], 'project-original', key);
+for (const input of caveVaultTiger.inputs) register(input.path, 'CC0-1.0', 'cave-source-input', input.sha256);
+for (const [id, asset] of Object.entries({ ...geometry.assets, ...underground.assets, ...caveVaultTiger.assets })) {
+  const licenseIds = asset.licenses?.map(key => caveVaultTiger.licenses[key].id) ?? ['project-original'];
+  for (const licenseId of licenseIds) register(asset.file, licenseId, id, asset.sha256);
+}
+const resourceInventory = [...inventory.values()].sort((a, b) => a.path.localeCompare(b.path));
 const candidate = {
   schemaVersion: 1,
   candidateOnly: true,
   mountAllowed: false,
   status: 'partial',
+  resourceInventory,
+  externallyOwnedResources: [{ owner: 'C', revision: north.consumerRevision, path: north.sidecarPath,
+    sha256: north.sidecarSha256, bytes: northSidecar.length, encoding: 'utf8-lf', licenseIds: [north.licenseId],
+    referencedBy: [north.assetId], sourceClosure: files.northRidgeSourceClosure }],
+  licenses: {
+    MIT: digest('LICENSE'),
+    'project-original': digest('LICENSE'),
+    'CC0-1.0': digest(caveVaultTiger.licenses.cave.path),
+  },
   components: Object.fromEntries(Object.entries(files).map(([key, path]) => [key, digest(path)])),
   visualAssets: Object.fromEntries(Object.entries({ ...geometry.assets, ...underground.assets, ...caveVaultTiger.assets }).map(([key, value]) => [key, digest(value.file)])),
-  pending: ['collision owner and precision review', 'remaining builder geometry and host integration',
-    'authoritative activity and portal integration', 'six-domain traversal and return acceptance'],
+  pending: ['C actual resource, collision and streaming integration', 'D native wing handle and existing GoalB owner integration',
+    'C/D south-road joints and real practice-glide touchdown/return', 'D authoritative activity, cable and portal integration',
+    'C/D six-domain traversal and return acceptance'],
 };
 const output = 'assets-source/world-v4/legacy/q1/q1-candidate-package.json';
 const expected = JSON.stringify(candidate, null, 2) + '\n';
