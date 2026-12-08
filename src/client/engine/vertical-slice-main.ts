@@ -38,6 +38,7 @@ import { createHostSidecarFetch } from './network/host-sidecar-fetch';
 import {originalSkyWireFoot} from './network/original-sky-wire-foot';
 import {originalOfficeWireFoot} from './network/original-office-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
+import {prepareQ1FormalActivityIntent} from '../world-v4/legacy/q1/activity-adapter';
 import {createZodiacDropVisual} from './interaction/zodiac-drop-visual';
 import {createZodiacOxSite} from './interaction/zodiac-ox-site';
 import {createZodiacOfficeSite} from './interaction/zodiac-office-site';
@@ -745,7 +746,13 @@ async function main(): Promise<void> {
       }
       const zodiac=eligibleZodiac();
       if(zodiac){
-        const queued=presence.requestZodiacAction(zodiac.intent);
+        const {action,id,revision}=zodiac.intent;
+        const intent=action==='prepare'||action==='pickup'
+          ?prepareQ1FormalActivityIntent({semanticId:'zodiac.stone.pickup',operation:action,stone:id,revision})
+          :prepareQ1FormalActivityIntent({semanticId:'zodiac.stone.deposit',operation:action,stone:id,revision});
+        // The Q1 adapter translates only; FormalPresenceClient still re-reads
+        // the current mounted offer and owns authenticated dispatch.
+        const queued=!!intent&&sameZodiacIntent(intent.args[0],zodiac.intent)&&presence.requestZodiacAction(intent.args[0]);
         if(queued)say(state,'星石请求已发送，等待原服务端裁定。');
         return queued;
       }
