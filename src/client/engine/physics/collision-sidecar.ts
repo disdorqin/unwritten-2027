@@ -7,7 +7,7 @@
  */
 import { enBoundsToFootprint, threeBoundsToEn } from '../../../shared/world-v4/coordinates';
 import type { Bounds, Transform } from '../../../shared/world-v4/schema';
-import { createTriangleSurfaceProvider, createTriangleObstacleProvider, type SupportCollider, type Point2, type SupportSurfaceProvider } from './support';
+import { beginTriangleSurfaceProvider, beginTriangleObstacleProvider, type SupportCollider, type Point2, type SupportSurfaceProvider } from './support';
 
 export type CollisionFrame = Readonly<{
   space: 'world' | 'instance-local';
@@ -173,8 +173,8 @@ function transformedBox(box: SupportBounds, frame: CollisionFrame, transform?: T
   return { bounds, polygon: corners };
 }
 
-export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string, transform?: Transform,
-  scope: Readonly<{ domainId?: string; roomId?: string; layerId?: string }> = {}): ResolvedSupport {
+function prepareSupportColliders(sidecar: CollisionSidecar, instanceId: string, transform?: Transform,
+  scope: Readonly<{ domainId?: string; roomId?: string; layerId?: string }> = {}) {
   const convert = (box: SupportBounds, kind: 'floor' | 'block', i: number): SupportCollider => {
     const placed = transformedBox(box, sidecar.frame, transform);
     const footprint = enBoundsToFootprint(placed.bounds);
@@ -196,7 +196,8 @@ export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string
   const floors = sidecar.floors.map((box, i) => convert(box, 'floor', i));
   const blockers: SupportCollider[] = [];
   for (let i = 0; i < sidecar.colliders.length && blockers.length < MAX_BLOCKERS; i++) blockers.push(convert(sidecar.colliders[i], 'block', i));
-  const surfaces = [...(sidecar.surfaces??[]).map(surface=>({surface,obstacle:false})),...(sidecar.obstacles??[]).map(surface=>({surface,obstacle:true}))].map(({surface,obstacle}) => {
+  function* builders(){
+  for(const {surface,obstacle} of [...(sidecar.surfaces??[]).map(surface=>({surface,obstacle:false})),...(sidecar.obstacles??[]).map(surface=>({surface,obstacle:true}))]) {
     if (!scope.domainId) throw new Error(`exact collision surface requires placement domain: ${instanceId}/${surface.id}`);
     const vertices = surface.vertices.map(([a, b, c]) => {
       const p = sidecar.frame.axes === 'THREE' ? [a, -c, b] as const : [a, b, c] as const;
@@ -217,15 +218,42 @@ export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string
         transform.position[2] + v[2] + qw * tz + qx * ty - qy * tx,
       ] as const;
     });
-    return (obstacle?createTriangleObstacleProvider:createTriangleSurfaceProvider)({
+    yield (obstacle?beginTriangleObstacleProvider:beginTriangleSurfaceProvider)({
       id: `${instanceId}:${sidecar.assetId}:${obstacle?'obstacle':'surface'}:${surface.id}`,
       domainId: scope.domainId,
       roomId: surface.roomId ?? scope.roomId,
       layerId: surface.layerId ?? scope.layerId,
       vertices, triangles: surface.triangles,
     });
-  });
-  return { assetId: sidecar.assetId, floors, blockers, surfaces, walkableSurfaceCount: sidecar.surfaces?.length ?? 0, truncated: sidecar.colliders.length > MAX_BLOCKERS };
+  }
+  }
+  return { base:{ assetId: sidecar.assetId, floors, blockers, walkableSurfaceCount: sidecar.surfaces?.length ?? 0, truncated: sidecar.colliders.length > MAX_BLOCKERS },builders:builders() };
+}
+
+export function toSupportColliders(sidecar:CollisionSidecar,instanceId:string,transform?:Transform,scope:Readonly<{domainId?:string;roomId?:string;layerId?:string}>={}):ResolvedSupport{
+ const prepared=prepareSupportColliders(sidecar,instanceId,transform,scope),surfaces:SupportSurfaceProvider[]=[];
+ for(const builder of prepared.builders){builder.step(Math.max(1,builder.remaining));surfaces.push(builder.finish());}
+ return {...prepared.base,surfaces};
+}
+
+/** Prepare exactly the same indexed S off-scene with bounded triangle work
+ * between yields. The caller publishes the result only after all builders
+ * finish; abort never returns a partially indexed surface. */
+export async function toSupportCollidersCooperative(sidecar:CollisionSidecar,instanceId:string,transform:Transform|undefined,scope:Readonly<{domainId?:string;roomId?:string;layerId?:string}>,options:{yieldFrame:()=>Promise<void>;signal?:AbortSignal;maxTriangles?:number}):Promise<ResolvedSupport>{
+ const max=options.maxTriangles??512;
+ if(!Number.isSafeInteger(max)||max<1)throw new RangeError('invalid collision preparation batch');
+ options.signal?.throwIfAborted();
+ const prepared=prepareSupportColliders(sidecar,instanceId,transform,scope),surfaces:SupportSurfaceProvider[]=[];
+ let remaining=max;
+ for(const builder of prepared.builders){
+  while(builder.remaining>0){
+   if(!remaining){await options.yieldFrame();options.signal?.throwIfAborted();remaining=max;}
+   const count=Math.min(remaining,builder.remaining);builder.step(count);remaining-=count;
+  }
+  surfaces.push(builder.finish());
+ }
+ options.signal?.throwIfAborted();
+ return {...prepared.base,surfaces};
 }
 
 export function isUnresolvedUri(uri: string): boolean {

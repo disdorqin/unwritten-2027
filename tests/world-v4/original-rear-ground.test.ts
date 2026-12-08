@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {Entity,type Application} from 'playcanvas';
 import {loadOriginalRearGround} from '../../src/client/engine/world/original-rear-ground';
+import {loadOriginalRearEntry} from '../../src/client/engine/world/original-rear-entry';
 import {DomainLoader} from '../../src/client/engine/world/domain-loader';
 import {ChunkStreamPlanner} from '../../src/client/engine/world/streaming';
 import {SupportIndex} from '../../src/client/engine/physics/support';
@@ -27,6 +28,11 @@ test('original rear selection: all GLB faces equal sidecars, actual loader pins 
   triangles+=ia.count/3;vertices+=pa.count;
  }
  assert.equal(vertices,118359);assert.equal(triangles,158513);
+ const entry=await loadOriginalRearEntry({fetchBytes:bytes});
+ const entryAsset=Object.values(entry.registry.sharedAssets!)[0];
+ const entryS=read(entryAsset.collision.uri),entryV=read(entryAsset.visual.lods[0].uri);
+ assert.equal(sha(entryS),entryAsset.collision.sha256);assert.equal(sha(entryV),entryAsset.visual.lods[0].sha256);
+ assert.equal(JSON.parse(entryS.toString()).colliders.length,190);
  const support=new SupportIndex(),app={root:new Entity('isolated-test-root')} as unknown as Application;
  const leases=new Map<string,number>(),instances=new Set<Entity>();
  // No GPU claims: use the real loader, pinned original bytes and PC Entity
@@ -37,13 +43,16 @@ test('original rear selection: all GLB faces equal sidecars, actual loader pins 
  },acquire(key:LoadKey){const id=loadKeyOf(key);leases.set(id,(leases.get(id)??0)+1);return true},
  release(key:LoadKey){const id=loadKeyOf(key),n=leases.get(id)!;assert(n>0);if(n===1)leases.delete(id);else leases.set(id,n-1);return true},
  disposeInstance(_entry:unknown,e:Entity){instances.delete(e);e.destroy()}};
- const loader=new DomainLoader({app,support,containers:containers as never,planner:new ChunkStreamPlanner(),assetBaseUrl:'/',fetchSidecarBytes:bytes,visualDependencies,yieldFrame:async()=>{},
+ let abortAtYield:AbortController|undefined,abortYields=0;
+ const loader=new DomainLoader({app,support,containers:containers as never,planner:new ChunkStreamPlanner(),assetBaseUrl:'/',fetchSidecarBytes:bytes,visualDependencies:new Map([...visualDependencies,...entry.visualDependencies]),yieldFrame:async()=>{if(abortAtYield){abortYields++;abortAtYield.abort()}},
  worksetBudget:{visualBytes:8*1024*1024,supportBytes:10*1024*1024,predictedBytes:0,predictedChunks:0}});
- loader.index(registry);
- const lease=await loader.stageWorkset(registry.chunks.map(c=>c.chunkId));
+ loader.index(registry);loader.index(entry.registry);
+ const lease=await loader.stageWorkset([...registry.chunks,...entry.registry.chunks].map(c=>c.chunkId));
  try{
-  assert.equal(lease.ready(),true);assert.equal(support.diagnostics.analyticSurfaces,104);assert.equal(instances.size,104);
-  assert.equal(loader.worksetBudgetDiagnostics?.reservations,104);
+  assert.equal(lease.ready(),true);assert.equal(support.diagnostics.analyticSurfaces,104);assert.equal(instances.size,105);
+  assert.equal(support.diagnostics.blockers,190);
+  assert.equal(loader.worksetBudgetDiagnostics?.reservations,105);
+  assert(support.bodyBlocked({east:323.9,north:695.4,standH:347,radius:.27,domainId:'summit'}));
   let samples=0;
   for(let n=666.5;n<=669;n+=.25)for(let e=298.75;e<=301.25;e+=.25){
    assert.equal(support.query({east:e,north:n,heightH:347.1,maxDrop:.2,domainId:'summit'})?.topH,347);
@@ -53,7 +62,7 @@ test('original rear selection: all GLB faces equal sidecars, actual loader pins 
   assert.equal(lease.query({east:300,north:665,height:347,domainId:'summit'}),false);
   assert.equal(lease.query({east:300,north:668,height:347,domainId:'mountain'}),false);
   const sim=new LocalWalkSim({east:300,north:668,height:347},support);sim.setDomainId('summit');let frames=0;
-  // Ground-only gate to plaza and back. Obstacles are not part of this selection.
+  // Original gate dressing blockers are included; base shell, other sector props and front fence are still absent.
   for(const target of [712,668]){
    for(let i=0;i<1000;i++){
     const p=sim.pose,d=target-p.north;if(Math.abs(d)<.005)break;
@@ -63,9 +72,17 @@ test('original rear selection: all GLB faces equal sidecars, actual loader pins 
    }
    assert(Math.abs(sim.pose.north-target)<.005);
   }
-  console.log('C_REAR_GROUND_RUNTIME '+JSON.stringify({chunks:104,triangles,vertices,samples,frames,groundOnlyMetres:88,budget:loader.worksetBudgetDiagnostics,authority:'none'}));
+  console.log('C_REAR_GROUND_RUNTIME '+JSON.stringify({chunks:105,triangles,vertices,samples,frames,gateDressingRoundTripMetres:88,budget:loader.worksetBudgetDiagnostics,authority:'none'}));
  }finally{lease.release();loader.exitDomain('summit')}
- assert.equal(instances.size,0);assert.equal(leases.size,0);assert.equal(support.diagnostics.analyticSurfaces,0);assert.equal(loader.worksetBudgetDiagnostics?.reservations,0);
+ assert.equal(instances.size,0);assert.equal(leases.size,0);assert.equal(support.diagnostics.analyticSurfaces,0);assert.equal(support.diagnostics.blockers,0);assert.equal(loader.worksetBudgetDiagnostics?.reservations,0);
+ // Cancel a real rear tile during a 512-triangle off-scene index slice.
+ const target=registry.chunks.find(c=>c.chunkId.endsWith('/tile-001'))!.chunkId;
+ abortAtYield=new AbortController();
+ await assert.rejects(loader.stageWorkset([target],abortAtYield.signal),/abort|workset blocked|superseded/i);
+ abortAtYield=undefined;assert.equal(abortYields,1);
+ assert.equal(support.diagnostics.analyticSurfaces,0);assert.equal(instances.size,0);assert.equal(leases.size,0);assert.equal(loader.worksetBudgetDiagnostics?.reservations,0);
+ const retry=await loader.stageWorkset([target]);assert(retry.ready());assert.equal(support.diagnostics.analyticSurfaces,1);retry.release();
+ assert.equal(support.diagnostics.analyticSurfaces,0);assert.equal(instances.size,0);assert.equal(leases.size,0);
  await assert.rejects(loadOriginalRearGround({fetchBytes:async uri=>{const b=await bytes(uri);if(uri.includes('envelope.json'))new Uint8Array(b)[0]^=1;return b}}),/hash mismatch/);
  assert.equal(envelope.entryAllowed,false);
 });
