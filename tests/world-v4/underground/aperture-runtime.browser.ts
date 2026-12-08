@@ -5,6 +5,7 @@ import {loadCandidateRegistry,loadCandidateApertureReview,loadCandidateVisualDep
 import {DomainLoader,type PreparedWorkset,type CompiledRegistry} from '../../../src/client/engine/world/domain-loader';
 import {ContainerRegistry,type LoadKey} from '../../../src/client/engine/assets/registry';
 import {originalMineAperturePin,verifyOriginalMineApertureOwner,createOriginalMineApertureOwner} from '../../../src/client/engine/physics/original-mine-aperture-owner';
+import {originalDeepAperturePins,verifyOriginalDeepApertureOwner,createOriginalDeepApertureOwner,type DeepApertureGroup} from '../../../src/client/engine/physics/original-deep-aperture-owner';
 import {SupportIndex} from '../../../src/client/engine/physics/support';
 import {ChunkStreamPlanner} from '../../../src/client/engine/world/streaming';
 import {LocalWalkSim,WALK_METRES_PER_SECOND} from '../../../src/client/engine/player/walk-sim';
@@ -18,7 +19,7 @@ const pins=[
 ];
 const foot=(p:number[])=>({east:p[0],north:p[1],height:p[2]});
 const dist=(p:number[],q:number[])=>Math.hypot(p[0]-q[0],p[1]-q[1]);
-export async function runApertureReview(joinOldMine=false){
+export async function runApertureReview(joinOldMine:boolean|DeepApertureGroup=false){
  const base=await loadCandidateRegistry({envelopeUri:root+'c-full-closed-r2.envelope.json',envelopeSha256:'9a1f894376db386284c9ba7c24a411994099774fcd5151a9f32f640418bb08d8',selectionId:'c-full-closed-r2'});
  const deps=await loadCandidateVisualDependencies({uri:root+'c-full-closed-r2.visual-dependencies.json',sha256:'6536e32784e7a709bcef0a043ade6064c88bdb477bf22b323831bf5b76d07a91'},base.envelope);
  const canvas=document.createElement('canvas');canvas.width=256;canvas.height=144;document.body.appendChild(canvas);
@@ -35,7 +36,7 @@ export async function runApertureReview(joinOldMine=false){
  try{
   await capture();const background=(await capture()).pixels,initialBuffers=new Set(device.buffers),initialTextures=new Set(device.textures),initialRoots=app.root.children.length;
   const rows=[];
-  for(const [group,hash] of (joinOldMine?pins.slice(0,1):pins)){
+  for(const [group,hash] of (joinOldMine===true?pins.slice(0,1):joinOldMine?pins.filter(p=>p[0]===joinOldMine):pins)){
    const selectionId='c-aperture-'+group+'-review',pin={selectionId,envelopeUri:root+selectionId+'.envelope.json',envelopeSha256:hash};
    let normalDenied=false,wrongBaseDenied=false;
    try{await loadCandidateRegistry(pin)}catch(e){normalDenied=String(e).includes('scope not admitted')}
@@ -45,7 +46,9 @@ export async function runApertureReview(joinOldMine=false){
    const oldRegistry:CompiledRegistry={...base.registry,chunks:base.registry.chunks.filter(c=>c.chunkId===owner)};
    const newRegistry=review.registry;
    const support=new SupportIndex();
-   const oldSource=joinOldMine?await verifyOriginalMineApertureOwner(await (await fetch(originalMineAperturePin.uri)).arrayBuffer()):undefined;
+   const oldSource=joinOldMine===true?await verifyOriginalMineApertureOwner(await (await fetch(originalMineAperturePin.uri)).arrayBuffer()):undefined;
+   const deepSource=typeof joinOldMine==='string'?await verifyOriginalDeepApertureOwner(joinOldMine,await (await fetch(originalDeepAperturePins[joinOldMine].uri)).arrayBuffer()):undefined;
+   const joined=!!(oldSource||deepSource);
    let closedWallBlocked=false,openWallClear=false,sourceFootReady=false,sourceRollback=false;
    const limits={visualBytes:32*1024*1024,supportBytes:8*1024*1024,predictedBytes:0,predictedChunks:0};
    // No global source mutation or concurrent owner copies. All three mounts
@@ -59,8 +62,8 @@ export async function runApertureReview(joinOldMine=false){
     check(lease.ready(),'owner not ready '+group);
     const roots=loader.getSlot(owner)!.mounted!.roots;
     let retireSource=()=>{};
-    if(oldSource){
-     const source=createOriginalMineApertureOwner(oldSource,'old-mine',open?'open-review':'closed'),p=source.visual;
+    if(oldSource||deepSource){
+     const source=oldSource?createOriginalMineApertureOwner(oldSource,'old-mine',open?'open-review':'closed'):createOriginalDeepApertureOwner(deepSource!,'old-deep',open?'open-review':'closed'),p=source.visual;
      const key:LoadKey={assetId:'review:old-mine-rock',uri:p.uri,revision:p.sha256,contentHash:p.sha256,byteLength:p.bytes,verifiedPins:[p]};
      const entry=await containers.load(key);check(containers.acquire(key),'old source V missing');
      const node=entry.instantiate('actual-old-mine-rock');const release=source.lease(support);app.root.addChild(node);
@@ -72,7 +75,7 @@ export async function runApertureReview(joinOldMine=false){
      check(sourceFootReady,'actual old source foot missing');
     }
     const stats={v:containers.residencyDiagnostics.liveInstances,s:support.size,encoded:loader.worksetBudgetDiagnostics!.visualBytes};
-    check(roots.length+(oldSource?1:0)===stats.v&&stats.v===(open?newRegistry:oldRegistry).chunks[0].instances.length+(oldSource?1:0)&&stats.s>0,'owner V/S identity');
+    check(roots.length+(joined?1:0)===stats.v&&stats.v===(open?newRegistry:oldRegistry).chunks[0].instances.length+(joined?1:0)&&stats.s>0,'owner V/S identity');
     const retire=()=>{
      retireSource();lease.release();containers.clear();
      check(!lease.ready()&&support.size===0&&loader.worksetBudgetDiagnostics!.reservations===0&&containers.residencyDiagnostics.liveInstances===0&&containers.textureSharingDiagnostics!.references===0&&app.root.children.length===initialRoots,'owner retirement leaked '+group);
@@ -100,12 +103,12 @@ export async function runApertureReview(joinOldMine=false){
     const a=forward[i-1],b=forward[i],n=Math.max(1,Math.ceil(dist(a,b)/.1));
     for(let j=0;j<=n;j++)samples.push(a.map((v,k)=>v+(b[k]-v)*j/n));
    }
-   const supported=(p:number[])=>(oldSource?!!support.query({...foot(p),heightH:p[2]+.02,maxDrop:.04,domainId}):opened.lease.query({...foot(p),domainId}))&&!support.bodyBlocked({domainId,east:p[0],north:p[1],standH:p[2],radius:.27,bodyHeight:1.8});
+   const supported=(p:number[])=>(joined?!!support.query({...foot(p),heightH:p[2]+.02,maxDrop:.04,domainId}):opened.lease.query({...foot(p),domainId}))&&!support.bodyBlocked({domainId,east:p[0],north:p[1],standH:p[2],radius:.27,bodyHeight:1.8});
    let best:number[][]=[],run:number[][]=[];
    for(const p of samples){if(supported(p)){run.push(p);if(run.length>best.length)best=run.slice()}else run=[]}
    // Keep away from a bare edge: query point support is not a full capsule.
-   const selected=oldSource?samples:best.slice(4,-4);
-   if(oldSource)check(best.length===samples.length&&openWallClear&&closedWallBlocked,'joined old source route not completely supported '+JSON.stringify({best:best.length,samples:samples.length,openWallClear,closedWallBlocked}));
+   const selected=joined?samples:best.slice(4,-4);
+   if(joined)check(best.length===samples.length&&openWallClear&&closedWallBlocked,'joined old source route not completely supported '+JSON.stringify({best:best.length,samples:samples.length,openWallClear,closedWallBlocked,miss:samples.filter(p=>!supported(p)).slice(0,20).map(p=>({p,s:!!support.query({...foot(p),heightH:p[2]+.02,maxDrop:.04,domainId}),b:support.bodyBlocked({domainId,east:p[0],north:p[1],standH:p[2],radius:.27,bodyHeight:1.8})}))}));
    check(selected.length>20,'no candidate-only continuous route '+group+' '+JSON.stringify({samples:samples.length,best:best.length}));
    const routePoints=[...selected,...selected.slice(0,-1).reverse()],sim=new LocalWalkSim(foot(routePoints[0]),support);sim.setDomainId(domainId);
    let frames=0,metres=0,maxHeightError=0,walkError='';
@@ -130,7 +133,7 @@ export async function runApertureReview(joinOldMine=false){
    const oldFootReady=opened.lease.query({...foot(e.links[1].oldSafeFoot!),domainId});
    opened.retire();
    const again=await mount(false),restored=same(prior.pixels,(await show(pos,center)).pixels);
-   if(oldSource)sourceRollback=closedWallBlocked&&restored&&sourceFootReady;
+   if(joined)sourceRollback=closedWallBlocked&&restored&&sourceFootReady;
    check(restored&&again.stats.v===old.stats.v&&again.stats.s===old.stats.s&&again.stats.encoded===old.stats.encoded,'closed rollback not exact');
    again.retire();
    rows.push({group,closedWallBlocked,openWallClear,sourceFootReady,sourceRollback,normalDenied,wrongBaseDenied,collisionDenied,closed:old.stats,open:opened.stats,closedBoundaryReady,oldFootReady,sourceSelectorCount:e.sourceSelectors.length,sourceReplacementCount:e.sourceReplacement.length,frames,metres,maxHeightError,blocked:sim.blockedCount,walkPass,walkError,samples:samples.length,supportedSamples:best.length,routeStart:routePoints[0],routeEnd:selected.at(-1),draws:frame.draws,restored});
