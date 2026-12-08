@@ -148,6 +148,14 @@ export interface AssetLoadDiagnostics {
   maxMs: number;
 }
 
+/** Local, bounded CPU/wall observations; native decode and GPU work are not inferred. */
+export interface AssetStageSample {
+  assetId: string;
+  stage: 'verified-input' | 'native-dispatch' | 'instantiate';
+  ms: number;
+  bytes: number | null;
+}
+
 export interface AssetNetworkSample {
   durationMs: number;
   /** null means opaque/unreported by the browser, not zero bytes. */
@@ -213,6 +221,12 @@ export class ContainerRegistry {
   private readonly lastUsed = new Map<string, number>();
   private readonly assetLoadSamples: Array<{ outcome: 'succeeded' | 'failed' | 'cancelled'; elapsedMs: number }> = [];
   private readonly assetNetworkSamples: AssetNetworkSample[] = [];
+  private readonly assetStageSamples: AssetStageSample[] = [];
+  private recordStage(assetId: string, stage: AssetStageSample['stage'], startedAt: number, bytes: number | null = null) {
+    this.assetStageSamples.push({assetId, stage, ms: Math.max(0, performance.now() - startedAt), bytes});
+    if (this.assetStageSamples.length > 512) this.assetStageSamples.shift();
+  }
+  get assetStageHistory(): readonly AssetStageSample[] { return this.assetStageSamples.map(sample => ({...sample})); }
   private readonly residencyEvents: ContainerResidencyEvent[] = [];
   private readonly assetDispatchQueue: PendingAssetDispatch[] = [];
   private activeAssetLoads = 0;
@@ -247,6 +261,7 @@ export class ContainerRegistry {
   resetDiagnostics(): void {
     this.assetLoadSamples.length = 0;
     this.assetNetworkSamples.length = 0;
+    this.assetStageSamples.length = 0;
     this.residencyEvents.length = 0;
     this.decodedDenied=0;
     this.observedPostDecodePeakBytes=this.decodedResidencyDiagnostics.gpuEstimatedBytes;
@@ -448,7 +463,10 @@ export class ContainerRegistry {
           decodedFootprint:footprint,
           asset,
           instantiate: (name: string) => {
-            const entity = resource.instantiateRenderEntity({ name });
+            const startedAt = performance.now();
+            let entity: Entity;
+            try { entity = resource.instantiateRenderEntity({ name }); }
+            finally { this.recordStage(key.assetId, 'instantiate', startedAt); }
             let set = this.instances.get(id);
             if (!set) { set = new Set(); this.instances.set(id, set); }
             set.add(entity);
@@ -484,14 +502,29 @@ export class ContainerRegistry {
         loadStartedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
         const decode=()=>{
           if(settled||controller.signal.aborted){finishVerified(false);return}
+          const startedAt=performance.now();
           try{decodeStarted=true;this.app.assets.load(asset)}catch(error){decodeStarted=false;cancel(`asset ${key.assetId} load dispatch failed: ${String(error)}`)}
+          finally{this.recordStage(key.assetId,'native-dispatch',startedAt)}
         };
         if(!verificationPool){decode();return}
+        const verifyStartedAt=performance.now();
         void verificationPool.prepare(key,controller.signal).then(inputs=>{
           if(settled||controller.signal.aborted){inputs?.dispose();return}
           if(key.verifiedPins&&!inputs)throw Error('load-local verified GLB pin missing');
           verifiedInputs=inputs;
-          if(inputs){asset.file={url:decodeUrl,contents:inputs.glb};this.app.assets.on('add',trackSubasset)}
+          if(inputs){
+            this.recordStage(key.assetId,'verified-input',verifyStartedAt,inputs.glb.byteLength);
+            asset.file={url:decodeUrl,contents:inputs.glb};this.app.assets.on('add',trackSubasset);
+            // Verified bytes can complete together between ticks. Re-enter the
+            // SAME host frame queue before the native synchronous dispatch;
+            // otherwise async verification bypasses the scheduler entirely.
+            // Native engine callbacks remain indivisible, so do not claim this
+            // bounds all decode/upload work or charge encoded bytes as GPU bytes.
+            if(this.scheduleAssetLoad){
+              return this.scheduleAssetLoad({id:dispatch!.id+':verified-decode',priority:dispatch!.priority,
+                bytes:0,estimatedMs:0.2,signal:controller.signal,run:decode});
+            }
+          }
           decode();
         }).catch(error=>cancel(`verified texture input failed: ${String(error)}`));
       };

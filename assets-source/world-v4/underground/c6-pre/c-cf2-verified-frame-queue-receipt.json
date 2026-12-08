@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "base": "e03d752b9",
+  "scope": "public verified GLB native dispatch re-enters existing StreamingResources frame queue after asynchronous integrity preparation; no new queue or authority",
+  "runtimeTests": {
+    "passed": 88,
+    "failed": 0,
+    "tsc": "PASS"
+  },
+  "browser": {
+    "test": "actual WebGL2 verified texture sharing and device recovery",
+    "run": "run-a80ee1c50e2b43a88fd67a0af319abdf",
+    "renderer": "SwiftShader software WebGL2",
+    "elapsedSeconds": 10.025,
+    "scratchRemoved": true,
+    "texturelessGate": {
+      "asset": "uw.c.native-fusion.r4-return-station-rear-linked.shell.landing-gate",
+      "encodedBytes": 2616,
+      "verificationWallMs": 5.5,
+      "nativeDispatchSyncMs": 0,
+      "instantiateSyncMs": 0,
+      "preDispatchCancellation": true,
+      "actualDrainRequired": true,
+      "resourcesAfter": 0
+    },
+    "mine": {
+      "baselineTextures": 108,
+      "sharedTextures": 15,
+      "baselineGpuEstimate": 152022048,
+      "sharedGpuEstimate": 21998748,
+      "restoredPixelExact": true,
+      "finalTextureReferences": 0,
+      "finalExtraBuffers": 0,
+      "finalExtraTextures": 0
+    }
+  },
+  "limits": [
+    "stage timestamps measure verified-input wall time (including fetch, integrity and dependency preparation), synchronous native dispatch and synchronous instantiation; do not label them decode/upload/GPU elapsed time",
+    "timer resolution can report zero for short operations",
+    "native asynchronous decode/upload callbacks are still not preemptible",
+    "real hardware unified D host performance not certified by this software regression"
+  ]
+}

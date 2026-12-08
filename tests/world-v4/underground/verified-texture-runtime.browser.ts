@@ -4,7 +4,7 @@ import {DomainLoader} from '../../../src/client/engine/world/domain-loader';
 import {loadCandidateRegistry} from '../../../src/client/engine/world/candidate-registry';
 import {ContainerRegistry} from '../../../src/client/engine/assets/registry';
 import {SupportIndex} from '../../../src/client/engine/physics/support';
-import {ChunkStreamPlanner} from '../../../src/client/engine/world/streaming';
+import {ChunkStreamPlanner,StreamingResources} from '../../../src/client/engine/world/streaming';
 const check=(x:unknown,m:string)=>{if(!x)throw Error(m)};
 const pin={envelopeUri:'/models/world-v4/underground/runtime/c-p01-closed.envelope.json',envelopeSha256:'5f9194fa48f118aae437fc7df4ba916156abe01c88bb4866e0cc876f776479ce',selectionId:'c-p01-closed'};
 export async function runVerifiedTextures(){
@@ -116,8 +116,28 @@ export async function runVerifiedTextures(){
   const pending=d.containers.load(key,{signal:finalCancel.signal}).then(()=>false,()=>true);
   finalCancel.abort();check(await pending,'final consumer not cancelled');
   d.containers.clear();
+  // Verified bytes complete asynchronously. Native decode must not run
+  // until the next actual host queue drain, and cancellation must remove it.
+  const queue=new StreamingResources<unknown>({cacheBytes:1024,frameBudget:{ms:5,bytes:1024}});
+  const queued=new ContainerRegistry(app,0,0,task=>queue.scheduleFrameTask(task));
+  queued.enableVerifiedTextureSharing(envelope.resources);
+  const waitFor=async()=>{const start=performance.now();while(queue.pending===0&&performance.now()-start<5000)await new Promise(r=>setTimeout(r,10));check(queue.pending===1,'verified native dispatch not queued');};
+  const stagedAbort=new AbortController();
+  const staged=queued.load(plainKey,{signal:stagedAbort.signal}).then(()=>false,()=>true);
+  queue.drainFrame();await waitFor();
+  check(queued.loadedCount===0&&queued.assetStageHistory.every(s=>s.stage!=='native-dispatch'),'verified decode bypassed queue');
+  stagedAbort.abort();check(await staged&&queue.pending===0,'queued decode cancellation failed');
+  queued.resetDiagnostics();
+  const stagedSuccess=queued.load(plainKey);queue.drainFrame();await waitFor();
+  check(queued.loadedCount===0,'native asset started while queue idle');
+  queue.drainFrame();const queuedEntry=await stagedSuccess;
+  check(queued.acquire(plainKey),'queued asset unavailable');
+  const queuedInstance=queuedEntry.instantiate('queued-real-decode');queued.disposeInstance(queuedEntry,queuedInstance);queued.release(plainKey);
+  const stages=queued.assetStageHistory;
+  check(stages.map(s=>s.stage).join(',')==='verified-input,native-dispatch,instantiate','wrong measured stages '+JSON.stringify(stages));
+  queued.clear();queue.clear();check(queued.loadedCount===0&&queued.textureSharingDiagnostics!.references===0,'queued decode resources leaked');
   const extraTextures=[...device.textures].filter(t=>!initialTextures.has(t)).length,extraBuffers=[...device.buffers].filter(b=>!initialBuffers.has(b)).length;
   check(extraTextures===0&&extraBuffers===0,'actual shared resources leaked '+JSON.stringify({extraTextures,extraBuffers}));
-  return {renderer,baseline,shared,sharedPool,both,poolBeforeExit,targetOnly,poolTarget,recovered,poolRecovered,restoredExact:true,badHash,missingPin,verifiedTextureless:true,pinMismatch,coalescedCancellation:true,after,poolAfter,extraTextures,extraBuffers};
+  return {renderer,baseline,shared,sharedPool,both,poolBeforeExit,targetOnly,poolTarget,recovered,poolRecovered,restoredExact:true,badHash,missingPin,verifiedTextureless:true,pinMismatch,coalescedCancellation:true,queuedVerifiedDecode:{cancelled:true,stages,after:queued.loadedCount},after,poolAfter,extraTextures,extraBuffers};
  }finally{app.destroy()}
 }
