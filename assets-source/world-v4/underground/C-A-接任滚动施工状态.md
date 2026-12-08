@@ -4,13 +4,13 @@
 - C `a2a356f4d`：16种显式开口组合真实分区；四开94块/219房室/188门户，10新增实际连接廊区域，8未解析权限边界保留；run-13fd82aa5f6b443cb21cfc9bce883f7a PASS。
 - C `10ad30746`、`8fae29bd9`：真实workset句柄生命周期，原伴随V/S在退出、取消、设备代际变更同步退休；同ID错误闭合revision、外部support/app/containers上下文及复制源对象均在reserve/I/O前拒绝。run-d135c89f13dc4fc7a959a6d6efd8f107 PASS；四处同时真实挂载2665帧/332.382369m/3348支撑采样、五次重进、零阻挡/零残留。非正式权限。
 - C `14177c238`：修PC当前帧draw/无render tick CPU统计，实际RTX 4060 Laptop 1080p九区块首件（12 Meshopt HLOD+实例簇）60s 60.0069FPS、449.1m、P95 17.1ms、三新设备固定转向/五次重进PASS；`c6-pre/c-rtx4060-soak-receipt.json`。驱动缓存未清，GPU profiler值未配对，不声称完整冷启动或OS VRAM。
-- C `435a74b2e`：同一RTX 4060 D3D11 WebGL2无MSAA，全94真实解码出画3584V/9166S/94帧；五域分别全量挂载及各60s真实闭环，累计18011帧/2244.3796m/零blocked、零退出资源；平均60.017–60.039FPS，P95 17.1–17.4ms，max59ms。真实原侧伴随源只覆盖四处已审接缝；非全旧域。run及完整指标见`c6-pre/c-rtx4060-full-domain-receipt.json`，含初次MSAA像素回读失败、两次合并工具返回中断和独立复验。不把60Hz均值外推为未限帧能力。全域刻意eager加载0.5–17.4s，非首屏优化结论。
+- C `435a74b2e`：同一RTX 4060 D3D11 WebGL2无MSAA，全94真实解码出画3584V/9166S/94帧；五域分别全量挂载及各60s真实闭环，累计18011帧/2245.3796m/零blocked、零退出资源；平均60.017–60.039FPS，P95 17.1–17.4ms，max59ms。真实原侧伴随源只覆盖四处已审接缝；非全旧域。run及完整指标见`c6-pre/c-rtx4060-full-domain-receipt.json`，含初次MSAA像素回读失败、两次合并工具返回中断和独立复验。不把60Hz均值外推为未限帧能力。全域刻意eager加载0.5–17.4s，非首屏优化结论。
 - D 已推送 `b0a799638`（合入10ad30746）：实际唯一候选WebGPU Host+原Node WS、原town rev0；同账3镇块+四选定owner 175放置/17 colliders/474 blockers/4原伴随源，2665帧/332.382369m/3348支撑点零阻，57,128,952V/4,489,102S/11租约，释放后精确恢复镇49,432,840V/4,186,180S/3租约；D run-8795116c0eb94b948b4d5716a21112c7 PASS，0页面/HTTP错误。D `7a100b326` 原真实Node WS首井25s→自然落床→返程25s闭环，143实际受理脚位/350步行帧，初始checkpoint及快进时钟是夹具。不得冒充实际4.0浏览器玩家全线准入。
 - 最终公共回归 runtime/schema/engine/frame-sampler/joined partition/selection/rotated seam/五原政策测试122/122 PASS，锁版tsc通过。未修改D、Q1/Q2或发布分支；保留未跟踪资产。
 
 **验收判定：C候选V/S、分区、公共资源生命周期、全域PC硬件隔离性能证据可收件；联合发布门 HOLD。** 余项不能由候选测试代签：D合法入口/原全域唯一owner替换及双访客正式Host流程（含完整旧玩法）、D北岭旧middle-station传递摘要差异及全域旧源预算、16 D资源语义HOLD/依赖新权威、真实手机物理设备与性能、真实跨端网络和生产Host长时回归。ADB不在PATH，本轮无手机实测，软件/桌面仿真不替代。原封门和旧资产固定SHA保留；新证据不修改mountAllowed，不自行发布。
 
-具体交付：`c6-pre/c-rtx4060-full-domain-receipt.json`、`c6-pre/c-rtx4060-soak-receipt.json`、`c6-pre/c-joined-partition-receipt.json`、`c6-pre/c-joined-companion-lifecycle-receipt.json`、`tests/world-v4/underground/rtx-full-domain.browser.ts`。D总控合入本线最新提交即可复用上述公共接口和测试。后文历史状态保留供追溯。
+具体交付：`c6-pre/c-rtx4060-full-domain-receipt.json`、`c6-pre/c-rtx4060-soak-receipt.json`、`c6-pre/c-joined-partition-receipt.json`、`c6-pre/c-joined-companion-lifecycle-receipt.json`、`tests/world-v4/underground/rtx-full-domain.browser.ts`。D `5f3b6ed5f` 已正常合入本线 `435a74b2e`（含此前全部本轮代码和实测）；最终状态文档仅作收件记录。后文历史状态保留供追溯。
 
 本线 v4-underground / .worktrees/window-c。接任源 316cf5bae（含 AB 3a6d7fb70），正常合并 f884761e；保全未跟踪资产，不重新安装。以下均指已验证范围，非收工宣告。
 
