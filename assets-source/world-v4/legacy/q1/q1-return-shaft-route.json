@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "semanticId": "underground.returnShaft.depart",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "isolated legacy geometry host, with production return-shaft owner and no player session",
+  "sources": {
+    "tools/voxel-tavern/town-blockout/town-c-r30-return-shaft-production.ts": "eb0240d72cb803bd05326f8370a09246bb5508ad",
+    "tools/voxel-tavern/town-blockout/town-c-r30-return-shaft-trial.ts": "359c2d71ccb036c410a7745ea5c175dca571a17d",
+    "tools/voxel-tavern/town-blockout/town-b-r30-return-headframe.ts": "6be30bf465004ac4424a36cc196ee8f99e8869d8",
+    "tools/voxel-tavern/town-blockout/town-c-r30-return-relocation-candidate.ts": "e48320a8eb5d81852f1f93dd830ffede401481a9",
+    "tools/voxel-tavern/town-blockout/underground-domain-host.ts": "86e9c4ccdf3eabdeea391150d0ed4e379c37aae9",
+    "tools/voxel-tavern/town-blockout/underground-domain-scene.ts": "dd394f4bf7eb925d86f353b8bc698212e5db0929",
+    "tools/voxel-tavern/town-blockout/mounted-presence-west-walk.ts": "515115aff6dcd17b89a96af9a2dd266264dc45e4",
+    "tools/voxel-tavern/town-blockout/mounted-presence-underground.ts": "a64275bd104c2eb6862b70824c0120a17101de50",
+    "src/shared/underground-mine-layout.ts": "222cab93cf9dcf2c4330fd4deb521a67bc177bac",
+    "src/presence/underground-return-transport.ts": "5fa3fe021d067502680bf8e82ae5f8073ce3a23e"
+  },
+  "anchorProvider": "mountProductionReturnShaft().foot(domainId)",
+  "anchors": {
+    "underground/mine": {
+      "domainId": "underground/mine",
+      "east": -123.83645353074365,
+      "north": 178.59753124637282,
+      "height": -89.3705827604478,
+      "supportHeight": -89.37058276044782
+    },
+    "west": {
+      "domainId": "west",
+      "east": -124.8922405728251,
+      "north": 178.91014327552406,
+      "height": -24.222694396972656,
+      "supportHeight": -24.222694396972656
+    }
+  },
+  "legs": [
+    {
+      "from": "underground/mine",
+      "to": "west"
+    },
+    {
+      "from": "west",
+      "to": "underground/mine"
+    }
+  ],
+  "authority": {
+    "owner": "createReturnShaftTransport",
+    "action": "return-shaft",
+    "operation": "depart",
+    "required": [
+      "firstShaftPolicy.hasMineArrival",
+      "expectedRevision",
+      "supported departure and landing"
+    ],
+    "transfer": "Only the owner of the ride at the source checkpoint may resolve arrival after travelMs.",
+    "travelMs": 25000,
+    "rejection": [
+      "return-shaft-not-arrived",
+      "return-shaft-unsafe-landing"
+    ]
+  },
+  "fallback": "Missing host, shaft, supported dock, or accepted authority state keeps the transfer closed.",
+  "previousObservation": "The frozen viewer diagnostic reads foot as an object. The production owner exposes a function."
+}

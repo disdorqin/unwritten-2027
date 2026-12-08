@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "authorityOwner": "AB",
+  "coordinateOrder": "east,north,height",
+  "sources": {
+    "viewer": {
+      "path": "tools/voxel-tavern/town-blockout/viewer.ts",
+      "blob": "336dd2863be02f6ce7189e27cd9bb76857069a57"
+    },
+    "cable": {
+      "path": "tools/voxel-tavern/town-blockout/town-night-b-production-controller.ts",
+      "blob": "8aa12f67de83b528f83befb92bc56c3299214512"
+    },
+    "shaft": {
+      "path": "tools/voxel-tavern/town-blockout/town-c-r30-return-shaft-production.ts",
+      "blob": "eb0240d72cb803bd05326f8370a09246bb5508ad"
+    },
+    "host": {
+      "path": "tools/voxel-tavern/town-blockout/underground-domain-host.ts",
+      "blob": "86e9c4ccdf3eabdeea391150d0ed4e379c37aae9"
+    },
+    "elevator": {
+      "path": "tools/voxel-tavern/town-blockout/goal-b-weiyang-elevator-authority.ts",
+      "blob": "3a19033e51ec1e07123c6ad416862c1227ef0b97"
+    },
+    "flight": {
+      "path": "tools/voxel-tavern/town-blockout/goal-b-mounted-flight-runtime.ts",
+      "blob": "64bcb7cf64c45db95b8e2367fbc496eb8f6ff4eb"
+    },
+    "wing": {
+      "path": "tools/voxel-tavern/town-blockout/goal-b-sky-wing-runtime.ts",
+      "blob": "4a3b8f19e40940b9b40e6ea69a2b9f9f3af2f474"
+    },
+    "starport": {
+      "path": "tools/voxel-tavern/town-blockout/starport-assembly-site.ts",
+      "blob": "481b90f5a7f1dda666018079100fb247f21e685d"
+    },
+    "island": {
+      "path": "tools/voxel-tavern/town-blockout/mirror-lake-sculpture-island.ts",
+      "blob": "d438b12c86f5228f731a8f47c43e4bdc3aa613a7"
+    },
+    "tiger": {
+      "path": "tools/voxel-tavern/town-blockout/mirror-lake-tiger-cue.ts",
+      "blob": "b9504f59239dacdcb293ca88339aa2227a9eaefe"
+    },
+    "tavern": {
+      "path": "tools/voxel-tavern/town-blockout/landmark-tavern.ts",
+      "blob": "c002c78ea7669698ca7c04386ff5b512e716fb18"
+    },
+    "presence": {
+      "path": "tools/voxel-tavern/town-blockout/town-presence.ts",
+      "blob": "38de1631d66b1673aba1b133a950d8188390d80b"
+    },
+    "router": {
+      "path": "src/presence/world-domain-transfer-router.ts",
+      "blob": "22f1ad80523fbe5c52d05735d1a0ce4c655e1620"
+    }
+  },
+  "bindings": [
+    {
+      "semanticId": "cable.front.ride",
+      "nativePort": "cableController.requestRideAction",
+      "guard": "Front line 1. Offer the action only when the controller returns board-0, board-1 or exit for these feet, and no request is pending.",
+      "anchor": "Board candidate is sampled on the current cabin. Exit uses the expected station and its supported landing.",
+      "state": "Board consumes the accepted ride matching cabin, line and current domain. Exit compares the accepted landing to the expected foot within 0.06 m and rechecks support and clearance.",
+      "closed": "Missing, stale or mismatched reply leaves the rider in the authoritative state for reconciliation.",
+      "evidence": {
+        "viewer": [
+          "return cableController.actions({east:x,north:n,height:ground})[0]"
+        ],
+        "cable": [
+          "ride.boardCandidate(feet,line,cabin)",
+          "const expectedLanding=action===",
+          "!input.acceptLanding(line,worldLanding,station)",
+          "snapshot.domain!==p.currentWorldDomain"
+        ]
+      }
+    },
+    {
+      "semanticId": "underground.returnShaft.depart",
+      "nativePort": "presence.undergroundRuntime.send",
+      "guard": "Ready host, accepted feet, eligible rider, supported departure, boardReady or callReady, no previous trip or transfer in flight.",
+      "anchor": "mountProductionReturnShaft().foot(domain). The two supported docks belong to west and underground/mine.",
+      "state": "Send the return-shaft depart operation with expectedRevision from the live snapshot. Only the rider confirms the transfer to its recorded destination after travelMs.",
+      "closed": "Missing host, unsupported dock or absent ride receipt leaves both domain and position unchanged.",
+      "evidence": {
+        "viewer": [
+          "!host.returnShaft.supportsDeparture(f)||!r.eligible",
+          "expectedRevision:r.revision",
+          "requestFormalUndergroundTransfer(r.ride!.toDomain)"
+        ],
+        "shaft": [
+          "const foot=(d:ReturnDomain)"
+        ]
+      },
+      "anchorData": [
+        {
+          "file": "assets-source/world-v4/legacy/q1/q1-return-shaft-route.json",
+          "pointer": "/anchors/west"
+        },
+        {
+          "file": "assets-source/world-v4/legacy/q1/q1-return-shaft-route.json",
+          "pointer": "/anchors/underground~1mine"
+        }
+      ]
+    },
+    {
+      "semanticId": "underground.interlayer.depart",
+      "nativePort": "presence.undergroundRuntime.send",
+      "guard": "In underground/mine or underground/mine-2, both apertures are certified. Re-read interlayerDeparture(target) on input.",
+      "anchor": "The owner derives the original two endpoints from r30InterlayerLiftSite, checks accepted feet on the cage floor and verifies destination passage.",
+      "state": "A lift/depart intent carries targetDomain. Arrival reads the live trip ID and rider ID and verifies the elapsed trip.",
+      "closed": "Remain on the last accepted layer if the owner cannot construct a supported proposal.",
+      "evidence": {
+        "viewer": [
+          "if(host.interlayerDeparture(target))return"
+        ],
+        "host": [
+          "const {upper,lower}=r30InterlayerLiftSite",
+          "function interlayerArrival(riderId:string,tripId:number)",
+          "if(!destination)return;"
+        ]
+      }
+    },
+    {
+      "semanticId": "underground.firstShaft.depart",
+      "nativePort": "presence.undergroundRuntime.send",
+      "guard": "Formal west room, ready shaft, grounded accepted west feet within 0.6 m of the local foot, open cover, first fall eligible and supported mouth.",
+      "anchor": "Use firstShaft.supportsDeparture on the accepted foot. The winch has its own separate supportsWinch test.",
+      "state": "First-shaft/depart includes the fresh snapshot revision. An outstanding receipt displays the active ride.",
+      "closed": "Closed cover requires operating the winch. A missing receipt or unsupported position grants no trip.",
+      "evidence": {
+        "viewer": [
+          "const atWinch=port.supportsWinch(accepted),atMouth=port.supportsDeparture(accepted)",
+          "if(live.receipt)return",
+          "expectedRevision:s.revision});"
+        ]
+      },
+      "anchorData": [
+        {
+          "file": "assets-source/world-v4/legacy/q1/q1-cross-domain-first.json",
+          "pointer": "/realRuntimeAnchors/westShaft"
+        },
+        {
+          "file": "assets-source/world-v4/legacy/q1/q1-cross-domain-first.json",
+          "pointer": "/realRuntimeAnchors/winch"
+        }
+      ]
+    },
+    {
+      "semanticId": "weiyang.elevator.ride",
+      "nativePort": "presence.goalBElevator.request",
+      "guard": "In weiyang-hub, use the car approach on the current deck, open/unoccupied stationary car and a different target deck.",
+      "anchor": "The original ship walk surface and car footprint atCar(accepted foot) select the boarding deck.",
+      "state": "Ride(target) starts the accepted trip. Exit requires the same rider and revision, completed trip and supported passengerFoot on the target deck.",
+      "closed": "Any missing foot, closed door, stale revision or active trip prevents a new ride.",
+      "evidence": {
+        "viewer": [
+          "presence.goalBElevator.request({action:'ride',target:deck})"
+        ],
+        "elevator": [
+          "function atCar(p:Foot)",
+          "if(r.trip||frame.car.phase!=='open')",
+          "if(!frame.car.deck||!ship.walkableAt"
+        ]
+      }
+    },
+    {
+      "semanticId": "weiyang.elevator.call",
+      "nativePort": "presence.goalBElevator.request",
+      "guard": "Use a physical lobby on the player's own deck, with a ready idle car on another deck.",
+      "anchor": "atCall(accepted foot) checks the walkable deck and the original call strip outside the car.",
+      "state": "Call(target) moves an empty car. Snapshot deck, target and occupied describe its presentation.",
+      "closed": "The call does not board the player. A different lobby or busy car cannot dispatch it.",
+      "evidence": {
+        "viewer": [
+          "action:'call',target:near.deck"
+        ],
+        "elevator": [
+          "function atCall(p:Foot)",
+          "if(raw.target!==source)return false",
+          "const rider=raw.action==='ride'"
+        ]
+      }
+    },
+    {
+      "semanticId": "goalB.flight.launch",
+      "nativePort": "presence.goalBFlight.request",
+      "guard": "Persistent grounded mountain player, off cable, fresh eligible snapshot at the original runway start; loadout, assembly, fuel and flight permit are checked by the owner.",
+      "anchor": "geometry.runway.start. The mounted flight runtime checks accepted feet within 1 m of that point.",
+      "state": "Send launch to goalBFlight. Await its authoritative flight state; a confirmed roof landing can request a separate sky transfer.",
+      "closed": "Missing geometry certificate, fuel, loadout or accepted flight state prevents entry.",
+      "evidence": {
+        "viewer": [
+          "presence.goalBFlight.request({action:'launch'})"
+        ],
+        "flight": [
+          "dist(c.foot,geometry.runway.start)<=1",
+          "const launchReady=eligible",
+          "if(!stored?.ignited||stored.installed.length!==3"
+        ]
+      }
+    },
+    {
+      "semanticId": "goalB.flight.ignite",
+      "nativePort": "presence.goalBFlight.request",
+      "guard": "Aim at the starport ignition panel from the ground with all three parts installed; use the assembly owner's ignition check.",
+      "anchor": "worldPoint(fittedStarportAssemblyLayout.ignition), resolved by the mounted starport.",
+      "state": "Ignite travels on the flight channel. Assembly state owns the installed parts, ignition key/window and accepted ignited state.",
+      "closed": "Absent aim, equipment or authority keeps the aircraft unlit.",
+      "evidence": {
+        "viewer": [
+          "target==='ignition'&&flight.assembly"
+        ],
+        "starport": [
+          "ignition: worldPoint(fittedStarportAssemblyLayout.ignition)",
+          "function aim(feet: AircraftPoint"
+        ],
+        "flight": [
+          "await assembly.ignite(id)"
+        ]
+      }
+    },
+    {
+      "semanticId": "goalB.skyWing.launch",
+      "nativePort": "presence.goalBSkyWing.request",
+      "guard": "In sky, use the unlocked snapshot with launchReady; authority checks fresh supported feet within 0.35 m of departure and the snow-wing permit.",
+      "anchor": "The mounted sky-wing packet supplies departure. A supported accepted landing determines the return domain.",
+      "state": "Use the sky-wing channel's launch intent. Arrival is a separate server-confirmed transfer for the landed record.",
+      "closed": "Missing permit, pending flight or unsafe arrival holds the last accepted state.",
+      "evidence": {
+        "viewer": [
+          "presence.goalBSkyWing.request({action:'launch'})"
+        ],
+        "wing": [
+          "dist(c.foot,departure)<=.35",
+          "return {kind:'accepted',targetDomain:arrival.domainId",
+          "req.sourceRevision!==c.domainRevision"
+        ]
+      }
+    },
+    {
+      "semanticId": "world.domainTransfer",
+      "nativePort": "presence.requestWorldDomainTransfer",
+      "guard": "Use the supported source seam, current accepted pose, source revision, authenticated principal and a policy accepting the source/target pair.",
+      "anchor": "The chosen original policy derives the destination landing; source and destination are world-domain registrations.",
+      "state": "Only apply the matching accepted reply and local conversion. Retain server revision and existing rollback path.",
+      "closed": "Missing registration, stale/cross-domain reply or unsafe landing leaves the current scene active.",
+      "evidence": {
+        "viewer": [
+          "const localLanding = presence.acceptWorldDomainTransfer(reply, destination)"
+        ],
+        "router": [
+          "const source = domains.get(request.sourceDomain)",
+          "policy.accepts(request.sourceDomain, request.targetDomain)",
+          "decision.targetDomain !== request.targetDomain"
+        ]
+      }
+    },
+    {
+      "semanticId": "zodiac.stone.pickup",
+      "nativePort": "presence.zodiacStars.send",
+      "guard": "Grounded, off cable, empty-handed accepted player; nearby dropped stone or available origin site. Respect preparation, site reach and current revision.",
+      "anchor": "Dropped stones use stone.dropPosition. Origin stones use site.stand or its distinct prepareStand for preparation. Height difference must be below 0.55 m.",
+      "state": "Pickup sends stone id and revision. Preparation and orbit progress remain distinct from pickup; refresh the current-domain Zodiac snapshot.",
+      "closed": "An unavailable site, non-pickup phase or stale revision keeps the inventory unchanged.",
+      "evidence": {
+        "viewer": [
+          "stone.phase==='dropped'&&stone.dropPosition&&near(stone.dropPosition,1.1)",
+          "near(site.stand,site.reach??1)",
+          "action:prepare?'prepare':'pickup'"
+        ],
+        "presence": [
+          "performance.now()-zodiacAt<3500"
+        ]
+      }
+    },
+    {
+      "semanticId": "zodiac.stone.deposit",
+      "nativePort": "presence.zodiacStars.send",
+      "guard": "Grounded accepted foot, off cable, carrying a stone, same domain as ring, within 1.2 m horizontally and 0.55 m vertically.",
+      "anchor": "The live Zodiac snapshot supplies ring.layer and ring feet.",
+      "state": "Deposit the actual carried id and revision. Read server-updated carried, stones and ringCount.",
+      "closed": "If outside the ring or no longer carrying that revision, no deposit is accepted.",
+      "evidence": {
+        "viewer": [
+          "const held=s.carried[0];if(held&&s.domainId===s.ring.layer",
+          "run:()=>presence.zodiacStars.send({action:'deposit',...held})",
+          "const near=(p:{east:number;north:number;height:number},r:number)=>Math.abs(f.height-p.height)<.55"
+        ],
+        "presence": [
+          "performance.now()-zodiacAt<3500"
+        ]
+      }
+    },
+    {
+      "semanticId": "mirror.lake.rotatingDisplay",
+      "nativePort": null,
+      "guard": "The island owner samples all stair and deck support edges on strict mirror ice before mounting.",
+      "anchor": "The original island declares rotatingDisplay at the centre plinth. The chunk records its world E/N/H.",
+      "state": "Display attachment point only. Old source declares an empty slot; a mounted rotating artwork or authoritative prop ID has not been established here.",
+      "closed": "Leave the slot empty if no display owner supplies a visual.",
+      "evidence": {
+        "island": [
+          "Math.abs(height - iceHeight) > .025",
+          "rotatingDisplay: { east, north, height: iceHeight + 1.57 }"
+        ]
+      },
+      "anchorData": [
+        {
+          "file": "assets-source/world-v4/legacy/mirror-lake-core.chunk.json",
+          "assetId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01",
+          "anchorId": "rotatingDisplay"
+        }
+      ]
+    },
+    {
+      "semanticId": "mirror.lake.tigerStoneFootpoint",
+      "nativePort": null,
+      "guard": "The mounted island must be nearby. In town, an available origin/orbit site with three completed steps loosens the visual cue. Ring glow requires the installed stone at night.",
+      "anchor": "The original mirrorTigerStand is the collectible stand. mirrorTigerCircle defines the separate orbit centre and radial band.",
+      "state": "resolveMirrorTigerCue projects the fresh Zodiac snapshot and night state. This visual has no inventory intent; pickup uses zodiac.stone.pickup.",
+      "closed": "No current town snapshot or unavailable stone yields no cue; distance culls the cue.",
+      "evidence": {
+        "island": [
+          "tigerStoneFootpoint: mirrorTigerStand",
+          "export const mirrorTigerCircle="
+        ],
+        "tiger": [
+          "if (state?.domainId !== 'town')",
+          "site.steps === 3 && site.prepared >= site.steps",
+          "if (tiger?.phase === 'ring')"
+        ],
+        "viewer": [
+          "updateTigerCue(seesTiger?resolveMirrorTigerCue"
+        ]
+      },
+      "anchorData": [
+        {
+          "file": "assets-source/world-v4/legacy/mirror-lake-core.chunk.json",
+          "assetId": "uw.mirror-lake.mirror-lake-core.sculpture-island.01",
+          "anchorId": "tigerStoneFootpoint"
+        }
+      ]
+    },
+    {
+      "semanticId": "tavern.interiorVisibility",
+      "nativePort": null,
+      "guard": "The mounted tavern tests the walking player's feet against its interior; camera proximity uses 48/52 m hysteresis.",
+      "anchor": "Use the original tavern transform and bounds. The validated south doorway is a route reference; the visibility switch is independent.",
+      "state": "The old near/distant layers follow playerInside and camera distance. There is no native door-state RPC for this presentation.",
+      "closed": "Missing layers produce no update. Visibility cannot open a wall or certify collision.",
+      "evidence": {
+        "viewer": [
+          "tavernInteriorContains(tavern, seated?.x"
+        ],
+        "tavern": [
+          "const radius = layer.near.visible ? 52 : 48",
+          "const visible = playerInside || eye.distanceToSquared(group.position)",
+          "layer.distant.visible = !visible"
+        ]
+      },
+      "anchorData": [
+        {
+          "file": "assets-source/world-v4/legacy/q1/tavern/q1-tavern-entry-route.json",
+          "pointer": "/entryIdentity/door/pointENH"
+        }
+      ]
+    }
+  ]
+}

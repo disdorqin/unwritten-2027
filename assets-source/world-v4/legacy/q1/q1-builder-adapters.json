@@ -1,0 +1,1027 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "currentDeliveryLedger": "assets-source/world-v4/legacy/q1/q1-current-ledger.json",
+  "pendingScope": "The recipe pending fields describe the source-adapter baseline. Current delivered resources and remaining work are reconciled per builder in currentDeliveryLedger.",
+  "workingSets": {
+    "V": "Only referenced visuals and original host variants",
+    "S": "Original support provider independent of V and LOD",
+    "P": "Preparation may read resource closure; no domain transition",
+    "N": "Existing Presence authority; no builder grants access"
+  },
+  "builders": [
+    {
+      "symbol": "createGoalACaveDetailHost",
+      "legacyExport": "createGoalACaveDetailHost",
+      "lane": "Q1-04",
+      "classification": "dynamic-visual-controller",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/goal-a-cave-detail-host.ts",
+        "sha256LF": "fc0de5c151168f3657dacb4dfeefcef1da9cdee7500a89e45a9de2727ca946ec",
+        "line": 19,
+        "needle": "function createGoalACaveDetailHost("
+      },
+      "caller": {
+        "path": "tools/voxel-tavern/town-blockout/underground-domain-host.ts",
+        "sha256LF": "778e8fd9b8e73ea57fc41c3d707107fbf7221800f36c988628714b3e1ce4b328",
+        "line": 467,
+        "needle": "createGoalACaveDetailHost("
+      },
+      "callerScope": "original-host",
+      "visual": "Registered cave layer + Kenney templates",
+      "support": "none; dressing only",
+      "state": "setTemplates/register/unregister; release per layer",
+      "lod": "load by certified layer registration",
+      "captures": [],
+      "pending": "Placed layer templates and their poses in a ready cave host",
+      "mountAllowed": false
+    },
+    {
+      "symbol": "createA31PublicSummitRoute",
+      "legacyExport": "createA31PublicSummitRoute",
+      "lane": "Q1-03",
+      "classification": "runtime-certified-route",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-a31-public-summit.ts",
+        "sha256LF": "a21694d53f744ef95d567d6c3e1e666a9388d7e1870b83b22ea37584ca8d0403",
+        "line": 29,
+        "needle": "function createA31PublicSummitRoute("
+      },
+      "caller": {
+        "path": "tools/voxel-tavern/town-blockout/viewer.ts",
+        "sha256LF": "d2bc9a9a6d53a1d081695220159de32936e100a4de3c16b7237f2516cda7a9f0",
+        "line": 1034,
+        "needle": "createA31PublicSummitRoute("
+      },
+      "callerScope": "original-host",
+      "visual": "public summit + skyline",
+      "support": "continuous production route, seam and hiking certificates",
+      "state": "prepare/update/active; keep old skyline until certified",
+      "lod": "near/skyline selected by public route owner",
+      "captures": [],
+      "pending": "Live seam, continuous return and authority acceptance",
+      "mountAllowed": false
+    },
+    {
+      "symbol": "buildTavernLandmark",
+      "legacyExport": "buildTavernLandmark",
+      "lane": "Q1-02",
+      "classification": "state-variant-visual",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/landmark-tavern.ts",
+        "sha256LF": "fe93f46e6037d28124d6fa57437218337e780303a9ad27798483796efd751b1a",
+        "line": 228,
+        "needle": "function buildTavernLandmark("
+      },
+      "caller": {
+        "path": "tools/voxel-tavern/town-blockout/viewer.ts",
+        "sha256LF": "d2bc9a9a6d53a1d081695220159de32936e100a4de3c16b7237f2516cda7a9f0",
+        "line": 1669,
+        "needle": "buildTavernLandmark("
+      },
+      "callerScope": "original-host",
+      "visual": "exact near and far groups inside localized capture",
+      "support": "declared tavern sidecar; production floor-level sweep belongs to AB",
+      "state": "near interior / far shell + updateTavernInteriorVisibility",
+      "lod": "two named visual variants in one LOD0 resource",
+      "captures": [
+        "tavern"
+      ],
+      "pending": null,
+      "mountAllowed": false
+    },
+    {
+      "symbol": "mountProductionRidge",
+      "legacyExport": "production ridge builder",
+      "lane": "Q1-03",
+      "classification": "continuous-terrain",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-d-r30-production-ridge.ts",
+        "sha256LF": "6bf4df4a3df6cb2db42f4da1540542de8509fd7ca248a233b1a65c81ca9037c1",
+        "line": 43,
+        "needle": "function mountProductionRidge("
+      },
+      "caller": {
+        "path": "tools/voxel-tavern/town-blockout/viewer.ts",
+        "sha256LF": "d2bc9a9a6d53a1d081695220159de32936e100a4de3c16b7237f2516cda7a9f0",
+        "line": 1490,
+        "needle": "mountProductionRidge("
+      },
+      "callerScope": "original-host",
+      "visual": "existing front-ridge and cable-facility visual captures",
+      "support": "field.heightAt / blocked / certifyPublicSeam",
+      "state": "front cable install, service exit and seam must be certified; rear connector preview is separately gated",
+      "lod": "terrain provider owns height at every visual level",
+      "captures": [
+        "frontRidge",
+        "cableFacility"
+      ],
+      "pending": "Rear-slope/summit connection, original fences and certified cable operation on host",
+      "mountAllowed": false
+    },
+    {
+      "symbol": "createGoalBFlightRuntime",
+      "legacyExport": "*Runtime/*Client/*Wing",
+      "lane": "Q1-05",
+      "classification": "dynamic-interactive",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/goal-b-flight-runtime.ts",
+        "sha256LF": "50e5feaf86b908f6f6e2d014a782a44facd5c53e56f29ec4c52aecc743a595bd",
+        "line": 31,
+        "needle": "function createGoalBFlightRuntime("
+      },
+      "caller": {
+        "path": "tests/goal-b-flight-runtime.test.ts",
+        "sha256LF": "890768ee4c9896467b6a5106c5a27e75b4eabd67d11e1e88c636d5d1b567f5ee",
+        "line": 24,
+        "needle": "createGoalBFlightRuntime("
+      },
+      "callerScope": "isolated-test",
+      "visual": "no independent static mesh",
+      "support": "accepted departure and landing owners",
+      "state": "authorizeLaunch / commitDisembark; locked, flight, landing-pending, city, recovery",
+      "lod": "no GLB LOD",
+      "captures": [],
+      "pending": "Production caller and approved server transaction",
+      "mountAllowed": false
+    },
+    {
+      "symbol": "buildGoalBSkyCityScene",
+      "legacyExport": "buildGoalBSkyCityScene",
+      "lane": "Q1-05",
+      "classification": "assembled-scene",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/goal-b-sky-city-scene.ts",
+        "sha256LF": "aa795c77bd2fcaf64f8b4d48388816ce95700aa0e7d7946482bba323de33d527",
+        "line": 19,
+        "needle": "function buildGoalBSkyCityScene("
+      },
+      "caller": {
+        "path": "tests/goal-b-sky-city-scene.test.ts",
+        "sha256LF": "234d5aac1e4156ca6b18afd34e379b9e179b3f240406be190f5ca081f1292713",
+        "line": 8,
+        "needle": "buildGoalBSkyCityScene("
+      },
+      "callerScope": "isolated-test",
+      "visual": "composed scene candidate, separate sky-city review capture",
+      "support": "site and accepted landing owner",
+      "state": "candidateOnly; host view and station tier",
+      "lod": "full tier controls stations",
+      "captures": [],
+      "pending": "Production caller; review panorama does not identify this builder as its source",
+      "mountAllowed": false
+    },
+    {
+      "symbol": "mountPeanutDish",
+      "legacyExport": "mountPeanutDish",
+      "lane": "Q1-02",
+      "classification": "fixed-static-at-point",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/tavern-peanut-dish.ts",
+        "sha256LF": "3dac03fa9052de2f087ba37b12b00c17e847775c30803b71d82086df34be1361",
+        "line": 59,
+        "needle": "function mountPeanutDish("
+      },
+      "caller": {
+        "path": "tools/voxel-tavern/town-blockout/landmark-tavern.ts",
+        "sha256LF": "fe93f46e6037d28124d6fa57437218337e780303a9ad27798483796efd751b1a",
+        "line": 389,
+        "needle": "mountPeanutDish("
+      },
+      "callerScope": "original-host",
+      "visual": "existing dish subtree under real tavern near interior",
+      "support": "no standalone floor",
+      "state": "parent near visibility; pickup metadata only",
+      "lod": "inherits tavern near variant",
+      "captures": [
+        "dish"
+      ],
+      "pending": null,
+      "mountAllowed": false
+    },
+    {
+      "symbol": "mountSummitGlideTargetVisual",
+      "legacyExport": "mountSummitGlideTargetVisual",
+      "lane": "Q1-03",
+      "classification": "state-variant-visual",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/main-summit-glide-target-visual.ts",
+        "sha256LF": "eb0e4b3949cfd86b71fdaf0bee753a8340c9bd129484b0c212cd1d6236d4442e",
+        "line": 8,
+        "needle": "function mountSummitGlideTargetVisual("
+      },
+      "caller": {
+        "path": "tools/voxel-tavern/town-blockout/town-d2-r30-summit-facilities.ts",
+        "sha256LF": "c94d5ee1fb8b905ed03e03d2890fcea606f6df8e729a7df7770c4a3aeef942ca",
+        "line": 708,
+        "needle": "mountSummitGlideTargetVisual("
+      },
+      "callerScope": "original-host",
+      "visual": "surveyed landing rings and stakes",
+      "support": "terrain survey + accepted touchdown owner",
+      "state": "instantiate only when surveySummitGlidePracticeTarget returns a target",
+      "lod": "target display only",
+      "captures": [],
+      "pending": "Real successful launch-ground and target survey",
+      "mountAllowed": false
+    },
+    {
+      "symbol": "mountR30LiftPresentation",
+      "legacyExport": "mountR30LiftPresentation",
+      "lane": "Q1-04",
+      "classification": "fixed-static-at-point",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-lift-presentation.ts",
+        "sha256LF": "e8073806f2d2b69404cad0f4f4c861e9de1e951ba24d8fe3da8d1f1cbcceb2c2",
+        "line": 62,
+        "needle": "function mountR30LiftPresentation("
+      },
+      "caller": {
+        "path": "tools/voxel-tavern/town-blockout/underground-domain-scene.ts",
+        "sha256LF": "42572397475a55439576cb21bb186f94fec74ac60c3d06b7fa2a38852af50fbe",
+        "line": 248,
+        "needle": "mountR30LiftPresentation("
+      },
+      "callerScope": "original-host",
+      "visual": "captured registered shaft with moving cage subtree",
+      "support": "shaft and landing registration, not presentation geometry",
+      "state": "hidden until accepted ride; cage, ropes and doors use ride progress",
+      "lod": "keep moving cage separate from shaft",
+      "captures": [
+        "registeredLift"
+      ],
+      "pending": "Consume actual accepted ride state and registration in AB",
+      "mountAllowed": false
+    },
+    {
+      "symbol": "mountR30LiftWreck",
+      "legacyExport": "mountR30LiftWreck",
+      "lane": "Q1-04",
+      "classification": "fixed-static-at-point",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-lift-presentation.ts",
+        "sha256LF": "e8073806f2d2b69404cad0f4f4c861e9de1e951ba24d8fe3da8d1f1cbcceb2c2",
+        "line": 27,
+        "needle": "function mountR30LiftWreck("
+      },
+      "caller": {
+        "path": "tools/voxel-tavern/town-blockout/underground-domain-scene.ts",
+        "sha256LF": "42572397475a55439576cb21bb186f94fec74ac60c3d06b7fa2a38852af50fbe",
+        "line": 246,
+        "needle": "mountR30LiftWreck("
+      },
+      "callerScope": "original-host",
+      "visual": "permanent submerged fallen cage",
+      "support": "builder.blocks; real pool dimensions and depth",
+      "state": "requires actual mine opening, canonical pool and probe; no animation",
+      "lod": "one static visual group",
+      "captures": [],
+      "pending": "Capture placed wreck under its real pool parent",
+      "mountAllowed": false
+    },
+    {
+      "symbol": "mountR30VaultInterior",
+      "legacyExport": "mountR30VaultInterior",
+      "lane": "Q1-04",
+      "classification": "dynamic-interactive",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-vault-interior.ts",
+        "sha256LF": "ec16dd3c78cd97e2921795590036b1d3a7ced3cd2aa6aa6ace1e44eb8fdfe0b1",
+        "line": 15,
+        "needle": "function mountR30VaultInterior("
+      },
+      "caller": {
+        "path": "tools/voxel-tavern/town-blockout/town-c2-r30-palace-shell.ts",
+        "sha256LF": "fd0614369b35df71deedfcdf296f864562be3e0783e20619fa943719417b6c77",
+        "line": 243,
+        "needle": "mountR30VaultInterior("
+      },
+      "callerScope": "original-host",
+      "visual": "original vault open/closed variants",
+      "support": "floorAt / blocks / clearanceAt",
+      "state": "readVaultOpen strict true; back wall remains sealed",
+      "lod": "share chamber geometry across visibility states",
+      "captures": [],
+      "pending": "Accepted vault-open state and original palace transform",
+      "mountAllowed": false
+    },
+    {
+      "symbol": "mountStarportCooperationStaging",
+      "legacyExport": "mountStarportCooperationStaging",
+      "lane": "Q1-05",
+      "classification": "fixed-static-at-point",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/starport-cooperation-staging.ts",
+        "sha256LF": "5998fb69702d44782b16e0680c5347d1ac089c6353aa195638f3088fde638023",
+        "line": 24,
+        "needle": "function mountStarportCooperationStaging("
+      },
+      "caller": {
+        "path": "tools/voxel-tavern/town-blockout/starport-assembly-site.ts",
+        "sha256LF": "3e9386c328f41757bb4e31c25b439c5158add197d50eda508887a459267ee613",
+        "line": 27,
+        "needle": "mountStarportCooperationStaging("
+      },
+      "callerScope": "original-host",
+      "visual": "assembled staging, crowd marks and event props",
+      "support": "native staging.blocked",
+      "state": "crowd and route anchor data only; procession has separate state",
+      "lod": "static prop batches; event actors stay independent",
+      "captures": [],
+      "pending": "Browser sign texture and accepted event state",
+      "mountAllowed": false
+    },
+    {
+      "symbol": "mountStarportAssemblySite",
+      "legacyExport": "mountStarportAssemblySite",
+      "lane": "Q1-05",
+      "classification": "fixed-static-at-point",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/starport-assembly-site.ts",
+        "sha256LF": "3e9386c328f41757bb4e31c25b439c5158add197d50eda508887a459267ee613",
+        "line": 22,
+        "needle": "function mountStarportAssemblySite("
+      },
+      "caller": {
+        "path": "tools/voxel-tavern/town-blockout/town-d-r30-cloud-terrace.ts",
+        "sha256LF": "e079f06ae077861f28efb14162ef2b2123bcff6ac7e007edfcecc93f8628447d",
+        "line": 74,
+        "needle": "mountStarportAssemblySite("
+      },
+      "callerScope": "original-host",
+      "visual": "assembly rack at ridgeCloudHandoff.assembly",
+      "support": "site.blocked including preparation props",
+      "state": "installed + ignited accepted state drives show; aim checks approach",
+      "lod": "keep fitted equipment and indicator state separate",
+      "captures": [],
+      "pending": "Server-authorized part fitting and ignition",
+      "mountAllowed": false
+    },
+    {
+      "symbol": "mountR30MainlineCargoArt",
+      "legacyExport": "mountR30MainlineCargoArt",
+      "lane": "Q1-04",
+      "classification": "dynamic-interactive",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-mainline-cargo-art.ts",
+        "sha256LF": "aa1817427c70bd8260492d74b61afdc95bbd0af29b0d7fa4398500625ef51e4a",
+        "line": 6,
+        "needle": "function mountR30MainlineCargoArt("
+      },
+      "caller": {
+        "path": "tools/voxel-tavern/town-blockout/underground-mainline-scene.ts",
+        "sha256LF": "d511b142a6dfb2c33bab4cc98623f23bd497c02ecea4bf2fbe50736ff3857dd1",
+        "line": 370,
+        "needle": "mountR30MainlineCargoArt("
+      },
+      "callerScope": "original-host",
+      "visual": "bounded visual on live cart group",
+      "support": "none; parent cart authority",
+      "state": "sync(accepted cargo); oreId + pieces; zero or invalid cargo hidden",
+      "lod": "up to 36 instances, independent of quantity authority",
+      "captures": [],
+      "pending": "Accepted cart snapshot and its mounted transform",
+      "mountAllowed": false
+    },
+    {
+      "symbol": "mountR30CreatureFragments",
+      "legacyExport": "mountR30CreatureFragments",
+      "lane": "Q1-04",
+      "classification": "continuous-visual",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-creature-fragments.ts",
+        "sha256LF": "d709a0dc010c83b85a36798e6a5aa8405334e3d163f948547f3eec1dece1f859",
+        "line": 7,
+        "needle": "function mountR30CreatureFragments("
+      },
+      "caller": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-encounter-art.ts",
+        "sha256LF": "8be5e533282cd2f5f54c002cb8ea63033c690f6ca3a19c0d41565f268106a148",
+        "line": 24,
+        "needle": "mountR30CreatureFragments("
+      },
+      "callerScope": "original-host",
+      "visual": "short-lived defeat fragment instances",
+      "support": "none; transient visual without collision or drops",
+      "state": "burst only on confirmed defeat; uses host clock, retain/clear/dispose",
+      "lod": "bounded 28 x 8 particles",
+      "captures": [],
+      "pending": "Confirmed creature transition and host transform",
+      "mountAllowed": false
+    }
+  ],
+  "captures": {
+    "tavern": {
+      "path": "assets-source/world-v4/legacy/runtime/Scene_tavern-local.glb",
+      "sha256": "43e03f5147e1ec636e50eb07cd166e241e775b2c7051623ddc83c708c614ed3b",
+      "bytes": 16371592,
+      "lod": 0,
+      "selections": [
+        [
+          {
+            "index": 0,
+            "name": "b-legacy-capture",
+            "translation": [
+              -159,
+              -16,
+              230
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "index": 1,
+            "name": "tavern",
+            "translation": [
+              159,
+              16,
+              -230
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "index": 2,
+            "name": "未写酒馆 · 近处内饰",
+            "translation": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "name": "b-legacy-capture",
+            "translation": [
+              -159,
+              -16,
+              230
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "index": 1,
+            "name": "tavern",
+            "translation": [
+              159,
+              16,
+              -230
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "index": 73,
+            "name": "未写酒馆 · 远处外壳",
+            "translation": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      ]
+    },
+    "dish": {
+      "path": "assets-source/world-v4/legacy/runtime/Scene_tavern-local.glb",
+      "sha256": "43e03f5147e1ec636e50eb07cd166e241e775b2c7051623ddc83c708c614ed3b",
+      "bytes": 16371592,
+      "lod": 0,
+      "selections": [
+        [
+          {
+            "index": 0,
+            "name": "b-legacy-capture",
+            "translation": [
+              -159,
+              -16,
+              230
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "index": 1,
+            "name": "tavern",
+            "translation": [
+              159,
+              16,
+              -230
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "index": 2,
+            "name": "未写酒馆 · 近处内饰",
+            "translation": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "index": 61,
+            "name": "tavern-peanut-dish",
+            "translation": [
+              -3.666666666666667,
+              1.96875,
+              -5.42
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      ]
+    },
+    "registeredLift": {
+      "path": "assets-source/world-v4/legacy/runtime/Scene_underground-domain-host_underground-mine-domain_underground_mine_r30-regis.glb",
+      "sha256": "1d19095ef897c36094833849ad6de3e533fed4f109a134d8e20da77a926b5e07",
+      "bytes": 179256,
+      "lod": 0,
+      "selections": [
+        [
+          {
+            "index": 0,
+            "name": "b-legacy-capture",
+            "translation": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "index": 1,
+            "name": "r30-registered-lift-presentation",
+            "translation": [
+              -160.41191653907418,
+              0,
+              157.4027574795927
+            ],
+            "rotation": [
+              0,
+              -0.6300283623657728,
+              0,
+              0.7765721232536631
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "name": "b-legacy-capture",
+            "translation": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "index": 1,
+            "name": "r30-registered-lift-presentation",
+            "translation": [
+              -160.41191653907418,
+              0,
+              157.4027574795927
+            ],
+            "rotation": [
+              0,
+              -0.6300283623657728,
+              0,
+              0.7765721232536631
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "index": 6,
+            "name": "r30-moving-wood-iron-cage",
+            "translation": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      ]
+    },
+    "frontRidge": {
+      "path": "assets-source/world-v4/legacy/runtime/Scene_town-d-r30-front-ridge.glb",
+      "sha256": "3a816b46da279ed3551a2aebd5f87027db8d51f3f24ad0e332595074ce565049",
+      "bytes": 13943956,
+      "lod": 0,
+      "selections": [
+        [
+          {
+            "index": 0,
+            "name": "b-legacy-capture",
+            "translation": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "index": 1,
+            "name": "town-d-r30-front-ridge",
+            "translation": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      ]
+    },
+    "cableFacility": {
+      "path": "assets-source/world-v4/legacy/runtime/Scene_d-r30-front-cable-facilities.glb",
+      "sha256": "a312d5ae35b7741bb46a2832655cf3f904e92163078610a7e0d813ca98a13a24",
+      "bytes": 587428,
+      "lod": 0,
+      "selections": [
+        [
+          {
+            "index": 0,
+            "name": "b-legacy-capture",
+            "translation": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "index": 1,
+            "name": "d-r30-front-cable-facilities",
+            "translation": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  "isolatedNativeProbes": {
+    "starport": {
+      "space": "legacy world ENH",
+      "anchor": {
+        "east": 324,
+        "north": 657,
+        "height": 347
+      },
+      "visitor": {
+        "east": 324,
+        "north": 655,
+        "height": 347
+      },
+      "targets": {
+        "snow-wing": {
+          "east": 322.1,
+          "north": 656.68,
+          "height": 348.28
+        },
+        "booster": {
+          "east": 324,
+          "north": 656.68,
+          "height": 348.28
+        },
+        "navigation-core": {
+          "east": 325.9,
+          "north": 656.68,
+          "height": 348.28
+        },
+        "ignition": {
+          "east": 324,
+          "north": 656.64,
+          "height": 349.04
+        }
+      },
+      "canApproachIgnition": true,
+      "blockedAtRack": true,
+      "crowd": [
+        {
+          "east": 337,
+          "north": 655,
+          "height": 347
+        },
+        {
+          "east": 339.05,
+          "north": 655,
+          "height": 347
+        },
+        {
+          "east": 341.1,
+          "north": 655,
+          "height": 347
+        },
+        {
+          "east": 343.15,
+          "north": 655,
+          "height": 347
+        },
+        {
+          "east": 337,
+          "north": 655.95,
+          "height": 347
+        },
+        {
+          "east": 339.05,
+          "north": 655.95,
+          "height": 347
+        },
+        {
+          "east": 341.1,
+          "north": 655.95,
+          "height": 347
+        },
+        {
+          "east": 343.15,
+          "north": 655.95,
+          "height": 347
+        },
+        {
+          "east": 337,
+          "north": 656.9,
+          "height": 347
+        },
+        {
+          "east": 339.05,
+          "north": 656.9,
+          "height": 347
+        },
+        {
+          "east": 341.1,
+          "north": 656.9,
+          "height": 347
+        },
+        {
+          "east": 343.15,
+          "north": 656.9,
+          "height": 347
+        }
+      ],
+      "route": [
+        {
+          "id": "plaza",
+          "east": 226,
+          "north": 223,
+          "domain": "town"
+        },
+        {
+          "id": "north-belt",
+          "east": 270,
+          "north": 400,
+          "domain": "town"
+        },
+        {
+          "id": "mountain-pass",
+          "east": 290,
+          "north": 300,
+          "domain": "town"
+        },
+        {
+          "id": "base-queue",
+          "east": 526,
+          "north": 329,
+          "domain": "town"
+        },
+        {
+          "id": "middle-platform",
+          "east": 440,
+          "north": 520,
+          "domain": "town"
+        },
+        {
+          "id": "cloud-terminal",
+          "east": 336,
+          "north": 640,
+          "domain": "summit"
+        },
+        {
+          "id": "cloud-approach",
+          "east": 336,
+          "north": 655,
+          "domain": "summit"
+        },
+        {
+          "id": "assembly",
+          "east": 324,
+          "north": 655,
+          "domain": "summit"
+        }
+      ]
+    },
+    "vault": {
+      "space": "palace-local ENH",
+      "socket": {
+        "id": "vault/navigation-core",
+        "foot": {
+          "east": 0,
+          "north": 142.8,
+          "height": -2.4
+        },
+        "aim": {
+          "east": 0,
+          "north": 144,
+          "height": -1.38
+        }
+      },
+      "closed": {
+        "visible": false,
+        "floorAtSocket": null,
+        "blocksAtSocket": true
+      },
+      "open": {
+        "visible": true,
+        "floorAtSocket": -2.4,
+        "blocksAtSocket": false
+      }
+    }
+  }
+}
