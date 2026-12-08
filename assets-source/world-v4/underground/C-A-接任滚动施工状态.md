@@ -223,4 +223,7 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 - 原WorksetBudget逐次measure全租约，尤其updateStreamTick对已是current的每块setPredicted(false)反复重新全账；现用V/S/P分别按精确资源key+bytes引用计数，单次只变更本lease，已同态立即返回；同名V/S分离、不同byte冲突拒绝、PNG共享去重、旧源保护/预测chunks配额/回滚和release幂等均保留。ChunkStreamPlanner.commit直接复用原ChunkRegistry.has，不再每块重新list().some；不改hysteresis/LOD/物理/输入。
 - 原17/17相关测试、5,000次随机差分操作逐项同旧全扫描账本、94块全部转预测/倒序释放逐项同账、tsc/diff通过。冻结C94/796 assets/3533实例/899 GLB依赖映射（含PNG）实际清单入账21,724,726B V+1,031,611B S；94租约20轮重复current确认，三批原1618.23/1748.55/1504.39ms，新0.506/0.3665/0.3959ms，中位4087x，纯账本微基准、非真实94同时挂载/帧率；退出0。receipt c6-pre/c-cf2-workset-hotpath-receipt.json。正式Host仍需复跑。
 
+### CF1 原前山精确S候选补齐（2026-12-08）
+- 消费原Q1固定GLB `3a816b46...` 的唯一命名子树（排除平铺重复节点），78块305630个1m顶点全部与原mountProductionRidge重跑height逐值相等；63998为捕获视觉LOD三角数，绝不以远景面代S。原网格精确导出1,403,916B（SHA 922d82cfccb2eb37440a3048e7647a4f5f461c5e56bfc65b08d447504ee27503），229581原owned cell /109619原保护cell，原226850改变顶点；两实际三角/格459162样本与原grid.heightAt逐值相等，原三路6196采样全在owned，原blocked=false复核、原Q1回执逐项相同。输出二次源重跑字节全同。新增prepareLegacyFrontRidgeSupport只收V精确pin+S SHA/长度，O(1)原三角插值和scope租约，保护格/错域/坏pin/退场均拒绝，4/4专项及tsc通过。原rearConnected/transportReady/cloudDomainReady继续false；本次未启用D实际Host，原障碍/围栏/完整路线/V准入待联合，严禁将候选S签作通行修好。详c6-pre/c-cf1-front-ridge-source-grid-receipt.json。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
