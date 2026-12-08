@@ -35,6 +35,14 @@ export function withinPortalReach(portal: DomainPortalBinding, foot: DomainFoot2
   return Math.hypot(foot.east - portal.sourceAnchor.east, foot.north - portal.sourceAnchor.north, dh) <= portal.radius;
 }
 
+/** Fixed normal-host registry only. Diagnostics and other dynamic-index
+ * callers supply no fixed domain set and continue using the live reader.
+ * Cache metadata, never a successful reach, V/S, or authority decision. */
+export function createPortalHudLookup(read:(domain:string)=>DomainPortalBinding[],fixedDomains?:ReadonlySet<string>){
+  const fixed=fixedDomains&&new Map([...fixedDomains].map(domain=>[domain,Object.freeze(read(domain).map(p=>Object.freeze({...p,sourceAnchor:Object.freeze({...p.sourceAnchor}),targetFoot:Object.freeze({...p.targetFoot})})))] as const));
+  return (domain:string):readonly DomainPortalBinding[]=>fixed?.get(domain)??read(domain);
+}
+
 /** Only an unambiguous, currently reachable authored portal is offered to
  * keyboard/touch. Overlapping entries are not resolved by array order. */
 export function findReadyDomainPortal(portals: readonly DomainPortalBinding[],

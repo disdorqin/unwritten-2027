@@ -58,7 +58,7 @@ import {createTownEnvironmentHost} from './world/town-environment-host';
 import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
 import {loadFullClosedHlod,prepareFullClosedHlod} from './world/closed-full-hlod-intake';
 import { loadClosedHlod, preparePreferredClosedHlod } from './world/closed-hlod-intake';
-import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findReadyDomainPortal, withinPortalReach, exactPortalLanding, hostGroundingMode, resolveHostGrounding, retainCurrentPortalLease, type HostGroundingMode, type DomainPortalBinding } from './world/domain-portal-transfer';
+import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findReadyDomainPortal, createPortalHudLookup, withinPortalReach, exactPortalLanding, hostGroundingMode, resolveHostGrounding, retainCurrentPortalLease, type HostGroundingMode, type DomainPortalBinding } from './world/domain-portal-transfer';
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
@@ -125,14 +125,14 @@ function fmt(r: DomainLoadReport | null): string {
 function say(s: SliceState, text: string): void {
   s.log.push(text);
   if (s.log.length > 5) s.log.shift();
-  if (announce) announce.textContent = s.log.join('\n');
+  if (announce) {const next=s.log.join('\n');if(announce.textContent!==next)announce.textContent=next;}
 }
 
 function renderDiag(s: SliceState): void {
   const p = s.presence;
   const pose = s.sim.pose;
   const supportAtFoot = s.support.query({ east: pose.east, north: pose.north, heightH: pose.height + 0.5, maxDrop: 1 });
-  diag.innerHTML =
+  let html =
     `<b>未写镇 4.0 · G1 纵切候选（正式协议）</b> <span class="warn">NON-PRODUCTION</span>\n`
     + `PlayCanvas 2.24.3 | backend: ${s.host.backend}\n`
     + `source: B compiled legacy-world registry\n`
@@ -147,20 +147,23 @@ function renderDiag(s: SliceState): void {
     + `input: ${s.input.state.active ? 'active' : 'released'} (pointerLock=OFF)`;
   const queue = s.streaming.lastFrameBudgetResult;
   const budget = s.streaming.frameBudgetSummary;
-  diag.innerHTML += `\nframe-stage: pending=${s.streaming.pending} total=${budget.completed} failed=${budget.failed} `
+  html += `\nframe-stage: pending=${s.streaming.pending} total=${budget.completed} failed=${budget.failed} `
     + `p95Drain=${budget.p95DrainMs.toFixed(2)}ms p95Over=${budget.p95OvershootMs.toFixed(2)}ms `
     + `last=${queue?.completed ?? 0}/${queue?.failures.length ?? 0}`;
   const warm = s.shaderWarmup;
-  diag.innerHTML += `\nshader-warmup: ${warm ? `${warm.status} cameras=${warm.cameraCount} draws=${warm.draws ?? 'n/a'} cpu=${warm.renderCpuMs?.toFixed(2) ?? 'n/a'}ms` : 'pending'}`;
-  if (warm?.q2) diag.innerHTML += `\nQ2 shader-port: backend=${warm.q2.backend} renderer=${warm.q2.renderer ?? 'unknown'} `
+  html += `\nshader-warmup: ${warm ? `${warm.status} cameras=${warm.cameraCount} draws=${warm.draws ?? 'n/a'} cpu=${warm.renderCpuMs?.toFixed(2) ?? 'n/a'}ms` : 'pending'}`;
+  if (warm?.q2) html += `\nQ2 shader-port: backend=${warm.q2.backend} renderer=${warm.q2.renderer ?? 'unknown'} `
     + `variants=${warm.q2.variants} ready=${warm.q2.ready} failed=${warm.q2.failed} `
     + `unverifiable=${warm.q2.unverifiable} skipped=${warm.q2.skipped} steps=${warm.q2.scheduledSteps} `
     + `unknown=${warm.q2.unknownInputCount} versionMismatch=${warm.q2.versionMismatchCount} `
     + `software=${warm.q2.software === null ? 'unknown' : warm.q2.software} `
     + `realReady=${warm.q2.realReady}`;
   const q2 = s.sampler.summarize(s.host.backend, s.render.software).q2;
-  diag.innerHTML += `\nQ2 local: ${q2.frame.phases.active} active/${q2.frame.phases.loading} loading/${q2.frame.phases.hidden} hidden; `
+  html += `\nQ2 local: ${q2.frame.phases.active} active/${q2.frame.phases.loading} loading/${q2.frame.phases.hidden} hidden; `
     + `staging n=${q2.stage.stages.staging?.count ?? 0} gpuPaired=${q2.frame.gpu.matched}; ${q2.assessment.kind}`;
+  // Preserve every diagnostic field and cadence while parsing/replacing the
+  // DOM at most once, instead of reparsing the growing panel four/five times.
+  diag.innerHTML=html;
 }
 
 function setupCamera(host: EngineHost): Entity {
@@ -513,6 +516,12 @@ async function main(): Promise<void> {
     const firstFallOwner=firstFallPoolOwner(registry);
     // Fixed initial admitted registry, NOT the closed diagnostic staging set.
     const admittedDomains=new Set(registry.chunks.map(chunk=>chunk.domainId));
+    // Normal host indexes its full admitted registry before starting the tick.
+    // Cache only immutable authored metadata for the HUD, not V/S readiness,
+    // accepted feet or authority. Diagnostic hosts can index additional closed
+    // chunks later, and therefore retain the live lookup. Action dispatch
+    // always re-reads loader.getPortals and the exact current source gate.
+    const hudPortals=createPortalHudLookup(domain=>loader.getPortals(domain),params.has('prepare')?undefined:admittedDomains);
     const winchAnchors=firstShaftWinchAnchors(registry);
     const zodiacDrops=createZodiacDropVisual(host.app);
     host.deferCleanup(zodiacDrops.dispose);
@@ -1224,7 +1233,7 @@ async function main(): Promise<void> {
       state.nearbyInteraction = canInteract && presence.currentDomain === 'town'
         ? findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height) : null;
       if (sceneInteract) {
-        const portal = canInteract ? findReadyDomainPortal(loader.getPortals(presence.currentDomain),
+        const portal = canInteract ? findReadyDomainPortal(hudPortals(presence.currentDomain),
           presence.currentDomain, portalSourceStillReady) : undefined;
         const arrival=eligibleProtectedArrival(),departure=canInteract?eligibleUndergroundDeparture():undefined;
         const hide = !arrival && !departure && !portal && !zodiac && !state.nearbyInteraction;

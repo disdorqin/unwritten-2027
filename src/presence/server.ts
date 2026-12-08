@@ -2666,27 +2666,29 @@ export async function createPresenceServer(options: Options = {}) {
    * Full AOI membership and all reliable actions still use original frames.
    * Backpressure skips an unsent sample, never advances its published version. */
   function sendNearSnapshots(){
-    const byId=new Map<number,Peer>();
-    for(const p of peers.values())if(p.name&&displayedRecord(p))byId.set(p.id,p);
-    for(const p of byId.values()){
+    const byId=new Map<number,{peer:Peer;record:PresenceRecord}>();
+    for(const p of peers.values())if(p.name){const record=displayedRecord(p);if(record)byId.set(p.id,{peer:p,record});}
+    // A synchronous publication pass has one immutable displayed foot per
+    // live peer. Reuse it across all observers, never across ticks/actions.
+    for(const {peer:p,record:state} of byId.values()){
       if(!p.candidateMotion||p.transport!=='ws'||!p.visible.length||!p.socket||p.socket.bufferedAmount>backlogLimit/2)continue;
-      const state=displayedRecord(p)!;
       const scale=worldDomains.get(p.worldDomain)?.scale;
       const eastScale=options.summitRoom?horizontalWireScale:scale?.east??1;
       const northScale=options.summitRoom?horizontalWireScale:scale?.north??1;
       const heightScale=options.summitRoom?verticalWireScale:scale?.height??1;
       const previous=nearVersions.get(p);if(!previous)continue;
-      const nearby:{peer:Peer;record:PresenceRecord;distance:number}[]=[];
+      const old=nearInterest.get(p),retained=old?.domain===p.worldDomain&&old.revision===p.worldRevision?old.ids:undefined;
+      const nearby:{peer:Peer;record:PresenceRecord;rank:number}[]=[];
       for(const member of p.visible){
-        const q=byId.get(member.id);if(!q||q.worldDomain!==p.worldDomain)continue;
-        const r=displayedRecord(q)!;
+        const other=byId.get(member.id);if(!other||other.peer.worldDomain!==p.worldDomain)continue;
+        const {peer:q,record:r}=other;
         const distance=((state.east-r.east)*eastScale/100)**2+((state.north-r.north)*northScale/100)**2;
         if(distance>candidateNearRadius**2||Math.abs(state.height-r.height)*heightScale>1000)continue;
-        nearby.push({peer:q,record:r,distance});
+        nearby.push({peer:q,record:r,rank:Math.sqrt(distance)-(retained?.has(q.id)?.75:0)});
       }
-      const old=nearInterest.get(p),retained=old?.domain===p.worldDomain&&old.revision===p.worldRevision?old.ids:undefined;
-      const rank=(q:typeof nearby[number])=>Math.sqrt(q.distance)-(retained?.has(q.peer.id)?.75:0);
-      nearby.sort((a,b)=>rank(a)-rank(b)||a.peer.id-b.peer.id);
+      // Rank is invariant for this synchronous pass. Compute it once per
+      // member, not twice per sort comparison; retain the exact tie rule.
+      nearby.sort((a,b)=>a.rank-b.rank||a.peer.id-b.peer.id);
       const selected=nearby.slice(0,candidateNearLimit);
       nearInterest.set(p,{domain:p.worldDomain,revision:p.worldRevision,ids:new Set(selected.map(q=>q.peer.id))});
       const changed=selected.filter(q=>previous.get(q.peer.id)!==q.peer.version);
@@ -2738,7 +2740,8 @@ export async function createPresenceServer(options: Options = {}) {
     const radius = tier.radius * 100 / horizontalWireScale;
     const radiusSquared = radius * radius;
     for (const [peer,state] of displayed) {
-      const nearby: { peer: Peer; distance: number }[] = [];
+      const prior=peer.candidateMotion?new Set(peer.visible.map(v=>v.id)):undefined;
+      const nearby: { peer: Peer; rank: number }[] = [];
       const minX = Math.floor(Math.max(0, state.east - radius) / wireCell);
       const maxX = Math.floor(Math.min(eastLimit, state.east + radius) / wireCell);
       const minN = Math.floor(Math.max(0, state.north - radius) / wireCell);
@@ -2749,18 +2752,14 @@ export async function createPresenceServer(options: Options = {}) {
             if (other === peer || other.worldDomain !== peer.worldDomain) continue;
             const position = displayed.get(other)!;
             const distance = (position.east - state.east) ** 2 + (position.north - state.north) ** 2;
-            if (distance <= radiusSquared) nearby.push({ peer: other, distance });
+            if (distance <= radiusSquared) nearby.push({ peer: other, rank:prior?Math.sqrt(distance)-(prior.has(other.id)?150/horizontalWireScale:0):distance });
           }
         }
       }
       // Retain near-equivalent AOI members under dense sub-metre movement.
       // Never retain a peer outside the actual domain/radius. Legacy clients
       // keep their original strict nearest ordering.
-      const prior=peer.candidateMotion?new Set(peer.visible.map(v=>v.id)):undefined;
-      if(prior){
-        const rank=(q:typeof nearby[number])=>Math.sqrt(q.distance)-(prior.has(q.peer.id)?150/horizontalWireScale:0);
-        nearby.sort((a,b)=>rank(a)-rank(b)||a.peer.id-b.peer.id);
-      }else nearby.sort((a,b)=>a.distance-b.distance||a.peer.id-b.peer.id);
+      nearby.sort((a,b)=>a.rank-b.rank||a.peer.id-b.peer.id);
       const visible: { id: number; record?: PresenceRecord; version: number; pose: number }[] =
         nearby.slice(0, eventVisibleLimits[tierIndex]).map(({peer:p})=>({id:p.id,record:displayed.get(p),version:p.version,pose:p.pose}));
       if (peer.worldDomain === defaultWorldDomain && mascot && horizontalDistanceSquared(state, mascot.record) <= radiusSquared &&
