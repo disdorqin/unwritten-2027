@@ -1892,7 +1892,7 @@ export async function createPresenceServer(options: Options = {}) {
     const blocked=options.undergroundRuntime?.blocksMotion(context)===true;
     const life=options.undergroundRuntime?.snapshot(context).survival as {down?:unknown;spawn?:unknown}|undefined;
     const time=now(),fresh=peer.recordAt!==undefined&&time>=peer.recordAt&&time-peer.recordAt<=cableRidePoseMaxAgeMs;
-    return {peerId:peer.id,context,available:fresh&&!blocked&&!spaceBlocks(peer)&&!flightBlocks(peer)&&!goalBBlocked(peer)&&!cableRideStore.get(String(peer.id)),down:!!(life?.down||life?.spawn)};
+    return {peerId:peer.id,context,available:fresh&&!blocked&&!spaceBlocks(peer)&&!flightBlocks(peer)&&!goalBBlocked(peer)&&!cableRideStore.get(String(peer.id)),down:!!(life?.down||life?.spawn),motionVersion:peer.version};
   }
   function publishZodiac(peer:Peer,force=false){
     if(!options.mountedZodiac)return;
@@ -2556,6 +2556,7 @@ export async function createPresenceServer(options: Options = {}) {
       }
       if(!supported){
         peer.recordAt=undefined;
+        options.mountedZodiac?.observeOrbitContact(peer.id,undefined);
         if(plausible){
           peer.guestPresentation={anchor:certified,record,at:time,domain:peer.worldDomain,revision:peer.worldRevision};
           peer.version++;
@@ -2620,6 +2621,7 @@ export async function createPresenceServer(options: Options = {}) {
       if(!supported){
         peer.guestMotionCarry=undefined;
         peer.recordAt=undefined;
+        options.mountedZodiac?.observeOrbitContact(peer.id,undefined);
         if(from&&previous&&(peer.guestCorrectionAt===undefined||time-peer.guestCorrectionAt>=250)){
           peer.guestCorrectionAt=time;
           const safe=peer.guestAir?.ground??previous;
@@ -2647,6 +2649,12 @@ export async function createPresenceServer(options: Options = {}) {
     checkpointGuestWalk(peer);
     syncWorldResumeTicket(peer);
     peer.version++;
+    // Timed orbit is a continuous physical activity, not an AOI rendering
+    // update. Reuse this exact accepted record at the original input cadence,
+    // even when a crowded room's complete roster snapshot runs at 2.5Hz.
+    if(options.mountedZodiac?.hasActiveOrbit(peer.id))try{
+      options.mountedZodiac.observeOrbitContact(peer.id,zodiacContact(peer));
+    }catch{options.mountedZodiac.observeOrbitContact(peer.id,undefined);}
     // Once the sole unified service has accepted a domain transition, echo its
     // normalized v1 pose to this peer only. This lets existing scene hosts read
     // the server's current Presence record without changing the 12-byte frame;
