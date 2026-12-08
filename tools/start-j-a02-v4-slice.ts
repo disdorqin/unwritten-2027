@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createDP01ClosedPreparation } from '../src/server/d-p01-closed-preparation.mjs';
 import { createDP02ClosedPreparation } from '../src/server/d-p02-closed-preparation.mjs';
 import { createCP01PinnedJson,createCFullPinnedJson,createOriginalPolicyPinnedJson } from '../src/server/c-p01-pinned-json.mjs';
+import { createCJoinedPinnedJson } from '../src/server/c-joined-pinned-json.mjs';
 import { loadFullDoorCatalogue } from '../src/server/c-full-door-catalogue.js';
 import { startPresence } from '../src/presence/start.js';
 import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
@@ -35,7 +36,9 @@ const dP01 = prepareEnabled ? createDP01ClosedPreparation(projectRoot) : undefin
 const dP02 = prepareEnabled ? createDP02ClosedPreparation(projectRoot) : undefined;
 const cP01Json = modelsRoot ? createCP01PinnedJson(modelsRoot,true) : undefined;
 const originalPolicyJson = prepareEnabled ? createOriginalPolicyPinnedJson(assetRoot) : undefined;
-const cFullJson = modelsRoot&&process.env.UW4_CANDIDATE_FULL==='on' ? createCFullPinnedJson(modelsRoot) : undefined;
+const cJoinedEnabled = process.env.UW4_CANDIDATE_JOINED==='on';
+if(cJoinedEnabled&&(!modelsRoot||!preparationOnly))throw Error('Joined aperture resources require explicit isolated preparation-only mode');
+const cFullJson = modelsRoot&&(process.env.UW4_CANDIDATE_FULL==='on'||cJoinedEnabled) ? (cJoinedEnabled?createCJoinedPinnedJson(modelsRoot):createCFullPinnedJson(modelsRoot)) : undefined;
 // Verify the fixed dynamic leaf identities and their continuous occupancy
 // envelopes before exposing the full closed selection. Still no action grant.
 if(cFullJson)console.log('C full closed door catalogue: '+loadFullDoorCatalogue(cFullJson).size+' pinned swept occupancy envelopes (authority none)');

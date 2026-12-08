@@ -235,3 +235,8 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 ## 2026-12-08 D-A03/A63 原天空城阶梯厘米协议边界修复
 - 原C固定sky policy b284f9bb...、D原核心V 437d2ba8...，复用C原六个builder碰撞及LocalWalkSim。首次实际Node联验在原塔楼第一踏步(-.0015645,27.17862,750)失败：V1厘米取整变为(0,27.18,750)，原服务端判为0.30m踏步而拒绝，非模型缺楼梯。D新增`original-sky-wire-foot.ts`，仅已挂载原sky provider同owner及同一真实高度，四个相邻可编码格点择最近，必须再过C真实authoredWalk和0.28m体净空；不改本地玩家、服务端容差、帧协议或原源。无合法编码点则不发布权威脚位，未知owner保持原逻辑；闭星门负例与旧取整复现通过。
 - 实际原mounted-presence-sky + 原Node WS/持久账本 + C真实S三个隔离恢复路线：宿舍51m/410帧/70受理、塔楼113.584m/964帧/162受理、观测厅32.300m/264帧/46受理；合196.884m/1638帧/278受理/0拒绝，6次改变厘米格点，最大调整8.55mm，不是改真实位置。1282 TS零诊断、server tsc、diff check通过。原固定policy工作树CRLF已按HEAD blob恢复39958B（不修改Git内容）；尚非4.0浏览器真实入口/返程或新天空扩区准入。
+
+## 2026-12-08 D-A02 C四开口组合资源同源交付
+- C `98b466395` 正常合入 `8e8269f34`。C独立浏览器回执：四替代owner及四原源companion共用单loader，2665帧/332.382m/3348采样/0阻挡/0残留；94块中仅4替代owner实际同时挂载，其余索引，不计全域实游或正式授权。
+- D新增 `c-joined-pinned-json.mjs` 与隔离Node入口 `UW4_CANDIDATE_JOINED=on`，必须同时显式preparationOnly及资源准备；复用C原封套、registry、S和四原源pin，907份JSON精确原bytes；CRLF仅在复现原SHA和长度时恢复LF。`v4-joined-aperture-intake.test.ts` 实消费C公开selection API，16种组合、94块/3584放置/848资产/1835资源全SHA及长度、错域拒绝/释放0、篡改拒绝通过；D未复制C运行时或改C固定源。原C raw读取测试在D工作树因CRLF未通过，使用精确Node交付映射的D测试通过。1287TS零诊断、server tsc、diff check通过。
+- 真实阻塞：唯一候选Host旧legacy registry全部12块S缺byteLength，town-core 14、town-landmark 2、town-street 2个S依赖缺长度；旧镇V单近景约49.43MB。直接启用C共享预算会拒绝原town owner，不能用扩大预算或忽略未知字节绕过。需公共owner正式交付旧源精确S字节账本与预算准入，随后同Host实际四开口挂载、旧源替代/转场/回退验收。此轮仅完成固定资源服务及selection复验，不宣称浏览器挂载、合法入口和返程完成。
