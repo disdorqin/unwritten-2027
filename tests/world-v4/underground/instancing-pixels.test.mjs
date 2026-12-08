@@ -77,6 +77,10 @@ for(const [start,end,legacy] of [[0,16,false],[16,32,false],[0,7,true]])test('ac
  console.log('C_SCALE_HLOD '+JSON.stringify({start,end,renderer:result.renderer,rows,combined,chunks:result.chunks,after:result.after}));
  assert.match(result.renderer,/SwiftShader/i);assert.equal(result.chunks,end-start);assert.equal(result.after,0);assert.ok(result.rows.length);assert.deepEqual(missing,[]);
 }));
+test('actual WebGL2 joined original mine aperture owner',{timeout:180000},()=>withBrowser(async(page,missing)=>{
+ const result=await page.evaluate(()=>window.runApertureReview(true));console.log('C_JOINED_MINE_APERTURE '+JSON.stringify(result));
+ assert.equal(result.rows.length,1);const row=result.rows[0];assert.ok(row.closedWallBlocked&&row.openWallClear&&row.sourceFootReady&&row.sourceRollback&&row.walkPass);assert.equal(row.samples,row.supportedSamples);assert.equal(row.blocked,0);assert.equal(result.after,0);assert.deepEqual(missing,[]);
+}));
 test('actual WebGL2 four isolated aperture alternative owners',{timeout:180000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runApertureReview());console.log('C_APERTURE_RUNTIME '+JSON.stringify(result));
  assert.equal(result.rows.length,4);assert.equal(result.after,0);assert.equal(result.authority,'none');assert.ok(result.rows.every(r=>r.restored&&r.normalDenied&&r.wrongBaseDenied&&r.collisionDenied&&r.walkPass&&r.blocked===0&&!r.closedBoundaryReady&&!r.oldFootReady));assert.deepEqual(missing,[]);

@@ -1,0 +1,35 @@
+{
+  "supportSha256": "9c44eeaf2e30b75bc98ae415142c92f647d779cfe5495302ba758a2d48e09d1d",
+  "visualSha256": "8651bf3c5f05d13f397302cfd55079a655d4a107620e1fe2f145d5c7dd10a379",
+  "envelopeSha256": "edebe77aa8e1d0932ff2bd5fa9b7311d5d6c9141559a08a7dd246b081c0ecbb4",
+  "removedExactTriangles": 12,
+  "retainedTriangles": 16870,
+  "floorTriangles": 44,
+  "closedWallTriangles": 30,
+  "openWallTriangles": 18,
+  "sourceReplacementPairs": 6,
+  "runtime": "run-664ccce9c82647e694b4bff77f03bda8",
+  "renderer": "SwiftShader WebGL2",
+  "closed": {
+    "v": 19,
+    "s": 36
+  },
+  "open": {
+    "v": 25,
+    "s": 60
+  },
+  "closedWallBlocked": true,
+  "openWallClear": true,
+  "sourceFootReady": true,
+  "samples": 181,
+  "supportedSamples": 181,
+  "frames": 356,
+  "metres": 35.38236870098284,
+  "maxHeightErrorM": 1.4210854715202004e-14,
+  "blocked": 0,
+  "restored": true,
+  "after": 0,
+  "scratch_removed": true,
+  "authority": "none",
+  "scope": "Exact old source rock and candidate bridge isolated real V/S roundtrip. Sequential closed/open/closed review; not production host atomic cutover or complete old mine route."
+}
