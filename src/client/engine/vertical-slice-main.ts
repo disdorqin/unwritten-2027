@@ -35,6 +35,7 @@ import { FormalPresenceClient, type RemoteActor } from './network/formal-presenc
 import { createHostSidecarFetch } from './network/host-sidecar-fetch';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
 import {createZodiacDropVisual} from './interaction/zodiac-drop-visual';
+import {createZodiacOxSite} from './interaction/zodiac-ox-site';
 import type {StarStoneLocation} from '../../shared/zodiac-star-stones';
 import { sameProtectedArrival, type ProtectedArrival } from './network/legacy-transport-bridge';
 import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../src/shared/underground-protected-wire';
@@ -90,6 +91,7 @@ interface SliceState {
   deviceRecovery: {phase:'ready'|'lost'|'rebuilding'|'failed';generation:number;expected:number;rebuilt:number;cancelledFresh:string[]};
   /** Explicit local closed-resource preparation; never an authority grant. */
   townEnvironment?: ReturnType<ReturnType<typeof createTownEnvironmentHost>['current']>;
+  zodiacOxStatus?: ReturnType<ReturnType<typeof createZodiacOxSite>['sync']>;
   closedPreparation?: {status: 'preparing' | 'prepared' | 'rejected'; progress?:unknown; result?: Awaited<ReturnType<typeof prepareClosedSelection>>; residual?: number; error?: string};
 }
 
@@ -460,6 +462,8 @@ async function main(): Promise<void> {
     const winchAnchors=firstShaftWinchAnchors(registry);
     const zodiacDrops=createZodiacDropVisual(host.app);
     host.deferCleanup(zodiacDrops.dispose);
+    const zodiacOx=createZodiacOxSite(host.app,support);
+    host.deferCleanup(zodiacOx.dispose);
     const releasePortalLease = () => {
       portalAbort?.abort(); portalAbort = undefined;
       portalLease?.release(); portalLease = undefined;
@@ -640,16 +644,16 @@ async function main(): Promise<void> {
       p.layer===presence.currentDomain&&admittedDomains.has(p.layer)&&certifiedPortalFoot(p.layer,p)!==undefined;
     const eligibleZodiac=()=>{
       const view=presence.zodiacActivity;
-      if(!view?.stones.some(s=>s.phase==='dropped'&&s.drop&&zodiacDrops.has(s.id)))return;
+      if(!view?.stones.some(s=>s.phase==='dropped'&&s.drop&&zodiacDrops.has(s.id)||s.id==='ox'&&s.phase==='origin'))return;
       if(disposed||document.hidden||recoveringAuthority||deviceWasLost||!worldGroundReady||!sim.pose.grounded||
         presence.legacyTransportLocked||pendingTransferDomain||state.domainWorksets.pending||!admittedDomains.has(presence.currentDomain)||
         certifiedPortalFoot(presence.currentDomain,sim.pose)===undefined)return;
       const p=sim.pose;
       return findZodiacAction(view,{layer:presence.currentDomain,east:p.east,north:p.north,height:p.height},
-        (point,id,kind)=>kind==='drop'&&zodiacDrops.has(id)&&zodiacDropReady(point),presence.townEnvironment?.epochMs);
+        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point))&&zodiacDropReady(point),presence.townEnvironment?.epochMs);
     };
     const triggerInteraction = () => {
-      if (deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
+      if (disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
       if(presence.legacyTransportLocked){
         const a=eligibleProtectedArrival();
         if(!a)return false;
@@ -685,7 +689,7 @@ async function main(): Promise<void> {
       return queued;
     };
     const interactDown = (event: KeyboardEvent) => {
-      if (event.repeat || event.key.toLowerCase() !== 'e' || !state.input.state.active) return;
+      if (!event.isTrusted || event.repeat || event.key.toLowerCase() !== 'e' || !state.input.state.active || (event.target!==canvas&&event.target!==document.body)) return;
       if(event.isTrusted&&(event.target===canvas||event.target===document.body)&&eligibleWinch()){
         if(winchInput.begin())event.preventDefault();return;
       }
@@ -693,8 +697,9 @@ async function main(): Promise<void> {
     };
     window.addEventListener('keydown', interactDown);
     host.deferCleanup(() => window.removeEventListener('keydown', interactDown));
-    sceneInteract?.addEventListener('click', triggerInteraction);
-    host.deferCleanup(() => sceneInteract?.removeEventListener('click', triggerInteraction));
+    const onSceneInteract=(event:MouseEvent)=>{if(event.isTrusted&&!sceneInteract?.hidden){input.resumeFromUserGesture();triggerInteraction();}};
+    sceneInteract?.addEventListener('click', onSceneInteract);
+    host.deferCleanup(() => sceneInteract?.removeEventListener('click', onSceneInteract));
     const winchDown=(event:PointerEvent)=>{
       if(!event.isTrusted||event.button!==0||!shaftWinch||shaftWinch.hidden||winchInput.active())return;
       input.resumeFromUserGesture();
@@ -1046,7 +1051,14 @@ async function main(): Promise<void> {
         }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
       }
       const canInteract = worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
-      zodiacDrops.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!params.has('prepare')?presence.zodiacActivity:undefined,zodiacDropReady);
+      const zodiacView=!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!params.has('prepare')?presence.zodiacActivity:undefined;
+      state.zodiacOxStatus=zodiacOx.sync(zodiacView,(point,requireClear)=>{
+        if(!loader.getChunkStatesAt('town',point.east,point.north,point.height).some(c=>c.chunkId==='town-core'&&c.state==='mounted'))return false;
+        if(requireClear)return zodiacDropReady(point);
+        const hit=support.query({east:point.east,north:point.north,heightH:point.height+.12,maxDrop:.24,domainId:'town'});
+        return hit?.canonicalId==='legacy-town.canonical-terrain.v1:town-core'&&Math.abs(hit.topH-point.height)<.025;
+      });
+      zodiacDrops.sync(zodiacView,zodiacDropReady);
       const zodiac=canInteract?eligibleZodiac():undefined;
       const winch=canInteract?eligibleWinch():undefined;
       if(shaftWinch){shaftWinch.hidden=!winch;shaftWinch.textContent=winch?'长按 E / 按住绞盘 · '+Math.floor(winch.turns*100/3)+'%':'';}
