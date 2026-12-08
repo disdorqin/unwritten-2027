@@ -122,15 +122,16 @@ export function beginTriangleSurfaceProvider(def: TriangleSurfaceDefinition) {
   const index = new CollisionSpatialIndex<Triangle>();
   const all = def.vertices;
   if (!def.id || !def.domainId || all.length < 3) throw new Error('invalid triangle surface definition');
+  // One validation/bounds pass, without six full-size arrays or spread
+  // argument limits on real dense meshes. Keep the same vertex identities.
+  const bounds: SurfaceBounds={west:Infinity,east:-Infinity,south:Infinity,north:-Infinity,bottomH:Infinity,topH:-Infinity};
   const vertices = all.map((v) => {
     if (v.length !== 3 || !v.every(Number.isFinite)) throw new RangeError(`invalid surface vertex in ${def.id}`);
+    bounds.west=Math.min(bounds.west,v[0]);bounds.east=Math.max(bounds.east,v[0]);
+    bounds.south=Math.min(bounds.south,v[1]);bounds.north=Math.max(bounds.north,v[1]);
+    bounds.bottomH=Math.min(bounds.bottomH,v[2]);bounds.topH=Math.max(bounds.topH,v[2]);
     return v;
   });
-  const bounds: SurfaceBounds = {
-    west: Math.min(...vertices.map((v) => v[0])), east: Math.max(...vertices.map((v) => v[0])),
-    south: Math.min(...vertices.map((v) => v[1])), north: Math.max(...vertices.map((v) => v[1])),
-    bottomH: Math.min(...vertices.map((v) => v[2])), topH: Math.max(...vertices.map((v) => v[2])),
-  };
   let triangleNo = 0, cursor = 0;
   const step = (maxTriangles: number) => {
     if (!Number.isSafeInteger(maxTriangles) || maxTriangles < 1) throw new RangeError('invalid triangle batch');
