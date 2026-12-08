@@ -307,3 +307,12 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 - C原后山104真地面+南门190 blocker+北墙修复22 blocker共106块，158513三角/118359顶点，V6184148/S7227998B，121接缝采样、704帧88m入口往返通过，S租约释放归零。真实合作式512三角yield，12238采样完全相同、244次yield、最大8014三角；第一轮CPU峰值36.3149→9.3235ms、最新10.9966→3.3367ms，取消/重试/释放均通过，3/3；非GPU。新C切路ghost专项777点、旧ghost 41点最大0.43634m，新S最大误差0.00003058m且无缺点；112 gate边界5208查询原语义等价，2/2。旧Host仍须Q1南路patch合法落地，南谷/西坡/次峰完整走通及前山接驳仍未签；原件entryAllowed=false、authority=none不冒开。
 - 合流后鼠石原S/Node/reducer重跑3790/3790、7旧拒绝→0、28/28引导、最大8.333mm；真实WS跳跃、回弹、降落、步行、异常远移拒绝、西坑重连、保护扫掠、缆车WS/POLL及星石WS/POLL共14/14 PASS（含显式fixture，不等于实际玩家）。鼠石三轮双浏览器仍HOLD。1355 TS零诊断/server tsc/diff；最新C仅新增测试，已执行通过。
 - 共享managed-temp仍UNVERIFIED_SCRATCH_INVENTORY，run-2a5b725dd8f74b44b305362536ee3ade保护缺marker；不绕过、不删除原有未跟踪证据。正式全图浏览器、全量构建及实游验收仍须合法解阻。DF1–4 NOT_READY；既有7/27核定范围未扩大，剩20项80%=16项新增正式验收未达到；没有用局部性能或收件冒充完成。保持旧域和全部舰船任务，未部署。
+
+## 2026-12-08 收工前最后一轮独立修复与固定接收
+
+- D e09f7c048 / 9b5127425：唯一 Host 普通 shader warmup 观察者、loading lease 和诊断 reset 去重；设备丢失、隐藏、域切换、authority 恢复取消旧观察者；native 取消或诊断异常不阻塞恢复。10000 次重复观察请求只接收一次；原 pipeline 的 native promise 本来已有去重，不把该次数宣称为 GPU 加速倍率。warmup/frame sampler 与 dense 回归合计 12/12。
+- D 4180798f5：原首井、返程升降笼及乘客 trip 视觉时钟同一行程单调；延迟旧投影不倒播，仍保持原 25 秒、1.5 秒预测上限、5 秒 lease、权威到达判定。6/6。
+- D e41997965：修复满载 2.5Hz AOI 批量采样造成原虎石合法环行被误拒；仅活跃环行消费原 12B 已认证脚位，同版本去重，拒绝非法接触后清除准备。原 6m/s、0.55rad、1.5m 及支撑碰撞限制不变。64 本地真实 WS，63 idle+1 活跃输入，隔离身份/几何/道具 fixture，115 次认证、3 匝、拾取成功、0 协议错误；合并回归 9/9。非实际镜湖浏览器通关。近距短测 P95 277.48ms，未达 100ms，不宣称稳定通过。
+- C f6a1368b3 合入 e85a79441：R2 前山 78 块、208 唯一 GLB、183 个复用 LOD 引用、459162 近景三角、229581 owned cells；原 3 条道路双向共 28214 帧、3366.6937m，最大误差 0.022874m，33/33 回归。source candidate only；productionRearConnected/transportReady/cloudSeam.domainReady/entryAllowed/mountAllowed 仍 false。
+- C ee141c6fd 合入 1dd66b0f1：精确三角准备，重复变换验证移出循环；158513 三角、12238 探针、244 次 yield，切片 CPU 峰值 3.0644ms 对同步 17.6565ms（约 5.76 倍峰值差，不是总耗时/FPS）；后山 106 块、704 帧 88m、112 门 5208 查询、释放零残留；4/4。C 025f0b499 合入 3d95c9a46：西栅栏原源路径 145 点 72m，N157.5–160.5 双向通过，封闭边界拒绝；中心 11 点仍缺支撑，未放行；南切 41 个旧虚假支撑点排除，4/4。
+- 当前仍非发布候选：原 7/27 正式验收范围不变，不能将本轮独立修复、源级路线或协议夹具充作剩余 20% 的正式实游验收。Q2 4270c3295 / 7496bb341 待 C 固定公共接收。共享 managed temp run-2a5b725dd8f74b44b305362536ee3ade 仍 protected_or_unreadable(FileNotFoundError)，UNVERIFIED_SCRATCH_INVENTORY；需原 owner 凭真实回执处理，不删除、不伪造、不绕过。恢复后须实际走通 P0-REAR/A–E、原/新域往返及 X01 真实驾驶/战斗/返程，完成 100ms 联机、GPU 1080p 和手机验收；统一回归后再申请最终收工。NOT_READY / HOLD_RELEASE，未部署、未动正式玩家存档。
