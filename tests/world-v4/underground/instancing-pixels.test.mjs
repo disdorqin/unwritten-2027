@@ -20,7 +20,7 @@ async function withBrowser(run,fixtures=new Map(),hardware=false){
  });await new Promise(r=>server.listen(0,'127.0.0.1',r));
  let browser;
  try{
-  browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:hardware?['--enable-gpu','--use-angle=d3d11','--force_high_performance_gpu']:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
+  browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,args:hardware?['--enable-gpu','--enable-unsafe-webgpu','--use-angle=d3d11','--force_high_performance_gpu']:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']});
   const page=await browser.newPage(hardware?{viewport:{width:1920,height:1080},deviceScaleFactor:1}:{});page.on('console',m=>{if(m.type()==='error')console.error(m.text())});
   await page.goto('http://127.0.0.1:'+server.address().port+'/');
   await run(page,missing);
@@ -51,6 +51,9 @@ test('actual WebGL2 Meshopt HLOD decode and raw fallback',{timeout:120000},()=>w
 test('actual WebGL2 Q2 public pipeline exact native shader evidence',{timeout:120000},()=>withBrowser(async(page,missing)=>{
  const r=await page.evaluate(()=>window.runQ2PublicPipeline());console.log('C_Q2_PUBLIC_PIPELINE '+JSON.stringify(r));assert.equal(r.rows.length,6);assert.ok(r.rows.every(x=>x.result.q2.nativeFrame.observedDraws>0&&x.result.q2.ready>0&&x.result.q2.failed===0));assert.equal(r.after.res,0);assert.deepEqual(missing,[]);
 }));
+for(const backend of ['webgl2','webgpu'])test('hardware native Q2 public pipeline '+backend,{timeout:150000,skip:process.env.UW_RTX_ACCEPTANCE!=='1'},()=>withBrowser(async(page,missing)=>{
+ const r=await page.evaluate(b=>window.runQ2PublicPipeline(b,true),backend);console.log('C_Q2_RTX_PIPELINE '+JSON.stringify(r));assert.equal(r.rows.length,6);assert.ok(r.rows.every(x=>x.result.q2.nativeFrame.observedDraws>0&&x.result.q2.ready>0&&x.result.q2.failed===0));assert.ok(r.rows.every(x=>x.result.q2.software!==true));assert.match(r.rows[0].result.q2.renderer??'',backend==='webgl2'?/NVIDIA.*RTX 4060/i:/nvidia.*lovelace|NVIDIA.*RTX 4060/i);assert.ok(r.rows.every(x=>x.result.q2.nativeFrame.timing.requestToEvidenceMs>=x.result.q2.nativeFrame.timing.requestToFrameEndMs));assert.equal(r.after.res,0);assert.deepEqual(missing,[]);
+},new Map(),true));
 test('actual WebGL2 offline UV2 lightmap binding and rollback',{timeout:90000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runLightmap());console.log('C_LIGHTMAP '+JSON.stringify(result));assert.equal(result.restored.exact,true);assert.equal(result.after,0);assert.deepEqual(missing,[]);
 }));
@@ -62,7 +65,7 @@ test('actual WebGL2 decoded resource budget and five reentries',{timeout:120000}
  const result=await page.evaluate(()=>window.runDecodedBudget());console.log('C_DECODED_BUDGET '+JSON.stringify(result));assert.equal(result.cycles.length,5);assert.equal(result.after.gpuEstimatedBytes,0);assert.deepEqual(missing,[]);
 }));
 test('actual WebGL2 verified texture sharing and device recovery',{timeout:120000},()=>withBrowser(async(page,missing)=>{
- const result=await page.evaluate(()=>window.runVerifiedTextures());console.log('C_TEXTURE_POOL '+JSON.stringify(result));assert.equal(result.restoredExact,true);assert.equal(result.missingPin,true);assert.equal(result.verifiedTextureless,true);assert.equal(result.poolAfter.references,0);assert.deepEqual(missing,[]);
+ const result=await page.evaluate(()=>window.runVerifiedTextures());console.log('C_TEXTURE_POOL '+JSON.stringify(result));assert.equal(result.restoredExact,true);assert.equal(result.missingPin,true);assert.equal(result.verifiedTextureless,true);assert.equal(result.queuedVerifiedDecode.cancelled,true);assert.equal(result.queuedVerifiedDecode.after,0);assert.equal(result.poolAfter.references,0);assert.deepEqual(missing,[]);
 }));
 test('actual WebGL2 all 94 closed underground chunks texture ownership',{timeout:240000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runFullTextures());console.log('C_FULL_TEXTURES '+JSON.stringify(result));assert.equal(result.domains.reduce((n,d)=>n+d.mounted,0),94);assert.equal(result.domains.reduce((n,d)=>n+d.instances,0),3533);assert.equal(result.domains.reduce((n,d)=>n+d.visibleFrames,0),94);assert.equal(result.pool.references,0);assert.equal(result.dependencyDenied,true);assert.equal(result.peakEncoded,7971185);assert.deepEqual(missing,[]);

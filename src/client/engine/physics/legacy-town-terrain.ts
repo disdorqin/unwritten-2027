@@ -2,7 +2,8 @@ import { bridgeAt, createTerrainGrid, gridStep, sampleTerrainGrid, worldBounds, 
 import { DerivedDataCache, type DerivedCacheKey } from '../assets/derived-data-cache';
 import type { SupportSurfaceProvider } from './support';
 
-const ALGORITHM_REVISION = 'town-triangle-grid-v1';
+// Invalidate previous synchronous-generation cache entries on rollout.
+const ALGORITHM_REVISION = 'town-triangle-grid-v2-worker';
 const CACHE_NAMESPACE = 'uw4.legacy-town.terrain';
 const CACHE_KEY = 'canonical-1m-elevation-and-surfaces';
 
@@ -14,6 +15,8 @@ export interface TerrainSampleCache {
 export interface PreparedLegacyTownTerrainSamples {
   samples: TerrainGridSamples;
   cacheHit: boolean;
+  source: 'cache' | 'worker' | 'main-thread';
+  workerComputeMs?: number;
 }
 
 /** Build a cache source fingerprint from every canonical terrain source in
@@ -62,30 +65,76 @@ function unpackSamples(bytes: Uint8Array, sampleCount: number): TerrainGridSampl
   return { elevation, surfaces };
 }
 
+function sampleInWorker(sampleCount: number, signal?: AbortSignal): Promise<PreparedLegacyTownTerrainSamples> {
+  signal?.throwIfAborted();
+  return new Promise((resolve, reject) => {
+    const worker = new Worker(new URL('./legacy-town-terrain.worker.ts', import.meta.url), { type: 'module' });
+    let settled = false;
+    let timeout: ReturnType<typeof setTimeout>;
+    const finish = (error?: unknown, result?: PreparedLegacyTownTerrainSamples) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      signal?.removeEventListener('abort', onAbort);
+      worker.terminate();
+      if (result) resolve(result); else reject(error ?? new Error('Terrain worker failed'));
+    };
+    const onAbort = () => finish(signal?.reason ?? new DOMException('Aborted', 'AbortError'));
+    timeout = setTimeout(() => finish(new Error('Terrain worker timed out')), 60_000);
+    worker.onerror = () => finish(new Error('Terrain worker failed'));
+    worker.onmessageerror = () => finish(new Error('Terrain worker payload could not be decoded'));
+    worker.onmessage = ({ data }) => {
+      if (data?.type !== 'town-terrain-samples-v1' ||
+          !(data.elevation instanceof Float32Array) || !(data.surfaces instanceof Uint8Array) ||
+          data.elevation.length !== sampleCount || data.surfaces.length !== sampleCount ||
+          data.elevation.some((value: number) => !Number.isFinite(value)) ||
+          !Number.isFinite(data.computeMs) || data.computeMs < 0) {
+        finish(new Error('Invalid canonical terrain worker payload'));
+        return;
+      }
+      finish(undefined, { samples: { elevation: data.elevation, surfaces: data.surfaces },
+        cacheHit: false, source: 'worker', workerComputeMs: data.computeMs });
+    };
+    signal?.addEventListener('abort', onAbort, { once: true });
+    if (signal?.aborted) { onAbort(); return; }
+    try { worker.postMessage({ type: 'sample-town-terrain-v1' }); } catch (error) { finish(error); }
+  });
+}
+
 /** Hydrate the exact original 1m builder grid from a bounded persistent cache.
- * Invalid, unavailable, or stale cache data falls back to the canonical source
- * sampler and is rewritten under the current source+algorithm identity.
+ * Cold browser misses use the canonical builder in a disposable module Worker.
+ * Unsupported workers and failed cache transactions retain the exact fallback.
  */
-export async function prepareLegacyTownTerrainSamples(options: { cache?: TerrainSampleCache; sourceRevision?: string } = {}): Promise<PreparedLegacyTownTerrainSamples> {
+export async function prepareLegacyTownTerrainSamples(options: { cache?: TerrainSampleCache; sourceRevision?: string; signal?: AbortSignal } = {}): Promise<PreparedLegacyTownTerrainSamples> {
+  const { signal } = options;
+  signal?.throwIfAborted();
   const canCache = !!options.sourceRevision;
   const ownedCache = canCache && !options.cache ? new DerivedDataCache({ budgetBytes: 8 * 1024 * 1024 }) : undefined;
   const store = canCache ? options.cache ?? ownedCache : undefined;
   const sampleCount = (worldBounds.width / gridStep + 1) * (worldBounds.depth / gridStep + 1);
   try {
-    const key: DerivedCacheKey = { namespace: CACHE_NAMESPACE, key: CACHE_KEY,
-      sourceHash: await sha256Hex(`${options.sourceRevision ?? 'uncacheable'}|${worldBounds.width}|${worldBounds.depth}|${gridStep}`),
-      algorithm: ALGORITHM_REVISION };
+    let key: DerivedCacheKey | undefined;
     if (store) {
-      const cached = await store.get(key);
-      const samples = cached && unpackSamples(cached, sampleCount);
-      if (samples) return { samples, cacheHit: true };
+      try {
+        key = { namespace: CACHE_NAMESPACE, key: CACHE_KEY,
+          sourceHash: await sha256Hex(`${options.sourceRevision}|${worldBounds.width}|${worldBounds.depth}|${gridStep}`),
+          algorithm: ALGORITHM_REVISION };
+        const cached = await store.get(key);
+        signal?.throwIfAborted();
+        const samples = cached && unpackSamples(cached, sampleCount);
+        if (samples) return { samples, cacheHit: true, source: 'cache' };
+      } catch { signal?.throwIfAborted(); }
     }
-    const samples = sampleTerrainGrid();
-    try { if (store) await store.put(key, packSamples(samples)); } catch { /* cache is opportunistic */ }
-    return { samples, cacheHit: false };
-  } catch {
-    // Private mode, quota, or transient IDB failure must not break world entry.
-    return { samples: sampleTerrainGrid(), cacheHit: false };
+    let result: PreparedLegacyTownTerrainSamples | undefined;
+    if (typeof Worker !== 'undefined') {
+      try { result = await sampleInWorker(sampleCount, signal); }
+      catch { signal?.throwIfAborted(); }
+    }
+    signal?.throwIfAborted();
+    result ??= { samples: sampleTerrainGrid(), cacheHit: false, source: 'main-thread' };
+    try { if (store && key) await store.put(key, packSamples(result.samples)); } catch { /* cache is opportunistic */ }
+    signal?.throwIfAborted();
+    return result;
   } finally {
     ownedCache?.close();
   }
