@@ -28,6 +28,7 @@ import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-d
 import { createLegacyPilotInput } from './player/legacy-pilot-input';
 import { createFirstShaftWinchInput } from './player/first-shaft-winch-input';
 import { firstShaftWinchAnchors } from './world/first-shaft-winch-intake';
+import {firstFallPoolOwner,firstFallBed,isFirstFallWater,isFirstFallBed,certifyFirstFallBed,idleFirstFallInput} from './world/first-fall-landing';
 import { sameWinchOffer,type WinchOffer } from './network/underground-winch-wire';
 import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
 import {createUndergroundTripHud} from './player/underground-trip-hud';
@@ -457,6 +458,9 @@ async function main(): Promise<void> {
     let portalAbort: AbortController | undefined;
     let preparedProtectedArrival:ProtectedArrival|undefined;
     let preparedDeparture:UndergroundDepartureOffer|undefined;
+    // Water is a protected arrival, not a walkable floor.
+    let firstFallSettling:{revision:number;bedSentAt?:number;ack:boolean}|undefined;
+    const firstFallOwner=firstFallPoolOwner(registry);
     // Fixed initial admitted registry, NOT the closed diagnostic staging set.
     const admittedDomains=new Set(registry.chunks.map(chunk=>chunk.domainId));
     const winchAnchors=firstShaftWinchAnchors(registry);
@@ -485,11 +489,10 @@ async function main(): Promise<void> {
       allowZodiacAction: intent=>sameZodiacIntent(intent,eligibleZodiac()?.intent),
       allowUndergroundDeparture: a=>sameUndergroundDeparture(a,preparedDeparture)&&
         departureSourceReady(a)&&pendingTransferDomain===a.targetDomain&&portalLease?.ready()===true&&
-        portalLease.query({domainId:a.targetDomain,...a.foot})&&certifiedPortalFoot(a.targetDomain,a.foot)!==undefined,
+        protectedTargetReady(a.kind,a.targetDomain,a.foot,portalLease),
       allowProtectedArrival: a=>sameProtectedArrival(a,preparedProtectedArrival)&&
         !recoveringAuthority&&!document.hidden&&!deviceWasLost&&pendingTransferDomain===a.targetDomain&&
-        portalLease?.ready()===true&&portalLease.query({domainId:a.targetDomain,...a.foot})&&
-        certifiedPortalFoot(a.targetDomain,a.foot)!==undefined,
+        portalLease?.ready()===true&&protectedTargetReady(a.receipt?.kind,a.targetDomain,a.foot,portalLease),
       onStatus: (status, detail) => {
         if (status === 'error') say(state, `连接错误：${detail ?? ''}`);
         if (status !== 'connected' && status !== 'polling') {
@@ -503,6 +506,7 @@ async function main(): Promise<void> {
         streamedDomain = info.worldDomain;
         joinedRevision = info.worldRevision;
         recoveringAuthority = false;
+        firstFallSettling=info.restoredWorldFoot&&firstFallOwner&&isFirstFallWater(info.worldDomain,info.restoredWorldFoot)?{revision:info.worldRevision,ack:false}:undefined;
         if (changedAuthority || info.restoredWorldFoot) {
           groundingMode = hostGroundingMode(info.worldDomain, info.worldRevision, !!info.restoredWorldFoot);
         }
@@ -521,7 +525,11 @@ async function main(): Promise<void> {
         }
       },
       onAnnounce: text => say(state, text),
-      onEvent: event => say(state, `event: ${String(event.kind ?? event.type ?? 'unknown')}`),
+      onEvent: event => {
+        const f=event.foot as {east:number;north:number;height:number}|undefined;
+        if(firstFallSettling?.bedSentAt!==undefined&&event.type==='world-domain-foot'&&event.domain===presence.currentDomain&&event.revision===firstFallSettling.revision&&f&&isFirstFallBed(presence.currentDomain,f))firstFallSettling.ack=true;
+        say(state, `event: ${String(event.kind ?? event.type ?? 'unknown')}`);
+      },
       onChat: event => say(state, `${event.name}：${event.text}`),
       onRejection: event => say(state, `请求被拒（${event.kind}：${event.reason}）`),
       onMotionCorrection: foot => sim.teleport(foot),
@@ -553,6 +561,7 @@ async function main(): Promise<void> {
         streamedDomain = reply.domain;
         joinedRevision = reply.revision;
         groundingMode = 'authoritative';
+        firstFallSettling=firstFallOwner&&preparedProtectedArrival?.receipt?.kind==='first-shaft'&&isFirstFallWater(reply.domain,reply.landing)?{revision:reply.revision,ack:false}:undefined;
         input.release();
         sim.setDomainId(reply.domain);
         sim.teleport(reply.landing);
@@ -785,8 +794,14 @@ async function main(): Promise<void> {
       return Math.hypot(sim.pose.east - portal.sourceAnchor.east,
         sim.pose.north - portal.sourceAnchor.north, dh) <= portal.radius;
     };
-    const prepareDomainTarget = async (targetDomain:string,foot:DomainPortalBinding['targetFoot'],validateSource:()=>boolean): Promise<boolean> => {
+    const poolBedReady=(lease?:PreparedWorkset)=>certifyFirstFallBed(firstFallOwner,support,f=>certifiedPortalFoot(f.domainId,f)!==undefined,lease);
+    const protectedTargetReady=(kind:string|undefined,domain:string,foot:DomainPortalBinding['targetFoot'],lease:PreparedWorkset)=>{
+      if(kind==='first-shaft')return foot.height!==undefined&&isFirstFallWater(domain,{...foot,height:foot.height})&&poolBedReady(lease);
+      return foot.height!==undefined&&lease.query({domainId:domain,...foot,height:foot.height})&&certifiedPortalFoot(domain,foot)!==undefined;
+    };
+    const prepareDomainTarget = async (targetDomain:string,foot:DomainPortalBinding['targetFoot'],validateSource:()=>boolean,kind?:string): Promise<boolean> => {
       if (disposed || recoveringAuthority || deviceWasLost || document.hidden || !validateSource() || !admittedDomains.has(targetDomain) || foot.height === undefined) return false;
+      if(kind==='first-shaft'&&(!firstFallOwner||!isFirstFallWater(targetDomain,{...foot,height:foot.height})))return false;
       const targetScope = loader.getSpatialScopeAt(targetDomain,foot.east,foot.north,foot.height);
       if (!targetScope) return false;
       for (const key of ['frameId', 'roomId', 'layerId'] as const) {
@@ -804,6 +819,7 @@ async function main(): Promise<void> {
         while (streamBusy && !controller.signal.aborted) await new Promise(resolve => setTimeout(resolve, 16));
         if (!current()) return false;
         const ids = loader.getChunkStatesAt(targetDomain, targetFoot.east, targetFoot.north, targetFoot.height).map(c => c.chunkId);
+        if(kind==='first-shaft'&&isFirstFallWater(targetDomain,targetFoot)&&(!firstFallOwner||!ids.includes(firstFallOwner)))return false;
         if (!ids.length) return false;
         const lease = retainCurrentPortalLease(await loader.stageWorkset(ids, controller.signal), current);
         if (!lease) return false;
@@ -811,8 +827,7 @@ async function main(): Promise<void> {
         state.report = loader.report();
         syncTerrainLeases(new Set(state.report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
         return current()
-          && lease.ready() && lease.query(targetFoot)
-          && certifiedPortalFoot(targetDomain, targetFoot) !== undefined;
+          && lease.ready() && protectedTargetReady(kind,targetDomain,targetFoot,lease);
       } catch (error) {
         say(state, '目标工作集未就绪：' + String(error));
         return false;
@@ -838,6 +853,7 @@ async function main(): Promise<void> {
     const eligibleUndergroundDeparture=()=>{
       if(pendingTransferDomain||state.domainWorksets.pending)return;
       const ready=presence.undergroundDepartureOffers.filter(a=>departureSourceReady(a)&&
+        (a.kind!=='first-shaft'||!!firstFallOwner&&isFirstFallWater(a.targetDomain,a.foot))&&
         loader.getSpatialScopeAt(a.targetDomain,a.foot.east,a.foot.north,a.foot.height));
       // Ambiguous actions never choose a different transport on the user's behalf.
       return ready.length===1?ready[0]:undefined;
@@ -847,7 +863,7 @@ async function main(): Promise<void> {
       pendingTransferDomain=a.targetDomain;input.release();
       let sent=false;
       try{
-        const ready=await prepareDomainTarget(a.targetDomain,a.foot,()=>departureSourceReady(a));
+        const ready=await prepareDomainTarget(a.targetDomain,a.foot,()=>departureSourceReady(a),a.kind);
         if(!ready||!departureSourceReady(a))return false;
         preparedDeparture=a;
         sent=presence.requestUndergroundDeparture(a);
@@ -860,7 +876,7 @@ async function main(): Promise<void> {
     const eligibleProtectedArrival=()=>{
       if(recoveringAuthority||deviceWasLost||document.hidden||pendingTransferDomain||state.domainWorksets.pending)return;
       const a=presence.protectedArrival;
-      if(!a||!admittedDomains.has(a.targetDomain)||!loader.getSpatialScopeAt(a.targetDomain,a.foot.east,a.foot.north,a.foot.height))return;
+      if(!a||!admittedDomains.has(a.targetDomain)||a.receipt?.kind==='first-shaft'&&(!firstFallOwner||!isFirstFallWater(a.targetDomain,a.foot))||!loader.getSpatialScopeAt(a.targetDomain,a.foot.east,a.foot.north,a.foot.height))return;
       return a;
     };
     const requestProtectedArrival=(a:ProtectedArrival)=>{
@@ -873,9 +889,8 @@ async function main(): Promise<void> {
         prepareTarget:async()=>{
           // Reuse the retained boarding lease if it still covers the exact
           // arrival. Otherwise release that speculation and prepare again.
-          let ready=portalLease?.ready()===true&&portalLease.query({domainId:a.targetDomain,...a.foot})&&
-            certifiedPortalFoot(a.targetDomain,a.foot)!==undefined&&sameProtectedArrival(a,current());
-          if(!ready){releasePortalLease();ready=await prepareDomainTarget(a.targetDomain,a.foot,()=>sameProtectedArrival(a,current()));}
+          let ready=portalLease?.ready()===true&&protectedTargetReady(a.receipt?.kind,a.targetDomain,a.foot,portalLease)&&sameProtectedArrival(a,current());
+          if(!ready){releasePortalLease();ready=await prepareDomainTarget(a.targetDomain,a.foot,()=>sameProtectedArrival(a,current()),a.receipt?.kind);}
           preparedDeparture=undefined;
           if(ready)preparedProtectedArrival=a;
           return ready;
@@ -957,7 +972,42 @@ async function main(): Promise<void> {
       // Client-led frame: real input -> local physics -> camera + publish.
       const walk = walkInputFrom(input.state, dt, KEY);
       sim.setDomainId(presence.currentDomain);
-      if (!deviceWasLost && !recoveringAuthority && !worldGroundReady && state.domainWorksets.pending) {
+      // Only the original accepted pool-water landing uses this path. It
+      // keeps all ordinary input locked until the old server certifies bed
+      // contact; no fake S, extra gravity engine or invented authority.
+      if(firstFallSettling&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!worldGroundReady){
+        const f=firstFallSettling;
+        if(f.revision!==presence.domainRevisionValue||presence.currentDomain!==firstFallBed.domainId){
+          firstFallSettling=undefined;presence.recoverAuthority();
+        }else if(poolBedReady(portalLease)){
+          if(!f.ack&&f.bedSentAt===undefined&&!presence.legacyTransportLocked){
+            if(!isFirstFallBed(presence.currentDomain,sim.pose)||!sim.pose.grounded){
+              sim.update(Math.min(.05,Math.max(0,dt)),idleFirstFallInput);
+            }
+            if(isFirstFallBed(presence.currentDomain,sim.pose)&&sim.pose.grounded){
+              // A single exact bed sample, before any horizontal movement.
+              f.bedSentAt=performance.now();
+            }
+          }
+          if(f.ack&&isFirstFallBed(presence.currentDomain,sim.pose)&&sim.pose.grounded){
+            const committed=!portalLease||portalLease.commit(firstFallBed);
+            if(committed){
+              releasePortalLease();
+              state.report=loader.report();
+              syncTerrainLeases(new Set(state.report.chunks.filter(c=>c.state==='mounted').map(c=>c.chunkId)));
+              if(poolBedReady()){
+                firstFallSettling=undefined;worldGroundReady=true;
+                state.domainWorksets.completeWhenTargetReady(presence.currentDomain,true);
+                input.release();
+              }
+            }
+          }
+        }
+        if(firstFallSettling===f&&f.bedSentAt!==undefined&&performance.now()-f.bedSentAt>6000){
+          firstFallSettling=undefined;recoveringAuthority=true;input.release();presence.recoverAuthority();
+        }
+      }
+      if (!firstFallSettling && !deviceWasLost && !recoveringAuthority && !worldGroundReady && state.domainWorksets.pending) {
         const landingH = certifiedPortalFoot(presence.currentDomain, sim.pose);
         if (landingH !== undefined) {
           portalLease?.commit({domainId: presence.currentDomain, ...sim.pose});
@@ -974,7 +1024,7 @@ async function main(): Promise<void> {
           }
         }
       }
-      if (!deviceWasLost && !recoveringAuthority && !presence.cableRideState.locked && !worldGroundReady && !state.domainWorksets.pending) {
+      if (!firstFallSettling && !deviceWasLost && !recoveringAuthority && !presence.cableRideState.locked && !worldGroundReady && !state.domainWorksets.pending) {
         const height = resolveHostGrounding(groundingMode,
           () => certifiedPortalFoot(presence.currentDomain, sim.pose),
           () => {
@@ -1096,7 +1146,7 @@ async function main(): Promise<void> {
         state.townEnvironment=townEnvironmentHost.current();
       }
       presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
-        worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
+        (worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
       winchInput.update();
       presence.update(dt);
       remotes.sync(presence.remoteActors());
