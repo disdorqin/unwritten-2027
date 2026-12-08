@@ -907,6 +907,16 @@ export class DomainLoader {
   private imageBudgetResources(key:LoadKey):WorksetResource[]{
     return (key.verifiedPins??[]).filter(p=>p.uri.endsWith('.png')).map(p=>({kind:'V',key:JSON.stringify(['encoded-image',p.uri,p.sha256]),bytes:p.bytes}));
   }
+  /** Verify the actual indexed revision and the single runtime context before
+   * reserving a reviewed source companion. Chunk IDs alone are not revisions. */
+  assertScopedCompanionOwner(expected:CompiledChunk,assets:readonly CompiledAsset[],context:Pick<DomainLoaderDeps,'app'|'support'|'containers'>):void{
+    const slot=this.slots.get(expected.chunkId);
+    if(context.app!==this.deps.app||context.support!==this.deps.support||context.containers!==this.deps.containers)throw Error('scoped companion context mismatch');
+    if(!slot)throw Error('scoped companion owner not indexed');
+    const {assets:_actualAssets,sidecarBaseUrl:_actualBase,...actual}=slot.chunk;
+    const {assets:_expectedAssets,sidecarBaseUrl:_expectedBase,...wanted}=expected;
+    if(stableRecord(actual)!==stableRecord(wanted)||stableRecord(slot.chunk.assets)!==stableRecord(assets))throw Error('scoped companion owner revision mismatch');
+  }
   /** Track detached and active scoped review resources before starting I/O.
    * Explicit owner retirement cancels pending loads as well as active V/S. */
   trackScopedCompanion(chunkId:string,retire:()=>void):()=>void{

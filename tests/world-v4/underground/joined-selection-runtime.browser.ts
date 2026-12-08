@@ -33,6 +33,12 @@ export async function runJoinedUndergroundSelection(){
   const low=new DomainLoader({...deps,planner:new ChunkStreamPlanner(),worksetBudget:{...limits,visualBytes:1}});low.index(selection.registry);
   let denied=false;try{await prepareJoinedApertureSource({...deps,loader:low,source:sources[0],signal:controller.signal})}catch(e){denied=String(e).includes('budget denied')}
   check(denied&&low.worksetBudgetDiagnostics!.reservations===0&&containers.residencyDiagnostics.liveInstances===0,'companion budget refused too late');
+  const closed=await loadJoinedUndergroundSelection([]),closedLoader=new DomainLoader({...deps,planner:new ChunkStreamPlanner()});closedLoader.index(closed.registry);
+  let closedDenied=false,contextDenied=false,sourceDenied=false;
+  try{await prepareJoinedApertureSource({...deps,loader:closedLoader,source:sources[0],signal:controller.signal})}catch(e){closedDenied=String(e).includes('revision mismatch')}
+  try{await prepareJoinedApertureSource({...deps,support:new SupportIndex(),loader,source:sources[0],signal:controller.signal})}catch(e){contextDenied=String(e).includes('context mismatch')}
+  try{await prepareJoinedApertureSource({...deps,loader,source:{...sources[0]},signal:controller.signal})}catch(e){sourceDenied=String(e).includes('source not verified')}
+  check(closedDenied&&contextDenied&&sourceDenied&&closedLoader.worksetBudgetDiagnostics!.reservations===0&&loader.worksetBudgetDiagnostics!.reservations===0&&containers.residencyDiagnostics.liveInstances===0,'companion accepted incorrect owner revision or runtime context');
   const stage=(source:typeof sources[number],signal=controller.signal)=>prepareJoinedApertureSource({...deps,loader,source,signal});
   const staged:Awaited<ReturnType<typeof prepareJoinedApertureSource>>[]=[];
   try{
@@ -91,7 +97,7 @@ export async function runJoinedUndergroundSelection(){
      companion.release();owner.release();containers.clear();await capture();
     }
     check([...device.buffers].every(b=>buffers.has(b))&&[...device.textures].every(t=>textures.has(t)),'joined device resources leaked');
-    return {renderer,counts:selection.counts,active,companionV,companionS,live,rows,duplicateDenied,wrongOwnerDenied:refused,forgedDenied,pendingDenied,reentries:5,cancelRollback:true,budgetDenied:denied,after:0,authority:'none'};
+    return {renderer,counts:selection.counts,active,companionV,companionS,live,rows,closedDenied,contextDenied,sourceDenied,duplicateDenied,wrongOwnerDenied:refused,forgedDenied,pendingDenied,reentries:5,cancelRollback:true,budgetDenied:denied,after:0,authority:'none'};
    }finally{lease.release()}
   }finally{for(const s of staged.reverse())s.release()}
  }finally{containers.clear();app.destroy();canvas.remove()}

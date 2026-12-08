@@ -22,6 +22,8 @@ const apertureHashes={
 type FetchBytes=(uri:string,signal?:AbortSignal)=>Promise<ArrayBuffer>;
 async function getBytes(uri:string,signal?:AbortSignal){const r=await fetch(uri,{signal});if(!r.ok)throw Error('joined selection HTTP '+r.status);return r.arrayBuffer()}
 type Resource=CandidateEnvelope['resources'][number];
+// Only a source returned by verified selection intake carries an owner revision.
+const reviewedOwners=new WeakMap<object,{chunk:CompiledRegistry['chunks'][number];assets:NonNullable<CompiledRegistry['chunks'][number]['assets']>}>();
 const same=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
 const pinIdentity=(p:VerifiedVisualPin)=>JSON.stringify([p.uri,p.sha256,p.bytes,p.kind??null]);
 const samePins=(a:readonly VerifiedVisualPin[],b:readonly VerifiedVisualPin[])=>same(a.map(pinIdentity).sort(),b.map(pinIdentity).sort());
@@ -42,7 +44,10 @@ export async function loadJoinedUndergroundSelection(open:readonly UndergroundAp
   const source=group==='mine'?await verifyOriginalMineApertureOwner(bytes):await verifyOriginalDeepApertureOwner(group,bytes);
   if(source.ownerChunk!==alt.envelope.ownerChunk||source.domainId!==alt.envelope.domainId||source.apertureEnvelopeSha256!==hash||!same(source.oldSafeFoot,alt.envelope.links[1].oldSafeFoot)||!same(source.boundary,alt.envelope.links[1].point))throw Error('joined old source binding mismatch '+group);
   const scoped=group==='mine'?createOriginalMineApertureOwner(source as Awaited<ReturnType<typeof verifyOriginalMineApertureOwner>>,'joined:'+group,'open-review'):createOriginalDeepApertureOwner(source as Awaited<ReturnType<typeof verifyOriginalDeepApertureOwner>>,'joined:'+group,'open-review');
-  oldSources.push({group,ownerChunk:source.ownerChunk,domainId:source.domainId,supportPin:p,visual:scoped.visual,closedVisual:source.oldV,oldSafeFoot:source.oldSafeFoot,boundary:source.boundary,worldRoute:alt.envelope.worldRoute,links:alt.envelope.links,lease:scoped.lease});
+  const companion=Object.freeze({group,ownerChunk:source.ownerChunk,domainId:source.domainId,supportPin:Object.freeze({...p}),visual:Object.freeze({...scoped.visual}),closedVisual:source.oldV,oldSafeFoot:source.oldSafeFoot,boundary:source.boundary,worldRoute:alt.envelope.worldRoute,links:alt.envelope.links,lease:scoped.lease});
+  const owner=alt.registry.chunks[0];
+  reviewedOwners.set(companion,structuredClone({chunk:owner,assets:owner.assetIds?owner.assetIds.map(id=>alt.registry.sharedAssets![id]):owner.assets??[]}));
+  oldSources.push(companion);
   chunks.set(alt.envelope.ownerChunk,alt.registry.chunks[0]);
   for(const [assetId,a] of Object.entries(alt.registry.sharedAssets!)){
    if(assets.has(assetId)&&!same(assets.get(assetId),a))throw Error('joined asset conflict '+assetId);
@@ -74,6 +79,9 @@ type Source=Awaited<ReturnType<typeof loadJoinedUndergroundSelection>>['oldSourc
 export async function prepareJoinedApertureSource(o:{source:Source;app:Application;loader:DomainLoader;containers:ContainerRegistry;support:SupportIndex;signal:AbortSignal}){
  const {source,signal:external}=o,p=source.visual;
  external.throwIfAborted();
+ const reviewed=reviewedOwners.get(source);
+ if(!reviewed)throw Error('scoped companion source not verified');
+ o.loader.assertScopedCompanionOwner(reviewed.chunk,reviewed.assets,o);
  const controller=new AbortController(),signal=controller.signal;
  const generation=o.containers.currentGeneration;
  const key:LoadKey={assetId:'review:joined-original:'+source.group,revision:p.sha256,uri:p.uri,byteLength:p.bytes,contentHash:p.sha256,verifiedPins:[p]};

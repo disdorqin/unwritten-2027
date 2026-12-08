@@ -70,6 +70,13 @@ test('RTX4060 hardware candidate 1080p cold and warm turns, 60s real route and f
  for(let i=0;i<3;i++){const r=await page.evaluate(([route,i])=>window.runRtxSoak(route,i,i===2?60000:0),[route,i]);console.log('C_RTX_SOAK '+JSON.stringify(r));cycles.push(r);assert.match(r.renderer,/NVIDIA.*RTX 4060/i);assert.equal(r.after,0);assert.deepEqual(r.resolution,[1920,1080]);}
  assert.equal(cycles[2].reentries.length,5);assert.equal(cycles[2].active.blocked,0);assert.equal(cycles[2].hlodCount,12);assert.ok(cycles[2].active.elapsedMs>=60000);assert.deepEqual(missing,[]);
 },new Map(),true));
+for(const domain of ['crystal','mine','mine-2','warrior-city','palace'])test('RTX4060 whole domain 60s '+domain,{timeout:180000,skip:process.env.UW_RTX_ACCEPTANCE!=='1'},()=>withBrowser(async(page,missing)=>{
+ const data=JSON.parse(await readFile('assets-source/world-v4/underground/c6-pre/registry-candidate.json','utf8')),route=data.regions.flatMap(g=>g.rooms).find(c=>c.domainId==='underground/crystal').routes[0].worldPoints;
+ const r=await page.evaluate(([d,route])=>window.runRtxFullDomain(d,route),['underground/'+domain,route]);console.log('C_RTX_DOMAIN '+JSON.stringify(r));assert.match(r.renderer,/NVIDIA.*RTX 4060/i);assert.equal(r.active.blocked,0);assert.ok(r.active.elapsedMs>=60000);assert.equal(r.after,0);assert.deepEqual(missing,[]);
+},new Map(),true));
+test('RTX4060 hardware full four-open 94-chunk 1080p coverage',{timeout:240000,skip:process.env.UW_RTX_ACCEPTANCE!=='1'},()=>withBrowser(async(page,missing)=>{
+ const r=await page.evaluate(()=>window.runFullTextures(true,true));console.log('C_RTX_FULL_OPEN '+JSON.stringify(r));assert.match(r.renderer,/NVIDIA.*RTX 4060/i);assert.deepEqual(r.resolution,[1920,1080]);assert.equal(r.domains.reduce((n,d)=>n+d.mounted,0),94);assert.equal(r.domains.reduce((n,d)=>n+d.instances,0),3584);assert.equal(r.domains.reduce((n,d)=>n+d.colliders,0),9166);assert.equal(r.domains.reduce((n,d)=>n+d.visibleFrames,0),94);assert.equal(r.connectorZones,10);assert.equal(r.pool.references,0);assert.equal(r.after.gpuEstimatedBytes,0);assert.deepEqual(missing,[]);
+},new Map(),true));
 test('actual WebGL2 all 94 four-open underground chunks texture ownership',{timeout:240000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runFullTextures(true));console.log('C_FULL_OPEN_TEXTURES '+JSON.stringify(result));assert.equal(result.domains.reduce((n,d)=>n+d.mounted,0),94);assert.equal(result.domains.reduce((n,d)=>n+d.instances,0),3584);assert.deepEqual(result.partition,{chunks:94,rooms:219,portals:188});assert.equal(result.connectorZones,10);assert.equal(result.domains.reduce((n,d)=>n+d.visibleFrames,0),94);assert.equal(result.pool.references,0);assert.equal(result.dependencyDenied,true);assert.equal(result.after.gpuEstimatedBytes,0);assert.deepEqual(missing,[]);
 }));
@@ -96,7 +103,7 @@ test('actual WebGL2 joined original mine aperture owner',{timeout:180000},()=>wi
 }));
 test('actual WebGL2 all four joined apertures in one shared loader and budget',{timeout:180000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runJoinedUndergroundSelection());console.log('C_JOINED_SELECTION '+JSON.stringify(result));
- assert.equal(result.counts.chunks,94);assert.equal(result.rows.length,4);assert.ok(result.rows.every(r=>r.blocked===0));assert.ok(result.duplicateDenied&&result.wrongOwnerDenied&&result.forgedDenied&&result.pendingDenied&&result.cancelRollback&&result.budgetDenied);assert.equal(result.reentries,5);assert.equal(result.after,0);assert.deepEqual(missing,[]);
+ assert.equal(result.counts.chunks,94);assert.equal(result.rows.length,4);assert.ok(result.rows.every(r=>r.blocked===0));assert.ok(result.closedDenied&&result.contextDenied&&result.sourceDenied&&result.duplicateDenied&&result.wrongOwnerDenied&&result.forgedDenied&&result.pendingDenied&&result.cancelRollback&&result.budgetDenied);assert.equal(result.reentries,5);assert.equal(result.after,0);assert.deepEqual(missing,[]);
 }));
 test('actual WebGL2 four isolated aperture alternative owners',{timeout:180000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runApertureReview());console.log('C_APERTURE_RUNTIME '+JSON.stringify(result));

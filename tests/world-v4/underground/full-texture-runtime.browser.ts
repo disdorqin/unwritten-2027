@@ -9,7 +9,7 @@ import {ChunkStreamPlanner} from '../../../src/client/engine/world/streaming';
 const check=(x:unknown,m:string)=>{if(!x)throw Error(m)};
 import {loadJoinedUndergroundSelection} from '../../../src/client/engine/world/joined-underground-selection';
 import {loadJoinedUndergroundPartition} from '../../../src/client/engine/world/joined-underground-partition';
-export async function runFullTextures(open=false){
+export async function runFullTextures(open=false,hardware=false){
  const base='/models/world-v4/underground/runtime/';
  const closed=await loadCandidateRegistry({envelopeUri:base+'c-full-closed-r2.envelope.json',envelopeSha256:'9a1f894376db386284c9ba7c24a411994099774fcd5151a9f32f640418bb08d8',selectionId:'c-full-closed-r2'});
  const joined=open?await loadJoinedUndergroundSelection(['mine','river','city','palace']):undefined;
@@ -17,11 +17,12 @@ export async function runFullTextures(open=false){
  const partition=joined?await loadJoinedUndergroundPartition(joined):await loadCandidatePartition({uri:base+'c-full-closed-r2.partition-v3.json',sha256:'640e959017865171048ca155bfcb2212548cdb30f171c886e36c448472953e35'},envelope);
  const visualDependencies=joined?.visualDependencies??await loadCandidateVisualDependencies({uri:base+'c-full-closed-r2.visual-dependencies.json',sha256:'6536e32784e7a709bcef0a043ade6064c88bdb477bf22b323831bf5b76d07a91'},envelope);
  check(open?visualDependencies.size>899:visualDependencies.size===899,'full dependency index incomplete');
- const canvas=document.createElement('canvas');canvas.width=256;canvas.height=144;document.body.appendChild(canvas);
- const device=await createGraphicsDevice(canvas,{deviceTypes:[DEVICETYPE_WEBGL2],antialias:false,alpha:false});
+ const canvas=document.createElement('canvas');canvas.width=hardware?1920:256;canvas.height=hardware?1080:144;if(hardware){canvas.style.cssText='width:1920px;height:1080px;display:block';document.body.style.margin='0'}document.body.appendChild(canvas);
+ const device=await createGraphicsDevice(canvas,{deviceTypes:[DEVICETYPE_WEBGL2],antialias:false,alpha:false,powerPreference:hardware?'high-performance':'default'});
  const app=new Application(canvas,{graphicsDevice:device});app.autoRender=false;app.scene.ambientLight=new Color(.7,.7,.7);app.scene.clusteredLightingEnabled=false;
  const gl=(device as unknown as {gl:WebGL2RenderingContext}).gl;
  const ext=gl.getExtension('WEBGL_debug_renderer_info'),renderer=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)):String(gl.getParameter(gl.RENDERER));
+ if(hardware)check(/NVIDIA.*RTX 4060/i.test(renderer)&&!/SwiftShader/i.test(renderer)&&gl.drawingBufferWidth===1920&&gl.drawingBufferHeight===1080,'incorrect hardware render target');
  const camera=new Entity('full-texture-camera');camera.addComponent('camera',{clearColor:new Color(.01,.02,.03),nearClip:.05,farClip:800,fov:75});app.root.addChild(camera);
  const light=new Entity('full-texture-light');light.addComponent('light',{type:'directional',intensity:.8,castShadows:false});light.setEulerAngles(45,35,0);app.root.addChild(light);
  const support=new SupportIndex(),containers=new ContainerRegistry(app,0,0);
@@ -98,7 +99,7 @@ export async function runFullTextures(open=false){
       await capture();const f=await capture();frames++;draws+=f.draws;
       const changed=f.pixels.some((v,i)=>v!==baseline.pixels[i]);
       if(changed&&f.draws>0)visibleFrames++;
-      else throw Error('empty actual chunk render '+c.chunkId);
+      else throw Error('empty actual chunk render '+c.chunkId+' '+JSON.stringify({draws:f.draws,changed,glError:gl.getError(),pixel:[...f.pixels.slice(0,4)],baseline:[...baseline.pixels.slice(0,4)],size:[gl.drawingBufferWidth,gl.drawingBufferHeight]}));
      }
     }finally{lease.release()}
     const after=containers.decodedResidencyDiagnostics,pool=containers.textureSharingDiagnostics!;
@@ -108,6 +109,6 @@ export async function runFullTextures(open=false){
    domains.push({domainId,mounted,instances,colliders,draws,frames,visibleFrames,peakGpu,peakTextures,incomplete,elapsedMs:performance.now()-start});
   }
   check(supportZones===14&&doorStates===13&&connectorZones===(open?10:0),'selection zone coverage incomplete');
-  return {renderer,domains,supportZones,doorStates,connectorZones,dependencyDenied,minePins,peakEncoded,peakImageBytes,partition:loader.partitionDiagnostics,pool:containers.textureSharingDiagnostics,after:containers.decodedResidencyDiagnostics,counts:joined?.counts??envelope.counts,selection:open?'four-open-review':'closed'};
+  return {renderer,resolution:[gl.drawingBufferWidth,gl.drawingBufferHeight],domains,supportZones,doorStates,connectorZones,dependencyDenied,minePins,peakEncoded,peakImageBytes,partition:loader.partitionDiagnostics,pool:containers.textureSharingDiagnostics,after:containers.decodedResidencyDiagnostics,counts:joined?.counts??envelope.counts,selection:open?'four-open-review':'closed'};
  }finally{for(const d of envelope.domains)loader.exitDomain(d);containers.clear();app.destroy()}
 }
