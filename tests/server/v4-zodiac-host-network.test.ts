@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {setTimeout as delay} from 'node:timers/promises';
+import {WebSocket} from 'ws';
+import {createPresenceServer} from '../../src/presence/server';
+import {createAnonymousGuestLedger} from '../../src/presence/anonymous-guest-ledger';
+import {defaultPresenceWorldDomains} from '../../src/presence/world-domain-registry';
+import {createMountedZodiacRuntime} from '../../src/presence/mounted-zodiac-runtime';
+import type {ZodiacStarStoneSave} from '../../src/shared/zodiac-star-stones';
+import {FormalPresenceClient,type WebSocketLike} from '../../src/client/engine/network/formal-presence';
+import {createZodiacActivityBridge,findZodiacAction,parseZodiacView} from '../../src/client/engine/network/zodiac-activity-bridge';
+const foot={east:223,north:180,height:12,yaw:0},p={...foot,layer:'town'},ring={...p,east:224};
+const raw={domainId:'town',domainRevision:0,ringCount:0,ring,carried:[],sites:[],stones:[{id:'ox',revision:2,phase:'dropped',dropPosition:{area:'town',...foot},pickupLockedUntilMs:100}]};
+test('original zodiac wire: scope, revision, time, unique action, and explicit mounted source gate',()=>{
+ let now=0;
+ const b=createZodiacActivityBridge(()=>now);b.join('town',0);
+ assert.equal(b.receive({...raw,domainRevision:1}),false);
+ assert.equal(b.receive({...raw,stones:[...raw.stones,...raw.stones]}),false);
+ assert.equal(b.receive({...raw,stones:[{...raw.stones[0],dropPosition:{area:'sky',...foot}}]}),false);
+ assert.equal(b.receive(raw),true);
+ assert.equal(findZodiacAction(b.read(),p,()=>true,99),undefined);
+ assert.equal(findZodiacAction(b.read(),p,()=>false,100),undefined);
+ const offer=findZodiacAction(b.read(),p,()=>true,100)!;
+ assert.deepEqual(offer.intent,{action:'pickup',id:'ox',revision:2});
+ assert.equal(b.permits({...offer.intent,revision:1}),false);
+ assert.equal(b.permits(offer.intent),true);
+ assert.equal(findZodiacAction(b.read(),{...p,east:220},()=>true,100),undefined);
+ assert.ok(parseZodiacView({...raw,stones:[{id:'ox',revision:2,phase:'dropped',origin:{area:'town',...foot}}]},'town',0));
+ now=3501;assert.equal(b.read(),undefined);assert.equal(b.permits(offer.intent),false);
+ b.join('town',1);assert.equal(b.receive(raw),false);assert.equal(b.read(),undefined);
+});
+async function until(f:()=>boolean,ms=9000){const end=Date.now()+ms;while(Date.now()<end){if(f())return;await delay(30)}throw Error('wait timed out')}
+test('original Node zodiac runtime: actual persistent WS pickup, drop on disconnect, POLL pickup and deposit',{timeout:35000},async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'uw-d-zodiac-'));
+ let saved:ZodiacStarStoneSave|undefined;
+ const runtime=createMountedZodiacRuntime({geometry:{ring,sites:[{id:'ox',origin:p,stand:p,verb:'拾取',steps:0}],supports:()=>true,approach:()=>true},
+  store:{load:()=>saved,save:s=>{saved=structuredClone(s);return undefined}},now:Date.now,nightOpen:()=>true});
+ const server=await createPresenceServer({host:'127.0.0.1',port:0,anonymousGuest:createAnonymousGuestLedger(dir,{secureCookie:false}),worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',clientLedGuestMotion:true,
+  mountedGuestMotion:{initialFoot:foot,supportsStep:()=>true,supportsAirStep:()=>false},undergroundRuntime:{snapshot:()=>({}),action:()=>false,blocksMotion:()=>false,allowsTransfer:()=>false},mountedZodiac:runtime});
+ const origin='http://127.0.0.1:'+server.address().port;
+ const clients:FormalPresenceClient[]=[],sockets:WebSocket[]=[];
+ function guest(name:string,pollOnly:boolean){
+  let cookie='',permit=false;
+  const client=new FormalPresenceClient({name,origin,visibility:()=> 'visible',allowZodiacAction:()=>permit,
+   fetchImpl:async(input,init)=>{const headers=new Headers(init?.headers);if(cookie)headers.set('cookie',cookie);const r=await fetch(typeof input==='string'?new URL(input,origin):input,{...init,headers});const c=r.headers.get('set-cookie');if(c)cookie=c.split(';')[0]!;return r;},
+   socketFactory:url=>{if(pollOnly)throw Error('force poll');const ws=new WebSocket(url,{headers:{cookie}});sockets.push(ws);return ws as unknown as WebSocketLike}
+  });
+  clients.push(client);client.connect();
+  return {client,permit:()=>{permit=true},sample:(f=foot)=>{client.sample(true,f.east,f.north,f.height,f.yaw);client.update(.6)}};
+ }
+ try{
+  const a=guest('D-zodiac-a',false),b=guest('D-zodiac-b',true);
+  await until(()=>a.client.transportKind==='ws'&&b.client.transportKind==='poll');
+  a.sample();b.sample();
+  await until(()=>!!a.client.zodiacActivity?.stones.some(s=>s.id==='ox'&&s.phase==='origin')&&!!b.client.zodiacActivity);
+  const stone=a.client.zodiacActivity!.stones.find(s=>s.id==='ox')!;
+  const intent={action:'pickup' as const,id:stone.id,revision:stone.revision};
+  assert.equal(a.client.requestZodiacAction(intent),false);
+  a.permit();a.sample();assert.equal(a.client.requestZodiacAction(intent),true);
+  await until(()=>a.client.zodiacActivity?.carried[0]?.id==='ox'&&b.client.zodiacActivity?.stones.some(s=>s.id==='ox'&&s.phase==='held')===true);
+  assert.equal(a.client.requestZodiacAction(intent),false,'old stone revision is not actionable');
+  a.client.close();
+  await until(()=>b.client.zodiacActivity?.stones.some(s=>s.id==='ox'&&s.phase==='dropped')===true);
+  const drop=b.client.zodiacActivity!.stones.find(s=>s.id==='ox')!;
+  assert.ok(drop.drop);assert.ok(drop.pickupLockedUntilMs);
+  assert.equal(findZodiacAction(b.client.zodiacActivity,p,()=>true,drop.pickupLockedUntilMs!-1),undefined);
+  await delay(Math.max(0,drop.pickupLockedUntilMs!-Date.now()+100));
+  await until(()=>!!findZodiacAction(b.client.zodiacActivity,p,()=>true,Date.now()));
+  const offer=findZodiacAction(b.client.zodiacActivity,p,()=>true,Date.now())!;
+  b.permit();b.sample();assert.equal(b.client.requestZodiacAction(offer.intent),true);
+  await until(()=>b.client.zodiacActivity?.carried[0]?.id==='ox');
+  const held=b.client.zodiacActivity!.carried[0]!;
+  b.sample({...foot,east:ring.east});
+  assert.equal(b.client.requestZodiacAction({action:'deposit',...held}),true);
+  await until(()=>b.client.zodiacActivity?.ringCount===1);
+  assert.equal(runtime.authority.snapshot().ringCount,1);
+  assert.equal(b.client.zodiacActivity!.carried.length,0);
+  assert.equal(saved?.stones.find(s=>s.id==='ox')?.phase,'in-ring');
+  console.log('D_ZODIAC_REAL '+JSON.stringify({ws:true,poll:true,pickup:true,disconnectDrop:true,lockRejected:true,repickup:true,deposit:true,ringCount:1,fixtureGeometry:true}));
+ }finally{for(const c of clients)c.close();for(const s of sockets)s.terminate();await server.close();await rm(dir,{recursive:true,force:true})}
+});

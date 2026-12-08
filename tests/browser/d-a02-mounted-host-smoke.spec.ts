@@ -25,6 +25,7 @@ test('D-A02 original mounted policy: two live visitors, keyboard/touch and input
     remotes:s.presence.remoteActors().map((v:any)=>({...v})),active:s.input.state.active,
     locked:s.presence.legacyTransportLocked,world:s.loader.report().runtime,
     environment:s.townEnvironment,weather:s.presence.townEnvironment?.weather,night:s.presence.townEnvironment?.night,
+    zodiac:s.presence.zodiacActivity,zodiacDropMarkers:s.host.app.root.findByName('server-zodiac-dropped-stones')?.children.length??0,
     fog:{type:s.host.app.scene.fog.type,start:s.host.app.scene.fog.start,end:s.host.app.scene.fog.end}};
  });
  let evidence:any={};
@@ -34,7 +35,9 @@ test('D-A02 original mounted policy: two live visitors, keyboard/touch and input
   await pb.goto('/?name=D原权威乙',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const x=await info(pb);return !!(x?.ready&&x.status==='connected'&&x.remotes.length===1&&x.restored)},{timeout:50000}).toBe(true);
   await expect.poll(async()=>{const x=await info(pa),y=await info(pb);return !!(x?.environment&&y?.environment&&x.weather?.startedAt===y.weather?.startedAt&&x.environment.weather===x.weather.weather&&y.environment.weather===y.weather.weather)},{timeout:18000}).toBe(true);
+  await expect.poll(async()=>{const x=await info(pa),y=await info(pb);return !!(x?.zodiac&&y?.zodiac&&x.zodiac.domainId==='town'&&y.zodiac.domainId==='town'&&x.zodiac.domainRevision===0&&y.zodiac.domainRevision===0&&x.zodiac.ringCount===y.zodiac.ringCount)},{timeout:18000}).toBe(true);
   const aa=(await info(pa))!,bb=(await info(pb))!;
+  expect(aa.zodiacDropMarkers).toBe(0);expect(bb.zodiacDropMarkers).toBe(0);
   expect(aa.fog.type).toBe('linear');expect(bb.fog.type).toBe('linear');
   expect(aa.fog.end).toBeGreaterThan(aa.fog.start);expect(bb.fog.end).toBeGreaterThan(bb.fog.start);
   expect(Math.abs(aa.environment.fogFar-aa.fog.end)).toBeLessThan(.001);expect(Math.abs(bb.environment.fogFar-bb.fog.end)).toBeLessThan(.001);

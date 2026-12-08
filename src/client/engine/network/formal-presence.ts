@@ -44,6 +44,7 @@ import {
 import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
 import { createCableTransportBridge } from './cable-transport-bridge';
 import {createTownEnvironmentBridge} from './town-environment-bridge';
+import {createZodiacActivityBridge,type ZodiacIntent} from './zodiac-activity-bridge';
 import { createUndergroundMotionBridge } from './underground-motion-bridge';
 import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../shared/underground-protected-wire';
 import { sameWinchOffer,type WinchOffer } from './underground-winch-wire';
@@ -117,6 +118,8 @@ export interface FormalPresenceOptions {
   allowProtectedArrival?(arrival: ProtectedArrival): boolean;
   allowUndergroundDeparture?(offer:UndergroundDepartureOffer):boolean;
   allowFirstShaftWinch?(offer:WinchOffer):boolean;
+  /** Host must verify the actual mounted activity and current grounded foot. */
+  allowZodiacAction?(intent:ZodiacIntent):boolean;
 }
 
 export interface WebSocketLike {
@@ -159,6 +162,7 @@ export class FormalPresenceClient {
   private undergroundMotionSupported=false;
   private readonly undergroundMotion:ReturnType<typeof createUndergroundMotionBridge>;
   private readonly environment:ReturnType<typeof createTownEnvironmentBridge>;
+  private readonly zodiac:ReturnType<typeof createZodiacActivityBridge>;
 
   private status: PresenceStatus = 'idle';
   private socket: WebSocketLike | undefined;
@@ -217,6 +221,7 @@ export class FormalPresenceClient {
     this.fetchImpl = options.fetchImpl ?? fetch.bind(globalThis);
     this.now = options.now ?? (() => performance.now());
     this.environment=createTownEnvironmentBridge(this.now,message=>this.sendEvent(message));
+    this.zodiac=createZodiacActivityBridge(this.now);
     this.visibility = options.visibility ?? (() => document.visibilityState);
     this.knownDomains = options.knownDomains ?? new Set([defaultDomain]);
     this.guestHandshake = createPersistentGuestHandshake(this.fetchImpl as typeof fetch);
@@ -426,6 +431,7 @@ export class FormalPresenceClient {
 
   private teardown(graceful: boolean): void {
     this.environment.disconnect();
+    this.zodiac.disconnect();
     this.legacyTransport.disconnect();
     this.undergroundMotion.disconnect();
     this.cable.disconnect();
@@ -482,6 +488,7 @@ export class FormalPresenceClient {
         if (this.poll) this.poll.pendingState = undefined;
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
+        this.zodiac.join(this.domain,this.domainRevision);
         this.cable.join(this.domain,this.domainRevision,this.cable.supported(),null);
         this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported);
         this.legacyTransport.join(this.domain, this.domainRevision, this.protectedTransportDomains.has(this.domain));
@@ -495,6 +502,10 @@ export class FormalPresenceClient {
       } else if (result && result.kind === 'rejected') {
         this.options.onRejection?.({ kind: 'world-domain-transfer-result', reason: result.reason });
       }
+      return;
+    }
+    if(message.type==='event'&&message.kind==='zodiac-star-runtime'){
+      if(this.haveId&&this.guestHandshake.mode()==='persistent'&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined))this.zodiac.receive(message.state);
       return;
     }
     if(message.type==='cable-ride-result'||(message.type==='event'&&message.kind==='cable-ride-runtime')){
@@ -644,6 +655,7 @@ export class FormalPresenceClient {
     if(!this.cable.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.cableRideSupported===true,message.cableRide,this.restoredFoot)){this.recoverAuthority();return;}
     this.haveId = true;
     this.environment.join(message);
+    this.zodiac.join(this.domain,this.domainRevision);
     this.undergroundMotionSupported=message.persistentGuest===true&&message.undergroundMotionSupported===true;
     this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported,true);
     if(this.cable.locked()||this.undergroundMotion.locked())this.publishReady=false;
@@ -799,6 +811,13 @@ export class FormalPresenceClient {
 
   requestBellStart(): boolean {
     return this.sendEvent(JSON.stringify({ type: 'event', kind: 'bell-start' }));
+  }
+
+  get zodiacActivity(){return this.haveId&&this.guestHandshake.mode()==='persistent'?this.zodiac.read():undefined;}
+  requestZodiacAction(intent:ZodiacIntent):boolean{
+    if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.legacyTransportLocked||
+      this.options.allowZodiacAction?.(intent)!==true||!this.zodiac.permits(intent)||!this.sendPose(0,true))return false;
+    return this.sendEvent(JSON.stringify({type:'event',kind:'zodiac-star-action',domainRevision:this.domainRevision,intent}));
   }
 
   /** Server-owned domain transfer; only an 'accepted' result ever moves us. */

@@ -33,6 +33,9 @@ import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim'
 import {createUndergroundTripHud} from './player/underground-trip-hud';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
 import { createHostSidecarFetch } from './network/host-sidecar-fetch';
+import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
+import {createZodiacDropVisual} from './interaction/zodiac-drop-visual';
+import type {StarStoneLocation} from '../../shared/zodiac-star-stones';
 import { sameProtectedArrival, type ProtectedArrival } from './network/legacy-transport-bridge';
 import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../src/shared/underground-protected-wire';
 import { DomainLoader, type CompiledRegistry, type DomainLoadReport, type PreparedWorkset } from './world/domain-loader';
@@ -455,6 +458,8 @@ async function main(): Promise<void> {
     // Fixed initial admitted registry, NOT the closed diagnostic staging set.
     const admittedDomains=new Set(registry.chunks.map(chunk=>chunk.domainId));
     const winchAnchors=firstShaftWinchAnchors(registry);
+    const zodiacDrops=createZodiacDropVisual(host.app);
+    host.deferCleanup(zodiacDrops.dispose);
     const releasePortalLease = () => {
       portalAbort?.abort(); portalAbort = undefined;
       portalLease?.release(); portalLease = undefined;
@@ -473,6 +478,7 @@ async function main(): Promise<void> {
       // No new launch/ride/assembly is admitted before its actual V/S route.
       allowLegacyTransport: action=>action==='controls'&&pilotControlsAllowed(),
       allowFirstShaftWinch: a=>winchSourceReady(a)&&sameWinchOffer(a,presence.firstShaftWinchOffer),
+      allowZodiacAction: intent=>sameZodiacIntent(intent,eligibleZodiac()?.intent),
       allowUndergroundDeparture: a=>sameUndergroundDeparture(a,preparedDeparture)&&
         departureSourceReady(a)&&pendingTransferDomain===a.targetDomain&&portalLease?.ready()===true&&
         portalLease.query({domainId:a.targetDomain,...a.foot})&&certifiedPortalFoot(a.targetDomain,a.foot)!==undefined,
@@ -630,6 +636,18 @@ async function main(): Promise<void> {
       document.removeEventListener('visibilitychange', onProtectedVisibility);
       canvas.removeEventListener('pointerleave', releaseProtectedControls);
     });
+    const zodiacDropReady=(p:StarStoneLocation)=>!disposed&&!deviceWasLost&&!recoveringAuthority&&
+      p.layer===presence.currentDomain&&admittedDomains.has(p.layer)&&certifiedPortalFoot(p.layer,p)!==undefined;
+    const eligibleZodiac=()=>{
+      const view=presence.zodiacActivity;
+      if(!view?.stones.some(s=>s.phase==='dropped'&&s.drop&&zodiacDrops.has(s.id)))return;
+      if(disposed||document.hidden||recoveringAuthority||deviceWasLost||!worldGroundReady||!sim.pose.grounded||
+        presence.legacyTransportLocked||pendingTransferDomain||state.domainWorksets.pending||!admittedDomains.has(presence.currentDomain)||
+        certifiedPortalFoot(presence.currentDomain,sim.pose)===undefined)return;
+      const p=sim.pose;
+      return findZodiacAction(view,{layer:presence.currentDomain,east:p.east,north:p.north,height:p.height},
+        (point,id,kind)=>kind==='drop'&&zodiacDrops.has(id)&&zodiacDropReady(point),presence.townEnvironment?.epochMs);
+    };
     const triggerInteraction = () => {
       if (deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
       if(presence.legacyTransportLocked){
@@ -652,6 +670,12 @@ async function main(): Promise<void> {
           if (reply.kind === 'rejected') say(state, '入口未通过：' + reply.reason);
         }).catch(error => say(state, '入口异常：' + String(error)));
         return true;
+      }
+      const zodiac=eligibleZodiac();
+      if(zodiac){
+        const queued=presence.requestZodiacAction(zodiac.intent);
+        if(queued)say(state,'星石请求已发送，等待原服务端裁定。');
+        return queued;
       }
       if (presence.currentDomain !== 'town') return false;
       const binding = state.nearbyInteraction;
@@ -1022,6 +1046,8 @@ async function main(): Promise<void> {
         }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
       }
       const canInteract = worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
+      zodiacDrops.sync(!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!params.has('prepare')?presence.zodiacActivity:undefined,zodiacDropReady);
+      const zodiac=canInteract?eligibleZodiac():undefined;
       const winch=canInteract?eligibleWinch():undefined;
       if(shaftWinch){shaftWinch.hidden=!winch;shaftWinch.textContent=winch?'长按 E / 按住绞盘 · '+Math.floor(winch.turns*100/3)+'%':'';}
       if(!winch||!input.state.active)stopWinch();
@@ -1031,10 +1057,10 @@ async function main(): Promise<void> {
         const portal = canInteract ? findReadyDomainPortal(loader.getPortals(presence.currentDomain),
           presence.currentDomain, portalSourceStillReady) : undefined;
         const arrival=eligibleProtectedArrival(),departure=canInteract?eligibleUndergroundDeparture():undefined;
-        sceneInteract.hidden = !arrival && !departure && !portal && !state.nearbyInteraction;
+        sceneInteract.hidden = !arrival && !departure && !portal && !zodiac && !state.nearbyInteraction;
         sceneInteract.textContent = arrival ? 'E · 确认受理抵达 ' + arrival.targetDomain :
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
-          portal ? 'E · 前往 ' + portal.toDomain : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
+          portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
       }
       if(tripHud&&tripLabel&&tripProgress){
         const presentation=worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!document.hidden?presence.undergroundProtectedTrip:undefined;

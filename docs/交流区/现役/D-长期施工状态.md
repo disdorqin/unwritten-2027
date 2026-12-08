@@ -193,3 +193,9 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 - 恢复21bc77695 clean tracked；无在飞Codex，主干316cf5bae未变。收C稳定38a37baba/e4f834627（原天空六源真实支撑、原返程室策略），无冲突合流。朋友Q1 c71d1549a/Q2 79f11ed6c未获本轮总控冻结，不合整枝。
 - C两份原始固定JSON在Windows checkout多一个CR字节（39959/15246，Git原始39958/15245），直接复验11项9过2个pin失败，几何路线196.884m/47.009m通过。D复用exactPinnedJson在候选服务端对两条精确路径恢复原字节，仅当原SHA和长度同时匹配；不修改C原文件或校验器，拒绝篡改。4/4服务端pin回归、1252文件0诊断及server tsc PASS。C原直接读盘测试仍需C owner适配CRLF。
 - 原候选同一Host的d-p01-core-visual模式加入C源策略真实SupportIndex租约，V/S双pin不变；原实际浏览器WebGPU 279 render/mesh、5694像素，三个脚点(-14,-37,750),(-14,-52,750),(0,34.65,763.8)精确S/body通过；闭星门、中心井口、旧评审return(-14,-250,796)、错域拒绝。实际一游客town rev0，sky未登记/未准入，V/S退出零残留、无额外相机、0页面异常。run-6b6fd3a8fce94a0392378c6f8eb65141 PASS 22.578s，证据SHA b912744aa48db9946538c201ba1f7a3f994e5b03fea56570eaa20115bc641627，1511模块构建5.21s，scratch_removed=true；当前仅原核心V/S配对诊断，不计真实玩家入域、飞行或返程。返程旧review脚点仍不支持；原合法雪翼departure/飞行抵达须真实Host源端资源及原owner、C正式registry与动态门端点。
+
+## 2026-12-08 D-A02/A24 生肖原权威活动首个运行时端口
+- 恢复3e90038f8，收C固定77e173252（原首井4个V、返程4个V/上下S、原25s时钟及LF pin属性），普通merge a46a0ed71。现有12旧registry的真实域仍为town/mountain/crater/mirror-lake/starport/underground，不把别名underground当正式mine，不擅自开放west或新交通。
+- D新增原zodiac-star-runtime私有快照解析（同活动transport、持久guest、域/revision、3500ms寿命、最多12石/11原site/1携带），原zodiac-star-action在真实脚位上报之后发送，独立Host准入回调默认拒绝；错域/旧revision/重复/过期/未知活动拒绝。原Node reducer、故事、星环、文件及权限无改动。
+- 唯一Host挂入原遗落星石.25/.34/.14金色box动态V（原+.16m），仅当前已登记域、精确S/body、原server掉落位置与3s拾取锁确认，E/触屏重验当前地面/距离/唯一候选/实际marker；失效/变域/失联/隐藏/设备丢失清marker。暂只允许遗落石，不虚开星环、地窖、虎石环道、劈柴或雪坪；原静态场景仍需C/Q1证据。
+- 原Node+真实WS/POLL持久游客夹具，A拾取→离开触发原掉落→锁期拒绝→B拾回→原归环并实际写store；3/3专项含原runtime，run-c5a5cef5d3154e29914105e9bff301cb PASS 7.031s，scratch_removed=true。真实唯一Host原mounted Node双游客WebGPU均实际收到四原town site及ring坐标，rev0同步，0未授权掉落marker，4.374m实际键盘、.795m触屏跳/恢复、0 page/HTTP错误；run-68ba8a4f798d4bc9914c4b3498c20a44 PASS68.255s，证据SHA4dde57f8c20fb35f0592fe6ce38f6368dffd814a7aa8d2f846cb45b071327a35，scratch_removed=true。协议几何夹具与真实原场景浏览器分别记录，未声称浏览器实际捡石或归环。
