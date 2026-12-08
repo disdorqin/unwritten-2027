@@ -5,7 +5,7 @@ import {test,expect} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 test('original ox five-beat activity: real player walking, E pickup, disconnect drop',async({browser})=>{
- test.setTimeout(220000);
+ test.setTimeout(240000);
  const ca=await browser.newContext({viewport:{width:1280,height:800}}),cb=await browser.newContext({viewport:{width:1000,height:700}});
  const a=await ca.newPage(),b=await cb.newPage(),out=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(out,{recursive:true});
  const evidence:any={legs:[],hits:[]},errors:string[]=[];
@@ -55,32 +55,35 @@ test('original ox five-beat activity: real player walking, E pickup, disconnect 
    return {expanded,route,goal};
   });
   evidence.plan=plan;expect(plan.route.length,'actual mounted route not found').toBeGreaterThan(1);
-  const pose=async()=> (await read(a)).pose;
+  const pose=async(page=a)=> (await read(page)).pose;
   const angle=(x:number)=>Math.atan2(Math.sin(x),Math.cos(x));
-  async function face(yaw:number){
+  async function face(yaw:number,page=a){
    for(let i=0;i<8;i++){
-    const p=await pose(),d=angle(yaw-p.yaw);if(Math.abs(d)<.045)return;
+    const p=await pose(page),d=angle(yaw-p.yaw);if(Math.abs(d)<.045)return;
     const dx=Math.max(-490,Math.min(490,Math.round(-d/.002)));
-    await a.mouse.move(640,400);await a.mouse.down();await a.mouse.move(640+dx,400,{steps:4});await a.mouse.up();await a.waitForTimeout(100);
+    const vp=page.viewportSize()!,x=Math.floor(vp.width/2),y=Math.floor(vp.height/2),delta=Math.max(-x+5,Math.min(x-5,dx));
+    await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x+delta,y,{steps:4});await page.mouse.up();await page.waitForTimeout(100);
    }
   }
-  for(const target of plan.route.slice(1)){
+  async function walkRoute(page:typeof a,targets:typeof plan.route,legs:any[]){
+  for(const target of targets){
    for(let attempt=0;attempt<35;attempt++){
-    const p=await pose(),d=Math.hypot(target.east-p.east,target.north-p.north);
+    const p=await pose(page),d=Math.hypot(target.east-p.east,target.north-p.north);
     if(d<.22)break;
     const bearing=Math.atan2(target.east-p.east,target.north-p.north),rel=angle(bearing-p.yaw);
     // Use octant keyboard steering on the same real sim. No input injection.
-    if(Math.abs(rel)>.06)await face(bearing);
-    const q=await pose(),r=angle(bearing-q.yaw);
+    if(Math.abs(rel)>.06)await face(bearing,page);
+    const q=await pose(page),r=angle(bearing-q.yaw);
     const k=[['w'],['w','d'],['d'],['s','d'],['s'],['s','a'],['a'],['w','a']][(Math.round(r/(Math.PI/4))+8)%8]!;
-    for(const v of k)await a.keyboard.down(v);
-    await a.waitForTimeout(Math.max(18,Math.min(1100,d/7.5*850)));
-    for(const v of k)await a.keyboard.up(v);
-    await a.waitForTimeout(70);
+    for(const v of k)await page.keyboard.down(v);
+    await page.waitForTimeout(Math.max(18,Math.min(1100,d/7.5*850)));
+    for(const v of k)await page.keyboard.up(v);
+    await page.waitForTimeout(70);
    }
-   const at=await pose();evidence.legs.push({target,at});
-   expect(Math.hypot(target.east-at.east,target.north-at.north),JSON.stringify(evidence.legs.at(-1))).toBeLessThan(.5);
-  }
+   const at=await pose(page);legs.push({target,at});
+   expect(Math.hypot(target.east-at.east,target.north-at.north),JSON.stringify(legs.at(-1))).toBeLessThan(.5);
+  }}
+  await walkRoute(a,plan.route.slice(1),evidence.legs);
   const site=plan.goal,at=await pose();
   expect(Math.hypot(site.east-at.east,site.north-at.north)).toBeLessThan(.58);
   await face(Math.atan2(415.05-at.east,229-at.north));
@@ -97,6 +100,23 @@ test('original ox five-beat activity: real player walking, E pickup, disconnect 
   evidence.picked=await read(a);
   await a.close();
   await expect.poll(async()=> (await read(b)).view.stones.find((s:any)=>s.id==='ox')?.phase,{timeout:5000}).toBe('dropped');
-  evidence.dropped=await read(b);expect(errors).toEqual([]);
- }finally{evidence.final=await read(a).catch(()=>null);evidence.errors=errors;await writeFile(resolve(out,'d-zodiac-ox-play.json'),JSON.stringify(evidence,null,2));console.log('D_ZODIAC_OX_PLAY '+JSON.stringify({plan:evidence.plan,legs:evidence.legs,hits:evidence.hits.length,picked:!!evidence.picked,dropped:!!evidence.dropped,final:evidence.final?.pose,errors}));await ca.close();await cb.close()}
+  evidence.dropped=await read(b);
+  if(process.env.UW4_ZODIAC_RECOVER==='1'){
+   await b.bringToFront();
+   const drop=evidence.dropped.view.stones.find((s:any)=>s.id==='ox').drop;
+   expect(drop).toBeTruthy();evidence.recoveryLegs=[];
+   await walkRoute(b,[...plan.route.slice(1),drop],evidence.recoveryLegs);
+   await expect.poll(()=>b.evaluate(()=>!!(window as any).__uw4Slice.host.app.root.findByName('zodiac-drop:ox')),{timeout:10000}).toBe(true);
+   await expect(b.locator('#scene-interact')).toContainText('拾回遗落星石');
+   await b.keyboard.press('e');
+   await expect.poll(async()=> (await read(b)).view.carried[0]?.id,{timeout:3000}).toBe('ox');
+   evidence.repicked=await read(b);
+   expect(evidence.repicked.view.stones.find((s:any)=>s.id==='ox').revision).toBeGreaterThan(evidence.picked.view.stones.find((s:any)=>s.id==='ox').revision);
+   evidence.returnLegs=[];
+   await walkRoute(b,plan.route.slice(0,-1).reverse(),evidence.returnLegs);
+   evidence.returned=await read(b);expect(evidence.returned.view.carried[0]?.id).toBe('ox');
+   expect(evidence.returned.pose.grounded).toBe(true);
+  }
+  expect(errors).toEqual([]);
+ }finally{evidence.final=await read(a).catch(()=>null);evidence.errors=errors;await writeFile(resolve(out,'d-zodiac-ox-play.json'),JSON.stringify(evidence,null,2));console.log('D_ZODIAC_OX_PLAY '+JSON.stringify({plan:evidence.plan,legs:evidence.legs,hits:evidence.hits.length,picked:!!evidence.picked,dropped:!!evidence.dropped,recovered:!!evidence.repicked,recoveryLegs:evidence.recoveryLegs?.length,returned:evidence.returned?.pose,returnLegs:evidence.returnLegs?.length,final:evidence.final?.pose,errors}));await ca.close();await cb.close()}
 });

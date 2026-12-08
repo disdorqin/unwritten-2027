@@ -2592,7 +2592,16 @@ export async function createPresenceServer(options: Options = {}) {
       }
       runtime?.tick?.();
     }catch{/* storage failure: retry without granting */}
-    try{options.mountedZodiac?.observe([...peers.values()].flatMap(p=>{const c=zodiacContact(p);return c?[c]:[];}));}catch{/* storage failure */}
+    try{
+      if(options.mountedZodiac){
+        const connected=new Set<number>(),contacts:NonNullable<ReturnType<typeof zodiacContact>>[]=[];
+        for(const p of peers.values()){
+          if(p.name&&p.guestPrincipal&&options.anonymousGuest?.principal(p.guestPrincipal,p)===p.guestPrincipal)connected.add(p.id);
+          const c=zodiacContact(p);if(c)contacts.push(c);
+        }
+        options.mountedZodiac.observe(contacts,connected);
+      }
+    }catch{/* storage failure */}
     for(const peer of peers.values())if(peer.name){if(refreshMountedRide(peer))publishCableRuntime(peer);refreshUnderground(peer);void publishFlight(peer);try{publishZodiac(peer);}catch{/* storage failure */}}
     const grid = new Map<number, Peer[]>();
     const cellStride = Math.ceil(eastLimit / wireCell) + 1;

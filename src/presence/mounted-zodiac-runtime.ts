@@ -90,9 +90,15 @@ export function createMountedZodiacRuntime(o:{geometry:MountedZodiacGeometry;sto
   }
   if(phase==='return'&&now-phaseAt>=duration){phase='witness';phaseAt=now;}
  }
- function observe(next:readonly Contact[]){
-  const live=new Set(next.map(c=>c.peerId));
-  for(const [id,c] of contacts)if(!live.has(id)){authority.releaseCarrier(id,position(c.context));contacts.delete(id);clear(id);}
+ function observe(next:readonly Contact[],connected?:ReadonlySet<number>){
+  const grounded=new Set(next.map(c=>c.peerId)),live=connected??grounded;
+  // Absence of a certified interaction foot is not a disconnect: airborne
+  // steps and protected transport can temporarily suppress contact. Keep
+  // the last accepted carrier position, but invalidate preparation timers.
+  for(const [id,c] of contacts)if(!grounded.has(id)){
+   clear(id);
+   if(!live.has(id)){authority.releaseCarrier(id,position(c.context));contacts.delete(id);}
+  }
   for(const c of next){
    const prior=contacts.get(c.peerId);
    if(c.down){authority.releaseCarrier(c.peerId,position(prior?.context??c.context));clear(c.peerId);}
