@@ -215,3 +215,8 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 ## 2026-12-08 D-A02/A55 原首井共享井盖与下井时钟
 - 保留原持久first-shaft-v1 receipt，原25秒首落由每个游客分别完成。原runtime snapshot增加只读visualRide(id/first=true/departedAt/travelMs/elapsedMs)，西区观察者与乘客一致，无rider身份/脚位，无乘客锁/arrival授权；井盖仍由原state决定。
 - FormalPresence firstShaftPresentation仅当前west/domainRevision、单调井修订/一致trip、5000ms失效/最多1500ms外推，断线/换域清；供C固定原bindOriginalFirstShaftVisual.updateAccepted消费。原真实Node WS双游客开井/首落/重放/分别抵达夹具与返程观察者、首井客户端回归4/4，1267 TS零诊断、server tsc及diff check通过。尚未接到实际west/mine可行走registry，不冒称实游首落/返程。
+
+## 2026-12-08 D-A04/D22 原Node 20Hz任务权威接线
+- `src/presence/mounted-space-mission.ts` 严格控制协议，原D19/D22 reducer适配器仍在固定源树，不复制算法/另设服务器/另设时钟。只有正式mounted departure owner可以bind；接收控制必须匹配认证principal、domain/revision、mission/ship/generation/departure与单调sequence；300ms过期中立，断线清控制，CAS与真实hull port拒绝时不提交。原Node单循环20Hz演进、10Hz私有快照，POLL仅替换同类过期状态，旧行走/转场/运输所有权互斥。修复跨域白名单遗漏；生产tsc rootDir保持原状。
+- 新回归3/3：实际WS+POLL两认证游客、32次扫掠port调用、私有快照、慢POLL合并、旧序列拒绝、断线暂停与重连序列保留；原战斗reducer 624 tick胜利/512唯一事件/32玩家命中/终局一次。注意departure/hull/CAS为测试夹具，非正式舰船场景接入；不计真实出港/回舱或奖赏。与原跨域、生肖、首井网络联合7/7，1269 TS零诊断、server tsc、diff check通过。
+- 仍缺真实同源registry、正式泊位occupancy和hull lease/CAS宿主供给及客户端飞行画面；`mountedSpaceMission` 为可选端口，默认未启用，不授权任何新域、不修改发布分支。恢复时C `77e173252`、Q1 `c71d1549a` 尚无上述稳定入口交付；不得用夹具绕开。
