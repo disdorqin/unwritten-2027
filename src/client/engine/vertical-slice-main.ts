@@ -75,6 +75,8 @@ const tripProgress=document.getElementById('underground-trip-progress') as HTMLP
 const shaftWinch = document.getElementById('shaft-winch') as HTMLButtonElement | null;
 const pilotPanel = document.getElementById('legacy-pilot-controls');
 const missionPanel = document.getElementById('space-mission-status');
+const loadingCover = document.getElementById('loading-cover');
+const loadingCoverStatus = document.getElementById('loading-cover-status');
 
 interface SliceState {
   host: EngineHost;
@@ -97,6 +99,7 @@ interface SliceState {
   domainWorksets: DomainTransitionWorksets;
   streaming: StreamingResources<unknown>;
   shaderWarmup: ShaderWarmupResult | null;
+  startupPrewarm?: {status:'waiting'|'preparing'|'ready'|'failed';steps:number;wallMs?:number;error?:string;result?:Awaited<ReturnType<RenderPipeline['warmCoveredFirstTurn']>>};
   deviceRecovery: {phase:'ready'|'lost'|'rebuilding'|'failed';generation:number;expected:number;rebuilt:number;cancelledFresh:string[]};
   /** Explicit local closed-resource preparation; never an authority grant. */
   townEnvironment?: ReturnType<ReturnType<typeof createTownEnvironmentHost>['current']>;
@@ -213,8 +216,15 @@ async function main(): Promise<void> {
   let disposeHost: (() => void) | undefined;
   try {
     const params = new URLSearchParams(location.search);
+    // Explicit isolated A/B only until the full-host GPU/route gates pass.
+    let coverActive=!!loadingCover&&params.get('prewarm')==='covered'&&!params.has('prepare');
+    if(loadingCover)loadingCover.hidden=!coverActive;
+    let coveredWarmAbort:AbortController|undefined;
     const host = await bootstrap({ canvas,preferred:params.get('backend')==='webgl2'?'webgl2':'auto' });
     disposeHost = host.destroy;
+    const beforeCoverAuto=host.app.autoRender,beforeCoverNext=host.app.renderNextFrame;
+    // Do not upload the full workset in one ordinary draw before Q2 batches it.
+    if(coverActive){host.app.autoRender=false;host.app.renderNextFrame=false;}
     const sliceBase = params.get('assets') ?? '/vertical-slice';
 
     const support = new SupportIndex();
@@ -264,6 +274,7 @@ async function main(): Promise<void> {
     host.deferCleanup(() => materials.clear());
     host.deferCleanup(() => render.destroy());
     const sampler = new FrameSampler(host.app);
+    const endCoverLoading=coverActive?sampler.beginLoading():()=>{};
     host.deferCleanup(() => sampler.destroy());
     const camera = setupCamera(host);
     const townEnvironmentHost=createTownEnvironmentHost(host.app,camera);
@@ -357,14 +368,17 @@ async function main(): Promise<void> {
 
     // Real input (keyboard + touch; no pointer lock, no desktop takeover).
     const input = new InputBridge({ canvas });
+    if(coverActive)input.release();
+    const closeCover=()=>{if(!coverActive)return;coverActive=false;host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=beforeCoverNext;if(loadingCover)loadingCover.hidden=true;endCoverLoading();input.release();};
+    host.deferCleanup(()=>{if(coverActive){coveredWarmAbort?.abort();closeCover();}});
     host.deferCleanup(() => input.destroy());
     // Blur/Esc releases input; an explicit user gesture on the canvas resumes
     // it (never auto: the player must click/tap back in).
-    const resumeInput = () => input.resumeFromUserGesture();
+    const resumeInput = () => {if(!coverActive)input.resumeFromUserGesture();};
     canvas.addEventListener('pointerdown', resumeInput);
     host.deferCleanup(() => canvas.removeEventListener('pointerdown', resumeInput));
     const resumeFromKey = (e: KeyboardEvent) => {
-      if (!e.repeat && !e.altKey && !e.ctrlKey && !e.metaKey && ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyE'].includes(e.code)
+      if (!coverActive && !e.repeat && !e.altKey && !e.ctrlKey && !e.metaKey && ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyE'].includes(e.code)
         && (e.target === canvas || e.target === document.body)) input.resumeFromUserGesture();
     };
     window.addEventListener('keydown', resumeFromKey);
@@ -375,7 +389,7 @@ async function main(): Promise<void> {
         // A trusted jump-button press is an explicit gesture just like a
         // canvas tap. A touch-only visitor must not need a keyboard or a
         // preliminary canvas click after a focus/visibility release.
-        if (!e.isTrusted || document.hidden || touchJump.disabled) return;
+        if (coverActive || !e.isTrusted || document.hidden || touchJump.disabled) return;
         input.resumeFromUserGesture();
         if (input.state.active) input.setTouchJump(true);
       };
@@ -406,10 +420,15 @@ async function main(): Promise<void> {
       presence: null as unknown as FormalPresenceClient,
       report: null, sliceBase, log: [], activities: new ActivityRegistry(), anchors: new Map(), nearbyInteraction: null,
       domainWorksets: new DomainTransitionWorksets(),
-      streaming, shaderWarmup: null,deviceRecovery:{phase:'ready',generation:0,expected:0,rebuilt:0,cancelledFresh:[]},
+      streaming, shaderWarmup: null,...(coverActive?{startupPrewarm:{status:'waiting' as const,steps:0}}:{}),deviceRecovery:{phase:'ready',generation:0,expected:0,rebuilt:0,cancelledFresh:[]},
     };
+    // Bound the initial waiting phase. Failure reveals the original host UI,
+    // never creates a false ready state or changes the grounding/authority gate.
+    const coverWait=coverActive?setTimeout(()=>{if(!coverActive||coveredWarmAbort)return;state.startupPrewarm={status:'failed',steps:0,error:'initial world readiness timed out'};closeCover();},30_000):undefined;
+    host.deferCleanup(()=>clearTimeout(coverWait));
     const onDeviceLost = () => {
       if(disposed)return;
+      coveredWarmAbort?.abort();
       contextLost=true;deviceWasLost=true;deviceGeneration++;
       const cancelledFresh=loader.report().chunks.filter(c=>c.state==='loading'&&c.runtime.lod===-1).map(c=>c.chunkId);
       state.deviceRecovery={phase:'lost',generation:deviceGeneration,expected:0,rebuilt:0,cancelledFresh};
@@ -474,7 +493,7 @@ async function main(): Promise<void> {
       pageVisible = !document.hidden;
       if (wasVisible !== pageVisible) adaptiveBudget.resetWindow();
       if (!wasVisible && pageVisible) visibilityResumed = true;
-      if (!pageVisible) preparingPortal?.abort();
+      if (!pageVisible) {preparingPortal?.abort();coveredWarmAbort?.abort();}
       streaming.setPaused(!pageVisible||contextLost);
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
@@ -531,6 +550,7 @@ async function main(): Promise<void> {
         if (status === 'error') say(state, `连接错误：${detail ?? ''}`);
         if (status !== 'connected' && status !== 'polling') {
           recoveringAuthority = true;
+          coveredWarmAbort?.abort();
           portalAbort?.abort();
           input.release();
         }
@@ -545,6 +565,7 @@ async function main(): Promise<void> {
           groundingMode = hostGroundingMode(info.worldDomain, info.worldRevision, !!info.restoredWorldFoot);
         }
         if (changedAuthority) {
+          coveredWarmAbort?.abort();
           if (info.restoredWorldFoot) portalLease?.commit({domainId: info.worldDomain, ...info.restoredWorldFoot});
           releasePortalLease();
           state.domainWorksets.clear(); worldGroundReady = false;
@@ -612,14 +633,14 @@ async function main(): Promise<void> {
     // The original protected transport owner overrides ordinary walk input.
     // Keep the accepted source support mounted; flight positions only guide P.
     // The existing server continues to validate every original control intent.
-    const pilotHostReady=()=>!recoveringAuthority&&!deviceWasLost&&!document.hidden&&
+    const pilotHostReady=()=>!coverActive&&!recoveringAuthority&&!deviceWasLost&&!document.hidden&&
       !pendingTransferDomain&&!state.domainWorksets.pending&&worldGroundReady&&
       admittedDomains.has(presence.currentDomain)&&presence.legacyTransportControlOwner!==undefined;
     const pilotControlsAllowed=()=>pilotHostReady()&&input.state.active;
     const pilotInput=createLegacyPilotInput({owner:()=>presence.legacyTransportControlOwner,
       allowed:pilotControlsAllowed,send:i=>presence.controlLegacyTransport(i),release:()=>presence.releaseLegacyTransport()});
     const onPilotKeyDown=(e:KeyboardEvent)=>{
-      if(!e.isTrusted||e.repeat||e.altKey||e.ctrlKey||e.metaKey||
+      if(coverActive||!e.isTrusted||e.repeat||e.altKey||e.ctrlKey||e.metaKey||
         (e.target!==canvas&&e.target!==document.body)||!presence.legacyTransportControlOwner||
         !/^(Key[ADWS]|Digit[123])$/.test(e.code))return;
       input.resumeFromUserGesture();
@@ -627,10 +648,10 @@ async function main(): Promise<void> {
     };
     const onPilotKeyUp=(e:KeyboardEvent)=>{pilotInput.keyUp(e.code);};
     const onPilotGesture=(e:PointerEvent)=>{
-      if(e.isTrusted&&presence.legacyTransportControlOwner){input.resumeFromUserGesture();pilotInput.arm();}
+      if(!coverActive&&e.isTrusted&&presence.legacyTransportControlOwner){input.resumeFromUserGesture();pilotInput.arm();}
     };
     const onThrottle=(e:MouseEvent)=>{
-      if(!e.isTrusted||!(e.target instanceof HTMLButtonElement)||!presence.legacyTransportControlOwner)return;
+      if(coverActive||!e.isTrusted||!(e.target instanceof HTMLButtonElement)||!presence.legacyTransportControlOwner)return;
       const mode=e.target.dataset.throttle;
       if(mode!=='off'&&mode!=='cruise'&&mode!=='full')return;
       input.resumeFromUserGesture();pilotInput.throttle(mode);
@@ -648,7 +669,7 @@ async function main(): Promise<void> {
     });
     // Blur/hidden/pagehide release the original authority control lease.
     const winchSourceReady=(a:WinchOffer)=>{
-      if(disposed||recoveringAuthority||deviceWasLost||document.hidden||presence.currentDomain!=='west'||!admittedDomains.has('west')||
+      if(coverActive||disposed||recoveringAuthority||deviceWasLost||document.hidden||presence.currentDomain!=='west'||!admittedDomains.has('west')||
         presence.legacyTransportLocked||pendingTransferDomain||state.domainWorksets.pending||!worldGroundReady||!sim.pose.grounded||a.busy||winchAnchors.length!==1)return false;
       const s=a.sourceFoot,p=sim.pose,h=a.handle,w=winchAnchors[0]!;
       if(Math.hypot(p.east-s.east,p.north-s.north,p.height-s.height)>.035||
@@ -689,7 +710,7 @@ async function main(): Promise<void> {
     const eligibleZodiac=()=>{
       const view=presence.zodiacActivity;
       if(!view)return;
-      if(disposed||document.hidden||recoveringAuthority||deviceWasLost||!worldGroundReady||!sim.pose.grounded||
+      if(coverActive||disposed||document.hidden||recoveringAuthority||deviceWasLost||!worldGroundReady||!sim.pose.grounded||
         presence.legacyTransportLocked||pendingTransferDomain||state.domainWorksets.pending||!admittedDomains.has(presence.currentDomain))return;
       const p=sim.pose;
       const offer=findZodiacAction(view,{layer:presence.currentDomain,east:p.east,north:p.north,height:p.height},
@@ -699,7 +720,7 @@ async function main(): Promise<void> {
       return offer&&certifiedPortalFoot(presence.currentDomain,p)!==undefined?offer:undefined;
     };
     const triggerInteraction = () => {
-      if (disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
+      if (coverActive || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
       if(presence.legacyTransportLocked){
         const a=eligibleProtectedArrival();
         if(!a)return false;
@@ -998,12 +1019,12 @@ async function main(): Promise<void> {
         visibilityResumed = false;
       }
       if (pageVisible) streamElapsedSeconds += Number.isFinite(dt) && dt > 0 ? dt : 0;
-      if (pageVisible) streaming.setFrameBudget(adaptiveBudget.observe(dt * 1000, true));
+      if (pageVisible&&!coverActive) streaming.setFrameBudget(adaptiveBudget.observe(dt * 1000, true));
       const drain = state.streaming.drainFrame();
       if (pageVisible) sampler.recordStreamingFrame({ elapsedMs: drain.elapsedMs, overshootMs: drain.overshootMs,
         completed: drain.completed, failed: drain.failures.length, pending: state.streaming.pending,
         budget: state.streaming.frameBudgetSummary });
-      input.update();
+      if(!coverActive)input.update();
       // Client-led frame: real input -> local physics -> camera + publish.
       const walk = walkInputFrom(input.state, dt, KEY);
       // The original authority requires <=6m/s while circling. Keep both
@@ -1087,7 +1108,7 @@ async function main(): Promise<void> {
       // A rejected departure or an empty call has no passenger owner.
       // An accepted board retains the independently pinned target until arrival.
       if(preparedDeparture&&!pendingTransferDomain&&!transportLocked)releasePortalLease();
-      if(touchJump)touchJump.disabled=deviceWasLost||transportLocked||recoveringAuthority||!worldGroundReady||!!pendingTransferDomain||!!state.domainWorksets.pending;
+      if(touchJump)touchJump.disabled=coverActive||deviceWasLost||transportLocked||recoveringAuthority||!worldGroundReady||!!pendingTransferDomain||!!state.domainWorksets.pending;
       if (transportLocked !== previousTransportLocked) {
         input.release();
         previousTransportLocked = transportLocked;
@@ -1110,8 +1131,8 @@ async function main(): Promise<void> {
         missionPanel.hidden=label===undefined;
         if(missionPanel.textContent!==(label??''))missionPanel.textContent=label??'';
       }
-      const pose = worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
-      if (!deviceWasLost && !recoveringAuthority && frame - lastStreamFrame >= 12 && !streamBusy && !pendingTransferDomain) {
+      const pose = !coverActive && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
+      if (!coveredWarmAbort && !deviceWasLost && !recoveringAuthority && frame - lastStreamFrame >= 12 && !streamBusy && !pendingTransferDomain) {
         lastStreamFrame = frame;
         const elapsed = Math.max(Number.isFinite(dt) ? dt : 0, streamElapsedSeconds);
         streamElapsedSeconds = 0;
@@ -1129,7 +1150,35 @@ async function main(): Promise<void> {
         void streamUpdate.then(report => {
           state.report = report;
           syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
-          if (!deviceWasLost && !state.shaderWarmup && report.chunks.some(chunk => chunk.state === 'mounted' && chunk.runtime.sceneEntities > 0)) {
+          if(coverActive && !coveredWarmAbort && !deviceWasLost && !recoveringAuthority && !document.hidden &&
+             worldGroundReady && report.chunks.some(chunk=>chunk.state==='mounted'&&chunk.runtime.sceneEntities>0)){
+            if(presence.legacyTransportLocked||pendingTransferDomain||state.domainWorksets.pending){
+              state.startupPrewarm={status:'failed',steps:0,error:'protected motion owns input'};closeCover();
+            }else{
+              const controller=new AbortController(),epoch=deviceGeneration,revision=presence.domainRevisionValue,domain=presence.currentDomain;
+              coveredWarmAbort=controller;clearTimeout(coverWait);input.release();
+              state.startupPrewarm={status:'preparing',steps:0};
+              if(loadingCoverStatus)loadingCoverStatus.textContent='正在分批准备图形资源…';
+              const end=sampler.beginLoading(),started=performance.now(),timer=setTimeout(()=>controller.abort(),30_000);
+              const guard=()=>coverActive&&!!loadingCover&&!loadingCover.hidden&&!input.state.active&&!disposed&&!document.hidden&&!deviceWasLost&&!recoveringAuthority&&epoch===deviceGeneration&&revision===presence.domainRevisionValue&&domain===presence.currentDomain&&worldGroundReady&&!presence.legacyTransportLocked;
+              void render.warmCoveredFirstTurn(camera,{signal:controller.signal,isLoadingCovered:guard,onStep:()=>{
+                if(state.startupPrewarm?.status!=='preparing')return;
+                state.startupPrewarm.steps++;
+                if(loadingCoverStatus)loadingCoverStatus.textContent='正在分批准备图形资源 · 已提交 '+state.startupPrewarm.steps+' 批';
+              }}).then(result=>{
+                if(!guard()||!result.ready)throw Error('covered GPU readiness not proven');
+                state.shaderWarmup=result.finalFrame;
+                state.startupPrewarm={status:'ready',steps:result.prewarm.steps.length,wallMs:performance.now()-started,result};
+              }).catch(error=>{
+                state.startupPrewarm={status:'failed',steps:state.startupPrewarm?.steps??0,wallMs:performance.now()-started,error:String(error)};
+                if(!disposed)say(state,'图形预热候选未通过，恢复原入口：'+String(error));
+              }).finally(()=>{
+                clearTimeout(timer);coveredWarmAbort=undefined;end();closeCover();
+                if(!disposed){adaptiveBudget.resetWindow();sampler.reset();renderDiag(state);}
+              });
+            }
+          }
+          if (!coverActive && !deviceWasLost && !state.shaderWarmup && report.chunks.some(chunk => chunk.state === 'mounted' && chunk.runtime.sceneEntities > 0)) {
             // Warm actual loaded scene materials through PlayCanvas' one-shot
             // frame loop before beginning the measured gameplay sample window.
             const endWarmupLoading = sampler.beginLoading(),warmupEpoch=deviceGeneration;
@@ -1148,7 +1197,7 @@ async function main(): Promise<void> {
           }
         }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
       }
-      const canInteract = worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
+      const canInteract = !coverActive && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
       const zodiacView=!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!params.has('prepare')?presence.zodiacActivity:undefined;
       state.zodiacOxStatus=zodiacOx.sync(zodiacView,(point,requireClear)=>{
         if(!loader.getChunkStatesAt('town',point.east,point.north,point.height).some(c=>c.chunkId==='town-core'&&c.state==='mounted'))return false;
@@ -1281,6 +1330,7 @@ async function main(): Promise<void> {
     }
   } catch (err) {
     disposeHost?.();
+    if(loadingCover)loadingCover.hidden=true;
     diag.innerHTML = `<b>G1 纵切候选启动失败</b>\n<span class="err">${String(err)}</span>`;
     console.error(err);
   }

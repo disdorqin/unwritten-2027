@@ -18,11 +18,14 @@
     #legacy-pilot-controls { position: fixed; right: 18px; bottom: 112px; z-index: 12; border: 1px solid #56637a; border-radius: 8px; padding: 8px; background: rgba(8,10,14,.9); color: #fff; font: 13px system-ui, sans-serif; }
     #legacy-pilot-controls button { margin: 3px; padding: 8px; background: #26354a; color: #fff; border: 1px solid #8295ac; border-radius: 5px; touch-action: manipulation; }
     #space-mission-status { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 12; max-width: 90vw; padding: 12px 18px; border: 1px solid #87a3b9; border-radius: 8px; background: rgba(8,10,14,.92); color: #fff; font: 14px/1.6 system-ui,sans-serif; white-space: pre-line; pointer-events: none; }
+    #loading-cover:not([hidden]) { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: #10131a; color: #e8edf5; font: 16px system-ui,sans-serif; touch-action: none; }
+    #loading-cover [role=status] { max-width: 80vw; text-align: center; }
     #help { position: fixed; right: 18px; top: 8px; z-index: 10; font-size: 11px; color: #8b95a7; text-align: right; pointer-events: none; }
   </style>
 </head>
 <body>
   <canvas id="app-canvas"></canvas>
+  <aside id="loading-cover" hidden aria-label="场景准备"><div id="loading-cover-status" role="status">正在连接世界及加载真实资源…</div></aside>
   <div id="diag">G1 纵切候选（正式协议）启动中…</div>
   <div id="announce"></div>
   <button id="touch-jump" type="button" aria-label="跳跃">跳跃</button>
