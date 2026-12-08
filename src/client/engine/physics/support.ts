@@ -650,6 +650,13 @@ function pointInPolygon(e: number, n: number, polygon: readonly Point2[]): boole
   let inside = false;
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
     const [xi, yi] = polygon[i], [xj, yj] = polygon[j];
+    // Include the mathematically shared edge of two rotated floor tiles.
+    // This is a numerical (1 nm) equality test, not extra collision reach.
+    const dx=xj-xi,dy=yj-yi,len2=dx*dx+dy*dy;
+    if(len2>0){
+      const t=Math.max(0,Math.min(1,((e-xi)*dx+(n-yi)*dy)/len2));
+      if(Math.hypot(e-(xi+t*dx),n-(yi+t*dy))<=1e-9)return true;
+    }
     const crosses = (yi > n) !== (yj > n) && e < ((xj - xi) * (n - yi)) / (yj - yi) + xi;
     if (crosses) inside = !inside;
   }

@@ -77,6 +77,10 @@ for(const [start,end,legacy] of [[0,16,false],[16,32,false],[0,7,true]])test('ac
  console.log('C_SCALE_HLOD '+JSON.stringify({start,end,renderer:result.renderer,rows,combined,chunks:result.chunks,after:result.after}));
  assert.match(result.renderer,/SwiftShader/i);assert.equal(result.chunks,end-start);assert.equal(result.after,0);assert.ok(result.rows.length);assert.deepEqual(missing,[]);
 }));
+for(const group of ['river','city','palace'])test('actual WebGL2 joined original '+group+' aperture owner',{timeout:180000},()=>withBrowser(async(page,missing)=>{
+ const result=await page.evaluate(group=>window.runApertureReview(group),group);console.log('C_JOINED_DEEP_APERTURE '+JSON.stringify(result));
+ assert.equal(result.rows.length,1);const row=result.rows[0];assert.ok(row.closedWallBlocked&&row.openWallClear&&row.sourceFootReady&&row.sourceRollback&&row.walkPass);assert.equal(row.samples,row.supportedSamples);assert.equal(row.blocked,0);assert.equal(result.after,0);assert.deepEqual(missing,[]);
+}));
 test('actual WebGL2 joined original mine aperture owner',{timeout:180000},()=>withBrowser(async(page,missing)=>{
  const result=await page.evaluate(()=>window.runApertureReview(true));console.log('C_JOINED_MINE_APERTURE '+JSON.stringify(result));
  assert.equal(result.rows.length,1);const row=result.rows[0];assert.ok(row.closedWallBlocked&&row.openWallClear&&row.sourceFootReady&&row.sourceRollback&&row.walkPass);assert.equal(row.samples,row.supportedSamples);assert.equal(row.blocked,0);assert.equal(result.after,0);assert.deepEqual(missing,[]);
