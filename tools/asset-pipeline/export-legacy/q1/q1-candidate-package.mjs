@@ -14,6 +14,9 @@ const files = {
   finalRoutes: 'assets-source/world-v4/legacy/q1/q1-final-routes.json',
   northRidgeSourceClosure: 'assets-source/world-v4/legacy/q1/q1-north-ridge-source-closure.json',
   summitWingOwner: 'src/client/world-v4/legacy/q1/q1-summit-wing-owner.ts',
+  upperCableSource: 'assets-source/world-v4/legacy/q1/q1-upper-cable-source.json',
+  practiceGlide: 'assets-source/world-v4/legacy/q1/q1-practice-glide.json',
+  southSupportPatch: 'tools/asset-pipeline/export-legacy/q1/q1-south-support.patch',
   resourceClosure: 'assets-source/world-v4/legacy/q1/q1-resource-closure.json',
   builderAdapters: 'assets-source/world-v4/legacy/q1/q1-builder-adapters.json',
   builderGeometry: 'assets-source/world-v4/legacy/q1/q1-builder-geometry.json',
@@ -33,7 +36,7 @@ const files = {
 };
 function digest(path) {
   const bytes = readFileSync(resolve(root, path));
-  const text = /\.(json|ts|mjs|md|txt)$/i.test(path) || path === 'LICENSE';
+  const text = /\.(json|ts|mjs|md|txt|patch)$/i.test(path) || path === 'LICENSE';
   const normalized = text ? Buffer.from(bytes.toString('utf8').replaceAll('\r\n', '\n')) : bytes;
   return { path, sha256: createHash('sha256').update(normalized).digest('hex'), bytes: normalized.length,
     encoding: text ? 'utf8-lf' : 'binary' };

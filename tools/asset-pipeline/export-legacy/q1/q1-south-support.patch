@@ -1,0 +1,29 @@
+--- a/tools/voxel-tavern/town-blockout/town-d2-r30-production-host.ts
++++ b/tools/voxel-tavern/town-blockout/town-d2-r30-production-host.ts
+@@ -273,17 +273,11 @@
+     const surfaces: number[] = [];
+-    const ground = collision.surfaceAt(east, north);
+-    if (ground !== undefined) surfaces.push(ground);
+-    for (const pkg of installed.values()) {
+-      if (!ownsPoint(pkg.sector, east, north)) continue;
+-      if (pkg.coversCut) {
+-        if (!pkg.coversCut(east, north)) continue;
+-        const cut = pkg.cutGroundAt?.(east, north);
+-        if (cut !== undefined) surfaces.push(cut);
+-        continue;
+-      }
+-      const groundAt = pkg.groundAt?.(east, north);
+-      if (groundAt !== undefined) surfaces.push(groundAt);
+-      const deck = pkg.deckAt ? pkg.deckAt(east, north) : pkg.supportAt?.(east, north, radius);
+-      if (deck !== undefined) surfaces.push(deck);
+-    }
++    // Resolve the final cut ground once; never restore the pre-cut raster.
++    const ground = surfaceAt(east, north);
++    if (ground !== undefined) surfaces.push(ground);
++    for (const pkg of installed.values()) {
++      if (!ownsPoint(pkg.sector, east, north)) continue;
++      // Decks are independent of cut coverage, including a tread over a cut.
++      const deck = pkg.deckAt ? pkg.deckAt(east, north) : pkg.supportAt?.(east, north, radius);
++      if (deck !== undefined) surfaces.push(deck);
++    }
+     const cableDeck = cablePackage?.supportAt(east, north, radius);
