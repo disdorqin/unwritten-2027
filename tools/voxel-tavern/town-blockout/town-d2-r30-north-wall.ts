@@ -530,7 +530,10 @@ export function createTownD2R30NorthWall(options: {
       const px = lookout.east + side * (lookout.width / 2 - .8);
       const pn = lookout.north + along * (lookout.depth / 2 - .8);
       const pierGround = ground(px, pn);
-      addCylinder(stone, px, pn, pierGround, deckY, .42, `town-d2-r30-lookout-pier-${side}-${along}`, true);
+      // A high corner can already intersect the deck. Keep its footing
+      // embedded below the deck instead of generating a negative-height pier.
+      const pierBase = pierGround >= deckY ? deckY - .2 : pierGround;
+      addCylinder(stone, px, pn, pierBase, deckY, .42, `town-d2-r30-lookout-pier-${side}-${along}`, true);
     }
     addBox(timber, lookout.east + side * (lookout.width / 2), lookout.north,
       deckY + lookout.railHeight / 2, .25, lookout.railHeight, lookout.depth,

@@ -72,13 +72,24 @@ test('D2-R2 each pier and footing reaches the ground beneath it', context => {
   }
   const flag = townD2R30NorthWallSpec.flag;
   assert.ok(sampleTownD2R30Height(flag.east, flag.north)! >= 700, 'great flag is not on the summit');
+  for(const box of wall.collisionBoxes) assert.ok(box.min.every((v,i)=>Number.isFinite(v)&&v<=box.max[i]));
+  const deckY=sampleTownD2R30Height(lookout.east,lookout.north)!+2.6;
+  for(const side of [-1,1])for(const along of [-1,1]){
+    const pier=wall.group.getObjectByName('town-d2-r30-lookout-pier-'+side+'-'+along) as Mesh;
+    assert(pier?.geometry);pier.geometry.computeBoundingBox();
+    const b=pier.geometry.boundingBox!;
+    assert(b.max.y>b.min.y);assert(Math.abs(b.max.y-deckY)<.001);
+    const ground=sampleTownD2R30Height(lookout.east+side*(lookout.width/2-.8),lookout.north+along*(lookout.depth/2-.8))!;
+    assert(b.min.y<=ground+.001);
+  }
 });
 
 test('D2-R2 night tint is reversible and the module disposes cleanly', context => {
   const wall = createTownD2R30NorthWall();
   const materials: MeshLambertMaterial[] = [];
   wall.group.traverse((object: Object3D) => {
-    if (object instanceof Mesh && object.material instanceof MeshLambertMaterial) materials.push(object.material);
+    const mesh=object as Mesh<Mesh['geometry'],MeshLambertMaterial>;
+    if (mesh.isMesh && mesh.material?.isMeshLambertMaterial) materials.push(mesh.material);
   });
   assert.ok(materials.length > 0);
   const before = materials.map(m => m.color.getHex());
@@ -133,27 +144,26 @@ test('D2-R5 rock ledges rest every 15-20m of vertical rise and stay non-solid', 
   const wall = cleanup(context, createTownD2R30NorthWall());
   const stats = wall.stats();
   assert.ok(stats.climbLedges >= 10, `too few rock ledges: ${stats.climbLedges}`);
-  // Reconstruct the ledge set the same greedy rule the module uses, then
-  // check every consecutive vertical gap sits in the reference band.
-  const anchors = [...wall.climbAnchors];
+  // Inspect the actual exported ledge anchors. The production builder also
+  // interpolates between rungs to avoid a long unprotected pitch.
+  const anchors = [...wall.climbAnchors], ledges=[...wall.climbLedges];
   const ledgeMin = 15, ledgeMax = 20;
-  const ledges: typeof anchors = [anchors[0]!];
-  let rise = 0;
-  for (let i = 1; i < anchors.length; i++) {
-    const step = anchors[i]!.ground - anchors[i - 1]!.ground;
-    const projected = rise + step;
-    if (step >= ledgeMin || projected >= ledgeMin) {
-      if (projected > ledgeMax && rise >= ledgeMin * .8) { ledges.push(anchors[i - 1]!); rise = step; }
-      else { ledges.push(anchors[i]!); rise = 0; }
-    } else rise = projected;
+  assert.equal(ledges.length, stats.climbLedges);
+  assert.deepEqual(ledges[0],anchors[0]);
+  assert.deepEqual(ledges.at(-1),anchors.at(-1));
+  for(const l of ledges){
+    const same=anchors.find(a=>a.id===l.id);
+    if(same){assert.deepEqual(l,same);continue;}
+    const i=anchors.findIndex(a=>a.id+'+'===l.id);assert(i>=0&&i+1<anchors.length);
+    const a=anchors[i],b=anchors[i+1],t=(l.north-a.north)/(b.north-a.north);
+    assert(t>0&&t<1);assert(Math.abs(l.east-(a.east+(b.east-a.east)*t))<1e-6);
+    assert(Math.abs(l.ground-(a.ground+(b.ground-a.ground)*t))<1e-6);
   }
-  if (ledges[ledges.length - 1] !== anchors[anchors.length - 1]!) ledges.push(anchors[anchors.length - 1]!);
-  assert.equal(ledges.length, stats.climbLedges, 'stats ledge count must match the greedy rule');
   let inBand = 0;
   for (let i = 1; i < ledges.length; i++) {
     const gap = ledges[i]!.ground - ledges[i - 1]!.ground;
     if (gap >= ledgeMin - 2.5 && gap <= ledgeMax + .5) inBand++;
-    assert.ok(gap > 0, `ledge ${i} does not rise`);
+    assert.ok(gap > 0 && gap<=ledgeMax+.5, `ledge ${i} invalid rise ${gap}`);
   }
   assert.ok(inBand >= Math.ceil(ledges.length * .6), `only ${inBand} of ${ledges.length - 1} ledge gaps in band`);
 

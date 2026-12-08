@@ -253,4 +253,8 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 - 复用现有beginTriangleSurfaceProvider/beginTriangleObstacleProvider，同一transform/原三角与scope，新增toSupportCollidersCooperative并由公共DomainLoader.resolveSupport消费；每次最多512面后走原yieldFrame，未完成任何S不发布，Abort检查/原V/S事务回滚/解析缓存消费者生命周期保留。同步API同builder仍保留；不是全局GPU drain或墙钟硬预算，顶点变换、JSON解析及其他工作仍可能长帧。
 - 104实际后山地形/路面158513面、12238三角内部采样旧/新逐值同，244次分批yield；最大原mesh8014面。两次Node CPU观察最大单mesh同步10.87/16.13ms，分批6.75/8.64ms，含准备和GC，非配对真机帧率。真实原105资源组合试验从同一公共loader在真实tile-001分批期间abort，V/S/租约/budget归零，原目标重入通过；原88m往返/190 blocker/121落脚仍通过。联合96/96，主tsc；仍待D真实Host和受管浏览器恢复验证加载覆盖、Q2实GPU drain与并行预算，不签CF2/CF3硬门。
 
+### P0-REAR 北壁原倒置支柱最小几何修补及独立选件（2026-12-08）
+- 2a05814e6无冲突接收Q1 b581a3160（南路supportNearFeet固定patch/上缆车原源487620采样/滑翔原落点），不改Q1冻结数据和权威。北壁源仅改3行：原高角pierGround>=deckY时用deckY-.2埋入实体平台底，保平台、其他3支柱与所有攀登/围栏/天气原机制，非事后交换min/max。原南门历史HOLD回执原字节不变。北壁R2实际原88mesh/661 nodes/8032面/22原阻挡、594圆胶囊逐项原新一致；全部原碰撞盒有效、各4支柱真实几何底接地且顶接平台。修复既有北壁测试跨bundle instanceof漏检及旧离散贪心与实际插值ledges不符，改查原实际锚、插值位置/高度/最大20.5m间距及夜色可逆，不删保护断言。11/11北壁测试，不扩大旧统计。
+- `original-rear-northwall-r2/envelope.json` SHA49e2ed33bc671d1a16324e34517555ff094529edd9084e09c1ea8920b7c788eb，review00e4812b68002c2851f6ba692538cc12f72a2f6a1ca3cd6e60695e6c01af4eeb；导出两次逐字节一致。新增loadOriginalRearNorthWall共享原props pin loader；原ground/entry/northwall合计106块212阻挡/104解析S，6184148B V/7227998B S，121脚位/704帧88m/取消重进/退出0不变；12/12联合及tsc/diff通过。攀登交互与观景台合法入口/可走支撑仍待，不给全域通行授权；r1历史export须用原56ef443da源码，r2用--north-wall-r2。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
