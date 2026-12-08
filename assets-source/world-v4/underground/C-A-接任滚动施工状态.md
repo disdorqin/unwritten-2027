@@ -257,4 +257,8 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 - 2a05814e6无冲突接收Q1 b581a3160（南路supportNearFeet固定patch/上缆车原源487620采样/滑翔原落点），不改Q1冻结数据和权威。北壁源仅改3行：原高角pierGround>=deckY时用deckY-.2埋入实体平台底，保平台、其他3支柱与所有攀登/围栏/天气原机制，非事后交换min/max。原南门历史HOLD回执原字节不变。北壁R2实际原88mesh/661 nodes/8032面/22原阻挡、594圆胶囊逐项原新一致；全部原碰撞盒有效、各4支柱真实几何底接地且顶接平台。修复既有北壁测试跨bundle instanceof漏检及旧离散贪心与实际插值ledges不符，改查原实际锚、插值位置/高度/最大20.5m间距及夜色可逆，不删保护断言。11/11北壁测试，不扩大旧统计。
 - `original-rear-northwall-r2/envelope.json` SHA49e2ed33bc671d1a16324e34517555ff094529edd9084e09c1ea8920b7c788eb，review00e4812b68002c2851f6ba692538cc12f72a2f6a1ca3cd6e60695e6c01af4eeb；导出两次逐字节一致。新增loadOriginalRearNorthWall共享原props pin loader；原ground/entry/northwall合计106块212阻挡/104解析S，6184148B V/7227998B S，121脚位/704帧88m/取消重进/退出0不变；12/12联合及tsc/diff通过。攀登交互与观景台合法入口/可走支撑仍待，不给全域通行授权；r1历史export须用原56ef443da源码，r2用--north-wall-r2。
 
+### P0 南路幽灵支撑差分及门禁优化取舍（2026-12-08）
+- Q1 b581a3160明确旧supportNearFeet复活原未开挖raster。`rear-cut-ground-regression.test.ts`重建实际A/B/C2原host，以同一777段真实south grade profile对照固定C104 mesh S；41处原旧nearFeet取原幽灵面（最高偏0.436343556m），新精确S全777点有真实support且最大偏差0.0000305802m，41处幽灵全部拒绝，无补造平面，退出S0。未改旧3.x原host冻结源（Q1源blob/patch/缆车收件严格pin）；原Q1最小patch另候总控/原owner同步重钉，D消费新4.0 S不混挂旧raster。此为新候选消除该缺陷的独立物理证明，非正式跨域通行。
+- 实验性门禁粗筛112真实registry bounds+5208点差分通过，但52,080次查询仅约1.39x微基准收益（原filter baseline非正式帧率）。按用户最少改动要求撤回本轮未提交的SupportIndex空间索引改写，保留原代码及实际边界/层域/重复ID/超大范围/回收差分回归，不因百倍目标引入低收益维护复杂度。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
