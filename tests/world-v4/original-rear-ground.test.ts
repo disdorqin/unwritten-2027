@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {Entity,type Application} from 'playcanvas';
 import {loadOriginalRearGround} from '../../src/client/engine/world/original-rear-ground';
-import {loadOriginalRearEntry} from '../../src/client/engine/world/original-rear-entry';
+import {loadOriginalRearEntry,loadOriginalRearNorthWall} from '../../src/client/engine/world/original-rear-entry';
 import {DomainLoader} from '../../src/client/engine/world/domain-loader';
 import {ChunkStreamPlanner} from '../../src/client/engine/world/streaming';
 import {SupportIndex} from '../../src/client/engine/physics/support';
@@ -29,6 +29,11 @@ test('original rear selection: all GLB faces equal sidecars, actual loader pins 
  }
  assert.equal(vertices,118359);assert.equal(triangles,158513);
  const entry=await loadOriginalRearEntry({fetchBytes:bytes});
+ const northWall=await loadOriginalRearNorthWall({fetchBytes:bytes});
+ const wallAsset=Object.values(northWall.registry.sharedAssets!)[0];
+ assert.equal(sha(read(wallAsset.collision.uri)),wallAsset.collision.sha256);assert.equal(sha(read(wallAsset.visual.lods[0].uri)),wallAsset.visual.lods[0].sha256);
+ const wallBoxes=JSON.parse(read(wallAsset.collision.uri).toString()).colliders;
+ assert.equal(wallBoxes.length,22);assert(wallBoxes.every((b:{min:number[];max:number[]})=>b.min.every((v,i)=>v<=b.max[i])));
  const entryAsset=Object.values(entry.registry.sharedAssets!)[0];
  const entryS=read(entryAsset.collision.uri),entryV=read(entryAsset.visual.lods[0].uri);
  assert.equal(sha(entryS),entryAsset.collision.sha256);assert.equal(sha(entryV),entryAsset.visual.lods[0].sha256);
@@ -44,14 +49,14 @@ test('original rear selection: all GLB faces equal sidecars, actual loader pins 
  release(key:LoadKey){const id=loadKeyOf(key),n=leases.get(id)!;assert(n>0);if(n===1)leases.delete(id);else leases.set(id,n-1);return true},
  disposeInstance(_entry:unknown,e:Entity){instances.delete(e);e.destroy()}};
  let abortAtYield:AbortController|undefined,abortYields=0;
- const loader=new DomainLoader({app,support,containers:containers as never,planner:new ChunkStreamPlanner(),assetBaseUrl:'/',fetchSidecarBytes:bytes,visualDependencies:new Map([...visualDependencies,...entry.visualDependencies]),yieldFrame:async()=>{if(abortAtYield){abortYields++;abortAtYield.abort()}},
+ const loader=new DomainLoader({app,support,containers:containers as never,planner:new ChunkStreamPlanner(),assetBaseUrl:'/',fetchSidecarBytes:bytes,visualDependencies:new Map([...visualDependencies,...entry.visualDependencies,...northWall.visualDependencies]),yieldFrame:async()=>{if(abortAtYield){abortYields++;abortAtYield.abort()}},
  worksetBudget:{visualBytes:8*1024*1024,supportBytes:10*1024*1024,predictedBytes:0,predictedChunks:0}});
- loader.index(registry);loader.index(entry.registry);
- const lease=await loader.stageWorkset([...registry.chunks,...entry.registry.chunks].map(c=>c.chunkId));
+ loader.index(registry);loader.index(entry.registry);loader.index(northWall.registry);
+ const lease=await loader.stageWorkset([...registry.chunks,...entry.registry.chunks,...northWall.registry.chunks].map(c=>c.chunkId));
  try{
-  assert.equal(lease.ready(),true);assert.equal(support.diagnostics.analyticSurfaces,104);assert.equal(instances.size,105);
-  assert.equal(support.diagnostics.blockers,190);
-  assert.equal(loader.worksetBudgetDiagnostics?.reservations,105);
+  assert.equal(lease.ready(),true);assert.equal(support.diagnostics.analyticSurfaces,104);assert.equal(instances.size,106);
+  assert.equal(support.diagnostics.blockers,212);
+  assert.equal(loader.worksetBudgetDiagnostics?.reservations,106);
   assert(support.bodyBlocked({east:323.9,north:695.4,standH:347,radius:.27,domainId:'summit'}));
   let samples=0;
   for(let n=666.5;n<=669;n+=.25)for(let e=298.75;e<=301.25;e+=.25){
@@ -72,7 +77,7 @@ test('original rear selection: all GLB faces equal sidecars, actual loader pins 
    }
    assert(Math.abs(sim.pose.north-target)<.005);
   }
-  console.log('C_REAR_GROUND_RUNTIME '+JSON.stringify({chunks:105,triangles,vertices,samples,frames,gateDressingRoundTripMetres:88,budget:loader.worksetBudgetDiagnostics,authority:'none'}));
+  console.log('C_REAR_GROUND_RUNTIME '+JSON.stringify({chunks:106,triangles,vertices,samples,frames,gateDressingRoundTripMetres:88,budget:loader.worksetBudgetDiagnostics,authority:'none'}));
  }finally{lease.release();loader.exitDomain('summit')}
  assert.equal(instances.size,0);assert.equal(leases.size,0);assert.equal(support.diagnostics.analyticSurfaces,0);assert.equal(support.diagnostics.blockers,0);assert.equal(loader.worksetBudgetDiagnostics?.reservations,0);
  // Cancel a real rear tile during a 512-triangle off-scene index slice.

@@ -59,11 +59,11 @@ const providers = {
   'mirror-lake-core': ['src/client/world-v4/legacy/q1/mirror-tiger-cue.ts'],
 };
 const ownRemaining = {
-  createA31PublicSummitRoute: 'Original route and local gate rejection/return captured in q1-public-summit-route.json; C/D must integrate support and authenticated handoff, certify full-player hiking and upper cable ride.',
+  createA31PublicSummitRoute: 'Original route and local gate rejection/return captured in q1-public-summit-route.json; authority-mounted upper cable geometry now certifies in q1-upper-cable-source.json. D must supply live clock/repair state and certify real players; C must review q1-south-support.patch for excavated ground/deck selection.',
   mountProductionRidge: 'Original default host routes, closed fences and return signs captured in q1-ridge-route-capture.json; C/D must consume continuous terrain and original obstacles, install transport and certify rear/domain connection.',
   createGoalBFlightRuntime: 'Production owner resolved to createGoalBMountedFlightRuntime through mounted Presence factory; D must connect its final Host to the existing owner, never mount this test candidate as a second authority.',
   buildGoalBSkyCityScene: 'Production owner resolved to mountSkyCityHost, shared by original viewer and mounted Presence; D must connect its final Host to the existing island and accepted membership.',
-  mountSummitGlideTargetVisual: 'Original flight trace leaves terrain before landing; target remains null. C/D must repair and certify the actual landing/return; sky-wing return cannot substitute for the practice target.',
+  mountSummitGlideTargetVisual: 'Neutral survey remains null; q1-practice-glide.json provides a controlled original-source touchdown candidate with unchanged 8m safety test. C must certify final mounted body sweep/landing/return and D must register actual practice input and accepted touchdown; sky-wing return cannot substitute.',
 };
 function states(exported) {
   return { exported: exported ? 'candidate-resource-present' : 'not-delivered', imported: 'not-verified-in-4.0',
@@ -121,7 +121,9 @@ export function buildCurrentLedger() {
     ownershipRuling: { revision: '316cf5bae', path: 'docs/交流区/现役/4.0-AB收工与CD双线新架构实际迁移执行令.md',
       frozenAB: '9bcb187608c39aadefb229b46c2773fea1990721', resourcePhysicsStreaming: 'C', hostPresenceGameplay: 'D' },
     scope: 'Q1 content delivery reconciliation. Associations do not create placements, admission or runtime registration. Isolated Three source probes do not certify PlayCanvas 4.0 import or traversal.',
-    evidence: ['q1-resource-closure', 'q1-builder-adapters', 'q1-ridge-route-capture', 'q1-public-summit-route', 'q1-final-routes', 'q1-north-ridge-source-closure', ...geometryFiles, 'activities/q1-native-activity-ports'].map(name => digest(base + name + '.json')),
+    evidence: ['q1-resource-closure', 'q1-builder-adapters', 'q1-ridge-route-capture', 'q1-public-summit-route', 'q1-upper-cable-source', 'q1-final-routes', 'q1-north-ridge-source-closure', ...geometryFiles, 'activities/q1-native-activity-ports'].map(name => digest(base + name + '.json')),
+    southSupportPatch: digest('tools/asset-pipeline/export-legacy/q1/q1-south-support.patch'),
+    practiceGlide: digest(base + 'q1-practice-glide.json'),
     counts: { domains: 6, chunks: chunks.length, declaredLegacyAssets: Object.keys(closure.assets).length, builders: builders.length,
       activities: activities.bindings.length, additionalVisualResources: Object.keys(geometry).length,
       buildersWithVisualResources: builders.filter(b => b.states.exported === 'candidate-resource-present').length },

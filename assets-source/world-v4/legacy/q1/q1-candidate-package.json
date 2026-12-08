@@ -996,8 +996,8 @@
   "components": {
     "currentLedger": {
       "path": "assets-source/world-v4/legacy/q1/q1-current-ledger.json",
-      "sha256": "61f737c8fa4e7da7239647af2c46544cf2e593260db4fedc985fb47ae816c065",
-      "bytes": 55240,
+      "sha256": "70671193988bb3860ad0f5612d2573a4290fd3747973e5f9ef40c832ae6ea114",
+      "bytes": 56012,
       "encoding": "utf8-lf"
     },
     "ridgeRoutes": {
@@ -1014,8 +1014,8 @@
     },
     "finalRoutes": {
       "path": "assets-source/world-v4/legacy/q1/q1-final-routes.json",
-      "sha256": "94251a065495301c8f510ec989487835467ecfcab18429aa52ece1045db7521b",
-      "bytes": 28213,
+      "sha256": "c7df55c6b86abbc57160230ce6b5aa1fe4228929c3d65da3c38ed923eee34a31",
+      "bytes": 28739,
       "encoding": "utf8-lf"
     },
     "northRidgeSourceClosure": {
@@ -1028,6 +1028,24 @@
       "path": "src/client/world-v4/legacy/q1/q1-summit-wing-owner.ts",
       "sha256": "08331043bf7178c7f34c0b4b5c8666ea94bb389d6f47c96e387e5e5eea912e1e",
       "bytes": 3198,
+      "encoding": "utf8-lf"
+    },
+    "upperCableSource": {
+      "path": "assets-source/world-v4/legacy/q1/q1-upper-cable-source.json",
+      "sha256": "da3fdbb8a1eeb84c57f1ed159d007905534fa2c5423331c15af33f0db06d27c5",
+      "bytes": 5233,
+      "encoding": "utf8-lf"
+    },
+    "practiceGlide": {
+      "path": "assets-source/world-v4/legacy/q1/q1-practice-glide.json",
+      "sha256": "2dd562d70397ee52be391b887043a0d4eff079c7e79478a52e9d8e8f3f58e512",
+      "bytes": 121489,
+      "encoding": "utf8-lf"
+    },
+    "southSupportPatch": {
+      "path": "tools/asset-pipeline/export-legacy/q1/q1-south-support.patch",
+      "sha256": "39f42a3fbb3a071c45d062160c3dd728659fb765d4f2c8f0a48abf1b47396603",
+      "bytes": 1473,
       "encoding": "utf8-lf"
     },
     "resourceClosure": {

@@ -11,7 +11,9 @@ import {createA32SouthSectorInstaller} from '../../voxel-tavern/town-blockout/to
 import {mountSouthEntry} from '../../voxel-tavern/town-blockout/town-night-a-summit-entry.ts';
 import {parseCollisionSidecar,toSupportColliders} from '../../../src/client/engine/physics/collision-sidecar.ts';
 import {SupportIndex} from '../../../src/client/engine/physics/support.ts';
-const root='/models/world-v4/legacy/original-rear-entry-northwall-r1',dir='public'+root;
+const northWallR2=process.argv.includes('--north-wall-r2');
+const selectionId=northWallR2?'original-rear-northwall-r2':'original-rear-entry-northwall-r1';
+const root='/models/world-v4/legacy/'+selectionId,dir='public'+root;
 const sha=b=>createHash('sha256').update(b).digest('hex'),write=process.argv.includes('--write'),json=x=>Buffer.from(JSON.stringify(x)+'\n');
 const save=(name,b)=>{if(write){mkdirSync(dir,{recursive:true});writeFileSync(dir+'/'+name,b)}else assert.deepEqual(readFileSync(dir+'/'+name),b);return {uri:root+'/'+name,sha256:sha(b),bytes:b.length}};
 const transform={position:[300,676,0],rotation:[0,0,0,1],scale:[1,1,1]};
@@ -67,9 +69,8 @@ try{
  assert.deepEqual(entry.colliders,installed.userData.colliders);assert.deepEqual(entry.floors,installed.userData.floors);
  const wall=h.assembly.northWall;assert(wall);
  const invalidNorthWall=wall.collisionBoxes.map((box,index)=>({index,box})).filter(({box})=>box.min.some((v,i)=>!Number.isFinite(v)||v>box.max[i])||box.max.some(v=>!Number.isFinite(v)));
- assert.equal(invalidNorthWall.length,1,'north-wall defect changed: recertify before export');
- assert(invalidNorthWall[0].box.min[1]>invalidNorthWall[0].box.max[1]);
- const sources=[{id:'south-entry',group:installed,colliders:entry.colliders,floors:entry.floors,blocked:entry.blocked}];
+ assert.equal(invalidNorthWall.length,northWallR2?0:1,'north-wall source revision changed: use the matching pinned export mode');
+ const sources=northWallR2?[{id:'north-wall',group:wall.group,colliders:wall.collisionBoxes,floors:[],blocked:wall.blocked}]:[{id:'south-entry',group:installed,colliders:entry.colliders,floors:entry.floors,blocked:entry.blocked}];
  const chunks=[],sharedAssets={},sharedAssetDigests={},resources=[],rows=[];
  for(const s of sources){
   const {out,bounds,...stats}=glb(s.group,s.id);
@@ -95,8 +96,8 @@ try{
   sharedAssets[assetId]=a;sharedAssetDigests[assetId]=sha(json(a));chunks.push({chunkId,domainId:'summit',bounds,assetIds:[assetId],instances:[{instanceId:assetId+'.i01',assetId,domainId:'summit',chunkId,transform}]});resources.push({...v,kind:'V'},{...c,kind:'S'});rows.push({id:s.id,...stats,blockers:s.colliders.length,floors:s.floors.length,samples,blocked});
  }
  const registry=save('registry.json',json({schemaVersion:1,domainId:'summit',chunks,sharedAssets,sharedAssetDigests}));
- const envelope=save('envelope.json',json({schemaVersion:1,selectionId:'original-rear-entry-northwall-r1',candidateOnly:true,authority:'none',scope:'indexed-review-only',entryAllowed:false,openApertures:false,registryUri:registry.uri,registrySha256:registry.sha256,registryBytes:registry.bytes,chunkIds:chunks.map(c=>c.chunkId),domains:['summit'],counts:{chunks:1,instances:1,assets:1,resources:2},resources}));
+ const envelope=save('envelope.json',json({schemaVersion:1,selectionId,candidateOnly:true,authority:'none',scope:'indexed-review-only',entryAllowed:false,openApertures:false,registryUri:registry.uri,registrySha256:registry.sha256,registryBytes:registry.bytes,chunkIds:chunks.map(c=>c.chunkId),domains:['summit'],counts:{chunks:1,instances:1,assets:1,resources:2},resources}));
  const paths=['tools/voxel-tavern/town-blockout/town-night-a-summit-entry.ts','tools/voxel-tavern/town-blockout/town-night-a-summit-sector.ts','tools/voxel-tavern/town-blockout/town-d2-r30-north-wall.ts','tools/voxel-tavern/town-blockout/town-d2-r30-assembly.ts','LICENSE'];
- const review=save('review.json',json({schemaVersion:1,selectionId:'original-rear-entry-northwall-r1',candidateOnly:true,mountAllowed:false,entryAllowed:false,authority:'none',license:'MIT',sources:paths.map(path=>({path,gitBlob:execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim()})),registry,envelope,rows,northWallHold:{reason:'original lookout pier has negative cylinder height; do not normalize invalid source collision or certify north wall',invalidNorthWall},pending:['original base gate shell/station and remaining sector props','north wall source pier correction, climb actions and support ownership','GPU pixel and real host traversal']}));
+ const review=save('review.json',json({schemaVersion:1,selectionId,candidateOnly:true,mountAllowed:false,entryAllowed:false,authority:'none',license:'MIT',sources:paths.map(path=>({path,gitBlob:execFileSync('git',['hash-object',path],{encoding:'utf8'}).trim()})),registry,envelope,rows,...(northWallR2?{northWallRepair:{originalReview:'607cc810b053cc29aef5231f381d1802ead6a34effd964e43f0c7b5099d6047a',invalidNorthWall},pending:['climb action and walkable lookout support are not certified','GPU pixel and real host traversal']}:{northWallHold:{reason:'original lookout pier has negative cylinder height; do not normalize invalid source collision or certify north wall',invalidNorthWall},pending:['original base gate shell/station and remaining sector props','north wall source pier correction, climb actions and support ownership','GPU pixel and real host traversal']})}));
  console.log(JSON.stringify({review,envelope,registry,rows,invalidNorthWall}));
 }finally{entry?.dispose();h.dispose()}
