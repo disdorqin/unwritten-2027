@@ -39,6 +39,8 @@ export interface ShaderMaterialSpec {
   wgslChunksDeclared?: boolean;
   /** Which working set this material belongs to; `predicted` is warmed after `current`. */
   workingSet?: WorkingSet;
+  /** Host identity for the exact engine program and options, when available. */
+  programKey?: string;
 }
 
 export interface VariantSignature {
@@ -98,17 +100,17 @@ export function buildVariantSignature(spec: ShaderMaterialSpec): VariantSignatur
   const shaderChunksVersion = spec.shaderChunksVersion ?? null;
 
   const fields = [
-    pass, alpha, lightBucket,
+    spec.programKey ?? (customChunks ? spec.materialId : null),
+    pass, alpha, spec.lightCount,
     spec.shadows ? 'shadow' : 'no-shadow',
     spec.clusteredLighting ? 'clustered' : 'unclustered',
-    vertexFeatures.join('+'), textureSignature,
+    vertexFeatures, sortedUnique(spec.textureSlots),
     customChunks ? 'custom' : 'standard',
     shaderChunksVersion ?? 'version-unknown',
     languages.join('+'),
-    spec.workingSet ?? 'current',
   ];
   return {
-    key: fields.join('|'),
+    key: JSON.stringify(fields),
     pass, alpha, lightBucket,
     shadows: spec.shadows,
     clustered: spec.clusteredLighting === true,
@@ -150,7 +152,8 @@ export function inventoryVariants(specs: readonly ShaderMaterialSpec[]): Variant
     if (existing) {
       byKey.set(signature.key, {
         ...existing,
-        sourceMaterialIds: [...existing.sourceMaterialIds, spec.materialId],
+        workingSet: existing.workingSet === 'current' ? 'current' : signature.workingSet,
+        sourceMaterialIds: sortedUnique([...existing.sourceMaterialIds, spec.materialId]),
       });
     } else {
       byKey.set(signature.key, signature);

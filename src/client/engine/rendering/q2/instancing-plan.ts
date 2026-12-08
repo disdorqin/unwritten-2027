@@ -105,10 +105,7 @@ export function buildInstancingPlan(chunks: readonly ChunkDescriptorInput[], opt
   const preserveBoundary = options.preserveBoundary ?? true;
   const edgeMargin = options.edgeMargin ?? 8;
   const minClusterMembers = options.minClusterMembers ?? 2;
-  const assets = new Map<string, ChunkAsset>();
-  for (const chunk of chunks) {
-    for (const asset of chunk.assets) assets.set(asset.assetId, asset);
-  }
+  let assetCount = 0;
   const clusters = new Map<string, { cluster: Omit<InstanceCluster, 'count' | 'instanceIds'>; instanceIds: string[] }>();
   const mergeCandidates: BatchCandidate[] = [];
   const passthrough: PassthroughEntry[] = [];
@@ -116,12 +113,18 @@ export function buildInstancingPlan(chunks: readonly ChunkDescriptorInput[], opt
   let instanceCount = 0;
 
   for (const chunk of chunks) {
+    const assets = new Map(chunk.assets.map(asset => [asset.assetId, asset]));
+    assetCount += assets.size;
     for (const instance of chunk.instances) {
       instanceCount++;
       const asset = assets.get(instance.assetId);
       if (!asset) { passthrough.push({ id: instance.instanceId, reason: 'missing-asset-definition' }); continue; }
       if (asset.kind !== 'fixed-static' && asset.kind !== 'repeated-static') {
         passthrough.push({ id: instance.instanceId, reason: `kind:${asset.kind}` });
+        continue;
+      }
+      if (instance.stateBinding) {
+        passthrough.push({ id: instance.instanceId, reason: 'state-bound' });
         continue;
       }
       const visual = asset.visual ?? {};
@@ -182,7 +185,7 @@ export function buildInstancingPlan(chunks: readonly ChunkDescriptorInput[], opt
     drawsBefore: instanceCount,
     drawsAfterEstimate,
     savedDrawsEstimate: instanceCount - drawsAfterEstimate,
-    source: { chunks: chunks.length, assets: assets.size, instances: instanceCount },
+    source: { chunks: chunks.length, assets: assetCount, instances: instanceCount },
   };
 }
 

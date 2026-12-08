@@ -68,3 +68,26 @@ test('Q2-03 real legacy chunk descriptors produce a structural report without GL
   assert.match(report, /ESTIMATE ONLY/);
   assert.match(report, /Q2-03 instancing \/ merge structural plan/);
 });
+
+test('real GLB positions include authored nodes and read every EXT translation', async () => {
+  const { readGlbFacts, glbFactsToChunkInput } = await import('../../../src/client/engine/rendering/q2/glb-facts');
+  const path = new URL('../../../assets-source/world-v4/legacy/runtime/garden/alien-garden-isles.glb', import.meta.url);
+  const facts = readGlbFacts(path.pathname, {readFile: () => readFileSync(path)});
+  const node = facts.instancedNodes.find(n => n.nodeName === 'isle-understorey-moss-round')!;
+  assert.ok(node.positions && node.positions.length === node.instanceCount);
+  assert.ok(new Set(node.positions.map(position => position.join(','))).size > 1);
+  const input = glbFactsToChunkInput(facts);
+  assert.equal(input.instances.length, facts.meshNodes.reduce((sum,n) =>
+    sum + n.primitiveIndices.length * n.instanceCount!, 0));
+  const id = 'node' + node.nodeIndex + ':i1:prim' + node.primitiveIndices[0];
+  assert.deepEqual(input.instances.find(instance => instance.instanceId.endsWith(id))?.transform?.position, node.positions[1]);
+});
+
+test('state-bound static materials and local asset IDs cannot leak into another chunk', () => {
+  const a: ChunkDescriptorInput = {domainId: 'town', chunkId: 'a',
+    assets: [{assetId: 'local', kind: 'repeated-static'}],
+    instances: [{instanceId:'door', assetId:'local', stateBinding:'hinge'}]};
+  const b: ChunkDescriptorInput = {domainId:'town', chunkId:'b', assets:[],
+    instances:[{instanceId:'missing-in-b', assetId:'local'}]};
+  assert.deepEqual(buildInstancingPlan([a,b]).passthrough.map(i => i.reason), ['state-bound','missing-asset-definition']);
+});
