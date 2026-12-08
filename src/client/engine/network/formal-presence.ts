@@ -42,6 +42,7 @@ import {
   createWorldDomainTransferClient, type WorldDomainTransferReply,
 } from '../../../../tools/voxel-tavern/town-blockout/world-domain-transfer-client';
 import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
+import {candidateMotionCapability,candidateFootPrefix,readCandidateFoot,decodeCandidateNear,candidateNearMask} from '../../../presence/candidate-motion-wire';
 import { createCableTransportBridge } from './cable-transport-bridge';
 import {createTownEnvironmentBridge} from './town-environment-bridge';
 import {createZodiacActivityBridge,type ZodiacIntent} from './zodiac-activity-bridge';
@@ -100,6 +101,7 @@ export interface FormalPresenceOptions {
   visibility?: () => DocumentVisibilityState;
   /** Domains present in this candidate's indexed world. Server authority still decides transfers. */
   knownDomains?: ReadonlySet<string>;
+  candidateMotion?:boolean;
   onStatus?(status: PresenceStatus, detail?: string): void;
   onSelfJoin?(info: SelfJoinInfo): void;
   /** Guest-mode server correction (protected actions only). Never fires while clientLed. */
@@ -202,6 +204,7 @@ export class FormalPresenceClient {
   private readonly actors = new Map<number, RemoteActor>();
   private remoteStamp = 0;
   private snapshotEpoch = 0;
+  private candidateMotion=false;
 
   private inRoom = false;
   private publishReady = true;
@@ -424,6 +427,7 @@ export class FormalPresenceClient {
       try {
         ws.send(JSON.stringify({
           type: 'join', name: this.getName(),
+          ...(this.options.candidateMotion?{candidateMotion:candidateMotionCapability}:{}),
           ...(this.worldResumeToken ? { resumeToken: this.worldResumeToken } : {}),
         }));
       } catch { this.connectionLost(); }
@@ -466,6 +470,7 @@ export class FormalPresenceClient {
     this.socket = undefined;
     this.socketJoined = false;
     this.haveId = false;
+    this.candidateMotion=false;
     this.selfId = null;
     this.joinedName = undefined;
     this.clientLed = false;
@@ -490,6 +495,18 @@ export class FormalPresenceClient {
     }
     if (!(data instanceof ArrayBuffer)) return;
     if (!this.haveId) return;
+    if(this.candidateMotion&&this.receivingFrom==='ws'&&this.socketJoined){
+      const bytes=new Uint8Array(data);
+      if(bytes[0]===candidateFootPrefix){
+        const a=readCandidateFoot(bytes),d=wireDomains.get(this.domain);
+        if(a&&d&&a.record.id===this.selfId&&a.revision===this.domainRevision){
+          const p=presenceLocalFootToWorld(d,{east:a.record.east/100,north:a.record.north/100,height:a.record.height/100});
+          if(p)this.options.onEvent?.({type:'world-domain-foot',domain:this.domain,revision:a.revision,version:a.version,foot:{...p,yaw:a.record.yaw*Math.PI*2/65536}});
+        }
+        return;
+      }
+      if(bytes[0]&candidateNearMask){const near=decodeCandidateNear(data);if(near)this.receiveSnapshot(near,true);return;}
+    }
     this.receiveSnapshot(data);
   }
 
@@ -684,6 +701,7 @@ export class FormalPresenceClient {
     this.protectedTransportDomains = new Set(message.persistentGuest === true && Array.isArray(protectedDomains) ? protectedDomains : []);
     if(!this.cable.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.cableRideSupported===true,message.cableRide,this.restoredFoot)){this.recoverAuthority();return;}
     this.haveId = true;
+    this.candidateMotion=this.options.candidateMotion===true&&this.receivingFrom==='ws'&&message.candidateMotion===candidateMotionCapability;
     this.environment.join(message);
     this.zodiac.join(this.domain,this.domainRevision);
     this.spaceMission.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.spaceMissionSupported===true,message.spaceMissionActive===true);
@@ -722,14 +740,14 @@ export class FormalPresenceClient {
     this.options.onRosterChange?.();
   }
 
-  private receiveSnapshot(data: ArrayBuffer): void {
+  private receiveSnapshot(data: ArrayBuffer, delta=false): void {
     const stamp = ++this.snapshotEpoch;
     const time = this.now();
     const registration = wireDomains.get(this.domain);
     if (!registration) return;
     const seen = new Set<number>();
     const valid = visitPresenceSnapshot(data, (id, east, north, height, yaw, sequence) => {
-      if (id === MASCOT_ACTOR_ID) return; // no mascot rendering in the G1 slice
+      if (id === MASCOT_ACTOR_ID||delta&&!this.actorSamples.has(id)) return; // deltas never add AOI members
       const name = this.roster.get(id);
       if (name === undefined) return; // unknown peers are not painted
       const world = presenceLocalFootToWorld(registration, { east, north, height });
@@ -742,7 +760,7 @@ export class FormalPresenceClient {
     if (!valid) return;
     // A snapshot is a full interest-set replacement. A peer outside AOI
     // is not a ghost avatar at its last location, even if roster remains.
-    for (const id of this.actorSamples.keys()) if (!seen.has(id)) {
+    for (const id of this.actorSamples.keys()) if (!delta&&!seen.has(id)) {
       this.actorSamples.delete(id); this.actorPose.delete(id); this.actors.delete(id);
     }
     for (const [id, history] of this.actorSamples) {

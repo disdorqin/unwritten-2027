@@ -199,6 +199,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     host,
     port: Number(process.env.PRESENCE_PORT ?? 8090),
     tiers: process.env.PRESENCE_TIERS ? JSON.parse(process.env.PRESENCE_TIERS) : undefined,
+    candidateMotion:durableGuests&&process.env.PRESENCE_CANDIDATE_MOTION==='on',
     testFireworks: process.env.TEST_FIREWORKS === 'on',
     ownerKey: process.env.OWNER_KEY,
     onMascotClaimRejected: total => console.info('Mascot actor rejected claims:', total),

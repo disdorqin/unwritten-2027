@@ -13,6 +13,7 @@ import {startPresence} from '../../src/presence/start';
 import {createGoalBMountedPolicy} from '../../tools/voxel-tavern/town-blockout/goal-b-mounted-policy';
 import {FormalPresenceClient,type SelfJoinInfo,type WebSocketLike} from '../../src/client/engine/network/formal-presence';
 import {MAX_SESSIONS,MAX_VISIBLE,RECORD_BYTES} from '../../src/presence/protocol';
+import {candidateFootPrefix,readCandidateFoot,candidateNearMask,candidateNearLimit} from '../../src/presence/candidate-motion-wire';
 const percentile=(a:number[],p:number)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,Math.floor(a.length*p))]!:null;
 async function until<T>(f:()=>T|undefined,ms=20000):Promise<T>{
  const end=performance.now()+ms;
@@ -20,6 +21,7 @@ async function until<T>(f:()=>T|undefined,ms=20000):Promise<T>{
  throw Error('real connection load timeout');
 }
 test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconnect',{timeout:235000},async()=>{
+ const optimized=process.env.D_A05_CANDIDATE_MOTION==='on';
  const fullDuration=Number(process.env.D_A05_LOAD_64_MS??60000);
  assert(Number.isInteger(fullDuration)&&fullDuration>=10000&&fullDuration<=60000);
  console.log('D_A05_LOAD_DURATION_MS '+fullDuration);
@@ -29,25 +31,29 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
  const tiers=[{minOnline:0,radius:80,hz:10},{minOnline:25,radius:64,hz:5},{minOnline:49,radius:48,hz:2.5}];
  const env={PRESENCE_PERSISTENT_GUESTS:'on',PRESENCE_UNIFIED_DOMAINS:'on',PRESENCE_HOST:'127.0.0.1',PRESENCE_PORT:'0',
   PRESENCE_GUEST_LEDGER_DIR:dir,TOWN_NIGHT_BEACON_RECEIPT:join(dir,'beacon.json'),
-  TOWN_WEATHER_WARNING_RECEIPT:join(dir,'weather.json'),PRESENCE_CLIENT_LED_MOTION:'1',PRESENCE_TIERS:JSON.stringify(tiers)};
+  TOWN_WEATHER_WARNING_RECEIPT:join(dir,'weather.json'),PRESENCE_CLIENT_LED_MOTION:'1',PRESENCE_CANDIDATE_MOTION:optimized?'on':'off',PRESENCE_TIERS:JSON.stringify(tiers)};
  const before=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));Object.assign(process.env,env);
  let server:Awaited<ReturnType<typeof startPresence>>|undefined,pump:ReturnType<typeof setInterval>|undefined;
  const sockets:WebSocket[]=[];
  const errors:string[]=[];
  type G={client:FormalPresenceClient;poll:boolean;info?:SelfJoinInfo;cookie:string;connectedAt?:number;joinMs?:number;
   sent:number;accepted:number;snapshots:number;snapshotBytes:number;lastSnapshot?:number;gaps:number[];pollMs:number[];
-  maxActors:number;maxSnapshotRecords:number;active:boolean;lastZodiacAt?:number;zodiacGaps:number[]};
+  maxActors:number;maxSnapshotRecords:number;active:boolean;lastZodiacAt?:number;zodiacGaps:number[];nearFrames:number;nearRecords:number;fullFrames:number;nearActorGaps:number[];actorTimes:Map<number,number>};
  const guests:G[]=[];
  // Count delivered application text separately from binary snapshots; do not
  // conflate this with server egress (queued POLL replacements and time windows).
  const textTraffic=new Map<string,{frames:number;bytes:number}>();
  const loop=monitorEventLoopDelay({resolution:20});
  const observe=(g:G,b:Buffer)=>{
-  if(b.length!==1+b[0]!*RECORD_BYTES){errors.push('invalid snapshot frame');return;}
-  const now=performance.now();if(g.lastSnapshot!==undefined)g.gaps.push(now-g.lastSnapshot);
+  if(optimized&&b[0]===candidateFootPrefix){if(g.poll||!readCandidateFoot(b))errors.push('invalid compact foot');else g.accepted++;return;}
+  const near=optimized&&(b[0]&candidateNearMask)!==0,count=near?b[0]&0x7f:b[0];
+  if(b.length!==1+count!*RECORD_BYTES||near&&(g.poll||count>candidateNearLimit)){errors.push('invalid snapshot frame');return;}
+  const now=performance.now();
+  if(near){g.nearFrames++;g.nearRecords+=count;for(let i=0;i<count;i++){const id=b.readUInt16LE(1+i*RECORD_BYTES),at=g.actorTimes.get(id);if(at!==undefined)g.nearActorGaps.push(now-at);g.actorTimes.set(id,now);}}
+  else {g.fullFrames++;for(let i=0;i<count;i++)g.actorTimes.set(b.readUInt16LE(1+i*RECORD_BYTES),now);}if(g.lastSnapshot!==undefined)g.gaps.push(now-g.lastSnapshot);
   g.lastSnapshot=now;g.snapshots++;g.snapshotBytes+=b.length;
-  g.maxSnapshotRecords=Math.max(g.maxSnapshotRecords,b[0]!);
-  if(b[0]!>MAX_VISIBLE+1)errors.push('snapshot exceeded interest cap');
+  g.maxSnapshotRecords=Math.max(g.maxSnapshotRecords,count!);
+  if(count!>MAX_VISIBLE+1)errors.push('snapshot exceeded interest cap');
  };
  const observeText=(g:G,t:string)=>{
   try{const m=JSON.parse(t);if(m.type==='world-domain-foot'&&m.domain==='town'&&m.revision===0)g.accepted++;
@@ -62,8 +68,8 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
   const origin='http://127.0.0.1:'+server.address().port;
   function add(i:number){
    const poll=i%8===1,created=performance.now();
-   const g:G={client:null as unknown as FormalPresenceClient,poll,cookie:'',sent:0,accepted:0,snapshots:0,snapshotBytes:0,gaps:[],pollMs:[],maxActors:0,maxSnapshotRecords:0,active:true,zodiacGaps:[]};
-   g.client=new FormalPresenceClient({name:'Dload-'+i,origin,knownDomains:new Set(['town']),visibility:()=> 'visible',
+   const g:G={client:null as unknown as FormalPresenceClient,poll,cookie:'',sent:0,accepted:0,snapshots:0,snapshotBytes:0,gaps:[],pollMs:[],maxActors:0,maxSnapshotRecords:0,active:true,zodiacGaps:[],nearFrames:0,nearRecords:0,fullFrames:0,nearActorGaps:[],actorTimes:new Map()};
+   g.client=new FormalPresenceClient({name:'Dload-'+i,origin,knownDomains:new Set(['town']),visibility:()=> 'visible',candidateMotion:optimized,
     fetchImpl:async(input,init)=>{
      const headers=new Headers(init?.headers);if(g.cookie)headers.set('cookie',g.cookie);
      const start=performance.now(),url=typeof input==='string'?new URL(input,origin):input;
@@ -116,7 +122,7 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
    assert(guests.every(g=>g.info?.worldDomain==='town'&&g.info?.worldRevision===0&&g.cookie));
    const start=performance.now(),duration=target===64?fullDuration:4000;
    const priorText=new Map([...textTraffic].map(([k,v])=>[k,{...v}]));
-   const prior=guests.map(g=>({sent:g.sent,accepted:g.accepted,snapshots:g.snapshots,bytes:g.snapshotBytes,gaps:g.gaps.length,pollMs:g.pollMs.length,zodiacGaps:g.zodiacGaps.length}));
+   const prior=guests.map(g=>({sent:g.sent,accepted:g.accepted,snapshots:g.snapshots,bytes:g.snapshotBytes,gaps:g.gaps.length,pollMs:g.pollMs.length,zodiacGaps:g.zodiacGaps.length,nearFrames:g.nearFrames,nearRecords:g.nearRecords,fullFrames:g.fullFrames,nearActorGaps:g.nearActorGaps.length}));
    loop.reset();loop.enable();
    const egress:number[]=[],memory:number[]=[],tiersSeen=new Set<number>();
    while(performance.now()-start<duration){
@@ -126,12 +132,13 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
    }
    loop.disable();
    const diffs=guests.map((g,i)=>({sent:g.sent-prior[i]!.sent,accepted:g.accepted-prior[i]!.accepted,snapshots:g.snapshots-prior[i]!.snapshots,bytes:g.snapshotBytes-prior[i]!.bytes,
-     gaps:g.gaps.slice(prior[i]!.gaps),pollMs:g.pollMs.slice(prior[i]!.pollMs),zodiacGaps:g.zodiacGaps.slice(prior[i]!.zodiacGaps)}));
+     gaps:g.gaps.slice(prior[i]!.gaps),pollMs:g.pollMs.slice(prior[i]!.pollMs),zodiacGaps:g.zodiacGaps.slice(prior[i]!.zodiacGaps),nearFrames:g.nearFrames-prior[i]!.nearFrames,nearRecords:g.nearRecords-prior[i]!.nearRecords,fullFrames:g.fullFrames-prior[i]!.fullFrames,nearActorGaps:g.nearActorGaps.slice(prior[i]!.nearActorGaps)}));
    assert(diffs.every(d=>d.sent>0&&d.accepted>0&&d.snapshots>0));
    assert(guests.every(g=>g.client.onlineCount===target&&g.client.remoteActors().length<=MAX_VISIBLE));
    const sum=(k:'sent'|'accepted'|'snapshots'|'bytes')=>diffs.reduce((n,d)=>n+d[k],0);
    const result={online:target,ws:guests.filter(g=>!g.poll).length,poll:guests.filter(g=>g.poll).length,durationMs:performance.now()-start,
     tiersSeen:[...tiersSeen],sent12B:sum('sent'),acceptedPoseEchoes:sum('accepted'),snapshots:sum('snapshots'),snapshotBytes:sum('bytes'),
+    nearFrames:diffs.reduce((n,d)=>n+d.nearFrames,0),nearRecords:diffs.reduce((n,d)=>n+d.nearRecords,0),fullFrames:diffs.reduce((n,d)=>n+d.fullFrames,0),nearActorGapP95Ms:percentile(diffs.flatMap(d=>d.nearActorGaps),.95),
     wsSnapshotGapP95Ms:percentile(diffs.flatMap((d,i)=>guests[i]!.poll?[]:d.gaps),.95),
     pollSnapshotGapP95Ms:percentile(diffs.flatMap((d,i)=>guests[i]!.poll?d.gaps:[]),.95),
     pollHttpHeadersP95Ms:percentile(diffs.flatMap(d=>d.pollMs),.95),
@@ -161,7 +168,8 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
   assert.equal(a.cookie,cookie);assert.equal(a.info!.worldDomain,'town');assert(a.info!.restoredWorldFoot);
   await until(()=>server!.stats().online===63?true:undefined);
   assert.deepEqual(errors,[]);
-  const report={stages,requestedFullDurationMs:fullDuration,tiers,capacity65Http:over,recoveredPersistentGuest:true,afterReconnect:server.stats().online,
+  if(optimized)assert(stages.at(-1).nearFrames>0&&server.stats().candidateFootFrames>0,'candidate wire not exercised');
+  const report={stages,optimized,wire:server.stats(),requestedFullDurationMs:fullDuration,tiers,capacity65Http:over,recoveredPersistentGuest:true,afterReconnect:server.stats().online,
     localhost:true,actualMountedPolicy:true,syntheticClients:true,realBrowsers:0,serverOnlyCpu:null,errors};
   if(evidenceDir)await writeFile(join(evidenceDir,'d-a05-real-connection-load.json'),JSON.stringify(report,null,2));
   console.log('D_A05_REAL_LOAD '+JSON.stringify(report));

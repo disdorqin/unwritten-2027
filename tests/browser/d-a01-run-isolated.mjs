@@ -32,7 +32,7 @@ const coreVisual=process.argv.includes('--prepare-sky-core-visual');
 const joinedHost=process.argv.includes('--prepare-joined-host');
 const officeRuntime=process.argv.includes('--office-runtime');
 const prepare=joinedHost||coreVisual||both||station||hlod||full||process.argv.includes('--prepare');
-const env = {...process.env, UW4_CANDIDATE_OFFICE:officeRuntime?'on':'off', UW4_CANDIDATE_PREPARE:prepare?'on':'off', UW4_CANDIDATE_STATION_EXACT:exactStation?'on':'off', UW4_CANDIDATE_FULL:full?'on':'off', UW4_CANDIDATE_JOINED:joinedHost?'on':'off', UW4_PREPARATION_ONLY:prepare&&!mountedPrepare?'on':'off', UW4_EXPECT_MOUNTED_AUTHORITY:mountedPrepare?'1':'0', ...(mountedPrepare||process.argv.includes('--mounted-smoke')?{PRESENCE_BOOT_TRACE:'1'}:{}), PRESENCE_HOST:'127.0.0.1', PRESENCE_PORT:'0',
+const env = {...process.env, UW4_CANDIDATE_OFFICE:officeRuntime?'on':'off', PRESENCE_CANDIDATE_MOTION:officeRuntime?'on':'off', UW4_CANDIDATE_PREPARE:prepare?'on':'off', UW4_CANDIDATE_STATION_EXACT:exactStation?'on':'off', UW4_CANDIDATE_FULL:full?'on':'off', UW4_CANDIDATE_JOINED:joinedHost?'on':'off', UW4_PREPARATION_ONLY:prepare&&!mountedPrepare?'on':'off', UW4_EXPECT_MOUNTED_AUTHORITY:mountedPrepare?'1':'0', ...(mountedPrepare||process.argv.includes('--mounted-smoke')?{PRESENCE_BOOT_TRACE:'1'}:{}), PRESENCE_HOST:'127.0.0.1', PRESENCE_PORT:'0',
   PRESENCE_UNIFIED_DOMAINS:'on', PRESENCE_PERSISTENT_GUESTS:'on',
   PRESENCE_LOCAL_WEB_DIR:outDir, PRESENCE_LOCAL_ASSET_DIR:resolve('assets-source/world-v4/legacy'),
   PRESENCE_GUEST_LEDGER_DIR:ledger, TOWN_NIGHT_BEACON_RECEIPT:join(ledger,'beacon.json'),

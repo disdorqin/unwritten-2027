@@ -498,6 +498,7 @@ async function main(): Promise<void> {
     const presence:FormalPresenceClient = new FormalPresenceClient({
       name: params.get('name') ?? `小镇游客${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`,
       knownDomains: admittedDomains,
+      candidateMotion:true,
       // Only a restored, already-accepted pilot can use these controls.
       // No new launch/ride/assembly is admitted before its actual V/S route.
       allowLegacyTransport: action=>action==='controls'&&pilotControlsAllowed(),

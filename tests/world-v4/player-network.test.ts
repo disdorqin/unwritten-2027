@@ -25,6 +25,7 @@ import {
   type PresenceSample,
 } from '../../tools/voxel-tavern/town-blockout/town-presence-motion';
 import { pollIntervalMs } from '../../tools/voxel-tavern/town-blockout/town-presence-poll';
+import {candidateMotionCapability,writeCandidateFoot,writeCandidateNear} from '../../src/presence/candidate-motion-wire';
 
 // ------------------------------------------------------------------ fixtures
 
@@ -81,7 +82,7 @@ interface Harness {
   tick(): void;
 }
 
-function harness(options: { wsFail?: boolean; knownDomains?: ReadonlySet<string> } = {}): Harness {
+function harness(options: { wsFail?: boolean; knownDomains?: ReadonlySet<string>;candidateMotion?:boolean } = {}): Harness {
   const sockets: FakeSocket[] = [];
   let guestCalls = 0;
   let info: SelfJoinInfo | null = null;
@@ -108,6 +109,7 @@ function harness(options: { wsFail?: boolean; knownDomains?: ReadonlySet<string>
     now: () => time,
     visibility: () => 'visible',
     knownDomains: options.knownDomains ?? new Set(['town', 'mountain']),
+    candidateMotion:options.candidateMotion,
     onSelfJoin: i => { info = i; },
     onMotionCorrection: foot => { corrections.push(foot.east); },
     onRejection: r => { rejections.push(r); },
@@ -252,6 +254,29 @@ test('J-A01 remote actors: roster-filtered snapshots + leave removal', async () 
   h.socket.deliver(JSON.stringify({ type: 'leave', id: 9 }));
   assert.equal(h.client.remoteActors().length, 0);
   h.client.close();
+});
+
+test('DF4 negotiated WS delta preserves full AOI membership and compact echo scope',async()=>{
+  const h=harness({candidateMotion:true});h.client.connect();await new Promise(r=>setTimeout(r,0));
+  assert.ok(h.socket.sent.some(v=>typeof v==='string'&&JSON.parse(v).candidateMotion===candidateMotionCapability));
+  h.socket.deliver(selfJoin({candidateMotion:candidateMotionCapability}));
+  for(const id of [9,10,11])h.socket.deliver(JSON.stringify({type:'join',id,name:String(id)}));
+  h.socket.deliver(snapshotFrame([[9,1000,2000,300,0,1],[10,1100,2000,300,0,1]]));
+  h.tick();h.tick();
+  const delta=writeCandidateNear([{id:9,east:1500,north:2000,height:300,yaw:0,seq:2},{id:11,east:3000,north:2000,height:300,yaw:0,seq:1}]);
+  h.socket.deliver(Uint8Array.from(delta).buffer);
+  assert.deepEqual(h.client.remoteActors().map(a=>a.id).sort((a,b)=>a-b),[9,10]);
+  const foot={id:7,east:22300,north:18000,height:1200,yaw:0,seq:3};
+  h.socket.deliver(writeCandidateFoot(foot,1,5)!.buffer as ArrayBuffer);
+  h.socket.deliver(writeCandidateFoot({...foot,id:9},0,5)!.buffer as ArrayBuffer);
+  assert.equal(h.events.filter(e=>e.type==='world-domain-foot').length,0);
+  h.socket.deliver(writeCandidateFoot(foot,0,6)!.buffer as ArrayBuffer);
+  assert.deepEqual(h.events.find(e=>e.type==='world-domain-foot'),{type:'world-domain-foot',domain:'town',revision:0,version:6,foot:{east:223,north:180,height:12,yaw:0}});
+  h.socket.deliver(snapshotFrame([[10,1100,2000,300,0,2]]));
+  assert.deepEqual(h.client.remoteActors().map(a=>a.id),[10]);h.client.close();
+  const old=await joinedHarness();old.socket.deliver(JSON.stringify({type:'join',id:9,name:'乙'}));old.socket.deliver(Uint8Array.from(delta).buffer);
+  assert.equal(old.client.remoteActors().length,0);old.socket.deliver(writeCandidateFoot(foot,0,6)!.buffer as ArrayBuffer);
+  assert.equal(old.events.filter(e=>e.type==='world-domain-foot').length,0);old.client.close();
 });
 
 test('J-A02 stale/out-of-order sequences never move a remote actor', async () => {

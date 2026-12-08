@@ -15,6 +15,7 @@ import {
   fireworksCooldownMs, fireworksShowMs, fireworksSiteRangeMetres, isFireworksSeed, isFireworksTheme, publicFireworksStand, type FireworksTheme,
 } from './firework-sites.js';
 import { createPresenceEgress } from './egress.js';
+import {candidateMotionCapability,candidateNearLimit,candidateNearRadius,writeCandidateFoot,writeCandidateNear} from './candidate-motion-wire.js';
 import { shouldPublishSnapshot, type SnapshotPublication } from './snapshot-publication.js';
 import { createUndergroundWaterState, type UndergroundWaterState } from './underground-water-state.js';
 import type { AcceptedUndergroundWaterSnapshot } from '../shared/town-c-water-snapshot-port.js';
@@ -128,6 +129,8 @@ type Options = {
   depth?: number;
   height?: number;
   tiers?: readonly PresenceTier[];
+  /** Explicit candidate-only opt-in; legacy WS and POLL remain byte-compatible. */
+  candidateMotion?:boolean;
   now?: () => number;
   wallNow?: () => number;
   townNight?: PresenceTownNightOptions;
@@ -269,6 +272,7 @@ type Peer = {
   passportProfileKey?: string;
   version: number;
   visible: { id: number; version: number }[];
+  candidateMotion?:boolean;
   joinTimer?: ReturnType<typeof setTimeout>;
   alive: boolean;
   tokens: number;
@@ -618,6 +622,10 @@ export async function createPresenceServer(options: Options = {}) {
   let tierIndex = 0;
   let egressBytesPerSecond = 0;
   let lastTick = now();
+  let lastNearTick=lastTick;
+  const nearVersions=new WeakMap<Peer,Map<number,number>>();
+  const nearInterest=new WeakMap<Peer,{domain:string;revision:number;ids:Set<number>}>();
+  let candidateFootFrames=0,candidateNearFrames=0,candidateNearRecords=0;
   let closing = false;
   let stop: Promise<void> | undefined;
   const flightOptions=options.mountedFlight,flightLedger=options.anonymousGuest;
@@ -2400,6 +2408,7 @@ export async function createPresenceServer(options: Options = {}) {
     }
     clearTimeout(peer.joinTimer);
     peer.name = name;
+    peer.candidateMotion=options.candidateMotion===true&&peer.transport==='ws'&&'candidateMotion' in message&&message.candidateMotion===candidateMotionCapability;
     const resumeToken = issueWorldResumeTicket(peer, resumed.ticket);
     const restoredCableRide=resumed.ticket||peer.guestPrincipal?cableRideStore.get(String(peer.id))??null:null;
     const passportGuest=options.summitPassportGuest?.authority.bind('passportCredential' in message?message.passportCredential:undefined);
@@ -2414,6 +2423,7 @@ export async function createPresenceServer(options: Options = {}) {
     const resumeWorldFoot=resumeRegistration&&(resumed.ticket||restoredCableRide)&&peer.record?presenceLocalFootToWorld(resumeRegistration,{east:peer.record.east/100,north:peer.record.north/100,height:peer.record.height/100}):undefined;
     send(peer, JSON.stringify({ type: 'join', id: peer.id, name, self: true, epochMs: joinedAt, tier: tierIndex, fireworks: true, plazaPhoto: true, bell: true, snowfight: true, freeSnowWalls: true, firecrackers: true, iceThrone: true, cableLine: true, icePalaceRites: true,
       worldDomain: peer.worldDomain, worldRevision: peer.worldRevision,
+      ...(peer.candidateMotion?{candidateMotion:candidateMotionCapability}:{}),
       clientLedGuestMotion:!!(options.clientLedGuestMotion&&options.anonymousGuest&&options.mountedGuestMotion),
       ...(resumeToken ? { worldResumeToken: resumeToken } : {}),
       ...(peer.guestCheckpoint?{persistentGuest:true,restoredWorldFoot:resumeWorldFoot&&peer.record?{...resumeWorldFoot,yaw:peer.record.yaw*Math.PI*2/65536}:peer.guestCheckpoint.foot}:{}),
@@ -2643,13 +2653,50 @@ export async function createPresenceServer(options: Options = {}) {
     // it is not a claim that Presence simulates collision or walking physics.
     if (options.worldDomainEndpoints?.length && (peer.worldRevision > 0||options.anonymousGuest) && domain) {
       const foot = presenceLocalFootToWorld(domain, { east: record.east / 100, north: record.north / 100, height: record.height / 100 });
-      if (foot&&!peer.guestAir) send(peer, JSON.stringify({ type: 'world-domain-foot', domain: peer.worldDomain,
-        revision: peer.worldRevision, version: peer.version,
-        foot: { ...foot, yaw: record.yaw * Math.PI * 2 / 65_536 } }));
+      if (foot&&!peer.guestAir){
+        const compact=peer.candidateMotion?writeCandidateFoot(record,peer.worldRevision,peer.version):undefined;
+        if(compact){if(send(peer,compact))candidateFootFrames++;}
+        else send(peer,JSON.stringify({type:'world-domain-foot',domain:peer.worldDomain,revision:peer.worldRevision,version:peer.version,foot:{...foot,yaw:record.yaw*Math.PI*2/65536}}));
+      }
     }
     if(!options.summitRoom)observeIceThrone(peer, time);
   }
 
+  /** A fast lane changes poses of already visible near WS actors only.
+   * Full AOI membership and all reliable actions still use original frames.
+   * Backpressure skips an unsent sample, never advances its published version. */
+  function sendNearSnapshots(){
+    const byId=new Map<number,Peer>();
+    for(const p of peers.values())if(p.name&&displayedRecord(p))byId.set(p.id,p);
+    for(const p of byId.values()){
+      if(!p.candidateMotion||p.transport!=='ws'||!p.visible.length||!p.socket||p.socket.bufferedAmount>backlogLimit/2)continue;
+      const state=displayedRecord(p)!;
+      const scale=worldDomains.get(p.worldDomain)?.scale;
+      const eastScale=options.summitRoom?horizontalWireScale:scale?.east??1;
+      const northScale=options.summitRoom?horizontalWireScale:scale?.north??1;
+      const heightScale=options.summitRoom?verticalWireScale:scale?.height??1;
+      const previous=nearVersions.get(p);if(!previous)continue;
+      const nearby:{peer:Peer;record:PresenceRecord;distance:number}[]=[];
+      for(const member of p.visible){
+        const q=byId.get(member.id);if(!q||q.worldDomain!==p.worldDomain)continue;
+        const r=displayedRecord(q)!;
+        const distance=((state.east-r.east)*eastScale/100)**2+((state.north-r.north)*northScale/100)**2;
+        if(distance>candidateNearRadius**2||Math.abs(state.height-r.height)*heightScale>1000)continue;
+        nearby.push({peer:q,record:r,distance});
+      }
+      const old=nearInterest.get(p),retained=old?.domain===p.worldDomain&&old.revision===p.worldRevision?old.ids:undefined;
+      const rank=(q:typeof nearby[number])=>Math.sqrt(q.distance)-(retained?.has(q.peer.id)?.75:0);
+      nearby.sort((a,b)=>rank(a)-rank(b)||a.peer.id-b.peer.id);
+      const selected=nearby.slice(0,candidateNearLimit);
+      nearInterest.set(p,{domain:p.worldDomain,revision:p.worldRevision,ids:new Set(selected.map(q=>q.peer.id))});
+      const changed=selected.filter(q=>previous.get(q.peer.id)!==q.peer.version);
+      if(!changed.length)continue;
+      if(send(p,writeCandidateNear(changed.map(q=>q.record)))){
+        candidateNearFrames++;candidateNearRecords+=changed.length;
+        for(const q of changed)previous.set(q.peer.id,q.peer.version);
+      }
+    }
+  }
   function sendSnapshots() {
     try{
       const runtime=options.undergroundRuntime;
@@ -2674,12 +2721,15 @@ export async function createPresenceServer(options: Options = {}) {
       }
     }catch{/* storage failure */}
     for(const peer of peers.values())if(peer.name){if(refreshMountedRide(peer))publishCableRuntime(peer);refreshUnderground(peer);void publishFlight(peer);try{publishZodiac(peer);}catch{/* storage failure */}}
-    const grid = new Map<number, Peer[]>();
+    const grid = new Map<string, Peer[]>();
     const cellStride = Math.ceil(eastLimit / wireCell) + 1;
+    const displayed=new Map<Peer,PresenceRecord>();
+    const cellKey=(domain:string,east:number,north:number)=>domain+':'+(east+north*cellStride);
     for (const peer of peers.values()) {
       const state = displayedRecord(peer);
       if (!state) continue;
-      const key = Math.floor(state.east / wireCell) + Math.floor(state.north / wireCell) * cellStride;
+      displayed.set(peer,state);
+      const key = cellKey(peer.worldDomain,Math.floor(state.east / wireCell),Math.floor(state.north / wireCell));
       const bucket = grid.get(key);
       if (bucket) bucket.push(peer);
       else grid.set(key, [peer]);
@@ -2687,9 +2737,7 @@ export async function createPresenceServer(options: Options = {}) {
 
     const radius = tier.radius * 100 / horizontalWireScale;
     const radiusSquared = radius * radius;
-    for (const peer of peers.values()) {
-      const state = displayedRecord(peer);
-      if (!state) continue;
+    for (const [peer,state] of displayed) {
       const nearby: { peer: Peer; distance: number }[] = [];
       const minX = Math.floor(Math.max(0, state.east - radius) / wireCell);
       const maxX = Math.floor(Math.min(eastLimit, state.east + radius) / wireCell);
@@ -2697,17 +2745,24 @@ export async function createPresenceServer(options: Options = {}) {
       const maxN = Math.floor(Math.min(northLimit, state.north + radius) / wireCell);
       for (let north = minN; north <= maxN; north++) {
         for (let east = minX; east <= maxX; east++) {
-          for (const other of grid.get(east + north * cellStride) ?? []) {
+          for (const other of grid.get(cellKey(peer.worldDomain,east,north)) ?? []) {
             if (other === peer || other.worldDomain !== peer.worldDomain) continue;
-            const position = displayedRecord(other)!;
+            const position = displayed.get(other)!;
             const distance = (position.east - state.east) ** 2 + (position.north - state.north) ** 2;
             if (distance <= radiusSquared) nearby.push({ peer: other, distance });
           }
         }
       }
-      nearby.sort((a, b) => a.distance - b.distance || a.peer.id - b.peer.id);
+      // Retain near-equivalent AOI members under dense sub-metre movement.
+      // Never retain a peer outside the actual domain/radius. Legacy clients
+      // keep their original strict nearest ordering.
+      const prior=peer.candidateMotion?new Set(peer.visible.map(v=>v.id)):undefined;
+      if(prior){
+        const rank=(q:typeof nearby[number])=>Math.sqrt(q.distance)-(prior.has(q.peer.id)?150/horizontalWireScale:0);
+        nearby.sort((a,b)=>rank(a)-rank(b)||a.peer.id-b.peer.id);
+      }else nearby.sort((a,b)=>a.distance-b.distance||a.peer.id-b.peer.id);
       const visible: { id: number; record?: PresenceRecord; version: number; pose: number }[] =
-        nearby.slice(0, eventVisibleLimits[tierIndex]).map(({peer:p})=>({id:p.id,record:displayedRecord(p),version:p.version,pose:p.pose}));
+        nearby.slice(0, eventVisibleLimits[tierIndex]).map(({peer:p})=>({id:p.id,record:displayed.get(p),version:p.version,pose:p.pose}));
       if (peer.worldDomain === defaultWorldDomain && mascot && horizontalDistanceSquared(state, mascot.record) <= radiusSquared &&
           Math.abs(state.height - mascot.record.height) <= 1000) {
         if (visible.length === eventVisibleLimits[tierIndex]) visible.pop();
@@ -2722,6 +2777,7 @@ export async function createPresenceServer(options: Options = {}) {
           send(peer, poseMessage(other));
         }
         peer.visible = visible.map(other => ({ id: other.id, version: other.version }));
+        if(peer.candidateMotion)nearVersions.set(peer,new Map(peer.visible.map(v=>[v.id,v.version])));
       }
     }
   }
@@ -2812,10 +2868,16 @@ export async function createPresenceServer(options: Options = {}) {
       broadcast(JSON.stringify({ type: 'tier', tier: tierIndex, egressBytesPerSecond }));
     }
     tier = tiers[tierIndex] ?? fallbackLoadTier;
-    if (!online || time - lastTick < 1000 / tier.hz) return;
-    lastTick += 1000 / tier.hz;
-    if (time - lastTick >= 1000 / tier.hz) lastTick = time;
-    sendSnapshots();
+    if(!online)return;
+    const fullDue=time-lastTick>=1000/tier.hz;
+    if(fullDue){
+      lastTick+=1000/tier.hz;
+      if(time-lastTick>=1000/tier.hz)lastTick=time;
+      sendSnapshots();
+      lastNearTick=time;
+    }else if(options.candidateMotion&&tier.hz<10&&time-lastNearTick>=100){
+      lastNearTick=time;sendNearSnapshots();
+    }
   }, 10);
   const heartbeat = setInterval(() => {
     for (const peer of peers.values()) {
@@ -2832,7 +2894,7 @@ export async function createPresenceServer(options: Options = {}) {
 
   return {
     address: () => http.address() as AddressInfo,
-    stats: () => ({ online, tier: tierIndex, egressBytesPerSecond }),
+    stats: () => ({ online, tier: tierIndex, egressBytesPerSecond, candidateFootFrames,candidateNearFrames,candidateNearRecords }),
     townNightFeed: ownedNightFeed,
     undergroundWaterFeed: ownedWaterFeed,
     townOutdoorWeatherFeed: ownedWeatherFeed,
