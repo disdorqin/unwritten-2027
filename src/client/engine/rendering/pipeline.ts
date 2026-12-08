@@ -490,6 +490,12 @@ export class RenderPipeline {
     }
   }
 
+  /** Cancel only the pending ordinary one-shot frame/evidence lease.
+   * Covered preparation owns its separate signal and must cancel through it. */
+  cancelOrdinaryWarmup(): void {
+    if(!this.coveredPrewarmAbort)this.cancelWarmup?.();
+  }
+
   destroy(): void {
     this.coveredPrewarmAbort?.abort();
     this.cancelWarmup?.();

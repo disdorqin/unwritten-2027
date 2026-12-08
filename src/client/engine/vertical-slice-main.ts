@@ -61,6 +61,7 @@ import { loadClosedHlod, preparePreferredClosedHlod } from './world/closed-hlod-
 import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findReadyDomainPortal, createPortalHudLookup, withinPortalReach, exactPortalLanding, hostGroundingMode, resolveHostGrounding, retainCurrentPortalLease, type HostGroundingMode, type DomainPortalBinding } from './world/domain-portal-transfer';
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
+import {createHostWarmupOwner} from './rendering/host-warmup-owner';
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
 import { enToRender } from '../../../src/shared/world-v4/coordinates';
 import { initialPerfPolicy } from '../../../tools/voxel-tavern/town-blockout/engine-perf/residency';
@@ -427,13 +428,21 @@ async function main(): Promise<void> {
       domainWorksets: new DomainTransitionWorksets(),
       streaming, shaderWarmup: null,...(coverActive?{startupPrewarm:{status:'waiting' as const,steps:0}}:{}),deviceRecovery:{phase:'ready',generation:0,expected:0,rebuilt:0,cancelledFresh:[]},
     };
+    const normalWarmup=createHostWarmupOwner({
+      beginLoading:()=>sampler.beginLoading(),
+      start:()=>render.warmShaders([camera],(id,run,signal)=>streaming.scheduleFrameTask({id,priority:5,bytes:0,estimatedMs:.05,signal,run})),
+      cancelNative:()=>render.cancelOrdinaryWarmup(),
+      accept:result=>{state.shaderWarmup=result;sampler.reset();renderDiag(state);},
+      error:error=>say(state,'Shader warmup error: '+String(error)),
+    });
+    host.deferCleanup(normalWarmup.cancel);
     // Bound the initial waiting phase. Failure reveals the original host UI,
     // never creates a false ready state or changes the grounding/authority gate.
     const coverWait=coverActive?setTimeout(()=>{if(!coverActive||coveredWarmAbort)return;state.startupPrewarm={status:'failed',steps:0,error:'initial world readiness timed out'};closeCover();},30_000):undefined;
     host.deferCleanup(()=>clearTimeout(coverWait));
     const onDeviceLost = () => {
       if(disposed)return;
-      coveredWarmAbort?.abort();
+      coveredWarmAbort?.abort();normalWarmup.cancel();
       contextLost=true;deviceWasLost=true;deviceGeneration++;
       const cancelledFresh=loader.report().chunks.filter(c=>c.state==='loading'&&c.runtime.lod===-1).map(c=>c.chunkId);
       state.deviceRecovery={phase:'lost',generation:deviceGeneration,expected:0,rebuilt:0,cancelledFresh};
@@ -498,7 +507,7 @@ async function main(): Promise<void> {
       pageVisible = !document.hidden;
       if (wasVisible !== pageVisible) adaptiveBudget.resetWindow();
       if (!wasVisible && pageVisible) visibilityResumed = true;
-      if (!pageVisible) {preparingPortal?.abort();coveredWarmAbort?.abort();}
+      if (!pageVisible) {preparingPortal?.abort();coveredWarmAbort?.abort();normalWarmup.cancel();}
       streaming.setPaused(!pageVisible||contextLost);
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
@@ -561,7 +570,7 @@ async function main(): Promise<void> {
         if (status === 'error') say(state, `连接错误：${detail ?? ''}`);
         if (status !== 'connected' && status !== 'polling') {
           recoveringAuthority = true;
-          coveredWarmAbort?.abort();
+          coveredWarmAbort?.abort();normalWarmup.cancel();
           portalAbort?.abort();
           input.release();
         }
@@ -576,7 +585,7 @@ async function main(): Promise<void> {
           groundingMode = hostGroundingMode(info.worldDomain, info.worldRevision, !!info.restoredWorldFoot);
         }
         if (changedAuthority) {
-          coveredWarmAbort?.abort();
+          coveredWarmAbort?.abort();normalWarmup.cancel();
           if (info.restoredWorldFoot) portalLease?.commit({domainId: info.worldDomain, ...info.restoredWorldFoot});
           releasePortalLease();
           state.domainWorksets.clear(); worldGroundReady = false;
@@ -624,6 +633,7 @@ async function main(): Promise<void> {
           say(state, `域转场已获服务器接受但本地事务不匹配，恢复权威检查点。`);
           return;
         }
+        normalWarmup.cancel();
         streamedDomain = reply.domain;
         joinedRevision = reply.revision;
         groundingMode = 'authoritative';
@@ -1196,18 +1206,10 @@ async function main(): Promise<void> {
               });
             }
           }
-          if (!coverActive && !deviceWasLost && !state.shaderWarmup && report.chunks.some(chunk => chunk.state === 'mounted' && chunk.runtime.sceneEntities > 0)) {
-            // Warm actual loaded scene materials through PlayCanvas' one-shot
-            // frame loop before beginning the measured gameplay sample window.
-            const endWarmupLoading = sampler.beginLoading(),warmupEpoch=deviceGeneration;
-            void render.warmShaders([camera], (id, run, signal) => streaming.scheduleFrameTask({
-              id, priority: 5, bytes: 0, estimatedMs: 0.05, signal, run,
-            })).then(result => {
-              if(warmupEpoch===deviceGeneration&&!deviceWasLost)state.shaderWarmup = result;
-              endWarmupLoading();
-              sampler.reset();
-              renderDiag(state);
-            }).catch(err => { endWarmupLoading(); say(state, `Shader warmup error: ${String(err)}`); });
+          if (!coverActive && !coveredWarmAbort && !normalWarmup.pending() && !state.shaderWarmup && report.chunks.some(chunk => chunk.state === 'mounted' && chunk.runtime.sceneEntities > 0)) {
+            const epoch=deviceGeneration,domain=presence.currentDomain,revision=presence.domainRevisionValue;
+            normalWarmup.start(()=>!disposed&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&
+              epoch===deviceGeneration&&domain===presence.currentDomain&&revision===presence.domainRevisionValue);
           }
           if (!state.anchors.has('plaza.bell.start')) {
             const bellFloor = support.query({ east: 224, north: 190, heightH: 64, maxDrop: 64 });
