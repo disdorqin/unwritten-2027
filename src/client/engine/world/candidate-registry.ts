@@ -98,7 +98,7 @@ export interface ApertureReviewEnvelope extends Omit<CandidateEnvelope,'scope'|'
  selectionSha256:string;
  sources:{path:string;sha256:string}[];
  visualDependencies:[string,string[]][];
- links:{a:string;b:string;point:number[];enabled:false;authority:'unbound';oldSafeFoot?:number[];requiresExactSourceSelectors?:true}[];
+ links:{a:string;b:string;point:number[];width:number;height:number;enabled:false;authority:'unbound';oldSafeFoot?:number[];requiresExactSourceSelectors?:true}[];
  worldRoute:number[][];
 }
 const finiteFoot=(p:unknown):p is number[]=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite);
@@ -120,7 +120,7 @@ export async function loadCandidateApertureReview(
   ||![e.sourceFreezeSha256,e.frozenOwnerOldHash,e.frozenOwnerNewHash,e.frozenResourceDigest,e.sourceRevisionSha256,e.selectionSha256].every(hex)
   ||e.frozenOwnerOldHash===e.frozenOwnerNewHash||!Array.isArray(e.sourceSelectors)||!e.sourceSelectors.length||!Array.isArray(e.sourceReplacement)||!e.sourceReplacement.length
   ||!Array.isArray(e.sources)||!e.sources.length||e.sources.some(s=>!s.path||!hex(s.sha256))
-  ||!Array.isArray(e.links)||e.links.length!==2||e.links.some(l=>!finiteFoot(l.point)||l.enabled!==false||l.authority!=='unbound')
+  ||!Array.isArray(e.links)||e.links.length!==2||e.links.some(l=>!finiteFoot(l.point)||![l.width,l.height].every(n=>Number.isFinite(n)&&n>0)||l.enabled!==false||l.authority!=='unbound')
   ||!e.links[1].requiresExactSourceSelectors||!finiteFoot(e.links[1].oldSafeFoot)||!Array.isArray(e.worldRoute)||e.worldRoute.length<3||!e.worldRoute.every(finiteFoot))
   throw Error('aperture review scope/base mismatch');
  const registry=await verified(e.registryUri,e.registrySha256,e.registryBytes,get,options.signal) as CompiledRegistry;

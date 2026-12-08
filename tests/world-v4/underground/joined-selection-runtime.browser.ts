@@ -44,8 +44,9 @@ export async function runJoinedUndergroundSelection(){
    try{
     check(lease.ready()&&loader.worksetBudgetDiagnostics!.reservations===8,'single owner workset not ready');
     const before=loader.worksetBudgetDiagnostics!;
-    let refused=false;try{staged[0].activateIsolatedReview({...lease,chunkIds:[ids[1]]})}catch{refused=true}
-    check(refused&&!staged[0].entity.parent,'wrong owner companion activated');
+    let refused=false,forgedDenied=false;try{staged[0].activateIsolatedReview({...lease,chunkIds:[ids[1]]})}catch{refused=true}
+    try{staged[0].activateIsolatedReview({...lease})}catch{forgedDenied=true}
+    check(refused&&forgedDenied&&!staged[0].entity.parent,'wrong or forged owner companion activated');
     for(const s of staged)s.activateIsolatedReview(lease);
     check(support.diagnostics.analyticSurfaces===8,'actual old source supports not joined');
     const duplicate=await stage(sources[0]);
@@ -73,10 +74,24 @@ export async function runJoinedUndergroundSelection(){
     }
     check(lease.ready()&&loader.worksetBudgetDiagnostics!.visualBytes===before.visualBytes&&loader.worksetBudgetDiagnostics!.supportBytes===before.supportBytes,'resource ledger drift');
     const active={...loader.worksetBudgetDiagnostics!},live=containers.residencyDiagnostics.liveInstances;
-    for(const s of staged.reverse())s.release();staged.length=0;lease.release();containers.clear();await capture();
-    check(support.size===0&&support.diagnostics.analyticSurfaces===0&&app.root.children.length===roots&&loader.worksetBudgetDiagnostics!.reservations===0&&containers.residencyDiagnostics.liveInstances===0,'joined release leak');
+    const empty=()=>support.size===0&&support.diagnostics.analyticSurfaces===0&&app.root.children.length===roots&&loader.worksetBudgetDiagnostics!.reservations===0&&containers.residencyDiagnostics.liveInstances===0;
+    // No caller release of the companions: owner workset alone must retire all.
+    lease.release();check(empty()&&staged.every(s=>!s.entity.parent),'workset release left old-side resources');staged.length=0;containers.clear();await capture();
+    const source=sources[0];
+    const pendingOwner=stage(source);loader.unmountChunk(source.ownerChunk);
+    let pendingDenied=false;try{const late=await pendingOwner;late.release()}catch{pendingDenied=true}
+    check(pendingDenied&&empty(),'late original source after owner retirement');
+    for(const mode of ['exit','device','release','exit','release']){
+     const companion=await stage(source),owner=await loader.stageWorkset([source.ownerChunk]);companion.activateIsolatedReview(owner);
+     check(owner.ready()&&support.diagnostics.analyticSurfaces===2,'companion reentry incomplete');
+     if(mode==='exit')loader.exitDomain(source.domainId);
+     else if(mode==='device'){loader.cancelVisualRecovery();containers.nextGeneration()}
+     else owner.release();
+     check(!owner.ready()&&!companion.entity.parent&&empty(),'companion lifecycle leak '+mode);
+     companion.release();owner.release();containers.clear();await capture();
+    }
     check([...device.buffers].every(b=>buffers.has(b))&&[...device.textures].every(t=>textures.has(t)),'joined device resources leaked');
-    return {renderer,counts:selection.counts,active,companionV,companionS,live,rows,duplicateDenied,wrongOwnerDenied:refused,cancelRollback:true,budgetDenied:denied,after:0,authority:'none'};
+    return {renderer,counts:selection.counts,active,companionV,companionS,live,rows,duplicateDenied,wrongOwnerDenied:refused,forgedDenied,pendingDenied,reentries:5,cancelRollback:true,budgetDenied:denied,after:0,authority:'none'};
    }finally{lease.release()}
   }finally{for(const s of staged.reverse())s.release()}
  }finally{containers.clear();app.destroy();canvas.remove()}
