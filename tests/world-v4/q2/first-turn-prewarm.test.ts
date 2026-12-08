@@ -5,7 +5,8 @@ import {
   RenderComponentSystem, StandardMaterial, Texture,
 } from 'playcanvas';
 import {
-  collectDrawInstances, collectSceneDrawInstances, createPrewarmSession, planFirstTurnPrewarm, stepPrewarm,
+  collectDrawInstances, collectSceneDrawInstances, createPrewarmSession, planFirstTurnPrewarm, planMountedDelta,
+  plannedInstances, stepPrewarm, stepTextureUpload,
 } from '../../../src/client/engine/rendering/q2/first-turn-prewarm';
 
 function harness() {
@@ -181,5 +182,104 @@ test('Q2-PREWARM texture bytes are counted once per texture across instances', (
     const plan = planFirstTurnPrewarm(collectDrawInstances(root));
     // 8*8*4 base bytes plus the mip chain, charged once even though two instances share the material.
     assert.equal(plan.textureBytes, Math.round(8 * 8 * 4 * 4 / 3));
+  } finally { app.destroy(); }
+});
+
+test('Q2-PREWARM texture upload steps upload each texture once and skip already-uploaded ones', () => {
+  const { device, app, root } = harness();
+  try {
+    const material = new StandardMaterial();
+    const big = new Texture(device, { width: 16, height: 16 });
+    const small = new Texture(device, { width: 4, height: 4 });
+    (material as unknown as Record<string, unknown>).diffuseMap = big;
+    (material as unknown as Record<string, unknown>).normalMap = small;
+    const box = Mesh.fromGeometry(device, new BoxGeometry());
+    addInstance(root, app, 'a', material, box);
+
+    const plan = planFirstTurnPrewarm(collectDrawInstances(root));
+    assert.equal(plan.textures.length, 2);
+    // Largest first, so the expensive upload gets a step of its own.
+    assert.equal(plan.textures[0], big);
+    const session = createPrewarmSession(plan);
+    assert.equal(session.texturesDone, false);
+
+    const uploaded: Texture[] = [];
+    big.upload = () => { uploaded.push(big); };
+    small.upload = () => { uploaded.push(small); };
+    const first = stepTextureUpload(session, { budget: { maxTextures: 1 } });
+    assert.equal(first.uploaded, 1);
+    assert.equal(first.remaining, 1);
+    assert.equal(first.done, false);
+    assert.deepEqual(uploaded, [big]);
+
+    const second = stepTextureUpload(session, { budget: { maxTextures: 4 } });
+    assert.equal(second.uploaded, 1);
+    assert.equal(second.done, true);
+    assert.equal(session.texturesDone, true);
+    assert.deepEqual(uploaded, [big, small]);
+
+    // A finished session uploads nothing and never calls upload() again.
+    const third = stepTextureUpload(session, { budget: { maxTextures: 4 } });
+    assert.equal(third.uploaded, 0);
+    assert.equal(third.done, true);
+    assert.equal(uploaded.length, 2);
+  } finally { app.destroy(); }
+});
+
+test('Q2-PREWARM a texture the engine no longer needs is counted, not re-uploaded', () => {
+  const { device, app, root } = harness();
+  try {
+    const material = new StandardMaterial();
+    const texture = new Texture(device, { width: 8, height: 8 });
+    (material as unknown as Record<string, unknown>).diffuseMap = texture;
+    const box = Mesh.fromGeometry(device, new BoxGeometry());
+    addInstance(root, app, 'a', material, box);
+    const session = createPrewarmSession(planFirstTurnPrewarm(collectDrawInstances(root)));
+    (texture as unknown as { _needsUpload: boolean })._needsUpload = false;
+    (texture as unknown as { _needsMipmapsUpload: boolean })._needsMipmapsUpload = false;
+    let calls = 0;
+    texture.upload = () => { calls += 1; };
+    const step = stepTextureUpload(session);
+    assert.equal(step.uploaded, 0);
+    assert.equal(step.alreadyUploaded, 1);
+    assert.equal(calls, 0, 're-uploading a settled texture would be wasted GPU work');
+  } finally { app.destroy(); }
+});
+
+test('Q2-PREWARM a byte budget still takes one texture so a huge texture cannot stall the loop', () => {
+  const { device, app, root } = harness();
+  try {
+    const material = new StandardMaterial();
+    (material as unknown as Record<string, unknown>).diffuseMap = new Texture(device, { width: 32, height: 32 });
+    (material as unknown as Record<string, unknown>).normalMap = new Texture(device, { width: 32, height: 32 });
+    const box = Mesh.fromGeometry(device, new BoxGeometry());
+    addInstance(root, app, 'a', material, box);
+    const session = createPrewarmSession(planFirstTurnPrewarm(collectDrawInstances(root)));
+    let calls = 0;
+    for (const texture of session.plan.textures) texture.upload = () => { calls += 1; };
+    const step = stepTextureUpload(session, { budget: { maxTextures: 8, maxBytes: 1 } });
+    assert.equal(step.uploaded, 1);
+    assert.equal(calls, 1);
+    assert.equal(step.remaining, 1);
+  } finally { app.destroy(); }
+});
+
+test('Q2-PREWARM a mounted delta plans only what an earlier plan did not cover', () => {
+  const { device, app, root } = harness();
+  try {
+    const resident = new StandardMaterial();
+    const arriving = new StandardMaterial();
+    const box = Mesh.fromGeometry(device, new BoxGeometry());
+    const a = addInstance(root, app, 'resident', resident, box);
+    const first = planFirstTurnPrewarm(collectDrawInstances(root));
+    const covered = plannedInstances(first);
+    assert.ok(covered.has(a));
+
+    const b = addInstance(root, app, 'arriving', arriving, box);
+    const delta = planMountedDelta(collectDrawInstances(root), covered);
+    assert.equal(delta.totalInstances, 1);
+    assert.deepEqual(delta.groups.flatMap(group => group.instances), [b]);
+    // The resident instance is not re-warmed, so the delta cannot redo finished work.
+    assert.ok(!delta.groups.some(group => group.instances.includes(a)));
   } finally { app.destroy(); }
 });
