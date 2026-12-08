@@ -2,8 +2,25 @@
   "schemaVersion": 1,
   "candidateOnly": true,
   "mountAllowed": false,
-  "authorityOwner": "AB",
+  "authorityOwner": "D",
   "coordinateOrder": "east,north,height",
+  "formalConsumer": {
+    "revision": "5f3b6ed5f",
+    "port": "FormalPresenceClient.requestZodiacAction",
+    "adapter": "prepareQ1FormalActivityIntent",
+    "sources": [
+      {
+        "path": "src/client/engine/network/formal-presence.ts",
+        "blob": "beca1a55aa54d11d5dd1fe0150246aec1e7c0b6e"
+      },
+      {
+        "path": "src/client/engine/network/zodiac-activity-bridge.ts",
+        "blob": "39d58d2723dc030d1d57d48d789bcaa95ba23f50"
+      }
+    ],
+    "boundary": "Pure payload translation only. D owns accepted grounded feet, fresh 3500 ms current-domain snapshot, actual mounted source lease, sourceReady kind, transport lock, authoritative dispatch and refusal. Read an offer again before dispatch. A native port name does not authorize direct WebSocket messages or mounting.",
+    "remainingPorts": "GoalB elevator, flight, sky wing and transport remain native source contracts; no formal Host endpoint is invented here."
+  },
   "sources": {
     "viewer": {
       "path": "tools/voxel-tavern/town-blockout/viewer.ts",
@@ -152,13 +169,15 @@
     {
       "semanticId": "weiyang.elevator.ride",
       "nativePort": "presence.goalBElevator.request",
-      "guard": "In weiyang-hub, use the car approach on the current deck, open/unoccupied stationary car and a different target deck.",
+      "nativeOperations": ["ride", "exit"],
+      "guard": "In weiyang-hub, use the car approach on the current deck, open/unoccupied stationary car and a different target deck. Exit is a separate operation, available only to the locked passenger with actionReady, complete and passengerFoot.",
       "anchor": "The original ship walk surface and car footprint atCar(accepted foot) select the boarding deck.",
       "state": "Ride(target) starts the accepted trip. Exit requires the same rider and revision, completed trip and supported passengerFoot on the target deck.",
       "closed": "Any missing foot, closed door, stale revision or active trip prevents a new ride.",
       "evidence": {
         "viewer": [
-          "presence.goalBElevator.request({action:'ride',target:deck})"
+          "presence.goalBElevator.request({action:'ride',target:deck})",
+          "presence.goalBElevator.request({action:'exit'})"
         ],
         "elevator": [
           "function atCar(p:Foot)",
@@ -262,15 +281,20 @@
     {
       "semanticId": "zodiac.stone.pickup",
       "nativePort": "presence.zodiacStars.send",
+      "formalPort": "FormalPresenceClient.requestZodiacAction",
+      "nativeOperations": ["pickup", "prepare"],
       "guard": "Grounded, off cable, empty-handed accepted player; nearby dropped stone or available origin site. Respect preparation, site reach and current revision.",
       "anchor": "Dropped stones use stone.dropPosition. Origin stones use site.stand or its distinct prepareStand for preparation. Height difference must be below 0.55 m.",
-      "state": "Pickup sends stone id and revision. Preparation and orbit progress remain distinct from pickup; refresh the current-domain Zodiac snapshot.",
-      "closed": "An unavailable site, non-pickup phase or stale revision keeps the inventory unchanged.",
+      "state": "Default operation pickup sends stone id and revision; explicit prepare preserves the original guide, overnight and orbit preparation. Guide uses the distinct prepareStand; overnight requires canRest and not resting; an active orbit must not be restarted. D's offer selects sourceReady kind prepare-site for specialized preparation, site for ready origin pickup, drop for a dropped stone. Refresh the current-domain Zodiac snapshot before dispatch.",
+      "closed": "An unavailable or authoredArt site, wrong source lease, non-pickup phase or stale revision keeps the inventory unchanged. A dropped stone also waits for authoritative pickupLockedUntilMs. Goat cannot be picked up or prepared; its only action is story handoff.",
       "evidence": {
         "viewer": [
           "stone.phase==='dropped'&&stone.dropPosition&&near(stone.dropPosition,1.1)",
           "near(site.stand,site.reach??1)",
-          "action:prepare?'prepare':'pickup'"
+          "action:prepare?'prepare':'pickup'",
+          "if(site.preparationKind==='guide')",
+          "if(site.canRest)presence.zodiacStars.send({action:'prepare'",
+          "if(prepare&&site.preparationKind==='orbit'&&site.resting)"
         ],
         "presence": [
           "performance.now()-zodiacAt<3500"
@@ -280,14 +304,17 @@
     {
       "semanticId": "zodiac.stone.deposit",
       "nativePort": "presence.zodiacStars.send",
-      "guard": "Grounded accepted foot, off cable, carrying a stone, same domain as ring, within 1.2 m horizontally and 0.55 m vertically.",
-      "anchor": "The live Zodiac snapshot supplies ring.layer and ring feet.",
-      "state": "Deposit the actual carried id and revision. Read server-updated carried, stones and ringCount.",
-      "closed": "If outside the ring or no longer carrying that revision, no deposit is accepted.",
+      "formalPort": "FormalPresenceClient.requestZodiacAction",
+      "nativeOperations": ["deposit", "handoff"],
+      "guard": "Grounded accepted foot, off cable, carrying a stone, same domain as ring, within 1.2 m horizontally and 0.55 m vertically. The separate handoff operation requires empty hands, 11 installed stones, goatRevealed, unlit first key and live story phase witness with canHandoff; D must admit the mounted story source.",
+      "anchor": "Deposit uses the live Zodiac ring.layer and ring feet with sourceReady kind ring. Handoff uses the distinct live story.point within 1.2 m, with sourceReady kind story; the ring does not substitute for the story owner.",
+      "state": "Default operation deposit sends the actual carried id and revision. Explicit handoff sends only goat with revision 0; it does not simulate a goat pickup or deposit. Read server-updated carried, stones, ringCount and story after acceptance.",
+      "closed": "If outside the ring or no longer carrying that revision, no deposit is accepted. Missing story witness, source lease or authoritative handoff eligibility leaves the goat sealed. Neither operation manufactures inventory or advances the story locally.",
       "evidence": {
         "viewer": [
           "const held=s.carried[0];if(held&&s.domainId===s.ring.layer",
           "run:()=>presence.zodiacStars.send({action:'deposit',...held})",
+          "presence.zodiacStars.send({action:'handoff',id:'goat',revision:0})",
           "const near=(p:{east:number;north:number;height:number},r:number)=>Math.abs(f.height-p.height)<.55"
         ],
         "presence": [

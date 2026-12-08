@@ -61,9 +61,9 @@ const providers = {
 const ownRemaining = {
   createA31PublicSummitRoute: 'Original route and local gate rejection/return captured in q1-public-summit-route.json; C/D must integrate support and authenticated handoff, certify full-player hiking and upper cable ride.',
   mountProductionRidge: 'Original default host routes, closed fences and return signs captured in q1-ridge-route-capture.json; C/D must consume continuous terrain and original obstacles, install transport and certify rear/domain connection.',
-  createGoalBFlightRuntime: 'Only a test caller is evidenced for this builder; production source ownership needs D host confirmation.',
-  buildGoalBSkyCityScene: 'Only a test caller is evidenced for this builder; production source ownership needs D host confirmation.',
-  mountSummitGlideTargetVisual: 'Original flight trace leaves terrain before landing; a legal source landing and target remain unavailable.',
+  createGoalBFlightRuntime: 'Production owner resolved to createGoalBMountedFlightRuntime through mounted Presence factory; D must connect its final Host to the existing owner, never mount this test candidate as a second authority.',
+  buildGoalBSkyCityScene: 'Production owner resolved to mountSkyCityHost, shared by original viewer and mounted Presence; D must connect its final Host to the existing island and accepted membership.',
+  mountSummitGlideTargetVisual: 'Original flight trace leaves terrain before landing; target remains null. C/D must repair and certify the actual landing/return; sky-wing return cannot substitute for the practice target.',
 };
 function states(exported) {
   return { exported: exported ? 'candidate-resource-present' : 'not-delivered', imported: 'not-verified-in-4.0',
@@ -73,6 +73,7 @@ function states(exported) {
 export function buildCurrentLedger() {
   const closure = q1('q1-resource-closure'), adapters = q1('q1-builder-adapters');
   const activities = q1('activities/q1-native-activity-ports');
+  const finalRoutes = q1('q1-final-routes');
   const legacy = q1('q1-a02-frozen-ledger');
   const geometryFiles = ['q1-builder-geometry', 'q1-underground-geometry', 'q1-cave-vault-tiger'];
   const geometry = Object.assign({}, ...geometryFiles.map(name => q1(name).assets));
@@ -95,7 +96,8 @@ export function buildCurrentLedger() {
       states: states(selectors.length + resources.length > 0),
       sourceSemantics: { support: builder.support, state: builder.state, lod: builder.lod },
       remaining: ownRemaining[builder.symbol] ?? 'C must integrate resource/support data and D must bind accepted host state and original transforms.',
-      remainingOwner: ['mountProductionRidge', 'createA31PublicSummitRoute'].includes(builder.symbol) ? 'C-D-integration' : ownRemaining[builder.symbol] ? (builder.callerScope === 'isolated-test' ? 'D-source-confirmation' : 'Q1-source-reconciliation') : 'C-D-integration' };
+      productionResolution: finalRoutes.builderResolutions.find(row => row.builder === builder.symbol) ?? null,
+      remainingOwner: finalRoutes.builderResolutions.some(row => row.builder === builder.symbol) ? 'D-host-integration' : 'C-D-integration' };
   });
   assert.equal(builders.length, 15);
   assert.equal(new Set(builders.map(b => b.symbol)).size, 15);
@@ -119,7 +121,7 @@ export function buildCurrentLedger() {
     ownershipRuling: { revision: '316cf5bae', path: 'docs/交流区/现役/4.0-AB收工与CD双线新架构实际迁移执行令.md',
       frozenAB: '9bcb187608c39aadefb229b46c2773fea1990721', resourcePhysicsStreaming: 'C', hostPresenceGameplay: 'D' },
     scope: 'Q1 content delivery reconciliation. Associations do not create placements, admission or runtime registration. Isolated Three source probes do not certify PlayCanvas 4.0 import or traversal.',
-    evidence: ['q1-resource-closure', 'q1-builder-adapters', 'q1-ridge-route-capture', 'q1-public-summit-route', ...geometryFiles, 'activities/q1-native-activity-ports'].map(name => digest(base + name + '.json')),
+    evidence: ['q1-resource-closure', 'q1-builder-adapters', 'q1-ridge-route-capture', 'q1-public-summit-route', 'q1-final-routes', 'q1-north-ridge-source-closure', ...geometryFiles, 'activities/q1-native-activity-ports'].map(name => digest(base + name + '.json')),
     counts: { domains: 6, chunks: chunks.length, declaredLegacyAssets: Object.keys(closure.assets).length, builders: builders.length,
       activities: activities.bindings.length, additionalVisualResources: Object.keys(geometry).length,
       buildersWithVisualResources: builders.filter(b => b.states.exported === 'candidate-resource-present').length },
@@ -127,7 +129,7 @@ export function buildCurrentLedger() {
     activityAdapter: digest('src/client/world-v4/legacy/q1/activity-adapter.ts'),
     globalActivityIds: ['world.domainTransfer'],
     supplementalVisuals: ['mirror-tiger-cue-instance'].map(id => ({ id, path: geometry[id].file, sha256: geometry[id].sha256 })),
-    externalDependencies: ['C fixed source and sidecar selection for north ridge, using frozen AB evidence', 'C/D summit wing-rack duplicate owner selection',
+    externalDependencies: ['C consumes its fixed north-ridge source/sidecar pair verified in q1-north-ridge-source-closure.json', 'D supplies the unique production wing native handle to q1-summit-wing-owner.ts',
       'C resource, collision and streaming integration', 'D authoritative state, portal, Node/Presence and host integration', 'C/D six-domain traversal and return acceptance'],
   };
 }

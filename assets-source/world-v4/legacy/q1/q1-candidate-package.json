@@ -5,6 +5,42 @@
   "status": "partial",
   "resourceInventory": [
     {
+      "path": "assets-source/goal-world/underground/kenney-modular-cave-kit/template-detail.glb",
+      "sha256": "9717d0d056d5416dea0b6c2352f200ce6a5a20acdfc6d48201b2dc870e7de062",
+      "bytes": 32636,
+      "encoding": "binary",
+      "licenseIds": [
+        "CC0-1.0"
+      ],
+      "referencedBy": [
+        "cave-source-input"
+      ]
+    },
+    {
+      "path": "assets-source/goal-world/underground/kenney-modular-cave-kit/template-wall-detail-a.glb",
+      "sha256": "8ee44e34e103794b60c588b617e384ad4b26ffcc8751f859373405e68954dc92",
+      "bytes": 41936,
+      "encoding": "binary",
+      "licenseIds": [
+        "CC0-1.0"
+      ],
+      "referencedBy": [
+        "cave-source-input"
+      ]
+    },
+    {
+      "path": "assets-source/goal-world/underground/kenney-modular-cave-kit/Textures/colormap.png",
+      "sha256": "4a19ed0e790c888e0c8097bef5178f9316a5cbc93b17fca66c1a4660a85078b9",
+      "bytes": 27782,
+      "encoding": "binary",
+      "licenseIds": [
+        "CC0-1.0"
+      ],
+      "referencedBy": [
+        "cave-source-input"
+      ]
+    },
+    {
       "path": "assets-source/world-v4/legacy/collision/uw.mirror-lake.ice-palace.forecourt.01.collision.json",
       "sha256": "1a650ebbd51ec0dc83825c8e990f8cec5666a75bd8251fe43c2d48066635e49e",
       "bytes": 17680,
@@ -713,6 +749,30 @@
       ]
     },
     {
+      "path": "assets-source/world-v4/legacy/q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json",
+      "sha256": "fc580c5c4b2a6cfa663d0dd78228058cc74061026879678c0cbab345cee3391e",
+      "bytes": 5659,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "craterCollision"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/q1/collision/uw.underground.underground-crystal.warrior-forge-dressing.01.collision.json",
+      "sha256": "30539ce5717670194782a88407259f227bb7f07ad306aeedea05b63857b4825c",
+      "bytes": 2027,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "forgeCollision"
+      ]
+    },
+    {
       "path": "assets-source/world-v4/legacy/runtime/Scene_d-r30-front-cable-facilities.glb",
       "sha256": "a312d5ae35b7741bb46a2832655cf3f904e92163078610a7e0d813ca98a13a24",
       "bytes": 587428,
@@ -896,6 +956,23 @@
       ]
     }
   ],
+  "externallyOwnedResources": [
+    {
+      "owner": "C",
+      "revision": "30e312f2d0b49a6a96cca14ced9ba67545bcc7fb",
+      "path": "assets-source/world-v4/legacy/collision/uw.mountain.north-ridge.middle-station.01.collision.json",
+      "sha256": "49383b0d3e93512089f5356dd4d9d9d58f60388c59d5e917734718a8d2c73200",
+      "bytes": 9494,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.mountain.north-ridge.middle-station.01"
+      ],
+      "sourceClosure": "assets-source/world-v4/legacy/q1/q1-north-ridge-source-closure.json"
+    }
+  ],
   "licenses": {
     "MIT": {
       "path": "LICENSE",
@@ -919,8 +996,8 @@
   "components": {
     "currentLedger": {
       "path": "assets-source/world-v4/legacy/q1/q1-current-ledger.json",
-      "sha256": "3a3f0ab62e5f5530bc16918d55b91614fc622ea09e330f89b523cc68539e681a",
-      "bytes": 52325,
+      "sha256": "61f737c8fa4e7da7239647af2c46544cf2e593260db4fedc985fb47ae816c065",
+      "bytes": 55240,
       "encoding": "utf8-lf"
     },
     "ridgeRoutes": {
@@ -933,6 +1010,24 @@
       "path": "assets-source/world-v4/legacy/q1/q1-public-summit-route.json",
       "sha256": "d24bda9c352c93c6d98db2770919b2190dc41ce6353dfdfc9129bfc5aab332fc",
       "bytes": 9788,
+      "encoding": "utf8-lf"
+    },
+    "finalRoutes": {
+      "path": "assets-source/world-v4/legacy/q1/q1-final-routes.json",
+      "sha256": "94251a065495301c8f510ec989487835467ecfcab18429aa52ece1045db7521b",
+      "bytes": 28213,
+      "encoding": "utf8-lf"
+    },
+    "northRidgeSourceClosure": {
+      "path": "assets-source/world-v4/legacy/q1/q1-north-ridge-source-closure.json",
+      "sha256": "6578c85226b6db3aa544e7b18e356719b91186c623eb7bb64f93b49568b1c298",
+      "bytes": 1716,
+      "encoding": "utf8-lf"
+    },
+    "summitWingOwner": {
+      "path": "src/client/world-v4/legacy/q1/q1-summit-wing-owner.ts",
+      "sha256": "08331043bf7178c7f34c0b4b5c8666ea94bb389d6f47c96e387e5e5eea912e1e",
+      "bytes": 3198,
       "encoding": "utf8-lf"
     },
     "resourceClosure": {
@@ -979,14 +1074,14 @@
     },
     "activityPorts": {
       "path": "assets-source/world-v4/legacy/q1/activities/q1-native-activity-ports.json",
-      "sha256": "1907fad9130a6193233ef2465b7331c22c4e727dcbcb0ae1c35964288a5b3af6",
-      "bytes": 17810,
+      "sha256": "77b96da816d6cbb2f98d33a293bc9e7451a38ba27c1539a56a868acbca82b8ce",
+      "bytes": 20618,
       "encoding": "utf8-lf"
     },
     "activityAdapter": {
       "path": "src/client/world-v4/legacy/q1/activity-adapter.ts",
-      "sha256": "3e5be813316a91cc67c7febecd42a5d0f89b54875a4c474288bb02844ceef3df",
-      "bytes": 4409,
+      "sha256": "2ff1a91f32c0197856c368ef2f94fba14af78567a937683f7f5fdc9a5bc018e4",
+      "bytes": 6391,
       "encoding": "utf8-lf"
     },
     "returnShaft": {
@@ -1101,9 +1196,10 @@
     }
   },
   "pending": [
-    "collision owner and precision review",
-    "remaining builder geometry and host integration",
-    "authoritative activity and portal integration",
-    "six-domain traversal and return acceptance"
+    "C actual resource, collision and streaming integration",
+    "D native wing handle and existing GoalB owner integration",
+    "C/D south-road joints and real practice-glide touchdown/return",
+    "D authoritative activity, cable and portal integration",
+    "C/D six-domain traversal and return acceptance"
   ]
 }

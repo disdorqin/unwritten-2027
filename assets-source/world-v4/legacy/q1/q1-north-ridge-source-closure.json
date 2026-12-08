@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.mountain.north-ridge.middle-station.01",
+  "q1Baseline": "c71d1549a",
+  "consumerRevision": "30e312f2d0b49a6a96cca14ced9ba67545bcc7fb",
+  "sourcePath": "tools/voxel-tavern/town-blockout/north-ridge-middle-station.ts",
+  "sourceChange": "collisionSidecar export only; native geometry/surfaceAt/blocked unchanged",
+  "q1SourceSha256": "e76afa81f7666c6c4bc8ce188aff4770ae7089f885effcc3c2fd7b2a8ff8e929",
+  "consumerSourceSha256": "8a8a5643c174b012d2a9fe2b8afb1ab59354ddff6fbcd9936270485cef0e7afd",
+  "sidecarPath": "assets-source/world-v4/legacy/collision/uw.mountain.north-ridge.middle-station.01.collision.json",
+  "sidecarSource": "existing C exact source export; absent from Q1 baseline",
+  "sidecarSha256": "49383b0d3e93512089f5356dd4d9d9d58f60388c59d5e917734718a8d2c73200",
+  "visualPath": "assets-source/world-v4/legacy/glb/uw.mountain.north-ridge.middle-station.01.glb",
+  "visualSha256": "cb5038b245d0931e16c18a3da4c1191a2fc75df6701088349296896182d7578f",
+  "frame": {
+    "space": "world",
+    "axes": "ENH"
+  },
+  "floors": 1,
+  "blockers": 52,
+  "licenseId": "MIT",
+  "historicalDigestCorrection": {
+    "assetId": "uw.mountain.north-ridge.middle-station.01",
+    "historical": "450f0170d819bf62d5d042702cd06339c7fbcd05162ed99b1f06ce7d00866189",
+    "recomputed": "5bbc84f4824182661fdabcc8b5cb56aa31b4d2f287450164088bd91772b451fd",
+    "sourceBuilderSha256": "8a8a5643c174b012d2a9fe2b8afb1ab59354ddff6fbcd9936270485cef0e7afd",
+    "sidecarSha256": "49383b0d3e93512089f5356dd4d9d9d58f60388c59d5e917734718a8d2c73200",
+    "sidecarBytes": 9494,
+    "floors": 1,
+    "blockers": 52
+  },
+  "authority": "source/byte closure only; C owns physics, D owns Host selection"
+}
