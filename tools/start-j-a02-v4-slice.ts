@@ -4,6 +4,7 @@ import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createDP01ClosedPreparation } from '../src/server/d-p01-closed-preparation.mjs';
 import { createDP02ClosedPreparation } from '../src/server/d-p02-closed-preparation.mjs';
+import { createDP02ExactMeshPreparation } from '../src/server/d-p02-exact-mesh-preparation.mjs';
 import { createCP01PinnedJson,createCFullPinnedJson,createOriginalPolicyPinnedJson } from '../src/server/c-p01-pinned-json.mjs';
 import { createCJoinedPinnedJson } from '../src/server/c-joined-pinned-json.mjs';
 import { loadFullDoorCatalogue } from '../src/server/c-full-door-catalogue.js';
@@ -34,6 +35,9 @@ const projectRoot = await realpath(fileURLToPath(new URL('../', import.meta.url)
 const modelsRoot = prepareEnabled ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
 const dP01 = prepareEnabled ? createDP01ClosedPreparation(projectRoot) : undefined;
 const dP02 = prepareEnabled ? createDP02ClosedPreparation(projectRoot) : undefined;
+const exactStationEnabled=process.env.UW4_CANDIDATE_STATION_EXACT==='on';
+if(exactStationEnabled&&(!prepareEnabled||!preparationOnly))throw Error('Exact station selection requires isolated preparation-only mode');
+const dP02Exact=exactStationEnabled?createDP02ExactMeshPreparation(projectRoot,ledger):undefined;
 const cP01Json = modelsRoot ? createCP01PinnedJson(modelsRoot,true) : undefined;
 const originalPolicyJson = prepareEnabled ? createOriginalPolicyPinnedJson(assetRoot) : undefined;
 const cJoinedEnabled = process.env.UW4_CANDIDATE_JOINED==='on';
@@ -67,7 +71,7 @@ const server = await startPresence((req, res) => {
     res.writeHead(200, {'content-type':'application/json','cache-control':'no-store','content-length':dP02.bytes.length});
     res.end(req.method === 'HEAD' ? undefined : dP02.bytes);return;
   }
-  const canonical = originalPolicyJson?.get(pathname)??cFullJson?.get(pathname)??cP01Json?.get(pathname);
+  const canonical = (pathname==='/__uw4/prepare/d-p02-station-exact'?dP02Exact?.bytes:dP02Exact?.sourceBytes.get(pathname))??originalPolicyJson?.get(pathname)??cFullJson?.get(pathname)??cP01Json?.get(pathname);
   if (canonical) {
     res.writeHead(200, {'content-type':'application/json', 'cache-control':'no-store', 'content-length':canonical.length});
     res.end(req.method === 'HEAD' ? undefined : canonical);

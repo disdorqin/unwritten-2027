@@ -1201,6 +1201,14 @@ async function main(): Promise<void> {
           if(shared&&(!pool||pool.references<=pool.textures||pool.hits<=0||pool.verifiedResources<=0))throw Error('verified texture sharing did not occur');
           const rendered=await preparePreferredClosedHlod(host.app,loader,hlod,controller.signal,compressed);
           return {...rendered,...(shared?{texturePool:pool,visualDependencyGlbs:hlod.visualDependencies.size}:{} )};
+        }:preparationId==='d-p02-station-exact'?async()=>{
+          const p={east:269.95,north:355.5,standH:-5.932,radius:.27,bodyHeight:1.8};
+          const crateBlocked=support.bodyBlockingSurfaces({...p,domainId:'candidate-weiyang-service'}).some(s=>s.instanceId==='expedition-outfit-14'&&s.id.includes(':obstacle:'));
+          const wrongDomainClear=support.bodyBlockingSurfaces({...p,domainId:'town'}).every(s=>s.instanceId!=='expedition-outfit-14');
+          const candidateIds=new Set(candidate.chunks.map(c=>c.chunkId));
+          const meshProviders=loader.report().chunks.filter(c=>candidateIds.has(c.chunkId)).reduce((n,c)=>n+c.runtime.colliders,0)-12;
+          if(!crateBlocked||!wrongDomainClear||meshProviders!==20)throw Error('D-P02 mounted exact source S/body probe mismatch');
+          return {meshProviders,crateBlocked,wrongDomainClear};
         }:undefined);
         if(shared){
           const pool=containers.textureSharingDiagnostics;

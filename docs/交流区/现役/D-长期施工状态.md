@@ -240,3 +240,9 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 - C `98b466395` 正常合入 `8e8269f34`。C独立浏览器回执：四替代owner及四原源companion共用单loader，2665帧/332.382m/3348采样/0阻挡/0残留；94块中仅4替代owner实际同时挂载，其余索引，不计全域实游或正式授权。
 - D新增 `c-joined-pinned-json.mjs` 与隔离Node入口 `UW4_CANDIDATE_JOINED=on`，必须同时显式preparationOnly及资源准备；复用C原封套、registry、S和四原源pin，907份JSON精确原bytes；CRLF仅在复现原SHA和长度时恢复LF。`v4-joined-aperture-intake.test.ts` 实消费C公开selection API，16种组合、94块/3584放置/848资产/1835资源全SHA及长度、错域拒绝/释放0、篡改拒绝通过；D未复制C运行时或改C固定源。原C raw读取测试在D工作树因CRLF未通过，使用精确Node交付映射的D测试通过。1287TS零诊断、server tsc、diff check通过。
 - 真实阻塞：唯一候选Host旧legacy registry全部12块S缺byteLength，town-core 14、town-landmark 2、town-street 2个S依赖缺长度；旧镇V单近景约49.43MB。直接启用C共享预算会拒绝原town owner，不能用扩大预算或忽略未知字节绕过。需公共owner正式交付旧源精确S字节账本与预算准入，随后同Host实际四开口挂载、旧源替代/转场/回退验收。此轮仅完成固定资源服务及selection复验，不宣称浏览器挂载、合法入口和返程完成。
+
+## 2026-12-08 D-A04 未央首件45/45真实V/S闭选挂载
+- 正常合入C `b509bbe4e`（merge `306690d83`）：C独立四开口94块/3584放置/1835资源全量V分批挂载，94可见帧、9166 S、零残留；不是全域正式准入。
+- `d-p02-exact-mesh-preparation.mjs` 复用C公共编译器及v2 obstacle/surface：原4个TLS GLB 38580三角、8 hab放置保留1273真实低位floor面、12原放置恢复，未改旧33及原资产；全8块45放置28资产，固定registry 43191B SHA `8b961ce4600aa9f6231216cbb0f28184d653121e20690640b0246cec10ae501c`。原28 sidecar共176320放置三角、1259真实面体碰撞采样、错域拒绝、28次fetch及零残留；篡改拒绝。1289 TS零诊断、server tsc、diff check通过。
+- 唯一实际WebGPU Host显式闭选端口、原Node WS：45/45放置、32 colliders（含20原mesh provider）、356 blockers、原crate阻挡/错域净空、60资源请求、town rev0、不准入、0残留、0页面/HTTP错误；移动端在新资源请求前拒绝，2/2浏览器测试通过。managed run `run-f72132cb402a4b6ebd2485bde584924e` PASS，证据 SHA `7efeb83f055d4ea7833537b32fdac1a976ee22d0589a41c179e4901c6f220084` / `59dc9f9ba06f1e33a56a599fa1536d766d8af63108ae7b5fc781b6407cfa3b85`，scratch_removed=true。第一次实际2/2通过但证据目录参数错误，`run-ca00a7d833fe44a38a7ac75eabbd65bb` 保留供受管回收，不绕过证据门。
+- 这是完整45放置首件闭选V/S，不是完整未央、四舰乘员合法贯通或真实PvE准入；继续独立解决公共旧源预算和原域入口缺口。

@@ -21,7 +21,8 @@ console.log('D_A01_REAL_CANDIDATE_BUILD_OK');
 if (process.argv.includes('--build-only')) process.exit(0);
 const mountedPrepare=process.argv.includes('--mounted-prepare-both');
 const both=mountedPrepare||process.argv.includes('--prepare-both');
-const station=process.argv.includes('--prepare-station');
+const exactStation=process.argv.includes('--prepare-station-exact');
+const station=exactStation||process.argv.includes('--prepare-station');
 const textures=process.argv.includes('--prepare-textures');
 const meshopt=process.argv.includes('--prepare-meshopt');
 const hlod=textures||meshopt||process.argv.includes('--prepare-hlod');
@@ -29,7 +30,7 @@ const fullHlod=process.argv.includes('--prepare-full-hlod-scale')?'scale':proces
 const full=!!fullHlod||process.argv.includes('--prepare-full-underground');
 const coreVisual=process.argv.includes('--prepare-sky-core-visual');
 const prepare=coreVisual||both||station||hlod||full||process.argv.includes('--prepare');
-const env = {...process.env, UW4_CANDIDATE_PREPARE:prepare?'on':'off', UW4_CANDIDATE_FULL:full?'on':'off', UW4_PREPARATION_ONLY:prepare&&!mountedPrepare?'on':'off', UW4_EXPECT_MOUNTED_AUTHORITY:mountedPrepare?'1':'0', ...(mountedPrepare||process.argv.includes('--mounted-smoke')?{PRESENCE_BOOT_TRACE:'1'}:{}), PRESENCE_HOST:'127.0.0.1', PRESENCE_PORT:'0',
+const env = {...process.env, UW4_CANDIDATE_PREPARE:prepare?'on':'off', UW4_CANDIDATE_STATION_EXACT:exactStation?'on':'off', UW4_CANDIDATE_FULL:full?'on':'off', UW4_PREPARATION_ONLY:prepare&&!mountedPrepare?'on':'off', UW4_EXPECT_MOUNTED_AUTHORITY:mountedPrepare?'1':'0', ...(mountedPrepare||process.argv.includes('--mounted-smoke')?{PRESENCE_BOOT_TRACE:'1'}:{}), PRESENCE_HOST:'127.0.0.1', PRESENCE_PORT:'0',
   PRESENCE_UNIFIED_DOMAINS:'on', PRESENCE_PERSISTENT_GUESTS:'on',
   PRESENCE_LOCAL_WEB_DIR:outDir, PRESENCE_LOCAL_ASSET_DIR:resolve('assets-source/world-v4/legacy'),
   PRESENCE_GUEST_LEDGER_DIR:ledger, TOWN_NIGHT_BEACON_RECEIPT:join(ledger,'beacon.json'),
