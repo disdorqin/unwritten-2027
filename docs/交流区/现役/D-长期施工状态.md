@@ -253,3 +253,8 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 - WebGPU实际唯一Host+原Node WS，原访客在town rev0；C94块/3584放置/1835资源索引，四选定owner 175放置、17 colliders/474 blockers、4原source companion同时挂载。四段隔离LocalWalkSim输入路线2665帧/332.382369m/3348支撑采样/零阻挡；预算57,128,952 V / 4,489,102 S、11租约；workset释放后精确恢复原镇49,432,840 V /4,186,180 S、3租约，地下0残留、纹理0引用、0页面/HTTP错误。
 - `run-8795116c0eb94b948b4d5716a21112c7` PASS、证据 SHA `f09dfc344c17f6481885119dc155f03ffa98b1ac9dd6c530dd9e3ec42bbf8518`，scratch_removed=true。D pinned16组合/新镇摘要/45站资源联合3/3、1295TS零诊断、server tsc与diff通过。原直接Node测试缺本地PC包；复用B冻结2.24.3路径挂钩复验D pinned通过。C自身raw测试未冒充此处通过，实际浏览器已消费新分区和lifecycle。
 - 真实资源同宿主阻塞解除（四开口），仍是显式preparation-only：合法入口、原域生产owner替换、玩家完整转场与返程不能据此认定完成。
+
+## 2026-12-08 D22 控制适配及普通访客回归
+- 合入 C `14177c238`：独立RTX4060 1080p 9块矿井60s/3601帧/449.1m、60.01 FPS、P95 17.1ms/P99 17.4ms，五次重新挂载零残留；非全域及手机。修正实际frameend draw/CPU计数。
+- `space-mission-input.ts` 六轴键盘适配及精确任务/舰/世代/出港/域revision场景租约要求，资源撤销、失焦、陈旧快照、身份变化清空按键。正式候选仅消费任务状态HUD，不具备真实战斗场景租约前控制保持关闭。实际Node WS/POLL及输入回归7/7（departure/hull/CAS与场景租约仍为测试夹具）；公共frame sampler通过固定B PC2.24.3解析6/6；1298 TS零诊断、server tsc。
+- 实际原权威双访客WebGPU回归1/1，4.5m键盘移动及触屏跳跃，零飞行/战斗控制报文、零页面/HTTP错误；run-dbf9eccdec544ca7b9ee4079ced7806a PASS，证据SHA 942de9334c776ebe6478b94cbbd955c04e8503f53a07b9ce565ff4d2f85cf472，scratch_removed=true。不是正式PvE准入。

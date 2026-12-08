@@ -26,6 +26,7 @@ import { ContainerRegistry } from './assets/registry';
 import { InputBridge } from './player/input';
 import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-device-admission';
 import { createLegacyPilotInput } from './player/legacy-pilot-input';
+import { spaceMissionHud } from './player/space-mission-input';
 import { createFirstShaftWinchInput } from './player/first-shaft-winch-input';
 import { firstShaftWinchAnchors } from './world/first-shaft-winch-intake';
 import {firstFallPoolOwner,firstFallBed,isFirstFallWater,isFirstFallBed,certifyFirstFallBed,idleFirstFallInput} from './world/first-fall-landing';
@@ -69,6 +70,7 @@ const tripLabel=document.getElementById('underground-trip-label');
 const tripProgress=document.getElementById('underground-trip-progress') as HTMLProgressElement|null;
 const shaftWinch = document.getElementById('shaft-winch') as HTMLButtonElement | null;
 const pilotPanel = document.getElementById('legacy-pilot-controls');
+const missionPanel = document.getElementById('space-mission-status');
 
 interface SliceState {
   host: EngineHost;
@@ -1071,6 +1073,15 @@ async function main(): Promise<void> {
           button.hidden=presence.legacyTransportControlOwner?.kind!=='flight';
       }
       if(activePilot)pilotInput.update(input.state.leftStick[0]??0,input.state.leftStick[1]??0);
+      // A mission snapshot can lock locomotion without a mounted combat scene.
+      // Never enable blind pilot input on the old ground/diagnostic camera.
+      // The actual mission scene owner must supply a matching live lease first.
+      if(missionPanel&&frame%6===0){
+        const label=browserAllowsNewSpaceResources()&&!document.hidden&&!params.has('prepare')
+          ?spaceMissionHud(presence.spaceMissionLocked,presence.spaceMissionPresentation,false,false):undefined;
+        missionPanel.hidden=label===undefined;
+        if(missionPanel.textContent!==(label??''))missionPanel.textContent=label??'';
+      }
       const pose = worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
       if (!deviceWasLost && !recoveringAuthority && frame - lastStreamFrame >= 12 && !streamBusy && !pendingTransferDomain) {
         lastStreamFrame = frame;

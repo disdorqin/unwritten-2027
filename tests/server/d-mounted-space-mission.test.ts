@@ -11,6 +11,7 @@ import type {IncomingMessage} from 'node:http';
 import {WebSocket} from 'ws';
 import {FormalPresenceClient,type WebSocketLike} from '../../src/client/engine/network/formal-presence';
 import {createSpaceMissionBridge} from '../../src/client/engine/network/space-mission-bridge';
+import {createSpaceMissionInput,spaceMissionSceneReady,type SpaceMissionSceneLease} from '../../src/client/engine/player/space-mission-input';
 import {createPresenceServer} from '../../src/presence/server';
 import {createAnonymousGuestLedger} from '../../src/presence/anonymous-guest-ledger';
 import {defaultPresenceWorldDomains} from '../../src/presence/world-domain-registry';
@@ -134,17 +135,23 @@ test('actual Node WS and POLL use one 20Hz loop, separate authenticated D22 jour
   // The actual FormalPresence client restores the same authority, rather
   // than a test-only browser-side movement controller.
   ws.close();await once(ws,'close');await wait(()=>server.stats().online===1);
-  const formalSockets:WebSocket[]=[];let granted=false,visible=true;
+  const formalSockets:WebSocket[]=[];let scene:SpaceMissionSceneLease|undefined,visible=true;
   const client=new FormalPresenceClient({name:'D22-formal',origin:base,knownDomains:new Set([domain,'town']),visibility:()=>visible?'visible':'hidden',
-   now:()=>time,allowSpaceMissionControl:()=>granted,
+   now:()=>time,allowSpaceMissionControl:s=>spaceMissionSceneReady(s,scene),
    fetchImpl:async(input,init)=>{const headers=new Headers(init?.headers);headers.set('cookie',a.cookie);return fetch(typeof input==='string'?new URL(input,base):input,{...init,headers});},
    socketFactory:url=>{const s=new WebSocket(url,{headers:{cookie:a.cookie}});formalSockets.push(s);return s as unknown as WebSocketLike;}});
   try{
    client.connect();await wait(()=>client.spaceMissionPresentation!==undefined);assert.equal(client.transportKind,'ws');assert.equal(client.spaceMissionLocked,true);
-   assert.equal(client.controlSpaceMission(pilot),false);granted=true;visible=false;assert.equal(client.controlSpaceMission(pilot),false);visible=true;
+   const controls=createSpaceMissionInput({owner:()=>client.spaceMissionPresentation,scene:()=>scene,allowed:()=>visible,send:i=>client.controlSpaceMission(i),release:()=>client.releaseSpaceMission()});
+   assert.equal(controls.keyDown('Space'),false);assert.equal(client.controlSpaceMission(pilot),false);
+   const accepted=client.spaceMissionPresentation!;
+   // Test fixture only: no actual combat scene lease has been admitted by D host.
+   scene={...accepted,generation:accepted.generation+1,ready:()=>true};assert.equal(controls.keyDown('Space'),false);
+   scene={...accepted,ready:()=>true};visible=false;assert.equal(client.controlSpaceMission(pilot),false);assert.equal(controls.keyDown('Space'),false);visible=true;
    assert.equal((await client.requestWorldDomainTransfer('town')).kind,'rejected');
-   await step(2);assert.ok(client.controlSpaceMission(pilot));await wait(()=>state(a.id).inputSequence===2);await step(2);
-   assert.deepEqual(state(a.id).arena.mission.commands.at(-1)!.pilot,pilot);assert.ok(client.releaseSpaceMission());await wait(()=>state(a.id).inputSequence===3);await step();
+   await step(2);assert.equal(controls.update(),false);assert.ok(controls.keyDown('KeyD'));assert.ok(controls.keyDown('Space'));assert.ok(controls.update());await wait(()=>state(a.id).inputSequence===2);await step(2);
+   assert.deepEqual(state(a.id).arena.mission.commands.at(-1)!.pilot,{move:{x:1,y:0,z:0},turn:zero,fire:true});
+   visible=false;assert.equal(controls.update(),false);await wait(()=>state(a.id).inputSequence===3);await step();visible=true;assert.equal(controls.update(),false);
    assert.deepEqual(state(a.id).arena.mission.commands.at(-1)!.pilot,{move:zero,turn:zero,fire:false});
    client.sample(true,260,256,0,0,true);client.update(.6);assert.deepEqual(ledger.checkpointForPrincipal(a.id)?.foot,foot);
   }finally{client.close();for(const s of formalSockets)s.terminate();}

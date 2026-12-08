@@ -11,7 +11,7 @@ test('D-A02 original mounted policy: two live visitors, keyboard/touch and input
  const errors:string[]=[],httpErrors:string[]=[],pilotFrames:string[]=[];
  for(const p of [pa,pb]){
   p.on('pageerror',e=>errors.push(String(e)));
-  p.on('websocket',ws=>ws.on('framesent',f=>{if(typeof f.payload==='string'&&/"kind":"(?:flight|sky-wing)-action"/.test(f.payload))pilotFrames.push(f.payload);}));
+  p.on('websocket',ws=>ws.on('framesent',f=>{if(typeof f.payload==='string'&&/"kind":"(?:flight|sky-wing|space-mission)-action"/.test(f.payload))pilotFrames.push(f.payload);}));
   p.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))httpErrors.push(r.status()+' '+r.url())});
  }
  const out=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(out,{recursive:true});
@@ -47,6 +47,8 @@ test('D-A02 original mounted policy: two live visitors, keyboard/touch and input
   expect(aa.locked||bb.locked).toBe(false);
   await expect(pa.locator('#legacy-pilot-controls')).toBeHidden();
   await expect(pb.locator('#legacy-pilot-controls')).toBeHidden();
+  await expect(pa.locator('#space-mission-status')).toBeHidden();
+  await expect(pb.locator('#space-mission-status')).toBeHidden();
   await pa.keyboard.press('Digit3');expect(pilotFrames).toEqual([]);
   // Select a short real traversable segment at the server-issued checkpoint.
   // Use actual support and body clearance, never mutate pose to reach it.
