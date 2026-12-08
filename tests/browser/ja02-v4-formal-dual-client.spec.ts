@@ -356,6 +356,8 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
     { east: door[0], north: door[1] - 6 }, // move across the stair frontage while still on clear ground
     { east: inside[0], north: inside[1] }, // ascend the captured treads and cross the real door gap
   ];
+  const q2Clusters = await pageA.evaluate(() => (window as any).__uw4Slice.loader.pinnedQ2Diagnostics);
+  expect(q2Clusters.some((c:any)=>c.staticBatchGroups>0)).toBe(true);
   const tavernLegs = [];
   for (let i = 0; i < route.length; i++) tavernLegs.push(...await walkToPoint(route[i], `Q1 tavern waypoint ${i + 1}`, i < route.length - 1 ? 1 : 0.9));
   const tavernAt = await pageA.evaluate(() => {
@@ -396,7 +398,7 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   await pageA.screenshot({ path: resolve(EVIDENCE, 'client-a-tavern-support.jpg'), type: 'jpeg', quality: 85 });
   await writeFile(resolve(EVIDENCE, 'g1-adjacent-chunk-walk.json'), JSON.stringify({
     verifiedAt: new Date().toISOString(), from: plazaBeforeTavern, target: tavernTarget, outboundLegs: tavernLegs,
-    atTavern: tavernAt, returnLegs, returned: plazaReturned,
+    atTavern: tavernAt, returnLegs, returned: plazaReturned, q2Clusters,
   }, null, 2));
   }
 

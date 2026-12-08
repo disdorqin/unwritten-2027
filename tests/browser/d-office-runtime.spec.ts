@@ -45,6 +45,9 @@ test('original town office: two guests, guide, cellar, mouse pickup, ring deposi
   await b.goto('/?runtime=office&name=DF1鼠石乙',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{try{return (await read(b)).office==='mounted'&&(await read(b)).mouse}catch{return false}},{timeout:60000}).toBe(true);
   await a.bringToFront();evidence.start=await read(a);
+  await expect.poll(()=>a.evaluate(()=>(window as any).__uw4Slice.loader.pinnedQ2Diagnostics.some((x:any)=>x.staticBatchGroups>0)),{timeout:60000}).toBe(true);
+  evidence.q2=await a.evaluate(()=>{const s=(window as any).__uw4Slice;return {clusters:s.loader.pinnedQ2Diagnostics,shader:s.shaderWarmup};});
+  console.log('DF4_Q2_REAL_HOST '+JSON.stringify(evidence.q2));
   const plan=await a.evaluate(goal=>{
    const s=(window as any).__uw4Slice,origin=s.sim.pose;
    const dist=(p:Foot,q:Foot)=>Math.hypot(p.east-q.east,p.north-q.north);

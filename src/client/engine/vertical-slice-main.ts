@@ -264,6 +264,8 @@ async function main(): Promise<void> {
       containers,
       visualDependencies:officeSelection?.visualDependencies??joinedIntake?.selection.visualDependencies??sharedSelection?.visualDependencies,
       worksetBudget:joinedIntake?.budget,
+      // C's reviewed exact-tavern pin: preserves S and falls back to original V.
+      enablePinnedQ2Clusters: !params.has('prepare') && params.get('q2') !== 'off',
       scheduleVisualInstance: (task) => streaming.scheduleFrameTask(task),
       resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
         backendGeneration: host.backend, deviceGeneration }),
