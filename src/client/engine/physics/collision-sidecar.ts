@@ -199,23 +199,26 @@ function prepareSupportColliders(sidecar: CollisionSidecar, instanceId: string, 
   function* builders(){
   for(const {surface,obstacle} of [...(sidecar.surfaces??[]).map(surface=>({surface,obstacle:false})),...(sidecar.obstacles??[]).map(surface=>({surface,obstacle:true}))]) {
     if (!scope.domainId) throw new Error(`exact collision surface requires placement domain: ${instanceId}/${surface.id}`);
+    const local=sidecar.frame.space==='instance-local';
+    if(local){
+      if(!transform)throw new Error('instance-local triangle surface requires instance transform');
+      if(![...transform.position,...transform.scale,...transform.rotation].every(Number.isFinite)
+        ||transform.scale.some(v=>v<=0)||Math.abs(Math.hypot(...transform.rotation)-1)>1e-3)
+        throw new Error('instance-local triangle surface requires finite positive scale and normalized rotation');
+    }
+    const placement=local?transform!:undefined;
     const vertices = surface.vertices.map(([a, b, c]) => {
       const p = sidecar.frame.axes === 'THREE' ? [a, -c, b] as const : [a, b, c] as const;
-      if (sidecar.frame.space === 'world') return p;
-      if (!transform) throw new Error('instance-local triangle surface requires instance transform');
-      if (![...transform.position, ...transform.scale, ...transform.rotation].every(Number.isFinite)
-        || transform.scale.some((v) => v <= 0) || Math.abs(Math.hypot(...transform.rotation) - 1) > 1e-3) {
-        throw new Error('instance-local triangle surface requires finite positive scale and normalized rotation');
-      }
-      const v = [p[0] * transform.scale[0], p[1] * transform.scale[1], p[2] * transform.scale[2]] as const;
-      const [qx, qy, qz, qw] = transform.rotation;
+      if (!placement) return p;
+      const v = [p[0] * placement.scale[0], p[1] * placement.scale[1], p[2] * placement.scale[2]] as const;
+      const [qx, qy, qz, qw] = placement.rotation;
       const tx = 2 * (qy * v[2] - qz * v[1]);
       const ty = 2 * (qz * v[0] - qx * v[2]);
       const tz = 2 * (qx * v[1] - qy * v[0]);
       return [
-        transform.position[0] + v[0] + qw * tx + qy * tz - qz * ty,
-        transform.position[1] + v[1] + qw * ty + qz * tx - qx * tz,
-        transform.position[2] + v[2] + qw * tz + qx * ty - qy * tx,
+        placement.position[0] + v[0] + qw * tx + qy * tz - qz * ty,
+        placement.position[1] + v[1] + qw * ty + qz * tx - qx * tz,
+        placement.position[2] + v[2] + qw * tz + qx * ty - qy * tx,
       ] as const;
     });
     yield (obstacle?beginTriangleObstacleProvider:beginTriangleSurfaceProvider)({
