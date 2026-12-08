@@ -1079,7 +1079,7 @@ async function main(): Promise<void> {
       const endLoading = sampler.beginLoading();
       void (async () => {
         if(preparationId==='d-p01-core-visual'){
-          const result=await prepareClosedSkyCoreVisual(host.app,containers,controller.signal,{backendGeneration:host.backend,deviceGeneration});
+          const result=await prepareClosedSkyCoreVisual(host.app,containers,support,controller.signal,{backendGeneration:host.backend,deviceGeneration});
           const residual=host.app.root.findByName('d-p01-original-core-diagnostic')?1:0;
           state.closedPreparation={status:'prepared',result,residual};return;
         }

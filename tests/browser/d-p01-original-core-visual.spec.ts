@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-test('original sky visual is decoded and drawn by existing host without opening a player domain',async({browser})=>{
+test('original sky pinned V and exact S consumed by existing host without opening a player domain',async({browser})=>{
  test.setTimeout(130000);
  const context=await browser.newContext(),page=await context.newPage(),errors:string[]=[];
  page.on('pageerror',e=>errors.push(String(e)));
@@ -20,6 +20,11 @@ test('original sky visual is decoded and drawn by existing host without opening 
   expect(diagnostic.preparation.status,JSON.stringify(diagnostic)).toBe('prepared');
   expect(diagnostic.preparation.result.diagnostic.pixels).toBeGreaterThanOrEqual(16);
   expect(diagnostic.preparation.result.diagnostic.meshInstances).toBeGreaterThanOrEqual(200);
+  expect(diagnostic.preparation.result.diagnostic.scope).toBe('original-paired-closed-vs');
+  expect(diagnostic.preparation.result.diagnostic.certified.map((p:any)=>p.ready)).toEqual([true,true,true]);
+  expect(diagnostic.preparation.result.diagnostic.rejected.map((p:any)=>p.ready)).toEqual([false,false,false]);
+  expect(diagnostic.preparation.result.diagnostic.wrongDomain).toBe(false);
+  expect(diagnostic.preparation.result.diagnostic.residualSupport).toBe(false);
   expect(diagnostic.preparation.result.entryAllowed).toBe(false);
   expect(diagnostic.preparation.residual).toBe(0);
   expect(diagnostic.sceneRootExists).toBe(false);expect(diagnostic.cameraExists).toBe(false);expect(diagnostic.skyMounted).toBe(0);

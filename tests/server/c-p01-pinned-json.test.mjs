@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {createHash} from 'node:crypto';
-import {createCP01PinnedJson,createCFullPinnedJson,exactPinnedJson,cP01EnvelopeUri,cP01EnvelopeSha} from '../../src/server/c-p01-pinned-json.mjs';
+import {createCP01PinnedJson,createCFullPinnedJson,createOriginalPolicyPinnedJson,exactPinnedJson,cP01EnvelopeUri,cP01EnvelopeSha} from '../../src/server/c-p01-pinned-json.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 test('exact content pin admits LF checkout recovery only when bytes reproduce the frozen SHA',()=>{
  const original=Buffer.from('{"x":1}\n'),crlf=Buffer.from('{"x":1}\r\n');
@@ -9,6 +9,12 @@ test('exact content pin admits LF checkout recovery only when bytes reproduce th
  assert.deepEqual(exactPinnedJson(crlf,sha(crlf),crlf.length),crlf);
  assert.throws(()=>exactPinnedJson(Buffer.from('{"x":2}\r\n'),sha(original),original.length),/pin mismatch/);
  assert.throws(()=>exactPinnedJson(original,sha(original),999),/pin mismatch/);
+});
+test('original sky and return room policies survive CRLF checkout with exact frozen identities',()=>{
+ const f=createOriginalPolicyPinnedJson('assets-source/world-v4/legacy');assert.equal(f.size,2);
+ for(const [name,hash,bytes] of [['sky-core','b284f9bb63b03c0d9c37984ea71075b1b09bfdb2cab89d7da92ae369414ab9d5',39958],['return-room','6b609fc68c0ebffd8e23349134c9f1094d6024d5370ccf69b2ad2a6bf8c16ce8',15245]]){
+  const value=f.get('/vertical-slice/runtime/c-original-'+name+'-policy-r1.json');assert.equal(value.length,bytes);assert.equal(sha(value),hash);assert.equal(JSON.parse(value).entryAllowed,false);
+ }
 });
 test('actual C checkout yields all 70 pinned JSON resources with exact source identity',()=>{
  const files=createCP01PinnedJson('public/models');

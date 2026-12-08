@@ -14,6 +14,23 @@ export function exactPinnedJson(raw,expectedSha,expectedBytes){
   if(matches(lf))return lf;
   throw Error('candidate JSON content pin mismatch');
 }
+/** Exact legacy policies only; no resource or player admission is implied. */
+export function createOriginalPolicyPinnedJson(root){
+  root=realpathSync(root);
+  const files=new Map();
+  for(const [name,hash,bytes] of [
+    ['c-original-sky-core-policy-r1.json','b284f9bb63b03c0d9c37984ea71075b1b09bfdb2cab89d7da92ae369414ab9d5',39958],
+    ['c-original-return-room-policy-r1.json','6b609fc68c0ebffd8e23349134c9f1094d6024d5370ccf69b2ad2a6bf8c16ce8',15245],
+  ]){
+    const path=realpathSync(resolve(root,'runtime',name));
+    if(!path.startsWith(root+sep))throw Error('original policy path escape');
+    const canonical=exactPinnedJson(readFileSync(path),hash,bytes);
+    const p=JSON.parse(canonical);
+    if(p.schemaVersion!==1||p.candidateOnly!==true||p.mountAllowed!==false||p.entryAllowed!==false||p.authority!=='none')throw Error('original policy scope mismatch');
+    files.set('/vertical-slice/runtime/'+name,canonical);
+  }
+  return files;
+}
 export function createCP01PinnedJson(root,includeVerifiedHlod=false){
   root=realpathSync(root);
   const files=new Map();

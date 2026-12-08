@@ -188,3 +188,8 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 - 已核D实际起点 cadcb30e5、origin同SHA、316cf5bae及3a6d7fb70均为祖先，未重复合旧主干；无DevSpace在飞Codex任务，历史未跟踪源/证据保留。收C固定已推2bbd0642a（公共碰撞按消费者取消及实际可步行支撑判据），正常无冲突合并8bd9fe1a0。
 - D唯一Host原自定义legacy JSON fetch未传公共AbortSignal，造成最后消费者取消后真实HTTP可能继续读取。新host-sidecar-fetch.ts保留原相对/绝对路径与HTTP错误行为，向native fetch转交同一signal，读取后拒绝取消代际；完整性固定字节仍由C公共DomainLoader负责，不复制资源管理器。实际localhost HTTP半包取消关闭响应，下一请求可正常读取；预取消不发请求、迟到响应拒绝及路径兼容。三项专项+原实际WS/POLL域事务夹具回归4/4，完整项目TS1247文件0诊断（固定AB PlayCanvas 2.24.3），server tsc PASS。无新真实浏览器入域/资源性能结论，D-A01/A23仍PARTIAL；现有合法入口/全S/authority及实游硬门不降低。
 - 第二工包 D-A01/A22：实际唯一宿主增加目标准备代际所有权验证；隐藏只取消正在准备的工作集，不取消已发送权威事务。迟到lease在写入宿主前检查controller身份、abort、连接恢复、设备/页面及源脚位有效性，失败仅释放该lease。目标未就绪/迟到/源校验异常不发服务端请求，已accepted仍保原源直至精确目标可走。专项与HTTP/真实WS+POLL域事务夹具10/10，完整TS1247文件0诊断，diff check通过。未实测新域浏览器入域；A22部分完成，保持原合法准入与存档门。
+
+## 2026-12-08 D-A03 / A57 原天空核心配对 V/S 实际宿主
+- 恢复21bc77695 clean tracked；无在飞Codex，主干316cf5bae未变。收C稳定38a37baba/e4f834627（原天空六源真实支撑、原返程室策略），无冲突合流。朋友Q1 c71d1549a/Q2 79f11ed6c未获本轮总控冻结，不合整枝。
+- C两份原始固定JSON在Windows checkout多一个CR字节（39959/15246，Git原始39958/15245），直接复验11项9过2个pin失败，几何路线196.884m/47.009m通过。D复用exactPinnedJson在候选服务端对两条精确路径恢复原字节，仅当原SHA和长度同时匹配；不修改C原文件或校验器，拒绝篡改。4/4服务端pin回归、1252文件0诊断及server tsc PASS。C原直接读盘测试仍需C owner适配CRLF。
+- 原候选同一Host的d-p01-core-visual模式加入C源策略真实SupportIndex租约，V/S双pin不变；原实际浏览器WebGPU 279 render/mesh、5694像素，三个脚点(-14,-37,750),(-14,-52,750),(0,34.65,763.8)精确S/body通过；闭星门、中心井口、旧评审return(-14,-250,796)、错域拒绝。实际一游客town rev0，sky未登记/未准入，V/S退出零残留、无额外相机、0页面异常。run-6b6fd3a8fce94a0392378c6f8eb65141 PASS 22.578s，证据SHA b912744aa48db9946538c201ba1f7a3f994e5b03fea56570eaa20115bc641627，1511模块构建5.21s，scratch_removed=true；当前仅原核心V/S配对诊断，不计真实玩家入域、飞行或返程。返程旧review脚点仍不支持；原合法雪翼departure/飞行抵达须真实Host源端资源及原owner、C正式registry与动态门端点。

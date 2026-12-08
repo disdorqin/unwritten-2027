@@ -4,7 +4,7 @@ import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createDP01ClosedPreparation } from '../src/server/d-p01-closed-preparation.mjs';
 import { createDP02ClosedPreparation } from '../src/server/d-p02-closed-preparation.mjs';
-import { createCP01PinnedJson,createCFullPinnedJson } from '../src/server/c-p01-pinned-json.mjs';
+import { createCP01PinnedJson,createCFullPinnedJson,createOriginalPolicyPinnedJson } from '../src/server/c-p01-pinned-json.mjs';
 import { loadFullDoorCatalogue } from '../src/server/c-full-door-catalogue.js';
 import { startPresence } from '../src/presence/start.js';
 import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
@@ -34,6 +34,7 @@ const modelsRoot = prepareEnabled ? await realpath(resolve(projectRoot, 'public/
 const dP01 = prepareEnabled ? createDP01ClosedPreparation(projectRoot) : undefined;
 const dP02 = prepareEnabled ? createDP02ClosedPreparation(projectRoot) : undefined;
 const cP01Json = modelsRoot ? createCP01PinnedJson(modelsRoot,true) : undefined;
+const originalPolicyJson = prepareEnabled ? createOriginalPolicyPinnedJson(assetRoot) : undefined;
 const cFullJson = modelsRoot&&process.env.UW4_CANDIDATE_FULL==='on' ? createCFullPinnedJson(modelsRoot) : undefined;
 // Verify the fixed dynamic leaf identities and their continuous occupancy
 // envelopes before exposing the full closed selection. Still no action grant.
@@ -63,7 +64,7 @@ const server = await startPresence((req, res) => {
     res.writeHead(200, {'content-type':'application/json','cache-control':'no-store','content-length':dP02.bytes.length});
     res.end(req.method === 'HEAD' ? undefined : dP02.bytes);return;
   }
-  const canonical = cFullJson?.get(pathname)??cP01Json?.get(pathname);
+  const canonical = originalPolicyJson?.get(pathname)??cFullJson?.get(pathname)??cP01Json?.get(pathname);
   if (canonical) {
     res.writeHead(200, {'content-type':'application/json', 'cache-control':'no-store', 'content-length':canonical.length});
     res.end(req.method === 'HEAD' ? undefined : canonical);
