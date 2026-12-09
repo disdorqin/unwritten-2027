@@ -293,6 +293,10 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 - D固定9d11f7787回执总819.42178m/单向6669帧1109网络样本，34上/2下拒绝；保存的20上/2下全部用原R2 SHA固定格重新计算及真实createMountedPresenceCablePolicy验证。20上违反原0.85定向坡度；2下真实高差-0.441/-0.439m超过原0.431m wire步上限；原端点最大偏差0.0113614m，不是S错位或网络独有回弹。未保留的14个拒绝坐标不能冒称逐项修完。
 - 公共SupportSurfaceProvider新增可选allowsGroundStep否决口，只有已实际注册的原mounted-ridge centre S采用；按域计数无policy域不做额外索引查询，原步长、跳跃、所有其它支撑和权限原样。纯certifyOriginalRidgeGroundStep对同一R2 field依照原0.20m采样/0.85上坡/0.431 wire step规则，非授权、不产生S；真实楼梯/deck高度差>0.04及原域外交还现有规则。Q1可直接消费此纯函数预检合法旁线（须再测真实原障碍/Node/10Hz wire）；D消费C实际公共口，不改server。22/22记录拒绝一致、实际LocalWalkSim首个非法步不移动、合法原路点通过、域外与退场不误阻；191个双向原N650同足点及山门真Node接口成功，20/20专项回归。原819m路径尚未换线、34/2全程尚未闭，待Q1路面或合法旁线实际交件，禁止标零拒绝。
 
+### 2026-12-09 C2 统一Q2覆盖预热生命周期
+- 消费已固定Q2 cd984bba8 weak coverage与原texture staging，不重写Q2或Host。公共RenderPipeline.warmCoveredMountedDelta(options)复用首次预热锁/abort/真实GPU fence，避免同时调用普通warmShaders覆盖帧标志；warmCoveredFirstTurn全阶段共用原timeoutMs截止（原final full frame在后台停帧可能一直不resolve），最终frame+evidence+drain都能被destroy/owner abort/timeout取消。invalidatePrewarmCoverage在material/pass/quality改变前清掉弱身份覆盖并撤销在飞准备；不自行改画质。26/26结构专项+tsc/diff通过，新增画质变化重预热、互斥、取消恢复和无host tick最终帧超时。非真实GPU耗时结论。
+- D接线：将正式transition现有runCoveredPrewarm(host.app,{...})换为render.warmCoveredMountedDelta({...同一guard/timeout/maxSteps...})；原fallback、旧V/S lease及服务器权限不动。Q2移动质量策略收到后在原pass/quality revision变更前调用render.invalidatePrewarmCoverage()；不新增第二pipeline。D拥有正常入口开关，现prewarm=covered URL限定仍未默认化，须按总令消费Q2真实同Host验收后默认启用。Q1/Q2新远端交件本次fetch仍95756dfaf/cd984bba8，未生成其重型资源或假称已收。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
 
 ### CF1｜云海台山门固定结构（4.0 候选，不开放中央门）
