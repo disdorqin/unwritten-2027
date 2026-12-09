@@ -103,6 +103,9 @@ export interface FormalPresenceOptions {
   /** Domains present in this candidate's indexed world. Server authority still decides transfers. */
   knownDomains?: ReadonlySet<string>;
   candidateMotion?:boolean;
+  /** Revalidate the latest local foot at the actual wire boundary. Undefined
+   * means withhold this sample, including forced interaction publication. */
+  certifyOutgoingFoot?(domain:string,foot:Readonly<PresencePose>):PresencePose|undefined;
   onStatus?(status: PresenceStatus, detail?: string): void;
   onSelfJoin?(info: SelfJoinInfo): void;
   /** Guest-mode server correction (protected actions only). Never fires while clientLed. */
@@ -846,9 +849,12 @@ export class FormalPresenceClient {
     if ((!force && this.remaining > 0) || (!this.poll && (active?.bufferedAmount ?? 0) > maximumBufferedBytes)) return false;
     this.remaining = this.remaining > -interval ? this.remaining + interval : interval;
     const registration = wireDomains.get(this.domain);
-    const wire = registration && worldFootToPresenceLocal(registration, this.local);
-    if (!wire || !Number.isFinite(this.local.yaw)) return false;
-    writePresencePose({ ...wire, yaw: this.local.yaw }, this.seq, this.outgoing);
+    // No collision work for render frames that cannot send. Forced actions
+    // always certify again, before the stationary dedupe or event dispatch.
+    const foot=this.options.certifyOutgoingFoot?this.options.certifyOutgoingFoot(this.domain,this.local):this.local;
+    const wire = foot&&registration&&worldFootToPresenceLocal(registration,foot);
+    if (!wire || !foot || !Number.isFinite(foot.yaw)) return false;
+    writePresencePose({ ...wire, yaw: foot.yaw }, this.seq, this.outgoing);
     const position = this.outgoing.getUint32(2, true);
     const heightYaw = this.outgoing.getUint32(6, true);
     const changed = position !== this.lastPosition || heightYaw !== this.lastHeightYaw;

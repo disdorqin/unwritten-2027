@@ -18,7 +18,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Entity } from 'playcanvas';
 import {
-  FormalPresenceClient, type WebSocketLike, type SelfJoinInfo,
+  FormalPresenceClient, type WebSocketLike, type SelfJoinInfo, type FormalPresenceOptions,
 } from '../../src/client/engine/network/formal-presence';
 import {
   presenceRecordBytes, writePresencePose, visitPresenceSnapshot, pushPresenceSample,
@@ -82,7 +82,7 @@ interface Harness {
   tick(): void;
 }
 
-function harness(options: { wsFail?: boolean; knownDomains?: ReadonlySet<string>;candidateMotion?:boolean } = {}): Harness {
+function harness(options: { wsFail?: boolean; knownDomains?: ReadonlySet<string>;candidateMotion?:boolean;certifyOutgoingFoot?:FormalPresenceOptions['certifyOutgoingFoot'] } = {}): Harness {
   const sockets: FakeSocket[] = [];
   let guestCalls = 0;
   let info: SelfJoinInfo | null = null;
@@ -110,6 +110,7 @@ function harness(options: { wsFail?: boolean; knownDomains?: ReadonlySet<string>
     visibility: () => 'visible',
     knownDomains: options.knownDomains ?? new Set(['town', 'mountain']),
     candidateMotion:options.candidateMotion,
+    certifyOutgoingFoot:options.certifyOutgoingFoot,
     onSelfJoin: i => { info = i; },
     onMotionCorrection: foot => { corrections.push(foot.east); },
     onRejection: r => { rejections.push(r); },
@@ -238,6 +239,26 @@ test('J-A01 pose publish: 10 Hz cadence, stationary dedupe, moving edge', async 
   h.client.close();
 });
 
+test('wire-boundary certification follows 10Hz instead of render cadence and forced actions recheck live S',async()=>{
+ let checked=0,blocked=false;
+ const h=harness({certifyOutgoingFoot:(d,p)=>{assert.equal(d,'town');checked++;return blocked?undefined:{...p,east:p.east+.01}}});
+ h.client.connect();await new Promise(r=>setTimeout(r,0));h.socket.deliver(selfJoin());
+ const poses=()=>h.socket.sent.filter((d):d is ArrayBuffer=>typeof d!=='string');
+ try{
+  for(let i=0;i<600;i++){h.client.sample(true,100+i*.001,180,12,0);h.client.update(1/60);}
+  assert(checked>=99&&checked<=101, String(checked));
+  const before=poses().length,n=checked;
+  blocked=true;h.client.sample(true,101,180,12,0);
+  h.client.update(.1);assert.equal(poses().length,before);assert.equal(checked,n+1);
+  const reject=await h.client.requestWorldDomainTransfer('mountain');
+  assert.equal(reject.kind,'rejected');assert.equal(reject.reason,'source-pose-not-ready');
+  assert.equal(checked,n+2);assert.equal(poses().length,before);
+  blocked=false;h.client.update(.2);
+  const last=new DataView(poses().at(-1)!);assert.equal(last.getUint16(2,true),10101);
+  h.client.sample(true,101,180,12,0,false);const held=checked;h.client.update(.1);assert.equal(checked,held);
+  console.log('D_WIRE_BOUNDARY '+JSON.stringify({renderFrames:600,certifiedSendWindows:n,blockedForcedAction:true,unchanged10Hz:true}));
+ }finally{h.client.close()}
+});
 test('DF4 stationary overnight and orbit refresh only a live private preparation lease', async () => {
   for (const kind of ['overnight','orbit'] as const) {
     const h = await joinedHarness();

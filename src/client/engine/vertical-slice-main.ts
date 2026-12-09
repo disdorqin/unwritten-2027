@@ -598,6 +598,12 @@ async function main(): Promise<void> {
       name: params.get('name') ?? `小镇游客${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`,
       knownDomains: admittedDomains,
       candidateMotion:true,
+      certifyOutgoingFoot:(domain,foot)=>{
+        if(deviceWasLost||recoveringAuthority||document.hidden||domain!==streamedDomain)return;
+        if(!sim.pose.grounded||!worldGroundReady)return {...foot};
+        const exact=domain==='sky'?originalSkyWireFoot(foot,support):domain==='town'&&officeSelection&&loader.getSlot('uw.c.legacy.town-office')?.state==='mounted'?originalOfficeWireFoot(foot,support):undefined;
+        return exact?.original?(exact.foot?{...exact.foot,yaw:foot.yaw}:undefined):{...foot};
+      },
       allowCableRide:(action,line,cabin)=>{const offer=eligibleCableDock();return offer?.action===action&&offer.line===line&&offer.cabin===cabin;},
       // Only a restored, already-accepted pilot can use these controls.
       // No new launch/ride/assembly is admitted before its actual V/S route.
@@ -1371,11 +1377,8 @@ async function main(): Promise<void> {
           !params.has('prepare')&&worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!transportLocked&&!!scope,scope?.roomId);
         state.townEnvironment=townEnvironmentHost.current();
       }
-      const ordinaryGrounded=pose.grounded&&worldGroundReady&&!transportLocked&&!deviceWasLost&&!recoveringAuthority;
-      const exactWire=ordinaryGrounded?(presence.currentDomain==='sky'?originalSkyWireFoot(pose,support):presence.currentDomain==='town'&&officeSelection&&loader.getSlot('uw.c.legacy.town-office')?.state==='mounted'?originalOfficeWireFoot(pose,support):undefined):undefined;
-      const wireFoot=exactWire?.foot??pose;
-      presence.sample(true, wireFoot.east, wireFoot.north, wireFoot.height, pose.yaw,
-        (!exactWire?.original||!!exactWire.foot)&&(worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
+      presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
+        (worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
       winchInput.update();
       presence.update(dt);
       // No per-frame roster copy or entity walk while the published
