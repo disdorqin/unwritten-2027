@@ -4,10 +4,10 @@
   "mountAllowed": false,
   "scope": "Q1 source and route adapter closure at frozen C/D review baselines. Code-wired does not imply accepted production traversal.",
   "revisions": {
-    "q1": "73c5166248e28aa0e5f9107ebadc184b2f19be08",
+    "q1": "31edd7d553b2c62daf4b8316f57af6d506feb941",
     "c": "549bbfb82448dbc7f89fdea31d7fcb05a4656a58",
     "d": "549bbfb82448dbc7f89fdea31d7fcb05a4656a58",
-    "directive": "a75f6425e54cc35520a3f798bbde6d18b70cffe4"
+    "directive": "31edd7d553b2c62daf4b8316f57af6d506feb941"
   },
   "license": {
     "kind": "project-original",
@@ -107,21 +107,21 @@
     },
     "server": {
       "path": "src/presence/server.ts",
-      "blob": "173d5f2037ee9da75e7ef3c3dfd4aec8dbae8c79",
-      "sha256LF": "7a94b4f7aba07dc77f70e83fd56bfd91940107ffc82696faeae0ffa5816dfb32",
-      "line": 649,
+      "blob": "8627005095f7ccb056cbc1b01cb100c043daf85b",
+      "sha256LF": "09d4b45a696c8fed461be5263874835bb8c9c9157ed8b26b8d13b2138e9217ea",
+      "line": 650,
       "needle": "const mountedFlight=flightOptions&&flightLedger&&flightOptions.create({",
       "pinnedBlobs": {
-        "q1": "173d5f2037ee9da75e7ef3c3dfd4aec8dbae8c79",
+        "q1": "8627005095f7ccb056cbc1b01cb100c043daf85b",
         "c": "173d5f2037ee9da75e7ef3c3dfd4aec8dbae8c79",
         "d": "173d5f2037ee9da75e7ef3c3dfd4aec8dbae8c79"
       },
       "pinnedLines": {
-        "q1": 649,
+        "q1": 650,
         "c": 649,
         "d": 649
       },
-      "sameSourceAtCD": true
+      "sameSourceAtCD": false
     },
     "flight": {
       "path": "tools/voxel-tavern/town-blockout/goal-b-mounted-flight-runtime.ts",

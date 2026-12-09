@@ -1012,7 +1012,7 @@
   "components": {
     "currentLedger": {
       "path": "assets-source/world-v4/legacy/q1/q1-current-ledger.json",
-      "sha256": "924288c43a29b259e89ae3c0f0dca856be1f7179fca9ce60491cc072e4cee4cb",
+      "sha256": "6c28cd90029fc322a8982097ffff68e81b8100cee208ef946611e101c5700566",
       "bytes": 55771,
       "encoding": "utf8-lf"
     },
@@ -1030,8 +1030,8 @@
     },
     "finalRoutes": {
       "path": "assets-source/world-v4/legacy/q1/q1-final-routes.json",
-      "sha256": "8664b773ad71bd97eb8d7fa91b76c29f19d3bf5fdf0005083c388584baa4641a",
-      "bytes": 28819,
+      "sha256": "6bd1f247165e36d23ca16677482b0d5436694c85f61d85faffd51abbecbbab1a",
+      "bytes": 28820,
       "encoding": "utf8-lf"
     },
     "northRidgeSourceClosure": {
@@ -1178,6 +1178,12 @@
       "bytes": 70207,
       "encoding": "utf8-lf"
     },
+    "craterRailGrade": {
+      "path": "assets-source/world-v4/legacy/q1/crater/q1-crater-rail-grade.json",
+      "sha256": "d5d1f7308ccf89cc84722aabb2d3cd4574bd92f34fc077862448dc1bc25bf4c2",
+      "bytes": 3966,
+      "encoding": "utf8-lf"
+    },
     "rearArtPackage": {
       "path": "assets-source/world-v4/legacy/q1/rear-art/package.json",
       "sha256": "164e6f76f17d376dfff2f896cce30721414b58d8d8c21bbf7fd0fef26a2bbec4",
@@ -1204,8 +1210,14 @@
     },
     "forestHouseSlope": {
       "path": "assets-source/world-v4/legacy/q1/q1-forest-house-slope.json",
-      "sha256": "f470b926f215273357e9ba22a985e417d59a43b3428e346da35444e9a2da95ba",
-      "bytes": 3784,
+      "sha256": "1ca05e29d703d93ad7131a1ebb4d6ea8d8a1de4941f7e7ae62ecd41098767485",
+      "bytes": 4208,
+      "encoding": "utf8-lf"
+    },
+    "forestHouseSites": {
+      "path": "assets-source/world-v4/legacy/q1/q1-forest-house-sites.json",
+      "sha256": "1f77a8fd4d5ddcc54378b84a389dc9e67e1452835af063a39d1680e2dc04c9b6",
+      "bytes": 2440,
       "encoding": "utf8-lf"
     }
   },
@@ -1278,6 +1290,7 @@
     }
   },
   "pending": [
+    "Q2 verify the built-in forestSlopeHouseRelocations lot against canonical S and recompile the town scope so runtime assets carry the 53rd house",
     "C compile the explicit q1-crater scope (V/S/obstacles/dynamics) and stream it",
     "D mount q1-crater at the ordinary v4-slice entry and certify crater entry/return plus the six activities",
     "Q2 measure the actual 473,066-triangle crater package, not the two legacy GLBs",

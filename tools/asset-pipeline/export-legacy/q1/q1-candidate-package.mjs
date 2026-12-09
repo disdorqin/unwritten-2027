@@ -36,11 +36,13 @@ const files = {
   craterPackage: 'assets-source/world-v4/legacy/q1/crater/q1-crater-package.json',
   craterEnvelope: 'public/models/world-v4/legacy/q1/crater/q1-crater.envelope.json',
   craterRegistry: 'public/models/world-v4/legacy/q1/crater/q1-crater.registry.json',
+  craterRailGrade: 'assets-source/world-v4/legacy/q1/crater/q1-crater-rail-grade.json',
   rearArtPackage: 'assets-source/world-v4/legacy/q1/rear-art/package.json',
   rearArtNearEnvelope: 'public/models/world-v4/legacy/q1/rear-art/south.envelope.json',
   rearArtFarEnvelope: 'public/models/world-v4/legacy/q1/rear-art/south.far.envelope.json',
   worldResourcesIndex: 'assets-source/world-v4/legacy/q1/world-resources/index.json',
   forestHouseSlope: 'assets-source/world-v4/legacy/q1/q1-forest-house-slope.json',
+  forestHouseSites: 'assets-source/world-v4/legacy/q1/q1-forest-house-sites.json',
 };
 function digest(path) {
   const bytes = readFileSync(resolve(root, path));
@@ -101,7 +103,7 @@ const candidate = {
   },
   components: Object.fromEntries(Object.entries(files).map(([key, path]) => [key, digest(path)])),
   visualAssets: Object.fromEntries(Object.entries({ ...geometry.assets, ...underground.assets, ...caveVaultTiger.assets }).map(([key, value]) => [key, digest(value.file)])),
-  pending: ['C compile the explicit q1-crater scope (V/S/obstacles/dynamics) and stream it', 'D mount q1-crater at the ordinary v4-slice entry and certify crater entry/return plus the six activities',
+  pending: ['Q2 verify the built-in forestSlopeHouseRelocations lot against canonical S and recompile the town scope so runtime assets carry the 53rd house', 'C compile the explicit q1-crater scope (V/S/obstacles/dynamics) and stream it', 'D mount q1-crater at the ordinary v4-slice entry and certify crater entry/return plus the six activities',
     'Q2 measure the actual 473,066-triangle crater package, not the two legacy GLBs', 'C actual resource, collision and streaming integration',
     'D native wing handle and existing GoalB owner integration', 'C/D south-road joints and real practice-glide touchdown/return',
     'D authoritative activity, cable and portal integration', 'C/D six-domain traversal and return acceptance'],

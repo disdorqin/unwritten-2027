@@ -8,7 +8,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
 const output = 'assets-source/world-v4/legacy/q1/q1-final-routes.json';
 const dir = 'tools/voxel-tavern/town-blockout/';
-const refs = { q1: '73c516624', c: '549bbfb82', d: '549bbfb82', directive: 'a75f6425e' };
+// q1 is the integrated trunk that now carries the accepted D presence changes
+// (near-motion rotation, guarded full-frame suppression) on top of Q1's fixed
+// package. Repin only after reviewing that the local source equals that trunk;
+// c/d stay at the frozen review baselines where every evidence needle exists.
+const refs = { q1: '31edd7d55', c: '549bbfb82', d: '549bbfb82', directive: '31edd7d55' };
 const read = path => readFileSync(new URL('../../../../' + path, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', windowsHide: true }).trim();
 const hash = text => createHash('sha256').update(text).digest('hex');

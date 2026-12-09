@@ -21,7 +21,9 @@ const textSha = (path) => sha(Buffer.from(text(path)));
 const address = '70:229', id = 'old-town:' + address;
 const grid = createTerrainGrid();
 const group = new Group();
-const result = addDistrictHousing(group, grid, () => false, () => false);
+// Pin the lot back to its original address to measure the raw slope rejection;
+// the production builder relocates it via forestSlopeHouseRelocations.
+const result = addDistrictHousing(group, grid, () => false, () => false, undefined, new Map([[address, [70, 229]]]));
 const site = result.sites.find((s) => s.id === id);
 const rejection = result.rejectedHomes.find((r) => r.id === id);
 const x = 70, n = 229, w = 9.2, d = 8.1;
@@ -61,8 +63,14 @@ const document = {
     dStatus: { path: dStatus, line: 356, statement: '旧 Three 宿主森林住宅 E70/N229 仍由坡度门排除' },
     resolution: 'The current 4.0 grid rejects the house by a measured edge range of ' + orientations[0].range.toFixed(3) + 'm (limit 5.3m). The JX6 receipt cannot be used as current 4.0 build evidence; the slope gate stays unchanged.',
   },
+  legalAlternative: {
+    kind: 'lot-relocation', gateChanged: false,
+    evidence: 'assets-source/world-v4/legacy/q1/q1-forest-house-sites.json',
+    export: 'forestSlopeHouseRelocations (tools/voxel-tavern/town-blockout/district-layout.ts)',
+    activation: 'Built into addDistrictHousing via forestSlopeHouseRelocations; Q2 verifies canonical S and recompiles the town scope.',
+  },
   sources: ['tools/voxel-tavern/town-blockout/terrain.ts', 'tools/voxel-tavern/town-blockout/district-layout.ts'].map((path) => ({ path, sha256LF: textSha(path) })),
-  note: 'No house V/S is emitted because the canonical terrain does not admit a legal foundation. C/D may only revisit this with a real terrain delta and a new gate review.',
+  note: 'The canonical terrain does not admit a foundation at 70:229 itself, so no V/S is emitted there. The gate stays 5.3 m; a separate verified lot relocation (q1-forest-house-sites.json) keeps the same door id on a real flat lot.',
 };
 const bytes = Buffer.from(JSON.stringify(document) + '\n');
 const out = 'assets-source/world-v4/legacy/q1/q1-forest-house-slope.json';

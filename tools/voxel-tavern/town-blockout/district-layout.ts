@@ -62,6 +62,17 @@ const centralRailHouseRelocations: ReadonlyMap<string, readonly [east: number, n
   ['364:207', [368, 207]],
 ]);
 
+// Q1 F-W1 §8: the canonical 4.0 grid rejects old-town:70:229 under the
+// unchanged 5.3 m slope gate (9-edge range 11.313 m). This is a real flat lot
+// 10.77 m east (9-edge range 1.913 m, door portal on the forest path) that the
+// SAME builder accepts with all previously accepted houses unchanged. It is a
+// built-in relocation so the district layout keeps its established 53 houses /
+// 11 forest doors; only the lot position moves. The compiled town scope must be
+// recompiled by Q2 for the runtime assets to reflect it.
+export const forestSlopeHouseRelocations: ReadonlyMap<string, readonly [number, number]> = new Map([
+  ['70:229', [80, 233]],
+]);
+
 // Keys stay tied to the original lot and portal, including the relocated C-06.
 const plazaResidentialCards = new Map<string, CentralResidentialCard>([
   ['200:151', 6], ['262:180', 8], ['264:228', 9], ['253:243', 11], ['221:251', 12],
@@ -97,6 +108,10 @@ export function addDistrictHousing(
   parent: Group, grid: Ground, lampBlocked: (x: number, n: number) => boolean,
   railwayKeepClear: KeepClear = () => false,
   plazaBounds: readonly number[] = layout.plaza.bounds,
+  // Caller-supplied lot relocations. They take precedence over the built-in
+  // district maps and are used by the slope-remediation evidence to pin a lot
+  // back to its original address for a counterfactual measurement.
+  extraRelocations: ReadonlyMap<string, readonly [number, number]> = new Map(),
 ) {
   const [west, south, east, north] = plazaBounds;
   const relocations = phaseThreeBounds.every((edge, i) => edge === plazaBounds[i])
@@ -209,7 +224,8 @@ export function addDistrictHousing(
     for (const [i, [sourceEast, sourceNorth]] of points.entries()) {
       const address = `${sourceEast}:${sourceNorth}`;
       const id = `old-town:${address}`;
-      const relocation = relocations.get(address) ?? centralRailHouseRelocations.get(address);
+      const relocation = extraRelocations.get(address) ?? relocations.get(address)
+        ?? centralRailHouseRelocations.get(address) ?? forestSlopeHouseRelocations.get(address);
       const [x, n] = relocation ?? [sourceEast, sourceNorth];
       const style = styles[i % styles.length];
       const w = 9.2 + (i * 7 % 6) * .96 + (style === 'courtyard' ? 1.5 : 0);
