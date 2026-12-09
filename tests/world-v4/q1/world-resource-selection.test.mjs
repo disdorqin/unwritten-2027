@@ -79,3 +79,48 @@ test('all emitted per-domain registries provide complete unique V/S streams, dep
   }
   assert.equal(all.size, 798);
 });
+
+test('underground scopes carry the exact room, portal and 25-door semantics plus the original entry/return', () => {
+  const index = json(out + 'index.json');
+  const underground = index.scopes.filter(s => s.family === 'underground94');
+  assert.equal(underground.length, 5);
+  assert.deepEqual(underground.map(s => [s.domainId, s.rooms, s.portals, s.doors]), [
+    ['underground/crystal', 5, 2, 0],
+    ['underground/mine', 52, 53, 4],
+    ['underground/mine-2', 23, 20, 0],
+    ['underground/palace', 43, 34, 0],
+    ['underground/warrior-city', 86, 71, 21],
+  ]);
+  const doorSource = json('public/models/world-v4/underground/runtime/c-full-closed-r2.door-states.json');
+  const partition = json('public/models/world-v4/underground/runtime/c-full-closed-r2.partition-v3.json');
+  const emitted = underground.flatMap(s => json(s.envelopePath).doors);
+  assert.equal(emitted.length, 25);
+  assert.deepEqual(new Set(emitted.map(d => d.instanceId)), new Set(doorSource.rows.map(d => d.instanceId)));
+  for (const door of emitted) {
+    assert(door.poses?.open && door.poses?.closed);
+    if (door.proof) assert.equal(door.proof.sourceSha256, door.sourceVisualSha256);
+    assert.equal(door.sourceVisualSha256, doorSource.rows.find(r => r.instanceId === door.instanceId).sourceVisualSha256);
+  }
+  const mine = json(underground.find(s => s.domainId === 'underground/mine').envelopePath);
+  assert.equal(mine.entryReturnSources.length, 2);
+  assert.equal(mine.entryReturnSources[0].kind, 'original-entry');
+  assert.deepEqual(mine.entryReturnSources[0].position, { east: -119, north: 189, height: -90 });
+  assert.equal(mine.entryReturnSources[1].kind, 'original-return-authority');
+  assert.equal(mine.entryReturnSources[1].path, 'src/presence/underground-return-transport.ts');
+  const portalIds = new Set(underground.flatMap(s => json(s.envelopePath).portals.map(p => p.id)));
+  assert.equal(portalIds.size, partition.portals.length - (partition.portals.length - portalIds.size));
+  assert.equal(partition.rooms.length, 209);
+  for (const scope of underground) {
+    const envelope = json(scope.envelopePath);
+    const registry = json(envelope.registryPath);
+    const resources = new Set(envelope.resources.map(r => r.uri));
+    for (const door of envelope.doors) {
+      const leaf = Object.values(registry.sharedAssets).find(a => a.assetId === door.assetId);
+      assert(leaf, 'missing door leaf asset ' + door.assetId);
+      assert(resources.has(leaf.visual.lods[0].uri));
+      assert(resources.has(leaf.collision.uri));
+    }
+    assert(envelope.semanticSources.some(s => s.path.endsWith('partition-v3.json')));
+    assert(envelope.semanticSources.some(s => s.path.endsWith('door-states.json')));
+  }
+});

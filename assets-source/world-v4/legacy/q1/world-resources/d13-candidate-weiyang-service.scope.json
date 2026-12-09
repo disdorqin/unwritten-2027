@@ -40,7 +40,10 @@
     "chunks": 22,
     "instances": 328,
     "assets": 65,
-    "resources": 167
+    "resources": 167,
+    "rooms": 0,
+    "portals": 0,
+    "doors": 0
   },
   "resources": [
     {
@@ -2512,6 +2515,7 @@
   ],
   "rooms": [],
   "portals": [],
+  "doors": [],
   "stationRooms": {
     "bunk-reserve": {
       "instances": [
