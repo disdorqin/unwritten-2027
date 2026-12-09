@@ -41,6 +41,24 @@ export interface InputBridgeOptions {
   stickFeedback?: HTMLElement | null;
 }
 
+/** A live thumb belongs to the previous screen's coordinates. Never treat a desktop resize as rotation. */
+export function releaseOnTouchRotation(release: () => void): () => void {
+  const orient = window.screen?.orientation;
+  const modern = !!orient?.addEventListener;
+  const target: EventTarget = modern ? orient : window;
+  const event = modern ? 'change' : 'orientationchange';
+  const angle = () => modern ? orient.angle : window.orientation;
+  let previous = angle();
+  const onChange = () => {
+    const next = angle();
+    if (next !== undefined && next === previous) return;
+    previous = next;
+    if (window.matchMedia('(any-pointer: coarse)').matches) release();
+  };
+  target.addEventListener(event, onChange);
+  return () => target.removeEventListener(event, onChange);
+}
+
 export class InputBridge {
   readonly state: PlayerInputState = {
     mouse: [0, 0], leftStick: [0, 0], rightStick: [0, 0],

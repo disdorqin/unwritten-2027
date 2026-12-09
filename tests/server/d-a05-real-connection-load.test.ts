@@ -10,14 +10,15 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {monitorEventLoopDelay} from 'node:perf_hooks';
 import {WebSocket} from 'ws';
 import {startPresence} from '../../src/presence/start';
+import {isolatedAuthority} from './helpers/d-a05-isolated-authority';
 import {createGoalBMountedPolicy} from '../../tools/voxel-tavern/town-blockout/goal-b-mounted-policy';
 import {FormalPresenceClient,type SelfJoinInfo,type WebSocketLike} from '../../src/client/engine/network/formal-presence';
 import {MAX_SESSIONS,MAX_VISIBLE,RECORD_BYTES} from '../../src/presence/protocol';
 import {candidateFootPrefix,readCandidateFoot,candidateNearMask,candidateNearLimit} from '../../src/presence/candidate-motion-wire';
 const percentile=(a:number[],p:number)=>a.length?[...a].sort((x,y)=>x-y)[Math.min(a.length-1,Math.floor(a.length*p))]!:null;
-async function until<T>(f:()=>T|undefined,ms=20000):Promise<T>{
+async function until<T>(f:()=>T|undefined|Promise<T|undefined>,ms=20000):Promise<T>{
  const end=performance.now()+ms;
- while(performance.now()<end){const v=f();if(v!==undefined)return v;await delay(30);}
+ while(performance.now()<end){const v=await f();if(v!==undefined)return v;await delay(30);}
  throw Error('real connection load timeout');
 }
 test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconnect',{timeout:235000},async()=>{
@@ -33,23 +34,36 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
   PRESENCE_GUEST_LEDGER_DIR:dir,TOWN_NIGHT_BEACON_RECEIPT:join(dir,'beacon.json'),
   TOWN_WEATHER_WARNING_RECEIPT:join(dir,'weather.json'),PRESENCE_CLIENT_LED_MOTION:'1',PRESENCE_CANDIDATE_MOTION:optimized?'on':'off',PRESENCE_TIERS:JSON.stringify(tiers)};
  const before=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));Object.assign(process.env,env);
- let server:Awaited<ReturnType<typeof startPresence>>|undefined,pump:ReturnType<typeof setInterval>|undefined;
+ let local:Awaited<ReturnType<typeof startPresence>>|undefined,remote:ReturnType<typeof isolatedAuthority>|undefined;
+ const serverStats=()=>remote?remote.stats():local!.stats();
+ let pump:ReturnType<typeof setInterval>|undefined;
  const sockets:WebSocket[]=[];
  const errors:string[]=[];
  type G={client:FormalPresenceClient;poll:boolean;info?:SelfJoinInfo;cookie:string;connectedAt?:number;joinMs?:number;
   sent:number;accepted:number;snapshots:number;snapshotBytes:number;lastSnapshot?:number;gaps:number[];pollMs:number[];
   maxActors:number;maxSnapshotRecords:number;active:boolean;lastZodiacAt?:number;zodiacGaps:number[];nearFrames:number;nearRecords:number;fullFrames:number;nearActorGaps:number[];actorTimes:Map<number,number>};
  const guests:G[]=[];
+ // Source-to-observer delivery and source cadence are distinct from the
+ // historical inter-update gap. Match the original sender and 16-bit seq;
+ // never count a fabricated heartbeat, unmatched sample or POLL sender.
+ const wsSent=new Map<number,Map<number,number>>(),lastWsSent=new Map<number,number>();
+ const sourceGap:number[]=[],wsDelivery:number[]=[],wsEchoRtt:number[]=[];
  // Count delivered application text separately from binary snapshots; do not
  // conflate this with server egress (queued POLL replacements and time windows).
  const textTraffic=new Map<string,{frames:number;bytes:number}>();
  const loop=monitorEventLoopDelay({resolution:20});
  const observe=(g:G,b:Buffer)=>{
-  if(optimized&&b[0]===candidateFootPrefix){if(g.poll||!readCandidateFoot(b))errors.push('invalid compact foot');else g.accepted++;return;}
+  if(optimized&&b[0]===candidateFootPrefix){const foot=readCandidateFoot(b);
+   if(g.poll||!foot)errors.push('invalid compact foot');else {g.accepted++;
+    const sent=wsSent.get(foot.record.id)?.get(foot.record.seq);if(sent!==undefined)wsEchoRtt.push(performance.now()-sent);}
+   return;}
   const near=optimized&&(b[0]&candidateNearMask)!==0,count=near?b[0]&0x7f:b[0];
   if(b.length!==1+count!*RECORD_BYTES||near&&(g.poll||count>candidateNearLimit)){errors.push('invalid snapshot frame');return;}
   const now=performance.now();
-  if(near){g.nearFrames++;g.nearRecords+=count;for(let i=0;i<count;i++){const id=b.readUInt16LE(1+i*RECORD_BYTES),at=g.actorTimes.get(id);if(at!==undefined)g.nearActorGaps.push(now-at);g.actorTimes.set(id,now);}}
+  if(near){g.nearFrames++;g.nearRecords+=count;for(let i=0;i<count;i++){const id=b.readUInt16LE(1+i*RECORD_BYTES),at=g.actorTimes.get(id);
+    const sent=wsSent.get(id)?.get(b.readUInt16LE(11+i*RECORD_BYTES));
+    if(sent!==undefined)wsDelivery.push(now-sent);
+    if(at!==undefined)g.nearActorGaps.push(now-at);g.actorTimes.set(id,now);}}
   else {g.fullFrames++;for(let i=0;i<count;i++)g.actorTimes.set(b.readUInt16LE(1+i*RECORD_BYTES),now);}if(g.lastSnapshot!==undefined)g.gaps.push(now-g.lastSnapshot);
   g.lastSnapshot=now;g.snapshots++;g.snapshotBytes+=b.length;
   g.maxSnapshotRecords=Math.max(g.maxSnapshotRecords,count!);
@@ -64,8 +78,9 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
   catch{errors.push('malformed server text');}
  };
  try{
-  server=await startPresence(undefined,0,{createCablePolicy:context=>createGoalBMountedPolicy(context)});
-  const origin='http://127.0.0.1:'+server.address().port;
+  if(process.env.D_A05_SPLIT_AUTHORITY==='on')remote=isolatedAuthority();
+  else local=await startPresence(undefined,0,{createCablePolicy:context=>createGoalBMountedPolicy(context)});
+  const origin='http://127.0.0.1:'+(remote?await remote.port():local!.address().port);
   function add(i:number){
    const poll=i%8===1,created=performance.now();
    const g:G={client:null as unknown as FormalPresenceClient,poll,cookie:'',sent:0,accepted:0,snapshots:0,snapshotBytes:0,gaps:[],pollMs:[],maxActors:0,maxSnapshotRecords:0,active:true,zodiacGaps:[],nearFrames:0,nearRecords:0,fullFrames:0,nearActorGaps:[],actorTimes:new Map()};
@@ -91,6 +106,9 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
      const send=ws.send.bind(ws);
      ws.send=((d:any,...args:any[])=>{if(typeof d!=='string'){
        const b=Buffer.from(d instanceof ArrayBuffer?new Uint8Array(d):d);if(b.length!==12)errors.push('WS input not 12B');g.sent++;
+       if(b.length===RECORD_BYTES&&g.info){const id=g.info.id,seq=b.readUInt16LE(10),at=performance.now(),old=lastWsSent.get(id);
+        if(old!==undefined)sourceGap.push(at-old);lastWsSent.set(id,at);
+        let ring=wsSent.get(id);if(!ring)wsSent.set(id,ring=new Map());ring.delete((seq-64)&65535);ring.set(seq,at);}
       }return send(d,...args as []);}) as typeof ws.send;
      ws.on('message',(d,binary)=>{const b=Array.isArray(d)?Buffer.concat(d):Buffer.from(d as any);if(binary)observe(g,b);else observeText(g,b.toString());});
      return ws as unknown as WebSocketLike;
@@ -116,21 +134,22 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
   for(const target of [2,8,16,64]){
    while(guests.length<target){const start=guests.length;for(let i=start;i<Math.min(start+8,target);i++)add(i);
     await until(()=>guests.slice(start).every(g=>g.info&&g.info.persistentGuest&&g.info.clientLedGuestMotion)?true:undefined,30000);}
-   await until(()=>server!.stats().online===target?true:undefined);
+   await until(async()=>(await serverStats()).online===target?true:undefined);
    await until(()=>guests.every(g=>g.accepted>0&&g.snapshots>0&&g.client.remoteActors().length>0)?true:undefined,20000);
    assert.equal(new Set(guests.map(g=>g.client.id)).size,target);
    assert(guests.every(g=>g.info?.worldDomain==='town'&&g.info?.worldRevision===0&&g.cookie));
    const start=performance.now(),duration=target===64?fullDuration:4000;
+   const deliveryAt=wsDelivery.length,sourceAt=sourceGap.length,echoAt=wsEchoRtt.length;
    const priorText=new Map([...textTraffic].map(([k,v])=>[k,{...v}]));
    const prior=guests.map(g=>({sent:g.sent,accepted:g.accepted,snapshots:g.snapshots,bytes:g.snapshotBytes,gaps:g.gaps.length,pollMs:g.pollMs.length,zodiacGaps:g.zodiacGaps.length,nearFrames:g.nearFrames,nearRecords:g.nearRecords,fullFrames:g.fullFrames,nearActorGaps:g.nearActorGaps.length}));
-   loop.reset();loop.enable();
+   await remote?.begin();loop.reset();loop.enable();
    const egress:number[]=[],memory:number[]=[],tiersSeen=new Set<number>();
    while(performance.now()-start<duration){
     await delay(500);
-    const s=server.stats();assert.equal(s.online,target);
+    const s=await serverStats();assert.equal(s.online,target);
     egress.push(s.egressBytesPerSecond);tiersSeen.add(s.tier);memory.push(process.memoryUsage().rss);
    }
-   loop.disable();
+   loop.disable();const isolated=await remote?.end();
    const diffs=guests.map((g,i)=>({sent:g.sent-prior[i]!.sent,accepted:g.accepted-prior[i]!.accepted,snapshots:g.snapshots-prior[i]!.snapshots,bytes:g.snapshotBytes-prior[i]!.bytes,
      gaps:g.gaps.slice(prior[i]!.gaps),pollMs:g.pollMs.slice(prior[i]!.pollMs),zodiacGaps:g.zodiacGaps.slice(prior[i]!.zodiacGaps),nearFrames:g.nearFrames-prior[i]!.nearFrames,nearRecords:g.nearRecords-prior[i]!.nearRecords,fullFrames:g.fullFrames-prior[i]!.fullFrames,nearActorGaps:g.nearActorGaps.slice(prior[i]!.nearActorGaps)}));
    assert(diffs.every(d=>d.sent>0&&d.accepted>0&&d.snapshots>0));
@@ -139,11 +158,14 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
    const result={online:target,ws:guests.filter(g=>!g.poll).length,poll:guests.filter(g=>g.poll).length,durationMs:performance.now()-start,
     tiersSeen:[...tiersSeen],sent12B:sum('sent'),acceptedPoseEchoes:sum('accepted'),snapshots:sum('snapshots'),snapshotBytes:sum('bytes'),
     nearFrames:diffs.reduce((n,d)=>n+d.nearFrames,0),nearRecords:diffs.reduce((n,d)=>n+d.nearRecords,0),fullFrames:diffs.reduce((n,d)=>n+d.fullFrames,0),nearActorGapP95Ms:percentile(diffs.flatMap(d=>d.nearActorGaps),.95),
+    wsInputGapP95Ms:percentile(sourceGap.slice(sourceAt),.95),wsToNearObserverP95Ms:percentile(wsDelivery.slice(deliveryAt),.95),matchedNearWsRecords:wsDelivery.length-deliveryAt,
+    wsAcceptedEchoRttP95Ms:percentile(wsEchoRtt.slice(echoAt),.95),
     wsSnapshotGapP95Ms:percentile(diffs.flatMap((d,i)=>guests[i]!.poll?[]:d.gaps),.95),
     pollSnapshotGapP95Ms:percentile(diffs.flatMap((d,i)=>guests[i]!.poll?d.gaps:[]),.95),
     pollHttpHeadersP95Ms:percentile(diffs.flatMap(d=>d.pollMs),.95),
     serverEgressP95BytesPerSecond:percentile(egress,.95),serverEgressMaxBytesPerSecond:Math.max(...egress),
-    combinedNodeEventLoopP95Ms:loop.percentile(95)/1e6,combinedNodeRssMaxMiB:Math.max(...memory)/1024**2,
+    combinedNodeEventLoopP95Ms:remote?null:loop.percentile(95)/1e6,combinedNodeRssMaxMiB:remote?null:Math.max(...memory)/1024**2,
+    ...(isolated?{serverProcess:isolated,clientProcessLoopP95Ms:loop.percentile(95)/1e6}:{}),
     maxVisibleActors:Math.max(...guests.map(g=>g.maxActors)),maxSnapshotRecords:Math.max(...guests.map(g=>g.maxSnapshotRecords)),
     zodiacGapP95Ms:percentile(diffs.flatMap(d=>d.zodiacGaps),.95),zodiacGapMaxMs:Math.max(0,...diffs.flatMap(d=>d.zodiacGaps)),
     deliveredTextByKind:[...textTraffic].map(([kind,v])=>({kind,frames:v.frames-(priorText.get(kind)?.frames??0),bytes:v.bytes-(priorText.get(kind)?.bytes??0)})).filter(r=>r.frames>0).sort((a,b)=>b.bytes-a.bytes)};
@@ -159,9 +181,9 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
    ws.on('error',()=>{});
    setTimeout(()=>reject(Error('capacity check timeout')),5000).unref();
   });
-  assert.equal(over,503);assert.equal(server.stats().online,MAX_SESSIONS);
+  assert.equal(over,503);assert.equal((await serverStats()).online,MAX_SESSIONS);
   const gone=guests.at(-1)!;gone.active=false;gone.client.close();
-  await until(()=>server!.stats().online===63?true:undefined);
+  await until(async()=>(await serverStats()).online===63?true:undefined);
   const a=guests[0]!,cookie=a.cookie,oldInfo=a.info,oldId=a.client.id;
   a.client.recoverAuthority();
   // Durable recovery can deliberately rejoin on POLL before another WS join.
@@ -170,16 +192,16 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
     (a.client.currentStatus==='connected'||a.client.currentStatus==='polling')?true:undefined,20000);
   assert.equal(a.client.id,oldId);assert.equal(a.cookie,cookie);
   assert.equal(a.info!.worldDomain,'town');assert(a.info!.restoredWorldFoot);
-  await until(()=>server!.stats().online===63?true:undefined);
+  await until(async()=>(await serverStats()).online===63?true:undefined);
   assert.deepEqual(errors,[]);
-  if(optimized)assert(stages.at(-1).nearFrames>0&&server.stats().candidateFootFrames>0,'candidate wire not exercised');
-  const report={stages,optimized,wire:server.stats(),requestedFullDurationMs:fullDuration,tiers,capacity65Http:over,recoveredPersistentGuest:true,recoveryTransport:a.client.transportKind,afterReconnect:server.stats().online,
-    localhost:true,actualMountedPolicy:true,syntheticClients:true,realBrowsers:0,serverOnlyCpu:null,errors};
+  if(optimized)assert(stages.at(-1).nearFrames>0&&(await serverStats()).candidateFootFrames>0,'candidate wire not exercised');
+  const report={stages,optimized,wire:await serverStats(),requestedFullDurationMs:fullDuration,tiers,capacity65Http:over,recoveredPersistentGuest:true,recoveryTransport:a.client.transportKind,afterReconnect:(await serverStats()).online,
+    localhost:true,actualMountedPolicy:true,syntheticClients:true,realBrowsers:0,serverOnlyCpu:remote?stages.at(-1).serverProcess.cpuOneCorePercent:null,errors};
   if(evidenceDir)await writeFile(join(evidenceDir,'d-a05-real-connection-load.json'),JSON.stringify(report,null,2));
   console.log('D_A05_REAL_LOAD '+JSON.stringify(report));
  }finally{
   if(pump)clearInterval(pump);loop.disable();for(const g of guests)g.client.close();
-  for(const s of sockets)s.terminate();await server?.close();
+  for(const s of sockets)s.terminate();await local?.close();await remote?.close();
   for(const [k,v] of Object.entries(before)){if(v===undefined)delete process.env[k];else process.env[k]=v;}
   await rm(dir,{recursive:true,force:true});
  }

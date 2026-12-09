@@ -106,15 +106,15 @@ export class LocalWalkSim {
       if(authored!==undefined)return authored===null?undefined:authored;
     }
     let best: number | undefined;
-    const probe = (e: number, n: number) => {
-      const hit = this.support.query({ east: e, north: n, heightH: probeH, maxDrop, domainId: this.domainId });
+    const probe = (e: number, n: number, rim = false) => {
+      const hit = this.support.query({ east: e, north: n, heightH: probeH, maxDrop, domainId: this.domainId, rim });
       if (hit && (best === undefined || hit.topH > best)) best = hit.topH;
     };
     probe(east, north);
-    probe(east - BODY_RADIUS, north);
-    probe(east + BODY_RADIUS, north);
-    probe(east, north - BODY_RADIUS);
-    probe(east, north + BODY_RADIUS);
+    probe(east - BODY_RADIUS, north, true);
+    probe(east + BODY_RADIUS, north, true);
+    probe(east, north - BODY_RADIUS, true);
+    probe(east, north + BODY_RADIUS, true);
     // The circular body can touch a rotated tread between the four cardinal
     // probes. Use the exact same authored polygon contact as the blocker.
     const contact = this.support.queryWalkableContact({ east, north, radius: BODY_RADIUS,

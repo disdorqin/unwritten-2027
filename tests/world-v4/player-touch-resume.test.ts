@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { InputBridge } from '../../src/client/engine/player/input';
+import {createFirstShaftWinchInput} from '../../src/client/engine/player/first-shaft-winch-input';
+import { InputBridge, releaseOnTouchRotation } from '../../src/client/engine/player/input';
 
 // Real PlayCanvas 2.24.3 input sources; no renderer or simulated character pose.
 test('a hidden page discards both live touch identities, pending drag and jump; only fresh gestures survive', () => {
@@ -37,4 +38,22 @@ test('a hidden page discards both live touch identities, pending drag and jump; 
   } finally {
     input.destroy(); Reflect.deleteProperty(globalThis,'document'); Reflect.deleteProperty(globalThis,'window');
   }
+});
+
+test('legacy touch orientation releases a held winch once; resizing or rotating a fine-pointer screen does not', () => {
+  let coarse=true,releases=0;
+  const win=Object.assign(new EventTarget(),{orientation:0,matchMedia:()=>({matches:coarse})});
+  Object.assign(globalThis,{window:win});
+  const point={east:0,north:0,height:0,yaw:0};
+  const hold=createFirstShaftWinchInput({offer:()=>({sourceFoot:point,handle:point,revision:0,busy:false,turns:0}),
+    send:()=>true,release:()=>{++releases;return true},now:()=>100});
+  const off=releaseOnTouchRotation(()=>hold.stop());
+  try {
+    assert(hold.begin());
+    win.dispatchEvent(new Event('resize'));assert(hold.active());
+    win.orientation=90;win.dispatchEvent(new Event('orientationchange'));assert(!hold.active());assert.equal(releases,1);
+    assert(hold.begin());win.dispatchEvent(new Event('orientationchange'));assert(hold.active());
+    coarse=false;win.orientation=180;win.dispatchEvent(new Event('orientationchange'));assert(hold.active());
+    off();coarse=true;win.orientation=0;win.dispatchEvent(new Event('orientationchange'));assert(hold.active());
+  } finally {off();Reflect.deleteProperty(globalThis,'window')}
 });

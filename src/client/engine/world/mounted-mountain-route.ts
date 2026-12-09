@@ -51,7 +51,7 @@ export async function loadMountedMountainRoute(options:Parameters<typeof loadOri
    if(domain==='town'&&t.scope.south>a31OutdoorMountainNorth||domain==='mountain'&&t.scope.north<a31OutdoorMountainNorth)continue;
    const id='front-r2/'+domain+'/'+t.id,assetId=id+'.terrain',instanceId=id+'.ground';
    const s=front.support.createProvider(id,t.scope);
-   surfaces.set(id,{...s,id:'ridge-s:'+id,domainId:domain,instanceId});
+   surfaces.set(id,{...s,centreFootOnly:true,id:'ridge-s:'+id,domainId:domain,instanceId});
    chunks.push({chunkId:id,domainId:domain,bounds:t.bounds,
     assets:[{assetId,kind:'fixed-static',revision:t.lods[0].sha256,visual:{materialFamily:'original-front-ridge',lods:t.lods.map(l=>({...l,byteLength:l.bytes}))},
       collision:{uri:'source-grid://'+id,supportRequired:true}}],

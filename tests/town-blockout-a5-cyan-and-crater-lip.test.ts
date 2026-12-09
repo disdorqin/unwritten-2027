@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Matrix4, type InstancedMesh, type Mesh } from 'three';
+import { Matrix4, MeshStandardMaterial, ShaderLib, UniformsUtils, type InstancedMesh, type Mesh } from 'three';
 import { createTerrainGrid, worldBounds } from '../tools/voxel-tavern/town-blockout/terrain';
 import { mountWestCraterRoad } from '../tools/voxel-tavern/town-blockout/town-za22-crater-road';
 
@@ -63,11 +63,13 @@ test('A-5: B-01 lip feather matches west carrier snow at outer ring without mesh
 
 test('A-5: roughness gradient is installed on original StandardMaterial, no extra bowl draws',()=>{
   const bowl=west.group.getObjectByName('meteor-crater-walk-mesh') as Mesh;
-  const m=bowl.material as unknown as {onBeforeCompile:(s:{vertexShader:string;fragmentShader:string})=>void};
-  const shader={vertexShader:'#include <common>\n#include <begin_vertex>',
-    fragmentShader:'#include <common>\n#include <roughnessmap_fragment>'};
-  m.onBeforeCompile(shader);
-  assert.ok(shader.vertexShader.includes('aCraterSnowFeather'));
+  const m=bowl.material;
+  assert.ok(m instanceof MeshStandardMaterial);
+  const shader={...ShaderLib.standard,uniforms:UniformsUtils.clone(ShaderLib.standard.uniforms)};
+  Reflect.apply(m.onBeforeCompile,m,[shader]);
+  assert.equal(shader.uniforms.uBR30Relief?.value,1);
+  assert.ok(shader.vertexShader.includes('vCraterSnowFeather = aCraterSnowFeather;'));
+  assert.ok(shader.fragmentShader.includes('uniform float uBR30Relief;'));
   assert.ok(shader.fragmentShader.includes('roughnessFactor = mix(roughnessFactor, 0.97, vCraterSnowFeather);'));
   const meshes:Mesh[]=[];
   west.group.traverse(node=>{if((node as Mesh).isMesh&&node.name==='meteor-crater-walk-mesh')meshes.push(node as Mesh);});

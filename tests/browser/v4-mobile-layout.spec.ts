@@ -102,17 +102,19 @@ test('mobile presents one contextual action and the real hold progress without d
   }finally{await context.close()}
 });
 
-test('real touch moves forward, looks without drift, and discards the old fingers on blur', async ({browser})=>{
+test('real touch moves forward, looks without drift, and discards old fingers on blur or rotation', async ({browser})=>{
   const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
   try {
     const page=await context.newPage();
     await page.setContent(haveNoGameCode(await readFile('v4-slice.html','utf8')));
     const {build}=await import('esbuild');
     const bundled=await build({stdin:{contents:`
-      import {InputBridge} from './src/client/engine/player/input';
+      import {InputBridge,releaseOnTouchRotation} from './src/client/engine/player/input';
       const input=new InputBridge({canvas:document.getElementById('app-canvas'),stickFeedback:document.getElementById('touch-stick-feedback')});
       const resume=()=>input.resumeFromUserGesture();
       document.getElementById('app-canvas').addEventListener('pointerdown',resume,true);
+      window.rotationReleases=0;
+      releaseOnTouchRotation(()=>{++window.rotationReleases;input.release()});
       window.resumeTownInput=resume;
       window.readTownInput=()=>{input.update();return input.state};
     `,resolveDir:process.cwd(),loader:'js'},bundle:true,write:false,platform:'browser'});
@@ -149,6 +151,19 @@ test('real touch moves forward, looks without drift, and discards the old finger
     await touch('touchMove',[{...up,id:3,y:550}]);
     await page.waitForFunction(()=>(window as any).readTownInput().leftStick[1]>.4);
     expect((await read()).leftStick[1]).toBeGreaterThan(.4);
+    // Android Chromium can maintain a live pointer ID across rotation, without a pointercancel.
+    await tap.send('Emulation.setDeviceMetricsOverride',{width:844,height:390,screenWidth:844,screenHeight:390,
+      deviceScaleFactor:1,mobile:true,screenOrientation:{type:'landscapePrimary',angle:90}});
+    await page.waitForFunction(()=>(window as any).rotationReleases===1);
+    await page.evaluate(()=>screen.orientation.dispatchEvent(new Event('change')));
+    expect(await page.evaluate(()=>(window as any).rotationReleases)).toBe(1);
+    await touch('touchMove',[{x:110,y:200,id:3}]);
+    expect((await read()).active).toBe(false);
+    expect(Math.hypot(...(await read()).leftStick)).toBe(0);
+    await touch('touchEnd',[]);
+    await touch('touchStart',[{x:110,y:280,id:4}]);
+    await touch('touchMove',[{x:110,y:210,id:4}]);
+    await page.waitForFunction(()=>(window as any).readTownInput().leftStick[1]>.4);
     await touch('touchEnd',[]);
     await expect(page.locator('#touch-stick-feedback')).toBeHidden();
     const released=await read();

@@ -23,7 +23,7 @@ import { SupportIndex } from './physics/support';
 import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision, LEGACY_TOWN_TERRAIN_SOURCES, prepareLegacyTownTerrainSamples } from './physics/legacy-town-terrain';
 import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-terrain';
 import { ContainerRegistry } from './assets/registry';
-import { InputBridge } from './player/input';
+import { InputBridge, releaseOnTouchRotation } from './player/input';
 import { createPilotHud, createSceneInteractionHud } from './player/scene-interaction-hud';
 import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-device-admission';
 import { createLegacyPilotInput } from './player/legacy-pilot-input';
@@ -758,6 +758,7 @@ async function main(): Promise<void> {
       const wasArmed=pilotInput.armed();pilotInput.disarm();
       if(!wasArmed)presence.releaseLegacyTransport();
     };
+    host.deferCleanup(releaseOnTouchRotation(() => { input.release(); releaseProtectedControls(); }));
     const onProtectedVisibility = () => { if (document.hidden) releaseProtectedControls(); };
     const onProtectedEscape = (e: KeyboardEvent) => { if (e.key === 'Escape') releaseProtectedControls(); };
     window.addEventListener('blur', releaseProtectedControls);

@@ -24,6 +24,8 @@ export interface SurfaceSample {
 /** Exact/analytic S surface. Its sampler must be backed by a reviewed source,
  * not a visual AABB or a coarse horizontal tile approximation. */
 export interface SupportSurfaceProvider {
+  /** Continuous source terrain whose authoritative foot is sampled at its centre, not the capsule rim. */
+  centreFootOnly?: true;
   id: string;
   domainId: string;
   chunkId?: string;
@@ -275,6 +277,8 @@ export interface SupportCollider {
 export type Point2 = readonly [east: number, north: number];
 
 export interface SupportQuery {
+  /** Capsule rim probe: centre-owned terrain must not create a false support here. */
+  rim?: boolean;
   east: number;
   north: number;
   /** Current foot height in H metres. */
@@ -506,7 +510,7 @@ export class SupportIndex {
     }
     for (const ref of this.surfaceIndex.queryRadius(q.east, q.north, 0)) {
       const surface = this.surfaceIndex.value(ref.id);
-      if (!surface || (q.domainId && q.domainId !== surface.domainId)
+      if (!surface || (q.rim && surface.centreFootOnly) || (q.domainId && q.domainId !== surface.domainId)
         || (q.roomId && q.roomId !== surface.roomId) || (q.layerId && q.layerId !== surface.layerId)
         || (surface.polygon && !pointInPolygon(q.east, q.north, surface.polygon))) continue;
       const sample = surface.sample(q.east, q.north);
