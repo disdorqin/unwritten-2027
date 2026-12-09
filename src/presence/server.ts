@@ -2490,7 +2490,10 @@ export async function createPresenceServer(options: Options = {}) {
     if(passportGuest)peer.passportProfileKey=passportGuest.profileKey;
     const joinedAt = wallNow();
     peer.joinedAt = joinedAt;
-    peer.guestCheckpointAt = now();
+    // Bound the first periodic checkpoint to at most five seconds, but
+    // spread simultaneous joins over the existing 64-client capacity.
+    // Later checkpoints and graceful-disconnect flush retain original semantics.
+    peer.guestCheckpointAt = now()-Math.floor(((peer.id-1)%64)*5000/64);
     if (joinedAt < ceremonyEndAt) ceremonyWaiting.add(peer);
     online++;
     connLog(peer.transport, peer.id, 'join', 'ok');
