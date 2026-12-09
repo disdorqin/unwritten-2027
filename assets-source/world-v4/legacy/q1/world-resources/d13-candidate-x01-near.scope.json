@@ -1,0 +1,4785 @@
+{
+  "schemaVersion": 1,
+  "selectionId": "q1-world-d13-1633f5087c0c8f05",
+  "scope": "explicit-detached-resource-preparation",
+  "candidateOnly": true,
+  "authority": "none",
+  "entryAllowed": false,
+  "openApertures": false,
+  "family": "d13",
+  "visualTier": "near",
+  "parentAlternatives": [
+    {
+      "children": [
+        "x01-red-canyon-mining-0-0-0",
+        "x01-red-canyon-mining-0-1-0",
+        "x01-red-canyon-mining-0-2-0",
+        "x01-red-canyon-mining-0-3-0",
+        "x01-red-canyon-mining-0-4-0",
+        "x01-red-canyon-mining-0-5-0",
+        "x01-red-canyon-mining-0-6-0",
+        "x01-red-canyon-mining-0-7-0",
+        "x01-red-canyon-mining-1-0-0",
+        "x01-red-canyon-mining-1-1-0",
+        "x01-red-canyon-mining-1-2-0",
+        "x01-red-canyon-mining-1-3-0",
+        "x01-red-canyon-mining-1-4-0",
+        "x01-red-canyon-mining-1-5-0",
+        "x01-red-canyon-mining-1-6-0",
+        "x01-red-canyon-mining-1-7-0",
+        "x01-red-canyon-mining-2-0-0",
+        "x01-red-canyon-mining-2-1-0",
+        "x01-red-canyon-mining-2-2-0",
+        "x01-red-canyon-mining-2-3-0",
+        "x01-red-canyon-mining-2-4-0",
+        "x01-red-canyon-mining-2-5-0",
+        "x01-red-canyon-mining-2-6-0",
+        "x01-red-canyon-mining-2-7-0",
+        "x01-red-canyon-mining-3-0-0",
+        "x01-red-canyon-mining-3-1-0",
+        "x01-red-canyon-mining-3-2-0",
+        "x01-red-canyon-mining-3-3-0",
+        "x01-red-canyon-mining-3-4-0",
+        "x01-red-canyon-mining-3-5-0",
+        "x01-red-canyon-mining-3-6-0",
+        "x01-red-canyon-mining-3-7-0",
+        "x01-red-canyon-mining-4-0-0",
+        "x01-red-canyon-mining-4-1-0",
+        "x01-red-canyon-mining-4-2-0",
+        "x01-red-canyon-mining-4-3-0",
+        "x01-red-canyon-mining-4-4-0",
+        "x01-red-canyon-mining-4-5-0",
+        "x01-red-canyon-mining-4-6-0",
+        "x01-red-canyon-mining-4-7-0",
+        "x01-red-canyon-mining-5-0-0",
+        "x01-red-canyon-mining-5-1-0",
+        "x01-red-canyon-mining-5-2-0",
+        "x01-red-canyon-mining-5-3-0",
+        "x01-red-canyon-mining-5-4-0",
+        "x01-red-canyon-mining-5-5-0",
+        "x01-red-canyon-mining-5-6-0",
+        "x01-red-canyon-mining-5-7-0",
+        "x01-red-canyon-mining-6-0-0",
+        "x01-red-canyon-mining-6-1-0",
+        "x01-red-canyon-mining-6-2-0",
+        "x01-red-canyon-mining-6-3-0",
+        "x01-red-canyon-mining-6-4-0",
+        "x01-red-canyon-mining-6-5-0",
+        "x01-red-canyon-mining-6-6-0",
+        "x01-red-canyon-mining-6-7-0",
+        "x01-red-canyon-mining-7-0-0",
+        "x01-red-canyon-mining-7-1-0",
+        "x01-red-canyon-mining-7-2-0",
+        "x01-red-canyon-mining-7-3-0",
+        "x01-red-canyon-mining-7-4-0",
+        "x01-red-canyon-mining-7-5-0",
+        "x01-red-canyon-mining-7-6-0",
+        "x01-red-canyon-mining-7-7-0"
+      ],
+      "collision": false,
+      "heightGridSha256": "7f78b38815efe940cec520eb490f946194e1ca89a64e71591d731951fbe57410",
+      "hideOnlyWhenChildrenReady": true,
+      "parent": "x01-parent-r3-0-0-0",
+      "sourceCoverage": [
+        "x01-red-canyon-mining-0-0-0.chunk.json",
+        "x01-red-canyon-mining-0-1-0.chunk.json",
+        "x01-red-canyon-mining-0-2-0.chunk.json",
+        "x01-red-canyon-mining-0-3-0.chunk.json",
+        "x01-red-canyon-mining-0-4-0.chunk.json",
+        "x01-red-canyon-mining-0-5-0.chunk.json",
+        "x01-red-canyon-mining-0-6-0.chunk.json",
+        "x01-red-canyon-mining-0-7-0.chunk.json",
+        "x01-red-canyon-mining-1-0-0.chunk.json",
+        "x01-red-canyon-mining-1-1-0.chunk.json",
+        "x01-red-canyon-mining-1-2-0.chunk.json",
+        "x01-red-canyon-mining-1-3-0.chunk.json",
+        "x01-red-canyon-mining-1-4-0.chunk.json",
+        "x01-red-canyon-mining-1-5-0.chunk.json",
+        "x01-red-canyon-mining-1-6-0.chunk.json",
+        "x01-red-canyon-mining-1-7-0.chunk.json",
+        "x01-red-canyon-mining-2-0-0.chunk.json",
+        "x01-red-canyon-mining-2-1-0.chunk.json",
+        "x01-red-canyon-mining-2-2-0.chunk.json",
+        "x01-red-canyon-mining-2-3-0.chunk.json",
+        "x01-red-canyon-mining-2-4-0.chunk.json",
+        "x01-red-canyon-mining-2-5-0.chunk.json",
+        "x01-red-canyon-mining-2-6-0.chunk.json",
+        "x01-red-canyon-mining-2-7-0.chunk.json",
+        "x01-red-canyon-mining-3-0-0.chunk.json",
+        "x01-red-canyon-mining-3-1-0.chunk.json",
+        "x01-red-canyon-mining-3-2-0.chunk.json",
+        "x01-red-canyon-mining-3-3-0.chunk.json",
+        "x01-red-canyon-mining-3-4-0.chunk.json",
+        "x01-red-canyon-mining-3-5-0.chunk.json",
+        "x01-red-canyon-mining-3-6-0.chunk.json",
+        "x01-red-canyon-mining-3-7-0.chunk.json",
+        "x01-red-canyon-mining-4-0-0.chunk.json",
+        "x01-red-canyon-mining-4-1-0.chunk.json",
+        "x01-red-canyon-mining-4-2-0.chunk.json",
+        "x01-red-canyon-mining-4-3-0.chunk.json",
+        "x01-red-canyon-mining-4-4-0.chunk.json",
+        "x01-red-canyon-mining-4-5-0.chunk.json",
+        "x01-red-canyon-mining-4-6-0.chunk.json",
+        "x01-red-canyon-mining-4-7-0.chunk.json",
+        "x01-red-canyon-mining-5-0-0.chunk.json",
+        "x01-red-canyon-mining-5-1-0.chunk.json",
+        "x01-red-canyon-mining-5-2-0.chunk.json",
+        "x01-red-canyon-mining-5-3-0.chunk.json",
+        "x01-red-canyon-mining-5-4-0.chunk.json",
+        "x01-red-canyon-mining-5-5-0.chunk.json",
+        "x01-red-canyon-mining-5-6-0.chunk.json",
+        "x01-red-canyon-mining-5-7-0.chunk.json",
+        "x01-red-canyon-mining-6-0-0.chunk.json",
+        "x01-red-canyon-mining-6-1-0.chunk.json",
+        "x01-red-canyon-mining-6-2-0.chunk.json",
+        "x01-red-canyon-mining-6-3-0.chunk.json",
+        "x01-red-canyon-mining-6-4-0.chunk.json",
+        "x01-red-canyon-mining-6-5-0.chunk.json",
+        "x01-red-canyon-mining-6-6-0.chunk.json",
+        "x01-red-canyon-mining-6-7-0.chunk.json",
+        "x01-red-canyon-mining-7-0-0.chunk.json",
+        "x01-red-canyon-mining-7-1-0.chunk.json",
+        "x01-red-canyon-mining-7-2-0.chunk.json",
+        "x01-red-canyon-mining-7-3-0.chunk.json",
+        "x01-red-canyon-mining-7-4-0.chunk.json",
+        "x01-red-canyon-mining-7-5-0.chunk.json",
+        "x01-red-canyon-mining-7-6-0.chunk.json",
+        "x01-red-canyon-mining-7-7-0.chunk.json"
+      ]
+    }
+  ],
+  "chunkIds": [
+    "x01-red-canyon-mining-0-0-0",
+    "x01-red-canyon-mining-0-1-0",
+    "x01-red-canyon-mining-0-2-0",
+    "x01-red-canyon-mining-0-3-0",
+    "x01-red-canyon-mining-0-4-0",
+    "x01-red-canyon-mining-0-5-0",
+    "x01-red-canyon-mining-0-6-0",
+    "x01-red-canyon-mining-0-7-0",
+    "x01-red-canyon-mining-1-0-0",
+    "x01-red-canyon-mining-1-1-0",
+    "x01-red-canyon-mining-1-2-0",
+    "x01-red-canyon-mining-1-3-0",
+    "x01-red-canyon-mining-1-4-0",
+    "x01-red-canyon-mining-1-5-0",
+    "x01-red-canyon-mining-1-6-0",
+    "x01-red-canyon-mining-1-7-0",
+    "x01-red-canyon-mining-2-0-0",
+    "x01-red-canyon-mining-2-1-0",
+    "x01-red-canyon-mining-2-2-0",
+    "x01-red-canyon-mining-2-3-0",
+    "x01-red-canyon-mining-2-4-0",
+    "x01-red-canyon-mining-2-5-0",
+    "x01-red-canyon-mining-2-6-0",
+    "x01-red-canyon-mining-2-7-0",
+    "x01-red-canyon-mining-3-0-0",
+    "x01-red-canyon-mining-3-1-0",
+    "x01-red-canyon-mining-3-2-0",
+    "x01-red-canyon-mining-3-3-0",
+    "x01-red-canyon-mining-3-4-0",
+    "x01-red-canyon-mining-3-5-0",
+    "x01-red-canyon-mining-3-6-0",
+    "x01-red-canyon-mining-3-7-0",
+    "x01-red-canyon-mining-4-0-0",
+    "x01-red-canyon-mining-4-1-0",
+    "x01-red-canyon-mining-4-2-0",
+    "x01-red-canyon-mining-4-3-0",
+    "x01-red-canyon-mining-4-4-0",
+    "x01-red-canyon-mining-4-5-0",
+    "x01-red-canyon-mining-4-6-0",
+    "x01-red-canyon-mining-4-7-0",
+    "x01-red-canyon-mining-5-0-0",
+    "x01-red-canyon-mining-5-1-0",
+    "x01-red-canyon-mining-5-2-0",
+    "x01-red-canyon-mining-5-3-0",
+    "x01-red-canyon-mining-5-4-0",
+    "x01-red-canyon-mining-5-5-0",
+    "x01-red-canyon-mining-5-6-0",
+    "x01-red-canyon-mining-5-7-0",
+    "x01-red-canyon-mining-6-0-0",
+    "x01-red-canyon-mining-6-1-0",
+    "x01-red-canyon-mining-6-2-0",
+    "x01-red-canyon-mining-6-3-0",
+    "x01-red-canyon-mining-6-4-0",
+    "x01-red-canyon-mining-6-5-0",
+    "x01-red-canyon-mining-6-6-0",
+    "x01-red-canyon-mining-6-7-0",
+    "x01-red-canyon-mining-7-0-0",
+    "x01-red-canyon-mining-7-1-0",
+    "x01-red-canyon-mining-7-2-0",
+    "x01-red-canyon-mining-7-3-0",
+    "x01-red-canyon-mining-7-4-0",
+    "x01-red-canyon-mining-7-5-0",
+    "x01-red-canyon-mining-7-6-0",
+    "x01-red-canyon-mining-7-7-0"
+  ],
+  "domains": [
+    "candidate-x01"
+  ],
+  "counts": {
+    "chunks": 64,
+    "instances": 125,
+    "assets": 88,
+    "resources": 268
+  },
+  "resources": [
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb",
+      "kind": "V",
+      "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8",
+      "bytes": 8004,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb",
+      "kind": "V",
+      "sha256": "050d5113d89d4858aacd9b88158e0413fe4d5220a693cf8875bf161f6a231243",
+      "bytes": 3496,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+      "kind": "V",
+      "sha256": "d890055563a3f2889ed77d3ccad869ccab3187a72d3ea9b7dd7db3f0592bad5d",
+      "bytes": 46488,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb",
+      "kind": "V",
+      "sha256": "ce7848e063d1e621aa9ccc21702333a1cdd38d8da746788d4a58a46d61fa99fe",
+      "bytes": 8112,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb",
+      "kind": "V",
+      "sha256": "e573a3056507c0b586fa3dfbcf001c93b786ffd9255d3c22f74df2ece881dfd6",
+      "bytes": 3528,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+      "kind": "V",
+      "sha256": "6a514466cc33f0dcb56d3b7336c990f079721f6ed33d71f679c672d2e472e0e2",
+      "bytes": 49976,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock10_lod1.glb",
+      "kind": "V",
+      "sha256": "c272016e004b842988bdaa810a22d351267935130ddc368921dc8ead1009710e",
+      "bytes": 8992,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock10_lod2.glb",
+      "kind": "V",
+      "sha256": "42870b37e47980c5ea723c861e79df1976dbd557dee8d313f1cf9223f00aaa9f",
+      "bytes": 3604,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+      "kind": "V",
+      "sha256": "8b3882461493daef4ecad8fe6b3b3439447bf61f6f50399d637dbf7e923b4176",
+      "bytes": 53328,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock2_lod1.glb",
+      "kind": "V",
+      "sha256": "ef2ac807f67d5f46fa7cedebb21d254b5cfc960bf44fbcdcce83a94aaf5c6fae",
+      "bytes": 8112,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock2_lod2.glb",
+      "kind": "V",
+      "sha256": "a0b4b4bddb99230409c23d2d369d6c526de4cbe61890b625f72dc20407498b31",
+      "bytes": 3336,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+      "kind": "V",
+      "sha256": "1f80b1313375dc7ee3d34b27088f8a16b0fb64829e40653b855bc53898e0f657",
+      "bytes": 48308,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock3_lod1.glb",
+      "kind": "V",
+      "sha256": "f7600939632b2dfe0488fa33aac890f9dc96d2b85c3a8403f5fe82643475f8d5",
+      "bytes": 9664,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock3_lod2.glb",
+      "kind": "V",
+      "sha256": "fd10903d321d0edcbfa6c43f0dead8b88d63a8dc741f54699cccb94dd92c75c1",
+      "bytes": 3888,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+      "kind": "V",
+      "sha256": "ff4ac2d0bb6db36c41f0361bef2b2b5954ca77e655da11f94229f84efd1ecdc0",
+      "bytes": 58808,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb",
+      "kind": "V",
+      "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d",
+      "bytes": 9092,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb",
+      "kind": "V",
+      "sha256": "b7ddef9a000b92659d01fb22dc9af1ce4b80eb239a33f5eb92f7b1947d09c563",
+      "bytes": 3972,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+      "kind": "V",
+      "sha256": "bd397517d2c4dc72350a28acb7b4b3b6be796c74126da045224c54297bb2347b",
+      "bytes": 56824,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock5_lod1.glb",
+      "kind": "V",
+      "sha256": "18a82fbab292f88144a5e170e9e4b14d1767b73da6f995acfcf50c240c167dd2",
+      "bytes": 11072,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock5_lod2.glb",
+      "kind": "V",
+      "sha256": "1bd0ef77867699d56fb6529c656f9888cd3ca9af48a035dd745fbf86000106f4",
+      "bytes": 4456,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+      "kind": "V",
+      "sha256": "acd8be2f0902ba8ebeeeeaa039198b7ede2c23670ce3e8798bab56598aea9e90",
+      "bytes": 64088,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock6_lod1.glb",
+      "kind": "V",
+      "sha256": "8c4a190a18d86d3e81bb8b1ab49dd4c655243cd1d480efe6105dfd1158759a0b",
+      "bytes": 8936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock6_lod2.glb",
+      "kind": "V",
+      "sha256": "e9e06c0c69e3f568b5fbb10cf6ed7597bb55e505c4abe5c290d84b4c4033d466",
+      "bytes": 3868,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock6.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock6.glb",
+      "kind": "V",
+      "sha256": "27cee75670af602b7ffc2cc11b0dadab39c3b28c3455f6c7a6361d96c0b7635f",
+      "bytes": 50232,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb",
+      "kind": "V",
+      "sha256": "33146d2dba98a6106a1969e82619e300ec9e39de526f8acd658b0faa20573cc8",
+      "bytes": 8608,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb",
+      "kind": "V",
+      "sha256": "d57bbf8c4b9ba48ec8c8546b6958e5eb704c483057b09234931585b548a71637",
+      "bytes": 3772,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+      "kind": "V",
+      "sha256": "b7f5a3ba2fc3282966db10f48927a0f4f41ce3c55a445bb3642221c2b061a8df",
+      "bytes": 50072,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb",
+      "kind": "V",
+      "sha256": "f5f672fbae81ede30028306a7bd779739626debd1e85a0b9d3b61816b16ecb81",
+      "bytes": 8112,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb",
+      "kind": "V",
+      "sha256": "5a70c1cd6d3c81af6c15428eb2620be8840581f2f27095426a15db429b94320b",
+      "bytes": 3428,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+      "kind": "V",
+      "sha256": "96bbde2a0e915a79ecf1b44c157b75341a4bda84bf4e0ee257b09384ca711ca2",
+      "bytes": 46616,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock9_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock9_lod1.glb",
+      "kind": "V",
+      "sha256": "edc6b499257eaf6c78d327187923c23c3c2d6a9bb770caaf72ac831a31ce1aef",
+      "bytes": 8312,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock9_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock9_lod2.glb",
+      "kind": "V",
+      "sha256": "2df0b0c00a49326affdf4c0f079542140b5a49faeb50f7ce94b6434634831d20",
+      "bytes": 3560,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock9.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock9.glb",
+      "kind": "V",
+      "sha256": "319eda3c72eb0af9800b99136c186de85208fc65c4ab95288e1b6d9490babd6b",
+      "bytes": 45752,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/bridge-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/bridge-lod0.glb",
+      "kind": "V",
+      "sha256": "58bf64cde35731f6be1319d9e12433c06c88d82178d2bfcde050904e0c2d8807",
+      "bytes": 28404,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/bridge-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/bridge-lod1.glb",
+      "kind": "V",
+      "sha256": "69dad3fdd2b061de4040f316ef9ef2eed2a5518682357568a8e49a41118b8003",
+      "bytes": 19696,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/landing-pad-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/landing-pad-lod0.glb",
+      "kind": "V",
+      "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
+      "bytes": 2800,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/landing-pad-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/landing-pad-lod1.glb",
+      "kind": "V",
+      "sha256": "a8af2bf52d897df256d10a43a2686a198beef64bcfb7899ec8d280b9660d9d59",
+      "bytes": 2252,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/ore-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/ore-lod0.glb",
+      "kind": "V",
+      "sha256": "f94181777db7a1b3050328ee27252c84df32cc8722dd28094163dd69cdbf7e75",
+      "bytes": 4212,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/ore-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/ore-lod1.glb",
+      "kind": "V",
+      "sha256": "f94181777db7a1b3050328ee27252c84df32cc8722dd28094163dd69cdbf7e75",
+      "bytes": 4212,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail-lod0.glb",
+      "kind": "V",
+      "sha256": "fa0a501a1059808d136abb98a631e77e044bdaea26fe5bbb3a9d0d728d168a12",
+      "bytes": 28888,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail-lod1.glb",
+      "kind": "V",
+      "sha256": "9e084f790d7711cea6ef40139b4285454c374ecbe2cd681a9054f10a85ae3ced",
+      "bytes": 6260,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-0-lod0.glb",
+      "kind": "V",
+      "sha256": "5dfcfbcb8affaa9314e504f5c95ec94d1c2658e61d1dda65991b4d25210b17e9",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-0-lod1.glb",
+      "kind": "V",
+      "sha256": "4d041b690ab862fd4988cefbe1188303e823b52003bce16336c9e1ad385dcfae",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-1-lod0.glb",
+      "kind": "V",
+      "sha256": "2a69f92e542de3a89b0513607db2f4789d16607134c4c97552c80ec6552589e6",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-1-lod1.glb",
+      "kind": "V",
+      "sha256": "991cb566153dfe6ecbd39852ed9395fd96f459de2a9e8219b65cf357c93f4a6a",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-2-lod0.glb",
+      "kind": "V",
+      "sha256": "d60e41de47f5d3e03108516d1b39a49640ae5f3f75b6872f855724ad46b64326",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-2-lod1.glb",
+      "kind": "V",
+      "sha256": "a2a4bb91e0e8fea45f239afa1283ddc08a9b813e53f40ceb733c332c9e4c92d4",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-3-lod0.glb",
+      "kind": "V",
+      "sha256": "0f3c1ef4b6f157d57abe9ff8e32a2a2e1abb3a847e45a5e97032a538abb6b722",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-3-lod1.glb",
+      "kind": "V",
+      "sha256": "7a47ead23c81996e87c1b46a7d70cf325b553ce522280abd38ee2a03e2c11376",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-4-lod0.glb",
+      "kind": "V",
+      "sha256": "05ab269b4fe74378e4cb0b1b3d792bd6c5bffee3aec22f1111a9aefeaf55a4cf",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-4-lod1.glb",
+      "kind": "V",
+      "sha256": "dbca0454ac77711ce2636ae64a63b5ca928a23a9d1381e04f95d6c6aebcc056e",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-5-lod0.glb",
+      "kind": "V",
+      "sha256": "65a2a6965027c9243fedd0e403b7dd7648cd336fffc4afb34b8f009030df9484",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-5-lod1.glb",
+      "kind": "V",
+      "sha256": "4fbf273fc12e86227d768f4760fbae004ea4ed188f1b534d39432e26fac4d826",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-6-lod0.glb",
+      "kind": "V",
+      "sha256": "0b869cacae16e9d59328553edbbd83bf845f13886c49b57c5aac6c6716c6d8c0",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-6-lod1.glb",
+      "kind": "V",
+      "sha256": "42e94e25a5a67537337b7d375755e5d79eab11b306631e7663be7a6abb6ab36a",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-7-lod0.glb",
+      "kind": "V",
+      "sha256": "eb75d2664dc10661da4b0235e8e61acf25f72d9720dda06c74d262c05da177f0",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-7-lod1.glb",
+      "kind": "V",
+      "sha256": "98d92058760c764e59a71323babd37f9653a81837d9f82b9cccacce286b51842",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-0-lod0.glb",
+      "kind": "V",
+      "sha256": "ec966d12501f2ee364a24a1d40ec225a3a0f3f92e254641dbf79afa273acd32e",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-0-lod1.glb",
+      "kind": "V",
+      "sha256": "b0d4f5c58530c4145d485d0ff8fbefc7c0a3b90f756cda303e7ebfea79b28c51",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-1-lod0.glb",
+      "kind": "V",
+      "sha256": "8753f0d0215ca5c29d3fd0d9da818efe10ba80175e5cdbe4158d1df528615b60",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-1-lod1.glb",
+      "kind": "V",
+      "sha256": "7706ca21dfcc14aa3bcacc71515610f1fee59c3c49396c9772961c41996961d2",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-2-lod0.glb",
+      "kind": "V",
+      "sha256": "1e364763a0cfb282e9246f8d2e38b252b2d08aa0270f0bb85854efaba2abf41f",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-2-lod1.glb",
+      "kind": "V",
+      "sha256": "37883b78cb70cec42afe8a3d02f9f78f40d54aa1774fe28d2fac2ed18d11b78c",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-3-lod0.glb",
+      "kind": "V",
+      "sha256": "17faf45b157aef9d2004242114334cd8457feed8f0b9dc77bd89b883eb5e7d8f",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-3-lod1.glb",
+      "kind": "V",
+      "sha256": "5409ac93832d0112b33a44eb398afb0979f4a510774726f0d50de962d69f0689",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-4-lod0.glb",
+      "kind": "V",
+      "sha256": "1a14020ed94e446047aba592a15ae07729f82a03397524b203a166ac1c9550e9",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-4-lod1.glb",
+      "kind": "V",
+      "sha256": "baa6b1f706270f5b7edc33fe81de50b7cc6f638573a3c67bafb40e38f0950e13",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-5-lod0.glb",
+      "kind": "V",
+      "sha256": "4ec5843a8bc963e64440b62ad7785c377255fc7f4d7301f61ff3a4600326c551",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-5-lod1.glb",
+      "kind": "V",
+      "sha256": "fcd811b81258f3b22cc176daca401e8d5ec95e8e900630c8af1087b9d62d288a",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-6-lod0.glb",
+      "kind": "V",
+      "sha256": "a5049b66988dd9ada2e799c5261ae95c54e8dc98600e169bd414cc5f464b2096",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-6-lod1.glb",
+      "kind": "V",
+      "sha256": "c47a21a6abce3b2901dc2a986658ae08970316a9f0fa3e5dcda8e54401915de4",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-7-lod0.glb",
+      "kind": "V",
+      "sha256": "6073b0eb44efdf4399ba075535212602515efe75ec23070c0fe584c6d01032e9",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-7-lod1.glb",
+      "kind": "V",
+      "sha256": "1552f3aff9466446b6b443ba956e4597af5d93e0d1bd8d3c911d5f5137d5bae8",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-0-lod0.glb",
+      "kind": "V",
+      "sha256": "e09d7449f2aae9d5e87f8b877e0e4b2ef5ff8bc6bead7ed9409b1410872d68e7",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-0-lod1.glb",
+      "kind": "V",
+      "sha256": "a690594f46e3f1a53f4342bd147a4440ce966ea55abdcb2391e4a4233bb3cc02",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-1-lod0.glb",
+      "kind": "V",
+      "sha256": "179dee19b05bd8c72fb3325578eab1b2c90e1caeaa6cd2cf311bb7540844d122",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-1-lod1.glb",
+      "kind": "V",
+      "sha256": "2639464c6af611b5348d4c4f6fb63e712bfb9901b9301ae093d1e7f6c7db6e85",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-2-lod0.glb",
+      "kind": "V",
+      "sha256": "455869ed64b5085018f4e1bf5cf98009e1b5c44a9404d83ae42a6417d52c0879",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-2-lod1.glb",
+      "kind": "V",
+      "sha256": "77b5386c29dc036843dd7e98005ffe4a6715461d2d2ed7656d5393eaf2ba75ef",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-3-lod0.glb",
+      "kind": "V",
+      "sha256": "e2d054b09a3181c7368da4e36d9937cf25c652d63b7201e90b2f0027e24d96f5",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-3-lod1.glb",
+      "kind": "V",
+      "sha256": "9acc9ca8d5ac2a4471c35992e8a9a606be69cba2925c0bc8385cc1ee642b7ba0",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-4-lod0.glb",
+      "kind": "V",
+      "sha256": "1b7d9fc08223e97cc351ac1e87432074e480025c8b0f97d9ddc659959eaadc9c",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-4-lod1.glb",
+      "kind": "V",
+      "sha256": "8579979a580cb383af56f342f609a1d0e8668850bd294051839ae1ab863479e1",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-5-lod0.glb",
+      "kind": "V",
+      "sha256": "a6168bd6519208b2a0ac18528bc3108ae25173fd36a0453602c36d643ef1602d",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-5-lod1.glb",
+      "kind": "V",
+      "sha256": "e094f71f7b7ad67e6af0cbfab20be625921464350aec278f42eda24b8f021c98",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-6-lod0.glb",
+      "kind": "V",
+      "sha256": "88bbbc4ca92e934b3a5a0051de87b38aa2d74cf663c12457985e497805a3d16e",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-6-lod1.glb",
+      "kind": "V",
+      "sha256": "585776bd8cac55a0647130c2613c90d8caf41a630aa5cfb0355abf3e24aa20f0",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-7-lod0.glb",
+      "kind": "V",
+      "sha256": "3fd2a3dba162777ea06a5349a4842b1302aa50806ce737081a9ea63f493cf6f1",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-2-7-lod1.glb",
+      "kind": "V",
+      "sha256": "7cb8f6cd5854857255dac05b69e346dfbb4d846e4e163337942c7a8c7e2a61f1",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-0-lod0.glb",
+      "kind": "V",
+      "sha256": "b56744f5d87e565a96f1b64d61243363410b597fab64362524aac9e97861fa20",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-0-lod1.glb",
+      "kind": "V",
+      "sha256": "c5d863c3b72d604b4becf1f808e4b6023c8bd4d00d071335d956b6f49bbdbe4c",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-1-lod0.glb",
+      "kind": "V",
+      "sha256": "b1a5996ccb0b4954f2602e53ebecca456be3c57c90b33808e131440ec376e6e3",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-1-lod1.glb",
+      "kind": "V",
+      "sha256": "ffe5f48b811565c102282e623174d3fcaf58922f0001707d5f5985694438c30d",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-2-lod0.glb",
+      "kind": "V",
+      "sha256": "ee8d21304ec824cb90b814ffbbc9819520aac6840cb380d7979d3c43facbf70e",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-2-lod1.glb",
+      "kind": "V",
+      "sha256": "dc80ab51de480b272ad9798333ed1d9f7d7273f5d5e17fd490652687a21ccf45",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-3-lod0.glb",
+      "kind": "V",
+      "sha256": "95b5f6bfe3c189c0ecc74bbe19647ab5e80c9117abc3b2b7e5e0830cf859e311",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-3-lod1.glb",
+      "kind": "V",
+      "sha256": "7211eabd2ba5dfd2ee77e5e913fe394d3771405b9b43f3de1a36ec881113028d",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-4-lod0.glb",
+      "kind": "V",
+      "sha256": "b3bf61d6bef2bd6d75ebda5c16e62a7bc5b7a3e3d205fd3dfd78cd88ad2e9b64",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-4-lod1.glb",
+      "kind": "V",
+      "sha256": "413952a030915924f618249dd66d392c3ffbc309219631d008742afe339aedae",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-5-lod0.glb",
+      "kind": "V",
+      "sha256": "0d897b602a75ddee908b7bcf7df93a3226d65fe42ec406a64c61a75f762bd288",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-5-lod1.glb",
+      "kind": "V",
+      "sha256": "d7aae0f61a89e5655e5bc14c535f18cd1c52f6325339772cc5449ee8ab827174",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-6-lod0.glb",
+      "kind": "V",
+      "sha256": "99fe5c0210d770ef4480b376ff2f820241a94ee5c17dbc8be876303dc4515b2c",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-6-lod1.glb",
+      "kind": "V",
+      "sha256": "3785e32f977efd9d152f57b3438b733ac8ab668db15df3b984b7a9f92ffe9c78",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-7-lod0.glb",
+      "kind": "V",
+      "sha256": "cd2054320bc1836f0f91d8828a69f1f00d6719d00512129df628ef6b9e834d34",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-3-7-lod1.glb",
+      "kind": "V",
+      "sha256": "ba5baa50d8ba18fb8d6a23292dd84b300bba2c44a81bc901165ad163a25917fa",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-0-lod0.glb",
+      "kind": "V",
+      "sha256": "a664d94de3325481940f7ae491981da171dd3426e69cab3ce1f6819016bc8151",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-0-lod1.glb",
+      "kind": "V",
+      "sha256": "a26c63c00143eec1aa154f61b1c181da7460582e77aa2aa36b04aaac5947927c",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-1-lod0.glb",
+      "kind": "V",
+      "sha256": "80c2e186936e01382b4dfc9bb73967335da8c1c2188fa096c62b15d4f8a22447",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-1-lod1.glb",
+      "kind": "V",
+      "sha256": "215d2676240ca663aab7a3fd89c4ab579c3720094a353d7399ab35dbf8b8a2fd",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-2-lod0.glb",
+      "kind": "V",
+      "sha256": "ce30f74f78fe516e072baa6ac1229c75859f12a405b2b4cee71896265c9caf83",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-2-lod1.glb",
+      "kind": "V",
+      "sha256": "42eb8438f0f8c991a16918dd9cb315fa3a9d2602ea80cebc836a110febacb08f",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-3-lod0.glb",
+      "kind": "V",
+      "sha256": "0319470c05ab3fa593d1a245ad0a316f14729167ee57350ce7ec940117c54154",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-3-lod1.glb",
+      "kind": "V",
+      "sha256": "bbb8de83b317dcefe52cb12966a4c87fef7a5f0844e1c6aea5fd743e609f893f",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-4-lod0.glb",
+      "kind": "V",
+      "sha256": "74e86e72941d01d668925a32304c477860294c93e1471a05238318fb17f6b3e1",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-4-lod1.glb",
+      "kind": "V",
+      "sha256": "e0addd31b3612523d827974adf484e151a0295bd7637c1ec31cdd8ce40b4e202",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-5-lod0.glb",
+      "kind": "V",
+      "sha256": "31452169c2a918932cdf1ab237f28b4ed3e365e3567bfcaad0b4cc5e3be66a73",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-5-lod1.glb",
+      "kind": "V",
+      "sha256": "9fd3102da9162729b6a9c720be23c58b2aeb1964508a1205593b1ba39ba39fdf",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-6-lod0.glb",
+      "kind": "V",
+      "sha256": "90e8656e2d96024e232c0a369f1c8321996c795b348a0155d0bb227db42740f8",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-6-lod1.glb",
+      "kind": "V",
+      "sha256": "9dbbe42bfb171aa744c5c07f64ced7ca02da84c5f5e943c5830f16e6bb4f7d24",
+      "bytes": 6440,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-7-lod0.glb",
+      "kind": "V",
+      "sha256": "c7a5ff30d46ddd0b14fdcc391a55e6180e03676e2f6e070b180caff3d5073771",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-4-7-lod1.glb",
+      "kind": "V",
+      "sha256": "fa2a8f4479bfa9345d0d4f52a4656f7228ca50776eb5a1a4e38c4cbcd629af69",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-0-lod0.glb",
+      "kind": "V",
+      "sha256": "3c899df805ac920dcbf152dd77d2aced1358d4ae0107c06ee50c959cb8b4ef18",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-0-lod1.glb",
+      "kind": "V",
+      "sha256": "624bc572728c9a9a374205a81a13f5788d8d3c921873bdc359c914a8b8bf9006",
+      "bytes": 6440,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-1-lod0.glb",
+      "kind": "V",
+      "sha256": "3af43373369fbe8146783ee46ed7dd3952964243bde47d421c55cac08dae1ff8",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-1-lod1.glb",
+      "kind": "V",
+      "sha256": "7f89a70a462a55ccf4bc9ef5c9d91178ef4b064f355228d152840dbbfdf9abc6",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-2-lod0.glb",
+      "kind": "V",
+      "sha256": "a351949decb84748840165c90ebe5a1a445e3c1b2e9491f10f4586c76a2a6959",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-2-lod1.glb",
+      "kind": "V",
+      "sha256": "2fd5584f0a02bd6d0dc0c2d20e55579923b09857d07019c05718945311866665",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-3-lod0.glb",
+      "kind": "V",
+      "sha256": "256a6bd44be644260ecf014ab37dd579ab05fa0119b357b7f3c7acc0405cdef5",
+      "bytes": 42920,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-3-lod1.glb",
+      "kind": "V",
+      "sha256": "15c335bc1f7b81a72cba9b2e057477eb5f1701a17e3257dfbaa307127ad9c2ba",
+      "bytes": 6432,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-4-lod0.glb",
+      "kind": "V",
+      "sha256": "d90bad34fdc4826080ea84c3836125cbcda695c275a1427040e5099484603677",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-4-lod1.glb",
+      "kind": "V",
+      "sha256": "26670ac9dc56f16751500a5ffe9102e908b7e12b5920770b3ff100941ee22676",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-5-lod0.glb",
+      "kind": "V",
+      "sha256": "7a887c5a367462e4936568145efa91c88f0f56a63ac29fb34ca9ad25e78c84af",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-5-lod1.glb",
+      "kind": "V",
+      "sha256": "46f2a61f4300c85a442ee6301502b58c5d994df4ed3842f8cd7e71e91ad842fa",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-6-lod0.glb",
+      "kind": "V",
+      "sha256": "f3003c5b7c221ec346a04f6cd40038e85e47d9d589764592c75e9be9aa9a95bc",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-6-lod1.glb",
+      "kind": "V",
+      "sha256": "f2b685581ff28f1f48044c61ca298a685357ff77b717eb408ba268332adaff39",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-7-lod0.glb",
+      "kind": "V",
+      "sha256": "188a52d0501398085bb5722f142eee7fe2dc63847ffba687a774ebfd4210a05f",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-5-7-lod1.glb",
+      "kind": "V",
+      "sha256": "f0c3bb900987d984f7b106b1b54d8b199bfb6fc5e4efa0e18843395658436381",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-0-lod0.glb",
+      "kind": "V",
+      "sha256": "e95662e9b15d68fa700f939b1e9aa12fb968881eb7dbf7aae5cb5207c4b1e9d5",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-0-lod1.glb",
+      "kind": "V",
+      "sha256": "63dec469c57174a69d7bc27ce683e32e3843512283f4bee50b57e13601418cd6",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-1-lod0.glb",
+      "kind": "V",
+      "sha256": "f9a09641a656f494476ea68f58fb5419239214e1ab91e7bb444dbf06e5a789f2",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-1-lod1.glb",
+      "kind": "V",
+      "sha256": "12305ab7032d204e83ebd094b7adf6aea0ec4b41e9c9794e9f1904e1865e7c7d",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-2-lod0.glb",
+      "kind": "V",
+      "sha256": "36d69f30ab0058106336100eaf09a8aeacd1382804b0daee63c52dc249c0fb21",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-2-lod1.glb",
+      "kind": "V",
+      "sha256": "dd3efb2b2b3130d6436724b2f389f69071ec07565fb20da80ee6468a6e3cbd53",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-3-lod0.glb",
+      "kind": "V",
+      "sha256": "6789f9974371e9b805e62b80d3a941f5bcce4bf859da78fab9cdf935841fba15",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-3-lod1.glb",
+      "kind": "V",
+      "sha256": "50aed56bf9caaf62e367c72cd19cc01d016b0fa6de7ba84f4e966f8abd0d2469",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-4-lod0.glb",
+      "kind": "V",
+      "sha256": "f038ae01963ab4b322c513647fb219af5df3d5963bf81b9ed1bdf99946256f75",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-4-lod1.glb",
+      "kind": "V",
+      "sha256": "9d77d3cd4d7a9288c67c9e72db263169433c4c12d5d007cf6ac94ae8a0e7a96b",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-5-lod0.glb",
+      "kind": "V",
+      "sha256": "82c26f1299e0bf1df2a091d1fb6bb677c07a8d9cdaf1ee590b30a45a5c10bcf5",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-5-lod1.glb",
+      "kind": "V",
+      "sha256": "bb3afce508a7a98a00182ac70ee670cc3b07fe7c2a3cb985f82cc38f0a96f48c",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-6-lod0.glb",
+      "kind": "V",
+      "sha256": "b607af20cd05fe6a725704648b85fd1df28a5dbf50dc1067ee779d87ca28fcf8",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-6-lod1.glb",
+      "kind": "V",
+      "sha256": "b830611dd45149f2c032c052b5b17af2cfbb2dc10ba350e37ad09f9e44851f7b",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-7-lod0.glb",
+      "kind": "V",
+      "sha256": "b5d9b8ba99a69a916375f2711cc2e1825be45db987d247ee1811d913685ed7d3",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-6-7-lod1.glb",
+      "kind": "V",
+      "sha256": "89cad727b38f817402da5836b2c4185093778bbc0e672e9991765a9505dc56ec",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-0-lod0.glb",
+      "kind": "V",
+      "sha256": "88f6563e18f4d4f3a47475593032a3fbaf0cc243468b36eb5a543860eda4fbeb",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-0-lod1.glb",
+      "kind": "V",
+      "sha256": "a127e84e20e259e97b186b5b0307a8662b1728640c7254ace0dd6359e2f773bb",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-1-lod0.glb",
+      "kind": "V",
+      "sha256": "5f204dc202e2b94a3f3a624a6b7fb1b4fc5d9957bf4d0c824d2cfc540416c628",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-1-lod1.glb",
+      "kind": "V",
+      "sha256": "97b572392b14245fa7eba570bc70387f08db1db6a7d985a6b480a0864f4d11e8",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-2-lod0.glb",
+      "kind": "V",
+      "sha256": "967abe248455fd0ab79d2686b1902f5ebee14beb8fa84321a97dd8e5d1f26773",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-2-lod1.glb",
+      "kind": "V",
+      "sha256": "502d67ada2745d2932438373b97935d7a2ffdbaae7de6800377af9397a200235",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-3-lod0.glb",
+      "kind": "V",
+      "sha256": "5f7425109daa20cc62b56d0912a1c3c7a0209ddf6f64ac0aad533da99e1cbf1e",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-3-lod1.glb",
+      "kind": "V",
+      "sha256": "cda4a18ac2c8d3ef2e592f5df9fdf712c388ca2d0a87e47d3e8364dd25cd26f7",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-4-lod0.glb",
+      "kind": "V",
+      "sha256": "ecd851000ff8f3645ad1a1aefe03309b293d3589c72878ba199222c07db34b2e",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-4-lod1.glb",
+      "kind": "V",
+      "sha256": "3cc873e0824fd574266f502496a0db28872de235f7ab20c5a68315bc73f82269",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-5-lod0.glb",
+      "kind": "V",
+      "sha256": "7f598eba05237d83aad9056327ff07d5222ac71dcae0ac36c5af57d585f06991",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-5-lod1.glb",
+      "kind": "V",
+      "sha256": "54e655eec481b489f614eec77d76b0f714fcd09cfad53e5af3abb38d3decd4b9",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-6-lod0.glb",
+      "kind": "V",
+      "sha256": "6e9055c75d3a6890ba30d46f98f7ddb1abcb9666e5f5c7c7b61d4188f9debfe5",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-6-lod1.glb",
+      "kind": "V",
+      "sha256": "c5e8516694d4c582c99a4cc8c02e2790f64a3d2f51a4b5f2ca6899d9c1b6757f",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-7-lod0.glb",
+      "kind": "V",
+      "sha256": "3e4571b7f0668c8a8a102c914e90fdc538c942cd0dbca1ea494f0e94cb1acfcf",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x01-red-canyon-mining/terrain-7-7-lod1.glb",
+      "kind": "V",
+      "sha256": "3183649e8d46f8cb77fdb69898f5b356e76fce669e05b622aab61ef92fdd9030",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/d-materials-r5/red-surface.png",
+      "path": "public/models/world-v4/d-materials-r5/red-surface.png",
+      "kind": "V",
+      "sha256": "7984724477256aaa90a186a2e1c94f45001fbc065f109a74cc1fd8730c49fe5d",
+      "bytes": 11580,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/crate_a.glb",
+      "path": "public/models/world-v4/space/tls-v1/crate_a.glb",
+      "kind": "V",
+      "sha256": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5",
+      "bytes": 181392,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/crate_b.glb",
+      "path": "public/models/world-v4/space/tls-v1/crate_b.glb",
+      "kind": "V",
+      "sha256": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db",
+      "bytes": 184580,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "path": "public/models/world-v4/space/tls-v1/hab_bay.glb",
+      "kind": "V",
+      "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+      "bytes": 641528,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      "path": "public/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      "kind": "V",
+      "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516",
+      "bytes": 3160,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      "path": "public/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      "kind": "V",
+      "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919",
+      "bytes": 1792,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      "path": "public/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      "kind": "V",
+      "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+      "bytes": 1808,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      "path": "public/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      "kind": "V",
+      "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd",
+      "bytes": 1792,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/locker.glb",
+      "path": "public/models/world-v4/space/tls-v1/locker.glb",
+      "kind": "V",
+      "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5",
+      "bytes": 195996,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/rack.glb",
+      "path": "public/models/world-v4/space/tls-v1/rack.glb",
+      "kind": "V",
+      "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf",
+      "bytes": 640784,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+      "path": "public/models/world-v4/space/tls-v1/shared/kit_ao.png",
+      "kind": "V",
+      "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+      "bytes": 719530,
+      "encoding": "binary"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+      "kind": "S",
+      "sha256": "d45d780b515c5fe3669be058cb46239ae187263af99a8a9b8194f99f44d657f5",
+      "bytes": 294,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+      "kind": "S",
+      "sha256": "ce2821915bbd1d77e433dfe8d65749a83feb56e94897738cd3cffd5615f34b3c",
+      "bytes": 294,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+      "kind": "S",
+      "sha256": "b70744ed2bd4663cc724fffc19c039c7988c5aab19a2ba2aee88bdac30ff1e99",
+      "bytes": 2783,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+      "kind": "S",
+      "sha256": "818f093ad1c63c0ff63a12e549e9390900b1da01b607ccc3ddc2079de531d1a9",
+      "bytes": 1924,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+      "kind": "S",
+      "sha256": "fc1bab60f417874af8f4e900d80440eca9a80aff7624cf7c112dca3959d9db7e",
+      "bytes": 310,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "kind": "S",
+      "sha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+      "bytes": 548930,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/locker.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/locker.support.json",
+      "kind": "S",
+      "sha256": "f1199ea45ceb9afe048e15e4d2e89fe7710d39c8cc0a7c6d94a6b17db5edc10d",
+      "bytes": 293,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rack.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rack.support.json",
+      "kind": "S",
+      "sha256": "5393526355f647e605d9802828e9d6303b89530e0c5f26b2baa611a35093142e",
+      "bytes": 291,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json",
+      "kind": "S",
+      "sha256": "b4728f63d87c73803eb6378ac7108f3c2879ecf825c0367604b7d86cf0d7ac6e",
+      "bytes": 311,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock0.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock0.support.json",
+      "kind": "S",
+      "sha256": "4c055ea1ecc9e779dac95199410fc7344a84fe0d3446158b363c074d26d01efd",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock1.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock1.support.json",
+      "kind": "S",
+      "sha256": "6e9676bc8897dc90c6ac277ea14bbe663b0569e4f01edd34cf4174dd280dbcc5",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock10.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock10.support.json",
+      "kind": "S",
+      "sha256": "97ec4d229539bc00de6fe9db335c6ff1d83c8fa652086723dd86d6fc71a198ef",
+      "bytes": 227,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock2.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock2.support.json",
+      "kind": "S",
+      "sha256": "f39d5b7c83dbf780c7a3022aaa4a4af4f4cfc7a850042cad3359eca74c1d0e0a",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock3.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock3.support.json",
+      "kind": "S",
+      "sha256": "a5b73f5ece0167c15be385c19c53a9ff7aeabe59b78bbce97900c695a27e0975",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock4.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock4.support.json",
+      "kind": "S",
+      "sha256": "87c2e6bdfd29d69ef6ce5f9263d0720d893a72416acf38955af31492b723499a",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock5.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock5.support.json",
+      "kind": "S",
+      "sha256": "b36f3b7e17e337a2f9e89507351974f71356efbb17fde50227c274565f809cf3",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock6.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock6.support.json",
+      "kind": "S",
+      "sha256": "8c4e23c70137b1fad24b0093a4845400b53600d65e567776e7217edd2581be66",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock7.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock7.support.json",
+      "kind": "S",
+      "sha256": "98c5c4000f618a7fad50e7d79f79ee0b5e961ab976bbe49d2b139fc3382e2823",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock8.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock8.support.json",
+      "kind": "S",
+      "sha256": "ce071a38a815a700114c7dea002396a3114cf1cdbb75453774bb0e46e1fe7142",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock9.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock9.support.json",
+      "kind": "S",
+      "sha256": "b5a68d3a7facd697c297fc417d21a0ee4509b376a9a791fce144fea7d3c82159",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/bridge.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/bridge.support.json",
+      "kind": "S",
+      "sha256": "dc646b6f5438d29a863f67daa2e137aa4a98d7d90850e5f69520b666a14f71e1",
+      "bytes": 9969,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/landing-pad.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/landing-pad.support.json",
+      "kind": "S",
+      "sha256": "784a8f9b60e5cdb2551689c5a25cb818b6fc9bbc9518dcad6ffd6a2c4e3a26c7",
+      "bytes": 1021,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/ore.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/ore.support.json",
+      "kind": "S",
+      "sha256": "d87d6151551e7761a67104a767e3891d85653bd8cb27bac04a59bfbb0c9830de",
+      "bytes": 2090,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail.support.json",
+      "kind": "S",
+      "sha256": "ff4964abe4fe421cedc7d20689f9bef967f899325c3a84984cd13844ea518a84",
+      "bytes": 1776,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-0.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-0.support.json",
+      "kind": "S",
+      "sha256": "d77b24ce622e50685143610175d711141283635cce86ff38ec16ae701c30b126",
+      "bytes": 28926,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-1.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-1.support.json",
+      "kind": "S",
+      "sha256": "ecac2536ccd2391d11169b3e87471990c4a4ae5543f987c3738688467ad2d0ac",
+      "bytes": 27926,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-2.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-2.support.json",
+      "kind": "S",
+      "sha256": "99817d6c8a6b612b03574a01a9b5ddef78ed6587e4c2125f78e0dcc9ebc3bdea",
+      "bytes": 28441,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-3.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-3.support.json",
+      "kind": "S",
+      "sha256": "be53a1b95a868bc52525b533995c9f04da44620f09baab98ac1c5c50cc2a06c1",
+      "bytes": 28410,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-4.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-4.support.json",
+      "kind": "S",
+      "sha256": "b724a4d985e49e5ee8044d1d75f8795af1055b8cb4ed6517691b18e8cb6830ad",
+      "bytes": 29673,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-5.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-5.support.json",
+      "kind": "S",
+      "sha256": "9003407fcc5a1a5e36ee5be40fb34586934aea71f102bc541140594d946681f0",
+      "bytes": 29754,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-6.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-6.support.json",
+      "kind": "S",
+      "sha256": "cdf6606e7e70d51508e04a72a888ee07c57c287e3605f90a11cb0cb41688626b",
+      "bytes": 29771,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-7.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-7.support.json",
+      "kind": "S",
+      "sha256": "ac92938f51775bfede8128714cd002acb441fffdad7421baf9d4c19b24592933",
+      "bytes": 29770,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-0.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-0.support.json",
+      "kind": "S",
+      "sha256": "deacb02c598f40a795577e2c5df5ad24909532fbed60191fd12691a21e9cac3c",
+      "bytes": 28995,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-1.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-1.support.json",
+      "kind": "S",
+      "sha256": "071dd6ee4c26a04cb0db616f8c1ffd2ccfcc76c689c7ece23499367dae9bf33a",
+      "bytes": 27969,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-2.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-2.support.json",
+      "kind": "S",
+      "sha256": "58b7c380b9eb620292a31958058a494f7e4d5264653803e24e4c2e8d0ae37081",
+      "bytes": 28430,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-3.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-3.support.json",
+      "kind": "S",
+      "sha256": "7838f03658e9c0af2d7a32cdd278df7d0d5da97dc29c8c2f3f57980e9715967b",
+      "bytes": 27189,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-4.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-4.support.json",
+      "kind": "S",
+      "sha256": "1001ad1b27c28591d03482acb91f50c7b175c6afd7fe11b5b2c7e0669b9f06e8",
+      "bytes": 28392,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-5.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-5.support.json",
+      "kind": "S",
+      "sha256": "4c6d99e7490880d2549be2251fbb9f2fcc0d87cbe160974d87412a8670d6fd7a",
+      "bytes": 29746,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-6.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-6.support.json",
+      "kind": "S",
+      "sha256": "dce64f1e275c65171146ea18ff0688e51f141681f1468d879c5cb1424e784309",
+      "bytes": 29768,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-7.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-7.support.json",
+      "kind": "S",
+      "sha256": "c0004db18ff8310cdf5e5526ca68788e91e373b7e59d603567fedd97a6bbeeb0",
+      "bytes": 29801,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-0.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-0.support.json",
+      "kind": "S",
+      "sha256": "563b3036158e3635666b545e5dc804b0895631add74c764975357bcc69cad84b",
+      "bytes": 29670,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-1.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-1.support.json",
+      "kind": "S",
+      "sha256": "6b1cf845ddee17545f8c1e78eafc82ffa7b646b74a9ec336f8cd7083920e424f",
+      "bytes": 29690,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-2.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-2.support.json",
+      "kind": "S",
+      "sha256": "aea2fa51b493ba5f21ef3bf08eebe5dd362f6c00b03c9e5f729e5103c0a9603e",
+      "bytes": 29694,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-3.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-3.support.json",
+      "kind": "S",
+      "sha256": "c4a8c0f1b39fce052db600078d1ea693894da016b6b6a370fdb761ae80235e8e",
+      "bytes": 28349,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-4.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-4.support.json",
+      "kind": "S",
+      "sha256": "ee0c44470a00cc42d346fe4a5d57a881e0e9fb5161becde8eceb92c3ef4a6970",
+      "bytes": 28248,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-5.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-5.support.json",
+      "kind": "S",
+      "sha256": "466584d526b6b4de60a0226de51aae73bfeefb22fa7f8822af084b649e4cdde7",
+      "bytes": 29450,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-6.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-6.support.json",
+      "kind": "S",
+      "sha256": "c69ab798cfef04930b65707a96762d2489efc78e3c181e0e72de517ed3b826e8",
+      "bytes": 29488,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-7.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-2-7.support.json",
+      "kind": "S",
+      "sha256": "f8698af8ff12f5a0c5bfcc5bf2aa680f6aee5d6a2f27c4ac57acf395832c6272",
+      "bytes": 29505,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-0.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-0.support.json",
+      "kind": "S",
+      "sha256": "c83afb72de42d640af93b8695b55194d6f94732f906501a7b893bc410b167f70",
+      "bytes": 29663,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-1.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-1.support.json",
+      "kind": "S",
+      "sha256": "22f5907830416955ff92a89cd01cb10241eec57d683afc2be46475d23736a211",
+      "bytes": 29495,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-2.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-2.support.json",
+      "kind": "S",
+      "sha256": "dce384a5c5cf1b967d29ba5ca93c0d2b2fcb581261f971fadd55069e115ff1cf",
+      "bytes": 29539,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-3.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-3.support.json",
+      "kind": "S",
+      "sha256": "6adaca83fb164f63fda0ea34a609fa38314ec7d73df55723ce11a84767ea4d87",
+      "bytes": 29079,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-4.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-4.support.json",
+      "kind": "S",
+      "sha256": "3015721471e4868fb8e489377af99a82053b86f7adb28e8357765b56579d42b8",
+      "bytes": 29361,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-5.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-5.support.json",
+      "kind": "S",
+      "sha256": "10919282762da2b4e28232e8f8620f014d9d6293f18c3c16188e70748f0f9c8e",
+      "bytes": 29587,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-6.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-6.support.json",
+      "kind": "S",
+      "sha256": "ab750b216548285328f373d7ebe7eb76f99602e234868e460ec89227cfd25492",
+      "bytes": 29589,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-7.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-3-7.support.json",
+      "kind": "S",
+      "sha256": "7f2f35058ef9181c89257138a539fc376cb9b7c17de0071da2370c8260abbf9f",
+      "bytes": 29501,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-0.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-0.support.json",
+      "kind": "S",
+      "sha256": "83d9c431705f7ab42ab287cc72457ddd1f43cc4cce4f4ad2db84239b8c648365",
+      "bytes": 29647,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-1.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-1.support.json",
+      "kind": "S",
+      "sha256": "1647f86a17eaa4b61146b1e563c4343b3cf17a02af4ef8fb4b69fd6e0515b463",
+      "bytes": 29518,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-2.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-2.support.json",
+      "kind": "S",
+      "sha256": "70c5d10343febdbee783cec078703516ff47ff90f1d86f888b521a2fd79caa96",
+      "bytes": 29555,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-3.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-3.support.json",
+      "kind": "S",
+      "sha256": "b164fbf1347ea51b0a48e168e37e8f55ef32a9bc9f8589e9809a94fd557b7027",
+      "bytes": 29126,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-4.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-4.support.json",
+      "kind": "S",
+      "sha256": "f502f2a6f7806be4bf9c0e9d0abd3cf7b16167c4fcc87e6bde9f46989e51a052",
+      "bytes": 29219,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-5.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-5.support.json",
+      "kind": "S",
+      "sha256": "88d2880d83ef3df75ae65d611b69004ec89f5be1d5dd7118783490bd4ad569d4",
+      "bytes": 29526,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-6.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-6.support.json",
+      "kind": "S",
+      "sha256": "323e1e095a3fc1cf200205e875e36ca09f1ca6591d5b26f4eaf80e699515a71c",
+      "bytes": 29519,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-7.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-4-7.support.json",
+      "kind": "S",
+      "sha256": "a3924dc111b299e7fda7d14707ab7f4fb0387bb2df616d672758e63a0a4ee293",
+      "bytes": 29559,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-0.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-0.support.json",
+      "kind": "S",
+      "sha256": "91b79d9887cd9656824f3d55495d28982048520c30a7e1900f745ea8abe3f69f",
+      "bytes": 29538,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-1.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-1.support.json",
+      "kind": "S",
+      "sha256": "97acaa31c72124b732fa42642a638125bd6fa85fdc2a5bc218d93083cac103ce",
+      "bytes": 29483,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-2.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-2.support.json",
+      "kind": "S",
+      "sha256": "9e68e8453f91a9bfe7416c88a16cbc5ea7ac94bc767fb50f49e5a71246e5a024",
+      "bytes": 29478,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-3.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-3.support.json",
+      "kind": "S",
+      "sha256": "e491123797c908ea7c00ec97ead35bebf0a2983c2df0e323838e800f407e24b8",
+      "bytes": 25957,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-4.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-4.support.json",
+      "kind": "S",
+      "sha256": "affaa3c0eab348cfb9daff042ec243e7dadbbef983ec733fa12706d0600e738a",
+      "bytes": 26522,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-5.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-5.support.json",
+      "kind": "S",
+      "sha256": "8d4505c35c9cb318fbd44129790052c433e1428c88d8aebc9bbfeef7d7fa1410",
+      "bytes": 28981,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-6.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-6.support.json",
+      "kind": "S",
+      "sha256": "aae42e8985cf9eec82a526e3a285914da27126a5ff8afca2660cde05d2ef141a",
+      "bytes": 29715,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-7.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-5-7.support.json",
+      "kind": "S",
+      "sha256": "b1cce3e5631a9baa6dc9fb77fe7b615e4c58571d8ad07c6d64baf795be254a19",
+      "bytes": 29641,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-0.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-0.support.json",
+      "kind": "S",
+      "sha256": "cda3ffc110aecb2aa34014019540d0bcfccaeacc7915cd1910c71e81a6f5ea1a",
+      "bytes": 29739,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-1.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-1.support.json",
+      "kind": "S",
+      "sha256": "7e17efc27cc9f05c3bfe5e34e20a7133e90b3b2ae51c4b80e933ac01b1a604f7",
+      "bytes": 29735,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-2.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-2.support.json",
+      "kind": "S",
+      "sha256": "d6dfe16d9363e841c47136be6760d35140098887469ae55f42723ea416d34851",
+      "bytes": 29816,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-3.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-3.support.json",
+      "kind": "S",
+      "sha256": "62fe2f5bf022a6d7d28828698864bb3317e350ee159e0355b1986d8a9bcfbc9b",
+      "bytes": 28100,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-4.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-4.support.json",
+      "kind": "S",
+      "sha256": "c0dbf87685a61d8ee78003a2d1fce9d35ae41f122815c94e2fe3f57addeaddec",
+      "bytes": 28741,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-5.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-5.support.json",
+      "kind": "S",
+      "sha256": "e6392704a2d4dc52150d218278701edbcf33b2865572a9d517d9d1c12efee09a",
+      "bytes": 29303,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-6.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-6.support.json",
+      "kind": "S",
+      "sha256": "ecb4a6e3bd52799d11beac7eec6a57b2b692b3997c19c64f0b9cc8d07f8cde0d",
+      "bytes": 29718,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-7.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-6-7.support.json",
+      "kind": "S",
+      "sha256": "ccb881c329529e3ab55e2a0d89d78821c402bc69a02136fa1eac5b2a141248b8",
+      "bytes": 29738,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-0.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-0.support.json",
+      "kind": "S",
+      "sha256": "e3c2e4addd2668463b7b052b44cca68404ef0bfc4d102b89e9f03e9321ca7944",
+      "bytes": 29773,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-1.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-1.support.json",
+      "kind": "S",
+      "sha256": "2eb4a4fa6fc1e9dee23256e1e88621a633cf6fa47127a13cf5c064e21c0537b8",
+      "bytes": 29773,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-2.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-2.support.json",
+      "kind": "S",
+      "sha256": "9178318bcc6333393d3f096a547c915a39eccf63a15be13a2244a16f54123000",
+      "bytes": 29736,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-3.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-3.support.json",
+      "kind": "S",
+      "sha256": "360d4c8ccbf15bdfec8afbba227664b9697d2813f6580644876a44bafa17db70",
+      "bytes": 29786,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-4.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-4.support.json",
+      "kind": "S",
+      "sha256": "af43cca2dd9230adb8c6bffc9c0b791b731667d41f01bf1c65f4d12fe49556ae",
+      "bytes": 29765,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-5.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-5.support.json",
+      "kind": "S",
+      "sha256": "d38601bbd4139c92e9c508d7d0e425b674855c5b3600339de3e984f3011a9770",
+      "bytes": 29702,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-6.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-6.support.json",
+      "kind": "S",
+      "sha256": "fb59629cf4d60318a06bf9100683b8420a8c2ec5add6f60dc6bdaf50bbebe222",
+      "bytes": 29709,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-7.support.json",
+      "path": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-7.support.json",
+      "kind": "S",
+      "sha256": "2762981edc2bffef31e612e0566497f8c89d831a236b6e382078071cc931515d",
+      "bytes": 29758,
+      "encoding": "utf8-raw"
+    }
+  ],
+  "semanticSources": [
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-base.json",
+      "sha256LF": "dc73ed6fd7b8d15889e8bc48ee848d32d22e66353124d39e5e3ac5786438f932"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-delta.json",
+      "sha256LF": "61a993f76049632590c922a4b3ca9c27bc0ba476f9e46b7b937e3b7571a216ef"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-base.json",
+      "sha256LF": "0b7ce229881eb44cb679d2a40265e8c1dd47ee9aa8e943073869532ee70de90c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/activities-candidate.json",
+      "sha256LF": "b50dcaf739fe0a1310fa07b8920b91a05c4bbbb99b998cf7659405e06a95ae9c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-groups.json",
+      "sha256LF": "be445b9e83d5e91fbb8097bd8fceda054b62c3215e1bef6f34515fd4d37704d9"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-portals.json",
+      "sha256LF": "956cc99a46f17e280f8b94f43232449cc9baf4758a947144de64db549100104f"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-landings.json",
+      "sha256LF": "5dced843bd99a3b55f003d5579f01b09705a169bca917bef633e4b0ee104f5b8"
+    }
+  ],
+  "assetLicenses": {
+    "uw.alien.shared-r2.crate_a": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / crate_a",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.crate_b": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / crate_b",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.entry-frame": {
+      "licenseId": "Project-authored",
+      "path": "TLS interiors-v1 / entry-frame",
+      "sourceRevision": "interiors-v1"
+    },
+    "uw.alien.shared-r2.entry-landing": {
+      "licenseId": "Project-authored",
+      "path": "TLS interiors-v1 / entry-landing",
+      "sourceRevision": "interiors-v1"
+    },
+    "uw.alien.shared-r2.entry-leaf": {
+      "licenseId": "Project-authored",
+      "path": "TLS interiors-v1 / entry-leaf",
+      "sourceRevision": "interiors-v1"
+    },
+    "uw.alien.shared-r2.hab_bay": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / hab_bay",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.locker": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / locker",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rack": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / rack",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rear-endcap": {
+      "licenseId": "Project-authored",
+      "path": "TLS interiors-v1 / rear-endcap",
+      "sourceRevision": "interiors-v1"
+    },
+    "uw.alien.shared-r2.rock0": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock1": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock10": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock2": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock3": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock4": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock5": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock6": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock7": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock8": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock9": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.x01-red-canyon-mining.bridge": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.landing-pad": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.ore": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.r5-red-site-detail": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-0-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-0-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-0-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-0-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-0-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-0-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-0-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-0-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-1-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-1-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-1-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-1-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-1-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-1-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-1-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-1-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-2-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-2-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-2-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-2-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-2-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-2-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-2-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-2-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-3-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-3-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-3-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-3-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-3-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-3-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-3-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-3-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-4-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-4-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-4-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-4-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-4-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-4-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-4-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-4-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-5-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-5-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-5-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-5-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-5-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-5-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-5-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-5-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-6-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-6-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-6-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-6-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-6-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-6-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-6-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-6-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-7-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-7-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-7-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-7-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-7-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-7-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-7-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    },
+    "uw.alien.x01-red-canyon-mining.terrain-7-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x01-red-canyon-mining"
+    }
+  },
+  "licenseNotices": [
+    {
+      "path": "assets-source/world-v4/sky/academy-full-v1/LICENSE-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/magic-school-v1/LICENSE-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-houses-MIT.txt",
+      "sha256LF": "3e9686e2938db822191dafbb6ee6be8c73e1eabfbe8dce06b286ce6a5aaf049c"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-parts-MIT.txt",
+      "sha256LF": "6c75f0d96dd7e5d4856d57385e41141412346908acd1d5877ff176f04483a35c"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/town-MIT.txt",
+      "sha256LF": "fd6b950ba911434aa021ac489ca45b066226be1768acdfa06879ffc4587fa123"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/vki-CC0.txt",
+      "sha256LF": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "assets-source/world-v4/space/tls-v1/LICENSE-MIT.txt",
+      "sha256LF": "1607e9149a254c619d0ceb4119ed9346e13048c28c1d437d80ff2837e40159da"
+    },
+    {
+      "path": "assets-source/world-v4/space/tls-v1/NOTICE.md",
+      "sha256LF": "daa81f4ce1cca2d789e0d4f5529dbf28c46491a6f935a6384eaeec32d5be82fa"
+    },
+    {
+      "path": "assets-source/world-v4/space/usstremor-v1/LICENSE.txt",
+      "sha256LF": "5882a3d7e941161fb6374ad549a55cd4815739dae1b5c94046c361732bf40c5d"
+    },
+    {
+      "path": "assets-source/world-v4/space/usstremor-v1/NOTICE.md",
+      "sha256LF": "c41c29467b9083a1fa1850c96ebceb35aab8df140e6359dfa0d987ea5b97e905"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/LICENSE",
+      "sha256LF": "dc0b155a805cda7d325b3a5d26d02aa0149f01badafe59e3ac08443e45ce5bfb"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/NOTICE",
+      "sha256LF": "7873ea45c9ca7798dabee25d344d08cb464a177dc3c7974aa3aafc5990d70016"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/UPSTREAM.json",
+      "sha256LF": "39a348a6d518f8b032bda7cb7a261eebd7cfd60411fedea90d7a09c22956b816"
+    }
+  ],
+  "dynamic": [
+    {
+      "approvedBinding": null,
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "defaultTransform": {
+        "position": [
+          382,
+          321.2,
+          22
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "alien/x01-red-canyon-mining:facility-15-entry-leaf",
+      "originalCandidateBinding": "candidate.x01.facility.entry",
+      "package": "alien/x01-red-canyon-mining",
+      "sourceInstanceId": "facility-15-entry-leaf"
+    }
+  ],
+  "rooms": [],
+  "portals": [],
+  "stationRooms": {},
+  "stationPortals": [],
+  "entryReturnSources": [
+    {
+      "path": "assets-source/world-v4/review-d6-pre/r6-first-piece-admission.json",
+      "sha256LF": "499e488ee775f0c3d11942dc58d9137c54866baff96106a658840da66205e3fa"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/r6-old-return-receipt.json",
+      "sha256LF": "2de5bcf1180ea1760bb6daccc952d9a68dcf9382353dc8b4a0da8052682d2a08"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-interceptor.json",
+      "sha256LF": "b138c79f1022cb859cf0456f1111a9446ad47f7047d004c53bee73d7c70a19af"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-escort.json",
+      "sha256LF": "909feda8d253e200c65c46e4e2f492b7939e16237b543b4101c8cba72d42f44c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-expedition.json",
+      "sha256LF": "3e1373b87be9cb5988d4396495d9cfb3567c13ebf360dddd103f21f90f50a8f6"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-transport-engineering.json",
+      "sha256LF": "916bfaa89fdfa434f7c1ee6d404fa2c39a37dde403049dc8b09b798cfd1fe175"
+    }
+  ],
+  "remaining": [
+    "C exact S/provider acceptance for this explicit scope",
+    "D actual source lease, legal entry/return and authoritative dynamic state",
+    "same-host real traversal and retirement"
+  ],
+  "registryPath": "assets-source/world-v4/legacy/q1/world-resources/d13-candidate-x01-near.registry.json",
+  "registrySha256LF": "e847c0fd16fa436caeae84a352811dc23fc52e71a29eda6fc6880f450161c7e2",
+  "visualDependencies": [
+    [
+      "/models/world-v4/space/tls-v1/crate_a.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/crate_a.glb",
+          "sha256": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5",
+          "bytes": 181392
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/crate_b.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/crate_b.glb",
+          "sha256": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db",
+          "bytes": 184580
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+          "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516",
+          "bytes": 3160
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+          "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919",
+          "bytes": 1792
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+          "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+          "bytes": 1808
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/hab_bay.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+          "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+          "bytes": 641528
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/locker.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/locker.glb",
+          "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5",
+          "bytes": 195996
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/rack.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/rack.glb",
+          "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf",
+          "bytes": 640784
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+          "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd",
+          "bytes": 1792
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+          "sha256": "d890055563a3f2889ed77d3ccad869ccab3187a72d3ea9b7dd7db3f0592bad5d",
+          "bytes": 46488
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb",
+          "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8",
+          "bytes": 8004
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb",
+          "sha256": "050d5113d89d4858aacd9b88158e0413fe4d5220a693cf8875bf161f6a231243",
+          "bytes": 3496
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+          "sha256": "6a514466cc33f0dcb56d3b7336c990f079721f6ed33d71f679c672d2e472e0e2",
+          "bytes": 49976
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb",
+          "sha256": "ce7848e063d1e621aa9ccc21702333a1cdd38d8da746788d4a58a46d61fa99fe",
+          "bytes": 8112
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb",
+          "sha256": "e573a3056507c0b586fa3dfbcf001c93b786ffd9255d3c22f74df2ece881dfd6",
+          "bytes": 3528
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+          "sha256": "8b3882461493daef4ecad8fe6b3b3439447bf61f6f50399d637dbf7e923b4176",
+          "bytes": 53328
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock10_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod1.glb",
+          "sha256": "c272016e004b842988bdaa810a22d351267935130ddc368921dc8ead1009710e",
+          "bytes": 8992
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock10_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod2.glb",
+          "sha256": "42870b37e47980c5ea723c861e79df1976dbd557dee8d313f1cf9223f00aaa9f",
+          "bytes": 3604
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+          "sha256": "1f80b1313375dc7ee3d34b27088f8a16b0fb64829e40653b855bc53898e0f657",
+          "bytes": 48308
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock2_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod1.glb",
+          "sha256": "ef2ac807f67d5f46fa7cedebb21d254b5cfc960bf44fbcdcce83a94aaf5c6fae",
+          "bytes": 8112
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock2_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod2.glb",
+          "sha256": "a0b4b4bddb99230409c23d2d369d6c526de4cbe61890b625f72dc20407498b31",
+          "bytes": 3336
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+          "sha256": "ff4ac2d0bb6db36c41f0361bef2b2b5954ca77e655da11f94229f84efd1ecdc0",
+          "bytes": 58808
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock3_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod1.glb",
+          "sha256": "f7600939632b2dfe0488fa33aac890f9dc96d2b85c3a8403f5fe82643475f8d5",
+          "bytes": 9664
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock3_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod2.glb",
+          "sha256": "fd10903d321d0edcbfa6c43f0dead8b88d63a8dc741f54699cccb94dd92c75c1",
+          "bytes": 3888
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+          "sha256": "bd397517d2c4dc72350a28acb7b4b3b6be796c74126da045224c54297bb2347b",
+          "bytes": 56824
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb",
+          "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d",
+          "bytes": 9092
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb",
+          "sha256": "b7ddef9a000b92659d01fb22dc9af1ce4b80eb239a33f5eb92f7b1947d09c563",
+          "bytes": 3972
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+          "sha256": "acd8be2f0902ba8ebeeeeaa039198b7ede2c23670ce3e8798bab56598aea9e90",
+          "bytes": 64088
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock5_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod1.glb",
+          "sha256": "18a82fbab292f88144a5e170e9e4b14d1767b73da6f995acfcf50c240c167dd2",
+          "bytes": 11072
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock5_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod2.glb",
+          "sha256": "1bd0ef77867699d56fb6529c656f9888cd3ca9af48a035dd745fbf86000106f4",
+          "bytes": 4456
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock6.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock6.glb",
+          "sha256": "27cee75670af602b7ffc2cc11b0dadab39c3b28c3455f6c7a6361d96c0b7635f",
+          "bytes": 50232
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock6_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod1.glb",
+          "sha256": "8c4a190a18d86d3e81bb8b1ab49dd4c655243cd1d480efe6105dfd1158759a0b",
+          "bytes": 8936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock6_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod2.glb",
+          "sha256": "e9e06c0c69e3f568b5fbb10cf6ed7597bb55e505c4abe5c290d84b4c4033d466",
+          "bytes": 3868
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+          "sha256": "b7f5a3ba2fc3282966db10f48927a0f4f41ce3c55a445bb3642221c2b061a8df",
+          "bytes": 50072
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb",
+          "sha256": "33146d2dba98a6106a1969e82619e300ec9e39de526f8acd658b0faa20573cc8",
+          "bytes": 8608
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb",
+          "sha256": "d57bbf8c4b9ba48ec8c8546b6958e5eb704c483057b09234931585b548a71637",
+          "bytes": 3772
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+          "sha256": "96bbde2a0e915a79ecf1b44c157b75341a4bda84bf4e0ee257b09384ca711ca2",
+          "bytes": 46616
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb",
+          "sha256": "f5f672fbae81ede30028306a7bd779739626debd1e85a0b9d3b61816b16ecb81",
+          "bytes": 8112
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb",
+          "sha256": "5a70c1cd6d3c81af6c15428eb2620be8840581f2f27095426a15db429b94320b",
+          "bytes": 3428
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock9.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock9.glb",
+          "sha256": "319eda3c72eb0af9800b99136c186de85208fc65c4ab95288e1b6d9490babd6b",
+          "bytes": 45752
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock9_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock9_lod1.glb",
+          "sha256": "edc6b499257eaf6c78d327187923c23c3c2d6a9bb770caaf72ac831a31ce1aef",
+          "bytes": 8312
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock9_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock9_lod2.glb",
+          "sha256": "2df0b0c00a49326affdf4c0f079542140b5a49faeb50f7ce94b6434634831d20",
+          "bytes": 3560
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/bridge-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/bridge-lod0.glb",
+          "sha256": "58bf64cde35731f6be1319d9e12433c06c88d82178d2bfcde050904e0c2d8807",
+          "bytes": 28404
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/bridge-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/bridge-lod1.glb",
+          "sha256": "69dad3fdd2b061de4040f316ef9ef2eed2a5518682357568a8e49a41118b8003",
+          "bytes": 19696
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/landing-pad-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/landing-pad-lod0.glb",
+          "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
+          "bytes": 2800
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/landing-pad-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/landing-pad-lod1.glb",
+          "sha256": "a8af2bf52d897df256d10a43a2686a198beef64bcfb7899ec8d280b9660d9d59",
+          "bytes": 2252
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/ore-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/ore-lod0.glb",
+          "sha256": "f94181777db7a1b3050328ee27252c84df32cc8722dd28094163dd69cdbf7e75",
+          "bytes": 4212
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/ore-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/ore-lod1.glb",
+          "sha256": "f94181777db7a1b3050328ee27252c84df32cc8722dd28094163dd69cdbf7e75",
+          "bytes": 4212
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail-lod0.glb",
+          "sha256": "fa0a501a1059808d136abb98a631e77e044bdaea26fe5bbb3a9d0d728d168a12",
+          "bytes": 28888
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/red-surface.png",
+          "sha256": "7984724477256aaa90a186a2e1c94f45001fbc065f109a74cc1fd8730c49fe5d",
+          "bytes": 11580
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail-lod1.glb",
+          "sha256": "9e084f790d7711cea6ef40139b4285454c374ecbe2cd681a9054f10a85ae3ced",
+          "bytes": 6260
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/red-surface.png",
+          "sha256": "7984724477256aaa90a186a2e1c94f45001fbc065f109a74cc1fd8730c49fe5d",
+          "bytes": 11580
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-0-lod0.glb",
+          "sha256": "5dfcfbcb8affaa9314e504f5c95ec94d1c2658e61d1dda65991b4d25210b17e9",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-0-lod1.glb",
+          "sha256": "4d041b690ab862fd4988cefbe1188303e823b52003bce16336c9e1ad385dcfae",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-1-lod0.glb",
+          "sha256": "2a69f92e542de3a89b0513607db2f4789d16607134c4c97552c80ec6552589e6",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-1-lod1.glb",
+          "sha256": "991cb566153dfe6ecbd39852ed9395fd96f459de2a9e8219b65cf357c93f4a6a",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-2-lod0.glb",
+          "sha256": "d60e41de47f5d3e03108516d1b39a49640ae5f3f75b6872f855724ad46b64326",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-2-lod1.glb",
+          "sha256": "a2a4bb91e0e8fea45f239afa1283ddc08a9b813e53f40ceb733c332c9e4c92d4",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-3-lod0.glb",
+          "sha256": "0f3c1ef4b6f157d57abe9ff8e32a2a2e1abb3a847e45a5e97032a538abb6b722",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-3-lod1.glb",
+          "sha256": "7a47ead23c81996e87c1b46a7d70cf325b553ce522280abd38ee2a03e2c11376",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-4-lod0.glb",
+          "sha256": "05ab269b4fe74378e4cb0b1b3d792bd6c5bffee3aec22f1111a9aefeaf55a4cf",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-4-lod1.glb",
+          "sha256": "dbca0454ac77711ce2636ae64a63b5ca928a23a9d1381e04f95d6c6aebcc056e",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-5-lod0.glb",
+          "sha256": "65a2a6965027c9243fedd0e403b7dd7648cd336fffc4afb34b8f009030df9484",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-5-lod1.glb",
+          "sha256": "4fbf273fc12e86227d768f4760fbae004ea4ed188f1b534d39432e26fac4d826",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-6-lod0.glb",
+          "sha256": "0b869cacae16e9d59328553edbbd83bf845f13886c49b57c5aac6c6716c6d8c0",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-6-lod1.glb",
+          "sha256": "42e94e25a5a67537337b7d375755e5d79eab11b306631e7663be7a6abb6ab36a",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-7-lod0.glb",
+          "sha256": "eb75d2664dc10661da4b0235e8e61acf25f72d9720dda06c74d262c05da177f0",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-0-7-lod1.glb",
+          "sha256": "98d92058760c764e59a71323babd37f9653a81837d9f82b9cccacce286b51842",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-0-lod0.glb",
+          "sha256": "ec966d12501f2ee364a24a1d40ec225a3a0f3f92e254641dbf79afa273acd32e",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-0-lod1.glb",
+          "sha256": "b0d4f5c58530c4145d485d0ff8fbefc7c0a3b90f756cda303e7ebfea79b28c51",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-1-lod0.glb",
+          "sha256": "8753f0d0215ca5c29d3fd0d9da818efe10ba80175e5cdbe4158d1df528615b60",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-1-lod1.glb",
+          "sha256": "7706ca21dfcc14aa3bcacc71515610f1fee59c3c49396c9772961c41996961d2",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-2-lod0.glb",
+          "sha256": "1e364763a0cfb282e9246f8d2e38b252b2d08aa0270f0bb85854efaba2abf41f",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-2-lod1.glb",
+          "sha256": "37883b78cb70cec42afe8a3d02f9f78f40d54aa1774fe28d2fac2ed18d11b78c",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-3-lod0.glb",
+          "sha256": "17faf45b157aef9d2004242114334cd8457feed8f0b9dc77bd89b883eb5e7d8f",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-3-lod1.glb",
+          "sha256": "5409ac93832d0112b33a44eb398afb0979f4a510774726f0d50de962d69f0689",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-4-lod0.glb",
+          "sha256": "1a14020ed94e446047aba592a15ae07729f82a03397524b203a166ac1c9550e9",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-4-lod1.glb",
+          "sha256": "baa6b1f706270f5b7edc33fe81de50b7cc6f638573a3c67bafb40e38f0950e13",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-5-lod0.glb",
+          "sha256": "4ec5843a8bc963e64440b62ad7785c377255fc7f4d7301f61ff3a4600326c551",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-5-lod1.glb",
+          "sha256": "fcd811b81258f3b22cc176daca401e8d5ec95e8e900630c8af1087b9d62d288a",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-6-lod0.glb",
+          "sha256": "a5049b66988dd9ada2e799c5261ae95c54e8dc98600e169bd414cc5f464b2096",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-6-lod1.glb",
+          "sha256": "c47a21a6abce3b2901dc2a986658ae08970316a9f0fa3e5dcda8e54401915de4",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-7-lod0.glb",
+          "sha256": "6073b0eb44efdf4399ba075535212602515efe75ec23070c0fe584c6d01032e9",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-1-7-lod1.glb",
+          "sha256": "1552f3aff9466446b6b443ba956e4597af5d93e0d1bd8d3c911d5f5137d5bae8",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-0-lod0.glb",
+          "sha256": "e09d7449f2aae9d5e87f8b877e0e4b2ef5ff8bc6bead7ed9409b1410872d68e7",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-0-lod1.glb",
+          "sha256": "a690594f46e3f1a53f4342bd147a4440ce966ea55abdcb2391e4a4233bb3cc02",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-1-lod0.glb",
+          "sha256": "179dee19b05bd8c72fb3325578eab1b2c90e1caeaa6cd2cf311bb7540844d122",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-1-lod1.glb",
+          "sha256": "2639464c6af611b5348d4c4f6fb63e712bfb9901b9301ae093d1e7f6c7db6e85",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-2-lod0.glb",
+          "sha256": "455869ed64b5085018f4e1bf5cf98009e1b5c44a9404d83ae42a6417d52c0879",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-2-lod1.glb",
+          "sha256": "77b5386c29dc036843dd7e98005ffe4a6715461d2d2ed7656d5393eaf2ba75ef",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-3-lod0.glb",
+          "sha256": "e2d054b09a3181c7368da4e36d9937cf25c652d63b7201e90b2f0027e24d96f5",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-3-lod1.glb",
+          "sha256": "9acc9ca8d5ac2a4471c35992e8a9a606be69cba2925c0bc8385cc1ee642b7ba0",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-4-lod0.glb",
+          "sha256": "1b7d9fc08223e97cc351ac1e87432074e480025c8b0f97d9ddc659959eaadc9c",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-4-lod1.glb",
+          "sha256": "8579979a580cb383af56f342f609a1d0e8668850bd294051839ae1ab863479e1",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-5-lod0.glb",
+          "sha256": "a6168bd6519208b2a0ac18528bc3108ae25173fd36a0453602c36d643ef1602d",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-5-lod1.glb",
+          "sha256": "e094f71f7b7ad67e6af0cbfab20be625921464350aec278f42eda24b8f021c98",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-6-lod0.glb",
+          "sha256": "88bbbc4ca92e934b3a5a0051de87b38aa2d74cf663c12457985e497805a3d16e",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-6-lod1.glb",
+          "sha256": "585776bd8cac55a0647130c2613c90d8caf41a630aa5cfb0355abf3e24aa20f0",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-7-lod0.glb",
+          "sha256": "3fd2a3dba162777ea06a5349a4842b1302aa50806ce737081a9ea63f493cf6f1",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-2-7-lod1.glb",
+          "sha256": "7cb8f6cd5854857255dac05b69e346dfbb4d846e4e163337942c7a8c7e2a61f1",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-0-lod0.glb",
+          "sha256": "b56744f5d87e565a96f1b64d61243363410b597fab64362524aac9e97861fa20",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-0-lod1.glb",
+          "sha256": "c5d863c3b72d604b4becf1f808e4b6023c8bd4d00d071335d956b6f49bbdbe4c",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-1-lod0.glb",
+          "sha256": "b1a5996ccb0b4954f2602e53ebecca456be3c57c90b33808e131440ec376e6e3",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-1-lod1.glb",
+          "sha256": "ffe5f48b811565c102282e623174d3fcaf58922f0001707d5f5985694438c30d",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-2-lod0.glb",
+          "sha256": "ee8d21304ec824cb90b814ffbbc9819520aac6840cb380d7979d3c43facbf70e",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-2-lod1.glb",
+          "sha256": "dc80ab51de480b272ad9798333ed1d9f7d7273f5d5e17fd490652687a21ccf45",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-3-lod0.glb",
+          "sha256": "95b5f6bfe3c189c0ecc74bbe19647ab5e80c9117abc3b2b7e5e0830cf859e311",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-3-lod1.glb",
+          "sha256": "7211eabd2ba5dfd2ee77e5e913fe394d3771405b9b43f3de1a36ec881113028d",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-4-lod0.glb",
+          "sha256": "b3bf61d6bef2bd6d75ebda5c16e62a7bc5b7a3e3d205fd3dfd78cd88ad2e9b64",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-4-lod1.glb",
+          "sha256": "413952a030915924f618249dd66d392c3ffbc309219631d008742afe339aedae",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-5-lod0.glb",
+          "sha256": "0d897b602a75ddee908b7bcf7df93a3226d65fe42ec406a64c61a75f762bd288",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-5-lod1.glb",
+          "sha256": "d7aae0f61a89e5655e5bc14c535f18cd1c52f6325339772cc5449ee8ab827174",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-6-lod0.glb",
+          "sha256": "99fe5c0210d770ef4480b376ff2f820241a94ee5c17dbc8be876303dc4515b2c",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-6-lod1.glb",
+          "sha256": "3785e32f977efd9d152f57b3438b733ac8ab668db15df3b984b7a9f92ffe9c78",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-7-lod0.glb",
+          "sha256": "cd2054320bc1836f0f91d8828a69f1f00d6719d00512129df628ef6b9e834d34",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-3-7-lod1.glb",
+          "sha256": "ba5baa50d8ba18fb8d6a23292dd84b300bba2c44a81bc901165ad163a25917fa",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-0-lod0.glb",
+          "sha256": "a664d94de3325481940f7ae491981da171dd3426e69cab3ce1f6819016bc8151",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-0-lod1.glb",
+          "sha256": "a26c63c00143eec1aa154f61b1c181da7460582e77aa2aa36b04aaac5947927c",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-1-lod0.glb",
+          "sha256": "80c2e186936e01382b4dfc9bb73967335da8c1c2188fa096c62b15d4f8a22447",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-1-lod1.glb",
+          "sha256": "215d2676240ca663aab7a3fd89c4ab579c3720094a353d7399ab35dbf8b8a2fd",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-2-lod0.glb",
+          "sha256": "ce30f74f78fe516e072baa6ac1229c75859f12a405b2b4cee71896265c9caf83",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-2-lod1.glb",
+          "sha256": "42eb8438f0f8c991a16918dd9cb315fa3a9d2602ea80cebc836a110febacb08f",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-3-lod0.glb",
+          "sha256": "0319470c05ab3fa593d1a245ad0a316f14729167ee57350ce7ec940117c54154",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-3-lod1.glb",
+          "sha256": "bbb8de83b317dcefe52cb12966a4c87fef7a5f0844e1c6aea5fd743e609f893f",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-4-lod0.glb",
+          "sha256": "74e86e72941d01d668925a32304c477860294c93e1471a05238318fb17f6b3e1",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-4-lod1.glb",
+          "sha256": "e0addd31b3612523d827974adf484e151a0295bd7637c1ec31cdd8ce40b4e202",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-5-lod0.glb",
+          "sha256": "31452169c2a918932cdf1ab237f28b4ed3e365e3567bfcaad0b4cc5e3be66a73",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-5-lod1.glb",
+          "sha256": "9fd3102da9162729b6a9c720be23c58b2aeb1964508a1205593b1ba39ba39fdf",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-6-lod0.glb",
+          "sha256": "90e8656e2d96024e232c0a369f1c8321996c795b348a0155d0bb227db42740f8",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-6-lod1.glb",
+          "sha256": "9dbbe42bfb171aa744c5c07f64ced7ca02da84c5f5e943c5830f16e6bb4f7d24",
+          "bytes": 6440
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-7-lod0.glb",
+          "sha256": "c7a5ff30d46ddd0b14fdcc391a55e6180e03676e2f6e070b180caff3d5073771",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-4-7-lod1.glb",
+          "sha256": "fa2a8f4479bfa9345d0d4f52a4656f7228ca50776eb5a1a4e38c4cbcd629af69",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-0-lod0.glb",
+          "sha256": "3c899df805ac920dcbf152dd77d2aced1358d4ae0107c06ee50c959cb8b4ef18",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-0-lod1.glb",
+          "sha256": "624bc572728c9a9a374205a81a13f5788d8d3c921873bdc359c914a8b8bf9006",
+          "bytes": 6440
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-1-lod0.glb",
+          "sha256": "3af43373369fbe8146783ee46ed7dd3952964243bde47d421c55cac08dae1ff8",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-1-lod1.glb",
+          "sha256": "7f89a70a462a55ccf4bc9ef5c9d91178ef4b064f355228d152840dbbfdf9abc6",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-2-lod0.glb",
+          "sha256": "a351949decb84748840165c90ebe5a1a445e3c1b2e9491f10f4586c76a2a6959",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-2-lod1.glb",
+          "sha256": "2fd5584f0a02bd6d0dc0c2d20e55579923b09857d07019c05718945311866665",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-3-lod0.glb",
+          "sha256": "256a6bd44be644260ecf014ab37dd579ab05fa0119b357b7f3c7acc0405cdef5",
+          "bytes": 42920
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-3-lod1.glb",
+          "sha256": "15c335bc1f7b81a72cba9b2e057477eb5f1701a17e3257dfbaa307127ad9c2ba",
+          "bytes": 6432
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-4-lod0.glb",
+          "sha256": "d90bad34fdc4826080ea84c3836125cbcda695c275a1427040e5099484603677",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-4-lod1.glb",
+          "sha256": "26670ac9dc56f16751500a5ffe9102e908b7e12b5920770b3ff100941ee22676",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-5-lod0.glb",
+          "sha256": "7a887c5a367462e4936568145efa91c88f0f56a63ac29fb34ca9ad25e78c84af",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-5-lod1.glb",
+          "sha256": "46f2a61f4300c85a442ee6301502b58c5d994df4ed3842f8cd7e71e91ad842fa",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-6-lod0.glb",
+          "sha256": "f3003c5b7c221ec346a04f6cd40038e85e47d9d589764592c75e9be9aa9a95bc",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-6-lod1.glb",
+          "sha256": "f2b685581ff28f1f48044c61ca298a685357ff77b717eb408ba268332adaff39",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-7-lod0.glb",
+          "sha256": "188a52d0501398085bb5722f142eee7fe2dc63847ffba687a774ebfd4210a05f",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-5-7-lod1.glb",
+          "sha256": "f0c3bb900987d984f7b106b1b54d8b199bfb6fc5e4efa0e18843395658436381",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-0-lod0.glb",
+          "sha256": "e95662e9b15d68fa700f939b1e9aa12fb968881eb7dbf7aae5cb5207c4b1e9d5",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-0-lod1.glb",
+          "sha256": "63dec469c57174a69d7bc27ce683e32e3843512283f4bee50b57e13601418cd6",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-1-lod0.glb",
+          "sha256": "f9a09641a656f494476ea68f58fb5419239214e1ab91e7bb444dbf06e5a789f2",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-1-lod1.glb",
+          "sha256": "12305ab7032d204e83ebd094b7adf6aea0ec4b41e9c9794e9f1904e1865e7c7d",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-2-lod0.glb",
+          "sha256": "36d69f30ab0058106336100eaf09a8aeacd1382804b0daee63c52dc249c0fb21",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-2-lod1.glb",
+          "sha256": "dd3efb2b2b3130d6436724b2f389f69071ec07565fb20da80ee6468a6e3cbd53",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-3-lod0.glb",
+          "sha256": "6789f9974371e9b805e62b80d3a941f5bcce4bf859da78fab9cdf935841fba15",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-3-lod1.glb",
+          "sha256": "50aed56bf9caaf62e367c72cd19cc01d016b0fa6de7ba84f4e966f8abd0d2469",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-4-lod0.glb",
+          "sha256": "f038ae01963ab4b322c513647fb219af5df3d5963bf81b9ed1bdf99946256f75",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-4-lod1.glb",
+          "sha256": "9d77d3cd4d7a9288c67c9e72db263169433c4c12d5d007cf6ac94ae8a0e7a96b",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-5-lod0.glb",
+          "sha256": "82c26f1299e0bf1df2a091d1fb6bb677c07a8d9cdaf1ee590b30a45a5c10bcf5",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-5-lod1.glb",
+          "sha256": "bb3afce508a7a98a00182ac70ee670cc3b07fe7c2a3cb985f82cc38f0a96f48c",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-6-lod0.glb",
+          "sha256": "b607af20cd05fe6a725704648b85fd1df28a5dbf50dc1067ee779d87ca28fcf8",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-6-lod1.glb",
+          "sha256": "b830611dd45149f2c032c052b5b17af2cfbb2dc10ba350e37ad09f9e44851f7b",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-7-lod0.glb",
+          "sha256": "b5d9b8ba99a69a916375f2711cc2e1825be45db987d247ee1811d913685ed7d3",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-6-7-lod1.glb",
+          "sha256": "89cad727b38f817402da5836b2c4185093778bbc0e672e9991765a9505dc56ec",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-0-lod0.glb",
+          "sha256": "88f6563e18f4d4f3a47475593032a3fbaf0cc243468b36eb5a543860eda4fbeb",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-0-lod1.glb",
+          "sha256": "a127e84e20e259e97b186b5b0307a8662b1728640c7254ace0dd6359e2f773bb",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-1-lod0.glb",
+          "sha256": "5f204dc202e2b94a3f3a624a6b7fb1b4fc5d9957bf4d0c824d2cfc540416c628",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-1-lod1.glb",
+          "sha256": "97b572392b14245fa7eba570bc70387f08db1db6a7d985a6b480a0864f4d11e8",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-2-lod0.glb",
+          "sha256": "967abe248455fd0ab79d2686b1902f5ebee14beb8fa84321a97dd8e5d1f26773",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-2-lod1.glb",
+          "sha256": "502d67ada2745d2932438373b97935d7a2ffdbaae7de6800377af9397a200235",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-3-lod0.glb",
+          "sha256": "5f7425109daa20cc62b56d0912a1c3c7a0209ddf6f64ac0aad533da99e1cbf1e",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-3-lod1.glb",
+          "sha256": "cda4a18ac2c8d3ef2e592f5df9fdf712c388ca2d0a87e47d3e8364dd25cd26f7",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-4-lod0.glb",
+          "sha256": "ecd851000ff8f3645ad1a1aefe03309b293d3589c72878ba199222c07db34b2e",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-4-lod1.glb",
+          "sha256": "3cc873e0824fd574266f502496a0db28872de235f7ab20c5a68315bc73f82269",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-5-lod0.glb",
+          "sha256": "7f598eba05237d83aad9056327ff07d5222ac71dcae0ac36c5af57d585f06991",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-5-lod1.glb",
+          "sha256": "54e655eec481b489f614eec77d76b0f714fcd09cfad53e5af3abb38d3decd4b9",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-6-lod0.glb",
+          "sha256": "6e9055c75d3a6890ba30d46f98f7ddb1abcb9666e5f5c7c7b61d4188f9debfe5",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-6-lod1.glb",
+          "sha256": "c5e8516694d4c582c99a4cc8c02e2790f64a3d2f51a4b5f2ca6899d9c1b6757f",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-7-lod0.glb",
+          "sha256": "3e4571b7f0668c8a8a102c914e90fdc538c942cd0dbca1ea494f0e94cb1acfcf",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-7-lod1.glb",
+          "sha256": "3183649e8d46f8cb77fdb69898f5b356e76fce669e05b622aab61ef92fdd9030",
+          "bytes": 6444
+        }
+      ]
+    ]
+  ]
+}

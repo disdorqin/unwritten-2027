@@ -1,0 +1,679 @@
+{
+  "scope": "Detached actual four-sector Three source plus Q1 decorative placements. Visual review only, not D Host acceptance or performance certification.",
+  "placementSha256": "506e44481ed0e0163ed0043904ec7c05350fe4a536f405c5679d98d7a1385841",
+  "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "views": [
+    {
+      "file": "south-day.png",
+      "calls": 913,
+      "triangles": 1542930,
+      "artBatches": 171,
+      "artInstances": 15903,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 742,
+        "triangles": 743232
+      },
+      "position": [
+        0,
+        1100,
+        -1800
+      ],
+      "target": [
+        0,
+        380,
+        750
+      ],
+      "sha256": "0b71332ce49bfae003a9231c75cbac9461d3f0eb98b53e1b59c6f2f73f61f69b"
+    },
+    {
+      "file": "north-day.png",
+      "calls": 913,
+      "triangles": 1542930,
+      "artBatches": 171,
+      "artInstances": 15903,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 742,
+        "triangles": 743232
+      },
+      "position": [
+        0,
+        1250,
+        3000
+      ],
+      "target": [
+        0,
+        400,
+        850
+      ],
+      "sha256": "ddc89db7720e2047e45eb01613a095cb0c0507564253f5204635bf5f8c4fd6eb"
+    },
+    {
+      "file": "west-day.png",
+      "calls": 913,
+      "triangles": 1542930,
+      "artBatches": 171,
+      "artInstances": 15903,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 742,
+        "triangles": 743232
+      },
+      "position": [
+        -2300,
+        1100,
+        850
+      ],
+      "target": [
+        0,
+        400,
+        850
+      ],
+      "sha256": "83e734c9b149db2c88aebfa277b5a4f8fd979a4d06baebe79f9bfbc14ce87f17"
+    },
+    {
+      "file": "east-day.png",
+      "calls": 913,
+      "triangles": 1542930,
+      "artBatches": 171,
+      "artInstances": 15903,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 742,
+        "triangles": 743232
+      },
+      "position": [
+        2300,
+        1100,
+        850
+      ],
+      "target": [
+        0,
+        400,
+        850
+      ],
+      "sha256": "e8ff22c378e971de030cfb5e6458965c1b7967e57a42cf9159d53fb1c858bb9c"
+    },
+    {
+      "file": "front-look-day.png",
+      "calls": 870,
+      "triangles": 1456412,
+      "artBatches": 217,
+      "artInstances": 17345,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 670,
+        "triangles": 612260
+      },
+      "position": [
+        0,
+        470,
+        -350
+      ],
+      "target": [
+        0,
+        600,
+        850
+      ],
+      "sha256": "8aa0abc74361a133d761ecf072c388f14c4e4306084b7c9450c45aa0bbc17585"
+    },
+    {
+      "file": "summit-day.png",
+      "calls": 727,
+      "triangles": 1318168,
+      "artBatches": 480,
+      "artInstances": 19415,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 559,
+        "triangles": 475371
+      },
+      "position": [
+        200,
+        900,
+        1180
+      ],
+      "target": [
+        62.5,
+        790,
+        975
+      ],
+      "sha256": "ca92f36c2ccd5292e7a71f18632aa12c4957a0629aae8a917a9f8cfeb62e61d9"
+    },
+    {
+      "file": "summit-night.png",
+      "calls": 727,
+      "triangles": 1318168,
+      "artBatches": 480,
+      "artInstances": 19415,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": true,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 559,
+        "triangles": 475371
+      },
+      "position": [
+        200,
+        900,
+        1180
+      ],
+      "target": [
+        62.5,
+        790,
+        975
+      ],
+      "sha256": "362255f96a67546448d480cbae2dbece9f772938f59a34f227d8d9a08bcbb1ac"
+    },
+    {
+      "file": "west-peak-day.png",
+      "calls": 380,
+      "triangles": 1019286,
+      "artBatches": 474,
+      "artInstances": 20612,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 185,
+        "triangles": 266514
+      },
+      "position": [
+        -740,
+        660,
+        740
+      ],
+      "target": [
+        -550,
+        540,
+        900
+      ],
+      "sha256": "77566ac38d93ce8e294f6da9cb74bd263e4c52c89442d9e9457e2a9c710b99d8"
+    },
+    {
+      "file": "east-peak-day.png",
+      "calls": 379,
+      "triangles": 1023100,
+      "artBatches": 464,
+      "artInstances": 20624,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 205,
+        "triangles": 312286
+      },
+      "position": [
+        790,
+        740,
+        940
+      ],
+      "target": [
+        590,
+        590,
+        1080
+      ],
+      "sha256": "3b4ea397c2050228de1d3e0374c603be642c4335be6986f7b7969a237941d054"
+    },
+    {
+      "file": "valley-day.png",
+      "calls": 736,
+      "triangles": 1204169,
+      "artBatches": 419,
+      "artInstances": 19667,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 501,
+        "triangles": 387961
+      },
+      "position": [
+        -600,
+        450,
+        250
+      ],
+      "target": [
+        -300,
+        420,
+        620
+      ],
+      "sha256": "c85319e914a94ea6a713e9308e0a9922a08a914fe168c535afbb2dfbd379aecb"
+    },
+    {
+      "file": "foot-south-day.png",
+      "calls": 807,
+      "triangles": 1407381,
+      "artBatches": 262,
+      "artInstances": 17828,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 583,
+        "triangles": 549975
+      },
+      "position": [
+        -260,
+        210,
+        -190
+      ],
+      "target": [
+        -180,
+        230,
+        180
+      ],
+      "sha256": "9ef85230c5b026c4da2a3b64a8e16827444506b1730db614de3e64205add5f3a"
+    },
+    {
+      "file": "scarp-west-day.png",
+      "calls": 753,
+      "triangles": 1327577,
+      "artBatches": 389,
+      "artInstances": 19526,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 536,
+        "triangles": 457693
+      },
+      "position": [
+        -900,
+        420,
+        420
+      ],
+      "target": [
+        -620,
+        380,
+        640
+      ],
+      "sha256": "0487b8c38f6976848892ad52ff023e8801b588c486c2bfd3886961c48f4f2833"
+    },
+    {
+      "file": "ridge-east-day.png",
+      "calls": 704,
+      "triangles": 1304969,
+      "artBatches": 391,
+      "artInstances": 20561,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 517,
+        "triangles": 458845
+      },
+      "position": [
+        980,
+        560,
+        620
+      ],
+      "target": [
+        600,
+        470,
+        900
+      ],
+      "sha256": "9a68da8e3c2b414d0623936e39e7812becdb2600f6fbf5c2337bf5a021d86064"
+    },
+    {
+      "file": "icefall-day.png",
+      "calls": 469,
+      "triangles": 946953,
+      "artBatches": 469,
+      "artInstances": 20132,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 312,
+        "triangles": 280760
+      },
+      "position": [
+        420,
+        760,
+        1030
+      ],
+      "target": [
+        180,
+        700,
+        1180
+      ],
+      "sha256": "e313fe9be94abd16a739ee54ee6f854b655f8720ede409a90e42eb1d85f5679d"
+    },
+    {
+      "file": "forest-day.png",
+      "calls": 232,
+      "triangles": 612413,
+      "artBatches": 354,
+      "artInstances": 19171,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 117,
+        "triangles": 239189
+      },
+      "position": [
+        -683.079,
+        283.365,
+        121.429
+      ],
+      "target": [
+        -708.079,
+        272.365,
+        151.429
+      ],
+      "sha256": "f551a100a7289145051dc8e27e3c7d35247bb72024d7acb525c8e3c91fb4bec7"
+    },
+    {
+      "file": "forest-night.png",
+      "calls": 232,
+      "triangles": 612413,
+      "artBatches": 354,
+      "artInstances": 19171,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": true,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 117,
+        "triangles": 239189
+      },
+      "position": [
+        -683.079,
+        283.365,
+        121.429
+      ],
+      "target": [
+        -708.079,
+        272.365,
+        151.429
+      ],
+      "sha256": "50052cbbf52ae81d3ed0fa00864ba970dbde6baa28aaafecc25aac56db06d51f"
+    }
+  ]
+}

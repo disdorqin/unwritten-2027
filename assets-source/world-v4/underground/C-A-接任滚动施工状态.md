@@ -1,5 +1,11 @@
 # C-A 接任滚动施工状态 — 2026-12-08
 
+## 12-09 补令收件：唯一 v4-slice、Q1 四区装饰及统一选件
+- 按主干 `a75f6425e` 补令执行；C `b8072cef8` 缓存未满快路径、队列旧任务取消修复，115/115公共测试（10,000次缓存填充321.45×微基准）；`df70c4a99` 统一编译器可选精确V/S pin校验、真实根目录检查、拒绝unresolved S/未消费pin，7/7编译器测试。
+- Q1 固定源 `0105987ac`、`9a57f1fd1`、`f49990a58` 已依序收件为 C `11f607c3d`、`4651feb3e`、`58753ea57`。22个地下/D13显式scope（不自动开放权限）；Q1 13/13资源/路线/闭包/旧源一致性测试通过。近远景1079个唯一装饰区块、32876/15903实例，39个原型LOD GLB。C保留Q1原pin，运行层将Q1 THREE scale XYZ转ENH XZY；`loadQ1RearArt()` 核验8个envelope及registry，`await loader.indexVerifiedVisualAlternatives(selection,signal)` 验证空S后以唯一slot绑定近远景、共享原子LOD替换及预算，不进物理分区、不建gate、不得用于stageWorkset。D应在后山预取作用域显式调用，取消信号随宿主退出；不得把全部区块eager挂载，不得重复原始地表或额外Host。实际原pin/loader测试采用真实PC Entity但fake container，无新GPU实测；108/108公共回归、tsc、diff check通过。
+- R30原坑体26/26（77110三角，21420路线及17191灯具采样）；工坊/旧物理灯/陨石坑专项22/22。原广义测试中两灯断言因根Three r180/实际r183的instanceof失配已修测试导入；另两旧断言仍不宣称通过：西入口顶层装饰比正典地表高约1.4cm、实际ground ray与采样一致；旧统一铁路净空2.6m与已批准低谷局部修桥上限不一致，原46处坡度违规和旧支线未通车仍保留，不改权限或放宽门。
+- D 已在 `55918d882` 正式候选入口消费上一轮手机适配；不重复合Q2，不改D服务端。Q1完整R30坑体首件尚未收到（最新检查`f49990a58`），旧两GLB不作完整场景。Q1色板预览尚未烘入正典PlayCanvas地表，真实画面/全域性能、D新域唯一Host通行/HTTP与Q2真实配对GPU测试均仍待闭环。C分支无生产发布操作。
+
 ## 12-09 Q2 手机接线与真实渲染节奏审计
 - Q2 固定 `9e720e11c` 已无损收件为 C `8695c2a97`。四模块21/21测试；公共 `mobile-quality.ts` + `RenderPipeline.installMobileQuality` 消费实际设备事实与Q2决策，比例先降、再降30；不假定未配对GPU时间为余量。真实postrender与更新tick独立，帧率/长帧新增 `PerfSummary.displayCadence`，禁止用跳过渲染的60/120次update冒称画面帧率。预热批次按移动upload预算收紧，单个不可分割资源仍允许推进且报告超额。保留物理、联机、输入、覆盖和显式渲染优先级。
 - D 接线：import {currentMobileFacts} from './rendering/mobile-quality'; 在普通入口且触屏设备、非prepare条件，已有 host.app.on('update', onUpdate) 之后、app.start() 之前调用 render.installMobileQuality(sampler,{facts:currentMobileFacts(host.device),active:()=>!disposed&&!document.hidden&&!coverActive&&!deviceWasLost&&!recoveringAuthority&&worldGroundReady&&!pendingTransferDomain&&!state.domainWorksets.pending}); Pipeline.destroy 自动释放。使用现有D手机门控，禁止高档手机误开PC-only宇宙。pairedWorkMs 仅真实frame-paired证明才供入；目前不传，30→60不可宣称已实证自动恢复。缓存/阴影/粒子/纹理/LOD预算仍须具体资源适配与实游核验，未做真机性能承诺。

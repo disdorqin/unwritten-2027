@@ -1,0 +1,1785 @@
+{
+  "schemaVersion": 1,
+  "selectionId": "q1-world-d13-cc274b0cafc5139a",
+  "scope": "explicit-detached-resource-preparation",
+  "candidateOnly": true,
+  "authority": "none",
+  "entryAllowed": false,
+  "openApertures": false,
+  "family": "d13",
+  "visualTier": null,
+  "parentAlternatives": [],
+  "chunkIds": [
+    "fleet-r3--1-11-0",
+    "fleet-r3--1-14-0",
+    "fleet-r3--1-19-0",
+    "fleet-r3--1-22-0",
+    "fleet-r3--1-8-0",
+    "fleet-r3--10-11-0",
+    "fleet-r3--10-12-0",
+    "fleet-r3--10-18-0",
+    "fleet-r3--10-19-0",
+    "fleet-r3--10-20-0",
+    "fleet-r3--10-21-0",
+    "fleet-r3--10-22-0",
+    "fleet-r3--11-10-0",
+    "fleet-r3--11-11-0",
+    "fleet-r3--11-15-0",
+    "fleet-r3--11-20-0",
+    "fleet-r3--11-9-0",
+    "fleet-r3--12-10-0",
+    "fleet-r3--12-20-0",
+    "fleet-r3--12-23-0",
+    "fleet-r3--2-19-0",
+    "fleet-r3--2-23-0",
+    "fleet-r3--3-10-0",
+    "fleet-r3--3-11-0",
+    "fleet-r3--3-13-0",
+    "fleet-r3--3-15-0",
+    "fleet-r3--3-20-0",
+    "fleet-r3--3-21-0",
+    "fleet-r3--3-6-0",
+    "fleet-r3--3-8-0",
+    "fleet-r3--3-9-0",
+    "fleet-r3--4-10-0",
+    "fleet-r3--4-11-0",
+    "fleet-r3--4-17-0",
+    "fleet-r3--4-19-0",
+    "fleet-r3--4-21-0",
+    "fleet-r3--4-23-0",
+    "fleet-r3--4-6-0",
+    "fleet-r3--4-8-0",
+    "fleet-r3--5-10-0",
+    "fleet-r3--5-11-0",
+    "fleet-r3--5-19-0",
+    "fleet-r3--5-21-0",
+    "fleet-r3--5-22-0",
+    "fleet-r3--5-6-0",
+    "fleet-r3--5-8-0",
+    "fleet-r3--6-11-0",
+    "fleet-r3--6-14-0",
+    "fleet-r3--6-21-0",
+    "fleet-r3--7-10-0",
+    "fleet-r3--7-12-0",
+    "fleet-r3--8-10-0",
+    "fleet-r3--8-16-0",
+    "fleet-r3--8-21-0",
+    "fleet-r3--9-10-0",
+    "fleet-r3--9-11-0",
+    "fleet-r3--9-15-0",
+    "fleet-r3-0-14-0",
+    "fleet-r3-0-18-0",
+    "fleet-r3-0-22-0",
+    "fleet-r3-0-3-0",
+    "fleet-r3-0-8-0",
+    "fleet-r3-1-11-0",
+    "fleet-r3-1-16-0",
+    "fleet-r3-1-21-0",
+    "fleet-r3-1-23-0",
+    "fleet-r3-1-9-0",
+    "fleet-r3-10-23-0",
+    "fleet-r3-10-9-0",
+    "fleet-r3-2-12-0",
+    "fleet-r3-2-13-0",
+    "fleet-r3-2-22-0",
+    "fleet-r3-3-12-0",
+    "fleet-r3-3-18-0",
+    "fleet-r3-3-23-0",
+    "fleet-r3-4-18-0",
+    "fleet-r3-4-19-0",
+    "fleet-r3-5-11-0",
+    "fleet-r3-5-17-0",
+    "fleet-r3-5-19-0",
+    "fleet-r3-6-10-0",
+    "fleet-r3-6-15-0",
+    "fleet-r3-6-16-0",
+    "fleet-r3-6-17-0",
+    "fleet-r3-6-18-0",
+    "fleet-r3-6-23-0",
+    "fleet-r3-7-10-0",
+    "fleet-r3-8-11-0",
+    "fleet-r3-8-13-0",
+    "fleet-r3-8-16-0",
+    "fleet-r3-9-11-0"
+  ],
+  "domains": [
+    "candidate-fleet"
+  ],
+  "counts": {
+    "chunks": 91,
+    "instances": 134,
+    "assets": 23,
+    "resources": 88
+  },
+  "resources": [
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb",
+      "kind": "V",
+      "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8",
+      "bytes": 8004,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb",
+      "kind": "V",
+      "sha256": "050d5113d89d4858aacd9b88158e0413fe4d5220a693cf8875bf161f6a231243",
+      "bytes": 3496,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+      "kind": "V",
+      "sha256": "d890055563a3f2889ed77d3ccad869ccab3187a72d3ea9b7dd7db3f0592bad5d",
+      "bytes": 46488,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb",
+      "kind": "V",
+      "sha256": "ce7848e063d1e621aa9ccc21702333a1cdd38d8da746788d4a58a46d61fa99fe",
+      "bytes": 8112,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb",
+      "kind": "V",
+      "sha256": "e573a3056507c0b586fa3dfbcf001c93b786ffd9255d3c22f74df2ece881dfd6",
+      "bytes": 3528,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+      "kind": "V",
+      "sha256": "6a514466cc33f0dcb56d3b7336c990f079721f6ed33d71f679c672d2e472e0e2",
+      "bytes": 49976,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock10_lod1.glb",
+      "kind": "V",
+      "sha256": "c272016e004b842988bdaa810a22d351267935130ddc368921dc8ead1009710e",
+      "bytes": 8992,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock10_lod2.glb",
+      "kind": "V",
+      "sha256": "42870b37e47980c5ea723c861e79df1976dbd557dee8d313f1cf9223f00aaa9f",
+      "bytes": 3604,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+      "kind": "V",
+      "sha256": "8b3882461493daef4ecad8fe6b3b3439447bf61f6f50399d637dbf7e923b4176",
+      "bytes": 53328,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock2_lod1.glb",
+      "kind": "V",
+      "sha256": "ef2ac807f67d5f46fa7cedebb21d254b5cfc960bf44fbcdcce83a94aaf5c6fae",
+      "bytes": 8112,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock2_lod2.glb",
+      "kind": "V",
+      "sha256": "a0b4b4bddb99230409c23d2d369d6c526de4cbe61890b625f72dc20407498b31",
+      "bytes": 3336,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+      "kind": "V",
+      "sha256": "1f80b1313375dc7ee3d34b27088f8a16b0fb64829e40653b855bc53898e0f657",
+      "bytes": 48308,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock3_lod1.glb",
+      "kind": "V",
+      "sha256": "f7600939632b2dfe0488fa33aac890f9dc96d2b85c3a8403f5fe82643475f8d5",
+      "bytes": 9664,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock3_lod2.glb",
+      "kind": "V",
+      "sha256": "fd10903d321d0edcbfa6c43f0dead8b88d63a8dc741f54699cccb94dd92c75c1",
+      "bytes": 3888,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+      "kind": "V",
+      "sha256": "ff4ac2d0bb6db36c41f0361bef2b2b5954ca77e655da11f94229f84efd1ecdc0",
+      "bytes": 58808,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb",
+      "kind": "V",
+      "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d",
+      "bytes": 9092,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb",
+      "kind": "V",
+      "sha256": "b7ddef9a000b92659d01fb22dc9af1ce4b80eb239a33f5eb92f7b1947d09c563",
+      "bytes": 3972,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+      "kind": "V",
+      "sha256": "bd397517d2c4dc72350a28acb7b4b3b6be796c74126da045224c54297bb2347b",
+      "bytes": 56824,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock5_lod1.glb",
+      "kind": "V",
+      "sha256": "18a82fbab292f88144a5e170e9e4b14d1767b73da6f995acfcf50c240c167dd2",
+      "bytes": 11072,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock5_lod2.glb",
+      "kind": "V",
+      "sha256": "1bd0ef77867699d56fb6529c656f9888cd3ca9af48a035dd745fbf86000106f4",
+      "bytes": 4456,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+      "kind": "V",
+      "sha256": "acd8be2f0902ba8ebeeeeaa039198b7ede2c23670ce3e8798bab56598aea9e90",
+      "bytes": 64088,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock6_lod1.glb",
+      "kind": "V",
+      "sha256": "8c4a190a18d86d3e81bb8b1ab49dd4c655243cd1d480efe6105dfd1158759a0b",
+      "bytes": 8936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock6_lod2.glb",
+      "kind": "V",
+      "sha256": "e9e06c0c69e3f568b5fbb10cf6ed7597bb55e505c4abe5c290d84b4c4033d466",
+      "bytes": 3868,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock6.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock6.glb",
+      "kind": "V",
+      "sha256": "27cee75670af602b7ffc2cc11b0dadab39c3b28c3455f6c7a6361d96c0b7635f",
+      "bytes": 50232,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb",
+      "kind": "V",
+      "sha256": "33146d2dba98a6106a1969e82619e300ec9e39de526f8acd658b0faa20573cc8",
+      "bytes": 8608,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb",
+      "kind": "V",
+      "sha256": "d57bbf8c4b9ba48ec8c8546b6958e5eb704c483057b09234931585b548a71637",
+      "bytes": 3772,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+      "kind": "V",
+      "sha256": "b7f5a3ba2fc3282966db10f48927a0f4f41ce3c55a445bb3642221c2b061a8df",
+      "bytes": 50072,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb",
+      "kind": "V",
+      "sha256": "f5f672fbae81ede30028306a7bd779739626debd1e85a0b9d3b61816b16ecb81",
+      "bytes": 8112,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb",
+      "kind": "V",
+      "sha256": "5a70c1cd6d3c81af6c15428eb2620be8840581f2f27095426a15db429b94320b",
+      "bytes": 3428,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+      "kind": "V",
+      "sha256": "96bbde2a0e915a79ecf1b44c157b75341a4bda84bf4e0ee257b09384ca711ca2",
+      "bytes": 46616,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock9_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock9_lod1.glb",
+      "kind": "V",
+      "sha256": "edc6b499257eaf6c78d327187923c23c3c2d6a9bb770caaf72ac831a31ce1aef",
+      "bytes": 8312,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock9_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock9_lod2.glb",
+      "kind": "V",
+      "sha256": "2df0b0c00a49326affdf4c0f079542140b5a49faeb50f7ce94b6434634831d20",
+      "bytes": 3560,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock9.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock9.glb",
+      "kind": "V",
+      "sha256": "319eda3c72eb0af9800b99136c186de85208fc65c4ab95288e1b6d9490babd6b",
+      "bytes": 45752,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+      "path": "public/models/world-v4/d-materials-r5/space-surface.png",
+      "kind": "V",
+      "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+      "bytes": 11537,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/escort-hull-lod0.glb",
+      "kind": "V",
+      "sha256": "b161d026d9e23533dba630e54988d69f36d0aa5f1f38c07d52f75a1526b997d3",
+      "bytes": 281424,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/escort-hull-lod1.glb",
+      "kind": "V",
+      "sha256": "b8301258fabb20e8fcfc3aea74bd571907876967381bba09c0042742eb4eb5b3",
+      "bytes": 151708,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/escort-hull-lod2.glb",
+      "kind": "V",
+      "sha256": "fb2f5bb67a278c6636b6a63e10da1454a35ecb3a5a9c848a524c40ca381754b2",
+      "bytes": 54920,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb",
+      "kind": "V",
+      "sha256": "0c376c581be329bcafbde612e5d2f02ad32b9fb9cf4357de77cfa9ff4fcb6071",
+      "bytes": 153392,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/escort-r4-engines-lod1.glb",
+      "kind": "V",
+      "sha256": "fa4dc58c89398ea36794494656099941ae750da789cccd3138c7d176efb10520",
+      "bytes": 40080,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/escort-r4-engines-lod2.glb",
+      "kind": "V",
+      "sha256": "ec866c72908b1615ca31502d292df2292176fea07bdb9555defc467284f9e457",
+      "bytes": 27404,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/expedition-hull-lod0.glb",
+      "kind": "V",
+      "sha256": "77dbe36e415e0f2ab9825645006a753613620d1fc4d01de13f28ca0684f29943",
+      "bytes": 281420,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/expedition-hull-lod1.glb",
+      "kind": "V",
+      "sha256": "a79cab4298a407cd793788393cedf66f7be17259681e67bdb0c0810e1fcc89d4",
+      "bytes": 151700,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/expedition-hull-lod2.glb",
+      "kind": "V",
+      "sha256": "1073c684484988527fc265caca0142d3acaedfc96b6d836b5060be6c7bf62158",
+      "bytes": 54916,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb",
+      "kind": "V",
+      "sha256": "2297ca6abe240d343cb866373ad16e103b44701c20c2b9aa9dcf92fcfa5a0e12",
+      "bytes": 77648,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/expedition-r4-engines-lod1.glb",
+      "kind": "V",
+      "sha256": "fe470e3364d348e8faad56766651fed47b134fde6b4038effab0d286c543e762",
+      "bytes": 21068,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/expedition-r4-engines-lod2.glb",
+      "kind": "V",
+      "sha256": "48334069bea27e35852539a5befe652a91be97ef962885bca21d106b8e2ecee6",
+      "bytes": 14732,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/fleet-distant-nose-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/fleet-distant-nose-lod0.glb",
+      "kind": "V",
+      "sha256": "d9934fb0b4ae39f49df5fa5648d3b054b475623338f27cb8f0556afb7000107d",
+      "bytes": 2592,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/fleet-distant-nose-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/fleet-distant-nose-lod1.glb",
+      "kind": "V",
+      "sha256": "d9934fb0b4ae39f49df5fa5648d3b054b475623338f27cb8f0556afb7000107d",
+      "bytes": 2592,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-hull-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/interceptor-hull-lod0.glb",
+      "kind": "V",
+      "sha256": "22518406d1a942503d75c4a7d2c48099b6b24811fb8fed7fd7404140f48e00d0",
+      "bytes": 281392,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-hull-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/interceptor-hull-lod1.glb",
+      "kind": "V",
+      "sha256": "441ec3846b771c0454b51eb9c8ef7e70f824a3690158c54cb75a7a190477d166",
+      "bytes": 151704,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-hull-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/interceptor-hull-lod2.glb",
+      "kind": "V",
+      "sha256": "4576ec6ab5830bf08083e621c37a16b577f62a1df7bdf08daa6ef5954bbf442d",
+      "bytes": 54916,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod0.glb",
+      "kind": "V",
+      "sha256": "d4ccd1227d1744e6aec841acd096f2f352bdde1de67cc2f5297943a7170c2807",
+      "bytes": 77684,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod1.glb",
+      "kind": "V",
+      "sha256": "bdbc19a2212bd09d83e373cce11f4157f05e8a18a091496561687f8ba40488ed",
+      "bytes": 21068,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod2.glb",
+      "kind": "V",
+      "sha256": "6186916dd3edf103799501d757f85805f3420d0dbf98c5da17b016921586f0c3",
+      "bytes": 14732,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/r5-close-nav-beacon-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/r5-close-nav-beacon-lod0.glb",
+      "kind": "V",
+      "sha256": "a03f7fdfd4ea7c3eedc5f73b8e9f4a655c046f3ca9bb284d0508a5c068b0194e",
+      "bytes": 4788,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/r5-close-nav-beacon-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/r5-close-nav-beacon-lod1.glb",
+      "kind": "V",
+      "sha256": "10b2649e5209a602d55026086fffa560619463840103dfc2d95b93e46e706900",
+      "bytes": 3696,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/station-exterior-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/station-exterior-lod0.glb",
+      "kind": "V",
+      "sha256": "490def11e165913b91f11bac68c3ca9784f87befbcd827afce65c30f42036e89",
+      "bytes": 105064,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/station-exterior-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/station-exterior-lod1.glb",
+      "kind": "V",
+      "sha256": "521f6cbc03526c6be4252d2e7719d8568e6c1702684a3f7059f47821f2711340",
+      "bytes": 22864,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb",
+      "kind": "V",
+      "sha256": "da15d09c3d3aa6b129e82621fc7f5ad8f0f596907167bac713acc28e291d553f",
+      "bytes": 282512,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/transport-engineering-hull-lod1.glb",
+      "kind": "V",
+      "sha256": "207aaf4050907b368c85c9010a63d617a90016e245e3cda5c20bd4a6ef3ba375",
+      "bytes": 152796,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/transport-engineering-hull-lod2.glb",
+      "kind": "V",
+      "sha256": "c6ebfe9827dbd9e28b29fd05b93973ba53d0b61c161887b431677f6576efa4ed",
+      "bytes": 56008,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb",
+      "kind": "V",
+      "sha256": "1f2e313c594ee56de706b830f7af1c20b6c709fa1ba21c945f90827b06c9db8b",
+      "bytes": 153392,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod1.glb",
+      "kind": "V",
+      "sha256": "cfaea796608a68635f6114e8c590e4783a5e78a2ef691e7eb5faf73dc5eb8afd",
+      "bytes": 40084,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod2.glb",
+      "kind": "V",
+      "sha256": "bb92caa4ddc9d19706084016107def67cd5618ddaea673288117cfb859f3786a",
+      "bytes": 27408,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+      "path": "public/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+      "kind": "V",
+      "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820",
+      "bytes": 9812,
+      "encoding": "binary"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+      "kind": "S",
+      "sha256": "997a476ce008a5ddc7a95860a8033ea6abf11eca8a7d4c73156d4ee54c1dd2c9",
+      "bytes": 302,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock0.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock0.support.json",
+      "kind": "S",
+      "sha256": "4c055ea1ecc9e779dac95199410fc7344a84fe0d3446158b363c074d26d01efd",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock1.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock1.support.json",
+      "kind": "S",
+      "sha256": "6e9676bc8897dc90c6ac277ea14bbe663b0569e4f01edd34cf4174dd280dbcc5",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock10.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock10.support.json",
+      "kind": "S",
+      "sha256": "97ec4d229539bc00de6fe9db335c6ff1d83c8fa652086723dd86d6fc71a198ef",
+      "bytes": 227,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock2.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock2.support.json",
+      "kind": "S",
+      "sha256": "f39d5b7c83dbf780c7a3022aaa4a4af4f4cfc7a850042cad3359eca74c1d0e0a",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock3.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock3.support.json",
+      "kind": "S",
+      "sha256": "a5b73f5ece0167c15be385c19c53a9ff7aeabe59b78bbce97900c695a27e0975",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock4.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock4.support.json",
+      "kind": "S",
+      "sha256": "87c2e6bdfd29d69ef6ce5f9263d0720d893a72416acf38955af31492b723499a",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock5.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock5.support.json",
+      "kind": "S",
+      "sha256": "b36f3b7e17e337a2f9e89507351974f71356efbb17fde50227c274565f809cf3",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock6.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock6.support.json",
+      "kind": "S",
+      "sha256": "8c4e23c70137b1fad24b0093a4845400b53600d65e567776e7217edd2581be66",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock7.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock7.support.json",
+      "kind": "S",
+      "sha256": "98c5c4000f618a7fad50e7d79f79ee0b5e961ab976bbe49d2b139fc3382e2823",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock8.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock8.support.json",
+      "kind": "S",
+      "sha256": "ce071a38a815a700114c7dea002396a3114cf1cdbb75453774bb0e46e1fe7142",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock9.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock9.support.json",
+      "kind": "S",
+      "sha256": "b5a68d3a7facd697c297fc417d21a0ee4509b376a9a791fce144fea7d3c82159",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/review-d6-pre/collision-v2/uw.space.fleet-r3.fleet-distant-nose.json",
+      "path": "assets-source/world-v4/review-d6-pre/collision-v2/uw.space.fleet-r3.fleet-distant-nose.json",
+      "kind": "S",
+      "sha256": "15e5b43470ae4aa33459313e6075931fb5a0423039a43cf8412d234575dc2105",
+      "bytes": 276,
+      "encoding": "utf8-raw",
+      "frozenSourcePin": {
+        "sha256": "98aa13549bc5faa61d7235271d32a47be06d94272450ffc1051e39171f6eb1ab",
+        "bytes": 265,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "assets-source/world-v4/review-d6-pre/collision-v2/uw.space.fleet-r3.station-exterior.json",
+      "path": "assets-source/world-v4/review-d6-pre/collision-v2/uw.space.fleet-r3.station-exterior.json",
+      "kind": "S",
+      "sha256": "90e9b9b4f0879a0f32208590d406bc266694e35082eb2516d094047eba5e0c66",
+      "bytes": 272,
+      "encoding": "utf8-raw",
+      "frozenSourcePin": {
+        "sha256": "d2eaa9d4d26c08fdaf248ad62f8e70de810a9b71ae89b62bfc1ecf1c69d5dcef",
+        "bytes": 261,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
+      "kind": "S",
+      "sha256": "c79c23f86d594dee0dae312d2d5bf6a2328bf0945dc32ba71787ce888fcd5c21",
+      "bytes": 506,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json",
+      "kind": "S",
+      "sha256": "0bfb797ad689989adf4108fad85fd14f5dd7e55b7ff0f5b108ada76d6c5974b3",
+      "bytes": 1625,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+      "kind": "S",
+      "sha256": "8057c9f37b8ad7ee5d9b3da72f3cd4f80af357407495933e7777481f194d2f93",
+      "bytes": 510,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json",
+      "kind": "S",
+      "sha256": "aa89856fe8a8ca3f3226ca61b07858f47ad3127c9d891e26519d581de62d28dc",
+      "bytes": 897,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json",
+      "kind": "S",
+      "sha256": "d2f40526c1fb11c98a1dc847b840e4013b9fecd631e55a4926ce8086bf6406c6",
+      "bytes": 511,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/interceptor-r4-engines.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/interceptor-r4-engines.support.json",
+      "kind": "S",
+      "sha256": "d843f5edb1d4749bbb7260cc09164960de0ed4ff20daa95a650f4d504632a708",
+      "bytes": 926,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/r5-close-nav-beacon.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/r5-close-nav-beacon.support.json",
+      "kind": "S",
+      "sha256": "afbb16a1e002218caf62846898f51e804d54ce431bd0ec962b62f23735818648",
+      "bytes": 187,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+      "kind": "S",
+      "sha256": "7dfc596d8fcd22bb55f791754a7589ffbe522e3ab0176ad80e3852a75e02593f",
+      "bytes": 521,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json",
+      "kind": "S",
+      "sha256": "b3cc5ffa2e854638c7a856c0e8c65c9f4aee8cbe97d863d9acd88c135395d1fe",
+      "bytes": 1638,
+      "encoding": "utf8-raw"
+    }
+  ],
+  "semanticSources": [
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-base.json",
+      "sha256LF": "dc73ed6fd7b8d15889e8bc48ee848d32d22e66353124d39e5e3ac5786438f932"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-delta.json",
+      "sha256LF": "61a993f76049632590c922a4b3ca9c27bc0ba476f9e46b7b937e3b7571a216ef"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-base.json",
+      "sha256LF": "0b7ce229881eb44cb679d2a40265e8c1dd47ee9aa8e943073869532ee70de90c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/activities-candidate.json",
+      "sha256LF": "b50dcaf739fe0a1310fa07b8920b91a05c4bbbb99b998cf7659405e06a95ae9c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-groups.json",
+      "sha256LF": "be445b9e83d5e91fbb8097bd8fceda054b62c3215e1bef6f34515fd4d37704d9"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-portals.json",
+      "sha256LF": "956cc99a46f17e280f8b94f43232449cc9baf4758a947144de64db549100104f"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-landings.json",
+      "sha256LF": "5dced843bd99a3b55f003d5579f01b09705a169bca917bef633e4b0ee104f5b8"
+    }
+  ],
+  "assetLicenses": {
+    "uw.alien.shared-r2.cockpit-glazing": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / cockpit-glazing",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock0": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock1": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock10": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock2": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock3": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock4": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock5": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock6": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock7": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock8": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock9": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.space.fleet-r3.escort-hull": {
+      "licenseId": "MIT",
+      "path": "TLS actual outboard triangles + project-authored exterior shell",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.space.fleet-r3.escort-r4-engines": {
+      "licenseId": "Project-authored",
+      "path": "D-authored external refit on retained TLS datum",
+      "sourceRevision": "fleet-r3"
+    },
+    "uw.space.fleet-r3.expedition-hull": {
+      "licenseId": "MIT",
+      "path": "TLS actual outboard triangles + project-authored exterior shell",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.space.fleet-r3.expedition-r4-engines": {
+      "licenseId": "Project-authored",
+      "path": "D-authored external refit on retained TLS datum",
+      "sourceRevision": "fleet-r3"
+    },
+    "uw.space.fleet-r3.fleet-distant-nose": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "fleet-r3"
+    },
+    "uw.space.fleet-r3.interceptor-hull": {
+      "licenseId": "MIT",
+      "path": "TLS actual outboard triangles + project-authored exterior shell",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.space.fleet-r3.interceptor-r4-engines": {
+      "licenseId": "Project-authored",
+      "path": "D-authored external refit on retained TLS datum",
+      "sourceRevision": "fleet-r3"
+    },
+    "uw.space.fleet-r3.r5-close-nav-beacon": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "fleet-r3"
+    },
+    "uw.space.fleet-r3.station-exterior": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "fleet-r3"
+    },
+    "uw.space.fleet-r3.transport-engineering-hull": {
+      "licenseId": "MIT",
+      "path": "TLS actual outboard triangles + project-authored exterior shell",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.space.fleet-r3.transport-engineering-r4-engines": {
+      "licenseId": "Project-authored",
+      "path": "D-authored external refit on retained TLS datum",
+      "sourceRevision": "fleet-r3"
+    }
+  },
+  "licenseNotices": [
+    {
+      "path": "assets-source/world-v4/sky/academy-full-v1/LICENSE-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/magic-school-v1/LICENSE-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-houses-MIT.txt",
+      "sha256LF": "3e9686e2938db822191dafbb6ee6be8c73e1eabfbe8dce06b286ce6a5aaf049c"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-parts-MIT.txt",
+      "sha256LF": "6c75f0d96dd7e5d4856d57385e41141412346908acd1d5877ff176f04483a35c"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/town-MIT.txt",
+      "sha256LF": "fd6b950ba911434aa021ac489ca45b066226be1768acdfa06879ffc4587fa123"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/vki-CC0.txt",
+      "sha256LF": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "assets-source/world-v4/space/tls-v1/LICENSE-MIT.txt",
+      "sha256LF": "1607e9149a254c619d0ceb4119ed9346e13048c28c1d437d80ff2837e40159da"
+    },
+    {
+      "path": "assets-source/world-v4/space/tls-v1/NOTICE.md",
+      "sha256LF": "daa81f4ce1cca2d789e0d4f5529dbf28c46491a6f935a6384eaeec32d5be82fa"
+    },
+    {
+      "path": "assets-source/world-v4/space/usstremor-v1/LICENSE.txt",
+      "sha256LF": "5882a3d7e941161fb6374ad549a55cd4815739dae1b5c94046c361732bf40c5d"
+    },
+    {
+      "path": "assets-source/world-v4/space/usstremor-v1/NOTICE.md",
+      "sha256LF": "c41c29467b9083a1fa1850c96ebceb35aab8df140e6359dfa0d987ea5b97e905"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/LICENSE",
+      "sha256LF": "dc0b155a805cda7d325b3a5d26d02aa0149f01badafe59e3ac08443e45ce5bfb"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/NOTICE",
+      "sha256LF": "7873ea45c9ca7798dabee25d344d08cb464a177dc3c7974aa3aafc5990d70016"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/UPSTREAM.json",
+      "sha256LF": "39a348a6d518f8b032bda7cb7a261eebd7cfd60411fedea90d7a09c22956b816"
+    }
+  ],
+  "dynamic": [],
+  "rooms": [],
+  "portals": [],
+  "stationRooms": {},
+  "stationPortals": [],
+  "entryReturnSources": [
+    {
+      "path": "assets-source/world-v4/review-d6-pre/r6-first-piece-admission.json",
+      "sha256LF": "499e488ee775f0c3d11942dc58d9137c54866baff96106a658840da66205e3fa"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/r6-old-return-receipt.json",
+      "sha256LF": "2de5bcf1180ea1760bb6daccc952d9a68dcf9382353dc8b4a0da8052682d2a08"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-interceptor.json",
+      "sha256LF": "b138c79f1022cb859cf0456f1111a9446ad47f7047d004c53bee73d7c70a19af"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-escort.json",
+      "sha256LF": "909feda8d253e200c65c46e4e2f492b7939e16237b543b4101c8cba72d42f44c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-expedition.json",
+      "sha256LF": "3e1373b87be9cb5988d4396495d9cfb3567c13ebf360dddd103f21f90f50a8f6"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-transport-engineering.json",
+      "sha256LF": "916bfaa89fdfa434f7c1ee6d404fa2c39a37dde403049dc8b09b798cfd1fe175"
+    }
+  ],
+  "remaining": [
+    "C exact S/provider acceptance for this explicit scope",
+    "D actual source lease, legal entry/return and authoritative dynamic state",
+    "same-host real traversal and retirement"
+  ],
+  "registryPath": "assets-source/world-v4/legacy/q1/world-resources/d13-candidate-fleet.registry.json",
+  "registrySha256LF": "12efb96d94783eaf9b073cafbc4304f8c85e67fde51218f2aac72d407962b50e",
+  "visualDependencies": [
+    [
+      "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+          "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820",
+          "bytes": 9812
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+          "sha256": "d890055563a3f2889ed77d3ccad869ccab3187a72d3ea9b7dd7db3f0592bad5d",
+          "bytes": 46488
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb",
+          "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8",
+          "bytes": 8004
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb",
+          "sha256": "050d5113d89d4858aacd9b88158e0413fe4d5220a693cf8875bf161f6a231243",
+          "bytes": 3496
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+          "sha256": "6a514466cc33f0dcb56d3b7336c990f079721f6ed33d71f679c672d2e472e0e2",
+          "bytes": 49976
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb",
+          "sha256": "ce7848e063d1e621aa9ccc21702333a1cdd38d8da746788d4a58a46d61fa99fe",
+          "bytes": 8112
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb",
+          "sha256": "e573a3056507c0b586fa3dfbcf001c93b786ffd9255d3c22f74df2ece881dfd6",
+          "bytes": 3528
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+          "sha256": "8b3882461493daef4ecad8fe6b3b3439447bf61f6f50399d637dbf7e923b4176",
+          "bytes": 53328
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock10_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod1.glb",
+          "sha256": "c272016e004b842988bdaa810a22d351267935130ddc368921dc8ead1009710e",
+          "bytes": 8992
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock10_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod2.glb",
+          "sha256": "42870b37e47980c5ea723c861e79df1976dbd557dee8d313f1cf9223f00aaa9f",
+          "bytes": 3604
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+          "sha256": "1f80b1313375dc7ee3d34b27088f8a16b0fb64829e40653b855bc53898e0f657",
+          "bytes": 48308
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock2_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod1.glb",
+          "sha256": "ef2ac807f67d5f46fa7cedebb21d254b5cfc960bf44fbcdcce83a94aaf5c6fae",
+          "bytes": 8112
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock2_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod2.glb",
+          "sha256": "a0b4b4bddb99230409c23d2d369d6c526de4cbe61890b625f72dc20407498b31",
+          "bytes": 3336
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+          "sha256": "ff4ac2d0bb6db36c41f0361bef2b2b5954ca77e655da11f94229f84efd1ecdc0",
+          "bytes": 58808
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock3_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod1.glb",
+          "sha256": "f7600939632b2dfe0488fa33aac890f9dc96d2b85c3a8403f5fe82643475f8d5",
+          "bytes": 9664
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock3_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod2.glb",
+          "sha256": "fd10903d321d0edcbfa6c43f0dead8b88d63a8dc741f54699cccb94dd92c75c1",
+          "bytes": 3888
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+          "sha256": "bd397517d2c4dc72350a28acb7b4b3b6be796c74126da045224c54297bb2347b",
+          "bytes": 56824
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb",
+          "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d",
+          "bytes": 9092
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb",
+          "sha256": "b7ddef9a000b92659d01fb22dc9af1ce4b80eb239a33f5eb92f7b1947d09c563",
+          "bytes": 3972
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+          "sha256": "acd8be2f0902ba8ebeeeeaa039198b7ede2c23670ce3e8798bab56598aea9e90",
+          "bytes": 64088
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock5_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod1.glb",
+          "sha256": "18a82fbab292f88144a5e170e9e4b14d1767b73da6f995acfcf50c240c167dd2",
+          "bytes": 11072
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock5_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod2.glb",
+          "sha256": "1bd0ef77867699d56fb6529c656f9888cd3ca9af48a035dd745fbf86000106f4",
+          "bytes": 4456
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock6.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock6.glb",
+          "sha256": "27cee75670af602b7ffc2cc11b0dadab39c3b28c3455f6c7a6361d96c0b7635f",
+          "bytes": 50232
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock6_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod1.glb",
+          "sha256": "8c4a190a18d86d3e81bb8b1ab49dd4c655243cd1d480efe6105dfd1158759a0b",
+          "bytes": 8936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock6_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod2.glb",
+          "sha256": "e9e06c0c69e3f568b5fbb10cf6ed7597bb55e505c4abe5c290d84b4c4033d466",
+          "bytes": 3868
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+          "sha256": "b7f5a3ba2fc3282966db10f48927a0f4f41ce3c55a445bb3642221c2b061a8df",
+          "bytes": 50072
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb",
+          "sha256": "33146d2dba98a6106a1969e82619e300ec9e39de526f8acd658b0faa20573cc8",
+          "bytes": 8608
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb",
+          "sha256": "d57bbf8c4b9ba48ec8c8546b6958e5eb704c483057b09234931585b548a71637",
+          "bytes": 3772
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+          "sha256": "96bbde2a0e915a79ecf1b44c157b75341a4bda84bf4e0ee257b09384ca711ca2",
+          "bytes": 46616
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb",
+          "sha256": "f5f672fbae81ede30028306a7bd779739626debd1e85a0b9d3b61816b16ecb81",
+          "bytes": 8112
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb",
+          "sha256": "5a70c1cd6d3c81af6c15428eb2620be8840581f2f27095426a15db429b94320b",
+          "bytes": 3428
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock9.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock9.glb",
+          "sha256": "319eda3c72eb0af9800b99136c186de85208fc65c4ab95288e1b6d9490babd6b",
+          "bytes": 45752
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock9_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock9_lod1.glb",
+          "sha256": "edc6b499257eaf6c78d327187923c23c3c2d6a9bb770caaf72ac831a31ce1aef",
+          "bytes": 8312
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock9_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock9_lod2.glb",
+          "sha256": "2df0b0c00a49326affdf4c0f079542140b5a49faeb50f7ce94b6434634831d20",
+          "bytes": 3560
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/escort-hull-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod0.glb",
+          "sha256": "b161d026d9e23533dba630e54988d69f36d0aa5f1f38c07d52f75a1526b997d3",
+          "bytes": 281424
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/escort-hull-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod1.glb",
+          "sha256": "b8301258fabb20e8fcfc3aea74bd571907876967381bba09c0042742eb4eb5b3",
+          "bytes": 151708
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/escort-hull-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod2.glb",
+          "sha256": "fb2f5bb67a278c6636b6a63e10da1454a35ecb3a5a9c848a524c40ca381754b2",
+          "bytes": 54920
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb",
+          "sha256": "0c376c581be329bcafbde612e5d2f02ad32b9fb9cf4357de77cfa9ff4fcb6071",
+          "bytes": 153392
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/escort-r4-engines-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod1.glb",
+          "sha256": "fa4dc58c89398ea36794494656099941ae750da789cccd3138c7d176efb10520",
+          "bytes": 40080
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/escort-r4-engines-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod2.glb",
+          "sha256": "ec866c72908b1615ca31502d292df2292176fea07bdb9555defc467284f9e457",
+          "bytes": 27404
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/expedition-hull-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod0.glb",
+          "sha256": "77dbe36e415e0f2ab9825645006a753613620d1fc4d01de13f28ca0684f29943",
+          "bytes": 281420
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/expedition-hull-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod1.glb",
+          "sha256": "a79cab4298a407cd793788393cedf66f7be17259681e67bdb0c0810e1fcc89d4",
+          "bytes": 151700
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/expedition-hull-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod2.glb",
+          "sha256": "1073c684484988527fc265caca0142d3acaedfc96b6d836b5060be6c7bf62158",
+          "bytes": 54916
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb",
+          "sha256": "2297ca6abe240d343cb866373ad16e103b44701c20c2b9aa9dcf92fcfa5a0e12",
+          "bytes": 77648
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod1.glb",
+          "sha256": "fe470e3364d348e8faad56766651fed47b134fde6b4038effab0d286c543e762",
+          "bytes": 21068
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod2.glb",
+          "sha256": "48334069bea27e35852539a5befe652a91be97ef962885bca21d106b8e2ecee6",
+          "bytes": 14732
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/fleet-distant-nose-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/fleet-distant-nose-lod0.glb",
+          "sha256": "d9934fb0b4ae39f49df5fa5648d3b054b475623338f27cb8f0556afb7000107d",
+          "bytes": 2592
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/fleet-distant-nose-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/fleet-distant-nose-lod1.glb",
+          "sha256": "d9934fb0b4ae39f49df5fa5648d3b054b475623338f27cb8f0556afb7000107d",
+          "bytes": 2592
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/interceptor-hull-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/interceptor-hull-lod0.glb",
+          "sha256": "22518406d1a942503d75c4a7d2c48099b6b24811fb8fed7fd7404140f48e00d0",
+          "bytes": 281392
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/interceptor-hull-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/interceptor-hull-lod1.glb",
+          "sha256": "441ec3846b771c0454b51eb9c8ef7e70f824a3690158c54cb75a7a190477d166",
+          "bytes": 151704
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/interceptor-hull-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/interceptor-hull-lod2.glb",
+          "sha256": "4576ec6ab5830bf08083e621c37a16b577f62a1df7bdf08daa6ef5954bbf442d",
+          "bytes": 54916
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod0.glb",
+          "sha256": "d4ccd1227d1744e6aec841acd096f2f352bdde1de67cc2f5297943a7170c2807",
+          "bytes": 77684
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod1.glb",
+          "sha256": "bdbc19a2212bd09d83e373cce11f4157f05e8a18a091496561687f8ba40488ed",
+          "bytes": 21068
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod2.glb",
+          "sha256": "6186916dd3edf103799501d757f85805f3420d0dbf98c5da17b016921586f0c3",
+          "bytes": 14732
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/r5-close-nav-beacon-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/r5-close-nav-beacon-lod0.glb",
+          "sha256": "a03f7fdfd4ea7c3eedc5f73b8e9f4a655c046f3ca9bb284d0508a5c068b0194e",
+          "bytes": 4788
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/r5-close-nav-beacon-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/r5-close-nav-beacon-lod1.glb",
+          "sha256": "10b2649e5209a602d55026086fffa560619463840103dfc2d95b93e46e706900",
+          "bytes": 3696
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/station-exterior-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/station-exterior-lod0.glb",
+          "sha256": "490def11e165913b91f11bac68c3ca9784f87befbcd827afce65c30f42036e89",
+          "bytes": 105064
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/station-exterior-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/station-exterior-lod1.glb",
+          "sha256": "521f6cbc03526c6be4252d2e7719d8568e6c1702684a3f7059f47821f2711340",
+          "bytes": 22864
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb",
+          "sha256": "da15d09c3d3aa6b129e82621fc7f5ad8f0f596907167bac713acc28e291d553f",
+          "bytes": 282512
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod1.glb",
+          "sha256": "207aaf4050907b368c85c9010a63d617a90016e245e3cda5c20bd4a6ef3ba375",
+          "bytes": 152796
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod2.glb",
+          "sha256": "c6ebfe9827dbd9e28b29fd05b93973ba53d0b61c161887b431677f6576efa4ed",
+          "bytes": 56008
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb",
+          "sha256": "1f2e313c594ee56de706b830f7af1c20b6c709fa1ba21c945f90827b06c9db8b",
+          "bytes": 153392
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod1.glb",
+          "sha256": "cfaea796608a68635f6114e8c590e4783a5e78a2ef691e7eb5faf73dc5eb8afd",
+          "bytes": 40084
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod2.glb",
+          "sha256": "bb92caa4ddc9d19706084016107def67cd5618ddaea673288117cfb859f3786a",
+          "bytes": 27408
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ]
+  ]
+}

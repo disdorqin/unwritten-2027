@@ -1,0 +1,4826 @@
+{
+  "schemaVersion": 1,
+  "selectionId": "q1-world-d13-0f96be0b576af9c3",
+  "scope": "explicit-detached-resource-preparation",
+  "candidateOnly": true,
+  "authority": "none",
+  "entryAllowed": false,
+  "openApertures": false,
+  "family": "d13",
+  "visualTier": "near",
+  "parentAlternatives": [
+    {
+      "children": [
+        "x03-garden-lakeside-ecology-0-0-0",
+        "x03-garden-lakeside-ecology-0-1-0",
+        "x03-garden-lakeside-ecology-0-2-0",
+        "x03-garden-lakeside-ecology-0-3-0",
+        "x03-garden-lakeside-ecology-0-4-0",
+        "x03-garden-lakeside-ecology-0-5-0",
+        "x03-garden-lakeside-ecology-0-6-0",
+        "x03-garden-lakeside-ecology-0-7-0",
+        "x03-garden-lakeside-ecology-1-0-0",
+        "x03-garden-lakeside-ecology-1-1-0",
+        "x03-garden-lakeside-ecology-1-2-0",
+        "x03-garden-lakeside-ecology-1-3-0",
+        "x03-garden-lakeside-ecology-1-4-0",
+        "x03-garden-lakeside-ecology-1-5-0",
+        "x03-garden-lakeside-ecology-1-6-0",
+        "x03-garden-lakeside-ecology-1-7-0",
+        "x03-garden-lakeside-ecology-2-0-0",
+        "x03-garden-lakeside-ecology-2-1-0",
+        "x03-garden-lakeside-ecology-2-2-0",
+        "x03-garden-lakeside-ecology-2-3-0",
+        "x03-garden-lakeside-ecology-2-4-0",
+        "x03-garden-lakeside-ecology-2-5-0",
+        "x03-garden-lakeside-ecology-2-6-0",
+        "x03-garden-lakeside-ecology-2-7-0",
+        "x03-garden-lakeside-ecology-3-0-0",
+        "x03-garden-lakeside-ecology-3-1-0",
+        "x03-garden-lakeside-ecology-3-2-0",
+        "x03-garden-lakeside-ecology-3-3-0",
+        "x03-garden-lakeside-ecology-3-4-0",
+        "x03-garden-lakeside-ecology-3-5-0",
+        "x03-garden-lakeside-ecology-3-6-0",
+        "x03-garden-lakeside-ecology-3-7-0",
+        "x03-garden-lakeside-ecology-4-0-0",
+        "x03-garden-lakeside-ecology-4-1-0",
+        "x03-garden-lakeside-ecology-4-2-0",
+        "x03-garden-lakeside-ecology-4-3-0",
+        "x03-garden-lakeside-ecology-4-4-0",
+        "x03-garden-lakeside-ecology-4-5-0",
+        "x03-garden-lakeside-ecology-4-6-0",
+        "x03-garden-lakeside-ecology-4-7-0",
+        "x03-garden-lakeside-ecology-5-0-0",
+        "x03-garden-lakeside-ecology-5-1-0",
+        "x03-garden-lakeside-ecology-5-2-0",
+        "x03-garden-lakeside-ecology-5-3-0",
+        "x03-garden-lakeside-ecology-5-4-0",
+        "x03-garden-lakeside-ecology-5-5-0",
+        "x03-garden-lakeside-ecology-5-6-0",
+        "x03-garden-lakeside-ecology-5-7-0",
+        "x03-garden-lakeside-ecology-6-0-0",
+        "x03-garden-lakeside-ecology-6-1-0",
+        "x03-garden-lakeside-ecology-6-2-0",
+        "x03-garden-lakeside-ecology-6-3-0",
+        "x03-garden-lakeside-ecology-6-4-0",
+        "x03-garden-lakeside-ecology-6-5-0",
+        "x03-garden-lakeside-ecology-6-6-0",
+        "x03-garden-lakeside-ecology-6-7-0",
+        "x03-garden-lakeside-ecology-7-0-0",
+        "x03-garden-lakeside-ecology-7-1-0",
+        "x03-garden-lakeside-ecology-7-2-0",
+        "x03-garden-lakeside-ecology-7-3-0",
+        "x03-garden-lakeside-ecology-7-4-0",
+        "x03-garden-lakeside-ecology-7-5-0",
+        "x03-garden-lakeside-ecology-7-6-0",
+        "x03-garden-lakeside-ecology-7-7-0"
+      ],
+      "collision": false,
+      "heightGridSha256": "b48d1e81a098adf4d1ac73738c2007a3fc55ec300ce7405db046b44b085764be",
+      "hideOnlyWhenChildrenReady": true,
+      "parent": "x03-parent-r3-0-0-0",
+      "sourceCoverage": [
+        "x03-garden-lakeside-ecology-0-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-0-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-0-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-0-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-0-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-0-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-0-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-0-7-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-7-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-7-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-7-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-7-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-7-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-7-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-7-0.chunk.json"
+      ]
+    }
+  ],
+  "chunkIds": [
+    "x03-garden-lakeside-ecology-0-0-0",
+    "x03-garden-lakeside-ecology-0-1-0",
+    "x03-garden-lakeside-ecology-0-2-0",
+    "x03-garden-lakeside-ecology-0-3-0",
+    "x03-garden-lakeside-ecology-0-4-0",
+    "x03-garden-lakeside-ecology-0-5-0",
+    "x03-garden-lakeside-ecology-0-6-0",
+    "x03-garden-lakeside-ecology-0-7-0",
+    "x03-garden-lakeside-ecology-1-0-0",
+    "x03-garden-lakeside-ecology-1-1-0",
+    "x03-garden-lakeside-ecology-1-2-0",
+    "x03-garden-lakeside-ecology-1-3-0",
+    "x03-garden-lakeside-ecology-1-4-0",
+    "x03-garden-lakeside-ecology-1-5-0",
+    "x03-garden-lakeside-ecology-1-6-0",
+    "x03-garden-lakeside-ecology-1-7-0",
+    "x03-garden-lakeside-ecology-2-0-0",
+    "x03-garden-lakeside-ecology-2-1-0",
+    "x03-garden-lakeside-ecology-2-2-0",
+    "x03-garden-lakeside-ecology-2-3-0",
+    "x03-garden-lakeside-ecology-2-4-0",
+    "x03-garden-lakeside-ecology-2-5-0",
+    "x03-garden-lakeside-ecology-2-6-0",
+    "x03-garden-lakeside-ecology-2-7-0",
+    "x03-garden-lakeside-ecology-3-0-0",
+    "x03-garden-lakeside-ecology-3-1-0",
+    "x03-garden-lakeside-ecology-3-2-0",
+    "x03-garden-lakeside-ecology-3-3-0",
+    "x03-garden-lakeside-ecology-3-4-0",
+    "x03-garden-lakeside-ecology-3-5-0",
+    "x03-garden-lakeside-ecology-3-6-0",
+    "x03-garden-lakeside-ecology-3-7-0",
+    "x03-garden-lakeside-ecology-4-0-0",
+    "x03-garden-lakeside-ecology-4-1-0",
+    "x03-garden-lakeside-ecology-4-2-0",
+    "x03-garden-lakeside-ecology-4-3-0",
+    "x03-garden-lakeside-ecology-4-4-0",
+    "x03-garden-lakeside-ecology-4-5-0",
+    "x03-garden-lakeside-ecology-4-6-0",
+    "x03-garden-lakeside-ecology-4-7-0",
+    "x03-garden-lakeside-ecology-5-0-0",
+    "x03-garden-lakeside-ecology-5-1-0",
+    "x03-garden-lakeside-ecology-5-2-0",
+    "x03-garden-lakeside-ecology-5-3-0",
+    "x03-garden-lakeside-ecology-5-4-0",
+    "x03-garden-lakeside-ecology-5-5-0",
+    "x03-garden-lakeside-ecology-5-6-0",
+    "x03-garden-lakeside-ecology-5-7-0",
+    "x03-garden-lakeside-ecology-6-0-0",
+    "x03-garden-lakeside-ecology-6-1-0",
+    "x03-garden-lakeside-ecology-6-2-0",
+    "x03-garden-lakeside-ecology-6-3-0",
+    "x03-garden-lakeside-ecology-6-4-0",
+    "x03-garden-lakeside-ecology-6-5-0",
+    "x03-garden-lakeside-ecology-6-6-0",
+    "x03-garden-lakeside-ecology-6-7-0",
+    "x03-garden-lakeside-ecology-7-0-0",
+    "x03-garden-lakeside-ecology-7-1-0",
+    "x03-garden-lakeside-ecology-7-2-0",
+    "x03-garden-lakeside-ecology-7-3-0",
+    "x03-garden-lakeside-ecology-7-4-0",
+    "x03-garden-lakeside-ecology-7-5-0",
+    "x03-garden-lakeside-ecology-7-6-0",
+    "x03-garden-lakeside-ecology-7-7-0"
+  ],
+  "domains": [
+    "candidate-x03"
+  ],
+  "counts": {
+    "chunks": 64,
+    "instances": 127,
+    "assets": 89,
+    "resources": 269
+  },
+  "resources": [
+    {
+      "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod0.glb",
+      "path": "public/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod0.glb",
+      "kind": "V",
+      "sha256": "c1fdbcb67aa7325c3f13f4114915028ea7e4ebfe3d2e3392c0fa065be20a8644",
+      "bytes": 864384,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod1.glb",
+      "path": "public/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod1.glb",
+      "kind": "V",
+      "sha256": "c94356f2a95eb759441bc2fd7116d5542384e0d81e7f936018282519d4ba4f08",
+      "bytes": 356504,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod2.glb",
+      "path": "public/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod2.glb",
+      "kind": "V",
+      "sha256": "9b5a612180847f1a13b10651c14ed5692bd60ed67993581a7c113874bea9329f",
+      "bytes": 266224,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb",
+      "path": "public/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb",
+      "kind": "V",
+      "sha256": "842e2b8e2d543d666544a8184e37ef89728972b52a7fa05e9d500b22efae8f94",
+      "bytes": 200008,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod1.glb",
+      "path": "public/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod1.glb",
+      "kind": "V",
+      "sha256": "17b15a0632a0236f2a8dbfa3e3c4ff3ad72c5636d4330d779553c23578ea70ac",
+      "bytes": 76440,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod2.glb",
+      "path": "public/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod2.glb",
+      "kind": "V",
+      "sha256": "07303f65349676742576a8d9bf0c7168e4cea06720aba82a2d80139957f76561",
+      "bytes": 45972,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb",
+      "kind": "V",
+      "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8",
+      "bytes": 8004,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb",
+      "kind": "V",
+      "sha256": "050d5113d89d4858aacd9b88158e0413fe4d5220a693cf8875bf161f6a231243",
+      "bytes": 3496,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+      "kind": "V",
+      "sha256": "d890055563a3f2889ed77d3ccad869ccab3187a72d3ea9b7dd7db3f0592bad5d",
+      "bytes": 46488,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb",
+      "kind": "V",
+      "sha256": "ce7848e063d1e621aa9ccc21702333a1cdd38d8da746788d4a58a46d61fa99fe",
+      "bytes": 8112,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb",
+      "kind": "V",
+      "sha256": "e573a3056507c0b586fa3dfbcf001c93b786ffd9255d3c22f74df2ece881dfd6",
+      "bytes": 3528,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+      "kind": "V",
+      "sha256": "6a514466cc33f0dcb56d3b7336c990f079721f6ed33d71f679c672d2e472e0e2",
+      "bytes": 49976,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock10_lod1.glb",
+      "kind": "V",
+      "sha256": "c272016e004b842988bdaa810a22d351267935130ddc368921dc8ead1009710e",
+      "bytes": 8992,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock10_lod2.glb",
+      "kind": "V",
+      "sha256": "42870b37e47980c5ea723c861e79df1976dbd557dee8d313f1cf9223f00aaa9f",
+      "bytes": 3604,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+      "kind": "V",
+      "sha256": "8b3882461493daef4ecad8fe6b3b3439447bf61f6f50399d637dbf7e923b4176",
+      "bytes": 53328,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock2_lod1.glb",
+      "kind": "V",
+      "sha256": "ef2ac807f67d5f46fa7cedebb21d254b5cfc960bf44fbcdcce83a94aaf5c6fae",
+      "bytes": 8112,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock2_lod2.glb",
+      "kind": "V",
+      "sha256": "a0b4b4bddb99230409c23d2d369d6c526de4cbe61890b625f72dc20407498b31",
+      "bytes": 3336,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+      "kind": "V",
+      "sha256": "1f80b1313375dc7ee3d34b27088f8a16b0fb64829e40653b855bc53898e0f657",
+      "bytes": 48308,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock3_lod1.glb",
+      "kind": "V",
+      "sha256": "f7600939632b2dfe0488fa33aac890f9dc96d2b85c3a8403f5fe82643475f8d5",
+      "bytes": 9664,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock3_lod2.glb",
+      "kind": "V",
+      "sha256": "fd10903d321d0edcbfa6c43f0dead8b88d63a8dc741f54699cccb94dd92c75c1",
+      "bytes": 3888,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+      "kind": "V",
+      "sha256": "ff4ac2d0bb6db36c41f0361bef2b2b5954ca77e655da11f94229f84efd1ecdc0",
+      "bytes": 58808,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb",
+      "kind": "V",
+      "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d",
+      "bytes": 9092,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb",
+      "kind": "V",
+      "sha256": "b7ddef9a000b92659d01fb22dc9af1ce4b80eb239a33f5eb92f7b1947d09c563",
+      "bytes": 3972,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+      "kind": "V",
+      "sha256": "bd397517d2c4dc72350a28acb7b4b3b6be796c74126da045224c54297bb2347b",
+      "bytes": 56824,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock5_lod1.glb",
+      "kind": "V",
+      "sha256": "18a82fbab292f88144a5e170e9e4b14d1767b73da6f995acfcf50c240c167dd2",
+      "bytes": 11072,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock5_lod2.glb",
+      "kind": "V",
+      "sha256": "1bd0ef77867699d56fb6529c656f9888cd3ca9af48a035dd745fbf86000106f4",
+      "bytes": 4456,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+      "kind": "V",
+      "sha256": "acd8be2f0902ba8ebeeeeaa039198b7ede2c23670ce3e8798bab56598aea9e90",
+      "bytes": 64088,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb",
+      "kind": "V",
+      "sha256": "33146d2dba98a6106a1969e82619e300ec9e39de526f8acd658b0faa20573cc8",
+      "bytes": 8608,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb",
+      "kind": "V",
+      "sha256": "d57bbf8c4b9ba48ec8c8546b6958e5eb704c483057b09234931585b548a71637",
+      "bytes": 3772,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+      "kind": "V",
+      "sha256": "b7f5a3ba2fc3282966db10f48927a0f4f41ce3c55a445bb3642221c2b061a8df",
+      "bytes": 50072,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb",
+      "kind": "V",
+      "sha256": "f5f672fbae81ede30028306a7bd779739626debd1e85a0b9d3b61816b16ecb81",
+      "bytes": 8112,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb",
+      "kind": "V",
+      "sha256": "5a70c1cd6d3c81af6c15428eb2620be8840581f2f27095426a15db429b94320b",
+      "bytes": 3428,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+      "path": "public/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+      "kind": "V",
+      "sha256": "96bbde2a0e915a79ecf1b44c157b75341a4bda84bf4e0ee257b09384ca711ca2",
+      "bytes": 46616,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/bridge-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/bridge-lod0.glb",
+      "kind": "V",
+      "sha256": "7032086a0e935cebb43bd9f306d0203f126d35e7d41ef0328c7481832316a794",
+      "bytes": 21616,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/bridge-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/bridge-lod1.glb",
+      "kind": "V",
+      "sha256": "d32037d1ce1b114e1a01b4d260bb46e0ac2ac302519dd94ba38d9d22c481aca7",
+      "bytes": 15628,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/lake-water-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/lake-water-lod0.glb",
+      "kind": "V",
+      "sha256": "44b1a8edd063d38222a0240bb1a90297234dbafed2471b0a6cf056ba17f8c5a1",
+      "bytes": 106156,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/landing-pad-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/landing-pad-lod0.glb",
+      "kind": "V",
+      "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
+      "bytes": 2800,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/landing-pad-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/landing-pad-lod1.glb",
+      "kind": "V",
+      "sha256": "a8af2bf52d897df256d10a43a2686a198beef64bcfb7899ec8d280b9660d9d59",
+      "bytes": 2252,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod0.glb",
+      "kind": "V",
+      "sha256": "ea54f72f6c5947f17e494b51fc8214249c6d66c8c5b757ef0df86fd381c33a35",
+      "bytes": 50908,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod1.glb",
+      "kind": "V",
+      "sha256": "a869e646e944e113ed79a979d579b67b580bda42f403c75eef400997e577c93c",
+      "bytes": 8388,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-0-lod0.glb",
+      "kind": "V",
+      "sha256": "c2561c6f3020d8df88c881b84cbdbd47ac716b5451b0591e0d448984b721d8f9",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-0-lod1.glb",
+      "kind": "V",
+      "sha256": "cfe330bd01421c70f84b5e1770a2b201abc2b7fa56637e414aba9694cccfd946",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-1-lod0.glb",
+      "kind": "V",
+      "sha256": "2192359a9268434300e434a8b474452ba298a3e1aec2a9a4de04d807ff499524",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-1-lod1.glb",
+      "kind": "V",
+      "sha256": "43bcfcfe1b31cd971503aa1ce8bf9d55ffcb91f400f9429b641f8fdfed5ad452",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-2-lod0.glb",
+      "kind": "V",
+      "sha256": "36a8bc904f7da74f2ce585c03d4d0a90f571429d3421dff45fbb6dc4699f7285",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-2-lod1.glb",
+      "kind": "V",
+      "sha256": "63ef1d84b1c0b40763b64d20c3d9fea33c5be2ce035596ff84b8a328b8f9ef9b",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-3-lod0.glb",
+      "kind": "V",
+      "sha256": "40cfde830bdb27c1e4926a70b526809aad531ac54a41d9e1101e9eaa8e0c51b1",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-3-lod1.glb",
+      "kind": "V",
+      "sha256": "e25f62a2ba9c287b5c54b663739d3910a2a28174e7d37e0b79d29f5e101572ae",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-4-lod0.glb",
+      "kind": "V",
+      "sha256": "d2036d225dbcbe1766725f6405057d6babf01790c9e88c31253bd567b6046b64",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-4-lod1.glb",
+      "kind": "V",
+      "sha256": "496beb19060a0aa0c7abe5325222c472cd61171b01431e4f2aeec29c5efbee58",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-5-lod0.glb",
+      "kind": "V",
+      "sha256": "e4cd0249cbd02e611fc319fc93c7bd3f91a3ec9511e1190c44bce237a9f5ff0a",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-5-lod1.glb",
+      "kind": "V",
+      "sha256": "24ba1604f0442f47a515b725c45b6792e22356998126669c702a1aa3aa4c3131",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-6-lod0.glb",
+      "kind": "V",
+      "sha256": "f4fda8999d0d5376993a5dd594bcaec0e13523a544ddd5f4e9f1d705e5e401c8",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-6-lod1.glb",
+      "kind": "V",
+      "sha256": "4c833fdece4f129c08f91ddbc2d1e782b0a0695420190e1f3a990ca264966dbc",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-7-lod0.glb",
+      "kind": "V",
+      "sha256": "199e0ce3febf288c9489f9dd2a6f11fce301609c12bcaf90155605b8a5b08b0f",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-7-lod1.glb",
+      "kind": "V",
+      "sha256": "6e14880a05d86fe642aa3a7c5be1a9f6ea3bea2cd39ca3b8044e7f05d5e15202",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-0-lod0.glb",
+      "kind": "V",
+      "sha256": "f35bc0fd0fb76dc9fa377c871a4379b7628431e634bc7fef5ff69843a4087e47",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-0-lod1.glb",
+      "kind": "V",
+      "sha256": "d2d3ab8ed9a4deeaccc98ae436cc0a9b3a45a7fa60d557268cf987e28ade36cd",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1-lod0.glb",
+      "kind": "V",
+      "sha256": "61cbebbc47ea244da91bf2c91d2802c6e0501cac8bd792c49c3e8e33f226abdd",
+      "bytes": 42924,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1-lod1.glb",
+      "kind": "V",
+      "sha256": "b241e2af19dcd7923d4504f6ccf401b2a3acbbdda4cde57cc62d7303b4e1cb81",
+      "bytes": 6432,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-2-lod0.glb",
+      "kind": "V",
+      "sha256": "b853e2d61692313758897f260973a1df13ca3875d9084a6eddb7f3918a383f8f",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-2-lod1.glb",
+      "kind": "V",
+      "sha256": "2b6ea1e6bd62f611f0d484263ca1c954a7a9ee4d2113fd34d8c0e9a69cf0a2d5",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-3-lod0.glb",
+      "kind": "V",
+      "sha256": "71c8c9207a91cf5a5899a3b9d690a618221638871e9f2b3eeec865c9cc5b7f2d",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-3-lod1.glb",
+      "kind": "V",
+      "sha256": "4dc7a07edd1ec95491e90f45604edba667a887916ed5c1e0820d3667f7db17a8",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-4-lod0.glb",
+      "kind": "V",
+      "sha256": "e9dcc996430e12e4e6f58763163415b9fce828330144a822dfc4d74f81afa08a",
+      "bytes": 42924,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-4-lod1.glb",
+      "kind": "V",
+      "sha256": "9f8d2b2d00a049ad276699604f9d456daffcaec81edf59efbccf5e38af4c4bfa",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-5-lod0.glb",
+      "kind": "V",
+      "sha256": "92bd5a6d3a116a49cb823fcf4bbf3d55e046065788d44bfd721864cdf0ace87b",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-5-lod1.glb",
+      "kind": "V",
+      "sha256": "c94fc794d93b37e6af37a26ea9bb40440a22927bd563e6bce8e5b36b0e6ba642",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-6-lod0.glb",
+      "kind": "V",
+      "sha256": "c5ee5ebb6d63dc19425c6584f7dc9b1318c3cdfdddbbcf60400fab554db69e87",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-6-lod1.glb",
+      "kind": "V",
+      "sha256": "ab1efd395ac3b7396b95cb6d8389c0517b86802bf228d0d01dc4c20272fc678a",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-7-lod0.glb",
+      "kind": "V",
+      "sha256": "7eebf7a499f3e54c2bae510efae24f5a42176519de03e39976117cd2852beee8",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-7-lod1.glb",
+      "kind": "V",
+      "sha256": "28dc9dbac25d7be246a3862040ea7c0c15830ba3614b01054b4451c780628247",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-0-lod0.glb",
+      "kind": "V",
+      "sha256": "c5085d2b269b1d33e9e55481745381c8575100cb4191b7d0d17e1cbaece253a0",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-0-lod1.glb",
+      "kind": "V",
+      "sha256": "069e2feffb2870dc72c905a6d68be04effb508b2aec5e08ce8de5916d0e94a26",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-1-lod0.glb",
+      "kind": "V",
+      "sha256": "8c1bd2cc141185fb3608e83c1b45fdac7fb177c17f2379c5df3512700a9706a9",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-1-lod1.glb",
+      "kind": "V",
+      "sha256": "b192ddbae8d5deebc1b19a51597a582bc86d669a9e2e12b787cc1f03845571f4",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-2-lod0.glb",
+      "kind": "V",
+      "sha256": "44ea4b19ff97e64d0897eb0f52b558edab4073af7cbb192fcf4f0e825d478dab",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-2-lod1.glb",
+      "kind": "V",
+      "sha256": "e27c5670946be48fa70a41268820539fe023dc9b66c4a6755fd1d67f6c188e6b",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-3-lod0.glb",
+      "kind": "V",
+      "sha256": "2323bb10568e5d50325929b1baf5e30058adfd56763539a37d0ff60152c97025",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-3-lod1.glb",
+      "kind": "V",
+      "sha256": "db4fbc36b817259356d8beaca304aa1a31eda075787f330765aef52b85dd7516",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-4-lod0.glb",
+      "kind": "V",
+      "sha256": "9c2854c667dc76a1bdcd578b9e6c58a08d0ef02310d3fb862af02dc335bba461",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-4-lod1.glb",
+      "kind": "V",
+      "sha256": "cc395dedda56e30cc18d0a0af5ad0db42be01814242a84cbac772415fb039b5f",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-5-lod0.glb",
+      "kind": "V",
+      "sha256": "c095a001babe7a6d994a078aa3e6fe99ee221ded132516ee42a7f06a3b8cc8de",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-5-lod1.glb",
+      "kind": "V",
+      "sha256": "b570fdeef6a63f64667226f5344b40a965121ff0015ce583f17b02684b3c780b",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-6-lod0.glb",
+      "kind": "V",
+      "sha256": "8617959fb7b61df41a7e1795abf829d1e361b04d99bca86ca893ac9193181403",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-6-lod1.glb",
+      "kind": "V",
+      "sha256": "c90b0d064fc7e6a14569b789d1968dd4a421fdbb30610abf179044f9859587e1",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-7-lod0.glb",
+      "kind": "V",
+      "sha256": "ce7095adcd92d63995b13f5bcb024ca5829a5250580bdc02ef092bf51518d0a5",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-7-lod1.glb",
+      "kind": "V",
+      "sha256": "18e7e0c402a22ada751963b8d5df3676214b20013668f5d31fff0c717c3ca2bb",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-0-lod0.glb",
+      "kind": "V",
+      "sha256": "e32091b66cc1c311dd2a68f545a104719270281a387bfbde4026e15c7b0f3096",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-0-lod1.glb",
+      "kind": "V",
+      "sha256": "94af5da447c56380d0d74f8052c9eb8af9c558cd24ffc829fb7d35c32e58389f",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-1-lod0.glb",
+      "kind": "V",
+      "sha256": "36602f97186864569d07f34b8cf01ed9d1917d90fb44072cb50846a030db6cbf",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-1-lod1.glb",
+      "kind": "V",
+      "sha256": "15f84156d37c23a26c7608ae1e7134f0cac492dff6b776a2717079540a91f3d4",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2-lod0.glb",
+      "kind": "V",
+      "sha256": "75a103e3492828a3acedf1b3e2c841b5aba6630792f1f485c8b5829b63b66552",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2-lod1.glb",
+      "kind": "V",
+      "sha256": "a71493cc998b4e287fab6825d59586f3b4c88d64c730b1713ff33641512f1227",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-3-lod0.glb",
+      "kind": "V",
+      "sha256": "4176b8f475491c0dde0c8238522088a0aaacdb3d0c538c93a8909cbe929d9108",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-3-lod1.glb",
+      "kind": "V",
+      "sha256": "b644c2782811cd88ce3449e2cda8a64c98b6209e4bf44e9e73d1f6cdb9c7e2e9",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-4-lod0.glb",
+      "kind": "V",
+      "sha256": "490a0e53e317126f89d4c7ba1e5c04e4f52f804a5048ee7a9ee2f6145baf53d5",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-4-lod1.glb",
+      "kind": "V",
+      "sha256": "9e633cd6dbcb39139ffc98af78b43cf891d2275759b378687caef57ce43c68c7",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-5-lod0.glb",
+      "kind": "V",
+      "sha256": "f99a89ceaaf0b7955830b9695e04ade1cb5c70794c0385ade79ce338c2df50da",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-5-lod1.glb",
+      "kind": "V",
+      "sha256": "60ee74b7fe7bdeb480c6b640000d4cadb368277606a1ae5215a5de9985d10944",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-6-lod0.glb",
+      "kind": "V",
+      "sha256": "d9095f1dbb7cfb9af2bdb8643aab2f494a84e9478a6bdcd7451584599adc254c",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-6-lod1.glb",
+      "kind": "V",
+      "sha256": "98c3398a5634d9163bcb6effb3fe0ffa6849301922f29d00d9b8517895f4fb76",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-7-lod0.glb",
+      "kind": "V",
+      "sha256": "b4ea315c9b0ad665e6f61c6509617a904301f4b2e4476f0964e69cb8d59151d2",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-7-lod1.glb",
+      "kind": "V",
+      "sha256": "64d530db16c0746d08a772b10048538a2b5688ba8fd657e773ce28b6bf48fa7f",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-0-lod0.glb",
+      "kind": "V",
+      "sha256": "a358c88ab8331fab3fb0c40144b75f7a08dcda583ccc55be75efc8b0264787c2",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-0-lod1.glb",
+      "kind": "V",
+      "sha256": "31df4b042a9d573f94277f3e2a91ebaa47911c6f6ced38d5c7041347f95e6603",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-1-lod0.glb",
+      "kind": "V",
+      "sha256": "e3bb75b7d27c725de8b2e48e43a41430d47ad0b12d5876d7ec973ee8ca421dd6",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-1-lod1.glb",
+      "kind": "V",
+      "sha256": "fefde8becc6a6b8097f56a155c9cbdfb6daaedcc05cac38942c0c1ad84308b63",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-2-lod0.glb",
+      "kind": "V",
+      "sha256": "3b493cc25dcece72be1210a017f16ed0aa3e427fb85c29d8f845d2a73addc52d",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-2-lod1.glb",
+      "kind": "V",
+      "sha256": "a1052f8c57b2c0dac5eeda85b9fb7a77bc990b19771b93beb4bd8f08ba14db97",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-3-lod0.glb",
+      "kind": "V",
+      "sha256": "f68c0093122ca1cb48b899effbf01a4cb955a31a81e2f917aa91257788dd2700",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-3-lod1.glb",
+      "kind": "V",
+      "sha256": "bbdc0bf3591b2fac9e004c97b9ba2adacbff56f0867fdefc3096206549d0e78e",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-4-lod0.glb",
+      "kind": "V",
+      "sha256": "08356579e1736e184cbe4b08bf2560e86541af6902a926e8372d2f0de7f44467",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-4-lod1.glb",
+      "kind": "V",
+      "sha256": "0acee4563a11cce29869c099cc6b8fffe637eeda97a3519198a4919651487b17",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-5-lod0.glb",
+      "kind": "V",
+      "sha256": "a7a4cec15eac37d9195a2c60e44846cd074672d02e448f42f608ccad2c5a448b",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-5-lod1.glb",
+      "kind": "V",
+      "sha256": "8be84ccf5c0db67b51cf8320b9520088a44f5258da737fc3feba3c82f2fd69f6",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-6-lod0.glb",
+      "kind": "V",
+      "sha256": "776fc3cd2e2aafd43d6e8833d6a93992c074f39d73c95eeb99d2dbd889cda4be",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-6-lod1.glb",
+      "kind": "V",
+      "sha256": "15f70a4a55f236b5fa8ba414fc9671267e2d353fd867644ae21d877f0c18a36b",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-7-lod0.glb",
+      "kind": "V",
+      "sha256": "6bf4f0b419e302d2fecd0e90271ec6620a28efc87ed570f1ade564f44da59294",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-7-lod1.glb",
+      "kind": "V",
+      "sha256": "87451857ef61bbccce2678dc5804e39bcada5a0052947f0ce7e8b42103a053b4",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-0-lod0.glb",
+      "kind": "V",
+      "sha256": "307790a53567b5d4dd89b9973e9d96c98b6b85a7a1c1c03b8307a8df362b6369",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-0-lod1.glb",
+      "kind": "V",
+      "sha256": "c6493e3c6e9ebdee450bb0b444bf5ffe275ecea11dc6700afad3b81e3692e989",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-1-lod0.glb",
+      "kind": "V",
+      "sha256": "6e36f30b6607d41aeacddd93a9c12fc9cbf61a5dbaf99172b42c15528e22ce13",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-1-lod1.glb",
+      "kind": "V",
+      "sha256": "e009664e1a2928aa8946b9f611efce82af3bc992f8d72eed776414fdd409148f",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-2-lod0.glb",
+      "kind": "V",
+      "sha256": "93b246330a11b8aa45baea8e3d3277eb6bbe57506ed3aaf3339c311d7b8eca97",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-2-lod1.glb",
+      "kind": "V",
+      "sha256": "6e6557a11a4cc67b1f9d4c75f8959c1d62b843e3aa52540eac1209ab1436af6d",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-3-lod0.glb",
+      "kind": "V",
+      "sha256": "1b0abf418e61ce53bca014a466dcbd76c237d19f0d8f8ed2209a0bfffe320a2d",
+      "bytes": 42932,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-3-lod1.glb",
+      "kind": "V",
+      "sha256": "d509505508c4229e4ac559b1de9f932d5a199013c573b6faea7fe4902d71aba1",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-4-lod0.glb",
+      "kind": "V",
+      "sha256": "9efae49876c37aecaeddfd142be0f2a4fc8c6f40d9b4b31627d80b513171b5bb",
+      "bytes": 42920,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-4-lod1.glb",
+      "kind": "V",
+      "sha256": "888281db1332f444f8c98d560bdb6334b90f611ae258e47948769d33537b0748",
+      "bytes": 6432,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-5-lod0.glb",
+      "kind": "V",
+      "sha256": "9ebdaaee51e2a937028a3d641e2f00a7645f9da97b8fa235a99163d5f7ef1a9e",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-5-lod1.glb",
+      "kind": "V",
+      "sha256": "356eaa242908d84d3ac8fbee9d2308d3ec4a621f75cc483b61fd6c1437f1cdf9",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-6-lod0.glb",
+      "kind": "V",
+      "sha256": "498a1c3bdb592ce5a3d5641ce3a6371ab1793aef3b0d086e1797ab2c8aec78a3",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-6-lod1.glb",
+      "kind": "V",
+      "sha256": "c44eee8fa74555ca3b70ed716efebc3bf46582a09addebb98d42d9f55ad59326",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-7-lod0.glb",
+      "kind": "V",
+      "sha256": "17fa5fa2e06e7fb460ea56116046f4e90955c84481df3506e63a6b3d4102a220",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-7-lod1.glb",
+      "kind": "V",
+      "sha256": "25ed3c2e10e06dd283d215e977b226de5929a37c6e49cdf3201ca6b4a3fb2f03",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-0-lod0.glb",
+      "kind": "V",
+      "sha256": "6a54f59e1a49ce9963f5da7ed3d0c54314ae7b1678fad66fd0e5af5f2a4e92cd",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-0-lod1.glb",
+      "kind": "V",
+      "sha256": "6948c08cb4cfe2a78d2ec363470685dc363c1162c7ef521e78f8683466c0deee",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-1-lod0.glb",
+      "kind": "V",
+      "sha256": "3ac30d503dd1dce146e63c8259f4ac4b51569ec9a8eff86bb131ecf06d96276d",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-1-lod1.glb",
+      "kind": "V",
+      "sha256": "b78fab32dd55d9bafa5e3276b7ffd7f3505149a78a2fbeecf14bbcd3d1f00e19",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-2-lod0.glb",
+      "kind": "V",
+      "sha256": "ed003e612ca051edf246ddb1cfc5113b63bc6bafa69993cabd301df3136adfb1",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-2-lod1.glb",
+      "kind": "V",
+      "sha256": "586a2ddfd930c59162ae9f2d308b260cf4287ce921fa153a21bbbe61f2134ab3",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-3-lod0.glb",
+      "kind": "V",
+      "sha256": "d188ffb387dda31a8529538153f21e7f7a236b6ccf2f74bc83dfa9a4db196ee6",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-3-lod1.glb",
+      "kind": "V",
+      "sha256": "575d2f1b061b2da0e1e1ab11b3efb121e963a724edf2f1606f70cbbe6b38c7bd",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-4-lod0.glb",
+      "kind": "V",
+      "sha256": "f4ef42bf9b93116503f0422400bab9934c722d4bffaf6defd4a940f51971aa34",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-4-lod1.glb",
+      "kind": "V",
+      "sha256": "f52f39eaeb567a01baf5eb6ce77e4c40242fa8170f40d57c572adb4403bcc5bc",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-5-lod0.glb",
+      "kind": "V",
+      "sha256": "e2370c8c3153423c67be8c2505c96d66e3b44f4dd9a78794daca5716d0edb7c4",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-5-lod1.glb",
+      "kind": "V",
+      "sha256": "e5bd365a1be7758753c504fe8cef19110fa49693468de0a96521536952c94b52",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-6-lod0.glb",
+      "kind": "V",
+      "sha256": "58e072cfc2320b71fe64ab5454282488ca42cb7627149b61071b1519d644753c",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-6-lod1.glb",
+      "kind": "V",
+      "sha256": "9da20e6168045582dc8e27cd9d338f732c47facdb5be6b94a5753a9d02d61eff",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-7-lod0.glb",
+      "kind": "V",
+      "sha256": "37bae230df5e6cca88ce57c4a43144a9547bf9cbd9d488ef4578f016a0b05e57",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-7-lod1.glb",
+      "kind": "V",
+      "sha256": "24e75a5862f4602510583797d8527b35a90d9af3cae0737fdb5794adf820f787",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-0-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-0-lod0.glb",
+      "kind": "V",
+      "sha256": "456a220dce2f866414f753dffd6439d079c81a06cf638d2f43b98433777c0cae",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-0-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-0-lod1.glb",
+      "kind": "V",
+      "sha256": "7190b260db10ec6fb18816fec8f034db96b312880f3c9f93c0470861e440850f",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-1-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-1-lod0.glb",
+      "kind": "V",
+      "sha256": "7bcbff2d7f5dbd574c0e3cc20a5efa51cad302f97d857de5c925c760bfc2c5e8",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-1-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-1-lod1.glb",
+      "kind": "V",
+      "sha256": "0cbcec189ee0683ed5deb65831238435366a4951d73910587dd87375d5872736",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-2-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-2-lod0.glb",
+      "kind": "V",
+      "sha256": "14bb3309fe5db48f602884363c24f695a6e7b61f47b617a14680b2bb99add857",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-2-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-2-lod1.glb",
+      "kind": "V",
+      "sha256": "5c87a80709b8e7d1a164e35743d93704a954f15737427abd9a096ed82264a3ac",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-3-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-3-lod0.glb",
+      "kind": "V",
+      "sha256": "63954d1ba2ad151530ac3bf1ed1e5e81bf0fcfd3f7b5ccace465bd50960f3cdc",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-3-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-3-lod1.glb",
+      "kind": "V",
+      "sha256": "45fb4e9d75f84ecca35bdd3cbaa19c5c6fa63a7c6dc25c8a11c1253a303820dc",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-4-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-4-lod0.glb",
+      "kind": "V",
+      "sha256": "5f70bda91266bdebef8386118986ff66b92052e4ccb3ac146249c71e3ac814df",
+      "bytes": 42924,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-4-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-4-lod1.glb",
+      "kind": "V",
+      "sha256": "4dc9f90c9c093396bf8b6262eab92a7b454868e3659e9aba908e0c9838fc5ffe",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-5-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-5-lod0.glb",
+      "kind": "V",
+      "sha256": "b70d64ea8b0703c68a2a8994e9dc6baf41bdd2ae3e360c870ce53419a64d6e09",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-5-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-5-lod1.glb",
+      "kind": "V",
+      "sha256": "a64df1cb0856155b9cf4a1df39628191e366280d8c4bb09953519ec5a44e8a84",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-6-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-6-lod0.glb",
+      "kind": "V",
+      "sha256": "d16a52dec9b30ae81289b1597c145caabaf722edd385d2d7cf75b2b4893ab6e7",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-6-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-6-lod1.glb",
+      "kind": "V",
+      "sha256": "223610cefe40c21b03776447393268ac92cb93a3d58f036245a47f2ed1e6cb79",
+      "bytes": 6448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-7-lod0.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-7-lod0.glb",
+      "kind": "V",
+      "sha256": "d6e16f05b028ffefe8090869afc27e2f641657f5611d870ffc0b42ac93d6422b",
+      "bytes": 42936,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-7-lod1.glb",
+      "path": "public/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-7-lod1.glb",
+      "kind": "V",
+      "sha256": "b529c8a6e6fe97a6d802691da8de4a8c4dea69c25ce14a87572b1a009cd9242d",
+      "bytes": 6444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/d-materials-r5/garden-surface.png",
+      "path": "public/models/world-v4/d-materials-r5/garden-surface.png",
+      "kind": "V",
+      "sha256": "4d582347a176e43b9cc8416a7d345ca21237345f32b3a4e4d3fda95da2c38fb4",
+      "bytes": 11402,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/sky/ecology-v1/conservatory-body.glb",
+      "path": "public/models/world-v4/sky/ecology-v1/conservatory-body.glb",
+      "kind": "V",
+      "sha256": "53f90c9d703440da66a894b130efd19988d548f9de71b0c635150a1ab94a1d3a",
+      "bytes": 364540,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/sky/ecology-v1/conservatory-glass.glb",
+      "path": "public/models/world-v4/sky/ecology-v1/conservatory-glass.glb",
+      "kind": "V",
+      "sha256": "75f36bfb0736265491668a212f06addbadf27567c4bb4e1562e4f3be9e5a1816",
+      "bytes": 33872,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/crate_b.glb",
+      "path": "public/models/world-v4/space/tls-v1/crate_b.glb",
+      "kind": "V",
+      "sha256": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db",
+      "bytes": 184580,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "path": "public/models/world-v4/space/tls-v1/hab_bay.glb",
+      "kind": "V",
+      "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+      "bytes": 641528,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      "path": "public/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      "kind": "V",
+      "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516",
+      "bytes": 3160,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      "path": "public/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      "kind": "V",
+      "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919",
+      "bytes": 1792,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      "path": "public/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      "kind": "V",
+      "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+      "bytes": 1808,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      "path": "public/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      "kind": "V",
+      "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd",
+      "bytes": 1792,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/locker.glb",
+      "path": "public/models/world-v4/space/tls-v1/locker.glb",
+      "kind": "V",
+      "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5",
+      "bytes": 195996,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/navtable.glb",
+      "path": "public/models/world-v4/space/tls-v1/navtable.glb",
+      "kind": "V",
+      "sha256": "a4b6fecc9cc33e796dcafa51c4ce626efd73c16508d97c0ee909be1cb033194f",
+      "bytes": 1562076,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+      "path": "public/models/world-v4/space/tls-v1/shared/kit_ao.png",
+      "kind": "V",
+      "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+      "bytes": 719530,
+      "encoding": "binary"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+      "kind": "S",
+      "sha256": "ce2821915bbd1d77e433dfe8d65749a83feb56e94897738cd3cffd5615f34b3c",
+      "bytes": 294,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+      "kind": "S",
+      "sha256": "b70744ed2bd4663cc724fffc19c039c7988c5aab19a2ba2aee88bdac30ff1e99",
+      "bytes": 2783,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+      "kind": "S",
+      "sha256": "818f093ad1c63c0ff63a12e549e9390900b1da01b607ccc3ddc2079de531d1a9",
+      "bytes": 1924,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+      "kind": "S",
+      "sha256": "fc1bab60f417874af8f4e900d80440eca9a80aff7624cf7c112dca3959d9db7e",
+      "bytes": 310,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "kind": "S",
+      "sha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+      "bytes": 548930,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/locker.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/locker.support.json",
+      "kind": "S",
+      "sha256": "f1199ea45ceb9afe048e15e4d2e89fe7710d39c8cc0a7c6d94a6b17db5edc10d",
+      "bytes": 293,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/navtable.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/navtable.support.json",
+      "kind": "S",
+      "sha256": "7d4831fa53ad25c12fd23d742d709b6d7be9cec021d02182bf803f6cbe30a608",
+      "bytes": 295,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json",
+      "kind": "S",
+      "sha256": "b4728f63d87c73803eb6378ac7108f3c2879ecf825c0367604b7d86cf0d7ac6e",
+      "bytes": 311,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock0.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock0.support.json",
+      "kind": "S",
+      "sha256": "4c055ea1ecc9e779dac95199410fc7344a84fe0d3446158b363c074d26d01efd",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock1.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock1.support.json",
+      "kind": "S",
+      "sha256": "6e9676bc8897dc90c6ac277ea14bbe663b0569e4f01edd34cf4174dd280dbcc5",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock10.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock10.support.json",
+      "kind": "S",
+      "sha256": "97ec4d229539bc00de6fe9db335c6ff1d83c8fa652086723dd86d6fc71a198ef",
+      "bytes": 227,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock2.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock2.support.json",
+      "kind": "S",
+      "sha256": "f39d5b7c83dbf780c7a3022aaa4a4af4f4cfc7a850042cad3359eca74c1d0e0a",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock3.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock3.support.json",
+      "kind": "S",
+      "sha256": "a5b73f5ece0167c15be385c19c53a9ff7aeabe59b78bbce97900c695a27e0975",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock4.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock4.support.json",
+      "kind": "S",
+      "sha256": "87c2e6bdfd29d69ef6ce5f9263d0720d893a72416acf38955af31492b723499a",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock5.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock5.support.json",
+      "kind": "S",
+      "sha256": "b36f3b7e17e337a2f9e89507351974f71356efbb17fde50227c274565f809cf3",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock7.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock7.support.json",
+      "kind": "S",
+      "sha256": "98c5c4000f618a7fad50e7d79f79ee0b5e961ab976bbe49d2b139fc3382e2823",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rock8.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rock8.support.json",
+      "kind": "S",
+      "sha256": "ce071a38a815a700114c7dea002396a3114cf1cdbb75453774bb0e46e1fe7142",
+      "bytes": 226,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/bridge.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/bridge.support.json",
+      "kind": "S",
+      "sha256": "25a59d83b074bc8101f36b54f3c75d450673a5c7cc199c67182234008eda387a",
+      "bytes": 7541,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/landing-pad.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/landing-pad.support.json",
+      "kind": "S",
+      "sha256": "784a8f9b60e5cdb2551689c5a25cb818b6fc9bbc9518dcad6ffd6a2c4e3a26c7",
+      "bytes": 1021,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail.support.json",
+      "kind": "S",
+      "sha256": "dc726bc2a608deb2980ebefc64d20199c7124c32852497e1b6ab2824d055ead3",
+      "bytes": 473,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-0.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-0.support.json",
+      "kind": "S",
+      "sha256": "80d5840b8de2d50da9fe75113d5661bd764448f50bf0a26bdd0ae7e16ef7eb9e",
+      "bytes": 29003,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-1.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-1.support.json",
+      "kind": "S",
+      "sha256": "45659181f35d93c9c9fd7c0510962e82409c5f660b29116329765d80d6c9f880",
+      "bytes": 27961,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-2.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-2.support.json",
+      "kind": "S",
+      "sha256": "5218adb2206ebae885d83975047933600f5e28d52d6a3cec9ba4850c3b03c955",
+      "bytes": 29496,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-3.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-3.support.json",
+      "kind": "S",
+      "sha256": "1e759190f34c711b9e6813694250822adfc63fa6b6a9c1cc4259de11659b3797",
+      "bytes": 29748,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-4.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-4.support.json",
+      "kind": "S",
+      "sha256": "ac660f07a4052b997e585a7c806620e5bc2d07fc75022b25b142927c62b3f2c8",
+      "bytes": 29776,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-5.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-5.support.json",
+      "kind": "S",
+      "sha256": "3392c4212a7826382290d3eccf8aca46e55183912cf64b04cae5ce697d8525fa",
+      "bytes": 29799,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-6.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-6.support.json",
+      "kind": "S",
+      "sha256": "59d222df9b5a5687c92edb3266d31efd39a8f54d22e18199bb30a27bcfe87e1a",
+      "bytes": 29778,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-7.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-7.support.json",
+      "kind": "S",
+      "sha256": "3a487dfd647e6e51a5845ea96cb451bc0b9855ddcfa3444f34c3aac3831b1f5a",
+      "bytes": 29764,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-0.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-0.support.json",
+      "kind": "S",
+      "sha256": "ebee8bd2239889edcc36c1c963bc97fed70b9252d39ed7761dda857d4d927645",
+      "bytes": 28979,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1.support.json",
+      "kind": "S",
+      "sha256": "52d0b51be30113a4b8a6673925d862bb191a657179e856f880455923b33a7434",
+      "bytes": 28005,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-2.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-2.support.json",
+      "kind": "S",
+      "sha256": "35ac2f71248da38a2a2b50ef32a834d307a15565835059e43efd71be21a11630",
+      "bytes": 27022,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-3.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-3.support.json",
+      "kind": "S",
+      "sha256": "c263e3b6dc0ed0db328a6efa526148f1354d644245644f67989a8edccea3fbc2",
+      "bytes": 29366,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-4.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-4.support.json",
+      "kind": "S",
+      "sha256": "7eb90a3cd1c191766af77aa48f3e2a332e8f8e216ebdf946bc26a12324192b78",
+      "bytes": 29748,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-5.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-5.support.json",
+      "kind": "S",
+      "sha256": "9fc19400bd2a7e9b4c82f0c20a75e65d43a73578ee2629cc544b3e1f02fa5a78",
+      "bytes": 29776,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-6.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-6.support.json",
+      "kind": "S",
+      "sha256": "b354be74798c9aa8a6e037de4cc835ffb64cda2ce428e9349a3080e5ebe156ef",
+      "bytes": 29752,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-7.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-7.support.json",
+      "kind": "S",
+      "sha256": "d37987ef6a8dc09bee22c1e058859bb3cd986031410b81ea761a9f460f42f02c",
+      "bytes": 29803,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-0.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-0.support.json",
+      "kind": "S",
+      "sha256": "b73ecd00e1ccc3e7e54fa17a770a6ea35e3e48b379f884ed3431d0f13d513f96",
+      "bytes": 29730,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-1.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-1.support.json",
+      "kind": "S",
+      "sha256": "109975eb22fb1d6aae0d3de4cf3e61000369368ce2b2c12898358fa515c70695",
+      "bytes": 29742,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-2.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-2.support.json",
+      "kind": "S",
+      "sha256": "2b50d339541b5710a0273a22ed2f973d6bd7f322761ba95001cf404951faf918",
+      "bytes": 25890,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-3.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-3.support.json",
+      "kind": "S",
+      "sha256": "16678a7044a87b72c996e433938da078c76e43c74bb33bec8b61a15020cfee3b",
+      "bytes": 27342,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-4.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-4.support.json",
+      "kind": "S",
+      "sha256": "fcd8b93b32ff4963d2ee1072d9a846ba7687424a71997113c4b00234dad846da",
+      "bytes": 29731,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-5.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-5.support.json",
+      "kind": "S",
+      "sha256": "cd3209d37334b1b033d54ddf0edcd93ff31ed5ffe3b1ca4836f2f3aa50b9c5b9",
+      "bytes": 29823,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-6.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-6.support.json",
+      "kind": "S",
+      "sha256": "ca8ab5ade89fc5de78d6159accd9d2180428b33f3af834f0fe92e904f2ce7a71",
+      "bytes": 29762,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-7.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-7.support.json",
+      "kind": "S",
+      "sha256": "1d50ec99bbfbd5e644d5661a75650503abbf8e885223d6c53a617f43e1d6819d",
+      "bytes": 29772,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-0.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-0.support.json",
+      "kind": "S",
+      "sha256": "fff0e92a741a5c567788acf43a7866949063382ef6008a9898b3ab3308bb0883",
+      "bytes": 29776,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-1.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-1.support.json",
+      "kind": "S",
+      "sha256": "0eabc195e923adcffda955833dbd709603ed976af342317f0860a2ffee09cf5c",
+      "bytes": 29790,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2.support.json",
+      "kind": "S",
+      "sha256": "d1d4d07981c7095104fcccd09e63a6dc9b3f3bb2bd0e68b47a6b8d7b45407042",
+      "bytes": 27455,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-3.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-3.support.json",
+      "kind": "S",
+      "sha256": "5dbb3dedb3a7b002a854f4f45702b4a9167b645c2c48f5876cafd465ec12b0db",
+      "bytes": 29762,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-4.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-4.support.json",
+      "kind": "S",
+      "sha256": "97871345bb51736ba6dc061178668da032032ffe2e33f87a71f134834e383db6",
+      "bytes": 29604,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-5.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-5.support.json",
+      "kind": "S",
+      "sha256": "6dbd1dd1fac5dfe5b1bcc8190504cc432b86ec716f99e05ecd2409a518f5171e",
+      "bytes": 29784,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-6.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-6.support.json",
+      "kind": "S",
+      "sha256": "ffc7d42ab72694c926dde86a5df81562fdd2211567660f70c6d61d06b19ec378",
+      "bytes": 29747,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-7.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-7.support.json",
+      "kind": "S",
+      "sha256": "7db719313c9180d4360e8c19ccd3ef68ea738d6a3175f667781bc91cf8b74182",
+      "bytes": 29740,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-0.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-0.support.json",
+      "kind": "S",
+      "sha256": "99562b66e00c180eca5fbd4d36ccd84df1fb3b266cece8d5693b86df7bf1a908",
+      "bytes": 29730,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-1.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-1.support.json",
+      "kind": "S",
+      "sha256": "d5f78a71a795bfc74cc738581d8ea6e299cfecfa4197ec31988bc436080d9054",
+      "bytes": 29741,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-2.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-2.support.json",
+      "kind": "S",
+      "sha256": "eb534cd8c2101a6f5d594bc1543c12322929e32a66d34cddc8c9d972720e2a0b",
+      "bytes": 27445,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-3.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-3.support.json",
+      "kind": "S",
+      "sha256": "bd71819295d39a4bb89cdfd0c3e43ab70a56620d79b73a97d82ee4efee3b5b93",
+      "bytes": 29132,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-4.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-4.support.json",
+      "kind": "S",
+      "sha256": "a333ef499ef68966530f16041efd92422c16d43efd6589547bfbd1ff0d987d02",
+      "bytes": 29387,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-5.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-5.support.json",
+      "kind": "S",
+      "sha256": "fd873cfb5d5e6479215a5daad1cdd2905b89274125988d433fe310242e8a6bb7",
+      "bytes": 29778,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-6.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-6.support.json",
+      "kind": "S",
+      "sha256": "f5a79d5caca70d3d9d9db4fae7934f1b57b7a7dbfe9cf00654e7455a2b5d8b05",
+      "bytes": 29771,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-7.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-7.support.json",
+      "kind": "S",
+      "sha256": "642f1024aad92e4526849d7fa3185b10ba7d3215cfabb3b04497e8491b886ee8",
+      "bytes": 29764,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-0.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-0.support.json",
+      "kind": "S",
+      "sha256": "6f970d62bfbce778ae3f471cb75710a0cee852034822969b1aca0adf05b0ef65",
+      "bytes": 29717,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-1.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-1.support.json",
+      "kind": "S",
+      "sha256": "52abce529bd909d563dfeefea5b40dbaed362cfbd13faeb8d11ac3c3395b90c7",
+      "bytes": 29748,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-2.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-2.support.json",
+      "kind": "S",
+      "sha256": "fd72bd492945588883f550b934202769d55fda3af2c2a867fcf99e7c5b4b33a4",
+      "bytes": 25930,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-3.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-3.support.json",
+      "kind": "S",
+      "sha256": "1bd2c2eb52141dc6fb568a9f45a2bbeb894544a13fb2afb104f23b1358eeb8ad",
+      "bytes": 27211,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-4.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-4.support.json",
+      "kind": "S",
+      "sha256": "65b6747cfda0c87357c52ba3222a115b3db142a6f8b6cebc710179e72b8f8b14",
+      "bytes": 25548,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-5.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-5.support.json",
+      "kind": "S",
+      "sha256": "775ff45209bfa534356ab72f3b9267381c9e5cffbb3b3085faf4ed356c50e735",
+      "bytes": 26233,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-6.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-6.support.json",
+      "kind": "S",
+      "sha256": "ab6a909281401087152ab9ba4ad4b40db760e9dd1a6f511ab6dbfd2a9c58f284",
+      "bytes": 29796,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-7.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-7.support.json",
+      "kind": "S",
+      "sha256": "6243a6af44eddd538a429376a5c8b4a214943af7deebf13351fb39e958988f75",
+      "bytes": 29766,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-0.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-0.support.json",
+      "kind": "S",
+      "sha256": "ffaa3e72daf94ff4339a0593fc638d6a89e79d6cb5b2139e22317fd420a8d64b",
+      "bytes": 29747,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-1.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-1.support.json",
+      "kind": "S",
+      "sha256": "d36d4749d7e5be32653166b49d499a1ee63af4bfb5a244bc1301b7f11e6d2269",
+      "bytes": 29734,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-2.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-2.support.json",
+      "kind": "S",
+      "sha256": "a8dedf6432a727815f5ead4b31867319ffdaa94f46e0ad8964d16b4c2bd16dd5",
+      "bytes": 29437,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-3.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-3.support.json",
+      "kind": "S",
+      "sha256": "b153049a422c774771dd100f2bbc711070643969fc8a0d808dcd1cd0885e4a97",
+      "bytes": 29352,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-4.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-4.support.json",
+      "kind": "S",
+      "sha256": "824cf87ebfb2e8dde0d7ee6d9996ed936e42b221fa42d86485c85351b184f6c5",
+      "bytes": 27543,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-5.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-5.support.json",
+      "kind": "S",
+      "sha256": "86176d78888cf1a716be67f30b0616bf2b965a3fc157f48a370d5c047d3e112f",
+      "bytes": 26307,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-6.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-6.support.json",
+      "kind": "S",
+      "sha256": "708b692225ae7ebda19ee31c145a1c13e3d2fa5a5a4bffe7985eb49c8344266d",
+      "bytes": 28143,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-7.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-7.support.json",
+      "kind": "S",
+      "sha256": "e8e85f737fc007047bbdb5736eec6937362a5b3698499fe3ee2acd379096cb9e",
+      "bytes": 29763,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-0.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-0.support.json",
+      "kind": "S",
+      "sha256": "6b7b27e884bc6e7e7364ccff6b8dc2a8d4e4a1032e483b37d6bbb7ae641c884b",
+      "bytes": 29779,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-1.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-1.support.json",
+      "kind": "S",
+      "sha256": "70fbfa9af2137c1db0ebe1d415bf70a2a4fc4c931a71629d8f2e4d888e89f80c",
+      "bytes": 29789,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-2.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-2.support.json",
+      "kind": "S",
+      "sha256": "479d11a8719038fdb9c532e3a8dfde582a1d027eadce1680e41ed913eab69f3c",
+      "bytes": 29793,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-3.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-3.support.json",
+      "kind": "S",
+      "sha256": "dfee396bb96fb96489b9acbfcea67963cd1eb247c0eab15c2278479c179a6c70",
+      "bytes": 29780,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-4.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-4.support.json",
+      "kind": "S",
+      "sha256": "dc69ad6e5b71c5f03a8f3ae27f03dfc67f097cb7f994138b87d312092713c54b",
+      "bytes": 29749,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-5.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-5.support.json",
+      "kind": "S",
+      "sha256": "bff3b700ec0a8b1c44d6a1c6a10cae8658520cd7cd2f387b67ff849167b6a796",
+      "bytes": 29759,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-6.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-6.support.json",
+      "kind": "S",
+      "sha256": "af2a8d5fb177e0a152bcd8ea54fc8be62105c68a652da4aa0fc27d3125ce1d13",
+      "bytes": 29761,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-7.support.json",
+      "path": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-7.support.json",
+      "kind": "S",
+      "sha256": "aebc47c74bc38d67c97864ff00f3e51a3f458eb1058687ceeb0209936d3ed78e",
+      "bytes": 29747,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/review-d6-pre/collision-v2/uw.alien.x03-garden-lakeside-ecology.lake-water.json",
+      "path": "assets-source/world-v4/review-d6-pre/collision-v2/uw.alien.x03-garden-lakeside-ecology.lake-water.json",
+      "kind": "S",
+      "sha256": "85e405cb1bbd35cea4ee2383401b1c95931157ec751fb336abc8ee95d2a303d8",
+      "bytes": 298,
+      "encoding": "utf8-raw",
+      "frozenSourcePin": {
+        "sha256": "bc891526b5be64d397831039cf906d221a2a0e8ecc7cc6a972748eae72d3d81d",
+        "bytes": 287,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "assets-source/world-v4/review-d6-pre/collision-v2/uw.sky.tree.4101.json",
+      "path": "assets-source/world-v4/review-d6-pre/collision-v2/uw.sky.tree.4101.json",
+      "kind": "S",
+      "sha256": "cc5eccbde627458ac62294d23b4b43896cce41ed005e199e749144362a80be2d",
+      "bytes": 485,
+      "encoding": "utf8-raw",
+      "frozenSourcePin": {
+        "sha256": "6a97571214fbd00bc60ff44755a4d921eb3b95207c7739b1b5bf74d792d7a48e",
+        "bytes": 461,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "assets-source/world-v4/review-d6-pre/collision-v2/uw.sky.tree.4103.json",
+      "path": "assets-source/world-v4/review-d6-pre/collision-v2/uw.sky.tree.4103.json",
+      "kind": "S",
+      "sha256": "c25d12210480973584e96a61215e61c60f16dc64b56520fa474c721ca996f35b",
+      "bytes": 484,
+      "encoding": "utf8-raw",
+      "frozenSourcePin": {
+        "sha256": "ffab76369134f22e4316046146b4add77a429d0803e89d2920de411f3b373849",
+        "bytes": 460,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "assets-source/world-v4/sky/ecology-v1/body-support.json",
+      "path": "assets-source/world-v4/sky/ecology-v1/body-support.json",
+      "kind": "S",
+      "sha256": "9104ad43f9185240b44e54f84730dc7779898f0b75308a1907f4a9b495cd3511",
+      "bytes": 63290,
+      "encoding": "utf8-raw",
+      "frozenSourcePin": {
+        "sha256": "1f86466004b9afe2c8cc7ab87fc0c59257a1d5f0c80cfa89f020c38b62f18585",
+        "bytes": 60344,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "assets-source/world-v4/sky/ecology-v1/glass-support.json",
+      "path": "assets-source/world-v4/sky/ecology-v1/glass-support.json",
+      "kind": "S",
+      "sha256": "0db79ff4b28890b19746412925edf56ec908b64f589df573025f31f8e7c69d8a",
+      "bytes": 5349,
+      "encoding": "utf8-raw",
+      "frozenSourcePin": {
+        "sha256": "efc501d5804c4159e261a57c747f1c2a808c771d73e339710f00720df181e5eb",
+        "bytes": 5105,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    }
+  ],
+  "semanticSources": [
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-base.json",
+      "sha256LF": "dc73ed6fd7b8d15889e8bc48ee848d32d22e66353124d39e5e3ac5786438f932"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-delta.json",
+      "sha256LF": "61a993f76049632590c922a4b3ca9c27bc0ba476f9e46b7b937e3b7571a216ef"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-base.json",
+      "sha256LF": "0b7ce229881eb44cb679d2a40265e8c1dd47ee9aa8e943073869532ee70de90c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/activities-candidate.json",
+      "sha256LF": "b50dcaf739fe0a1310fa07b8920b91a05c4bbbb99b998cf7659405e06a95ae9c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-groups.json",
+      "sha256LF": "be445b9e83d5e91fbb8097bd8fceda054b62c3215e1bef6f34515fd4d37704d9"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-portals.json",
+      "sha256LF": "956cc99a46f17e280f8b94f43232449cc9baf4758a947144de64db549100104f"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-landings.json",
+      "sha256LF": "5dced843bd99a3b55f003d5579f01b09705a169bca917bef633e4b0ee104f5b8"
+    }
+  ],
+  "assetLicenses": {
+    "uw.alien.shared-r2.crate_b": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / crate_b",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.entry-frame": {
+      "licenseId": "Project-authored",
+      "path": "TLS interiors-v1 / entry-frame",
+      "sourceRevision": "interiors-v1"
+    },
+    "uw.alien.shared-r2.entry-landing": {
+      "licenseId": "Project-authored",
+      "path": "TLS interiors-v1 / entry-landing",
+      "sourceRevision": "interiors-v1"
+    },
+    "uw.alien.shared-r2.entry-leaf": {
+      "licenseId": "Project-authored",
+      "path": "TLS interiors-v1 / entry-leaf",
+      "sourceRevision": "interiors-v1"
+    },
+    "uw.alien.shared-r2.hab_bay": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / hab_bay",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.locker": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / locker",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.navtable": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / navtable",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rear-endcap": {
+      "licenseId": "Project-authored",
+      "path": "TLS interiors-v1 / rear-endcap",
+      "sourceRevision": "interiors-v1"
+    },
+    "uw.alien.shared-r2.rock0": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock1": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock10": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock2": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock3": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock4": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock5": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock7": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rock8": {
+      "licenseId": "MIT",
+      "path": "TLS source",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.bridge": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.lake-water": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.landing-pad": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-0-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-0-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-0-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-0-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-0-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-0-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-0-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-0-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-1-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-1-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-1-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-1-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-1-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-1-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-1-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-1-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-2-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-2-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-2-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-2-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-2-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-2-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-2-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-2-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-3-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-3-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-3-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-3-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-3-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-3-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-3-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-3-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-4-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-4-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-4-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-4-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-4-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-4-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-4-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-4-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-5-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-5-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-5-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-5-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-5-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-5-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-5-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-5-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-6-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-6-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-6-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-6-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-6-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-6-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-6-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-6-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-7-0": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-7-1": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-7-2": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-7-3": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-7-4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-7-5": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-7-6": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.alien.x03-garden-lakeside-ecology.terrain-7-7": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-garden-lakeside-ecology"
+    },
+    "uw.sky.ecology.conservatory-body": {
+      "licenseId": "Project-authored",
+      "path": "goal-b-floating-garden-dome.ts greenhouse only",
+      "sourceRevision": "53992122f72afcbb0922f275f969bb5f4e229fbf"
+    },
+    "uw.sky.ecology.conservatory-glass": {
+      "licenseId": "Project-authored",
+      "path": "goal-b-floating-garden-dome.ts greenhouse only",
+      "sourceRevision": "53992122f72afcbb0922f275f969bb5f4e229fbf"
+    },
+    "uw.sky.tree.4101": {
+      "licenseId": "MIT",
+      "path": "legacy EZ-tree seed 4101",
+      "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+    },
+    "uw.sky.tree.4103": {
+      "licenseId": "MIT",
+      "path": "legacy EZ-tree seed 4103",
+      "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+    }
+  },
+  "licenseNotices": [
+    {
+      "path": "assets-source/world-v4/sky/academy-full-v1/LICENSE-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/magic-school-v1/LICENSE-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-houses-MIT.txt",
+      "sha256LF": "3e9686e2938db822191dafbb6ee6be8c73e1eabfbe8dce06b286ce6a5aaf049c"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-parts-MIT.txt",
+      "sha256LF": "6c75f0d96dd7e5d4856d57385e41141412346908acd1d5877ff176f04483a35c"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/town-MIT.txt",
+      "sha256LF": "fd6b950ba911434aa021ac489ca45b066226be1768acdfa06879ffc4587fa123"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/vki-CC0.txt",
+      "sha256LF": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "assets-source/world-v4/space/tls-v1/LICENSE-MIT.txt",
+      "sha256LF": "1607e9149a254c619d0ceb4119ed9346e13048c28c1d437d80ff2837e40159da"
+    },
+    {
+      "path": "assets-source/world-v4/space/tls-v1/NOTICE.md",
+      "sha256LF": "daa81f4ce1cca2d789e0d4f5529dbf28c46491a6f935a6384eaeec32d5be82fa"
+    },
+    {
+      "path": "assets-source/world-v4/space/usstremor-v1/LICENSE.txt",
+      "sha256LF": "5882a3d7e941161fb6374ad549a55cd4815739dae1b5c94046c361732bf40c5d"
+    },
+    {
+      "path": "assets-source/world-v4/space/usstremor-v1/NOTICE.md",
+      "sha256LF": "c41c29467b9083a1fa1850c96ebceb35aab8df140e6359dfa0d987ea5b97e905"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/LICENSE",
+      "sha256LF": "dc0b155a805cda7d325b3a5d26d02aa0149f01badafe59e3ac08443e45ce5bfb"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/NOTICE",
+      "sha256LF": "7873ea45c9ca7798dabee25d344d08cb464a177dc3c7974aa3aafc5990d70016"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/UPSTREAM.json",
+      "sha256LF": "39a348a6d518f8b032bda7cb7a261eebd7cfd60411fedea90d7a09c22956b816"
+    },
+    {
+      "uri": "assets-source/goal-world/alien-world/floating-garden/EZ-TREE-NOTICE.md",
+      "path": "assets-source/goal-world/alien-world/floating-garden/EZ-TREE-NOTICE.md",
+      "kind": "notice",
+      "sha256": "54cb98a49b8e0035d0e5fbd2f3f75cf9c388ccbd1d9c1f2ca92ac7528c16f4f1",
+      "bytes": 802,
+      "encoding": "binary",
+      "frozenSourcePin": {
+        "sha256": "751bb02c4eef203089fcf5b052ad048c770a4283e5720c35028f87f08b7c3cb1",
+        "bytes": 798,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    }
+  ],
+  "dynamic": [
+    {
+      "approvedBinding": null,
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "defaultTransform": {
+        "position": [
+          406,
+          397.2,
+          21
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "alien/x03-garden-lakeside-ecology:facility-14-entry-leaf",
+      "originalCandidateBinding": "candidate.x03.facility.entry",
+      "package": "alien/x03-garden-lakeside-ecology",
+      "sourceInstanceId": "facility-14-entry-leaf"
+    }
+  ],
+  "rooms": [],
+  "portals": [],
+  "stationRooms": {},
+  "stationPortals": [],
+  "entryReturnSources": [
+    {
+      "path": "assets-source/world-v4/review-d6-pre/r6-first-piece-admission.json",
+      "sha256LF": "499e488ee775f0c3d11942dc58d9137c54866baff96106a658840da66205e3fa"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/r6-old-return-receipt.json",
+      "sha256LF": "2de5bcf1180ea1760bb6daccc952d9a68dcf9382353dc8b4a0da8052682d2a08"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-interceptor.json",
+      "sha256LF": "b138c79f1022cb859cf0456f1111a9446ad47f7047d004c53bee73d7c70a19af"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-escort.json",
+      "sha256LF": "909feda8d253e200c65c46e4e2f492b7939e16237b543b4101c8cba72d42f44c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-expedition.json",
+      "sha256LF": "3e1373b87be9cb5988d4396495d9cfb3567c13ebf360dddd103f21f90f50a8f6"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-transport-engineering.json",
+      "sha256LF": "916bfaa89fdfa434f7c1ee6d404fa2c39a37dde403049dc8b09b798cfd1fe175"
+    }
+  ],
+  "remaining": [
+    "C exact S/provider acceptance for this explicit scope",
+    "D actual source lease, legal entry/return and authoritative dynamic state",
+    "same-host real traversal and retirement"
+  ],
+  "registryPath": "assets-source/world-v4/legacy/q1/world-resources/d13-candidate-x03-near.registry.json",
+  "registrySha256LF": "babf8b1a5d6017151b99cab4ea32699ee324185574485f402ad555f45d64b7a3",
+  "visualDependencies": [
+    [
+      "/models/world-v4/space/tls-v1/crate_b.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/crate_b.glb",
+          "sha256": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db",
+          "bytes": 184580
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+          "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516",
+          "bytes": 3160
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+          "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919",
+          "bytes": 1792
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+          "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+          "bytes": 1808
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/hab_bay.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+          "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+          "bytes": 641528
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/locker.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/locker.glb",
+          "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5",
+          "bytes": 195996
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/navtable.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/navtable.glb",
+          "sha256": "a4b6fecc9cc33e796dcafa51c4ce626efd73c16508d97c0ee909be1cb033194f",
+          "bytes": 1562076
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+          "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd",
+          "bytes": 1792
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+          "sha256": "d890055563a3f2889ed77d3ccad869ccab3187a72d3ea9b7dd7db3f0592bad5d",
+          "bytes": 46488
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb",
+          "sha256": "708982556c6aa728dbbb6b1b32c9b13b9291beb6133aec0ebafd398d9c44e3e8",
+          "bytes": 8004
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb",
+          "sha256": "050d5113d89d4858aacd9b88158e0413fe4d5220a693cf8875bf161f6a231243",
+          "bytes": 3496
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+          "sha256": "6a514466cc33f0dcb56d3b7336c990f079721f6ed33d71f679c672d2e472e0e2",
+          "bytes": 49976
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod1.glb",
+          "sha256": "ce7848e063d1e621aa9ccc21702333a1cdd38d8da746788d4a58a46d61fa99fe",
+          "bytes": 8112
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock1_lod2.glb",
+          "sha256": "e573a3056507c0b586fa3dfbcf001c93b786ffd9255d3c22f74df2ece881dfd6",
+          "bytes": 3528
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+          "sha256": "8b3882461493daef4ecad8fe6b3b3439447bf61f6f50399d637dbf7e923b4176",
+          "bytes": 53328
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock10_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod1.glb",
+          "sha256": "c272016e004b842988bdaa810a22d351267935130ddc368921dc8ead1009710e",
+          "bytes": 8992
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock10_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock10_lod2.glb",
+          "sha256": "42870b37e47980c5ea723c861e79df1976dbd557dee8d313f1cf9223f00aaa9f",
+          "bytes": 3604
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+          "sha256": "1f80b1313375dc7ee3d34b27088f8a16b0fb64829e40653b855bc53898e0f657",
+          "bytes": 48308
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock2_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod1.glb",
+          "sha256": "ef2ac807f67d5f46fa7cedebb21d254b5cfc960bf44fbcdcce83a94aaf5c6fae",
+          "bytes": 8112
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock2_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod2.glb",
+          "sha256": "a0b4b4bddb99230409c23d2d369d6c526de4cbe61890b625f72dc20407498b31",
+          "bytes": 3336
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+          "sha256": "ff4ac2d0bb6db36c41f0361bef2b2b5954ca77e655da11f94229f84efd1ecdc0",
+          "bytes": 58808
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock3_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod1.glb",
+          "sha256": "f7600939632b2dfe0488fa33aac890f9dc96d2b85c3a8403f5fe82643475f8d5",
+          "bytes": 9664
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock3_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod2.glb",
+          "sha256": "fd10903d321d0edcbfa6c43f0dead8b88d63a8dc741f54699cccb94dd92c75c1",
+          "bytes": 3888
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+          "sha256": "bd397517d2c4dc72350a28acb7b4b3b6be796c74126da045224c54297bb2347b",
+          "bytes": 56824
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb",
+          "sha256": "d837ecf7bfe0560860db1b1b5e2e3c1f0fc64b95c7742cf86eb25c1eb429a14d",
+          "bytes": 9092
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb",
+          "sha256": "b7ddef9a000b92659d01fb22dc9af1ce4b80eb239a33f5eb92f7b1947d09c563",
+          "bytes": 3972
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+          "sha256": "acd8be2f0902ba8ebeeeeaa039198b7ede2c23670ce3e8798bab56598aea9e90",
+          "bytes": 64088
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock5_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod1.glb",
+          "sha256": "18a82fbab292f88144a5e170e9e4b14d1767b73da6f995acfcf50c240c167dd2",
+          "bytes": 11072
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock5_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod2.glb",
+          "sha256": "1bd0ef77867699d56fb6529c656f9888cd3ca9af48a035dd745fbf86000106f4",
+          "bytes": 4456
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+          "sha256": "b7f5a3ba2fc3282966db10f48927a0f4f41ce3c55a445bb3642221c2b061a8df",
+          "bytes": 50072
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb",
+          "sha256": "33146d2dba98a6106a1969e82619e300ec9e39de526f8acd658b0faa20573cc8",
+          "bytes": 8608
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb",
+          "sha256": "d57bbf8c4b9ba48ec8c8546b6958e5eb704c483057b09234931585b548a71637",
+          "bytes": 3772
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+          "sha256": "96bbde2a0e915a79ecf1b44c157b75341a4bda84bf4e0ee257b09384ca711ca2",
+          "bytes": 46616
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb",
+          "sha256": "f5f672fbae81ede30028306a7bd779739626debd1e85a0b9d3b61816b16ecb81",
+          "bytes": 8112
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb",
+          "sha256": "5a70c1cd6d3c81af6c15428eb2620be8840581f2f27095426a15db429b94320b",
+          "bytes": 3428
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/bridge-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/bridge-lod0.glb",
+          "sha256": "7032086a0e935cebb43bd9f306d0203f126d35e7d41ef0328c7481832316a794",
+          "bytes": 21616
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/bridge-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/bridge-lod1.glb",
+          "sha256": "d32037d1ce1b114e1a01b4d260bb46e0ac2ac302519dd94ba38d9d22c481aca7",
+          "bytes": 15628
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/lake-water-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/lake-water-lod0.glb",
+          "sha256": "44b1a8edd063d38222a0240bb1a90297234dbafed2471b0a6cf056ba17f8c5a1",
+          "bytes": 106156
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/landing-pad-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/landing-pad-lod0.glb",
+          "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
+          "bytes": 2800
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/landing-pad-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/landing-pad-lod1.glb",
+          "sha256": "a8af2bf52d897df256d10a43a2686a198beef64bcfb7899ec8d280b9660d9d59",
+          "bytes": 2252
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod0.glb",
+          "sha256": "ea54f72f6c5947f17e494b51fc8214249c6d66c8c5b757ef0df86fd381c33a35",
+          "bytes": 50908
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/garden-surface.png",
+          "sha256": "4d582347a176e43b9cc8416a7d345ca21237345f32b3a4e4d3fda95da2c38fb4",
+          "bytes": 11402
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod1.glb",
+          "sha256": "a869e646e944e113ed79a979d579b67b580bda42f403c75eef400997e577c93c",
+          "bytes": 8388
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/garden-surface.png",
+          "sha256": "4d582347a176e43b9cc8416a7d345ca21237345f32b3a4e4d3fda95da2c38fb4",
+          "bytes": 11402
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-0-lod0.glb",
+          "sha256": "c2561c6f3020d8df88c881b84cbdbd47ac716b5451b0591e0d448984b721d8f9",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-0-lod1.glb",
+          "sha256": "cfe330bd01421c70f84b5e1770a2b201abc2b7fa56637e414aba9694cccfd946",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-1-lod0.glb",
+          "sha256": "2192359a9268434300e434a8b474452ba298a3e1aec2a9a4de04d807ff499524",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-1-lod1.glb",
+          "sha256": "43bcfcfe1b31cd971503aa1ce8bf9d55ffcb91f400f9429b641f8fdfed5ad452",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-2-lod0.glb",
+          "sha256": "36a8bc904f7da74f2ce585c03d4d0a90f571429d3421dff45fbb6dc4699f7285",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-2-lod1.glb",
+          "sha256": "63ef1d84b1c0b40763b64d20c3d9fea33c5be2ce035596ff84b8a328b8f9ef9b",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-3-lod0.glb",
+          "sha256": "40cfde830bdb27c1e4926a70b526809aad531ac54a41d9e1101e9eaa8e0c51b1",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-3-lod1.glb",
+          "sha256": "e25f62a2ba9c287b5c54b663739d3910a2a28174e7d37e0b79d29f5e101572ae",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-4-lod0.glb",
+          "sha256": "d2036d225dbcbe1766725f6405057d6babf01790c9e88c31253bd567b6046b64",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-4-lod1.glb",
+          "sha256": "496beb19060a0aa0c7abe5325222c472cd61171b01431e4f2aeec29c5efbee58",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-5-lod0.glb",
+          "sha256": "e4cd0249cbd02e611fc319fc93c7bd3f91a3ec9511e1190c44bce237a9f5ff0a",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-5-lod1.glb",
+          "sha256": "24ba1604f0442f47a515b725c45b6792e22356998126669c702a1aa3aa4c3131",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-6-lod0.glb",
+          "sha256": "f4fda8999d0d5376993a5dd594bcaec0e13523a544ddd5f4e9f1d705e5e401c8",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-6-lod1.glb",
+          "sha256": "4c833fdece4f129c08f91ddbc2d1e782b0a0695420190e1f3a990ca264966dbc",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-7-lod0.glb",
+          "sha256": "199e0ce3febf288c9489f9dd2a6f11fce301609c12bcaf90155605b8a5b08b0f",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-0-7-lod1.glb",
+          "sha256": "6e14880a05d86fe642aa3a7c5be1a9f6ea3bea2cd39ca3b8044e7f05d5e15202",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-0-lod0.glb",
+          "sha256": "f35bc0fd0fb76dc9fa377c871a4379b7628431e634bc7fef5ff69843a4087e47",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-0-lod1.glb",
+          "sha256": "d2d3ab8ed9a4deeaccc98ae436cc0a9b3a45a7fa60d557268cf987e28ade36cd",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1-lod0.glb",
+          "sha256": "61cbebbc47ea244da91bf2c91d2802c6e0501cac8bd792c49c3e8e33f226abdd",
+          "bytes": 42924
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-1-lod1.glb",
+          "sha256": "b241e2af19dcd7923d4504f6ccf401b2a3acbbdda4cde57cc62d7303b4e1cb81",
+          "bytes": 6432
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-2-lod0.glb",
+          "sha256": "b853e2d61692313758897f260973a1df13ca3875d9084a6eddb7f3918a383f8f",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-2-lod1.glb",
+          "sha256": "2b6ea1e6bd62f611f0d484263ca1c954a7a9ee4d2113fd34d8c0e9a69cf0a2d5",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-3-lod0.glb",
+          "sha256": "71c8c9207a91cf5a5899a3b9d690a618221638871e9f2b3eeec865c9cc5b7f2d",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-3-lod1.glb",
+          "sha256": "4dc7a07edd1ec95491e90f45604edba667a887916ed5c1e0820d3667f7db17a8",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-4-lod0.glb",
+          "sha256": "e9dcc996430e12e4e6f58763163415b9fce828330144a822dfc4d74f81afa08a",
+          "bytes": 42924
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-4-lod1.glb",
+          "sha256": "9f8d2b2d00a049ad276699604f9d456daffcaec81edf59efbccf5e38af4c4bfa",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-5-lod0.glb",
+          "sha256": "92bd5a6d3a116a49cb823fcf4bbf3d55e046065788d44bfd721864cdf0ace87b",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-5-lod1.glb",
+          "sha256": "c94fc794d93b37e6af37a26ea9bb40440a22927bd563e6bce8e5b36b0e6ba642",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-6-lod0.glb",
+          "sha256": "c5ee5ebb6d63dc19425c6584f7dc9b1318c3cdfdddbbcf60400fab554db69e87",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-6-lod1.glb",
+          "sha256": "ab1efd395ac3b7396b95cb6d8389c0517b86802bf228d0d01dc4c20272fc678a",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-7-lod0.glb",
+          "sha256": "7eebf7a499f3e54c2bae510efae24f5a42176519de03e39976117cd2852beee8",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-1-7-lod1.glb",
+          "sha256": "28dc9dbac25d7be246a3862040ea7c0c15830ba3614b01054b4451c780628247",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-0-lod0.glb",
+          "sha256": "c5085d2b269b1d33e9e55481745381c8575100cb4191b7d0d17e1cbaece253a0",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-0-lod1.glb",
+          "sha256": "069e2feffb2870dc72c905a6d68be04effb508b2aec5e08ce8de5916d0e94a26",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-1-lod0.glb",
+          "sha256": "8c1bd2cc141185fb3608e83c1b45fdac7fb177c17f2379c5df3512700a9706a9",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-1-lod1.glb",
+          "sha256": "b192ddbae8d5deebc1b19a51597a582bc86d669a9e2e12b787cc1f03845571f4",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-2-lod0.glb",
+          "sha256": "44ea4b19ff97e64d0897eb0f52b558edab4073af7cbb192fcf4f0e825d478dab",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-2-lod1.glb",
+          "sha256": "e27c5670946be48fa70a41268820539fe023dc9b66c4a6755fd1d67f6c188e6b",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-3-lod0.glb",
+          "sha256": "2323bb10568e5d50325929b1baf5e30058adfd56763539a37d0ff60152c97025",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-3-lod1.glb",
+          "sha256": "db4fbc36b817259356d8beaca304aa1a31eda075787f330765aef52b85dd7516",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-4-lod0.glb",
+          "sha256": "9c2854c667dc76a1bdcd578b9e6c58a08d0ef02310d3fb862af02dc335bba461",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-4-lod1.glb",
+          "sha256": "cc395dedda56e30cc18d0a0af5ad0db42be01814242a84cbac772415fb039b5f",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-5-lod0.glb",
+          "sha256": "c095a001babe7a6d994a078aa3e6fe99ee221ded132516ee42a7f06a3b8cc8de",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-5-lod1.glb",
+          "sha256": "b570fdeef6a63f64667226f5344b40a965121ff0015ce583f17b02684b3c780b",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-6-lod0.glb",
+          "sha256": "8617959fb7b61df41a7e1795abf829d1e361b04d99bca86ca893ac9193181403",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-6-lod1.glb",
+          "sha256": "c90b0d064fc7e6a14569b789d1968dd4a421fdbb30610abf179044f9859587e1",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-7-lod0.glb",
+          "sha256": "ce7095adcd92d63995b13f5bcb024ca5829a5250580bdc02ef092bf51518d0a5",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-2-7-lod1.glb",
+          "sha256": "18e7e0c402a22ada751963b8d5df3676214b20013668f5d31fff0c717c3ca2bb",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-0-lod0.glb",
+          "sha256": "e32091b66cc1c311dd2a68f545a104719270281a387bfbde4026e15c7b0f3096",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-0-lod1.glb",
+          "sha256": "94af5da447c56380d0d74f8052c9eb8af9c558cd24ffc829fb7d35c32e58389f",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-1-lod0.glb",
+          "sha256": "36602f97186864569d07f34b8cf01ed9d1917d90fb44072cb50846a030db6cbf",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-1-lod1.glb",
+          "sha256": "15f84156d37c23a26c7608ae1e7134f0cac492dff6b776a2717079540a91f3d4",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2-lod0.glb",
+          "sha256": "75a103e3492828a3acedf1b3e2c841b5aba6630792f1f485c8b5829b63b66552",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-2-lod1.glb",
+          "sha256": "a71493cc998b4e287fab6825d59586f3b4c88d64c730b1713ff33641512f1227",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-3-lod0.glb",
+          "sha256": "4176b8f475491c0dde0c8238522088a0aaacdb3d0c538c93a8909cbe929d9108",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-3-lod1.glb",
+          "sha256": "b644c2782811cd88ce3449e2cda8a64c98b6209e4bf44e9e73d1f6cdb9c7e2e9",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-4-lod0.glb",
+          "sha256": "490a0e53e317126f89d4c7ba1e5c04e4f52f804a5048ee7a9ee2f6145baf53d5",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-4-lod1.glb",
+          "sha256": "9e633cd6dbcb39139ffc98af78b43cf891d2275759b378687caef57ce43c68c7",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-5-lod0.glb",
+          "sha256": "f99a89ceaaf0b7955830b9695e04ade1cb5c70794c0385ade79ce338c2df50da",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-5-lod1.glb",
+          "sha256": "60ee74b7fe7bdeb480c6b640000d4cadb368277606a1ae5215a5de9985d10944",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-6-lod0.glb",
+          "sha256": "d9095f1dbb7cfb9af2bdb8643aab2f494a84e9478a6bdcd7451584599adc254c",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-6-lod1.glb",
+          "sha256": "98c3398a5634d9163bcb6effb3fe0ffa6849301922f29d00d9b8517895f4fb76",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-7-lod0.glb",
+          "sha256": "b4ea315c9b0ad665e6f61c6509617a904301f4b2e4476f0964e69cb8d59151d2",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-3-7-lod1.glb",
+          "sha256": "64d530db16c0746d08a772b10048538a2b5688ba8fd657e773ce28b6bf48fa7f",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-0-lod0.glb",
+          "sha256": "a358c88ab8331fab3fb0c40144b75f7a08dcda583ccc55be75efc8b0264787c2",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-0-lod1.glb",
+          "sha256": "31df4b042a9d573f94277f3e2a91ebaa47911c6f6ced38d5c7041347f95e6603",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-1-lod0.glb",
+          "sha256": "e3bb75b7d27c725de8b2e48e43a41430d47ad0b12d5876d7ec973ee8ca421dd6",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-1-lod1.glb",
+          "sha256": "fefde8becc6a6b8097f56a155c9cbdfb6daaedcc05cac38942c0c1ad84308b63",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-2-lod0.glb",
+          "sha256": "3b493cc25dcece72be1210a017f16ed0aa3e427fb85c29d8f845d2a73addc52d",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-2-lod1.glb",
+          "sha256": "a1052f8c57b2c0dac5eeda85b9fb7a77bc990b19771b93beb4bd8f08ba14db97",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-3-lod0.glb",
+          "sha256": "f68c0093122ca1cb48b899effbf01a4cb955a31a81e2f917aa91257788dd2700",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-3-lod1.glb",
+          "sha256": "bbdc0bf3591b2fac9e004c97b9ba2adacbff56f0867fdefc3096206549d0e78e",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-4-lod0.glb",
+          "sha256": "08356579e1736e184cbe4b08bf2560e86541af6902a926e8372d2f0de7f44467",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-4-lod1.glb",
+          "sha256": "0acee4563a11cce29869c099cc6b8fffe637eeda97a3519198a4919651487b17",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-5-lod0.glb",
+          "sha256": "a7a4cec15eac37d9195a2c60e44846cd074672d02e448f42f608ccad2c5a448b",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-5-lod1.glb",
+          "sha256": "8be84ccf5c0db67b51cf8320b9520088a44f5258da737fc3feba3c82f2fd69f6",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-6-lod0.glb",
+          "sha256": "776fc3cd2e2aafd43d6e8833d6a93992c074f39d73c95eeb99d2dbd889cda4be",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-6-lod1.glb",
+          "sha256": "15f70a4a55f236b5fa8ba414fc9671267e2d353fd867644ae21d877f0c18a36b",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-7-lod0.glb",
+          "sha256": "6bf4f0b419e302d2fecd0e90271ec6620a28efc87ed570f1ade564f44da59294",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-7-lod1.glb",
+          "sha256": "87451857ef61bbccce2678dc5804e39bcada5a0052947f0ce7e8b42103a053b4",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-0-lod0.glb",
+          "sha256": "307790a53567b5d4dd89b9973e9d96c98b6b85a7a1c1c03b8307a8df362b6369",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-0-lod1.glb",
+          "sha256": "c6493e3c6e9ebdee450bb0b444bf5ffe275ecea11dc6700afad3b81e3692e989",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-1-lod0.glb",
+          "sha256": "6e36f30b6607d41aeacddd93a9c12fc9cbf61a5dbaf99172b42c15528e22ce13",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-1-lod1.glb",
+          "sha256": "e009664e1a2928aa8946b9f611efce82af3bc992f8d72eed776414fdd409148f",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-2-lod0.glb",
+          "sha256": "93b246330a11b8aa45baea8e3d3277eb6bbe57506ed3aaf3339c311d7b8eca97",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-2-lod1.glb",
+          "sha256": "6e6557a11a4cc67b1f9d4c75f8959c1d62b843e3aa52540eac1209ab1436af6d",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-3-lod0.glb",
+          "sha256": "1b0abf418e61ce53bca014a466dcbd76c237d19f0d8f8ed2209a0bfffe320a2d",
+          "bytes": 42932
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-3-lod1.glb",
+          "sha256": "d509505508c4229e4ac559b1de9f932d5a199013c573b6faea7fe4902d71aba1",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-4-lod0.glb",
+          "sha256": "9efae49876c37aecaeddfd142be0f2a4fc8c6f40d9b4b31627d80b513171b5bb",
+          "bytes": 42920
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-4-lod1.glb",
+          "sha256": "888281db1332f444f8c98d560bdb6334b90f611ae258e47948769d33537b0748",
+          "bytes": 6432
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-5-lod0.glb",
+          "sha256": "9ebdaaee51e2a937028a3d641e2f00a7645f9da97b8fa235a99163d5f7ef1a9e",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-5-lod1.glb",
+          "sha256": "356eaa242908d84d3ac8fbee9d2308d3ec4a621f75cc483b61fd6c1437f1cdf9",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-6-lod0.glb",
+          "sha256": "498a1c3bdb592ce5a3d5641ce3a6371ab1793aef3b0d086e1797ab2c8aec78a3",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-6-lod1.glb",
+          "sha256": "c44eee8fa74555ca3b70ed716efebc3bf46582a09addebb98d42d9f55ad59326",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-7-lod0.glb",
+          "sha256": "17fa5fa2e06e7fb460ea56116046f4e90955c84481df3506e63a6b3d4102a220",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-5-7-lod1.glb",
+          "sha256": "25ed3c2e10e06dd283d215e977b226de5929a37c6e49cdf3201ca6b4a3fb2f03",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-0-lod0.glb",
+          "sha256": "6a54f59e1a49ce9963f5da7ed3d0c54314ae7b1678fad66fd0e5af5f2a4e92cd",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-0-lod1.glb",
+          "sha256": "6948c08cb4cfe2a78d2ec363470685dc363c1162c7ef521e78f8683466c0deee",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-1-lod0.glb",
+          "sha256": "3ac30d503dd1dce146e63c8259f4ac4b51569ec9a8eff86bb131ecf06d96276d",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-1-lod1.glb",
+          "sha256": "b78fab32dd55d9bafa5e3276b7ffd7f3505149a78a2fbeecf14bbcd3d1f00e19",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-2-lod0.glb",
+          "sha256": "ed003e612ca051edf246ddb1cfc5113b63bc6bafa69993cabd301df3136adfb1",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-2-lod1.glb",
+          "sha256": "586a2ddfd930c59162ae9f2d308b260cf4287ce921fa153a21bbbe61f2134ab3",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-3-lod0.glb",
+          "sha256": "d188ffb387dda31a8529538153f21e7f7a236b6ccf2f74bc83dfa9a4db196ee6",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-3-lod1.glb",
+          "sha256": "575d2f1b061b2da0e1e1ab11b3efb121e963a724edf2f1606f70cbbe6b38c7bd",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-4-lod0.glb",
+          "sha256": "f4ef42bf9b93116503f0422400bab9934c722d4bffaf6defd4a940f51971aa34",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-4-lod1.glb",
+          "sha256": "f52f39eaeb567a01baf5eb6ce77e4c40242fa8170f40d57c572adb4403bcc5bc",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-5-lod0.glb",
+          "sha256": "e2370c8c3153423c67be8c2505c96d66e3b44f4dd9a78794daca5716d0edb7c4",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-5-lod1.glb",
+          "sha256": "e5bd365a1be7758753c504fe8cef19110fa49693468de0a96521536952c94b52",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-6-lod0.glb",
+          "sha256": "58e072cfc2320b71fe64ab5454282488ca42cb7627149b61071b1519d644753c",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-6-lod1.glb",
+          "sha256": "9da20e6168045582dc8e27cd9d338f732c47facdb5be6b94a5753a9d02d61eff",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-7-lod0.glb",
+          "sha256": "37bae230df5e6cca88ce57c4a43144a9547bf9cbd9d488ef4578f016a0b05e57",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-6-7-lod1.glb",
+          "sha256": "24e75a5862f4602510583797d8527b35a90d9af3cae0737fdb5794adf820f787",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-0-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-0-lod0.glb",
+          "sha256": "456a220dce2f866414f753dffd6439d079c81a06cf638d2f43b98433777c0cae",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-0-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-0-lod1.glb",
+          "sha256": "7190b260db10ec6fb18816fec8f034db96b312880f3c9f93c0470861e440850f",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-1-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-1-lod0.glb",
+          "sha256": "7bcbff2d7f5dbd574c0e3cc20a5efa51cad302f97d857de5c925c760bfc2c5e8",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-1-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-1-lod1.glb",
+          "sha256": "0cbcec189ee0683ed5deb65831238435366a4951d73910587dd87375d5872736",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-2-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-2-lod0.glb",
+          "sha256": "14bb3309fe5db48f602884363c24f695a6e7b61f47b617a14680b2bb99add857",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-2-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-2-lod1.glb",
+          "sha256": "5c87a80709b8e7d1a164e35743d93704a954f15737427abd9a096ed82264a3ac",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-3-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-3-lod0.glb",
+          "sha256": "63954d1ba2ad151530ac3bf1ed1e5e81bf0fcfd3f7b5ccace465bd50960f3cdc",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-3-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-3-lod1.glb",
+          "sha256": "45fb4e9d75f84ecca35bdd3cbaa19c5c6fa63a7c6dc25c8a11c1253a303820dc",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-4-lod0.glb",
+          "sha256": "5f70bda91266bdebef8386118986ff66b92052e4ccb3ac146249c71e3ac814df",
+          "bytes": 42924
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-4-lod1.glb",
+          "sha256": "4dc9f90c9c093396bf8b6262eab92a7b454868e3659e9aba908e0c9838fc5ffe",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-5-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-5-lod0.glb",
+          "sha256": "b70d64ea8b0703c68a2a8994e9dc6baf41bdd2ae3e360c870ce53419a64d6e09",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-5-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-5-lod1.glb",
+          "sha256": "a64df1cb0856155b9cf4a1df39628191e366280d8c4bb09953519ec5a44e8a84",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-6-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-6-lod0.glb",
+          "sha256": "d16a52dec9b30ae81289b1597c145caabaf722edd385d2d7cf75b2b4893ab6e7",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-6-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-6-lod1.glb",
+          "sha256": "223610cefe40c21b03776447393268ac92cb93a3d58f036245a47f2ed1e6cb79",
+          "bytes": 6448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-7-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-7-lod0.glb",
+          "sha256": "d6e16f05b028ffefe8090869afc27e2f641657f5611d870ffc0b42ac93d6422b",
+          "bytes": 42936
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-7-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-7-7-lod1.glb",
+          "sha256": "b529c8a6e6fe97a6d802691da8de4a8c4dea69c25ce14a87572b1a009cd9242d",
+          "bytes": 6444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/sky/ecology-v1/conservatory-body.glb",
+      [
+        {
+          "uri": "/models/world-v4/sky/ecology-v1/conservatory-body.glb",
+          "sha256": "53f90c9d703440da66a894b130efd19988d548f9de71b0c635150a1ab94a1d3a",
+          "bytes": 364540
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/sky/ecology-v1/conservatory-glass.glb",
+      [
+        {
+          "uri": "/models/world-v4/sky/ecology-v1/conservatory-glass.glb",
+          "sha256": "75f36bfb0736265491668a212f06addbadf27567c4bb4e1562e4f3be9e5a1816",
+          "bytes": 33872
+        }
+      ]
+    ],
+    [
+      "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod0.glb",
+      [
+        {
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod0.glb",
+          "sha256": "c1fdbcb67aa7325c3f13f4114915028ea7e4ebfe3d2e3392c0fa065be20a8644",
+          "bytes": 864384
+        }
+      ]
+    ],
+    [
+      "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod1.glb",
+      [
+        {
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod1.glb",
+          "sha256": "c94356f2a95eb759441bc2fd7116d5542384e0d81e7f936018282519d4ba4f08",
+          "bytes": 356504
+        }
+      ]
+    ],
+    [
+      "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod2.glb",
+      [
+        {
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod2.glb",
+          "sha256": "9b5a612180847f1a13b10651c14ed5692bd60ed67993581a7c113874bea9329f",
+          "bytes": 266224
+        }
+      ]
+    ],
+    [
+      "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb",
+      [
+        {
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb",
+          "sha256": "842e2b8e2d543d666544a8184e37ef89728972b52a7fa05e9d500b22efae8f94",
+          "bytes": 200008
+        }
+      ]
+    ],
+    [
+      "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod1.glb",
+      [
+        {
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod1.glb",
+          "sha256": "17b15a0632a0236f2a8dbfa3e3c4ff3ad72c5636d4330d779553c23578ea70ac",
+          "bytes": 76440
+        }
+      ]
+    ],
+    [
+      "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod2.glb",
+      [
+        {
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod2.glb",
+          "sha256": "07303f65349676742576a8d9bf0c7168e4cea06720aba82a2d80139957f76561",
+          "bytes": 45972
+        }
+      ]
+    ]
+  ]
+}

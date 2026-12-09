@@ -1,0 +1,5446 @@
+{
+  "schemaVersion": 1,
+  "selectionId": "q1-world-d13-2f10a432983259bf",
+  "scope": "explicit-detached-resource-preparation",
+  "candidateOnly": true,
+  "authority": "none",
+  "entryAllowed": false,
+  "openApertures": false,
+  "family": "d13",
+  "visualTier": null,
+  "parentAlternatives": [],
+  "chunkIds": [
+    "weiyang-expedition-r3--1--1-0",
+    "weiyang-expedition-r3--1--2-0",
+    "weiyang-expedition-r3--1--3-0",
+    "weiyang-expedition-r3--1-0--6",
+    "weiyang-expedition-r3--1-0-0",
+    "weiyang-expedition-r3-0-0--6",
+    "weiyang-expedition-r3-0-0-0",
+    "weiyang-expedition-r3-0-0-6",
+    "weiyang-expedition-r3-1--1--6",
+    "weiyang-expedition-r3-1-0--6",
+    "weiyang-service-r2-0--1--6",
+    "weiyang-service-r2-0--1-0",
+    "weiyang-service-r2-0--1-6",
+    "weiyang-service-r2-0-0--6",
+    "weiyang-service-r2-0-0-0",
+    "weiyang-service-r2-0-0-6",
+    "weiyang-service-r2-0-1--6",
+    "weiyang-service-r2-0-1-0",
+    "weiyang-service-r2-0-1-6",
+    "weiyang-service-r2-1-0--6",
+    "weiyang-service-r2-1-0-0",
+    "weiyang-service-r2-1-0-6"
+  ],
+  "domains": [
+    "candidate-weiyang-service"
+  ],
+  "counts": {
+    "chunks": 22,
+    "instances": 328,
+    "assets": 65,
+    "resources": 167
+  },
+  "resources": [
+    {
+      "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+      "path": "public/models/world-v4/d-materials-r5/space-surface.png",
+      "kind": "V",
+      "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+      "bytes": 11537,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/d-materials-r5/station-signage.png",
+      "path": "public/models/world-v4/d-materials-r5/station-signage.png",
+      "kind": "V",
+      "sha256": "2059468933e591830e30306c0884ac899358ea45a64ff95be63846248fb7102e",
+      "bytes": 33250,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/d07-joint-leaves/left.glb",
+      "path": "public/models/world-v4/space/d07-joint-leaves/left.glb",
+      "kind": "V",
+      "sha256": "e965e520a96dc63148fbb67b9b091d35d84180468f620b845ec9d230c131e7d7",
+      "bytes": 2580,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/d07-joint-leaves/mount.glb",
+      "path": "public/models/world-v4/space/d07-joint-leaves/mount.glb",
+      "kind": "V",
+      "sha256": "291e6de41b74705ad30294e9a7ed1989c4a6eff17804f3a60a8f4c81212f4146",
+      "bytes": 2048,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/d07-joint-leaves/right.glb",
+      "path": "public/models/world-v4/space/d07-joint-leaves/right.glb",
+      "kind": "V",
+      "sha256": "31c1bab6d131c5a7e4739441ab695068547710c42968fcde2c998dad9977db15",
+      "bytes": 2032,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/d07-pressure-leaves/left.glb",
+      "path": "public/models/world-v4/space/d07-pressure-leaves/left.glb",
+      "kind": "V",
+      "sha256": "3d9fd944b1f7d4f27567915311b8d7d881fb68b3138dfb43eaaeffabcfdaf746",
+      "bytes": 2336,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/d07-pressure-leaves/right.glb",
+      "path": "public/models/world-v4/space/d07-pressure-leaves/right.glb",
+      "kind": "V",
+      "sha256": "cb5ce7b689088360587613322beb3899e90f7f498b6cd3af1cfa33a373d41446",
+      "bytes": 1788,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/d09-hatch-mount/mount.glb",
+      "path": "public/models/world-v4/space/d09-hatch-mount/mount.glb",
+      "kind": "V",
+      "sha256": "ddccabfb7af20fc5ece1930fa3fc0725eae2c150a843dcfb02ef8e4e574444bb",
+      "bytes": 2072,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/df2-canonical-joint/frame.glb",
+      "path": "public/models/world-v4/space/df2-canonical-joint/frame.glb",
+      "kind": "V",
+      "sha256": "51166f07ca1c3b3e57ae573b4579838575647e3c9499289661391d7560c02eb4",
+      "bytes": 4500,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/dock-deck-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/dock-deck-lod0.glb",
+      "kind": "V",
+      "sha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996",
+      "bytes": 6912,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/dock-deck-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/dock-deck-lod1.glb",
+      "kind": "V",
+      "sha256": "5aa02c9e232758bc931323285ecc347564a9d55e865e0ae5457cc3505b831d90",
+      "bytes": 4188,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/escort-hull-lod0.glb",
+      "kind": "V",
+      "sha256": "b161d026d9e23533dba630e54988d69f36d0aa5f1f38c07d52f75a1526b997d3",
+      "bytes": 281424,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/escort-hull-lod1.glb",
+      "kind": "V",
+      "sha256": "b8301258fabb20e8fcfc3aea74bd571907876967381bba09c0042742eb4eb5b3",
+      "bytes": 151708,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/escort-hull-lod2.glb",
+      "kind": "V",
+      "sha256": "fb2f5bb67a278c6636b6a63e10da1454a35ecb3a5a9c848a524c40ca381754b2",
+      "bytes": 54920,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb",
+      "kind": "V",
+      "sha256": "0c376c581be329bcafbde612e5d2f02ad32b9fb9cf4357de77cfa9ff4fcb6071",
+      "bytes": 153392,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/escort-r4-engines-lod1.glb",
+      "kind": "V",
+      "sha256": "fa4dc58c89398ea36794494656099941ae750da789cccd3138c7d176efb10520",
+      "bytes": 40080,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/escort-r4-engines-lod2.glb",
+      "kind": "V",
+      "sha256": "ec866c72908b1615ca31502d292df2292176fea07bdb9555defc467284f9e457",
+      "bytes": 27404,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/expedition-hull-lod0.glb",
+      "kind": "V",
+      "sha256": "77dbe36e415e0f2ab9825645006a753613620d1fc4d01de13f28ca0684f29943",
+      "bytes": 281420,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/expedition-hull-lod1.glb",
+      "kind": "V",
+      "sha256": "a79cab4298a407cd793788393cedf66f7be17259681e67bdb0c0810e1fcc89d4",
+      "bytes": 151700,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/expedition-hull-lod2.glb",
+      "kind": "V",
+      "sha256": "1073c684484988527fc265caca0142d3acaedfc96b6d836b5060be6c7bf62158",
+      "bytes": 54916,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb",
+      "kind": "V",
+      "sha256": "2297ca6abe240d343cb866373ad16e103b44701c20c2b9aa9dcf92fcfa5a0e12",
+      "bytes": 77648,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/expedition-r4-engines-lod1.glb",
+      "kind": "V",
+      "sha256": "fe470e3364d348e8faad56766651fed47b134fde6b4038effab0d286c543e762",
+      "bytes": 21068,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/expedition-r4-engines-lod2.glb",
+      "kind": "V",
+      "sha256": "48334069bea27e35852539a5befe652a91be97ef962885bca21d106b8e2ecee6",
+      "bytes": 14732,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/hangar-approach-spine-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/hangar-approach-spine-lod0.glb",
+      "kind": "V",
+      "sha256": "b07aca3f095688ba50099dfffbd051c9d163e800bcf6de537233187942c7f2c7",
+      "bytes": 1168,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/hangar-approach-spine-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/hangar-approach-spine-lod1.glb",
+      "kind": "V",
+      "sha256": "b07aca3f095688ba50099dfffbd051c9d163e800bcf6de537233187942c7f2c7",
+      "bytes": 1168,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-hull-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/interceptor-hull-lod0.glb",
+      "kind": "V",
+      "sha256": "22518406d1a942503d75c4a7d2c48099b6b24811fb8fed7fd7404140f48e00d0",
+      "bytes": 281392,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-hull-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/interceptor-hull-lod1.glb",
+      "kind": "V",
+      "sha256": "441ec3846b771c0454b51eb9c8ef7e70f824a3690158c54cb75a7a190477d166",
+      "bytes": 151704,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-hull-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/interceptor-hull-lod2.glb",
+      "kind": "V",
+      "sha256": "4576ec6ab5830bf08083e621c37a16b577f62a1df7bdf08daa6ef5954bbf442d",
+      "bytes": 54916,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod0.glb",
+      "kind": "V",
+      "sha256": "d4ccd1227d1744e6aec841acd096f2f352bdde1de67cc2f5297943a7170c2807",
+      "bytes": 77684,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod1.glb",
+      "kind": "V",
+      "sha256": "bdbc19a2212bd09d83e373cce11f4157f05e8a18a091496561687f8ba40488ed",
+      "bytes": 21068,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod2.glb",
+      "kind": "V",
+      "sha256": "6186916dd3edf103799501d757f85805f3420d0dbf98c5da17b016921586f0c3",
+      "bytes": 14732,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb",
+      "kind": "V",
+      "sha256": "da15d09c3d3aa6b129e82621fc7f5ad8f0f596907167bac713acc28e291d553f",
+      "bytes": 282512,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/transport-engineering-hull-lod1.glb",
+      "kind": "V",
+      "sha256": "207aaf4050907b368c85c9010a63d617a90016e245e3cda5c20bd4a6ef3ba375",
+      "bytes": 152796,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/transport-engineering-hull-lod2.glb",
+      "kind": "V",
+      "sha256": "c6ebfe9827dbd9e28b29fd05b93973ba53d0b61c161887b431677f6576efa4ed",
+      "bytes": 56008,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb",
+      "path": "public/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb",
+      "kind": "V",
+      "sha256": "1f2e313c594ee56de706b830f7af1c20b6c709fa1ba21c945f90827b06c9db8b",
+      "bytes": 153392,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod1.glb",
+      "path": "public/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod1.glb",
+      "kind": "V",
+      "sha256": "cfaea796608a68635f6114e8c590e4783a5e78a2ef691e7eb5faf73dc5eb8afd",
+      "bytes": 40084,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod2.glb",
+      "path": "public/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod2.glb",
+      "kind": "V",
+      "sha256": "bb92caa4ddc9d19706084016107def67cd5618ddaea673288117cfb859f3786a",
+      "bytes": 27408,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+      "path": "public/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+      "kind": "V",
+      "sha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9",
+      "bytes": 1788,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+      "path": "public/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+      "kind": "V",
+      "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c",
+      "bytes": 2064,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+      "path": "public/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+      "kind": "V",
+      "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2",
+      "bytes": 205460,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb",
+      "path": "public/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb",
+      "kind": "V",
+      "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1",
+      "bytes": 2191736,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/bulkhead.glb",
+      "path": "public/models/world-v4/space/tls-v1/bulkhead.glb",
+      "kind": "V",
+      "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f",
+      "bytes": 145672,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/cockpit-body.glb",
+      "path": "public/models/world-v4/space/tls-v1/cockpit-body.glb",
+      "kind": "V",
+      "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444",
+      "bytes": 17197596,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+      "path": "public/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+      "kind": "V",
+      "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820",
+      "bytes": 9812,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+      "path": "public/models/world-v4/space/tls-v1/corr_bay.glb",
+      "kind": "V",
+      "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083",
+      "bytes": 692512,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/crate_a.glb",
+      "path": "public/models/world-v4/space/tls-v1/crate_a.glb",
+      "kind": "V",
+      "sha256": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5",
+      "bytes": 181392,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/crate_b.glb",
+      "path": "public/models/world-v4/space/tls-v1/crate_b.glb",
+      "kind": "V",
+      "sha256": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db",
+      "bytes": 184580,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+      "path": "public/models/world-v4/space/tls-v1/hab_bay.glb",
+      "kind": "V",
+      "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+      "bytes": 641528,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      "path": "public/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      "kind": "V",
+      "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516",
+      "bytes": 3160,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      "path": "public/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      "kind": "V",
+      "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919",
+      "bytes": 1792,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      "path": "public/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      "kind": "V",
+      "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+      "bytes": 1808,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      "path": "public/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      "kind": "V",
+      "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd",
+      "bytes": 1792,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/locker.glb",
+      "path": "public/models/world-v4/space/tls-v1/locker.glb",
+      "kind": "V",
+      "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5",
+      "bytes": 195996,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/navtable.glb",
+      "path": "public/models/world-v4/space/tls-v1/navtable.glb",
+      "kind": "V",
+      "sha256": "a4b6fecc9cc33e796dcafa51c4ce626efd73c16508d97c0ee909be1cb033194f",
+      "bytes": 1562076,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/rack.glb",
+      "path": "public/models/world-v4/space/tls-v1/rack.glb",
+      "kind": "V",
+      "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf",
+      "bytes": 640784,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+      "path": "public/models/world-v4/space/tls-v1/shared/kit_ao.png",
+      "kind": "V",
+      "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+      "bytes": 719530,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/comms-room-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/comms-room-lod0.glb",
+      "kind": "V",
+      "sha256": "251d091454e9c3a57f188448c8dea5020f6e7934e8fad0265c1539c683fe31e1",
+      "bytes": 383892,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/comms-room-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/comms-room-lod1.glb",
+      "kind": "V",
+      "sha256": "f297fa87615e6678f7081c31b14a09ca60811bb85b0d9d9c36cdedbdb5887a27",
+      "bytes": 22792,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod0.glb",
+      "kind": "V",
+      "sha256": "eccac4585c792a81d93e371a107053389ea8868dc16901585bcb959eda88c5bb",
+      "bytes": 5032,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod1.glb",
+      "kind": "V",
+      "sha256": "eccac4585c792a81d93e371a107053389ea8868dc16901585bcb959eda88c5bb",
+      "bytes": 5032,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod0.glb",
+      "kind": "V",
+      "sha256": "08661c9b68ff02397201d5ab4b93e7bf6a1c990bca6553e6252f79d1edafa56e",
+      "bytes": 301644,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod1.glb",
+      "kind": "V",
+      "sha256": "815245eaaa7fbbe455cc2a013373bca80ba1341089fd8511fa16d088ce4bd8c0",
+      "bytes": 20632,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/observation-glass.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/observation-glass.glb",
+      "kind": "V",
+      "sha256": "1642fa361d7f54089ffab26f10c67e05a205dd82e09bd0cb93d137525cddc0e1",
+      "bytes": 3448,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/observation-room-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/observation-room-lod0.glb",
+      "kind": "V",
+      "sha256": "08553021c0c52efbfa4d502fb7dd7fbab19d32eea9e1cf9601e8948e7e292ae3",
+      "bytes": 184420,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/observation-room-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/observation-room-lod1.glb",
+      "kind": "V",
+      "sha256": "eaeb5f238b21ee8e00ae4fbed80b79405fe3ff33dd1919c884d4d5391d289503",
+      "bytes": 24532,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/port-connector-lod0.glb",
+      "kind": "V",
+      "sha256": "605b876baebe3a306a63c3de4e95adc2a573576ddc8a906b4e28296c0b313d89",
+      "bytes": 62924,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/port-connector-lod1.glb",
+      "kind": "V",
+      "sha256": "9c4fa811b8df3332ac88b3a08da544459eef2ed283122a2e62fb0daab7293e74",
+      "bytes": 8512,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-24m-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/r4-corridor-24m-lod0.glb",
+      "kind": "V",
+      "sha256": "6a50082a2e1d93aaef6265352f76088d0895edfdaaf37de575be479ff09ac1cb",
+      "bytes": 183340,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-24m-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/r4-corridor-24m-lod1.glb",
+      "kind": "V",
+      "sha256": "a5f7ff6ed20da4815dced704d3906a8fa4ae9c0d1cbee9de1332f43d1edbd798",
+      "bytes": 8944,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-elbow-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/r4-corridor-elbow-lod0.glb",
+      "kind": "V",
+      "sha256": "9177d553b0ac41ca90a0e74f7bdb4f5d19c5c4069bafd75e5edf56c72b06b656",
+      "bytes": 2608,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-elbow-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/r4-corridor-elbow-lod1.glb",
+      "kind": "V",
+      "sha256": "9177d553b0ac41ca90a0e74f7bdb4f5d19c5c4069bafd75e5edf56c72b06b656",
+      "bytes": 2608,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod0.glb",
+      "kind": "V",
+      "sha256": "a85d02639951e7f468892a55915b8e6ac1243b154167b3c6f5b669d9b855f6ae",
+      "bytes": 24636,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod1.glb",
+      "kind": "V",
+      "sha256": "aa8a4c02a40c72679bfbd3daddd1b0ab37988bed3edb6d00862c1d912155cf97",
+      "bytes": 5048,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-middle-first-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/r4-middle-first-lod0.glb",
+      "kind": "V",
+      "sha256": "e8a89d2e944a8819ec8eea68c995037b9e3ac12e5a01e5c988cd3688a2d8818e",
+      "bytes": 9656,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-middle-first-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/r4-middle-first-lod1.glb",
+      "kind": "V",
+      "sha256": "93a589304da2d9cd433cbb4753a4b94111100df280b370432ec608ffe1a88281",
+      "bytes": 3668,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod0.glb",
+      "kind": "V",
+      "sha256": "d69651fc31a17f521b6e24b23d1c2ab4de4f32a6a72c3b96f4d6d437ee9a76e6",
+      "bytes": 21352,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod1.glb",
+      "kind": "V",
+      "sha256": "88815ad85e25df892d9ec4da0f87a52b3b881c8383dab929fb81ce70cb5547e5",
+      "bytes": 6792,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-tremor-tail-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/r4-tremor-tail-lod0.glb",
+      "kind": "V",
+      "sha256": "fd366d39f26573cfd4dcb56c2b0858c6cacd44858c943d9e70e6719e0dc4ccaf",
+      "bytes": 18636,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-tremor-tail-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/r4-tremor-tail-lod1.glb",
+      "kind": "V",
+      "sha256": "ef0f44ff8df3c5e0d08d16542f444e55272bbe9746d03736e01fa528a6645ee7",
+      "bytes": 4488,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod0.glb",
+      "kind": "V",
+      "sha256": "97bb78af1ab347b78e66521cdcff98bfa9a384d4074b5b5a22e81fc5c6d3b559",
+      "bytes": 16868,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod1.glb",
+      "kind": "V",
+      "sha256": "15289fc23035fb370249074c49e37f992a3fa747b503197d2570534c32660bf5",
+      "bytes": 5492,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/deck-spine-lod0.glb",
+      "kind": "V",
+      "sha256": "41e098b9a7bac66b0d05e76f548f16e67fad2a28924a675c0e15e21a238628c0",
+      "bytes": 9948,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/deck-spine-lod1.glb",
+      "kind": "V",
+      "sha256": "41e098b9a7bac66b0d05e76f548f16e67fad2a28924a675c0e15e21a238628c0",
+      "bytes": 9948,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod0.glb",
+      "kind": "V",
+      "sha256": "e92d1923fc2966eb878c84e459d5065562ef1dd7b09cc8da6598b66396d52f28",
+      "bytes": 10492,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod1.glb",
+      "kind": "V",
+      "sha256": "e92d1923fc2966eb878c84e459d5065562ef1dd7b09cc8da6598b66396d52f28",
+      "bytes": 10492,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-bunk-reserve.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/r5-close-sign-bunk-reserve.glb",
+      "kind": "V",
+      "sha256": "f26d84e1c90e1c35e4b4529024d8fb86c41375c8976fb902bec868234d85587a",
+      "bytes": 2152,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.glb",
+      "kind": "V",
+      "sha256": "550fcc14c9ced0f7c27fe7804bb572db7978c726b87fc9bf93c1c7255b9bc2f5",
+      "bytes": 2152,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-charts-archive.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/r5-close-sign-charts-archive.glb",
+      "kind": "V",
+      "sha256": "245bee2fc3f5c7629561a591134d7b5b1aba301d223826616eb6010d289b1724",
+      "bytes": 2152,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-comms-backup.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/r5-close-sign-comms-backup.glb",
+      "kind": "V",
+      "sha256": "87bb00b5df5cf1ce73eeea2cb6ee283878f2d944224633181fb6d2ac9c71b46c",
+      "bytes": 2152,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.glb",
+      "kind": "V",
+      "sha256": "b372648a5b6f4eb590eb0c2bebea20947947063eb5ecc06564a99ff30835e79c",
+      "bytes": 2152,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.glb",
+      "kind": "V",
+      "sha256": "a5c36cd384bb68fb716d90f33afbb9d85d9129483e9faeb362e116484d86b5dd",
+      "bytes": 2152,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-galley-supply.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/r5-close-sign-galley-supply.glb",
+      "kind": "V",
+      "sha256": "a4027dd283d3825cd6df1a174c97ec53351edee6516fe70d2b9c9ac5870678b4",
+      "bytes": 2152,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-hydro-samples.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/r5-close-sign-hydro-samples.glb",
+      "kind": "V",
+      "sha256": "74155b0d0ff5c0297a5a33a3e08404489a06bb9db5217026f160f4b3ccc3c7fd",
+      "bytes": 2152,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-medical-reserve.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/r5-close-sign-medical-reserve.glb",
+      "kind": "V",
+      "sha256": "ca84b9a0c0179d38cc22605da0ecf8be030aed9485bbe815ace7c0b3949b351c",
+      "bytes": 2152,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-nav-backup.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/r5-close-sign-nav-backup.glb",
+      "kind": "V",
+      "sha256": "a1bb9425e01d9a4e8614ec5e4bad5a9a349df3ea662d0774617831aec9a83c34",
+      "bytes": 2152,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-observation-lab.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/r5-close-sign-observation-lab.glb",
+      "kind": "V",
+      "sha256": "cac207f2eee60bb77b06fcb63efdf4ad18920f47422ac1b0feec75db3861e7ed",
+      "bytes": 2152,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.glb",
+      "kind": "V",
+      "sha256": "fb5c15cdd2a4c1a8dba88bc2d873b23e400c24279afb84b1ee285e3e45fab03d",
+      "bytes": 2152,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/stair-entry-landing-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/stair-entry-landing-lod0.glb",
+      "kind": "V",
+      "sha256": "fa6dbd01bbd10105015eb2f27428735d772624ada7141484df9882971d953f7c",
+      "bytes": 1748,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/stair-entry-landing-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/stair-entry-landing-lod1.glb",
+      "kind": "V",
+      "sha256": "fa6dbd01bbd10105015eb2f27428735d772624ada7141484df9882971d953f7c",
+      "bytes": 1748,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/switchback-6m-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/switchback-6m-lod0.glb",
+      "kind": "V",
+      "sha256": "4b4909b8cc901186e3f6f274a8171f5d38ac99af5cd81184410c1455ab1169ef",
+      "bytes": 17312,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/switchback-6m-lod1.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/switchback-6m-lod1.glb",
+      "kind": "V",
+      "sha256": "4b4909b8cc901186e3f6f274a8171f5d38ac99af5cd81184410c1455ab1169ef",
+      "bytes": 17312,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4-lod0.glb",
+      "path": "public/models/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4-lod0.glb",
+      "kind": "V",
+      "sha256": "2810c385cf5c5c34c268ae2286758e43a51af28b4c8ed335889820eade504eb7",
+      "bytes": 1792,
+      "encoding": "binary"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+      "kind": "S",
+      "sha256": "8ba93a003b30b8e45775e9d1326582d126b9c24e0887157a1849d6156c3d4935",
+      "bytes": 99572,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+      "kind": "S",
+      "sha256": "c3c4c84e01acd84dd821109df9ae55f25dcd345eb006241ce33e994008efd879",
+      "bytes": 1141358,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+      "kind": "S",
+      "sha256": "997a476ce008a5ddc7a95860a8033ea6abf11eca8a7d4c73156d4ee54c1dd2c9",
+      "bytes": 302,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+      "kind": "S",
+      "sha256": "31ebfa1dd049a962bb0bb868926bd98e201391b7e2f975f3bc6bfc1671760b1d",
+      "bytes": 559829,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+      "kind": "S",
+      "sha256": "d45d780b515c5fe3669be058cb46239ae187263af99a8a9b8194f99f44d657f5",
+      "bytes": 294,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+      "kind": "S",
+      "sha256": "ce2821915bbd1d77e433dfe8d65749a83feb56e94897738cd3cffd5615f34b3c",
+      "bytes": 294,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+      "kind": "S",
+      "sha256": "b70744ed2bd4663cc724fffc19c039c7988c5aab19a2ba2aee88bdac30ff1e99",
+      "bytes": 2783,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+      "kind": "S",
+      "sha256": "818f093ad1c63c0ff63a12e549e9390900b1da01b607ccc3ddc2079de531d1a9",
+      "bytes": 1924,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+      "kind": "S",
+      "sha256": "fc1bab60f417874af8f4e900d80440eca9a80aff7624cf7c112dca3959d9db7e",
+      "bytes": 310,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+      "kind": "S",
+      "sha256": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+      "bytes": 548930,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/locker.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/locker.support.json",
+      "kind": "S",
+      "sha256": "f1199ea45ceb9afe048e15e4d2e89fe7710d39c8cc0a7c6d94a6b17db5edc10d",
+      "bytes": 293,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/navtable.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/navtable.support.json",
+      "kind": "S",
+      "sha256": "7d4831fa53ad25c12fd23d742d709b6d7be9cec021d02182bf803f6cbe30a608",
+      "bytes": 295,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rack.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rack.support.json",
+      "kind": "S",
+      "sha256": "5393526355f647e605d9802828e9d6303b89530e0c5f26b2baa611a35093142e",
+      "bytes": 291,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json",
+      "path": "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json",
+      "kind": "S",
+      "sha256": "b4728f63d87c73803eb6378ac7108f3c2879ecf825c0367604b7d86cf0d7ac6e",
+      "bytes": 311,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/review-d6-pre/collision-v2/uw.space.weiyang-expedition-r3.observation-glass.json",
+      "path": "assets-source/world-v4/review-d6-pre/collision-v2/uw.space.weiyang-expedition-r3.observation-glass.json",
+      "kind": "S",
+      "sha256": "799d5e1b22d57da03a244beb4c7bbd5921a61cc7f431705722d5ae1f0f1a4bc9",
+      "bytes": 2235,
+      "encoding": "utf8-raw",
+      "frozenSourcePin": {
+        "sha256": "85200c5846bfa9420ca8f62824c1a62bbab54f885c265e838dfd177fa81bba39",
+        "bytes": 2103,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "assets-source/world-v4/review-d6-pre/collision-v2/uw.space.weiyang-expedition-r3.r4-sealed-interface-cap.json",
+      "path": "assets-source/world-v4/review-d6-pre/collision-v2/uw.space.weiyang-expedition-r3.r4-sealed-interface-cap.json",
+      "kind": "S",
+      "sha256": "9200e8292c5e8fa52bfbce9a048c7c33e4a1c10eb34b4f8226968b77ff6ef75e",
+      "bytes": 2262,
+      "encoding": "utf8-raw",
+      "frozenSourcePin": {
+        "sha256": "4fef810fa6e9456d0c1b0ac1d3e20d8fff5dfce990bfcc721d8534e17ef293c1",
+        "bytes": 2118,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "assets-source/world-v4/review-d6-pre/collision-v2/uw.space.weiyang-service-r2.west-pressure-leaf-r4.json",
+      "path": "assets-source/world-v4/review-d6-pre/collision-v2/uw.space.weiyang-service-r2.west-pressure-leaf-r4.json",
+      "kind": "S",
+      "sha256": "9d956e931a3536966bbf5b3816965058e1dd2da448dba344d2ce9fa60bfdb811",
+      "bytes": 825,
+      "encoding": "utf8-raw",
+      "frozenSourcePin": {
+        "sha256": "867af1ff0cbfeadc6e3e1e22baeba13b2874a98379c32dbfa1eb88b7b5a4cf71",
+        "bytes": 777,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "assets-source/world-v4/space/d07-joint-leaves/frame-collision.json",
+      "path": "assets-source/world-v4/space/d07-joint-leaves/frame-collision.json",
+      "kind": "S",
+      "sha256": "2dcda21df9fe6e5c8adebefbd8e1f1d634d7e7af31b02e9bbeabfe0f6e08a466",
+      "bytes": 2663,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/d07-joint-leaves/left-collision.json",
+      "path": "assets-source/world-v4/space/d07-joint-leaves/left-collision.json",
+      "kind": "S",
+      "sha256": "5d6fee89eb73502f8245ebc17b65088801dc16444813b17629fcfef9977fa4f0",
+      "bytes": 1298,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/d07-joint-leaves/mount-collision.json",
+      "path": "assets-source/world-v4/space/d07-joint-leaves/mount-collision.json",
+      "kind": "S",
+      "sha256": "18f79a2b977a83974c4f2c20ddff83aad60357897d632c9d57ebc26b454d69bb",
+      "bytes": 949,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/d07-joint-leaves/right-collision.json",
+      "path": "assets-source/world-v4/space/d07-joint-leaves/right-collision.json",
+      "kind": "S",
+      "sha256": "4322bb809e75196b1b8ac4b3c93e994f985d55d1ec2d3ff6d776e65cd9ef8904",
+      "bytes": 975,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/d07-pressure-leaves/left-collision.json",
+      "path": "assets-source/world-v4/space/d07-pressure-leaves/left-collision.json",
+      "kind": "S",
+      "sha256": "85961a7a442d6e67b225ca06fb2265e1634bbca1ec5f087ad9b26d9193dac2be",
+      "bytes": 1178,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/d07-pressure-leaves/right-collision.json",
+      "path": "assets-source/world-v4/space/d07-pressure-leaves/right-collision.json",
+      "kind": "S",
+      "sha256": "754b87956bb61377e678cee3f979f611be9d6b4e88740efd7a5ff3cd2ed78ed7",
+      "bytes": 793,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/d09-hatch-mount/leaf-collision.json",
+      "path": "assets-source/world-v4/space/d09-hatch-mount/leaf-collision.json",
+      "kind": "S",
+      "sha256": "8754fd3a7f94091e3836d0e648e21de4607cb3e1ad8b419605648d8446aa508a",
+      "bytes": 1211,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/d09-hatch-mount/mount-collision.json",
+      "path": "assets-source/world-v4/space/d09-hatch-mount/mount-collision.json",
+      "kind": "S",
+      "sha256": "46b5e8f3d678423e6ef8ad74a4c62222e1e943bccb31099c3b125e39085d801f",
+      "bytes": 945,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+      "kind": "S",
+      "sha256": "38e58d2c8cf60377ab2bdd3a4eb12155b40b327b8e208eb88169ce5dd8a62948",
+      "bytes": 1871,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+      "kind": "S",
+      "sha256": "49463825525b5e350d0d35672f50c33da71822a59cc71e53da8544dcc789105e",
+      "bytes": 1594,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json",
+      "kind": "S",
+      "sha256": "2f2cca17b1d903c627e1bca23a829e228c0e99b0c13f405f1156c44f053f5a7a",
+      "bytes": 311080,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
+      "kind": "S",
+      "sha256": "60f5f8216325d72f0608b57c1ec4b26ec5ad06a30c5b4e59edd5fed6436b0a7b",
+      "bytes": 4086,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
+      "kind": "S",
+      "sha256": "c79c23f86d594dee0dae312d2d5bf6a2328bf0945dc32ba71787ce888fcd5c21",
+      "bytes": 506,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json",
+      "kind": "S",
+      "sha256": "0bfb797ad689989adf4108fad85fd14f5dd7e55b7ff0f5b108ada76d6c5974b3",
+      "bytes": 1625,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+      "kind": "S",
+      "sha256": "8057c9f37b8ad7ee5d9b3da72f3cd4f80af357407495933e7777481f194d2f93",
+      "bytes": 510,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json",
+      "kind": "S",
+      "sha256": "aa89856fe8a8ca3f3226ca61b07858f47ad3127c9d891e26519d581de62d28dc",
+      "bytes": 897,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/hangar-approach-spine.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/hangar-approach-spine.support.json",
+      "kind": "S",
+      "sha256": "fc25131e54b6435bbf023cae816801c0586eb6c4e001a8a3139b690330108366",
+      "bytes": 239,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json",
+      "kind": "S",
+      "sha256": "d2f40526c1fb11c98a1dc847b840e4013b9fecd631e55a4926ce8086bf6406c6",
+      "bytes": 511,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/interceptor-r4-engines.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/interceptor-r4-engines.support.json",
+      "kind": "S",
+      "sha256": "d843f5edb1d4749bbb7260cc09164960de0ed4ff20daa95a650f4d504632a708",
+      "bytes": 926,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+      "kind": "S",
+      "sha256": "7dfc596d8fcd22bb55f791754a7589ffbe522e3ab0176ad80e3852a75e02593f",
+      "bytes": 521,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json",
+      "path": "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json",
+      "kind": "S",
+      "sha256": "b3cc5ffa2e854638c7a856c0e8c65c9f4aee8cbe97d863d9acd88c135395d1fe",
+      "bytes": 1638,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-expedition-r3/comms-room.support.json",
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/comms-room.support.json",
+      "kind": "S",
+      "sha256": "4d63d55c18cdd3ad61ee47bab5c76ba6b274c4ccd1c4ebd8ddbb5142c3b8e1b1",
+      "bytes": 31683,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json",
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json",
+      "kind": "S",
+      "sha256": "c502f5cf4fbc288c7b1ecc53e5dc24b9d37b1b1b6d8f038e805be1ff5c36f116",
+      "bytes": 2871,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-expedition-r3/expedition-room.support.json",
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/expedition-room.support.json",
+      "kind": "S",
+      "sha256": "fb03097fe4ff0eefed0b964ef6c643528c53d7f08f676b2861c31f9cd314c70c",
+      "bytes": 21653,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-expedition-r3/observation-room.support.json",
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/observation-room.support.json",
+      "kind": "S",
+      "sha256": "ab1b90d0b26bac15a7960c3093815b42a9a3b6bb5367d89fc329d0f7f7fe76d0",
+      "bytes": 11486,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-expedition-r3/port-connector.support.json",
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/port-connector.support.json",
+      "kind": "S",
+      "sha256": "377ff439e73f4251a4164e1faeb8cc01c5317026e73128bac592958c9f6555c8",
+      "bytes": 5560,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-expedition-r3/r4-corridor-24m.support.json",
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/r4-corridor-24m.support.json",
+      "kind": "S",
+      "sha256": "2cdd92f9362430ada24fbb060fcdfa83ca1a4cd2c2ecc130bc586e46cec794ee",
+      "bytes": 17214,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-expedition-r3/r4-corridor-elbow.support.json",
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/r4-corridor-elbow.support.json",
+      "kind": "S",
+      "sha256": "57c0e67ea250fa59a6d50546144e7d05ef2227f225f60a0ef6db649ad382e913",
+      "bytes": 998,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-expedition-r3/r4-lower-approach.support.json",
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/r4-lower-approach.support.json",
+      "kind": "S",
+      "sha256": "35b93194072f1af0bb5280e24917f0a9e4a84a69c9ac47b998d762eadc511b27",
+      "bytes": 15329,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-expedition-r3/r4-middle-first.support.json",
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/r4-middle-first.support.json",
+      "kind": "S",
+      "sha256": "a8035e5c6ee994ebc427242e17ca6c00cd3fb0454ae22d6358ba30287a0dd573",
+      "bytes": 5762,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-expedition-r3/r4-tremor-tail.support.json",
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/r4-tremor-tail.support.json",
+      "kind": "S",
+      "sha256": "ceb9ab7abc12525440eb8bb8fdf63ef4b77abd2f7ce41ccccd83caad9f313e89",
+      "bytes": 11484,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-expedition-r3/r4-west-vestibule.support.json",
+      "path": "assets-source/world-v4/space/weiyang-expedition-r3/r4-west-vestibule.support.json",
+      "kind": "S",
+      "sha256": "fef53560ec3af37fc251b60daa4f01adeab3f5409f601f3e06c925227e62fb63",
+      "bytes": 1548,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json",
+      "kind": "S",
+      "sha256": "c0b5bd56126154ef150d65aa8c2bd03e5ba13da13052df97b41aceb61e17c0dc",
+      "bytes": 4732,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/deck-spine.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/deck-spine.support.json",
+      "kind": "S",
+      "sha256": "045632e22079b0e739bc486532230ac287a0c482850fd7e6f30a8965f9639f68",
+      "bytes": 4152,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-bunk-reserve.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-bunk-reserve.support.json",
+      "kind": "S",
+      "sha256": "5539275d721ae241b1b8f8bee60bd2d048f0953f59ee840216b99e508d6294ab",
+      "bytes": 259,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.support.json",
+      "kind": "S",
+      "sha256": "366fe53a8ac6367dea4432929f5b9ea2c77df9fcb041298683f6251378fedf90",
+      "bytes": 261,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-charts-archive.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-charts-archive.support.json",
+      "kind": "S",
+      "sha256": "3d77ef6a0ec9048930816117bc335eade009c2cd444c90f1189cfec71a6a2fd7",
+      "bytes": 261,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-comms-backup.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-comms-backup.support.json",
+      "kind": "S",
+      "sha256": "eb1394ae8a6928267e61de0880e3c5c7a8fb8c303da4707f33abe4f52afcdf6f",
+      "bytes": 259,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.support.json",
+      "kind": "S",
+      "sha256": "7155a5efbbd6cfb4d15b7cb7dedf4a42fcb70a36a53db1c14dc757c2dbdce29e",
+      "bytes": 262,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.support.json",
+      "kind": "S",
+      "sha256": "671ee151cbcb0e4069e714d131cb4c54799952b118397aee13cb16f460a53f3f",
+      "bytes": 265,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-galley-supply.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-galley-supply.support.json",
+      "kind": "S",
+      "sha256": "ae00a5652256084a017c63e96ca8250032faa7269a73f481fbb1a99e27cdb7b0",
+      "bytes": 260,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-hydro-samples.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-hydro-samples.support.json",
+      "kind": "S",
+      "sha256": "dc5c1c93f00c22ad8d0f22a255782d10dd5497f37304fa852544d1bbf38edbf6",
+      "bytes": 260,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-medical-reserve.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-medical-reserve.support.json",
+      "kind": "S",
+      "sha256": "43e0fd517f22d569293537d4f457a53bc7c4f30054ef81d9272756cd1a9e95b9",
+      "bytes": 262,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-nav-backup.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-nav-backup.support.json",
+      "kind": "S",
+      "sha256": "294beae7ef87735aba77c450a550739ea0b3eb38e823c525958b9c7b59625332",
+      "bytes": 257,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-observation-lab.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-observation-lab.support.json",
+      "kind": "S",
+      "sha256": "203e6090bb85bed1852e70203fea4089b772148001c122b9b5a7593bf42e13f1",
+      "bytes": 262,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.support.json",
+      "kind": "S",
+      "sha256": "a13b21c515ed11647481e9f7180b004c7848b822a9670119a60a68caf52e28ce",
+      "bytes": 260,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/stair-entry-landing.support.json",
+      "kind": "S",
+      "sha256": "0b98cb31dcb8a3e2d66ea135857431d9fdaa0e21b7a841084f09cbec0b7246ca",
+      "bytes": 594,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-service-r2/switchback-6m.support.json",
+      "path": "assets-source/world-v4/space/weiyang-service-r2/switchback-6m.support.json",
+      "kind": "S",
+      "sha256": "dc697aa14f3b6cfe42e132a34e1299196951be3d0e4a6e4eb7d784f4ae6c8d23",
+      "bytes": 6600,
+      "encoding": "utf8-raw"
+    }
+  ],
+  "semanticSources": [
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-base.json",
+      "sha256LF": "dc73ed6fd7b8d15889e8bc48ee848d32d22e66353124d39e5e3ac5786438f932"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-delta.json",
+      "sha256LF": "61a993f76049632590c922a4b3ca9c27bc0ba476f9e46b7b937e3b7571a216ef"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-base.json",
+      "sha256LF": "0b7ce229881eb44cb679d2a40265e8c1dd47ee9aa8e943073869532ee70de90c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/activities-candidate.json",
+      "sha256LF": "b50dcaf739fe0a1310fa07b8920b91a05c4bbbb99b998cf7659405e06a95ae9c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-groups.json",
+      "sha256LF": "be445b9e83d5e91fbb8097bd8fceda054b62c3215e1bef6f34515fd4d37704d9"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-portals.json",
+      "sha256LF": "956cc99a46f17e280f8b94f43232449cc9baf4758a947144de64db549100104f"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-landings.json",
+      "sha256LF": "5dced843bd99a3b55f003d5579f01b09705a169bca917bef633e4b0ee104f5b8"
+    }
+  ],
+  "assetLicenses": {
+    "uw.alien.shared-r2.bulkhead": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / bulkhead",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.cockpit-body": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / cockpit-body",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.cockpit-glazing": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / cockpit-glazing",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.corr_bay": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / corr_bay",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.crate_a": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / crate_a",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.crate_b": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / crate_b",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.entry-frame": {
+      "licenseId": "Project-authored",
+      "path": "TLS interiors-v1 / entry-frame",
+      "sourceRevision": "interiors-v1"
+    },
+    "uw.alien.shared-r2.entry-landing": {
+      "licenseId": "Project-authored",
+      "path": "TLS interiors-v1 / entry-landing",
+      "sourceRevision": "interiors-v1"
+    },
+    "uw.alien.shared-r2.entry-leaf": {
+      "licenseId": "Project-authored",
+      "path": "TLS interiors-v1 / entry-leaf",
+      "sourceRevision": "interiors-v1"
+    },
+    "uw.alien.shared-r2.hab_bay": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / hab_bay",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.locker": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / locker",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.navtable": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / navtable",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rack": {
+      "licenseId": "MIT",
+      "path": "TLS interiors-v1 / rack",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.alien.shared-r2.rear-endcap": {
+      "licenseId": "Project-authored",
+      "path": "TLS interiors-v1 / rear-endcap",
+      "sourceRevision": "interiors-v1"
+    },
+    "uw.space.d07-joint.left": {
+      "licenseId": "Project-authored",
+      "path": "D independent geometry revision; original source preserved",
+      "sourceRevision": "D07-D09"
+    },
+    "uw.space.d07-joint.mount": {
+      "licenseId": "Project-authored",
+      "path": "D independent geometry revision; original source preserved",
+      "sourceRevision": "D07-D09"
+    },
+    "uw.space.d07-joint.right": {
+      "licenseId": "Project-authored",
+      "path": "D independent geometry revision; original source preserved",
+      "sourceRevision": "D07-D09"
+    },
+    "uw.space.d07-pressure.left": {
+      "path": "D authored pressure leaf revision of original split sliding gate",
+      "sourceRevision": "d07-pressure-leaves",
+      "licenseId": "Project-authored"
+    },
+    "uw.space.d07-pressure.right": {
+      "path": "D authored pressure leaf revision of original split sliding gate",
+      "sourceRevision": "d07-pressure-leaves",
+      "licenseId": "Project-authored"
+    },
+    "uw.space.d09-hatch.leaf": {
+      "licenseId": "MIT",
+      "path": "D solid pressure leaf plus original TLS stencil",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.space.d09-hatch.mount": {
+      "licenseId": "Project-authored",
+      "path": "D independent geometry revision; original source preserved",
+      "sourceRevision": "D07-D09"
+    },
+    "uw.space.df2-canonical-joint.frame": {
+      "licenseId": "Project-authored",
+      "path": "D independent geometry revision; original source preserved",
+      "sourceRevision": "D07-D09"
+    },
+    "uw.space.fleet-r3.aft-dock-apron": {
+      "licenseId": "Project-authored",
+      "path": "project-authored physical enclosure",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.space.fleet-r3.aft-dock-bulkhead": {
+      "licenseId": "Project-authored",
+      "path": "project-authored physical enclosure",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.space.fleet-r3.cabin-props-refit": {
+      "licenseId": "MIT",
+      "path": "TLS original cabin props, lower sill reprofiled",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.space.fleet-r3.dock-deck": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "fleet-r3"
+    },
+    "uw.space.fleet-r3.escort-hull": {
+      "licenseId": "MIT",
+      "path": "TLS actual outboard triangles + project-authored exterior shell",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.space.fleet-r3.escort-r4-engines": {
+      "licenseId": "Project-authored",
+      "path": "D-authored external refit on retained TLS datum",
+      "sourceRevision": "fleet-r3"
+    },
+    "uw.space.fleet-r3.expedition-hull": {
+      "licenseId": "MIT",
+      "path": "TLS actual outboard triangles + project-authored exterior shell",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.space.fleet-r3.expedition-r4-engines": {
+      "licenseId": "Project-authored",
+      "path": "D-authored external refit on retained TLS datum",
+      "sourceRevision": "fleet-r3"
+    },
+    "uw.space.fleet-r3.hangar-approach-spine": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "fleet-r3"
+    },
+    "uw.space.fleet-r3.interceptor-hull": {
+      "licenseId": "MIT",
+      "path": "TLS actual outboard triangles + project-authored exterior shell",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.space.fleet-r3.interceptor-r4-engines": {
+      "licenseId": "Project-authored",
+      "path": "D-authored external refit on retained TLS datum",
+      "sourceRevision": "fleet-r3"
+    },
+    "uw.space.fleet-r3.transport-engineering-hull": {
+      "licenseId": "MIT",
+      "path": "TLS actual outboard triangles + project-authored exterior shell",
+      "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+    },
+    "uw.space.fleet-r3.transport-engineering-r4-engines": {
+      "licenseId": "Project-authored",
+      "path": "D-authored external refit on retained TLS datum",
+      "sourceRevision": "fleet-r3"
+    },
+    "uw.space.weiyang-expedition-r3.comms-room": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-expedition-r3"
+    },
+    "uw.space.weiyang-expedition-r3.core-catwalk": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-expedition-r3"
+    },
+    "uw.space.weiyang-expedition-r3.expedition-room": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-expedition-r3"
+    },
+    "uw.space.weiyang-expedition-r3.observation-glass": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-expedition-r3"
+    },
+    "uw.space.weiyang-expedition-r3.observation-room": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-expedition-r3"
+    },
+    "uw.space.weiyang-expedition-r3.port-connector": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-expedition-r3"
+    },
+    "uw.space.weiyang-expedition-r3.r4-corridor-24m": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-expedition-r3"
+    },
+    "uw.space.weiyang-expedition-r3.r4-corridor-elbow": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-expedition-r3"
+    },
+    "uw.space.weiyang-expedition-r3.r4-lower-approach": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-expedition-r3"
+    },
+    "uw.space.weiyang-expedition-r3.r4-middle-first": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-expedition-r3"
+    },
+    "uw.space.weiyang-expedition-r3.r4-sealed-interface-cap": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-expedition-r3"
+    },
+    "uw.space.weiyang-expedition-r3.r4-tremor-tail": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-expedition-r3"
+    },
+    "uw.space.weiyang-expedition-r3.r4-west-vestibule": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-expedition-r3"
+    },
+    "uw.space.weiyang-service-r2.deck-spine": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.deck-spine-west-port-r4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.r5-close-sign-bunk-reserve": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.r5-close-sign-cargo-sorting": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.r5-close-sign-charts-archive": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.r5-close-sign-comms-backup": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.r5-close-sign-engine-reserve": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.r5-close-sign-expedition-outfit": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.r5-close-sign-galley-supply": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.r5-close-sign-hydro-samples": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.r5-close-sign-medical-reserve": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.r5-close-sign-nav-backup": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.r5-close-sign-observation-lab": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.r5-close-sign-repair-tools": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.stair-entry-landing": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.switchback-6m": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    },
+    "uw.space.weiyang-service-r2.west-pressure-leaf-r4": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-service-r2"
+    }
+  },
+  "licenseNotices": [
+    {
+      "path": "assets-source/world-v4/sky/academy-full-v1/LICENSE-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/magic-school-v1/LICENSE-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-houses-MIT.txt",
+      "sha256LF": "3e9686e2938db822191dafbb6ee6be8c73e1eabfbe8dce06b286ce6a5aaf049c"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-parts-MIT.txt",
+      "sha256LF": "6c75f0d96dd7e5d4856d57385e41141412346908acd1d5877ff176f04483a35c"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/town-MIT.txt",
+      "sha256LF": "fd6b950ba911434aa021ac489ca45b066226be1768acdfa06879ffc4587fa123"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/vki-CC0.txt",
+      "sha256LF": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "assets-source/world-v4/space/tls-v1/LICENSE-MIT.txt",
+      "sha256LF": "1607e9149a254c619d0ceb4119ed9346e13048c28c1d437d80ff2837e40159da"
+    },
+    {
+      "path": "assets-source/world-v4/space/tls-v1/NOTICE.md",
+      "sha256LF": "daa81f4ce1cca2d789e0d4f5529dbf28c46491a6f935a6384eaeec32d5be82fa"
+    },
+    {
+      "path": "assets-source/world-v4/space/usstremor-v1/LICENSE.txt",
+      "sha256LF": "5882a3d7e941161fb6374ad549a55cd4815739dae1b5c94046c361732bf40c5d"
+    },
+    {
+      "path": "assets-source/world-v4/space/usstremor-v1/NOTICE.md",
+      "sha256LF": "c41c29467b9083a1fa1850c96ebceb35aab8df140e6359dfa0d987ea5b97e905"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/LICENSE",
+      "sha256LF": "dc0b155a805cda7d325b3a5d26d02aa0149f01badafe59e3ac08443e45ce5bfb"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/NOTICE",
+      "sha256LF": "7873ea45c9ca7798dabee25d344d08cb464a177dc3c7974aa3aafc5990d70016"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/UPSTREAM.json",
+      "sha256LF": "39a348a6d518f8b032bda7cb7a261eebd7cfd60411fedea90d7a09c22956b816"
+    }
+  ],
+  "dynamic": [
+    {
+      "approvedBinding": null,
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "defaultTransform": {
+        "position": [
+          249.45,
+          334,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "bunk-reserve-15",
+      "originalCandidateBinding": "candidate.service.bunk-reserve.door",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "bunk-reserve-15"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "defaultTransform": {
+        "position": [
+          249.45,
+          334,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "cargo-sorting-15",
+      "originalCandidateBinding": "candidate.service.cargo-sorting.door",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "cargo-sorting-15"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "defaultTransform": {
+        "position": [
+          249.45,
+          354,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "charts-archive-14",
+      "originalCandidateBinding": "candidate.service.charts-archive.door",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "charts-archive-14"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "defaultTransform": {
+        "position": [
+          262.55,
+          334,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "comms-backup-15",
+      "originalCandidateBinding": "candidate.service.comms-backup.door",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "comms-backup-15"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.d07-pressure.left",
+      "defaultTransform": {
+        "position": [
+          256.93,
+          419.34000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "dock-outer-airlock-left",
+      "originalCandidateBinding": "candidate.weiyang.port.dock-outer-airlock-left",
+      "package": "space/weiyang-expedition-r3",
+      "sourceInstanceId": "dock-outer-airlock-left"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.d07-pressure.right",
+      "defaultTransform": {
+        "position": [
+          255.07,
+          419.34000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "dock-outer-airlock-right",
+      "originalCandidateBinding": "candidate.weiyang.port.dock-outer-airlock-right",
+      "package": "space/weiyang-expedition-r3",
+      "sourceInstanceId": "dock-outer-airlock-right"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "defaultTransform": {
+        "position": [
+          262.55,
+          334,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "engine-reserve-15",
+      "originalCandidateBinding": "candidate.service.engine-reserve.door",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "engine-reserve-15"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "defaultTransform": {
+        "position": [
+          262.55,
+          354,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "expedition-outfit-15",
+      "originalCandidateBinding": "candidate.service.expedition-outfit.door",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "expedition-outfit-15"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "defaultTransform": {
+        "position": [
+          249.45,
+          354,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "galley-supply-15",
+      "originalCandidateBinding": "candidate.service.galley-supply.door",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "galley-supply-15"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "defaultTransform": {
+        "position": [
+          262.55,
+          354,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "hydro-samples-14",
+      "originalCandidateBinding": "candidate.service.hydro-samples.door",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "hydro-samples-14"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "defaultTransform": {
+        "position": [
+          262.55,
+          334,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "medical-reserve-14",
+      "originalCandidateBinding": "candidate.service.medical-reserve.door",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "medical-reserve-14"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "defaultTransform": {
+        "position": [
+          249.45,
+          334,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "nav-backup-14",
+      "originalCandidateBinding": "candidate.service.nav-backup.door",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "nav-backup-14"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "defaultTransform": {
+        "position": [
+          262.55,
+          354,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          -0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "observation-lab-14",
+      "originalCandidateBinding": "candidate.service.observation-lab.door",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "observation-lab-14"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.d07-pressure.left",
+      "defaultTransform": {
+        "position": [
+          256.93,
+          409.24,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "outfit-airlock-left",
+      "originalCandidateBinding": "candidate.weiyang.outfit.outfit-airlock-left",
+      "package": "space/weiyang-expedition-r3",
+      "sourceInstanceId": "outfit-airlock-left"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.d07-pressure.right",
+      "defaultTransform": {
+        "position": [
+          255.07,
+          409.24,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "outfit-airlock-right",
+      "originalCandidateBinding": "candidate.weiyang.outfit.outfit-airlock-right",
+      "package": "space/weiyang-expedition-r3",
+      "sourceInstanceId": "outfit-airlock-right"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.d09-hatch.leaf",
+      "defaultTransform": {
+        "position": [
+          237.1499999761581,
+          436.63000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "port-escort-cabin-17",
+      "originalCandidateBinding": "candidate.weiyang.port.escort-cabin-17",
+      "package": "space/weiyang-expedition-r3",
+      "sourceInstanceId": "port-escort-cabin-17"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.d09-hatch.leaf",
+      "defaultTransform": {
+        "position": [
+          273.14999997615814,
+          436.63000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "port-expedition-cabin-17",
+      "originalCandidateBinding": "candidate.weiyang.port.expedition-cabin-17",
+      "package": "space/weiyang-expedition-r3",
+      "sourceInstanceId": "port-expedition-cabin-17"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.d09-hatch.leaf",
+      "defaultTransform": {
+        "position": [
+          201.1499999761581,
+          436.63000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "port-interceptor-cabin-17",
+      "originalCandidateBinding": "candidate.weiyang.port.interceptor-cabin-17",
+      "package": "space/weiyang-expedition-r3",
+      "sourceInstanceId": "port-interceptor-cabin-17"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.d09-hatch.leaf",
+      "defaultTransform": {
+        "position": [
+          309.14999997615814,
+          436.63000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "port-transport-engineering-cabin-17",
+      "originalCandidateBinding": "candidate.weiyang.port.transport-engineering-cabin-17",
+      "package": "space/weiyang-expedition-r3",
+      "sourceInstanceId": "port-transport-engineering-cabin-17"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "defaultTransform": {
+        "position": [
+          249.45,
+          354,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "repair-tools-15",
+      "originalCandidateBinding": "candidate.service.repair-tools.door",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "repair-tools-15"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "defaultTransform": {
+        "position": [
+          256.945,
+          319.53999999999996,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "west-leaf--6--1",
+      "originalCandidateBinding": "candidate.service.west-leaf--6--1",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "west-leaf--6--1"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "defaultTransform": {
+        "position": [
+          255.055,
+          319.53999999999996,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "west-leaf--6-1",
+      "originalCandidateBinding": "candidate.service.west-leaf--6-1",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "west-leaf--6-1"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "defaultTransform": {
+        "position": [
+          256.945,
+          319.53999999999996,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "west-leaf-0--1",
+      "originalCandidateBinding": "candidate.service.west-leaf-0--1",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "west-leaf-0--1"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "defaultTransform": {
+        "position": [
+          255.055,
+          319.53999999999996,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "west-leaf-0-1",
+      "originalCandidateBinding": "candidate.service.west-leaf-0-1",
+      "package": "space/weiyang-service-r2",
+      "sourceInstanceId": "west-leaf-0-1"
+    },
+    {
+      "instanceId": "df2-joint-left",
+      "assetId": "uw.space.d07-joint.left",
+      "defaultTransform": {
+        "position": [
+          255.1,
+          296.42,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "approvedBinding": null,
+      "enabled": false,
+      "source": "D07 independent candidate"
+    },
+    {
+      "instanceId": "df2-joint-right",
+      "assetId": "uw.space.d07-joint.right",
+      "defaultTransform": {
+        "position": [
+          256.9,
+          296.42,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          1,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "approvedBinding": null,
+      "enabled": false,
+      "source": "D07 independent candidate"
+    }
+  ],
+  "rooms": [],
+  "portals": [],
+  "stationRooms": {
+    "bunk-reserve": {
+      "instances": [
+        "bunk-reserve-0",
+        "bunk-reserve-1",
+        "bunk-reserve-10",
+        "bunk-reserve-11",
+        "bunk-reserve-12",
+        "bunk-reserve-13",
+        "bunk-reserve-14",
+        "bunk-reserve-15",
+        "bunk-reserve-2",
+        "bunk-reserve-3",
+        "bunk-reserve-4",
+        "bunk-reserve-5",
+        "bunk-reserve-6",
+        "bunk-reserve-7",
+        "bunk-reserve-8",
+        "bunk-reserve-9"
+      ],
+      "P": [
+        "deck-+0"
+      ]
+    },
+    "cargo-sorting": {
+      "instances": [
+        "cargo-sorting-0",
+        "cargo-sorting-1",
+        "cargo-sorting-10",
+        "cargo-sorting-11",
+        "cargo-sorting-12",
+        "cargo-sorting-13",
+        "cargo-sorting-14",
+        "cargo-sorting-15",
+        "cargo-sorting-2",
+        "cargo-sorting-3",
+        "cargo-sorting-4",
+        "cargo-sorting-5",
+        "cargo-sorting-6",
+        "cargo-sorting-7",
+        "cargo-sorting-8",
+        "cargo-sorting-9"
+      ],
+      "P": [
+        "deck--6"
+      ]
+    },
+    "charts-archive": {
+      "instances": [
+        "charts-archive-0",
+        "charts-archive-1",
+        "charts-archive-10",
+        "charts-archive-11",
+        "charts-archive-12",
+        "charts-archive-13",
+        "charts-archive-14",
+        "charts-archive-2",
+        "charts-archive-3",
+        "charts-archive-4",
+        "charts-archive-5",
+        "charts-archive-6",
+        "charts-archive-7",
+        "charts-archive-8",
+        "charts-archive-9"
+      ],
+      "P": [
+        "deck-+6"
+      ]
+    },
+    "cockpit-escort": {
+      "instances": [
+        "port-escort-cabin-12"
+      ],
+      "P": [
+        "corridor-escort",
+        "habitat-escort",
+        "exterior-escort"
+      ]
+    },
+    "cockpit-expedition": {
+      "instances": [
+        "port-expedition-cabin-12"
+      ],
+      "P": [
+        "corridor-expedition",
+        "habitat-expedition",
+        "exterior-expedition"
+      ]
+    },
+    "cockpit-interceptor": {
+      "instances": [
+        "port-interceptor-cabin-12"
+      ],
+      "P": [
+        "corridor-interceptor",
+        "habitat-interceptor",
+        "exterior-interceptor"
+      ]
+    },
+    "cockpit-transport-engineering": {
+      "instances": [
+        "port-transport-engineering-cabin-12"
+      ],
+      "P": [
+        "corridor-transport-engineering",
+        "habitat-transport-engineering",
+        "exterior-transport-engineering"
+      ]
+    },
+    "comms-backup": {
+      "instances": [
+        "comms-backup-0",
+        "comms-backup-1",
+        "comms-backup-10",
+        "comms-backup-11",
+        "comms-backup-12",
+        "comms-backup-13",
+        "comms-backup-14",
+        "comms-backup-15",
+        "comms-backup-2",
+        "comms-backup-3",
+        "comms-backup-4",
+        "comms-backup-5",
+        "comms-backup-6",
+        "comms-backup-7",
+        "comms-backup-8",
+        "comms-backup-9"
+      ],
+      "P": [
+        "deck-+6"
+      ]
+    },
+    "communications-briefing": {
+      "instances": [
+        "communications-briefing",
+        "core-catwalk-0"
+      ],
+      "P": [
+        "deck-+0"
+      ]
+    },
+    "corridor-escort": {
+      "instances": [
+        "port-escort-cabin-0",
+        "port-escort-cabin-1",
+        "port-escort-cabin-10",
+        "port-escort-cabin-11",
+        "port-escort-cabin-2",
+        "port-escort-cabin-3"
+      ],
+      "P": [
+        "habitat-escort",
+        "cockpit-escort",
+        "exterior-escort"
+      ]
+    },
+    "corridor-expedition": {
+      "instances": [
+        "port-expedition-cabin-0",
+        "port-expedition-cabin-1",
+        "port-expedition-cabin-10",
+        "port-expedition-cabin-11",
+        "port-expedition-cabin-2",
+        "port-expedition-cabin-3"
+      ],
+      "P": [
+        "habitat-expedition",
+        "cockpit-expedition",
+        "exterior-expedition"
+      ]
+    },
+    "corridor-interceptor": {
+      "instances": [
+        "port-interceptor-cabin-0",
+        "port-interceptor-cabin-1",
+        "port-interceptor-cabin-10",
+        "port-interceptor-cabin-11",
+        "port-interceptor-cabin-2",
+        "port-interceptor-cabin-3"
+      ],
+      "P": [
+        "habitat-interceptor",
+        "cockpit-interceptor",
+        "exterior-interceptor"
+      ]
+    },
+    "corridor-transport-engineering": {
+      "instances": [
+        "port-transport-engineering-cabin-0",
+        "port-transport-engineering-cabin-1",
+        "port-transport-engineering-cabin-10",
+        "port-transport-engineering-cabin-11",
+        "port-transport-engineering-cabin-2",
+        "port-transport-engineering-cabin-3"
+      ],
+      "P": [
+        "habitat-transport-engineering",
+        "cockpit-transport-engineering",
+        "exterior-transport-engineering"
+      ]
+    },
+    "deck-+0": {
+      "instances": [
+        "landing-0",
+        "r5-close-sign-bunk-reserve",
+        "r5-close-sign-galley-supply",
+        "r5-close-sign-hydro-samples",
+        "r5-close-sign-medical-reserve",
+        "spine-0",
+        "west-leaf-0--1",
+        "west-leaf-0-1"
+      ],
+      "P": [
+        "bunk-reserve",
+        "galley-supply",
+        "medical-reserve",
+        "hydro-samples",
+        "stair-0"
+      ]
+    },
+    "deck-+6": {
+      "instances": [
+        "landing-6",
+        "r5-close-sign-charts-archive",
+        "r5-close-sign-comms-backup",
+        "r5-close-sign-nav-backup",
+        "r5-close-sign-observation-lab",
+        "spine-6"
+      ],
+      "P": [
+        "nav-backup",
+        "charts-archive",
+        "comms-backup",
+        "observation-lab",
+        "stair-0"
+      ]
+    },
+    "deck--6": {
+      "instances": [
+        "landing--6",
+        "r5-close-sign-cargo-sorting",
+        "r5-close-sign-engine-reserve",
+        "r5-close-sign-expedition-outfit",
+        "r5-close-sign-repair-tools",
+        "spine--6",
+        "west-leaf--6--1",
+        "west-leaf--6-1"
+      ],
+      "P": [
+        "cargo-sorting",
+        "repair-tools",
+        "engine-reserve",
+        "expedition-outfit",
+        "stair--6"
+      ]
+    },
+    "engine-reserve": {
+      "instances": [
+        "engine-reserve-0",
+        "engine-reserve-1",
+        "engine-reserve-10",
+        "engine-reserve-11",
+        "engine-reserve-12",
+        "engine-reserve-13",
+        "engine-reserve-14",
+        "engine-reserve-15",
+        "engine-reserve-2",
+        "engine-reserve-3",
+        "engine-reserve-4",
+        "engine-reserve-5",
+        "engine-reserve-6",
+        "engine-reserve-7",
+        "engine-reserve-8",
+        "engine-reserve-9"
+      ],
+      "P": [
+        "deck--6"
+      ]
+    },
+    "expedition-outfit": {
+      "instances": [
+        "expedition-outfit-0",
+        "expedition-outfit-1",
+        "expedition-outfit-10",
+        "expedition-outfit-11",
+        "expedition-outfit-12",
+        "expedition-outfit-13",
+        "expedition-outfit-14",
+        "expedition-outfit-15",
+        "expedition-outfit-2",
+        "expedition-outfit-3",
+        "expedition-outfit-4",
+        "expedition-outfit-5",
+        "expedition-outfit-6",
+        "expedition-outfit-7",
+        "expedition-outfit-8",
+        "expedition-outfit-9"
+      ],
+      "P": [
+        "deck--6"
+      ]
+    },
+    "expedition-outfit-airlock": {
+      "instances": [
+        "core-catwalk--6",
+        "expedition-outfit-airlock",
+        "outfit-airlock-left",
+        "outfit-airlock-right"
+      ],
+      "P": [
+        "deck--6",
+        "port-common"
+      ]
+    },
+    "exterior-escort": {
+      "instances": [
+        "port-dock-escort",
+        "port-escort-cabin-13",
+        "port-escort-cabin-15",
+        "port-escort-cabin-16",
+        "port-escort-cabin-17",
+        "port-escort-exterior",
+        "port-escort-r4-engine-bank",
+        "port-escort-d09-hinge-mount"
+      ],
+      "P": [
+        "port-common"
+      ]
+    },
+    "exterior-expedition": {
+      "instances": [
+        "port-dock-expedition",
+        "port-expedition-cabin-13",
+        "port-expedition-cabin-15",
+        "port-expedition-cabin-16",
+        "port-expedition-cabin-17",
+        "port-expedition-exterior",
+        "port-expedition-r4-engine-bank",
+        "port-expedition-d09-hinge-mount"
+      ],
+      "P": [
+        "port-common"
+      ]
+    },
+    "exterior-interceptor": {
+      "instances": [
+        "port-dock-interceptor",
+        "port-interceptor-cabin-13",
+        "port-interceptor-cabin-15",
+        "port-interceptor-cabin-16",
+        "port-interceptor-cabin-17",
+        "port-interceptor-exterior",
+        "port-interceptor-r4-engine-bank",
+        "port-interceptor-d09-hinge-mount"
+      ],
+      "P": [
+        "port-common"
+      ]
+    },
+    "exterior-transport-engineering": {
+      "instances": [
+        "port-dock-transport-engineering",
+        "port-transport-engineering-cabin-13",
+        "port-transport-engineering-cabin-15",
+        "port-transport-engineering-cabin-16",
+        "port-transport-engineering-cabin-17",
+        "port-transport-engineering-exterior",
+        "port-transport-engineering-r4-engine-bank",
+        "port-transport-engineering-d09-hinge-mount"
+      ],
+      "P": [
+        "port-common"
+      ]
+    },
+    "galley-supply": {
+      "instances": [
+        "galley-supply-0",
+        "galley-supply-1",
+        "galley-supply-10",
+        "galley-supply-11",
+        "galley-supply-12",
+        "galley-supply-13",
+        "galley-supply-14",
+        "galley-supply-15",
+        "galley-supply-2",
+        "galley-supply-3",
+        "galley-supply-4",
+        "galley-supply-5",
+        "galley-supply-6",
+        "galley-supply-7",
+        "galley-supply-8",
+        "galley-supply-9"
+      ],
+      "P": [
+        "deck-+0"
+      ]
+    },
+    "habitat-escort": {
+      "instances": [
+        "port-escort-cabin-14",
+        "port-escort-cabin-4",
+        "port-escort-cabin-5",
+        "port-escort-cabin-6",
+        "port-escort-cabin-7",
+        "port-escort-cabin-8",
+        "port-escort-cabin-9"
+      ],
+      "P": [
+        "corridor-escort",
+        "exterior-escort",
+        "cockpit-escort"
+      ]
+    },
+    "habitat-expedition": {
+      "instances": [
+        "port-expedition-cabin-14",
+        "port-expedition-cabin-4",
+        "port-expedition-cabin-5",
+        "port-expedition-cabin-6",
+        "port-expedition-cabin-7",
+        "port-expedition-cabin-8",
+        "port-expedition-cabin-9"
+      ],
+      "P": [
+        "corridor-expedition",
+        "exterior-expedition",
+        "cockpit-expedition"
+      ]
+    },
+    "habitat-interceptor": {
+      "instances": [
+        "port-interceptor-cabin-14",
+        "port-interceptor-cabin-4",
+        "port-interceptor-cabin-5",
+        "port-interceptor-cabin-6",
+        "port-interceptor-cabin-7",
+        "port-interceptor-cabin-8",
+        "port-interceptor-cabin-9"
+      ],
+      "P": [
+        "corridor-interceptor",
+        "exterior-interceptor",
+        "cockpit-interceptor"
+      ]
+    },
+    "habitat-transport-engineering": {
+      "instances": [
+        "port-transport-engineering-cabin-14",
+        "port-transport-engineering-cabin-4",
+        "port-transport-engineering-cabin-5",
+        "port-transport-engineering-cabin-6",
+        "port-transport-engineering-cabin-7",
+        "port-transport-engineering-cabin-8",
+        "port-transport-engineering-cabin-9"
+      ],
+      "P": [
+        "corridor-transport-engineering",
+        "exterior-transport-engineering",
+        "cockpit-transport-engineering"
+      ]
+    },
+    "hydro-samples": {
+      "instances": [
+        "hydro-samples-0",
+        "hydro-samples-1",
+        "hydro-samples-10",
+        "hydro-samples-11",
+        "hydro-samples-12",
+        "hydro-samples-13",
+        "hydro-samples-14",
+        "hydro-samples-2",
+        "hydro-samples-3",
+        "hydro-samples-4",
+        "hydro-samples-5",
+        "hydro-samples-6",
+        "hydro-samples-7",
+        "hydro-samples-8",
+        "hydro-samples-9"
+      ],
+      "P": [
+        "deck-+0"
+      ]
+    },
+    "medical-reserve": {
+      "instances": [
+        "medical-reserve-0",
+        "medical-reserve-1",
+        "medical-reserve-10",
+        "medical-reserve-11",
+        "medical-reserve-12",
+        "medical-reserve-13",
+        "medical-reserve-14",
+        "medical-reserve-2",
+        "medical-reserve-3",
+        "medical-reserve-4",
+        "medical-reserve-5",
+        "medical-reserve-6",
+        "medical-reserve-7",
+        "medical-reserve-8",
+        "medical-reserve-9"
+      ],
+      "P": [
+        "deck-+0"
+      ]
+    },
+    "nav-backup": {
+      "instances": [
+        "nav-backup-0",
+        "nav-backup-1",
+        "nav-backup-10",
+        "nav-backup-11",
+        "nav-backup-12",
+        "nav-backup-13",
+        "nav-backup-14",
+        "nav-backup-2",
+        "nav-backup-3",
+        "nav-backup-4",
+        "nav-backup-5",
+        "nav-backup-6",
+        "nav-backup-7",
+        "nav-backup-8",
+        "nav-backup-9"
+      ],
+      "P": [
+        "deck-+6"
+      ]
+    },
+    "observation-lab": {
+      "instances": [
+        "observation-lab-0",
+        "observation-lab-1",
+        "observation-lab-10",
+        "observation-lab-11",
+        "observation-lab-12",
+        "observation-lab-13",
+        "observation-lab-14",
+        "observation-lab-2",
+        "observation-lab-3",
+        "observation-lab-4",
+        "observation-lab-5",
+        "observation-lab-6",
+        "observation-lab-7",
+        "observation-lab-8",
+        "observation-lab-9"
+      ],
+      "P": [
+        "deck-+6"
+      ]
+    },
+    "panoramic-navigation": {
+      "instances": [
+        "core-catwalk-6",
+        "observation-glass",
+        "panoramic-navigation"
+      ],
+      "P": [
+        "deck-+6"
+      ]
+    },
+    "port-common": {
+      "instances": [
+        "dock-outer-airlock-left",
+        "dock-outer-airlock-right",
+        "port-connector",
+        "port-dock-spine"
+      ],
+      "P": [
+        "expedition-outfit-airlock",
+        "exterior-interceptor",
+        "exterior-escort",
+        "exterior-expedition",
+        "exterior-transport-engineering"
+      ]
+    },
+    "repair-tools": {
+      "instances": [
+        "repair-tools-0",
+        "repair-tools-1",
+        "repair-tools-10",
+        "repair-tools-11",
+        "repair-tools-12",
+        "repair-tools-13",
+        "repair-tools-14",
+        "repair-tools-15",
+        "repair-tools-2",
+        "repair-tools-3",
+        "repair-tools-4",
+        "repair-tools-5",
+        "repair-tools-6",
+        "repair-tools-7",
+        "repair-tools-8",
+        "repair-tools-9"
+      ],
+      "P": [
+        "deck--6"
+      ]
+    },
+    "sealed-canonical-approach": {
+      "instances": [
+        "r4-lower-approach",
+        "r4-west-vestibule--6",
+        "df2-joint-frame",
+        "df2-joint-left",
+        "df2-joint-right",
+        "d07-joint-hinge-mount"
+      ],
+      "P": [
+        "deck--6"
+      ]
+    },
+    "sealed-tremor-approach": {
+      "instances": [
+        "r4-middle-elbow",
+        "r4-middle-first",
+        "r4-tremor-cap",
+        "r4-tremor-tail",
+        "r4-tremor-tube-0",
+        "r4-tremor-tube-1",
+        "r4-tremor-tube-2",
+        "r4-tremor-tube-3",
+        "r4-tremor-tube-4",
+        "r4-west-vestibule-0"
+      ],
+      "P": [
+        "deck-+0"
+      ]
+    },
+    "stair--6": {
+      "instances": [
+        "stairs--6"
+      ],
+      "P": [
+        "deck--6",
+        "deck-+0"
+      ]
+    },
+    "stair-0": {
+      "instances": [
+        "stairs-0"
+      ],
+      "P": [
+        "deck-+0",
+        "deck-+6"
+      ]
+    }
+  },
+  "stationPortals": [
+    {
+      "approachAssemblyENH": [
+        202,
+        434.12,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "closedPoseLocal": {
+        "position": [
+          92.63000005722046,
+          54.85000002384186,
+          -6
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "from": "port-common",
+      "id": "hatch-interceptor",
+      "insideAssemblyENH": [
+        202,
+        437.6,
+        -6
+      ],
+      "insideLocalENH": [
+        93.6,
+        54,
+        -6
+      ],
+      "leafPlacementId": "port-interceptor-cabin-17",
+      "openPoseLocalOfflineOnly": {
+        "position": [
+          92.63000005722046,
+          54.85000002384186,
+          -6
+        ],
+        "rotation": [
+          0,
+          -1,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "physicalApproachLocalENH": [
+        90.11999999999999,
+        54,
+        -6
+      ],
+      "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+      "return": "reverse same surveyed route",
+      "to": "habitat-interceptor"
+    },
+    {
+      "approachAssemblyENH": [
+        238,
+        434.12,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "closedPoseLocal": {
+        "position": [
+          92.63000005722046,
+          18.850000023841858,
+          -6
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "from": "port-common",
+      "id": "hatch-escort",
+      "insideAssemblyENH": [
+        238,
+        437.6,
+        -6
+      ],
+      "insideLocalENH": [
+        93.6,
+        18,
+        -6
+      ],
+      "leafPlacementId": "port-escort-cabin-17",
+      "openPoseLocalOfflineOnly": {
+        "position": [
+          92.63000005722046,
+          18.850000023841858,
+          -6
+        ],
+        "rotation": [
+          0,
+          -1,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "physicalApproachLocalENH": [
+        90.12,
+        18,
+        -6
+      ],
+      "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+      "return": "reverse same surveyed route",
+      "to": "habitat-escort"
+    },
+    {
+      "approachAssemblyENH": [
+        274,
+        434.12,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "closedPoseLocal": {
+        "position": [
+          92.63000005722046,
+          -17.149999976158142,
+          -6
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "from": "port-common",
+      "id": "hatch-expedition",
+      "insideAssemblyENH": [
+        274,
+        437.6,
+        -6
+      ],
+      "insideLocalENH": [
+        93.6,
+        -18,
+        -6
+      ],
+      "leafPlacementId": "port-expedition-cabin-17",
+      "openPoseLocalOfflineOnly": {
+        "position": [
+          92.63000005722046,
+          -17.149999976158142,
+          -6
+        ],
+        "rotation": [
+          0,
+          -1,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "physicalApproachLocalENH": [
+        90.12,
+        -18,
+        -6
+      ],
+      "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+      "return": "reverse same surveyed route",
+      "to": "habitat-expedition"
+    },
+    {
+      "approachAssemblyENH": [
+        310,
+        434.12,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "closedPoseLocal": {
+        "position": [
+          92.63000005722046,
+          -53.14999997615814,
+          -6
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "from": "port-common",
+      "id": "hatch-transport-engineering",
+      "insideAssemblyENH": [
+        310,
+        437.6,
+        -6
+      ],
+      "insideLocalENH": [
+        93.60000000000001,
+        -54,
+        -6
+      ],
+      "leafPlacementId": "port-transport-engineering-cabin-17",
+      "openPoseLocalOfflineOnly": {
+        "position": [
+          92.63000005722046,
+          -53.14999997615814,
+          -6
+        ],
+        "rotation": [
+          0,
+          -1,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "physicalApproachLocalENH": [
+        90.12,
+        -54,
+        -6
+      ],
+      "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+      "return": "reverse same surveyed route",
+      "to": "habitat-transport-engineering"
+    },
+    {
+      "approachAssemblyENH": [
+        251.7,
+        334,
+        -6
+      ],
+      "approachLocalENH": [
+        -10,
+        4.3,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck--6",
+      "id": "room-cargo-sorting",
+      "insideAssemblyENH": [
+        241.05,
+        334,
+        -6
+      ],
+      "insideLocalENH": [
+        -10,
+        14.95,
+        -6
+      ],
+      "leafPlacementIds": [
+        "cargo-sorting-15"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "cargo-sorting-15": {
+          "position": [
+            -11.2,
+            5.35,
+            -6
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "cargo-sorting"
+    },
+    {
+      "approachAssemblyENH": [
+        251.7,
+        354,
+        -6
+      ],
+      "approachLocalENH": [
+        10,
+        4.3,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck--6",
+      "id": "room-repair-tools",
+      "insideAssemblyENH": [
+        241.05,
+        354,
+        -6
+      ],
+      "insideLocalENH": [
+        10,
+        14.95,
+        -6
+      ],
+      "leafPlacementIds": [
+        "repair-tools-15"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "repair-tools-15": {
+          "position": [
+            8.8,
+            5.35,
+            -6
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "repair-tools"
+    },
+    {
+      "approachAssemblyENH": [
+        260.3,
+        334,
+        -6
+      ],
+      "approachLocalENH": [
+        -10,
+        -4.3,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck--6",
+      "id": "room-engine-reserve",
+      "insideAssemblyENH": [
+        270.95,
+        334,
+        -6
+      ],
+      "insideLocalENH": [
+        -10.000000000000002,
+        -14.95,
+        -6
+      ],
+      "leafPlacementIds": [
+        "engine-reserve-15"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "engine-reserve-15": {
+          "position": [
+            -8.8,
+            -5.35,
+            -6
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "engine-reserve"
+    },
+    {
+      "approachAssemblyENH": [
+        260.3,
+        354,
+        -6
+      ],
+      "approachLocalENH": [
+        10,
+        -4.3,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck--6",
+      "id": "room-expedition-outfit",
+      "insideAssemblyENH": [
+        270.95,
+        354,
+        -6
+      ],
+      "insideLocalENH": [
+        9.999999999999998,
+        -14.95,
+        -6
+      ],
+      "leafPlacementIds": [
+        "expedition-outfit-15"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "expedition-outfit-15": {
+          "position": [
+            11.2,
+            -5.35,
+            -6
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "expedition-outfit"
+    },
+    {
+      "approachAssemblyENH": [
+        251.7,
+        334,
+        0
+      ],
+      "approachLocalENH": [
+        -10,
+        4.3,
+        0
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+0",
+      "id": "room-bunk-reserve",
+      "insideAssemblyENH": [
+        241.05,
+        334,
+        0
+      ],
+      "insideLocalENH": [
+        -10,
+        14.95,
+        0
+      ],
+      "leafPlacementIds": [
+        "bunk-reserve-15"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "bunk-reserve-15": {
+          "position": [
+            -11.2,
+            5.35,
+            0
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "bunk-reserve"
+    },
+    {
+      "approachAssemblyENH": [
+        251.7,
+        354,
+        0
+      ],
+      "approachLocalENH": [
+        10,
+        4.3,
+        0
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+0",
+      "id": "room-galley-supply",
+      "insideAssemblyENH": [
+        241.05,
+        354,
+        0
+      ],
+      "insideLocalENH": [
+        10,
+        14.95,
+        0
+      ],
+      "leafPlacementIds": [
+        "galley-supply-15"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "galley-supply-15": {
+          "position": [
+            8.8,
+            5.35,
+            0
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "galley-supply"
+    },
+    {
+      "approachAssemblyENH": [
+        260.3,
+        334,
+        0
+      ],
+      "approachLocalENH": [
+        -10,
+        -4.3,
+        0
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+0",
+      "id": "room-medical-reserve",
+      "insideAssemblyENH": [
+        270.95,
+        333.2,
+        0
+      ],
+      "insideLocalENH": [
+        -10.8,
+        -14.95,
+        0
+      ],
+      "leafPlacementIds": [
+        "medical-reserve-14"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "medical-reserve-14": {
+          "position": [
+            -8.8,
+            -5.35,
+            0
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "medical-reserve"
+    },
+    {
+      "approachAssemblyENH": [
+        260.3,
+        354,
+        0
+      ],
+      "approachLocalENH": [
+        10,
+        -4.3,
+        0
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+0",
+      "id": "room-hydro-samples",
+      "insideAssemblyENH": [
+        270.95,
+        353.2,
+        0
+      ],
+      "insideLocalENH": [
+        9.2,
+        -14.95,
+        0
+      ],
+      "leafPlacementIds": [
+        "hydro-samples-14"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "hydro-samples-14": {
+          "position": [
+            11.2,
+            -5.35,
+            0
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "hydro-samples"
+    },
+    {
+      "approachAssemblyENH": [
+        251.7,
+        334,
+        6
+      ],
+      "approachLocalENH": [
+        -10,
+        4.3,
+        6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+6",
+      "id": "room-nav-backup",
+      "insideAssemblyENH": [
+        241.05,
+        334.8,
+        6
+      ],
+      "insideLocalENH": [
+        -9.2,
+        14.95,
+        6
+      ],
+      "leafPlacementIds": [
+        "nav-backup-14"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "nav-backup-14": {
+          "position": [
+            -11.2,
+            5.35,
+            6
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "nav-backup"
+    },
+    {
+      "approachAssemblyENH": [
+        251.7,
+        354,
+        6
+      ],
+      "approachLocalENH": [
+        10,
+        4.3,
+        6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+6",
+      "id": "room-charts-archive",
+      "insideAssemblyENH": [
+        241.05,
+        354.8,
+        6
+      ],
+      "insideLocalENH": [
+        10.8,
+        14.95,
+        6
+      ],
+      "leafPlacementIds": [
+        "charts-archive-14"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "charts-archive-14": {
+          "position": [
+            8.8,
+            5.35,
+            6
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "charts-archive"
+    },
+    {
+      "approachAssemblyENH": [
+        260.3,
+        334,
+        6
+      ],
+      "approachLocalENH": [
+        -10,
+        -4.3,
+        6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+6",
+      "id": "room-comms-backup",
+      "insideAssemblyENH": [
+        270.95,
+        334,
+        6
+      ],
+      "insideLocalENH": [
+        -10.000000000000002,
+        -14.95,
+        6
+      ],
+      "leafPlacementIds": [
+        "comms-backup-15"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "comms-backup-15": {
+          "position": [
+            -8.8,
+            -5.35,
+            6
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "comms-backup"
+    },
+    {
+      "approachAssemblyENH": [
+        260.3,
+        354,
+        6
+      ],
+      "approachLocalENH": [
+        10,
+        -4.3,
+        6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+6",
+      "id": "room-observation-lab",
+      "insideAssemblyENH": [
+        270.95,
+        353.2,
+        6
+      ],
+      "insideLocalENH": [
+        9.2,
+        -14.95,
+        6
+      ],
+      "leafPlacementIds": [
+        "observation-lab-14"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "observation-lab-14": {
+          "position": [
+            11.2,
+            -5.35,
+            6
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "observation-lab"
+    },
+    {
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "expedition-outfit-airlock",
+      "id": "port-pressure-vestibule",
+      "interlock": {
+        "closedByDefault": true,
+        "innerPair": [
+          "outfit-airlock-left",
+          "outfit-airlock-right"
+        ],
+        "interlock": "both-open only in offline geometry witness; production pressure/authorization/occupancy and sequenced door motion must be approved separately",
+        "outerPair": [
+          "dock-outer-airlock-left",
+          "dock-outer-airlock-right"
+        ]
+      },
+      "leaves": [
+        {
+          "closedENH": [
+            65.24,
+            -0.93,
+            -6
+          ],
+          "id": "outfit-airlock-left",
+          "motion": "slide sideways into frame pocket; actuator authority unbound",
+          "openENH": [
+            65.24,
+            -3.02,
+            -6
+          ]
+        },
+        {
+          "closedENH": [
+            65.24,
+            0.93,
+            -6
+          ],
+          "id": "outfit-airlock-right",
+          "motion": "slide sideways into frame pocket; actuator authority unbound",
+          "openENH": [
+            65.24,
+            3.02,
+            -6
+          ]
+        },
+        {
+          "closedENH": [
+            75.34,
+            -0.93,
+            -6
+          ],
+          "id": "dock-outer-airlock-left",
+          "motion": "slide sideways outside outer frame; independent interlock unbound",
+          "openENH": [
+            75.34,
+            -3.02,
+            -6
+          ]
+        },
+        {
+          "closedENH": [
+            75.34,
+            0.93,
+            -6
+          ],
+          "id": "dock-outer-airlock-right",
+          "motion": "slide sideways outside outer frame; independent interlock unbound",
+          "openENH": [
+            75.34,
+            3.02,
+            -6
+          ]
+        }
+      ],
+      "to": "port-common"
+    },
+    {
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "endpoint": {
+        "id": "canonical",
+        "newCapWorldENH": [
+          256,
+          296.8,
+          -6
+        ],
+        "oldSealedWallWorldENH": [
+          256,
+          296,
+          -6
+        ],
+        "status": "sealed; old bulkhead and support untouched, replacement requires approval"
+      },
+      "id": "sealed-canonical",
+      "traversalEdge": false,
+      "variantOnly": {
+        "from": "canonical-lower-ring",
+        "to": "r4-lower-approach",
+        "closedDefault": true,
+        "atomicReplacementRequired": true,
+        "authority": null,
+        "requireOccupancyClear": true,
+        "return": "same physical route",
+        "pressureInterlock": "unbound; require authoritative pressure + swept occupancy clear before motion; no pressure simulation",
+        "openSequence": [
+          "df2-joint-left",
+          "df2-joint-right"
+        ],
+        "closeSequence": [
+          "df2-joint-right",
+          "df2-joint-left"
+        ],
+        "leafPlacementIds": [
+          "df2-joint-left",
+          "df2-joint-right"
+        ],
+        "enabled": false
+      }
+    },
+    {
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "endpoint": {
+        "id": "tremor",
+        "newCapWorldENH": [
+          393,
+          310,
+          0
+        ],
+        "originalInnerAirlockWorldENH": [
+          406.5,
+          310,
+          0
+        ],
+        "originalVisibleWestWallWorldENH": [
+          399.125,
+          310,
+          0
+        ],
+        "status": "sealed, no original brush/geometry removal; existing source airlock remains separate"
+      },
+      "id": "sealed-tremor",
+      "traversalEdge": false
+    }
+  ],
+  "entryReturnSources": [
+    {
+      "path": "assets-source/world-v4/review-d6-pre/r6-first-piece-admission.json",
+      "sha256LF": "499e488ee775f0c3d11942dc58d9137c54866baff96106a658840da66205e3fa"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/r6-old-return-receipt.json",
+      "sha256LF": "2de5bcf1180ea1760bb6daccc952d9a68dcf9382353dc8b4a0da8052682d2a08"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-interceptor.json",
+      "sha256LF": "b138c79f1022cb859cf0456f1111a9446ad47f7047d004c53bee73d7c70a19af"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-escort.json",
+      "sha256LF": "909feda8d253e200c65c46e4e2f492b7939e16237b543b4101c8cba72d42f44c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-expedition.json",
+      "sha256LF": "3e1373b87be9cb5988d4396495d9cfb3567c13ebf360dddd103f21f90f50a8f6"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-transport-engineering.json",
+      "sha256LF": "916bfaa89fdfa434f7c1ee6d404fa2c39a37dde403049dc8b09b798cfd1fe175"
+    }
+  ],
+  "remaining": [
+    "C exact S/provider acceptance for this explicit scope",
+    "D actual source lease, legal entry/return and authoritative dynamic state",
+    "same-host real traversal and retirement"
+  ],
+  "registryPath": "assets-source/world-v4/legacy/q1/world-resources/d13-candidate-weiyang-service.registry.json",
+  "registrySha256LF": "340839634ec7a18815a159736b51cca69ffeffd67dd17e34335789820f8f0a4a",
+  "visualDependencies": [
+    [
+      "/models/world-v4/space/tls-v1/bulkhead.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/bulkhead.glb",
+          "sha256": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f",
+          "bytes": 145672
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/cockpit-body.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/cockpit-body.glb",
+          "sha256": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444",
+          "bytes": 17197596
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+          "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820",
+          "bytes": 9812
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/corr_bay.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/corr_bay.glb",
+          "sha256": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083",
+          "bytes": 692512
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/crate_a.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/crate_a.glb",
+          "sha256": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5",
+          "bytes": 181392
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/crate_b.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/crate_b.glb",
+          "sha256": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db",
+          "bytes": 184580
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+          "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516",
+          "bytes": 3160
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+          "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919",
+          "bytes": 1792
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+          "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+          "bytes": 1808
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/hab_bay.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+          "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+          "bytes": 641528
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/locker.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/locker.glb",
+          "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5",
+          "bytes": 195996
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/navtable.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/navtable.glb",
+          "sha256": "a4b6fecc9cc33e796dcafa51c4ce626efd73c16508d97c0ee909be1cb033194f",
+          "bytes": 1562076
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/rack.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/rack.glb",
+          "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf",
+          "bytes": 640784
+        },
+        {
+          "uri": "/models/world-v4/space/tls-v1/shared/kit_ao.png",
+          "sha256": "512fcf62bd1266ad55489385b0f7499f1d1d2b0f7940e20b794e31384b6449a8",
+          "bytes": 719530
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+          "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd",
+          "bytes": 1792
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/d07-joint-leaves/left.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/d07-joint-leaves/left.glb",
+          "sha256": "e965e520a96dc63148fbb67b9b091d35d84180468f620b845ec9d230c131e7d7",
+          "bytes": 2580
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/d07-joint-leaves/mount.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/d07-joint-leaves/mount.glb",
+          "sha256": "291e6de41b74705ad30294e9a7ed1989c4a6eff17804f3a60a8f4c81212f4146",
+          "bytes": 2048
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/d07-joint-leaves/right.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/d07-joint-leaves/right.glb",
+          "sha256": "31c1bab6d131c5a7e4739441ab695068547710c42968fcde2c998dad9977db15",
+          "bytes": 2032
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/d07-pressure-leaves/left.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/d07-pressure-leaves/left.glb",
+          "sha256": "3d9fd944b1f7d4f27567915311b8d7d881fb68b3138dfb43eaaeffabcfdaf746",
+          "bytes": 2336
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/d07-pressure-leaves/right.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/d07-pressure-leaves/right.glb",
+          "sha256": "cb5ce7b689088360587613322beb3899e90f7f498b6cd3af1cfa33a373d41446",
+          "bytes": 1788
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+          "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2",
+          "bytes": 205460
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/d09-hatch-mount/mount.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/d09-hatch-mount/mount.glb",
+          "sha256": "ddccabfb7af20fc5ece1930fa3fc0725eae2c150a843dcfb02ef8e4e574444bb",
+          "bytes": 2072
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/df2-canonical-joint/frame.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/df2-canonical-joint/frame.glb",
+          "sha256": "51166f07ca1c3b3e57ae573b4579838575647e3c9499289661391d7560c02eb4",
+          "bytes": 4500
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb",
+          "sha256": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9",
+          "bytes": 1788
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb",
+          "sha256": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c",
+          "bytes": 2064
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb",
+          "sha256": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1",
+          "bytes": 2191736
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/dock-deck-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/dock-deck-lod0.glb",
+          "sha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996",
+          "bytes": 6912
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/dock-deck-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/dock-deck-lod1.glb",
+          "sha256": "5aa02c9e232758bc931323285ecc347564a9d55e865e0ae5457cc3505b831d90",
+          "bytes": 4188
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/escort-hull-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod0.glb",
+          "sha256": "b161d026d9e23533dba630e54988d69f36d0aa5f1f38c07d52f75a1526b997d3",
+          "bytes": 281424
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/escort-hull-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod1.glb",
+          "sha256": "b8301258fabb20e8fcfc3aea74bd571907876967381bba09c0042742eb4eb5b3",
+          "bytes": 151708
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/escort-hull-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod2.glb",
+          "sha256": "fb2f5bb67a278c6636b6a63e10da1454a35ecb3a5a9c848a524c40ca381754b2",
+          "bytes": 54920
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb",
+          "sha256": "0c376c581be329bcafbde612e5d2f02ad32b9fb9cf4357de77cfa9ff4fcb6071",
+          "bytes": 153392
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/escort-r4-engines-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod1.glb",
+          "sha256": "fa4dc58c89398ea36794494656099941ae750da789cccd3138c7d176efb10520",
+          "bytes": 40080
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/escort-r4-engines-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod2.glb",
+          "sha256": "ec866c72908b1615ca31502d292df2292176fea07bdb9555defc467284f9e457",
+          "bytes": 27404
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/expedition-hull-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod0.glb",
+          "sha256": "77dbe36e415e0f2ab9825645006a753613620d1fc4d01de13f28ca0684f29943",
+          "bytes": 281420
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/expedition-hull-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod1.glb",
+          "sha256": "a79cab4298a407cd793788393cedf66f7be17259681e67bdb0c0810e1fcc89d4",
+          "bytes": 151700
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/expedition-hull-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod2.glb",
+          "sha256": "1073c684484988527fc265caca0142d3acaedfc96b6d836b5060be6c7bf62158",
+          "bytes": 54916
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb",
+          "sha256": "2297ca6abe240d343cb866373ad16e103b44701c20c2b9aa9dcf92fcfa5a0e12",
+          "bytes": 77648
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod1.glb",
+          "sha256": "fe470e3364d348e8faad56766651fed47b134fde6b4038effab0d286c543e762",
+          "bytes": 21068
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod2.glb",
+          "sha256": "48334069bea27e35852539a5befe652a91be97ef962885bca21d106b8e2ecee6",
+          "bytes": 14732
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/hangar-approach-spine-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/hangar-approach-spine-lod0.glb",
+          "sha256": "b07aca3f095688ba50099dfffbd051c9d163e800bcf6de537233187942c7f2c7",
+          "bytes": 1168
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/hangar-approach-spine-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/hangar-approach-spine-lod1.glb",
+          "sha256": "b07aca3f095688ba50099dfffbd051c9d163e800bcf6de537233187942c7f2c7",
+          "bytes": 1168
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/interceptor-hull-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/interceptor-hull-lod0.glb",
+          "sha256": "22518406d1a942503d75c4a7d2c48099b6b24811fb8fed7fd7404140f48e00d0",
+          "bytes": 281392
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/interceptor-hull-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/interceptor-hull-lod1.glb",
+          "sha256": "441ec3846b771c0454b51eb9c8ef7e70f824a3690158c54cb75a7a190477d166",
+          "bytes": 151704
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/interceptor-hull-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/interceptor-hull-lod2.glb",
+          "sha256": "4576ec6ab5830bf08083e621c37a16b577f62a1df7bdf08daa6ef5954bbf442d",
+          "bytes": 54916
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod0.glb",
+          "sha256": "d4ccd1227d1744e6aec841acd096f2f352bdde1de67cc2f5297943a7170c2807",
+          "bytes": 77684
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod1.glb",
+          "sha256": "bdbc19a2212bd09d83e373cce11f4157f05e8a18a091496561687f8ba40488ed",
+          "bytes": 21068
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod2.glb",
+          "sha256": "6186916dd3edf103799501d757f85805f3420d0dbf98c5da17b016921586f0c3",
+          "bytes": 14732
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb",
+          "sha256": "da15d09c3d3aa6b129e82621fc7f5ad8f0f596907167bac713acc28e291d553f",
+          "bytes": 282512
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod1.glb",
+          "sha256": "207aaf4050907b368c85c9010a63d617a90016e245e3cda5c20bd4a6ef3ba375",
+          "bytes": 152796
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod2.glb",
+          "sha256": "c6ebfe9827dbd9e28b29fd05b93973ba53d0b61c161887b431677f6576efa4ed",
+          "bytes": 56008
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb",
+          "sha256": "1f2e313c594ee56de706b830f7af1c20b6c709fa1ba21c945f90827b06c9db8b",
+          "bytes": 153392
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod1.glb",
+          "sha256": "cfaea796608a68635f6114e8c590e4783a5e78a2ef691e7eb5faf73dc5eb8afd",
+          "bytes": 40084
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod2.glb",
+          "sha256": "bb92caa4ddc9d19706084016107def67cd5618ddaea673288117cfb859f3786a",
+          "bytes": 27408
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/comms-room-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/comms-room-lod0.glb",
+          "sha256": "251d091454e9c3a57f188448c8dea5020f6e7934e8fad0265c1539c683fe31e1",
+          "bytes": 383892
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/comms-room-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/comms-room-lod1.glb",
+          "sha256": "f297fa87615e6678f7081c31b14a09ca60811bb85b0d9d9c36cdedbdb5887a27",
+          "bytes": 22792
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod0.glb",
+          "sha256": "eccac4585c792a81d93e371a107053389ea8868dc16901585bcb959eda88c5bb",
+          "bytes": 5032
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod1.glb",
+          "sha256": "eccac4585c792a81d93e371a107053389ea8868dc16901585bcb959eda88c5bb",
+          "bytes": 5032
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod0.glb",
+          "sha256": "08661c9b68ff02397201d5ab4b93e7bf6a1c990bca6553e6252f79d1edafa56e",
+          "bytes": 301644
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod1.glb",
+          "sha256": "815245eaaa7fbbe455cc2a013373bca80ba1341089fd8511fa16d088ce4bd8c0",
+          "bytes": 20632
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/observation-glass.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/observation-glass.glb",
+          "sha256": "1642fa361d7f54089ffab26f10c67e05a205dd82e09bd0cb93d137525cddc0e1",
+          "bytes": 3448
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/observation-room-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/observation-room-lod0.glb",
+          "sha256": "08553021c0c52efbfa4d502fb7dd7fbab19d32eea9e1cf9601e8948e7e292ae3",
+          "bytes": 184420
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/observation-room-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/observation-room-lod1.glb",
+          "sha256": "eaeb5f238b21ee8e00ae4fbed80b79405fe3ff33dd1919c884d4d5391d289503",
+          "bytes": 24532
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod0.glb",
+          "sha256": "605b876baebe3a306a63c3de4e95adc2a573576ddc8a906b4e28296c0b313d89",
+          "bytes": 62924
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod1.glb",
+          "sha256": "9c4fa811b8df3332ac88b3a08da544459eef2ed283122a2e62fb0daab7293e74",
+          "bytes": 8512
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-24m-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-24m-lod0.glb",
+          "sha256": "6a50082a2e1d93aaef6265352f76088d0895edfdaaf37de575be479ff09ac1cb",
+          "bytes": 183340
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-24m-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-24m-lod1.glb",
+          "sha256": "a5f7ff6ed20da4815dced704d3906a8fa4ae9c0d1cbee9de1332f43d1edbd798",
+          "bytes": 8944
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-elbow-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-elbow-lod0.glb",
+          "sha256": "9177d553b0ac41ca90a0e74f7bdb4f5d19c5c4069bafd75e5edf56c72b06b656",
+          "bytes": 2608
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-elbow-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-elbow-lod1.glb",
+          "sha256": "9177d553b0ac41ca90a0e74f7bdb4f5d19c5c4069bafd75e5edf56c72b06b656",
+          "bytes": 2608
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod0.glb",
+          "sha256": "a85d02639951e7f468892a55915b8e6ac1243b154167b3c6f5b669d9b855f6ae",
+          "bytes": 24636
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-lower-approach-lod1.glb",
+          "sha256": "aa8a4c02a40c72679bfbd3daddd1b0ab37988bed3edb6d00862c1d912155cf97",
+          "bytes": 5048
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/r4-middle-first-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-middle-first-lod0.glb",
+          "sha256": "e8a89d2e944a8819ec8eea68c995037b9e3ac12e5a01e5c988cd3688a2d8818e",
+          "bytes": 9656
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/r4-middle-first-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-middle-first-lod1.glb",
+          "sha256": "93a589304da2d9cd433cbb4753a4b94111100df280b370432ec608ffe1a88281",
+          "bytes": 3668
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod0.glb",
+          "sha256": "d69651fc31a17f521b6e24b23d1c2ab4de4f32a6a72c3b96f4d6d437ee9a76e6",
+          "bytes": 21352
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod1.glb",
+          "sha256": "88815ad85e25df892d9ec4da0f87a52b3b881c8383dab929fb81ce70cb5547e5",
+          "bytes": 6792
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/r4-tremor-tail-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-tremor-tail-lod0.glb",
+          "sha256": "fd366d39f26573cfd4dcb56c2b0858c6cacd44858c943d9e70e6719e0dc4ccaf",
+          "bytes": 18636
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/r4-tremor-tail-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-tremor-tail-lod1.glb",
+          "sha256": "ef0f44ff8df3c5e0d08d16542f444e55272bbe9746d03736e01fa528a6645ee7",
+          "bytes": 4488
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod0.glb",
+          "sha256": "97bb78af1ab347b78e66521cdcff98bfa9a384d4074b5b5a22e81fc5c6d3b559",
+          "bytes": 16868
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod1.glb",
+          "sha256": "15289fc23035fb370249074c49e37f992a3fa747b503197d2570534c32660bf5",
+          "bytes": 5492
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+          "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+          "bytes": 11537
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/deck-spine-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-lod0.glb",
+          "sha256": "41e098b9a7bac66b0d05e76f548f16e67fad2a28924a675c0e15e21a238628c0",
+          "bytes": 9948
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/deck-spine-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-lod1.glb",
+          "sha256": "41e098b9a7bac66b0d05e76f548f16e67fad2a28924a675c0e15e21a238628c0",
+          "bytes": 9948
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod0.glb",
+          "sha256": "e92d1923fc2966eb878c84e459d5065562ef1dd7b09cc8da6598b66396d52f28",
+          "bytes": 10492
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod1.glb",
+          "sha256": "e92d1923fc2966eb878c84e459d5065562ef1dd7b09cc8da6598b66396d52f28",
+          "bytes": 10492
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-bunk-reserve.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-bunk-reserve.glb",
+          "sha256": "f26d84e1c90e1c35e4b4529024d8fb86c41375c8976fb902bec868234d85587a",
+          "bytes": 2152
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/station-signage.png",
+          "sha256": "2059468933e591830e30306c0884ac899358ea45a64ff95be63846248fb7102e",
+          "bytes": 33250
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.glb",
+          "sha256": "550fcc14c9ced0f7c27fe7804bb572db7978c726b87fc9bf93c1c7255b9bc2f5",
+          "bytes": 2152
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/station-signage.png",
+          "sha256": "2059468933e591830e30306c0884ac899358ea45a64ff95be63846248fb7102e",
+          "bytes": 33250
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-charts-archive.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-charts-archive.glb",
+          "sha256": "245bee2fc3f5c7629561a591134d7b5b1aba301d223826616eb6010d289b1724",
+          "bytes": 2152
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/station-signage.png",
+          "sha256": "2059468933e591830e30306c0884ac899358ea45a64ff95be63846248fb7102e",
+          "bytes": 33250
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-comms-backup.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-comms-backup.glb",
+          "sha256": "87bb00b5df5cf1ce73eeea2cb6ee283878f2d944224633181fb6d2ac9c71b46c",
+          "bytes": 2152
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/station-signage.png",
+          "sha256": "2059468933e591830e30306c0884ac899358ea45a64ff95be63846248fb7102e",
+          "bytes": 33250
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.glb",
+          "sha256": "b372648a5b6f4eb590eb0c2bebea20947947063eb5ecc06564a99ff30835e79c",
+          "bytes": 2152
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/station-signage.png",
+          "sha256": "2059468933e591830e30306c0884ac899358ea45a64ff95be63846248fb7102e",
+          "bytes": 33250
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.glb",
+          "sha256": "a5c36cd384bb68fb716d90f33afbb9d85d9129483e9faeb362e116484d86b5dd",
+          "bytes": 2152
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/station-signage.png",
+          "sha256": "2059468933e591830e30306c0884ac899358ea45a64ff95be63846248fb7102e",
+          "bytes": 33250
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-galley-supply.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-galley-supply.glb",
+          "sha256": "a4027dd283d3825cd6df1a174c97ec53351edee6516fe70d2b9c9ac5870678b4",
+          "bytes": 2152
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/station-signage.png",
+          "sha256": "2059468933e591830e30306c0884ac899358ea45a64ff95be63846248fb7102e",
+          "bytes": 33250
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-hydro-samples.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-hydro-samples.glb",
+          "sha256": "74155b0d0ff5c0297a5a33a3e08404489a06bb9db5217026f160f4b3ccc3c7fd",
+          "bytes": 2152
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/station-signage.png",
+          "sha256": "2059468933e591830e30306c0884ac899358ea45a64ff95be63846248fb7102e",
+          "bytes": 33250
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-medical-reserve.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-medical-reserve.glb",
+          "sha256": "ca84b9a0c0179d38cc22605da0ecf8be030aed9485bbe815ace7c0b3949b351c",
+          "bytes": 2152
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/station-signage.png",
+          "sha256": "2059468933e591830e30306c0884ac899358ea45a64ff95be63846248fb7102e",
+          "bytes": 33250
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-nav-backup.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-nav-backup.glb",
+          "sha256": "a1bb9425e01d9a4e8614ec5e4bad5a9a349df3ea662d0774617831aec9a83c34",
+          "bytes": 2152
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/station-signage.png",
+          "sha256": "2059468933e591830e30306c0884ac899358ea45a64ff95be63846248fb7102e",
+          "bytes": 33250
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-observation-lab.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-observation-lab.glb",
+          "sha256": "cac207f2eee60bb77b06fcb63efdf4ad18920f47422ac1b0feec75db3861e7ed",
+          "bytes": 2152
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/station-signage.png",
+          "sha256": "2059468933e591830e30306c0884ac899358ea45a64ff95be63846248fb7102e",
+          "bytes": 33250
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.glb",
+          "sha256": "fb5c15cdd2a4c1a8dba88bc2d873b23e400c24279afb84b1ee285e3e45fab03d",
+          "bytes": 2152
+        },
+        {
+          "uri": "/models/world-v4/d-materials-r5/station-signage.png",
+          "sha256": "2059468933e591830e30306c0884ac899358ea45a64ff95be63846248fb7102e",
+          "bytes": 33250
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/stair-entry-landing-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/stair-entry-landing-lod0.glb",
+          "sha256": "fa6dbd01bbd10105015eb2f27428735d772624ada7141484df9882971d953f7c",
+          "bytes": 1748
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/stair-entry-landing-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/stair-entry-landing-lod1.glb",
+          "sha256": "fa6dbd01bbd10105015eb2f27428735d772624ada7141484df9882971d953f7c",
+          "bytes": 1748
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/switchback-6m-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/switchback-6m-lod0.glb",
+          "sha256": "4b4909b8cc901186e3f6f274a8171f5d38ac99af5cd81184410c1455ab1169ef",
+          "bytes": 17312
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/switchback-6m-lod1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/switchback-6m-lod1.glb",
+          "sha256": "4b4909b8cc901186e3f6f274a8171f5d38ac99af5cd81184410c1455ab1169ef",
+          "bytes": 17312
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4-lod0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4-lod0.glb",
+          "sha256": "2810c385cf5c5c34c268ae2286758e43a51af28b4c8ed335889820eade504eb7",
+          "bytes": 1792
+        }
+      ]
+    ]
+  ]
+}
