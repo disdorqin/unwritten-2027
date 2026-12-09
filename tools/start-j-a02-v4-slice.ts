@@ -35,6 +35,9 @@ await mkdir(ledger, { recursive: true });
 const prepareEnabled = process.env.UW4_CANDIDATE_PREPARE === 'on';
 const preparationOnly = process.env.UW4_PREPARATION_ONLY === 'on';
 if (preparationOnly && !prepareEnabled) throw Error('Preparation-only requires explicit candidate intake.');
+// Only the ordinary 4.0 entry opts into the tested, negotiated extension.
+// Explicit off is a rollback; legacy WS/POLL never have to consume near deltas.
+process.env.PRESENCE_CANDIDATE_MOTION??=preparationOnly?'off':'on';
 const projectRoot = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 // The original two town activities are now part of the ordinary candidate.
 // Closed preparation still cannot consume these original-authority assets.

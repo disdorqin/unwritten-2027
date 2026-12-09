@@ -33,7 +33,7 @@ COPY --from=web /app/dist/client/ ./dist/client/
 ARG TOWN_RELEASE
 RUN node -e 'if (!/^[a-f0-9]{40}$/.test(process.env.TOWN_RELEASE)) process.exit(1)'
 ENV NODE_ENV=production JA02_TAG=${TOWN_RELEASE} PRESENCE_HOST=127.0.0.1 PRESENCE_PORT=8090 \
-    PRESENCE_PERSISTENT_GUESTS=on PRESENCE_UNIFIED_DOMAINS=on PRESENCE_WAKE_FRONT_ON_START=on \
+    PRESENCE_PERSISTENT_GUESTS=on PRESENCE_UNIFIED_DOMAINS=on PRESENCE_WAKE_FRONT_ON_START=on PRESENCE_CANDIDATE_MOTION=on \
     PRESENCE_LOCAL_WEB_DIR=/app/dist/client PRESENCE_LOCAL_ASSET_DIR=/app/assets-source/world-v4/legacy \
     PRESENCE_GUEST_LEDGER_DIR=/tmp/uw4-qa/guests TOWN_NIGHT_BEACON_RECEIPT=/tmp/uw4-qa/guests/beacon.json \
     TOWN_WEATHER_WARNING_RECEIPT=/tmp/uw4-qa/guests/weather.json TEST_FIREWORKS=off
