@@ -15,3 +15,6 @@ public/models/world-v4/legacy/original-rear-ground-r1/*.json text eol=lf
 public/models/world-v4/legacy/original-rear-entry-northwall-r1/*.json text eol=lf
 public/models/world-v4/legacy/original-rear-northwall-r2/*.json text eol=lf
 public/models/world-v4/underground/runtime/*.json text eol=lf
+public/models/world-v4/legacy/c/crater-r1/*.json text eol=lf
+public/models/world-v4/legacy/q1/crater/*.json text eol=lf
+public/models/world-v4/legacy/q1/rear-art/*.json text eol=lf
