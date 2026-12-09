@@ -161,7 +161,9 @@
     "resources": 2,
     "rooms": 0,
     "portals": 0,
-    "doors": 0
+    "doors": 0,
+    "landings": 1,
+    "streamingGroups": 0
   },
   "resources": [
     {
@@ -285,6 +287,63 @@
   "rooms": [],
   "portals": [],
   "doors": [],
+  "landings": [
+    {
+      "candidateDomain": "candidate-x04",
+      "frame": {
+        "id": "candidate-x04/frame-local-v1",
+        "width": 512,
+        "depth": 512,
+        "height": 59,
+        "origin": {
+          "east": 0,
+          "north": 0,
+          "height": -1
+        },
+        "scale": {
+          "east": 1,
+          "north": 1,
+          "height": 1
+        }
+      },
+      "routeAndPoiCoordinateSamples": 3773,
+      "oldDomain": "alien-garden-isles",
+      "oldOrigin": {
+        "east": 768,
+        "north": 768,
+        "height": 0
+      },
+      "oldEntry": [
+        64,
+        64,
+        57.8808708190918
+      ],
+      "oldReturn": [
+        80,
+        64,
+        57.13731384277344
+      ],
+      "newLanding": [
+        64,
+        64,
+        28.07
+      ],
+      "newReturnCandidate": [
+        64,
+        64,
+        28.07
+      ],
+      "newSurveyStripEnd": [
+        80,
+        64,
+        28
+      ],
+      "heightDifferenceM": 29.137313842773438,
+      "portalAuthority": null,
+      "frameGenerationAuthority": null
+    }
+  ],
+  "stationStreaming": null,
   "stationRooms": {},
   "stationPortals": [],
   "entryReturnSources": [

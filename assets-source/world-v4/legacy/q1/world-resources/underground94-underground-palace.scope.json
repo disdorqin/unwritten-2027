@@ -39,7 +39,9 @@
     "resources": 393,
     "rooms": 43,
     "portals": 34,
-    "doors": 0
+    "doors": 0,
+    "landings": 0,
+    "streamingGroups": 0
   },
   "resources": [
     {
@@ -8103,6 +8105,8 @@
     }
   ],
   "doors": [],
+  "landings": [],
+  "stationStreaming": null,
   "stationRooms": {},
   "stationPortals": [],
   "entryReturnSources": [],

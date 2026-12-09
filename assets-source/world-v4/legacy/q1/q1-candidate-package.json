@@ -1198,8 +1198,8 @@
     },
     "worldResourcesIndex": {
       "path": "assets-source/world-v4/legacy/q1/world-resources/index.json",
-      "sha256": "3eb0d841ee5f3982604ceee5e5a3999ee1c78382f3cd08ca07b52acde6645352",
-      "bytes": 10015,
+      "sha256": "73c1c6f0ca92a7127b584d929ca3811c0309b8bfe949d726794f8c75d0f61a33",
+      "bytes": 11095,
       "encoding": "utf8-lf"
     },
     "forestHouseSlope": {

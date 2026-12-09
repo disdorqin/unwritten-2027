@@ -124,3 +124,25 @@ test('underground scopes carry the exact room, portal and 25-door semantics plus
     assert(envelope.semanticSources.some(s => s.path.endsWith('door-states.json')));
   }
 });
+
+test('landing rows and ship room streaming are surfaced without admission', () => {
+  const index = json(out + 'index.json');
+  const x1 = index.scopes.filter(s => s.domainId === 'candidate-x01');
+  assert.equal(x1.length, 2);
+  for (const scope of x1) {
+    const envelope = json(scope.envelopePath);
+    assert.equal(envelope.landings.length, 1);
+    assert.equal(envelope.landings[0].candidateDomain, 'candidate-x01');
+    assert(envelope.landings[0].oldReturn && envelope.landings[0].newReturnCandidate);
+    assert.equal(envelope.landings[0].portalAuthority, null);
+  }
+  const service = json(index.scopes.find(s => s.domainId === 'candidate-weiyang-service').envelopePath);
+  assert.equal(service.stationStreaming.groupCount, 39);
+  assert.equal(service.stationStreaming.groups.length, 39);
+  assert(service.stationStreaming.groups.every(g => g.mountAllowed === false));
+  assert.equal(service.stationStreaming.ships.length, 4);
+  assert.equal(service.stationStreaming.sharedInteriorUris.length, 5);
+  const resources = new Set(service.resources.map(r => r.uri));
+  for (const uri of service.stationStreaming.sharedInteriorUris) assert(resources.has(uri), uri);
+  assert.equal(service.entryAllowed, false);
+});
