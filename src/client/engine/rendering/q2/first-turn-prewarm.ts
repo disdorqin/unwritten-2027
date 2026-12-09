@@ -41,6 +41,30 @@ export interface PrewarmPlan {
   skipped: { reason: string; count: number }[];
   geometryBytes: number;
   textureBytes: number;
+  /**
+   * Unique textures that still need uploading, largest first. Uploading these separately
+   * takes the texture cost out of the first draw of their group, so a draw step is left with
+   * pipeline creation plus geometry only.
+   */
+  textures: Texture[];
+}
+
+export interface TextureUploadBudget {
+  /** Upper bound on textures uploaded in one step. Always at least one. */
+  maxTextures?: number;
+  /** Upper bound on estimated texture bytes per step. Always at least one texture. */
+  maxBytes?: number;
+}
+
+export interface TextureUploadStepResult {
+  uploaded: number;
+  /** Textures already uploaded according to the engine, so no upload was issued. */
+  alreadyUploaded: number;
+  bytes: number;
+  /** Wall time of the upload calls. Not the GPU-process cost; drain separately. */
+  uploadMs: number;
+  done: boolean;
+  remaining: number;
 }
 
 export interface PrewarmBudget {
@@ -69,6 +93,10 @@ export interface PrewarmSession {
   nextIndex: number;
   steps: number;
   done: boolean;
+  /** Index of the next texture to upload. */
+  nextTextureIndex: number;
+  /** True once every planned texture has been uploaded. */
+  texturesDone: boolean;
 }
 
 const DEFAULT_MAX_GROUPS = 2;
@@ -171,6 +199,7 @@ export function planFirstTurnPrewarm(
   const skippedReasons = new Map<string, number>();
   // A shared texture is uploaded once, by whichever group draws it first, so charge it once.
   const chargedTextures = new Set<Texture>();
+  const uniqueTextures = new Set<Texture>();
   let totalInstances = 0;
   for (const instance of instances) {
     const skip = (reason: string) => skippedReasons.set(reason, (skippedReasons.get(reason) ?? 0) + 1);
@@ -184,6 +213,7 @@ export function planFirstTurnPrewarm(
     const geometryBytes = (mesh.vertexBuffer?.numBytes ?? 0) + (mesh.indexBuffer?.[0]?.numBytes ?? 0);
     let chargedTextureBytes = 0;
     for (const texture of texturesOf(instance)) {
+      uniqueTextures.add(texture);
       if (chargedTextures.has(texture)) continue;
       chargedTextures.add(texture);
       chargedTextureBytes += textureBytes(texture);
@@ -206,11 +236,95 @@ export function planFirstTurnPrewarm(
     skipped: Array.from(skippedReasons, ([reason, count]) => ({ reason, count })),
     geometryBytes: list.reduce((sum, group) => sum + group.geometryBytes, 0),
     textureBytes: list.reduce((sum, group) => sum + group.textureBytes, 0),
+    // Largest first: the expensive uploads get their own steps instead of landing in a draw.
+    textures: Array.from(uniqueTextures).sort((a, b) => textureBytes(b) - textureBytes(a)),
   };
 }
 
 export function createPrewarmSession(plan: PrewarmPlan): PrewarmSession {
-  return { plan, nextIndex: 0, steps: 0, done: plan.groups.length === 0 };
+  return {
+    plan,
+    nextIndex: 0,
+    steps: 0,
+    done: plan.groups.length === 0,
+    nextTextureIndex: 0,
+    texturesDone: plan.textures.length === 0,
+  };
+}
+
+/**
+ * Upload the next budgeted slice of textures without drawing anything.
+ *
+ * `Texture.upload()` calls the device's immediate upload path, so this moves the texture cost
+ * out of the first draw of the group that uses it. A draw step is then left with pipeline
+ * creation and geometry only, which is what keeps a single loading frame bounded.
+ *
+ * Only textures the engine still marks as needing an upload are touched: calling `upload()`
+ * on an already-uploaded texture would re-upload it for nothing.
+ */
+export function stepTextureUpload(
+  session: PrewarmSession,
+  options: { budget?: TextureUploadBudget; now?: () => number } = {},
+): TextureUploadStepResult {
+  const now = options.now ?? (() => performance.now());
+  const { plan } = session;
+  if (session.nextTextureIndex >= plan.textures.length) {
+    session.texturesDone = true;
+    return { uploaded: 0, alreadyUploaded: 0, bytes: 0, uploadMs: 0, done: true, remaining: 0 };
+  }
+  const maxTextures = Math.max(1, Math.floor(options.budget?.maxTextures ?? 4));
+  const maxBytes = options.budget?.maxBytes;
+  let uploaded = 0;
+  let alreadyUploaded = 0;
+  let bytes = 0;
+  const started = now();
+  let uploadMs = 0;
+  while (session.nextTextureIndex < plan.textures.length && uploaded + alreadyUploaded < maxTextures) {
+    const texture = plan.textures[session.nextTextureIndex];
+    const cost = textureBytes(texture);
+    // Always take at least one texture so a huge texture cannot stall the loop.
+    if (uploaded + alreadyUploaded > 0 && maxBytes !== undefined && bytes + cost > maxBytes) break;
+    session.nextTextureIndex += 1;
+    const pending = (texture as unknown as { _needsUpload?: boolean })._needsUpload;
+    const pendingMips = (texture as unknown as { _needsMipmapsUpload?: boolean })._needsMipmapsUpload;
+    if (pending === false && pendingMips === false) { alreadyUploaded += 1; continue; }
+    const call = now();
+    texture.upload();
+    uploadMs += now() - call;
+    uploaded += 1;
+    bytes += cost;
+  }
+  session.texturesDone = session.nextTextureIndex >= plan.textures.length;
+  return {
+    uploaded,
+    alreadyUploaded,
+    bytes,
+    uploadMs: uploadMs || now() - started,
+    done: session.texturesDone,
+    remaining: plan.textures.length - session.nextTextureIndex,
+  };
+}
+
+/**
+ * Instances added since an earlier plan, for re-warming a newly mounted region.
+ *
+ * A container mounted after the first prewarm still pays its own first-draw cost on the next
+ * turn. Plan the delta and run the same texture + draw steps over it before input is opened,
+ * otherwise "arriving in a new area" reproduces the stall the first prewarm removed.
+ */
+export function planMountedDelta(
+  instances: readonly MeshInstance[],
+  alreadyPlanned: ReadonlySet<MeshInstance>,
+  options: PrewarmPlanOptions = {},
+): PrewarmPlan {
+  return planFirstTurnPrewarm(instances.filter(instance => !alreadyPlanned.has(instance)), options);
+}
+
+/** Every instance a plan covers, for building the `alreadyPlanned` set of a later delta. */
+export function plannedInstances(plan: PrewarmPlan): Set<MeshInstance> {
+  const set = new Set<MeshInstance>();
+  for (const group of plan.groups) for (const instance of group.instances) set.add(instance);
+  return set;
 }
 
 /**
