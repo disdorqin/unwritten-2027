@@ -330,9 +330,45 @@ export class RenderPipeline {
     }});
     const controller=result.controller;if(!controller)return result;
     this.mobileQualityBudget=controller.budget;
+    // Real shadow port. Until now the shadow budget reached nothing: the scene policy was set once
+    // from the render profile and no light was touched, so a low tier kept whatever the profile
+    // chose. Every light type obeys it — the town is lit entirely by omni lights, so filtering to
+    // directional-only would have made this port a no-op there. A readback lets the wiring report
+    // prove the change instead of assuming it.
+    const shadowLights=()=>app.root.findComponents('light') as Array<{castShadows:boolean;shadowResolution:number;numCascades:number;type?:string}>;
+    const applyShadows=(target:{enabled:boolean;cascades:number;resolution:number})=>{
+      if(app.scene.lighting)app.scene.lighting.shadowsEnabled=target.enabled;
+      for(const light of shadowLights()){
+        light.castShadows=target.enabled;
+        if(!target.enabled)continue;
+        light.shadowResolution=target.resolution;
+        if(light.type==='directional')light.numCascades=target.cascades;
+      }
+    };
+    const readShadows=()=>{
+      const lights=shadowLights();
+      const first=lights[0];
+      const directional=lights.some(light=>light.type==='directional');
+      // Cascades only exist on directional lights. Reporting a cascade count for an omni-only
+      // scene would produce a mismatch against a value that light type cannot hold at all.
+      return {enabled:app.scene.lighting?.shadowsEnabled===true,
+        resolution:first?.shadowResolution??0,
+        ...(directional?{cascades:lights.find(light=>light.type==='directional')?.numCascades??0}:{})};
+    };
+    let shadowWiring=createMobileBudgetApplier(controller.budget,{applyShadows,readShadows}).apply();
+    // The host installs this before its lights exist, so the first apply walks an empty list and
+    // the readback legitimately mismatches. Retry once the scene has a light, and report the new
+    // result — the report must reflect what is actually in the scene, not what was attempted.
+    let shadowReapplied=false;
+    const reapplyShadows=()=>{
+      if(shadowReapplied||shadowLights().length===0)return;
+      shadowReapplied=true;
+      shadowWiring=createMobileBudgetApplier(controller.budget,{applyShadows,readShadows}).apply();
+    };
     let skipped=false,rendered=false,tickAt:number|null=null,disposed=false;
     const restore=()=>{if(skipped){app.autoRender=true;skipped=false;}};
     const onUpdate=()=>{
+      reapplyShadows();
       restore();rendered=false;tickAt=now();
       if(!idle()||sampler.samplingPhase!=='active'){controller.suspend(tickAt);return;}
       controller.resume(tickAt);
@@ -357,7 +393,9 @@ export class RenderPipeline {
     };
     app.on('update',onUpdate);app.on('postrender',onPostRender);app.on('frameend',onFrameEnd);
     this.mobileQualityCleanup=cleanup;
-    return {...result,dispose:cleanup};
+    // A getter, not a snapshot: the report is re-taken once the lights exist, and the host reads
+    // this later. Returning the first result would report an empty-scene attempt forever.
+    return {...result,dispose:cleanup,get budgetWiring(){return shadowWiring;}};
   }
 
   private configureDecodersHint(): void {
