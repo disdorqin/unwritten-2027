@@ -335,7 +335,13 @@ export class RenderPipeline {
     // chose. Every light type obeys it — the town is lit entirely by omni lights, so filtering to
     // directional-only would have made this port a no-op there. A readback lets the wiring report
     // prove the change instead of assuming it.
-    const shadowLights=()=>app.root.findComponents('light') as Array<{castShadows:boolean;shadowResolution:number;numCascades:number;type?:string}>;
+    // `root` is absent on a bare test app and may be absent very early; treat it as "no lights yet"
+    // rather than throwing, so the retry path stays the only thing that has to handle emptiness.
+    const shadowLights=()=>{
+      const root=(app as unknown as {root?:{findComponents?:unknown}}).root;
+      if(!root||typeof root.findComponents!=='function')return [];
+      return root.findComponents('light') as Array<{castShadows:boolean;shadowResolution:number;numCascades:number;type?:string}>;
+    };
     const applyShadows=(target:{enabled:boolean;cascades:number;resolution:number})=>{
       if(app.scene.lighting)app.scene.lighting.shadowsEnabled=target.enabled;
       for(const light of shadowLights()){
