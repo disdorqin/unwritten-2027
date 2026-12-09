@@ -363,3 +363,11 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 - C固定7d1bcd44d正常合入b36fabcf8：真实共享山体source-grid 1403916B在town/mountain与LOD切换只记一次；固定门框及障碍provider不再计为地面或可走就绪，原门洞/台阶/步行/跳跃规则不改。独立21/21，资源预算退出归零。前后山实际普通玩家完整往返、四区外观、上缆车站台/双线实乘仍未签。
 - 配对缺口：Q1/C交后山四区真实V/S、原站台和索道设施、原维修/释放源、铁路净空、旧活动及各地下/天空/未央/星域/舰船合法scope envelope；当前上缆车四固定dock的C旧Three隔离owner绑定不可直接当PlayCanvas正式站台，需C交独立同源V/S注册口；原车厢已接但不能绕过原one-station/repair/night等权限。D消费实际scope后继续普通入口和原Node prepare→commit→retire；不把704冻结闭选、隔离测试或审查模型设true。D20Hz、X01、C17原模块保留，实际玩家驾驶/战斗/返航还未签。
 - Q2现有冷首转优化保留，covered仍显式待同Host证据；午前burst-B送达实验未启用（近actor gap及带宽门未过），不重复改朋友算法。手机按最新用户裁定取消人工真机硬前置，保自动适配/触屏旧功能/性能目标；物理手机FPS未实测。受管共享run仍保护，不绕过；朋友按固定SHA代跑正常入口鼠石/镜湖三轮、前后山、两线、手机仿真、64/同画质性能和隔离验包。未完成完整候选，NOT_READY/HOLD_RELEASE。
+
+## 2026-12-09 四线继续施工第二批
+
+- C 6b4b365d8/8d47b6338→58adeb7a0，D b9507f463：唯一正常Host消费C真实前山步进坡度/线协议限制及统一RenderPipeline covered lifecycle；增量预热改用C的warmCoveredMountedDelta，GPU设备丢失撤销覆盖缓存。26/26专项通过；另实际原Node几何认证191处同足双向衔接、原门E300/N668/H347，34/2问题专项22检查点最大端点漂移0.0113614m；错误门/高度拒绝。未取得出生→前后山全程浏览器证据。
+- D de9b3b53c：跨域resolver完成后再次检查原地下allowsTransfer及真实接触状态，防止准备期间出现新运输owner。真实本地WS隔离身份/策略fixture：新锁出现，目标回滚一次、原west rev1不变、零存档提交；合法请求进入mine rev2提交一次。含缆车竞态2/2。未放宽原域/飞行/运输权限。首轮测试误用非默认alias被403拒绝，改真实默认入口恢复检查点后通过。
+- C 23948f034/67c6f184f（含固定Q1 c25e08b0c同内容044a62cc8）→b3b725581；D672c50c20：正常Host的原山体和镇公所改为C原子indexVerifiedSelection接口；不再先发布半套pin和sourceGrid。多域索引回归7/7：196山体+94地下、899组地下V依赖，索引时场景/S均未挂载；Windows地下envelope多1换行字节，复用真实Node exactPinnedJson还原375079B并严格匹配9a1f8943...；无改冻结SHA。Q1十类30个三档LOD原型已随C收件入分支，仍待实际四区placement/预算/物理scope，不视为后山美术完成。94地下仍closed，704新世界仍无完整实际scope，禁止一键放行。
+- D97e7ec7b9：原镇公所和天空脚位认证保持原距离及稳定tie-break，排序后只查最近合法厘米格，最远候选无意义时停止；鼠石真实原源3790/3790、28/28，修正最大8.33mm，7个旧量化拒绝不再影响引导。真实S内部100+100非中点样本，office 200次body查询（含原本地接触100次），sky100次候选body查询；旧枚举上限分别500/400，不作为实测整游戏倍率。天空关闭门负例仍拒绝，未代签玩家进入/回程。两项专项通过；测试初版对恰好半厘米误用Math.round断言，改非中点样本，运行时原tie-break不改。
+- C/Q1新收件已经推送；Q2最新cd984bba8未有更新，网络burst-B不合格仍关闭。共享managed temp run-2a5b725dd8f74b44b305362536ee3ade仍protected_or_unreadable/FileNotFoundError，不绕过。尚未取得新增正常全地图实游/PC同画质/64在线性能证据；当前真实完成的工包不能折算为剩余60%已验收，不声称100倍全局性能。保D1–D3和原所有历史BUG，继续按C/Q1/Q2实际交付scope收件。1388 TS零诊断、server tsc通过；未部署、未改正式存档。
