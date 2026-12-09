@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "weiyang-service-r2-0-0-6",
+  "domainId": "candidate-weiyang-service",
+  "bounds": {
+    "min": [
+      -24.299999999999997,
+      -4.36,
+      5.7
+    ],
+    "max": [
+      24.0,
+      4.36,
+      9.6
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.deck-spine",
+      "owner": "D",
+      "revision": "816ff5e242297cf5",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -24.299999999999997,
+            -4.36,
+            -0.3
+          ],
+          "max": [
+            24.0,
+            4.36,
+            3.6
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/deck-spine.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-charts-archive",
+      "owner": "D",
+      "revision": "132f2eceeaea142f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-charts-archive.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.43,
+            -0.045,
+            -0.24
+          ],
+          "max": [
+            1.43,
+            0.045,
+            0.24
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-charts-archive.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-comms-backup",
+      "owner": "D",
+      "revision": "eb5d678f3d560e32",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-comms-backup.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.43,
+            -0.045,
+            -0.24
+          ],
+          "max": [
+            1.43,
+            0.045,
+            0.24
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-comms-backup.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-nav-backup",
+      "owner": "D",
+      "revision": "b0f3b07e6694a0ef",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-nav-backup.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.43,
+            -0.045,
+            -0.24
+          ],
+          "max": [
+            1.43,
+            0.045,
+            0.24
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-nav-backup.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-observation-lab",
+      "owner": "D",
+      "revision": "ca31cd9c16d872cc",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-observation-lab.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.43,
+            -0.045,
+            -0.24
+          ],
+          "max": [
+            1.43,
+            0.045,
+            0.24
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-observation-lab.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "spine-6",
+      "assetId": "uw.space.weiyang-service-r2.deck-spine",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0-6",
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          6.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-sign-nav-backup",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-nav-backup",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0-6",
+      "transform": {
+        "position": [
+          -10.0,
+          3.94,
+          8.96
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-sign-charts-archive",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-charts-archive",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0-6",
+      "transform": {
+        "position": [
+          10.0,
+          3.94,
+          8.96
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-sign-comms-backup",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-comms-backup",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0-6",
+      "transform": {
+        "position": [
+          -10.0,
+          -3.94,
+          8.96
+        ],
+        "rotation": [
+          0,
+          1.0,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-sign-observation-lab",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-observation-lab",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0-6",
+      "transform": {
+        "position": [
+          10.0,
+          -3.94,
+          8.96
+        ],
+        "rotation": [
+          0,
+          1.0,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

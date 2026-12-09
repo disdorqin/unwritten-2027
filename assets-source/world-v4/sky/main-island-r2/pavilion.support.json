@@ -1,0 +1,149 @@
+{
+  "kind": "open-pavilion",
+  "obstacles": [
+    {
+      "centerENH": [
+        -5.5,
+        -4.0,
+        2.25
+      ],
+      "sizeENH": [
+        0.55,
+        0.55,
+        4.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -5.5,
+        4.0,
+        2.25
+      ],
+      "sizeENH": [
+        0.55,
+        0.55,
+        4.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        5.5,
+        -4.0,
+        2.25
+      ],
+      "sizeENH": [
+        0.55,
+        0.55,
+        4.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        5.5,
+        4.0,
+        2.25
+      ],
+      "sizeENH": [
+        0.55,
+        0.55,
+        4.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0,
+        0,
+        4.55
+      ],
+      "sizeENH": [
+        12.2,
+        9.3,
+        0.25
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -5.4,
+        0,
+        0.48
+      ],
+      "sizeENH": [
+        0.48,
+        5,
+        0.32
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -5.4,
+        -2.0,
+        0.22
+      ],
+      "sizeENH": [
+        0.44,
+        0.4,
+        0.44
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -5.4,
+        2.0,
+        0.22
+      ],
+      "sizeENH": [
+        0.44,
+        0.4,
+        0.44
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        5.4,
+        0,
+        0.48
+      ],
+      "sizeENH": [
+        0.48,
+        5,
+        0.32
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        5.4,
+        -2.0,
+        0.22
+      ],
+      "sizeENH": [
+        0.44,
+        0.4,
+        0.44
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        5.4,
+        2.0,
+        0.22
+      ],
+      "sizeENH": [
+        0.44,
+        0.4,
+        0.44
+      ],
+      "yawRadians": 0
+    }
+  ],
+  "groundSupport": "terrain"
+}

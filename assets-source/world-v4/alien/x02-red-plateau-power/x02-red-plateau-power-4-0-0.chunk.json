@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x02-red-plateau-power-4-0-0",
+  "domainId": "candidate-x02",
+  "bounds": {
+    "min": [
+      256.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      320.0,
+      64.0,
+      22.190399169921875
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock7",
+      "owner": "D",
+      "revision": "01c8e38a56be6555",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.38363468647003174,
+            -1.6187922113886088e-09
+          ],
+          "max": [
+            0.5,
+            0.3836347460746765,
+            0.8629487156867981
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock7.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x02-red-plateau-power.terrain-4-0",
+      "owner": "D",
+      "revision": "180ef371ebeab72c",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x02-red-plateau-power"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x02-red-plateau-power/terrain-4-0-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x02-red-plateau-power/terrain-4-0-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            16.222400665283203
+          ],
+          "max": [
+            64.0,
+            64.0,
+            22.190399169921875
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x02-red-plateau-power/terrain-4-0.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-4-0",
+      "assetId": "uw.alien.x02-red-plateau-power.terrain-4-0",
+      "domainId": "candidate-x02",
+      "chunkId": "x02-red-plateau-power-4-0-0",
+      "transform": {
+        "position": [
+          256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-36",
+      "assetId": "uw.alien.shared-r2.rock7",
+      "domainId": "candidate-x02",
+      "chunkId": "x02-red-plateau-power-4-0-0",
+      "transform": {
+        "position": [
+          300.0,
+          60.0,
+          18.20039939880371
+        ],
+        "rotation": [
+          0,
+          0.10712559989566009,
+          0,
+          -0.9942454957639963
+        ],
+        "scale": [
+          3.3471095888550506,
+          3.3471095888550506,
+          3.3471095888550506
+        ]
+      }
+    }
+  ]
+}

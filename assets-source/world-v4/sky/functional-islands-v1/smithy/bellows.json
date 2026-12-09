@@ -1,0 +1,16 @@
+{
+  "kind": "conservative-occupied-object",
+  "boundsENH": {
+    "min": [
+      -1.2559572458267212,
+      -0.42500001192092896,
+      0.0
+    ],
+    "max": [
+      1.1049832105636597,
+      0.42500001192092896,
+      2.450000047683716
+    ]
+  },
+  "source": "src/core/vk_helpers.py::smith_bellows"
+}

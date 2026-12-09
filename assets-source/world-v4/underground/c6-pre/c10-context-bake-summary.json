@@ -1,0 +1,57 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "results": [
+    {
+      "pack": "f1-west-warehouse-rooms",
+      "receipt": "assets-source/world-v4/underground/native-lighting/f1-west-warehouse-rooms/store-partitions-context-bake.json",
+      "receiptSha256": "76e71ef96a7b8b0cb8172cfdd6228ab8b4015930a619dd48f65d59ce12d5fc95",
+      "dependencyCount": 61,
+      "uv2Vertices": 288,
+      "uv2Bytes": 20592,
+      "lightmapBytes": 44833,
+      "islands": 72,
+      "nonzeroFraction": 0.7613199015752171,
+      "imageMeanBefore": 6.199553240740741,
+      "imageMeanAfter": 6.5788518518518515,
+      "baseMeshes": 116,
+      "overlayMeshes": 3,
+      "visualStatus": "REVIEW_DARK",
+      "verified": true
+    },
+    {
+      "pack": "f1-ship-compartments",
+      "receipt": "assets-source/world-v4/underground/native-lighting/f1-ship-compartments/bulkheads-context-bake.json",
+      "receiptSha256": "5b6ef1f68c51c10a3548cf63728f7b779d18a25780103434769600f3d4911ab0",
+      "dependencyCount": 68,
+      "uv2Vertices": 240,
+      "uv2Bytes": 17208,
+      "lightmapBytes": 52637,
+      "islands": 60,
+      "nonzeroFraction": 0.633947583947584,
+      "imageMeanBefore": 54.18596759259259,
+      "imageMeanAfter": 40.90818055555555,
+      "baseMeshes": 30,
+      "overlayMeshes": 2,
+      "visualStatus": "REVIEW_NOT_RUNTIME",
+      "verified": true
+    },
+    {
+      "pack": "f1-upper-wall-loop",
+      "receipt": "assets-source/world-v4/underground/native-lighting/f1-upper-wall-loop/new-gallery-context-bake.json",
+      "receiptSha256": "f68d254757c9261d94716dd2fcd6a18f95927a73b0d8e8645c12a39713b50090",
+      "dependencyCount": 58,
+      "uv2Vertices": 72,
+      "uv2Bytes": 6360,
+      "lightmapBytes": 28404,
+      "islands": 18,
+      "nonzeroFraction": 0.7815987163591277,
+      "imageMeanBefore": 12.085814814814816,
+      "imageMeanAfter": 8.161159722222223,
+      "baseMeshes": 20,
+      "overlayMeshes": 4,
+      "visualStatus": "REVIEW_DARK",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+import {initCosmos,makeIR,makeCJ,planets,direction} from './engines.ts';
+async function main(){await initCosmos(); const r={face:4,level:5,i:15,j:15};for(const p of planets){for(const e of [makeIR(p),makeCJ(p)]){const t=performance.now();console.log(e.id,p.id,e.heights([direction(r,0,0),direction(r,.5,.5),direction(r,1,1)]),performance.now()-t);const v=e.native(r,9);console.log('native',v instanceof Float32Array?v.length:v.positions.length);if('dispose'in e)e.dispose();}}}main().catch(e=>{console.error(e);process.exitCode=1});

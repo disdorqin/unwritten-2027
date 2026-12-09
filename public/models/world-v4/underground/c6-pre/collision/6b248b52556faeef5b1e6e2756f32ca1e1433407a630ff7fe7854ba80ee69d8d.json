@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.c6-detail-ship.shell.engine-emitter",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

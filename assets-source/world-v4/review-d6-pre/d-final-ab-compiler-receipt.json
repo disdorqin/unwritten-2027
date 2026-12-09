@@ -1,0 +1,242 @@
+{
+  "schema": "uw.d.final.ab-compiler.v1",
+  "AB": "1d424274238e7630531b0fc7ecc82af69378640e",
+  "baseSourceSha256": "dc73ed6fd7b8d15889e8bc48ee848d32d22e66353124d39e5e3ac5786438f932",
+  "frozenSelectionDigest": "551959df60022c4a07bda852fe96eb83910494964acde6d9e2f06809da39c29c",
+  "oldCompiledDigest": "cadf37013d2a2c22b41a47af9335f2815f38a9896b0d4a2866a72614f461751e",
+  "newCompiledDigest": "96a803825a5f76ba70ffe4d45723cdba9f721ce47fc4a1fb1667f882ec06c276",
+  "resourceDigest": "d5a024ee951a6eb4bf23e834212311e53392e2a6924bd5309f151731a22d3545",
+  "baseChunks": 704,
+  "basePlacements": 2537,
+  "baseAssets": 813,
+  "encodedLodSlots": 1452,
+  "uniqueEncodedLods": 1452,
+  "uniqueEncodedLodBytes": 152133700,
+  "kitAssets": [
+    {
+      "definition": {
+        "schemaVersion": 1,
+        "assetId": "uw.space.d19-landing-kit.interceptor",
+        "owner": "D",
+        "revision": "ec744fb1e856e5b2",
+        "kind": "dynamic-interactive",
+        "source": {
+          "path": "tools/asset-pipeline/import-source/sky-space-d19-landing-kit.py",
+          "licenseId": "Project-authored",
+          "sourceRevision": "30b739062"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/d19-landing-kit/interceptor.glb"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -2.2699999809265137,
+              -3.819999933242798,
+              -2.75
+            ],
+            "max": [
+              2.2699999809265137,
+              2.819999933242798,
+              -0.3154284954071045
+            ]
+          },
+          "materialFamily": "ship-landing-kit"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/space/d19-landing-kit/interceptor.support.json",
+          "supportRequired": false
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      "visualSha256": "ec744fb1e856e5b26cb1e81e4653b1914eb5bb54819dd5ed9bf2318da9fb41bc",
+      "supportSha256": "56af49a24418706ba5fd6c7e185b2f0af48f19494ae7e1092f9c776099ee0406"
+    },
+    {
+      "definition": {
+        "schemaVersion": 1,
+        "assetId": "uw.space.d19-landing-kit.escort",
+        "owner": "D",
+        "revision": "e71539de1033705c",
+        "kind": "dynamic-interactive",
+        "source": {
+          "path": "tools/asset-pipeline/import-source/sky-space-d19-landing-kit.py",
+          "licenseId": "Project-authored",
+          "sourceRevision": "30b739062"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/d19-landing-kit/escort.glb"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -2.2699999809265137,
+              -3.819999933242798,
+              -3.25
+            ],
+            "max": [
+              2.2699999809265137,
+              2.819999933242798,
+              -0.3999999761581421
+            ]
+          },
+          "materialFamily": "ship-landing-kit"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/space/d19-landing-kit/escort.support.json",
+          "supportRequired": false
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      "visualSha256": "e71539de1033705c70c9fd013a61412cfa71b9230f15aff080bdc8cd88e0d079",
+      "supportSha256": "da1b642d20c5a1e4f242be81dafff8db184a449f48aaba981dddbd9228f2641f"
+    },
+    {
+      "definition": {
+        "schemaVersion": 1,
+        "assetId": "uw.space.d19-landing-kit.expedition",
+        "owner": "D",
+        "revision": "9324a3a4e696365e",
+        "kind": "dynamic-interactive",
+        "source": {
+          "path": "tools/asset-pipeline/import-source/sky-space-d19-landing-kit.py",
+          "licenseId": "Project-authored",
+          "sourceRevision": "30b739062"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/d19-landing-kit/expedition.glb"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -2.2699999809265137,
+              -3.819999933242798,
+              -3.75
+            ],
+            "max": [
+              2.2699999809265137,
+              2.819999933242798,
+              -0.3999999761581421
+            ]
+          },
+          "materialFamily": "ship-landing-kit"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/space/d19-landing-kit/expedition.support.json",
+          "supportRequired": false
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      "visualSha256": "9324a3a4e696365ec7fb8ed757520a518a2d3b6c781ddb6aaf54effaed4a907b",
+      "supportSha256": "6bab1766b63d384463cb58c23890ae190a01c398a47cc4670de6da18b4c3a386"
+    },
+    {
+      "definition": {
+        "schemaVersion": 1,
+        "assetId": "uw.space.d19-landing-kit.transport-engineering",
+        "owner": "D",
+        "revision": "9634baf235a2dfc8",
+        "kind": "dynamic-interactive",
+        "source": {
+          "path": "tools/asset-pipeline/import-source/sky-space-d19-landing-kit.py",
+          "licenseId": "Project-authored",
+          "sourceRevision": "30b739062"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/d19-landing-kit/transport-engineering.glb"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -2.2699999809265137,
+              -3.819999933242798,
+              -4
+            ],
+            "max": [
+              2.2699999809265137,
+              2.819999933242798,
+              -0.3999999761581421
+            ]
+          },
+          "materialFamily": "ship-landing-kit"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/space/d19-landing-kit/transport-engineering.support.json",
+          "supportRequired": false
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      "visualSha256": "9634baf235a2dfc8cf68fb932cb496136a06646f34798b742193ad85cd4d2cc6",
+      "supportSha256": "fdcb4d89e4c05df672718f79d1bb2f49a61510932991802b0e438f80e162e408"
+    },
+    {
+      "definition": {
+        "schemaVersion": 1,
+        "assetId": "uw.space.d19-landing-kit.ramp",
+        "owner": "D",
+        "revision": "86c53239dfd3be1f",
+        "kind": "dynamic-interactive",
+        "source": {
+          "path": "tools/asset-pipeline/import-source/sky-space-d19-landing-kit.py",
+          "licenseId": "Project-authored",
+          "sourceRevision": "30b739062"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/d19-landing-kit/ramp.glb"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -0.6424999833106995,
+              -0.006000000052154064,
+              -0.017999999225139618
+            ],
+            "max": [
+              0.6424999833106995,
+              1.00600004196167,
+              1.309999942779541
+            ]
+          },
+          "materialFamily": "ship-landing-kit"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/space/d19-landing-kit/ramp.support.json",
+          "supportRequired": true
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      "visualSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "supportSha256": "504b02070e8c0c304c7d2a8a7b13a474c1b76d302faa0ec35e443df2af7af442"
+    }
+  ],
+  "kitAlternatives": 24,
+  "originalZeroYawHeld": [
+    "candidate-x02/expedition",
+    "candidate-x02/transport-engineering"
+  ],
+  "selectedBaseUnchanged": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "authority": null,
+  "scope": "Latest AB actual compiler only. No runtime, no selection of deployed kit by default, no formal host or cache performance claim."
+}

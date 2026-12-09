@@ -1,0 +1,128 @@
+{
+  "airlock": {
+    "sourceMarker": {
+      "label": "Air Lock",
+      "sourceENH": [
+        -18.5,
+        -10.0,
+        2.0
+      ],
+      "sourceSolidBelow": 0.0
+    },
+    "candidateFootENH": [
+      -18.75,
+      -9.75,
+      0.0
+    ],
+    "brush": 1678,
+    "cluster": 1297
+  },
+  "hangar": {
+    "sourceMarker": {
+      "label": "Hangar",
+      "sourceENH": [
+        68.0,
+        -3.5,
+        2.0
+      ],
+      "sourceSolidBelow": -2.0
+    },
+    "candidateFootENH": [
+      68.25,
+      -3.75,
+      -2.0
+    ],
+    "brush": 3153,
+    "cluster": 233
+  },
+  "plant": {
+    "sourceMarker": {
+      "label": "Plant Corridor",
+      "sourceENH": [
+        39.5,
+        -35.0,
+        2.0
+      ],
+      "sourceSolidBelow": 1.84375
+    },
+    "candidateFootENH": [
+      39.75,
+      -35.25,
+      1.84375
+    ],
+    "brush": 6132,
+    "cluster": 761
+  },
+  "machine-entry": {
+    "sourceMarker": {
+      "label": "Machine Core Entry",
+      "sourceENH": [
+        15.625,
+        -36.625,
+        -8.5
+      ],
+      "sourceSolidBelow": -12.21875
+    },
+    "candidateFootENH": [
+      15.75,
+      -36.75,
+      -12.21875
+    ],
+    "brush": 6111,
+    "cluster": 964
+  },
+  "machine-west": {
+    "sourceMarker": {
+      "label": "Machine Room",
+      "sourceENH": [
+        34.0625,
+        -36.625,
+        -8.5
+      ],
+      "sourceSolidBelow": -12.21875
+    },
+    "candidateFootENH": [
+      33.75,
+      -36.75,
+      -12.21875
+    ],
+    "brush": 6110,
+    "cluster": 947
+  },
+  "machine-east": {
+    "sourceMarker": {
+      "label": "Machine Room",
+      "sourceENH": [
+        52.5,
+        -36.625,
+        -8.5
+      ],
+      "sourceSolidBelow": -12.21875
+    },
+    "candidateFootENH": [
+      52.5,
+      -36.75,
+      -12.21875
+    ],
+    "brush": 6112,
+    "cluster": 986
+  },
+  "machine-north": {
+    "sourceMarker": {
+      "label": "Machine Room",
+      "sourceENH": [
+        34.0625,
+        -9.8125,
+        -8.5
+      ],
+      "sourceSolidBelow": -12.21875
+    },
+    "candidateFootENH": [
+      33.75,
+      -9.75,
+      -12.21875
+    ],
+    "brush": 6110,
+    "cluster": 910
+  }
+}

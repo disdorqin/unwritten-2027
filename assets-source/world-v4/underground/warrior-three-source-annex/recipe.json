@@ -1,0 +1,952 @@
+{
+  "source": "vki_rooms_dwarf.py",
+  "upstreamRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "coordinateFrame": "local E/N/H metres; not placed",
+  "parts": [
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        3.32317,
+        2.89998,
+        -0.11
+      ],
+      "s": [
+        6.64634,
+        5.79996,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        3.32317,
+        5.79998,
+        -0.11
+      ],
+      "s": [
+        6.64634,
+        3e-05,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        3.32317,
+        9.89811,
+        -0.11
+      ],
+      "s": [
+        6.64634,
+        8.19623,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        3.32317,
+        14.51438,
+        -0.11
+      ],
+      "s": [
+        6.64634,
+        1.03631,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        3.32317,
+        19.51627,
+        -0.11
+      ],
+      "s": [
+        6.64634,
+        8.96747,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        10.0,
+        2.89998,
+        -0.11
+      ],
+      "s": [
+        6.70732,
+        5.79996,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        10.0,
+        5.79998,
+        -0.11
+      ],
+      "s": [
+        6.70732,
+        3e-05,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        10.0,
+        14.51438,
+        -0.11
+      ],
+      "s": [
+        6.70732,
+        1.03631,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        10.0,
+        19.51627,
+        -0.11
+      ],
+      "s": [
+        6.70732,
+        8.96747,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        19.8495,
+        2.89998,
+        -0.11
+      ],
+      "s": [
+        12.99168,
+        5.79996,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        19.8495,
+        5.79998,
+        -0.11
+      ],
+      "s": [
+        12.99168,
+        3e-05,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        19.8495,
+        9.89811,
+        -0.11
+      ],
+      "s": [
+        12.99168,
+        8.19623,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        19.8495,
+        14.51438,
+        -0.11
+      ],
+      "s": [
+        12.99168,
+        1.03631,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        19.8495,
+        19.51627,
+        -0.11
+      ],
+      "s": [
+        12.99168,
+        8.96747,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        30.0,
+        2.89998,
+        -0.11
+      ],
+      "s": [
+        7.30931,
+        5.79996,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        30.0,
+        19.51627,
+        -0.11
+      ],
+      "s": [
+        7.30931,
+        8.96747,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        36.82733,
+        2.89998,
+        -0.11
+      ],
+      "s": [
+        6.34534,
+        5.79996,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        36.82733,
+        5.79998,
+        -0.11
+      ],
+      "s": [
+        6.34534,
+        3e-05,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        36.82733,
+        9.89811,
+        -0.11
+      ],
+      "s": [
+        6.34534,
+        8.19623,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        36.82733,
+        14.51438,
+        -0.11
+      ],
+      "s": [
+        6.34534,
+        1.03631,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "stone",
+      "c": [
+        36.82733,
+        19.51627,
+        -0.11
+      ],
+      "s": [
+        6.34534,
+        8.96747,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-rock",
+      "mat": "rock",
+      "c": [
+        20,
+        0,
+        8.75
+      ],
+      "s": [
+        40,
+        0.4,
+        17.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-rock",
+      "mat": "rock",
+      "c": [
+        20,
+        24,
+        8.75
+      ],
+      "s": [
+        40,
+        0.4,
+        17.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-rock",
+      "mat": "rock",
+      "c": [
+        40,
+        12,
+        8.75
+      ],
+      "s": [
+        0.4,
+        24,
+        17.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-rock",
+      "mat": "rock",
+      "c": [
+        0,
+        0.75,
+        8.75
+      ],
+      "s": [
+        0.4,
+        1.5,
+        17.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-rock",
+      "mat": "rock",
+      "c": [
+        0,
+        14.5,
+        8.75
+      ],
+      "s": [
+        0.4,
+        19,
+        17.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-roof",
+      "mat": "rock",
+      "c": [
+        2,
+        12,
+        17.7
+      ],
+      "s": [
+        4,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-roof",
+      "mat": "rock",
+      "c": [
+        6,
+        12,
+        17.7
+      ],
+      "s": [
+        4,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-roof",
+      "mat": "rock",
+      "c": [
+        10,
+        12,
+        17.7
+      ],
+      "s": [
+        4,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-roof",
+      "mat": "rock",
+      "c": [
+        14,
+        12,
+        17.7
+      ],
+      "s": [
+        4,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-roof",
+      "mat": "rock",
+      "c": [
+        18,
+        12,
+        17.7
+      ],
+      "s": [
+        4,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-roof",
+      "mat": "rock",
+      "c": [
+        22,
+        12,
+        17.7
+      ],
+      "s": [
+        4,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-roof",
+      "mat": "rock",
+      "c": [
+        26,
+        12,
+        17.7
+      ],
+      "s": [
+        4,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-roof",
+      "mat": "rock",
+      "c": [
+        30,
+        12,
+        17.7
+      ],
+      "s": [
+        4,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-roof",
+      "mat": "rock",
+      "c": [
+        34,
+        12,
+        17.7
+      ],
+      "s": [
+        4,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-roof",
+      "mat": "rock",
+      "c": [
+        38,
+        12,
+        17.7
+      ],
+      "s": [
+        4,
+        24,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "iron",
+      "c": [
+        1.5,
+        3,
+        3
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "warm",
+      "c": [
+        1.5,
+        3,
+        3
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "iron",
+      "c": [
+        20,
+        3,
+        3
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "warm",
+      "c": [
+        20,
+        3,
+        3
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "iron",
+      "c": [
+        38.5,
+        3,
+        3
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "annex-street",
+      "mat": "warm",
+      "c": [
+        38.5,
+        3,
+        3
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "thresholds",
+      "mat": "stone",
+      "c": [
+        10.57392,
+        5.94,
+        -0.06
+      ],
+      "s": [
+        0.96,
+        0.84,
+        0.12
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "thresholds",
+      "mat": "stone",
+      "c": [
+        29.40231,
+        5.94,
+        -0.06
+      ],
+      "s": [
+        0.96,
+        0.84,
+        0.12
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "rooms": [
+    {
+      "id": "annex-street",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          40,
+          24,
+          17.5
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "annex-street",
+      "b": "house-220",
+      "point": [
+        10.573921827984867,
+        6.0,
+        0.0
+      ],
+      "width": 0.85,
+      "height": 2.2,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "annex-street",
+      "b": "house-246",
+      "point": [
+        29.402310713568074,
+        6.0,
+        0.0
+      ],
+      "width": 0.85,
+      "height": 2.2,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "entry": [
+      0.7,
+      3,
+      0
+    ],
+    "return": [
+      0.7,
+      3,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "street-house-220",
+      "points": [
+        [
+          0.7,
+          3,
+          0
+        ],
+        [
+          10.573921827984867,
+          3,
+          0
+        ],
+        [
+          10.573921827984867,
+          4.8,
+          0
+        ],
+        [
+          10.573921827984867,
+          3,
+          0
+        ],
+        [
+          0.7,
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "street-house-246",
+      "points": [
+        [
+          0.7,
+          3,
+          0
+        ],
+        [
+          29.402310713568074,
+          3,
+          0
+        ],
+        [
+          29.402310713568074,
+          4.8,
+          0
+        ],
+        [
+          29.402310713568074,
+          3,
+          0
+        ],
+        [
+          0.7,
+          3,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      1.5,
+      3,
+      3
+    ],
+    [
+      20,
+      3,
+      3
+    ],
+    [
+      38.5,
+      3,
+      3
+    ]
+  ],
+  "dependencies": [
+    "vki_fam_dwarf.py",
+    "vki_tex.py"
+  ],
+  "extra": {
+    "sharedDonorCommit": "347130b692850a2eddbf96604f6b12193d0b8faf",
+    "sharedAssembly": "cross-branch-assembly.json",
+    "authority": "unmounted; city east access seam needs G2 placement approval"
+  },
+  "textures": {
+    "rock": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "stone": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "floor": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "wood": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "beam": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "iron": {
+      "uri": "../shared/grain-b0948c7f1ecf.png",
+      "sha256": "b0948c7f1ecfa51b21a55e6f087f4e5f29edbfec2241510ee7a43158a61da916",
+      "bytes": 3488
+    },
+    "cloth": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "plaster": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "water": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "crystal": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    }
+  }
+}

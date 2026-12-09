@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {WorksetBudget,type WorksetResource} from '../../../src/client/engine/world/workset-budget';
+const v=(key:string,bytes=100):WorksetResource=>({kind:'V',key,bytes});
+const s=(key:string,bytes=20):WorksetResource=>({kind:'S',key,bytes});
+test('workset admission counts overlapping staged V/S once by exact resource identity and never revokes old leases',()=>{
+ const b=new WorksetBudget({visualBytes:200,supportBytes:40,predictedBytes:110,predictedChunks:1});
+ const source=b.reserve('source',[v('same'),s('floor')])!;
+ assert.ok(source);
+ const shared=b.reserve('other',[v('same'),s('floor')])!;
+ assert.equal(b.diagnostics.visualBytes,100);assert.equal(b.diagnostics.supportBytes,20);
+ assert.equal(b.reserve('bad',[v('same',101)]),undefined);
+ assert.equal(b.reserve('target',[v('new'),s('other',21)]),undefined);
+ assert.equal(b.reserve('target',[v('new',101),s('other')]),undefined);
+ const target=b.reserve('target',[v('new'),s('other',10)],true)!;
+ assert.ok(target);assert.equal(b.diagnostics.predictedBytes,110);
+ assert.equal(b.reserve('p2',[v('new')],true),undefined);
+ assert.equal(source.setPredicted(true),false);
+ assert.equal(target.setPredicted(false),true);assert.equal(b.diagnostics.predictedBytes,0);
+ assert.equal(b.reserve('unknown',[{kind:'V',key:'missing',bytes:undefined}]),undefined);
+ shared.release();assert.equal(b.diagnostics.visualBytes,200);
+ target.release();assert.equal(b.diagnostics.visualBytes,100);
+ source.release();source.release();assert.equal(b.diagnostics.reservations,0);
+ assert.equal(b.diagnostics.supportBytes,0);
+});
+test('same-placement LOD replacement reserves old and new V simultaneously but shares S',()=>{
+ const b=new WorksetBudget({visualBytes:200,supportBytes:20,predictedBytes:0,predictedChunks:0});
+ const old=b.reserve('x',[v('lod0'),s('same')])!;
+ assert.equal(b.reserve('x',[v('lod1',101),s('same')]),undefined);
+ const next=b.reserve('x',[v('lod1',80),s('same')])!;
+ assert.equal(b.diagnostics.visualBytes,180);assert.equal(b.diagnostics.supportBytes,20);
+ next.release();assert.equal(b.diagnostics.visualBytes,100);assert.equal(b.diagnostics.supportBytes,20);
+ old.release();assert.equal(b.diagnostics.reservations,0);
+});

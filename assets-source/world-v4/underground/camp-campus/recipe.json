@@ -1,0 +1,1016 @@
+{
+  "source": "vki_rooms_mine.py",
+  "upstreamRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "coordinateFrame": "local E/N/H metres; not placed",
+  "parts": [
+    {
+      "region": "street",
+      "mat": "stone",
+      "c": [
+        26.0,
+        4.0,
+        -0.11
+      ],
+      "s": [
+        52,
+        8,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "floor",
+      "c": [
+        26.0,
+        23.5,
+        -0.11
+      ],
+      "s": [
+        52,
+        7,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "stone",
+      "c": [
+        2.9,
+        9.0,
+        -0.11
+      ],
+      "s": [
+        5.8,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "stone",
+      "c": [
+        13.1,
+        9.0,
+        -0.11
+      ],
+      "s": [
+        9.8,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "stone",
+      "c": [
+        25.5,
+        9.0,
+        -0.11
+      ],
+      "s": [
+        9,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "stone",
+      "c": [
+        37.5,
+        9.0,
+        -0.11
+      ],
+      "s": [
+        9,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "stone",
+      "c": [
+        48.5,
+        9.0,
+        -0.11
+      ],
+      "s": [
+        7,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "alleys",
+      "mat": "stone",
+      "c": [
+        1.5,
+        15.0,
+        -0.11
+      ],
+      "s": [
+        3,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "alleys",
+      "mat": "stone",
+      "c": [
+        13.0,
+        15.0,
+        -0.11
+      ],
+      "s": [
+        4,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "alleys",
+      "mat": "stone",
+      "c": [
+        25.5,
+        15.0,
+        -0.11
+      ],
+      "s": [
+        3,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "alleys",
+      "mat": "stone",
+      "c": [
+        37.5,
+        15.0,
+        -0.11
+      ],
+      "s": [
+        3,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "alleys",
+      "mat": "stone",
+      "c": [
+        50.0,
+        15.0,
+        -0.11
+      ],
+      "s": [
+        4,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "stone",
+      "c": [
+        19.5,
+        19.5,
+        -0.11
+      ],
+      "s": [
+        9,
+        1,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "stone",
+      "c": [
+        31.5,
+        19.5,
+        -0.11
+      ],
+      "s": [
+        9,
+        1,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "stone",
+      "c": [
+        43.5,
+        19.5,
+        -0.11
+      ],
+      "s": [
+        9,
+        1,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "iron",
+      "c": [
+        6,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "warm",
+      "c": [
+        6,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "iron",
+      "c": [
+        18,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "warm",
+      "c": [
+        18,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "iron",
+      "c": [
+        30,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "warm",
+      "c": [
+        30,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "iron",
+      "c": [
+        42,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "warm",
+      "c": [
+        42,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "iron",
+      "c": [
+        49,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "warm",
+      "c": [
+        49,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        2,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        6,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        10,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        14,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        18,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        22,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        26,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        30,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        34,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        38,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        42,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        46,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        50,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "shell",
+      "mat": "rock",
+      "c": [
+        26,
+        0,
+        4.0
+      ],
+      "s": [
+        52,
+        0.38,
+        8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "shell",
+      "mat": "rock",
+      "c": [
+        26,
+        27,
+        4.0
+      ],
+      "s": [
+        52,
+        0.38,
+        8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "shell",
+      "mat": "rock",
+      "c": [
+        52,
+        13.5,
+        4.0
+      ],
+      "s": [
+        0.38,
+        27,
+        8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "shell",
+      "mat": "rock",
+      "c": [
+        0,
+        1.5,
+        4.0
+      ],
+      "s": [
+        0.38,
+        3,
+        8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "shell",
+      "mat": "rock",
+      "c": [
+        0,
+        17,
+        4.0
+      ],
+      "s": [
+        0.38,
+        20,
+        8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "rooms": [
+    {
+      "id": "street",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          52,
+          10,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "rear",
+      "bounds": [
+        [
+          0,
+          20,
+          0
+        ],
+        [
+          52,
+          27,
+          8
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "street",
+      "b": "camp-dormitory",
+      "point": [
+        7,
+        8.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "street",
+      "b": "camp-canteen",
+      "point": [
+        19.5,
+        8.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "street",
+      "b": "camp-tool-house",
+      "point": [
+        31.5,
+        8.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "street",
+      "b": "camp-infirmary",
+      "point": [
+        43.5,
+        8.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "mine-connector": [
+      0.8,
+      5.5,
+      0
+    ],
+    "return": [
+      0.8,
+      5.5,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "street-loop",
+      "points": [
+        [
+          0.8,
+          5.5,
+          0
+        ],
+        [
+          50,
+          5.5,
+          0
+        ],
+        [
+          50,
+          23,
+          0
+        ],
+        [
+          1.5,
+          23,
+          0
+        ],
+        [
+          1.5,
+          5.5,
+          0
+        ],
+        [
+          0.8,
+          5.5,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      6,
+      2.8,
+      3.2
+    ],
+    [
+      18,
+      2.8,
+      3.2
+    ],
+    [
+      30,
+      2.8,
+      3.2
+    ],
+    [
+      42,
+      2.8,
+      3.2
+    ],
+    [
+      49,
+      2.8,
+      3.2
+    ]
+  ],
+  "dependencies": [],
+  "extra": {
+    "layoutPlacements": [
+      {
+        "assetPack": "camp-dormitory",
+        "localOffset": [
+          3,
+          10,
+          0
+        ],
+        "entry": [
+          7,
+          8.6,
+          0
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "assetPack": "camp-canteen",
+        "localOffset": [
+          15,
+          10,
+          0
+        ],
+        "entry": [
+          19.5,
+          8.6,
+          0
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "assetPack": "camp-tool-house",
+        "localOffset": [
+          27,
+          10,
+          0
+        ],
+        "entry": [
+          31.5,
+          8.6,
+          0
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "assetPack": "camp-infirmary",
+        "localOffset": [
+          39,
+          10,
+          0
+        ],
+        "entry": [
+          43.5,
+          8.6,
+          0
+        ],
+        "doorState": "unbound"
+      }
+    ],
+    "assembledRouteSamples": 3156,
+    "assemblyAuthority": "unplaced",
+    "originalMineConnector": "survey-only; old return unchanged"
+  },
+  "textures": {
+    "rock": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "stone": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "floor": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "wood": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "beam": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "iron": {
+      "uri": "../shared/grain-b0948c7f1ecf.png",
+      "sha256": "b0948c7f1ecfa51b21a55e6f087f4e5f29edbfec2241510ee7a43158a61da916",
+      "bytes": 3488
+    },
+    "cloth": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "plaster": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "water": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "crystal": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    }
+  }
+}

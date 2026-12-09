@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r5-palace-sealed-ship.shell.engine-cowling",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        40.1,
+        4.6,
+        -31.5
+      ],
+      "max": [
+        43.9,
+        5.7,
+        -29.5
+      ]
+    },
+    {
+      "min": [
+        40.1,
+        4.6,
+        -42.5
+      ],
+      "max": [
+        43.9,
+        5.7,
+        -40.5
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

@@ -1,0 +1,1700 @@
+{
+  "schema": "uw.d.final-independent-candidate.v2",
+  "sourceD": "3d5e9c03611783c9694f7163458457e1462e4280",
+  "observedAB": "38898b53421cc8fb94284827e71f40526af6718e",
+  "observedC": "c8531bf1c1537cbef12c19dbd521e3327c1fca2d",
+  "baseFrozen": {
+    "selectionDigest": "551959df60022c4a07bda852fe96eb83910494964acde6d9e2f06809da39c29c",
+    "chunks": 704,
+    "placements": 2537,
+    "assets": 813,
+    "unchanged": true
+  },
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "authority": null,
+  "defaultSelection": null,
+  "files": {
+    "assets-source/world-v4/review-d6-pre/d-technical-closeout-index.json": {
+      "gitSha256": "9229fc005fc24212105bab9b2e7a994c78c337b5f29dd6642a216d6e5eae4e40",
+      "workingSha256": "9229fc005fc24212105bab9b2e7a994c78c337b5f29dd6642a216d6e5eae4e40"
+    },
+    "assets-source/world-v4/review-d6-pre/d-technical-closeout-intake.json": {
+      "gitSha256": "69f8ad417e20238a0c0acbd646cd5c3cd15b11d717bd7d2b24823b2ea45dffc7",
+      "workingSha256": "69f8ad417e20238a0c0acbd646cd5c3cd15b11d717bd7d2b24823b2ea45dffc7"
+    },
+    "assets-source/world-v4/review-d6-pre/d02-c-independent-v2-intake.json": {
+      "gitSha256": "6743526ec3c4c5637339add857050ea5ca0c1b007b4b2734ef234d0643b3d580",
+      "workingSha256": "6743526ec3c4c5637339add857050ea5ca0c1b007b4b2734ef234d0643b3d580"
+    },
+    "assets-source/world-v4/review-d6-pre/d02-fixed-donor-closure-v2.json": {
+      "gitSha256": "e831ecc7badf000d38d1d7f0688dea2831b05fc8f985958e7b2b2aebf65edb34",
+      "workingSha256": "e831ecc7badf000d38d1d7f0688dea2831b05fc8f985958e7b2b2aebf65edb34"
+    },
+    "assets-source/world-v4/review-d6-pre/d-firstpiece-entry-contract.json": {
+      "gitSha256": "cf26ba4b73557e9c4c60516a28c76cecf8b60334ac942ba64d00195f414c7fa6",
+      "workingSha256": "cf26ba4b73557e9c4c60516a28c76cecf8b60334ac942ba64d00195f414c7fa6"
+    },
+    "assets-source/world-v4/review-d6-pre/d06-entry-closure-receipt.json": {
+      "gitSha256": "999f95f22b0a6d4063a85f9c40bf709e306a6412c8110df09a24b7e4e29fa590",
+      "workingSha256": "999f95f22b0a6d4063a85f9c40bf709e306a6412c8110df09a24b7e4e29fa590"
+    },
+    "assets-source/world-v4/review-d6-pre/d06-original-tower-entry-receipt.json": {
+      "gitSha256": "6797bcabbbda51e38c701444374ba2be314b4c4656aa8e0f8d592079d423f991",
+      "workingSha256": "6797bcabbbda51e38c701444374ba2be314b4c4656aa8e0f8d592079d423f991"
+    },
+    "assets-source/world-v4/review-d6-pre/d06-stable-sky-package-receipt.json": {
+      "gitSha256": "bd82dd39116a5cd5021edc8273e7b3b11ca0125ddb5850d34b612c1d6831ee12",
+      "workingSha256": "bd82dd39116a5cd5021edc8273e7b3b11ca0125ddb5850d34b612c1d6831ee12"
+    },
+    "assets-source/world-v4/review-d6-pre/d10-original-entry-chain-receipt.json": {
+      "gitSha256": "2905db93b90c8283749cd95ab7265f9db8d98d4f7dd76a4d505e270e98713e21",
+      "workingSha256": "2905db93b90c8283749cd95ab7265f9db8d98d4f7dd76a4d505e270e98713e21"
+    },
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-portals.json": {
+      "gitSha256": "956cc99a46f17e280f8b94f43232449cc9baf4758a947144de64db549100104f",
+      "workingSha256": "956cc99a46f17e280f8b94f43232449cc9baf4758a947144de64db549100104f"
+    },
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-groups.json": {
+      "gitSha256": "be445b9e83d5e91fbb8097bd8fceda054b62c3215e1bef6f34515fd4d37704d9",
+      "workingSha256": "be445b9e83d5e91fbb8097bd8fceda054b62c3215e1bef6f34515fd4d37704d9"
+    },
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-core.json": {
+      "gitSha256": "635e0aa176dd11e8ca3dde7b0e5046cd0ecac0c35a7e694f02e4c8e0abdb6f11",
+      "workingSha256": "635e0aa176dd11e8ca3dde7b0e5046cd0ecac0c35a7e694f02e4c8e0abdb6f11"
+    },
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-boundary.json": {
+      "gitSha256": "9986952be490ccf60383f057a88a221cc33ebac87591592be5f3d8a8e4820da4",
+      "workingSha256": "9986952be490ccf60383f057a88a221cc33ebac87591592be5f3d8a8e4820da4"
+    },
+    "assets-source/world-v4/review-d6-pre/d-final-ab-compiler-receipt.json": {
+      "gitSha256": "bbdf6c31425739bada8ae3e2ce3e1e0143a241de40263553e1399cf754b02e65",
+      "workingSha256": "bbdf6c31425739bada8ae3e2ce3e1e0143a241de40263553e1399cf754b02e65"
+    },
+    "assets-source/world-v4/review-d6-pre/d12-six-facility-hinge-v2-controller-geometry-receipt.json": {
+      "gitSha256": "d87cda320065cdc21d05edf6b4272a1328329d6355c26f1a349aba29c1e6933b",
+      "workingSha256": "d87cda320065cdc21d05edf6b4272a1328329d6355c26f1a349aba29c1e6933b"
+    },
+    "assets-source/world-v4/review-d6-pre/d12-six-facility-hinge-v2-sweep-receipt.json": {
+      "gitSha256": "f0e43bf7c9d19ad8c3b3d3a3417647ee13f7496cf38f7c8ff2f5455b1f0e8e07",
+      "workingSha256": "f0e43bf7c9d19ad8c3b3d3a3417647ee13f7496cf38f7c8ff2f5455b1f0e8e07"
+    },
+    "assets-source/world-v4/review-d6-pre/d12-facility-door-motion-receipt.json": {
+      "gitSha256": "95804616a8476f57bb90d9120f3b2e53203b47de1440c81b4f5a1477763b2b4a",
+      "workingSha256": "95804616a8476f57bb90d9120f3b2e53203b47de1440c81b4f5a1477763b2b4a"
+    },
+    "assets-source/world-v4/review-d6-pre/d12-d19-variant-ab-compiler-receipt.json": {
+      "gitSha256": "32b8188e467532d21d76d376da5b5ceb7e839a6cc8544c8d2917dfa47225517e",
+      "workingSha256": "32b8188e467532d21d76d376da5b5ceb7e839a6cc8544c8d2917dfa47225517e"
+    },
+    "assets-source/world-v4/review-d6-pre/d18-five-facility-combined-intake.json": {
+      "gitSha256": "8667811ac67669990947bc4bdc6c0eb2c21292e97ad12dc2c7119452eccdbd2f",
+      "workingSha256": "8667811ac67669990947bc4bdc6c0eb2c21292e97ad12dc2c7119452eccdbd2f"
+    },
+    "assets-source/world-v4/review-d6-pre/d18-x02-fine-facility-ring-spur-hold.json": {
+      "gitSha256": "47ec29d1bc115f30850aecea28b555257173e7964c90a8528fed99c9ac84137b",
+      "workingSha256": "47ec29d1bc115f30850aecea28b555257173e7964c90a8528fed99c9ac84137b"
+    },
+    "assets-source/world-v4/review-d6-pre/d18-x02-ridge-walkway-geometry-receipt.json": {
+      "gitSha256": "ba8cff64ee2625f53d1d5a52fd64a94056da7a1176d98cc53eaf63d4da86da30",
+      "workingSha256": "ba8cff64ee2625f53d1d5a52fd64a94056da7a1176d98cc53eaf63d4da86da30"
+    },
+    "assets-source/world-v4/review-d6-pre/d18-x02-ridge-controller-receipt.json": {
+      "gitSha256": "ed122439367b8cd92179bdd8ddeaaba01d351d9a59df3b71adc73b4734a0f9e9",
+      "workingSha256": "ed122439367b8cd92179bdd8ddeaaba01d351d9a59df3b71adc73b4734a0f9e9"
+    },
+    "assets-source/world-v4/review-d6-pre/d18-x02-ridge-controller-geometry-receipt.json": {
+      "gitSha256": "e400c32dab37a99764d68a1024f9d576362ed09cff33b9d7d739e6e7f793b060",
+      "workingSha256": "e400c32dab37a99764d68a1024f9d576362ed09cff33b9d7d739e6e7f793b060"
+    },
+    "assets-source/world-v4/review-d6-pre/d18-x02-ridge-ab-compiler-receipt.json": {
+      "gitSha256": "566ff1553f9be180f103c2343c54c8139efe7c333c2e728855d22a2181c43896",
+      "workingSha256": "566ff1553f9be180f103c2343c54c8139efe7c333c2e728855d22a2181c43896"
+    },
+    "assets-source/world-v4/review-d6-pre/d18-x02-ridge-guards-receipt.json": {
+      "gitSha256": "a8b01aa5a87842b13e1e1a723186f14fba1e61956c46ccf7f0f9e747c1cb8a74",
+      "workingSha256": "a8b01aa5a87842b13e1e1a723186f14fba1e61956c46ccf7f0f9e747c1cb8a74"
+    },
+    "assets-source/world-v4/review-d6-pre/d19-threshold-v2-hull-envelope-receipt.json": {
+      "gitSha256": "e1ebee2cb8a5c4aa43e46dcb790bed424bed0ca6ee3bd90b8ab1eb8910f30961",
+      "workingSha256": "e1ebee2cb8a5c4aa43e46dcb790bed424bed0ca6ee3bd90b8ab1eb8910f30961"
+    },
+    "assets-source/world-v4/review-d6-pre/d19-threshold-v2-berth-voyage-receipt.json": {
+      "gitSha256": "2953f82c938df8dacbbd72f7e7636ede2a7ca7d243e17cdb7c2c9f7702e9051a",
+      "workingSha256": "2953f82c938df8dacbbd72f7e7636ede2a7ca7d243e17cdb7c2c9f7702e9051a"
+    },
+    "assets-source/world-v4/review-d6-pre/d19-threshold-v2-interlocks-receipt.json": {
+      "gitSha256": "a614a1caf576db4f80bf90b71748e767e335a10692beb3435c71bfa55ac3dca1",
+      "workingSha256": "a614a1caf576db4f80bf90b71748e767e335a10692beb3435c71bfa55ac3dca1"
+    },
+    "assets-source/world-v4/review-d6-pre/d19-x01-threshold-v2-controller-receipt.json": {
+      "gitSha256": "4ef655451365468553e8f4db6921411e4c20a13d82de50904d036bf2295a6bbc",
+      "workingSha256": "4ef655451365468553e8f4db6921411e4c20a13d82de50904d036bf2295a6bbc"
+    },
+    "assets-source/world-v4/review-d6-pre/d19-x01-threshold-v2-geometry-receipt.json": {
+      "gitSha256": "d8ec4edac7c8a051054f297fc2586d02d4721e3686e1998c29262768b088a2e9",
+      "workingSha256": "d8ec4edac7c8a051054f297fc2586d02d4721e3686e1998c29262768b088a2e9"
+    },
+    "assets-source/world-v4/review-d6-pre/d19-frame-cache-receipt.json": {
+      "gitSha256": "e84d85ca2cc612a0c5358475c2d6c2fdbfb24ae722c175e54a37635d4f8c9e93",
+      "workingSha256": "e84d85ca2cc612a0c5358475c2d6c2fdbfb24ae722c175e54a37635d4f8c9e93"
+    },
+    "assets-source/world-v4/review-d6-pre/d20-combat-equivalence-receipt.json": {
+      "gitSha256": "693f04673544a19d08dde4ee915109af93869f103c1d457681a29c218f999637",
+      "workingSha256": "693f04673544a19d08dde4ee915109af93869f103c1d457681a29c218f999637"
+    },
+    "assets-source/world-v4/review-d6-pre/d22-combat-events-receipt.json": {
+      "gitSha256": "1571ade354125f2fd16641fa1867d1c2ddaf245b5a6525aa2372759320aea3c1",
+      "workingSha256": "1571ade354125f2fd16641fa1867d1c2ddaf245b5a6525aa2372759320aea3c1"
+    },
+    "assets-source/world-v4/review-d6-pre/d22-threshold-continuous-voyage-receipt.json": {
+      "gitSha256": "ca4b6ee6f529399d0e37babb895802ac5ddd01b8cd1c8ae8a4c1cf7a7e6284d5",
+      "workingSha256": "ca4b6ee6f529399d0e37babb895802ac5ddd01b8cd1c8ae8a4c1cf7a7e6284d5"
+    },
+    "assets-source/world-v4/review-d6-pre/d-final-four-null-container-receipt.json": {
+      "gitSha256": "c5406ba98eb5bff49ebab1b6f3794ba0be13c6e6a843ddf15461d27f15aa277b",
+      "workingSha256": "c5406ba98eb5bff49ebab1b6f3794ba0be13c6e6a843ddf15461d27f15aa277b"
+    },
+    "assets-source/world-v4/review-d6-pre/d18-x01-facility-combined-receipt.json": {
+      "gitSha256": "1e5dc458c41f781a403e68d3f09581ffb60c8bc371ef27097594009485932edc",
+      "workingSha256": "1e5dc458c41f781a403e68d3f09581ffb60c8bc371ef27097594009485932edc"
+    },
+    "assets-source/world-v4/review-d6-pre/d18-x03-facility-combined-receipt.json": {
+      "gitSha256": "87f347fbca770e367f067f87a4279601ec95ecfde9c48e5db31a5950c5006192",
+      "workingSha256": "87f347fbca770e367f067f87a4279601ec95ecfde9c48e5db31a5950c5006192"
+    },
+    "assets-source/world-v4/review-d6-pre/d18-x04-facility-combined-receipt.json": {
+      "gitSha256": "05cf4c82f1d6adc3783f1ecca0ba256b77a34127595b0930a2f6a11eeec6fc5b",
+      "workingSha256": "05cf4c82f1d6adc3783f1ecca0ba256b77a34127595b0930a2f6a11eeec6fc5b"
+    },
+    "assets-source/world-v4/review-d6-pre/d18-x05-facility-combined-receipt.json": {
+      "gitSha256": "b127326838955eb839d524b59a5f83492c682b456ce9b340ae257a513c6b1e7f",
+      "workingSha256": "b127326838955eb839d524b59a5f83492c682b456ce9b340ae257a513c6b1e7f"
+    },
+    "assets-source/world-v4/review-d6-pre/d18-x06-facility-combined-receipt.json": {
+      "gitSha256": "8e5d2cdffa21fb5cde267a8363cb48b48a7a76e8baafffc421ce06d7be90f7ec",
+      "workingSha256": "8e5d2cdffa21fb5cde267a8363cb48b48a7a76e8baafffc421ce06d7be90f7ec"
+    },
+    "assets-source/world-v4/review-d6-pre/d18-x02-ridge-controller-feet.json": {
+      "gitSha256": "ec775f41f787ba02a5f272ebf2ff6f033fbb109b7a1bf0500bbe66443b6b713e",
+      "workingSha256": "ec775f41f787ba02a5f272ebf2ff6f033fbb109b7a1bf0500bbe66443b6b713e"
+    },
+    "assets-source/world-v4/review-d6-pre/registry-candidate.json": {
+      "gitSha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+      "workingSha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16"
+    },
+    "assets-source/world-v4/review-d6-pre/d13-stable-selection-base.json": {
+      "gitSha256": "dc73ed6fd7b8d15889e8bc48ee848d32d22e66353124d39e5e3ac5786438f932",
+      "workingSha256": "dc73ed6fd7b8d15889e8bc48ee848d32d22e66353124d39e5e3ac5786438f932"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/flight.ts": {
+      "gitSha256": "17553e6fb296e504cafee63a4ca1c51a2db5454bb56edd29f2e8cc552d57bcc2",
+      "workingSha256": "17553e6fb296e504cafee63a4ca1c51a2db5454bb56edd29f2e8cc552d57bcc2"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/system.ts": {
+      "gitSha256": "6e6be4ff18e1294a871d517b2db16b4f63f0aa84e830ef5082aa8731fe3a1644",
+      "workingSha256": "6e6be4ff18e1294a871d517b2db16b4f63f0aa84e830ef5082aa8731fe3a1644"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/selected-terrain-bridge.ts": {
+      "gitSha256": "5c58ce31bf92a868b6dfccb96b232ca10c28d5b395cad4adae00afa8b5780036",
+      "workingSha256": "5c58ce31bf92a868b6dfccb96b232ca10c28d5b395cad4adae00afa8b5780036"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/facility-door-motion.ts": {
+      "gitSha256": "4d6c521b72591246f608eb67155ae941ff3959273ada53c65a963fe97d0ffa46",
+      "workingSha256": "4d6c521b72591246f608eb67155ae941ff3959273ada53c65a963fe97d0ffa46"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/expedition-interlocks.ts": {
+      "gitSha256": "7ec3bae0760bd43eb935aeed92c5283a1ba594090166d7d1ec4dfac9a812ffe3",
+      "workingSha256": "7ec3bae0760bd43eb935aeed92c5283a1ba594090166d7d1ec4dfac9a812ffe3"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/expedition-threshold-interlocks.ts": {
+      "gitSha256": "8ed677bf378fef62a0f504a7470c172cb11e6ba948239d900dba88b253711be4",
+      "workingSha256": "8ed677bf378fef62a0f504a7470c172cb11e6ba948239d900dba88b253711be4"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/mission-berth.ts": {
+      "gitSha256": "ea0362e41b8bf67f975366d829d98141ebdce969ff8a5a0c73d1739f54483a96",
+      "workingSha256": "ea0362e41b8bf67f975366d829d98141ebdce969ff8a5a0c73d1739f54483a96"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/mission-session.ts": {
+      "gitSha256": "3be18b4480c45971fcaad032870997b37749ba1342d2adc03b63823bc824d587",
+      "workingSha256": "3be18b4480c45971fcaad032870997b37749ba1342d2adc03b63823bc824d587"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/mission-flight-handoff.ts": {
+      "gitSha256": "2dc915bdc01d8bc11f79b0003f9c8e10c0464edb6a039cf735958295504fa686",
+      "workingSha256": "2dc915bdc01d8bc11f79b0003f9c8e10c0464edb6a039cf735958295504fa686"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/combat.ts": {
+      "gitSha256": "d8954862f720954698eefb74a75e92101a651eb6ae2f3a051583b72b54810655",
+      "workingSha256": "d8954862f720954698eefb74a75e92101a651eb6ae2f3a051583b72b54810655"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/berth-transit.ts": {
+      "gitSha256": "ff645dc7f4a67b7b2749d3c130521ae8130516b3f5a52cd2fbb146a23f44820b",
+      "workingSha256": "ff645dc7f4a67b7b2749d3c130521ae8130516b3f5a52cd2fbb146a23f44820b"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/gear-motion.ts": {
+      "gitSha256": "d8146b465f27b4b4da39cb3697ebd99d22f61ad4660b24b21444517884a98087",
+      "workingSha256": "d8146b465f27b4b4da39cb3697ebd99d22f61ad4660b24b21444517884a98087"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/ramp-motion.ts": {
+      "gitSha256": "3fb8addef2560060ba2b9ebe7145d76f75a96e5fbc0478b38fc1f8afc35b560a",
+      "workingSha256": "3fb8addef2560060ba2b9ebe7145d76f75a96e5fbc0478b38fc1f8afc35b560a"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/hull-transit.ts": {
+      "gitSha256": "10dbd23648c5caec191054367e79589b32be22b56118ed9a6241b2ad1b3dced8",
+      "workingSha256": "10dbd23648c5caec191054367e79589b32be22b56118ed9a6241b2ad1b3dced8"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/LICENSE": {
+      "gitSha256": "dc0b155a805cda7d325b3a5d26d02aa0149f01badafe59e3ac08443e45ce5bfb",
+      "workingSha256": "dc0b155a805cda7d325b3a5d26d02aa0149f01badafe59e3ac08443e45ce5bfb"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/NOTICE": {
+      "gitSha256": "7873ea45c9ca7798dabee25d344d08cb464a177dc3c7974aa3aafc5990d70016",
+      "workingSha256": "7873ea45c9ca7798dabee25d344d08cb464a177dc3c7974aa3aafc5990d70016"
+    },
+    "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/UPSTREAM.json": {
+      "gitSha256": "39a348a6d518f8b032bda7cb7a261eebd7cfd60411fedea90d7a09c22956b816",
+      "workingSha256": "39a348a6d518f8b032bda7cb7a261eebd7cfd60411fedea90d7a09c22956b816"
+    },
+    "tests/world-v4/space/d18-facility-combined.test.ts": {
+      "gitSha256": "fd2f2bb35bc2f114792c40aca74b17027b0590fae95bd4e8de3cbbdfc12525be",
+      "workingSha256": "fd2f2bb35bc2f114792c40aca74b17027b0590fae95bd4e8de3cbbdfc12525be"
+    },
+    "tests/world-v4/space/d18-x02-ridge-controller.test.ts": {
+      "gitSha256": "ba9fdf5264d9177734506b1b6bfb58b617e6fb17273a1b585dc673ffecdbceaf",
+      "workingSha256": "ba9fdf5264d9177734506b1b6bfb58b617e6fb17273a1b585dc673ffecdbceaf"
+    },
+    "tests/world-v4/space/d22-threshold-continuous-voyage.test.ts": {
+      "gitSha256": "551c2f3d789aca56308bd65feb54307cff786345965a7a6307f1643d3fc1b6d8",
+      "workingSha256": "551c2f3d789aca56308bd65feb54307cff786345965a7a6307f1643d3fc1b6d8"
+    },
+    "tests/world-v4/space/verify-d-final-four-null-container.mjs": {
+      "gitSha256": "5fa13a7a68bc255e7a4e61e0e2bb5a6af16dee181fbc21f96f5966ba692d8920",
+      "workingSha256": "5fa13a7a68bc255e7a4e61e0e2bb5a6af16dee181fbc21f96f5966ba692d8920"
+    },
+    "tests/world-v4/space/verify-d18-x02-ridge-ab-compiler.mjs": {
+      "gitSha256": "8119aea52d931a78360c483c4469afd49a91f6a27344065317b8eb507ca89070",
+      "workingSha256": "8119aea52d931a78360c483c4469afd49a91f6a27344065317b8eb507ca89070"
+    },
+    "tests/world-v4/space/verify-d18-x02-ridge-guards.mjs": {
+      "gitSha256": "76b14b63e885353bfe58e335428b18d7261bc6e73f163e035b55d56001dda211",
+      "workingSha256": "76b14b63e885353bfe58e335428b18d7261bc6e73f163e035b55d56001dda211"
+    },
+    "tests/world-v4/space/verify-d18-x02-ridge-controller-feet.py": {
+      "gitSha256": "4377927f61e6bc87ec60ef6d79152eb20834ed9ef7597cb12cd41ff8ec9dbfbe",
+      "workingSha256": "4377927f61e6bc87ec60ef6d79152eb20834ed9ef7597cb12cd41ff8ec9dbfbe"
+    },
+    "tests/world-v4/space/verify-d18-x02-ridge-walkway.py": {
+      "gitSha256": "fd4d2bf84cb223cbb8f1dfc758bcd3d1e60415f3cc2f3fd92f1a51595990a197",
+      "workingSha256": "fd4d2bf84cb223cbb8f1dfc758bcd3d1e60415f3cc2f3fd92f1a51595990a197"
+    },
+    "tests/world-v4/space/d22-mission-berth.test.ts": {
+      "gitSha256": "3cddee3181bb6432591a459b3a673c957d587dd3ca878ebc53b034bba5802d31",
+      "workingSha256": "3cddee3181bb6432591a459b3a673c957d587dd3ca878ebc53b034bba5802d31"
+    },
+    "public/models/world-v4/space/d12-facility-hinge-v2/fixed-hinge.gltf": {
+      "gitSha256": "92548593b1aef640178e2573635bb7978813d8d9b7ab8096311ba04ecd9c73d0",
+      "workingSha256": "92548593b1aef640178e2573635bb7978813d8d9b7ab8096311ba04ecd9c73d0"
+    },
+    "assets-source/world-v4/space/d12-facility-hinge-v2/fixed-hinge.support.json": {
+      "gitSha256": "d3918bcc6e8b7c872678daed9a1f8c42f1b73d440b9d68fe98e60e566c5e72a4",
+      "workingSha256": "d3918bcc6e8b7c872678daed9a1f8c42f1b73d440b9d68fe98e60e566c5e72a4"
+    },
+    "public/models/world-v4/space/d12-facility-hinge-v2/moving-hinge.gltf": {
+      "gitSha256": "af6ea6e8ea462ac73a65672ea390dfb09f54c9304f15890c5248a58bbaef69c9",
+      "workingSha256": "af6ea6e8ea462ac73a65672ea390dfb09f54c9304f15890c5248a58bbaef69c9"
+    },
+    "assets-source/world-v4/space/d12-facility-hinge-v2/moving-hinge.support.json": {
+      "gitSha256": "5a1d9e79f2de4eb61830f04259170b3be57e6bd96a34b886e14400146962a431",
+      "workingSha256": "5a1d9e79f2de4eb61830f04259170b3be57e6bd96a34b886e14400146962a431"
+    },
+    "assets-source/world-v4/space/d12-facility-hinge-v2/variant.json": {
+      "gitSha256": "636ddf7b3f1f244fdb4b437eaeed4db6c5022a4fcdc2cfe1df73c16ebf115ad2",
+      "workingSha256": "636ddf7b3f1f244fdb4b437eaeed4db6c5022a4fcdc2cfe1df73c16ebf115ad2"
+    },
+    "public/models/world-v4/space/d19-threshold-v2/threshold-ramps.gltf": {
+      "gitSha256": "50602405e777284da2dbb6289922da803806d5c7df6673407f9214afd5cf5c91",
+      "workingSha256": "50602405e777284da2dbb6289922da803806d5c7df6673407f9214afd5cf5c91"
+    },
+    "assets-source/world-v4/space/d19-threshold-v2/threshold-ramps.support.json": {
+      "gitSha256": "cdfb66d437881beff2f53639f2ed7ae9d4e8bb0b638d21c48aa401cc1fd772cb",
+      "workingSha256": "cdfb66d437881beff2f53639f2ed7ae9d4e8bb0b638d21c48aa401cc1fd772cb"
+    },
+    "assets-source/world-v4/space/d19-threshold-v2/variant.json": {
+      "gitSha256": "6c84a6103010262630bff663f2aeb293c9491010521ba61fd2b829615be1fb1f",
+      "workingSha256": "6c84a6103010262630bff663f2aeb293c9491010521ba61fd2b829615be1fb1f"
+    },
+    "public/models/world-v4/space/d18-x02-ridge-walkway-v1/walkway.gltf": {
+      "gitSha256": "9f9818f63741bce1ee7f56acef7188b090553344652869130c0b53cb5f92863e",
+      "workingSha256": "9f9818f63741bce1ee7f56acef7188b090553344652869130c0b53cb5f92863e"
+    },
+    "assets-source/world-v4/space/d18-x02-ridge-walkway-v1/walkway.support.json": {
+      "gitSha256": "3236204e1703edcf64ba7339178cb4c1127bf140a5788992445e9cc3e213f858",
+      "workingSha256": "3236204e1703edcf64ba7339178cb4c1127bf140a5788992445e9cc3e213f858"
+    },
+    "assets-source/world-v4/space/d18-x02-ridge-walkway-v1/variant.json": {
+      "gitSha256": "0ff595a5bf6414420e51517d818d366cf0b412c79e9725063aa15c2cd991e223",
+      "workingSha256": "0ff595a5bf6414420e51517d818d366cf0b412c79e9725063aa15c2cd991e223"
+    }
+  },
+  "normalizedCRLF": [],
+  "abSources": {
+    "src/client/engine/physics/support.ts": {
+      "sha256": "ee6d8501056832a5a82e75297a47f7c96eeafe4dfc2b33cbf07acdf7b8a87c48",
+      "consumedRevision": "a04409488f9677871e7025a0762c879e7c9d75cb"
+    },
+    "src/client/engine/physics/collision-sidecar.ts": {
+      "sha256": "bba9be7dada7a5827a647232d10f5afe13bf2564c4aece59ab2797629453fe86",
+      "consumedRevision": "a04409488f9677871e7025a0762c879e7c9d75cb"
+    },
+    "src/client/engine/physics/support-resource-registry.ts": {
+      "sha256": "2b3c4ec3a9498e9648c9a3f1f5c572e33b7a6f6e3b5673a0f645a1e292e56d1c",
+      "consumedRevision": "a04409488f9677871e7025a0762c879e7c9d75cb"
+    },
+    "src/client/engine/player/walk-sim.ts": {
+      "sha256": "38affe1c1c85dfb05100be94224e3547b02dbbc369586c310d04240e383fddc7",
+      "consumedRevision": "a04409488f9677871e7025a0762c879e7c9d75cb"
+    },
+    "src/client/engine/physics/source-bsp.ts": {
+      "sha256": "8f6e6ecd0544a479d239ee046a14bd385834d7143df6caa8eb7d3971e5e1de21",
+      "consumedRevision": "a04409488f9677871e7025a0762c879e7c9d75cb"
+    },
+    "src/shared/world-v4/schema.ts": {
+      "sha256": "bcddecdf03d8d1c3061940cac6b8139281f279c9952fa506a1a8b56f1a2ff324",
+      "consumedRevision": "a04409488f9677871e7025a0762c879e7c9d75cb"
+    },
+    "src/shared/world-v4/coordinates.ts": {
+      "sha256": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16",
+      "consumedRevision": "a04409488f9677871e7025a0762c879e7c9d75cb"
+    },
+    "src/shared/world-v4/validate.ts": {
+      "sha256": "73e8e31b81243f303516f1f9225dd2f16470663157fadfffb285dc7d712a19a1",
+      "consumedRevision": "a04409488f9677871e7025a0762c879e7c9d75cb"
+    },
+    "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts": {
+      "sha256": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3",
+      "consumedRevision": "a04409488f9677871e7025a0762c879e7c9d75cb"
+    },
+    "tools/asset-pipeline/export-legacy/compile-legacy-world.mjs": {
+      "sha256": "759c7907dd9f72f3ed0cb5356d1cc4e9158cf596025ce21550cb8830d21f0080",
+      "consumedRevision": "a04409488f9677871e7025a0762c879e7c9d75cb"
+    },
+    "src/client/engine/assets/registry.ts": {
+      "sha256": "004ea1d9d69e96b3e8c9b4b4afe7ab45064fcdd716544952cffa09140625cc6a",
+      "consumedRevision": "e27bf2600969478284f836ed1b270f9c739dfa95"
+    }
+  },
+  "terrainLockSha256": "b5ddb1310936d6111265ed0f07f6e565ed1ddba6ba62499578dcb4e183e349d7",
+  "variants": [
+    {
+      "revision": "d12-facility-hinge-v2",
+      "variant": "assets-source/world-v4/space/d12-facility-hinge-v2/variant.json",
+      "sha256": "636ddf7b3f1f244fdb4b437eaeed4db6c5022a4fcdc2cfe1df73c16ebf115ad2",
+      "license": "Project-authored",
+      "resources": [
+        {
+          "path": "public/models/world-v4/space/d12-facility-hinge-v2/fixed-hinge.gltf",
+          "sha256": "92548593b1aef640178e2573635bb7978813d8d9b7ab8096311ba04ecd9c73d0"
+        },
+        {
+          "path": "assets-source/world-v4/space/d12-facility-hinge-v2/fixed-hinge.support.json",
+          "sha256": "d3918bcc6e8b7c872678daed9a1f8c42f1b73d440b9d68fe98e60e566c5e72a4"
+        },
+        {
+          "path": "public/models/world-v4/space/d12-facility-hinge-v2/moving-hinge.gltf",
+          "sha256": "af6ea6e8ea462ac73a65672ea390dfb09f54c9304f15890c5248a58bbaef69c9"
+        },
+        {
+          "path": "assets-source/world-v4/space/d12-facility-hinge-v2/moving-hinge.support.json",
+          "sha256": "5a1d9e79f2de4eb61830f04259170b3be57e6bd96a34b886e14400146962a431"
+        }
+      ],
+      "selection": null
+    },
+    {
+      "revision": "d19-threshold-v2",
+      "variant": "assets-source/world-v4/space/d19-threshold-v2/variant.json",
+      "sha256": "6c84a6103010262630bff663f2aeb293c9491010521ba61fd2b829615be1fb1f",
+      "license": "Project-authored",
+      "resources": [
+        {
+          "path": "public/models/world-v4/space/d19-threshold-v2/threshold-ramps.gltf",
+          "sha256": "50602405e777284da2dbb6289922da803806d5c7df6673407f9214afd5cf5c91"
+        },
+        {
+          "path": "assets-source/world-v4/space/d19-threshold-v2/threshold-ramps.support.json",
+          "sha256": "cdfb66d437881beff2f53639f2ed7ae9d4e8bb0b638d21c48aa401cc1fd772cb"
+        }
+      ],
+      "selection": null
+    },
+    {
+      "revision": "d18-x02-ridge-walkway-v1",
+      "variant": "assets-source/world-v4/space/d18-x02-ridge-walkway-v1/variant.json",
+      "sha256": "0ff595a5bf6414420e51517d818d366cf0b412c79e9725063aa15c2cd991e223",
+      "license": "Project-authored",
+      "resources": [
+        {
+          "path": "public/models/world-v4/space/d18-x02-ridge-walkway-v1/walkway.gltf",
+          "sha256": "9f9818f63741bce1ee7f56acef7188b090553344652869130c0b53cb5f92863e"
+        },
+        {
+          "path": "assets-source/world-v4/space/d18-x02-ridge-walkway-v1/walkway.support.json",
+          "sha256": "3236204e1703edcf64ba7339178cb4c1127bf140a5788992445e9cc3e213f858"
+        }
+      ],
+      "selection": null
+    }
+  ],
+  "packs": {
+    "D02": {
+      "doors": 6,
+      "hinges": 18,
+      "independentC": "94baf74866cfd10c85a2cb402e17a51e1f049487",
+      "controllerHold": true
+    },
+    "P01": {
+      "wholeChunks": 8,
+      "placements": 174,
+      "oldEntryPreserved": true
+    },
+    "P02": {
+      "rooms": 39,
+      "portals": 19,
+      "corePlacements": 38,
+      "boundaryClosed": 7,
+      "oldEntryReturn": true
+    },
+    "D12": {
+      "doors": 6,
+      "motionReceipt": "assets-source/world-v4/review-d6-pre/d12-facility-door-motion-receipt.json"
+    },
+    "D18": {
+      "sites": 6,
+      "frames": 25960,
+      "travelM": 8616.53726425039,
+      "terrainQueries": 117374,
+      "negativeQueries": 60,
+      "normalMisses": 0,
+      "maxStepM": 0.1491290192508714,
+      "rows": [
+        {
+          "site": "candidate-x01",
+          "receipt": "d18-x01-facility-combined-receipt.json",
+          "frames": 4272,
+          "travelM": 1461.8145884344206,
+          "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+          "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102"
+        },
+        {
+          "site": "candidate-x03",
+          "receipt": "d18-x03-facility-combined-receipt.json",
+          "frames": 4182,
+          "travelM": 1423.0052643473628,
+          "sourceDigest": "e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03",
+          "meshHash": "66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd"
+        },
+        {
+          "site": "candidate-x04",
+          "receipt": "d18-x04-facility-combined-receipt.json",
+          "frames": 4156,
+          "travelM": 1417.8634574582327,
+          "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+          "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a"
+        },
+        {
+          "site": "candidate-x05",
+          "receipt": "d18-x05-facility-combined-receipt.json",
+          "frames": 4184,
+          "travelM": 1422.5086629415096,
+          "sourceDigest": "f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b",
+          "meshHash": "242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561"
+        },
+        {
+          "site": "candidate-x06",
+          "receipt": "d18-x06-facility-combined-receipt.json",
+          "frames": 4826,
+          "travelM": 1406.4374473484431,
+          "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+          "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e"
+        },
+        {
+          "site": "candidate-x02",
+          "receipt": "d18-x02-ridge-controller-receipt.json",
+          "frames": 4340,
+          "travelM": 1484.9078437204216,
+          "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+          "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5"
+        }
+      ],
+      "x02RequiresIndependentAcceptance": true
+    },
+    "D19": {
+      "graphRevision": "d19-real-berth-x01-threshold-v2",
+      "proofDigest": "c24fa13522345544f4838fcc73820cf7f6efd640b4deca2d85354f343906455d",
+      "positiveOperations": 12,
+      "negativeOperations": 385
+    },
+    "D22": {
+      "ticks": 154908,
+      "battleTicks": 609,
+      "events": 502,
+      "playerHits": 32,
+      "actualCapture": {
+        "frame": "uw-weiyang-dock",
+        "position": {
+          "x": 18,
+          "y": -6,
+          "z": -188
+        },
+        "orientation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "angularVelocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "liveHost": false
+    },
+    "containers": {
+      "count": 4,
+      "triangles": 1812,
+      "backend": "null",
+      "residency": {
+        "loadedContainers": 0,
+        "pendingLoads": 0,
+        "leasedContainers": 0,
+        "leaseReferences": 0,
+        "liveInstances": 0,
+        "encodedResourceBytes": 0,
+        "unknownSizeContainers": 0
+      },
+      "gpuRendered": false
+    },
+    "compiler": {
+      "hingeAndThreshold": {
+        "closed": {
+          "digest": "d28c458f91dcf33efbfbe56d3a90ceca0d5822d3a22ee0929d3bde088075d810",
+          "sharedAssetDigests": {
+            "uw.alien.shared-r2.entry-leaf": "a985a81c34aa2134bdc1a7d155fbbf3898d4fe8fb0c3ce031428b8bd619804d0",
+            "uw.space.d12-facility-hinge-v2.fixed-hinge": "79efe1ebbf3b40e956a3cf599335cafa00341324972ffedda82ebb21c7fe738d",
+            "uw.space.d12-facility-hinge-v2.moving-hinge": "97fb4815cf32f82cf3be0156f003e85ca21c1772897477922cc48721b2e6f544",
+            "uw.space.d19-threshold-v2.x01-expedition": "6ab6239ed00899f0ce6ec47dc9f919baa19e47c478a2eae96f0f5b6443d2fd24"
+          },
+          "chunks": [
+            {
+              "chunkId": "d12-x01-hinge-v2-candidate",
+              "domainId": "candidate-x01",
+              "assetIds": [
+                "uw.alien.shared-r2.entry-leaf",
+                "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                "uw.space.d12-facility-hinge-v2.moving-hinge"
+              ],
+              "instances": [
+                {
+                  "instanceId": "alien/x01-red-canyon-mining:facility-15-entry-leaf",
+                  "assetId": "uw.alien.shared-r2.entry-leaf",
+                  "domainId": "candidate-x01",
+                  "chunkId": "d12-x01-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      382,
+                      321.02,
+                      22
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x01-red-canyon-mining:facility-15-entry-leaf:fixed-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                  "domainId": "candidate-x01",
+                  "chunkId": "d12-x01-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      382,
+                      321.2,
+                      22
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x01-red-canyon-mining:facility-15-entry-leaf:moving-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+                  "domainId": "candidate-x01",
+                  "chunkId": "d12-x01-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      382,
+                      321.02,
+                      22
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "chunkId": "d12-x02-hinge-v2-candidate",
+              "domainId": "candidate-x02",
+              "assetIds": [
+                "uw.alien.shared-r2.entry-leaf",
+                "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                "uw.space.d12-facility-hinge-v2.moving-hinge"
+              ],
+              "instances": [
+                {
+                  "instanceId": "alien/x02-red-plateau-power:facility-15-entry-leaf",
+                  "assetId": "uw.alien.shared-r2.entry-leaf",
+                  "domainId": "candidate-x02",
+                  "chunkId": "d12-x02-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      382,
+                      341.02,
+                      31
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x02-red-plateau-power:facility-15-entry-leaf:fixed-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                  "domainId": "candidate-x02",
+                  "chunkId": "d12-x02-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      382,
+                      341.2,
+                      31
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x02-red-plateau-power:facility-15-entry-leaf:moving-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+                  "domainId": "candidate-x02",
+                  "chunkId": "d12-x02-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      382,
+                      341.02,
+                      31
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "chunkId": "d12-x03-hinge-v2-candidate",
+              "domainId": "candidate-x03",
+              "assetIds": [
+                "uw.alien.shared-r2.entry-leaf",
+                "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                "uw.space.d12-facility-hinge-v2.moving-hinge"
+              ],
+              "instances": [
+                {
+                  "instanceId": "alien/x03-garden-lakeside-ecology:facility-14-entry-leaf",
+                  "assetId": "uw.alien.shared-r2.entry-leaf",
+                  "domainId": "candidate-x03",
+                  "chunkId": "d12-x03-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      406,
+                      397.02,
+                      21
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x03-garden-lakeside-ecology:facility-14-entry-leaf:fixed-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                  "domainId": "candidate-x03",
+                  "chunkId": "d12-x03-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      406,
+                      397.2,
+                      21
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x03-garden-lakeside-ecology:facility-14-entry-leaf:moving-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+                  "domainId": "candidate-x03",
+                  "chunkId": "d12-x03-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      406,
+                      397.02,
+                      21
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "chunkId": "d12-x04-hinge-v2-candidate",
+              "domainId": "candidate-x04",
+              "assetIds": [
+                "uw.alien.shared-r2.entry-leaf",
+                "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                "uw.space.d12-facility-hinge-v2.moving-hinge"
+              ],
+              "instances": [
+                {
+                  "instanceId": "alien/x04-garden-pillar-sanctuary:facility-15-entry-leaf",
+                  "assetId": "uw.alien.shared-r2.entry-leaf",
+                  "domainId": "candidate-x04",
+                  "chunkId": "d12-x04-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      390,
+                      385.02,
+                      28
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x04-garden-pillar-sanctuary:facility-15-entry-leaf:fixed-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                  "domainId": "candidate-x04",
+                  "chunkId": "d12-x04-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      390,
+                      385.2,
+                      28
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x04-garden-pillar-sanctuary:facility-15-entry-leaf:moving-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+                  "domainId": "candidate-x04",
+                  "chunkId": "d12-x04-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      390,
+                      385.02,
+                      28
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "chunkId": "d12-x05-hinge-v2-candidate",
+              "domainId": "candidate-x05",
+              "assetIds": [
+                "uw.alien.shared-r2.entry-leaf",
+                "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                "uw.space.d12-facility-hinge-v2.moving-hinge"
+              ],
+              "instances": [
+                {
+                  "instanceId": "alien/x05-silent-rift-antenna:facility-14-entry-leaf",
+                  "assetId": "uw.alien.shared-r2.entry-leaf",
+                  "domainId": "candidate-x05",
+                  "chunkId": "d12-x05-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      408,
+                      399.02,
+                      26
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x05-silent-rift-antenna:facility-14-entry-leaf:fixed-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                  "domainId": "candidate-x05",
+                  "chunkId": "d12-x05-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      408,
+                      399.2,
+                      26
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x05-silent-rift-antenna:facility-14-entry-leaf:moving-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+                  "domainId": "candidate-x05",
+                  "chunkId": "d12-x05-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      408,
+                      399.02,
+                      26
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "chunkId": "d12-x06-hinge-v2-candidate",
+              "domainId": "candidate-x06",
+              "assetIds": [
+                "uw.alien.shared-r2.entry-leaf",
+                "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                "uw.space.d12-facility-hinge-v2.moving-hinge"
+              ],
+              "instances": [
+                {
+                  "instanceId": "alien/x06-silent-crater-archive:facility-14-entry-leaf",
+                  "assetId": "uw.alien.shared-r2.entry-leaf",
+                  "domainId": "candidate-x06",
+                  "chunkId": "d12-x06-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      392,
+                      385.02,
+                      25
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x06-silent-crater-archive:facility-14-entry-leaf:fixed-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                  "domainId": "candidate-x06",
+                  "chunkId": "d12-x06-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      392,
+                      385.2,
+                      25
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x06-silent-crater-archive:facility-14-entry-leaf:moving-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+                  "domainId": "candidate-x06",
+                  "chunkId": "d12-x06-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      392,
+                      385.02,
+                      25
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "chunkId": "d19-x01-threshold-v2-candidate",
+              "domainId": "candidate-x01",
+              "assetIds": [
+                "uw.space.d19-threshold-v2.x01-expedition"
+              ],
+              "instances": [
+                {
+                  "instanceId": "d19-x01-expedition:threshold-v2",
+                  "assetId": "uw.space.d19-threshold-v2.x01-expedition",
+                  "domainId": "candidate-x01",
+                  "chunkId": "d19-x01-threshold-v2-candidate",
+                  "transform": {
+                    "position": [
+                      64,
+                      64,
+                      25.82
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "open": {
+          "digest": "ebdfd8388e7c067c0e3cf4e83d8e48ca206ebd379e82d6749a1936560670c0c7",
+          "sharedAssetDigests": {
+            "uw.alien.shared-r2.entry-leaf": "a985a81c34aa2134bdc1a7d155fbbf3898d4fe8fb0c3ce031428b8bd619804d0",
+            "uw.space.d12-facility-hinge-v2.fixed-hinge": "79efe1ebbf3b40e956a3cf599335cafa00341324972ffedda82ebb21c7fe738d",
+            "uw.space.d12-facility-hinge-v2.moving-hinge": "97fb4815cf32f82cf3be0156f003e85ca21c1772897477922cc48721b2e6f544",
+            "uw.space.d19-threshold-v2.x01-expedition": "6ab6239ed00899f0ce6ec47dc9f919baa19e47c478a2eae96f0f5b6443d2fd24"
+          },
+          "chunks": [
+            {
+              "chunkId": "d12-x01-hinge-v2-candidate",
+              "domainId": "candidate-x01",
+              "assetIds": [
+                "uw.alien.shared-r2.entry-leaf",
+                "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                "uw.space.d12-facility-hinge-v2.moving-hinge"
+              ],
+              "instances": [
+                {
+                  "instanceId": "alien/x01-red-canyon-mining:facility-15-entry-leaf",
+                  "assetId": "uw.alien.shared-r2.entry-leaf",
+                  "domainId": "candidate-x01",
+                  "chunkId": "d12-x01-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      380.7,
+                      319.71999999999997,
+                      22
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      -0.7071067811865476,
+                      0.7071067811865476
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x01-red-canyon-mining:facility-15-entry-leaf:fixed-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                  "domainId": "candidate-x01",
+                  "chunkId": "d12-x01-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      382,
+                      321.2,
+                      22
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x01-red-canyon-mining:facility-15-entry-leaf:moving-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+                  "domainId": "candidate-x01",
+                  "chunkId": "d12-x01-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      380.7,
+                      319.71999999999997,
+                      22
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      -0.7071067811865476,
+                      0.7071067811865476
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "chunkId": "d12-x02-hinge-v2-candidate",
+              "domainId": "candidate-x02",
+              "assetIds": [
+                "uw.alien.shared-r2.entry-leaf",
+                "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                "uw.space.d12-facility-hinge-v2.moving-hinge"
+              ],
+              "instances": [
+                {
+                  "instanceId": "alien/x02-red-plateau-power:facility-15-entry-leaf",
+                  "assetId": "uw.alien.shared-r2.entry-leaf",
+                  "domainId": "candidate-x02",
+                  "chunkId": "d12-x02-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      380.7,
+                      339.71999999999997,
+                      31
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      -0.7071067811865476,
+                      0.7071067811865476
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x02-red-plateau-power:facility-15-entry-leaf:fixed-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                  "domainId": "candidate-x02",
+                  "chunkId": "d12-x02-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      382,
+                      341.2,
+                      31
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x02-red-plateau-power:facility-15-entry-leaf:moving-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+                  "domainId": "candidate-x02",
+                  "chunkId": "d12-x02-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      380.7,
+                      339.71999999999997,
+                      31
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      -0.7071067811865476,
+                      0.7071067811865476
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "chunkId": "d12-x03-hinge-v2-candidate",
+              "domainId": "candidate-x03",
+              "assetIds": [
+                "uw.alien.shared-r2.entry-leaf",
+                "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                "uw.space.d12-facility-hinge-v2.moving-hinge"
+              ],
+              "instances": [
+                {
+                  "instanceId": "alien/x03-garden-lakeside-ecology:facility-14-entry-leaf",
+                  "assetId": "uw.alien.shared-r2.entry-leaf",
+                  "domainId": "candidate-x03",
+                  "chunkId": "d12-x03-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      404.7,
+                      395.71999999999997,
+                      21
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      -0.7071067811865476,
+                      0.7071067811865476
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x03-garden-lakeside-ecology:facility-14-entry-leaf:fixed-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                  "domainId": "candidate-x03",
+                  "chunkId": "d12-x03-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      406,
+                      397.2,
+                      21
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x03-garden-lakeside-ecology:facility-14-entry-leaf:moving-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+                  "domainId": "candidate-x03",
+                  "chunkId": "d12-x03-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      404.7,
+                      395.71999999999997,
+                      21
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      -0.7071067811865476,
+                      0.7071067811865476
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "chunkId": "d12-x04-hinge-v2-candidate",
+              "domainId": "candidate-x04",
+              "assetIds": [
+                "uw.alien.shared-r2.entry-leaf",
+                "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                "uw.space.d12-facility-hinge-v2.moving-hinge"
+              ],
+              "instances": [
+                {
+                  "instanceId": "alien/x04-garden-pillar-sanctuary:facility-15-entry-leaf",
+                  "assetId": "uw.alien.shared-r2.entry-leaf",
+                  "domainId": "candidate-x04",
+                  "chunkId": "d12-x04-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      388.7,
+                      383.71999999999997,
+                      28
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      -0.7071067811865476,
+                      0.7071067811865476
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x04-garden-pillar-sanctuary:facility-15-entry-leaf:fixed-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                  "domainId": "candidate-x04",
+                  "chunkId": "d12-x04-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      390,
+                      385.2,
+                      28
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x04-garden-pillar-sanctuary:facility-15-entry-leaf:moving-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+                  "domainId": "candidate-x04",
+                  "chunkId": "d12-x04-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      388.7,
+                      383.71999999999997,
+                      28
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      -0.7071067811865476,
+                      0.7071067811865476
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "chunkId": "d12-x05-hinge-v2-candidate",
+              "domainId": "candidate-x05",
+              "assetIds": [
+                "uw.alien.shared-r2.entry-leaf",
+                "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                "uw.space.d12-facility-hinge-v2.moving-hinge"
+              ],
+              "instances": [
+                {
+                  "instanceId": "alien/x05-silent-rift-antenna:facility-14-entry-leaf",
+                  "assetId": "uw.alien.shared-r2.entry-leaf",
+                  "domainId": "candidate-x05",
+                  "chunkId": "d12-x05-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      406.7,
+                      397.71999999999997,
+                      26
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      -0.7071067811865476,
+                      0.7071067811865476
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x05-silent-rift-antenna:facility-14-entry-leaf:fixed-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                  "domainId": "candidate-x05",
+                  "chunkId": "d12-x05-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      408,
+                      399.2,
+                      26
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x05-silent-rift-antenna:facility-14-entry-leaf:moving-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+                  "domainId": "candidate-x05",
+                  "chunkId": "d12-x05-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      406.7,
+                      397.71999999999997,
+                      26
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      -0.7071067811865476,
+                      0.7071067811865476
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "chunkId": "d12-x06-hinge-v2-candidate",
+              "domainId": "candidate-x06",
+              "assetIds": [
+                "uw.alien.shared-r2.entry-leaf",
+                "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                "uw.space.d12-facility-hinge-v2.moving-hinge"
+              ],
+              "instances": [
+                {
+                  "instanceId": "alien/x06-silent-crater-archive:facility-14-entry-leaf",
+                  "assetId": "uw.alien.shared-r2.entry-leaf",
+                  "domainId": "candidate-x06",
+                  "chunkId": "d12-x06-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      390.7,
+                      383.71999999999997,
+                      25
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      -0.7071067811865476,
+                      0.7071067811865476
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x06-silent-crater-archive:facility-14-entry-leaf:fixed-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.fixed-hinge",
+                  "domainId": "candidate-x06",
+                  "chunkId": "d12-x06-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      392,
+                      385.2,
+                      25
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                },
+                {
+                  "instanceId": "alien/x06-silent-crater-archive:facility-14-entry-leaf:moving-hinge",
+                  "assetId": "uw.space.d12-facility-hinge-v2.moving-hinge",
+                  "domainId": "candidate-x06",
+                  "chunkId": "d12-x06-hinge-v2-candidate",
+                  "transform": {
+                    "position": [
+                      390.7,
+                      383.71999999999997,
+                      25
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      -0.7071067811865476,
+                      0.7071067811865476
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "chunkId": "d19-x01-threshold-v2-candidate",
+              "domainId": "candidate-x01",
+              "assetIds": [
+                "uw.space.d19-threshold-v2.x01-expedition"
+              ],
+              "instances": [
+                {
+                  "instanceId": "d19-x01-expedition:threshold-v2",
+                  "assetId": "uw.space.d19-threshold-v2.x01-expedition",
+                  "domainId": "candidate-x01",
+                  "chunkId": "d19-x01-threshold-v2-candidate",
+                  "transform": {
+                    "position": [
+                      64,
+                      64,
+                      25.82
+                    ],
+                    "rotation": [
+                      0,
+                      0,
+                      0,
+                      1
+                    ],
+                    "scale": [
+                      1,
+                      1,
+                      1
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "ridgeDigest": "1d1a6970e326a368e434859d5a0f01f9d1d4c86795c97656cf0dbfbca5694b8c"
+    }
+  },
+  "verifiedCommands": [
+    "TSX_TSCONFIG_PATH=../window-c/tools/asset-pipeline/import-source/space-terrain-lab/tsconfig.json node --import tsx --test --test-reporter=dot tests/world-v4/space/d18-facility-combined.test.ts tests/world-v4/space/d18-x02-ridge-controller.test.ts",
+    "node --import tsx --test --test-reporter=dot tests/world-v4/sky/d06-original-tower-entry.test.ts tests/world-v4/space/d10-original-entry-chain.test.ts tests/world-v4/space/d12-facility-door-motion.test.ts tests/world-v4/space/d19-threshold-interlocks.test.ts tests/world-v4/space/d20-combat-equivalence.test.ts tests/world-v4/space/d22-combat-events.test.ts tests/world-v4/space/d22-mission-berth.test.ts tests/world-v4/space/d22-mission-session.test.ts tests/world-v4/space/d22-threshold-continuous-voyage.test.ts"
+  ],
+  "jointPassCounts": [
+    6,
+    12
+  ],
+  "holds": [
+    {
+      "owner": "AB/C",
+      "scope": "D02 old two-house rotated-tread full controller; six doors independently passed"
+    },
+    {
+      "owner": "total-control/C",
+      "scope": "X02 new independent walkway selection and source review; original ground-only failure preserved"
+    },
+    {
+      "owner": "AB",
+      "scope": "D23-D26 production host, explicit portal/frame scope, atomic V/S/P/N, pressure/occupancy, shared tick, actual input, rewards, dual visitor rollback"
+    },
+    {
+      "owner": "AB/Q2/total-control",
+      "scope": "D27 actual browser/GPU/PC/mobile and 64-player performance; no claim based on NullGraphicsDevice"
+    }
+  ],
+  "releaseReady": false
+}

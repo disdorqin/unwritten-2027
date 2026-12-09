@@ -1,0 +1,2457 @@
+{
+  "version": "R6-first-piece-offline-v1",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceHashes": {
+    "assets-source/world-v4/review-d6-pre/registry-candidate.json": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+    "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json": "add47db402a04535398e1c323a8bfa67d7d63b669351490eafb515a8de42a6a7",
+    "assets-source/world-v4/review-d6-pre/activities-candidate.json": "044de2a1ddacf3dcbe10efddf75220880f7239540a1a47f1dae0b942a4bb706e"
+  },
+  "domainReference": "sky",
+  "chunks": [
+    "main-island-r2-1-0-0",
+    "sky-v4-annex-0-0"
+  ],
+  "wholeChunks": true,
+  "atomicReplacementRequired": "full main island + functional annexes; this small fixture alone is not authorized to replace old city",
+  "basePlacements": [
+    "main-residential-bridge",
+    "main-terrain-1-0",
+    "annex-terrain-0-0"
+  ],
+  "houses": [
+    {
+      "id": "annex-house-25",
+      "body": "annex-house-25",
+      "allComponents": [
+        "annex-house-25",
+        "annex-house-25-door-0",
+        "annex-house-25-door-1",
+        "annex-house-25-door-10",
+        "annex-house-25-door-11",
+        "annex-house-25-door-2",
+        "annex-house-25-door-3",
+        "annex-house-25-door-4",
+        "annex-house-25-door-5",
+        "annex-house-25-door-6",
+        "annex-house-25-door-7",
+        "annex-house-25-door-8",
+        "annex-house-25-door-9",
+        "annex-house-25-f0-prop1",
+        "annex-house-25-f0-prop10",
+        "annex-house-25-f0-prop2",
+        "annex-house-25-f0-prop22",
+        "annex-house-25-f0-prop23",
+        "annex-house-25-f0-prop24",
+        "annex-house-25-f0-prop25",
+        "annex-house-25-f0-prop29",
+        "annex-house-25-f0-prop3",
+        "annex-house-25-f0-prop31",
+        "annex-house-25-f0-prop32",
+        "annex-house-25-f0-prop6",
+        "annex-house-25-f0-window10",
+        "annex-house-25-f0-window11",
+        "annex-house-25-f0-window12",
+        "annex-house-25-f0-window13",
+        "annex-house-25-f0-window14",
+        "annex-house-25-f0-window15",
+        "annex-house-25-f0-window16",
+        "annex-house-25-f0-window17",
+        "annex-house-25-f0-window18",
+        "annex-house-25-f0-window19",
+        "annex-house-25-f0-window7",
+        "annex-house-25-f0-window8",
+        "annex-house-25-f0-window9",
+        "annex-house-25-f1-prop0",
+        "annex-house-25-f1-prop1",
+        "annex-house-25-f1-prop12",
+        "annex-house-25-f1-prop13",
+        "annex-house-25-f1-prop16",
+        "annex-house-25-f1-prop17",
+        "annex-house-25-f1-prop18",
+        "annex-house-25-f1-prop22",
+        "annex-house-25-f1-prop5",
+        "annex-house-25-f1-prop6",
+        "annex-house-25-f1-window10",
+        "annex-house-25-f1-window11",
+        "annex-house-25-f1-window12",
+        "annex-house-25-f1-window13",
+        "annex-house-25-f1-window14",
+        "annex-house-25-f1-window15",
+        "annex-house-25-f1-window16",
+        "annex-house-25-f1-window17",
+        "annex-house-25-f1-window18",
+        "annex-house-25-f1-window19",
+        "annex-house-25-f1-window20",
+        "annex-house-25-f1-window21",
+        "annex-house-25-f1-window8",
+        "annex-house-25-f1-window9"
+      ],
+      "roomsByFloor": [
+        {
+          "level": 0,
+          "count": 7,
+          "sourceRef": "assets-source/world-v4/review-d-r5/housing/house-25/support.json#/floors/0/rooms"
+        },
+        {
+          "level": 1,
+          "count": 9,
+          "sourceRef": "assets-source/world-v4/review-d-r5/housing/house-25/support.json#/floors/1/rooms"
+        }
+      ],
+      "stairs": {
+        "sourceRef": "assets-source/world-v4/review-d-r5/housing/house-25/support.json#/stairs"
+      },
+      "portals": [
+        {
+          "level": 0,
+          "opening": 0,
+          "kind": "Doorway",
+          "rooms": [
+            1,
+            0
+          ],
+          "sourceA": [
+            -3.3370858269570984,
+            3.6035144753601775,
+            0
+          ],
+          "sourceB": [
+            -1.7903739461670174,
+            3.5026068055683837,
+            0
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 1,
+          "kind": "Door",
+          "rooms": [
+            1,
+            2
+          ],
+          "sourceA": [
+            4.206482206054687,
+            2.802387343787384,
+            0
+          ],
+          "sourceB": [
+            4.270066206054693,
+            3.776969243787384,
+            0
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-25-door-0",
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 2,
+          "kind": "Doorway",
+          "rooms": [
+            1,
+            3
+          ],
+          "sourceA": [
+            1.8106562060546878,
+            5.524877643787384,
+            0
+          ],
+          "sourceB": [
+            3.069246206054686,
+            5.442767643787384,
+            0
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 3,
+          "kind": "Door",
+          "rooms": [
+            3,
+            6
+          ],
+          "sourceA": [
+            5.151916206054693,
+            8.692696643787384,
+            0
+          ],
+          "sourceB": [
+            6.05824620605469,
+            8.633568143787384,
+            0
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-25-door-1",
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 4,
+          "kind": "Door",
+          "rooms": [
+            4,
+            5
+          ],
+          "sourceA": [
+            1.2190062060546865,
+            9.925413643787383,
+            0
+          ],
+          "sourceB": [
+            1.2784562060546847,
+            10.836660643787384,
+            0
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-25-door-2",
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 5,
+          "kind": "Door",
+          "rooms": [
+            5,
+            6
+          ],
+          "sourceA": [
+            2.3864362060546824,
+            10.181443643787384,
+            0
+          ],
+          "sourceB": [
+            2.4488602060546896,
+            11.138198643787383,
+            0
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-25-door-3",
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 6,
+          "kind": "Entrance",
+          "rooms": [
+            null,
+            1
+          ],
+          "sourceA": [
+            -0.6372637939453085,
+            0.04157464378738407,
+            0
+          ],
+          "sourceB": [
+            0.637260206054691,
+            -0.04157515621261598,
+            0
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-25-door-4",
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 7,
+          "kind": "Window",
+          "rooms": [
+            null,
+            1
+          ],
+          "sourceA": [
+            -2.7106437939453087,
+            0.17684251378738403,
+            0
+          ],
+          "sourceB": [
+            -1.5553437939453119,
+            0.10147034378738407,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 8,
+          "kind": "Window",
+          "rooms": [
+            null,
+            1
+          ],
+          "sourceA": [
+            2.4198862060546844,
+            -0.15787345621261595,
+            0
+          ],
+          "sourceB": [
+            3.5751862060546813,
+            -0.23324565621261595,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 9,
+          "kind": "Window",
+          "rooms": [
+            null,
+            2
+          ],
+          "sourceA": [
+            4.985146206054694,
+            -0.325231356212616,
+            0
+          ],
+          "sourceB": [
+            6.1404462060546905,
+            -0.400603556212616,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 10,
+          "kind": "Window",
+          "rooms": [
+            4,
+            null
+          ],
+          "sourceA": [
+            -1.9041537939453121,
+            12.538837643787383,
+            0
+          ],
+          "sourceB": [
+            -0.7488477939453162,
+            12.463465643787384,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 11,
+          "kind": "Window",
+          "rooms": [
+            6,
+            null
+          ],
+          "sourceA": [
+            3.226376206054681,
+            12.204121643787383,
+            0
+          ],
+          "sourceB": [
+            4.381686206054681,
+            12.128750143787384,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 12,
+          "kind": "Window",
+          "rooms": [
+            6,
+            null
+          ],
+          "sourceA": [
+            5.791641206054692,
+            12.036764643787384,
+            0
+          ],
+          "sourceB": [
+            6.94694620605469,
+            11.961391643787383,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 13,
+          "kind": "Window",
+          "rooms": [
+            null,
+            1
+          ],
+          "sourceA": [
+            -3.9401397939453062,
+            1.399425203787384,
+            0
+          ],
+          "sourceB": [
+            -3.8647687939453164,
+            2.554730643787384,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 14,
+          "kind": "Window",
+          "rooms": [
+            null,
+            0
+          ],
+          "sourceA": [
+            -3.6306377939453114,
+            6.1435306437873844,
+            0
+          ],
+          "sourceB": [
+            -3.591573793945315,
+            6.742257843787384,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 15,
+          "kind": "Window",
+          "rooms": [
+            null,
+            4
+          ],
+          "sourceA": [
+            -3.3574437939453077,
+            10.331059643787384,
+            0
+          ],
+          "sourceB": [
+            -3.282063793945312,
+            11.486364643787384,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 16,
+          "kind": "Window",
+          "rooms": [
+            2,
+            null
+          ],
+          "sourceA": [
+            7.518371206054681,
+            0.6518713837873841,
+            0
+          ],
+          "sourceB": [
+            7.593742206054685,
+            1.807176743787384,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 17,
+          "kind": "Window",
+          "rooms": [
+            2,
+            null
+          ],
+          "sourceA": [
+            7.664046206054692,
+            2.884779643787384,
+            0
+          ],
+          "sourceB": [
+            7.739416206054685,
+            4.040085643787384,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 18,
+          "kind": "Window",
+          "rooms": [
+            3,
+            null
+          ],
+          "sourceA": [
+            7.883041206054685,
+            6.241505943787384,
+            0
+          ],
+          "sourceB": [
+            7.958412206054689,
+            7.396810643787384,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 19,
+          "kind": "Window",
+          "rooms": [
+            6,
+            null
+          ],
+          "sourceA": [
+            8.101066206054682,
+            9.583505643787385,
+            0
+          ],
+          "sourceB": [
+            8.176446206054692,
+            10.738810643787383,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 0,
+          "kind": "Doorway",
+          "rooms": [
+            7,
+            8
+          ],
+          "sourceA": [
+            -2.9704961473176983,
+            9.222603496260541,
+            3
+          ],
+          "sourceB": [
+            -1.4237842665276172,
+            9.121695826468747,
+            3
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 1,
+          "kind": "Door",
+          "rooms": [
+            8,
+            9
+          ],
+          "sourceA": [
+            2.9705062060546936,
+            1.495664043787384,
+            3
+          ],
+          "sourceB": [
+            3.0295262060546833,
+            2.400335243787384,
+            3
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-25-door-5",
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 2,
+          "kind": "Door",
+          "rooms": [
+            8,
+            10
+          ],
+          "sourceA": [
+            3.112411206054688,
+            3.670770443787384,
+            3
+          ],
+          "sourceB": [
+            3.1750722060546934,
+            4.631275043787384,
+            3
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-25-door-6",
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 3,
+          "kind": "Door",
+          "rooms": [
+            8,
+            11
+          ],
+          "sourceA": [
+            3.2634762060546905,
+            5.986220643787384,
+            3
+          ],
+          "sourceB": [
+            3.3285662060546883,
+            6.9840146437873845,
+            3
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-25-door-7",
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 4,
+          "kind": "Door",
+          "rooms": [
+            8,
+            12
+          ],
+          "sourceA": [
+            3.4146122060546844,
+            8.302948643787385,
+            3
+          ],
+          "sourceB": [
+            3.474866206054685,
+            9.226585643787384,
+            3
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-25-door-8",
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 5,
+          "kind": "Door",
+          "rooms": [
+            8,
+            13
+          ],
+          "sourceA": [
+            3.549966206054691,
+            10.377566643787384,
+            3
+          ],
+          "sourceB": [
+            3.6091062060546903,
+            11.284133643787383,
+            3
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-25-door-9",
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 6,
+          "kind": "Door",
+          "rooms": [
+            14,
+            8
+          ],
+          "sourceA": [
+            0.6734062060546933,
+            1.562440693787384,
+            3
+          ],
+          "sourceB": [
+            0.7320062060546917,
+            2.4607067437873837,
+            3
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-25-door-10",
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 7,
+          "kind": "Door",
+          "rooms": [
+            8,
+            15
+          ],
+          "sourceA": [
+            -1.1218137939453072,
+            10.230596643787385,
+            3
+          ],
+          "sourceB": [
+            -0.21755979394531266,
+            10.171603643787384,
+            3
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-25-door-11",
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 8,
+          "kind": "Window",
+          "rooms": [
+            null,
+            14
+          ],
+          "sourceA": [
+            -2.7106437939453087,
+            0.17684251378738403,
+            3
+          ],
+          "sourceB": [
+            -1.5553437939453119,
+            0.10147034378738407,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 9,
+          "kind": "Window",
+          "rooms": [
+            null,
+            8
+          ],
+          "sourceA": [
+            1.137256206054687,
+            -0.074194456212616,
+            3
+          ],
+          "sourceB": [
+            2.292556206054684,
+            -0.14956658621261598,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 10,
+          "kind": "Window",
+          "rooms": [
+            null,
+            9
+          ],
+          "sourceA": [
+            4.985146206054694,
+            -0.325231356212616,
+            3
+          ],
+          "sourceB": [
+            6.1404462060546905,
+            -0.400603556212616,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 11,
+          "kind": "Window",
+          "rooms": [
+            15,
+            null
+          ],
+          "sourceA": [
+            -1.9041537939453121,
+            12.538837643787383,
+            3
+          ],
+          "sourceB": [
+            -0.7488477939453162,
+            12.463465643787384,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 12,
+          "kind": "Window",
+          "rooms": [
+            8,
+            null
+          ],
+          "sourceA": [
+            1.9437462060546835,
+            12.287800643787383,
+            3
+          ],
+          "sourceB": [
+            3.0990562060546836,
+            12.212429643787384,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 13,
+          "kind": "Window",
+          "rooms": [
+            13,
+            null
+          ],
+          "sourceA": [
+            5.791641206054692,
+            12.036764643787384,
+            3
+          ],
+          "sourceB": [
+            6.94694620605469,
+            11.961391643787383,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 14,
+          "kind": "Window",
+          "rooms": [
+            null,
+            14
+          ],
+          "sourceA": [
+            -3.9401397939453062,
+            1.399425203787384,
+            3
+          ],
+          "sourceB": [
+            -3.8647687939453164,
+            2.554730643787384,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 15,
+          "kind": "Window",
+          "rooms": [
+            null,
+            7
+          ],
+          "sourceA": [
+            -3.6306377939453114,
+            6.1435306437873844,
+            3
+          ],
+          "sourceB": [
+            -3.591573793945315,
+            6.742257843787384,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 16,
+          "kind": "Window",
+          "rooms": [
+            null,
+            15
+          ],
+          "sourceA": [
+            -3.322929793945306,
+            10.860055643787383,
+            3
+          ],
+          "sourceB": [
+            -3.2475587939453163,
+            12.015359643787384,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 17,
+          "kind": "Window",
+          "rooms": [
+            9,
+            null
+          ],
+          "sourceA": [
+            7.518371206054681,
+            0.6518713837873841,
+            3
+          ],
+          "sourceB": [
+            7.593742206054685,
+            1.807176743787384,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 18,
+          "kind": "Window",
+          "rooms": [
+            10,
+            null
+          ],
+          "sourceA": [
+            7.699746206054684,
+            3.431961343787384,
+            3
+          ],
+          "sourceB": [
+            7.77511620605469,
+            4.587266643787384,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 19,
+          "kind": "Window",
+          "rooms": [
+            11,
+            null
+          ],
+          "sourceA": [
+            7.846382206054685,
+            5.679596643787384,
+            3
+          ],
+          "sourceB": [
+            7.921756206054681,
+            6.834902643787384,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 20,
+          "kind": "Window",
+          "rooms": [
+            12,
+            null
+          ],
+          "sourceA": [
+            7.993011206054689,
+            7.927234043787384,
+            3
+          ],
+          "sourceB": [
+            8.068386206054683,
+            9.082538643787384,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 21,
+          "kind": "Window",
+          "rooms": [
+            13,
+            null
+          ],
+          "sourceA": [
+            8.135582206054693,
+            10.112501643787384,
+            3
+          ],
+          "sourceB": [
+            8.21095620605469,
+            11.267805643787383,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        }
+      ],
+      "doors": [
+        {
+          "instanceId": "annex-house-25-door-0",
+          "level": 0,
+          "opening": 1,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-25-door-1",
+          "level": 0,
+          "opening": 3,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-25-door-2",
+          "level": 0,
+          "opening": 4,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-25-door-3",
+          "level": 0,
+          "opening": 5,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-25-door-4",
+          "level": 0,
+          "opening": 6,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-25-door-5",
+          "level": 1,
+          "opening": 1,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-25-door-6",
+          "level": 1,
+          "opening": 2,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-25-door-7",
+          "level": 1,
+          "opening": 3,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-25-door-8",
+          "level": 1,
+          "opening": 4,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-25-door-9",
+          "level": 1,
+          "opening": 5,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-25-door-10",
+          "level": 1,
+          "opening": 6,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-25-door-11",
+          "level": 1,
+          "opening": 7,
+          "enabled": false
+        }
+      ],
+      "supportSource": "assets-source/world-v4/review-d-r5/housing/house-25/support.json",
+      "prewarm": "whole original house shell, furniture, windows, closed leaves and exact S; source room metadata does not yet authorize streaming or travel"
+    },
+    {
+      "id": "annex-house-89",
+      "body": "annex-house-89",
+      "allComponents": [
+        "annex-house-89",
+        "annex-house-89-door-0",
+        "annex-house-89-door-1",
+        "annex-house-89-door-2",
+        "annex-house-89-door-3",
+        "annex-house-89-door-4",
+        "annex-house-89-door-5",
+        "annex-house-89-f0-prop0",
+        "annex-house-89-f0-prop1",
+        "annex-house-89-f0-prop11",
+        "annex-house-89-f0-prop12",
+        "annex-house-89-f0-prop16",
+        "annex-house-89-f0-prop17",
+        "annex-house-89-f0-prop18",
+        "annex-house-89-f0-prop2",
+        "annex-house-89-f0-prop3",
+        "annex-house-89-f0-prop4",
+        "annex-house-89-f0-prop5",
+        "annex-house-89-f0-prop8",
+        "annex-house-89-f0-window10",
+        "annex-house-89-f0-window11",
+        "annex-house-89-f0-window12",
+        "annex-house-89-f0-window13",
+        "annex-house-89-f0-window14",
+        "annex-house-89-f0-window15",
+        "annex-house-89-f0-window4",
+        "annex-house-89-f0-window5",
+        "annex-house-89-f0-window6",
+        "annex-house-89-f0-window7",
+        "annex-house-89-f0-window8",
+        "annex-house-89-f0-window9",
+        "annex-house-89-f1-prop0",
+        "annex-house-89-f1-prop11",
+        "annex-house-89-f1-prop6",
+        "annex-house-89-f1-window10",
+        "annex-house-89-f1-window11",
+        "annex-house-89-f1-window12",
+        "annex-house-89-f1-window13",
+        "annex-house-89-f1-window14",
+        "annex-house-89-f1-window15",
+        "annex-house-89-f1-window16",
+        "annex-house-89-f1-window4",
+        "annex-house-89-f1-window5",
+        "annex-house-89-f1-window6",
+        "annex-house-89-f1-window7",
+        "annex-house-89-f1-window8",
+        "annex-house-89-f1-window9"
+      ],
+      "roomsByFloor": [
+        {
+          "level": 0,
+          "count": 4,
+          "sourceRef": "assets-source/world-v4/review-d-r5/housing/house-89/support.json#/floors/0/rooms"
+        },
+        {
+          "level": 1,
+          "count": 5,
+          "sourceRef": "assets-source/world-v4/review-d-r5/housing/house-89/support.json#/floors/1/rooms"
+        }
+      ],
+      "stairs": {
+        "sourceRef": "assets-source/world-v4/review-d-r5/housing/house-89/support.json#/stairs"
+      },
+      "portals": [
+        {
+          "level": 0,
+          "opening": 0,
+          "kind": "Doorway",
+          "rooms": [
+            0,
+            3
+          ],
+          "sourceA": [
+            4.944198687844465,
+            1.9488852839520796,
+            0
+          ],
+          "sourceB": [
+            6.463405608251533,
+            2.256310613076524,
+            0
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 1,
+          "kind": "Door",
+          "rooms": [
+            1,
+            2
+          ],
+          "sourceA": [
+            1.1745688208007792,
+            6.265861684570311,
+            0
+          ],
+          "sourceB": [
+            1.3633158208007785,
+            5.333136684570306,
+            0
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-89-door-0",
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 2,
+          "kind": "Door",
+          "rooms": [
+            2,
+            3
+          ],
+          "sourceA": [
+            2.455814820800782,
+            3.7118166845703087,
+            0
+          ],
+          "sourceB": [
+            3.4029428208007815,
+            3.9034806845703116,
+            0
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-89-door-1",
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 3,
+          "kind": "Entrance",
+          "rooms": [
+            null,
+            3
+          ],
+          "sourceA": [
+            -0.1181981791992186,
+            0.5841166845703185,
+            0
+          ],
+          "sourceB": [
+            0.11820182080078467,
+            -0.5841033154296866,
+            0
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-89-door-2",
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 4,
+          "kind": "Window",
+          "rooms": [
+            null,
+            1
+          ],
+          "sourceA": [
+            -1.218666179199218,
+            6.0222566845703085,
+            0
+          ],
+          "sourceB": [
+            -1.1194951791992196,
+            5.532186684570306,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 5,
+          "kind": "Window",
+          "rooms": [
+            null,
+            3
+          ],
+          "sourceA": [
+            -0.5406681791992156,
+            2.6718266845703056,
+            0
+          ],
+          "sourceB": [
+            -0.20349117919921866,
+            1.0055966845703068,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 6,
+          "kind": "Window",
+          "rooms": [
+            0,
+            null
+          ],
+          "sourceA": [
+            8.59337282080078,
+            5.815131684570318,
+            0
+          ],
+          "sourceB": [
+            8.71237582080078,
+            5.227050684570315,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 7,
+          "kind": "Window",
+          "rooms": [
+            3,
+            null
+          ],
+          "sourceA": [
+            9.431014820800783,
+            1.6757566845703167,
+            0
+          ],
+          "sourceB": [
+            9.61944182080078,
+            0.7446266845703065,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 8,
+          "kind": "Window",
+          "rooms": [
+            null,
+            1
+          ],
+          "sourceA": [
+            -0.13692517919921698,
+            7.720116684570314,
+            0
+          ],
+          "sourceB": [
+            0.3531458208007834,
+            7.819282684570311,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 9,
+          "kind": "Window",
+          "rooms": [
+            null,
+            2
+          ],
+          "sourceA": [
+            1.6949488208007821,
+            8.09081268457031,
+            0
+          ],
+          "sourceB": [
+            2.626078820800778,
+            8.279236684570307,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 10,
+          "kind": "Window",
+          "rooms": [
+            null,
+            2
+          ],
+          "sourceA": [
+            3.747352820800778,
+            8.50614168457031,
+            0
+          ],
+          "sourceB": [
+            4.6784858208007805,
+            8.694566684570319,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 11,
+          "kind": "Window",
+          "rooms": [
+            null,
+            2
+          ],
+          "sourceA": [
+            5.799758820800783,
+            8.92146668457032,
+            0
+          ],
+          "sourceB": [
+            6.730888820800779,
+            9.109886684570313,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 12,
+          "kind": "Window",
+          "rooms": [
+            3,
+            null
+          ],
+          "sourceA": [
+            1.6252588208007808,
+            -2.122463315429684,
+            0
+          ],
+          "sourceB": [
+            2.556392820800781,
+            -1.9340433154296903,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 13,
+          "kind": "Window",
+          "rooms": [
+            3,
+            null
+          ],
+          "sourceA": [
+            3.677665820800783,
+            -1.7071433154296898,
+            0
+          ],
+          "sourceB": [
+            4.608794820800782,
+            -1.518723315429682,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 14,
+          "kind": "Window",
+          "rooms": [
+            3,
+            null
+          ],
+          "sourceA": [
+            5.730068820800781,
+            -1.2918133154296925,
+            0
+          ],
+          "sourceB": [
+            6.661201820800784,
+            -1.1033933154296847,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 0,
+          "opening": 15,
+          "kind": "Window",
+          "rooms": [
+            3,
+            null
+          ],
+          "sourceA": [
+            7.782474820800779,
+            -0.8764933154296841,
+            0
+          ],
+          "sourceB": [
+            8.713603820800785,
+            -0.6880733154296905,
+            0
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 0,
+          "kind": "Doorway",
+          "rooms": [
+            5,
+            4
+          ],
+          "sourceA": [
+            3.8426894811960115,
+            7.392190555454563,
+            3
+          ],
+          "sourceB": [
+            5.3618964354777265,
+            7.699615717180268,
+            3
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 1,
+          "kind": "Door",
+          "rooms": [
+            5,
+            6
+          ],
+          "sourceA": [
+            -0.06248117919921725,
+            4.3354566845703175,
+            3
+          ],
+          "sourceB": [
+            0.8310488208007811,
+            4.516276684570315,
+            3
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-89-door-3",
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 2,
+          "kind": "Door",
+          "rooms": [
+            6,
+            8
+          ],
+          "sourceA": [
+            2.346263820800779,
+            0.4757266845703185,
+            3
+          ],
+          "sourceB": [
+            2.539158820800779,
+            -0.47748331542969424,
+            3
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-89-door-4",
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 3,
+          "kind": "Door",
+          "rooms": [
+            7,
+            8
+          ],
+          "sourceA": [
+            3.027838820800781,
+            1.5610866845703129,
+            3
+          ],
+          "sourceB": [
+            3.9251188208007832,
+            1.7426606845703105,
+            3
+          ],
+          "travelGeometryOnly": true,
+          "visibility": true,
+          "dynamic": true,
+          "leaf": "annex-house-89-door-5",
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 4,
+          "kind": "Window",
+          "rooms": [
+            null,
+            5
+          ],
+          "sourceA": [
+            -1.2632911791992214,
+            6.242786684570319,
+            3
+          ],
+          "sourceB": [
+            -1.0748671791992166,
+            5.311660684570313,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 5,
+          "kind": "Window",
+          "rooms": [
+            null,
+            6
+          ],
+          "sourceA": [
+            -0.3909381791992175,
+            1.9318926845703146,
+            3
+          ],
+          "sourceB": [
+            -0.20251417919921977,
+            1.0007666845703085,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 6,
+          "kind": "Window",
+          "rooms": [
+            null,
+            6
+          ],
+          "sourceA": [
+            0.04523882080078323,
+            -0.22355331542968315,
+            3
+          ],
+          "sourceB": [
+            0.23366582080078047,
+            -1.1546833154296934,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 7,
+          "kind": "Window",
+          "rooms": [
+            4,
+            null
+          ],
+          "sourceA": [
+            8.59337282080078,
+            5.815131684570318,
+            3
+          ],
+          "sourceB": [
+            8.71237582080078,
+            5.227050684570315,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 8,
+          "kind": "Window",
+          "rooms": [
+            8,
+            null
+          ],
+          "sourceA": [
+            9.431014820800783,
+            1.6757566845703167,
+            3
+          ],
+          "sourceB": [
+            9.61944182080078,
+            0.7446266845703065,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 9,
+          "kind": "Window",
+          "rooms": [
+            null,
+            5
+          ],
+          "sourceA": [
+            -0.3574561791992181,
+            7.675491684570318,
+            3
+          ],
+          "sourceB": [
+            0.5736788208007795,
+            7.863916684570313,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 10,
+          "kind": "Window",
+          "rooms": [
+            null,
+            5
+          ],
+          "sourceA": [
+            1.6949488208007821,
+            8.09081268457031,
+            3
+          ],
+          "sourceB": [
+            2.626078820800778,
+            8.279236684570307,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 11,
+          "kind": "Window",
+          "rooms": [
+            null,
+            5
+          ],
+          "sourceA": [
+            3.747352820800778,
+            8.50614168457031,
+            3
+          ],
+          "sourceB": [
+            4.6784858208007805,
+            8.694566684570319,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 12,
+          "kind": "Window",
+          "rooms": [
+            null,
+            5
+          ],
+          "sourceA": [
+            5.799758820800783,
+            8.92146668457032,
+            3
+          ],
+          "sourceB": [
+            6.730888820800779,
+            9.109886684570313,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 13,
+          "kind": "Window",
+          "rooms": [
+            6,
+            null
+          ],
+          "sourceA": [
+            1.2454568208007828,
+            -2.1993233154296945,
+            3
+          ],
+          "sourceB": [
+            2.176588820800781,
+            -2.0109033154296867,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 14,
+          "kind": "Window",
+          "rooms": [
+            8,
+            null
+          ],
+          "sourceA": [
+            3.677665820800783,
+            -1.7071433154296898,
+            3
+          ],
+          "sourceB": [
+            4.608794820800782,
+            -1.518723315429682,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 15,
+          "kind": "Window",
+          "rooms": [
+            8,
+            null
+          ],
+          "sourceA": [
+            5.730068820800781,
+            -1.2918133154296925,
+            3
+          ],
+          "sourceB": [
+            6.661201820800784,
+            -1.1033933154296847,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        },
+        {
+          "level": 1,
+          "opening": 16,
+          "kind": "Window",
+          "rooms": [
+            8,
+            null
+          ],
+          "sourceA": [
+            7.782474820800779,
+            -0.8764933154296841,
+            3
+          ],
+          "sourceB": [
+            8.713603820800785,
+            -0.6880733154296905,
+            3
+          ],
+          "travelGeometryOnly": false,
+          "visibility": true,
+          "dynamic": false,
+          "leaf": null,
+          "enabled": false
+        }
+      ],
+      "doors": [
+        {
+          "instanceId": "annex-house-89-door-0",
+          "level": 0,
+          "opening": 1,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-89-door-1",
+          "level": 0,
+          "opening": 2,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-89-door-2",
+          "level": 0,
+          "opening": 3,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-89-door-3",
+          "level": 1,
+          "opening": 1,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-89-door-4",
+          "level": 1,
+          "opening": 2,
+          "enabled": false
+        },
+        {
+          "instanceId": "annex-house-89-door-5",
+          "level": 1,
+          "opening": 3,
+          "enabled": false
+        }
+      ],
+      "supportSource": "assets-source/world-v4/review-d-r5/housing/house-89/support.json",
+      "prewarm": "whole original house shell, furniture, windows, closed leaves and exact S; source room metadata does not yet authorize streaming or travel"
+    }
+  ],
+  "resourceClosure": {
+    "placementIds": [
+      "annex-house-25",
+      "annex-house-25-door-0",
+      "annex-house-25-door-1",
+      "annex-house-25-door-10",
+      "annex-house-25-door-11",
+      "annex-house-25-door-2",
+      "annex-house-25-door-3",
+      "annex-house-25-door-4",
+      "annex-house-25-door-5",
+      "annex-house-25-door-6",
+      "annex-house-25-door-7",
+      "annex-house-25-door-8",
+      "annex-house-25-door-9",
+      "annex-house-25-f0-prop1",
+      "annex-house-25-f0-prop10",
+      "annex-house-25-f0-prop2",
+      "annex-house-25-f0-prop22",
+      "annex-house-25-f0-prop23",
+      "annex-house-25-f0-prop24",
+      "annex-house-25-f0-prop25",
+      "annex-house-25-f0-prop29",
+      "annex-house-25-f0-prop3",
+      "annex-house-25-f0-prop31",
+      "annex-house-25-f0-prop32",
+      "annex-house-25-f0-prop6",
+      "annex-house-25-f0-window10",
+      "annex-house-25-f0-window11",
+      "annex-house-25-f0-window12",
+      "annex-house-25-f0-window13",
+      "annex-house-25-f0-window14",
+      "annex-house-25-f0-window15",
+      "annex-house-25-f0-window16",
+      "annex-house-25-f0-window17",
+      "annex-house-25-f0-window18",
+      "annex-house-25-f0-window19",
+      "annex-house-25-f0-window7",
+      "annex-house-25-f0-window8",
+      "annex-house-25-f0-window9",
+      "annex-house-25-f1-prop0",
+      "annex-house-25-f1-prop1",
+      "annex-house-25-f1-prop12",
+      "annex-house-25-f1-prop13",
+      "annex-house-25-f1-prop16",
+      "annex-house-25-f1-prop17",
+      "annex-house-25-f1-prop18",
+      "annex-house-25-f1-prop22",
+      "annex-house-25-f1-prop5",
+      "annex-house-25-f1-prop6",
+      "annex-house-25-f1-window10",
+      "annex-house-25-f1-window11",
+      "annex-house-25-f1-window12",
+      "annex-house-25-f1-window13",
+      "annex-house-25-f1-window14",
+      "annex-house-25-f1-window15",
+      "annex-house-25-f1-window16",
+      "annex-house-25-f1-window17",
+      "annex-house-25-f1-window18",
+      "annex-house-25-f1-window19",
+      "annex-house-25-f1-window20",
+      "annex-house-25-f1-window21",
+      "annex-house-25-f1-window8",
+      "annex-house-25-f1-window9",
+      "annex-house-89",
+      "annex-house-89-door-0",
+      "annex-house-89-door-1",
+      "annex-house-89-door-2",
+      "annex-house-89-door-3",
+      "annex-house-89-door-4",
+      "annex-house-89-door-5",
+      "annex-house-89-f0-prop0",
+      "annex-house-89-f0-prop1",
+      "annex-house-89-f0-prop11",
+      "annex-house-89-f0-prop12",
+      "annex-house-89-f0-prop16",
+      "annex-house-89-f0-prop17",
+      "annex-house-89-f0-prop18",
+      "annex-house-89-f0-prop2",
+      "annex-house-89-f0-prop3",
+      "annex-house-89-f0-prop4",
+      "annex-house-89-f0-prop5",
+      "annex-house-89-f0-prop8",
+      "annex-house-89-f0-window10",
+      "annex-house-89-f0-window11",
+      "annex-house-89-f0-window12",
+      "annex-house-89-f0-window13",
+      "annex-house-89-f0-window14",
+      "annex-house-89-f0-window15",
+      "annex-house-89-f0-window4",
+      "annex-house-89-f0-window5",
+      "annex-house-89-f0-window6",
+      "annex-house-89-f0-window7",
+      "annex-house-89-f0-window8",
+      "annex-house-89-f0-window9",
+      "annex-house-89-f1-prop0",
+      "annex-house-89-f1-prop11",
+      "annex-house-89-f1-prop6",
+      "annex-house-89-f1-window10",
+      "annex-house-89-f1-window11",
+      "annex-house-89-f1-window12",
+      "annex-house-89-f1-window13",
+      "annex-house-89-f1-window14",
+      "annex-house-89-f1-window15",
+      "annex-house-89-f1-window16",
+      "annex-house-89-f1-window4",
+      "annex-house-89-f1-window5",
+      "annex-house-89-f1-window6",
+      "annex-house-89-f1-window7",
+      "annex-house-89-f1-window8",
+      "annex-house-89-f1-window9",
+      "annex-terrain-0-0",
+      "main-residential-bridge",
+      "main-terrain-1-0"
+    ],
+    "assetIds": [
+      "uw.sky.annex.bridge64",
+      "uw.sky.annex.terrain-0-0",
+      "uw.sky.dwelling.25.d-r5-aligned",
+      "uw.sky.dwelling.25.door-0",
+      "uw.sky.dwelling.25.door-1",
+      "uw.sky.dwelling.25.door-10",
+      "uw.sky.dwelling.25.door-11",
+      "uw.sky.dwelling.25.door-2",
+      "uw.sky.dwelling.25.door-3",
+      "uw.sky.dwelling.25.door-4",
+      "uw.sky.dwelling.25.door-5",
+      "uw.sky.dwelling.25.door-6",
+      "uw.sky.dwelling.25.door-7",
+      "uw.sky.dwelling.25.door-8",
+      "uw.sky.dwelling.25.door-9",
+      "uw.sky.dwelling.89.d-r5-aligned",
+      "uw.sky.dwelling.89.door-0",
+      "uw.sky.dwelling.89.door-1",
+      "uw.sky.dwelling.89.door-2",
+      "uw.sky.dwelling.89.door-3",
+      "uw.sky.dwelling.89.door-4",
+      "uw.sky.dwelling.89.door-5",
+      "uw.sky.ircss.casement01",
+      "uw.sky.main-island-r2.main-terrain-1-0",
+      "uw.sky.vki.barrel",
+      "uw.sky.vki.bed_box",
+      "uw.sky.vki.chest",
+      "uw.sky.vki.crate",
+      "uw.sky.vki.form_150",
+      "uw.sky.vki.table_small"
+    ],
+    "visualUris": [
+      "/models/world-v4/sky/functional-islands-v1/bridge-lod0.glb",
+      "/models/world-v4/sky/main-island-r2/main-terrain-1-0-lod0.glb",
+      "/models/world-v4/sky/residential-island-main-link-v2/terrain-0-0.glb",
+      "/models/world-v4/sky/three-source-v1/house-25/d-r5-aligned/static.glb",
+      "/models/world-v4/sky/three-source-v1/house-25/door-0.glb",
+      "/models/world-v4/sky/three-source-v1/house-25/door-1.glb",
+      "/models/world-v4/sky/three-source-v1/house-25/door-10.glb",
+      "/models/world-v4/sky/three-source-v1/house-25/door-11.glb",
+      "/models/world-v4/sky/three-source-v1/house-25/door-2.glb",
+      "/models/world-v4/sky/three-source-v1/house-25/door-3.glb",
+      "/models/world-v4/sky/three-source-v1/house-25/door-4.glb",
+      "/models/world-v4/sky/three-source-v1/house-25/door-5.glb",
+      "/models/world-v4/sky/three-source-v1/house-25/door-6.glb",
+      "/models/world-v4/sky/three-source-v1/house-25/door-7.glb",
+      "/models/world-v4/sky/three-source-v1/house-25/door-8.glb",
+      "/models/world-v4/sky/three-source-v1/house-25/door-9.glb",
+      "/models/world-v4/sky/three-source-v1/house-89/d-r5-aligned/static.glb",
+      "/models/world-v4/sky/three-source-v1/house-89/door-0.glb",
+      "/models/world-v4/sky/three-source-v1/house-89/door-1.glb",
+      "/models/world-v4/sky/three-source-v1/house-89/door-2.glb",
+      "/models/world-v4/sky/three-source-v1/house-89/door-3.glb",
+      "/models/world-v4/sky/three-source-v1/house-89/door-4.glb",
+      "/models/world-v4/sky/three-source-v1/house-89/door-5.glb",
+      "/models/world-v4/sky/three-source-v1/parts/casement_01.glb",
+      "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Barrel.glb",
+      "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Bed_Box.glb",
+      "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Chest.glb",
+      "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Crate.glb",
+      "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Form_150.glb",
+      "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Table_Small.glb"
+    ],
+    "supportReferences": [
+      "assets-source/world-v4/review-d-r5/housing/house-25/support.json",
+      "assets-source/world-v4/review-d-r5/housing/house-89/support.json",
+      "assets-source/world-v4/sky/functional-islands-v1/bridge-support.json",
+      "assets-source/world-v4/sky/main-island-r2/main-terrain-1-0.support.json",
+      "assets-source/world-v4/sky/residential-island-main-link-v2/terrain-0-0-support.json",
+      "assets-source/world-v4/sky/three-source-v1/house-25/door-0.json",
+      "assets-source/world-v4/sky/three-source-v1/house-25/door-1.json",
+      "assets-source/world-v4/sky/three-source-v1/house-25/door-10.json",
+      "assets-source/world-v4/sky/three-source-v1/house-25/door-11.json",
+      "assets-source/world-v4/sky/three-source-v1/house-25/door-2.json",
+      "assets-source/world-v4/sky/three-source-v1/house-25/door-3.json",
+      "assets-source/world-v4/sky/three-source-v1/house-25/door-4.json",
+      "assets-source/world-v4/sky/three-source-v1/house-25/door-5.json",
+      "assets-source/world-v4/sky/three-source-v1/house-25/door-6.json",
+      "assets-source/world-v4/sky/three-source-v1/house-25/door-7.json",
+      "assets-source/world-v4/sky/three-source-v1/house-25/door-8.json",
+      "assets-source/world-v4/sky/three-source-v1/house-25/door-9.json",
+      "assets-source/world-v4/sky/three-source-v1/house-89/door-0.json",
+      "assets-source/world-v4/sky/three-source-v1/house-89/door-1.json",
+      "assets-source/world-v4/sky/three-source-v1/house-89/door-2.json",
+      "assets-source/world-v4/sky/three-source-v1/house-89/door-3.json",
+      "assets-source/world-v4/sky/three-source-v1/house-89/door-4.json",
+      "assets-source/world-v4/sky/three-source-v1/house-89/door-5.json",
+      "assets-source/world-v4/sky/three-source-v1/parts/casement_01.json",
+      "assets-source/world-v4/sky/three-source-v1/props/Barrel.json",
+      "assets-source/world-v4/sky/three-source-v1/props/Bed_Box.json",
+      "assets-source/world-v4/sky/three-source-v1/props/Chest.json",
+      "assets-source/world-v4/sky/three-source-v1/props/Crate.json",
+      "assets-source/world-v4/sky/three-source-v1/props/Form_150.json",
+      "assets-source/world-v4/sky/three-source-v1/props/Table_Small.json"
+    ],
+    "visualBytes": 8722544,
+    "supportBytes": 189860,
+    "closedDynamicIds": [
+      "annex-house-25-door-0",
+      "annex-house-25-door-1",
+      "annex-house-25-door-10",
+      "annex-house-25-door-11",
+      "annex-house-25-door-2",
+      "annex-house-25-door-3",
+      "annex-house-25-door-4",
+      "annex-house-25-door-5",
+      "annex-house-25-door-6",
+      "annex-house-25-door-7",
+      "annex-house-25-door-8",
+      "annex-house-25-door-9",
+      "annex-house-89-door-0",
+      "annex-house-89-door-1",
+      "annex-house-89-door-2",
+      "annex-house-89-door-3",
+      "annex-house-89-door-4",
+      "annex-house-89-door-5"
+    ],
+    "mountAllowed": false
+  },
+  "coordinateRoundtrip": [
+    {
+      "world": [
+        101,
+        32,
+        750
+      ],
+      "local": {
+        "east": 421,
+        "north": 302,
+        "height": 0
+      }
+    },
+    {
+      "world": [
+        120,
+        32,
+        750
+      ],
+      "local": {
+        "east": 440,
+        "north": 302,
+        "height": 0
+      }
+    },
+    {
+      "world": [
+        128,
+        32,
+        750
+      ],
+      "local": {
+        "east": 448,
+        "north": 302,
+        "height": 0
+      }
+    },
+    {
+      "world": [
+        131.6,
+        32,
+        750
+      ],
+      "local": {
+        "east": 451.6,
+        "north": 302,
+        "height": 0
+      }
+    },
+    {
+      "world": [
+        131.6,
+        60,
+        750
+      ],
+      "local": {
+        "east": 451.6,
+        "north": 330,
+        "height": 0
+      }
+    },
+    {
+      "world": [
+        144,
+        50,
+        750
+      ],
+      "local": {
+        "east": 464,
+        "north": 320,
+        "height": 0
+      }
+    },
+    {
+      "world": [
+        176,
+        50,
+        750
+      ],
+      "local": {
+        "east": 496,
+        "north": 320,
+        "height": 0
+      }
+    }
+  ],
+  "routeWaypointsGeometryOnly": [
+    [
+      101,
+      32,
+      750
+    ],
+    [
+      120,
+      32,
+      750
+    ],
+    [
+      128,
+      32,
+      750
+    ],
+    [
+      131.6,
+      32,
+      750
+    ],
+    [
+      131.6,
+      60,
+      750
+    ]
+  ],
+  "houseThresholdsGeometryOnly": [
+    [
+      144,
+      50,
+      750
+    ],
+    [
+      176,
+      50,
+      750
+    ]
+  ],
+  "unmountedBoundaryPolicy": "all omitted neighbor seams incl annex E192/N64 and main tile west/north/south remain fail-closed; no new collision wall or traversal claim; bridge only inside offline fixture",
+  "entry": "original sky transfer only; no new starport or registration"
+}

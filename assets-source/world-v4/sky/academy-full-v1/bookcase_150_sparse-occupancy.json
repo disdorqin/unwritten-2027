@@ -1,0 +1,17 @@
+{
+  "kind": "conservative-furniture-box",
+  "boundsENH": {
+    "min": [
+      -0.7149999737739563,
+      -0.20000000298023224,
+      0.0
+    ],
+    "max": [
+      0.7149999737739563,
+      0.18000000715255737,
+      2.0
+    ]
+  },
+  "source": "src/interior/vki_props_library.py",
+  "material": "actual UV and project-authored palette atlas"
+}

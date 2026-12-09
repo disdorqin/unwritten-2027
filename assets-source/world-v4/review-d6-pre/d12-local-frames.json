@@ -1,0 +1,333 @@
+{
+  "rows": [
+    {
+      "candidateDomain": "candidate-x01",
+      "frame": {
+        "id": "candidate-x01/frame-local-v1",
+        "width": 512,
+        "depth": 512,
+        "height": 48,
+        "origin": {
+          "east": 0,
+          "north": 0,
+          "height": -1
+        },
+        "scale": {
+          "east": 1,
+          "north": 1,
+          "height": 1
+        }
+      },
+      "routeAndPoiCoordinateSamples": 2590,
+      "oldDomain": "alien-red-landing",
+      "oldOrigin": {
+        "east": 0,
+        "north": 0,
+        "height": 0
+      },
+      "oldEntry": [
+        64,
+        64,
+        88.24602508544922
+      ],
+      "oldReturn": [
+        80,
+        64,
+        88.24602508544922
+      ],
+      "newLanding": [
+        64,
+        64,
+        22.07
+      ],
+      "newReturnCandidate": [
+        64,
+        64,
+        22.07
+      ],
+      "newSurveyStripEnd": [
+        80,
+        64,
+        22
+      ],
+      "heightDifferenceM": 66.24602508544922,
+      "portalAuthority": null,
+      "frameGenerationAuthority": null
+    },
+    {
+      "candidateDomain": "candidate-x02",
+      "frame": {
+        "id": "candidate-x02/frame-local-v1",
+        "width": 512,
+        "depth": 512,
+        "height": 49,
+        "origin": {
+          "east": 0,
+          "north": 0,
+          "height": -1
+        },
+        "scale": {
+          "east": 1,
+          "north": 1,
+          "height": 1
+        }
+      },
+      "routeAndPoiCoordinateSamples": 2656,
+      "oldDomain": "alien-red-quarry",
+      "oldOrigin": {
+        "east": 1024,
+        "north": 1024,
+        "height": 0
+      },
+      "oldEntry": [
+        64,
+        64,
+        75.8570556640625
+      ],
+      "oldReturn": [
+        80,
+        64,
+        72.24725341796875
+      ],
+      "newLanding": [
+        64,
+        64,
+        31.07
+      ],
+      "newReturnCandidate": [
+        64,
+        64,
+        31.07
+      ],
+      "newSurveyStripEnd": [
+        80,
+        64,
+        31
+      ],
+      "heightDifferenceM": 41.24725341796875,
+      "portalAuthority": null,
+      "frameGenerationAuthority": null
+    },
+    {
+      "candidateDomain": "candidate-x03",
+      "frame": {
+        "id": "candidate-x03/frame-local-v1",
+        "width": 512,
+        "depth": 512,
+        "height": 34,
+        "origin": {
+          "east": 0,
+          "north": 0,
+          "height": -1
+        },
+        "scale": {
+          "east": 1,
+          "north": 1,
+          "height": 1
+        }
+      },
+      "routeAndPoiCoordinateSamples": 3585,
+      "oldDomain": "alien-garden-dome",
+      "oldOrigin": {
+        "east": 0,
+        "north": 0,
+        "height": 0
+      },
+      "oldEntry": [
+        64,
+        64,
+        42.52898406982422
+      ],
+      "oldReturn": [
+        80,
+        64,
+        42.352787017822266
+      ],
+      "newLanding": [
+        64,
+        64,
+        21.07
+      ],
+      "newReturnCandidate": [
+        64,
+        64,
+        21.07
+      ],
+      "newSurveyStripEnd": [
+        80,
+        64,
+        21
+      ],
+      "heightDifferenceM": 21.352787017822266,
+      "portalAuthority": null,
+      "frameGenerationAuthority": null
+    },
+    {
+      "candidateDomain": "candidate-x04",
+      "frame": {
+        "id": "candidate-x04/frame-local-v1",
+        "width": 512,
+        "depth": 512,
+        "height": 59,
+        "origin": {
+          "east": 0,
+          "north": 0,
+          "height": -1
+        },
+        "scale": {
+          "east": 1,
+          "north": 1,
+          "height": 1
+        }
+      },
+      "routeAndPoiCoordinateSamples": 3773,
+      "oldDomain": "alien-garden-isles",
+      "oldOrigin": {
+        "east": 768,
+        "north": 768,
+        "height": 0
+      },
+      "oldEntry": [
+        64,
+        64,
+        57.8808708190918
+      ],
+      "oldReturn": [
+        80,
+        64,
+        57.13731384277344
+      ],
+      "newLanding": [
+        64,
+        64,
+        28.07
+      ],
+      "newReturnCandidate": [
+        64,
+        64,
+        28.07
+      ],
+      "newSurveyStripEnd": [
+        80,
+        64,
+        28
+      ],
+      "heightDifferenceM": 29.137313842773438,
+      "portalAuthority": null,
+      "frameGenerationAuthority": null
+    },
+    {
+      "candidateDomain": "candidate-x05",
+      "frame": {
+        "id": "candidate-x05/frame-local-v1",
+        "width": 512,
+        "depth": 512,
+        "height": 45,
+        "origin": {
+          "east": 0,
+          "north": 0,
+          "height": -2
+        },
+        "scale": {
+          "east": 1,
+          "north": 1,
+          "height": 1
+        }
+      },
+      "routeAndPoiCoordinateSamples": 2834,
+      "oldDomain": "alien-signal-relay",
+      "oldOrigin": {
+        "east": 0,
+        "north": 0,
+        "height": 0
+      },
+      "oldEntry": [
+        64,
+        64,
+        42.08064651489258
+      ],
+      "oldReturn": [
+        80,
+        64,
+        41.425689697265625
+      ],
+      "newLanding": [
+        64,
+        64,
+        26.07
+      ],
+      "newReturnCandidate": [
+        64,
+        64,
+        26.07
+      ],
+      "newSurveyStripEnd": [
+        80,
+        64,
+        26
+      ],
+      "heightDifferenceM": 15.425689697265625,
+      "portalAuthority": null,
+      "frameGenerationAuthority": null
+    },
+    {
+      "candidateDomain": "candidate-x06",
+      "frame": {
+        "id": "candidate-x06/frame-local-v1",
+        "width": 512,
+        "depth": 512,
+        "height": 43,
+        "origin": {
+          "east": 0,
+          "north": 0,
+          "height": -1
+        },
+        "scale": {
+          "east": 1,
+          "north": 1,
+          "height": 1
+        }
+      },
+      "routeAndPoiCoordinateSamples": 5956,
+      "oldDomain": "alien-signal-observatory",
+      "oldOrigin": {
+        "east": 1024,
+        "north": 512,
+        "height": 0
+      },
+      "oldEntry": [
+        64,
+        64,
+        52.33842468261719
+      ],
+      "oldReturn": [
+        80,
+        64,
+        52.13751220703125
+      ],
+      "newLanding": [
+        64,
+        64,
+        25.07
+      ],
+      "newReturnCandidate": [
+        64,
+        64,
+        25.07
+      ],
+      "newSurveyStripEnd": [
+        80,
+        64,
+        25
+      ],
+      "heightDifferenceM": 27.13751220703125,
+      "portalAuthority": null,
+      "frameGenerationAuthority": null
+    }
+  ],
+  "oldAnchorRoundtrips": 12,
+  "maxErrorM": 0.0049999999999954525,
+  "recordBytes": 12,
+  "notNewRegisteredDomains": true,
+  "mountAllowed": false
+}

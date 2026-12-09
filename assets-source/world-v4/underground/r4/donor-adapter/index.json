@@ -1,0 +1,29 @@
+{
+  "candidateOnly": true,
+  "donorCommit": "347130b692850a2eddbf96604f6b12193d0b8faf",
+  "homes": [
+    {
+      "id": "house-220",
+      "floors": 27,
+      "wallBoxes": 20,
+      "orientedWalls": 0,
+      "treads": 18,
+      "dynamicLeaves": 1,
+      "stairRays": 108,
+      "sourceSupportSha256": "8b90dea033299e629b74e4eb35d541545641a0bf889101c77ade88cf9d8d9042"
+    },
+    {
+      "id": "house-246",
+      "floors": 27,
+      "wallBoxes": 31,
+      "orientedWalls": 0,
+      "treads": 18,
+      "dynamicLeaves": 5,
+      "stairRays": 108,
+      "sourceSupportSha256": "536fdde3aa9eb4f9b6e5cf0f8206f45b7f88f55602ea3698122a0055cde66a04"
+    }
+  ],
+  "authority": "unbound",
+  "canonicalSpace": "already placed in city assembly local render XYZ; do not reapply per-instance transforms",
+  "annexStreetSupport": "existing C annex geometry remains separate"
+}

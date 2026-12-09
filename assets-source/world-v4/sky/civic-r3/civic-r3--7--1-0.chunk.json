@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "civic-r3--7--1-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      -417.37,
+      -27.37,
+      750.0
+    ],
+    "max": [
+      -416.63,
+      -26.63,
+      753.08
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.r5-street-lantern",
+      "owner": "D",
+      "revision": "86baa84acf6ef116",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/r5-street-lantern-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/r5-street-lantern-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.37,
+            -0.37,
+            0.0
+          ],
+          "max": [
+            0.37,
+            0.37,
+            3.08
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/r5-street-lantern.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "r5-lantern-6",
+      "assetId": "uw.sky.civic-r3.r5-street-lantern",
+      "domainId": "sky",
+      "chunkId": "civic-r3--7--1-0",
+      "transform": {
+        "position": [
+          -417.0,
+          -27.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

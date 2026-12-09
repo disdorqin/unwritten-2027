@@ -1,0 +1,21 @@
+{
+  "key": "a8b6bb55bd43f6c59ac78130f2e4225057371a542b29bc975bf85ee22c660e25",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/door-leaf-lod0-40da9acd8b2b.glb": "40da9acd8b2b070d973ddc45984099ec76ba2170aab1e90e8218e3f4c89fb975",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/door-leaf.collider.json": "f2a43507d8ae8fb76b6f6d706a874e1c4d55f5f51e64986a66c0b472ec5e5ab6",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/facade-lod0-9218d23ea0fc.glb": "9218d23ea0fc963a923060395aed27dd02cbc78ceddb9cc170b6d0d0c094abf2",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/facade.collider.json": "eeab37b49047e53fe78714061268708c4662db74cbfd8a2beeb5ae8a6263569d",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/lower-lod0-5a0ea859473d.glb": "5a0ea859473ddc57f8af16e4d149fbdc1a68b8d03853dfb565ce7057924e3fe9",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/lower-lod1-a3fdb12548b2.glb": "a3fdb12548b268b81b24e0cb7c29bd0d5a7b6d3cf636b5c0e8a5cee29d3e829d",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/lower.collider.json": "ccc18194325ba6ac27a5d0749cdcfbf007de2e27b6956bb7a8f2f78db58332b9",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/porch-lod0-bee5bb5013e3.glb": "bee5bb5013e3f25330423d59f5172dd658439d33d3a537b4b38707651ed5282f",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/porch.collider.json": "4cc42dfa16e4e3aade31d022fb8b86367cb110a24858669157c7ff6f59b6b2d4",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/roof-lod0-488afb62d2b6.glb": "488afb62d2b6e3f93fa36a3ed4b35b8791d477235238fc58ce1c955978c5ce9e",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/roof.collider.json": "18448fe49a646736526bdbceb6b716c5c1a92cc6d14f3b10bb0f0b59118efdd6",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/stair-lod0-495403e24438.glb": "495403e24438c67e18cb153f3223943b7ee4e723c31e4dfde8c935ecbe027d12",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/stair.collider.json": "97b369504d572725abb844c322dcea5e02d76dd08bf202bd01e2662d34ba0c4c",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/upper-lod0-42ac9f01acac.glb": "42ac9f01acacbd912978b6c1a0f10f7d480ef363b5e38679846dd0726db4cbc9",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/upper-lod1-32aeb2578623.glb": "32aeb25786239c3241e697b8f02b817e43c595ef568efd614fd27c53f97a7313",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-residence/upper.collider.json": "93e28130e3fa7f846cb61456d252415246f6e8798ac7d2627d0c0c4b8bdc5c31"
+  }
+}

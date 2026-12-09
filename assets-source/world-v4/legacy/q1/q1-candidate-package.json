@@ -1,0 +1,1223 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "status": "partial",
+  "resourceInventory": [
+    {
+      "path": "assets-source/goal-world/underground/kenney-modular-cave-kit/template-detail.glb",
+      "sha256": "9717d0d056d5416dea0b6c2352f200ce6a5a20acdfc6d48201b2dc870e7de062",
+      "bytes": 32636,
+      "encoding": "binary",
+      "licenseIds": [
+        "CC0-1.0"
+      ],
+      "referencedBy": [
+        "cave-source-input"
+      ]
+    },
+    {
+      "path": "assets-source/goal-world/underground/kenney-modular-cave-kit/template-wall-detail-a.glb",
+      "sha256": "8ee44e34e103794b60c588b617e384ad4b26ffcc8751f859373405e68954dc92",
+      "bytes": 41936,
+      "encoding": "binary",
+      "licenseIds": [
+        "CC0-1.0"
+      ],
+      "referencedBy": [
+        "cave-source-input"
+      ]
+    },
+    {
+      "path": "assets-source/goal-world/underground/kenney-modular-cave-kit/Textures/colormap.png",
+      "sha256": "4a19ed0e790c888e0c8097bef5178f9316a5cbc93b17fca66c1a4660a85078b9",
+      "bytes": 27782,
+      "encoding": "binary",
+      "licenseIds": [
+        "CC0-1.0"
+      ],
+      "referencedBy": [
+        "cave-source-input"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.mirror-lake.ice-palace.forecourt.01.collision.json",
+      "sha256": "1a650ebbd51ec0dc83825c8e990f8cec5666a75bd8251fe43c2d48066635e49e",
+      "bytes": 17680,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.mirror-lake.ice-palace.forecourt.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.mirror-lake.ice-palace.ice-slide.01.collision.json",
+      "sha256": "af28962951af374e2daf226c7c2daf66a8971194b4f0b9b702c26e860dd6c354",
+      "bytes": 8898,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.mirror-lake.ice-palace.ice-slide.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.mirror-lake.mirror-lake-core.sculpture-island.01.collision.json",
+      "sha256": "dfd8007b46b582811a0e0f9564bc54b124762abda43278620c5680d37e1a0132",
+      "bytes": 34762,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.mirror-lake.mirror-lake-core.sculpture-island.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.tavern-captured.01.collision.json",
+      "sha256": "60f247f00f9f556cded0a98abad33a7d37014299c8f04da5eaa3d61138915f2d",
+      "bytes": 22572,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.tavern-captured.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-b1.01.collision.json",
+      "sha256": "47f2d22523301c8c4ebea5737bebffba88f4aada6f00799009a4a20a0f86b983",
+      "bytes": 456760,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-b1.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-b3.01.collision.json",
+      "sha256": "97390555ba226671db91703c7536305ae176bb2c9aa5f8e7e54a1ac8b47cd3b8",
+      "bytes": 553312,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-b3.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-b3x.01.collision.json",
+      "sha256": "c2d925386f593b98ecf8a6d8ceec6dfcf468deb2256d8c2820f836649a11b7f8",
+      "bytes": 562191,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-b3x.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-b6.01.collision.json",
+      "sha256": "52e8a814e7e81bc48d64bd0e46e2044180410b350e0cce7bb652eaac1d57fe6a",
+      "bytes": 78218,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-b6.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-east.01.collision.json",
+      "sha256": "6ee5539c8cfe131ea09719e53d4663aa79b2fcc5229ad641977ffa032cbbfb4f",
+      "bytes": 610301,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-east.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-lake-east.01.collision.json",
+      "sha256": "eb8c42d4255a68765de0e5b19d9a1c1a448ab255eb7cc8085b5d69534c9e3a2f",
+      "bytes": 224704,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-lake-east.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-north-west.01.collision.json",
+      "sha256": "be2fa6b50737724b7c6c6a35ae5364017f3f8c89d48703e1a7cbccfc287f57a5",
+      "bytes": 23884,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-north-west.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-north.01.collision.json",
+      "sha256": "ea4503f8b8266135397c990a2c41fa0444644d68c5ad81292bbb282ef0e2bbf0",
+      "bytes": 758930,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-north.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-pinewood.01.collision.json",
+      "sha256": "0980707d2c8e54a088fdb633046379cf1801cf476b213e649243bd58984cf0ca",
+      "bytes": 5850,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-pinewood.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-plum-slope.01.collision.json",
+      "sha256": "17cd4fa0a4fc82215750622cd01906be4ea800740d742c5910a2d4bc6133625a",
+      "bytes": 7474,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-plum-slope.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-reed-marsh.01.collision.json",
+      "sha256": "86d508760991e25d63711c3a0e8b400b718e5c92d62273b7b35210ba56751048",
+      "bytes": 6212,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-reed-marsh.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-rime-grove.01.collision.json",
+      "sha256": "b0d25dc2e1703fad42c20100783af8fa7307a6879d14f9cd48603a550fb33ee4",
+      "bytes": 4184,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-rime-grove.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-south-gate.01.collision.json",
+      "sha256": "103222bc0a18b48afec3f769ed1358615152cd6cc7b8f82b901852369f0aa5a1",
+      "bytes": 13969,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-south-gate.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-landmark.coaster-station.01.collision.json",
+      "sha256": "dbdc1a787e4c2d9d5f75cbb39bd9c578ae3ff730977b12b6a0cf738452144073",
+      "bytes": 4057,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-landmark.coaster-station.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-landmark.railway-station.01.collision.json",
+      "sha256": "6237c41876fd91c6e6da7786556194ee6053f45c5185f1983271fe2775ddee55",
+      "bytes": 6380,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-landmark.railway-station.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-street.original-town-walk.01.collision.json",
+      "sha256": "e3600531437930121d00f57277e2f9586ffb78b8e7c107269f19fb3a1fa37099",
+      "bytes": 650380,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-street.original-town-walk.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/collision/uw.town.town-street.street-props.01.collision.json",
+      "sha256": "c8eb8eb32a2d675d6cc5f796f8795523049bb8803720fcd3b452c3bc96fdc289",
+      "bytes": 196802,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-street.street-props.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.crater.meteor-crater.floor-worklight.01.glb",
+      "sha256": "80075de261851544f6429e95abcf1bb9ce5a4239a16b94c72b53ff012ea5d01f",
+      "bytes": 17896,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.crater.meteor-crater.floor-worklight.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.crater.meteor-crater.interior-dressing.01.glb",
+      "sha256": "377916c92a436a2309321e59733344778ee3bf9fffb72cf63175ac41dba24c1d",
+      "bytes": 250544,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.crater.meteor-crater.interior-dressing.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.mirror-lake.ice-palace.forecourt.01.glb",
+      "sha256": "8791904ee328b94e4fb21d3f64626ba4b0c47a765fc656e3e0af6374dc09d08d",
+      "bytes": 27232,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.mirror-lake.ice-palace.forecourt.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.mirror-lake.ice-palace.ice-slide.01.glb",
+      "sha256": "640a2647dc8391c2c21d1702fe231c623ffc2197fbeda68560d4ea61c522c1de",
+      "bytes": 9260,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.mirror-lake.ice-palace.ice-slide.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.mirror-lake.mirror-lake-core.sculpture-island.01.glb",
+      "sha256": "f8c3460f56e2cfd0e090896c45e095054b41cd6f23d44eb2205348fa0dc48e37",
+      "bytes": 22004,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.mirror-lake.mirror-lake-core.sculpture-island.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.mountain.front-ridge.ridge-proxy.01.glb",
+      "sha256": "e8f38a577e8a0616f0f62dbb57300d8b9c219e6392b64b84b2de734968babb2a",
+      "bytes": 766164,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.mountain.front-ridge.ridge-proxy.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.mountain.main-summit.cloud-terrace-art.01.glb",
+      "sha256": "ab94609d4cf6e5a6c9b2957f6e8175451d073b51b9ade74b8b9a91dcf7e75a8b",
+      "bytes": 82876,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.mountain.main-summit.cloud-terrace-art.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.mountain.main-summit.wing-rack.01.glb",
+      "sha256": "1bf67dd816ec0f3aa1d810e58c8aa60524bb894b3427085b018b6903d8481f73",
+      "bytes": 14344,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.mountain.main-summit.wing-rack.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.mountain.north-ridge.middle-station.01.glb",
+      "sha256": "cb5038b245d0931e16c18a3da4c1191a2fc75df6701088349296896182d7578f",
+      "bytes": 22500,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.mountain.north-ridge.middle-station.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.starport.starport.carry-formation.01.glb",
+      "sha256": "a676bf1949207ac3ece17c7682045668bfb26bbaaabd9d560068660783c2842e",
+      "bytes": 7744,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.starport.starport.carry-formation.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.starport.starport.flight-site.01.glb",
+      "sha256": "6e88c201787f9eba088a8a5324942f8652192cc2a4b24479fcfd5d78eef79c0e",
+      "bytes": 19740,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.starport.starport.flight-site.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-b1.01.glb",
+      "sha256": "67909865566bbd97235f12feef64c4606f952038a7a6b5b4d5908e86dfd02cb5",
+      "bytes": 310316,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-b1.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-b3.01.glb",
+      "sha256": "76bdd7d15d0812358cdd696906ea55f323782d50ced8fa49cc332fcafd7db751",
+      "bytes": 384580,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-b3.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-b3x.01.glb",
+      "sha256": "d9415d2f0c212869936db3226ad8cd2554965c0aeb8ee6a0f7be62afae2b65b7",
+      "bytes": 122440,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-b3x.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-b6.01.glb",
+      "sha256": "d2bf606ad3d7690423c9b54ffe85b95b94cd2e79ddd94d02d45d98aa359a7750",
+      "bytes": 127200,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-b6.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-east.01.glb",
+      "sha256": "cbb026dd26dd793bb20459a86c815fcd1539e227c1adba07d3117f6eef59d9a2",
+      "bytes": 388176,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-east.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-lake-east.01.glb",
+      "sha256": "d1f98e6d3087bfaf047281e81d255b9a6cf43688f08f6de5728d5beff0be629c",
+      "bytes": 29848,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-lake-east.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-north-west.01.glb",
+      "sha256": "ac1c4a9b72bc541d6af466b4a645a21a5ce5d63018a2bbca480443cfe8016d2c",
+      "bytes": 14104,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-north-west.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-north.01.glb",
+      "sha256": "f32cd37d477eb53015993d10e329c990b1e8bc1456d9c58682a4705008d2dd46",
+      "bytes": 407492,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-north.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-pinewood.01.glb",
+      "sha256": "6d93560f6d6bd39958ab9ec163bb0ea94add32b86825a56cbdb37b9f93c8c7ab",
+      "bytes": 4178044,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-pinewood.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-plum-slope.01.glb",
+      "sha256": "e78f1e561e15ee5d8c13d2d860f4fa7df8d6f0efe516cce1cc1c66152f2585f7",
+      "bytes": 11920,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-plum-slope.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-reed-marsh.01.glb",
+      "sha256": "ff0c0e9efaaf1e437756d93e03bbd854d9fea00490943641feebc0df59022adc",
+      "bytes": 13592,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-reed-marsh.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-rime-grove.01.glb",
+      "sha256": "1aedd13b274f99f175c7b5282db990817118b3591fe2561952a9083ee652cdc0",
+      "bytes": 14012,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-rime-grove.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-south-gate.01.glb",
+      "sha256": "1f60745978ee65025c2aa3324ff1c3191f2fedb1acbc77897a7ec697f339171e",
+      "bytes": 14072,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.town-fill-south-gate.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-landmark.coaster-station.01.glb",
+      "sha256": "a4ff771d478524164eee9d6a5f7ac3546d7ef0271197cc88d6cd492d14ecf365",
+      "bytes": 16784,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-landmark.coaster-station.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-landmark.railway-station.01.glb",
+      "sha256": "a6d610aeb0e7d9e693241f779b3d6d82d7959030939e7bdfc7a389e47c4fbdb5",
+      "bytes": 122856,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-landmark.railway-station.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-street.original-town-walk.01.glb",
+      "sha256": "b2a99c68d293ea28bf785102b3b7b0e73c888193fee8a87f5e7ab2cd877ef14d",
+      "bytes": 26885880,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-street.original-town-walk.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.town.town-street.street-props.01.glb",
+      "sha256": "e49b5dd0578762f6d1c5e1d98bca5dac4592e4df0ab35da887ee5925bfbed8d6",
+      "bytes": 19932,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.town.town-street.street-props.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-crystal.crystal-vault.01.glb",
+      "sha256": "c0496a1dad0e10eca94e916910549d8ba7e229fb11520b5bc8fdb4c1ec63ef5c",
+      "bytes": 217020,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.underground.underground-crystal.crystal-vault.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-crystal.palace-dressing.01.glb",
+      "sha256": "8f8d58321be519a312b12c3b6b884e114c17e6dc3d62bf266b9051d308092a1e",
+      "bytes": 496900,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.underground.underground-crystal.palace-dressing.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-crystal.warrior-forge-dressing.01.glb",
+      "sha256": "e1d9bd931f9a249b1f03d70d478f07a380f684dba7553541e95c50220cf3072e",
+      "bytes": 30612,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.underground.underground-crystal.warrior-forge-dressing.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-mine.crystal-endcaps.01.glb",
+      "sha256": "124c112131524f971e2ffbd5df08ce6c282671bac447e8b41c9c958c079e1b50",
+      "bytes": 52412,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.underground.underground-mine.crystal-endcaps.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-mine.crystal-side-art.01.glb",
+      "sha256": "c58de8a8175550a5021732ab06bff4fe197a2a73d66080b0ab09bf081766d635",
+      "bytes": 19376,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.underground.underground-mine.crystal-side-art.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-mine.crystal-support.01.glb",
+      "sha256": "efb6c5d86ec49cd7af607d79e30be796c87aa14087435423871df8814af51667",
+      "bytes": 96340,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.underground.underground-mine.crystal-support.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-mine.crystal-vestibule.01.glb",
+      "sha256": "f045e7dbe68b26d04552f7525c1d7f4eadcb75df1cda8ed276e9b0cb2077cbcd",
+      "bytes": 30092,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.underground.underground-mine.crystal-vestibule.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-mine.first-mine-deep-works.01.glb",
+      "sha256": "5f890ccacce7ccdadb0b3af02302a67bb15a14aa807607d83940d2013fb3b028",
+      "bytes": 191956,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.underground.underground-mine.first-mine-deep-works.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-mine.interlayer-lift.01.glb",
+      "sha256": "163d1136681a59e1f582ac301729ea926cf7ca28d9bc5fcb5ce4c3475a8163c1",
+      "bytes": 65824,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.underground.underground-mine.interlayer-lift.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-mine.return-relocation-candidate.01.glb",
+      "sha256": "85637519155c813559a9340f83b8c72e430df9ddaf1eb115b5406aa7edce16b2",
+      "bytes": 35696,
+      "encoding": "binary",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.underground.underground-mine.return-relocation-candidate.01"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json",
+      "sha256": "fc580c5c4b2a6cfa663d0dd78228058cc74061026879678c0cbab345cee3391e",
+      "bytes": 5659,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "craterCollision"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/q1/collision/uw.underground.underground-crystal.warrior-forge-dressing.01.collision.json",
+      "sha256": "30539ce5717670194782a88407259f227bb7f07ad306aeedea05b63857b4825c",
+      "bytes": 2027,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "forgeCollision"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/runtime/Scene_d-r30-front-cable-facilities.glb",
+      "sha256": "a312d5ae35b7741bb46a2832655cf3f904e92163078610a7e0d813ca98a13a24",
+      "bytes": 587428,
+      "encoding": "binary",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "cableFacility"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/runtime/Scene_tavern-local.glb",
+      "sha256": "43e03f5147e1ec636e50eb07cd166e241e775b2c7051623ddc83c708c614ed3b",
+      "bytes": 16371592,
+      "encoding": "binary",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "uw.town.town-core.tavern-captured.01",
+        "tavern",
+        "dish"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/runtime/Scene_town-d-r30-front-ridge.glb",
+      "sha256": "3a816b46da279ed3551a2aebd5f87027db8d51f3f24ad0e332595074ce565049",
+      "bytes": 13943956,
+      "encoding": "binary",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "frontRidge"
+      ]
+    },
+    {
+      "path": "assets-source/world-v4/legacy/runtime/Scene_underground-domain-host_underground-mine-domain_underground_mine_r30-regis.glb",
+      "sha256": "1d19095ef897c36094833849ad6de3e533fed4f109a134d8e20da77a926b5e07",
+      "bytes": 179256,
+      "encoding": "binary",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "registeredLift"
+      ]
+    },
+    {
+      "path": "public/models/world-v4/legacy/q1/builders/cave-wall-relief-1.glb",
+      "sha256": "68aa223b098d2e36e80d41acf8af87320fc6a51d743ebc9b8a25d3662744126d",
+      "bytes": 80412,
+      "encoding": "binary",
+      "licenseIds": [
+        "project-original",
+        "CC0-1.0"
+      ],
+      "referencedBy": [
+        "cave-wall-relief-1"
+      ]
+    },
+    {
+      "path": "public/models/world-v4/legacy/q1/builders/fragment-instance-prototype.glb",
+      "sha256": "ef77495d9cdccdf26af55fc7006b056fbde0af57f1e4d9b6676631993a3ebd51",
+      "bytes": 1976,
+      "encoding": "binary",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "fragments"
+      ]
+    },
+    {
+      "path": "public/models/world-v4/legacy/q1/builders/mainline-cart-body.glb",
+      "sha256": "09be57380c9ce61fca23238d17f92277bd0454beb86d1a340c5d68d3c462ef4c",
+      "bytes": 15828,
+      "encoding": "binary",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "cart"
+      ]
+    },
+    {
+      "path": "public/models/world-v4/legacy/q1/builders/mine-pool-wreck.glb",
+      "sha256": "6b0bc39435cfecb335a35ec86584c343c5a6d3c4152dd201df42635ff896ea3d",
+      "bytes": 10564,
+      "encoding": "binary",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "mine-pool-wreck"
+      ]
+    },
+    {
+      "path": "public/models/world-v4/legacy/q1/builders/mirror-tiger-cue-instance.glb",
+      "sha256": "cb53b9b198503cc88e3cfff5256565b69a8dca5ebf684e959c6530518fb6ffed",
+      "bytes": 2128,
+      "encoding": "binary",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "mirror-tiger-cue-instance"
+      ]
+    },
+    {
+      "path": "public/models/world-v4/legacy/q1/builders/ore-instance-prototype.glb",
+      "sha256": "cf2cbf2acca497ffd3b6eee83456d7d08d47a9af7b163d95a6c431f215cd2969",
+      "bytes": 3304,
+      "encoding": "binary",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "ore"
+      ]
+    },
+    {
+      "path": "public/models/world-v4/legacy/q1/builders/starport-rack-empty.glb",
+      "sha256": "60ee97f3d443c65279caa840423973456eee40d9baa891c6c7fffe6bc9f1195a",
+      "bytes": 97736,
+      "encoding": "binary",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "starport-rack-empty"
+      ]
+    },
+    {
+      "path": "public/models/world-v4/legacy/q1/builders/starport-rack-fitted.glb",
+      "sha256": "10b4de8a1e0b04a10a20d2b12e2f872f5ce1844a75cebf7ff8c499d1b4f56875",
+      "bytes": 114844,
+      "encoding": "binary",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "starport-rack-fitted"
+      ]
+    },
+    {
+      "path": "public/models/world-v4/legacy/q1/builders/starport-staging.glb",
+      "sha256": "9f23db92772393bc53a8ce58b11714e7533e100058998a8c839292929464a90a",
+      "bytes": 44376,
+      "encoding": "binary",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "starport-staging"
+      ]
+    },
+    {
+      "path": "public/models/world-v4/legacy/q1/builders/vault-blind-closed.glb",
+      "sha256": "1713833eb29fddc15fd9edb382af6c29def726c7893f48bce2048fa87b014c94",
+      "bytes": 7152,
+      "encoding": "binary",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "vault-blind-closed"
+      ]
+    },
+    {
+      "path": "public/models/world-v4/legacy/q1/builders/vault-interior-open.glb",
+      "sha256": "54eb716a827b75602e5b7dfbc2ca00a52779f1ac93e2716cd06b0012a427a2de",
+      "bytes": 11660,
+      "encoding": "binary",
+      "licenseIds": [
+        "project-original"
+      ],
+      "referencedBy": [
+        "vault-interior-open"
+      ]
+    }
+  ],
+  "externallyOwnedResources": [
+    {
+      "owner": "C",
+      "revision": "30e312f2d0b49a6a96cca14ced9ba67545bcc7fb",
+      "path": "assets-source/world-v4/legacy/collision/uw.mountain.north-ridge.middle-station.01.collision.json",
+      "sha256": "49383b0d3e93512089f5356dd4d9d9d58f60388c59d5e917734718a8d2c73200",
+      "bytes": 9494,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.mountain.north-ridge.middle-station.01"
+      ],
+      "sourceClosure": "assets-source/world-v4/legacy/q1/q1-north-ridge-source-closure.json"
+    }
+  ],
+  "licenses": {
+    "MIT": {
+      "path": "LICENSE",
+      "sha256": "4347806d35c6ad16b24bc6dd141fc601a9f0b63cdcc7fdd4a21fccd0590dd9c5",
+      "bytes": 1085,
+      "encoding": "utf8-lf"
+    },
+    "project-original": {
+      "path": "LICENSE",
+      "sha256": "4347806d35c6ad16b24bc6dd141fc601a9f0b63cdcc7fdd4a21fccd0590dd9c5",
+      "bytes": 1085,
+      "encoding": "utf8-lf"
+    },
+    "CC0-1.0": {
+      "path": "assets-source/goal-world/underground/kenney-modular-cave-kit/License.txt",
+      "sha256": "633b7953a88e94a47878f4af49cb1bd50c16141152c4ad14cfac11465c34b3ca",
+      "bytes": 678,
+      "encoding": "utf8-lf"
+    }
+  },
+  "components": {
+    "currentLedger": {
+      "path": "assets-source/world-v4/legacy/q1/q1-current-ledger.json",
+      "sha256": "1db59da2d20d006e9ae1eabae1867b0f33489ad69fad651c156b0f771d077bb4",
+      "bytes": 56012,
+      "encoding": "utf8-lf"
+    },
+    "ridgeRoutes": {
+      "path": "assets-source/world-v4/legacy/q1/q1-ridge-route-capture.json",
+      "sha256": "900b6acf23ea6229da72649038ae930b1d653b03bc72a2ea14bf5a25e82c72fe",
+      "bytes": 300756,
+      "encoding": "utf8-lf"
+    },
+    "publicSummitRoute": {
+      "path": "assets-source/world-v4/legacy/q1/q1-public-summit-route.json",
+      "sha256": "d24bda9c352c93c6d98db2770919b2190dc41ce6353dfdfc9129bfc5aab332fc",
+      "bytes": 9788,
+      "encoding": "utf8-lf"
+    },
+    "finalRoutes": {
+      "path": "assets-source/world-v4/legacy/q1/q1-final-routes.json",
+      "sha256": "7091e996b4185b5f34cb5b1433f0fb25a574dbd2037d1910e9d6a709ea57f58f",
+      "bytes": 28739,
+      "encoding": "utf8-lf"
+    },
+    "northRidgeSourceClosure": {
+      "path": "assets-source/world-v4/legacy/q1/q1-north-ridge-source-closure.json",
+      "sha256": "6578c85226b6db3aa544e7b18e356719b91186c623eb7bb64f93b49568b1c298",
+      "bytes": 1716,
+      "encoding": "utf8-lf"
+    },
+    "summitWingOwner": {
+      "path": "src/client/world-v4/legacy/q1/q1-summit-wing-owner.ts",
+      "sha256": "08331043bf7178c7f34c0b4b5c8666ea94bb389d6f47c96e387e5e5eea912e1e",
+      "bytes": 3198,
+      "encoding": "utf8-lf"
+    },
+    "upperCableSource": {
+      "path": "assets-source/world-v4/legacy/q1/q1-upper-cable-source.json",
+      "sha256": "da3fdbb8a1eeb84c57f1ed159d007905534fa2c5423331c15af33f0db06d27c5",
+      "bytes": 5233,
+      "encoding": "utf8-lf"
+    },
+    "practiceGlide": {
+      "path": "assets-source/world-v4/legacy/q1/q1-practice-glide.json",
+      "sha256": "10029fe5f56e81e952efda06184cf1adcac422cb179ae83782b0a840bc3c359c",
+      "bytes": 121489,
+      "encoding": "utf8-lf"
+    },
+    "southSupportPatch": {
+      "path": "tools/asset-pipeline/export-legacy/q1/q1-south-support.patch",
+      "sha256": "39f42a3fbb3a071c45d062160c3dd728659fb765d4f2c8f0a48abf1b47396603",
+      "bytes": 1473,
+      "encoding": "utf8-lf"
+    },
+    "resourceClosure": {
+      "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
+      "sha256": "0323e3731778c8846002412b4ba7c03cc0cb6452658b3a0229d4271a7fc4ffbe",
+      "bytes": 55449,
+      "encoding": "utf8-lf"
+    },
+    "builderAdapters": {
+      "path": "assets-source/world-v4/legacy/q1/q1-builder-adapters.json",
+      "sha256": "9edf28a63f800eeaac72a671d15c1a24f562e5b246e3af6b0380b196687551de",
+      "bytes": 30048,
+      "encoding": "utf8-lf"
+    },
+    "builderGeometry": {
+      "path": "assets-source/world-v4/legacy/q1/q1-builder-geometry.json",
+      "sha256": "4a9b0ab37b3c8dd5764ffb2037739d4c131a809e8aebb70ec847bf5ce68a4a1b",
+      "bytes": 6597,
+      "encoding": "utf8-lf"
+    },
+    "undergroundGeometry": {
+      "path": "assets-source/world-v4/legacy/q1/q1-underground-geometry.json",
+      "sha256": "a448be980a89e6647036f0d09c23594ffa5e21375aa35ca60a393c7c4e464fa4",
+      "bytes": 5212,
+      "encoding": "utf8-lf"
+    },
+    "undergroundInstanceArt": {
+      "path": "src/client/world-v4/legacy/q1/underground-instance-art.ts",
+      "sha256": "d1858e54b1e8c95a2681754ac357e2a933fea0b7c06eb760d42e24ac96f70b51",
+      "bytes": 3347,
+      "encoding": "utf8-lf"
+    },
+    "caveVaultTiger": {
+      "path": "assets-source/world-v4/legacy/q1/q1-cave-vault-tiger.json",
+      "sha256": "7a81e5090e40f874519f3d73a7a5761cb49e83c6e0988d8a6755b1c34d26d7ff",
+      "bytes": 30707,
+      "encoding": "utf8-lf"
+    },
+    "tigerCueAdapter": {
+      "path": "src/client/world-v4/legacy/q1/mirror-tiger-cue.ts",
+      "sha256": "98e08965e6ca37a56c09f8e9ceb8eb9c55fdeb24879628d789b94996b735966a",
+      "bytes": 1146,
+      "encoding": "utf8-lf"
+    },
+    "activityPorts": {
+      "path": "assets-source/world-v4/legacy/q1/activities/q1-native-activity-ports.json",
+      "sha256": "77b96da816d6cbb2f98d33a293bc9e7451a38ba27c1539a56a868acbca82b8ce",
+      "bytes": 20618,
+      "encoding": "utf8-lf"
+    },
+    "activityAdapter": {
+      "path": "src/client/world-v4/legacy/q1/activity-adapter.ts",
+      "sha256": "2ff1a91f32c0197856c368ef2f94fba14af78567a937683f7f5fdc9a5bc018e4",
+      "bytes": 6391,
+      "encoding": "utf8-lf"
+    },
+    "returnShaft": {
+      "path": "assets-source/world-v4/legacy/q1/q1-return-shaft-route.json",
+      "sha256": "031db2123121b26ab7b10a8747c3a9807062ccd5cc4ef51b4c87d20037ef1841",
+      "bytes": 2723,
+      "encoding": "utf8-lf"
+    },
+    "collisionProjections": {
+      "path": "assets-source/world-v4/legacy/q1/collision/q1-isolated-projections.json",
+      "sha256": "33a3507eb308e053ff90450c0d1a63c2af51b6473c4ee33903b87abecc5b00a4",
+      "bytes": 2285072,
+      "encoding": "utf8-lf"
+    },
+    "crystalSourceProvider": {
+      "path": "src/client/world-v4/legacy/q1/q1-crystal-source-provider.ts",
+      "sha256": "1b5bba4bbd436e629d03f066381c079bac0154568eeaf7cf3033d3bcbe7a4ed5",
+      "bytes": 1695,
+      "encoding": "utf8-lf"
+    },
+    "summitSourceProvider": {
+      "path": "src/client/world-v4/legacy/q1/q1-summit-source-provider.ts",
+      "sha256": "29cd95abc91501b3ae379f54d3e46795ad01c9511abae08cbd75fee9d4b8c036",
+      "bytes": 2021,
+      "encoding": "utf8-lf"
+    },
+    "collisionDisposition": {
+      "path": "assets-source/world-v4/legacy/q1/collision/q1-collision-disposition.json",
+      "sha256": "ba1ae9edc5026c9d23fbe3120cdefe4f74bace9fd8591a65e337e0f4eea9ef67",
+      "bytes": 7207,
+      "encoding": "utf8-lf"
+    },
+    "craterCollision": {
+      "path": "assets-source/world-v4/legacy/q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json",
+      "sha256": "fc580c5c4b2a6cfa663d0dd78228058cc74061026879678c0cbab345cee3391e",
+      "bytes": 5659,
+      "encoding": "utf8-lf"
+    },
+    "forgeCollision": {
+      "path": "assets-source/world-v4/legacy/q1/collision/uw.underground.underground-crystal.warrior-forge-dressing.01.collision.json",
+      "sha256": "30539ce5717670194782a88407259f227bb7f07ad306aeedea05b63857b4825c",
+      "bytes": 2027,
+      "encoding": "utf8-lf"
+    }
+  },
+  "visualAssets": {
+    "starport-staging": {
+      "path": "public/models/world-v4/legacy/q1/builders/starport-staging.glb",
+      "sha256": "9f23db92772393bc53a8ce58b11714e7533e100058998a8c839292929464a90a",
+      "bytes": 44376,
+      "encoding": "binary"
+    },
+    "starport-rack-empty": {
+      "path": "public/models/world-v4/legacy/q1/builders/starport-rack-empty.glb",
+      "sha256": "60ee97f3d443c65279caa840423973456eee40d9baa891c6c7fffe6bc9f1195a",
+      "bytes": 97736,
+      "encoding": "binary"
+    },
+    "starport-rack-fitted": {
+      "path": "public/models/world-v4/legacy/q1/builders/starport-rack-fitted.glb",
+      "sha256": "10b4de8a1e0b04a10a20d2b12e2f872f5ce1844a75cebf7ff8c499d1b4f56875",
+      "bytes": 114844,
+      "encoding": "binary"
+    },
+    "mine-pool-wreck": {
+      "path": "public/models/world-v4/legacy/q1/builders/mine-pool-wreck.glb",
+      "sha256": "6b0bc39435cfecb335a35ec86584c343c5a6d3c4152dd201df42635ff896ea3d",
+      "bytes": 10564,
+      "encoding": "binary"
+    },
+    "ore": {
+      "path": "public/models/world-v4/legacy/q1/builders/ore-instance-prototype.glb",
+      "sha256": "cf2cbf2acca497ffd3b6eee83456d7d08d47a9af7b163d95a6c431f215cd2969",
+      "bytes": 3304,
+      "encoding": "binary"
+    },
+    "fragments": {
+      "path": "public/models/world-v4/legacy/q1/builders/fragment-instance-prototype.glb",
+      "sha256": "ef77495d9cdccdf26af55fc7006b056fbde0af57f1e4d9b6676631993a3ebd51",
+      "bytes": 1976,
+      "encoding": "binary"
+    },
+    "cart": {
+      "path": "public/models/world-v4/legacy/q1/builders/mainline-cart-body.glb",
+      "sha256": "09be57380c9ce61fca23238d17f92277bd0454beb86d1a340c5d68d3c462ef4c",
+      "bytes": 15828,
+      "encoding": "binary"
+    },
+    "cave-wall-relief-1": {
+      "path": "public/models/world-v4/legacy/q1/builders/cave-wall-relief-1.glb",
+      "sha256": "68aa223b098d2e36e80d41acf8af87320fc6a51d743ebc9b8a25d3662744126d",
+      "bytes": 80412,
+      "encoding": "binary"
+    },
+    "vault-blind-closed": {
+      "path": "public/models/world-v4/legacy/q1/builders/vault-blind-closed.glb",
+      "sha256": "1713833eb29fddc15fd9edb382af6c29def726c7893f48bce2048fa87b014c94",
+      "bytes": 7152,
+      "encoding": "binary"
+    },
+    "vault-interior-open": {
+      "path": "public/models/world-v4/legacy/q1/builders/vault-interior-open.glb",
+      "sha256": "54eb716a827b75602e5b7dfbc2ca00a52779f1ac93e2716cd06b0012a427a2de",
+      "bytes": 11660,
+      "encoding": "binary"
+    },
+    "mirror-tiger-cue-instance": {
+      "path": "public/models/world-v4/legacy/q1/builders/mirror-tiger-cue-instance.glb",
+      "sha256": "cb53b9b198503cc88e3cfff5256565b69a8dca5ebf684e959c6530518fb6ffed",
+      "bytes": 2128,
+      "encoding": "binary"
+    }
+  },
+  "pending": [
+    "C actual resource, collision and streaming integration",
+    "D native wing handle and existing GoalB owner integration",
+    "C/D south-road joints and real practice-glide touchdown/return",
+    "D authoritative activity, cable and portal integration",
+    "C/D six-domain traversal and return acceptance"
+  ]
+}

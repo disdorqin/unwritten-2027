@@ -1,0 +1,7 @@
+{
+  "site": "candidate-x02",
+  "status": "HOLD",
+  "reason": "('no conservative grid route', 836, 'edgeRejects', 27, 'blockedFraction', 0.1892988538812094)",
+  "candidateOnly": true,
+  "mountAllowed": false
+}

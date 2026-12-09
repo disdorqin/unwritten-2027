@@ -1,0 +1,11873 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_dwarf.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "chasm-bridge",
+      "mat": "floor",
+      "c": [
+        1.2,
+        10.8,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        1.2,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        0.0,
+        10.8,
+        3.2
+      ],
+      "s": [
+        0.32,
+        2.4,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        1.2,
+        9.6,
+        3.2
+      ],
+      "s": [
+        2.4,
+        0.32,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "floor",
+      "c": [
+        1.2,
+        13.2,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        1.2,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "floor",
+      "c": [
+        1.2,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        1.2,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "floor",
+      "c": [
+        1.2,
+        18.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        1.2,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        0.0,
+        18.0,
+        3.2
+      ],
+      "s": [
+        0.32,
+        2.4,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "floor",
+      "c": [
+        1.2,
+        20.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        1.2,
+        20.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        0.0,
+        20.4,
+        3.2
+      ],
+      "s": [
+        0.32,
+        2.4,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        1.2,
+        21.6,
+        3.2
+      ],
+      "s": [
+        2.4,
+        0.32,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        3.6,
+        10.8,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        3.6,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        3.6,
+        9.6,
+        3.2
+      ],
+      "s": [
+        2.4,
+        0.32,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        3.6,
+        13.2,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        3.6,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        3.6,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        3.6,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        3.6,
+        18.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        3.6,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        3.6,
+        20.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        3.6,
+        20.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        3.6,
+        21.6,
+        3.2
+      ],
+      "s": [
+        2.4,
+        0.32,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-depth",
+      "mat": "rock",
+      "c": [
+        6.0,
+        6.0,
+        -3.0
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        6.0,
+        6.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        4.8,
+        6.0,
+        3.2
+      ],
+      "s": [
+        0.32,
+        2.4,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        6.0,
+        4.8,
+        3.2
+      ],
+      "s": [
+        2.4,
+        0.32,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-depth",
+      "mat": "rock",
+      "c": [
+        6.0,
+        8.4,
+        -3.0
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        6.0,
+        8.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        4.8,
+        8.4,
+        3.2
+      ],
+      "s": [
+        0.32,
+        2.4,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-depth",
+      "mat": "rock",
+      "c": [
+        6.0,
+        10.8,
+        -3.0
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        6.0,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-depth",
+      "mat": "rock",
+      "c": [
+        6.0,
+        13.2,
+        -3.0
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        6.0,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "floor",
+      "c": [
+        6.0,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        6.0,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        6.0,
+        14.52,
+        0.48
+      ],
+      "s": [
+        2.4,
+        0.19,
+        0.96
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        6.0,
+        16.68,
+        0.48
+      ],
+      "s": [
+        2.4,
+        0.19,
+        0.96
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-depth",
+      "mat": "rock",
+      "c": [
+        6.0,
+        18.0,
+        -3.0
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        6.0,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-depth",
+      "mat": "rock",
+      "c": [
+        6.0,
+        20.4,
+        -3.0
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        6.0,
+        20.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-depth",
+      "mat": "rock",
+      "c": [
+        6.0,
+        22.8,
+        -3.0
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        6.0,
+        22.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        4.8,
+        22.8,
+        3.2
+      ],
+      "s": [
+        0.32,
+        2.4,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        6.0,
+        24.0,
+        3.2
+      ],
+      "s": [
+        2.4,
+        0.32,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-depth",
+      "mat": "rock",
+      "c": [
+        8.4,
+        6.0,
+        -3.0
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        8.4,
+        6.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        8.4,
+        4.8,
+        3.2
+      ],
+      "s": [
+        2.4,
+        0.32,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-depth",
+      "mat": "rock",
+      "c": [
+        8.4,
+        8.4,
+        -3.0
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        8.4,
+        8.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-depth",
+      "mat": "rock",
+      "c": [
+        8.4,
+        10.8,
+        -3.0
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        8.4,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-depth",
+      "mat": "rock",
+      "c": [
+        8.4,
+        13.2,
+        -3.0
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        8.4,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        8.4,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        8.4,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        8.4,
+        14.52,
+        0.48
+      ],
+      "s": [
+        2.4,
+        0.19,
+        0.96
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        8.4,
+        16.68,
+        0.48
+      ],
+      "s": [
+        2.4,
+        0.19,
+        0.96
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-depth",
+      "mat": "rock",
+      "c": [
+        8.4,
+        18.0,
+        -3.0
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        8.4,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-depth",
+      "mat": "rock",
+      "c": [
+        8.4,
+        20.4,
+        -3.0
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        8.4,
+        20.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-depth",
+      "mat": "rock",
+      "c": [
+        8.4,
+        22.8,
+        -3.0
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        8.4,
+        22.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        9.6,
+        22.8,
+        3.2
+      ],
+      "s": [
+        0.32,
+        2.4,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        8.4,
+        24.0,
+        3.2
+      ],
+      "s": [
+        2.4,
+        0.32,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "floor",
+      "c": [
+        10.8,
+        6.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        10.8,
+        6.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        10.8,
+        4.8,
+        3.2
+      ],
+      "s": [
+        2.4,
+        0.32,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "floor",
+      "c": [
+        10.8,
+        8.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        10.8,
+        8.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "floor",
+      "c": [
+        10.8,
+        10.8,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        10.8,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "floor",
+      "c": [
+        10.8,
+        13.2,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        10.8,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "floor",
+      "c": [
+        10.8,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        10.8,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "floor",
+      "c": [
+        10.8,
+        18.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        10.8,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "floor",
+      "c": [
+        10.8,
+        20.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        10.8,
+        20.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        10.8,
+        21.6,
+        3.2
+      ],
+      "s": [
+        2.4,
+        0.32,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        13.2,
+        6.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        13.2,
+        6.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        14.4,
+        6.0,
+        3.2
+      ],
+      "s": [
+        0.32,
+        2.4,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        13.2,
+        4.8,
+        3.2
+      ],
+      "s": [
+        2.4,
+        0.32,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        13.2,
+        8.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        13.2,
+        8.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        13.2,
+        10.8,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        13.2,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        13.2,
+        13.2,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        13.2,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        13.2,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        13.2,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        13.2,
+        18.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        13.2,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "stone",
+      "c": [
+        13.2,
+        20.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        13.2,
+        20.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "chasm-bridge",
+      "mat": "rock",
+      "c": [
+        13.2,
+        21.6,
+        3.2
+      ],
+      "s": [
+        2.4,
+        0.32,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        15.6,
+        8.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        15.6,
+        8.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        15.6,
+        10.8,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        15.6,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        15.6,
+        13.2,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        15.6,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        15.6,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        15.6,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        15.6,
+        18.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        15.6,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        15.6,
+        20.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        15.6,
+        20.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        18.0,
+        8.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        18.0,
+        8.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lava",
+      "mat": "warm",
+      "c": [
+        18.0,
+        10.8,
+        -0.75
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        18.0,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lava",
+      "mat": "warm",
+      "c": [
+        18.0,
+        13.2,
+        -0.75
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        18.0,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lava",
+      "mat": "warm",
+      "c": [
+        18.0,
+        15.6,
+        -0.75
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        18.0,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lava",
+      "mat": "warm",
+      "c": [
+        18.0,
+        18.0,
+        -0.75
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        18.0,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        18.0,
+        20.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        18.0,
+        20.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "floor",
+      "c": [
+        20.4,
+        3.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "rock",
+      "c": [
+        20.4,
+        3.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "floor",
+      "c": [
+        20.4,
+        6.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "rock",
+      "c": [
+        20.4,
+        6.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        20.4,
+        8.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        20.4,
+        8.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        20.4,
+        10.8,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        20.4,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        20.4,
+        13.2,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        20.4,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        20.4,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        20.4,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        20.4,
+        18.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        20.4,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        20.4,
+        20.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        20.4,
+        20.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "stone",
+      "c": [
+        22.8,
+        3.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "rock",
+      "c": [
+        22.8,
+        3.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "stone",
+      "c": [
+        22.8,
+        6.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "rock",
+      "c": [
+        22.8,
+        6.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        22.8,
+        8.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        22.8,
+        8.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        22.8,
+        10.8,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        22.8,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        22.8,
+        13.2,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        22.8,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        22.8,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        22.8,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        22.8,
+        18.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        22.8,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        22.8,
+        20.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        22.8,
+        20.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "sealed-gate",
+      "mat": "stone",
+      "c": [
+        22.8,
+        21.6,
+        3.2
+      ],
+      "s": [
+        2.4,
+        0.4,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "sealed-gate",
+      "mat": "iron",
+      "c": [
+        22.8,
+        21.37,
+        2.1
+      ],
+      "s": [
+        2.35,
+        0.12,
+        4.2
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "sealed-gate",
+      "mat": "gold",
+      "c": [
+        22.8,
+        21.28,
+        2.1
+      ],
+      "s": [
+        0.14,
+        0.12,
+        3.4
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "floor",
+      "c": [
+        25.2,
+        3.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "rock",
+      "c": [
+        25.2,
+        3.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "floor",
+      "c": [
+        25.2,
+        6.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "rock",
+      "c": [
+        25.2,
+        6.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        25.2,
+        8.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        25.2,
+        8.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        25.2,
+        10.8,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        25.2,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        25.2,
+        13.2,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        25.2,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        25.2,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        25.2,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        25.2,
+        18.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        25.2,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        25.2,
+        20.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        25.2,
+        20.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "sealed-gate",
+      "mat": "stone",
+      "c": [
+        25.2,
+        21.6,
+        3.2
+      ],
+      "s": [
+        2.4,
+        0.4,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "sealed-gate",
+      "mat": "iron",
+      "c": [
+        25.2,
+        21.37,
+        2.1
+      ],
+      "s": [
+        2.35,
+        0.12,
+        4.2
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "sealed-gate",
+      "mat": "gold",
+      "c": [
+        25.2,
+        21.28,
+        2.1
+      ],
+      "s": [
+        0.14,
+        0.12,
+        3.4
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "stone",
+      "c": [
+        27.6,
+        3.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "rock",
+      "c": [
+        27.6,
+        3.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "stone",
+      "c": [
+        27.6,
+        6.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "rock",
+      "c": [
+        27.6,
+        6.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        27.6,
+        8.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        27.6,
+        8.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        27.6,
+        10.8,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        27.6,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        27.6,
+        13.2,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        27.6,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        27.6,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        27.6,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        27.6,
+        18.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        27.6,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        27.6,
+        20.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        27.6,
+        20.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "floor",
+      "c": [
+        30.0,
+        3.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "rock",
+      "c": [
+        30.0,
+        3.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "floor",
+      "c": [
+        30.0,
+        6.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "rock",
+      "c": [
+        30.0,
+        6.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        30.0,
+        8.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        30.0,
+        8.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lava",
+      "mat": "warm",
+      "c": [
+        30.0,
+        10.8,
+        -0.75
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        30.0,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lava",
+      "mat": "warm",
+      "c": [
+        30.0,
+        13.2,
+        -0.75
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        30.0,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lava",
+      "mat": "warm",
+      "c": [
+        30.0,
+        15.6,
+        -0.75
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        30.0,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lava",
+      "mat": "warm",
+      "c": [
+        30.0,
+        18.0,
+        -0.75
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.05
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        30.0,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "floor",
+      "c": [
+        30.0,
+        20.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        30.0,
+        20.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "stone",
+      "c": [
+        32.4,
+        3.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "rock",
+      "c": [
+        32.4,
+        3.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "stone",
+      "c": [
+        32.4,
+        6.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "rock",
+      "c": [
+        32.4,
+        6.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        32.4,
+        8.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        32.4,
+        8.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        32.4,
+        10.8,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        32.4,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        32.4,
+        13.2,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        32.4,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        32.4,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        32.4,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        32.4,
+        18.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        32.4,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "stone",
+      "c": [
+        32.4,
+        20.4,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "column-hall",
+      "mat": "rock",
+      "c": [
+        32.4,
+        20.4,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "floor",
+      "c": [
+        34.8,
+        3.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "rock",
+      "c": [
+        34.8,
+        3.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "floor",
+      "c": [
+        34.8,
+        6.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "rock",
+      "c": [
+        34.8,
+        6.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "floor",
+      "c": [
+        34.8,
+        10.8,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        34.8,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "floor",
+      "c": [
+        34.8,
+        13.2,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        34.8,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "floor",
+      "c": [
+        34.8,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        34.8,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "floor",
+      "c": [
+        34.8,
+        18.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        34.8,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "stone",
+      "c": [
+        37.2,
+        3.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "rock",
+      "c": [
+        37.2,
+        3.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "stone",
+      "c": [
+        37.2,
+        6.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "rock",
+      "c": [
+        37.2,
+        6.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "stone",
+      "c": [
+        37.2,
+        10.8,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        37.2,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "stone",
+      "c": [
+        37.2,
+        13.2,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        37.2,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "stone",
+      "c": [
+        37.2,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        37.2,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "stone",
+      "c": [
+        37.2,
+        18.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        37.2,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "floor",
+      "c": [
+        39.6,
+        10.8,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        39.6,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "floor",
+      "c": [
+        39.6,
+        13.2,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        39.6,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "floor",
+      "c": [
+        39.6,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        39.6,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "floor",
+      "c": [
+        39.6,
+        18.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        39.6,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "stone",
+      "c": [
+        42.0,
+        10.8,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        42.0,
+        10.8,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "stone",
+      "c": [
+        42.0,
+        13.2,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        42.0,
+        13.2,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "stone",
+      "c": [
+        42.0,
+        15.6,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        42.0,
+        15.6,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "stone",
+      "c": [
+        42.0,
+        18.0,
+        -0.11
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "rock",
+      "c": [
+        42.0,
+        18.0,
+        6.58
+      ],
+      "s": [
+        2.4,
+        2.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "stone",
+      "c": [
+        33.6,
+        10.925,
+        3.2
+      ],
+      "s": [
+        0.3,
+        2.65,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "stone",
+      "c": [
+        33.6,
+        16.675,
+        3.2
+      ],
+      "s": [
+        0.3,
+        5.05,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "stone",
+      "c": [
+        33.6,
+        13.2,
+        4.6
+      ],
+      "s": [
+        0.3,
+        1.9,
+        3.6
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "gold",
+      "c": [
+        33.6,
+        12.11,
+        0.22
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "gold",
+      "c": [
+        33.6,
+        12.11,
+        2.6
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "gold",
+      "c": [
+        33.6,
+        14.29,
+        0.22
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "gold",
+      "c": [
+        33.6,
+        14.29,
+        2.6
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "stone",
+      "c": [
+        20.75,
+        7.2,
+        3.2
+      ],
+      "s": [
+        3.1,
+        0.3,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "stone",
+      "c": [
+        27.25,
+        7.2,
+        3.2
+      ],
+      "s": [
+        3.1,
+        0.3,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "stone",
+      "c": [
+        24.0,
+        7.2,
+        4.6
+      ],
+      "s": [
+        3.4,
+        0.3,
+        3.6
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "gold",
+      "c": [
+        22.16,
+        7.2,
+        0.22
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "gold",
+      "c": [
+        22.16,
+        7.2,
+        2.6
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "gold",
+      "c": [
+        25.84,
+        7.2,
+        0.22
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "vestibule",
+      "mat": "gold",
+      "c": [
+        25.84,
+        7.2,
+        2.6
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "stone",
+      "c": [
+        30.125,
+        7.2,
+        3.2
+      ],
+      "s": [
+        2.65,
+        0.3,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "stone",
+      "c": [
+        35.875,
+        7.2,
+        3.2
+      ],
+      "s": [
+        5.05,
+        0.3,
+        6.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "stone",
+      "c": [
+        32.4,
+        7.2,
+        4.6
+      ],
+      "s": [
+        1.9,
+        0.3,
+        3.6
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "gold",
+      "c": [
+        31.31,
+        7.2,
+        0.22
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "gold",
+      "c": [
+        31.31,
+        7.2,
+        2.6
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "gold",
+      "c": [
+        33.49,
+        7.2,
+        0.22
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "gold",
+      "c": [
+        33.49,
+        7.2,
+        2.6
+      ],
+      "s": [
+        0.37,
+        0.37,
+        0.12
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "wood",
+      "c": [
+        30.16,
+        6.24,
+        0.36
+      ],
+      "s": [
+        0.96,
+        0.58,
+        0.72
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "iron",
+      "c": [
+        29.84,
+        6.24,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "iron",
+      "c": [
+        30.48,
+        6.24,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "gold",
+      "c": [
+        30.16,
+        5.94,
+        0.44
+      ],
+      "s": [
+        0.16,
+        0.06,
+        0.14
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "wood",
+      "c": [
+        35.36,
+        5.888,
+        0.36
+      ],
+      "s": [
+        0.96,
+        0.58,
+        0.72
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "iron",
+      "c": [
+        35.04,
+        5.888,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "iron",
+      "c": [
+        35.68,
+        5.888,
+        0.37
+      ],
+      "s": [
+        0.08,
+        0.6,
+        0.74
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "treasury",
+      "mat": "gold",
+      "c": [
+        35.36,
+        5.588,
+        0.44
+      ],
+      "s": [
+        0.16,
+        0.06,
+        0.14
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "foundry",
+      "mat": "iron",
+      "c": [
+        38.879999999999995,
+        16.432,
+        0.65
+      ],
+      "s": [
+        1.5999999999999943,
+        1.5216904260722472,
+        1.3
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null,
+      "faces": [
+        [
+          [
+            39.52721359549995,
+            15.96177179816602,
+            0
+          ],
+          [
+            39.12721359549995,
+            15.671154786963875,
+            0
+          ],
+          [
+            38.63278640450004,
+            15.671154786963875,
+            0
+          ],
+          [
+            38.23278640450004,
+            15.961771798166021,
+            0
+          ],
+          [
+            38.08,
+            16.432,
+            0
+          ],
+          [
+            38.23278640450004,
+            16.902228201833978,
+            0
+          ],
+          [
+            38.63278640450004,
+            17.192845213036122,
+            0
+          ],
+          [
+            39.12721359549995,
+            17.192845213036122,
+            0
+          ],
+          [
+            39.52721359549995,
+            16.902228201833978,
+            0
+          ],
+          [
+            39.67999999999999,
+            16.432,
+            0
+          ]
+        ],
+        [
+          [
+            39.599999999999994,
+            16.432,
+            1.3
+          ],
+          [
+            39.46249223594995,
+            16.85520538165058,
+            1.3
+          ],
+          [
+            39.10249223594996,
+            17.11676069173251,
+            1.3
+          ],
+          [
+            38.65750776405003,
+            17.11676069173251,
+            1.3
+          ],
+          [
+            38.29750776405004,
+            16.85520538165058,
+            1.3
+          ],
+          [
+            38.16,
+            16.432,
+            1.3
+          ],
+          [
+            38.29750776405004,
+            16.00879461834942,
+            1.3
+          ],
+          [
+            38.65750776405003,
+            15.747239308267487,
+            1.3
+          ],
+          [
+            39.10249223594996,
+            15.747239308267487,
+            1.3
+          ],
+          [
+            39.46249223594995,
+            16.008794618349416,
+            1.3
+          ]
+        ],
+        [
+          [
+            39.67999999999999,
+            16.432,
+            0
+          ],
+          [
+            39.52721359549995,
+            16.902228201833978,
+            0
+          ],
+          [
+            39.46249223594995,
+            16.85520538165058,
+            1.3
+          ],
+          [
+            39.599999999999994,
+            16.432,
+            1.3
+          ]
+        ],
+        [
+          [
+            39.52721359549995,
+            16.902228201833978,
+            0
+          ],
+          [
+            39.12721359549995,
+            17.192845213036122,
+            0
+          ],
+          [
+            39.10249223594996,
+            17.11676069173251,
+            1.3
+          ],
+          [
+            39.46249223594995,
+            16.85520538165058,
+            1.3
+          ]
+        ],
+        [
+          [
+            39.12721359549995,
+            17.192845213036122,
+            0
+          ],
+          [
+            38.63278640450004,
+            17.192845213036122,
+            0
+          ],
+          [
+            38.65750776405003,
+            17.11676069173251,
+            1.3
+          ],
+          [
+            39.10249223594996,
+            17.11676069173251,
+            1.3
+          ]
+        ],
+        [
+          [
+            38.63278640450004,
+            17.192845213036122,
+            0
+          ],
+          [
+            38.23278640450004,
+            16.902228201833978,
+            0
+          ],
+          [
+            38.29750776405004,
+            16.85520538165058,
+            1.3
+          ],
+          [
+            38.65750776405003,
+            17.11676069173251,
+            1.3
+          ]
+        ],
+        [
+          [
+            38.23278640450004,
+            16.902228201833978,
+            0
+          ],
+          [
+            38.08,
+            16.432,
+            0
+          ],
+          [
+            38.16,
+            16.432,
+            1.3
+          ],
+          [
+            38.29750776405004,
+            16.85520538165058,
+            1.3
+          ]
+        ],
+        [
+          [
+            38.08,
+            16.432,
+            0
+          ],
+          [
+            38.23278640450004,
+            15.961771798166021,
+            0
+          ],
+          [
+            38.29750776405004,
+            16.00879461834942,
+            1.3
+          ],
+          [
+            38.16,
+            16.432,
+            1.3
+          ]
+        ],
+        [
+          [
+            38.23278640450004,
+            15.961771798166021,
+            0
+          ],
+          [
+            38.63278640450004,
+            15.671154786963875,
+            0
+          ],
+          [
+            38.65750776405003,
+            15.747239308267487,
+            1.3
+          ],
+          [
+            38.29750776405004,
+            16.00879461834942,
+            1.3
+          ]
+        ],
+        [
+          [
+            38.63278640450004,
+            15.671154786963875,
+            0
+          ],
+          [
+            39.12721359549995,
+            15.671154786963875,
+            0
+          ],
+          [
+            39.10249223594996,
+            15.747239308267487,
+            1.3
+          ],
+          [
+            38.65750776405003,
+            15.747239308267487,
+            1.3
+          ]
+        ],
+        [
+          [
+            39.12721359549995,
+            15.671154786963875,
+            0
+          ],
+          [
+            39.52721359549995,
+            15.96177179816602,
+            0
+          ],
+          [
+            39.46249223594995,
+            16.008794618349416,
+            1.3
+          ],
+          [
+            39.10249223594996,
+            15.747239308267487,
+            1.3
+          ]
+        ],
+        [
+          [
+            39.52721359549995,
+            15.96177179816602,
+            0
+          ],
+          [
+            39.67999999999999,
+            16.432,
+            0
+          ],
+          [
+            39.599999999999994,
+            16.432,
+            1.3
+          ],
+          [
+            39.46249223594995,
+            16.008794618349416,
+            1.3
+          ]
+        ]
+      ]
+    },
+    {
+      "region": "foundry",
+      "mat": "warm",
+      "c": [
+        38.879999999999995,
+        16.432,
+        1.34
+      ],
+      "s": [
+        1.0999999999999943,
+        1.0461621679246704,
+        0.08000000000000007
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null,
+      "faces": [
+        [
+          [
+            39.32495934690622,
+            16.10871811123914,
+            1.3
+          ],
+          [
+            39.04995934690621,
+            15.908918916037663,
+            1.3
+          ],
+          [
+            38.71004065309378,
+            15.908918916037663,
+            1.3
+          ],
+          [
+            38.43504065309377,
+            16.10871811123914,
+            1.3
+          ],
+          [
+            38.33,
+            16.432,
+            1.3
+          ],
+          [
+            38.43504065309377,
+            16.75528188876086,
+            1.3
+          ],
+          [
+            38.71004065309378,
+            16.955081083962334,
+            1.3
+          ],
+          [
+            39.04995934690621,
+            16.955081083962334,
+            1.3
+          ],
+          [
+            39.32495934690622,
+            16.75528188876086,
+            1.3
+          ],
+          [
+            39.42999999999999,
+            16.432,
+            1.3
+          ]
+        ],
+        [
+          [
+            39.42999999999999,
+            16.432,
+            1.3800000000000001
+          ],
+          [
+            39.32495934690622,
+            16.75528188876086,
+            1.3800000000000001
+          ],
+          [
+            39.04995934690621,
+            16.955081083962334,
+            1.3800000000000001
+          ],
+          [
+            38.71004065309378,
+            16.955081083962334,
+            1.3800000000000001
+          ],
+          [
+            38.43504065309377,
+            16.75528188876086,
+            1.3800000000000001
+          ],
+          [
+            38.33,
+            16.432,
+            1.3800000000000001
+          ],
+          [
+            38.43504065309377,
+            16.10871811123914,
+            1.3800000000000001
+          ],
+          [
+            38.71004065309378,
+            15.908918916037663,
+            1.3800000000000001
+          ],
+          [
+            39.04995934690621,
+            15.908918916037663,
+            1.3800000000000001
+          ],
+          [
+            39.32495934690622,
+            16.10871811123914,
+            1.3800000000000001
+          ]
+        ],
+        [
+          [
+            39.42999999999999,
+            16.432,
+            1.3
+          ],
+          [
+            39.32495934690622,
+            16.75528188876086,
+            1.3
+          ],
+          [
+            39.32495934690622,
+            16.75528188876086,
+            1.3800000000000001
+          ],
+          [
+            39.42999999999999,
+            16.432,
+            1.3800000000000001
+          ]
+        ],
+        [
+          [
+            39.32495934690622,
+            16.75528188876086,
+            1.3
+          ],
+          [
+            39.04995934690621,
+            16.955081083962334,
+            1.3
+          ],
+          [
+            39.04995934690621,
+            16.955081083962334,
+            1.3800000000000001
+          ],
+          [
+            39.32495934690622,
+            16.75528188876086,
+            1.3800000000000001
+          ]
+        ],
+        [
+          [
+            39.04995934690621,
+            16.955081083962334,
+            1.3
+          ],
+          [
+            38.71004065309378,
+            16.955081083962334,
+            1.3
+          ],
+          [
+            38.71004065309378,
+            16.955081083962334,
+            1.3800000000000001
+          ],
+          [
+            39.04995934690621,
+            16.955081083962334,
+            1.3800000000000001
+          ]
+        ],
+        [
+          [
+            38.71004065309378,
+            16.955081083962334,
+            1.3
+          ],
+          [
+            38.43504065309377,
+            16.75528188876086,
+            1.3
+          ],
+          [
+            38.43504065309377,
+            16.75528188876086,
+            1.3800000000000001
+          ],
+          [
+            38.71004065309378,
+            16.955081083962334,
+            1.3800000000000001
+          ]
+        ],
+        [
+          [
+            38.43504065309377,
+            16.75528188876086,
+            1.3
+          ],
+          [
+            38.33,
+            16.432,
+            1.3
+          ],
+          [
+            38.33,
+            16.432,
+            1.3800000000000001
+          ],
+          [
+            38.43504065309377,
+            16.75528188876086,
+            1.3800000000000001
+          ]
+        ],
+        [
+          [
+            38.33,
+            16.432,
+            1.3
+          ],
+          [
+            38.43504065309377,
+            16.10871811123914,
+            1.3
+          ],
+          [
+            38.43504065309377,
+            16.10871811123914,
+            1.3800000000000001
+          ],
+          [
+            38.33,
+            16.432,
+            1.3800000000000001
+          ]
+        ],
+        [
+          [
+            38.43504065309377,
+            16.10871811123914,
+            1.3
+          ],
+          [
+            38.71004065309378,
+            15.908918916037663,
+            1.3
+          ],
+          [
+            38.71004065309378,
+            15.908918916037663,
+            1.3800000000000001
+          ],
+          [
+            38.43504065309377,
+            16.10871811123914,
+            1.3800000000000001
+          ]
+        ],
+        [
+          [
+            38.71004065309378,
+            15.908918916037663,
+            1.3
+          ],
+          [
+            39.04995934690621,
+            15.908918916037663,
+            1.3
+          ],
+          [
+            39.04995934690621,
+            15.908918916037663,
+            1.3800000000000001
+          ],
+          [
+            38.71004065309378,
+            15.908918916037663,
+            1.3800000000000001
+          ]
+        ],
+        [
+          [
+            39.04995934690621,
+            15.908918916037663,
+            1.3
+          ],
+          [
+            39.32495934690622,
+            16.10871811123914,
+            1.3
+          ],
+          [
+            39.32495934690622,
+            16.10871811123914,
+            1.3800000000000001
+          ],
+          [
+            39.04995934690621,
+            15.908918916037663,
+            1.3800000000000001
+          ]
+        ],
+        [
+          [
+            39.32495934690622,
+            16.10871811123914,
+            1.3
+          ],
+          [
+            39.42999999999999,
+            16.432,
+            1.3
+          ],
+          [
+            39.42999999999999,
+            16.432,
+            1.3800000000000001
+          ],
+          [
+            39.32495934690622,
+            16.10871811123914,
+            1.3800000000000001
+          ]
+        ]
+      ]
+    }
+  ],
+  "native": [
+    {
+      "region": "column-hall",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        20.159999999999997,
+        11.999999999999998,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          20.159999999999997,
+          11.999999999999998,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.1333333333333333,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          19.632000011801715,
+          11.472000011801718,
+          0.0
+        ],
+        [
+          20.68799998819828,
+          12.527999988198278,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            19.632000011801715,
+            11.472000011801718,
+            0.0
+          ],
+          [
+            20.68799998819828,
+            12.527999988198278,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        27.839999999999996,
+        11.999999999999998,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          27.839999999999996,
+          11.999999999999998,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.1333333333333333,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          27.312000011801715,
+          11.472000011801718,
+          0.0
+        ],
+        [
+          28.367999988198278,
+          12.527999988198278,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            27.312000011801715,
+            11.472000011801718,
+            0.0
+          ],
+          [
+            28.367999988198278,
+            12.527999988198278,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        20.159999999999997,
+        16.799999999999997,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          20.159999999999997,
+          16.799999999999997,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.1333333333333333,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          19.632000011801715,
+          16.272000011801715,
+          0.0
+        ],
+        [
+          20.68799998819828,
+          17.32799998819828,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            19.632000011801715,
+            16.272000011801715,
+            0.0
+          ],
+          [
+            20.68799998819828,
+            17.32799998819828,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        27.839999999999996,
+        16.799999999999997,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          27.839999999999996,
+          16.799999999999997,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.1333333333333333,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          27.312000011801715,
+          16.272000011801715,
+          0.0
+        ],
+        [
+          28.367999988198278,
+          17.32799998819828,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            27.312000011801715,
+            16.272000011801715,
+            0.0
+          ],
+          [
+            28.367999988198278,
+            17.32799998819828,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Prop_Brazier_Dwarf",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "position": [
+        21.759999999999998,
+        15.28,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.3,
+        1.3,
+        1.25
+      ],
+      "transform": {
+        "position": [
+          21.759999999999998,
+          15.28,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.25,
+          1.3
+        ]
+      },
+      "bounds": [
+        [
+          21.38311209440231,
+          14.903112094402312,
+          0.0
+        ],
+        [
+          22.136887905597685,
+          15.656887905597687,
+          1.7749999463558197
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            21.38311209440231,
+            14.903112094402312,
+            0.0
+          ],
+          [
+            22.136887905597685,
+            15.656887905597687,
+            1.7749999463558197
+          ]
+        ]
+      ],
+      "tag": "brazier"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Prop_Brazier_Dwarf",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "position": [
+        26.239999999999995,
+        15.28,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.3,
+        1.3,
+        1.25
+      ],
+      "transform": {
+        "position": [
+          26.239999999999995,
+          15.28,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.25,
+          1.3
+        ]
+      },
+      "bounds": [
+        [
+          25.863112094402307,
+          14.903112094402312,
+          0.0
+        ],
+        [
+          26.616887905597682,
+          15.656887905597687,
+          1.7749999463558197
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            25.863112094402307,
+            14.903112094402312,
+            0.0
+          ],
+          [
+            26.616887905597682,
+            15.656887905597687,
+            1.7749999463558197
+          ]
+        ]
+      ],
+      "tag": "brazier"
+    },
+    {
+      "region": "vestibule",
+      "sourceId": "Prop_Brazier_Dwarf",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "position": [
+        20.64,
+        6.079999999999999,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.3,
+        1.3,
+        1.25
+      ],
+      "transform": {
+        "position": [
+          20.64,
+          6.079999999999999,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.25,
+          1.3
+        ]
+      },
+      "bounds": [
+        [
+          20.263112094402313,
+          5.703112094402313,
+          0.0
+        ],
+        [
+          21.016887905597688,
+          6.456887905597686,
+          1.7749999463558197
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            20.263112094402313,
+            5.703112094402313,
+            0.0
+          ],
+          [
+            21.016887905597688,
+            6.456887905597686,
+            1.7749999463558197
+          ]
+        ]
+      ],
+      "tag": "brazier"
+    },
+    {
+      "region": "vestibule",
+      "sourceId": "Prop_Brazier_Dwarf",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "position": [
+        27.36,
+        6.079999999999999,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.3,
+        1.3,
+        1.25
+      ],
+      "transform": {
+        "position": [
+          27.36,
+          6.079999999999999,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.25,
+          1.3
+        ]
+      },
+      "bounds": [
+        [
+          26.983112094402312,
+          5.703112094402313,
+          0.0
+        ],
+        [
+          27.736887905597687,
+          6.456887905597686,
+          1.7749999463558197
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            26.983112094402312,
+            5.703112094402313,
+            0.0
+          ],
+          [
+            27.736887905597687,
+            6.456887905597686,
+            1.7749999463558197
+          ]
+        ]
+      ],
+      "tag": "brazier"
+    },
+    {
+      "region": "treasury",
+      "sourceId": "Prop_Brazier_Dwarf",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "position": [
+        37.28,
+        6.239999999999999,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.3,
+        1.3,
+        1.25
+      ],
+      "transform": {
+        "position": [
+          37.28,
+          6.239999999999999,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.3,
+          1.25,
+          1.3
+        ]
+      },
+      "bounds": [
+        [
+          36.90311209440232,
+          5.863112094402313,
+          0.0
+        ],
+        [
+          37.656887905597685,
+          6.616887905597686,
+          1.7749999463558197
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            36.90311209440232,
+            5.863112094402313,
+            0.0
+          ],
+          [
+            37.656887905597685,
+            6.616887905597686,
+            1.7749999463558197
+          ]
+        ]
+      ],
+      "tag": "brazier"
+    },
+    {
+      "region": "foundry",
+      "sourceId": "Prop_Forge_Dwarf",
+      "assetId": "uw.c.native-vki.prop-forge-dwarf",
+      "position": [
+        41.41,
+        11.52,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.4,
+        1.05
+      ],
+      "transform": {
+        "position": [
+          41.41,
+          11.52,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          1.05,
+          1.4
+        ]
+      },
+      "bounds": [
+        [
+          40.471853307485574,
+          10.8900000166893,
+          0.0
+        ],
+        [
+          42.34814669251442,
+          12.2900000166893,
+          2.7299998998641968
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            40.471853307485574,
+            10.8900000166893,
+            0.0
+          ],
+          [
+            42.34814669251442,
+            12.2900000166893,
+            2.7299998998641968
+          ]
+        ]
+      ],
+      "tag": "forge"
+    },
+    {
+      "region": "foundry",
+      "sourceId": "Prop_Anvil_Dwarf",
+      "assetId": "uw.c.native-vki.prop-anvil-dwarf",
+      "position": [
+        38.879999999999995,
+        12.079999999999998,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.4,
+        1.4,
+        1.25
+      ],
+      "transform": {
+        "position": [
+          38.879999999999995,
+          12.079999999999998,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          1.25,
+          1.4
+        ]
+      },
+      "bounds": [
+        [
+          38.459999983310695,
+          11.799999995827672,
+          0.0
+        ],
+        [
+          39.495999996662135,
+          12.360000004172324,
+          0.9912499785423279
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            38.459999983310695,
+            11.799999995827672,
+            0.0
+          ],
+          [
+            39.495999996662135,
+            12.360000004172324,
+            0.9912499785423279
+          ]
+        ]
+      ],
+      "tag": "anvil"
+    },
+    {
+      "region": "chasm-bridge",
+      "sourceId": "Prop_Crystals",
+      "assetId": "uw.c.native-vki.prop-crystals",
+      "position": [
+        11.04,
+        6.239999999999999,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.9359999999999999,
+        0.9359999999999999,
+        1.3
+      ],
+      "transform": {
+        "position": [
+          11.04,
+          6.239999999999999,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.9359999999999999,
+          1.3,
+          0.9359999999999999
+        ]
+      },
+      "bounds": [
+        [
+          10.68931989955902,
+          5.924979801893233,
+          -0.13338899910449983
+        ],
+        [
+          11.407390863418579,
+          6.530952135801314,
+          1.2955860078334809
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            10.68931989955902,
+            5.924979801893233,
+            -0.13338899910449983
+          ],
+          [
+            11.407390863418579,
+            6.530952135801314,
+            1.2955860078334809
+          ]
+        ]
+      ],
+      "tag": "crystal"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Prop_Throne_Dwarf",
+      "assetId": "uw.c.native-vki.prop-throne-dwarf",
+      "position": [
+        24.0,
+        17.6,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          17.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          22.799999952316284,
+          16.6,
+          0.0
+        ],
+        [
+          25.200000047683716,
+          18.6,
+          2.4200000762939453
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            22.799999952316284,
+            16.6,
+            0.0
+          ],
+          [
+            25.200000047683716,
+            18.6,
+            2.4200000762939453
+          ]
+        ]
+      ],
+      "tag": "throne"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Prop_Statue_DwarfKing",
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "position": [
+        15.76,
+        20.16,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.0,
+        1.0,
+        1.15
+      ],
+      "transform": {
+        "position": [
+          15.76,
+          20.16,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.15,
+          1.0
+        ]
+      },
+      "bounds": [
+        [
+          15.20999998807907,
+          19.534000012874603,
+          0.0
+        ],
+        [
+          16.310000011920927,
+          20.71000001192093,
+          2.4264998793601986
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            15.20999998807907,
+            19.534000012874603,
+            0.0
+          ],
+          [
+            16.310000011920927,
+            20.71000001192093,
+            2.4264998793601986
+          ]
+        ]
+      ],
+      "tag": "statue"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Prop_Statue_DwarfKing",
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "position": [
+        32.208,
+        20.16,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.0,
+        1.0,
+        1.15
+      ],
+      "transform": {
+        "position": [
+          32.208,
+          20.16,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.15,
+          1.0
+        ]
+      },
+      "bounds": [
+        [
+          31.65799998807907,
+          19.534000012874603,
+          0.0
+        ],
+        [
+          32.75800001192093,
+          20.71000001192093,
+          2.4264998793601986
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            31.65799998807907,
+            19.534000012874603,
+            0.0
+          ],
+          [
+            32.75800001192093,
+            20.71000001192093,
+            2.4264998793601986
+          ]
+        ]
+      ],
+      "tag": "statue"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Overlay_RuneCircle",
+      "assetId": "uw.c.native-vki.overlay-runecircle",
+      "position": [
+        24.0,
+        12.0,
+        0.002
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          12.0,
+          0.002
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          22.600000023841858,
+          10.600000023841858,
+          0.002
+        ],
+        [
+          25.399999976158142,
+          13.399999976158142,
+          0.00850000013411045
+        ]
+      ],
+      "blockers": [],
+      "tag": "rune"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Prop_Banner_Dwarf",
+      "assetId": "uw.c.native-vki.prop-banner-dwarf",
+      "position": [
+        20.400000000000002,
+        21.12,
+        2.25
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        1.25
+      ],
+      "transform": {
+        "position": [
+          20.400000000000002,
+          21.12,
+          2.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          1.25,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          19.67806461453438,
+          20.991550361812116,
+          2.7762500047683716
+        ],
+        [
+          21.121935385465623,
+          21.12,
+          4.893750011920929
+        ]
+      ],
+      "blockers": [],
+      "tag": "banner"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Prop_Banner_Dwarf",
+      "assetId": "uw.c.native-vki.prop-banner-dwarf",
+      "position": [
+        27.6,
+        21.12,
+        2.25
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        1.25
+      ],
+      "transform": {
+        "position": [
+          27.6,
+          21.12,
+          2.25
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          1.25,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          26.87806461453438,
+          20.991550361812116,
+          2.7762500047683716
+        ],
+        [
+          28.321935385465622,
+          21.12,
+          4.893750011920929
+        ]
+      ],
+      "blockers": [],
+      "tag": "banner"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        14.4,
+        7.2,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          14.4,
+          7.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          14.4,
+          7.018239994049073,
+          -0.6400001525878907
+        ],
+        [
+          16.8,
+          7.381760005950928,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            14.4,
+            7.018239994049073,
+            -0.6400001525878907
+          ],
+          [
+            16.8,
+            7.381760005950928,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        14.4,
+        21.6,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          14.4,
+          21.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          14.4,
+          21.418239994049074,
+          -0.6400001525878907
+        ],
+        [
+          16.8,
+          21.78176000595093,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            14.4,
+            21.418239994049074,
+            -0.6400001525878907
+          ],
+          [
+            16.8,
+            21.78176000595093,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        16.8,
+        7.2,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          16.8,
+          7.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          16.8,
+          7.018239994049073,
+          -0.6400001525878907
+        ],
+        [
+          19.200000000000003,
+          7.381760005950928,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            16.8,
+            7.018239994049073,
+            -0.6400001525878907
+          ],
+          [
+            19.200000000000003,
+            7.381760005950928,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        16.8,
+        21.6,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          16.8,
+          21.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          16.8,
+          21.418239994049074,
+          -0.6400001525878907
+        ],
+        [
+          19.200000000000003,
+          21.78176000595093,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            16.8,
+            21.418239994049074,
+            -0.6400001525878907
+          ],
+          [
+            19.200000000000003,
+            21.78176000595093,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "vestibule",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        19.2,
+        2.4000000000000004,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          19.2,
+          2.4000000000000004,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          19.018239994049072,
+          2.4000000000000004,
+          -0.6400001525878907
+        ],
+        [
+          19.381760005950927,
+          4.800000000000001,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            19.018239994049072,
+            2.4000000000000004,
+            -0.6400001525878907
+          ],
+          [
+            19.381760005950927,
+            4.800000000000001,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "vestibule",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        19.2,
+        2.4,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          19.2,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          19.2,
+          2.218239994049072,
+          -0.6400001525878907
+        ],
+        [
+          21.6,
+          2.581760005950928,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            19.2,
+            2.218239994049072,
+            -0.6400001525878907
+          ],
+          [
+            21.6,
+            2.581760005950928,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "vestibule",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        19.2,
+        4.8,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          19.2,
+          4.8,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          19.018239994049072,
+          4.8,
+          -0.6400001525878907
+        ],
+        [
+          19.381760005950927,
+          7.2,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            19.018239994049072,
+            4.8,
+            -0.6400001525878907
+          ],
+          [
+            19.381760005950927,
+            7.2,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        19.2,
+        21.6,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          19.2,
+          21.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          19.2,
+          21.418239994049074,
+          -0.6400001525878907
+        ],
+        [
+          21.6,
+          21.78176000595093,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            19.2,
+            21.418239994049074,
+            -0.6400001525878907
+          ],
+          [
+            21.6,
+            21.78176000595093,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "vestibule",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        21.6,
+        2.4,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          21.6,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          21.6,
+          2.218239994049072,
+          -0.6400001525878907
+        ],
+        [
+          24.0,
+          2.581760005950928,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            21.6,
+            2.218239994049072,
+            -0.6400001525878907
+          ],
+          [
+            24.0,
+            2.581760005950928,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "vestibule",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        24.0,
+        2.4,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          24.0,
+          2.218239994049072,
+          -0.6400001525878907
+        ],
+        [
+          26.4,
+          2.581760005950928,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            24.0,
+            2.218239994049072,
+            -0.6400001525878907
+          ],
+          [
+            26.4,
+            2.581760005950928,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "vestibule",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        26.400000000000002,
+        2.4,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          26.400000000000002,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          26.400000000000002,
+          2.218239994049072,
+          -0.6400001525878907
+        ],
+        [
+          28.800000000000004,
+          2.581760005950928,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            26.400000000000002,
+            2.218239994049072,
+            -0.6400001525878907
+          ],
+          [
+            28.800000000000004,
+            2.581760005950928,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        26.400000000000002,
+        21.6,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          26.400000000000002,
+          21.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          26.400000000000002,
+          21.418239994049074,
+          -0.6400001525878907
+        ],
+        [
+          28.800000000000004,
+          21.78176000595093,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            26.400000000000002,
+            21.418239994049074,
+            -0.6400001525878907
+          ],
+          [
+            28.800000000000004,
+            21.78176000595093,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "treasury",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        28.8,
+        2.4,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          28.8,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          28.8,
+          2.218239994049072,
+          -0.6400001525878907
+        ],
+        [
+          31.200000000000003,
+          2.581760005950928,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            28.8,
+            2.218239994049072,
+            -0.6400001525878907
+          ],
+          [
+            31.200000000000003,
+            2.581760005950928,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        28.8,
+        21.6,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          28.8,
+          21.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          28.8,
+          21.418239994049074,
+          -0.6400001525878907
+        ],
+        [
+          31.200000000000003,
+          21.78176000595093,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            28.8,
+            21.418239994049074,
+            -0.6400001525878907
+          ],
+          [
+            31.200000000000003,
+            21.78176000595093,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "treasury",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        31.2,
+        2.4,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          31.2,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          31.2,
+          2.218239994049072,
+          -0.6400001525878907
+        ],
+        [
+          33.6,
+          2.581760005950928,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            31.2,
+            2.218239994049072,
+            -0.6400001525878907
+          ],
+          [
+            33.6,
+            2.581760005950928,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        33.6,
+        7.2,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          33.6,
+          7.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          33.418239994049074,
+          7.2,
+          -0.6400001525878907
+        ],
+        [
+          33.78176000595093,
+          9.600000000000001,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            33.418239994049074,
+            7.2,
+            -0.6400001525878907
+          ],
+          [
+            33.78176000595093,
+            9.600000000000001,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        33.6,
+        19.2,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          33.6,
+          19.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          33.418239994049074,
+          19.2,
+          -0.6400001525878907
+        ],
+        [
+          33.78176000595093,
+          21.6,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            33.418239994049074,
+            19.2,
+            -0.6400001525878907
+          ],
+          [
+            33.78176000595093,
+            21.6,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "column-hall",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        31.2,
+        21.6,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          31.2,
+          21.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          31.2,
+          21.418239994049074,
+          -0.6400001525878907
+        ],
+        [
+          33.6,
+          21.78176000595093,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            31.2,
+            21.418239994049074,
+            -0.6400001525878907
+          ],
+          [
+            33.6,
+            21.78176000595093,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "treasury",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        33.599999999999994,
+        2.4,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          33.599999999999994,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          33.599999999999994,
+          2.218239994049072,
+          -0.6400001525878907
+        ],
+        [
+          35.99999999999999,
+          2.581760005950928,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            33.599999999999994,
+            2.218239994049072,
+            -0.6400001525878907
+          ],
+          [
+            35.99999999999999,
+            2.581760005950928,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "treasury",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        33.599999999999994,
+        7.2,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          33.599999999999994,
+          7.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          33.599999999999994,
+          7.018239994049073,
+          -0.6400001525878907
+        ],
+        [
+          35.99999999999999,
+          7.381760005950928,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            33.599999999999994,
+            7.018239994049073,
+            -0.6400001525878907
+          ],
+          [
+            35.99999999999999,
+            7.381760005950928,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "foundry",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        33.599999999999994,
+        9.6,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          33.599999999999994,
+          9.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          33.599999999999994,
+          9.418239994049072,
+          -0.6400001525878907
+        ],
+        [
+          35.99999999999999,
+          9.781760005950927,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            33.599999999999994,
+            9.418239994049072,
+            -0.6400001525878907
+          ],
+          [
+            35.99999999999999,
+            9.781760005950927,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "foundry",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        33.599999999999994,
+        19.2,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          33.599999999999994,
+          19.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          33.599999999999994,
+          19.018239994049072,
+          -0.6400001525878907
+        ],
+        [
+          35.99999999999999,
+          19.381760005950927,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            33.599999999999994,
+            19.018239994049072,
+            -0.6400001525878907
+          ],
+          [
+            35.99999999999999,
+            19.381760005950927,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "treasury",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        38.4,
+        2.4000000000000004,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          38.4,
+          2.4000000000000004,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          38.21823999404907,
+          2.4000000000000004,
+          -0.6400001525878907
+        ],
+        [
+          38.581760005950926,
+          4.800000000000001,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            38.21823999404907,
+            2.4000000000000004,
+            -0.6400001525878907
+          ],
+          [
+            38.581760005950926,
+            4.800000000000001,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "treasury",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        36.0,
+        2.4,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          36.0,
+          2.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          36.0,
+          2.218239994049072,
+          -0.6400001525878907
+        ],
+        [
+          38.4,
+          2.581760005950928,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            36.0,
+            2.218239994049072,
+            -0.6400001525878907
+          ],
+          [
+            38.4,
+            2.581760005950928,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "treasury",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        38.4,
+        4.8,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          38.4,
+          4.8,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          38.21823999404907,
+          4.8,
+          -0.6400001525878907
+        ],
+        [
+          38.581760005950926,
+          7.2,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            38.21823999404907,
+            4.8,
+            -0.6400001525878907
+          ],
+          [
+            38.581760005950926,
+            7.2,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "treasury",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        36.0,
+        7.2,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          36.0,
+          7.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          36.0,
+          7.018239994049073,
+          -0.6400001525878907
+        ],
+        [
+          38.4,
+          7.381760005950928,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            36.0,
+            7.018239994049073,
+            -0.6400001525878907
+          ],
+          [
+            38.4,
+            7.381760005950928,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "foundry",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        36.0,
+        9.6,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          36.0,
+          9.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          36.0,
+          9.418239994049072,
+          -0.6400001525878907
+        ],
+        [
+          38.4,
+          9.781760005950927,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            36.0,
+            9.418239994049072,
+            -0.6400001525878907
+          ],
+          [
+            38.4,
+            9.781760005950927,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "foundry",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        36.0,
+        19.2,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          36.0,
+          19.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          36.0,
+          19.018239994049072,
+          -0.6400001525878907
+        ],
+        [
+          38.4,
+          19.381760005950927,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            36.0,
+            19.018239994049072,
+            -0.6400001525878907
+          ],
+          [
+            38.4,
+            19.381760005950927,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "foundry",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        38.4,
+        9.6,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          38.4,
+          9.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          38.4,
+          9.418239994049072,
+          -0.6400001525878907
+        ],
+        [
+          40.8,
+          9.781760005950927,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            38.4,
+            9.418239994049072,
+            -0.6400001525878907
+          ],
+          [
+            40.8,
+            9.781760005950927,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "foundry",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        38.4,
+        19.2,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          38.4,
+          19.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          38.4,
+          19.018239994049072,
+          -0.6400001525878907
+        ],
+        [
+          40.8,
+          19.381760005950927,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            38.4,
+            19.018239994049072,
+            -0.6400001525878907
+          ],
+          [
+            40.8,
+            19.381760005950927,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "foundry",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        43.2,
+        9.600000000000001,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          43.2,
+          9.600000000000001,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          43.018239994049075,
+          9.600000000000001,
+          -0.6400001525878907
+        ],
+        [
+          43.38176000595093,
+          12.000000000000002,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            43.018239994049075,
+            9.600000000000001,
+            -0.6400001525878907
+          ],
+          [
+            43.38176000595093,
+            12.000000000000002,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "foundry",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        40.8,
+        9.6,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          40.8,
+          9.6,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          40.8,
+          9.418239994049072,
+          -0.6400001525878907
+        ],
+        [
+          43.199999999999996,
+          9.781760005950927,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            40.8,
+            9.418239994049072,
+            -0.6400001525878907
+          ],
+          [
+            43.199999999999996,
+            9.781760005950927,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "foundry",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        43.2,
+        12.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          43.2,
+          12.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          43.018239994049075,
+          12.0,
+          -0.6400001525878907
+        ],
+        [
+          43.38176000595093,
+          14.4,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            43.018239994049075,
+            12.0,
+            -0.6400001525878907
+          ],
+          [
+            43.38176000595093,
+            14.4,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "foundry",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        43.2,
+        14.4,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          43.2,
+          14.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          43.018239994049075,
+          14.4,
+          -0.6400001525878907
+        ],
+        [
+          43.38176000595093,
+          16.8,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            43.018239994049075,
+            14.4,
+            -0.6400001525878907
+          ],
+          [
+            43.38176000595093,
+            16.8,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "foundry",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        43.2,
+        16.8,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          43.2,
+          16.8,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          43.018239994049075,
+          16.8,
+          -0.6400001525878907
+        ],
+        [
+          43.38176000595093,
+          19.200000000000003,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            43.018239994049075,
+            16.8,
+            -0.6400001525878907
+          ],
+          [
+            43.38176000595093,
+            19.200000000000003,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    },
+    {
+      "region": "foundry",
+      "sourceId": "Wall_Dwarf_Plain_300_Full",
+      "assetId": "uw.c.native-vki.wall-dwarf-plain-300-full",
+      "position": [
+        40.8,
+        19.2,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.8,
+        0.64,
+        2.1333333333333333
+      ],
+      "transform": {
+        "position": [
+          40.8,
+          19.2,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.8,
+          2.1333333333333333,
+          0.64
+        ]
+      },
+      "bounds": [
+        [
+          40.8,
+          19.018239994049072,
+          -0.6400001525878907
+        ],
+        [
+          43.199999999999996,
+          19.381760005950927,
+          6.4
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            40.8,
+            19.018239994049072,
+            -0.6400001525878907
+          ],
+          [
+            43.199999999999996,
+            19.381760005950927,
+            6.4
+          ]
+        ]
+      ],
+      "tag": "ashlar-wall"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "chasm-bridge",
+      "bounds": [
+        [
+          0.0,
+          4.8,
+          0
+        ],
+        [
+          14.399999999999999,
+          24.0,
+          6.4
+        ]
+      ]
+    },
+    {
+      "id": "column-hall",
+      "bounds": [
+        [
+          14.399999999999999,
+          7.199999999999999,
+          0
+        ],
+        [
+          33.6,
+          21.599999999999998,
+          6.4
+        ]
+      ]
+    },
+    {
+      "id": "foundry",
+      "bounds": [
+        [
+          33.6,
+          9.6,
+          0
+        ],
+        [
+          43.199999999999996,
+          19.2,
+          6.4
+        ]
+      ]
+    },
+    {
+      "id": "treasury",
+      "bounds": [
+        [
+          28.799999999999997,
+          2.4,
+          0
+        ],
+        [
+          38.4,
+          7.199999999999999,
+          6.4
+        ]
+      ]
+    },
+    {
+      "id": "vestibule",
+      "bounds": [
+        [
+          19.2,
+          2.4,
+          0
+        ],
+        [
+          28.799999999999997,
+          7.199999999999999,
+          6.4
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "chasm-bridge",
+      "b": "column-hall",
+      "point": [
+        14.399999999999999,
+        15.6,
+        0
+      ],
+      "width": 2.4,
+      "height": 6.4,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "column-hall",
+      "b": "foundry",
+      "point": [
+        33.6,
+        13.2,
+        0
+      ],
+      "width": 1.9,
+      "height": 2.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "column-hall",
+      "b": "vestibule",
+      "point": [
+        24.0,
+        7.199999999999999,
+        0
+      ],
+      "width": 3.4,
+      "height": 2.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "column-hall",
+      "b": "treasury",
+      "point": [
+        32.4,
+        7.199999999999999,
+        0
+      ],
+      "width": 1.9,
+      "height": 2.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "column-hall",
+      "b": "sealed-gate",
+      "point": [
+        24.0,
+        21.599999999999998,
+        0
+      ],
+      "width": 4.8,
+      "height": 4.2,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "column-hall": [
+      24.0,
+      14.4,
+      0
+    ],
+    "foundry": [
+      36.0,
+      13.2,
+      0
+    ],
+    "treasury": [
+      32.4,
+      5.4,
+      0
+    ],
+    "vestibule": [
+      24.0,
+      5.4,
+      0
+    ],
+    "entry": [
+      1.2,
+      15.6,
+      0
+    ],
+    "return": [
+      1.2,
+      15.6,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "visit-column-hall",
+      "points": [
+        [
+          1.2,
+          15.6,
+          0
+        ],
+        [
+          1.8,
+          15.6,
+          0
+        ],
+        [
+          2.4,
+          15.6,
+          0
+        ],
+        [
+          3.0,
+          15.6,
+          0
+        ],
+        [
+          3.6,
+          15.6,
+          0
+        ],
+        [
+          4.2,
+          15.6,
+          0
+        ],
+        [
+          4.8,
+          15.6,
+          0
+        ],
+        [
+          5.4,
+          15.6,
+          0
+        ],
+        [
+          6.0,
+          15.6,
+          0
+        ],
+        [
+          6.6,
+          15.6,
+          0
+        ],
+        [
+          7.2,
+          15.6,
+          0
+        ],
+        [
+          7.8,
+          15.6,
+          0
+        ],
+        [
+          8.4,
+          15.6,
+          0
+        ],
+        [
+          9.0,
+          15.6,
+          0
+        ],
+        [
+          9.6,
+          15.6,
+          0
+        ],
+        [
+          10.2,
+          15.6,
+          0
+        ],
+        [
+          10.8,
+          15.6,
+          0
+        ],
+        [
+          11.4,
+          15.6,
+          0
+        ],
+        [
+          12.0,
+          15.6,
+          0
+        ],
+        [
+          12.6,
+          15.6,
+          0
+        ],
+        [
+          13.2,
+          15.6,
+          0
+        ],
+        [
+          13.8,
+          15.6,
+          0
+        ],
+        [
+          14.4,
+          15.6,
+          0
+        ],
+        [
+          15.0,
+          15.6,
+          0
+        ],
+        [
+          15.6,
+          15.6,
+          0
+        ],
+        [
+          16.2,
+          15.6,
+          0
+        ],
+        [
+          16.2,
+          15.0,
+          0
+        ],
+        [
+          16.2,
+          14.4,
+          0
+        ],
+        [
+          16.2,
+          13.8,
+          0
+        ],
+        [
+          16.2,
+          13.2,
+          0
+        ],
+        [
+          16.2,
+          12.6,
+          0
+        ],
+        [
+          16.2,
+          12.0,
+          0
+        ],
+        [
+          16.2,
+          11.4,
+          0
+        ],
+        [
+          16.2,
+          10.8,
+          0
+        ],
+        [
+          16.2,
+          10.2,
+          0
+        ],
+        [
+          16.2,
+          9.6,
+          0
+        ],
+        [
+          16.2,
+          9.0,
+          0
+        ],
+        [
+          16.8,
+          9.0,
+          0
+        ],
+        [
+          17.4,
+          9.0,
+          0
+        ],
+        [
+          18.0,
+          9.0,
+          0
+        ],
+        [
+          18.6,
+          9.0,
+          0
+        ],
+        [
+          19.2,
+          9.0,
+          0
+        ],
+        [
+          19.8,
+          9.0,
+          0
+        ],
+        [
+          20.4,
+          9.0,
+          0
+        ],
+        [
+          21.0,
+          9.0,
+          0
+        ],
+        [
+          21.6,
+          9.0,
+          0
+        ],
+        [
+          22.2,
+          9.0,
+          0
+        ],
+        [
+          22.8,
+          9.0,
+          0
+        ],
+        [
+          23.4,
+          9.0,
+          0
+        ],
+        [
+          24.0,
+          9.0,
+          0
+        ],
+        [
+          24.0,
+          9.6,
+          0
+        ],
+        [
+          24.0,
+          10.2,
+          0
+        ],
+        [
+          24.0,
+          10.8,
+          0
+        ],
+        [
+          24.0,
+          11.4,
+          0
+        ],
+        [
+          24.0,
+          12.0,
+          0
+        ],
+        [
+          24.0,
+          12.6,
+          0
+        ],
+        [
+          24.0,
+          13.2,
+          0
+        ],
+        [
+          24.0,
+          13.8,
+          0
+        ],
+        [
+          24.0,
+          14.4,
+          0
+        ],
+        [
+          24.0,
+          13.8,
+          0
+        ],
+        [
+          24.0,
+          13.2,
+          0
+        ],
+        [
+          24.0,
+          12.6,
+          0
+        ],
+        [
+          24.0,
+          12.0,
+          0
+        ],
+        [
+          24.0,
+          11.4,
+          0
+        ],
+        [
+          24.0,
+          10.8,
+          0
+        ],
+        [
+          24.0,
+          10.2,
+          0
+        ],
+        [
+          24.0,
+          9.6,
+          0
+        ],
+        [
+          24.0,
+          9.0,
+          0
+        ],
+        [
+          23.4,
+          9.0,
+          0
+        ],
+        [
+          22.8,
+          9.0,
+          0
+        ],
+        [
+          22.2,
+          9.0,
+          0
+        ],
+        [
+          21.6,
+          9.0,
+          0
+        ],
+        [
+          21.0,
+          9.0,
+          0
+        ],
+        [
+          20.4,
+          9.0,
+          0
+        ],
+        [
+          19.8,
+          9.0,
+          0
+        ],
+        [
+          19.2,
+          9.0,
+          0
+        ],
+        [
+          18.6,
+          9.0,
+          0
+        ],
+        [
+          18.0,
+          9.0,
+          0
+        ],
+        [
+          17.4,
+          9.0,
+          0
+        ],
+        [
+          16.8,
+          9.0,
+          0
+        ],
+        [
+          16.2,
+          9.0,
+          0
+        ],
+        [
+          16.2,
+          9.6,
+          0
+        ],
+        [
+          16.2,
+          10.2,
+          0
+        ],
+        [
+          16.2,
+          10.8,
+          0
+        ],
+        [
+          16.2,
+          11.4,
+          0
+        ],
+        [
+          16.2,
+          12.0,
+          0
+        ],
+        [
+          16.2,
+          12.6,
+          0
+        ],
+        [
+          16.2,
+          13.2,
+          0
+        ],
+        [
+          16.2,
+          13.8,
+          0
+        ],
+        [
+          16.2,
+          14.4,
+          0
+        ],
+        [
+          16.2,
+          15.0,
+          0
+        ],
+        [
+          16.2,
+          15.6,
+          0
+        ],
+        [
+          15.6,
+          15.6,
+          0
+        ],
+        [
+          15.0,
+          15.6,
+          0
+        ],
+        [
+          14.4,
+          15.6,
+          0
+        ],
+        [
+          13.8,
+          15.6,
+          0
+        ],
+        [
+          13.2,
+          15.6,
+          0
+        ],
+        [
+          12.6,
+          15.6,
+          0
+        ],
+        [
+          12.0,
+          15.6,
+          0
+        ],
+        [
+          11.4,
+          15.6,
+          0
+        ],
+        [
+          10.8,
+          15.6,
+          0
+        ],
+        [
+          10.2,
+          15.6,
+          0
+        ],
+        [
+          9.6,
+          15.6,
+          0
+        ],
+        [
+          9.0,
+          15.6,
+          0
+        ],
+        [
+          8.4,
+          15.6,
+          0
+        ],
+        [
+          7.8,
+          15.6,
+          0
+        ],
+        [
+          7.2,
+          15.6,
+          0
+        ],
+        [
+          6.6,
+          15.6,
+          0
+        ],
+        [
+          6.0,
+          15.6,
+          0
+        ],
+        [
+          5.4,
+          15.6,
+          0
+        ],
+        [
+          4.8,
+          15.6,
+          0
+        ],
+        [
+          4.2,
+          15.6,
+          0
+        ],
+        [
+          3.6,
+          15.6,
+          0
+        ],
+        [
+          3.0,
+          15.6,
+          0
+        ],
+        [
+          2.4,
+          15.6,
+          0
+        ],
+        [
+          1.8,
+          15.6,
+          0
+        ],
+        [
+          1.2,
+          15.6,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "visit-foundry",
+      "points": [
+        [
+          1.2,
+          15.6,
+          0
+        ],
+        [
+          1.8,
+          15.6,
+          0
+        ],
+        [
+          2.4,
+          15.6,
+          0
+        ],
+        [
+          3.0,
+          15.6,
+          0
+        ],
+        [
+          3.6,
+          15.6,
+          0
+        ],
+        [
+          4.2,
+          15.6,
+          0
+        ],
+        [
+          4.8,
+          15.6,
+          0
+        ],
+        [
+          5.4,
+          15.6,
+          0
+        ],
+        [
+          6.0,
+          15.6,
+          0
+        ],
+        [
+          6.6,
+          15.6,
+          0
+        ],
+        [
+          7.2,
+          15.6,
+          0
+        ],
+        [
+          7.8,
+          15.6,
+          0
+        ],
+        [
+          8.4,
+          15.6,
+          0
+        ],
+        [
+          9.0,
+          15.6,
+          0
+        ],
+        [
+          9.6,
+          15.6,
+          0
+        ],
+        [
+          10.2,
+          15.6,
+          0
+        ],
+        [
+          10.8,
+          15.6,
+          0
+        ],
+        [
+          11.4,
+          15.6,
+          0
+        ],
+        [
+          12.0,
+          15.6,
+          0
+        ],
+        [
+          12.6,
+          15.6,
+          0
+        ],
+        [
+          13.2,
+          15.6,
+          0
+        ],
+        [
+          13.8,
+          15.6,
+          0
+        ],
+        [
+          14.4,
+          15.6,
+          0
+        ],
+        [
+          15.0,
+          15.6,
+          0
+        ],
+        [
+          15.6,
+          15.6,
+          0
+        ],
+        [
+          16.2,
+          15.6,
+          0
+        ],
+        [
+          16.2,
+          15.0,
+          0
+        ],
+        [
+          16.2,
+          14.4,
+          0
+        ],
+        [
+          16.2,
+          13.8,
+          0
+        ],
+        [
+          16.2,
+          13.2,
+          0
+        ],
+        [
+          16.2,
+          12.6,
+          0
+        ],
+        [
+          16.2,
+          12.0,
+          0
+        ],
+        [
+          16.2,
+          11.4,
+          0
+        ],
+        [
+          16.2,
+          10.8,
+          0
+        ],
+        [
+          16.2,
+          10.2,
+          0
+        ],
+        [
+          16.2,
+          9.6,
+          0
+        ],
+        [
+          16.2,
+          9.0,
+          0
+        ],
+        [
+          16.8,
+          9.0,
+          0
+        ],
+        [
+          17.4,
+          9.0,
+          0
+        ],
+        [
+          18.0,
+          9.0,
+          0
+        ],
+        [
+          18.6,
+          9.0,
+          0
+        ],
+        [
+          19.2,
+          9.0,
+          0
+        ],
+        [
+          19.8,
+          9.0,
+          0
+        ],
+        [
+          20.4,
+          9.0,
+          0
+        ],
+        [
+          21.0,
+          9.0,
+          0
+        ],
+        [
+          21.6,
+          9.0,
+          0
+        ],
+        [
+          22.2,
+          9.0,
+          0
+        ],
+        [
+          22.8,
+          9.0,
+          0
+        ],
+        [
+          23.4,
+          9.0,
+          0
+        ],
+        [
+          24.0,
+          9.0,
+          0
+        ],
+        [
+          24.6,
+          9.0,
+          0
+        ],
+        [
+          25.2,
+          9.0,
+          0
+        ],
+        [
+          25.8,
+          9.0,
+          0
+        ],
+        [
+          26.4,
+          9.0,
+          0
+        ],
+        [
+          27.0,
+          9.0,
+          0
+        ],
+        [
+          27.6,
+          9.0,
+          0
+        ],
+        [
+          28.2,
+          9.0,
+          0
+        ],
+        [
+          28.8,
+          9.0,
+          0
+        ],
+        [
+          29.4,
+          9.0,
+          0
+        ],
+        [
+          30.0,
+          9.0,
+          0
+        ],
+        [
+          30.6,
+          9.0,
+          0
+        ],
+        [
+          31.2,
+          9.0,
+          0
+        ],
+        [
+          31.8,
+          9.0,
+          0
+        ],
+        [
+          32.4,
+          9.0,
+          0
+        ],
+        [
+          33.0,
+          9.0,
+          0
+        ],
+        [
+          33.0,
+          9.6,
+          0
+        ],
+        [
+          33.0,
+          10.2,
+          0
+        ],
+        [
+          33.0,
+          10.8,
+          0
+        ],
+        [
+          33.0,
+          11.4,
+          0
+        ],
+        [
+          33.0,
+          12.0,
+          0
+        ],
+        [
+          33.0,
+          12.6,
+          0
+        ],
+        [
+          33.6,
+          12.6,
+          0
+        ],
+        [
+          34.2,
+          12.6,
+          0
+        ],
+        [
+          34.8,
+          12.6,
+          0
+        ],
+        [
+          35.4,
+          12.6,
+          0
+        ],
+        [
+          36.0,
+          12.6,
+          0
+        ],
+        [
+          36.0,
+          13.2,
+          0
+        ],
+        [
+          36.0,
+          12.6,
+          0
+        ],
+        [
+          35.4,
+          12.6,
+          0
+        ],
+        [
+          34.8,
+          12.6,
+          0
+        ],
+        [
+          34.2,
+          12.6,
+          0
+        ],
+        [
+          33.6,
+          12.6,
+          0
+        ],
+        [
+          33.0,
+          12.6,
+          0
+        ],
+        [
+          33.0,
+          12.0,
+          0
+        ],
+        [
+          33.0,
+          11.4,
+          0
+        ],
+        [
+          33.0,
+          10.8,
+          0
+        ],
+        [
+          33.0,
+          10.2,
+          0
+        ],
+        [
+          33.0,
+          9.6,
+          0
+        ],
+        [
+          33.0,
+          9.0,
+          0
+        ],
+        [
+          32.4,
+          9.0,
+          0
+        ],
+        [
+          31.8,
+          9.0,
+          0
+        ],
+        [
+          31.2,
+          9.0,
+          0
+        ],
+        [
+          30.6,
+          9.0,
+          0
+        ],
+        [
+          30.0,
+          9.0,
+          0
+        ],
+        [
+          29.4,
+          9.0,
+          0
+        ],
+        [
+          28.8,
+          9.0,
+          0
+        ],
+        [
+          28.2,
+          9.0,
+          0
+        ],
+        [
+          27.6,
+          9.0,
+          0
+        ],
+        [
+          27.0,
+          9.0,
+          0
+        ],
+        [
+          26.4,
+          9.0,
+          0
+        ],
+        [
+          25.8,
+          9.0,
+          0
+        ],
+        [
+          25.2,
+          9.0,
+          0
+        ],
+        [
+          24.6,
+          9.0,
+          0
+        ],
+        [
+          24.0,
+          9.0,
+          0
+        ],
+        [
+          23.4,
+          9.0,
+          0
+        ],
+        [
+          22.8,
+          9.0,
+          0
+        ],
+        [
+          22.2,
+          9.0,
+          0
+        ],
+        [
+          21.6,
+          9.0,
+          0
+        ],
+        [
+          21.0,
+          9.0,
+          0
+        ],
+        [
+          20.4,
+          9.0,
+          0
+        ],
+        [
+          19.8,
+          9.0,
+          0
+        ],
+        [
+          19.2,
+          9.0,
+          0
+        ],
+        [
+          18.6,
+          9.0,
+          0
+        ],
+        [
+          18.0,
+          9.0,
+          0
+        ],
+        [
+          17.4,
+          9.0,
+          0
+        ],
+        [
+          16.8,
+          9.0,
+          0
+        ],
+        [
+          16.2,
+          9.0,
+          0
+        ],
+        [
+          16.2,
+          9.6,
+          0
+        ],
+        [
+          16.2,
+          10.2,
+          0
+        ],
+        [
+          16.2,
+          10.8,
+          0
+        ],
+        [
+          16.2,
+          11.4,
+          0
+        ],
+        [
+          16.2,
+          12.0,
+          0
+        ],
+        [
+          16.2,
+          12.6,
+          0
+        ],
+        [
+          16.2,
+          13.2,
+          0
+        ],
+        [
+          16.2,
+          13.8,
+          0
+        ],
+        [
+          16.2,
+          14.4,
+          0
+        ],
+        [
+          16.2,
+          15.0,
+          0
+        ],
+        [
+          16.2,
+          15.6,
+          0
+        ],
+        [
+          15.6,
+          15.6,
+          0
+        ],
+        [
+          15.0,
+          15.6,
+          0
+        ],
+        [
+          14.4,
+          15.6,
+          0
+        ],
+        [
+          13.8,
+          15.6,
+          0
+        ],
+        [
+          13.2,
+          15.6,
+          0
+        ],
+        [
+          12.6,
+          15.6,
+          0
+        ],
+        [
+          12.0,
+          15.6,
+          0
+        ],
+        [
+          11.4,
+          15.6,
+          0
+        ],
+        [
+          10.8,
+          15.6,
+          0
+        ],
+        [
+          10.2,
+          15.6,
+          0
+        ],
+        [
+          9.6,
+          15.6,
+          0
+        ],
+        [
+          9.0,
+          15.6,
+          0
+        ],
+        [
+          8.4,
+          15.6,
+          0
+        ],
+        [
+          7.8,
+          15.6,
+          0
+        ],
+        [
+          7.2,
+          15.6,
+          0
+        ],
+        [
+          6.6,
+          15.6,
+          0
+        ],
+        [
+          6.0,
+          15.6,
+          0
+        ],
+        [
+          5.4,
+          15.6,
+          0
+        ],
+        [
+          4.8,
+          15.6,
+          0
+        ],
+        [
+          4.2,
+          15.6,
+          0
+        ],
+        [
+          3.6,
+          15.6,
+          0
+        ],
+        [
+          3.0,
+          15.6,
+          0
+        ],
+        [
+          2.4,
+          15.6,
+          0
+        ],
+        [
+          1.8,
+          15.6,
+          0
+        ],
+        [
+          1.2,
+          15.6,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "visit-treasury",
+      "points": [
+        [
+          1.2,
+          15.6,
+          0
+        ],
+        [
+          1.8,
+          15.6,
+          0
+        ],
+        [
+          2.4,
+          15.6,
+          0
+        ],
+        [
+          3.0,
+          15.6,
+          0
+        ],
+        [
+          3.6,
+          15.6,
+          0
+        ],
+        [
+          4.2,
+          15.6,
+          0
+        ],
+        [
+          4.8,
+          15.6,
+          0
+        ],
+        [
+          5.4,
+          15.6,
+          0
+        ],
+        [
+          6.0,
+          15.6,
+          0
+        ],
+        [
+          6.6,
+          15.6,
+          0
+        ],
+        [
+          7.2,
+          15.6,
+          0
+        ],
+        [
+          7.8,
+          15.6,
+          0
+        ],
+        [
+          8.4,
+          15.6,
+          0
+        ],
+        [
+          9.0,
+          15.6,
+          0
+        ],
+        [
+          9.6,
+          15.6,
+          0
+        ],
+        [
+          10.2,
+          15.6,
+          0
+        ],
+        [
+          10.8,
+          15.6,
+          0
+        ],
+        [
+          11.4,
+          15.6,
+          0
+        ],
+        [
+          12.0,
+          15.6,
+          0
+        ],
+        [
+          12.6,
+          15.6,
+          0
+        ],
+        [
+          13.2,
+          15.6,
+          0
+        ],
+        [
+          13.8,
+          15.6,
+          0
+        ],
+        [
+          14.4,
+          15.6,
+          0
+        ],
+        [
+          15.0,
+          15.6,
+          0
+        ],
+        [
+          15.6,
+          15.6,
+          0
+        ],
+        [
+          16.2,
+          15.6,
+          0
+        ],
+        [
+          16.2,
+          15.0,
+          0
+        ],
+        [
+          16.2,
+          14.4,
+          0
+        ],
+        [
+          16.2,
+          13.8,
+          0
+        ],
+        [
+          16.2,
+          13.2,
+          0
+        ],
+        [
+          16.2,
+          12.6,
+          0
+        ],
+        [
+          16.2,
+          12.0,
+          0
+        ],
+        [
+          16.2,
+          11.4,
+          0
+        ],
+        [
+          16.2,
+          10.8,
+          0
+        ],
+        [
+          16.2,
+          10.2,
+          0
+        ],
+        [
+          16.2,
+          9.6,
+          0
+        ],
+        [
+          16.2,
+          9.0,
+          0
+        ],
+        [
+          16.8,
+          9.0,
+          0
+        ],
+        [
+          17.4,
+          9.0,
+          0
+        ],
+        [
+          18.0,
+          9.0,
+          0
+        ],
+        [
+          18.6,
+          9.0,
+          0
+        ],
+        [
+          19.2,
+          9.0,
+          0
+        ],
+        [
+          19.8,
+          9.0,
+          0
+        ],
+        [
+          20.4,
+          9.0,
+          0
+        ],
+        [
+          21.0,
+          9.0,
+          0
+        ],
+        [
+          21.6,
+          9.0,
+          0
+        ],
+        [
+          22.2,
+          9.0,
+          0
+        ],
+        [
+          22.8,
+          9.0,
+          0
+        ],
+        [
+          23.4,
+          9.0,
+          0
+        ],
+        [
+          24.0,
+          9.0,
+          0
+        ],
+        [
+          24.6,
+          9.0,
+          0
+        ],
+        [
+          25.2,
+          9.0,
+          0
+        ],
+        [
+          25.8,
+          9.0,
+          0
+        ],
+        [
+          26.4,
+          9.0,
+          0
+        ],
+        [
+          27.0,
+          9.0,
+          0
+        ],
+        [
+          27.6,
+          9.0,
+          0
+        ],
+        [
+          28.2,
+          9.0,
+          0
+        ],
+        [
+          28.8,
+          9.0,
+          0
+        ],
+        [
+          29.4,
+          9.0,
+          0
+        ],
+        [
+          30.0,
+          9.0,
+          0
+        ],
+        [
+          30.6,
+          9.0,
+          0
+        ],
+        [
+          31.2,
+          9.0,
+          0
+        ],
+        [
+          31.8,
+          9.0,
+          0
+        ],
+        [
+          32.4,
+          9.0,
+          0
+        ],
+        [
+          32.4,
+          8.4,
+          0
+        ],
+        [
+          32.4,
+          7.8,
+          0
+        ],
+        [
+          32.4,
+          7.2,
+          0
+        ],
+        [
+          32.4,
+          6.6,
+          0
+        ],
+        [
+          32.4,
+          6.0,
+          0
+        ],
+        [
+          32.4,
+          5.4,
+          0
+        ],
+        [
+          32.4,
+          6.0,
+          0
+        ],
+        [
+          32.4,
+          6.6,
+          0
+        ],
+        [
+          32.4,
+          7.2,
+          0
+        ],
+        [
+          32.4,
+          7.8,
+          0
+        ],
+        [
+          32.4,
+          8.4,
+          0
+        ],
+        [
+          32.4,
+          9.0,
+          0
+        ],
+        [
+          31.8,
+          9.0,
+          0
+        ],
+        [
+          31.2,
+          9.0,
+          0
+        ],
+        [
+          30.6,
+          9.0,
+          0
+        ],
+        [
+          30.0,
+          9.0,
+          0
+        ],
+        [
+          29.4,
+          9.0,
+          0
+        ],
+        [
+          28.8,
+          9.0,
+          0
+        ],
+        [
+          28.2,
+          9.0,
+          0
+        ],
+        [
+          27.6,
+          9.0,
+          0
+        ],
+        [
+          27.0,
+          9.0,
+          0
+        ],
+        [
+          26.4,
+          9.0,
+          0
+        ],
+        [
+          25.8,
+          9.0,
+          0
+        ],
+        [
+          25.2,
+          9.0,
+          0
+        ],
+        [
+          24.6,
+          9.0,
+          0
+        ],
+        [
+          24.0,
+          9.0,
+          0
+        ],
+        [
+          23.4,
+          9.0,
+          0
+        ],
+        [
+          22.8,
+          9.0,
+          0
+        ],
+        [
+          22.2,
+          9.0,
+          0
+        ],
+        [
+          21.6,
+          9.0,
+          0
+        ],
+        [
+          21.0,
+          9.0,
+          0
+        ],
+        [
+          20.4,
+          9.0,
+          0
+        ],
+        [
+          19.8,
+          9.0,
+          0
+        ],
+        [
+          19.2,
+          9.0,
+          0
+        ],
+        [
+          18.6,
+          9.0,
+          0
+        ],
+        [
+          18.0,
+          9.0,
+          0
+        ],
+        [
+          17.4,
+          9.0,
+          0
+        ],
+        [
+          16.8,
+          9.0,
+          0
+        ],
+        [
+          16.2,
+          9.0,
+          0
+        ],
+        [
+          16.2,
+          9.6,
+          0
+        ],
+        [
+          16.2,
+          10.2,
+          0
+        ],
+        [
+          16.2,
+          10.8,
+          0
+        ],
+        [
+          16.2,
+          11.4,
+          0
+        ],
+        [
+          16.2,
+          12.0,
+          0
+        ],
+        [
+          16.2,
+          12.6,
+          0
+        ],
+        [
+          16.2,
+          13.2,
+          0
+        ],
+        [
+          16.2,
+          13.8,
+          0
+        ],
+        [
+          16.2,
+          14.4,
+          0
+        ],
+        [
+          16.2,
+          15.0,
+          0
+        ],
+        [
+          16.2,
+          15.6,
+          0
+        ],
+        [
+          15.6,
+          15.6,
+          0
+        ],
+        [
+          15.0,
+          15.6,
+          0
+        ],
+        [
+          14.4,
+          15.6,
+          0
+        ],
+        [
+          13.8,
+          15.6,
+          0
+        ],
+        [
+          13.2,
+          15.6,
+          0
+        ],
+        [
+          12.6,
+          15.6,
+          0
+        ],
+        [
+          12.0,
+          15.6,
+          0
+        ],
+        [
+          11.4,
+          15.6,
+          0
+        ],
+        [
+          10.8,
+          15.6,
+          0
+        ],
+        [
+          10.2,
+          15.6,
+          0
+        ],
+        [
+          9.6,
+          15.6,
+          0
+        ],
+        [
+          9.0,
+          15.6,
+          0
+        ],
+        [
+          8.4,
+          15.6,
+          0
+        ],
+        [
+          7.8,
+          15.6,
+          0
+        ],
+        [
+          7.2,
+          15.6,
+          0
+        ],
+        [
+          6.6,
+          15.6,
+          0
+        ],
+        [
+          6.0,
+          15.6,
+          0
+        ],
+        [
+          5.4,
+          15.6,
+          0
+        ],
+        [
+          4.8,
+          15.6,
+          0
+        ],
+        [
+          4.2,
+          15.6,
+          0
+        ],
+        [
+          3.6,
+          15.6,
+          0
+        ],
+        [
+          3.0,
+          15.6,
+          0
+        ],
+        [
+          2.4,
+          15.6,
+          0
+        ],
+        [
+          1.8,
+          15.6,
+          0
+        ],
+        [
+          1.2,
+          15.6,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "visit-vestibule",
+      "points": [
+        [
+          1.2,
+          15.6,
+          0
+        ],
+        [
+          1.8,
+          15.6,
+          0
+        ],
+        [
+          2.4,
+          15.6,
+          0
+        ],
+        [
+          3.0,
+          15.6,
+          0
+        ],
+        [
+          3.6,
+          15.6,
+          0
+        ],
+        [
+          4.2,
+          15.6,
+          0
+        ],
+        [
+          4.8,
+          15.6,
+          0
+        ],
+        [
+          5.4,
+          15.6,
+          0
+        ],
+        [
+          6.0,
+          15.6,
+          0
+        ],
+        [
+          6.6,
+          15.6,
+          0
+        ],
+        [
+          7.2,
+          15.6,
+          0
+        ],
+        [
+          7.8,
+          15.6,
+          0
+        ],
+        [
+          8.4,
+          15.6,
+          0
+        ],
+        [
+          9.0,
+          15.6,
+          0
+        ],
+        [
+          9.6,
+          15.6,
+          0
+        ],
+        [
+          10.2,
+          15.6,
+          0
+        ],
+        [
+          10.8,
+          15.6,
+          0
+        ],
+        [
+          11.4,
+          15.6,
+          0
+        ],
+        [
+          12.0,
+          15.6,
+          0
+        ],
+        [
+          12.6,
+          15.6,
+          0
+        ],
+        [
+          13.2,
+          15.6,
+          0
+        ],
+        [
+          13.8,
+          15.6,
+          0
+        ],
+        [
+          14.4,
+          15.6,
+          0
+        ],
+        [
+          15.0,
+          15.6,
+          0
+        ],
+        [
+          15.6,
+          15.6,
+          0
+        ],
+        [
+          16.2,
+          15.6,
+          0
+        ],
+        [
+          16.2,
+          15.0,
+          0
+        ],
+        [
+          16.2,
+          14.4,
+          0
+        ],
+        [
+          16.2,
+          13.8,
+          0
+        ],
+        [
+          16.2,
+          13.2,
+          0
+        ],
+        [
+          16.2,
+          12.6,
+          0
+        ],
+        [
+          16.2,
+          12.0,
+          0
+        ],
+        [
+          16.2,
+          11.4,
+          0
+        ],
+        [
+          16.2,
+          10.8,
+          0
+        ],
+        [
+          16.2,
+          10.2,
+          0
+        ],
+        [
+          16.2,
+          9.6,
+          0
+        ],
+        [
+          16.2,
+          9.0,
+          0
+        ],
+        [
+          16.8,
+          9.0,
+          0
+        ],
+        [
+          17.4,
+          9.0,
+          0
+        ],
+        [
+          18.0,
+          9.0,
+          0
+        ],
+        [
+          18.6,
+          9.0,
+          0
+        ],
+        [
+          19.2,
+          9.0,
+          0
+        ],
+        [
+          19.8,
+          9.0,
+          0
+        ],
+        [
+          20.4,
+          9.0,
+          0
+        ],
+        [
+          21.0,
+          9.0,
+          0
+        ],
+        [
+          21.6,
+          9.0,
+          0
+        ],
+        [
+          22.2,
+          9.0,
+          0
+        ],
+        [
+          22.8,
+          9.0,
+          0
+        ],
+        [
+          23.4,
+          9.0,
+          0
+        ],
+        [
+          24.0,
+          9.0,
+          0
+        ],
+        [
+          24.0,
+          8.4,
+          0
+        ],
+        [
+          24.0,
+          7.8,
+          0
+        ],
+        [
+          24.0,
+          7.2,
+          0
+        ],
+        [
+          24.0,
+          6.6,
+          0
+        ],
+        [
+          24.0,
+          6.0,
+          0
+        ],
+        [
+          24.0,
+          5.4,
+          0
+        ],
+        [
+          24.0,
+          6.0,
+          0
+        ],
+        [
+          24.0,
+          6.6,
+          0
+        ],
+        [
+          24.0,
+          7.2,
+          0
+        ],
+        [
+          24.0,
+          7.8,
+          0
+        ],
+        [
+          24.0,
+          8.4,
+          0
+        ],
+        [
+          24.0,
+          9.0,
+          0
+        ],
+        [
+          23.4,
+          9.0,
+          0
+        ],
+        [
+          22.8,
+          9.0,
+          0
+        ],
+        [
+          22.2,
+          9.0,
+          0
+        ],
+        [
+          21.6,
+          9.0,
+          0
+        ],
+        [
+          21.0,
+          9.0,
+          0
+        ],
+        [
+          20.4,
+          9.0,
+          0
+        ],
+        [
+          19.8,
+          9.0,
+          0
+        ],
+        [
+          19.2,
+          9.0,
+          0
+        ],
+        [
+          18.6,
+          9.0,
+          0
+        ],
+        [
+          18.0,
+          9.0,
+          0
+        ],
+        [
+          17.4,
+          9.0,
+          0
+        ],
+        [
+          16.8,
+          9.0,
+          0
+        ],
+        [
+          16.2,
+          9.0,
+          0
+        ],
+        [
+          16.2,
+          9.6,
+          0
+        ],
+        [
+          16.2,
+          10.2,
+          0
+        ],
+        [
+          16.2,
+          10.8,
+          0
+        ],
+        [
+          16.2,
+          11.4,
+          0
+        ],
+        [
+          16.2,
+          12.0,
+          0
+        ],
+        [
+          16.2,
+          12.6,
+          0
+        ],
+        [
+          16.2,
+          13.2,
+          0
+        ],
+        [
+          16.2,
+          13.8,
+          0
+        ],
+        [
+          16.2,
+          14.4,
+          0
+        ],
+        [
+          16.2,
+          15.0,
+          0
+        ],
+        [
+          16.2,
+          15.6,
+          0
+        ],
+        [
+          15.6,
+          15.6,
+          0
+        ],
+        [
+          15.0,
+          15.6,
+          0
+        ],
+        [
+          14.4,
+          15.6,
+          0
+        ],
+        [
+          13.8,
+          15.6,
+          0
+        ],
+        [
+          13.2,
+          15.6,
+          0
+        ],
+        [
+          12.6,
+          15.6,
+          0
+        ],
+        [
+          12.0,
+          15.6,
+          0
+        ],
+        [
+          11.4,
+          15.6,
+          0
+        ],
+        [
+          10.8,
+          15.6,
+          0
+        ],
+        [
+          10.2,
+          15.6,
+          0
+        ],
+        [
+          9.6,
+          15.6,
+          0
+        ],
+        [
+          9.0,
+          15.6,
+          0
+        ],
+        [
+          8.4,
+          15.6,
+          0
+        ],
+        [
+          7.8,
+          15.6,
+          0
+        ],
+        [
+          7.2,
+          15.6,
+          0
+        ],
+        [
+          6.6,
+          15.6,
+          0
+        ],
+        [
+          6.0,
+          15.6,
+          0
+        ],
+        [
+          5.4,
+          15.6,
+          0
+        ],
+        [
+          4.8,
+          15.6,
+          0
+        ],
+        [
+          4.2,
+          15.6,
+          0
+        ],
+        [
+          3.6,
+          15.6,
+          0
+        ],
+        [
+          3.0,
+          15.6,
+          0
+        ],
+        [
+          2.4,
+          15.6,
+          0
+        ],
+        [
+          1.8,
+          15.6,
+          0
+        ],
+        [
+          1.2,
+          15.6,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      21.759999999999998,
+      15.28,
+      1.4
+    ],
+    [
+      26.239999999999995,
+      15.28,
+      1.4
+    ],
+    [
+      20.64,
+      6.079999999999999,
+      1.4
+    ],
+    [
+      27.36,
+      6.079999999999999,
+      1.4
+    ],
+    [
+      37.28,
+      6.239999999999999,
+      1.4
+    ]
+  ],
+  "extra": {
+    "sourceGrid": [
+      19,
+      11
+    ],
+    "cellMeters": 2.4,
+    "sealedGate": true,
+    "kinds": {
+      "sealed-gate": "dynamic-interactive",
+      "lava": "continuous-visual"
+    },
+    "legacyQuest": "no new throne or treasury reward authority",
+    "nativeSource": "VKI_Dwarf_Hall"
+  }
+}

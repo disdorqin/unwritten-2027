@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import type { GuestCheckpoint } from './anonymous-guest-ledger.js';
 import { createUndergroundWellBridge } from './underground-well-bridge.js';
 import type { UndergroundEntrySnapshot } from './underground-entry.js';
-import type { MountedUndergroundRuntime, UndergroundContext } from './underground-interlayer-transport.js';
+import type { MountedUndergroundRuntime, UndergroundContext, UndergroundProtectedArrival } from './underground-interlayer-transport.js';
 import type { WorldTransferPolicy } from './world-domain-transfer-router.js';
 import type { UndergroundWinchAcceptedFoot } from './underground-winch.js';
 
@@ -79,6 +79,9 @@ export function createUndergroundFirstShaftRuntime(host:Host){
   let durable=host.store.load()??{version:1,revision:0,lastTripId:0} as Durable;
   const save=(next:Durable)=>{host.store.save(next);durable=next;};
   const acceptedFeet=new Map<string,Foot>();
+  // Presentation of the original winding samples only; never a second timer.
+  let winchProgress:{principalId:string;at:number;turns:number}|undefined;
+  function releaseWinch(id:string){entry.releaseWinch(id);if(winchProgress?.principalId===id)winchProgress=undefined;}
   const readFoot=(principalId:string)=>acceptedFeet.get(principalId);
   const registration={kind:'ready' as const,connection:{shaftFoot:port.shaft,winch:port.winch,firstFallLanding:port.pool,depthLine:port.depthLine}};
   const bridge=createUndergroundWellBridge({
@@ -116,7 +119,26 @@ export function createUndergroundFirstShaftRuntime(host:Host){
     const result=entry.confirmFirstFall(principalId);
     if(result?.kind==='first-fall-landed'&&durable.receipt)save({...durable,revision:durable.revision+1,receipt:undefined});
   }
+  function arrival(context:UndergroundContext):UndergroundProtectedArrival|undefined{
+    const r=durable.receipt;
+    if(!r||r.riderId!==context.principalId||context.domainId!==SURFACE||context.domainRevision!==r.sourceRevision||
+      host.now()<r.departedAt+TRAVEL_MS||!exact(context.foot,r.departure)||!Number.isFinite(context.foot.yaw)||
+      !port.supportsDeparture({playerId:context.principalId,domainId:SURFACE,east:context.foot.east,north:context.foot.north,height:context.foot.height}))return;
+    const t=(port.depthLine-r.departure.height)/(port.pool.height-r.departure.height);
+    const crossing={east:r.departure.east+(port.pool.east-r.departure.east)*t,north:r.departure.north+(port.pool.north-r.departure.north)*t,height:port.depthLine};
+    if(t<=0||t>=1||!host.isFirstFallPool(port.pool)||!host.isDepthLineCrossing(crossing,'down'))return;
+    return {kind:'first-shaft',tripId:r.id,targetDomain:MINE,foot:{east:port.pool.east,north:port.pool.north,height:port.pool.height,yaw:context.foot.yaw}};
+  }
   const runtime:MountedUndergroundRuntime={
+    protectedArrival:arrival,
+    protectedDepartures(c){
+      if(c.domainId!==SURFACE||durable.receipt||durable.lastTripId===Number.MAX_SAFE_INTEGER||!entry.pendingFirstFall(c.principalId)||!finite(c.foot)||!Number.isFinite(c.foot.yaw)||
+       !port.supportsDeparture({playerId:c.principalId,domainId:SURFACE,east:c.foot.east,north:c.foot.north,height:c.foot.height}))return [];
+      const t=(port.depthLine-c.foot.height)/(port.pool.height-c.foot.height);
+      const crossing={east:c.foot.east+(port.pool.east-c.foot.east)*t,north:c.foot.north+(port.pool.north-c.foot.north)*t,height:port.depthLine};
+      if(t<=0||t>=1||!host.isFirstFallPool(port.pool)||!host.isDepthLineCrossing(crossing,'down'))return [];
+      return [{kind:'first-shaft',mode:'board',targetDomain:MINE,foot:{east:port.pool.east,north:port.pool.north,height:port.pool.height,yaw:c.foot.yaw},expectedRevision:durable.revision}];
+    },
     action(context:UndergroundContext,intent:unknown){
       if(context.domainId!==SURFACE||!intent||typeof intent!=='object')return false;
       acceptedFeet.set(context.principalId,{playerId:context.principalId,domainId:context.domainId,
@@ -124,11 +146,13 @@ export function createUndergroundFirstShaftRuntime(host:Host){
       const v=intent as Record<string,unknown>,p=readFoot(context.principalId);
       if(!p||p.domainId!==SURFACE||!exact(p,context.foot))return false;
       if(v.action!=='first-shaft'||!['crank','release','depart'].includes(String(v.operation))||v.expectedRevision!==durable.revision)return false;
-      if(v.operation==='release'){entry.releaseWinch(context.principalId);return true;}
+      if(v.operation==='release'){releaseWinch(context.principalId);return true;}
       if(v.operation==='crank'){
-        if(!host.nightWindowOpen()||!port.supportsWinch(p))return false;
+        if(durable.receipt||!host.nightWindowOpen()||!port.supportsWinch(p)){releaseWinch(context.principalId);return false;}
         const result=entry.holdWinch(context.principalId);
-        if(result.kind==='opened')return true;
+        if(result.kind==='opened'){winchProgress=undefined;return true;}
+        if(result.kind==='winding'&&'turns' in result&&typeof result.turns==='number')
+          winchProgress={principalId:context.principalId,at:host.now(),turns:result.turns};
         return result.kind==='winding'||result.kind==='already-open';
       }
       if(!entry.pendingFirstFall(context.principalId)||durable.receipt||!port.supportsDeparture(p))return false;
@@ -146,9 +170,19 @@ export function createUndergroundFirstShaftRuntime(host:Host){
       const state=entry.snapshot(),r=durable.receipt;
       const ownReceipt=r?.riderId===context.principalId&&r.sourceRevision===context.domainRevision?
         {id:r.id,riderId:r.riderId,departedAt:r.departedAt,travelMs:TRAVEL_MS,fromDomain:SURFACE,toDomain:MINE}:undefined;
+      const at=host.now(),progress=winchProgress;
+      const winding=progress&&at>=progress.at&&at-progress.at<=200?progress:undefined;
+      const ready=state.well.kind==='covered'&&!r&&host.nightWindowOpen()&&finite(context.foot)&&Number.isFinite(context.foot.yaw)&&
+        port.supportsWinch({playerId:context.principalId,domainId:SURFACE,east:context.foot.east,north:context.foot.north,height:context.foot.height});
       return {held:null,firstShaft:{coverOpen:state.well.kind==='open',firstFallPending:state.well.kind==='open'&&state.well.firstFallPending,
-        canFirstFall:!!entry.pendingFirstFall(context.principalId)&&(!r||r.riderId===context.principalId),revision:durable.revision,...(ownReceipt?{receipt:ownReceipt}:{})}};
+        // Public visual clock only. The private receipt and protected motion
+        // remain rider-specific; no principal or departure foot is exposed.
+        ...(r?{visualRide:{id:r.id,first:true,departedAt:r.departedAt,travelMs:r.travelMs,elapsedMs:Math.max(0,Math.min(r.travelMs,at-r.departedAt))}}:{}),
+        canFirstFall:!!entry.pendingFirstFall(context.principalId)&&(!r||r.riderId===context.principalId),revision:durable.revision,...(ownReceipt?{receipt:ownReceipt}:{}),
+        winch:ready?{sourceFoot:{...context.foot},handle:{east:port.winch.east,north:port.winch.north,height:port.winch.height},revision:durable.revision,busy:!!winding&&winding.principalId!==context.principalId,
+          turns:winding?.principalId===context.principalId?winding.turns:0}:null}};
     },
+    disconnect(id){releaseWinch(id);acceptedFeet.delete(id);},
     tick(){const r=durable.receipt;if(r)reconcile(r.riderId);},
     blocksMotion(context){return context.domainId===SURFACE&&durable.receipt?.riderId===context.principalId;},
     allowsTransfer(context,target){
@@ -173,11 +207,10 @@ export function createUndergroundFirstShaftRuntime(host:Host){
         request.sourceRevision!==r.sourceRevision||host.now()<r.departedAt+TRAVEL_MS||!exact(request.acceptedPose,r.departure)||
         !port.supportsDeparture({playerId:principalId,domainId:SURFACE,east:request.acceptedPose.east,north:request.acceptedPose.north,height:request.acceptedPose.height}))
         return {kind:'rejected',reason:'first-shaft-not-arrived'} as const;
-      const t=(port.depthLine-r.departure.height)/(port.pool.height-r.departure.height);
-      const crossing={east:r.departure.east+(port.pool.east-r.departure.east)*t,north:r.departure.north+(port.pool.north-r.departure.north)*t,height:port.depthLine};
-      if(t<=0||t>=1||!host.isFirstFallPool(port.pool)||!host.isDepthLineCrossing(crossing,'down'))return {kind:'rejected',reason:'first-shaft-geometry-invalid'} as const;
-      return {kind:'accepted',targetDomain:MINE,landing:{east:port.pool.east,north:port.pool.north,height:port.pool.height,yaw:request.acceptedPose.yaw}} as const;
+      const arrived=arrival({principalId,domainId:request.sourceDomain,domainRevision:request.sourceRevision,foot:request.acceptedPose,now:host.now()});
+      if(!arrived)return {kind:'rejected',reason:'first-shaft-geometry-invalid'} as const;
+      return {kind:'accepted',targetDomain:MINE,landing:arrived.foot} as const;
     },
   };
-  return {runtime,transfer,hasMineArrival(principalId:string){reconcile(principalId);return entry.snapshot().players.some(p=>p.playerId===principalId&&p.hasEntered&&p.mode==='survival');},dispose(){entry.releaseWinch(durable.receipt?.riderId??'');acceptedFeet.clear();}} as const;
+  return {runtime,transfer,hasMineArrival(principalId:string){reconcile(principalId);return entry.snapshot().players.some(p=>p.playerId===principalId&&p.hasEntered&&p.mode==='survival');},dispose(){if(winchProgress)releaseWinch(winchProgress.principalId);entry.releaseWinch(durable.receipt?.riderId??'');acceptedFeet.clear();}} as const;
 }

@@ -1,0 +1,555 @@
+{
+  "schema": "uw.d.d10.stable-station.v1",
+  "AB": "63e53468833c2226c466122c28125e59633ad543",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceHashes": {
+    "assets-source/world-v4/review-d6-pre/registry-candidate.json": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+    "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json": "add47db402a04535398e1c323a8bfa67d7d63b669351490eafb515a8de42a6a7",
+    "assets-source/world-v4/review-d6-pre/activities-candidate.json": "044de2a1ddacf3dcbe10efddf75220880f7239540a1a47f1dae0b942a4bb706e",
+    "assets-source/world-v4/review-d6-pre/r6-first-piece-station.json": "7310e4b0d573b17d07c825d0917bc7810c134e218abf7c860816265d6854a539",
+    "assets-source/world-v4/review-d6-pre/d07-canonical-joint-v2.json": "2e52036e3633544bf00d04033a41b2944cf339d58cd8171db853438c8f77e8b5",
+    "assets-source/world-v4/review-d6-pre/d07-joint-pressure-receipt.json": "b417455dee2c32379ad8ca3a3b05e63a04a0ce8e3cd75f3ed75fd39a7063da84",
+    "assets-source/world-v4/space/d07-pressure-leaves/variant.json": "60c976ce6869b7a2cffaa784cc33817960324793cdc4287b0f378bd38aca9aa9",
+    "assets-source/world-v4/space/d07-pressure-leaves/weiyang-expedition-r3-1-0--6.chunk.json": "c51dcbe0c2fce991ad1474052a7ff79ee31cdfa961d067f311a58b134501cc78",
+    "assets-source/world-v4/space/d09-hatch-mount/variant.json": "f0abd341f167f63a1eb7178c1bb7d955352101015d3bf40fc0ebc1d3239aa8ed",
+    "assets-source/world-v4/review-d6-pre/d09-four-ship-receipt.json": "b9042a1234054fe6178a7d0463786ad8363a8e354855b06f7fe16d6e0fd7306d",
+    "assets-source/world-v4/review-d6-pre/d08-plant-source-support.json": "cbb43f9a1a062663afa14c5b8849bcf97b5812e737f79c11c0f6f1727eae97f1",
+    "assets-source/world-v4/review-d6-pre/d08-tremor-source-receipt.json": "dd809a9df834cc8847f93221da7493ca0d30b37d740c4dd56e3156aa6d3aa349",
+    "assets-source/world-v4/review-d6-pre/d08-movable-source-receipt.json": "3c37482d1f6884d336b37a21e69827e0c7e5b6a7e1d69fae7b75a1181df3c0a0",
+    "assets-source/world-v4/review-d6-pre/r6-first-piece-admission.json": "499e488ee775f0c3d11942dc58d9137c54866baff96106a658840da66205e3fa"
+  },
+  "defaultSelection": "frozen original sealed; never mount variant without total-controller approval",
+  "compiledDigest": "6cbc04cf6af6e03044f697a4cb204f23ae8d9d953b6d00bb1e21bc30abd25f23",
+  "selectionDigest": "bd3e428cd841fe128f5eb5515050e74594bd978a7f82e384222d36defbc6e3b6",
+  "chunks": 62,
+  "placements": 394,
+  "previousPlacements": 387,
+  "uniqueAssets": 131,
+  "changes": [
+    {
+      "id": "r4-canonical-cap",
+      "action": "remove-only-in-approved-atomic-variant"
+    },
+    {
+      "id": "df2-joint-frame",
+      "action": "add",
+      "assetId": "uw.space.df2-canonical-joint.frame",
+      "transform": {
+        "position": [
+          256,
+          296,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "df2-joint-left",
+      "action": "add",
+      "assetId": "uw.space.d07-joint.left",
+      "transform": {
+        "position": [
+          255.1,
+          296.42,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "df2-joint-right",
+      "action": "add",
+      "assetId": "uw.space.d07-joint.right",
+      "transform": {
+        "position": [
+          256.9,
+          296.42,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          1,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "d07-joint-hinge-mount",
+      "action": "add",
+      "assetId": "uw.space.d07-joint.mount",
+      "transform": {
+        "position": [
+          256,
+          296,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "outfit-airlock-left",
+      "action": "replace",
+      "oldAssetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+      "assetId": "uw.space.d07-pressure.left",
+      "transform": {
+        "position": [
+          256.93,
+          409.24,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "dock-outer-airlock-left",
+      "action": "replace",
+      "oldAssetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+      "assetId": "uw.space.d07-pressure.left",
+      "transform": {
+        "position": [
+          256.93,
+          419.34000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "outfit-airlock-right",
+      "action": "replace",
+      "oldAssetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+      "assetId": "uw.space.d07-pressure.right",
+      "transform": {
+        "position": [
+          255.07,
+          409.24,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "dock-outer-airlock-right",
+      "action": "replace",
+      "oldAssetId": "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+      "assetId": "uw.space.d07-pressure.right",
+      "transform": {
+        "position": [
+          255.07,
+          419.34000000000003,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "port-interceptor-cabin-17",
+      "action": "replace",
+      "oldAssetId": "uw.space.fleet-r3.aft-pressure-leaf",
+      "assetId": "uw.space.d09-hatch.leaf",
+      "transform": {
+        "position": [
+          201.1499999761581,
+          436.63000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "port-interceptor-d09-hinge-mount",
+      "action": "add",
+      "assetId": "uw.space.d09-hatch.mount",
+      "transform": {
+        "position": [
+          201.1499999761581,
+          436.69000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "port-escort-cabin-17",
+      "action": "replace",
+      "oldAssetId": "uw.space.fleet-r3.aft-pressure-leaf",
+      "assetId": "uw.space.d09-hatch.leaf",
+      "transform": {
+        "position": [
+          237.1499999761581,
+          436.63000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "port-escort-d09-hinge-mount",
+      "action": "add",
+      "assetId": "uw.space.d09-hatch.mount",
+      "transform": {
+        "position": [
+          237.1499999761581,
+          436.69000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "port-expedition-cabin-17",
+      "action": "replace",
+      "oldAssetId": "uw.space.fleet-r3.aft-pressure-leaf",
+      "assetId": "uw.space.d09-hatch.leaf",
+      "transform": {
+        "position": [
+          273.14999997615814,
+          436.63000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "port-expedition-d09-hinge-mount",
+      "action": "add",
+      "assetId": "uw.space.d09-hatch.mount",
+      "transform": {
+        "position": [
+          273.14999997615814,
+          436.69000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "port-transport-engineering-cabin-17",
+      "action": "replace",
+      "oldAssetId": "uw.space.fleet-r3.aft-pressure-leaf",
+      "assetId": "uw.space.d09-hatch.leaf",
+      "transform": {
+        "position": [
+          309.14999997615814,
+          436.63000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "port-transport-engineering-d09-hinge-mount",
+      "action": "add",
+      "assetId": "uw.space.d09-hatch.mount",
+      "transform": {
+        "position": [
+          309.14999997615814,
+          436.69000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1.0000000000000002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "protected": {
+    "canonical": {
+      "actualOldBoundsENH": {
+        "max": [
+          350.08,
+          302.645,
+          9.76
+        ],
+        "min": [
+          201.92,
+          203.76,
+          -6.16
+        ]
+      },
+      "centerENH": [
+        256,
+        256,
+        0
+      ],
+      "decks": [
+        -6,
+        0,
+        6
+      ],
+      "oldGatePermissionsUnchanged": true,
+      "oldPortsENH": {
+        "bridge": [
+          256,
+          294,
+          6
+        ],
+        "broadcast": [
+          218,
+          256,
+          0
+        ],
+        "captain": [
+          294,
+          256,
+          6
+        ],
+        "docking": [
+          256,
+          294,
+          0
+        ],
+        "reactor": [
+          256,
+          218,
+          -6
+        ]
+      },
+      "originalFiveCabinsUnchanged": true,
+      "outerRadius": 40,
+      "sealedLowerNorthENH": [
+        256,
+        296,
+        -6
+      ]
+    },
+    "endpoints": [
+      {
+        "id": "canonical",
+        "newCapWorldENH": [
+          256,
+          296.8,
+          -6
+        ],
+        "oldSealedWallWorldENH": [
+          256,
+          296,
+          -6
+        ],
+        "status": "sealed; old bulkhead and support untouched, replacement requires approval"
+      },
+      {
+        "id": "tremor",
+        "newCapWorldENH": [
+          393,
+          310,
+          0
+        ],
+        "originalInnerAirlockWorldENH": [
+          406.5,
+          310,
+          0
+        ],
+        "originalVisibleWestWallWorldENH": [
+          399.125,
+          310,
+          0
+        ],
+        "status": "sealed, no original brush/geometry removal; existing source airlock remains separate"
+      }
+    ],
+    "sourceRef": "assets-source/world-v4/review-d6-pre/activities-candidate.json#/stationProtectedInterfaces"
+  },
+  "canonicalSwap": {
+    "removeOnlyWhenApproved": [
+      "weiyang-lower-sealed-outer-bulkhead",
+      "r4-canonical-cap"
+    ],
+    "originalFiveCabins": [
+      "original-five-cabins",
+      "original-ring",
+      "old-bulkhead-stiles",
+      "r4-tremor-cap",
+      "original-tremor-bsp"
+    ],
+    "closedDefault": true,
+    "actualOldWallRemoval": "external canonical host approval required"
+  },
+  "bsp": {
+    "assets-source/world-v4/space/usstremor-v1/collision.json": "9973335eb7927c2e2fc3e29a07c5038544641716d050a844db942f503c5d49b7",
+    "assets-source/world-v4/space/usstremor-v1/spatial-v1/support-cells.json": "96d6d31dd5a89b4ca79ca89750d507f72b6fe1870cbf18f79797351d5eb677d6",
+    "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json": "c0956fe86ce1bd45e1fe200b04d474bd25f0159fe0c310e45e51af831f5a7629",
+    "assets-source/world-v4/space/usstremor-v1/spatial-v1/upper-route-r2.json": "279e48a0705ce6873e8ac75e7695ada979c178e2a4d3e713c8319a3c347f9784",
+    "assets-source/world-v4/space/usstremor-v1/spatial-v1/machine-deck-support.json": "42d9a9dcc61e08814d57ab5e064115a8af534c0b65918b7ac37de166b1281428",
+    "assets-source/world-v4/space/usstremor-v1/spatial-v1/machine-deck-routes.json": "f9fab2aad43bdc25e97e6953ebf883e8dc3537459aed072dd42bd9e32ad77a0f",
+    "sourceCells": 95,
+    "movingModels": 18,
+    "cargo": {
+      "modelId": 5,
+      "segments": 4,
+      "riderSamples": 10300,
+      "missing": 0,
+      "blocked": 0,
+      "worldBlocked": 0,
+      "maxError": 0,
+      "offSegmentRejected": 4,
+      "zeroResidual": true,
+      "atomicRuntimeTransfer": "pending"
+    },
+    "exactPlant": "assets-source/world-v4/review-d6-pre/d08-plant-source-support.json",
+    "originalCapClosed": true,
+    "frameSwitchAuthority": null
+  },
+  "authority": null,
+  "limits": [
+    "all 19 portals remain disabled; no permission/production mounts",
+    "not all station S sources have actual public provider consumption; retain raw source refs and approved evidence, no fake collision",
+    "single ship prewarm; not recursively load room graph",
+    "no final performance or multi-visitor proof"
+  ]
+}

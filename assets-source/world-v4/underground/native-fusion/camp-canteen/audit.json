@@ -1,0 +1,126 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 182,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 1350,
+    "byType": {
+      "support": 270,
+      "headroom": 270,
+      "sweep": 810
+    },
+    "failed": 0
+  },
+  "regions": {
+    "door-leaf": [
+      "uw.c.native-fusion.camp-canteen.shell.door-leaf.i00"
+    ],
+    "facade": [
+      "uw.c.native-fusion.camp-canteen.shell.facade.i00"
+    ],
+    "interior": [
+      "uw.c.native-fusion.camp-canteen.shell.interior.i00"
+    ],
+    "porch": [
+      "uw.c.native-fusion.camp-canteen.shell.porch.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "door-leaf",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-canteen/door-leaf-lod0-c0f94956b366.glb",
+          "file": "door-leaf-lod0-c0f94956b366.glb",
+          "sha256": "c0f94956b36657ff6f2d706dd87edcc297732b018474474f164c07c17179658e",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3192
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-canteen/door-leaf-lod0-c0f94956b366.glb",
+          "file": "door-leaf-lod0-c0f94956b366.glb",
+          "sha256": "c0f94956b36657ff6f2d706dd87edcc297732b018474474f164c07c17179658e",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3192
+        }
+      ]
+    },
+    {
+      "region": "facade",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-canteen/facade-lod0-1f60283b9a9f.glb",
+          "file": "facade-lod0-1f60283b9a9f.glb",
+          "sha256": "1f60283b9a9f910d2fdd42b86ea38d5139ec956923822fee2f5c9c82ffdca022",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-canteen/facade-lod0-1f60283b9a9f.glb",
+          "file": "facade-lod0-1f60283b9a9f.glb",
+          "sha256": "1f60283b9a9f910d2fdd42b86ea38d5139ec956923822fee2f5c9c82ffdca022",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        }
+      ]
+    },
+    {
+      "region": "interior",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-canteen/interior-lod0-d84b89f652e6.glb",
+          "file": "interior-lod0-d84b89f652e6.glb",
+          "sha256": "d84b89f652e651e87e11d0cc72ffde4f32d3e0069d1292ce13d112304b330405",
+          "triangles": 984,
+          "materials": 9,
+          "bytes": 109856
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-canteen/interior-lod1-e00e2980ff3d.glb",
+          "file": "interior-lod1-e00e2980ff3d.glb",
+          "sha256": "e00e2980ff3de0fcffc3535bdd991e73a8ca167fe6f81a5927972d9f64aeeb29",
+          "triangles": 872,
+          "materials": 8,
+          "bytes": 99020
+        }
+      ]
+    },
+    {
+      "region": "porch",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-canteen/porch-lod0-f9cfb0b2e239.glb",
+          "file": "porch-lod0-f9cfb0b2e239.glb",
+          "sha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-canteen/porch-lod0-f9cfb0b2e239.glb",
+          "file": "porch-lod0-f9cfb0b2e239.glb",
+          "sha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

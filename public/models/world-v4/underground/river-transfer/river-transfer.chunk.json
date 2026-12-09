@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.underground.river-transfer",
+  "domainId": "underground/mine-2",
+  "bounds": {
+    "min": [
+      -0.175,
+      -0.175,
+      -1.55
+    ],
+    "max": [
+      28.175,
+      22.175,
+      7.4
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.river-transfer.ceiling",
+      "owner": "C",
+      "revision": "b30a922da43217b6",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/river-transfer/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "ceiling-lod0-b30a922da432.glb"
+          },
+          {
+            "level": 1,
+            "uri": "ceiling-lod0-b30a922da432.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            7.0
+          ],
+          "max": [
+            28.0,
+            22.0,
+            7.4
+          ]
+        }
+      },
+      "collision": {
+        "uri": "ceiling.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.river-transfer.depot",
+      "owner": "C",
+      "revision": "22c6d267cae2e9fe",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/river-transfer/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "depot-lod0-22c6d267cae2.glb"
+          },
+          {
+            "level": 1,
+            "uri": "depot-lod1-a0ea475bcd08.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            24.3,
+            2.9175,
+            -0.012
+          ],
+          "max": [
+            27.68,
+            19.85,
+            2.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "depot.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.river-transfer.dry-bridge",
+      "owner": "C",
+      "revision": "70528b7c70acc32f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/river-transfer/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "dry-bridge-lod0-70528b7c70ac.glb"
+          },
+          {
+            "level": 1,
+            "uri": "dry-bridge-lod0-70528b7c70ac.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            10.0,
+            19.0,
+            -1.55
+          ],
+          "max": [
+            18.0,
+            21.0,
+            1.22
+          ]
+        }
+      },
+      "collision": {
+        "uri": "dry-bridge.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.river-transfer.far-bank",
+      "owner": "C",
+      "revision": "5ce1dcd37b90fae8",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/river-transfer/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "far-bank-lod0-5ce1dcd37b90.glb"
+          },
+          {
+            "level": 1,
+            "uri": "far-bank-lod1-7a3595f0e6b5.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            18.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            28.0,
+            22.0,
+            3.41
+          ]
+        }
+      },
+      "collision": {
+        "uri": "far-bank.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.river-transfer.ferry-hull",
+      "owner": "C",
+      "revision": "e758fcd247b65832",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/river-transfer/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "ferry-hull-lod0-e758fcd247b6.glb"
+          },
+          {
+            "level": 1,
+            "uri": "ferry-hull-lod0-e758fcd247b6.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            10.03,
+            6.35,
+            -0.15
+          ],
+          "max": [
+            12.57,
+            9.65,
+            2.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "ferry-hull.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.river-transfer.near-bank",
+      "owner": "C",
+      "revision": "1ac210eeb059af9a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/river-transfer/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "near-bank-lod0-1ac210eeb059.glb"
+          },
+          {
+            "level": 1,
+            "uri": "near-bank-lod1-1c983b3d7d5f.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            10.0,
+            22.0,
+            3.41
+          ]
+        }
+      },
+      "collision": {
+        "uri": "near-bank.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.river-transfer.pump-room",
+      "owner": "C",
+      "revision": "5ce1e1d7f5d31138",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/river-transfer/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "pump-room-lod0-5ce1e1d7f5d3.glb"
+          },
+          {
+            "level": 1,
+            "uri": "pump-room-lod1-6ae0a619e00e.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.86,
+            10.74,
+            -0.22
+          ],
+          "max": [
+            9.14,
+            17.14,
+            4.56
+          ]
+        }
+      },
+      "collision": {
+        "uri": "pump-room.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.river-transfer.shell",
+      "owner": "C",
+      "revision": "49a162015b257ce2",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/river-transfer/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "shell-lod0-49a162015b25.glb"
+          },
+          {
+            "level": 1,
+            "uri": "shell-lod0-49a162015b25.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            -0.175,
+            -0.175,
+            0.0
+          ],
+          "max": [
+            28.175,
+            22.175,
+            7.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "shell.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.river-transfer.water",
+      "owner": "C",
+      "revision": "537d9f7aa9013e01",
+      "kind": "continuous-visual",
+      "source": {
+        "path": "assets-source/world-v4/underground/river-transfer/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "water-lod0-537d9f7aa901.glb"
+          },
+          {
+            "level": 1,
+            "uri": "water-lod0-537d9f7aa901.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            10.0,
+            0.0,
+            -0.39
+          ],
+          "max": [
+            18.0,
+            22.0,
+            -0.33
+          ]
+        }
+      },
+      "collision": {
+        "uri": "water.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.underground.river-transfer.ceiling.i00",
+      "assetId": "uw.c.underground.river-transfer.ceiling",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.underground.river-transfer",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.river-transfer.depot.i00",
+      "assetId": "uw.c.underground.river-transfer.depot",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.underground.river-transfer",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.river-transfer.dry-bridge.i00",
+      "assetId": "uw.c.underground.river-transfer.dry-bridge",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.underground.river-transfer",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.river-transfer.far-bank.i00",
+      "assetId": "uw.c.underground.river-transfer.far-bank",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.underground.river-transfer",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.river-transfer.ferry-hull.i00",
+      "assetId": "uw.c.underground.river-transfer.ferry-hull",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.underground.river-transfer",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.river-transfer.near-bank.i00",
+      "assetId": "uw.c.underground.river-transfer.near-bank",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.underground.river-transfer",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.river-transfer.pump-room.i00",
+      "assetId": "uw.c.underground.river-transfer.pump-room",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.underground.river-transfer",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.river-transfer.shell.i00",
+      "assetId": "uw.c.underground.river-transfer.shell",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.underground.river-transfer",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.river-transfer.water.i00",
+      "assetId": "uw.c.underground.river-transfer.water",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.underground.river-transfer",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

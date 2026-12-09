@@ -1,0 +1,6 @@
+{
+  "kind": "exact-source-obstacle-reference",
+  "geometryUri": "/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+  "sourceSha256": "1f80b1313375dc7ee3d34b27088f8a16b0fb64829e40653b855bc53898e0f657",
+  "support": false
+}

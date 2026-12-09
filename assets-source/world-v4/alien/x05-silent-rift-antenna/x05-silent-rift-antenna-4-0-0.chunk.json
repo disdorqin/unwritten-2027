@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x05-silent-rift-antenna-4-0-0",
+  "domainId": "candidate-x05",
+  "bounds": {
+    "min": [
+      256.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      320.0,
+      64.0,
+      39.051700592041016
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock0",
+      "owner": "D",
+      "revision": "3fac8d2cd6257fa0",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.37134474515914917,
+            -2.654683806113667e-09
+          ],
+          "max": [
+            0.5,
+            0.37134480476379395,
+            0.41746678948402405
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock0.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x05-silent-rift-antenna.terrain-4-0",
+      "owner": "D",
+      "revision": "43e2610ddd9bc311",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x05-silent-rift-antenna"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-0-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-0-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            3.894399881362915
+          ],
+          "max": [
+            64.0,
+            64.0,
+            39.051700592041016
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x05-silent-rift-antenna/terrain-4-0.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-4-0",
+      "assetId": "uw.alien.x05-silent-rift-antenna.terrain-4-0",
+      "domainId": "candidate-x05",
+      "chunkId": "x05-silent-rift-antenna-4-0-0",
+      "transform": {
+        "position": [
+          256.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-38",
+      "assetId": "uw.alien.shared-r2.rock0",
+      "domainId": "candidate-x05",
+      "chunkId": "x05-silent-rift-antenna-4-0-0",
+      "transform": {
+        "position": [
+          304.0,
+          62.0,
+          17.415700912475586
+        ],
+        "rotation": [
+          0,
+          0.854978275073913,
+          0,
+          -0.5186638112994162
+        ],
+        "scale": [
+          2.5490894166506135,
+          2.5490894166506135,
+          2.5490894166506135
+        ]
+      }
+    }
+  ]
+}

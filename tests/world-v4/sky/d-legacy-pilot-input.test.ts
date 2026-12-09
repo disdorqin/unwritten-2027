@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {createLegacyPilotInput} from '../../../src/client/engine/player/legacy-pilot-input';
+import type {LegacyPilotOwner} from '../../../src/client/engine/network/legacy-transport-bridge';
+import {allowsNewSpaceResources,newSpaceDomain} from '../../../src/client/engine/player/space-device-admission';
+test('original pilot sampler needs a new gesture and authority scope for every owner; never sends on stale/hidden',()=>{
+ const flight:LegacyPilotOwner={kind:'flight',domainId:'mountain',revision:3};
+ let owner:LegacyPilotOwner|undefined,allowed=true,release=0;const sent:any[]=[];
+ const p=createLegacyPilotInput({owner:()=>owner,allowed:()=>allowed,send:i=>{sent.push(i);return true},release:()=>{release++;return true}});
+ assert(!p.keyDown('Digit3'));assert(!p.update(1,1));assert.equal(sent.length,0);
+ owner=flight;assert.equal(p.sync()?.kind,'flight');assert(!p.update(1,1));
+ assert(!p.keyDown('KeyE'));assert(p.keyDown('KeyW'));assert(p.keyDown('KeyD'));assert(p.keyDown('Digit3'));
+ assert(p.update(.7,.3));assert.deepEqual(sent.at(-1),{pitch:1,turn:1,throttle:'full'});
+ p.keyUp('KeyW');p.keyUp('KeyD');assert(p.update(-.5,-.6));assert.deepEqual(sent.at(-1),{pitch:-.6,turn:-.5,throttle:'full'});
+ allowed=false;assert(!p.update(1,1));assert.equal(release,1);assert(!p.update(1,1));assert.equal(release,1);
+ allowed=true;assert(!p.update(0,0));assert(p.arm());assert(p.update(NaN,Infinity));assert.deepEqual(sent.at(-1),{pitch:0,turn:0,throttle:'off'});
+ assert(p.throttle('cruise'));assert(p.update(0,0));assert.equal(sent.at(-1).throttle,'cruise');
+ owner={...flight,revision:4};assert(!p.update(0,0));assert.equal(release,2);assert(p.keyDown('KeyS'));
+ assert(p.update(0,0));assert.deepEqual(sent.at(-1),{pitch:-1,turn:0,throttle:'off'});
+ owner={kind:'sky-wing',domainId:'sky',revision:5};assert(!p.update(0,0));assert.equal(release,3);
+ assert(!p.throttle('full'));assert(p.arm());assert(p.update(0,1));assert.deepEqual(sent.at(-1),{pitch:1,turn:0,throttle:'off'});
+ owner=undefined;assert(!p.update(0,0));assert.equal(release,4);assert(!p.update(0,0));
+ assert.equal(sent.length,6);
+});
+test('desktop, hybrid, mobile, iPad desktop UA, and old domain scope classification',()=>{
+ const desktop={userAgent:'Mozilla Chrome Windows NT 10.0',platform:'Win32',maxTouchPoints:0,coarsePrimary:false,finePointer:true};
+ assert(allowsNewSpaceResources(desktop));
+ assert(allowsNewSpaceResources({...desktop,maxTouchPoints:10}));
+ assert(!allowsNewSpaceResources({...desktop,mobileHint:true}));
+ assert(!allowsNewSpaceResources({...desktop,userAgent:'Android 14',maxTouchPoints:5}));
+ assert(!allowsNewSpaceResources({...desktop,userAgent:'Macintosh',platform:'MacIntel',maxTouchPoints:5}));
+ assert(!allowsNewSpaceResources({...desktop,coarsePrimary:true,finePointer:false}));
+ assert(allowsNewSpaceResources({...desktop,coarsePrimary:true,finePointer:true}));
+ for(const d of ['town','sky','weiyang-hub','alien-red-landing','mountain','underground/mine'])assert(!newSpaceDomain(d));
+ for(const d of ['candidate-fleet','candidate-orbital-visuals','candidate-weiyang-service','candidate-weiyang-tremor',...Array.from({length:6},(_,i)=>'candidate-x0'+(i+1))])assert(newSpaceDomain(d));
+});

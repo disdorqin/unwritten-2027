@@ -1,0 +1,126 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 182,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 1350,
+    "byType": {
+      "support": 270,
+      "headroom": 270,
+      "sweep": 810
+    },
+    "failed": 0
+  },
+  "regions": {
+    "door-leaf": [
+      "uw.c.native-fusion.warrior-market.shell.door-leaf.i00"
+    ],
+    "facade": [
+      "uw.c.native-fusion.warrior-market.shell.facade.i00"
+    ],
+    "interior": [
+      "uw.c.native-fusion.warrior-market.shell.interior.i00"
+    ],
+    "porch": [
+      "uw.c.native-fusion.warrior-market.shell.porch.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "door-leaf",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-market/door-leaf-lod0-cf23b3d48c85.glb",
+          "file": "door-leaf-lod0-cf23b3d48c85.glb",
+          "sha256": "cf23b3d48c858af0bbcb596ee121a13b534bf6bfbaae107f76988be7d358af41",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3172
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-market/door-leaf-lod0-cf23b3d48c85.glb",
+          "file": "door-leaf-lod0-cf23b3d48c85.glb",
+          "sha256": "cf23b3d48c858af0bbcb596ee121a13b534bf6bfbaae107f76988be7d358af41",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3172
+        }
+      ]
+    },
+    {
+      "region": "facade",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-market/facade-lod0-1f60283b9a9f.glb",
+          "file": "facade-lod0-1f60283b9a9f.glb",
+          "sha256": "1f60283b9a9f910d2fdd42b86ea38d5139ec956923822fee2f5c9c82ffdca022",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-market/facade-lod0-1f60283b9a9f.glb",
+          "file": "facade-lod0-1f60283b9a9f.glb",
+          "sha256": "1f60283b9a9f910d2fdd42b86ea38d5139ec956923822fee2f5c9c82ffdca022",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        }
+      ]
+    },
+    {
+      "region": "interior",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-market/interior-lod0-9b010ae1be1f.glb",
+          "file": "interior-lod0-9b010ae1be1f.glb",
+          "sha256": "9b010ae1be1f5c080bee3421043c9b1fe9fc561bd0e0d5fe27c692a156396151",
+          "triangles": 1356,
+          "materials": 11,
+          "bytes": 151360
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-market/interior-lod1-ab184120d86f.glb",
+          "file": "interior-lod1-ab184120d86f.glb",
+          "sha256": "ab184120d86fdd41847cb06b05ff659e610bc2cc45ad1a46603cd4251b2013ab",
+          "triangles": 1044,
+          "materials": 9,
+          "bytes": 118016
+        }
+      ]
+    },
+    {
+      "region": "porch",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-market/porch-lod0-f9cfb0b2e239.glb",
+          "file": "porch-lod0-f9cfb0b2e239.glb",
+          "sha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-market/porch-lod0-f9cfb0b2e239.glb",
+          "file": "porch-lod0-f9cfb0b2e239.glb",
+          "sha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

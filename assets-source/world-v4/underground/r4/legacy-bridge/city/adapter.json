@@ -1,0 +1,392 @@
+{
+  "candidateOnly": true,
+  "authority": "unbound",
+  "group": "city",
+  "oldDomain": "underground/warrior-city",
+  "selection": "scale-r2/city-r5/assembly.json",
+  "replacement": {
+    "chunkId": "uw.c.connected.r4-city-palace-road",
+    "oldPack": "r4-city-palace-road",
+    "newPack": "r4-legacy-mouth-city",
+    "localOffset": [
+      -3.5,
+      -192.0,
+      0.0
+    ]
+  },
+  "localToOld": {
+    "rotation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation": [
+      139.5,
+      234.0,
+      0.0
+    ]
+  },
+  "localToWorld": {
+    "rotation": [
+      [
+        0.9785249261448328,
+        0.20612852522940542,
+        0.0
+      ],
+      [
+        -0.20612852522940542,
+        0.9785249261448328,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation": [
+      512.201572373381,
+      281.886086328209,
+      -165.0
+    ],
+    "controls": [
+      {
+        "local": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          512.201572373381,
+          281.886086328209,
+          -165.0
+        ]
+      },
+      {
+        "local": [
+          1,
+          0,
+          0
+        ],
+        "world": [
+          513.1800972995259,
+          281.6799578029796,
+          -165.0
+        ]
+      },
+      {
+        "local": [
+          0,
+          1,
+          0
+        ],
+        "world": [
+          512.4077008986104,
+          282.8646112543538,
+          -165.0
+        ]
+      },
+      {
+        "local": [
+          0,
+          0,
+          1
+        ],
+        "world": [
+          512.201572373381,
+          281.886086328209,
+          -164.0
+        ]
+      },
+      {
+        "local": [
+          20.5,
+          -192.0,
+          0.0
+        ],
+        "world": [
+          492.68465651530425,
+          89.78366574119829,
+          -165.0
+        ]
+      }
+    ]
+  },
+  "oldFoot": [
+    160,
+    30,
+    0
+  ],
+  "oldWorld": [
+    490.2111142125514,
+    78.04136662746026,
+    -165.0
+  ],
+  "newBoundaryWorld": [
+    492.68465651530425,
+    89.78366574119826,
+    -165.0
+  ],
+  "corridorLength": 12,
+  "segments": [
+    {
+      "pack": "r4-legacy-bridge-city-0",
+      "localToOld": {
+        "rotation": [
+          [
+            1.0,
+            -0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation": [
+          160.0,
+          30.0,
+          0.0
+        ]
+      },
+      "world": {
+        "rotation": [
+          [
+            0.9785249261448328,
+            0.20612852522940542,
+            0.0
+          ],
+          [
+            -0.20612852522940542,
+            0.9785249261448328,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation": [
+          490.2111142125514,
+          78.04136662746026,
+          -165.0
+        ]
+      },
+      "support": "/models/world-v4/underground/native-fusion/r4-legacy-bridge-city-0/placement-support.json"
+    }
+  ],
+  "actualOldTriangleCount": 300,
+  "actualClippedTriangleCount": 345,
+  "cut": {
+    "min": [
+      158,
+      28,
+      0
+    ],
+    "max": [
+      161,
+      33,
+      3
+    ],
+    "affectedSourceTriangles": {
+      "cave-wall/1/157/0": 5,
+      "cave-wall/1/157/1": 5,
+      "cave-wall/1/159/0": 6,
+      "cave-wall/1/159/1": 6,
+      "cave-wall/1/161/0": 6,
+      "cave-wall/1/161/1": 5
+    }
+  },
+  "closedOriginalRays": 9,
+  "oldSideSourceSamples": [
+    {
+      "point": [
+        161,
+        29.35,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        160,
+        29.35,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        159,
+        29.35,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        161,
+        29,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        160,
+        29,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        159,
+        29,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        161,
+        28.5,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        160,
+        28.5,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        159,
+        28.5,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        161,
+        28,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        160,
+        28,
+        0
+      ],
+      "accepted": true
+    },
+    {
+      "point": [
+        159,
+        28,
+        0
+      ],
+      "accepted": true
+    }
+  ],
+  "openTrialRayAudit": {
+    "rays": 2010,
+    "byType": {
+      "support": 402,
+      "headroom": 402,
+      "sweep": 1206
+    },
+    "failed": 0
+  },
+  "returnRoute": {
+    "id": "old-clipped-candidate-to-R5-return",
+    "points": [
+      [
+        160.0,
+        29.35,
+        0.0
+      ],
+      [
+        160.0,
+        42.65,
+        0.0
+      ],
+      [
+        160.0,
+        29.35,
+        0.0
+      ]
+    ]
+  },
+  "placementScreen": [
+    {
+      "length": 12,
+      "conflicts": []
+    }
+  ],
+  "worldBounds": {
+    "min": [
+      394.8367661786999,
+      84.62334351444517,
+      -168.025
+    ],
+    "max": [
+      632.0884679070806,
+      349.43866882180544,
+      -147.1
+    ]
+  },
+  "registryCandidate": {
+    "existing": {
+      "id": "underground/warrior-city",
+      "width": 195,
+      "depth": 104,
+      "height": 22,
+      "origin": {
+        "east": 318,
+        "north": 11,
+        "height": -178
+      }
+    },
+    "candidateOrigin": [
+      318.0,
+      11.0,
+      -178.0
+    ],
+    "candidateSize": [
+      316.0,
+      340.0,
+      32.0
+    ],
+    "withinUnsignedCm65535": true,
+    "requiresCheckpointReencode": false,
+    "authority": "unbound; no registry edit"
+  },
+  "limitations": "old wall cut only offline; old source geometry outside sampled neighbourhood, dynamic encounters, original transport and actual live loader unverified. Never mount until total-control approval. No new domain or reward."
+}

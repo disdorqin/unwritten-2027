@@ -42,6 +42,19 @@ import {
   createWorldDomainTransferClient, type WorldDomainTransferReply,
 } from '../../../../tools/voxel-tavern/town-blockout/world-domain-transfer-client';
 import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
+import {candidateMotionCapability,candidateFootPrefix,readCandidateFoot,decodeCandidateNear,candidateNearMask} from '../../../presence/candidate-motion-wire';
+import {isCableDockOffer,type CableDockOffer,isCableStationScene,type CableStationScene} from '../../../shared/cable-ride';
+import { createCableTransportBridge } from './cable-transport-bridge';
+import {createTownEnvironmentBridge} from './town-environment-bridge';
+import {createZodiacActivityBridge,type ZodiacIntent} from './zodiac-activity-bridge';
+import {createSpaceMissionBridge,isSpaceMissionAction,type SpaceMissionPresentation} from './space-mission-bridge';
+import type {SpaceMissionPilot} from '../../../presence/mounted-space-mission';
+import { createUndergroundMotionBridge } from './underground-motion-bridge';
+import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../shared/underground-protected-wire';
+import { sameWinchOffer,type WinchOffer } from './underground-winch-wire';
+import type { CableRideAction,CableRideLine,CableRideCabin } from '../../../shared/cable-ride';
+import { createLegacyTransportBridge, sameProtectedArrival, type LegacyTransportIntent, type ProtectedArrival } from './legacy-transport-bridge';
+import { defaultPresenceWorldDomains, validatePresenceWorldDomains, worldFootToPresenceLocal, presenceLocalFootToWorld } from '../../../../src/presence/world-domain-registry';
 
 export type PresenceStatus =
   | 'idle' | 'connecting' | 'connected' | 'polling' | 'reconnecting' | 'closed' | 'error';
@@ -89,6 +102,10 @@ export interface FormalPresenceOptions {
   visibility?: () => DocumentVisibilityState;
   /** Domains present in this candidate's indexed world. Server authority still decides transfers. */
   knownDomains?: ReadonlySet<string>;
+  candidateMotion?:boolean;
+  /** Revalidate the latest local foot at the actual wire boundary. Undefined
+   * means withhold this sample, including forced interaction publication. */
+  certifyOutgoingFoot?(domain:string,foot:Readonly<PresencePose>):PresencePose|undefined;
   onStatus?(status: PresenceStatus, detail?: string): void;
   onSelfJoin?(info: SelfJoinInfo): void;
   /** Guest-mode server correction (protected actions only). Never fires while clientLed. */
@@ -102,6 +119,17 @@ export interface FormalPresenceOptions {
   onWorldDomainTransferAccepted?(reply: Extract<WorldDomainTransferReply, { kind: 'accepted' }>): void;
   /** Roster changed (join/leave) so the host can re-sync remote visuals. */
   onRosterChange?(): void;
+  /** Host scene/route admission. Absent means all new protected actions denied. */
+  allowLegacyTransport?(action: LegacyTransportIntent | 'controls'): boolean;
+  allowCableRide?(action:CableRideAction,line:CableRideLine,cabin:CableRideCabin):boolean;
+  /** True only for the exact staged target V/S lease owned by the host. */
+  allowProtectedArrival?(arrival: ProtectedArrival): boolean;
+  allowUndergroundDeparture?(offer:UndergroundDepartureOffer):boolean;
+  allowFirstShaftWinch?(offer:WinchOffer):boolean;
+  /** Host must verify the actual mounted activity and current grounded foot. */
+  allowZodiacAction?(intent:ZodiacIntent):boolean;
+  /** Exact admitted PC ship/scene lease; absence denies mission controls. */
+  allowSpaceMissionControl?(state:SpaceMissionPresentation):boolean;
 }
 
 export interface WebSocketLike {
@@ -122,6 +150,9 @@ const retryDelays = [1000, 2000, 5000, 10000, 30000] as const;
 const maximumBufferedBytes = 1024;
 
 const defaultDomain = 'town';
+// Same canonical v1 domain table as the sole Node server. Expanded frames
+// require explicit version negotiation; never silently widen/clamp v1.
+const wireDomains = validatePresenceWorldDomains(defaultPresenceWorldDomains);
 const validDomainId = (value: unknown): value is string => typeof value === 'string'
   && value.length <= 64 && /^[a-z0-9][a-z0-9-]*(?:\/[a-z0-9][a-z0-9-]*)*$/.test(value);
 
@@ -135,6 +166,22 @@ export class FormalPresenceClient {
 
   private readonly guestHandshake: ReturnType<typeof createPersistentGuestHandshake>;
   private readonly transfer: ReturnType<typeof createWorldDomainTransferClient>;
+  private readonly legacyTransport: ReturnType<typeof createLegacyTransportBridge>;
+  private station?:{value:CableStationScene;domain:string;revision:number;until:number};
+  private stationSeq=-1;
+  get cableStationScene(){const s=this.station;return s&&s.domain===this.domain&&s.revision===this.domainRevision&&s.until>=this.now()?s.value:undefined;}
+  private dockHint?:{value:CableDockOffer;until:number};
+  get cableDockOffer(){
+    const h=this.dockHint;
+    return h&&h.until>=this.now()&&h.value.domain===this.domain&&h.value.revision===this.domainRevision?h.value:undefined;
+  }
+  private readonly cable: ReturnType<typeof createCableTransportBridge>;
+  private protectedTransportDomains = new Set<string>();
+  private undergroundMotionSupported=false;
+  private readonly undergroundMotion:ReturnType<typeof createUndergroundMotionBridge>;
+  private readonly environment:ReturnType<typeof createTownEnvironmentBridge>;
+  private readonly zodiac:ReturnType<typeof createZodiacActivityBridge>;
+  private readonly spaceMission:ReturnType<typeof createSpaceMissionBridge>;
 
   private status: PresenceStatus = 'idle';
   private socket: WebSocketLike | undefined;
@@ -154,10 +201,13 @@ export class FormalPresenceClient {
 
   private readonly local: PresencePose = { east: 0, north: 0, height: 0, yaw: 0 };
   private readonly outgoing = new DataView(new ArrayBuffer(presenceRecordBytes));
-  private seq = 0;
+  // The durable initial checkpoint has sequence zero; the first real
+  // walking sample must not alias that unconfirmed server record.
+  private seq = 1;
   private remaining = 0;
   private lastPosition = -1;
   private lastHeightYaw = -1;
+  private lastPoseSentAt = -Infinity;
   private moving = false;
 
   private readonly roster = new Map<number, string>();
@@ -166,8 +216,10 @@ export class FormalPresenceClient {
   private readonly actors = new Map<number, RemoteActor>();
   private remoteStamp = 0;
   private snapshotEpoch = 0;
+  private candidateMotion=false;
 
   private inRoom = false;
+  private publishReady = true;
   private retryTimer: ReturnType<typeof setTimeout> | undefined;
   private retryAt: number | undefined;
   private retryIndex = 0;
@@ -179,6 +231,7 @@ export class FormalPresenceClient {
   } | undefined;
   private pollRetryTimer: ReturnType<typeof setTimeout> | undefined;
   private receivingFrom: 'ws' | 'poll' = 'ws';
+  private readonly pollRttSamples: number[] = [];
 
   constructor(private readonly options: FormalPresenceOptions) {
     this.getName = typeof options.name === 'function' ? options.name : () => options.name as string;
@@ -187,10 +240,16 @@ export class FormalPresenceClient {
     // "Illegal invocation" in real browsers (works only in test doubles).
     this.fetchImpl = options.fetchImpl ?? fetch.bind(globalThis);
     this.now = options.now ?? (() => performance.now());
+    this.environment=createTownEnvironmentBridge(this.now,message=>this.sendEvent(message));
+    this.zodiac=createZodiacActivityBridge(this.now);
+    this.spaceMission=createSpaceMissionBridge(this.now);
     this.visibility = options.visibility ?? (() => document.visibilityState);
     this.knownDomains = options.knownDomains ?? new Set([defaultDomain]);
     this.guestHandshake = createPersistentGuestHandshake(this.fetchImpl as typeof fetch);
     this.transfer = createWorldDomainTransferClient(message => this.sendEvent(message));
+    this.legacyTransport = createLegacyTransportBridge(message => this.sendEvent(message), this.now);
+    this.undergroundMotion=createUndergroundMotionBridge((d,f)=>{const registration=wireDomains.get(d);return !!registration&&!!worldFootToPresenceLocal(registration,f);},this.now);
+    this.cable=createCableTransportBridge(message=>this.sendEvent(message),()=>this.recoverAuthority(),foot=>{const d=wireDomains.get(this.domain);return !!d&&!!worldFootToPresenceLocal(d,foot);});
   }
 
   // ---------------------------------------------------------------- lifecycle
@@ -206,6 +265,14 @@ export class FormalPresenceClient {
     if (this.poll && this.haveId) return 'poll';
     return 'off';
   }
+  /** Client-observed successful POLL request/response latency; WS RTT is not inferred. */
+  get networkDiagnostics(): { transport: 'ws' | 'poll' | 'off'; pollRttMs: { samples: number; p50: number | null; p95: number | null; last: number | null } } {
+    const sorted = [...this.pollRttSamples].sort((a, b) => a - b);
+    const at = (p: number) => sorted.length ? sorted[Math.min(sorted.length - 1, Math.ceil(sorted.length * p) - 1)]! : null;
+    return { transport: this.transportKind, pollRttMs: {
+      samples: sorted.length, p50: at(0.5), p95: at(0.95), last: this.pollRttSamples.at(-1) ?? null,
+    } };
+  }
   get id(): number | null { return this.selfId; }
   get clientLedGuestMotion(): boolean { return this.clientLed; }
   get currentDomain(): string { return this.domain; }
@@ -214,8 +281,97 @@ export class FormalPresenceClient {
   get guestMode(): 'persistent' | 'legacy' | undefined { return this.guestHandshake.mode(); }
   get resumeToken(): string | undefined { return this.worldResumeToken; }
   get restoredWorldFoot(): PresencePose | undefined { return this.restoredFoot; }
+  /** Re-read the durable server checkpoint after an ambiguous accepted result. */
+  recoverAuthority(): void {
+    if(!this.active||this.disposed)return;
+    this.publishReady=false;
+    // Explicit authority recovery is not a failed background WS probe.
+    if(this.poll&&!this.socketJoined){
+      const session=this.poll.session;
+      this.teardown(false);this.setStatus('reconnecting');
+      // Explicitly retire the old session before joining with the same
+      // durable principal. A best-effort leave cannot create a landing.
+      void (async()=>{
+        if(session)try{await this.fetchImpl(this.presenceOrigin()+POLL_LEAVE_URL,{method:'POST',headers:{'x-presence-session':session},keepalive:true});}catch{/* normal retry waits for old session expiration */}
+        if(this.active&&!this.disposed)await this.startPoll();
+      })();
+      return;
+    }
+    this.connectionLost();
+  }
+  /** Changes only when a published remote actor pose or membership changes. */
+  get remoteActorsRevision():number { return this.remoteStamp; }
   remoteActors(): readonly RemoteActor[] { return [...this.actors.values()]; }
   transferPending(): number { return this.transfer.pending(); }
+  get legacyTransportState() { return this.legacyTransport.snapshot(); }
+  get occupiedCableCabin(){return this.cable.cabinView();}
+  get cableRideState(){return this.cable.snapshot();}
+  get legacyTransportLocked(): boolean { return this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked(); }
+  get spaceMissionPresentation(){return this.spaceMission.read();}
+  get spaceMissionLocked(){return this.spaceMission.locked();}
+  controlSpaceMission(pilot:SpaceMissionPilot):boolean{
+    const s=this.spaceMission.read();if(!s||!this.haveId||this.guestHandshake.mode()!=='persistent'||this.visibility()!=='visible'||this.transfer.pending()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked()||this.options.allowSpaceMissionControl?.(s)!==true)return false;
+    if(this.poll?.inFlight)return false;
+    const sent=this.spaceMission.send(pilot,m=>this.sendEvent(m),true);
+    if(sent&&this.poll)void this.flushPoll(this.poll);return sent;
+  }
+  releaseSpaceMission():boolean{
+    if(!this.haveId)return false;
+    const sent=this.spaceMission.send(undefined,m=>this.sendEvent(m),false);
+    if(sent&&this.poll&&!this.poll.inFlight)void this.flushPoll(this.poll);return sent;
+  }
+  get legacyTransportPresentation() { return this.spaceMission.locked()?undefined:this.cable.locked()?this.cable.presentation():this.legacyTransport.presentation(); }
+  get legacyTransportControlOwner() { return this.spaceMission.locked()||this.cable.locked()?undefined:this.legacyTransport.controlOwner(); }
+  get legacyTransportStreamPoint() { return this.spaceMission.locked()?undefined:this.cable.locked()?this.cable.streamPoint():this.legacyTransport.streamPoint(); }
+  get protectedArrival() { return this.spaceMission.locked()||this.cable.locked()?undefined:this.undergroundMotion.locked()?this.undergroundMotion.arrival():this.legacyTransport.arrival(); }
+  get undergroundProtectedTrip(){return this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()?undefined:this.undergroundMotion.presentation();}
+  get returnCabinPresentation(){return this.undergroundMotion.returnCabinPresentation();}
+  get firstShaftPresentation(){return this.undergroundMotion.firstShaftPresentation();}
+  get firstShaftWinchOffer(){return this.legacyTransportLocked?undefined:this.undergroundMotion.winchOffer();}
+  holdFirstShaftWinch(offer:WinchOffer):boolean{
+    if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.legacyTransportLocked||
+      !sameWinchOffer(offer,this.firstShaftWinchOffer)||this.options.allowFirstShaftWinch?.(offer)!==true)return false;
+    // Original winding requires <=200ms accepted sample gaps. Reuse the
+    // existing single POLL request, flushing only while the user holds E;
+    // never accumulate crank events behind an in-flight request.
+    const channel=this.poll;
+    if(channel&&(channel.inFlight||!channel.session))return false;
+    if(!this.sendPose(0,true))return false;
+    const sent=this.undergroundMotion.holdWinch(offer,message=>this.sendEvent(message));
+    if(sent&&channel)void this.flushPoll(channel);
+    return sent;
+  }
+  releaseFirstShaftWinch():boolean{
+    const sent=this.undergroundMotion.releaseWinch(message=>this.sendEvent(message));
+    if(sent&&this.poll&&!this.poll.inFlight)void this.flushPoll(this.poll);
+    return sent;
+  }
+  get undergroundDepartureOffers(){return this.legacyTransportLocked?[]:this.undergroundMotion.departures();}
+  requestUndergroundDeparture(offer:UndergroundDepartureOffer):boolean{
+    if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.legacyTransportLocked||
+      !this.knownDomains.has(offer.targetDomain)||!this.undergroundDepartureOffers.some(a=>sameUndergroundDeparture(a,offer))||
+      this.options.allowUndergroundDeparture?.(offer)!==true||!this.sendPose(0,true))return false;
+    return this.undergroundMotion.request(offer,message=>this.sendEvent(message));
+  }
+  requestCableRide(action:CableRideAction,line:CableRideLine,cabin:CableRideCabin){
+    const allowed=this.haveId&&this.guestHandshake.mode()==='persistent'&&!this.transfer.pending()&&!this.spaceMission.locked()&&!this.legacyTransport.locked()&&!this.undergroundMotion.locked()&&this.options.allowCableRide?.(action,line,cabin)===true;
+    const ready=allowed&&action==='board'&&!this.cable.locked()&&this.sendPose(0,true);
+    return this.cable.request(action,line,cabin,allowed,ready);
+  }
+  requestLegacyTransport(action: LegacyTransportIntent): boolean {
+    if (!this.haveId || this.guestHandshake.mode() !== 'persistent' || this.transfer.pending() || this.spaceMission.locked() || this.cable.locked() || this.undergroundMotion.locked()) return false;
+    const allowed = this.options.allowLegacyTransport?.(action) === true;
+    if (!allowed && action.intent.action !== 'release') return false;
+    const sourcePoseReady = !this.legacyTransport.locked() && this.sendPose(0, true);
+    // Preserve any just-enqueued POLL source record for the acquiring action;
+    // the first accepted owner packet will clear obsolete pending poses.
+    return this.legacyTransport.request(action, allowed, sourcePoseReady);
+  }
+  controlLegacyTransport(input: {pitch:number;turn:number;throttle:'off'|'cruise'|'full'}): boolean {
+    return this.haveId && !this.transfer.pending() && !this.spaceMission.locked() && !this.cable.locked() && !this.undergroundMotion.locked()
+      && this.legacyTransport.control(input, this.options.allowLegacyTransport?.('controls') === true);
+  }
+  releaseLegacyTransport(): boolean { return this.legacyTransport.release(); }
 
   connect(): void {
     if (this.disposed || this.active) return;
@@ -285,7 +441,8 @@ export class FormalPresenceClient {
       if (this.socket !== ws) return;
       try {
         ws.send(JSON.stringify({
-          type: 'join', name: this.getName(),
+          type: 'join', name: this.getName(), ...(this.options.allowCableRide?{cableDockHints:true,cableScene:true}:{}),
+          ...(this.options.candidateMotion?{candidateMotion:candidateMotionCapability}:{}),
           ...(this.worldResumeToken ? { resumeToken: this.worldResumeToken } : {}),
         }));
       } catch { this.connectionLost(); }
@@ -304,6 +461,8 @@ export class FormalPresenceClient {
   }
 
   close(): void {
+    this.releaseSpaceMission();
+    this.releaseLegacyTransport();
     this.disposed = true;
     this.active = false;
     this.resetRetry();
@@ -312,6 +471,12 @@ export class FormalPresenceClient {
   }
 
   private teardown(graceful: boolean): void {
+    this.environment.disconnect();
+    this.zodiac.disconnect();
+    this.spaceMission.disconnect();
+    this.legacyTransport.disconnect();
+    this.undergroundMotion.disconnect();
+    this.station=undefined;this.stationSeq=-1;this.dockHint=undefined;this.cable.disconnect();
     this.transfer.disconnect();
     if (this.wsTimeout !== undefined) clearTimeout(this.wsTimeout);
     this.wsTimeout = undefined;
@@ -320,14 +485,11 @@ export class FormalPresenceClient {
     this.socket = undefined;
     this.socketJoined = false;
     this.haveId = false;
+    this.candidateMotion=false;
     this.selfId = null;
     this.joinedName = undefined;
     this.clientLed = false;
-    this.roster.clear();
-    this.actorSamples.clear();
-    this.actorPose.clear();
-    this.actors.clear();
-    this.options.onRosterChange?.();
+    this.clearRemoteState();
     if (active) {
       try {
         if (graceful && active.readyState === OPEN) active.send(JSON.stringify({ type: 'leave' }));
@@ -342,30 +504,110 @@ export class FormalPresenceClient {
     if (typeof data === 'string') {
       let message: Record<string, unknown>;
       try { message = JSON.parse(data) as Record<string, unknown>; } catch { return; }
+      if (!message || typeof message !== 'object' || Array.isArray(message)) return;
       this.receiveMessage(message);
       return;
     }
     if (!(data instanceof ArrayBuffer)) return;
     if (!this.haveId) return;
+    if(this.candidateMotion&&this.receivingFrom==='ws'&&this.socketJoined){
+      const bytes=new Uint8Array(data);
+      if(bytes[0]===candidateFootPrefix){
+        const a=readCandidateFoot(bytes),d=wireDomains.get(this.domain);
+        if(a&&d&&a.record.id===this.selfId&&a.revision===this.domainRevision){
+          const p=presenceLocalFootToWorld(d,{east:a.record.east/100,north:a.record.north/100,height:a.record.height/100});
+          if(p)this.options.onEvent?.({type:'world-domain-foot',domain:this.domain,revision:a.revision,version:a.version,foot:{...p,yaw:a.record.yaw*Math.PI*2/65536}});
+        }
+        return;
+      }
+      if(bytes[0]&candidateNearMask){const near=decodeCandidateNear(data);if(near)this.receiveSnapshot(near,true);return;}
+    }
     this.receiveSnapshot(data);
   }
 
+  get townEnvironment(){return this.environment.snapshot();}
+
   private receiveMessage(message: Record<string, unknown>): void {
+    if(this.haveId&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined))this.environment.receive(message);
     if (message.type === 'world-domain-transfer-result') {
-      const result = this.transfer.receive(message);
+      const result = this.transfer.receive(message, reply => {
+        const registration = wireDomains.get(reply.domain);
+        return validDomainId(reply.domain) && this.knownDomains.has(reply.domain) && !!registration
+          && !!worldFootToPresenceLocal(registration, reply.landing) && reply.revision === this.domainRevision + 1;
+      });
       if (result && result.kind === 'accepted') {
         const reply = result;
-        if (!validDomainId(reply.domain) || !this.knownDomains.has(reply.domain) || reply.revision <= this.domainRevision) {
-          this.options.onRejection?.({ kind: 'world-domain-transfer-result', reason: 'unknown-domain-or-stale-revision' });
-          return;
-        }
+        // Both the target wire frame and the roster change at the server
+        // commit boundary. Never reinterpret a source sample in a target frame.
+        if (reply.domain !== this.domain) this.clearRemoteState();
+        if (this.poll) this.poll.pendingState = undefined;
         this.domain = reply.domain;
         this.domainRevision = reply.revision;
+        this.zodiac.join(this.domain,this.domainRevision);
+        this.spaceMission.join(this.domain,this.domainRevision,this.spaceMission.enabled(),false);
+        this.cable.join(this.domain,this.domainRevision,this.cable.supported(),null);
+        this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported);
+        this.legacyTransport.join(this.domain, this.domainRevision, this.protectedTransportDomains.has(this.domain));
+        // The server consumes one sequence for the authoritative landing.
+        this.seq = (this.seq + 1) & 65535;
         Object.assign(this.local, reply.landing);
         this.lastPosition = this.lastHeightYaw = -1;
         this.remaining = 0;
         this.moving = false;
         this.options.onWorldDomainTransferAccepted?.(reply);
+      } else if (result && result.kind === 'rejected') {
+        this.options.onRejection?.({ kind: 'world-domain-transfer-result', reason: result.reason });
+      }
+      return;
+    }
+    if(message.type==='event'&&message.kind==='space-mission-runtime'){
+      if(this.haveId&&this.guestHandshake.mode()==='persistent'&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined)&&this.spaceMission.receive(message)){
+        this.publishReady=false;if(this.poll)this.poll.pendingState=undefined;
+      }
+      return;
+    }
+    if(message.type==='event'&&message.kind==='zodiac-star-runtime'){
+      if(this.haveId&&this.guestHandshake.mode()==='persistent'&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined))this.zodiac.receive(message.state);
+      return;
+    }
+    if(message.type==='event'&&message.kind==='cable-station-view'){
+      if(this.haveId&&this.guestHandshake.mode()==='persistent'&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined)&&
+         message.domain===this.domain&&message.revision===this.domainRevision&&typeof message.seq==='number'&&Number.isSafeInteger(message.seq)&&message.seq>this.stationSeq){
+        this.stationSeq=message.seq;
+        this.station=isCableStationScene(message.state,this.domain)?{value:message.state,domain:this.domain,revision:this.domainRevision,until:this.now()+2200}:undefined;
+      }return;
+    }
+    if(message.type==='event'&&message.kind==='cable-dock-offer'){
+      if(this.haveId&&this.guestHandshake.mode()==='persistent'&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined)){
+        const x=message.state;
+        this.dockHint=isCableDockOffer(x)&&x.domain===this.domain&&x.revision===this.domainRevision?{value:x,until:this.now()+2800}:undefined;
+      }return;
+    }
+    if(message.type==='cable-ride-result'||(message.type==='event'&&message.kind==='cable-ride-runtime')){
+      if(!this.haveId||this.guestHandshake.mode()!=='persistent'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;
+      if(message.type==='cable-ride-result')this.cable.receiveResult(message);else this.cable.receiveRuntime(message.state);
+      if(this.cableRideState.ride&&this.poll)this.poll.pendingState=undefined;
+      return;
+    }
+    if(message.type==='event'&&message.kind==='underground-runtime'){
+      if(!this.haveId||this.guestHandshake.mode()!=='persistent'||(this.receivingFrom==='ws'?!this.socketJoined:this.socketJoined))return;
+      const update=this.undergroundMotion.receive(message.state);
+      if(update.accepted&&this.undergroundMotion.locked()&&this.poll)this.poll.pendingState=undefined;
+      if(update.recover){this.publishReady=false;this.recoverAuthority();return;}
+      this.options.onEvent?.(message);return;
+    }
+    if (message.type === 'event' && ['flight-runtime','sky-wing-runtime','weiyang-elevator-runtime'].includes(String(message.kind))) {
+      // Only packets from the active authenticated transport, exact domain
+      // and revision, and strictly increasing version enter the old clients.
+      if (!this.haveId || this.guestHandshake.mode() !== 'persistent' ||
+          (this.receivingFrom === 'ws' ? !this.socketJoined : this.socketJoined)) return;
+      const update = this.legacyTransport.receive(message.kind, message.state);
+      if (update.accepted && this.legacyTransport.locked() && this.poll) this.poll.pendingState = undefined;
+      if (update.recover) {
+        // The protected server commit has advanced the durable accepted foot.
+        // Never resume on the old local floor or an interpolated camera point.
+        this.publishReady = false;
+        this.recoverAuthority();
       }
       return;
     }
@@ -376,9 +618,10 @@ export class FormalPresenceClient {
       const foot = (message as { foot?: PresencePose }).foot;
       const domain = (message as { domain?: string }).domain;
       const revision = (message as { revision?: number }).revision;
+      const registration = wireDomains.get(this.domain);
       if (this.haveId && this.guestHandshake.mode() === 'persistent' &&
-          domain === this.domain && revision === this.domainRevision && foot &&
-          [foot.east, foot.north, foot.height, foot.yaw].every(Number.isFinite)) {
+          domain === this.domain && revision === this.domainRevision && foot && registration &&
+          Number.isFinite(foot.yaw) && worldFootToPresenceLocal(registration, foot)) {
         Object.assign(this.local, foot, { yaw: this.local.yaw });
         this.lastPosition = this.lastHeightYaw = -1;
         this.remaining = 0;
@@ -431,7 +674,7 @@ export class FormalPresenceClient {
       this.roster.delete(id);
       this.actorSamples.delete(id);
       this.actorPose.delete(id);
-      this.actors.delete(id);
+      if(this.actors.delete(id))this.remoteStamp++;
       this.options.onRosterChange?.();
       if (name) this.options.onAnnounce?.(`${name} 离镇了`);
     }
@@ -440,7 +683,8 @@ export class FormalPresenceClient {
   private acceptSelfJoin(message: Record<string, unknown>): void {
     const id = message.id as number;
     const joinedDomain = message.worldDomain ?? (this.guestHandshake.mode() === 'persistent' ? undefined : defaultDomain);
-    if (!validDomainId(joinedDomain) || !this.knownDomains.has(joinedDomain)) {
+    const registration = typeof joinedDomain === 'string' ? wireDomains.get(joinedDomain) : undefined;
+    if (!validDomainId(joinedDomain) || !this.knownDomains.has(joinedDomain) || !registration) {
       this.connectionLost();
       return;
     }
@@ -450,17 +694,18 @@ export class FormalPresenceClient {
         this.connectionLost();
         return;
       }
+      if (joinedDomain !== this.domain) this.clearRemoteState();
       this.domain = joinedDomain;
       this.domainRevision = Number(message.worldRevision);
+      this.restoredFoot = undefined;
       const restored = message.restoredWorldFoot as PresencePose | undefined;
       if (restored) {
-        if (![restored.east, restored.north, restored.height, restored.yaw].every(Number.isFinite)) {
+        if (!Number.isFinite(restored.yaw) || !worldFootToPresenceLocal(registration, restored)) {
           this.connectionLost();
           return;
         }
         this.restoredFoot = { ...restored };
-        // The town domain maps the wire frame 1:1; adopt the server's durable
-        // checkpoint as the new local foot so a resumed guest does not ghost.
+        // Durable checkpoints are already world ENH, not wire-local metres.
         Object.assign(this.local, restored);
       }
     }
@@ -474,7 +719,26 @@ export class FormalPresenceClient {
       if (this.wsTimeout !== undefined) clearTimeout(this.wsTimeout);
       this.wsTimeout = undefined;
     }
+    const protectedDomains = message.protectedTransportDomains;
+    if (protectedDomains !== undefined && (!Array.isArray(protectedDomains) ||
+        protectedDomains.some(d => !['mountain','sky','weiyang-hub'].includes(d)) ||
+        new Set(protectedDomains).size !== protectedDomains.length)) {
+      this.connectionLost();
+      return;
+    }
+    this.protectedTransportDomains = new Set(message.persistentGuest === true && Array.isArray(protectedDomains) ? protectedDomains : []);
+    this.station=undefined;this.stationSeq=-1;this.dockHint=undefined;
+    if(!this.cable.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.cableRideSupported===true,message.cableRide,this.restoredFoot)){this.recoverAuthority();return;}
     this.haveId = true;
+    this.candidateMotion=this.options.candidateMotion===true&&this.receivingFrom==='ws'&&message.candidateMotion===candidateMotionCapability;
+    this.environment.join(message);
+    this.zodiac.join(this.domain,this.domainRevision);
+    this.spaceMission.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.spaceMissionSupported===true,message.spaceMissionActive===true);
+    if(this.spaceMission.locked())this.publishReady=false;
+    this.undergroundMotionSupported=message.persistentGuest===true&&message.undergroundMotionSupported===true;
+    this.undergroundMotion.join(this.domain,this.domainRevision,this.undergroundMotionSupported,true);
+    if(this.cable.locked()||this.undergroundMotion.locked())this.publishReady=false;
+    this.legacyTransport.join(this.domain, this.domainRevision, this.protectedTransportDomains.has(this.domain));
     this.selfId = id;
     this.joinedName = message.name as string;
     this.clientLed = message.clientLedGuestMotion === true;
@@ -499,18 +763,36 @@ export class FormalPresenceClient {
     });
   }
 
-  private receiveSnapshot(data: ArrayBuffer): void {
+  private clearRemoteState(): void {
+    this.snapshotEpoch++;
+    this.roster.clear(); this.actorSamples.clear(); this.actorPose.clear();
+    if(this.actors.size){this.actors.clear();this.remoteStamp++;}
+    this.options.onRosterChange?.();
+  }
+
+  private receiveSnapshot(data: ArrayBuffer, delta=false): void {
     const stamp = ++this.snapshotEpoch;
     const time = this.now();
+    const registration = wireDomains.get(this.domain);
+    if (!registration) return;
+    const seen = new Set<number>();
     const valid = visitPresenceSnapshot(data, (id, east, north, height, yaw, sequence) => {
-      if (id === MASCOT_ACTOR_ID) return; // no mascot rendering in the G1 slice
+      if (id === MASCOT_ACTOR_ID||delta&&!this.actorSamples.has(id)) return; // deltas never add AOI members
       const name = this.roster.get(id);
       if (name === undefined) return; // unknown peers are not painted
+      const world = presenceLocalFootToWorld(registration, { east, north, height });
+      if (!world) return;
+      seen.add(id);
       let history = this.actorSamples.get(id);
       if (!history) { history = []; this.actorSamples.set(id, history); }
-      pushPresenceSample(history, { east, north, height, yaw, seq: sequence, time });
+      pushPresenceSample(history, { ...world, yaw, seq: sequence, time });
     });
     if (!valid) return;
+    // A snapshot is a full interest-set replacement. A peer outside AOI
+    // is not a ghost avatar at its last location, even if roster remains.
+    for (const id of this.actorSamples.keys()) if (!delta&&!seen.has(id)) {
+      this.actorSamples.delete(id); this.actorPose.delete(id); if(this.actors.delete(id))this.remoteStamp++;
+    }
     for (const [id, history] of this.actorSamples) {
       if (!history.length) { this.actorSamples.delete(id); continue; }
       let pose = this.actorPose.get(id);
@@ -518,12 +800,15 @@ export class FormalPresenceClient {
       samplePresencePose(history, time, pose);
       const name = this.roster.get(id);
       if (name === undefined) continue;
-      this.actors.set(id, { id, name, east: pose.east, north: pose.north, height: pose.height, yaw: pose.yaw });
+      const old=this.actors.get(id);
+      if(!old||old.name!==name||old.east!==pose.east||old.north!==pose.north||old.height!==pose.height||old.yaw!==pose.yaw){
+        this.actors.set(id, { id, name, east: pose.east, north: pose.north, height: pose.height, yaw: pose.yaw });this.remoteStamp++;
+      }
     }
     if (stamp === this.snapshotEpoch) {
       // Drop actors whose latest snapshot no longer contains them.
       for (const id of [...this.actors.keys()]) {
-        if (!this.actorSamples.has(id) || !this.roster.has(id)) this.actors.delete(id);
+        if (!this.actorSamples.has(id) || !this.roster.has(id)) {if(this.actors.delete(id))this.remoteStamp++;}
       }
     }
   }
@@ -531,8 +816,9 @@ export class FormalPresenceClient {
   // ------------------------------------------------------------- pose publish
 
   /** Host publishes the local foot each frame (client-led motion). */
-  sample(active: boolean, east: number, north: number, height: number, yaw: number): void {
-    if (active) {
+  sample(active: boolean, east: number, north: number, height: number, yaw: number, ready = true): void {
+    this.publishReady = ready && !this.legacyTransportLocked;
+    if (active && this.publishReady && this.transfer.pending() === 0) {
       this.local.east = east;
       this.local.north = north;
       this.local.height = height;
@@ -546,31 +832,50 @@ export class FormalPresenceClient {
 
   update(dt: number): void {
     if (!this.socket && !this.poll) return;
+    if(this.haveId && (this.legacyTransport.needsRecovery()||this.undergroundMotion.needsRecovery())) {
+      this.publishReady=false;
+      this.recoverAuthority();
+      return;
+    }
+    this.environment.update();
     this.sendPose(dt);
   }
 
-  private sendPose(dt: number): void {
+  private sendPose(dt: number, force = false): boolean {
     const active = this.socket;
-    if (!this.haveId || (!this.poll && active?.readyState !== OPEN)) return;
+    if (!this.haveId || !this.publishReady || this.legacyTransportLocked || this.transfer.pending() > 0 || (!this.poll && active?.readyState !== OPEN)) return false;
     this.remaining -= dt;
     const interval = this.poll ? pollSampleIntervalSeconds : sampleInterval;
-    if (this.remaining > 0 || (!this.poll && (active?.bufferedAmount ?? 0) > maximumBufferedBytes)) return;
+    if ((!force && this.remaining > 0) || (!this.poll && (active?.bufferedAmount ?? 0) > maximumBufferedBytes)) return false;
     this.remaining = this.remaining > -interval ? this.remaining + interval : interval;
-    // G1 host lives in the town room: the 12-byte local frame IS world ENH.
-    writePresencePose(this.local, this.seq, this.outgoing);
+    const registration = wireDomains.get(this.domain);
+    // No collision work for render frames that cannot send. Forced actions
+    // always certify again, before the stationary dedupe or event dispatch.
+    const foot=this.options.certifyOutgoingFoot?this.options.certifyOutgoingFoot(this.domain,this.local):this.local;
+    const wire = foot&&registration&&worldFootToPresenceLocal(registration,foot);
+    if (!wire || !foot || !Number.isFinite(foot.yaw)) return false;
+    writePresencePose({ ...wire, yaw: foot.yaw }, this.seq, this.outgoing);
     const position = this.outgoing.getUint32(2, true);
     const heightYaw = this.outgoing.getUint32(6, true);
     const changed = position !== this.lastPosition || heightYaw !== this.lastHeightYaw;
-    if (!changed && !this.moving) return;
+    if (force && !changed && this.now() - this.lastPoseSentAt < 500) return true;
+    // Overnight/orbit preparation requires a fresh certified foot at the server.
+    // Preserve stationary dedupe elsewhere, including ordinary guide/pickup.
+    const activePreparationHeartbeat = !force && !changed && !this.moving &&
+      this.visibility() === 'visible' && this.now() - this.lastPoseSentAt >= 1000 &&
+      this.zodiac.read()?.sites.some(s => s.resting && (s.preparationKind === 'overnight' || s.preparationKind === 'orbit'));
+    if (!force && !changed && !this.moving && !activePreparationHeartbeat) return false;
     if (this.poll) this.poll.pendingState = this.outgoing.buffer.slice(0);
     else {
-      try { active!.send(this.outgoing.buffer as ArrayBuffer); }
-      catch { this.connectionLost(); return; }
+      try { active!.send(this.outgoing.buffer.slice(0) as ArrayBuffer); }
+      catch { this.connectionLost(); return false; }
     }
     this.seq = (this.seq + 1) & 65535;
     this.moving = changed && this.lastPosition !== -1;
     this.lastPosition = position;
     this.lastHeightYaw = heightYaw;
+    this.lastPoseSentAt = this.now();
+    return true;
   }
 
   // ---------------------------------------------------------------- events
@@ -578,6 +883,7 @@ export class FormalPresenceClient {
   sendEvent(bytes: string | Uint8Array): boolean {
     if (!this.haveId) return false;
     if (this.poll) {
+      if(isSpaceMissionAction(bytes))this.poll.outEvents=this.poll.outEvents.filter(e=>!isSpaceMissionAction(e));
       pushPollEvent(this.poll.outEvents, bytes);
       return true;
     }
@@ -599,12 +905,51 @@ export class FormalPresenceClient {
     return this.sendEvent(JSON.stringify({ type: 'event', kind: 'bell-start' }));
   }
 
+  get zodiacActivity(){return this.haveId&&this.guestHandshake.mode()==='persistent'?this.zodiac.read():undefined;}
+  requestZodiacAction(intent:ZodiacIntent):boolean{
+    if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.legacyTransportLocked||
+      this.options.allowZodiacAction?.(intent)!==true||!this.zodiac.permits(intent)||!this.sendPose(0,true))return false;
+    return this.sendEvent(JSON.stringify({type:'event',kind:'zodiac-star-action',domainRevision:this.domainRevision,intent}));
+  }
+
   /** Server-owned domain transfer; only an 'accepted' result ever moves us. */
   requestWorldDomainTransfer(targetDomain: string): Promise<WorldDomainTransferReply> {
-    if (!validDomainId(targetDomain) || !this.knownDomains.has(targetDomain)) {
+    if (!validDomainId(targetDomain) || !this.knownDomains.has(targetDomain) || !wireDomains.has(targetDomain)) {
       return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'unknown-domain' });
     }
-    return this.transfer.request(targetDomain);
+    if (this.legacyTransportLocked) return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'transport-owned-motion' });
+    if (this.transfer.pending() > 0) return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'transfer-in-flight' });
+    // Refresh the exact source record immediately before the request. WS
+    // preserves frame order; POLL processes pendingState before events.
+    // Thereafter no new source record races the server's commit CAS.
+    if (!this.sendPose(0, true)) return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'source-pose-not-ready' });
+    return this.requestTransferCommit(targetDomain);
+  }
+
+  /** Protected arrival consumes the original server record, NOT a new
+   * client-led pedestrian sample or an interpolated flight camera point. */
+  requestProtectedArrival(expected: ProtectedArrival): Promise<WorldDomainTransferReply> {
+    const reject=(reason:string)=>Promise.resolve({kind:'rejected' as const,requestId:'',reason});
+    const current=this.protectedArrival;
+    if (!this.haveId || this.guestHandshake.mode()!=='persistent' || !sameProtectedArrival(current,expected)
+      || !current || current.sourceDomain!==this.domain || current.sourceRevision!==this.domainRevision
+      || !this.legacyTransportLocked) return reject('protected-arrival-not-current');
+    if (!this.knownDomains.has(current.targetDomain)||!wireDomains.has(current.targetDomain)) return reject('unknown-domain');
+    if (this.transfer.pending()>0) return reject('transfer-in-flight');
+    if (this.options.allowProtectedArrival?.(current)!==true) return reject('protected-target-not-prepared');
+    // The old mounted flight/wing authority already owns the accepted source
+    // record. Do not force a new walk pose, even on POLL.
+    if (this.poll) this.poll.pendingState=undefined;
+    return this.requestTransferCommit(current.targetDomain);
+  }
+
+  private requestTransferCommit(targetDomain:string): Promise<WorldDomainTransferReply> {
+    return this.transfer.request(targetDomain).then(reply => {
+      // Timeout is ambiguous: the server may already have committed. Recover
+      // via the original durable guest/resume handshake, never client rollback.
+      if (reply.kind === 'rejected' && ['timeout','domain-mismatch','invalid-accepted-result'].includes(reply.reason) && this.haveId && this.active) this.connectionLost();
+      return reply;
+    });
   }
 
   // ---------------------------------------------------------------- polling
@@ -651,7 +996,7 @@ export class FormalPresenceClient {
       const response = await this.fetchImpl(this.presenceOrigin() + POLL_JOIN_URL, {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          name: this.getName(),
+          name: this.getName(), ...(this.options.allowCableRide?{cableDockHints:true,cableScene:true}:{}),
           ...(this.worldResumeToken ? { resumeToken: this.worldResumeToken } : {}),
         }),
       });
@@ -686,6 +1031,7 @@ export class FormalPresenceClient {
     channel.pendingState = undefined;
     const events = channel.outEvents;
     channel.outEvents = [];
+    const requestStartedAt = this.now();
     try {
       const response = await this.fetchImpl(this.presenceOrigin() + POLL_URL, {
         method: 'POST',
@@ -695,8 +1041,9 @@ export class FormalPresenceClient {
       if (this.poll !== channel) return;
       if (response.status === 401 || response.status === 410) {
         // Session recycled: replay safe events and re-join the room.
-        requeuePollEvents(channel.outEvents, retryablePollEvents(events));
-        channel.outEvents = retryablePollEvents(channel.outEvents);
+        requeuePollEvents(channel.outEvents, retryablePollEvents(events).filter(e=>!isSpaceMissionAction(e)));
+        channel.outEvents = retryablePollEvents(channel.outEvents).filter(e=>!isSpaceMissionAction(e));
+        this.spaceMission.disconnect();
         this.transfer.disconnect();
         channel.session = '';
         this.haveId = false;
@@ -708,11 +1055,16 @@ export class FormalPresenceClient {
       }
       if (!response.ok) throw new Error('poll failed');
       const payload: unknown = await response.json();
+      const elapsed = this.now() - requestStartedAt;
+      if (Number.isFinite(elapsed) && elapsed >= 0) {
+        this.pollRttSamples.push(elapsed);
+        if (this.pollRttSamples.length > 120) this.pollRttSamples.shift();
+      }
       if (this.poll === channel && !this.feedPollMessages(payload)) throw new Error('invalid poll messages');
     } catch {
       if (this.poll === channel) {
-        requeuePollEvents(channel.outEvents, retryablePollEvents(events));
-        channel.outEvents = retryablePollEvents(channel.outEvents);
+        requeuePollEvents(channel.outEvents, retryablePollEvents(events).filter(e=>!isSpaceMissionAction(e)));
+        channel.outEvents = retryablePollEvents(channel.outEvents).filter(e=>!isSpaceMissionAction(e));
       }
     } finally { channel.inFlight = false; }
   }

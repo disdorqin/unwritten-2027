@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r4-crystal-return-linked.shell.north",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        10.0,
+        -0.22,
+        -18.0
+      ],
+      "max": [
+        14.0,
+        0.0,
+        -13.0
+      ]
+    }
+  ],
+  "colliders": []
+}

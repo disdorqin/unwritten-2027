@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r4-mine-return-east.shell.roof",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0,
+        3.8,
+        -1.86
+      ],
+      "max": [
+        30.3,
+        4.2,
+        1.86
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

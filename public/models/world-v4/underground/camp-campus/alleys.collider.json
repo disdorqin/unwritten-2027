@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.underground.camp-campus.alleys",
+  "source": "C offline independent support primitives; local render XYZ",
+  "floors": [
+    {
+      "min": [
+        0.0,
+        -0.22,
+        -20.0
+      ],
+      "max": [
+        3.0,
+        0.0,
+        -10.0
+      ]
+    },
+    {
+      "min": [
+        11.0,
+        -0.22,
+        -20.0
+      ],
+      "max": [
+        15.0,
+        0.0,
+        -10.0
+      ]
+    },
+    {
+      "min": [
+        24.0,
+        -0.22,
+        -20.0
+      ],
+      "max": [
+        27.0,
+        0.0,
+        -10.0
+      ]
+    },
+    {
+      "min": [
+        36.0,
+        -0.22,
+        -20.0
+      ],
+      "max": [
+        39.0,
+        0.0,
+        -10.0
+      ]
+    },
+    {
+      "min": [
+        48.0,
+        -0.22,
+        -20.0
+      ],
+      "max": [
+        52.0,
+        0.0,
+        -10.0
+      ]
+    }
+  ],
+  "colliders": []
+}

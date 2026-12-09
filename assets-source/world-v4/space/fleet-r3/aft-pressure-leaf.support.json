@@ -1,0 +1,6 @@
+{
+  "kind": "source-local exact mesh reference",
+  "mesh": "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+  "supportTriangles": null,
+  "sourceSha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2"
+}

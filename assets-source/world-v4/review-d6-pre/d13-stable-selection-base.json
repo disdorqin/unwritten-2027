@@ -1,0 +1,228 @@
+{
+  "schema": "uw.d.d13.complete-local-content.v1",
+  "AB": "63e53468833c2226c466122c28125e59633ad543",
+  "sourceCommit": "262cf899895266e726eea5d9a34136a9751b0cae",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "defaultSelection": "original sealed and immutable; separate reviewed overlay only",
+  "sourceHashes": {
+    "assets-source/world-v4/review-d6-pre/registry-candidate.json": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+    "assets-source/world-v4/review-d-r3/selection.json": "38b7d38503aa7b8f32c389a92c2db340d7fb473d7f786ff0f036f09d104d2013",
+    "assets-source/world-v4/review-d-r3/integrity.json": "a7cc513f94e1308f214b86c513ea29d06bc7ad538e0442176f4d1ec25683b2c3",
+    "assets-source/world-v4/review-d6-pre/d06-stable-sky-package-receipt.json": "bd82dd39116a5cd5021edc8273e7b3b11ca0125ddb5850d34b612c1d6831ee12",
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-base.json": "0b7ce229881eb44cb679d2a40265e8c1dd47ee9aa8e943073869532ee70de90c",
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-core.json": "635e0aa176dd11e8ca3dde7b0e5046cd0ecac0c35a7e694f02e4c8e0abdb6f11",
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-boundary.json": "9986952be490ccf60383f057a88a221cc33ebac87591592be5f3d8a8e4820da4",
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-groups.json": "be445b9e83d5e91fbb8097bd8fceda054b62c3215e1bef6f34515fd4d37704d9",
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-portals.json": "956cc99a46f17e280f8b94f43232449cc9baf4758a947144de64db549100104f",
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-interceptor.json": "b138c79f1022cb859cf0456f1111a9446ad47f7047d004c53bee73d7c70a19af",
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-escort.json": "909feda8d253e200c65c46e4e2f492b7939e16237b543b4101c8cba72d42f44c",
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-expedition.json": "3e1373b87be9cb5988d4396495d9cfb3567c13ebf360dddd103f21f90f50a8f6",
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-transport-engineering.json": "916bfaa89fdfa434f7c1ee6d404fa2c39a37dde403049dc8b09b798cfd1fe175",
+    "assets-source/world-v4/review-d6-pre/d12-local-frames.json": "c0f93b5e7a1160f61484d3d7af5a24e5f4570c2eb5ec2bcd0aed90eeaf1b6f5b",
+    "assets-source/world-v4/review-d6-pre/d12-selected-landing-receipt.json": "32616f92fbbb5c5e109a786b14a05e4b650b522234756b1f217206a1620495fa",
+    "assets-source/world-v4/review-d6-pre/d18-authored-site-seams-receipt.json": "f34aaa35160b93d6e9cc05af0b7b2d0883c8240cae139af3623943706ec79e46",
+    "assets-source/world-v4/review-d6-pre/r6-old-return-receipt.json": "2de5bcf1180ea1760bb6daccc952d9a68dcf9382353dc8b4a0da8052682d2a08",
+    "assets-source/world-v4/review-d6-pre/r6-old-return-isles-detour.json": "5144659cc1dde8f302850318739fac04c305a11f4047062d2930fd4679e48a06",
+    "assets-source/world-v4/review-d6-pre/r6-candidate-return-strip.json": "287695f85a104706a008315efa93c5f37962180d85b590a43d11c73ebe1caa1a",
+    "assets-source/world-v4/review-d6-pre/activities-candidate.json": "044de2a1ddacf3dcbe10efddf75220880f7239540a1a47f1dae0b942a4bb706e",
+    "assets-source/world-v4/review-d6-pre/df2-fixed-donor-doors.json": "6392750c95a7d83cff685e3af111cf7e57c0c77c78a7b3d91d9955768fc525aa",
+    "assets-source/world-v4/review-d6-pre/r6-provider-bsp-0-20.json": "d584a1cf09fec218e7985b4f20d0674e43fbb698b6f36ac6b035500ef7f95539",
+    "assets-source/world-v4/review-d6-pre/r6-provider-bsp-20-40.json": "03fda99114fe80f406331db8c2bf3702c6b06d30054a2493951c4d348c8a048b",
+    "assets-source/world-v4/review-d6-pre/r6-provider-bsp-40-59.json": "73c917b927f26697d390837a3b02c115fe87c97737d83b93e01a796128edf348",
+    "assets-source/world-v4/review-d6-pre/r6-provider-dynamic-0-20.json": "af080ef5e9de6770d6b59cfed826a49bd3238cbc645284b86c56c42ca27e407c",
+    "assets-source/world-v4/review-d6-pre/r6-provider-dynamic-20-40.json": "6a9bea0a5fab3765b2c397e57384f569ef0ea298d5f6db341d7e6d36e91b91ca",
+    "assets-source/world-v4/review-d6-pre/r6-provider-dynamic-40-52.json": "344fb10ef317c379b998fbf8af1e910529faa9a50a9eaea1721aa94e20707cd2",
+    "assets-source/world-v4/review-d6-pre/r6-provider-exact.json": "f500b23500ef7910a5b5da01be43dd53533ea770ea924be17d8ec245f9258271",
+    "assets-source/world-v4/review-d6-pre/r6-provider-obstacle.json": "3761f7d3c375fdb2ba1861db81fe4f008a06c95a5a0109bd79abb0328d6227da"
+  },
+  "licenseNotices": {
+    "assets-source/world-v4/sky/academy-full-v1/LICENSE-MIT.txt": "34aae783d3ba5c809432ec9cfda5fa72b2103c039af8772b8492a884f263ce68",
+    "assets-source/world-v4/sky/magic-school-v1/LICENSE-MIT.txt": "34aae783d3ba5c809432ec9cfda5fa72b2103c039af8772b8492a884f263ce68",
+    "assets-source/world-v4/sky/three-source-v1/notices/ircss-MIT.txt": "34aae783d3ba5c809432ec9cfda5fa72b2103c039af8772b8492a884f263ce68",
+    "assets-source/world-v4/sky/three-source-v1/notices/ircss-houses-MIT.txt": "914bbc4f945fcb10585d9c08c97d61ba3fd073d71c76011f59911687335a75b9",
+    "assets-source/world-v4/sky/three-source-v1/notices/ircss-parts-MIT.txt": "afa3755e2fb08d6e41bf1774e1c24877d58795f8af5352650d8b2b9c939c67c9",
+    "assets-source/world-v4/sky/three-source-v1/notices/town-MIT.txt": "b80cf7f9e1b684eadb2aeb4529f75be7072e578a33891ffb57d2b83b0d501c29",
+    "assets-source/world-v4/sky/three-source-v1/notices/vki-CC0.txt": "f4e7f373b9b996950337e8d41a4a2939c2d90b7725e9baf3d5084a22717ad328",
+    "assets-source/world-v4/space/tls-v1/LICENSE-MIT.txt": "5b3be147a46f4575c9867e9cabf23a53539592bae58f0b4fe98a46caa030ff7d",
+    "assets-source/world-v4/space/tls-v1/NOTICE.md": "d2f54fb032c944ba993fdf2c30d3365e0acded84600dd50b2ab457b5a296fe6d",
+    "assets-source/world-v4/space/usstremor-v1/LICENSE.txt": "4899f97d8316395f070f3cbd26633d5d5074befb904fac477e85cb4c0b9d3566",
+    "assets-source/world-v4/space/usstremor-v1/NOTICE.md": "b3cac0d41b8c7624337b3396631554027525ca6523064680170d455d571df527",
+    "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/LICENSE": "dc0b155a805cda7d325b3a5d26d02aa0149f01badafe59e3ac08443e45ce5bfb",
+    "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/NOTICE": "7873ea45c9ca7798dabee25d344d08cb464a177dc3c7974aa3aafc5990d70016",
+    "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/UPSTREAM.json": "f959d0a70f6f26606f90e3d4a975f5f7a4f3048f36e16dbd288788587770483f"
+  },
+  "original": {
+    "commit": "72c6da97a4bc27b8606938c5c5bdbe334e08c1ad",
+    "integrity": "assets-source/world-v4/review-d-r3/integrity.json",
+    "integritySha256": "a7cc513f94e1308f214b86c513ea29d06bc7ad538e0442176f4d1ec25683b2c3",
+    "selection": "assets-source/world-v4/review-d-r3/selection.json",
+    "selectionSha256": "38b7d38503aa7b8f32c389a92c2db340d7fb473d7f786ff0f036f09d104d2013"
+  },
+  "compiledDigest": "cadf37013d2a2c22b41a47af9335f2815f38a9896b0d4a2866a72614f461751e",
+  "selectionDigest": "551959df60022c4a07bda852fe96eb83910494964acde6d9e2f06809da39c29c",
+  "resourceDigest": "d5a024ee951a6eb4bf23e834212311e53392e2a6924bd5309f151731a22d3545",
+  "chunks": 704,
+  "placements": 2537,
+  "assets": 813,
+  "domainSummary": {
+    "sky": {
+      "chunks": 160,
+      "instances": 1211,
+      "uniqueAssets": 219,
+      "resourceUris": 578,
+      "resourceBytes": 90265785,
+      "resourceDigest": "c8271957314a5052496d41689db790744ae217356ebc5277adefc54939700167",
+      "selectionDigest": "f9d020fa6c66fa550990e01818a294e8b67989ce0219f81edd7cd9465914f8fa"
+    },
+    "candidate-fleet": {
+      "chunks": 91,
+      "instances": 134,
+      "uniqueAssets": 23,
+      "resourceUris": 88,
+      "resourceBytes": 3506105,
+      "resourceDigest": "c83c9ba061093d74965e6bdeaa394c0979565200d9ee667610908c3586f37473",
+      "selectionDigest": "2d621405fc2ec4de9ecb89705227398e84d75a2328738ee1d131d77a0f87f664"
+    },
+    "candidate-orbital-visuals": {
+      "chunks": 1,
+      "instances": 3,
+      "uniqueAssets": 3,
+      "resourceUris": 9,
+      "resourceBytes": 605841,
+      "resourceDigest": "bece5f6e1cee65ca917bfbdba4b15a7cec0d56a3a8d4040eefddc025bec0f4af",
+      "selectionDigest": "e9152c7b364a5e8a53b8c5aabac5796fb9843bcb81e04532eb2223a44958c88d"
+    },
+    "candidate-weiyang-service": {
+      "chunks": 22,
+      "instances": 328,
+      "uniqueAssets": 65,
+      "resourceUris": 167,
+      "resourceBytes": 31566344,
+      "resourceDigest": "d9b2b94d07e85e7262e4064d8985128a9e7001792a99904b830fe4353bb5776d",
+      "selectionDigest": "a35c31a32ddb513b2b4056cacc44a6be2771c76d7b388139fa23bdb26a198f5b"
+    },
+    "candidate-weiyang-tremor": {
+      "chunks": 40,
+      "instances": 66,
+      "uniqueAssets": 66,
+      "resourceUris": 138,
+      "resourceBytes": 27567000,
+      "resourceDigest": "cf5c6a0332dfbe2f85fc583bfa5a6e731a754920510423a0af4e9f8ac487a2e7",
+      "selectionDigest": "a8bd45c90f68f144744a9594ccd7aa0ddbca3bfcb8db26c920dca5a74c167779"
+    },
+    "candidate-x01": {
+      "chunks": 65,
+      "instances": 126,
+      "uniqueAssets": 89,
+      "resourceUris": 270,
+      "resourceBytes": 9061035,
+      "resourceDigest": "7b149dd189f1af6fa86e14bc6174392ca44fe53a0637602ad81eadd4a4d30691",
+      "selectionDigest": "2662199d2e3235a0875ef9dfa250d9630c96789794e3284e6dd7afe54d8f1db8"
+    },
+    "candidate-x02": {
+      "chunks": 65,
+      "instances": 127,
+      "uniqueAssets": 90,
+      "resourceUris": 273,
+      "resourceBytes": 9147767,
+      "resourceDigest": "208735809fe62a8fbf4b80a586102ba893523957899a4dba03927d035030cac7",
+      "selectionDigest": "66a14ce0cb8e88aa0724bc526a7ac4acb74e4302ad78ebb16b6ceb34d1fe87d7"
+    },
+    "candidate-x03": {
+      "chunks": 65,
+      "instances": 128,
+      "uniqueAssets": 90,
+      "resourceUris": 272,
+      "resourceBytes": 12051586,
+      "resourceDigest": "f15bc6826ec62b62979bd15fb925f7b302cb3f3cdcc110b1f78d65f3d94184dc",
+      "selectionDigest": "07504ec210d8a746413d862f33b6731724085c9639903f5f4c879db3914eab56"
+    },
+    "candidate-x04": {
+      "chunks": 65,
+      "instances": 138,
+      "uniqueAssets": 98,
+      "resourceUris": 297,
+      "resourceBytes": 11242657,
+      "resourceDigest": "b542a4cd1e62b7d2822816e4420d92e81dae4bdc4fe20879d89152ed9aa518f6",
+      "selectionDigest": "f09d6fdb1352d029921216a9e4e8d162315f2c25ae4e694fdaafdab6a148b63a"
+    },
+    "candidate-x05": {
+      "chunks": 65,
+      "instances": 125,
+      "uniqueAssets": 88,
+      "resourceUris": 268,
+      "resourceBytes": 9754697,
+      "resourceDigest": "fb13949bb965b43f81c2e431ed67c2a8a63f7ab3d2ea0b9cc751e08bc818b74a",
+      "selectionDigest": "6a29999cb69ce9f55178a7613370edc537b6a144c1d487bec2073463e7d8fbc3"
+    },
+    "candidate-x06": {
+      "chunks": 65,
+      "instances": 151,
+      "uniqueAssets": 114,
+      "resourceUris": 346,
+      "resourceBytes": 10501401,
+      "resourceDigest": "04e69df9f768a2e3a6750dd8be9d95694722f770e49e8ce5cd44e7aa6a7cd05f",
+      "selectionDigest": "ba073c39e98a7fb6f2b492cff7511180c17453b831d456eac535d914799f3d08"
+    }
+  },
+  "sharedAssetReferences": 723,
+  "resourceCount": 2282,
+  "resourceBytes": 183359513,
+  "added": [
+    "uw.sky.academy.door-jamb.d04-inset",
+    "uw.sky.academy.door-left.d04-inset",
+    "uw.sky.academy.door-right.d04-inset",
+    "uw.space.d07-joint.left",
+    "uw.space.d07-joint.mount",
+    "uw.space.d07-joint.right",
+    "uw.space.d07-pressure.left",
+    "uw.space.d07-pressure.right",
+    "uw.space.d09-hatch.leaf",
+    "uw.space.d09-hatch.mount",
+    "uw.space.df2-canonical-joint.frame"
+  ],
+  "removed": [
+    "uw.sky.academy.door-left",
+    "uw.sky.academy.door-right",
+    "uw.space.fleet-r3.aft-pressure-leaf",
+    "uw.space.weiyang-expedition-r3.outfit-airlock-leaf"
+  ],
+  "categories": {
+    "explicit-visual-only": 19,
+    "declared-box-blocker": 9,
+    "obstacle-provider-required": 69,
+    "exact-provider-required": 186,
+    "dwelling-provider-required": 8,
+    "dynamic-closed-provider-required": 50,
+    "declared-conservative-blocker": 16,
+    "new-revision-v2-source": 11,
+    "dynamic-closed-box-candidate": 2,
+    "bsp-provider-required": 59,
+    "heightfield-provider-required": 384
+  },
+  "dynamicCount": 191,
+  "nearFar": "D06/D10 room/ship and original six parent alternatives; independent S, no simultaneous V parent+children",
+  "legacyAuthority": {
+    "noCandidateDomainRegistration": true,
+    "oldSkyAndHubAndSixLandingDomainsRetained": true,
+    "registrySource": "src/presence/world-domain-registry.ts",
+    "sha256": "6af1131f9fc48a9e39034e35cb648fb8fbf66938a8e6ced511f06720b44a4661",
+    "unchanged": true,
+    "originalStarport": "original-starport-S1",
+    "allExistingPortalStatesPreserved": true
+  },
+  "donor": {
+    "selection": "separate fixed C donor, never overwrite with D residential masters",
+    "source": "assets-source/world-v4/review-d6-pre/df2-fixed-donor-doors.json",
+    "C06": "C independent route witness, rotated stair provider/authority outstanding; not inserted into D 704 chunks"
+  },
+  "activitySource": "assets-source/world-v4/review-d6-pre/activities-candidate.json",
+  "authority": null,
+  "limitations": [
+    "D13 local-content candidate only, not spherical replacement; six direct seams rejected by C17 survey",
+    "actual public S provider source consumption not full runtime certification; 175 source packet retained",
+    "D02 separate donor geometry is not D housing replacement",
+    "formal AB A63/A64/A65/A72/A73/A74/A83 gates and PC/mobile tests outstanding"
+  ]
+}

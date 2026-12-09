@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 12,
+  "primitivesAfter": 3,
+  "triangles": 1104,
+  "bytes": 171508,
+  "sha256": "e6fe2cc64fa31e3fb7af4e38866cd3b69280e8ce6fe5693f1d56a658a86590e5",
+  "boundsRender": [
+    [
+      1.7719999551773071,
+      0.0,
+      -21.277999877929688
+    ],
+    [
+      28.22800064086914,
+      7.0,
+      -20.222000122070312
+    ]
+  ],
+  "scene": "warrior-wall-loop",
+  "region": "guard-tower",
+  "dependencyHash": "81432718fe025658f914b01e67790548b593d5fdc678d7000116a17f0f1d31a6",
+  "uri": "/models/world-v4/underground/hlod/warrior-wall-loop/guard-tower.glb",
+  "replaces": [
+    "uw.c.native-fusion.warrior-wall-loop.native.000",
+    "uw.c.native-fusion.warrior-wall-loop.native.001",
+    "uw.c.native-fusion.warrior-wall-loop.native.002",
+    "uw.c.native-fusion.warrior-wall-loop.native.003"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

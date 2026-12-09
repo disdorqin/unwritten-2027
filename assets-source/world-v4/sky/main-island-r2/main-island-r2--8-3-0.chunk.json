@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "main-island-r2--8-3-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      -512.1272792206136,
+      192.0,
+      703.9635406757776
+    ],
+    "max": [
+      -448.0,
+      250.18,
+      755.0
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.main-island-r2.main-terrain--8-3",
+      "owner": "D",
+      "revision": "c0dccf15db8613d7",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "main-island-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8-3-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8-3-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.12727922061358043,
+            0.0,
+            -46.03645932422238
+          ],
+          "max": [
+            64.0,
+            58.18,
+            1.14
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/main-island-r2/main-terrain--8-3.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.tree.4103",
+      "owner": "D",
+      "revision": "bc97add9a41cb632",
+      "kind": "repeated-static",
+      "source": {
+        "path": "legacy EZ-tree seed 4103",
+        "licenseId": "MIT",
+        "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -2.0348860967526594,
+            -2.130916715708583,
+            0.0
+          ],
+          "max": [
+            1.381008128852014,
+            1.8858629079558589,
+            5.0
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/tree-4103-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "new-tree-8",
+      "assetId": "uw.sky.tree.4103",
+      "domainId": "sky",
+      "chunkId": "main-island-r2--8-3-0",
+      "transform": {
+        "position": [
+          -492.0,
+          211.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.3349881501559051,
+          0,
+          -0.9422223406686581
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "main-terrain--8-3",
+      "assetId": "uw.sky.main-island-r2.main-terrain--8-3",
+      "domainId": "sky",
+      "chunkId": "main-island-r2--8-3-0",
+      "transform": {
+        "position": [
+          -512.0,
+          192.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "actual external nozzle-bank geometry reference",
+  "geometryUri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb",
+  "support": false,
+  "damageZones": [
+    {
+      "id": "engine-0",
+      "boundsLocalENH": [
+        [
+          -5.27,
+          -6.77,
+          0.18000000000000016
+        ],
+        [
+          -3.39,
+          -3.7,
+          2.06
+        ]
+      ],
+      "visualAsset": "separate engine bank, not independently destructible at present"
+    },
+    {
+      "id": "engine-1",
+      "boundsLocalENH": [
+        [
+          3.39,
+          -6.77,
+          0.18000000000000016
+        ],
+        [
+          5.27,
+          -3.7,
+          2.06
+        ]
+      ],
+      "visualAsset": "separate engine bank, not independently destructible at present"
+    }
+  ],
+  "role": "candidate exterior obstacle mesh"
+}

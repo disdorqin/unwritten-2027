@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x05-silent-rift-antenna-7-6-0",
+  "domainId": "candidate-x05",
+  "bounds": {
+    "min": [
+      448.0,
+      384.0,
+      0.0
+    ],
+    "max": [
+      512.0,
+      448.0,
+      29.626699447631836
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x05-silent-rift-antenna.terrain-7-6",
+      "owner": "D",
+      "revision": "bc4e5dcff03f4a03",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x05-silent-rift-antenna"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-6-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-6-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            23.09269905090332
+          ],
+          "max": [
+            64.0,
+            64.0,
+            29.626699447631836
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x05-silent-rift-antenna/terrain-7-6.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-7-6",
+      "assetId": "uw.alien.x05-silent-rift-antenna.terrain-7-6",
+      "domainId": "candidate-x05",
+      "chunkId": "x05-silent-rift-antenna-7-6-0",
+      "transform": {
+        "position": [
+          448.0,
+          384.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

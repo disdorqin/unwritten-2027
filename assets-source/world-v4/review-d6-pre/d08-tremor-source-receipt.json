@@ -1,0 +1,204 @@
+{
+  "schema": "uw.d.d08.tremor-source.v1",
+  "sourceCommit": "888a35031a8d77a8886711ef98d9279f7aa9e993",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceReplay": {
+    "AB": "1d631d36d96fbd32ae0357412be5185d3afa17b0",
+    "sourceBspSha256": "4eaea9e60c41dadf2e4905f1888afaa863a991c47f31d75c1c994fe4a61aff09",
+    "sourceHashes": {
+      "assets-source/world-v4/space/usstremor-v1/collision.json": "9973335eb7927c2e2fc3e29a07c5038544641716d050a844db942f503c5d49b7",
+      "assets-source/world-v4/space/usstremor-v1/spatial-v1/support-cells.json": "96d6d31dd5a89b4ca79ca89750d507f72b6fe1870cbf18f79797351d5eb677d6",
+      "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json": "c0956fe86ce1bd45e1fe200b04d474bd25f0159fe0c310e45e51af831f5a7629",
+      "assets-source/world-v4/space/usstremor-v1/spatial-v1/upper-route-r2.json": "279e48a0705ce6873e8ac75e7695ada979c178e2a4d3e713c8319a3c347f9784",
+      "assets-source/world-v4/space/usstremor-v1/spatial-v1/machine-deck-support.json": "42d9a9dcc61e08814d57ab5e064115a8af534c0b65918b7ac37de166b1281428",
+      "assets-source/world-v4/space/usstremor-v1/spatial-v1/machine-deck-routes.json": "f9fab2aad43bdc25e97e6953ebf883e8dc3537459aed072dd42bd9e32ad77a0f"
+    },
+    "cells": 95,
+    "movingModels": 0,
+    "expectedMovingModels": 18,
+    "dynamicApi": false,
+    "movingChanged": 0,
+    "offSegmentRejected": 0,
+    "selectedTriangleAdapters": 7,
+    "results": [
+      {
+        "id": "airlock->central",
+        "samples": 233,
+        "good": 233,
+        "missingOrWrongSupport": 0,
+        "bodyBlocked": 0,
+        "wrongDomain": 0,
+        "maxSupportErrorM": 1.1920928966180355e-9,
+        "missingSourceBounds": null,
+        "examples": []
+      },
+      {
+        "id": "airlock->plant",
+        "samples": 1168,
+        "good": 1168,
+        "missingOrWrongSupport": 0,
+        "bodyBlocked": 0,
+        "wrongDomain": 0,
+        "maxSupportErrorM": 0.024136363636365954,
+        "missingSourceBounds": null,
+        "examples": []
+      },
+      {
+        "id": "machine-entry->machine-west",
+        "samples": 121,
+        "good": 121,
+        "missingOrWrongSupport": 0,
+        "bodyBlocked": 0,
+        "wrongDomain": 0,
+        "maxSupportErrorM": 1.7763568394002505e-15,
+        "missingSourceBounds": null,
+        "examples": []
+      },
+      {
+        "id": "machine-west->machine-east",
+        "samples": 126,
+        "good": 126,
+        "missingOrWrongSupport": 0,
+        "bodyBlocked": 0,
+        "wrongDomain": 0,
+        "maxSupportErrorM": 1.7763568394002505e-15,
+        "missingSourceBounds": null,
+        "examples": []
+      },
+      {
+        "id": "machine-west->machine-north",
+        "samples": 181,
+        "good": 181,
+        "missingOrWrongSupport": 0,
+        "bodyBlocked": 0,
+        "wrongDomain": 0,
+        "maxSupportErrorM": 1.7763568394002505e-15,
+        "missingSourceBounds": null,
+        "examples": []
+      }
+    ],
+    "zeroResidual": true,
+    "rejectedHangar": [
+      "hangar-ramp-lip",
+      "hangar-descent"
+    ],
+    "authority": null,
+    "mountAllowed": false
+  },
+  "plantRepair": {
+    "previousMissing": 65,
+    "currentMissing": 0,
+    "sourceTriangleCount": 12,
+    "sourceCell": "cell-0--1-0",
+    "actualShoulderProbes": 210,
+    "source": "d08-plant-source-support.json",
+    "maxSourceRouteShoulderDeviationM": 0.07692795622179915,
+    "noClipSubtraction": true
+  },
+  "lowerFrame": {
+    "logicalDomain": "weiyang-hub",
+    "legacy": {
+      "east": 0,
+      "north": 0,
+      "height": -8
+    },
+    "frame": {
+      "id": "weiyang-hub/frame-tremor-lower-v1",
+      "width": 512,
+      "depth": 512,
+      "height": 64,
+      "origin": {
+        "east": 0,
+        "north": 0,
+        "height": -32
+      },
+      "scale": {
+        "east": 1,
+        "north": 1,
+        "height": 1
+      }
+    },
+    "actualRouteAndLiftSamples": 11333,
+    "liftRiderSamples": 10300,
+    "oldRejected": 9070,
+    "maxErrorM": 0.005000000000001226,
+    "recordBytes": 12,
+    "mountAllowed": false,
+    "frameSwitchAuthority": null
+  },
+  "cargoSource": {
+    "modelId": 5,
+    "brushIds": [
+      6580,
+      6581,
+      6582,
+      6583,
+      6584,
+      6585,
+      6586,
+      6587,
+      6588
+    ],
+    "supportBrushIds": [
+      6580,
+      6581,
+      6582,
+      6583,
+      6584
+    ],
+    "sourcePath": [
+      "lift6",
+      "lift7",
+      "lift8",
+      "lift9",
+      "lift6"
+    ],
+    "sourceOffsetsENH": [
+      [
+        -5,
+        -74.25,
+        -3.25
+      ],
+      [
+        -5,
+        -74.25,
+        -12
+      ],
+      [
+        -5,
+        -53.1875,
+        -17.03125
+      ],
+      [
+        -5,
+        -74.25,
+        -12
+      ],
+      [
+        -5,
+        -74.25,
+        -3.25
+      ]
+    ],
+    "platformTopLocal": 0.75,
+    "clearRiderSlots": 25,
+    "sourceTravelSpeedMps": 4.0625,
+    "sourceEvidence": "assets-source/world-v4/space/usstremor-v1/spatial-v1/cargo-lift-probes.json",
+    "existingAdaptedDockLanes": 5,
+    "existingPhysicalPlateIds": [
+      "cargo-dock-upper",
+      "cargo-dock-lower"
+    ],
+    "motionPolicy": "source loop four authored linear legs, atomic passenger-car binding at segment transitions; require plate stowed and occupancy clear before movement, deployed only when actual car dock aligned. No runtime binding.",
+    "pending": "AB published static cell lease only; dynamic BSP model lease uncommitted at inspection; no dynamic support or lift transport pass claimed."
+  },
+  "protected": {
+    "tremorCap": "r4-tremor-cap remains fixed closed; no original hull/clip cut",
+    "rejectedHangarAdapters": [
+      "hangar-ramp-lip",
+      "hangar-descent"
+    ],
+    "safeRoutePolicy": "retain actual certified internal upper and machine routes; lower hangar connection not admitted; D07 new port is separate alternative, no claim that it connects to Tremor."
+  }
+}

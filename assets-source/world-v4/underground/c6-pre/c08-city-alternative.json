@@ -1,0 +1,2229 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceOld": "053d5b81f6c99351cfb000e0696b443a1f879343",
+  "sources": [
+    {
+      "path": "tools/voxel-tavern/town-blockout/underground-second-mine.ts",
+      "sha256": "1a5e6c636ea442af4a5769ead69926b71b5b9e1fbb88fce3f43208ede3317094"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-c2-r30-deep-bridge.ts",
+      "sha256": "5cb39831b48abcd7cda80820f31d0c22b7e34abe83bed5b5fc81a314bf24c593"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-c-r30-deep-layer-contract.ts",
+      "sha256": "02a18d3cd7d2bbac778e2f978753249fe7049c5bff2d01d7e993ab0f92f8512d"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-c2-r30-pump-house-adapter.ts",
+      "sha256": "37cbe4a652f721930b18be253b337cefb5ef84351c929c7f101d56eaec222c87"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/underground-pump-house-scene.ts",
+      "sha256": "2c9072172b9f5e787c4b63dbba5eefa07173a8a5bc91dd4ef2f5130793f3e1c0"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-c2-r30-palace-shell.ts",
+      "sha256": "fd0614369b35df71deedfcdf296f864562be3e0783e20619fa943719417b6c77"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-r30-vault-guardian-art.ts",
+      "sha256": "72a4ed5d09f9d908df1e9096e311a204e1b54255b0ff0172b219ccc42a3287e4"
+    },
+    {
+      "path": "src/shared/underground-second-mine-layout.ts",
+      "sha256": "06d1c7b2a8ea6897f97207bc6dbc02031421a88742284e4f2bff0ac6db174eb1"
+    },
+    {
+      "path": "src/shared/vault-guardian-protocol.ts",
+      "sha256": "08cb62fe80066831814cdbf752e556b52e770c688e8222874d15e061caede47f"
+    }
+  ],
+  "gridStep": 0.5,
+  "connectedNodes": 33560,
+  "candidateCount": 78,
+  "candidates": [
+    {
+      "point": [
+        76.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        76.5,
+        29.35
+      ],
+      "distanceFromOld": 83.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        76,
+        30,
+        0
+      ],
+      "safeFoot": [
+        76,
+        29.35
+      ],
+      "distanceFromOld": 84,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        75.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        75.5,
+        29.35
+      ],
+      "distanceFromOld": 84.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        75,
+        30,
+        0
+      ],
+      "safeFoot": [
+        75,
+        29.35
+      ],
+      "distanceFromOld": 85,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        74.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        74.5,
+        29.35
+      ],
+      "distanceFromOld": 85.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        74,
+        30,
+        0
+      ],
+      "safeFoot": [
+        74,
+        29.35
+      ],
+      "distanceFromOld": 86,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        73.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        73.5,
+        29.35
+      ],
+      "distanceFromOld": 86.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        56.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        56.5,
+        29.35
+      ],
+      "distanceFromOld": 103.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        56,
+        30,
+        0
+      ],
+      "safeFoot": [
+        56,
+        29.35
+      ],
+      "distanceFromOld": 104,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        55.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        55.5,
+        29.35
+      ],
+      "distanceFromOld": 104.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        55,
+        30,
+        0
+      ],
+      "safeFoot": [
+        55,
+        29.35
+      ],
+      "distanceFromOld": 105,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        54.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        54.5,
+        29.35
+      ],
+      "distanceFromOld": 105.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        54,
+        30,
+        0
+      ],
+      "safeFoot": [
+        54,
+        29.35
+      ],
+      "distanceFromOld": 106,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        53.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        53.5,
+        29.35
+      ],
+      "distanceFromOld": 106.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        53,
+        30,
+        0
+      ],
+      "safeFoot": [
+        53,
+        29.35
+      ],
+      "distanceFromOld": 107,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        52.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        52.5,
+        29.35
+      ],
+      "distanceFromOld": 107.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        52,
+        30,
+        0
+      ],
+      "safeFoot": [
+        52,
+        29.35
+      ],
+      "distanceFromOld": 108,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        51.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        51.5,
+        29.35
+      ],
+      "distanceFromOld": 108.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        51,
+        30,
+        0
+      ],
+      "safeFoot": [
+        51,
+        29.35
+      ],
+      "distanceFromOld": 109,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        50.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        50.5,
+        29.35
+      ],
+      "distanceFromOld": 109.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        50,
+        30,
+        0
+      ],
+      "safeFoot": [
+        50,
+        29.35
+      ],
+      "distanceFromOld": 110,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        49.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        49.5,
+        29.35
+      ],
+      "distanceFromOld": 110.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        49,
+        30,
+        0
+      ],
+      "safeFoot": [
+        49,
+        29.35
+      ],
+      "distanceFromOld": 111,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        48.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        48.5,
+        29.35
+      ],
+      "distanceFromOld": 111.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        48,
+        30,
+        0
+      ],
+      "safeFoot": [
+        48,
+        29.35
+      ],
+      "distanceFromOld": 112,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        47.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        47.5,
+        29.35
+      ],
+      "distanceFromOld": 112.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        47,
+        30,
+        0
+      ],
+      "safeFoot": [
+        47,
+        29.35
+      ],
+      "distanceFromOld": 113,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        46.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        46.5,
+        29.35
+      ],
+      "distanceFromOld": 113.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        46,
+        30,
+        0
+      ],
+      "safeFoot": [
+        46,
+        29.35
+      ],
+      "distanceFromOld": 114,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        45.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        45.5,
+        29.35
+      ],
+      "distanceFromOld": 114.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        45,
+        30,
+        0
+      ],
+      "safeFoot": [
+        45,
+        29.35
+      ],
+      "distanceFromOld": 115,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        44.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        44.5,
+        29.35
+      ],
+      "distanceFromOld": 115.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        44,
+        30,
+        0
+      ],
+      "safeFoot": [
+        44,
+        29.35
+      ],
+      "distanceFromOld": 116,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        43.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        43.5,
+        29.35
+      ],
+      "distanceFromOld": 116.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        43,
+        30,
+        0
+      ],
+      "safeFoot": [
+        43,
+        29.35
+      ],
+      "distanceFromOld": 117,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        42.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        42.5,
+        29.35
+      ],
+      "distanceFromOld": 117.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        42,
+        30,
+        0
+      ],
+      "safeFoot": [
+        42,
+        29.35
+      ],
+      "distanceFromOld": 118,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        41.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        41.5,
+        29.35
+      ],
+      "distanceFromOld": 118.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        41,
+        30,
+        0
+      ],
+      "safeFoot": [
+        41,
+        29.35
+      ],
+      "distanceFromOld": 119,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        40.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        40.5,
+        29.35
+      ],
+      "distanceFromOld": 119.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        40,
+        30,
+        0
+      ],
+      "safeFoot": [
+        40,
+        29.35
+      ],
+      "distanceFromOld": 120,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        39.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        39.5,
+        29.35
+      ],
+      "distanceFromOld": 120.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        39,
+        30,
+        0
+      ],
+      "safeFoot": [
+        39,
+        29.35
+      ],
+      "distanceFromOld": 121,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        38.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        38.5,
+        29.35
+      ],
+      "distanceFromOld": 121.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        38,
+        30,
+        0
+      ],
+      "safeFoot": [
+        38,
+        29.35
+      ],
+      "distanceFromOld": 122,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        37.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        37.5,
+        29.35
+      ],
+      "distanceFromOld": 122.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        18.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        18.5,
+        29.35
+      ],
+      "distanceFromOld": 141.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        18,
+        30,
+        0
+      ],
+      "safeFoot": [
+        18,
+        29.35
+      ],
+      "distanceFromOld": 142,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        17.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        17.5,
+        29.35
+      ],
+      "distanceFromOld": 142.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        17,
+        30,
+        0
+      ],
+      "safeFoot": [
+        17,
+        29.35
+      ],
+      "distanceFromOld": 143,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        16.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        16.5,
+        29.35
+      ],
+      "distanceFromOld": 143.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        16,
+        30,
+        0
+      ],
+      "safeFoot": [
+        16,
+        29.35
+      ],
+      "distanceFromOld": 144,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        15.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        15.5,
+        29.35
+      ],
+      "distanceFromOld": 144.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        15,
+        30,
+        0
+      ],
+      "safeFoot": [
+        15,
+        29.35
+      ],
+      "distanceFromOld": 145,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        14.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        14.5,
+        29.35
+      ],
+      "distanceFromOld": 145.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        14,
+        30,
+        0
+      ],
+      "safeFoot": [
+        14,
+        29.35
+      ],
+      "distanceFromOld": 146,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        13.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        13.5,
+        29.35
+      ],
+      "distanceFromOld": 146.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        13,
+        30,
+        0
+      ],
+      "safeFoot": [
+        13,
+        29.35
+      ],
+      "distanceFromOld": 147,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        12.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        12.5,
+        29.35
+      ],
+      "distanceFromOld": 147.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        12,
+        30,
+        0
+      ],
+      "safeFoot": [
+        12,
+        29.35
+      ],
+      "distanceFromOld": 148,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        11.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        11.5,
+        29.35
+      ],
+      "distanceFromOld": 148.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        11,
+        30,
+        0
+      ],
+      "safeFoot": [
+        11,
+        29.35
+      ],
+      "distanceFromOld": 149,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        10.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        10.5,
+        29.35
+      ],
+      "distanceFromOld": 149.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        10,
+        30,
+        0
+      ],
+      "safeFoot": [
+        10,
+        29.35
+      ],
+      "distanceFromOld": 150,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        9.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        9.5,
+        29.35
+      ],
+      "distanceFromOld": 150.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        9,
+        30,
+        0
+      ],
+      "safeFoot": [
+        9,
+        29.35
+      ],
+      "distanceFromOld": 151,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        8.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        8.5,
+        29.35
+      ],
+      "distanceFromOld": 151.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        8,
+        30,
+        0
+      ],
+      "safeFoot": [
+        8,
+        29.35
+      ],
+      "distanceFromOld": 152,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        7.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        7.5,
+        29.35
+      ],
+      "distanceFromOld": 152.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        7,
+        30,
+        0
+      ],
+      "safeFoot": [
+        7,
+        29.35
+      ],
+      "distanceFromOld": 153,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        6.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        6.5,
+        29.35
+      ],
+      "distanceFromOld": 153.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        6,
+        30,
+        0
+      ],
+      "safeFoot": [
+        6,
+        29.35
+      ],
+      "distanceFromOld": 154,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        5.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        5.5,
+        29.35
+      ],
+      "distanceFromOld": 154.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        5,
+        29.35
+      ],
+      "distanceFromOld": 155,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        4.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        4.5,
+        29.35
+      ],
+      "distanceFromOld": 155.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        4,
+        30,
+        0
+      ],
+      "safeFoot": [
+        4,
+        29.35
+      ],
+      "distanceFromOld": 156,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        3.5,
+        30,
+        0
+      ],
+      "safeFoot": [
+        3.5,
+        29.35
+      ],
+      "distanceFromOld": 156.5,
+      "shoulderPass": 25
+    },
+    {
+      "point": [
+        3,
+        30,
+        0
+      ],
+      "safeFoot": [
+        3,
+        29.35
+      ],
+      "distanceFromOld": 157,
+      "shoulderPass": 25
+    }
+  ],
+  "rows": [
+    {
+      "id": "alternate-city-mouth-to-ramp-1",
+      "layer": "minus165",
+      "water": null,
+      "pass": true,
+      "start": [
+        76.5,
+        29.35
+      ],
+      "goal": [
+        1,
+        0
+      ],
+      "visited": 24899,
+      "points": [
+        {
+          "local": [
+            76.5,
+            29.35,
+            0
+          ],
+          "world": {
+            "east": 408.37029933805877,
+            "north": 94.61705728212148,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            76,
+            28.5,
+            0
+          ],
+          "world": {
+            "east": 407.7058276285414,
+            "north": 93.88837535751308,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            1.5,
+            28.5,
+            0
+          ],
+          "world": {
+            "east": 334.8057206307513,
+            "north": 109.24495048710378,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            1.5,
+            1,
+            0
+          ],
+          "world": {
+            "east": 329.13718618694264,
+            "north": 82.33551501812087,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            1,
+            1,
+            0
+          ],
+          "world": {
+            "east": 328.64792372387024,
+            "north": 82.43857928073558,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "world": {
+            "east": 328.4417951986408,
+            "north": 81.46005435459075,
+            "height": -165
+          }
+        }
+      ],
+      "metres": 104.4861541461658,
+      "sampleCount": 1682,
+      "rayCount": 60,
+      "rayMissCount": 0,
+      "misses": [],
+      "maxFloorError": 0.0009999871253967285,
+      "maxStep": 0,
+      "minClear": 3.240000000000003,
+      "meshSupportPass": true
+    },
+    {
+      "id": "alternate-city-mouth-to-ramp-2",
+      "layer": "minus165",
+      "water": null,
+      "pass": true,
+      "start": [
+        76.5,
+        29.35
+      ],
+      "goal": [
+        179,
+        0
+      ],
+      "visited": 32112,
+      "points": [
+        {
+          "local": [
+            76.5,
+            29.35,
+            0
+          ],
+          "world": {
+            "east": 408.37029933805877,
+            "north": 94.61705728212148,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            77,
+            28.5,
+            0
+          ],
+          "world": {
+            "east": 408.6843525546862,
+            "north": 93.68224683228367,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            78,
+            28.5,
+            0
+          ],
+          "world": {
+            "east": 409.662877480831,
+            "north": 93.47611830705426,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            78,
+            24.5,
+            0
+          ],
+          "world": {
+            "east": 408.8383633799134,
+            "north": 89.56201860247494,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            84,
+            24.5,
+            0
+          ],
+          "world": {
+            "east": 414.7095129367824,
+            "north": 88.3252474510985,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            84,
+            21.5,
+            0
+          ],
+          "world": {
+            "east": 414.09112736109415,
+            "north": 85.389672672664,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            116,
+            21.5,
+            0
+          ],
+          "world": {
+            "east": 445.4039249977288,
+            "north": 78.79355986532303,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            116,
+            20.5,
+            0
+          ],
+          "world": {
+            "east": 445.19779647249936,
+            "north": 77.81503493917819,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            119,
+            20.5,
+            0
+          ],
+          "world": {
+            "east": 448.1333712509339,
+            "north": 77.19664936348998,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            119,
+            13.5,
+            0
+          ],
+          "world": {
+            "east": 446.6904715743281,
+            "north": 70.34697488047615,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            136,
+            13.5,
+            0
+          ],
+          "world": {
+            "east": 463.32539531879024,
+            "north": 66.84278995157626,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            136,
+            4.5,
+            0
+          ],
+          "world": {
+            "east": 461.4702385917256,
+            "north": 58.036065616272765,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            136.5,
+            4.5,
+            0
+          ],
+          "world": {
+            "east": 461.959501054798,
+            "north": 57.93300135365807,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            136.5,
+            4,
+            0
+          ],
+          "world": {
+            "east": 461.8564367921833,
+            "north": 57.44373889058565,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            138,
+            4,
+            0
+          ],
+          "world": {
+            "east": 463.32422418140055,
+            "north": 57.13454610274154,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            138,
+            2.5,
+            0
+          ],
+          "world": {
+            "east": 463.01503139355646,
+            "north": 55.66675871352429,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            139.5,
+            2.5,
+            0
+          ],
+          "world": {
+            "east": 464.4828187827737,
+            "north": 55.35756592568018,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            139.5,
+            1.5,
+            0
+          ],
+          "world": {
+            "east": 464.27669025754426,
+            "north": 54.37904099953535,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            178.5,
+            1.5,
+            0
+          ],
+          "world": {
+            "east": 502.43916237719276,
+            "north": 46.340028515588536,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            178.5,
+            1,
+            0
+          ],
+          "world": {
+            "east": 502.3360981145781,
+            "north": 45.85076605251612,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            179,
+            1,
+            0
+          ],
+          "world": {
+            "east": 502.8253605776505,
+            "north": 45.74770178990142,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            179,
+            0,
+            0
+          ],
+          "world": {
+            "east": 502.61923205242107,
+            "north": 44.769176863756584,
+            "height": -165
+          }
+        }
+      ],
+      "metres": 131.4861541461658,
+      "sampleCount": 2146,
+      "rayCount": 96,
+      "rayMissCount": 0,
+      "misses": [],
+      "maxFloorError": 0.0009999871253967285,
+      "maxStep": 0,
+      "minClear": 3.240000000000003,
+      "meshSupportPass": true
+    },
+    {
+      "id": "alternate-city-mouth-to-ramp-1",
+      "layer": "minus165",
+      "water": null,
+      "pass": true,
+      "start": [
+        76,
+        29.35
+      ],
+      "goal": [
+        1,
+        0
+      ],
+      "visited": 24618,
+      "points": [
+        {
+          "local": [
+            76,
+            29.35,
+            0
+          ],
+          "world": {
+            "east": 407.88103687498636,
+            "north": 94.72012154473619,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            75.5,
+            28.5,
+            0
+          ],
+          "world": {
+            "east": 407.2165651654689,
+            "north": 93.99143962012778,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            1.5,
+            28.5,
+            0
+          ],
+          "world": {
+            "east": 334.8057206307513,
+            "north": 109.24495048710378,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            1.5,
+            1,
+            0
+          ],
+          "world": {
+            "east": 329.13718618694264,
+            "north": 82.33551501812087,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            1,
+            1,
+            0
+          ],
+          "world": {
+            "east": 328.64792372387024,
+            "north": 82.43857928073558,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "world": {
+            "east": 328.4417951986408,
+            "north": 81.46005435459075,
+            "height": -165
+          }
+        }
+      ],
+      "metres": 103.9861541461658,
+      "sampleCount": 1674,
+      "rayCount": 59,
+      "rayMissCount": 0,
+      "misses": [],
+      "maxFloorError": 0.0009999871253967285,
+      "maxStep": 0,
+      "minClear": 3.240000000000003,
+      "meshSupportPass": true
+    },
+    {
+      "id": "alternate-city-mouth-to-ramp-2",
+      "layer": "minus165",
+      "water": null,
+      "pass": true,
+      "start": [
+        76,
+        29.35
+      ],
+      "goal": [
+        179,
+        0
+      ],
+      "visited": 32121,
+      "points": [
+        {
+          "local": [
+            76,
+            29.35,
+            0
+          ],
+          "world": {
+            "east": 407.88103687498636,
+            "north": 94.72012154473619,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            76.5,
+            28.5,
+            0
+          ],
+          "world": {
+            "east": 408.1950900916138,
+            "north": 93.78531109489838,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            78,
+            28.5,
+            0
+          ],
+          "world": {
+            "east": 409.662877480831,
+            "north": 93.47611830705426,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            78,
+            24.5,
+            0
+          ],
+          "world": {
+            "east": 408.8383633799134,
+            "north": 89.56201860247494,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            84,
+            24.5,
+            0
+          ],
+          "world": {
+            "east": 414.7095129367824,
+            "north": 88.3252474510985,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            84,
+            21.5,
+            0
+          ],
+          "world": {
+            "east": 414.09112736109415,
+            "north": 85.389672672664,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            116,
+            21.5,
+            0
+          ],
+          "world": {
+            "east": 445.4039249977288,
+            "north": 78.79355986532303,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            116,
+            20.5,
+            0
+          ],
+          "world": {
+            "east": 445.19779647249936,
+            "north": 77.81503493917819,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            119,
+            20.5,
+            0
+          ],
+          "world": {
+            "east": 448.1333712509339,
+            "north": 77.19664936348998,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            119,
+            13.5,
+            0
+          ],
+          "world": {
+            "east": 446.6904715743281,
+            "north": 70.34697488047615,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            136,
+            13.5,
+            0
+          ],
+          "world": {
+            "east": 463.32539531879024,
+            "north": 66.84278995157626,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            136,
+            4.5,
+            0
+          ],
+          "world": {
+            "east": 461.4702385917256,
+            "north": 58.036065616272765,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            136.5,
+            4.5,
+            0
+          ],
+          "world": {
+            "east": 461.959501054798,
+            "north": 57.93300135365807,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            136.5,
+            4,
+            0
+          ],
+          "world": {
+            "east": 461.8564367921833,
+            "north": 57.44373889058565,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            138,
+            4,
+            0
+          ],
+          "world": {
+            "east": 463.32422418140055,
+            "north": 57.13454610274154,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            138,
+            2.5,
+            0
+          ],
+          "world": {
+            "east": 463.01503139355646,
+            "north": 55.66675871352429,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            139.5,
+            2.5,
+            0
+          ],
+          "world": {
+            "east": 464.4828187827737,
+            "north": 55.35756592568018,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            139.5,
+            1.5,
+            0
+          ],
+          "world": {
+            "east": 464.27669025754426,
+            "north": 54.37904099953535,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            178.5,
+            1.5,
+            0
+          ],
+          "world": {
+            "east": 502.43916237719276,
+            "north": 46.340028515588536,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            178.5,
+            1,
+            0
+          ],
+          "world": {
+            "east": 502.3360981145781,
+            "north": 45.85076605251612,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            179,
+            1,
+            0
+          ],
+          "world": {
+            "east": 502.8253605776505,
+            "north": 45.74770178990142,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            179,
+            0,
+            0
+          ],
+          "world": {
+            "east": 502.61923205242107,
+            "north": 44.769176863756584,
+            "height": -165
+          }
+        }
+      ],
+      "metres": 131.9861541461658,
+      "sampleCount": 2154,
+      "rayCount": 96,
+      "rayMissCount": 0,
+      "misses": [],
+      "maxFloorError": 0.0009999871253967285,
+      "maxStep": 0,
+      "minClear": 3.240000000000003,
+      "meshSupportPass": true
+    },
+    {
+      "id": "alternate-city-mouth-to-ramp-1",
+      "layer": "minus165",
+      "water": null,
+      "pass": true,
+      "start": [
+        75.5,
+        29.35
+      ],
+      "goal": [
+        1,
+        0
+      ],
+      "visited": 24339,
+      "points": [
+        {
+          "local": [
+            75.5,
+            29.35,
+            0
+          ],
+          "world": {
+            "east": 407.3917744119139,
+            "north": 94.82318580735088,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            75,
+            28.5,
+            0
+          ],
+          "world": {
+            "east": 406.7273027023965,
+            "north": 94.09450388274249,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            1.5,
+            28.5,
+            0
+          ],
+          "world": {
+            "east": 334.8057206307513,
+            "north": 109.24495048710378,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            1.5,
+            1,
+            0
+          ],
+          "world": {
+            "east": 329.13718618694264,
+            "north": 82.33551501812087,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            1,
+            1,
+            0
+          ],
+          "world": {
+            "east": 328.64792372387024,
+            "north": 82.43857928073558,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            1,
+            0,
+            0
+          ],
+          "world": {
+            "east": 328.4417951986408,
+            "north": 81.46005435459075,
+            "height": -165
+          }
+        }
+      ],
+      "metres": 103.4861541461658,
+      "sampleCount": 1666,
+      "rayCount": 59,
+      "rayMissCount": 0,
+      "misses": [],
+      "maxFloorError": 0.0009999871253967285,
+      "maxStep": 0,
+      "minClear": 3.240000000000003,
+      "meshSupportPass": true
+    },
+    {
+      "id": "alternate-city-mouth-to-ramp-2",
+      "layer": "minus165",
+      "water": null,
+      "pass": true,
+      "start": [
+        75.5,
+        29.35
+      ],
+      "goal": [
+        179,
+        0
+      ],
+      "visited": 32125,
+      "points": [
+        {
+          "local": [
+            75.5,
+            29.35,
+            0
+          ],
+          "world": {
+            "east": 407.3917744119139,
+            "north": 94.82318580735088,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            76,
+            28.5,
+            0
+          ],
+          "world": {
+            "east": 407.7058276285414,
+            "north": 93.88837535751308,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            78,
+            28.5,
+            0
+          ],
+          "world": {
+            "east": 409.662877480831,
+            "north": 93.47611830705426,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            78,
+            24.5,
+            0
+          ],
+          "world": {
+            "east": 408.8383633799134,
+            "north": 89.56201860247494,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            84,
+            24.5,
+            0
+          ],
+          "world": {
+            "east": 414.7095129367824,
+            "north": 88.3252474510985,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            84,
+            21.5,
+            0
+          ],
+          "world": {
+            "east": 414.09112736109415,
+            "north": 85.389672672664,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            116,
+            21.5,
+            0
+          ],
+          "world": {
+            "east": 445.4039249977288,
+            "north": 78.79355986532303,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            116,
+            20.5,
+            0
+          ],
+          "world": {
+            "east": 445.19779647249936,
+            "north": 77.81503493917819,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            119,
+            20.5,
+            0
+          ],
+          "world": {
+            "east": 448.1333712509339,
+            "north": 77.19664936348998,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            119,
+            13.5,
+            0
+          ],
+          "world": {
+            "east": 446.6904715743281,
+            "north": 70.34697488047615,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            136,
+            13.5,
+            0
+          ],
+          "world": {
+            "east": 463.32539531879024,
+            "north": 66.84278995157626,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            136,
+            4.5,
+            0
+          ],
+          "world": {
+            "east": 461.4702385917256,
+            "north": 58.036065616272765,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            136.5,
+            4.5,
+            0
+          ],
+          "world": {
+            "east": 461.959501054798,
+            "north": 57.93300135365807,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            136.5,
+            4,
+            0
+          ],
+          "world": {
+            "east": 461.8564367921833,
+            "north": 57.44373889058565,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            138,
+            4,
+            0
+          ],
+          "world": {
+            "east": 463.32422418140055,
+            "north": 57.13454610274154,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            138,
+            2.5,
+            0
+          ],
+          "world": {
+            "east": 463.01503139355646,
+            "north": 55.66675871352429,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            139.5,
+            2.5,
+            0
+          ],
+          "world": {
+            "east": 464.4828187827737,
+            "north": 55.35756592568018,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            139.5,
+            1.5,
+            0
+          ],
+          "world": {
+            "east": 464.27669025754426,
+            "north": 54.37904099953535,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            178.5,
+            1.5,
+            0
+          ],
+          "world": {
+            "east": 502.43916237719276,
+            "north": 46.340028515588536,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            178.5,
+            1,
+            0
+          ],
+          "world": {
+            "east": 502.3360981145781,
+            "north": 45.85076605251612,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            179,
+            1,
+            0
+          ],
+          "world": {
+            "east": 502.8253605776505,
+            "north": 45.74770178990142,
+            "height": -165
+          }
+        },
+        {
+          "local": [
+            179,
+            0,
+            0
+          ],
+          "world": {
+            "east": 502.61923205242107,
+            "north": 44.769176863756584,
+            "height": -165
+          }
+        }
+      ],
+      "metres": 132.4861541461658,
+      "sampleCount": 2162,
+      "rayCount": 96,
+      "rayMissCount": 0,
+      "misses": [],
+      "maxFloorError": 0.0009999871253967285,
+      "maxStep": 0,
+      "minClear": 3.240000000000003,
+      "meshSupportPass": true
+    }
+  ],
+  "scope": "actual old city full geometry; alternative old-side socket survey only, no wall cut, no old anchor relocation, no new assembly placement"
+}

@@ -20,6 +20,12 @@ test('mounted zodiac restricts original pickup, ownership, night, support, depos
  assert.equal(r.action(contact(1,{...stand,east:-50}),{action:'pickup',id:'snake',revision:stone.revision}),false);
  assert.equal(r.action(first,{action:'pickup',id:'snake',revision:stone.revision}),true);
  assert.equal(r.action(other,{action:'pickup',id:'snake',revision:stone.revision}),false);
+ // A connected carrier can temporarily lack a grounded interaction foot.
+ // Retain its stone until an actual disconnect or down, never a frame gap.
+ r.observe([other],new Set([first.peerId,other.peerId]));
+ assert.equal(r.snapshot(first).carried[0]?.id,'snake');
+ r.observe([first,other],new Set([first.peerId,other.peerId]));
+ assert.equal(r.snapshot(first).carried[0]?.id,'snake');
  const held=r.snapshot(first).carried[0]!;
  assert.equal(r.action(first,{action:'deposit',...held}),false);
  r.observe([other]);

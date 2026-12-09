@@ -1,0 +1,1214 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceReceiptSha256": "328628f087a833acf45b647757001f29c2a2cb8375e739d666f7bdd3cd456e90",
+  "groups": [
+    {
+      "group": "mine",
+      "domainId": "underground/mine",
+      "oldFrame": {
+        "rotation": [
+          [
+            0.20612852522940503,
+            -0.9785249261448328,
+            0.0
+          ],
+          [
+            0.9785249261448328,
+            0.20612852522940503,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "translation": [
+          -120.95704985228967,
+          189.4122570504588,
+          0.0
+        ]
+      },
+      "sourcePatch": {
+        "pack": "c08-mine-source-jamb-r2",
+        "manifest": "public/models/world-v4/underground/native-fusion/c08-mine-source-jamb-r2/c08-mine-source-jamb-r2.candidate.chunk.json",
+        "manifestSha256": "2f9d531a38197fd4b50b5a4e0bd0a7c07bd3482eed408f8f0485ebfe2c630c2f",
+        "dependencies": {
+          "/models/world-v4/underground/native-fusion/c08-mine-source-jamb-r2/jambs.collider.v2.json": {
+            "kind": "S",
+            "sha256": "9af558e465b394b796ee9d4e9a29772a5540f0b754f7f7067b9aa47aadb02aad",
+            "bytes": 1475
+          },
+          "/models/world-v4/underground/native-fusion/c08-mine-source-jamb-r2/jambs-lod0-9237cb903bff.glb": {
+            "kind": "V",
+            "sha256": "9237cb903bfffb5708547c07ed9109e4458f1487b00b001d46829780a127b736",
+            "bytes": 11652
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+            "kind": "V",
+            "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+            "bytes": 379110
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+            "kind": "V",
+            "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+            "bytes": 39680
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+            "kind": "V",
+            "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+            "bytes": 588001
+          }
+        },
+        "oldOrigin": [
+          -100.0,
+          -72.5,
+          -91.0
+        ],
+        "sourceReplacement": [
+          {
+            "sourceTriangleIndices": [
+              3300,
+              3301
+            ],
+            "sourceFloatOffsets": [
+              29700,
+              29709
+            ],
+            "originalPlaneBounds": {
+              "min": [
+                -100,
+                -75,
+                -91
+              ],
+              "max": [
+                -100,
+                -74,
+                -84.19999694824219
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  -100.02,
+                  -75.0,
+                  -91.0
+                ],
+                "max": [
+                  -100.0,
+                  -74.2,
+                  -84.19999694824219
+                ]
+              },
+              {
+                "min": [
+                  -100.02,
+                  -74.2,
+                  -87.5
+                ],
+                "max": [
+                  -100.0,
+                  -74.0,
+                  -84.19999694824219
+                ]
+              }
+            ],
+            "solid": true
+          },
+          {
+            "sourceTriangleIndices": [
+              3102,
+              3103
+            ],
+            "sourceFloatOffsets": [
+              27918,
+              27927
+            ],
+            "originalPlaneBounds": {
+              "min": [
+                -100,
+                -74,
+                -91
+              ],
+              "max": [
+                -100,
+                -73,
+                -84.19999694824219
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  -100.02,
+                  -74.0,
+                  -87.5
+                ],
+                "max": [
+                  -100.0,
+                  -73.0,
+                  -84.19999694824219
+                ]
+              }
+            ],
+            "solid": true
+          },
+          {
+            "sourceTriangleIndices": [
+              2918,
+              2919
+            ],
+            "sourceFloatOffsets": [
+              26262,
+              26271
+            ],
+            "originalPlaneBounds": {
+              "min": [
+                -100,
+                -73,
+                -91
+              ],
+              "max": [
+                -100,
+                -72,
+                -84.19999694824219
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  -100.02,
+                  -73.0,
+                  -87.5
+                ],
+                "max": [
+                  -100.0,
+                  -72.0,
+                  -84.19999694824219
+                ]
+              }
+            ],
+            "solid": true
+          },
+          {
+            "sourceTriangleIndices": [
+              2734,
+              2735
+            ],
+            "sourceFloatOffsets": [
+              24606,
+              24615
+            ],
+            "originalPlaneBounds": {
+              "min": [
+                -100,
+                -72,
+                -91
+              ],
+              "max": [
+                -100,
+                -71.5999984741211,
+                -84.19999694824219
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  -100.02,
+                  -72.0,
+                  -87.5
+                ],
+                "max": [
+                  -100.0,
+                  -71.5999984741211,
+                  -84.19999694824219
+                ]
+              }
+            ],
+            "solid": true
+          },
+          {
+            "sourceTriangleIndices": [
+              2584,
+              2585
+            ],
+            "sourceFloatOffsets": [
+              23256,
+              23265
+            ],
+            "originalPlaneBounds": {
+              "min": [
+                -100,
+                -71.5999984741211,
+                -91
+              ],
+              "max": [
+                -100,
+                -71,
+                -84.19999694824219
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  -100.02,
+                  -71.5999984741211,
+                  -87.5
+                ],
+                "max": [
+                  -100.0,
+                  -71.0,
+                  -84.19999694824219
+                ]
+              }
+            ],
+            "solid": true
+          },
+          {
+            "sourceTriangleIndices": [
+              2444,
+              2445
+            ],
+            "sourceFloatOffsets": [
+              21996,
+              22005
+            ],
+            "originalPlaneBounds": {
+              "min": [
+                -100,
+                -71,
+                -91
+              ],
+              "max": [
+                -100,
+                -70,
+                -84.19999694824219
+              ]
+            },
+            "fragments": [
+              {
+                "min": [
+                  -100.02,
+                  -70.8,
+                  -91.0
+                ],
+                "max": [
+                  -100.0,
+                  -70.0,
+                  -84.19999694824219
+                ]
+              },
+              {
+                "min": [
+                  -100.02,
+                  -71.0,
+                  -87.5
+                ],
+                "max": [
+                  -100.0,
+                  -70.8,
+                  -84.19999694824219
+                ]
+              }
+            ],
+            "solid": true
+          }
+        ],
+        "cut": {
+          "min": [
+            -103.6,
+            -74.2,
+            -91.025
+          ],
+          "max": [
+            -98.9,
+            -70.8,
+            -87.5
+          ]
+        },
+        "oldDefaultClosed": true,
+        "selectors": [
+          {
+            "kind": "rock",
+            "triangleIndex": 3300,
+            "sourceFloatOffset": 29700,
+            "sourceSha256": "eaa03c45e12f9be28b084505c13245901f8a84f44d5a43a3b670f583de83378e",
+            "p": [
+              [
+                -100,
+                -74,
+                -91
+              ],
+              [
+                -100,
+                -74,
+                -84.19999694824219
+              ],
+              [
+                -100,
+                -75,
+                -84.19999694824219
+              ]
+            ],
+            "lo": [
+              -100,
+              -75,
+              -91
+            ],
+            "hi": [
+              -100,
+              -74,
+              -84.19999694824219
+            ]
+          },
+          {
+            "kind": "rock",
+            "triangleIndex": 3301,
+            "sourceFloatOffset": 29709,
+            "sourceSha256": "9598f448d1950b20f29b6169b87900bd280d25b5c1d1c5f46e786624a159b381",
+            "p": [
+              [
+                -100,
+                -74,
+                -91
+              ],
+              [
+                -100,
+                -75,
+                -84.19999694824219
+              ],
+              [
+                -100,
+                -75,
+                -91
+              ]
+            ],
+            "lo": [
+              -100,
+              -75,
+              -91
+            ],
+            "hi": [
+              -100,
+              -74,
+              -84.19999694824219
+            ]
+          },
+          {
+            "kind": "rock",
+            "triangleIndex": 3102,
+            "sourceFloatOffset": 27918,
+            "sourceSha256": "7d87da7369f9dd93afd577080995ac19dbad7992ddece9487b8d50180f23860b",
+            "p": [
+              [
+                -100,
+                -73,
+                -91
+              ],
+              [
+                -100,
+                -73,
+                -84.19999694824219
+              ],
+              [
+                -100,
+                -74,
+                -84.19999694824219
+              ]
+            ],
+            "lo": [
+              -100,
+              -74,
+              -91
+            ],
+            "hi": [
+              -100,
+              -73,
+              -84.19999694824219
+            ]
+          },
+          {
+            "kind": "rock",
+            "triangleIndex": 3103,
+            "sourceFloatOffset": 27927,
+            "sourceSha256": "c8cbfc62d0ba17c77f592bafaa15a4824726f74cbeca2dea2ecf85a29ba4b523",
+            "p": [
+              [
+                -100,
+                -73,
+                -91
+              ],
+              [
+                -100,
+                -74,
+                -84.19999694824219
+              ],
+              [
+                -100,
+                -74,
+                -91
+              ]
+            ],
+            "lo": [
+              -100,
+              -74,
+              -91
+            ],
+            "hi": [
+              -100,
+              -73,
+              -84.19999694824219
+            ]
+          },
+          {
+            "kind": "rock",
+            "triangleIndex": 2918,
+            "sourceFloatOffset": 26262,
+            "sourceSha256": "79f46335d6f18194d98bd23d55ce177668545996f99139114d3cd6026d1478a9",
+            "p": [
+              [
+                -100,
+                -72,
+                -91
+              ],
+              [
+                -100,
+                -72,
+                -84.19999694824219
+              ],
+              [
+                -100,
+                -73,
+                -84.19999694824219
+              ]
+            ],
+            "lo": [
+              -100,
+              -73,
+              -91
+            ],
+            "hi": [
+              -100,
+              -72,
+              -84.19999694824219
+            ]
+          },
+          {
+            "kind": "rock",
+            "triangleIndex": 2919,
+            "sourceFloatOffset": 26271,
+            "sourceSha256": "c0a01a2bdf9b0cae4446cf800f932581733ff5d0a31ed39e03f2ee70201227a6",
+            "p": [
+              [
+                -100,
+                -72,
+                -91
+              ],
+              [
+                -100,
+                -73,
+                -84.19999694824219
+              ],
+              [
+                -100,
+                -73,
+                -91
+              ]
+            ],
+            "lo": [
+              -100,
+              -73,
+              -91
+            ],
+            "hi": [
+              -100,
+              -72,
+              -84.19999694824219
+            ]
+          },
+          {
+            "kind": "rock",
+            "triangleIndex": 2734,
+            "sourceFloatOffset": 24606,
+            "sourceSha256": "91d3584ad988be99b50a514f78da25d5dca8778d5781a1f9a2e3083d5ca9de62",
+            "p": [
+              [
+                -100,
+                -71.5999984741211,
+                -91
+              ],
+              [
+                -100,
+                -71.5999984741211,
+                -84.19999694824219
+              ],
+              [
+                -100,
+                -72,
+                -84.19999694824219
+              ]
+            ],
+            "lo": [
+              -100,
+              -72,
+              -91
+            ],
+            "hi": [
+              -100,
+              -71.5999984741211,
+              -84.19999694824219
+            ]
+          },
+          {
+            "kind": "rock",
+            "triangleIndex": 2735,
+            "sourceFloatOffset": 24615,
+            "sourceSha256": "ff161a3d240d35af8b20bcb7bc8927bd5561827e4562c396f43569839f10c762",
+            "p": [
+              [
+                -100,
+                -71.5999984741211,
+                -91
+              ],
+              [
+                -100,
+                -72,
+                -84.19999694824219
+              ],
+              [
+                -100,
+                -72,
+                -91
+              ]
+            ],
+            "lo": [
+              -100,
+              -72,
+              -91
+            ],
+            "hi": [
+              -100,
+              -71.5999984741211,
+              -84.19999694824219
+            ]
+          },
+          {
+            "kind": "rock",
+            "triangleIndex": 2584,
+            "sourceFloatOffset": 23256,
+            "sourceSha256": "f4fe7eeb238480dd5304ad5257a7ec4c433a9398ca61bf2fc75997d4a9947a52",
+            "p": [
+              [
+                -100,
+                -71,
+                -91
+              ],
+              [
+                -100,
+                -71,
+                -84.19999694824219
+              ],
+              [
+                -100,
+                -71.5999984741211,
+                -84.19999694824219
+              ]
+            ],
+            "lo": [
+              -100,
+              -71.5999984741211,
+              -91
+            ],
+            "hi": [
+              -100,
+              -71,
+              -84.19999694824219
+            ]
+          },
+          {
+            "kind": "rock",
+            "triangleIndex": 2585,
+            "sourceFloatOffset": 23265,
+            "sourceSha256": "49ff7ac628989caaaa14f53c2d269b4f2a26395b6f0315deff8149c00fc6fff9",
+            "p": [
+              [
+                -100,
+                -71,
+                -91
+              ],
+              [
+                -100,
+                -71.5999984741211,
+                -84.19999694824219
+              ],
+              [
+                -100,
+                -71.5999984741211,
+                -91
+              ]
+            ],
+            "lo": [
+              -100,
+              -71.5999984741211,
+              -91
+            ],
+            "hi": [
+              -100,
+              -71,
+              -84.19999694824219
+            ]
+          },
+          {
+            "kind": "rock",
+            "triangleIndex": 2444,
+            "sourceFloatOffset": 21996,
+            "sourceSha256": "d9000f1faea0e98b68666f8071f281dcaba37fbf34dc18d1c5a278adcd4daebf",
+            "p": [
+              [
+                -100,
+                -70,
+                -91
+              ],
+              [
+                -100,
+                -70,
+                -84.19999694824219
+              ],
+              [
+                -100,
+                -71,
+                -84.19999694824219
+              ]
+            ],
+            "lo": [
+              -100,
+              -71,
+              -91
+            ],
+            "hi": [
+              -100,
+              -70,
+              -84.19999694824219
+            ]
+          },
+          {
+            "kind": "rock",
+            "triangleIndex": 2445,
+            "sourceFloatOffset": 22005,
+            "sourceSha256": "83a448b4efe234d1e862ca44ffe06ad8a31929b252c7da1451d2b21e9288cfa1",
+            "p": [
+              [
+                -100,
+                -70,
+                -91
+              ],
+              [
+                -100,
+                -71,
+                -84.19999694824219
+              ],
+              [
+                -100,
+                -71,
+                -91
+              ]
+            ],
+            "lo": [
+              -100,
+              -71,
+              -91
+            ],
+            "hi": [
+              -100,
+              -70,
+              -84.19999694824219
+            ]
+          }
+        ],
+        "oldWallPlane": -100,
+        "outwardThickness": 0.02,
+        "closedWitnessBoxes": [
+          {
+            "min": [
+              -100.02,
+              -75,
+              -91
+            ],
+            "max": [
+              -100,
+              -74,
+              -84.19999694824219
+            ]
+          },
+          {
+            "min": [
+              -100.02,
+              -74,
+              -91
+            ],
+            "max": [
+              -100,
+              -73,
+              -84.19999694824219
+            ]
+          },
+          {
+            "min": [
+              -100.02,
+              -73,
+              -91
+            ],
+            "max": [
+              -100,
+              -72,
+              -84.19999694824219
+            ]
+          },
+          {
+            "min": [
+              -100.02,
+              -72,
+              -91
+            ],
+            "max": [
+              -100,
+              -71.5999984741211,
+              -84.19999694824219
+            ]
+          },
+          {
+            "min": [
+              -100.02,
+              -71.5999984741211,
+              -91
+            ],
+            "max": [
+              -100,
+              -71,
+              -84.19999694824219
+            ]
+          },
+          {
+            "min": [
+              -100.02,
+              -71,
+              -91
+            ],
+            "max": [
+              -100,
+              -70,
+              -84.19999694824219
+            ]
+          }
+        ]
+      },
+      "connector": {
+        "pack": "r4-legacy-bridge-mine-0",
+        "manifest": "public/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/r4-legacy-bridge-mine-0.c08-candidate.chunk.json",
+        "manifestSha256": "aab3410b8c68bda660cb76e965f7b8f4a9b5aba448b5a7ce2eab29e564ce20dc",
+        "dependencies": {
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/floor.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "ba272069796ce0094e8d539954b20e8e4e1e31d60bbe12cb31d855a9e84ef856",
+            "bytes": 389
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/floor-lod0-95f8585fd79a.glb": {
+            "kind": "V",
+            "sha256": "95f8585fd79ad6f6e04da42a503138cd130a18c3b283135550d2a82110c363f2",
+            "bytes": 3284
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png": {
+            "kind": "V",
+            "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+            "bytes": 361441
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png": {
+            "kind": "V",
+            "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+            "bytes": 154031
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png": {
+            "kind": "V",
+            "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+            "bytes": 419682
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/lamps.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "74e40a66d20c605251bcc11df40b4074f48ff308076397663b38b9538e7147d0",
+            "bytes": 252
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/lamps-lod0-a9b28ed2966f.glb": {
+            "kind": "V",
+            "sha256": "a9b28ed2966fa1e241d6bef3da19a12cdea4e0348a7dcef470198e5bab4ebdfc",
+            "bytes": 7180
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/lamps-lod1-41acecaea4d1.glb": {
+            "kind": "V",
+            "sha256": "41acecaea4d134f97d9233c9c2d835bad7a7d8a3f2c968d9ebfd2e42a63c57bd",
+            "bytes": 3796
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/ribs.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "95426441c216e92212e40f341624c4d5f39a4648f2eddb0b51184f5475415c34",
+            "bytes": 1693
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/ribs-lod0-a977fb05fe78.glb": {
+            "kind": "V",
+            "sha256": "a977fb05fe7866a2db966cfd6f164d35abea129d54ac3a40c5bbc43115b8e68a",
+            "bytes": 16364
+          },
+          "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png": {
+            "kind": "V",
+            "sha256": "7fc9ae1d292de28926e85c3cef5954708c98372f603655594c65112f1c2e277d",
+            "bytes": 279484
+          },
+          "/models/world-v4/underground/native-materials/T_VK_Wood_R.png": {
+            "kind": "V",
+            "sha256": "525a1f43586355686f530ab0474a9ca28b1e3b62da44f3b583e7d80d90861ffb",
+            "bytes": 98244
+          },
+          "/models/world-v4/underground/native-materials/T_VK_Wood_N.png": {
+            "kind": "V",
+            "sha256": "897eaf05ad8fde3c2e75345669f5b3153d37fec08815682e3c9dd171d44d17cb",
+            "bytes": 321174
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/roof.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "ee4c4da306253131ec383c2a56efb01f03628d1c7107a6ed75d3e34e41bf7b13",
+            "bytes": 391
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/roof-lod0-cc0ffd9b67a7.glb": {
+            "kind": "V",
+            "sha256": "cc0ffd9b67a7debbae6856dc41380d4ec104b64ac0ab1b6a7cef339063ceb3ef",
+            "bytes": 3284
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+            "kind": "V",
+            "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+            "bytes": 379110
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+            "kind": "V",
+            "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+            "bytes": 39680
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+            "kind": "V",
+            "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+            "bytes": 588001
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/walls.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "221103faa868879eaabdf048a77f004dd4b3448bdba8ebedfb418d0ff2820159",
+            "bytes": 522
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-bridge-mine-0/walls-lod0-a8d26d811d35.glb": {
+            "kind": "V",
+            "sha256": "a8d26d811d35cc63063e41b30b897ef6a19387a4b178dd0a339222d409b0632b",
+            "bytes": 4472
+          }
+        },
+        "reuse": true,
+        "oldOrigin": [
+          -100.0,
+          -72.5,
+          -91.0
+        ]
+      },
+      "existingNewMouth": {
+        "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+        "oldPack": "r4-return-station-rear-linked",
+        "newPack": "r4-legacy-mouth-mine",
+        "localOffset": [
+          79,
+          38,
+          0
+        ]
+      },
+      "mouthManifest": {
+        "pack": "r4-legacy-mouth-mine",
+        "manifest": "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/r4-legacy-mouth-mine.c08-candidate.chunk.json",
+        "manifestSha256": "a0529f0f8f928bee597c2156d190a5043fdc81e9662a8429ac8f23ed75e60686",
+        "dependencies": {
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/cage.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "a33a62a5c386b507e69d3a1e0f776280b8734d98b8998cda1c85a6e17a576dec",
+            "bytes": 248
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/cage-lod0-98edba9e6aa1.glb": {
+            "kind": "V",
+            "sha256": "98edba9e6aa1a3aeb90ffe8b1c58172fac85add4889cf2ff75ca588a247f19e8",
+            "bytes": 13888
+          },
+          "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png": {
+            "kind": "V",
+            "sha256": "7fc9ae1d292de28926e85c3cef5954708c98372f603655594c65112f1c2e277d",
+            "bytes": 279484
+          },
+          "/models/world-v4/underground/native-materials/T_VK_Wood_R.png": {
+            "kind": "V",
+            "sha256": "525a1f43586355686f530ab0474a9ca28b1e3b62da44f3b583e7d80d90861ffb",
+            "bytes": 98244
+          },
+          "/models/world-v4/underground/native-materials/T_VK_Wood_N.png": {
+            "kind": "V",
+            "sha256": "897eaf05ad8fde3c2e75345669f5b3153d37fec08815682e3c9dd171d44d17cb",
+            "bytes": 321174
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/ceiling.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "496b97b726955f5ce7c41561ce7c1a301107a7fb0532d8a768a0c77e95bccdac",
+            "bytes": 1026
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/ceiling-lod0-a530fd60ffee.glb": {
+            "kind": "V",
+            "sha256": "a530fd60ffeec1dc44d94a420f0b5a670cca9a48c8d2074106c110f59473b135",
+            "bytes": 9280
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+            "kind": "V",
+            "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+            "bytes": 379110
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+            "kind": "V",
+            "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+            "bytes": 39680
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+            "kind": "V",
+            "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+            "bytes": 588001
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/east-bay.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "3b8fab6193ff2b51c7a4950923a58c73a01baa68e5ccc16e28b9ce45a8926b16",
+            "bytes": 387
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/east-bay-lod0-724eb43dfcfa.glb": {
+            "kind": "V",
+            "sha256": "724eb43dfcfa1e900fa6cacb18d82f9f6cce9cf5a059a043131b7cb92348996e",
+            "bytes": 3284
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png": {
+            "kind": "V",
+            "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+            "bytes": 361441
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png": {
+            "kind": "V",
+            "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+            "bytes": 154031
+          },
+          "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png": {
+            "kind": "V",
+            "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+            "bytes": 419682
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/hoist.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "d2edb42fb43112daf89b59010851cc3f5b3d25109705202455b0765c58abaf98",
+            "bytes": 396
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/hoist-lod0-0b199ca9c14e.glb": {
+            "kind": "V",
+            "sha256": "0b199ca9c14ef7d5465b149e74222622e5236fcfb1a8ff07035248ad88f947a0",
+            "bytes": 6652
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/landing-gate.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "deaacb0aa9f265f12617794074754d7311bfd6bd9e1e91b49507c636969e6859",
+            "bytes": 399
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/landing-gate-lod0-c42f0848f9df.glb": {
+            "kind": "V",
+            "sha256": "c42f0848f9df98f6e4b11ccc7ecf8d3a591963b2922f1516e7c3278b42b2e192",
+            "bytes": 2616
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/rear-service.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "b646439768d3646f464d0c24fb11daf2fab82a76b16bb6dabee4d0bc911a48e8",
+            "bytes": 391
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/rear-service-lod0-35425a92b1a1.glb": {
+            "kind": "V",
+            "sha256": "35425a92b1a13b08db8f568ca1a6c955419f0ada922ac51dd48562e534ebbffb",
+            "bytes": 3284
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/recall-post.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "924ccfdd125f4b6c738ada8661e11a415d42d1d4ac78fcbcc784332b524b2944",
+            "bytes": 399
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/recall-post-lod0-80971de8e357.glb": {
+            "kind": "V",
+            "sha256": "80971de8e3576fe7fe6aefe222fb9e529e63f6304bee9f96edaaf6c39ee77400",
+            "bytes": 5584
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/shaft-rail.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "5a26cb84218cd174e1599edb1d57b02cdb35507e11be90a5ae3e7581b4e183f9",
+            "bytes": 944
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/shaft-rail-lod0-52d3601e8b8f.glb": {
+            "kind": "V",
+            "sha256": "52d3601e8b8ffdb67a87750bf5651fd7fc0ca509dd9e7ead0995d45ae5d0a3f4",
+            "bytes": 7428
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/shaft-well.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "c08905fa1fe41bde7d5a0d89c2849324f68516031a013e1c993bafb0aea8cd8d",
+            "bytes": 796
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/shaft-well-lod0-61820841e560.glb": {
+            "kind": "V",
+            "sha256": "61820841e560bd15fa4c4399b9b5c7b709f6fa4c33514d445934491d64b48338",
+            "bytes": 6880
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/shell.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "0a0e23d7b18396e04a157220707afabbdef35afccc2232e0b2f896a8e9a29eb2",
+            "bytes": 1639
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/shell-lod0-910787fa8180.glb": {
+            "kind": "V",
+            "sha256": "910787fa818068cf6986ff2f8ecb09274f807f58eae9db2ec87fdfba80412aca",
+            "bytes": 14088
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/waiting.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "e1795ce608ee8b39cdad03388a793b0fe7f998478b1af6abf7bbaa47ee35c210",
+            "bytes": 383
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/waiting-lod0-db0ca0614612.glb": {
+            "kind": "V",
+            "sha256": "db0ca0614612f51e6a069a23a0ef0f50ff8799f68927a27f49833f8b81bbe12e",
+            "bytes": 18460
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/waiting-lod1-20d9f8a37665.glb": {
+            "kind": "V",
+            "sha256": "20d9f8a37665cd6faa0bf3521881c10361a83ca686a3d5c934f88ce820f061fa",
+            "bytes": 15072
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/west-bay.collider.c02-v2.json": {
+            "kind": "S",
+            "sha256": "5eb581882f9d8f13214666951d65fa8e3598517bcf6f67fab7cbc8affd541d57",
+            "bytes": 385
+          },
+          "/models/world-v4/underground/native-fusion/r4-legacy-mouth-mine/west-bay-lod0-cbb2073e9872.glb": {
+            "kind": "V",
+            "sha256": "cbb2073e9872bde7e1bd5f39dad50f9932f34f71d4637f260e3b50c471de150f",
+            "bytes": 3284
+          },
+          "/models/world-v4/underground/c6-pre/collision/53d4b184a05a75b0b0ce07bf9435c91f1010ef06bca18d9dfaee016fad4d270f.json": {
+            "kind": "S",
+            "sha256": "53d4b184a05a75b0b0ce07bf9435c91f1010ef06bca18d9dfaee016fad4d270f",
+            "bytes": 500
+          },
+          "/models/world-v4/underground/native-vki/compiled/prop_mine_bench-3708633ddde9.glb": {
+            "kind": "V",
+            "sha256": "3708633ddde939f8a0f5d913a9564bb97f1af1effc69deb9ae3b91adf8d2b93e",
+            "bytes": 101436
+          },
+          "/models/world-v4/underground/c6-pre/collision/4a673c0ed64825878e23017a2a38ddb3da1b8fe0283e5ced98104aa8f058ca6e.json": {
+            "kind": "S",
+            "sha256": "4a673c0ed64825878e23017a2a38ddb3da1b8fe0283e5ced98104aa8f058ca6e",
+            "bytes": 505
+          },
+          "/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack-0527ce9b7257.glb": {
+            "kind": "V",
+            "sha256": "0527ce9b72577e5029150b53ec10b31c941db2339704e022887f454388245403",
+            "bytes": 47164
+          },
+          "/models/world-v4/underground/c6-pre/collision/1b987db4e9a5d4365a89e9ee1cb44c281a0283d505b85ebc80e8263cefedff92.json": {
+            "kind": "S",
+            "sha256": "1b987db4e9a5d4365a89e9ee1cb44c281a0283d505b85ebc80e8263cefedff92",
+            "bytes": 511
+          },
+          "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb": {
+            "kind": "V",
+            "sha256": "461e79100749ff66b4c5e5efac923524b7dd89956a748d42943843d6a08a4203",
+            "bytes": 21896
+          }
+        }
+      },
+      "existingAdapterSha256": "61241bc7bb433e21d11e03c4e0eab3fdd22ca6e2d901bdfdacb345f2359d6617",
+      "originalClosedRays": 9,
+      "openTriangleAudit": {
+        "rays": 2685,
+        "byType": {
+          "support": 537,
+          "headroom": 537,
+          "sweep": 1611
+        },
+        "failed": 0
+      },
+      "oldLocalRoute": [
+        [
+          -99.35,
+          -72.5,
+          -91
+        ],
+        [
+          -100,
+          -72.5,
+          -91
+        ],
+        [
+          -112.65,
+          -72.5,
+          -91
+        ],
+        [
+          -117,
+          -71.9,
+          -91
+        ],
+        [
+          -112.65,
+          -72.5,
+          -91
+        ],
+        [
+          -99.35,
+          -72.5,
+          -91
+        ]
+      ],
+      "worldRoute": [
+        [
+          -70.49286168833069,
+          77.25148755883781,
+          -91.0
+        ],
+        [
+          -70.6268452297298,
+          76.61544635684366,
+          -91.0
+        ],
+        [
+          -73.23437107388177,
+          64.23710604111153,
+          -91.0
+        ],
+        [
+          -74.71814511431658,
+          60.10419972751916,
+          -91.0
+        ],
+        [
+          -73.23437107388177,
+          64.23710604111153,
+          -91.0
+        ],
+        [
+          -70.49286168833069,
+          77.25148755883781,
+          -91.0
+        ]
+      ],
+      "mountAllowed": false
+    }
+  ],
+  "scope": "Actual emitted V/S candidate fragments + frozen new mouth. Original source selector and collision replacement must be consumed atomically by AB/host after approval. Original floor kept; no old geometry, domain or permissions modified. City dogleg replaces previous straight bridge only in open-review selection."
+}

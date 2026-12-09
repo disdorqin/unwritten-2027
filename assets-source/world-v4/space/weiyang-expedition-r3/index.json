@@ -1,0 +1,990 @@
+{
+  "r4InterfaceRoutes": [
+    {
+      "id": "r4-canonical-sealed-approach",
+      "pointsENH": [
+        [
+          -20,
+          0,
+          -6
+        ],
+        [
+          -24,
+          0,
+          -6
+        ],
+        [
+          -27,
+          0,
+          -6
+        ],
+        [
+          -46.35,
+          0,
+          -6
+        ]
+      ],
+      "return": "same path to service spine; sealed cap not crossed"
+    },
+    {
+      "id": "r4-tremor-sealed-approach",
+      "pointsENH": [
+        [
+          -20,
+          0,
+          0
+        ],
+        [
+          -24,
+          0,
+          0
+        ],
+        [
+          -27,
+          0,
+          0
+        ],
+        [
+          -34,
+          0,
+          0
+        ],
+        [
+          -34,
+          -2,
+          0
+        ],
+        [
+          -34,
+          -136.1,
+          0
+        ]
+      ],
+      "return": "same path to service spine; sealed cap not crossed"
+    }
+  ],
+  "r4JointFrames": "r4-joint-frames.json",
+  "serviceDependency": "weiyang-service-r2 (12 rooms and old stair mesh)",
+  "fleetDockSelection": "use selected port-* instances instead of fleet-r3 dock/interior instances; retain fleet exterior formations/asteroids only",
+  "rigidDockTransform": {
+    "translationENH": [
+      100.0,
+      0.0,
+      -6.0
+    ],
+    "yawRadians": -1.5707963267948966
+  },
+  "newRooms": [
+    "expedition-outfit-airlock",
+    "communications-briefing",
+    "panoramic-navigation"
+  ],
+  "newRoomCount": 3,
+  "totalAuxiliaryRooms": 15,
+  "legacyFiveCabins": "unchanged separate canonical dependency; not counted as newly built",
+  "openLeafPoses": {
+    "outfit-airlock-left": {
+      "position": [
+        65.24,
+        -3.02,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "outfit-airlock-right": {
+      "position": [
+        65.24,
+        3.02,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "dock-outer-airlock-left": {
+      "position": [
+        75.34,
+        -3.02,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "dock-outer-airlock-right": {
+      "position": [
+        75.34,
+        3.02,
+        -6
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "port-escort-cabin-17": {
+      "position": [
+        92.69000005722046,
+        18.850000023841858,
+        -6.0
+      ],
+      "rotation": [
+        0,
+        -1.0,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "port-expedition-cabin-17": {
+      "position": [
+        92.69000005722046,
+        -17.149999976158142,
+        -6.0
+      ],
+      "rotation": [
+        0,
+        -1.0,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "port-interceptor-cabin-17": {
+      "position": [
+        92.69000005722046,
+        54.85000002384186,
+        -6.0
+      ],
+      "rotation": [
+        0,
+        -1.0,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "port-transport-engineering-cabin-17": {
+      "position": [
+        92.69000005722046,
+        -53.14999997615814,
+        -6.0
+      ],
+      "rotation": [
+        0,
+        -1.0,
+        0,
+        6.123233995736766e-17
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "airlockLeaves": [
+    {
+      "id": "outfit-airlock-left",
+      "closedENH": [
+        65.24,
+        -0.93,
+        -6
+      ],
+      "openENH": [
+        65.24,
+        -3.02,
+        -6
+      ],
+      "motion": "slide sideways into frame pocket; actuator authority unbound"
+    },
+    {
+      "id": "outfit-airlock-right",
+      "closedENH": [
+        65.24,
+        0.93,
+        -6
+      ],
+      "openENH": [
+        65.24,
+        3.02,
+        -6
+      ],
+      "motion": "slide sideways into frame pocket; actuator authority unbound"
+    },
+    {
+      "id": "dock-outer-airlock-left",
+      "closedENH": [
+        75.34,
+        -0.93,
+        -6
+      ],
+      "openENH": [
+        75.34,
+        -3.02,
+        -6
+      ],
+      "motion": "slide sideways outside outer frame; independent interlock unbound"
+    },
+    {
+      "id": "dock-outer-airlock-right",
+      "closedENH": [
+        75.34,
+        0.93,
+        -6
+      ],
+      "openENH": [
+        75.34,
+        3.02,
+        -6
+      ],
+      "motion": "slide sideways outside outer frame; independent interlock unbound"
+    }
+  ],
+  "routes": [
+    {
+      "id": "comms-room",
+      "pointsENH": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          27,
+          0,
+          0
+        ],
+        [
+          43,
+          0,
+          0
+        ],
+        [
+          58,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "observation-room",
+      "pointsENH": [
+        [
+          20,
+          0,
+          6
+        ],
+        [
+          27,
+          0,
+          6
+        ],
+        [
+          43,
+          0,
+          6
+        ],
+        [
+          58,
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "outfit-airlock",
+      "pointsENH": [
+        [
+          20,
+          0,
+          -6
+        ],
+        [
+          27,
+          0,
+          -6
+        ],
+        [
+          43,
+          0,
+          -6
+        ],
+        [
+          60,
+          0,
+          -6
+        ],
+        [
+          65,
+          0,
+          -6
+        ],
+        [
+          78,
+          0,
+          -6
+        ]
+      ]
+    },
+    {
+      "id": "port-interceptor",
+      "pointsENH": [
+        [
+          78,
+          0,
+          -6
+        ],
+        [
+          78.0,
+          54.0,
+          -6.0
+        ],
+        [
+          90.11999999999999,
+          54.0,
+          -6.0
+        ],
+        [
+          93.6,
+          54.0,
+          -6.0
+        ],
+        [
+          104.05,
+          54.0,
+          -6.0
+        ],
+        [
+          104.05,
+          53.08,
+          -6.0
+        ],
+        [
+          104.53,
+          53.08,
+          -6.0
+        ]
+      ],
+      "return": "same actual dock spine, aft leaf and aisle"
+    },
+    {
+      "id": "port-escort",
+      "pointsENH": [
+        [
+          78,
+          0,
+          -6
+        ],
+        [
+          78.0,
+          18.0,
+          -6.0
+        ],
+        [
+          90.12,
+          18.0,
+          -6.0
+        ],
+        [
+          93.6,
+          18.0,
+          -6.0
+        ],
+        [
+          104.05,
+          18.0,
+          -6.0
+        ],
+        [
+          104.05,
+          17.08,
+          -6.0
+        ],
+        [
+          104.53,
+          17.08,
+          -6.0
+        ]
+      ],
+      "return": "same actual dock spine, aft leaf and aisle"
+    },
+    {
+      "id": "port-expedition",
+      "pointsENH": [
+        [
+          78,
+          0,
+          -6
+        ],
+        [
+          78.0,
+          -18.0,
+          -6.0
+        ],
+        [
+          90.12,
+          -18.0,
+          -6.0
+        ],
+        [
+          93.6,
+          -18.0,
+          -6.0
+        ],
+        [
+          104.05,
+          -18.0,
+          -6.0
+        ],
+        [
+          104.05,
+          -18.92,
+          -6.0
+        ],
+        [
+          104.53,
+          -18.92,
+          -6.0
+        ]
+      ],
+      "return": "same actual dock spine, aft leaf and aisle"
+    },
+    {
+      "id": "port-transport-engineering",
+      "pointsENH": [
+        [
+          78,
+          0,
+          -6
+        ],
+        [
+          78.0,
+          -54.0,
+          -6.0
+        ],
+        [
+          90.12,
+          -54.0,
+          -6.0
+        ],
+        [
+          93.60000000000001,
+          -54.0,
+          -6.0
+        ],
+        [
+          104.05,
+          -54.0,
+          -6.0
+        ],
+        [
+          104.05,
+          -54.92,
+          -6.0
+        ],
+        [
+          104.53,
+          -54.92,
+          -6.0
+        ]
+      ],
+      "return": "same actual dock spine, aft leaf and aisle"
+    }
+  ],
+  "stairRoutes": [
+    {
+      "id": "stair--6",
+      "pointsENH": [
+        [
+          23,
+          -2,
+          -6
+        ],
+        [
+          26.85,
+          -2,
+          -6
+        ],
+        [
+          27.165,
+          -2,
+          -5.823529411764706
+        ],
+        [
+          27.495,
+          -2,
+          -5.647058823529412
+        ],
+        [
+          27.825,
+          -2,
+          -5.470588235294118
+        ],
+        [
+          28.155,
+          -2,
+          -5.294117647058823
+        ],
+        [
+          28.485,
+          -2,
+          -5.117647058823529
+        ],
+        [
+          28.815,
+          -2,
+          -4.9411764705882355
+        ],
+        [
+          29.145,
+          -2,
+          -4.764705882352941
+        ],
+        [
+          29.475,
+          -2,
+          -4.588235294117647
+        ],
+        [
+          29.805,
+          -2,
+          -4.411764705882353
+        ],
+        [
+          30.135,
+          -2,
+          -4.235294117647059
+        ],
+        [
+          30.465,
+          -2,
+          -4.0588235294117645
+        ],
+        [
+          30.795,
+          -2,
+          -3.8823529411764706
+        ],
+        [
+          31.125,
+          -2,
+          -3.7058823529411766
+        ],
+        [
+          31.455,
+          -2,
+          -3.5294117647058822
+        ],
+        [
+          31.785,
+          -2,
+          -3.3529411764705883
+        ],
+        [
+          32.115,
+          -2,
+          -3.176470588235294
+        ],
+        [
+          32.445,
+          -2,
+          -3.0
+        ],
+        [
+          33.6,
+          -2,
+          -3
+        ],
+        [
+          33.6,
+          2,
+          -3
+        ],
+        [
+          32.445,
+          2,
+          -2.823529411764706
+        ],
+        [
+          32.115,
+          2,
+          -2.6470588235294117
+        ],
+        [
+          31.785,
+          2,
+          -2.4705882352941178
+        ],
+        [
+          31.455,
+          2,
+          -2.2941176470588234
+        ],
+        [
+          31.125,
+          2,
+          -2.1176470588235294
+        ],
+        [
+          30.795,
+          2,
+          -1.9411764705882353
+        ],
+        [
+          30.465,
+          2,
+          -1.7647058823529411
+        ],
+        [
+          30.135,
+          2,
+          -1.588235294117647
+        ],
+        [
+          29.805,
+          2,
+          -1.411764705882353
+        ],
+        [
+          29.475,
+          2,
+          -1.2352941176470589
+        ],
+        [
+          29.145,
+          2,
+          -1.0588235294117647
+        ],
+        [
+          28.815,
+          2,
+          -0.8823529411764706
+        ],
+        [
+          28.485,
+          2,
+          -0.7058823529411766
+        ],
+        [
+          28.155,
+          2,
+          -0.5294117647058822
+        ],
+        [
+          27.825,
+          2,
+          -0.3529411764705883
+        ],
+        [
+          27.495,
+          2,
+          -0.17647058823529393
+        ],
+        [
+          27.165,
+          2,
+          0.0
+        ],
+        [
+          26.85,
+          2,
+          0
+        ],
+        [
+          23,
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "stair-0",
+      "pointsENH": [
+        [
+          23,
+          -2,
+          0
+        ],
+        [
+          26.85,
+          -2,
+          0
+        ],
+        [
+          27.165,
+          -2,
+          0.17647058823529413
+        ],
+        [
+          27.495,
+          -2,
+          0.35294117647058826
+        ],
+        [
+          27.825,
+          -2,
+          0.5294117647058824
+        ],
+        [
+          28.155,
+          -2,
+          0.7058823529411765
+        ],
+        [
+          28.485,
+          -2,
+          0.8823529411764706
+        ],
+        [
+          28.815,
+          -2,
+          1.0588235294117647
+        ],
+        [
+          29.145,
+          -2,
+          1.2352941176470589
+        ],
+        [
+          29.475,
+          -2,
+          1.411764705882353
+        ],
+        [
+          29.805,
+          -2,
+          1.588235294117647
+        ],
+        [
+          30.135,
+          -2,
+          1.7647058823529411
+        ],
+        [
+          30.465,
+          -2,
+          1.9411764705882353
+        ],
+        [
+          30.795,
+          -2,
+          2.1176470588235294
+        ],
+        [
+          31.125,
+          -2,
+          2.2941176470588234
+        ],
+        [
+          31.455,
+          -2,
+          2.4705882352941178
+        ],
+        [
+          31.785,
+          -2,
+          2.6470588235294117
+        ],
+        [
+          32.115,
+          -2,
+          2.823529411764706
+        ],
+        [
+          32.445,
+          -2,
+          3.0
+        ],
+        [
+          33.6,
+          -2,
+          3
+        ],
+        [
+          33.6,
+          2,
+          3
+        ],
+        [
+          32.445,
+          2,
+          3.176470588235294
+        ],
+        [
+          32.115,
+          2,
+          3.3529411764705883
+        ],
+        [
+          31.785,
+          2,
+          3.5294117647058822
+        ],
+        [
+          31.455,
+          2,
+          3.7058823529411766
+        ],
+        [
+          31.125,
+          2,
+          3.8823529411764706
+        ],
+        [
+          30.795,
+          2,
+          4.0588235294117645
+        ],
+        [
+          30.465,
+          2,
+          4.235294117647059
+        ],
+        [
+          30.135,
+          2,
+          4.411764705882353
+        ],
+        [
+          29.805,
+          2,
+          4.588235294117647
+        ],
+        [
+          29.475,
+          2,
+          4.764705882352941
+        ],
+        [
+          29.145,
+          2,
+          4.9411764705882355
+        ],
+        [
+          28.815,
+          2,
+          5.117647058823529
+        ],
+        [
+          28.485,
+          2,
+          5.294117647058823
+        ],
+        [
+          28.155,
+          2,
+          5.470588235294118
+        ],
+        [
+          27.825,
+          2,
+          5.647058823529411
+        ],
+        [
+          27.495,
+          2,
+          5.8235294117647065
+        ],
+        [
+          27.165,
+          2,
+          6.0
+        ],
+        [
+          26.85,
+          2,
+          6
+        ],
+        [
+          23,
+          2,
+          6
+        ]
+      ]
+    }
+  ],
+  "sourceDockRoutes": "fleet-r3/index.json",
+  "windowPolicy": {
+    "glazing": "actual alpha blend material and solid collision obstacle",
+    "sharedRenderAssets": "alien/orbital-proxies-r3",
+    "perWindowCamera": false
+  },
+  "placementStatus": "service wing + port integrated and sealed west approaches built; canonical ring/Tremor bulkheads not penetrated; unpressurized dock boundary pending",
+  "pressureVestibule": {
+    "innerPair": [
+      "outfit-airlock-left",
+      "outfit-airlock-right"
+    ],
+    "outerPair": [
+      "dock-outer-airlock-left",
+      "dock-outer-airlock-right"
+    ],
+    "closedByDefault": true,
+    "interlock": "both-open only in offline geometry witness; production pressure/authorization/occupancy and sequenced door motion must be approved separately"
+  },
+  "runtime": "no gameplay/authority/registry",
+  "schemaVersion": 1,
+  "domainId": "candidate-weiyang-service",
+  "chunks": [
+    "weiyang-expedition-r3--1--1-0.chunk.json",
+    "weiyang-expedition-r3--1--2-0.chunk.json",
+    "weiyang-expedition-r3--1--3-0.chunk.json",
+    "weiyang-expedition-r3--1-0--6.chunk.json",
+    "weiyang-expedition-r3--1-0-0.chunk.json",
+    "weiyang-expedition-r3-0-0--6.chunk.json",
+    "weiyang-expedition-r3-0-0-0.chunk.json",
+    "weiyang-expedition-r3-0-0-6.chunk.json",
+    "weiyang-expedition-r3-1--1--6.chunk.json",
+    "weiyang-expedition-r3-1-0--6.chunk.json"
+  ],
+  "instanceCount": 110,
+  "uniqueAssets": 33,
+  "assetStats": "asset-stats.json",
+  "state": "offline candidate; no network/domain registration or runtime permission"
+}

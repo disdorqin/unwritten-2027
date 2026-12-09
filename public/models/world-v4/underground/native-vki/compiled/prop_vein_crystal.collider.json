@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-vki.prop-vein-crystal",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -1.1464836597442627,
+        -0.09461313486099243,
+        -0.6735944747924805
+      ],
+      "max": [
+        1.1373622417449951,
+        1.5894747972488403,
+        0.6422351598739624
+      ]
+    }
+  ]
+}

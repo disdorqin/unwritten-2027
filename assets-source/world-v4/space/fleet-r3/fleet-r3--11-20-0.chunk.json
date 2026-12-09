@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "fleet-r3--11-20-0",
+  "domainId": "candidate-fleet",
+  "bounds": {
+    "min": [
+      -698.9070203221376,
+      1281.0997441379968,
+      -78.16596976159282
+    ],
+    "max": [
+      -630.730692617921,
+      1323.4804916658918,
+      7.2963256752493635
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock5",
+      "owner": "D",
+      "revision": "290a7db89f1c8248",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock5.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock5_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.3528820872306824,
+            -1.6539838387785721e-09
+          ],
+          "max": [
+            0.5,
+            0.35288214683532715,
+            0.8207061886787415
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock5.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock6",
+      "owner": "D",
+      "revision": "4cd3254349d9d31d",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock6.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.36902084946632385,
+            2.041588287315932e-10
+          ],
+          "max": [
+            0.5,
+            0.36902090907096863,
+            0.7203117609024048
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock6.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "asteroid-61",
+      "assetId": "uw.alien.shared-r2.rock6",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3--11-20-0",
+      "transform": {
+        "position": [
+          -686.8117865503419,
+          1312.545796329673,
+          -78.16596976159282
+        ],
+        "rotation": [
+          0,
+          0.9733534466975006,
+          0,
+          0.22930998190679783
+        ],
+        "scale": [
+          19.758688028391745,
+          19.758688028391745,
+          19.758688028391745
+        ]
+      }
+    },
+    {
+      "instanceId": "asteroid-71",
+      "assetId": "uw.alien.shared-r2.rock5",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3--11-20-0",
+      "transform": {
+        "position": [
+          -643.5578915785214,
+          1292.6371493076294,
+          -10.04522418508509
+        ],
+        "rotation": [
+          0,
+          0.9704239507879513,
+          0,
+          0.2414070333215332
+        ],
+        "scale": [
+          21.130034230950166,
+          21.130034230950166,
+          21.130034230950166
+        ]
+      }
+    }
+  ]
+}

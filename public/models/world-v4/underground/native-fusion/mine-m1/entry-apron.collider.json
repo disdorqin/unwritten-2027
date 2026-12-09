@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.mine-m1.shell.entry-apron",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        -0.75,
+        -0.22,
+        -12.0
+      ],
+      "max": [
+        0.0,
+        0.0,
+        -9.0
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "min": [
+        -0.75,
+        0.0,
+        -9.125
+      ],
+      "max": [
+        0.0,
+        4.2,
+        -8.875
+      ]
+    },
+    {
+      "min": [
+        -0.75,
+        0.0,
+        -12.125
+      ],
+      "max": [
+        0.0,
+        4.2,
+        -11.875
+      ]
+    },
+    {
+      "min": [
+        -0.75,
+        4.2,
+        -12.0
+      ],
+      "max": [
+        0.0,
+        4.6,
+        -9.0
+      ]
+    }
+  ]
+}

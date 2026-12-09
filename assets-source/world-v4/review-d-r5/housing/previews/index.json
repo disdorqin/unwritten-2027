@@ -1,0 +1,197 @@
+{
+  "renderer": "CPU reference render of actual static body meshes; same camera, original surface color; independent furniture and door leaf omitted from this aperture-only comparison; not game screenshots",
+  "shots": [
+    {
+      "house": "house-25",
+      "path": "assets-source/world-v4/review-d-r5/housing/previews/house-25.png",
+      "sha256": "3e673e0f34ff8b678a48c199901e37e7e363dc1fc6ac8e45f779cc9f049cebbe",
+      "eyeENH": [
+        -2.633714155240685,
+        2.4803412036435617,
+        1.6
+      ],
+      "targetENH": [
+        -2.4546846015238835,
+        5.2245074556946225,
+        1.45
+      ],
+      "sourceTriangles": [
+        37603,
+        37603
+      ],
+      "sourceHashes": [
+        "d8f4559946af158c6b1a6230faac627a7bd935b260bffa483c5d22d5ce07570e",
+        "4d82115528d93fa0a6c6c705b3190cc366fbbe43e234e07c2d04f8fc9ba96d53"
+      ],
+      "meanAbsolutePixelChange": 6.976913060897436
+    },
+    {
+      "house": "house-89",
+      "path": "assets-source/world-v4/review-d-r5/housing/previews/house-89.png",
+      "sha256": "05d0081b1680e88a44ca75ccd41af519ce97c27fbb7c7d28f149f040a479b86f",
+      "eyeENH": [
+        5.917018312277483,
+        1.0489527043388986,
+        1.6
+      ],
+      "targetENH": [
+        5.3715828952108025,
+        3.744319136905962,
+        1.45
+      ],
+      "sourceTriangles": [
+        31098,
+        31098
+      ],
+      "sourceHashes": [
+        "1dbc091bf6250da6b907a954f4db0741f70b5939a248fa7ac5d93eb45aa25049",
+        "5b262b4c40430d073d0cc6b1830e6a5c0bd35a32989d517ae79cfeab69e74fb4"
+      ],
+      "meanAbsolutePixelChange": 6.143545923477564
+    },
+    {
+      "house": "house-105",
+      "path": "assets-source/world-v4/review-d-r5/housing/previews/house-105.png",
+      "sha256": "80e25d80d5424310f518a63dadd1248b4f5f4a16f0071a552f6e12379d0cd902",
+      "eyeENH": [
+        -0.7894171681619013,
+        3.5344970782611176,
+        1.6
+      ],
+      "targetENH": [
+        -3.323316729452068,
+        2.4659218524143345,
+        1.45
+      ],
+      "sourceTriangles": [
+        23165,
+        23209
+      ],
+      "sourceHashes": [
+        "f07d1863ed006f8a931d37b9ef9f0c324c413aa35a1484e7162d9415a16baf47",
+        "0f043abe18c4360de0247f02f8df11b23c6e08bb0f7470aac14100baa91b6590"
+      ],
+      "meanAbsolutePixelChange": 6.646171374198718
+    },
+    {
+      "house": "house-106",
+      "path": "assets-source/world-v4/review-d-r5/housing/previews/house-106.png",
+      "sha256": "f1df38dccbedc11266c76be3e176f3328cd79d85d5a48ca08a80f349e3b36044",
+      "eyeENH": [
+        -1.0379542642307782,
+        3.5634988867325825,
+        1.6
+      ],
+      "targetENH": [
+        -3.5718538747511674,
+        2.494923777624841,
+        1.45
+      ],
+      "sourceTriangles": [
+        23586,
+        23586
+      ],
+      "sourceHashes": [
+        "c749557a3211bb14d354e0602f54697bdc3436c310154cdd3af662b4312a4ae4",
+        "50b7401fb2588f833ca37498a07e6048b6417877dccf668d694f2b961b9d27ef"
+      ],
+      "meanAbsolutePixelChange": 7.5100510817307695
+    },
+    {
+      "house": "house-220",
+      "path": "assets-source/world-v4/review-d-r5/housing/previews/house-220.png",
+      "sha256": "ef9e22a78822d3aca0e6f3deda52211c4372dccfc45ffdb915d60d16d303c9e8",
+      "eyeENH": [
+        3.420000000000006,
+        6.479999999999998,
+        1.6
+      ],
+      "targetENH": [
+        2.080064646279778,
+        5.971022000172578,
+        1.45
+      ],
+      "sourceTriangles": [
+        20545,
+        20545
+      ],
+      "sourceHashes": [
+        "c2cd4030fc0e39fb2dfc2b3bc4a7ce79cc7fd6fab55b9e870901944684ae69f2",
+        "273f773bf91e9d5ac09245d1942d0d13b48b2d9b3bccd40d850ebd5eedf394bc"
+      ],
+      "meanAbsolutePixelChange": 7.482701071714744
+    },
+    {
+      "house": "house-246",
+      "path": "assets-source/world-v4/review-d-r5/housing/previews/house-246.png",
+      "sha256": "fb156a35e8a6fd9ce9d5db3535952e829c98e61ad449831e19d907de80ad690a",
+      "eyeENH": [
+        7.01063010831246,
+        3.5717562853478837,
+        1.6
+      ],
+      "targetENH": [
+        4.355738520302552,
+        2.8547830250973876,
+        1.45
+      ],
+      "sourceTriangles": [
+        16963,
+        16963
+      ],
+      "sourceHashes": [
+        "a2fc98faa21c88b29dabc2a4c9d8f2c83493d220c0f3e01f73870137ec2c99d2",
+        "e46751a5aea92556d5a196485c632a9a31a73896af3496c0d564db9ff1d9b33e"
+      ],
+      "meanAbsolutePixelChange": 4.394115584935897
+    },
+    {
+      "house": "house-255",
+      "path": "assets-source/world-v4/review-d-r5/housing/previews/house-255.png",
+      "sha256": "4f57f5d7ff938dfcd2a387f4d701cf2c9bd40f1d4e8c41c91f3d6cb3433dbb22",
+      "eyeENH": [
+        6.565838084216817,
+        -5.090493318558132,
+        1.6
+      ],
+      "targetENH": [
+        5.0395110395354665,
+        -2.8029562690932943,
+        1.45
+      ],
+      "sourceTriangles": [
+        28306,
+        28306
+      ],
+      "sourceHashes": [
+        "04d381eedcea91a1e27407cec8ee239f5864345b6a202af36142e015604c7277",
+        "86596756947dbc8325814257042d640c85f84fc1d4e5b392ec52de1f5b936ab0"
+      ],
+      "meanAbsolutePixelChange": 7.8752028245192305
+    },
+    {
+      "house": "house-257",
+      "path": "assets-source/world-v4/review-d-r5/housing/previews/house-257.png",
+      "sha256": "97fdc6fa3de37b4d87325c46fab2dfda3ee2300f6eac51d333a4e773ccd3e5ef",
+      "eyeENH": [
+        6.421919479626853,
+        -4.859424289737134,
+        1.6
+      ],
+      "targetENH": [
+        4.895590366721387,
+        -2.5718886202672087,
+        1.45
+      ],
+      "sourceTriangles": [
+        23376,
+        23376
+      ],
+      "sourceHashes": [
+        "8e8c6f3478f8bacebca3061c037385e41e3f038d78d4a30589a84393f6b02a88",
+        "8410ab4202d91ac1cd6ab7af329d792c22270646ee8bf20492a847c62ef9c825"
+      ],
+      "meanAbsolutePixelChange": 8.093190354567307
+    }
+  ]
+}

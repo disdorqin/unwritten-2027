@@ -1,0 +1,672 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.warrior-terraces-linked",
+  "domainId": "underground/warrior-city",
+  "bounds": {
+    "min": [
+      -0.24,
+      -0.25,
+      -0.22
+    ],
+    "max": [
+      66.24,
+      48.25,
+      14.4
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.city-ceiling",
+      "owner": "C",
+      "revision": "06518f5845ba99bc",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-terraces-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/city-ceiling-lod0-06518f5845ba.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/city-ceiling-lod0-06518f5845ba.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            14.0
+          ],
+          "max": [
+            64.0,
+            48.0,
+            14.4
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/city-ceiling.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.city-gate",
+      "owner": "C",
+      "revision": "1b539adc3a668268",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-terraces-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/city-gate-lod0-1b539adc3a66.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/city-gate-lod1-4af39a5ff7e8.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            16.71,
+            0.25,
+            0.0
+          ],
+          "max": [
+            24.29,
+            1.35,
+            6.8
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/city-gate.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.city-shell",
+      "owner": "C",
+      "revision": "aa1943b74ce06fd6",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-terraces-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/city-shell-lod0-aa1943b74ce0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/city-shell-lod0-aa1943b74ce0.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.24,
+            -0.25,
+            0.0
+          ],
+          "max": [
+            66.24,
+            48.25,
+            14.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/city-shell.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.stairs-1",
+      "owner": "C",
+      "revision": "9ffacd1f7dbd3815",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-terraces-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/stairs-1-lod0-9ffacd1f7dbd.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/stairs-1-lod0-9ffacd1f7dbd.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            18.97,
+            10.6,
+            -0.00333
+          ],
+          "max": [
+            22.03,
+            16.0,
+            3.92
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/stairs-1.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.stairs-2",
+      "owner": "C",
+      "revision": "f26403b43b51e2c9",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-terraces-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/stairs-2-lod0-f26403b43b51.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/stairs-2-lod0-f26403b43b51.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            18.97,
+            26.6,
+            2.99667
+          ],
+          "max": [
+            22.03,
+            32.0,
+            6.92
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/stairs-2.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.terrace-1",
+      "owner": "C",
+      "revision": "21820483266f95cd",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-terraces-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/terrace-1-lod0-21820483266f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/terrace-1-lod1-a7ad3a5c48b8.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            66.0,
+            16.14,
+            13.89
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/terrace-1.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.terrace-2",
+      "owner": "C",
+      "revision": "814e2783343b65b2",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-terraces-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/terrace-2-lod0-814e2783343b.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/terrace-2-lod1-4b343a8532c4.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            16.0,
+            2.78
+          ],
+          "max": [
+            66.0,
+            32.14,
+            13.89
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/terrace-2.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.terrace-3",
+      "owner": "C",
+      "revision": "7c5738bfb2292156",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-terraces-linked/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/terrace-3-lod0-7c5738bfb229.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/terrace-3-lod1-1b531bb77c8a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            32.0,
+            5.78
+          ],
+          "max": [
+            66.0,
+            48.0,
+            13.89
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-terraces-linked/terrace-3.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "owner": "C",
+      "revision": "461e79100749ff66",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_LanternPole",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.36000001430511475,
+            -0.36000001430511475,
+            -0.009999999776482582
+          ],
+          "max": [
+            0.36000001430511475,
+            0.36000001430511475,
+            2.0999999046325684
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.warrior-terraces-linked.shell.city-ceiling.i00",
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.city-ceiling",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-terraces-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-terraces-linked.shell.city-gate.i00",
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.city-gate",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-terraces-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-terraces-linked.shell.city-shell.i00",
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.city-shell",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-terraces-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-terraces-linked.shell.stairs-1.i00",
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.stairs-1",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-terraces-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-terraces-linked.shell.stairs-2.i00",
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.stairs-2",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-terraces-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-terraces-linked.shell.terrace-1.i00",
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.terrace-1",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-terraces-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-terraces-linked.shell.terrace-2.i00",
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.terrace-2",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-terraces-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-terraces-linked.shell.terrace-3.i00",
+      "assetId": "uw.c.native-fusion.warrior-terraces-linked.shell.terrace-3",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-terraces-linked",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-terraces-linked.native.000",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-terraces-linked",
+      "transform": {
+        "position": [
+          16.0,
+          5.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-terraces-linked.native.001",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-terraces-linked",
+      "transform": {
+        "position": [
+          40.0,
+          5.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-terraces-linked.native.002",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-terraces-linked",
+      "transform": {
+        "position": [
+          63.5,
+          4.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

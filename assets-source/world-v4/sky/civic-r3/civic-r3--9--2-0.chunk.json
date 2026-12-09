@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "civic-r3--9--2-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      -528.26,
+      -132.828014464964,
+      721.5
+    ],
+    "max": [
+      -523.944,
+      -119.6,
+      746.5
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.r5-rock-root-bundle",
+      "owner": "D",
+      "revision": "62353397a0e1da73",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/r5-rock-root-bundle-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/r5-rock-root-bundle-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -6.82801446496402,
+            -3.056,
+            -25.0
+          ],
+          "max": [
+            6.3999999999999995,
+            1.26,
+            0.0
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/r5-rock-root-bundle.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "r5-rim-roots-1",
+      "assetId": "uw.sky.civic-r3.r5-rock-root-bundle",
+      "domainId": "sky",
+      "chunkId": "civic-r3--9--2-0",
+      "transform": {
+        "position": [
+          -527.0,
+          -126.0,
+          746.5
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

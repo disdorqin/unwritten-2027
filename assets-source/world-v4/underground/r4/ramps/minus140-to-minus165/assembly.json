@@ -1,0 +1,543 @@
+{
+  "candidateOnly": true,
+  "authority": "unbound",
+  "sourceContract": "minus140-to-minus165",
+  "coordinateFrame": "link-local ENH",
+  "localToWorld": {
+    "rotation": [
+      [
+        -0.2061285252294054,
+        0.9785249261448328,
+        0.0
+      ],
+      [
+        -0.9785249261448328,
+        -0.2061285252294054,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "translation": [
+      197.31945509523322,
+      109.08127673533107,
+      -140.0
+    ],
+    "controls": [
+      {
+        "local": [
+          0,
+          0,
+          0
+        ],
+        "world": [
+          197.31945509523322,
+          109.08127673533107,
+          -140.0
+        ]
+      },
+      {
+        "local": [
+          1,
+          0,
+          0
+        ],
+        "world": [
+          197.1133265700038,
+          108.10275180918624,
+          -140.0
+        ]
+      },
+      {
+        "local": [
+          0,
+          1,
+          0
+        ],
+        "world": [
+          198.29798002137807,
+          108.87514821010167,
+          -140.0
+        ]
+      },
+      {
+        "local": [
+          0,
+          134,
+          -25
+        ],
+        "world": [
+          328.4417951986408,
+          81.46005435459075,
+          -165.0
+        ]
+      }
+    ]
+  },
+  "chunks": [
+    {
+      "id": "minus140-to-minus165-0",
+      "rangeAlong": [
+        0.0,
+        2.0
+      ],
+      "uri": "/models/world-v4/underground/r4/ramps/minus140-to-minus165/00.glb",
+      "sha256": "d067abecc7e114c96384c651298dd3b96cb749ddc5e370973c88d19edf08021f",
+      "bytes": 15776,
+      "triangles": 120,
+      "localBounds": [
+        -1.9800000190734863,
+        0.0,
+        -0.25,
+        1.9800000190734863,
+        2.0,
+        3.78
+      ],
+      "support": "00-support.json"
+    },
+    {
+      "id": "minus140-to-minus165-1",
+      "rangeAlong": [
+        2.0,
+        24.0
+      ],
+      "uri": "/models/world-v4/underground/r4/ramps/minus140-to-minus165/01.glb",
+      "sha256": "e0bf74f2153293387f8bf64d9fb15bcc277e673c0424a91455dcd1afe4a97238",
+      "bytes": 66436,
+      "triangles": 588,
+      "localBounds": [
+        -1.9800000190734863,
+        2.0,
+        -4.480769230769231,
+        1.9800000190734863,
+        24.0,
+        3.78
+      ],
+      "support": "01-support.json"
+    },
+    {
+      "id": "minus140-to-minus165-2",
+      "rangeAlong": [
+        24.0,
+        48.0
+      ],
+      "uri": "/models/world-v4/underground/r4/ramps/minus140-to-minus165/02.glb",
+      "sha256": "1ccba71ec48aba4266065dccb8698a65ac7130249a5d0ab13df382165d5edf0b",
+      "bytes": 79636,
+      "triangles": 720,
+      "localBounds": [
+        -1.9800000190734863,
+        24.0,
+        -9.096153846153847,
+        1.9800000190734863,
+        48.0,
+        -0.45076923076923103
+      ],
+      "support": "02-support.json"
+    },
+    {
+      "id": "minus140-to-minus165-3",
+      "rangeAlong": [
+        48.0,
+        72.0
+      ],
+      "uri": "/models/world-v4/underground/r4/ramps/minus140-to-minus165/03.glb",
+      "sha256": "00d8265f5fb641e7cca1b81cbe4c5d612d004e4cbebd984f2c0fdd4d1e11db52",
+      "bytes": 62844,
+      "triangles": 552,
+      "localBounds": [
+        -1.9800000190734863,
+        48.0,
+        -13.711538461538462,
+        1.9800000190734863,
+        72.0,
+        -5.066153846153847
+      ],
+      "support": "03-support.json"
+    },
+    {
+      "id": "minus140-to-minus165-4",
+      "rangeAlong": [
+        72.0,
+        96.0
+      ],
+      "uri": "/models/world-v4/underground/r4/ramps/minus140-to-minus165/04.glb",
+      "sha256": "a9af21c36ef1f53888307fbc8f3c6fcfbe442f0d14918093f937a89768abb662",
+      "bytes": 79652,
+      "triangles": 720,
+      "localBounds": [
+        -1.9800000190734863,
+        72.0,
+        -18.326923076923077,
+        1.9800000190734863,
+        96.0,
+        -9.681538461538462
+      ],
+      "support": "04-support.json"
+    },
+    {
+      "id": "minus140-to-minus165-5",
+      "rangeAlong": [
+        96.0,
+        120.0
+      ],
+      "uri": "/models/world-v4/underground/r4/ramps/minus140-to-minus165/05.glb",
+      "sha256": "692d3c077cdb26eac8299a26a0b1885350c97f9edab5a7794c27b01f0c292088",
+      "bytes": 66452,
+      "triangles": 588,
+      "localBounds": [
+        -1.9800000190734863,
+        96.0,
+        -22.942307692307693,
+        1.9800000190734863,
+        120.0,
+        -14.296923076923077
+      ],
+      "support": "05-support.json"
+    },
+    {
+      "id": "minus140-to-minus165-6",
+      "rangeAlong": [
+        120.0,
+        132
+      ],
+      "uri": "/models/world-v4/underground/r4/ramps/minus140-to-minus165/06.glb",
+      "sha256": "ab9b3392186bcd00bea36dbf90d9cffd7689854873e354f412b281e051894dc4",
+      "bytes": 49632,
+      "triangles": 420,
+      "localBounds": [
+        -1.9800000190734863,
+        120.0,
+        -25.25,
+        1.9800000190734863,
+        132,
+        -18.912307692307692
+      ],
+      "support": "06-support.json"
+    },
+    {
+      "id": "minus140-to-minus165-7",
+      "rangeAlong": [
+        132,
+        134
+      ],
+      "uri": "/models/world-v4/underground/r4/ramps/minus140-to-minus165/07.glb",
+      "sha256": "9fc07ff91e366fda816942a262104e8ab59f9d665a744f276c31f09f1fae7787",
+      "bytes": 15752,
+      "triangles": 120,
+      "localBounds": [
+        -1.9800000190734863,
+        132,
+        -25.25,
+        1.9800000190734863,
+        134,
+        -21.22
+      ],
+      "support": "07-support.json"
+    }
+  ],
+  "planes": [
+    {
+      "along": [
+        0.0,
+        2.0
+      ],
+      "lateral": [
+        -1.7,
+        1.7
+      ],
+      "startHeight": 0,
+      "endHeight": 0,
+      "topPolygon": [
+        [
+          -1.7,
+          0.0,
+          0
+        ],
+        [
+          1.7,
+          0.0,
+          0
+        ],
+        [
+          1.7,
+          2.0,
+          0
+        ],
+        [
+          -1.7,
+          2.0,
+          0
+        ]
+      ],
+      "clearance": 3.5
+    },
+    {
+      "along": [
+        2.0,
+        24.0
+      ],
+      "lateral": [
+        -1.7,
+        1.7
+      ],
+      "startHeight": 0,
+      "endHeight": -4.230769230769231,
+      "topPolygon": [
+        [
+          -1.7,
+          2.0,
+          0
+        ],
+        [
+          1.7,
+          2.0,
+          0
+        ],
+        [
+          1.7,
+          24.0,
+          -4.230769230769231
+        ],
+        [
+          -1.7,
+          24.0,
+          -4.230769230769231
+        ]
+      ],
+      "clearance": 3.5
+    },
+    {
+      "along": [
+        24.0,
+        48.0
+      ],
+      "lateral": [
+        -1.7,
+        1.7
+      ],
+      "startHeight": -4.230769230769231,
+      "endHeight": -8.846153846153847,
+      "topPolygon": [
+        [
+          -1.7,
+          24.0,
+          -4.230769230769231
+        ],
+        [
+          1.7,
+          24.0,
+          -4.230769230769231
+        ],
+        [
+          1.7,
+          48.0,
+          -8.846153846153847
+        ],
+        [
+          -1.7,
+          48.0,
+          -8.846153846153847
+        ]
+      ],
+      "clearance": 3.5
+    },
+    {
+      "along": [
+        48.0,
+        72.0
+      ],
+      "lateral": [
+        -1.7,
+        1.7
+      ],
+      "startHeight": -8.846153846153847,
+      "endHeight": -13.461538461538462,
+      "topPolygon": [
+        [
+          -1.7,
+          48.0,
+          -8.846153846153847
+        ],
+        [
+          1.7,
+          48.0,
+          -8.846153846153847
+        ],
+        [
+          1.7,
+          72.0,
+          -13.461538461538462
+        ],
+        [
+          -1.7,
+          72.0,
+          -13.461538461538462
+        ]
+      ],
+      "clearance": 3.5
+    },
+    {
+      "along": [
+        72.0,
+        96.0
+      ],
+      "lateral": [
+        -1.7,
+        1.7
+      ],
+      "startHeight": -13.461538461538462,
+      "endHeight": -18.076923076923077,
+      "topPolygon": [
+        [
+          -1.7,
+          72.0,
+          -13.461538461538462
+        ],
+        [
+          1.7,
+          72.0,
+          -13.461538461538462
+        ],
+        [
+          1.7,
+          96.0,
+          -18.076923076923077
+        ],
+        [
+          -1.7,
+          96.0,
+          -18.076923076923077
+        ]
+      ],
+      "clearance": 3.5
+    },
+    {
+      "along": [
+        96.0,
+        120.0
+      ],
+      "lateral": [
+        -1.7,
+        1.7
+      ],
+      "startHeight": -18.076923076923077,
+      "endHeight": -22.692307692307693,
+      "topPolygon": [
+        [
+          -1.7,
+          96.0,
+          -18.076923076923077
+        ],
+        [
+          1.7,
+          96.0,
+          -18.076923076923077
+        ],
+        [
+          1.7,
+          120.0,
+          -22.692307692307693
+        ],
+        [
+          -1.7,
+          120.0,
+          -22.692307692307693
+        ]
+      ],
+      "clearance": 3.5
+    },
+    {
+      "along": [
+        120.0,
+        132
+      ],
+      "lateral": [
+        -1.7,
+        1.7
+      ],
+      "startHeight": -22.692307692307693,
+      "endHeight": -25,
+      "topPolygon": [
+        [
+          -1.7,
+          120.0,
+          -22.692307692307693
+        ],
+        [
+          1.7,
+          120.0,
+          -22.692307692307693
+        ],
+        [
+          1.7,
+          132,
+          -25
+        ],
+        [
+          -1.7,
+          132,
+          -25
+        ]
+      ],
+      "clearance": 3.5
+    },
+    {
+      "along": [
+        132,
+        134
+      ],
+      "lateral": [
+        -1.7,
+        1.7
+      ],
+      "startHeight": -25,
+      "endHeight": -25,
+      "topPolygon": [
+        [
+          -1.7,
+          132,
+          -25
+        ],
+        [
+          1.7,
+          132,
+          -25
+        ],
+        [
+          1.7,
+          134,
+          -25
+        ],
+        [
+          -1.7,
+          134,
+          -25
+        ]
+      ],
+      "clearance": 3.5
+    }
+  ],
+  "entry": [
+    197.31945509523322,
+    109.08127673533107,
+    -140.0
+  ],
+  "exit": [
+    328.4417951986408,
+    81.46005435459075,
+    -165.0
+  ],
+  "supportMode": "original analytic slope; no new registry or horizontal floor proxies",
+  "audit": {
+    "floorRays": 1611,
+    "headroomRays": 1611,
+    "maxFloorDeviationMeters": 7.335956279108657e-07,
+    "minimumHeadroomMeters": 3.299994908846339,
+    "failed": 0,
+    "sourceCapsuleSamples": 1611
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.underground.camp-campus.shell",
+  "source": "C offline independent support primitives; local render XYZ",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0.0,
+        0.0,
+        -0.19
+      ],
+      "max": [
+        52.0,
+        8.0,
+        0.19
+      ]
+    },
+    {
+      "min": [
+        0.0,
+        0.0,
+        -27.19
+      ],
+      "max": [
+        52.0,
+        8.0,
+        -26.81
+      ]
+    },
+    {
+      "min": [
+        51.81,
+        0.0,
+        -27.0
+      ],
+      "max": [
+        52.19,
+        8.0,
+        -0.0
+      ]
+    },
+    {
+      "min": [
+        -0.19,
+        0.0,
+        -3.0
+      ],
+      "max": [
+        0.19,
+        8.0,
+        -0.0
+      ]
+    },
+    {
+      "min": [
+        -0.19,
+        0.0,
+        -27.0
+      ],
+      "max": [
+        0.19,
+        8.0,
+        -7.0
+      ]
+    }
+  ]
+}

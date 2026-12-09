@@ -1,0 +1,13 @@
+{
+  "frames": 4848,
+  "denied": 192,
+  "maxPivotErrorM": 1.0048591735576161e-14,
+  "sceneCases": 24,
+  "trianglePairChecks": 8471,
+  "strictTypecheck": "PASS",
+  "sourceBound": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "authorityFixtureOnly": true,
+  "scope": "External contracted ramp fraction 0.06; original geometry and upper apron datum. V/S transform intent only. Narrow top post seat contact, no production animation or permission."
+}

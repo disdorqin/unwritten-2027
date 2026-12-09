@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r5-city-house-residence.shell.lintel-emblem",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

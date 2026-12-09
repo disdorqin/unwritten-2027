@@ -1,0 +1,478 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_dwarf.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "parapet-coping",
+      "mat": "stone",
+      "c": [
+        6.0,
+        19.95,
+        4.45
+      ],
+      "s": [
+        0.82,
+        0.43,
+        0.14
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "parapet-relief",
+      "mat": "goldtrim",
+      "c": [
+        6.0,
+        19.81,
+        3.75
+      ],
+      "s": [
+        0.4,
+        0.07,
+        0.48
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "parapet-coping",
+      "mat": "stone",
+      "c": [
+        9.0,
+        19.95,
+        4.45
+      ],
+      "s": [
+        0.82,
+        0.43,
+        0.14
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "parapet-relief",
+      "mat": "goldtrim",
+      "c": [
+        9.0,
+        19.81,
+        3.75
+      ],
+      "s": [
+        0.4,
+        0.07,
+        0.48
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "parapet-coping",
+      "mat": "stone",
+      "c": [
+        12.0,
+        19.95,
+        4.45
+      ],
+      "s": [
+        0.82,
+        0.43,
+        0.14
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "parapet-relief",
+      "mat": "goldtrim",
+      "c": [
+        12.0,
+        19.81,
+        3.75
+      ],
+      "s": [
+        0.4,
+        0.07,
+        0.48
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "parapet-coping",
+      "mat": "stone",
+      "c": [
+        15.0,
+        19.95,
+        4.45
+      ],
+      "s": [
+        0.82,
+        0.43,
+        0.14
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "parapet-relief",
+      "mat": "goldtrim",
+      "c": [
+        15.0,
+        19.81,
+        3.75
+      ],
+      "s": [
+        0.4,
+        0.07,
+        0.48
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "parapet-coping",
+      "mat": "stone",
+      "c": [
+        18.0,
+        19.95,
+        4.45
+      ],
+      "s": [
+        0.82,
+        0.43,
+        0.14
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "parapet-relief",
+      "mat": "goldtrim",
+      "c": [
+        18.0,
+        19.81,
+        3.75
+      ],
+      "s": [
+        0.4,
+        0.07,
+        0.48
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "parapet-coping",
+      "mat": "stone",
+      "c": [
+        21.0,
+        19.95,
+        4.45
+      ],
+      "s": [
+        0.82,
+        0.43,
+        0.14
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "parapet-relief",
+      "mat": "goldtrim",
+      "c": [
+        21.0,
+        19.81,
+        3.75
+      ],
+      "s": [
+        0.4,
+        0.07,
+        0.48
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "parapet-coping",
+      "mat": "stone",
+      "c": [
+        24.0,
+        19.95,
+        4.45
+      ],
+      "s": [
+        0.82,
+        0.43,
+        0.14
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "parapet-relief",
+      "mat": "goldtrim",
+      "c": [
+        24.0,
+        19.81,
+        3.75
+      ],
+      "s": [
+        0.4,
+        0.07,
+        0.48
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "rear-pilaster",
+      "mat": "stone",
+      "c": [
+        7.5,
+        21.55,
+        4.95
+      ],
+      "s": [
+        0.55,
+        0.6,
+        3.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear-pilaster",
+      "mat": "stone",
+      "c": [
+        7.5,
+        21.55,
+        6.65
+      ],
+      "s": [
+        0.86,
+        0.85,
+        0.25
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "sconce",
+      "mat": "iron",
+      "c": [
+        7.5,
+        21.0,
+        4.65
+      ],
+      "s": [
+        0.25,
+        0.4,
+        0.11
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "sconce",
+      "mat": "warm",
+      "c": [
+        7.5,
+        20.9,
+        4.83
+      ],
+      "s": [
+        0.19,
+        0.23,
+        0.25
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear-pilaster",
+      "mat": "stone",
+      "c": [
+        15.0,
+        21.55,
+        4.95
+      ],
+      "s": [
+        0.55,
+        0.6,
+        3.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear-pilaster",
+      "mat": "stone",
+      "c": [
+        15.0,
+        21.55,
+        6.65
+      ],
+      "s": [
+        0.86,
+        0.85,
+        0.25
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "sconce",
+      "mat": "iron",
+      "c": [
+        15.0,
+        21.0,
+        4.65
+      ],
+      "s": [
+        0.25,
+        0.4,
+        0.11
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "sconce",
+      "mat": "warm",
+      "c": [
+        15.0,
+        20.9,
+        4.83
+      ],
+      "s": [
+        0.19,
+        0.23,
+        0.25
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear-pilaster",
+      "mat": "stone",
+      "c": [
+        22.5,
+        21.55,
+        4.95
+      ],
+      "s": [
+        0.55,
+        0.6,
+        3.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear-pilaster",
+      "mat": "stone",
+      "c": [
+        22.5,
+        21.55,
+        6.65
+      ],
+      "s": [
+        0.86,
+        0.85,
+        0.25
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "sconce",
+      "mat": "iron",
+      "c": [
+        22.5,
+        21.0,
+        4.65
+      ],
+      "s": [
+        0.25,
+        0.4,
+        0.11
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "sconce",
+      "mat": "warm",
+      "c": [
+        22.5,
+        20.9,
+        4.83
+      ],
+      "s": [
+        0.19,
+        0.23,
+        0.25
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [],
+  "rooms": [],
+  "portals": [],
+  "anchors": {},
+  "routes": [],
+  "lamps": [
+    [
+      7.5,
+      20.8,
+      4.9
+    ],
+    [
+      15.0,
+      20.8,
+      4.9
+    ],
+    [
+      22.5,
+      20.8,
+      4.9
+    ]
+  ],
+  "extra": {
+    "candidateOnly": true,
+    "authority": "unbound",
+    "detailOf": "warrior-wall-loop",
+    "materialProfile": {}
+  }
+}

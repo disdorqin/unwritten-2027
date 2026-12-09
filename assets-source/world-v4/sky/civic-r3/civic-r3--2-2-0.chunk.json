@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "civic-r3--2-2-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      -151.0,
+      165.06,
+      750.0
+    ],
+    "max": [
+      -74.0,
+      174.94,
+      750.008
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.r5-close-ring-pavers",
+      "owner": "D",
+      "revision": "ab4a0a4468e6e60f",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/r5-close-ring-pavers-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/r5-close-ring-pavers-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            -4.94,
+            0.008
+          ],
+          "max": [
+            24.0,
+            4.94,
+            0.008
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/r5-close-ring-pavers.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "r5-close-ring-pavers-42",
+      "assetId": "uw.sky.civic-r3.r5-close-ring-pavers",
+      "domainId": "sky",
+      "chunkId": "civic-r3--2-2-0",
+      "transform": {
+        "position": [
+          -74.0,
+          170.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          1.0,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-ring-pavers-43",
+      "assetId": "uw.sky.civic-r3.r5-close-ring-pavers",
+      "domainId": "sky",
+      "chunkId": "civic-r3--2-2-0",
+      "transform": {
+        "position": [
+          -127.0,
+          170.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          1.0,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

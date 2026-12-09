@@ -1,0 +1,7 @@
+{
+  "kind": "actual-source-mesh-collision-reference",
+  "geometryUri": "/models/world-v4/space/tls-v1/locker.glb",
+  "sourceSha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5",
+  "lowSupport": null,
+  "runtime": "unbound; evaluate canonical slope and capsule"
+}

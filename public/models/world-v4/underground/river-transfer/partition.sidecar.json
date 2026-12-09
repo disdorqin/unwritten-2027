@@ -1,0 +1,361 @@
+{
+  "placement": "unplaced; local coordinates only; legacy anchor reconciliation required",
+  "candidateOnly": true,
+  "compileKey": "bbc0bda1107a246430f895905317c9b1ccfc299064f2086b9769c179b5eee2e2",
+  "rooms": [
+    {
+      "id": "pump-room",
+      "bounds": [
+        [
+          1,
+          11,
+          0
+        ],
+        [
+          9,
+          17,
+          4.2
+        ]
+      ]
+    },
+    {
+      "id": "near-bank",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          22,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "far-bank",
+      "bounds": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          28,
+          22,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "dry-bridge",
+      "bounds": [
+        [
+          10,
+          19,
+          0
+        ],
+        [
+          18,
+          21,
+          7
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "near-bank",
+      "b": "pump-room",
+      "point": [
+        5,
+        11,
+        0
+      ],
+      "width": 1.6,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "near-bank",
+      "b": "dry-bridge",
+      "point": [
+        10,
+        20,
+        0
+      ],
+      "width": 1.76,
+      "height": 7,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "dry-bridge",
+      "b": "far-bank",
+      "point": [
+        18,
+        20,
+        0
+      ],
+      "width": 1.76,
+      "height": 7,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "entry": [
+      0.7,
+      5.5,
+      0
+    ],
+    "return": [
+      0.7,
+      5.5,
+      0
+    ],
+    "near-dock": [
+      9.25,
+      8,
+      0
+    ],
+    "far-dock": [
+      18.75,
+      8,
+      0
+    ],
+    "maintenance-1": [
+      4.5,
+      13.4,
+      0
+    ],
+    "maintenance-2": [
+      5.5,
+      13.4,
+      0
+    ],
+    "maintenance-3": [
+      4.5,
+      15.8,
+      0
+    ],
+    "ferry-request": [
+      9.25,
+      8,
+      0
+    ],
+    "dry-bridge": [
+      14,
+      20,
+      0
+    ]
+  },
+  "visualSupportSeparated": true,
+  "authority": "not mounted",
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "stats": [
+    {
+      "region": "ceiling",
+      "lod0": {
+        "bytes": 18324,
+        "triangles": 168,
+        "materials": 1,
+        "sha256": "b30a922da43217b6e09851a62e10c193c4b98ec54c71fe908279ccebc035ecf7"
+      },
+      "lod1": {
+        "bytes": 18324,
+        "triangles": 168,
+        "materials": 1,
+        "sha256": "b30a922da43217b6e09851a62e10c193c4b98ec54c71fe908279ccebc035ecf7"
+      }
+    },
+    {
+      "region": "depot",
+      "lod0": {
+        "bytes": 123048,
+        "triangles": 1212,
+        "materials": 3,
+        "sha256": "22c6d267cae2e9fed97e6b0974a73039ce7763f66b62944ac9559137de95925a"
+      },
+      "lod1": {
+        "bytes": 56828,
+        "triangles": 536,
+        "materials": 3,
+        "sha256": "a0ea475bcd0820574a2b9887f1164a7b39da638200b41c64f9a25cacd2d009ff"
+      }
+    },
+    {
+      "region": "dry-bridge",
+      "lod0": {
+        "bytes": 11104,
+        "triangles": 84,
+        "materials": 2,
+        "sha256": "70528b7c70acc32fe35b4781fec9ae413db8737842d3a907bfc5e3b6718f0f9c"
+      },
+      "lod1": {
+        "bytes": 11104,
+        "triangles": 84,
+        "materials": 2,
+        "sha256": "70528b7c70acc32fe35b4781fec9ae413db8737842d3a907bfc5e3b6718f0f9c"
+      }
+    },
+    {
+      "region": "far-bank",
+      "lod0": {
+        "bytes": 16872,
+        "triangles": 120,
+        "materials": 4,
+        "sha256": "5ce1dcd37b90fae8a0d08f5dd58ea8a3cd953427b53e90f0153fba567257ce1e"
+      },
+      "lod1": {
+        "bytes": 12184,
+        "triangles": 84,
+        "materials": 3,
+        "sha256": "7a3595f0e6b5c90c694e94bc694336b598a3f9e2b4c00281e6ededeeeeba4070"
+      }
+    },
+    {
+      "region": "ferry-hull",
+      "lod0": {
+        "bytes": 12356,
+        "triangles": 100,
+        "materials": 2,
+        "sha256": "e758fcd247b65832725a6f4898a30dd4ed140c174fb317494a98a3a354369e57"
+      },
+      "lod1": {
+        "bytes": 12356,
+        "triangles": 100,
+        "materials": 2,
+        "sha256": "e758fcd247b65832725a6f4898a30dd4ed140c174fb317494a98a3a354369e57"
+      }
+    },
+    {
+      "region": "near-bank",
+      "lod0": {
+        "bytes": 20484,
+        "triangles": 156,
+        "materials": 4,
+        "sha256": "1ac210eeb059af9ab1e551004fa72a284df2c19df3cde54adf9dffca56f46342"
+      },
+      "lod1": {
+        "bytes": 15788,
+        "triangles": 120,
+        "materials": 3,
+        "sha256": "1c983b3d7d5ff71364b8fef4cd2c17c696604f055543d86e0f441977f908822e"
+      }
+    },
+    {
+      "region": "pump-room",
+      "lod0": {
+        "bytes": 59788,
+        "triangles": 528,
+        "materials": 8,
+        "sha256": "5ce1e1d7f5d3113869883e25ab5a0549f968078ec45bf0963015d232d80a3680"
+      },
+      "lod1": {
+        "bytes": 48904,
+        "triangles": 420,
+        "materials": 7,
+        "sha256": "6ae0a619e00efb0314f09d61fa4435fe0eb110e23c676a3fd8e48e1b55f09d5e"
+      }
+    },
+    {
+      "region": "shell",
+      "lod0": {
+        "bytes": 8724,
+        "triangles": 72,
+        "materials": 1,
+        "sha256": "49a162015b257ce22a54309789e210ae8051f8c75d602590efbfc236d264c047"
+      },
+      "lod1": {
+        "bytes": 8724,
+        "triangles": 72,
+        "materials": 1,
+        "sha256": "49a162015b257ce22a54309789e210ae8051f8c75d602590efbfc236d264c047"
+      }
+    },
+    {
+      "region": "water",
+      "lod0": {
+        "bytes": 2728,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "537d9f7aa9013e018c7b794b86ac7f3b1e7e6d54ba657af959ec99d42b86572e"
+      },
+      "lod1": {
+        "bytes": 2728,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "537d9f7aa9013e018c7b794b86ac7f3b1e7e6d54ba657af959ec99d42b86572e"
+      }
+    }
+  ],
+  "routeSamples": 1320,
+  "textureFiles": {
+    "rock": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "stone": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "floor": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "wood": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "beam": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "iron": {
+      "uri": "../shared/grain-b0948c7f1ecf.png",
+      "sha256": "b0948c7f1ecfa51b21a55e6f087f4e5f29edbfec2241510ee7a43158a61da916",
+      "bytes": 3488
+    },
+    "cloth": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "plaster": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "water": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "crystal": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    }
+  },
+  "extra": {
+    "kinds": {
+      "water": "continuous-visual",
+      "ferry-hull": "dynamic-interactive"
+    },
+    "requests": {
+      "pump": "original U17; unbound",
+      "ferry": "original ferry runtime; unbound",
+      "return": "original return network; unbound"
+    },
+    "allWaterDryBypass": true
+  },
+  "lighting": "offline vertex ambient + distance-weighted lantern tint; no UV2 lightmap yet"
+}

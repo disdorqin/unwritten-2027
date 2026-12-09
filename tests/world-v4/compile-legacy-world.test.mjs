@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -39,6 +39,10 @@ function fixture(tweak = () => {}) {
 
 test('compiler deduplicates identical shared definitions and resolves independent roots', (t) => {
   const f = fixture(); t.after(() => rmSync(f.temp, { recursive: true, force: true }));
+  f.chunkA.frameId = 'tower-frame'; f.chunkA.roomId = 'upper-room'; f.chunkA.layerId = 'L2';
+  f.chunkA.portals = [{ id: 'tower-to-sky', toDomain: 'sky', radius: 1.5,
+    source: { position: [1, 2, 3], frameId: 'tower-frame', roomId: 'upper-room', layerId: 'L2' },
+    target: { position: [10, 20, 30], frameId: 'sky-frame', roomId: 'landing', layerId: 'upper' } }];
   const registry = buildCompiledRegistry([f.chunkA, f.chunkB], {
     assetRoot: f.temp, publicRoot: f.publicRoot, sidecarRoot: f.sidecarRoot, sidecarBaseUrl: '/c-collision/',
   });
@@ -48,7 +52,46 @@ test('compiler deduplicates identical shared definitions and resolves independen
   assert.equal(registry.sharedAssetDigests['uw.fixture.shared'].length, 64);
   assert.equal(registry.sharedAssets['uw.fixture.shared'].visual.lods[0].byteLength,
     Buffer.byteLength('glTF fixture'), 'compiler records exact encoded visual resource bytes');
+  assert.match(registry.sharedAssets['uw.fixture.shared'].visual.lods[0].sha256, /^[a-f\d]{64}$/,
+    'compiler emits a per-LOD physical content hash');
   assert.equal(registry.sidecarBaseUrl, '/c-collision/');
+  assert.deepEqual([registry.chunks[0].frameId, registry.chunks[0].roomId, registry.chunks[0].layerId],
+    ['tower-frame', 'upper-room', 'L2'], 'compiled spatial scope survives metadata-only indexing');
+  assert.deepEqual(registry.chunks[0].portals, f.chunkA.portals,
+    'the compiler retains canonical source/target portal anchors and their spatial scope');
+});
+
+test('reviewed compile consumes exact V/S pins, rejects stale, incomplete or unresolved closure', (t)=>{
+  const f=fixture();t.after(()=>rmSync(f.temp,{recursive:true,force:true}));
+  const opts={assetRoot:f.temp,publicRoot:f.publicRoot,sidecarRoot:f.sidecarRoot,includeCollisionIntegrity:true};
+  const initial=buildCompiledRegistry([f.chunkA,f.chunkB],opts);
+  const asset=initial.sharedAssets['uw.fixture.shared'],v=asset.visual.lods[0],s=asset.collision;
+  const reviewedResourcePins=new Map([[v.uri,{kind:'V',bytes:v.byteLength,sha256:v.sha256}],[s.uri,{kind:'S',bytes:s.byteLength,sha256:s.sha256}]]);
+  const reviewed={...opts,reviewedResourcePins};
+  assert.deepEqual(buildCompiledRegistry([f.chunkA,f.chunkB],reviewed),initial);
+  assert.throws(()=>buildCompiledRegistry([f.chunkA],{...reviewed,includeCollisionIntegrity:false}),/requires exact collision integrity/);
+  assert.throws(()=>buildCompiledRegistry([f.chunkA],{...reviewed,reviewedResourcePins:new Map([[v.uri,reviewedResourcePins.get(v.uri)]])}),/pin mismatch/);
+  assert.throws(()=>buildCompiledRegistry([f.chunkA],{...reviewed,reviewedResourcePins:new Map([...reviewedResourcePins,['extra',reviewedResourcePins.get(v.uri)]])}),/unreferenced reviewed resource/);
+  const unresolved=structuredClone(f.chunkA);unresolved.assets[0].collision={uri:'unresolved://fixture/decor',supportRequired:false};
+  assert.throws(()=>buildCompiledRegistry([unresolved],reviewed),/unresolved S/);
+  writeFileSync(join(f.sidecarRoot,'v2','shared.collider.json'),'{}');
+  assert.throws(()=>buildCompiledRegistry([f.chunkA],reviewed),/pin mismatch/);
+});
+test('compiler rejects a junction escaping the actual public root',(t)=>{
+  const f=fixture();t.after(()=>rmSync(f.temp,{recursive:true,force:true}));
+  const outside=join(f.temp,'outside');mkdirSync(outside);writeFileSync(join(outside,'escape.glb'),'outside');
+  symlinkSync(outside,join(f.publicRoot,'linked'),process.platform==='win32'?'junction':'dir');
+  f.chunkA.assets[0].visual.lods[0].uri='/models/linked/escape.glb';
+  assert.throws(()=>buildCompiledRegistry([f.chunkA],{assetRoot:f.temp,publicRoot:f.publicRoot,sidecarRoot:f.sidecarRoot}),/escapes canonical root/);
+});
+
+test('compiler rejects malformed portal anchors and radius', (t) => {
+  const f = fixture(); t.after(() => rmSync(f.temp, { recursive: true, force: true }));
+  f.chunkA.portals = [{ id: 'broken', toDomain: 'other', radius: 0,
+    source: { position: [0, 0, Number.NaN] }, target: { position: [1, 2, 3] } }];
+  assert.throws(() => buildCompiledRegistry([f.chunkA], {
+    assetRoot: f.temp, publicRoot: f.publicRoot, sidecarRoot: f.sidecarRoot,
+  }), /invalid chunk/);
 });
 
 test('compiler fails closed on mismatched shared revision and root escape, and fingerprints resource bytes', (t) => {

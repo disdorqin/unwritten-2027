@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "fleet-r3-0-0-0",
+  "domainId": "candidate-fleet",
+  "bounds": {
+    "min": [
+      3.0,
+      -20.0,
+      -2.1920000839233396
+    ],
+    "max": [
+      69.0,
+      20.0,
+      3.2600000000000002
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.fleet-r3.dock-deck",
+      "owner": "D",
+      "revision": "d8ef5b6855cf90b6",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "fleet-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/fleet-r3/dock-deck-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/fleet-r3/dock-deck-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -15.0,
+            -20.0,
+            -0.44
+          ],
+          "max": [
+            15.0,
+            20.0,
+            1.2
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.fleet-r3.expedition-hull",
+      "owner": "D",
+      "revision": "e5e2c3d85200f1a4",
+      "kind": "fixed-static",
+      "source": {
+        "path": "TLS actual outboard triangles + project-authored exterior shell",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -9.199999771118165,
+            -17.32800018310547,
+            -2.1920000839233396
+          ],
+          "max": [
+            9.199999771118165,
+            12.806651000976563,
+            3.2600000000000002
+          ]
+        },
+        "materialFamily": "fleet-hull"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+        "supportRequired": false
+      },
+      "anchors": [
+        {
+          "id": "aft-dock",
+          "position": [
+            0,
+            -9.88,
+            0
+          ]
+        },
+        {
+          "id": "pilot-eye",
+          "position": [
+            0,
+            5.26,
+            1.34
+          ]
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.fleet-r3.expedition-r4-engines",
+      "owner": "D",
+      "revision": "1592884c134487ad",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D-authored external refit on retained TLS datum",
+        "licenseId": "Project-authored",
+        "sourceRevision": "fleet-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -5.293,
+            -6.77,
+            0.1570000000000002
+          ],
+          "max": [
+            5.293,
+            -3.7,
+            2.0829999999999997
+          ]
+        },
+        "materialFamily": "fleet-propulsion"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json",
+        "supportRequired": false
+      },
+      "anchors": [
+        {
+          "id": "thruster-0",
+          "position": [
+            -4.33,
+            -6.77,
+            1.12
+          ]
+        },
+        {
+          "id": "thruster-1",
+          "position": [
+            4.33,
+            -6.77,
+            1.12
+          ]
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+      "owner": "D",
+      "revision": "08911ea421f6e34a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "TLS actual outboard triangles + project-authored exterior shell",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -12.549999656677247,
+            -14.554000148773195,
+            -1.9880000782012937
+          ],
+          "max": [
+            12.549999656677247,
+            9.930403938293457,
+            3.2600000000000002
+          ]
+        },
+        "materialFamily": "fleet-hull"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+        "supportRequired": false
+      },
+      "anchors": [
+        {
+          "id": "aft-dock",
+          "position": [
+            0,
+            -9.88,
+            0
+          ]
+        },
+        {
+          "id": "pilot-eye",
+          "position": [
+            0,
+            5.26,
+            1.34
+          ]
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+      "owner": "D",
+      "revision": "2e84946d19d4d6b1",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D-authored external refit on retained TLS datum",
+        "licenseId": "Project-authored",
+        "sourceRevision": "fleet-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -5.943,
+            -6.77,
+            0.1570000000000002
+          ],
+          "max": [
+            5.943,
+            -3.5700000000000003,
+            3.062
+          ]
+        },
+        "materialFamily": "fleet-propulsion"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json",
+        "supportRequired": false
+      },
+      "anchors": [
+        {
+          "id": "thruster-0",
+          "position": [
+            -4.9799999999999995,
+            -6.77,
+            1.12
+          ]
+        },
+        {
+          "id": "thruster-1",
+          "position": [
+            4.9799999999999995,
+            -6.77,
+            1.12
+          ]
+        },
+        {
+          "id": "thruster-2",
+          "position": [
+            -4.9799999999999995,
+            -6.640000000000001,
+            2.46
+          ]
+        },
+        {
+          "id": "thruster-3",
+          "position": [
+            4.9799999999999995,
+            -6.640000000000001,
+            2.46
+          ]
+        }
+      ],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "dock-expedition",
+      "assetId": "uw.space.fleet-r3.dock-deck",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3-0-0-0",
+      "transform": {
+        "position": [
+          18.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "expedition-exterior",
+      "assetId": "uw.space.fleet-r3.expedition-hull",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3-0-0-0",
+      "transform": {
+        "position": [
+          18.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "expedition-r4-engine-bank",
+      "assetId": "uw.space.fleet-r3.expedition-r4-engines",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3-0-0-0",
+      "transform": {
+        "position": [
+          18.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "dock-transport-engineering",
+      "assetId": "uw.space.fleet-r3.dock-deck",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3-0-0-0",
+      "transform": {
+        "position": [
+          54.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "transport-engineering-exterior",
+      "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3-0-0-0",
+      "transform": {
+        "position": [
+          54.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "transport-engineering-r4-engine-bank",
+      "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3-0-0-0",
+      "transform": {
+        "position": [
+          54.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

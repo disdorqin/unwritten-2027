@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x04-garden-pillar-sanctuary-4-2-0",
+  "domainId": "candidate-x04",
+  "bounds": {
+    "min": [
+      256.0,
+      128.0,
+      0.0
+    ],
+    "max": [
+      320.0,
+      202.012,
+      34.93418181818182
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "owner": "D",
+      "revision": "6b341ea1e77c51b1",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x03-garden-lakeside-ecology"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.95,
+            -0.9745493884734799,
+            0.0
+          ],
+          "max": [
+            1.04,
+            0.9745493884734798,
+            1.21
+          ]
+        },
+        "materialFamily": "alien-garden"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-00",
+      "owner": "D",
+      "revision": "cf7c83c4d4d39c11",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x04-garden-pillar-sanctuary"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-00-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-00-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.8550072722465063,
+            -0.08,
+            -0.35
+          ],
+          "max": [
+            1.8550072722465063,
+            16.012,
+            4.02509090909091
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-00.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-01",
+      "owner": "D",
+      "revision": "79c8b68c46e690c8",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x04-garden-pillar-sanctuary"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-01-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-01-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.8550072722465063,
+            -0.08,
+            -0.35
+          ],
+          "max": [
+            1.8550072722465063,
+            16.012,
+            4.02509090909091
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-01.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-4-2",
+      "owner": "D",
+      "revision": "84e93ba2529315c2",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x04-garden-pillar-sanctuary"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-2-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-2-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            20.9512996673584
+          ],
+          "max": [
+            64.0,
+            64.0,
+            28.0
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-2.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-4-2",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-4-2",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-4-2-0",
+      "transform": {
+        "position": [
+          256.0,
+          128.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-island-ramp-00",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-00",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-4-2-0",
+      "transform": {
+        "position": [
+          270.0,
+          170.0,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-island-ramp-01",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-01",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-4-2-0",
+      "transform": {
+        "position": [
+          270.0,
+          186.0,
+          30.90909090909091
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-garden-site-0",
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-4-2-0",
+      "transform": {
+        "position": [
+          294.0,
+          167.0,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-garden-site-1",
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-4-2-0",
+      "transform": {
+        "position": [
+          306.0,
+          173.0,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-garden-site-2",
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-4-2-0",
+      "transform": {
+        "position": [
+          318.0,
+          167.0,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

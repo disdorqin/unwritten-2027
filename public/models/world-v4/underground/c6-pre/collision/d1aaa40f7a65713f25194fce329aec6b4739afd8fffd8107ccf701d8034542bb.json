@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.shell.wall-N",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0,
+        0,
+        -48.18
+      ],
+      "max": [
+        21.5,
+        6.8,
+        -47.82
+      ]
+    },
+    {
+      "min": [
+        26.5,
+        0,
+        -48.18
+      ],
+      "max": [
+        48,
+        6.8,
+        -47.82
+      ]
+    },
+    {
+      "min": [
+        21.5,
+        3.8,
+        -48.18
+      ],
+      "max": [
+        26.5,
+        6.8,
+        -47.82
+      ]
+    },
+    {
+      "min": [
+        21.06,
+        0,
+        -47.97
+      ],
+      "max": [
+        21.48,
+        3.8,
+        -47.55
+      ]
+    },
+    {
+      "min": [
+        26.52,
+        0,
+        -47.97
+      ],
+      "max": [
+        26.94,
+        3.8,
+        -47.55
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

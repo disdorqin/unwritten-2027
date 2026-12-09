@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {createTownEnvironmentBridge} from '../../../src/client/engine/network/town-environment-bridge';
+import {townOutdoorWeatherAt} from '../../../src/presence/town-outdoor-weather';
+import {townNightWeatherDefaultDawnEpoch as dawn} from '../../../src/shared/town-night-weather-cycle';
+const day={phase:'day',shift:'day',canEnterRestricted:false,layersOverlap:false,chapterGatesLocked:true,beaconAt:null,morningBellAt:null};
+test('candidate consumes the existing weather/calendar snapshot and exact live clock, not a second schedule',()=>{
+ const sent:Record<string,unknown>[]=[];let t=1000;
+ const b=createTownEnvironmentBridge(()=>t,w=>{sent.push(JSON.parse(w));return true});
+ const epoch=dawn+30*60000-30000,weather=townOutdoorWeatherAt(epoch,dawn);
+ assert.equal(b.snapshot(),undefined);
+ b.join({epochMs:epoch,townNightWindow:day,townOutdoorWeather:weather,townOutdoorWeatherDawnEpoch:dawn});
+ assert.equal(b.snapshot()?.weather?.weather,'clear-snow');
+ assert.equal(b.snapshot()?.night?.phase,'day');
+ b.update();assert.deepEqual(sent,[{type:'clock',sentAt:1000}]);
+ t+=100;b.receive({type:'clock',sentAt:999,epochMs:epoch+800000});
+ assert.equal(b.snapshot()?.epochMs,epoch+100);
+ b.receive({type:'clock',sentAt:1000,epochMs:epoch+100});
+ assert.equal(b.snapshot()?.epochMs,epoch+150);
+ const cue={type:'event',kind:'town-outdoor-weather-warning',weather:'wind',at:epoch,expiresAt:weather.nextChangeAt};
+ b.receive(cue);assert.equal(b.snapshot()?.warning?.weather,'wind');
+ t+=30000;assert.equal(b.snapshot()?.weather,undefined);assert.equal(b.snapshot()?.warning,undefined);
+ const newWeather=townOutdoorWeatherAt(epoch+30000,dawn);
+ b.receive({type:'event',kind:'town-outdoor-weather',state:newWeather});
+ assert.equal(b.snapshot()?.weather?.weather,'wind');
+ b.receive({type:'event',kind:'town-outdoor-weather',state:weather});
+ assert.equal(b.snapshot()?.weather?.weather,'wind');
+ b.disconnect();assert.equal(b.snapshot(),undefined);b.receive({type:'event',kind:'town-outdoor-weather',state:weather});
+ assert.equal(b.snapshot(),undefined);
+ b.join({epochMs:epoch+30000,townOutdoorWeather:newWeather,townOutdoorWeatherDawnEpoch:dawn});
+ assert.equal(b.snapshot()?.warning,undefined);
+});
+test('invalid join or no environment capabilities never starts clock requests',()=>{
+ let sends=0;const b=createTownEnvironmentBridge(()=>100,()=>{sends++;return true});
+ b.join({epochMs:0,townOutdoorWeather:townOutdoorWeatherAt(dawn,dawn)});b.update();assert.equal(b.snapshot(),undefined);
+ b.join({epochMs:dawn});b.update();assert.equal(b.snapshot()?.weather,undefined);assert.equal(sends,0);
+});

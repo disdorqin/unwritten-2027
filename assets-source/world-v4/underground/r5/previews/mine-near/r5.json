@@ -1,0 +1,26 @@
+{
+  "candidateOnly": true,
+  "selection": "mine-r5",
+  "chunks": [
+    "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed"
+  ],
+  "packs": [
+    "r5-mine-sorting-2-1-rail-reviewed"
+  ],
+  "cameraEyeLocal": [
+    24,
+    24,
+    1.65
+  ],
+  "cameraTargetLocal": [
+    24,
+    10,
+    2.0
+  ],
+  "actualImportedMeshes": 140,
+  "previewOnlyFill": true,
+  "sha256": "56bf8161929d478e094004700263805473496a59f1d673e0161b6ebc72fb0808",
+  "mean": 47.34745399305555,
+  "std": 32.01914486212704,
+  "scope": "real CPU GLB render; not game screenshot"
+}

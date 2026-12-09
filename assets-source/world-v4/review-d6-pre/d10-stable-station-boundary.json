@@ -1,0 +1,31 @@
+{
+  "placementIds": [
+    "cargo-sorting-15",
+    "engine-reserve-15",
+    "port-escort-cabin-17",
+    "port-expedition-cabin-17",
+    "port-interceptor-cabin-17",
+    "port-transport-engineering-cabin-17",
+    "repair-tools-15"
+  ],
+  "assetIds": [
+    "uw.alien.shared-r2.entry-leaf",
+    "uw.space.d09-hatch.leaf"
+  ],
+  "visualUris": [
+    "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+    "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb"
+  ],
+  "supportReferences": [
+    "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+    "assets-source/world-v4/space/d09-hatch-mount/leaf-collision.json"
+  ],
+  "resourceHashes": {
+    "public/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+    "public/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2",
+    "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json": "fc1bab60f417874af8f4e900d80440eca9a80aff7624cf7c112dca3959d9db7e",
+    "assets-source/world-v4/space/d09-hatch-mount/leaf-collision.json": "590e66cc7fb6ab8142a8061f7177f828b17ec1a304a298a421a07426a581a4f0"
+  },
+  "visualBytes": 207268,
+  "mountAllowed": false
+}

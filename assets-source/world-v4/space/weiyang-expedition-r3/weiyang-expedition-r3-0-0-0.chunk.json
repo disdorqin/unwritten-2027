@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "weiyang-expedition-r3-0-0-0",
+  "domainId": "candidate-weiyang-service",
+  "bounds": {
+    "min": [
+      27.0,
+      -7.525,
+      -0.3
+    ],
+    "max": [
+      65.125,
+      7.525,
+      3.8
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-expedition-r3.comms-room",
+      "owner": "D",
+      "revision": "a4c721eb40bcd1fc",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-expedition-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-expedition-r3/comms-room-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/weiyang-expedition-r3/comms-room-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.14,
+            -7.525,
+            -0.3
+          ],
+          "max": [
+            22.125,
+            7.525,
+            3.8
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-expedition-r3/comms-room.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-expedition-r3.core-catwalk",
+      "owner": "D",
+      "revision": "3f043f75fae7a71d",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-expedition-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/weiyang-expedition-r3/core-catwalk-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            -0.8999999999999999,
+            -0.3
+          ],
+          "max": [
+            16.0,
+            0.8999999999999999,
+            1.16
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "core-catwalk-0",
+      "assetId": "uw.space.weiyang-expedition-r3.core-catwalk",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-expedition-r3-0-0-0",
+      "transform": {
+        "position": [
+          27.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "communications-briefing",
+      "assetId": "uw.space.weiyang-expedition-r3.comms-room",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-expedition-r3-0-0-0",
+      "transform": {
+        "position": [
+          43.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

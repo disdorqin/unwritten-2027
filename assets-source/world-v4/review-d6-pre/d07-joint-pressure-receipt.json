@@ -1,0 +1,81 @@
+{
+  "schema": "uw.d.d07.joint-pressure.v1",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceCommit": "ef3a9131ff86eb7f6df526782b5d0456da1ccf55",
+  "geometryCommits": [
+    "c79d35ca25271a787f972e76be88b57d5077f71a",
+    "d48bac33584d383ddf52e3aa6c0f31b1efd062ec"
+  ],
+  "jointVariant": "d07-canonical-joint-v2.json",
+  "pressureVariant": "assets-source/world-v4/space/d07-pressure-leaves/variant.json",
+  "joint": {
+    "oldFrameOverlapM2": 0.0021000000000000016,
+    "newFrameOverlapM2": 0,
+    "newPairOverlapM2": 0,
+    "sequenceSamples": 722,
+    "closedRays": 3933,
+    "openRays": 1887,
+    "actualCombinedRoute": {
+      "lengthM": 128,
+      "floorSamples": 7686,
+      "headSamples": 7686,
+      "sweeps": 23040,
+      "maxStepM": 0.011489361451400448,
+      "failCount": 0,
+      "oldWallDefaultClosed": true
+    }
+  },
+  "pressure": {
+    "originalSolidOverlapM3": 0.005,
+    "pairPoseCombinations": 3698,
+    "maxSolidOverlapM3": 0,
+    "motionVertexRays": 256,
+    "closedRays": 7770,
+    "stagedFloorHeadPairs": 918,
+    "stagedSweepRays": 2718,
+    "bothOpenUsed": false,
+    "chamberWaitENH": [
+      256,
+      414.29,
+      -6
+    ]
+  },
+  "AB": {
+    "commit": "54178627425229c6444fe9b8b09f5b9f4681b4eb",
+    "joint": {
+      "colliders": 25,
+      "floorSamples": 279,
+      "maxErrorM": 8.881784197001252e-16,
+      "openClear": 255,
+      "occupiedSweepBlocked": true,
+      "openLeavesRemainSolid": true,
+      "zeroResidual": true
+    },
+    "pressure": {
+      "compiledChunks": 1,
+      "instances": 47,
+      "assetCount": 17,
+      "colliders": 16,
+      "clear": 168,
+      "blocked": 6,
+      "duplicateRejected": true,
+      "bothClosedRestore": true,
+      "occupiedSweepBlocked": true,
+      "openLeavesSolid": true,
+      "zeroResidual": true
+    }
+  },
+  "limitations": [
+    "Original default sealed wall/cap unchanged. Separate approved selection required before swapping old wall and cap; prior DF2 revision mutually exclusive.",
+    "Staged pressure/occupancy geometry is not authoritative state machine, actual player occupancy or atmosphere simulation; AB must bind pressure authorization, motion/occupancy and atomic state.",
+    "No actual player control or multi-visitor/performance acceptance. No change to original five cabins or Tremor."
+  ],
+  "tests": [
+    "python tests/world-v4/space/verify-d07-joint-sweep.py",
+    "node --import tsx tests/world-v4/space/verify-df2-canonical-joint.ts --d07-v2",
+    "node --import tsx tests/world-v4/space/verify-d07-joint-provider.mjs",
+    "python tests/world-v4/space/verify-d07-pressure-vestibule.py",
+    "node --import tsx tests/world-v4/space/verify-d07-pressure-provider.mjs"
+  ]
+}

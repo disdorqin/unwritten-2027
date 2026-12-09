@@ -1,0 +1,2032 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "category": "obstacle-provider-required",
+  "sourceRegistrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "referenceAB": "053d5b81f6c99351cfb000e0696b443a1f879343",
+  "count": 50,
+  "placements": 1184,
+  "visualTriangles": 273047,
+  "byKind": {
+    "actual-source-mesh-collision-reference": 8,
+    "exact-source-obstacle-reference": 11,
+    "exact-source-wall-triangles": 1,
+    "mounted visual clock face outside tower walking volume": 1,
+    "window": 1,
+    "furniture": 6,
+    "source-local exact mesh reference": 1,
+    "actual exterior mesh collision candidate": 4,
+    "actual external nozzle-bank geometry reference": 4,
+    "actual exterior navigation marker; visual candidate only": 1,
+    "actual flush mounted overhead department sign": 12
+  },
+  "bspSharedSource": null,
+  "assets": [
+    {
+      "assetId": "uw.alien.shared-r2.cockpit-glazing",
+      "kind": "actual-source-mesh-collision-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+      "sourceSha256": "997a476ce008a5ddc7a95860a8033ea6abf11eca8a7d4c73156d4ee54c1dd2c9",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+        "sha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820",
+        "vertices": 300,
+        "triangles": 136,
+        "boundsLocalENH": [
+          [
+            -1.9700000286102295,
+            5.25,
+            0.8799999952316284
+          ],
+          [
+            1.9700000286102295,
+            7.65500020980835,
+            2.440000057220459
+          ]
+        ],
+        "decodedGeometrySha256": "b3cd8f64ea0975fc3f7a955e5ca6021adc40660bc8166d8b2a0e029340bb6a95"
+      },
+      "placementCount": 16,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.crate_a",
+      "kind": "actual-source-mesh-collision-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+      "sourceSha256": "d45d780b515c5fe3669be058cb46239ae187263af99a8a9b8194f99f44d657f5",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/crate_a.glb",
+        "sha256": "04d8bcf6c160023cce126663a664be858cfc9cde47fb0be9e21ca4c5760f17e5",
+        "vertices": 4511,
+        "triangles": 5416,
+        "boundsLocalENH": [
+          [
+            -0.2800000011920929,
+            -0.306304395198822,
+            -0.00800000037997961
+          ],
+          [
+            0.2800000011920929,
+            0.2800000011920929,
+            0.49399349093437195
+          ]
+        ],
+        "decodedGeometrySha256": "54e97c909785ea4a4b38349d48a2cc48c40d7f8eb2c40d1944540bf4bcaf2be4"
+      },
+      "placementCount": 10,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.crate_b",
+      "kind": "actual-source-mesh-collision-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/crate_b.support.json",
+      "sourceSha256": "ce2821915bbd1d77e433dfe8d65749a83feb56e94897738cd3cffd5615f34b3c",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/crate_b.glb",
+        "sha256": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db",
+        "vertices": 4588,
+        "triangles": 5536,
+        "boundsLocalENH": [
+          [
+            -0.2199999988079071,
+            -0.2463035136461258,
+            -0.00800000037997961
+          ],
+          [
+            0.2199999988079071,
+            0.2199999988079071,
+            0.3859937787055969
+          ]
+        ],
+        "decodedGeometrySha256": "f3fc3e35a6b48c52aa1cc45471487840aac3ee804552eae1fe8f2e5360147eeb"
+      },
+      "placementCount": 14,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "kind": "actual-source-mesh-collision-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+      "sourceSha256": "fc1bab60f417874af8f4e900d80440eca9a80aff7624cf7c112dca3959d9db7e",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+        "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+        "vertices": 24,
+        "triangles": 36,
+        "boundsLocalENH": [
+          [
+            -1.2000000476837158,
+            -0.10499999672174454,
+            0.07000000029802322
+          ],
+          [
+            1.2000000476837158,
+            0.05999999865889549,
+            2.3299999237060547
+          ]
+        ],
+        "decodedGeometrySha256": "7aed626a4886bd199b5ec34511138aa096dcf52446f7d65b607980138c4c5d78"
+      },
+      "placementCount": 18,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.locker",
+      "kind": "actual-source-mesh-collision-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/locker.support.json",
+      "sourceSha256": "f1199ea45ceb9afe048e15e4d2e89fe7710d39c8cc0a7c6d94a6b17db5edc10d",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/locker.glb",
+        "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5",
+        "vertices": 4837,
+        "triangles": 6112,
+        "boundsLocalENH": [
+          [
+            -0.4000000059604645,
+            -0.21100610494613647,
+            0
+          ],
+          [
+            0.40000906586647034,
+            0.168753981590271,
+            1.544319987297058
+          ]
+        ],
+        "decodedGeometrySha256": "35a9899f03732b6454de60ee2ea243556c30f77146190cbadbce449ff178d942"
+      },
+      "placementCount": 22,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.navtable",
+      "kind": "actual-source-mesh-collision-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/navtable.support.json",
+      "sourceSha256": "7d4831fa53ad25c12fd23d742d709b6d7be9cec021d02182bf803f6cbe30a608",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/navtable.glb",
+        "sha256": "a4b6fecc9cc33e796dcafa51c4ce626efd73c16508d97c0ee909be1cb033194f",
+        "vertices": 35320,
+        "triangles": 43022,
+        "boundsLocalENH": [
+          [
+            -0.8989999890327454,
+            -0.8989999890327454,
+            0
+          ],
+          [
+            0.8989999890327454,
+            1.0429998636245728,
+            0.8378838300704956
+          ]
+        ],
+        "decodedGeometrySha256": "9ed0233d67d076db66883d22bb945533176d5d4a5e9f496572d78c05adef22bc"
+      },
+      "placementCount": 8,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rack",
+      "kind": "actual-source-mesh-collision-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/rack.support.json",
+      "sourceSha256": "5393526355f647e605d9802828e9d6303b89530e0c5f26b2baa611a35093142e",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/rack.glb",
+        "sha256": "4801fecdbd04cf9011d3ce00cd8d5bb92c4ab85ab4560172f3f31bdd1bae2ccf",
+        "vertices": 18303,
+        "triangles": 8248,
+        "boundsLocalENH": [
+          [
+            -0.515999972820282,
+            0.0000209808349609375,
+            0
+          ],
+          [
+            0.4500000476837158,
+            0.46530619263648987,
+            1.7799999713897705
+          ]
+        ],
+        "decodedGeometrySha256": "3340ca3a7e86784904f0ff284b5d08896beee8f03996af6c9fe244f04db83ab5"
+      },
+      "placementCount": 10,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rear-endcap",
+      "kind": "actual-source-mesh-collision-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json",
+      "sourceSha256": "b4728f63d87c73803eb6378ac7108f3c2879ecf825c0367604b7d86cf0d7ac6e",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+        "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd",
+        "vertices": 24,
+        "triangles": 36,
+        "boundsLocalENH": [
+          [
+            -2.0999999046325684,
+            -0.07999999821186066,
+            0
+          ],
+          [
+            2.0999999046325684,
+            0.14249999821186066,
+            2.5999999046325684
+          ]
+        ],
+        "decodedGeometrySha256": "5673994a9638dd2da3ddc36f97ccfc7545f9e0d4bb066391b70f22bf343e51b2"
+      },
+      "placementCount": 18,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock0",
+      "kind": "exact-source-obstacle-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/rock0.support.json",
+      "sourceSha256": "4c055ea1ecc9e779dac95199410fc7344a84fe0d3446158b363c074d26d01efd",
+      "geometry": {
+        "uri": "/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+        "sha256": "d890055563a3f2889ed77d3ccad869ccab3187a72d3ea9b7dd7db3f0592bad5d",
+        "vertices": 1076,
+        "triangles": 1800,
+        "boundsLocalENH": [
+          [
+            -0.5,
+            -0.37134474515914917,
+            -2.654683806113667e-9
+          ],
+          [
+            0.5,
+            0.37134480476379395,
+            0.41746678948402405
+          ]
+        ],
+        "decodedGeometrySha256": "20e4c669df757cb9bfb2dc365535bf35038460e61727cb14cfb0bbe0a0a074fb"
+      },
+      "placementCount": 21,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock1",
+      "kind": "exact-source-obstacle-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/rock1.support.json",
+      "sourceSha256": "6e9676bc8897dc90c6ac277ea14bbe663b0569e4f01edd34cf4174dd280dbcc5",
+      "geometry": {
+        "uri": "/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+        "sha256": "6a514466cc33f0dcb56d3b7336c990f079721f6ed33d71f679c672d2e472e0e2",
+        "vertices": 1185,
+        "triangles": 1800,
+        "boundsLocalENH": [
+          [
+            -0.5,
+            -0.4460892975330353,
+            -7.3564496716471695e-9
+          ],
+          [
+            0.5,
+            0.44608932733535767,
+            0.5257179737091064
+          ]
+        ],
+        "decodedGeometrySha256": "781a84d509ce4a1ff40b2a6beb255c4d9a6ace47b6b76edfce4ac172eddb3df0"
+      },
+      "placementCount": 23,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock10",
+      "kind": "exact-source-obstacle-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/rock10.support.json",
+      "sourceSha256": "97ec4d229539bc00de6fe9db335c6ff1d83c8fa652086723dd86d6fc71a198ef",
+      "geometry": {
+        "uri": "/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+        "sha256": "8b3882461493daef4ecad8fe6b3b3439447bf61f6f50399d637dbf7e923b4176",
+        "vertices": 1290,
+        "triangles": 1798,
+        "boundsLocalENH": [
+          [
+            -0.5,
+            -0.07970353215932846,
+            -4.2346492978850847e-10
+          ],
+          [
+            0.5,
+            0.07970357686281204,
+            0.5131415724754333
+          ]
+        ],
+        "decodedGeometrySha256": "dd55ce6303439778cd4ae661bbf520c79a84cecd60e81a7b0da1edb81a311573"
+      },
+      "placementCount": 25,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock2",
+      "kind": "exact-source-obstacle-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/rock2.support.json",
+      "sourceSha256": "f39d5b7c83dbf780c7a3022aaa4a4af4f4cfc7a850042cad3359eca74c1d0e0a",
+      "geometry": {
+        "uri": "/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+        "sha256": "1f80b1313375dc7ee3d34b27088f8a16b0fb64829e40653b855bc53898e0f657",
+        "vertices": 1133,
+        "triangles": 1800,
+        "boundsLocalENH": [
+          [
+            -0.5,
+            -0.3851856291294098,
+            1.853972975141005e-9
+          ],
+          [
+            0.5,
+            0.3851856589317322,
+            0.3882609009742737
+          ]
+        ],
+        "decodedGeometrySha256": "115f651860df44d6e2ee1fb65d47cf09a76b95ccaf22833dadfd23fb7ce74f6a"
+      },
+      "placementCount": 28,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock3",
+      "kind": "exact-source-obstacle-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/rock3.support.json",
+      "sourceSha256": "a5b73f5ece0167c15be385c19c53a9ff7aeabe59b78bbce97900c695a27e0975",
+      "geometry": {
+        "uri": "/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+        "sha256": "ff4ac2d0bb6db36c41f0361bef2b2b5954ca77e655da11f94229f84efd1ecdc0",
+        "vertices": 1461,
+        "triangles": 1800,
+        "boundsLocalENH": [
+          [
+            -0.5,
+            -0.3722683787345886,
+            -1.717715414351062e-9
+          ],
+          [
+            0.5,
+            0.3722684979438782,
+            0.9994838833808899
+          ]
+        ],
+        "decodedGeometrySha256": "956fff33a913d3374a2174f5b8bc759f0e22139ae3fc98af1285c3c72964bec3"
+      },
+      "placementCount": 23,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock4",
+      "kind": "exact-source-obstacle-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/rock4.support.json",
+      "sourceSha256": "87c2e6bdfd29d69ef6ce5f9263d0720d893a72416acf38955af31492b723499a",
+      "geometry": {
+        "uri": "/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+        "sha256": "bd397517d2c4dc72350a28acb7b4b3b6be796c74126da045224c54297bb2347b",
+        "vertices": 1399,
+        "triangles": 1800,
+        "boundsLocalENH": [
+          [
+            -0.5,
+            -0.38871997594833374,
+            1.1929822407719115e-10
+          ],
+          [
+            0.5,
+            0.3887200355529785,
+            0.8969787359237671
+          ]
+        ],
+        "decodedGeometrySha256": "76e5393278876c7bdc680d6ab98edc35bc443d1e0458500e11322fb1c65b81e6"
+      },
+      "placementCount": 26,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock5",
+      "kind": "exact-source-obstacle-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/rock5.support.json",
+      "sourceSha256": "b36f3b7e17e337a2f9e89507351974f71356efbb17fde50227c274565f809cf3",
+      "geometry": {
+        "uri": "/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+        "sha256": "acd8be2f0902ba8ebeeeeaa039198b7ede2c23670ce3e8798bab56598aea9e90",
+        "vertices": 1626,
+        "triangles": 1800,
+        "boundsLocalENH": [
+          [
+            -0.5,
+            -0.3528820872306824,
+            -1.6539838387785721e-9
+          ],
+          [
+            0.5,
+            0.35288214683532715,
+            0.8207061886787415
+          ]
+        ],
+        "decodedGeometrySha256": "a11fdec7f603c75bc2828e78e81b275b79b7def53dc57be62959223f0eb59bd3"
+      },
+      "placementCount": 24,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock6",
+      "kind": "exact-source-obstacle-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/rock6.support.json",
+      "sourceSha256": "8c4e23c70137b1fad24b0093a4845400b53600d65e567776e7217edd2581be66",
+      "geometry": {
+        "uri": "/models/world-v4/alien/tls-rocks-v1/rock6.glb",
+        "sha256": "27cee75670af602b7ffc2cc11b0dadab39c3b28c3455f6c7a6361d96c0b7635f",
+        "vertices": 1193,
+        "triangles": 1800,
+        "boundsLocalENH": [
+          [
+            -0.5,
+            -0.36902084946632385,
+            2.041588287315932e-10
+          ],
+          [
+            0.5,
+            0.36902090907096863,
+            0.7203117609024048
+          ]
+        ],
+        "decodedGeometrySha256": "fbcd1a59f103646cb3e3e708915426ca08b28b3725130881b656960eec29d4eb"
+      },
+      "placementCount": 30,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock7",
+      "kind": "exact-source-obstacle-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/rock7.support.json",
+      "sourceSha256": "98c5c4000f618a7fad50e7d79f79ee0b5e961ab976bbe49d2b139fc3382e2823",
+      "geometry": {
+        "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+        "sha256": "b7f5a3ba2fc3282966db10f48927a0f4f41ce3c55a445bb3642221c2b061a8df",
+        "vertices": 1188,
+        "triangles": 1800,
+        "boundsLocalENH": [
+          [
+            -0.5,
+            -0.38363468647003174,
+            -1.6187922113886088e-9
+          ],
+          [
+            0.5,
+            0.3836347460746765,
+            0.8629487156867981
+          ]
+        ],
+        "decodedGeometrySha256": "891c71ef556c7a6925bc7e6c14cdffd70b1aa96fb1d6e11addbad06852e69703"
+      },
+      "placementCount": 37,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock8",
+      "kind": "exact-source-obstacle-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/rock8.support.json",
+      "sourceSha256": "ce071a38a815a700114c7dea002396a3114cf1cdbb75453774bb0e46e1fe7142",
+      "geometry": {
+        "uri": "/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+        "sha256": "96bbde2a0e915a79ecf1b44c157b75341a4bda84bf4e0ee257b09384ca711ca2",
+        "vertices": 1080,
+        "triangles": 1800,
+        "boundsLocalENH": [
+          [
+            -0.5,
+            -0.182353213429451,
+            -4.237275419427533e-9
+          ],
+          [
+            0.5,
+            0.18235324323177338,
+            0.3444836735725403
+          ]
+        ],
+        "decodedGeometrySha256": "87a8d73d8ef6284df0614a2b2539e6d29b1fd0723bd5146169d1942217d6dde6"
+      },
+      "placementCount": 33,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rock9",
+      "kind": "exact-source-obstacle-reference",
+      "source": "assets-source/world-v4/alien/shared-r2/rock9.support.json",
+      "sourceSha256": "b5a68d3a7facd697c297fc417d21a0ee4509b376a9a791fce144fea7d3c82159",
+      "geometry": {
+        "uri": "/models/world-v4/alien/tls-rocks-v1/rock9.glb",
+        "sha256": "319eda3c72eb0af9800b99136c186de85208fc65c4ab95288e1b6d9490babd6b",
+        "vertices": 1053,
+        "triangles": 1800,
+        "boundsLocalENH": [
+          [
+            -0.5,
+            -0.17365697026252747,
+            -3.658180869337002e-9
+          ],
+          [
+            0.5,
+            0.17365700006484985,
+            0.3193477690219879
+          ]
+        ],
+        "decodedGeometrySha256": "fbfdd724d3b92ad727a9518efc3e7f3e8a233366340b685f016e78c1e6a69e77"
+      },
+      "placementCount": 21,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.sky.academy.shell",
+      "kind": "exact-source-wall-triangles",
+      "source": "assets-source/world-v4/sky/academy-full-v1/shell-collision.json",
+      "sourceSha256": "5a9a28f0e3973b5cdaa53640ca3a202e34be8fbc1d1ba13aa60a4cab124bd1da",
+      "geometry": {
+        "uri": "/models/world-v4/sky/academy-full-v1/academy-shell.glb",
+        "sha256": "171903eddc69e775444e8d96e71e01d28cbae2e0675c7714f8f27911e50def9f",
+        "vertices": 186999,
+        "triangles": 129693,
+        "boundsLocalENH": [
+          [
+            -12.24555778503418,
+            -16.601097106933594,
+            0
+          ],
+          [
+            12.24555778503418,
+            16.601097106933594,
+            30.00117301940918
+          ]
+        ],
+        "decodedGeometrySha256": "6fde6d91a89b415e7d5112a883562896de93fdb8a0a93c620410ef8b23d17a2a"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "verticesENH + triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "vertices": 42912,
+        "triangles": 81976,
+        "sourceDoorQuadRemoved": true,
+        "twoSided": true
+      }
+    },
+    {
+      "assetId": "uw.sky.civic-r3.r5-clock-face",
+      "kind": "mounted visual clock face outside tower walking volume",
+      "source": "assets-source/world-v4/sky/civic-r3/r5-clock-face.support.json",
+      "sourceSha256": "b461d24a58579cde5d136dd68602ac0879d0ca85bf8e899204185f67fc5ab5a9",
+      "geometry": {
+        "uri": "/models/world-v4/sky/civic-r3/r5-clock-face-lod0.glb",
+        "sha256": "af7ec3f0fe1c6d37e63c1c5d599b0fe6808b151b513c3d837591593cebd79e19",
+        "vertices": 1272,
+        "triangles": 424,
+        "boundsLocalENH": [
+          [
+            -0.9399999976158142,
+            -6.422500133514404,
+            7.309999942779541
+          ],
+          [
+            0.9399999976158142,
+            -6.105000019073486,
+            9.1899995803833
+          ]
+        ],
+        "decodedGeometrySha256": "4aa514af2f928cc3d4e700141006250030b08e98248af0ed4d8af8a8209a06ff"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.sky.ircss.casement01",
+      "kind": "window",
+      "source": "assets-source/world-v4/sky/three-source-v1/parts/casement_01.json",
+      "sourceSha256": "96acb79e193a12b80b424cb712746cf30deb70ec8c18b6d5a5dab964b826ee84",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/parts/casement_01.glb",
+        "sha256": "0a222551d333650755245b5109425aaf98502020592974de344568c4fd70f78b",
+        "vertices": 100,
+        "triangles": 78,
+        "boundsLocalENH": [
+          [
+            -0.4053656756877899,
+            -0.1000000536441803,
+            -0.5502902269363403
+          ],
+          [
+            0.4053656756877899,
+            0.06000005081295967,
+            0.5502902865409851
+          ]
+        ],
+        "decodedGeometrySha256": "0322f202e959a4b52b73b9a48a9893dac0a5051b62f3239daf021920969e5f54"
+      },
+      "placementCount": 426,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "glassCollision": "opening rectangle at mounted plane",
+        "travel": false
+      }
+    },
+    {
+      "assetId": "uw.sky.vki.barrel",
+      "kind": "furniture",
+      "source": "assets-source/world-v4/sky/three-source-v1/props/Barrel.json",
+      "sourceSha256": "88b31a14bfa46fbf3c14074cd2f8d9f1795149b89958ac50bf3f2afad93862c3",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Barrel.glb",
+        "sha256": "7f6e096b5e40c6ca9b7f513babfe2ee853b71914c930eb0da2fbdc80e30ead35",
+        "vertices": 1266,
+        "triangles": 780,
+        "boundsLocalENH": [
+          [
+            -0.4000000059604645,
+            -0.4000000059604645,
+            0
+          ],
+          [
+            0.4000000059604645,
+            0.4000000059604645,
+            1
+          ]
+        ],
+        "decodedGeometrySha256": "f8b38be76b0345573f414c27b0bf1bb098a4c92dedc919581001f198d4b00a63"
+      },
+      "placementCount": 60,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "collision": "occupied footprint from original dwelling plan"
+      }
+    },
+    {
+      "assetId": "uw.sky.vki.bed_box",
+      "kind": "furniture",
+      "source": "assets-source/world-v4/sky/three-source-v1/props/Bed_Box.json",
+      "sourceSha256": "2fb808e9c71b986ebee24336d71c5366239de7ee4ebc171e32a28b789032e0ca",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Bed_Box.glb",
+        "sha256": "dce6e86df5e36b791ab08de92172464448bed11bac31528b772c8b278db55e88",
+        "vertices": 2212,
+        "triangles": 1068,
+        "boundsLocalENH": [
+          [
+            -1.2000000476837158,
+            -0.6000000238418579,
+            0
+          ],
+          [
+            1.2000000476837158,
+            0.6000000238418579,
+            1.8000000715255737
+          ]
+        ],
+        "decodedGeometrySha256": "4f324e97ca336794bb0ff272fb60200ad5073a6b6c98a163e61c992c7c091633"
+      },
+      "placementCount": 22,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "collision": "occupied footprint from original dwelling plan"
+      }
+    },
+    {
+      "assetId": "uw.sky.vki.chest",
+      "kind": "furniture",
+      "source": "assets-source/world-v4/sky/three-source-v1/props/Chest.json",
+      "sourceSha256": "088b1b2fee8cc4a20aca8cc407ccc862605308b6a3e8da435996bc06d9a653b5",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Chest.glb",
+        "sha256": "45eeee1210698bc5dc492c1b9bf43c08c4ddb8fa22eb0ed6cef89080c270ce95",
+        "vertices": 1640,
+        "triangles": 816,
+        "boundsLocalENH": [
+          [
+            -0.550000011920929,
+            -0.2970000207424164,
+            0
+          ],
+          [
+            0.550000011920929,
+            0.29999998211860657,
+            0.6519999504089355
+          ]
+        ],
+        "decodedGeometrySha256": "2f038c56f5260ddd96d232c1979cd13577a1973a378719b8906a0a2d7284e3e4"
+      },
+      "placementCount": 70,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "collision": "occupied footprint from original dwelling plan"
+      }
+    },
+    {
+      "assetId": "uw.sky.vki.crate",
+      "kind": "furniture",
+      "source": "assets-source/world-v4/sky/three-source-v1/props/Crate.json",
+      "sourceSha256": "1dcf3e98fd40780612e19f29c6ade65b8ce46bdd368e6bc82dd01d9c2f816afd",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Crate.glb",
+        "sha256": "676bd4151fd4bd38c17d8dd3ac87cc86e36f04b2fd77c909a7fdbd4ed461001b",
+        "vertices": 984,
+        "triangles": 452,
+        "boundsLocalENH": [
+          [
+            -0.375,
+            -0.375,
+            0
+          ],
+          [
+            0.375,
+            0.375,
+            0.7450000047683716
+          ]
+        ],
+        "decodedGeometrySha256": "688ab075b5c92a59ea6d149715e954d0c723e42382615d988b9a6a3526ab7bf3"
+      },
+      "placementCount": 60,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "collision": "occupied footprint from original dwelling plan"
+      }
+    },
+    {
+      "assetId": "uw.sky.vki.form_150",
+      "kind": "furniture",
+      "source": "assets-source/world-v4/sky/three-source-v1/props/Form_150.json",
+      "sourceSha256": "de33136344dea2d3aa6a536f5fb41ae6ab5f3bad722f9b5ceef65f39851432dc",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Form_150.glb",
+        "sha256": "ab671f697cb25556412d53ac92bc1607d1eb4b630d9dfa6421ff33101a95faa4",
+        "vertices": 480,
+        "triangles": 220,
+        "boundsLocalENH": [
+          [
+            -0.6000000238418579,
+            -0.17499999701976776,
+            0
+          ],
+          [
+            0.6000000238418579,
+            0.17499999701976776,
+            0.47999998927116394
+          ]
+        ],
+        "decodedGeometrySha256": "4dbf3903f6fd2b717ee154d0b85ab305732ffb3769075fad2c43b91a8ecb7be9"
+      },
+      "placementCount": 31,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "collision": "occupied footprint from original dwelling plan"
+      }
+    },
+    {
+      "assetId": "uw.sky.vki.table_small",
+      "kind": "furniture",
+      "source": "assets-source/world-v4/sky/three-source-v1/props/Table_Small.json",
+      "sourceSha256": "709ae57e6450478a29baf224dd52c025c8d7200f2143e7e0246882f96d8bc323",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/props/SM_VKI_Prop_Table_Small.glb",
+        "sha256": "00ac9a693837ae60874b7b0ceabaf7e2ec1121a24b86cd050571b56c695fee8a",
+        "vertices": 1248,
+        "triangles": 572,
+        "boundsLocalENH": [
+          [
+            -0.550000011920929,
+            -0.375,
+            0
+          ],
+          [
+            0.550000011920929,
+            0.375,
+            0.7800000309944153
+          ]
+        ],
+        "decodedGeometrySha256": "bad4bb065d55a4f06d4edd6b8e1374bcb327f3ffb651fc8e1c1c0efaf181d65b"
+      },
+      "placementCount": 52,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "collision": "occupied footprint from original dwelling plan"
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.aft-pressure-leaf",
+      "kind": "source-local exact mesh reference",
+      "source": "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json",
+      "sourceSha256": "e9d214fccdbacb93346e8e8a5c5b64a98fb226469e45df83e1a5b032da432f80",
+      "geometry": {
+        "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+        "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2",
+        "vertices": 5135,
+        "triangles": 2684,
+        "boundsLocalENH": [
+          [
+            0,
+            -0.1150001734495163,
+            0.1549999713897705
+          ],
+          [
+            1.7000000476837158,
+            0.07749994285404682,
+            2.1700000762939453
+          ]
+        ],
+        "decodedGeometrySha256": "b0ae87d1ef2d889c6971e76283db07e7170b229925894ec93038590d2eb218bf"
+      },
+      "placementCount": 4,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.escort-hull",
+      "kind": "actual exterior mesh collision candidate",
+      "source": "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
+      "sourceSha256": "c79c23f86d594dee0dae312d2d5bf6a2328bf0945dc32ba71787ce888fcd5c21",
+      "geometry": {
+        "uri": "/models/world-v4/space/fleet-r3/escort-hull-lod0.glb",
+        "sha256": "b161d026d9e23533dba630e54988d69f36d0aa5f1f38c07d52f75a1526b997d3",
+        "vertices": 9203,
+        "triangles": 11098,
+        "boundsLocalENH": [
+          [
+            -10.199999809265137,
+            -11.423999786376953,
+            -1.5800000429153442
+          ],
+          [
+            10.199999809265137,
+            9.921378135681152,
+            3.259999990463257
+          ]
+        ],
+        "decodedGeometrySha256": "6c700fb7dbe6a36ecf92b7daca4a9dab16a861e7715f3ef5fce96c5389aec5f3"
+      },
+      "placementCount": 4,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "protectedCabinLocalENH": [
+          [
+            -2.2,
+            -10.24,
+            0
+          ],
+          [
+            2.2,
+            7.66,
+            2.65
+          ]
+        ],
+        "pressureSeal": "not certified",
+        "damageZones": [
+          "nose",
+          "pressure-shell",
+          "left-engine",
+          "right-engine"
+        ]
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.escort-r4-engines",
+      "kind": "actual external nozzle-bank geometry reference",
+      "source": "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json",
+      "sourceSha256": "0bfb797ad689989adf4108fad85fd14f5dd7e55b7ff0f5b108ada76d6c5974b3",
+      "geometry": {
+        "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb",
+        "sha256": "0c376c581be329bcafbde612e5d2f02ad32b9fb9cf4357de77cfa9ff4fcb6071",
+        "vertices": 3168,
+        "triangles": 1056,
+        "boundsLocalENH": [
+          [
+            -4.993000030517578,
+            -6.769999980926514,
+            0.15700000524520874
+          ],
+          [
+            4.993000030517578,
+            -3.569999933242798,
+            3.062000036239624
+          ]
+        ],
+        "decodedGeometrySha256": "74a24e6810e835f75465756af22f191c9715566fd3de48ec7ad89503f9a79a3c"
+      },
+      "placementCount": 4,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "damageZones": [
+          {
+            "id": "engine-0",
+            "boundsLocalENH": [
+              [
+                -4.970000000000001,
+                -6.77,
+                0.18000000000000016
+              ],
+              [
+                -3.0900000000000003,
+                -3.7,
+                2.06
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-1",
+            "boundsLocalENH": [
+              [
+                3.0900000000000003,
+                -6.77,
+                0.18000000000000016
+              ],
+              [
+                4.970000000000001,
+                -3.7,
+                2.06
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-2",
+            "boundsLocalENH": [
+              [
+                -4.59,
+                -6.640000000000001,
+                1.9
+              ],
+              [
+                -3.47,
+                -3.5700000000000003,
+                3.02
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-3",
+            "boundsLocalENH": [
+              [
+                3.47,
+                -6.640000000000001,
+                1.9
+              ],
+              [
+                4.59,
+                -3.5700000000000003,
+                3.02
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.expedition-hull",
+      "kind": "actual exterior mesh collision candidate",
+      "source": "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+      "sourceSha256": "8057c9f37b8ad7ee5d9b3da72f3cd4f80af357407495933e7777481f194d2f93",
+      "geometry": {
+        "uri": "/models/world-v4/space/fleet-r3/expedition-hull-lod0.glb",
+        "sha256": "77dbe36e415e0f2ab9825645006a753613620d1fc4d01de13f28ca0684f29943",
+        "vertices": 9203,
+        "triangles": 11098,
+        "boundsLocalENH": [
+          [
+            -9.199999809265137,
+            -17.328001022338867,
+            -2.192000150680542
+          ],
+          [
+            9.199999809265137,
+            12.80665111541748,
+            3.259999990463257
+          ]
+        ],
+        "decodedGeometrySha256": "619c23b2cffadb05b9999dffbda9b205ad83d226676e2d30b1da4a7d247ab715"
+      },
+      "placementCount": 4,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "protectedCabinLocalENH": [
+          [
+            -2.2,
+            -10.24,
+            0
+          ],
+          [
+            2.2,
+            7.66,
+            2.65
+          ]
+        ],
+        "pressureSeal": "not certified",
+        "damageZones": [
+          "nose",
+          "pressure-shell",
+          "left-engine",
+          "right-engine"
+        ]
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.expedition-r4-engines",
+      "kind": "actual external nozzle-bank geometry reference",
+      "source": "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json",
+      "sourceSha256": "aa89856fe8a8ca3f3226ca61b07858f47ad3127c9d891e26519d581de62d28dc",
+      "geometry": {
+        "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb",
+        "sha256": "2297ca6abe240d343cb866373ad16e103b44701c20c2b9aa9dcf92fcfa5a0e12",
+        "vertices": 1584,
+        "triangles": 528,
+        "boundsLocalENH": [
+          [
+            -5.293000221252441,
+            -6.769999980926514,
+            0.15700000524520874
+          ],
+          [
+            5.293000221252441,
+            -3.700000047683716,
+            2.0829999446868896
+          ]
+        ],
+        "decodedGeometrySha256": "2d1e1a93ee386cc901fb2beb56f905b8c4c623d819697c9c2fb3e089e46d390a"
+      },
+      "placementCount": 4,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "damageZones": [
+          {
+            "id": "engine-0",
+            "boundsLocalENH": [
+              [
+                -5.27,
+                -6.77,
+                0.18000000000000016
+              ],
+              [
+                -3.39,
+                -3.7,
+                2.06
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-1",
+            "boundsLocalENH": [
+              [
+                3.39,
+                -6.77,
+                0.18000000000000016
+              ],
+              [
+                5.27,
+                -3.7,
+                2.06
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.interceptor-hull",
+      "kind": "actual exterior mesh collision candidate",
+      "source": "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json",
+      "sourceSha256": "d2f40526c1fb11c98a1dc847b840e4013b9fecd631e55a4926ce8086bf6406c6",
+      "geometry": {
+        "uri": "/models/world-v4/space/fleet-r3/interceptor-hull-lod0.glb",
+        "sha256": "22518406d1a942503d75c4a7d2c48099b6b24811fb8fed7fd7404140f48e00d0",
+        "vertices": 9203,
+        "triangles": 11098,
+        "boundsLocalENH": [
+          [
+            -8,
+            -9.064000129699707,
+            -1.1720000505447388
+          ],
+          [
+            8,
+            6.003325462341309,
+            3.259999990463257
+          ]
+        ],
+        "decodedGeometrySha256": "cad5053cf75d98d4bf4f3c6a6d63bc15fc9d5498e8d222b0f3b7e2c3c6270e58"
+      },
+      "placementCount": 4,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "protectedCabinLocalENH": [
+          [
+            -2.2,
+            -10.24,
+            0
+          ],
+          [
+            2.2,
+            7.66,
+            2.65
+          ]
+        ],
+        "pressureSeal": "not certified",
+        "damageZones": [
+          "nose",
+          "pressure-shell",
+          "left-engine",
+          "right-engine"
+        ]
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.interceptor-r4-engines",
+      "kind": "actual external nozzle-bank geometry reference",
+      "source": "assets-source/world-v4/space/fleet-r3/interceptor-r4-engines.support.json",
+      "sourceSha256": "d843f5edb1d4749bbb7260cc09164960de0ed4ff20daa95a650f4d504632a708",
+      "geometry": {
+        "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod0.glb",
+        "sha256": "d4ccd1227d1744e6aec841acd096f2f352bdde1de67cc2f5297943a7170c2807",
+        "vertices": 1584,
+        "triangles": 528,
+        "boundsLocalENH": [
+          [
+            -4.460000038146973,
+            -6.769999980926514,
+            0.28999999165534973
+          ],
+          [
+            4.460000038146973,
+            -3.700000047683716,
+            1.9500000476837158
+          ]
+        ],
+        "decodedGeometrySha256": "5504a29f6f45e77c5c9a03873a6eea99ecd861a659323bb6d00c9048a014d679"
+      },
+      "placementCount": 4,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "damageZones": [
+          {
+            "id": "engine-0",
+            "boundsLocalENH": [
+              [
+                -4.43,
+                -6.77,
+                0.32000000000000006
+              ],
+              [
+                -2.83,
+                -3.7,
+                1.9200000000000002
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-1",
+            "boundsLocalENH": [
+              [
+                2.83,
+                -6.77,
+                0.32000000000000006
+              ],
+              [
+                4.43,
+                -3.7,
+                1.9200000000000002
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.r5-close-nav-beacon",
+      "kind": "actual exterior navigation marker; visual candidate only",
+      "source": "assets-source/world-v4/space/fleet-r3/r5-close-nav-beacon.support.json",
+      "sourceSha256": "afbb16a1e002218caf62846898f51e804d54ce431bd0ec962b62f23735818648",
+      "geometry": {
+        "uri": "/models/world-v4/space/fleet-r3/r5-close-nav-beacon-lod0.glb",
+        "sha256": "a03f7fdfd4ea7c3eedc5f73b8e9f4a655c046f3ca9bb284d0508a5c068b0194e",
+        "vertices": 112,
+        "triangles": 168,
+        "boundsLocalENH": [
+          [
+            -1.774999976158142,
+            -0.8500000238418579,
+            -1.8460454940795898
+          ],
+          [
+            1.774999976158142,
+            0.8500000238418579,
+            1.909999966621399
+          ]
+        ],
+        "decodedGeometrySha256": "69f04f7e868b8cd20c36d4e67bf9b1354afc75f836579d6b307e7d4622cd8895"
+      },
+      "placementCount": 6,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable"
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.transport-engineering-hull",
+      "kind": "actual exterior mesh collision candidate",
+      "source": "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+      "sourceSha256": "7dfc596d8fcd22bb55f791754a7589ffbe522e3ab0176ad80e3852a75e02593f",
+      "geometry": {
+        "uri": "/models/world-v4/space/fleet-r3/transport-engineering-hull-lod0.glb",
+        "sha256": "da15d09c3d3aa6b129e82621fc7f5ad8f0f596907167bac713acc28e291d553f",
+        "vertices": 9235,
+        "triangles": 11146,
+        "boundsLocalENH": [
+          [
+            -12.549999237060547,
+            -14.553999900817871,
+            -1.9880000352859497
+          ],
+          [
+            12.549999237060547,
+            9.930403709411621,
+            3.259999990463257
+          ]
+        ],
+        "decodedGeometrySha256": "b6e602896a207161574065a2e3ec25e6d7ee509c36a9bff1fcda7027bfce1cec"
+      },
+      "placementCount": 4,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "protectedCabinLocalENH": [
+          [
+            -2.2,
+            -10.24,
+            0
+          ],
+          [
+            2.2,
+            7.66,
+            2.65
+          ]
+        ],
+        "pressureSeal": "not certified",
+        "damageZones": [
+          "nose",
+          "pressure-shell",
+          "left-engine",
+          "right-engine"
+        ]
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+      "kind": "actual external nozzle-bank geometry reference",
+      "source": "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json",
+      "sourceSha256": "b3cc5ffa2e854638c7a856c0e8c65c9f4aee8cbe97d863d9acd88c135395d1fe",
+      "geometry": {
+        "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb",
+        "sha256": "1f2e313c594ee56de706b830f7af1c20b6c709fa1ba21c945f90827b06c9db8b",
+        "vertices": 3168,
+        "triangles": 1056,
+        "boundsLocalENH": [
+          [
+            -5.942999839782715,
+            -6.769999980926514,
+            0.15700000524520874
+          ],
+          [
+            5.942999839782715,
+            -3.569999933242798,
+            3.062000036239624
+          ]
+        ],
+        "decodedGeometrySha256": "43e8f5e1246f0bde94ba8ffe4690444af6c33936a2a7842c13f63e255e9a57fa"
+      },
+      "placementCount": 4,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "damageZones": [
+          {
+            "id": "engine-0",
+            "boundsLocalENH": [
+              [
+                -5.92,
+                -6.77,
+                0.18000000000000016
+              ],
+              [
+                -4.039999999999999,
+                -3.7,
+                2.06
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-1",
+            "boundsLocalENH": [
+              [
+                4.039999999999999,
+                -6.77,
+                0.18000000000000016
+              ],
+              [
+                5.92,
+                -3.7,
+                2.06
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-2",
+            "boundsLocalENH": [
+              [
+                -5.539999999999999,
+                -6.640000000000001,
+                1.9
+              ],
+              [
+                -4.42,
+                -3.5700000000000003,
+                3.02
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          },
+          {
+            "id": "engine-3",
+            "boundsLocalENH": [
+              [
+                4.42,
+                -6.640000000000001,
+                1.9
+              ],
+              [
+                5.539999999999999,
+                -3.5700000000000003,
+                3.02
+              ]
+            ],
+            "visualAsset": "separate engine bank, not independently destructible at present"
+          }
+        ]
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-bunk-reserve",
+      "kind": "actual flush mounted overhead department sign",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-bunk-reserve.support.json",
+      "sourceSha256": "5539275d721ae241b1b8f8bee60bd2d048f0953f59ee840216b99e508d6294ab",
+      "geometry": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-bunk-reserve.glb",
+        "sha256": "f26d84e1c90e1c35e4b4529024d8fb86c41375c8976fb902bec868234d85587a",
+        "vertices": 24,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            -1.4299999475479126,
+            -0.04500000178813934,
+            -0.23999999463558197
+          ],
+          [
+            1.4299999475479126,
+            0.04500000178813934,
+            0.23999999463558197
+          ]
+        ],
+        "decodedGeometrySha256": "56082cb0259a0dabb7d9b21f6e406000bb4f7b86c279c0be7fea52b33694f638"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "clearanceBelowMetres": 2.7
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-cargo-sorting",
+      "kind": "actual flush mounted overhead department sign",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.support.json",
+      "sourceSha256": "366fe53a8ac6367dea4432929f5b9ea2c77df9fcb041298683f6251378fedf90",
+      "geometry": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.glb",
+        "sha256": "550fcc14c9ced0f7c27fe7804bb572db7978c726b87fc9bf93c1c7255b9bc2f5",
+        "vertices": 24,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            -1.4299999475479126,
+            -0.04500000178813934,
+            -0.23999999463558197
+          ],
+          [
+            1.4299999475479126,
+            0.04500000178813934,
+            0.23999999463558197
+          ]
+        ],
+        "decodedGeometrySha256": "56082cb0259a0dabb7d9b21f6e406000bb4f7b86c279c0be7fea52b33694f638"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "clearanceBelowMetres": 2.7
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-charts-archive",
+      "kind": "actual flush mounted overhead department sign",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-charts-archive.support.json",
+      "sourceSha256": "3d77ef6a0ec9048930816117bc335eade009c2cd444c90f1189cfec71a6a2fd7",
+      "geometry": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-charts-archive.glb",
+        "sha256": "245bee2fc3f5c7629561a591134d7b5b1aba301d223826616eb6010d289b1724",
+        "vertices": 24,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            -1.4299999475479126,
+            -0.04500000178813934,
+            -0.23999999463558197
+          ],
+          [
+            1.4299999475479126,
+            0.04500000178813934,
+            0.23999999463558197
+          ]
+        ],
+        "decodedGeometrySha256": "56082cb0259a0dabb7d9b21f6e406000bb4f7b86c279c0be7fea52b33694f638"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "clearanceBelowMetres": 2.7
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-comms-backup",
+      "kind": "actual flush mounted overhead department sign",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-comms-backup.support.json",
+      "sourceSha256": "eb1394ae8a6928267e61de0880e3c5c7a8fb8c303da4707f33abe4f52afcdf6f",
+      "geometry": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-comms-backup.glb",
+        "sha256": "87bb00b5df5cf1ce73eeea2cb6ee283878f2d944224633181fb6d2ac9c71b46c",
+        "vertices": 24,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            -1.4299999475479126,
+            -0.04500000178813934,
+            -0.23999999463558197
+          ],
+          [
+            1.4299999475479126,
+            0.04500000178813934,
+            0.23999999463558197
+          ]
+        ],
+        "decodedGeometrySha256": "56082cb0259a0dabb7d9b21f6e406000bb4f7b86c279c0be7fea52b33694f638"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "clearanceBelowMetres": 2.7
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-engine-reserve",
+      "kind": "actual flush mounted overhead department sign",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.support.json",
+      "sourceSha256": "7155a5efbbd6cfb4d15b7cb7dedf4a42fcb70a36a53db1c14dc757c2dbdce29e",
+      "geometry": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.glb",
+        "sha256": "b372648a5b6f4eb590eb0c2bebea20947947063eb5ecc06564a99ff30835e79c",
+        "vertices": 24,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            -1.4299999475479126,
+            -0.04500000178813934,
+            -0.23999999463558197
+          ],
+          [
+            1.4299999475479126,
+            0.04500000178813934,
+            0.23999999463558197
+          ]
+        ],
+        "decodedGeometrySha256": "56082cb0259a0dabb7d9b21f6e406000bb4f7b86c279c0be7fea52b33694f638"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "clearanceBelowMetres": 2.7
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-expedition-outfit",
+      "kind": "actual flush mounted overhead department sign",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.support.json",
+      "sourceSha256": "671ee151cbcb0e4069e714d131cb4c54799952b118397aee13cb16f460a53f3f",
+      "geometry": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.glb",
+        "sha256": "a5c36cd384bb68fb716d90f33afbb9d85d9129483e9faeb362e116484d86b5dd",
+        "vertices": 24,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            -1.4299999475479126,
+            -0.04500000178813934,
+            -0.23999999463558197
+          ],
+          [
+            1.4299999475479126,
+            0.04500000178813934,
+            0.23999999463558197
+          ]
+        ],
+        "decodedGeometrySha256": "56082cb0259a0dabb7d9b21f6e406000bb4f7b86c279c0be7fea52b33694f638"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "clearanceBelowMetres": 2.7
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-galley-supply",
+      "kind": "actual flush mounted overhead department sign",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-galley-supply.support.json",
+      "sourceSha256": "ae00a5652256084a017c63e96ca8250032faa7269a73f481fbb1a99e27cdb7b0",
+      "geometry": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-galley-supply.glb",
+        "sha256": "a4027dd283d3825cd6df1a174c97ec53351edee6516fe70d2b9c9ac5870678b4",
+        "vertices": 24,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            -1.4299999475479126,
+            -0.04500000178813934,
+            -0.23999999463558197
+          ],
+          [
+            1.4299999475479126,
+            0.04500000178813934,
+            0.23999999463558197
+          ]
+        ],
+        "decodedGeometrySha256": "56082cb0259a0dabb7d9b21f6e406000bb4f7b86c279c0be7fea52b33694f638"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "clearanceBelowMetres": 2.7
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-hydro-samples",
+      "kind": "actual flush mounted overhead department sign",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-hydro-samples.support.json",
+      "sourceSha256": "dc5c1c93f00c22ad8d0f22a255782d10dd5497f37304fa852544d1bbf38edbf6",
+      "geometry": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-hydro-samples.glb",
+        "sha256": "74155b0d0ff5c0297a5a33a3e08404489a06bb9db5217026f160f4b3ccc3c7fd",
+        "vertices": 24,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            -1.4299999475479126,
+            -0.04500000178813934,
+            -0.23999999463558197
+          ],
+          [
+            1.4299999475479126,
+            0.04500000178813934,
+            0.23999999463558197
+          ]
+        ],
+        "decodedGeometrySha256": "56082cb0259a0dabb7d9b21f6e406000bb4f7b86c279c0be7fea52b33694f638"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "clearanceBelowMetres": 2.7
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-medical-reserve",
+      "kind": "actual flush mounted overhead department sign",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-medical-reserve.support.json",
+      "sourceSha256": "43e0fd517f22d569293537d4f457a53bc7c4f30054ef81d9272756cd1a9e95b9",
+      "geometry": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-medical-reserve.glb",
+        "sha256": "ca84b9a0c0179d38cc22605da0ecf8be030aed9485bbe815ace7c0b3949b351c",
+        "vertices": 24,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            -1.4299999475479126,
+            -0.04500000178813934,
+            -0.23999999463558197
+          ],
+          [
+            1.4299999475479126,
+            0.04500000178813934,
+            0.23999999463558197
+          ]
+        ],
+        "decodedGeometrySha256": "56082cb0259a0dabb7d9b21f6e406000bb4f7b86c279c0be7fea52b33694f638"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "clearanceBelowMetres": 2.7
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-nav-backup",
+      "kind": "actual flush mounted overhead department sign",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-nav-backup.support.json",
+      "sourceSha256": "294beae7ef87735aba77c450a550739ea0b3eb38e823c525958b9c7b59625332",
+      "geometry": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-nav-backup.glb",
+        "sha256": "a1bb9425e01d9a4e8614ec5e4bad5a9a349df3ea662d0774617831aec9a83c34",
+        "vertices": 24,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            -1.4299999475479126,
+            -0.04500000178813934,
+            -0.23999999463558197
+          ],
+          [
+            1.4299999475479126,
+            0.04500000178813934,
+            0.23999999463558197
+          ]
+        ],
+        "decodedGeometrySha256": "56082cb0259a0dabb7d9b21f6e406000bb4f7b86c279c0be7fea52b33694f638"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "clearanceBelowMetres": 2.7
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-observation-lab",
+      "kind": "actual flush mounted overhead department sign",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-observation-lab.support.json",
+      "sourceSha256": "203e6090bb85bed1852e70203fea4089b772148001c122b9b5a7593bf42e13f1",
+      "geometry": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-observation-lab.glb",
+        "sha256": "cac207f2eee60bb77b06fcb63efdf4ad18920f47422ac1b0feec75db3861e7ed",
+        "vertices": 24,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            -1.4299999475479126,
+            -0.04500000178813934,
+            -0.23999999463558197
+          ],
+          [
+            1.4299999475479126,
+            0.04500000178813934,
+            0.23999999463558197
+          ]
+        ],
+        "decodedGeometrySha256": "56082cb0259a0dabb7d9b21f6e406000bb4f7b86c279c0be7fea52b33694f638"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "clearanceBelowMetres": 2.7
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-repair-tools",
+      "kind": "actual flush mounted overhead department sign",
+      "source": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.support.json",
+      "sourceSha256": "a13b21c515ed11647481e9f7180b004c7848b822a9670119a60a68caf52e28ce",
+      "geometry": {
+        "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.glb",
+        "sha256": "fb5c15cdd2a4c1a8dba88bc2d873b23e400c24279afb84b1ee285e3e45fab03d",
+        "vertices": 24,
+        "triangles": 12,
+        "boundsLocalENH": [
+          [
+            -1.4299999475479126,
+            -0.04500000178813934,
+            -0.23999999463558197
+          ],
+          [
+            1.4299999475479126,
+            0.04500000178813934,
+            0.23999999463558197
+          ]
+        ],
+        "decodedGeometrySha256": "56082cb0259a0dabb7d9b21f6e406000bb4f7b86c279c0be7fea52b33694f638"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "obstacleInput": {
+        "field": "geometry.uri decoded full triangles",
+        "support": false,
+        "rule": "two-sided exact source triangle or reviewed convex mesh blocker; no visual AABB, never register as walkable",
+        "clearanceBelowMetres": 2.7
+      }
+    }
+  ],
+  "scope": "verified exact source geometry references + payload selectors; not a physical runtime acceptance. Original source assets are not copied or mutated.",
+  "range": [
+    0,
+    50
+  ],
+  "categoryTotal": 50
+}

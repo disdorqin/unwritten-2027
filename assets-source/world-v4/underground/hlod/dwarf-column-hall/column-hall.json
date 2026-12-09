@@ -1,0 +1,51 @@
+{
+  "primitivesBefore": 98,
+  "primitivesAfter": 11,
+  "triangles": 20456,
+  "bytes": 2650592,
+  "sha256": "5b06555dc350e33cc1180ca6baf200944b1975a32c55ff5c6686a849d05af94e",
+  "boundsRender": [
+    [
+      14.399999618530273,
+      -0.6400001645088196,
+      -21.78175926208496
+    ],
+    [
+      33.781761169433594,
+      6.760000228881836,
+      -7.018239974975586
+    ]
+  ],
+  "scene": "dwarf-column-hall",
+  "region": "column-hall",
+  "dependencyHash": "789e708efdd5f202adce7781f3c5ef2d9cf587470ed3fd258b6da04ce33477d5",
+  "uri": "/models/world-v4/underground/hlod/dwarf-column-hall/column-hall.glb",
+  "replaces": [
+    "uw.c.native-fusion.dwarf-column-hall.shell.column-hall.i00",
+    "uw.c.native-fusion.dwarf-column-hall.native.000",
+    "uw.c.native-fusion.dwarf-column-hall.native.001",
+    "uw.c.native-fusion.dwarf-column-hall.native.002",
+    "uw.c.native-fusion.dwarf-column-hall.native.003",
+    "uw.c.native-fusion.dwarf-column-hall.native.004",
+    "uw.c.native-fusion.dwarf-column-hall.native.005",
+    "uw.c.native-fusion.dwarf-column-hall.native.012",
+    "uw.c.native-fusion.dwarf-column-hall.native.013",
+    "uw.c.native-fusion.dwarf-column-hall.native.014",
+    "uw.c.native-fusion.dwarf-column-hall.native.015",
+    "uw.c.native-fusion.dwarf-column-hall.native.016",
+    "uw.c.native-fusion.dwarf-column-hall.native.017",
+    "uw.c.native-fusion.dwarf-column-hall.native.018",
+    "uw.c.native-fusion.dwarf-column-hall.native.019",
+    "uw.c.native-fusion.dwarf-column-hall.native.020",
+    "uw.c.native-fusion.dwarf-column-hall.native.021",
+    "uw.c.native-fusion.dwarf-column-hall.native.025",
+    "uw.c.native-fusion.dwarf-column-hall.native.029",
+    "uw.c.native-fusion.dwarf-column-hall.native.031",
+    "uw.c.native-fusion.dwarf-column-hall.native.033",
+    "uw.c.native-fusion.dwarf-column-hall.native.034",
+    "uw.c.native-fusion.dwarf-column-hall.native.035"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

@@ -1,0 +1,205 @@
+{
+  "service": {
+    "id": "service",
+    "translationENH": [
+      256,
+      344,
+      0
+    ],
+    "yawRadians": 1.5707963267948966,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "controls": [
+      {
+        "localENH": [
+          -24,
+          0,
+          -6
+        ],
+        "worldENH": [
+          256.0,
+          320.0,
+          -6.0
+        ]
+      },
+      {
+        "localENH": [
+          0,
+          4,
+          0
+        ],
+        "worldENH": [
+          252.0,
+          344.0,
+          0.0
+        ]
+      },
+      {
+        "localENH": [
+          78,
+          0,
+          -6
+        ],
+        "worldENH": [
+          256.0,
+          422.0,
+          -6.0
+        ]
+      }
+    ],
+    "space": "local ENH, metres; transform exactly once"
+  },
+  "tremor": {
+    "id": "tremor",
+    "translationENH": [
+      425,
+      320,
+      0
+    ],
+    "yawRadians": 0,
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "controls": [
+      {
+        "localENH": [
+          -18.5,
+          -10,
+          0
+        ],
+        "worldENH": [
+          406.5,
+          310.0,
+          0.0
+        ]
+      },
+      {
+        "localENH": [
+          0,
+          -10,
+          0
+        ],
+        "worldENH": [
+          425,
+          310,
+          0
+        ]
+      },
+      {
+        "localENH": [
+          39,
+          -35,
+          0.68
+        ],
+        "worldENH": [
+          464.0,
+          285.0,
+          0.68
+        ]
+      }
+    ],
+    "space": "local ENH, metres; transform exactly once"
+  },
+  "canonical": {
+    "centerENH": [
+      256,
+      256,
+      0
+    ],
+    "decks": [
+      -6,
+      0,
+      6
+    ],
+    "outerRadius": 40,
+    "sealedLowerNorthENH": [
+      256,
+      296,
+      -6
+    ],
+    "originalFiveCabinsUnchanged": true,
+    "actualOldBoundsENH": {
+      "min": [
+        201.92,
+        203.76,
+        -6.16
+      ],
+      "max": [
+        350.08,
+        302.645,
+        9.76
+      ]
+    },
+    "oldPortsENH": {
+      "docking": [
+        256,
+        294,
+        0
+      ],
+      "bridge": [
+        256,
+        294,
+        6
+      ],
+      "broadcast": [
+        218,
+        256,
+        0
+      ],
+      "captain": [
+        294,
+        256,
+        6
+      ],
+      "reactor": [
+        256,
+        218,
+        -6
+      ]
+    },
+    "oldGatePermissionsUnchanged": true
+  },
+  "endpoints": [
+    {
+      "id": "canonical",
+      "newCapWorldENH": [
+        256.0,
+        296.8,
+        -6.0
+      ],
+      "oldSealedWallWorldENH": [
+        256,
+        296,
+        -6
+      ],
+      "status": "sealed; old bulkhead and support untouched, replacement requires approval"
+    },
+    {
+      "id": "tremor",
+      "newCapWorldENH": [
+        393.0,
+        310.0,
+        0.0
+      ],
+      "originalInnerAirlockWorldENH": [
+        406.5,
+        310.0,
+        0.0
+      ],
+      "originalVisibleWestWallWorldENH": [
+        399.125,
+        310.0,
+        0.0
+      ],
+      "status": "sealed, no original brush/geometry removal; existing source airlock remains separate"
+    }
+  ],
+  "candidateBoundsDelta": "source visual extent may exceed existing 512m E and old minH -8; no registry change; review actual bounds before install",
+  "rejectedHangar": "all original R3 failed parts remain excluded; use the connected new port only after approval",
+  "pressure": "two independently closed vestibule leaves; distal caps fixed and non-traversable. No pressure simulation, EVA, transfer or new permission."
+}

@@ -1,0 +1,520 @@
+{
+  "rows": [
+    {
+      "site": "candidate-x01",
+      "nonTerrainPlacements": 61,
+      "nonTerrainTriangles": 249744,
+      "authoredTerrainTiles": 64,
+      "conservativeBoxENH": {
+        "min": [
+          509.700094291466,
+          255.4254949296078,
+          22.53626206190132
+        ],
+        "max": [
+          1039.4885285103956,
+          256.6032469232663,
+          70.93564872555127
+        ]
+      },
+      "nonTerrainTriangleOverlap": [],
+      "namedWaterSources": [],
+      "minRadialHeightM": 3387.792236393376,
+      "aboveNominalSphereAtSamples": true,
+      "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+      "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+      "mountAllowed": false,
+      "candidateOnly": true,
+      "scope": "actual selected GLBs do not intersect ring pedestrian bounding box; chart-to-POI connection and runtime water/authority remain separate"
+    },
+    {
+      "site": "candidate-x02",
+      "nonTerrainPlacements": 62,
+      "nonTerrainTriangles": 249680,
+      "authoredTerrainTiles": 64,
+      "conservativeBoxENH": {
+        "min": [
+          509.70011434694953,
+          255.4102443862584,
+          17.53210537547705
+        ],
+        "max": [
+          1031.1442983731274,
+          256.5793014438534,
+          43.16636033951612
+        ]
+      },
+      "nonTerrainTriangleOverlap": [],
+      "namedWaterSources": [],
+      "minRadialHeightM": 2985.3403327178094,
+      "aboveNominalSphereAtSamples": true,
+      "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+      "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5",
+      "mountAllowed": false,
+      "candidateOnly": true,
+      "scope": "actual selected GLBs do not intersect ring pedestrian bounding box; chart-to-POI connection and runtime water/authority remain separate"
+    },
+    {
+      "site": "candidate-x03",
+      "nonTerrainPlacements": 63,
+      "nonTerrainTriangles": 535964,
+      "authoredTerrainTiles": 64,
+      "conservativeBoxENH": {
+        "min": [
+          509.6996968858019,
+          255.41544980748648,
+          -7.712597887763813
+        ],
+        "max": [
+          1036.2529486323565,
+          256.5862909999748,
+          22.608529845608462
+        ]
+      },
+      "nonTerrainTriangleOverlap": [],
+      "namedWaterSources": [
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:facility-0-hab_bay",
+          "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+          "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:facility-1-hab_bay",
+          "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+          "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:facility-10-rear-endcap",
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+          "sha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:facility-11-navtable",
+          "uri": "/models/world-v4/space/tls-v1/navtable.glb",
+          "sha256": "a4b6fecc9cc33e796dcafa51c4ce626efd73c16508d97c0ee909be1cb033194f",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:facility-12-locker",
+          "uri": "/models/world-v4/space/tls-v1/locker.glb",
+          "sha256": "61bc4b55021b7ec361d664265f77246d096827cecb8c928a67a681f8ad1e03e5",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:facility-13-crate_b",
+          "uri": "/models/world-v4/space/tls-v1/crate_b.glb",
+          "sha256": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:facility-14-entry-leaf",
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+          "sha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:facility-2-hab_bay",
+          "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+          "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:facility-3-hab_bay",
+          "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+          "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:facility-4-hab_bay",
+          "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+          "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:facility-5-hab_bay",
+          "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+          "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:facility-6-hab_bay",
+          "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+          "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:facility-7-hab_bay",
+          "uri": "/models/world-v4/space/tls-v1/hab_bay.glb",
+          "sha256": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:facility-8-entry-frame",
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+          "sha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:facility-9-entry-landing",
+          "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+          "sha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:greenhouse-conservatory-body",
+          "uri": "/models/world-v4/sky/ecology-v1/conservatory-body.glb",
+          "sha256": "53f90c9d703440da66a894b130efd19988d548f9de71b0c635150a1ab94a1d3a",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:greenhouse-conservatory-glass",
+          "uri": "/models/world-v4/sky/ecology-v1/conservatory-glass.glb",
+          "sha256": "75f36bfb0736265491668a212f06addbadf27567c4bb4e1562e4f3be9e5a1816",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:grove-0",
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod0.glb",
+          "sha256": "c1fdbcb67aa7325c3f13f4114915028ea7e4ebfe3d2e3392c0fa065be20a8644",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:grove-1",
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb",
+          "sha256": "842e2b8e2d543d666544a8184e37ef89728972b52a7fa05e9d500b22efae8f94",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:grove-2",
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod0.glb",
+          "sha256": "c1fdbcb67aa7325c3f13f4114915028ea7e4ebfe3d2e3392c0fa065be20a8644",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:grove-3",
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb",
+          "sha256": "842e2b8e2d543d666544a8184e37ef89728972b52a7fa05e9d500b22efae8f94",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:grove-4",
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod0.glb",
+          "sha256": "c1fdbcb67aa7325c3f13f4114915028ea7e4ebfe3d2e3392c0fa065be20a8644",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:grove-5",
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb",
+          "sha256": "842e2b8e2d543d666544a8184e37ef89728972b52a7fa05e9d500b22efae8f94",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:grove-6",
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod0.glb",
+          "sha256": "c1fdbcb67aa7325c3f13f4114915028ea7e4ebfe3d2e3392c0fa065be20a8644",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:grove-7",
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb",
+          "sha256": "842e2b8e2d543d666544a8184e37ef89728972b52a7fa05e9d500b22efae8f94",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:grove-8",
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod0.glb",
+          "sha256": "c1fdbcb67aa7325c3f13f4114915028ea7e4ebfe3d2e3392c0fa065be20a8644",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:grove-9",
+          "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb",
+          "sha256": "842e2b8e2d543d666544a8184e37ef89728972b52a7fa05e9d500b22efae8f94",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:landing-pad",
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/landing-pad-lod0.glb",
+          "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:physical-crossing",
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/bridge-lod0.glb",
+          "sha256": "7032086a0e935cebb43bd9f306d0203f126d35e7d41ef0328c7481832316a794",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:r5-garden-site-0",
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod0.glb",
+          "sha256": "ea54f72f6c5947f17e494b51fc8214249c6d66c8c5b757ef0df86fd381c33a35",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:r5-garden-site-1",
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod0.glb",
+          "sha256": "ea54f72f6c5947f17e494b51fc8214249c6d66c8c5b757ef0df86fd381c33a35",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:r5-garden-site-2",
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod0.glb",
+          "sha256": "ea54f72f6c5947f17e494b51fc8214249c6d66c8c5b757ef0df86fd381c33a35",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-0",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+          "sha256": "96bbde2a0e915a79ecf1b44c157b75341a4bda84bf4e0ee257b09384ca711ca2",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-1",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+          "sha256": "d890055563a3f2889ed77d3ccad869ccab3187a72d3ea9b7dd7db3f0592bad5d",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-10",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+          "sha256": "ff4ac2d0bb6db36c41f0361bef2b2b5954ca77e655da11f94229f84efd1ecdc0",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-11",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+          "sha256": "1f80b1313375dc7ee3d34b27088f8a16b0fb64829e40653b855bc53898e0f657",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-12",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+          "sha256": "bd397517d2c4dc72350a28acb7b4b3b6be796c74126da045224c54297bb2347b",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-13",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+          "sha256": "bd397517d2c4dc72350a28acb7b4b3b6be796c74126da045224c54297bb2347b",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-14",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock4.glb",
+          "sha256": "bd397517d2c4dc72350a28acb7b4b3b6be796c74126da045224c54297bb2347b",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-15",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+          "sha256": "ff4ac2d0bb6db36c41f0361bef2b2b5954ca77e655da11f94229f84efd1ecdc0",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-16",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+          "sha256": "8b3882461493daef4ecad8fe6b3b3439447bf61f6f50399d637dbf7e923b4176",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-17",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+          "sha256": "acd8be2f0902ba8ebeeeeaa039198b7ede2c23670ce3e8798bab56598aea9e90",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-18",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock0.glb",
+          "sha256": "d890055563a3f2889ed77d3ccad869ccab3187a72d3ea9b7dd7db3f0592bad5d",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-19",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock2.glb",
+          "sha256": "1f80b1313375dc7ee3d34b27088f8a16b0fb64829e40653b855bc53898e0f657",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-2",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+          "sha256": "6a514466cc33f0dcb56d3b7336c990f079721f6ed33d71f679c672d2e472e0e2",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-20",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock5.glb",
+          "sha256": "acd8be2f0902ba8ebeeeeaa039198b7ede2c23670ce3e8798bab56598aea9e90",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-21",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+          "sha256": "6a514466cc33f0dcb56d3b7336c990f079721f6ed33d71f679c672d2e472e0e2",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-3",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+          "sha256": "b7f5a3ba2fc3282966db10f48927a0f4f41ce3c55a445bb3642221c2b061a8df",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-4",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+          "sha256": "96bbde2a0e915a79ecf1b44c157b75341a4bda84bf4e0ee257b09384ca711ca2",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-5",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock3.glb",
+          "sha256": "ff4ac2d0bb6db36c41f0361bef2b2b5954ca77e655da11f94229f84efd1ecdc0",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-6",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock1.glb",
+          "sha256": "6a514466cc33f0dcb56d3b7336c990f079721f6ed33d71f679c672d2e472e0e2",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-7",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock8.glb",
+          "sha256": "96bbde2a0e915a79ecf1b44c157b75341a4bda84bf4e0ee257b09384ca711ca2",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-8",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb",
+          "sha256": "b7f5a3ba2fc3282966db10f48927a0f4f41ce3c55a445bb3642221c2b061a8df",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x03-garden-lakeside-ecology:rock-9",
+          "uri": "/models/world-v4/alien/tls-rocks-v1/rock10.glb",
+          "sha256": "8b3882461493daef4ecad8fe6b3b3439447bf61f6f50399d637dbf7e923b4176",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "lake-water",
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/lake-water-lod0.glb",
+          "sha256": "44b1a8edd063d38222a0240bb1a90297234dbafed2471b0a6cf056ba17f8c5a1",
+          "intersectsConservativeBox": false
+        }
+      ],
+      "minRadialHeightM": 1761.1398036835017,
+      "aboveNominalSphereAtSamples": true,
+      "sourceDigest": "e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03",
+      "meshHash": "66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd",
+      "mountAllowed": false,
+      "candidateOnly": true,
+      "scope": "actual selected GLBs do not intersect ring pedestrian bounding box; chart-to-POI connection and runtime water/authority remain separate"
+    },
+    {
+      "site": "candidate-x04",
+      "nonTerrainPlacements": 73,
+      "nonTerrainTriangles": 396242,
+      "authoredTerrainTiles": 64,
+      "conservativeBoxENH": {
+        "min": [
+          509.69956275945384,
+          255.4065010016102,
+          -6.695683393553047
+        ],
+        "max": [
+          1028.9148805528478,
+          256.5784567996059,
+          26.509705920283626
+        ]
+      },
+      "nonTerrainTriangleOverlap": [],
+      "namedWaterSources": [
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:r5-garden-site-0",
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod0.glb",
+          "sha256": "ea54f72f6c5947f17e494b51fc8214249c6d66c8c5b757ef0df86fd381c33a35",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:r5-garden-site-1",
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod0.glb",
+          "sha256": "ea54f72f6c5947f17e494b51fc8214249c6d66c8c5b757ef0df86fd381c33a35",
+          "intersectsConservativeBox": false
+        },
+        {
+          "placement": "alien/x04-garden-pillar-sanctuary:r5-garden-site-2",
+          "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod0.glb",
+          "sha256": "ea54f72f6c5947f17e494b51fc8214249c6d66c8c5b757ef0df86fd381c33a35",
+          "intersectsConservativeBox": false
+        }
+      ],
+      "minRadialHeightM": 1845.1221344827209,
+      "aboveNominalSphereAtSamples": true,
+      "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+      "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a",
+      "mountAllowed": false,
+      "candidateOnly": true,
+      "scope": "actual selected GLBs do not intersect ring pedestrian bounding box; chart-to-POI connection and runtime water/authority remain separate"
+    },
+    {
+      "site": "candidate-x05",
+      "nonTerrainPlacements": 60,
+      "nonTerrainTriangles": 278436,
+      "authoredTerrainTiles": 64,
+      "conservativeBoxENH": {
+        "min": [
+          509.69976611367713,
+          255.4221787685846,
+          26.713451367521948
+        ],
+        "max": [
+          1035.624645061406,
+          256.5911916146968,
+          52.1177947364087
+        ]
+      },
+      "nonTerrainTriangleOverlap": [],
+      "namedWaterSources": [],
+      "minRadialHeightM": 1411.8368954398902,
+      "aboveNominalSphereAtSamples": true,
+      "sourceDigest": "f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b",
+      "meshHash": "242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561",
+      "mountAllowed": false,
+      "candidateOnly": true,
+      "scope": "actual selected GLBs do not intersect ring pedestrian bounding box; chart-to-POI connection and runtime water/authority remain separate"
+    },
+    {
+      "site": "candidate-x06",
+      "nonTerrainPlacements": 86,
+      "nonTerrainTriangles": 289862,
+      "authoredTerrainTiles": 64,
+      "conservativeBoxENH": {
+        "min": [
+          509.6997702767571,
+          255.42863490131623,
+          25.628036004772532
+        ],
+        "max": [
+          1027.8269578125905,
+          256.59229241974424,
+          37.080424329374566
+        ]
+      },
+      "nonTerrainTriangleOverlap": [],
+      "namedWaterSources": [],
+      "minRadialHeightM": 1267.54273787915,
+      "aboveNominalSphereAtSamples": true,
+      "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+      "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e",
+      "mountAllowed": false,
+      "candidateOnly": true,
+      "scope": "actual selected GLBs do not intersect ring pedestrian bounding box; chart-to-POI connection and runtime water/authority remain separate"
+    }
+  ],
+  "totalNonTerrainPlacements": 405,
+  "totalNonTerrainTriangles": 1999928,
+  "candidateOnly": true,
+  "mountAllowed": false
+}

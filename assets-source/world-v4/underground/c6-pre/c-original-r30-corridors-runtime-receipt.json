@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original R30 two transit domain V/S candidate in one public DomainLoader. No actual player permission, old receiving-room host replacement or cross-domain transfer.",
+  "source": "1f451eec550a0904c66c263244d8f0677b934ca1",
+  "envelopeSha256": "5a065ac32d628eb060043d2fdb408db8a2120d805e483b4b66645517c8ca4e19",
+  "registrySha256": "7939d5e050a69775433eb5d4168ac0261f7fea385e9d4f1c681659ea6efb8f8d",
+  "run": "run-af3d1761e13340ad81f916d6f491eed8",
+  "renderer": "SwiftShader WebGL2",
+  "failedRuns": [
+    "run-824f67e2e0da4550b3c875ddecac0761",
+    "run-3580f71a194d41f491df4d794b1c4e00"
+  ],
+  "fix": "Float32 rendered terminal rim short at exact registered palace foot; 3 authored double precision planes derived from original r30LinkPoint, not expanded visual footprint. Original V retained and independently checked. Locked PC ignores instance _COLOR_0; split original instances into 7 exact material-color/TRS batches per corridor, GLTF factors verified, actual GPU instancing counts checked.",
+  "domains": [
+    {
+      "id": "minus140-to-minus165",
+      "instances": 320,
+      "originalFloorTriangles": 134,
+      "exactSupportTriangles": 6,
+      "obstacleTriangles": 5144,
+      "samples": 1611,
+      "maxVErrorM": 0.0000017877615334782604,
+      "maxSErrorM": 2.842170943040401e-14,
+      "routes": 6,
+      "frames": 6418,
+      "metres": 801.5390375133486,
+      "maxWalkHeightErrorM": 0.050808025011406244,
+      "views": 3,
+      "blocked": 0
+    },
+    {
+      "id": "minus165-to-minus190",
+      "instances": 287,
+      "originalFloorTriangles": 120,
+      "exactSupportTriangles": 6,
+      "obstacleTriangles": 4608,
+      "samples": 1443,
+      "maxVErrorM": 0.0000014853826542093884,
+      "maxSErrorM": 5.684341886080802e-14,
+      "routes": 6,
+      "frames": 5744,
+      "metres": 717.602618068709,
+      "maxWalkHeightErrorM": 0.05147378533914093,
+      "views": 3,
+      "blocked": 0
+    }
+  ],
+  "budget": {
+    "visualBytes": 442792,
+    "supportBytes": 1873962,
+    "reservations": 2
+  },
+  "badSupportDenied": true,
+  "independentRetirement": true,
+  "after": 0,
+  "scratchRemoved": true
+}

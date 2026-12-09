@@ -1,0 +1,45 @@
+{
+  "kind": "solid independently sliding leaf",
+  "boxes": [
+    {
+      "centerENH": [
+        0,
+        0,
+        1.29
+      ],
+      "sizeENH": [
+        0.2,
+        1.87,
+        2.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.12,
+        -0.72,
+        1.28
+      ],
+      "sizeENH": [
+        0.08,
+        0.12,
+        0.7
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.12,
+        0.72,
+        1.28
+      ],
+      "sizeENH": [
+        0.08,
+        0.12,
+        0.7
+      ],
+      "yawRadians": 0
+    }
+  ],
+  "openOnlyWhenAuthorized": true
+}

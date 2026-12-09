@@ -1,0 +1,7 @@
+{
+  "kind": "actual-source-mesh-collision-reference",
+  "geometryUri": "/models/world-v4/space/tls-v1/crate_b.glb",
+  "sourceSha256": "877dbba2071c269c78f65734016b37e9e21b4a00c91a8ccd6b0cefaf0bbd81db",
+  "lowSupport": null,
+  "runtime": "unbound; evaluate canonical slope and capsule"
+}

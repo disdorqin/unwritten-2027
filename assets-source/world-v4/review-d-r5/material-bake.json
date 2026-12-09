@@ -1,0 +1,1525 @@
+{
+  "method": "actual triangle surface SHA before/after, 8 hemisphere visibility rays per near chart vertex, finite triangle shadow intersections; actual standard PBR + AO texture; G/B optional offline light channels",
+  "sourceTextures": "D-authored shared texture files; one URI per family; do not clone textures per instance",
+  "textures": [
+    {
+      "family": "sky",
+      "uri": "/models/world-v4/d-materials-r5/sky-surface.png",
+      "sha256": "ee6204fac46b0c52204025fb754249fc71e3848b2ce17c13a5a62aacd90cb57f",
+      "bytes": 11442
+    },
+    {
+      "family": "space",
+      "uri": "/models/world-v4/d-materials-r5/space-surface.png",
+      "sha256": "8a0595637cc32ec5f53663501f0e38750e3b1c585b0b38fbccb4a5e919466524",
+      "bytes": 11537
+    },
+    {
+      "family": "red",
+      "uri": "/models/world-v4/d-materials-r5/red-surface.png",
+      "sha256": "7984724477256aaa90a186a2e1c94f45001fbc065f109a74cc1fd8730c49fe5d",
+      "bytes": 11580
+    },
+    {
+      "family": "garden",
+      "uri": "/models/world-v4/d-materials-r5/garden-surface.png",
+      "sha256": "4d582347a176e43b9cc8416a7d345ca21237345f32b3a4e4d3fda95da2c38fb4",
+      "bytes": 11402
+    },
+    {
+      "family": "silent",
+      "uri": "/models/world-v4/d-materials-r5/silent-surface.png",
+      "sha256": "c02a47016de0e26db8bd029f956cb449cc6ec72e1555a29c5c3e92928f9d8498",
+      "bytes": 11541
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "uw.sky.civic-r3.repair-hangar",
+      "lod": 0,
+      "uri": "/models/world-v4/sky/civic-r3/repair-hangar-lod0.glb",
+      "triangleSurfaceSha256": "810027c1b8ff37b075565b977286a6774122daab3fc534b12c98c19d4f3939f0",
+      "triangleCount": 896,
+      "oldVertexCount": 612,
+      "newVertexCount": 2688,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 21504,
+      "atlasSize": 256,
+      "atlasBytes": 6790,
+      "meanAO": 0.62194,
+      "meanDirect": 0.02255,
+      "occlusionAtlasSha256": "bcb1961d85e99f4275113250301f3187e1494d5abf0c702c066e23d152d0ecde",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.sky.civic-r3.repair-hangar",
+      "lod": 1,
+      "uri": "/models/world-v4/sky/civic-r3/repair-hangar-lod1.glb",
+      "triangleSurfaceSha256": "8d7de1cf633517a1a48357ac5c87888c58687da76748b72fd3de23ae0848e189",
+      "triangleCount": 704,
+      "oldVertexCount": 484,
+      "newVertexCount": 484,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.sky.civic-r3.crystal-court",
+      "lod": 0,
+      "uri": "/models/world-v4/sky/civic-r3/crystal-court-lod0.glb",
+      "triangleSurfaceSha256": "36902cac723cb59f2f18e5ca8c02c612c51103e9bebdf6e4b7c3b6ed49c309fc",
+      "triangleCount": 1044,
+      "oldVertexCount": 1272,
+      "newVertexCount": 3132,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 25056,
+      "atlasSize": 256,
+      "atlasBytes": 5595,
+      "meanAO": 0.64532,
+      "meanDirect": 0.24395,
+      "occlusionAtlasSha256": "cb3a0cdaf24125f38f4d824156d7bf76a01837b250e57005c7797ba341924e29",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.sky.civic-r3.crystal-court",
+      "lod": 1,
+      "uri": "/models/world-v4/sky/civic-r3/crystal-court-lod1.glb",
+      "triangleSurfaceSha256": "695c93560b04acb2d4da9e5a1b859306d88888910f00e119cfe55d99cb3539c5",
+      "triangleCount": 804,
+      "oldVertexCount": 920,
+      "newVertexCount": 920,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.sky.civic-r3.cloud-watchtower",
+      "lod": 0,
+      "uri": "/models/world-v4/sky/civic-r3/cloud-watchtower-lod0.glb",
+      "triangleSurfaceSha256": "5bda3f5632f07bfa1147fd5f0b3b337284c3311e7887fed9d7696aeb50b48594",
+      "triangleCount": 700,
+      "oldVertexCount": 472,
+      "newVertexCount": 2100,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 16800,
+      "atlasSize": 256,
+      "atlasBytes": 7616,
+      "meanAO": 0.68772,
+      "meanDirect": 0.1652,
+      "occlusionAtlasSha256": "bd0a18d863580cf786a6f0df46039c0e33791d6c81f76b4231ae71556b8f6b39",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.sky.civic-r3.cloud-watchtower",
+      "lod": 1,
+      "uri": "/models/world-v4/sky/civic-r3/cloud-watchtower-lod1.glb",
+      "triangleSurfaceSha256": "9a372fbbc3021680341e7c4987ec7ed44bc17ec9748923220cc1204451270046",
+      "triangleCount": 532,
+      "oldVertexCount": 360,
+      "newVertexCount": 360,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.sky.civic-r3.academy-entry-court",
+      "lod": 0,
+      "uri": "/models/world-v4/sky/civic-r3/academy-entry-court-lod0.glb",
+      "triangleSurfaceSha256": "79e9e4840a8ada27853e799a09150a38dc43e33e65289cd1ecb331cf5712683e",
+      "triangleCount": 84,
+      "oldVertexCount": 56,
+      "newVertexCount": 252,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 2016,
+      "atlasSize": 64,
+      "atlasBytes": 1293,
+      "meanAO": 0.68506,
+      "meanDirect": 0.15093,
+      "occlusionAtlasSha256": "b876ca736b487948a96afc36fe45108a0c068e76a5f0c7b3588310d7ae8b26c0",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.sky.civic-r3.academy-entry-court",
+      "lod": 1,
+      "uri": "/models/world-v4/sky/civic-r3/academy-entry-court-lod1.glb",
+      "triangleSurfaceSha256": "79e9e4840a8ada27853e799a09150a38dc43e33e65289cd1ecb331cf5712683e",
+      "triangleCount": 84,
+      "oldVertexCount": 56,
+      "newVertexCount": 56,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.sky.civic-r3.r4-apron-service",
+      "lod": 0,
+      "uri": "/models/world-v4/sky/civic-r3/r4-apron-service-lod0.glb",
+      "triangleSurfaceSha256": "0442b7c0ae48d85b7c655d8ef29955677b3a10a6473b764a216713b52bb2830c",
+      "triangleCount": 156,
+      "oldVertexCount": 104,
+      "newVertexCount": 468,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 3744,
+      "atlasSize": 128,
+      "atlasBytes": 2399,
+      "meanAO": 0.73946,
+      "meanDirect": 0.07544,
+      "occlusionAtlasSha256": "7762a4d9f3450bfa60856a2ef0cdd5a15d2a312c6b4ecfa9d644409c197af003",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.sky.civic-r3.r4-apron-service",
+      "lod": 1,
+      "uri": "/models/world-v4/sky/civic-r3/r4-apron-service-lod1.glb",
+      "triangleSurfaceSha256": "42fd5faf7756cf2f3e7305d591e86ab3a5424a3450cc6a5c2bc9da12b7fed0de",
+      "triangleCount": 108,
+      "oldVertexCount": 72,
+      "newVertexCount": 72,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.sky.civic-r3.r5-street-lantern",
+      "lod": 0,
+      "uri": "/models/world-v4/sky/civic-r3/r5-street-lantern-lod0.glb",
+      "triangleSurfaceSha256": "6cc500c8421a908328a15affcce3a69bd1ee1f8256e08b0a88dd6202eb2d72ee",
+      "triangleCount": 148,
+      "oldVertexCount": 108,
+      "newVertexCount": 444,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 3552,
+      "atlasSize": 128,
+      "atlasBytes": 2574,
+      "meanAO": 0.69583,
+      "meanDirect": 0.11623,
+      "occlusionAtlasSha256": "08d2eee052e61b18b3edf23ddc23ce3c59d05bdec6e8af2674b5576e453240d5",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.sky.civic-r3.r5-street-lantern",
+      "lod": 1,
+      "uri": "/models/world-v4/sky/civic-r3/r5-street-lantern-lod1.glb",
+      "triangleSurfaceSha256": "c1e788d1b1556f205c37d884f7011e8840656893fe2f950439020ac2f67455b2",
+      "triangleCount": 124,
+      "oldVertexCount": 92,
+      "newVertexCount": 92,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.sky.civic-r3.r5-hangar-roof-ribs",
+      "lod": 0,
+      "uri": "/models/world-v4/sky/civic-r3/r5-hangar-roof-ribs-lod0.glb",
+      "triangleSurfaceSha256": "90e5287ab1876e07b8749aa71361c7eef85853a678bd4e97457bde05374ffe9e",
+      "triangleCount": 468,
+      "oldVertexCount": 312,
+      "newVertexCount": 1404,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 11232,
+      "atlasSize": 256,
+      "atlasBytes": 2022,
+      "meanAO": 0.88083,
+      "meanDirect": 0.23589,
+      "occlusionAtlasSha256": "0599bfb7ae9da9c39b8a1ad1b06bd198f4ebc041c78c30df7ec94f5c06f11938",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.sky.civic-r3.r5-hangar-roof-ribs",
+      "lod": 1,
+      "uri": "/models/world-v4/sky/civic-r3/r5-hangar-roof-ribs-lod1.glb",
+      "triangleSurfaceSha256": "d426ce7e959ab4440c3b71108501e4c5034195a4cb995e2d0c7eea4b44a1ba16",
+      "triangleCount": 228,
+      "oldVertexCount": 152,
+      "newVertexCount": 152,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.sky.civic-r3.r5-clock-face",
+      "lod": 0,
+      "uri": "/models/world-v4/sky/civic-r3/r5-clock-face-lod0.glb",
+      "triangleSurfaceSha256": "cdf99e967273ea1163913fb854dd94294264e701535180a570aeb0afd67bbef3",
+      "triangleCount": 424,
+      "oldVertexCount": 244,
+      "newVertexCount": 1272,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 10176,
+      "atlasSize": 128,
+      "atlasBytes": 4901,
+      "meanAO": 0.69945,
+      "meanDirect": 0.17645,
+      "occlusionAtlasSha256": "7ec3fab2ebecc9849b7164cbf990c44399d35749a416c82f60b5235f0b4eb655",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.sky.civic-r3.r5-clock-face",
+      "lod": 1,
+      "uri": "/models/world-v4/sky/civic-r3/r5-clock-face-lod1.glb",
+      "triangleSurfaceSha256": "9cc0a42869e59ee245d96a110d890fbca15e9eb7858479eeb9b7d9a6c340d63b",
+      "triangleCount": 168,
+      "oldVertexCount": 100,
+      "newVertexCount": 100,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.sky.civic-r3.r5-rock-root-bundle",
+      "lod": 0,
+      "uri": "/models/world-v4/sky/civic-r3/r5-rock-root-bundle-lod0.glb",
+      "triangleSurfaceSha256": "6c78f0bae91933c77ae58fd6cf6d8de006a1b5023d66c79c6d9ab57ef10a7281",
+      "triangleCount": 300,
+      "oldVertexCount": 520,
+      "newVertexCount": 900,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 7200,
+      "atlasSize": 128,
+      "atlasBytes": 2845,
+      "meanAO": 0.4269,
+      "meanDirect": 0.05588,
+      "occlusionAtlasSha256": "c509d2aeaea927820a600fd29c258fdbecd2710f2626a99337317b7f9b4cd2ce",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.sky.civic-r3.r5-rock-root-bundle",
+      "lod": 1,
+      "uri": "/models/world-v4/sky/civic-r3/r5-rock-root-bundle-lod1.glb",
+      "triangleSurfaceSha256": "bd8318e9d85bcd64b99403f9a464d88ff5e56156a65f89751121db63f2a6dc3f",
+      "triangleCount": 126,
+      "oldVertexCount": 204,
+      "newVertexCount": 204,
+      "materialFamily": "sky",
+      "sharedTile": "models/world-v4/d-materials-r5/sky-surface.png",
+      "metallicFactor": 0.08,
+      "roughnessFactor": 0.87,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.sky.civic-r3.r5-cloudfall",
+      "lod": 0,
+      "uri": "/models/world-v4/sky/civic-r3/r5-cloudfall-lod0.glb",
+      "triangleSurfaceSha256": "2c0bf9f1ca5d61a8ed750711138d631eb0c664f2c84bd0b00461cd5531c86f42",
+      "triangleCount": 40,
+      "oldVertexCount": 80,
+      "newVertexCount": 80,
+      "material": "alpha blend vertex color; no camera or support",
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.sky.civic-r3.r5-cloudfall",
+      "lod": 1,
+      "uri": "/models/world-v4/sky/civic-r3/r5-cloudfall-lod1.glb",
+      "triangleSurfaceSha256": "df4c47225551c059727ce69a68aa6ff5c18a5f98e4c15769c6211283742c06dd",
+      "triangleCount": 16,
+      "oldVertexCount": 32,
+      "newVertexCount": 32,
+      "material": "alpha blend vertex color; no camera or support",
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.comms-room",
+      "lod": 0,
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/comms-room-lod0.glb",
+      "triangleSurfaceSha256": "4789c55c178092818292bc2a87a3eec9d264db65b582b3bf54ae6dc8bcebb2cf",
+      "triangleCount": 2520,
+      "oldVertexCount": 1680,
+      "newVertexCount": 7560,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 60480,
+      "atlasSize": 512,
+      "atlasBytes": 29283,
+      "fixedLightEmissionSha256": "545ea760eee68c5dc796d0a36c2f207d32d5f02459276adcf9e61c2c9d1e36df",
+      "fixedLightEmissionBytes": 18599,
+      "fixedLightAnchorsENH": [
+        [
+          2,
+          -3.9,
+          3.28
+        ],
+        [
+          2,
+          0,
+          3.28
+        ],
+        [
+          2,
+          3.9,
+          3.28
+        ],
+        [
+          7,
+          -3.9,
+          3.28
+        ],
+        [
+          7,
+          0,
+          3.28
+        ],
+        [
+          7,
+          3.9,
+          3.28
+        ],
+        [
+          12,
+          -3.9,
+          3.28
+        ],
+        [
+          12,
+          0,
+          3.28
+        ],
+        [
+          12,
+          3.9,
+          3.28
+        ],
+        [
+          17,
+          -3.9,
+          3.28
+        ],
+        [
+          17,
+          0,
+          3.28
+        ],
+        [
+          17,
+          3.9,
+          3.28
+        ],
+        [
+          21,
+          -3.9,
+          3.28
+        ],
+        [
+          21,
+          0,
+          3.28
+        ],
+        [
+          21,
+          3.9,
+          3.28
+        ]
+      ],
+      "linearPeak": 0.28,
+      "lightEncoding": "sRGB emissiveTexture; bounded fixed diffuse contribution; no duplicate runtime light",
+      "meanAO": 0.4817,
+      "meanDirect": 0.33455,
+      "occlusionAtlasSha256": "978d88dcb4a17004535b6a4b30f20ab7ebd5fb6f54d1f5b1d88299f8f7b648a0",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.comms-room",
+      "lod": 1,
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/comms-room-lod1.glb",
+      "triangleSurfaceSha256": "d49a238abc06822e2c2f76ddc512d45e81689620b0aec71d99ef912f741cfc6b",
+      "triangleCount": 576,
+      "oldVertexCount": 384,
+      "newVertexCount": 384,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.observation-room",
+      "lod": 0,
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/observation-room-lod0.glb",
+      "triangleSurfaceSha256": "6aa2fa505e428a7557e75dc5486ff7574ea07b6a92d8038c0836601ee499e685",
+      "triangleCount": 1152,
+      "oldVertexCount": 768,
+      "newVertexCount": 3456,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 27648,
+      "atlasSize": 256,
+      "atlasBytes": 17693,
+      "fixedLightEmissionSha256": "89126f4377ac0efecfbb0287dc476916163a90d3f905edb346e6ef18dbe87e61",
+      "fixedLightEmissionBytes": 11282,
+      "fixedLightAnchorsENH": [
+        [
+          2,
+          -3.9,
+          3.28
+        ],
+        [
+          2,
+          0,
+          3.28
+        ],
+        [
+          2,
+          3.9,
+          3.28
+        ],
+        [
+          7,
+          -3.9,
+          3.28
+        ],
+        [
+          7,
+          0,
+          3.28
+        ],
+        [
+          7,
+          3.9,
+          3.28
+        ],
+        [
+          12,
+          -3.9,
+          3.28
+        ],
+        [
+          12,
+          0,
+          3.28
+        ],
+        [
+          12,
+          3.9,
+          3.28
+        ],
+        [
+          17,
+          -3.9,
+          3.28
+        ],
+        [
+          17,
+          0,
+          3.28
+        ],
+        [
+          17,
+          3.9,
+          3.28
+        ],
+        [
+          21,
+          -3.9,
+          3.28
+        ],
+        [
+          21,
+          0,
+          3.28
+        ],
+        [
+          21,
+          3.9,
+          3.28
+        ]
+      ],
+      "linearPeak": 0.28,
+      "lightEncoding": "sRGB emissiveTexture; bounded fixed diffuse contribution; no duplicate runtime light",
+      "meanAO": 0.6134,
+      "meanDirect": 0.39941,
+      "occlusionAtlasSha256": "82322a37e15c3d65ee2ce4d835263c1b19985372cc372406dc50bcda084848b3",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.observation-room",
+      "lod": 1,
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/observation-room-lod1.glb",
+      "triangleSurfaceSha256": "fa54cfdf054e6cf4da53fa84c7468a29638ea600ccaf05a73b09ad65e73a113f",
+      "triangleCount": 624,
+      "oldVertexCount": 416,
+      "newVertexCount": 416,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.expedition-room",
+      "lod": 0,
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod0.glb",
+      "triangleSurfaceSha256": "202ac487c55f7d5d3aa074420a402a2dd947ee81c82b7ffcdadf07333cf47495",
+      "triangleCount": 1884,
+      "oldVertexCount": 1256,
+      "newVertexCount": 5652,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 45216,
+      "atlasSize": 512,
+      "atlasBytes": 30066,
+      "fixedLightEmissionSha256": "8afc5dff9e94ee63c778529224bc3e59566dbf5372710e0f9d687898a38fc214",
+      "fixedLightEmissionBytes": 19520,
+      "fixedLightAnchorsENH": [
+        [
+          2,
+          -3.9,
+          3.28
+        ],
+        [
+          2,
+          0,
+          3.28
+        ],
+        [
+          2,
+          3.9,
+          3.28
+        ],
+        [
+          7,
+          -3.9,
+          3.28
+        ],
+        [
+          7,
+          0,
+          3.28
+        ],
+        [
+          7,
+          3.9,
+          3.28
+        ],
+        [
+          12,
+          -3.9,
+          3.28
+        ],
+        [
+          12,
+          0,
+          3.28
+        ],
+        [
+          12,
+          3.9,
+          3.28
+        ],
+        [
+          17,
+          -3.9,
+          3.28
+        ],
+        [
+          17,
+          0,
+          3.28
+        ],
+        [
+          17,
+          3.9,
+          3.28
+        ],
+        [
+          21,
+          -3.9,
+          3.28
+        ],
+        [
+          21,
+          0,
+          3.28
+        ],
+        [
+          21,
+          3.9,
+          3.28
+        ]
+      ],
+      "linearPeak": 0.28,
+      "lightEncoding": "sRGB emissiveTexture; bounded fixed diffuse contribution; no duplicate runtime light",
+      "meanAO": 0.50923,
+      "meanDirect": 0.42582,
+      "occlusionAtlasSha256": "9ec67ccd17fc7980aa535c8eb048cce0a8e32bbcd335ca50e76962870b302c81",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.expedition-room",
+      "lod": 1,
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/expedition-room-lod1.glb",
+      "triangleSurfaceSha256": "8300c5099381666e72cc6509a2563ce7af176c2fdb89fe5fa04549d285883379",
+      "triangleCount": 516,
+      "oldVertexCount": 344,
+      "newVertexCount": 344,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.port-connector",
+      "lod": 0,
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod0.glb",
+      "triangleSurfaceSha256": "f9abd14d33146b7c9d95f5b5a164d692c1c2b595d322dcde30d873efb8de9ada",
+      "triangleCount": 372,
+      "oldVertexCount": 248,
+      "newVertexCount": 1116,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 8928,
+      "atlasSize": 128,
+      "atlasBytes": 6347,
+      "fixedLightEmissionSha256": "ab4fcfb0c2387bd9bd47932589c8685f10256c2a5ab274b0879e31498c5e1f0f",
+      "fixedLightEmissionBytes": 4302,
+      "fixedLightAnchorsENH": [
+        [
+          2,
+          0,
+          3.14
+        ],
+        [
+          5,
+          0,
+          3.14
+        ],
+        [
+          8,
+          0,
+          3.14
+        ]
+      ],
+      "linearPeak": 0.28,
+      "lightEncoding": "sRGB emissiveTexture; bounded fixed diffuse contribution; no duplicate runtime light",
+      "meanAO": 0.59001,
+      "meanDirect": 0.18729,
+      "occlusionAtlasSha256": "3672f029a763f50dd53a647a617d8b4c484e0484df346150278445e754374fa4",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.port-connector",
+      "lod": 1,
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/port-connector-lod1.glb",
+      "triangleSurfaceSha256": "de651f014908a9201641fa561084429d81bdd70755a99691130982a4d3fd59fc",
+      "triangleCount": 180,
+      "oldVertexCount": 120,
+      "newVertexCount": 120,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.r4-corridor-24m",
+      "lod": 0,
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-24m-lod0.glb",
+      "triangleSurfaceSha256": "d2fff8c8c5f70dae11f486358713009e151525ac94c71a13b6b3a906c1b9d390",
+      "triangleCount": 1176,
+      "oldVertexCount": 784,
+      "newVertexCount": 3528,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 28224,
+      "atlasSize": 256,
+      "atlasBytes": 14178,
+      "fixedLightEmissionSha256": "3988f65c1042d66b0c252a02edd2ee92d1c425d6a02f49f0a9373a195087b818",
+      "fixedLightEmissionBytes": 10665,
+      "fixedLightAnchorsENH": [
+        [
+          1.0,
+          0,
+          3.14
+        ],
+        [
+          4.0,
+          0,
+          3.14
+        ],
+        [
+          7.0,
+          0,
+          3.14
+        ],
+        [
+          10.0,
+          0,
+          3.14
+        ],
+        [
+          13.0,
+          0,
+          3.14
+        ],
+        [
+          16.0,
+          0,
+          3.14
+        ],
+        [
+          19.0,
+          0,
+          3.14
+        ],
+        [
+          22.0,
+          0,
+          3.14
+        ]
+      ],
+      "linearPeak": 0.28,
+      "lightEncoding": "sRGB emissiveTexture; bounded fixed diffuse contribution; no duplicate runtime light",
+      "meanAO": 0.52511,
+      "meanDirect": 0.35953,
+      "occlusionAtlasSha256": "6b9f2f2b20459b34ab637532424f7c0437e8e80facff0f841379262605916794",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.r4-corridor-24m",
+      "lod": 1,
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-corridor-24m-lod1.glb",
+      "triangleSurfaceSha256": "6752db56d9f05f863e402fe4fd8782739ae8783d8ad8ebdec30ce8c7e06e2cc3",
+      "triangleCount": 192,
+      "oldVertexCount": 128,
+      "newVertexCount": 128,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.r4-west-vestibule",
+      "lod": 0,
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod0.glb",
+      "triangleSurfaceSha256": "72a7a807bf026cf7f92757981c61efe585be9be9508a5856068770c7116124b6",
+      "triangleCount": 96,
+      "oldVertexCount": 64,
+      "newVertexCount": 288,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 2304,
+      "atlasSize": 64,
+      "atlasBytes": 1569,
+      "meanAO": 0.68862,
+      "meanDirect": 0.10436,
+      "occlusionAtlasSha256": "866f5937dff783611d3f16b1ea91fd74cffb42589f1dfe0b980dea33ffed9800",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.r4-west-vestibule",
+      "lod": 1,
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-west-vestibule-lod1.glb",
+      "triangleSurfaceSha256": "72a7a807bf026cf7f92757981c61efe585be9be9508a5856068770c7116124b6",
+      "triangleCount": 96,
+      "oldVertexCount": 64,
+      "newVertexCount": 64,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.r4-sealed-interface-cap",
+      "lod": 0,
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod0.glb",
+      "triangleSurfaceSha256": "6d43ea3c0cce37a69a7c66d548654018b05a9cea2b69240b534430e49bdc0615",
+      "triangleCount": 132,
+      "oldVertexCount": 88,
+      "newVertexCount": 396,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 3168,
+      "atlasSize": 128,
+      "atlasBytes": 1298,
+      "meanAO": 0.71021,
+      "meanDirect": 0.02479,
+      "occlusionAtlasSha256": "b8cd6424c54536e5f15ac66c5fb4b99709d7b1ebf1f6fc5912937ab5e232b9f1",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.space.weiyang-expedition-r3.r4-sealed-interface-cap",
+      "lod": 1,
+      "uri": "/models/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap-lod1.glb",
+      "triangleSurfaceSha256": "6d43ea3c0cce37a69a7c66d548654018b05a9cea2b69240b534430e49bdc0615",
+      "triangleCount": 132,
+      "oldVertexCount": 88,
+      "newVertexCount": 88,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.fleet-r3.interceptor-r4-engines",
+      "lod": 0,
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod0.glb",
+      "triangleSurfaceSha256": "ef8c13f36864e96f0f82c7b480fa44103b7a2a40fee785767e13550bf160f78a",
+      "triangleCount": 528,
+      "oldVertexCount": 976,
+      "newVertexCount": 1584,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 12672,
+      "atlasSize": 256,
+      "atlasBytes": 5334,
+      "meanAO": 0.82125,
+      "meanDirect": 0.21355,
+      "occlusionAtlasSha256": "a7c69dde21a2209fc0c252c79949b2acb798a680f2553692beae9f4dc08fcebc",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.interceptor-r4-engines",
+      "lod": 1,
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod1.glb",
+      "triangleSurfaceSha256": "d71256bf8556827f91a5b5db897b97d30b4145a30d87190df55e87a637adfd79",
+      "triangleCount": 216,
+      "oldVertexCount": 456,
+      "newVertexCount": 456,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.fleet-r3.interceptor-r4-engines",
+      "lod": 2,
+      "uri": "/models/world-v4/space/fleet-r3/interceptor-r4-engines-lod2.glb",
+      "triangleSurfaceSha256": "73483e7bce1d218ff9c016c2d800155762e494fa2fa21dc404b4435f6d49f614",
+      "triangleCount": 144,
+      "oldVertexCount": 304,
+      "newVertexCount": 304,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.fleet-r3.escort-r4-engines",
+      "lod": 0,
+      "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb",
+      "triangleSurfaceSha256": "55caac787bd968335b5aec904dba79c2f6217b2b316ac179b97804f4429e6d77",
+      "triangleCount": 1056,
+      "oldVertexCount": 1952,
+      "newVertexCount": 3168,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 25344,
+      "atlasSize": 256,
+      "atlasBytes": 11338,
+      "meanAO": 0.75104,
+      "meanDirect": 0.19219,
+      "occlusionAtlasSha256": "314d6e28b45eee36fc18ef4ef7ce793e9270ed2032e129311f564950a3903449",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.escort-r4-engines",
+      "lod": 1,
+      "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod1.glb",
+      "triangleSurfaceSha256": "b73bee7236591e8540bb61c0b76cc55f20b9aec18c35d8be833807b84966b483",
+      "triangleCount": 432,
+      "oldVertexCount": 912,
+      "newVertexCount": 912,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.fleet-r3.escort-r4-engines",
+      "lod": 2,
+      "uri": "/models/world-v4/space/fleet-r3/escort-r4-engines-lod2.glb",
+      "triangleSurfaceSha256": "f17305dd35b95b1afd252c6158e6f30696efa6f495a7773f391761f79f0438ab",
+      "triangleCount": 288,
+      "oldVertexCount": 608,
+      "newVertexCount": 608,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.fleet-r3.expedition-r4-engines",
+      "lod": 0,
+      "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod0.glb",
+      "triangleSurfaceSha256": "c62e5d03e0d7a2f0feb0889b74c841939ca8570a50775f47387ef107ba057dac",
+      "triangleCount": 528,
+      "oldVertexCount": 976,
+      "newVertexCount": 1584,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 12672,
+      "atlasSize": 256,
+      "atlasBytes": 5297,
+      "meanAO": 0.82542,
+      "meanDirect": 0.21213,
+      "occlusionAtlasSha256": "453715e458e8003567d5c21b3b7808d477a73d20623d3fcbccebf7eb0183e8ce",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.expedition-r4-engines",
+      "lod": 1,
+      "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod1.glb",
+      "triangleSurfaceSha256": "acb1ef13e721befb420d6d2234f38a82dd6bc6ab7758bb762c91da1683994fa2",
+      "triangleCount": 216,
+      "oldVertexCount": 456,
+      "newVertexCount": 456,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.fleet-r3.expedition-r4-engines",
+      "lod": 2,
+      "uri": "/models/world-v4/space/fleet-r3/expedition-r4-engines-lod2.glb",
+      "triangleSurfaceSha256": "ee03f245271b3599b9598256c68aeecbcd8fa32f216b80d07c36a4832c8239c6",
+      "triangleCount": 144,
+      "oldVertexCount": 304,
+      "newVertexCount": 304,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+      "lod": 0,
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod0.glb",
+      "triangleSurfaceSha256": "8986852087858f29505aa4b827ec739dfdb59d396b856fbad2ce953376b6cc41",
+      "triangleCount": 1056,
+      "oldVertexCount": 1952,
+      "newVertexCount": 3168,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 25344,
+      "atlasSize": 256,
+      "atlasBytes": 11338,
+      "meanAO": 0.75104,
+      "meanDirect": 0.19219,
+      "occlusionAtlasSha256": "314d6e28b45eee36fc18ef4ef7ce793e9270ed2032e129311f564950a3903449",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+      "lod": 1,
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod1.glb",
+      "triangleSurfaceSha256": "f3cd7abb87ec580ca0f633369f166aedb5656774a8751d8497137e487e6e5325",
+      "triangleCount": 432,
+      "oldVertexCount": 912,
+      "newVertexCount": 912,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.fleet-r3.transport-engineering-r4-engines",
+      "lod": 2,
+      "uri": "/models/world-v4/space/fleet-r3/transport-engineering-r4-engines-lod2.glb",
+      "triangleSurfaceSha256": "02736c716707fae8dd89e5adb0e44092526ffd1738e7b107c15f3621d9e18790",
+      "triangleCount": 288,
+      "oldVertexCount": 608,
+      "newVertexCount": 608,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.space.fleet-r3.station-exterior",
+      "lod": 0,
+      "uri": "/models/world-v4/space/fleet-r3/station-exterior-lod0.glb",
+      "triangleSurfaceSha256": "c8f84964a65eb0b4f677a412774bed1293ded2023c4b2cc4ce9bd02716f9992b",
+      "triangleCount": 740,
+      "oldVertexCount": 1176,
+      "newVertexCount": 2220,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 17760,
+      "atlasSize": 256,
+      "atlasBytes": 4806,
+      "meanAO": 0.8699,
+      "meanDirect": 0.22435,
+      "occlusionAtlasSha256": "624c69d91a6ebfcb807ffb387ab4db5e7ebbfaa9405f73969af1ec3d3f3238b2",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.space.fleet-r3.station-exterior",
+      "lod": 1,
+      "uri": "/models/world-v4/space/fleet-r3/station-exterior-lod1.glb",
+      "triangleSurfaceSha256": "a8559b887beb96580baeed8de3e6ac415e9efebc98ebcceb8550730468647b3a",
+      "triangleCount": 324,
+      "oldVertexCount": 472,
+      "newVertexCount": 472,
+      "materialFamily": "space",
+      "sharedTile": "models/world-v4/d-materials-r5/space-surface.png",
+      "metallicFactor": 0.32,
+      "roughnessFactor": 0.68,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.alien.x01-red-canyon-mining.r5-red-site-detail",
+      "lod": 0,
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail-lod0.glb",
+      "triangleSurfaceSha256": "d7cc6898edf0fa598fb57e04b35c380e486409246b0a28a7d33085796be40085",
+      "triangleCount": 180,
+      "oldVertexCount": 114,
+      "newVertexCount": 540,
+      "materialFamily": "red",
+      "sharedTile": "models/world-v4/d-materials-r5/red-surface.png",
+      "metallicFactor": 0.21,
+      "roughnessFactor": 0.82,
+      "aoSamples": 4320,
+      "atlasSize": 128,
+      "atlasBytes": 2524,
+      "meanAO": 0.65594,
+      "meanDirect": 0.19895,
+      "occlusionAtlasSha256": "6d6dd79b07f656638d80061b6e5a1dc600f8bdac1ec5141dc529996cc0488c0e",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.alien.x01-red-canyon-mining.r5-red-site-detail",
+      "lod": 1,
+      "uri": "/models/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail-lod1.glb",
+      "triangleSurfaceSha256": "fe26e76335caeb8026b54b0982e6e52414cdd34599fdabd67f28f9cd606e2b21",
+      "triangleCount": 120,
+      "oldVertexCount": 78,
+      "newVertexCount": 78,
+      "materialFamily": "red",
+      "sharedTile": "models/world-v4/d-materials-r5/red-surface.png",
+      "metallicFactor": 0.21,
+      "roughnessFactor": 0.82,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.alien.x02-red-plateau-power.r4-ore-conveyor",
+      "lod": 0,
+      "uri": "/models/world-v4/alien/x02-red-plateau-power/r4-ore-conveyor-lod0.glb",
+      "triangleSurfaceSha256": "baff1943b2958bd934447897753bcc8f849a7c9d52d5f6169f560f7ac7997115",
+      "triangleCount": 672,
+      "oldVertexCount": 448,
+      "newVertexCount": 2016,
+      "materialFamily": "red",
+      "sharedTile": "models/world-v4/d-materials-r5/red-surface.png",
+      "metallicFactor": 0.21,
+      "roughnessFactor": 0.82,
+      "aoSamples": 16128,
+      "atlasSize": 256,
+      "atlasBytes": 5382,
+      "meanAO": 0.68829,
+      "meanDirect": 0.13827,
+      "occlusionAtlasSha256": "747b4b9dbd30a1d7c35b1097e8e8c5fa5c1e084fbb0ce816fe7e27d2d762d868",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.alien.x02-red-plateau-power.r4-ore-conveyor",
+      "lod": 1,
+      "uri": "/models/world-v4/alien/x02-red-plateau-power/r4-ore-conveyor-lod1.glb",
+      "triangleSurfaceSha256": "7ddaf2d016ec5c2c70fb0066142e97ddac87f005c02a9fba1c3fda0ed29d5aea",
+      "triangleCount": 408,
+      "oldVertexCount": 272,
+      "newVertexCount": 272,
+      "materialFamily": "red",
+      "sharedTile": "models/world-v4/d-materials-r5/red-surface.png",
+      "metallicFactor": 0.21,
+      "roughnessFactor": 0.82,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "lod": 0,
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod0.glb",
+      "triangleSurfaceSha256": "d82f0186cacf77d1b049ee4575c2d0db0ff46cfca02cd0932a88a58b10290d8a",
+      "triangleCount": 330,
+      "oldVertexCount": 340,
+      "newVertexCount": 990,
+      "materialFamily": "garden",
+      "sharedTile": "models/world-v4/d-materials-r5/garden-surface.png",
+      "metallicFactor": 0.03,
+      "roughnessFactor": 0.91,
+      "aoSamples": 7920,
+      "atlasSize": 128,
+      "atlasBytes": 4713,
+      "meanAO": 0.549,
+      "meanDirect": 0.13628,
+      "occlusionAtlasSha256": "afa25ad7f9d3dd08299567984d309b796a098299a1378f9d164b60e12596c296",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "lod": 1,
+      "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail-lod1.glb",
+      "triangleSurfaceSha256": "99473d9eb4b198f0cc4c9db6e84a902c3c2fa5ae0b9c4f00329c5db53f5b5dfc",
+      "triangleCount": 144,
+      "oldVertexCount": 128,
+      "newVertexCount": 128,
+      "materialFamily": "garden",
+      "sharedTile": "models/world-v4/d-materials-r5/garden-surface.png",
+      "metallicFactor": 0.03,
+      "roughnessFactor": 0.91,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-raised-island",
+      "lod": 0,
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island-lod0.glb",
+      "triangleSurfaceSha256": "6bd2157256927e9dca0bec7c5d9a0a5ff061b43caa53dd7eded41fbc7fca10a7",
+      "triangleCount": 264,
+      "oldVertexCount": 272,
+      "newVertexCount": 792,
+      "materialFamily": "garden",
+      "sharedTile": "models/world-v4/d-materials-r5/garden-surface.png",
+      "metallicFactor": 0.03,
+      "roughnessFactor": 0.91,
+      "aoSamples": 6336,
+      "atlasSize": 128,
+      "atlasBytes": 2877,
+      "meanAO": 0.67385,
+      "meanDirect": 0.13997,
+      "occlusionAtlasSha256": "83d80c95a14d59726d8eb6eb337b2bd4fc34092138eb75eb721b033ba15fe5b2",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-raised-island",
+      "lod": 1,
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island-lod1.glb",
+      "triangleSurfaceSha256": "2142837273263bfb2c3847e77e3887df29cad745840643d6ab75a78d56b1fe47",
+      "triangleCount": 240,
+      "oldVertexCount": 224,
+      "newVertexCount": 224,
+      "materialFamily": "garden",
+      "sharedTile": "models/world-v4/d-materials-r5/garden-surface.png",
+      "metallicFactor": 0.03,
+      "roughnessFactor": 0.91,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.alien.x05-silent-rift-antenna.r5-silent-site-detail",
+      "lod": 0,
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/r5-silent-site-detail-lod0.glb",
+      "triangleSurfaceSha256": "d06314a02c554ba5bceb2a99c94698fbbe4d2915f1b5f7c23f921a85a31dcbb0",
+      "triangleCount": 108,
+      "oldVertexCount": 72,
+      "newVertexCount": 324,
+      "materialFamily": "silent",
+      "sharedTile": "models/world-v4/d-materials-r5/silent-surface.png",
+      "metallicFactor": 0.23,
+      "roughnessFactor": 0.8,
+      "aoSamples": 2592,
+      "atlasSize": 128,
+      "atlasBytes": 1844,
+      "meanAO": 0.69444,
+      "meanDirect": 0.20115,
+      "occlusionAtlasSha256": "3c3ef3898792544b5648ff9bd676eb35e07452bc42f9d290f5e970e88af79a76",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.alien.x05-silent-rift-antenna.r5-silent-site-detail",
+      "lod": 1,
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/r5-silent-site-detail-lod1.glb",
+      "triangleSurfaceSha256": "766eccd42c8bb7a62ca39af7b1d24ce548ac0359bbe8a7a77a9f58e34169b405",
+      "triangleCount": 84,
+      "oldVertexCount": 56,
+      "newVertexCount": 56,
+      "materialFamily": "silent",
+      "sharedTile": "models/world-v4/d-materials-r5/silent-surface.png",
+      "metallicFactor": 0.23,
+      "roughnessFactor": 0.8,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    },
+    {
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-rim-instruments",
+      "lod": 0,
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-rim-instruments-lod0.glb",
+      "triangleSurfaceSha256": "f8091364fca6cacc29dfb22653fa34893cc7baabe7c3c68d8f91d7f0e2c55b50",
+      "triangleCount": 120,
+      "oldVertexCount": 80,
+      "newVertexCount": 360,
+      "materialFamily": "silent",
+      "sharedTile": "models/world-v4/d-materials-r5/silent-surface.png",
+      "metallicFactor": 0.23,
+      "roughnessFactor": 0.8,
+      "aoSamples": 2880,
+      "atlasSize": 128,
+      "atlasBytes": 1332,
+      "meanAO": 0.71813,
+      "meanDirect": 0.1613,
+      "occlusionAtlasSha256": "b8e54be7b00474a77288de590c56df4a49e9a60686ac826de6bd017341a1deaa",
+      "channels": {
+        "R": "AO (glTF occlusionTexture)",
+        "G": "direct light visibility-weighted",
+        "B": "combined static irradiance candidate, linear; no second runtime multiply"
+      }
+    },
+    {
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-rim-instruments",
+      "lod": 1,
+      "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-rim-instruments-lod1.glb",
+      "triangleSurfaceSha256": "da275ae472946f006e76c80791e3024b9b02fdbfa5bc75e140af1b0f1d54b30f",
+      "triangleCount": 96,
+      "oldVertexCount": 64,
+      "newVertexCount": 64,
+      "materialFamily": "silent",
+      "sharedTile": "models/world-v4/d-materials-r5/silent-surface.png",
+      "metallicFactor": 0.23,
+      "roughnessFactor": 0.8,
+      "aoSamples": 0,
+      "atlasSize": 0,
+      "atlasBytes": 0
+    }
+  ],
+  "nearAOCount": 27,
+  "nearAtlasBytes": 193254,
+  "actualAOVisibilityRays": 411216,
+  "farPolicy": "same original far triangles and indices/vertex counts; same shared material, no UV2 allocation",
+  "fixedLightEmissionCount": 5,
+  "fixedLightEmissionBytes": 64368,
+  "runtime": "standard glTF material, AO and bounded fixed-fixture emissive textures; no host consumption test; G/B are optional diagnostic channels, never apply twice"
+}

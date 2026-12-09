@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 22,
+  "primitivesAfter": 4,
+  "triangles": 2724,
+  "bytes": 344412,
+  "sha256": "5a9c288d09d2c74f3cc9b510b148ea47614ad1abac2f7416e923a84bfb73b524",
+  "boundsRender": [
+    [
+      -0.23250000178813934,
+      -0.75,
+      -48.0
+    ],
+    [
+      0.44999998807907104,
+      8.199999809265137,
+      0.0
+    ]
+  ],
+  "scene": "r2-river-downstream",
+  "region": "wall-W",
+  "dependencyHash": "7113bc549346e97e42887cf7f26ca26bd370ed51fe6993d60a378e64e2902a8c",
+  "uri": "/models/world-v4/underground/scale-hlod/r2-river-downstream/wall-W.glb",
+  "replaces": [
+    "uw.c.native-fusion.r2-river-downstream.shell.wall-W.i00",
+    "uw.c.native-fusion.r2-river-downstream.native.000",
+    "uw.c.native-fusion.r2-river-downstream.native.001",
+    "uw.c.native-fusion.r2-river-downstream.native.002",
+    "uw.c.native-fusion.r2-river-downstream.native.003",
+    "uw.c.native-fusion.r2-river-downstream.native.004",
+    "uw.c.native-fusion.r2-river-downstream.native.005",
+    "uw.c.native-fusion.r2-river-downstream.native.006",
+    "uw.c.native-fusion.r2-river-downstream.native.007",
+    "uw.c.native-fusion.r2-river-downstream.native.008",
+    "uw.c.native-fusion.r2-river-downstream.native.009"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

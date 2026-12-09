@@ -1,0 +1,65 @@
+{
+  "site": "candidate-x04",
+  "status": "PASS_GEOMETRY",
+  "route": "offline-conservative-a-star",
+  "waypointsEN": [
+    [
+      390,
+      382.95
+    ],
+    [
+      390,
+      378
+    ],
+    [
+      398,
+      352
+    ],
+    [
+      509.9995780781053,
+      255.99829577320008
+    ]
+  ],
+  "lengthM": 179.6664410916118,
+  "originalFacilityExteriorAnchorEN": [
+    390,
+    382.95
+  ],
+  "ringStartENH": [
+    509.9995780781053,
+    255.99829577320008,
+    24.32482726286787
+  ],
+  "startFootENH": [
+    390,
+    382.95,
+    28.068000003695488
+  ],
+  "endFootENH": [
+    509.9995780781053,
+    255.99829577320008,
+    24.373958863857215
+  ],
+  "supportSamples": 16200,
+  "headChecks": 16200,
+  "sweepChecks": 97146,
+  "maxStepM": 0.06800000369548798,
+  "maxFootprintReliefM": 0.16954035627061614,
+  "maxChartTriangleSlopeDegrees": 18.23505239214856,
+  "nearActualMeshes": 9,
+  "allAuthoredMeshes": 137,
+  "nonTerrainMeshes": 73,
+  "resourceCount": 97,
+  "resourceHashesDigest": "81ff65f8dddbbf981c2693efd984a864589fd3a78b3bd2bfb2f213093f957ad7",
+  "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+  "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a",
+  "sourceIndexSha256": "82638bf344011abf893640f5a1b820283e44a7df0ac8a7d71c9273d139888b2d",
+  "gridSha256": "0f81f97b4b757a3a1f247b5901b99ae77d00ab8dc343f64a33cc8f41cb0e35b1",
+  "expandedGridNodes": 750,
+  "edgeChecks": 3258,
+  "edgeRejects": 67,
+  "rawGridWaypoints": 70,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "independent source GLB geometry only; real controller and formal host require separate tests"
+}

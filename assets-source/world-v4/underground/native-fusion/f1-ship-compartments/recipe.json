@@ -1,0 +1,410 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_dwarf.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "bulkheads",
+      "mat": "iron",
+      "c": [
+        31.67,
+        33,
+        2.075
+      ],
+      "s": [
+        4.86,
+        0.24,
+        4.15
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bulkheads",
+      "mat": "iron",
+      "c": [
+        40.33,
+        33,
+        2.075
+      ],
+      "s": [
+        6.86,
+        0.24,
+        4.15
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bulkheads",
+      "mat": "iron",
+      "c": [
+        35.5,
+        33,
+        3.425
+      ],
+      "s": [
+        2.8,
+        0.24,
+        1.45
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bulkheads",
+      "mat": "beam",
+      "c": [
+        34,
+        33,
+        1.35
+      ],
+      "s": [
+        0.2,
+        0.42,
+        2.7
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bulkheads",
+      "mat": "beam",
+      "c": [
+        37,
+        33,
+        1.35
+      ],
+      "s": [
+        0.2,
+        0.42,
+        2.7
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bulkheads",
+      "mat": "iron",
+      "c": [
+        31.67,
+        39,
+        2.075
+      ],
+      "s": [
+        4.86,
+        0.24,
+        4.15
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bulkheads",
+      "mat": "iron",
+      "c": [
+        40.33,
+        39,
+        2.075
+      ],
+      "s": [
+        6.86,
+        0.24,
+        4.15
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bulkheads",
+      "mat": "iron",
+      "c": [
+        35.5,
+        39,
+        3.425
+      ],
+      "s": [
+        2.8,
+        0.24,
+        1.45
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bulkheads",
+      "mat": "beam",
+      "c": [
+        34,
+        39,
+        1.35
+      ],
+      "s": [
+        0.2,
+        0.42,
+        2.7
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bulkheads",
+      "mat": "beam",
+      "c": [
+        37,
+        39,
+        1.35
+      ],
+      "s": [
+        0.2,
+        0.42,
+        2.7
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "consoles",
+      "mat": "iron",
+      "c": [
+        35.5,
+        29.2,
+        0.45
+      ],
+      "s": [
+        2.2,
+        0.8,
+        0.9
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "consoles",
+      "mat": "crystal",
+      "c": [
+        35.5,
+        29.2,
+        1.02
+      ],
+      "s": [
+        1.8,
+        0.5,
+        0.12
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "consoles",
+      "mat": "gold",
+      "c": [
+        34.6,
+        29.2,
+        0.96
+      ],
+      "s": [
+        0.12,
+        0.2,
+        0.1
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "consoles",
+      "mat": "gold",
+      "c": [
+        36.4,
+        29.2,
+        0.96
+      ],
+      "s": [
+        0.12,
+        0.2,
+        0.1
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "consoles",
+      "mat": "iron",
+      "c": [
+        35.5,
+        42.8,
+        0.45
+      ],
+      "s": [
+        2.2,
+        0.8,
+        0.9
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "consoles",
+      "mat": "crystal",
+      "c": [
+        35.5,
+        42.8,
+        1.02
+      ],
+      "s": [
+        1.8,
+        0.5,
+        0.12
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "consoles",
+      "mat": "gold",
+      "c": [
+        34.6,
+        42.8,
+        0.96
+      ],
+      "s": [
+        0.12,
+        0.2,
+        0.1
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "consoles",
+      "mat": "gold",
+      "c": [
+        36.4,
+        42.8,
+        0.96
+      ],
+      "s": [
+        0.12,
+        0.2,
+        0.1
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    }
+  ],
+  "native": [],
+  "rooms": [
+    {
+      "id": "control-room",
+      "bounds": [
+        [
+          29.24,
+          28.24,
+          0
+        ],
+        [
+          43.76,
+          32.88,
+          4.15
+        ]
+      ]
+    },
+    {
+      "id": "central-hall",
+      "bounds": [
+        [
+          29.24,
+          33.12,
+          0
+        ],
+        [
+          43.76,
+          38.88,
+          4.15
+        ]
+      ]
+    },
+    {
+      "id": "engineering",
+      "bounds": [
+        [
+          29.24,
+          39.12,
+          0
+        ],
+        [
+          43.76,
+          43.76,
+          4.15
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "central-hall",
+      "b": "control-room",
+      "point": [
+        35.5,
+        33,
+        0
+      ],
+      "width": 2.6,
+      "height": 2.7,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "central-hall",
+      "b": "engineering",
+      "point": [
+        35.5,
+        39,
+        0
+      ],
+      "width": 2.6,
+      "height": 2.7,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "control-inspection": [
+      35.5,
+      31,
+      0
+    ],
+    "engineering-inspection": [
+      35.5,
+      41,
+      0
+    ]
+  },
+  "routes": [],
+  "lamps": [],
+  "extra": {
+    "candidateOnly": true,
+    "authority": "unbound",
+    "retainedFoundation": "r5-palace-sealed-ship",
+    "requiresBase": "r5-palace-sealed-ship"
+  }
+}

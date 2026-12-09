@@ -1,0 +1,76 @@
+{
+  "scope": "original mounted Node authority and actual Chrome WebGPU host; two simultaneous independent browser guests; touch emulation not physical phone",
+  "sourceBefore": "91cbb9f21",
+  "firstFailure": {
+    "run": "run-a9eae0fd934347c3a8228c4a75fd9c05",
+    "reason": "touch jump after focus release stayed inactive at H12",
+    "evidenceSha256": "c67649e9efde27f891f36a1ec681cf4f657af4bf196aae0e30d5a57f1e86285e",
+    "scratchRemoved": true
+  },
+  "pass": {
+    "run": "run-c7919e6379594597b90bf9309e666290",
+    "evidenceSha256": "cc36c795a046122266d6391aa980be96041f6c933b85213054f878e13c5d2c0a",
+    "test": "1/1",
+    "totalSeconds": 66.238,
+    "buildModules": 1461,
+    "buildSeconds": 3.99,
+    "scratchRemoved": true,
+    "serverCertification": {
+      "front": true,
+      "frontPrepared": true,
+      "rear": true,
+      "seam": true
+    },
+    "oldCheckpointENH": [
+      223,
+      180,
+      12
+    ],
+    "guestIds": [
+      1,
+      2
+    ],
+    "transports": [
+      "ws",
+      "ws"
+    ],
+    "backend": "webgpu",
+    "clientLed": true,
+    "domain": "town",
+    "revision": 0,
+    "keyboardWalk": {
+      "from": [
+        223,
+        180,
+        12
+      ],
+      "to": [
+        227.9995,
+        180,
+        12
+      ],
+      "distanceM": 4.9995,
+      "remoteObserved": true
+    },
+    "escapeReleased": true,
+    "shiftDidNotResume": true,
+    "explicitCanvasGestureResumed": true,
+    "touch": {
+      "activeBefore": false,
+      "activeAfter": true,
+      "groundH": 12,
+      "observedAirH": 12.794646702024325,
+      "landedH": 12,
+      "grounded": true
+    },
+    "pageErrors": 0,
+    "httpErrors": 0
+  },
+  "limitations": [
+    "no actual cross-domain visit",
+    "no actual physical phone performance",
+    "no new sky/space grants",
+    "front/rear/seam certified by original Node geometry, not evidence that 4.0 rendered all routes"
+  ],
+  "releaseReady": false
+}

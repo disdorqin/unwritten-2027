@@ -1,0 +1,37 @@
+{
+  "primitivesBefore": 47,
+  "primitivesAfter": 12,
+  "triangles": 4376,
+  "bytes": 669940,
+  "sha256": "49d8566c01c310ccbce3c83170413e48ee49eb797f57bf2cd1b379f016582c7a",
+  "boundsRender": [
+    [
+      0.0,
+      -0.2199999988079071,
+      -10.0
+    ],
+    [
+      52.0,
+      3.4100000858306885,
+      0.0
+    ]
+  ],
+  "scene": "camp-campus-return-linked",
+  "region": "street",
+  "dependencyHash": "81992eaba0c2f1d5b8cbb7e720d8661e07528c0d7de26178772179f764377a87",
+  "uri": "/models/world-v4/underground/hlod/camp-campus-return-linked/street.glb",
+  "replaces": [
+    "uw.c.native-fusion.camp-campus-return-linked.shell.street.i00",
+    "uw.c.native-fusion.camp-campus-return-linked.native.064",
+    "uw.c.native-fusion.camp-campus-return-linked.native.066",
+    "uw.c.native-fusion.camp-campus-return-linked.native.068",
+    "uw.c.native-fusion.camp-campus-return-linked.native.070",
+    "uw.c.native-fusion.camp-campus-return-linked.native.072",
+    "uw.c.native-fusion.camp-campus-return-linked.native.073",
+    "uw.c.native-fusion.camp-campus-return-linked.native.074",
+    "uw.c.native-fusion.camp-campus-return-linked.native.075"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

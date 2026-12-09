@@ -1,0 +1,66 @@
+{
+  "role": "expedition",
+  "actualGLBSha256": "4f173da512eebc73260664bc7f4c66aa493db3062bd627a930a2a07c1d2094ef",
+  "sourceGLBSha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996",
+  "routeAssemblyENH": [
+    [
+      274,
+      422,
+      -6
+    ],
+    [
+      274,
+      431,
+      -6
+    ],
+    [
+      275.02,
+      432.8,
+      -6
+    ],
+    [
+      275.02,
+      434.5,
+      -6
+    ],
+    [
+      274,
+      435,
+      -6
+    ],
+    [
+      274,
+      437.6,
+      -6
+    ],
+    [
+      274,
+      448.05,
+      -6
+    ],
+    [
+      274.92,
+      448.05,
+      -6
+    ],
+    [
+      274.92,
+      448.53,
+      -6
+    ]
+  ],
+  "foldedRampBypass": true,
+  "foldedRampNotSupport": true,
+  "closedLeafBlockedRays": 15,
+  "actualDeckBoxes": 22,
+  "verticalSweepM": 50,
+  "continuousFixedYawSweepClear": true,
+  "unfoldedRampRejected": true,
+  "stationarySceneMeshes": 40,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "floorHeadPairs": 4326,
+  "bidirectionalSweepRays": 17112,
+  "maxStepM": 0.06973058540339905,
+  "maxSupportErrorM": 0.14986826190574856
+}

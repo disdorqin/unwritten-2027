@@ -1,0 +1,9 @@
+{
+  "key": "f3bc520544ee9d8e50d0406fe84866c3cbe85ad475d08938464c73054c32ce1f",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace-lod0-e3d97060fa43.glb": "e3d97060fa433a64f291a41a0aee01803a8caf05119307241460627ed6db69e8",
+    "public/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace.collider.json": "6a5795f34b8749108dfb998f47f392608be7d5fe3aae2097c7656bc5c6472b6c",
+    "public/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead-lod0-038415759ee2.glb": "038415759ee24a3a57f18a9e17958cf5b0bb68af6dc445bba613dbdaa7004a93",
+    "public/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead.collider.json": "766c1ba877e16a5be5e3b371196d14a22648e58a18ae7e09e6e3fcdc9fc2cf97"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "uw.d.d05.sky-coordinate-frames.v1",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "logicalDomain": "sky",
+  "legacy": {
+    "id": "sky",
+    "width": 640,
+    "depth": 540,
+    "height": 150,
+    "origin": {
+      "east": -320,
+      "north": -270,
+      "height": 750
+    },
+    "unchanged": true
+  },
+  "frames": [
+    {
+      "id": "sky/frame-west-v1",
+      "width": 640,
+      "depth": 640,
+      "height": 150,
+      "origin": {
+        "east": -768,
+        "north": -270,
+        "height": 750
+      }
+    },
+    {
+      "id": "sky/frame-east-v1",
+      "width": 640,
+      "depth": 640,
+      "height": 150,
+      "origin": {
+        "east": -144,
+        "north": -270,
+        "height": 750
+      }
+    }
+  ],
+  "coordinateOnly": true,
+  "notNewDomains": true,
+  "overlapEN": {
+    "min": [
+      -144,
+      -270
+    ],
+    "max": [
+      -128,
+      370
+    ]
+  },
+  "candidateCrossings": [
+    {
+      "id": "housing-street",
+      "footENH": [
+        -136,
+        -32,
+        750
+      ],
+      "source": "D04 main-ring-to-housing-street"
+    }
+  ],
+  "policy": {
+    "legacyAnchors": "retain original frame, bytes, state and permissions",
+    "frameSwitch": "AB must bind version/frame ID and atomic sequence to the same logical sky identity; reject stale or unknown frames, do not infer from 12-byte record or world position alone",
+    "authority": "coordinate extent does not grant walkability or flight/teleport authorization; use certified support and collision, then authoritative AB transfer",
+    "selection": "candidate frames are a coordinate contract, never register as separate gameplay domains"
+  }
+}

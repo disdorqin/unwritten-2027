@@ -1,0 +1,283 @@
+{
+  "placement": "unplaced; local coordinates only; legacy anchor reconciliation required",
+  "candidateOnly": true,
+  "compileKey": "e8c8756405b062553bf314fd45b744765c5031bbbb749a1ef00860d76c027742",
+  "rooms": [
+    {
+      "id": "lower",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          10,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "upper",
+      "bounds": [
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          8,
+          10,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "stair",
+      "bounds": [
+        [
+          5.85,
+          2,
+          0
+        ],
+        [
+          8,
+          7.4,
+          3
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "porch",
+      "b": "lower",
+      "point": [
+        4,
+        0,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "lower",
+      "b": "stair",
+      "point": [
+        6.75,
+        2,
+        0
+      ],
+      "width": 1.55,
+      "height": 2.6,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "stair",
+      "b": "upper",
+      "point": [
+        6.75,
+        7.4,
+        3
+      ],
+      "width": 1.55,
+      "height": 2.6,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "entry": [
+      4,
+      -1.4,
+      0
+    ],
+    "return": [
+      4,
+      -1.4,
+      0
+    ],
+    "hinge": [
+      3.34,
+      0.06,
+      0
+    ],
+    "upper-landing": [
+      6.75,
+      8.1,
+      3
+    ]
+  },
+  "visualSupportSeparated": true,
+  "authority": "not mounted",
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "stats": [
+    {
+      "region": "door-leaf",
+      "lod0": {
+        "bytes": 2740,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "2cd28cb34afecf6d02020f46255a5a5cdf4c9ffbb161bb560a33d4cae9efc542"
+      },
+      "lod1": {
+        "bytes": 2740,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "2cd28cb34afecf6d02020f46255a5a5cdf4c9ffbb161bb560a33d4cae9efc542"
+      }
+    },
+    {
+      "region": "facade",
+      "lod0": {
+        "bytes": 6336,
+        "triangles": 48,
+        "materials": 1,
+        "sha256": "2bfd319df5f48584404a01dba2aae67a51fde1381845d52e60c4f6e8a10d7db2"
+      },
+      "lod1": {
+        "bytes": 6336,
+        "triangles": 48,
+        "materials": 1,
+        "sha256": "2bfd319df5f48584404a01dba2aae67a51fde1381845d52e60c4f6e8a10d7db2"
+      }
+    },
+    {
+      "region": "lower",
+      "lod0": {
+        "bytes": 48132,
+        "triangles": 396,
+        "materials": 7,
+        "sha256": "c86c955e9d1f509a052cdd6917e2b410ac148e7e38e6031785af8c4cd8e2e83e"
+      },
+      "lod1": {
+        "bytes": 36192,
+        "triangles": 300,
+        "materials": 5,
+        "sha256": "54260a3183d771b0318f9daa1d5dc4d2c6ec5c987819e8e0b3d416110a3fd7e7"
+      }
+    },
+    {
+      "region": "porch",
+      "lod0": {
+        "bytes": 2708,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "cfa60afe8447daea0ba40955de9f6cdd9c2642a5e3525e886203bdd508c03b7b"
+      },
+      "lod1": {
+        "bytes": 2708,
+        "triangles": 12,
+        "materials": 1,
+        "sha256": "cfa60afe8447daea0ba40955de9f6cdd9c2642a5e3525e886203bdd508c03b7b"
+      }
+    },
+    {
+      "region": "roof",
+      "lod0": {
+        "bytes": 6300,
+        "triangles": 36,
+        "materials": 2,
+        "sha256": "02e255665ee61d416b193938246955569cb5cf5d48deda20650d24fdb13e2afb"
+      },
+      "lod1": {
+        "bytes": 6300,
+        "triangles": 36,
+        "materials": 2,
+        "sha256": "02e255665ee61d416b193938246955569cb5cf5d48deda20650d24fdb13e2afb"
+      }
+    },
+    {
+      "region": "stair",
+      "lod0": {
+        "bytes": 45960,
+        "triangles": 432,
+        "materials": 2,
+        "sha256": "189f9828461b67734a8741ab29da48d7c69a28a85382a73fcd74f176dec2d9f2"
+      },
+      "lod1": {
+        "bytes": 45960,
+        "triangles": 432,
+        "materials": 2,
+        "sha256": "189f9828461b67734a8741ab29da48d7c69a28a85382a73fcd74f176dec2d9f2"
+      }
+    },
+    {
+      "region": "upper",
+      "lod0": {
+        "bytes": 55140,
+        "triangles": 468,
+        "materials": 7,
+        "sha256": "0fb67f129cf13cbc9a675e92207c488712458d72cb000401722e6e79eaa47dba"
+      },
+      "lod1": {
+        "bytes": 43248,
+        "triangles": 372,
+        "materials": 5,
+        "sha256": "f30b3cd56eaae9306e9f144849622a56061dcb7e2d2187cb7491e63c6f769fee"
+      }
+    }
+  ],
+  "routeSamples": 370,
+  "textureFiles": {
+    "rock": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "stone": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "floor": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "wood": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "beam": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "iron": {
+      "uri": "../shared/grain-b0948c7f1ecf.png",
+      "sha256": "b0948c7f1ecfa51b21a55e6f087f4e5f29edbfec2241510ee7a43158a61da916",
+      "bytes": 3488
+    },
+    "cloth": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "plaster": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "water": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "crystal": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    }
+  },
+  "extra": {
+    "prototype": "repeat in city only via explicit placement records",
+    "legacyAuthority": "unbound"
+  },
+  "lighting": "offline vertex ambient + distance-weighted lantern tint; no UV2 lightmap yet"
+}

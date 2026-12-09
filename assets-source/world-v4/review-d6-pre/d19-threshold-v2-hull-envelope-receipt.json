@@ -1,0 +1,48 @@
+{
+  "site": "candidate-x01",
+  "role": "expedition",
+  "variantSha256": "6c84a6103010262630bff663f2aeb293c9491010521ba61fd2b829615be1fb1f",
+  "visualSha256": "50602405e777284da2dbb6289922da803806d5c7df6673407f9214afd5cf5c91",
+  "supportSha256": "cdfb66d437881beff2f53639f2ed7ae9d4e8bb0b638d21c48aa401cc1fd772cb",
+  "originalEnvelopeReceiptSha256": "df0bef8b2ed55c9a727b58eabd3f68b54e30368787b609bfaa7c9fbc21919d97",
+  "originalRadiusM": 19.561353198016995,
+  "actualThresholdRadiusM": 7.568270832511996,
+  "radialMarginM": 11.993082365505,
+  "originalLocalBoundsENH": [
+    [
+      -9.199999809265137,
+      -17.328001022338867,
+      -2.192000150680542
+    ],
+    [
+      9.199999809265137,
+      12.80665111541748,
+      3.259999990463257
+    ]
+  ],
+  "thresholdLocalBoundsENH": [
+    [
+      -0.6499999761581421,
+      -7.539999961853027,
+      0.05999999865889549
+    ],
+    [
+      0.6499999761581421,
+      -6.5320000648498535,
+      0.15000000596046448
+    ]
+  ],
+  "aabbMarginM": 2.2520001493394375,
+  "triangles": 24,
+  "assemblyRootENH": [
+    64,
+    64,
+    25.82
+  ],
+  "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+  "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+  "exteriorEnvelopeUnchanged": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "source-exact V bounds at same assembly origin inside original certified exterior AABB and sphere; no internal dynamics or live authority"
+}

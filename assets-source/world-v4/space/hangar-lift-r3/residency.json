@@ -1,0 +1,29 @@
+{
+  "current": "entered cell and required support",
+  "predicted": "neighbor cell dependencies",
+  "sharedBy": "assetId/revision + URI",
+  "fallback": "LOD0 when no authored distant mesh",
+  "cells": [
+    {
+      "chunkId": "hangar-lift-r3-1-0-0",
+      "V": [
+        "uw.space.hangar-lift-r3.car",
+        "uw.space.hangar-lift-r3.leaf-1",
+        "uw.space.hangar-lift-r3.leaf-2",
+        "uw.space.hangar-lift-r3.leaf-3",
+        "uw.space.hangar-lift-r3.upper-barrier"
+      ],
+      "S": [
+        "assets-source/world-v4/space/hangar-lift-r3/car.support.json",
+        "assets-source/world-v4/space/hangar-lift-r3/leaf-1.support.json",
+        "assets-source/world-v4/space/hangar-lift-r3/leaf-2.support.json",
+        "assets-source/world-v4/space/hangar-lift-r3/leaf-3.support.json",
+        "assets-source/world-v4/space/hangar-lift-r3/upper-barrier.support.json"
+      ],
+      "P": [],
+      "N": "unbound",
+      "nearUniqueBytes": 14180,
+      "farUniqueBytes": 14180
+    }
+  ]
+}

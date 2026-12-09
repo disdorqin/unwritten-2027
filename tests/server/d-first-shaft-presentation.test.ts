@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {createUndergroundMotionBridge} from '../../src/client/engine/network/underground-motion-bridge';
+import {parseFirstShaftPresentation} from '../../src/shared/underground-trip-presentation';
+test('original first-shaft shared observer clock and sealed cover are presentation-only',()=>{
+ let now=1000;
+ const b=createUndergroundMotionBridge(()=>true,()=>now);
+ b.join('west',7,true);
+ const sealed={revision:0,coverOpen:false};
+ const opened={revision:1,coverOpen:true};
+ const ride={revision:2,coverOpen:true,visualRide:{id:1,first:true,departedAt:10000,travelMs:25000,elapsedMs:3000}};
+ const send=(version:number,firstShaft:unknown,domainId='west')=>b.receive({domainId,domainRevision:7,version,protectedMotion:{locked:false,arrival:null},firstShaft});
+ assert.ok(send(1,sealed).accepted);assert.equal(b.firstShaftPresentation()?.coverOpen,false);
+ assert.ok(send(2,opened).accepted);assert.equal(b.firstShaftPresentation()?.coverOpen,true);
+ assert.ok(send(3,ride).accepted);assert.equal(b.firstShaftPresentation()?.now,13000);
+ assert.equal(b.locked(),false);assert.equal(b.arrival(),undefined);assert.equal(b.presentation(),undefined);
+ now+=1200;assert.equal(b.firstShaftPresentation()?.elapsedMs,4200);
+ assert.ok(send(4,opened).accepted);assert.equal(b.firstShaftPresentation()?.revision,2);
+ assert.ok(send(5,{...ride,visualRide:{...ride.visualRide,id:2}}).accepted);assert.equal(b.firstShaftPresentation()?.ride?.id,1);
+ assert.equal(send(6,ride,'town').accepted,false);
+ assert.equal(parseFirstShaftPresentation({...ride,coverOpen:false},'west',7),undefined);
+ assert.equal(parseFirstShaftPresentation({...ride,visualRide:{...ride.visualRide,elapsedMs:25001}},'west',7),undefined);
+ assert.equal(parseFirstShaftPresentation(ride,'underground/mine',7),undefined);
+ now+=3801;assert.equal(b.firstShaftPresentation(),undefined);
+ assert.ok(send(7,{revision:3,coverOpen:true}).accepted);assert.equal(b.firstShaftPresentation()?.ride,undefined);
+ b.disconnect();assert.equal(b.firstShaftPresentation(),undefined);
+});

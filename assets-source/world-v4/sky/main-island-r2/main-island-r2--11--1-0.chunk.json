@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "main-island-r2--11--1-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      -704.0,
+      -64.0,
+      693.3368937963382
+    ],
+    "max": [
+      -640.0,
+      0.0,
+      756.45
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.main-island-r2.pavilion",
+      "owner": "D",
+      "revision": "d995c0c517c4d1bb",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "main-island-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/main-island-r2/pavilion-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/main-island-r2/pavilion-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -6.1,
+            -4.65,
+            0.0
+          ],
+          "max": [
+            6.1,
+            4.65,
+            6.45
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/main-island-r2/pavilion.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.main-island-r2.port-terrain--11--1",
+      "owner": "D",
+      "revision": "77abdd7606e44ff1",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "main-island-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/main-island-r2/port-terrain--11--1-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/main-island-r2/port-terrain--11--1-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -56.66310620366179
+          ],
+          "max": [
+            64.0,
+            64.0,
+            0.0
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/main-island-r2/port-terrain--11--1.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "starport-maintenance",
+      "assetId": "uw.sky.main-island-r2.pavilion",
+      "domainId": "sky",
+      "chunkId": "main-island-r2--11--1-0",
+      "transform": {
+        "position": [
+          -648.0,
+          -52.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "port-terrain--11--1",
+      "assetId": "uw.sky.main-island-r2.port-terrain--11--1",
+      "domainId": "sky",
+      "chunkId": "main-island-r2--11--1-0",
+      "transform": {
+        "position": [
+          -704.0,
+          -64.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

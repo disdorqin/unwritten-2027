@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r5-warrior-market.shell.door-leaf",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        3.59,
+        0.0,
+        -1.5
+      ],
+      "max": [
+        3.71,
+        2.2,
+        -0.0
+      ]
+    }
+  ]
+}

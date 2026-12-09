@@ -1,0 +1,353 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 2058,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 15240,
+    "byType": {
+      "support": 3048,
+      "headroom": 3048,
+      "sweep": 9144
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.shell.ceiling.i00"
+    ],
+    "fixtures": [
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.shell.fixtures.i00",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.034",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.035",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.036",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.037",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.038",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.039",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.040",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.041",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.042",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.043",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.044",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.045"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.shell.lamps.i00"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.shell.wall-E.i00",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.000",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.001",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.002",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.003",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.004",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.005",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.006",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.007",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.008",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.009"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.shell.wall-N.i00",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.020",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.021",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.022",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.023",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.024",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.025",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.026",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.027",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.028",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.029"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.shell.wall-S.i00",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.010",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.011",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.012",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.013",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.014",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.015",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.016",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.017",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.018",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.019"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.shell.wall-W.i00",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.046",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.047",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.048",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.049",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.050",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.051",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.052",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.053",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.054",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.055"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.030",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.031",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.032",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.033"
+    ],
+    "track": [
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.056",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.057",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.058",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.059",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.060",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.061",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.062",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.063",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.064",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.065",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.066",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.067",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.068",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.069",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.070",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.071",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.072",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.073",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.074",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.075",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.076",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.077",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.078",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.079",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.080",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.081",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.082",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.083",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.084",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.085",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.086",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.087",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.088",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.089",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.090",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.091",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.092",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.093",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.094",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.095",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.096",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.097",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.098",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.099",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.100",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.101",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.102",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.103",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.104",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.105",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.106",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.107",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.108",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.109",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.110",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.111",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.112",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.113",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.114",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.115",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.116",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.117",
+      "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.118"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/ceiling-lod0-e562aa9b2ef7.glb",
+          "file": "ceiling-lod0-e562aa9b2ef7.glb",
+          "sha256": "e562aa9b2ef70f3fdf7eec2a354885687a2adf3142713e6277dad6fe3072ce18",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/ceiling-lod0-e562aa9b2ef7.glb",
+          "file": "ceiling-lod0-e562aa9b2ef7.glb",
+          "sha256": "e562aa9b2ef70f3fdf7eec2a354885687a2adf3142713e6277dad6fe3072ce18",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21284
+        }
+      ]
+    },
+    {
+      "region": "fixtures",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/fixtures-lod0-8085a26f7f87.glb",
+          "file": "fixtures-lod0-8085a26f7f87.glb",
+          "sha256": "8085a26f7f8701055187587e3a3ea6987c4f125a74ba6c8333e32c65ef8e550d",
+          "triangles": 120,
+          "materials": 1,
+          "bytes": 14004
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/fixtures-lod0-8085a26f7f87.glb",
+          "file": "fixtures-lod0-8085a26f7f87.glb",
+          "sha256": "8085a26f7f8701055187587e3a3ea6987c4f125a74ba6c8333e32c65ef8e550d",
+          "triangles": 120,
+          "materials": 1,
+          "bytes": 14004
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/floor-lod0-bde7bf9215e3.glb",
+          "file": "floor-lod0-bde7bf9215e3.glb",
+          "sha256": "bde7bf9215e35598c4221b11d004345327cd934f302879116265f1a9c930286c",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/floor-lod0-bde7bf9215e3.glb",
+          "file": "floor-lod0-bde7bf9215e3.glb",
+          "sha256": "bde7bf9215e35598c4221b11d004345327cd934f302879116265f1a9c930286c",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/wall-E-lod0-ad8aab9239c3.glb",
+          "file": "wall-E-lod0-ad8aab9239c3.glb",
+          "sha256": "ad8aab9239c39ae5a3222a13445ff022b932dcfaadfd72bdd0f87410ad8d54c5",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/wall-E-lod0-ad8aab9239c3.glb",
+          "file": "wall-E-lod0-ad8aab9239c3.glb",
+          "sha256": "ad8aab9239c39ae5a3222a13445ff022b932dcfaadfd72bdd0f87410ad8d54c5",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/wall-N-lod0-13d03786474c.glb",
+          "file": "wall-N-lod0-13d03786474c.glb",
+          "sha256": "13d03786474cb50b003d2abee6ba056afc7272fc7ad4f1a91e1162a3c50f45a3",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/wall-N-lod0-13d03786474c.glb",
+          "file": "wall-N-lod0-13d03786474c.glb",
+          "sha256": "13d03786474cb50b003d2abee6ba056afc7272fc7ad4f1a91e1162a3c50f45a3",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/wall-S-lod0-71ec745996c5.glb",
+          "file": "wall-S-lod0-71ec745996c5.glb",
+          "sha256": "71ec745996c58654430064b11f6b0e8f0aabd1aacf957dd8a3f6adab27fe7291",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9676
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/wall-S-lod0-71ec745996c5.glb",
+          "file": "wall-S-lod0-71ec745996c5.glb",
+          "sha256": "71ec745996c58654430064b11f6b0e8f0aabd1aacf957dd8a3f6adab27fe7291",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9676
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/wall-W-lod0-ee47f51b4e30.glb",
+          "file": "wall-W-lod0-ee47f51b4e30.glb",
+          "sha256": "ee47f51b4e300ebf8df36c6f859adf211283a3dc96f199d928869b9d4f31cb64",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9676
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-warehouse-0-1-extended/wall-W-lod0-ee47f51b4e30.glb",
+          "file": "wall-W-lod0-ee47f51b4e30.glb",
+          "sha256": "ee47f51b4e300ebf8df36c6f859adf211283a3dc96f199d928869b9d4f31cb64",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9676
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 8,
+  "nativeInstances": 119,
+  "nativeInstanceTriangles": 24986,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

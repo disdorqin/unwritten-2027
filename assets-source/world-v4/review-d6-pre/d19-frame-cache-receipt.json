@@ -1,0 +1,38 @@
+{
+  "baseline": "71715cad240c1dc50c0508e0ffc2ea9f7a0d059d",
+  "upstream": "ebc469eae1247fa41f390d2b3d644ba1621893c1",
+  "license": "Apache-2.0, original LICENSE/NOTICE retained",
+  "ticksPerArm": 6000,
+  "rows": [
+    {
+      "oldMs": 89.7859,
+      "newMs": 68.0087,
+      "oldEvaluations": 59999,
+      "newEvaluations": 24003
+    },
+    {
+      "oldMs": 72.7106,
+      "newMs": 54.8914,
+      "oldEvaluations": 59999,
+      "newEvaluations": 24003
+    },
+    {
+      "oldMs": 74.1474,
+      "newMs": 53.5917,
+      "oldEvaluations": 59999,
+      "newEvaluations": 24003
+    }
+  ],
+  "bitExact": true,
+  "cacheTimes": 3,
+  "invalidations": "define/remove/explicit invalidate; exact time keys, no quantization",
+  "tests": {
+    "cacheAndOrigin": "4/4",
+    "affectedBerthFlightMission": "10/10",
+    "strictTypeScript": "pass",
+    "fullX01": "154284 ticks, 149274 swept free-flight checks, 0 rejected, exact same berth; unchanged prior receipt"
+  },
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "CPU benchmark, baseline single-time invalidation emulation; no production or GPU claim"
+}

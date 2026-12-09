@@ -2,6 +2,7 @@ import {existsSync,readFileSync,writeFileSync,renameSync,rmSync} from 'node:fs';
 import {randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import type {GuestCheckpoint} from './anonymous-guest-ledger.js';
+import type {UndergroundDepartureOffer} from '../shared/underground-protected-wire.js';
 import type {TransferPose,WorldTransferPolicy} from './world-domain-transfer-router.js';
 
 export const interlayerUpper='underground/mine',interlayerLower='underground/mine-2';
@@ -11,8 +12,10 @@ export type UndergroundContext=Readonly<{principalId:string;domainId:string;doma
 type Trip=Readonly<{id:number;fromDomain:string;toDomain:string;departedAt:number;travelMs:number;rider?:Readonly<{principalId:string;revision:number;foot:TransferPose}>}>;
 type Row=Readonly<{version:1;lastId:number;dock:string;trip?:Trip}>;
 export type InterlayerStore=Readonly<{load():Row|undefined;save(row:Row):void}>;
+export type UndergroundProtectedArrival=Readonly<{kind:'first-shaft'|'return-shaft'|'lift';tripId:number;targetDomain:string;foot:TransferPose}>;
+export type UndergroundProtectedDeparture=Readonly<{kind:'first-shaft'|'return-shaft'|'lift';mode:'board'|'call';targetDomain:string;foot:TransferPose;expectedRevision?:number}>;
 export type MountedUndergroundRuntime=Readonly<{
- action(context:UndergroundContext,intent:unknown,sequence?:number):boolean|Promise<boolean>;
+ action(context:UndergroundContext,intent:unknown,sequence?:number,preparedDeparture?:UndergroundDepartureOffer):boolean|Promise<boolean>;
  tick?():void;
  /** Certified contact batch; the separate session set includes authenticated
   * guests who temporarily lack geometry-certified contact. */
@@ -22,6 +25,9 @@ export type MountedUndergroundRuntime=Readonly<{
  /** Only a persisted survival spawn ticket may return a recovery foot. */
  recoveryLanding?(context:UndergroundContext,target:string):TransferPose|undefined;
  transportLanding?(context:UndergroundContext,target:string):TransferPose|undefined;
+ /** Prediction only; the sole transfer router still commits membership. */
+ protectedArrival?(context:UndergroundContext):UndergroundProtectedArrival|undefined;
+ protectedDepartures?(context:UndergroundContext):readonly UndergroundProtectedDeparture[];
  snapshot(context:UndergroundContext):Readonly<Record<string,unknown>>;
  blocksMotion(context:UndergroundContext):boolean;
  allowsTransfer(context:UndergroundContext,target:string):boolean;
@@ -89,7 +95,20 @@ export function createInterlayerTransport(o:Readonly<{
    {id,fromDomain:row.dock,toDomain:c.domainId,departedAt:o.now(),travelMs};
   save({...row,lastId:id,trip:t});return true;
  }
+ function arrival(c:UndergroundContext):UndergroundProtectedArrival|undefined{
+  const t=owned(c);
+  if(!t?.rider||o.now()<t.departedAt+t.travelMs||dist(t.rider.foot,c.foot)>.025)return;
+  const foot=o.departure(c,t.toDomain);
+  if(foot&&finite(foot))return {kind:'lift',tripId:t.id,targetDomain:t.toDomain,foot};
+ }
  const runtime:MountedUndergroundRuntime={
+  protectedArrival:arrival,
+  protectedDepartures(c){
+   if(!principal(c.principalId)||!layer(c.domainId)||!finite(c.foot)||trip()||!o.certify(c)||row.lastId===Number.MAX_SAFE_INTEGER)return [];
+   const targetDomain=c.domainId===interlayerUpper?interlayerLower:interlayerUpper;
+   const foot=o.departure(c,targetDomain);
+   return foot&&finite(foot)?[{kind:'lift',mode:row.dock===c.domainId?'board':'call',targetDomain,foot}]:[];
+  },
   action,
   snapshot(c){
    const t=owned(c),r=ride();
@@ -106,9 +125,9 @@ export function createInterlayerTransport(o:Readonly<{
    const t=owned(c);
    if(!t||!t.rider||t.toDomain!==r.targetDomain||o.now()<t.departedAt+t.travelMs||dist(t.rider.foot,c.foot)>.025)
     return {kind:'rejected',reason:'lift-not-arrived'};
-   const landing=o.departure(c,t.toDomain);
-   if(!landing)return {kind:'rejected',reason:'unsafe-landing'};
-   return {kind:'accepted',targetDomain:t.toDomain,landing};
+   const arrived=arrival(c);
+   if(!arrived)return {kind:'rejected',reason:'unsafe-landing'};
+   return {kind:'accepted',targetDomain:arrived.targetDomain,landing:arrived.foot};
   }
  };
  return {runtime,transfer,ride};

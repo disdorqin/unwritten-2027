@@ -1,0 +1,176 @@
+{
+  "AB": "e734555a20fc3426bfb82815996746738001f7c1",
+  "abHashes": {
+    "src/client/engine/physics/support.ts": "ee6d8501056832a5a82e75297a47f7c96eeafe4dfc2b33cbf07acdf7b8a87c48",
+    "src/client/engine/physics/collision-sidecar.ts": "bba9be7dada7a5827a647232d10f5afe13bf2564c4aece59ab2797629453fe86",
+    "src/client/engine/physics/support-resource-registry.ts": "2b3c4ec3a9498e9648c9a3f1f5c572e33b7a6f6e3b5673a0f645a1e292e56d1c",
+    "src/client/engine/player/walk-sim.ts": "38affe1c1c85dfb05100be94224e3547b02dbbc369586c310d04240e383fddc7",
+    "src/client/engine/physics/source-bsp.ts": "8f6e6ecd0544a479d239ee046a14bd385834d7143df6caa8eb7d3971e5e1de21",
+    "src/shared/world-v4/schema.ts": "5aa16ce6a38e2b135b8be815c86fec69e19e0c912c4086fa2c9fd3e12e7eb008",
+    "src/shared/world-v4/coordinates.ts": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16",
+    "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3"
+  },
+  "sourceHashes": {
+    "assets-source/world-v4/alien/shared-r2/corr_bay.support.json": "31ebfa1dd049a962bb0bb868926bd98e201391b7e2f975f3bc6bfc1671760b1d",
+    "public/models/world-v4/space/tls-v1/corr_bay.glb": "bd9e43ec72c18f637117ec254bb4ed8767013474854e8f60c6e2883e2c227083",
+    "assets-source/world-v4/alien/shared-r2/bulkhead.support.json": "8ba93a003b30b8e45775e9d1326582d126b9c24e0887157a1849d6156c3d4935",
+    "public/models/world-v4/space/tls-v1/bulkhead.glb": "872542d517e801470c32f3bbfe6bf8f2710979ce85db5ddd94b811232151e52f",
+    "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json": "c3c4c84e01acd84dd821109df9ae55f25dcd345eb006241ce33e994008efd879",
+    "public/models/world-v4/space/tls-v1/cockpit-body.glb": "4a32e2868ce87e26571c0bd203014a98a97d85f46cdccb6db8cc547da0743444",
+    "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json": "2f2cca17b1d903c627e1bca23a829e228c0e99b0c13f405f1156c44f053f5a7a",
+    "public/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb": "ef8520238ee10928db4bce3d2c72008e4369f464b92a9513850a456acfb9fae1",
+    "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json": "38e58d2c8cf60377ab2bdd3a4eb12155b40b327b8e208eb88169ce5dd8a62948",
+    "public/models/world-v4/space/tls-v1/boarding-v1/aft-dock-apron.glb": "7767250b6a5400fad93fe60363fcd9f9668898e7c4ebc3f950feac84ec3ac4c9",
+    "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json": "49463825525b5e350d0d35672f50c33da71822a59cc71e53da8544dcc789105e",
+    "public/models/world-v4/space/tls-v1/boarding-v1/aft-dock-bulkhead.glb": "7788da7344dce19bf6f8a2140e183dae64596336cf5d20ca47b305ee07462c6c",
+    "assets-source/world-v4/alien/shared-r2/hab_bay.support.json": "6e83297bf087f26f2f5137393d7c314ce4b1d45e6123480036271373d100be32",
+    "public/models/world-v4/space/tls-v1/hab_bay.glb": "49dc6960ecc718357a7a7e4785eb4e3a2be47c2de86dfdebfe02025a1527104d",
+    "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-0-lod0.glb": "5dfcfbcb8affaa9314e504f5c95ec94d1c2658e61d1dda65991b4d25210b17e9",
+    "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-0.support.json": "d77b24ce622e50685143610175d711141283635cce86ff38ec16ae701c30b126",
+    "public/models/world-v4/alien/x01-red-canyon-mining/terrain-0-1-lod0.glb": "2a69f92e542de3a89b0513607db2f4789d16607134c4c97552c80ec6552589e6",
+    "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-0-1.support.json": "ecac2536ccd2391d11169b3e87471990c4a4ae5543f987c3738688467ad2d0ac",
+    "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-0-lod0.glb": "ec966d12501f2ee364a24a1d40ec225a3a0f3f92e254641dbf79afa273acd32e",
+    "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-0.support.json": "deacb02c598f40a795577e2c5df5ad24909532fbed60191fd12691a21e9cac3c",
+    "public/models/world-v4/alien/x01-red-canyon-mining/terrain-1-1-lod0.glb": "8753f0d0215ca5c29d3fd0d9da818efe10ba80175e5cdbe4158d1df528615b60",
+    "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-1-1.support.json": "071dd6ee4c26a04cb0db616f8c1ffd2ccfcc76c689c7ece23499367dae9bf33a",
+    "public/models/world-v4/space/d19-threshold-v2/threshold-ramps.gltf": "50602405e777284da2dbb6289922da803806d5c7df6673407f9214afd5cf5c91",
+    "assets-source/world-v4/space/d19-threshold-v2/threshold-ramps.support.json": "cdfb66d437881beff2f53639f2ed7ae9d4e8bb0b638d21c48aa401cc1fd772cb",
+    "public/models/world-v4/space/d19-landing-kit/ramp.glb": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+    "public/models/world-v4/space/d09-hatch-mount/mount.glb": "ddccabfb7af20fc5ece1930fa3fc0725eae2c150a843dcfb02ef8e4e574444bb",
+    "public/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2"
+  },
+  "supportRows": [
+    {
+      "id": "port-expedition-cabin-0",
+      "triangles": 976
+    },
+    {
+      "id": "port-expedition-cabin-1",
+      "triangles": 976
+    },
+    {
+      "id": "port-expedition-cabin-10",
+      "triangles": 36
+    },
+    {
+      "id": "port-expedition-cabin-11",
+      "triangles": 36
+    },
+    {
+      "id": "port-expedition-cabin-12",
+      "triangles": 814
+    },
+    {
+      "id": "port-expedition-cabin-14",
+      "triangles": 781
+    },
+    {
+      "id": "port-expedition-cabin-15",
+      "triangles": 4
+    },
+    {
+      "id": "port-expedition-cabin-16",
+      "triangles": 6
+    },
+    {
+      "id": "port-expedition-cabin-2",
+      "triangles": 976
+    },
+    {
+      "id": "port-expedition-cabin-3",
+      "triangles": 976
+    },
+    {
+      "id": "port-expedition-cabin-4",
+      "triangles": 610
+    },
+    {
+      "id": "port-expedition-cabin-5",
+      "triangles": 610
+    },
+    {
+      "id": "port-expedition-cabin-6",
+      "triangles": 610
+    },
+    {
+      "id": "port-expedition-cabin-7",
+      "triangles": 610
+    },
+    {
+      "id": "port-expedition-cabin-8",
+      "triangles": 610
+    },
+    {
+      "id": "port-expedition-cabin-9",
+      "triangles": 610
+    },
+    {
+      "id": "port-expedition-cabin-10:exact-step-contact",
+      "triangles": 4
+    },
+    {
+      "id": "port-expedition-cabin-11:exact-step-contact",
+      "triangles": 4
+    },
+    {
+      "id": "port-expedition-cabin-14:exact-step-contact",
+      "triangles": 2
+    },
+    {
+      "id": "authored-chart",
+      "triangles": 120
+    }
+  ],
+  "closed": {
+    "frames": 256,
+    "blocked": 1,
+    "maxStep": 0.041952602071816614,
+    "maxFootError": 0.062122000000005784,
+    "pass": false,
+    "blocker": {
+      "segment": 3,
+      "from": {
+        "east": 63.76,
+        "north": 57.00000000000064,
+        "height": 25.96991377590483,
+        "yaw": 0,
+        "pitch": 0,
+        "grounded": true
+      },
+      "goal": [
+        63.76,
+        54.120000000000005,
+        25.82
+      ],
+      "ids": [
+        "hatch:uw.space.d09-hatch.leaf:block:2",
+        "hatch:uw.space.d09-hatch.leaf:block:3"
+      ]
+    }
+  },
+  "out": {
+    "frames": 462,
+    "blocked": 0,
+    "maxStep": 0.08288681511537277,
+    "maxFootError": 0.2317839770392851,
+    "pass": true
+  },
+  "back": {
+    "frames": 462,
+    "blocked": 0,
+    "maxStep": 0.08288681511537277,
+    "maxFootError": 0.2636683016997132,
+    "pass": true
+  },
+  "final": {
+    "east": 64.92000000000002,
+    "north": 68.52999999999997,
+    "height": 25.904929,
+    "yaw": 0,
+    "pitch": 0,
+    "grounded": true
+  },
+  "scope": "actual AB LocalWalkSim, source-exact supplemental contact triangles, threshold v2, ramp and hatch S; source full mesh ray validation required",
+  "candidateOnly": true,
+  "mountAllowed": false
+}

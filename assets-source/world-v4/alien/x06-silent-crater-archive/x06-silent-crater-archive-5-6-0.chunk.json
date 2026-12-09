@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x06-silent-crater-archive-5-6-0",
+  "domainId": "candidate-x06",
+  "bounds": {
+    "min": [
+      320.0,
+      384.0,
+      0.0
+    ],
+    "max": [
+      384.0,
+      448.0,
+      28.997900009155273
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x05-silent-rift-antenna.r5-silent-site-detail",
+      "owner": "D",
+      "revision": "9fd86366c81f2f15",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x05-silent-rift-antenna"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x05-silent-rift-antenna/r5-silent-site-detail-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x05-silent-rift-antenna/r5-silent-site-detail-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.875,
+            -0.8,
+            0.0
+          ],
+          "max": [
+            0.875,
+            0.8,
+            2.3600000000000003
+          ]
+        },
+        "materialFamily": "alien-silent"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x05-silent-rift-antenna/r5-silent-site-detail.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x06-silent-crater-archive.terrain-5-6",
+      "owner": "D",
+      "revision": "19fa44eb21862348",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x06-silent-crater-archive"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/terrain-5-6-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/terrain-5-6-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            21.565000534057617
+          ],
+          "max": [
+            64.0,
+            64.0,
+            28.997900009155273
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-5-6.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-5-6",
+      "assetId": "uw.alien.x06-silent-crater-archive.terrain-5-6",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-5-6-0",
+      "transform": {
+        "position": [
+          320.0,
+          384.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-silent-site-0",
+      "assetId": "uw.alien.x05-silent-rift-antenna.r5-silent-site-detail",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-5-6-0",
+      "transform": {
+        "position": [
+          367.0,
+          397.0,
+          25.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-silent-site-1",
+      "assetId": "uw.alien.x05-silent-rift-antenna.r5-silent-site-detail",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-5-6-0",
+      "transform": {
+        "position": [
+          373.0,
+          405.0,
+          25.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

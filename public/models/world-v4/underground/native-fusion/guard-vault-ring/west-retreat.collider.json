@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.guard-vault-ring.shell.west-retreat",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        0.0,
+        -0.22,
+        -36.0
+      ],
+      "max": [
+        8.0,
+        0.0,
+        -8.0
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "min": [
+        0.0,
+        8.2,
+        -36.0
+      ],
+      "max": [
+        3.0,
+        8.6,
+        -8.0
+      ]
+    },
+    {
+      "min": [
+        3.0,
+        8.2,
+        -36.0
+      ],
+      "max": [
+        6.0,
+        8.6,
+        -8.0
+      ]
+    },
+    {
+      "min": [
+        6.0,
+        8.2,
+        -36.0
+      ],
+      "max": [
+        8.0,
+        8.6,
+        -8.0
+      ]
+    }
+  ]
+}

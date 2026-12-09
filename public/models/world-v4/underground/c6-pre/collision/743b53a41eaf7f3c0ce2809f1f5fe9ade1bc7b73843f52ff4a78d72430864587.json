@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-vki.prop-mine-orepile",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.65021812915802,
+        -0.005000000819563866,
+        -0.5510374307632446
+      ],
+      "max": [
+        0.6776059865951538,
+        1.1069960594177246,
+        0.5743401646614075
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "assetId": "uw.alien.x04-garden-pillar-sanctuary.r5-glide-leaf",
+  "colliders": [
+    {
+      "max": [
+        1.7,
+        0.06,
+        1.1
+      ],
+      "min": [
+        0.0,
+        -0.06,
+        0.0
+      ]
+    },
+    {
+      "max": [
+        1.7,
+        0.085,
+        1.025
+      ],
+      "min": [
+        0.0,
+        -0.085,
+        0.9149999999999999
+      ]
+    },
+    {
+      "max": [
+        0.13,
+        0.1,
+        1.1
+      ],
+      "min": [
+        0.010000000000000009,
+        -0.1,
+        0.0
+      ]
+    }
+  ],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r5-glide-leaf.support.json"
+}

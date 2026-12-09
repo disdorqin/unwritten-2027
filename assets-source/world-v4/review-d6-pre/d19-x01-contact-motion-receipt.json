@@ -1,0 +1,26 @@
+{
+  "site": "candidate-x01",
+  "role": "expedition",
+  "hoverM": 0.1,
+  "exactNominalRootENH": [
+    64,
+    64,
+    25.82
+  ],
+  "nominalPadENH": [
+    64,
+    64,
+    22.07
+  ],
+  "continuousGearComponentEnvelopes": 16,
+  "actualTriangleChecks": 8,
+  "allowedNominalPadContacts": 4,
+  "belowNominalContactNegativeTriangles": 4,
+  "stowedHullClearanceM": 0.3072953812572301,
+  "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+  "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+  "gearSha256": "9324a3a4e696365ec7fb8ed757520a518a2d3b6c781ddb6aaf54effaed4a907b",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "fixed exact local pose, actual stowed/extended gear + 0.10m lift and contact. No support force, live authority or load dynamics"
+}

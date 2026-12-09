@@ -1,0 +1,572 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 2302,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 17130,
+    "byType": {
+      "support": 3426,
+      "headroom": 3426,
+      "sweep": 10278
+    },
+    "failed": 0
+  },
+  "regions": {
+    "arch-bases": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.arch-bases.i00"
+    ],
+    "arch-capitals": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.arch-capitals.i00"
+    ],
+    "ceiling": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.ceiling.i00"
+    ],
+    "civic-water": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.civic-water.i00"
+    ],
+    "civic-well": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.civic-well.i00"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.lamps.i00"
+    ],
+    "market-furniture": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.market-furniture.i00",
+      "uw.c.native-fusion.r5b-city-west-trade.native.002",
+      "uw.c.native-fusion.r5b-city-west-trade.native.003",
+      "uw.c.native-fusion.r5b-city-west-trade.native.004",
+      "uw.c.native-fusion.r5b-city-west-trade.native.005"
+    ],
+    "market-lamps": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.market-lamps.i00"
+    ],
+    "market-vault": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.market-vault.i00"
+    ],
+    "merchant-awning": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.merchant-awning.i00"
+    ],
+    "merchant-goods": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.merchant-goods.i00"
+    ],
+    "merchant-posts": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.merchant-posts.i00"
+    ],
+    "merchant-tables": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.merchant-tables.i00"
+    ],
+    "street-kerb": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.street-kerb.i00"
+    ],
+    "vault-rock": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.vault-rock.i00"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.wall-E.i00"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.wall-N.i00"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.wall-S.i00"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r5b-city-west-trade.shell.wall-W.i00"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r5b-city-west-trade.native.000",
+      "uw.c.native-fusion.r5b-city-west-trade.native.001"
+    ],
+    "cave-overhang": [
+      "uw.c.native-fusion.r5b-city-west-trade.native.006",
+      "uw.c.native-fusion.r5b-city-west-trade.native.007",
+      "uw.c.native-fusion.r5b-city-west-trade.native.008",
+      "uw.c.native-fusion.r5b-city-west-trade.native.009",
+      "uw.c.native-fusion.r5b-city-west-trade.native.010",
+      "uw.c.native-fusion.r5b-city-west-trade.native.011",
+      "uw.c.native-fusion.r5b-city-west-trade.native.012",
+      "uw.c.native-fusion.r5b-city-west-trade.native.013"
+    ],
+    "street-lamp": [
+      "uw.c.native-fusion.r5b-city-west-trade.native.014",
+      "uw.c.native-fusion.r5b-city-west-trade.native.015",
+      "uw.c.native-fusion.r5b-city-west-trade.native.016",
+      "uw.c.native-fusion.r5b-city-west-trade.native.017"
+    ],
+    "merchant-props": [
+      "uw.c.native-fusion.r5b-city-west-trade.native.018",
+      "uw.c.native-fusion.r5b-city-west-trade.native.019",
+      "uw.c.native-fusion.r5b-city-west-trade.native.020",
+      "uw.c.native-fusion.r5b-city-west-trade.native.021"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "arch-bases",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-bases-lod0-0735293480bc.glb",
+          "file": "arch-bases-lod0-0735293480bc.glb",
+          "sha256": "0735293480bcf09f0573a2c862296c132ddec847c04405f4cf333c1e97ab6f42",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6832
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-bases-lod0-0735293480bc.glb",
+          "file": "arch-bases-lod0-0735293480bc.glb",
+          "sha256": "0735293480bcf09f0573a2c862296c132ddec847c04405f4cf333c1e97ab6f42",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6832
+        }
+      ]
+    },
+    {
+      "region": "arch-capitals",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-capitals-lod0-6cc3f1434451.glb",
+          "file": "arch-capitals-lod0-6cc3f1434451.glb",
+          "sha256": "6cc3f1434451bda1eb5d0d8cbb269b25f33e3500f2b751a27d607a4ff043191b",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6832
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/arch-capitals-lod0-6cc3f1434451.glb",
+          "file": "arch-capitals-lod0-6cc3f1434451.glb",
+          "sha256": "6cc3f1434451bda1eb5d0d8cbb269b25f33e3500f2b751a27d607a4ff043191b",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6832
+        }
+      ]
+    },
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/ceiling-lod0-815262553b30.glb",
+          "file": "ceiling-lod0-815262553b30.glb",
+          "sha256": "815262553b30730a417d1c5b5e1dbbcd04b2f5639b5c097bae3cfc64ffac4a0c",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21292
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/ceiling-lod0-815262553b30.glb",
+          "file": "ceiling-lod0-815262553b30.glb",
+          "sha256": "815262553b30730a417d1c5b5e1dbbcd04b2f5639b5c097bae3cfc64ffac4a0c",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21292
+        }
+      ]
+    },
+    {
+      "region": "civic-water",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-water-lod0-9b88034cc3f2.glb",
+          "file": "civic-water-lod0-9b88034cc3f2.glb",
+          "sha256": "9b88034cc3f23f9cd91ddb808b28d1de2d65fc85bf6a75d19b0b98015a9c18fa",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 6724
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-water-lod0-9b88034cc3f2.glb",
+          "file": "civic-water-lod0-9b88034cc3f2.glb",
+          "sha256": "9b88034cc3f23f9cd91ddb808b28d1de2d65fc85bf6a75d19b0b98015a9c18fa",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 6724
+        }
+      ]
+    },
+    {
+      "region": "civic-well",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-well-lod0-105aae2d13d6.glb",
+          "file": "civic-well-lod0-105aae2d13d6.glb",
+          "sha256": "105aae2d13d615518fea9b3612e9a3e2f88880700bbd1b25357db25abe24f06d",
+          "triangles": 284,
+          "materials": 1,
+          "bytes": 27712
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/civic-well-lod0-105aae2d13d6.glb",
+          "file": "civic-well-lod0-105aae2d13d6.glb",
+          "sha256": "105aae2d13d615518fea9b3612e9a3e2f88880700bbd1b25357db25abe24f06d",
+          "triangles": 284,
+          "materials": 1,
+          "bytes": 27712
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/floor-lod0-94269207cabe.glb",
+          "file": "floor-lod0-94269207cabe.glb",
+          "sha256": "94269207cabeb19e468ea32b052a3a3371dea182bccc8779a42f54b37f020bcc",
+          "triangles": 156,
+          "materials": 1,
+          "bytes": 17684
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/floor-lod0-94269207cabe.glb",
+          "file": "floor-lod0-94269207cabe.glb",
+          "sha256": "94269207cabeb19e468ea32b052a3a3371dea182bccc8779a42f54b37f020bcc",
+          "triangles": 156,
+          "materials": 1,
+          "bytes": 17684
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "market-furniture",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-furniture-lod0-598f170afad9.glb",
+          "file": "market-furniture-lod0-598f170afad9.glb",
+          "sha256": "598f170afad9d2959b7eb902f61d3d8caee1386645e34068c8a9a346b069500e",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26008
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-furniture-lod0-598f170afad9.glb",
+          "file": "market-furniture-lod0-598f170afad9.glb",
+          "sha256": "598f170afad9d2959b7eb902f61d3d8caee1386645e34068c8a9a346b069500e",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26008
+        }
+      ]
+    },
+    {
+      "region": "market-lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-lamps-lod0-6751d3831984.glb",
+          "file": "market-lamps-lod0-6751d3831984.glb",
+          "sha256": "6751d3831984075ce06539cd0561919e1ff32b4d9fcfc2a60bbf8ddbf6baabb4",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11996
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-lamps-lod1-d4c857f157ed.glb",
+          "file": "market-lamps-lod1-d4c857f157ed.glb",
+          "sha256": "d4c857f157ed0c0c6fe770546b9247a362872a0297777b6f29dadcac8db0ac60",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6220
+        }
+      ]
+    },
+    {
+      "region": "market-vault",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-vault-lod0-1d4ec590b533.glb",
+          "file": "market-vault-lod0-1d4ec590b533.glb",
+          "sha256": "1d4ec590b533e730137a5e96cfdf3bfe1482c2ba340929408363f556de6f5733",
+          "triangles": 744,
+          "materials": 1,
+          "bytes": 76464
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/market-vault-lod0-1d4ec590b533.glb",
+          "file": "market-vault-lod0-1d4ec590b533.glb",
+          "sha256": "1d4ec590b533e730137a5e96cfdf3bfe1482c2ba340929408363f556de6f5733",
+          "triangles": 744,
+          "materials": 1,
+          "bytes": 76464
+        }
+      ]
+    },
+    {
+      "region": "merchant-awning",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-awning-lod0-0b11402c322c.glb",
+          "file": "merchant-awning-lod0-0b11402c322c.glb",
+          "sha256": "0b11402c322c229b06a4eb7bf55a92f28d54654c186df6e3e84352af1c3ca99f",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 15808
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-awning-lod0-0b11402c322c.glb",
+          "file": "merchant-awning-lod0-0b11402c322c.glb",
+          "sha256": "0b11402c322c229b06a4eb7bf55a92f28d54654c186df6e3e84352af1c3ca99f",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 15808
+        }
+      ]
+    },
+    {
+      "region": "merchant-goods",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-goods-lod0-a83dc0c60a48.glb",
+          "file": "merchant-goods-lod0-a83dc0c60a48.glb",
+          "sha256": "a83dc0c60a48860c3dc2472d081b936490fcfb7882b4682c5ce2e174f6434dfa",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 16376
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-goods-lod0-a83dc0c60a48.glb",
+          "file": "merchant-goods-lod0-a83dc0c60a48.glb",
+          "sha256": "a83dc0c60a48860c3dc2472d081b936490fcfb7882b4682c5ce2e174f6434dfa",
+          "triangles": 144,
+          "materials": 1,
+          "bytes": 16376
+        }
+      ]
+    },
+    {
+      "region": "merchant-posts",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-posts-lod0-78fca64759da.glb",
+          "file": "merchant-posts-lod0-78fca64759da.glb",
+          "sha256": "78fca64759da7247e2476431231e2a48f3fd61f52ff3730891fa459b0ae39a2c",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21172
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-posts-lod0-78fca64759da.glb",
+          "file": "merchant-posts-lod0-78fca64759da.glb",
+          "sha256": "78fca64759da7247e2476431231e2a48f3fd61f52ff3730891fa459b0ae39a2c",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21172
+        }
+      ]
+    },
+    {
+      "region": "merchant-tables",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-tables-lod0-92174cf659f7.glb",
+          "file": "merchant-tables-lod0-92174cf659f7.glb",
+          "sha256": "92174cf659f72d4308f35a3847d86d65479ff162b360879f09a53f1367064284",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 25988
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/merchant-tables-lod0-92174cf659f7.glb",
+          "file": "merchant-tables-lod0-92174cf659f7.glb",
+          "sha256": "92174cf659f72d4308f35a3847d86d65479ff162b360879f09a53f1367064284",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 25988
+        }
+      ]
+    },
+    {
+      "region": "street-kerb",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/street-kerb-lod0-ec8d12464ff6.glb",
+          "file": "street-kerb-lod0-ec8d12464ff6.glb",
+          "sha256": "ec8d12464ff697f2742d0a0a98a61ac98ba10e912c7230be563a8885807cda34",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11684
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/street-kerb-lod0-ec8d12464ff6.glb",
+          "file": "street-kerb-lod0-ec8d12464ff6.glb",
+          "sha256": "ec8d12464ff697f2742d0a0a98a61ac98ba10e912c7230be563a8885807cda34",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11684
+        }
+      ]
+    },
+    {
+      "region": "vault-rock",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/vault-rock-lod0-73b3e8167bb1.glb",
+          "file": "vault-rock-lod0-73b3e8167bb1.glb",
+          "sha256": "73b3e8167bb12aa91a6ad79879534bc08ab942f55a56313fc7a83656f65eefaa",
+          "triangles": 640,
+          "materials": 2,
+          "bytes": 61112
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/vault-rock-lod0-73b3e8167bb1.glb",
+          "file": "vault-rock-lod0-73b3e8167bb1.glb",
+          "sha256": "73b3e8167bb12aa91a6ad79879534bc08ab942f55a56313fc7a83656f65eefaa",
+          "triangles": 640,
+          "materials": 2,
+          "bytes": 61112
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-E-lod0-367102a59dc7.glb",
+          "file": "wall-E-lod0-367102a59dc7.glb",
+          "sha256": "367102a59dc794b390c18d8691c1dc48e532faac98f2326abebf4ce89a8779d4",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-E-lod0-367102a59dc7.glb",
+          "file": "wall-E-lod0-367102a59dc7.glb",
+          "sha256": "367102a59dc794b390c18d8691c1dc48e532faac98f2326abebf4ce89a8779d4",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-N-lod0-12385c0c73ca.glb",
+          "file": "wall-N-lod0-12385c0c73ca.glb",
+          "sha256": "12385c0c73cad8efd7d9a2a1ebd6b31ae2a70518d537ab2dadae94010a847ad0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-N-lod0-12385c0c73ca.glb",
+          "file": "wall-N-lod0-12385c0c73ca.glb",
+          "sha256": "12385c0c73cad8efd7d9a2a1ebd6b31ae2a70518d537ab2dadae94010a847ad0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-S-lod0-e399d3b8ccf6.glb",
+          "file": "wall-S-lod0-e399d3b8ccf6.glb",
+          "sha256": "e399d3b8ccf679c0a8f1c602e244440dd8d63d803dbd0ad28949a579d665d8b0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-S-lod0-e399d3b8ccf6.glb",
+          "file": "wall-S-lod0-e399d3b8ccf6.glb",
+          "sha256": "e399d3b8ccf679c0a8f1c602e244440dd8d63d803dbd0ad28949a579d665d8b0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-W-lod0-25566cf480da.glb",
+          "file": "wall-W-lod0-25566cf480da.glb",
+          "sha256": "25566cf480da58c6f052278238a3fdee86f0601ff0879b5ceb01c02f4346bd37",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5b-city-west-trade/wall-W-lod0-25566cf480da.glb",
+          "file": "wall-W-lod0-25566cf480da.glb",
+          "sha256": "25566cf480da58c6f052278238a3fdee86f0601ff0879b5ceb01c02f4346bd37",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 4,
+  "nativeInstances": 22,
+  "nativeInstanceTriangles": 11720,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

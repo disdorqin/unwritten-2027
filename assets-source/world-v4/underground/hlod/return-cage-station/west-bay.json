@@ -1,0 +1,30 @@
+{
+  "primitivesBefore": 5,
+  "primitivesAfter": 5,
+  "triangles": 174,
+  "bytes": 31812,
+  "sha256": "4114bc9322ef5a2a34d1b2a2beb47423cd4ea22bd053916ea27bd2d5fbac37fb",
+  "boundsRender": [
+    [
+      0.0,
+      -0.2199999988079071,
+      -18.0
+    ],
+    [
+      6.0,
+      2.0999999046325684,
+      -9.0
+    ]
+  ],
+  "scene": "return-cage-station",
+  "region": "west-bay",
+  "dependencyHash": "0350768a692ba3fd872c5acabc55ca811c3ca11c176b388d3a309e63ae11c8a5",
+  "uri": "/models/world-v4/underground/hlod/return-cage-station/west-bay.glb",
+  "replaces": [
+    "uw.c.native-fusion.return-cage-station.shell.west-bay.i00",
+    "uw.c.native-fusion.return-cage-station.native.002"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

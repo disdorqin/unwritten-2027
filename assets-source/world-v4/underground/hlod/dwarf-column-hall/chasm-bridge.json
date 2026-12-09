@@ -1,0 +1,30 @@
+{
+  "primitivesBefore": 5,
+  "primitivesAfter": 5,
+  "triangles": 1342,
+  "bytes": 157048,
+  "sha256": "7d5e2e707c7ba0394c6adc20cdf6195a80c8c2eb63be0f3cceeb1d09edcd6814",
+  "boundsRender": [
+    [
+      -0.1599999964237213,
+      -0.2199999988079071,
+      -24.15999984741211
+    ],
+    [
+      14.5600004196167,
+      6.760000228881836,
+      -4.639999866485596
+    ]
+  ],
+  "scene": "dwarf-column-hall",
+  "region": "chasm-bridge",
+  "dependencyHash": "1d4022e226535defa74563ee88fc09ea6cbb4bc837dd4eeb436dfaada84ec667",
+  "uri": "/models/world-v4/underground/hlod/dwarf-column-hall/chasm-bridge.glb",
+  "replaces": [
+    "uw.c.native-fusion.dwarf-column-hall.shell.chasm-bridge.i00",
+    "uw.c.native-fusion.dwarf-column-hall.native.011"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

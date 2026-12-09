@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "fleet-r3--7-12-0",
+  "domainId": "candidate-fleet",
+  "bounds": {
+    "min": [
+      -442.23226764025816,
+      794.0056488587006,
+      143.15518330156914
+    ],
+    "max": [
+      -431.0822101255179,
+      802.2933270446638,
+      146.79407999266402
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock8",
+      "owner": "D",
+      "revision": "380618b6da3a1992",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock8.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.182353213429451,
+            -4.237275419427533e-09
+          ],
+          "max": [
+            0.5,
+            0.18235324323177338,
+            0.3444836735725403
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock8.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "asteroid-41",
+      "assetId": "uw.alien.shared-r2.rock8",
+      "domainId": "candidate-fleet",
+      "chunkId": "fleet-r3--7-12-0",
+      "transform": {
+        "position": [
+          -436.65723881033756,
+          798.1494880913714,
+          143.1551833463289
+        ],
+        "rotation": [
+          0,
+          0.971453866909263,
+          0,
+          0.2372285490134774
+        ],
+        "scale": [
+          10.563335581617508,
+          10.563335581617508,
+          10.563335581617508
+        ]
+      }
+    }
+  ]
+}

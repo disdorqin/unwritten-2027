@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.f1-ship-compartments",
+  "domainId": "underground/palace",
+  "bounds": {
+    "min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      43.76,
+      43.2,
+      4.15
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.f1-ship-compartments.shell.bulkheads",
+      "owner": "C",
+      "revision": "41806f775fa34526",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/f1-ship-compartments/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/f1-ship-compartments/bulkheads-lod0-41806f775fa3.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/f1-ship-compartments/bulkheads-lod0-41806f775fa3.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            29.24,
+            32.79,
+            0.0
+          ],
+          "max": [
+            43.76,
+            39.21,
+            4.15
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/f1-ship-compartments/bulkheads.collider.v2.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.f1-ship-compartments.shell.consoles",
+      "owner": "C",
+      "revision": "3b8f41b8066a3d7c",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/f1-ship-compartments/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/f1-ship-compartments/consoles-lod0-3b8f41b8066a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/f1-ship-compartments/consoles-lod1-b353b727fdf8.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            34.4,
+            28.8,
+            0.0
+          ],
+          "max": [
+            36.6,
+            43.2,
+            1.08
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/f1-ship-compartments/consoles.collider.v2.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.f1-ship-compartments.shell.bulkheads.i00",
+      "assetId": "uw.c.native-fusion.f1-ship-compartments.shell.bulkheads",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.f1-ship-compartments",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.f1-ship-compartments.shell.consoles.i00",
+      "assetId": "uw.c.native-fusion.f1-ship-compartments.shell.consoles",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.f1-ship-compartments",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

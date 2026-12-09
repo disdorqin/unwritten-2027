@@ -1,0 +1,229 @@
+{
+  "renderer": "CPU reference rasterization of actual GLB geometry, texture, AO and emissive samples; NOT runtime, GPU or game screenshots",
+  "sameCameras": true,
+  "shots": [
+    {
+      "shot": "sky-hangar",
+      "path": "assets-source/world-v4/review-d-r5/previews/sky-hangar.png",
+      "sha256": "bbe17bb6142c9e52074c33e6b3a9b9ebc6600cf3a9f6a7137cc5a08e45842c4a",
+      "beforeCommit": "d021eaf8d",
+      "cameraENH": [
+        26,
+        -21,
+        13
+      ],
+      "lookAtENH": [
+        0,
+        0,
+        3.5
+      ],
+      "verticalFov": 51,
+      "coveragePixels": 82291,
+      "meanAbsPixelDelta": 3.796792929292929,
+      "actualMeshes": [
+        {
+          "uri": "models/world-v4/sky/civic-r3/repair-hangar-lod0.glb",
+          "surfaceHash": "810027c1b8ff37b075565b977286a6774122daab3fc534b12c98c19d4f3939f0",
+          "triangles": 896
+        },
+        {
+          "uri": "models/world-v4/sky/civic-r3/r5-hangar-roof-ribs-lod0.glb",
+          "surfaceHash": "90e5287ab1876e07b8749aa71361c7eef85853a678bd4e97457bde05374ffe9e",
+          "triangles": 468
+        }
+      ]
+    },
+    {
+      "shot": "sky-clock",
+      "path": "assets-source/world-v4/review-d-r5/previews/sky-clock.png",
+      "sha256": "edbc66113432584e7b117ed4485f1e7800e466ba1759f7a72baa17c13cdbed56",
+      "beforeCommit": "d021eaf8d",
+      "cameraENH": [
+        12,
+        -21,
+        12
+      ],
+      "lookAtENH": [
+        0,
+        -1,
+        5
+      ],
+      "verticalFov": 49,
+      "coveragePixels": 61453,
+      "meanAbsPixelDelta": 3.4242161195286194,
+      "actualMeshes": [
+        {
+          "uri": "models/world-v4/sky/civic-r3/cloud-watchtower-lod0.glb",
+          "surfaceHash": "5bda3f5632f07bfa1147fd5f0b3b337284c3311e7887fed9d7696aeb50b48594",
+          "triangles": 700
+        },
+        {
+          "uri": "models/world-v4/sky/civic-r3/r5-clock-face-lod0.glb",
+          "surfaceHash": "cdf99e967273ea1163913fb854dd94294264e701535180a570aeb0afd67bbef3",
+          "triangles": 424
+        }
+      ]
+    },
+    {
+      "shot": "station-comms",
+      "path": "assets-source/world-v4/review-d-r5/previews/station-comms.png",
+      "sha256": "cea5b18c70c2d65b8a2f387c0f9ed24e82210c61955b7d3da54c745d7d716122",
+      "beforeCommit": "d021eaf8d",
+      "cameraENH": [
+        1.7,
+        0,
+        1.62
+      ],
+      "lookAtENH": [
+        15,
+        0,
+        1.55
+      ],
+      "verticalFov": 67,
+      "coveragePixels": 316800,
+      "meanAbsPixelDelta": 13.288120791245792,
+      "actualMeshes": [
+        {
+          "uri": "models/world-v4/space/weiyang-expedition-r3/comms-room-lod0.glb",
+          "surfaceHash": "4789c55c178092818292bc2a87a3eec9d264db65b582b3bf54ae6dc8bcebb2cf",
+          "triangles": 2520
+        }
+      ]
+    },
+    {
+      "shot": "station-corridor",
+      "path": "assets-source/world-v4/review-d-r5/previews/station-corridor.png",
+      "sha256": "8f8489693e7dd86796c930e27206fba2e4ffa0f28016a0e5499c3be41b5c9ec7",
+      "beforeCommit": "d021eaf8d",
+      "cameraENH": [
+        0.6,
+        0,
+        1.6
+      ],
+      "lookAtENH": [
+        15,
+        0,
+        1.52
+      ],
+      "verticalFov": 65,
+      "coveragePixels": 313998,
+      "meanAbsPixelDelta": 12.243748947811447,
+      "actualMeshes": [
+        {
+          "uri": "models/world-v4/space/weiyang-expedition-r3/r4-corridor-24m-lod0.glb",
+          "surfaceHash": "d2fff8c8c5f70dae11f486358713009e151525ac94c71a13b6b3a906c1b9d390",
+          "triangles": 1176
+        }
+      ]
+    },
+    {
+      "shot": "fleet-escort",
+      "path": "assets-source/world-v4/review-d-r5/previews/fleet-escort.png",
+      "sha256": "72e6fd50e0fd1a4f643c6d7ac57102b05c12d71c0ab178eeb454cdc4e22af87f",
+      "beforeCommit": "d021eaf8d",
+      "cameraENH": [
+        16,
+        -23,
+        15
+      ],
+      "lookAtENH": [
+        0,
+        -1,
+        1.4
+      ],
+      "verticalFov": 48,
+      "coveragePixels": 41644,
+      "meanAbsPixelDelta": 0.10769675925925926,
+      "actualMeshes": [
+        {
+          "uri": "models/world-v4/space/fleet-r3/escort-hull-lod0.glb",
+          "surfaceHash": "f33c416f20f4f733c84549408963a9adf16cfdc6a12223807a7e57c7484eea2f",
+          "triangles": 11098
+        },
+        {
+          "uri": "models/world-v4/space/fleet-r3/escort-r4-engines-lod0.glb",
+          "surfaceHash": "55caac787bd968335b5aec904dba79c2f6217b2b316ac179b97804f4429e6d77",
+          "triangles": 1056
+        }
+      ]
+    },
+    {
+      "shot": "red-conveyor",
+      "path": "assets-source/world-v4/review-d-r5/previews/red-conveyor.png",
+      "sha256": "f3bceafa9448be21f74a4e3d33a363c387e43b235b1276634852c3dd17c83a88",
+      "beforeCommit": "d021eaf8d",
+      "cameraENH": [
+        21,
+        -14,
+        10
+      ],
+      "lookAtENH": [
+        0,
+        0,
+        1.3
+      ],
+      "verticalFov": 47,
+      "coveragePixels": 27004,
+      "meanAbsPixelDelta": 0.9017897727272727,
+      "actualMeshes": [
+        {
+          "uri": "models/world-v4/alien/x02-red-plateau-power/r4-ore-conveyor-lod0.glb",
+          "surfaceHash": "baff1943b2958bd934447897753bcc8f849a7c9d52d5f6169f560f7ac7997115",
+          "triangles": 672
+        }
+      ]
+    },
+    {
+      "shot": "garden-island",
+      "path": "assets-source/world-v4/review-d-r5/previews/garden-island.png",
+      "sha256": "f931279dc4b1e8a1c1b14866d607273a914ac204cb0e113a5a3b72fd3d027104",
+      "beforeCommit": "d021eaf8d",
+      "cameraENH": [
+        19,
+        -18,
+        13
+      ],
+      "lookAtENH": [
+        0,
+        0,
+        -2.5
+      ],
+      "verticalFov": 53,
+      "coveragePixels": 34330,
+      "meanAbsPixelDelta": 1.7360911195286195,
+      "actualMeshes": [
+        {
+          "uri": "models/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island-lod0.glb",
+          "surfaceHash": "6bd2157256927e9dca0bec7c5d9a0a5ff061b43caa53dd7eded41fbc7fca10a7",
+          "triangles": 264
+        }
+      ]
+    },
+    {
+      "shot": "silent-instruments",
+      "path": "assets-source/world-v4/review-d-r5/previews/silent-instruments.png",
+      "sha256": "e0f1248f9fca9c1b199086e9a582633bd219c890becffba4401f71e58eb7ae6a",
+      "beforeCommit": "d021eaf8d",
+      "cameraENH": [
+        7,
+        -8,
+        5
+      ],
+      "lookAtENH": [
+        0,
+        0,
+        1.5
+      ],
+      "verticalFov": 45,
+      "coveragePixels": 20213,
+      "meanAbsPixelDelta": 0.6968486952861953,
+      "actualMeshes": [
+        {
+          "uri": "models/world-v4/alien/x06-silent-crater-archive/r4-rim-instruments-lod0.glb",
+          "surfaceHash": "f8091364fca6cacc29dfb22653fa34893cc7baabe7c3c68d8f91d7f0e2c55b50",
+          "triangles": 120
+        }
+      ]
+    }
+  ]
+}

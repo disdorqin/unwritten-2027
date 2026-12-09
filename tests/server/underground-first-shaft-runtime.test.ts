@@ -74,11 +74,18 @@ test('first well stays night-locked; accepted crank, 25s first fall and domain C
   return eventually(()=>frames.filter(x=>x.type==='event'&&x.kind==='underground-runtime').map(x=>x.state).find(s=>s.version>old));
  };
  let state=await eventually(()=>frames.filter(x=>x.type==='event'&&x.kind==='underground-runtime').map(x=>x.state).find(s=>s.domainId==='west'&&s.firstShaft));
- assert.equal(state.firstShaft.coverOpen,false);
+ assert.equal(state.firstShaft.coverOpen,false);assert.deepEqual(state.departures,[]);assert.equal(state.firstShaft.winch,null);
  await sendAction({action:'first-shaft',operation:'crank',expectedRevision:0});
  const dayContext={principalId:binding.principal,domainId:'west',domainRevision:1,foot:{...winch,yaw:0},now};
  assert.equal((policy.runtime.snapshot(dayContext).firstShaft as any).coverOpen,false,'day window cannot open the cover');
  night=true;
+ now+=100;state=await sendAction({action:'first-shaft',operation:'crank',expectedRevision:0});
+ assert.equal(state.firstShaft.winch.turns,0);assert.deepEqual(state.firstShaft.winch.handle,{east:winch.east,north:winch.north,height:winch.height});
+ now+=100;state=await sendAction({action:'first-shaft',operation:'crank',expectedRevision:0});assert.equal(state.firstShaft.winch.turns,.04);
+ const otherContext={...dayContext,principalId:'a'.repeat(32),now};
+ assert.equal((policy.runtime.snapshot(otherContext).firstShaft as any).winch.busy,true);
+ now+=100;state=await sendAction({action:'first-shaft',operation:'release',expectedRevision:0});assert.equal(state.firstShaft.winch.turns,0);
+ assert.equal((policy.runtime.snapshot(otherContext).firstShaft as any).winch.busy,false);
  for(let i=0;i<=76;i++){
   now+=100;
   if(i%12===0)await sendPose('west',winch);
@@ -86,20 +93,39 @@ test('first well stays night-locked; accepted crank, 25s first fall and domain C
  }
  assert.equal(state.firstShaft.coverOpen,true,JSON.stringify(state));
  assert.equal(state.firstShaft.firstFallPending,true);
- assert.equal(state.firstShaft.revision,1);
+ assert.equal(state.firstShaft.revision,1);assert.equal(state.firstShaft.winch,null);
  await sendPose('west',departure);
- state=await sendAction({action:'first-shaft',operation:'depart',expectedRevision:1});
+ const firstOffer=await eventually(()=>frames.filter(x=>x.kind==='underground-runtime').at(-1)?.state?.departures?.find((a:any)=>a.kind==='first-shaft'));
+ assert.equal(firstOffer.mode,'board');assert.equal(firstOffer.expectedRevision,1);
+ assert.deepEqual(firstOffer.foot,{east:pool.east,north:pool.north,height:pool.height,yaw:0});
+ socket.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:1,sequence:++actionSeq,intent:{action:'first-shaft',operation:'depart',expectedRevision:1},expectedDeparture:{...firstOffer,expectedRevision:0}}));
+ const invalid=await eventually(()=>frames.filter(x=>x.kind==='underground-runtime').at(-1)?.state?.departureAck?.sequence===actionSeq?frames.filter(x=>x.kind==='underground-runtime').at(-1).state:undefined);
+ assert.equal(invalid.departureAck.accepted,false);assert.equal(invalid.firstShaft.receipt,undefined);
+ socket.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:1,sequence:++actionSeq,intent:{action:'first-shaft',operation:'depart',expectedRevision:1},expectedDeparture:firstOffer}));
+ state=await eventually(()=>frames.filter(x=>x.kind==='underground-runtime').at(-1)?.state?.departureAck?.sequence===actionSeq?frames.filter(x=>x.kind==='underground-runtime').at(-1).state:undefined);
+ assert.equal(state.departureAck.accepted,true);assert.deepEqual(state.departures,[]);
  assert.ok(state.firstShaft.receipt,JSON.stringify(state));
  assert.equal(state.firstShaft.receipt.travelMs,25_000);
  assert.equal(state.firstShaft.receipt.riderId,binding.principal);
+ assert.deepEqual(state.protectedMotion,{locked:true,arrival:null});
+ // Same public animation clock for another certified west contact, while
+ // the private receipt, motion lock and arrival remain exclusive to rider.
+ const observer=policy.runtime.snapshot({...otherContext,now}).firstShaft as any;
+ assert.equal(observer.receipt,undefined);
+ assert.deepEqual(observer.visualRide,state.firstShaft.visualRide);
+ assert.deepEqual(Object.keys(observer.visualRide).sort(),['departedAt','elapsedMs','first','id','travelMs']);
+ assert.equal(policy.runtime.blocksMotion({...otherContext,now}),false);
  const earlyId='first-shaft-early-transfer-0001';socket.send(JSON.stringify({type:'event',kind:'world-domain-transfer',requestId:earlyId,targetDomain:'underground/mine'}));
  const early=await eventually(()=>frames.find(x=>x.type==='world-domain-transfer-result'&&x.requestId===earlyId));assert.equal(early.kind,'rejected');
  assert.equal(early.reason,'lift-in-transit');
  now+=25_001;
+ const firstPreview=await eventually(()=>frames.filter(x=>x.kind==='underground-runtime').at(-1)?.state?.protectedMotion?.arrival??undefined);
+ assert.equal(firstPreview.kind,'first-shaft');assert.equal(firstPreview.tripId,state.firstShaft.receipt.id);
  const transferId='first-shaft-land-transfer-0001';socket.send(JSON.stringify({type:'event',kind:'world-domain-transfer',requestId:transferId,targetDomain:'underground/mine'}));
  const accepted=await eventually(()=>frames.find(x=>x.type==='world-domain-transfer-result'&&x.requestId===transferId));
  assert.equal(accepted.kind,'accepted');assert.equal(accepted.domain,'underground/mine');assert.equal(accepted.revision,2);
  assert.deepEqual(accepted.landing,{east:pool.east,north:pool.north,height:pool.height,yaw:0});
+ assert.deepEqual(accepted.landing,firstPreview.foot);
  await eventually(()=>ledger.checkpointForPrincipal(binding.principal)?.domain==='underground/mine'?true:undefined);
  socket.send(JSON.stringify({type:'event',kind:'world-domain-transfer',requestId:transferId,targetDomain:'underground/mine'}));
  const replay=await eventually(()=>frames.filter(x=>x.type==='world-domain-transfer-result'&&x.requestId===transferId)[1]);
@@ -123,6 +149,7 @@ test('first well stays night-locked; accepted crank, 25s first fall and domain C
  secondSocket.send(JSON.stringify({type:'event',kind:'underground-action',domainRevision:1,sequence:1,intent:{action:'first-shaft',operation:'depart',expectedRevision:secondState.firstShaft.revision}}));
  const secondRide=await eventually(()=>frames2.filter(x=>x.type==='event'&&x.kind==='underground-runtime').map(x=>x.state).find(s=>s.firstShaft?.receipt?.riderId===binding2.principal));
  assert.equal(secondRide.firstShaft.receipt.travelMs,25000);
+ assert.equal(secondRide.firstShaft.visualRide.first,true,'each guest uses the original first-fall cinematic, not only the opener');
  assert.notEqual(secondRide.firstShaft.receipt.id,state.firstShaft.receipt.id);
  now+=25001;
  const secondLand='second-shaft-land-0001';secondSocket.send(JSON.stringify({type:'event',kind:'world-domain-transfer',requestId:secondLand,targetDomain:'underground/mine'}));

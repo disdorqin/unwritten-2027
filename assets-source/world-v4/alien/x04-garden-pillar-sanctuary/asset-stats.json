@@ -1,0 +1,3042 @@
+{
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-0-0": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-0-lod0.glb",
+      "sha256": "162a30224f5dc91bd6c65b78aa7057fdb441487bad1e3768c5d6ca32042008bb",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.765899658203125
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.718700408935547
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-0-lod1.glb",
+      "sha256": "cd00cd7d1cbb1f430b79c57a975c3ac14c8fcefcd705b0a381e07dd88cdcb3b8",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.765899658203125
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.718700408935547
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-0-1": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-1-lod0.glb",
+      "sha256": "3d79ffd596c4f96be174964b061bc56a9f32742e8618fe1a0f5f187f19429bd7",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.950300216674805
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.718700408935547
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-1-lod1.glb",
+      "sha256": "1096239964c755fae2fbc30544f1aa3a58ffa76870b6eacf29a285fe461a2e36",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.03380012512207
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.718700408935547
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-0-2": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-2-lod0.glb",
+      "sha256": "ff42dfc907dd9f505aa54fe306fabb5ab4bc28e08e68667f7db81e2defdc6d7a",
+      "bytes": 42924,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.135099411010742
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-2-lod1.glb",
+      "sha256": "9b6c6e7783f44d7c6072069aa9fba572b0f8417df06b3b2816fb9d7cf9170b1f",
+      "bytes": 6432,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.22800064086914
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-0-3": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-3-lod0.glb",
+      "sha256": "14db6209a8d50133dcdcd97b855617d32d0b356a3f2e426e31a7a6582703ac65",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.18199920654297
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.19860076904297
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-3-lod1.glb",
+      "sha256": "fae77c99bfc21f43257faac64f91283dc8c26e0ae756eab9cc714b2f40815cf0",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.18199920654297
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.19860076904297
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-0-4": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-4-lod0.glb",
+      "sha256": "e8eac2e16f52466b88a1467f7a8906b0d32ce6bc276b1ac1974c80ffa6b26d90",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.190000534057617
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.566600799560547
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-4-lod1.glb",
+      "sha256": "deceb9e36306bc040aec4a3fcd829188dd69979b1414f4879eb5d5e41fe2343e",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.190000534057617
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.566600799560547
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-0-5": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-5-lod0.glb",
+      "sha256": "32010193b8ff2379acf26c0d8b1ddc9a82f0bb78261135f082573fb69f40b5e0",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.938600540161133
+        ],
+        "max": [
+          64.0,
+          64.0,
+          37.14099884033203
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-5-lod1.glb",
+      "sha256": "af0c932c411bf011f6ba719e72b6a1a3715b0c4798f330b517d42467ed2e8d47",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.945499420166016
+        ],
+        "max": [
+          64.0,
+          64.0,
+          37.14099884033203
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-0-6": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-6-lod0.glb",
+      "sha256": "fe9e27ee2446c8d5058aa488923a50d6dc324dedd988dc58dfbd3ce10704c00d",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.333999633789062
+        ],
+        "max": [
+          64.0,
+          64.0,
+          41.91999816894531
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-6-lod1.glb",
+      "sha256": "4ffa73050821468e9f573184aac168a5ae329e073bfe077c4cc2e027669aa1aa",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.333999633789062
+        ],
+        "max": [
+          64.0,
+          64.0,
+          41.91999816894531
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-0-7": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-7-lod0.glb",
+      "sha256": "9baaa4102e0a80bbdca3df90d3997dfcb6c4247d5ba9df2e730210bc9cf24ba1",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.302099227905273
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.506399154663086
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-0-7-lod1.glb",
+      "sha256": "e5182670da6f5ab98aa64744b89508fca8e9d25702961e78c3a386fb60edb8be",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.302099227905273
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.506399154663086
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-1-0": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-0-lod0.glb",
+      "sha256": "a16a5b52c49683da4fd9759c5c9e117cae448ec10451de03cbfdfe30b218145a",
+      "bytes": 42920,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.32939910888672
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-0-lod1.glb",
+      "sha256": "8f3bf01d816ecd3cb783667b74405a24cd853106f6dba05fd2c29bfb0fbe5716",
+      "bytes": 6432,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.32939910888672
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-1-1": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-1-lod0.glb",
+      "sha256": "99ffce848ef1d9cafd69adfdda554cfb8ecc138aed8f17b6a148c804fdb77a5b",
+      "bytes": 42924,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          19.795299530029297
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-1-lod1.glb",
+      "sha256": "125316633a9277fb6e8123842e373b2c788e9d4510136f9ee7abae7b96dc9b49",
+      "bytes": 6432,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          19.796499252319336
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-1-2": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-2-lod0.glb",
+      "sha256": "8c52ed030ae157feeb19a6d0e12a5d2a9888317c30ce013d95ee29dde720e210",
+      "bytes": 42924,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.058900833129883
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-2-lod1.glb",
+      "sha256": "ffdef86e7a084e22109e8af6ac1b82e83882cbfa7e3a81f21862bcea99674e7e",
+      "bytes": 6432,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.058900833129883
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-1-3": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-3-lod0.glb",
+      "sha256": "4856e4e5f5d317540f383e25b80cdbd5247891d74c957e2d43acef6379eb5c80",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.41320037841797
+        ],
+        "max": [
+          64.0,
+          64.0,
+          32.319801330566406
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-3-lod1.glb",
+      "sha256": "3ab5fc52b32212d3da04c4cd6c461c44682d7788a3669874decbbd9400f8cb83",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.41320037841797
+        ],
+        "max": [
+          64.0,
+          64.0,
+          32.319801330566406
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-1-4": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-4-lod0.glb",
+      "sha256": "911b28796fd4853efc2e767af2e8cc3914f130179373080c01ce9f65aaf47853",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.935800552368164
+        ],
+        "max": [
+          64.0,
+          64.0,
+          56.2234992980957
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-4-lod1.glb",
+      "sha256": "5bf0ccdf285954caecec09c0c79b33f939f5d195c29b65938d9dbe02791446c0",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.935800552368164
+        ],
+        "max": [
+          64.0,
+          64.0,
+          56.2234992980957
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-1-5": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-5-lod0.glb",
+      "sha256": "a420cb8abb114382028e0f2ac43b0a544087e76ce74b9623276553e51570b05f",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.51889991760254
+        ],
+        "max": [
+          64.0,
+          64.0,
+          40.93410110473633
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-5-lod1.glb",
+      "sha256": "e950477a010b3646f01d13712af4d14b368018f3a64c804f4ebac323f0fe69c3",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.563800811767578
+        ],
+        "max": [
+          64.0,
+          64.0,
+          40.93410110473633
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-1-6": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-6-lod0.glb",
+      "sha256": "29f26799e9ddb774842392771a0839a84c82dcb7f530eeffe6d1f7a2ff9985b0",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.512100219726562
+        ],
+        "max": [
+          64.0,
+          64.0,
+          48.404598236083984
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-6-lod1.glb",
+      "sha256": "d196c32d3df82b8fbf6eec7c4169090e94b2c98c91b6c686ee1306df2bb96d98",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.512100219726562
+        ],
+        "max": [
+          64.0,
+          64.0,
+          48.32820129394531
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-1-7": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-7-lod0.glb",
+      "sha256": "9e52bac45720ce513739b3abf1f30c6c1959f4d6172753ce225f16ff24274c3c",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.512100219726562
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.38409996032715
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-1-7-lod1.glb",
+      "sha256": "bb23528fe1ee34fc58decade105ecbbc4d61f5c7d099e8b87aca788a3dd3db0f",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.512100219726562
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.38409996032715
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-2-0": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-0-lod0.glb",
+      "sha256": "78b58edc64a7704580f168511be06c4815247a61e0c4f69a6dfb5eedec690207",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.354799270629883
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.029499053955078
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-0-lod1.glb",
+      "sha256": "3b74533f0834f667517dee90c587a3cf245f204af18014f3a7ae8e11ce440b21",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.354799270629883
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.029499053955078
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-2-1": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-1-lod0.glb",
+      "sha256": "3d92ada9c951fa7e005fe728de88506e166d920f04ca885fa1dcac6ea8105778",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.05470085144043
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.252899169921875
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-1-lod1.glb",
+      "sha256": "24a16556275d38caffc72b758732cc1ac31180c5cf5c5657430e43de13dfbd2d",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.05470085144043
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.232900619506836
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-2-2": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-2-lod0.glb",
+      "sha256": "5142c060e9032595a201b3373ad4735929972febdf6ff2b196c52612ded2a6ee",
+      "bytes": 42920,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.11680030822754
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-2-lod1.glb",
+      "sha256": "e404f40ddbbced1bd1d9f97c589f8016801a5f39145bcabd76f6894bab800abe",
+      "bytes": 13596,
+      "triangles": 582,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.11680030822754
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-2-3": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-3-lod0.glb",
+      "sha256": "59f8ed3b3d9301117983bf24cacbfd4c3e53bad09eb0f716b9a4b870548893ba",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.11680030822754
+        ],
+        "max": [
+          64.0,
+          64.0,
+          32.4838981628418
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-3-lod1.glb",
+      "sha256": "36a45326bd409f8043e66503acc062a8789258d19c17a6edd8b75cf3586511f8",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.11680030822754
+        ],
+        "max": [
+          64.0,
+          64.0,
+          32.4838981628418
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-2-4": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-4-lod0.glb",
+      "sha256": "dae6bdb7917466103abca860e45680c8ce5a8977e36618ab32e35fd39d98fc79",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.75429916381836
+        ],
+        "max": [
+          64.0,
+          64.0,
+          56.2234992980957
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-4-lod1.glb",
+      "sha256": "be667e8eb18fe160d2cc16120efc104353abac6f9f35383aef97e3bb6ebe56b0",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.75429916381836
+        ],
+        "max": [
+          64.0,
+          64.0,
+          56.2234992980957
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-2-5": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-5-lod0.glb",
+      "sha256": "25dcf6858044867c56375fcb3fd3d9053af6ee1774f52e7c505ec636acaf1886",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.94230079650879
+        ],
+        "max": [
+          64.0,
+          64.0,
+          32.025299072265625
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-5-lod1.glb",
+      "sha256": "6492eaa5962aae077e87ce061acd6058b05dc01a3ea2b45cad7fa29dd20947d0",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.94230079650879
+        ],
+        "max": [
+          64.0,
+          64.0,
+          32.025299072265625
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-2-6": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-6-lod0.glb",
+      "sha256": "973cdbf96f983748525f86cdd1fa27913e74fca007089a2e495edf0849105b92",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.95359992980957
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.077299118041992
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-6-lod1.glb",
+      "sha256": "3be82f0e116bb8c9c2935bb42d22d42ce8594aa508d4f2b768e82b1ebbc1c7f5",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.95359992980957
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.077299118041992
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-2-7": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-7-lod0.glb",
+      "sha256": "10203a2630129ce22c7a58d888d2640695b4f4b31bf036cd4c78c1f6d7c90c99",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.838199615478516
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.113800048828125
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-2-7-lod1.glb",
+      "sha256": "c21567215278284832ca6c68c59e79a50deeeac59a931b54f680a9aea43dfd84",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.838199615478516
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.113800048828125
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-3-0": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-0-lod0.glb",
+      "sha256": "7cfb2218640a16d170f49c25533a75418c38c84303438f2d1c627bab6c0fe1a7",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.35379981994629
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.08169937133789
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-0-lod1.glb",
+      "sha256": "f6df7e2f4ee3f3012f649a8476ad128f37d95f7660d7310808ad768f99bafc35",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.35379981994629
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.08169937133789
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-3-1": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-1-lod0.glb",
+      "sha256": "2e28ffc6421b82a62d6390a6651007cbc4f07981048e275f5629363bae51bf2b",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.381900787353516
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.232900619506836
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-1-lod1.glb",
+      "sha256": "60425c9c7f1c31b78f888cb8087a7f4369645e6851f6a623aa4167a76eaf0b40",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.381900787353516
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.232900619506836
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-3-2": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-2-lod0.glb",
+      "sha256": "8db6b51a4fc21c5706efd467e964828482c6f7893aa3a56dcf2c0b2c3296c8ab",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.551599502563477
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.06290054321289
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-2-lod1.glb",
+      "sha256": "d9949ba8d1c603a86dca262670f4abed99793c224aecf2db3821a8416e39db07",
+      "bytes": 13612,
+      "triangles": 582,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.551599502563477
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.047399520874023
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-3-3": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-3-lod0.glb",
+      "sha256": "061ec12d44662c0b75e67a8412ac5b44597613dc21a2eb2519b91b5b62b431c2",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.49489974975586
+        ],
+        "max": [
+          64.0,
+          64.0,
+          48.504398345947266
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-3-lod1.glb",
+      "sha256": "7df9536785c9f6aee99c3fc9a8336a6039ab640c8b8ac7324876c5a1a6f170f9",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.551599502563477
+        ],
+        "max": [
+          64.0,
+          64.0,
+          48.10049819946289
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-3-4": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-4-lod0.glb",
+      "sha256": "fb93d177c379523e42acc9a424ae1770159d42f31c8cc264f1f678649e5277f5",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.284799575805664
+        ],
+        "max": [
+          64.0,
+          64.0,
+          44.679100036621094
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-4-lod1.glb",
+      "sha256": "31a4018ec495605d30f84a7d343a71ad1e384f5bfd85e6c87d2d818bf2f1dde8",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.284799575805664
+        ],
+        "max": [
+          64.0,
+          64.0,
+          44.679100036621094
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-3-5": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-5-lod0.glb",
+      "sha256": "03afaef5c8948305f9da3581f4d2a740cd909df07b214bb128dfe2c4f3d0dbaf",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.744300842285156
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.117700576782227
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-5-lod1.glb",
+      "sha256": "a2cda803887df090e6b560fbe269f0c764f6c67b192301aabbb4866f78e02530",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.744300842285156
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.117700576782227
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-3-6": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-6-lod0.glb",
+      "sha256": "777b894f8f5879e17f7639626c160251e0566e1c347e0eeb4cf0c58b22eb61cb",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          25.961299896240234
+        ],
+        "max": [
+          64.0,
+          64.0,
+          45.28070068359375
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-6-lod1.glb",
+      "sha256": "2ded14a492620a84727778c275a37ade1810566a1f51ba41150f6753cf11dc68",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          25.961299896240234
+        ],
+        "max": [
+          64.0,
+          64.0,
+          45.28070068359375
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-3-7": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-7-lod0.glb",
+      "sha256": "61bf98b6d3d6874488c197834cb1ecb0c66a57089851217b0084e89b1e87e3fe",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.73080062866211
+        ],
+        "max": [
+          64.0,
+          64.0,
+          36.25339889526367
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-3-7-lod1.glb",
+      "sha256": "278ed1d0bb8b0e5d62aedb8e3e6e69e1abd20f40a6455a72f56b4ab77799ac41",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.73080062866211
+        ],
+        "max": [
+          64.0,
+          64.0,
+          36.25339889526367
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-4-0": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-0-lod0.glb",
+      "sha256": "dcfade35d519a25c5ac3e378cf5b1f594878f2f7c64d2ccf5479178934d3c56a",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.32699966430664
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.683300018310547
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-0-lod1.glb",
+      "sha256": "60d52b1ef7469d831cfe0fd9d33cbfd5ada3aa0e85452ba25c731dbce6535034",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.32699966430664
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.683300018310547
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-4-1": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-1-lod0.glb",
+      "sha256": "001a5b19eea2f32b73732ac75fbd2ddf642e804d5dbe821b6d88cbd711b88a70",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          19.716100692749023
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.14349937438965
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-1-lod1.glb",
+      "sha256": "8b76608957d8bbe49803ea3288324a81c6b91c40ed7b0d5d832f24ba62ee80e5",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          19.716100692749023
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.14349937438965
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-4-2": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-2-lod0.glb",
+      "sha256": "def98e27b874b48ac3d675369cf49149f5085a800e9199beeb0ce5e030d72072",
+      "bytes": 42920,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.9512996673584
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-2-lod1.glb",
+      "sha256": "07d6b57729d999c93714e000566c9d2ccd0a9a1b4629443c0d9c1b93b8f2cafd",
+      "bytes": 13596,
+      "triangles": 582,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.9512996673584
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-4-3": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-3-lod0.glb",
+      "sha256": "7d1f4866d8b831c5656ca7cbe81c29105332d480618e91605da61e694f2df9c8",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.07159996032715
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.654399871826172
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-3-lod1.glb",
+      "sha256": "0cae887d3cc8b11bd3a4c77cb0a24d06b400a2c9c0f4d0c8373b2c75835300d2",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.07159996032715
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.654399871826172
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-4-4": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-4-lod0.glb",
+      "sha256": "667b8c1c5d5b750eca8a3a71755272b5dbfb74f53236daba84875f7b94068117",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.594900131225586
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.779600143432617
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-4-lod1.glb",
+      "sha256": "d235cc2061d5da9b19e55c3700c4970cf992505368b0e561508f53cd21c0c35d",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.594900131225586
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.779600143432617
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-4-5": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-5-lod0.glb",
+      "sha256": "6570d78cd8e03a14aeb0cabf4046f5b7be11348cd17e0852b6e2335b0920b8fd",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.401899337768555
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.83449935913086
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-5-lod1.glb",
+      "sha256": "ffc36ba4980db5ddfd3953eb9ea759c5037e9dc0c366ffd84af1b7e0e2179dba",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.410200119018555
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.83449935913086
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-4-6": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-6-lod0.glb",
+      "sha256": "0a593add73c744a652b5c3c47b74d6a75ec7768f2f1d92cb7620ecc56ed68040",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.48699951171875
+        ],
+        "max": [
+          64.0,
+          64.0,
+          50.93190002441406
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-6-lod1.glb",
+      "sha256": "53b38b7151e87ca45fa8f22bd2141939afaf7753790ebe97202745db76b297b3",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.48699951171875
+        ],
+        "max": [
+          64.0,
+          64.0,
+          50.540401458740234
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-4-7": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-7-lod0.glb",
+      "sha256": "a5db108851e3fac0dbc2d0bedea295b2061a9fb55a6673e85a348bf49178197f",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.642000198364258
+        ],
+        "max": [
+          64.0,
+          64.0,
+          40.811100006103516
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-4-7-lod1.glb",
+      "sha256": "0db8a80d039d5c209b6f920e99b860a66581527283b59f75468619cb31b9a955",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.642000198364258
+        ],
+        "max": [
+          64.0,
+          64.0,
+          40.811100006103516
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-5-0": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-0-lod0.glb",
+      "sha256": "3bb0eb902d02ae407d85c5bbeed882715f146393a16b49c86d83dd2223cd03ec",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.8302001953125
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.806400299072266
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-0-lod1.glb",
+      "sha256": "9c29488cb252619397e6190dd96339810acb2f0b54703a54147bc376fa480038",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.8302001953125
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.806400299072266
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-5-1": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-1-lod0.glb",
+      "sha256": "30607101d43368bd51b759667554c5e38f0797af5d7b98d014afb29f93bfdccb",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          19.716100692749023
+        ],
+        "max": [
+          64.0,
+          64.0,
+          26.902099609375
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-1-lod1.glb",
+      "sha256": "1fa40778887f404c93aea688db6a286c235ca2235c83fae8cc5949e3ca52a8c9",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          19.716100692749023
+        ],
+        "max": [
+          64.0,
+          64.0,
+          26.902099609375
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-5-2": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-2-lod0.glb",
+      "sha256": "41c83040019cd82bacf56836b8a3944a6fa74c2cdaadc1bfdbda2dda24b5a511",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.241500854492188
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.784400939941406
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-2-lod1.glb",
+      "sha256": "5353e101811bf37303900f42db42d40d9eb049184942d6585a2a31396918053b",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.241500854492188
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.784400939941406
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-5-3": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-3-lod0.glb",
+      "sha256": "477ce41bdb5c72bc8867a824d88ce07c3a99f4fcba6c06667ae62c53e90ff52c",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.84869956970215
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.112199783325195
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-3-lod1.glb",
+      "sha256": "591072215d401c07f18e05703ec74e5ae3f8e849ce779887a849a87c865e7e28",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.84869956970215
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.97410011291504
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-5-4": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-4-lod0.glb",
+      "sha256": "7aff9cfe0f8981dfcb0b95b25b04198a0643cc0e8880188b7546f56aa7c4a2b0",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.108400344848633
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.56559944152832
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-4-lod1.glb",
+      "sha256": "bdf97624df72270f96940219544a1ad555e97c63640b6b32df4cb1f5b106b991",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.108400344848633
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.56559944152832
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-5-5": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-5-lod0.glb",
+      "sha256": "d1eec783ae8955ad3c341aec66f0a4dc762876f9ae6e970b4afc752571700b65",
+      "bytes": 42924,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.593299865722656
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-5-lod1.glb",
+      "sha256": "ead6dafb1cd0a25444710e0601b5ed58809a4df3af578a01f7feccca88a06e15",
+      "bytes": 6432,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.593299865722656
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-5-6": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-6-lod0.glb",
+      "sha256": "639f2b6be2b9b54f1c8ea6812c8986461ee1d75ee2e84df4217eadba9e48383a",
+      "bytes": 42924,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.022199630737305
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-6-lod1.glb",
+      "sha256": "186dbcd60fc07efe5f78b63b0ba1b0c0625448f3f031959f512c07adfff8691f",
+      "bytes": 6432,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.022199630737305
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-5-7": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-7-lod0.glb",
+      "sha256": "6f54a20b86af43cc0f235a058ef81fecf3022249476e83200b6925f344a843f5",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.494699478149414
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.699800491333008
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-7-lod1.glb",
+      "sha256": "3ed2a454bc1ba3f8574159f826d60fa80b6dab900ff0512aecd72caa5a756955",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.494699478149414
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.699800491333008
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-6-0": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-0-lod0.glb",
+      "sha256": "d1d6fc6eff91a6b76f70ad9ce261ae812427b5a41c4b6321f41b4c692fbbfbdc",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.62299919128418
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.75349998474121
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-0-lod1.glb",
+      "sha256": "5a1aba74778c3b26bacae4d041227b5e6c4546d1ad15ade581de9f1e3cab86b6",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.62299919128418
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.712600708007812
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-6-1": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-1-lod0.glb",
+      "sha256": "936e48c1dc2d04724cb41d224fd81f29ebd5a9655c0a0ab463b3bc9563ebfd6e",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.51650047302246
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.91320037841797
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-1-lod1.glb",
+      "sha256": "73f5f46f261d57a0ea467cb61fc14c27400573238b50d4b2236d3a4b3cb48ec3",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.51650047302246
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.91320037841797
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-6-2": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-2-lod0.glb",
+      "sha256": "4b685cd8cce47d0591f61a2a54162858de2e134a22a51acd035f053876e58064",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.490400314331055
+        ],
+        "max": [
+          64.0,
+          64.0,
+          55.23789978027344
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-2-lod1.glb",
+      "sha256": "be728d02152cad570a7eefcb265980ebdfa1e394c39577643cc2fcc41955b5d4",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.490400314331055
+        ],
+        "max": [
+          64.0,
+          64.0,
+          54.645198822021484
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-6-3": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-3-lod0.glb",
+      "sha256": "e7490135ca1d2fc43bc1d2946d20300c502ccae66910dd19e90fff4d568f46cd",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.638500213623047
+        ],
+        "max": [
+          64.0,
+          64.0,
+          37.83700180053711
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-3-lod1.glb",
+      "sha256": "607ca55162b3069156ac6d82730315d5aec43e9098c8d60fc75b19d4e88dd31a",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.65839958190918
+        ],
+        "max": [
+          64.0,
+          64.0,
+          37.83700180053711
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-6-4": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-4-lod0.glb",
+      "sha256": "0519c8c7db5e37b92959d25b850235d5015c62478c1dd5c601856d07fdaf3add",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.4325008392334
+        ],
+        "max": [
+          64.0,
+          64.0,
+          26.804800033569336
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-4-lod1.glb",
+      "sha256": "12165c591eed192169ee36f007e55bddf6c88c19dd33fce6a15003e407fad929",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.4325008392334
+        ],
+        "max": [
+          64.0,
+          64.0,
+          26.804800033569336
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-6-5": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-5-lod0.glb",
+      "sha256": "0a2f32fbdc3ebc02cbea9a855a94e607fc80e51abfb89986901f6b759f87557d",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.49250030517578
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.063899993896484
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-5-lod1.glb",
+      "sha256": "2b04698c17639c03f4731234b1f882b92e736484feda0e935ea03732ebd25fbf",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.49250030517578
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.063899993896484
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-6-6": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-6-lod0.glb",
+      "sha256": "d0bb1d2352d839777d641af31ae9218220b377ddd35f5bb5af55d505be5eab66",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.95170021057129
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.38360023498535
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-6-lod1.glb",
+      "sha256": "aedc608c3589f2268e6e9c5836b4c68bef24ee04c573db364b29f6275799c65e",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.95170021057129
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.381200790405273
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-6-7": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-7-lod0.glb",
+      "sha256": "22625ca584636f16a5d5423ba5200cc389ec4b3ec561327cec616456dbd4e0a5",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.614700317382812
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.079099655151367
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-7-lod1.glb",
+      "sha256": "b77dd66a88f7ae76c4ac5595020307194aca83b4ab0641e0af411e4cfa6ab06f",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.614700317382812
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.079099655151367
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-7-0": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-0-lod0.glb",
+      "sha256": "b9865101f689991f39c09c6ef1507140c2885519547ccdf653d50cd13da33d7c",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.230499267578125
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.852699279785156
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-0-lod1.glb",
+      "sha256": "eb23d2d5e8680dd23eae5aba144cd62ae42e9a16c302e33a7f8cb109d5d5a381",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.237699508666992
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.852699279785156
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-7-1": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-1-lod0.glb",
+      "sha256": "58dacbf772f3205654d2802303edb23d51a7f59e6c8e740e50a89b2aeed760f9",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.064199447631836
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.401100158691406
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-1-lod1.glb",
+      "sha256": "13ac263021b85e84a2da5ad62631455b466c4f2bb9f113ce4578c220d59f4bee",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.064199447631836
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.401100158691406
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-7-2": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-2-lod0.glb",
+      "sha256": "192eabdca17a7311d97d46f04bab4a88fa46bd2c00ff287432be4847a5bbcf6a",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.23550033569336
+        ],
+        "max": [
+          64.0,
+          64.0,
+          33.123600006103516
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-2-lod1.glb",
+      "sha256": "15db7711755f6cf5b6caf3d273c80a69320a36d1c4c015c16a2c9fd330aefecf",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.23550033569336
+        ],
+        "max": [
+          64.0,
+          64.0,
+          33.123600006103516
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-7-3": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-3-lod0.glb",
+      "sha256": "2ac12fa5a8250506fff4ad502d3354d7eae339e23943efa4e02e011462d83e1d",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.13170051574707
+        ],
+        "max": [
+          64.0,
+          64.0,
+          26.880599975585938
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-3-lod1.glb",
+      "sha256": "9c5309b04ceac2c1a4101fcbf90373694d76cbea4e32e29fe89868513b875404",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.13170051574707
+        ],
+        "max": [
+          64.0,
+          64.0,
+          26.880599975585938
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-7-4": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-4-lod0.glb",
+      "sha256": "ff3bb43fcd69019d6c6db0c07ad9ed6193dfda366e7b21fd1cdd8c6b26887776",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.153200149536133
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.479700088500977
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-4-lod1.glb",
+      "sha256": "71a6e4624ca081bdcb60670f7f22e8a29fbd867a2553c99b466c49d78a38e3f6",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.190900802612305
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.479700088500977
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-7-5": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-5-lod0.glb",
+      "sha256": "62ef442de2b4c28ca6cd0d597153c15efee1ff5bcee1d96c67a9152add5fac59",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.248199462890625
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.087799072265625
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-5-lod1.glb",
+      "sha256": "adca5e0ce915fd0c3c79814ef1f83d53a52ddc30a6c695e7add223ef2f73dc4b",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.248199462890625
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.087799072265625
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-7-6": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-6-lod0.glb",
+      "sha256": "def0aa0c7722b82ee5a0a547387d2d96e712f556f0c832b7c22717ae57eebf81",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.515499114990234
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.28380012512207
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-6-lod1.glb",
+      "sha256": "42606d8f00fd6be657621924da9e4bbb55f62b8691593c0ab8cf96b750539c0a",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.515499114990234
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.28380012512207
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.terrain-7-7": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-7-lod0.glb",
+      "sha256": "20dbbfcf20d028d8adf2977c9d46ba3db6f12ecb7ba237f9dc30111d3a5a67cd",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.038000106811523
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.273399353027344
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-7-7-lod1.glb",
+      "sha256": "790c4a06e7465803734f444efc9a8b6f35d0757e78d1f7643530b0fa525f8d26",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.038000106811523
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.262100219726562
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.landing-pad": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/landing-pad-lod0.glb",
+      "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
+      "bytes": 2800,
+      "triangles": 84,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -10.0,
+          -10.0,
+          0.0
+        ],
+        "max": [
+          10.0,
+          10.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/landing-pad-lod1.glb",
+      "sha256": "a8af2bf52d897df256d10a43a2686a198beef64bcfb7899ec8d280b9660d9d59",
+      "bytes": 2252,
+      "triangles": 60,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -10.0,
+          -10.0,
+          0.0
+        ],
+        "max": [
+          10.0,
+          10.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.shelter": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/shelter-lod0.glb",
+      "sha256": "6504ecc9cb414e45d9d95cafab47b433714907cc8cf55973a6e543c0c8c7db82",
+      "bytes": 3680,
+      "triangles": 120,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -4.4,
+          -3.4,
+          0.0
+        ],
+        "max": [
+          4.4,
+          3.4,
+          4.225
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/shelter-lod1.glb",
+      "sha256": "6504ecc9cb414e45d9d95cafab47b433714907cc8cf55973a6e543c0c8c7db82",
+      "bytes": 3680,
+      "triangles": 120,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -4.4,
+          -3.4,
+          0.0
+        ],
+        "max": [
+          4.4,
+          3.4,
+          4.225
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-00": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-00-lod0.glb",
+      "sha256": "a60d7fa58aa99fb2df2e9bcd5244d2ffcb6ae766ebcd5343a84d1a498863c816",
+      "bytes": 11256,
+      "triangles": 408,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.02509090909091
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-00-lod1.glb",
+      "sha256": "a60d7fa58aa99fb2df2e9bcd5244d2ffcb6ae766ebcd5343a84d1a498863c816",
+      "bytes": 11256,
+      "triangles": 408,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.02509090909091
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-01": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-01-lod0.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.02509090909091
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-01-lod1.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.02509090909091
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-02": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02-lod0.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090906
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-02-lod1.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090906
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-03": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03-lod0.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090913
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-03-lod1.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090913
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-04": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-04-lod0.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090906
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-04-lod1.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090906
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-05": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05-lod0.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090906
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-05-lod1.glb",
+      "sha256": "a2b59b997e8e24205ed1136e801de3d07b95562cbe32031f4b0abf174396bee8",
+      "bytes": 12344,
+      "triangles": 456,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465063,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465063,
+          16.012,
+          4.025090909090906
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-06": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-06-lod0.glb",
+      "sha256": "858a2c2b64ed39474f9780d69edf823216c007f5e9ba8e158c03b67583c910f1",
+      "bytes": 10992,
+      "triangles": 402,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465065,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465065,
+          14.012,
+          3.6614545454545464
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-island-ramp-06-lod1.glb",
+      "sha256": "858a2c2b64ed39474f9780d69edf823216c007f5e9ba8e158c03b67583c910f1",
+      "bytes": 10992,
+      "triangles": 402,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -1.8550072722465065,
+          -0.08,
+          -0.35
+        ],
+        "max": [
+          1.8550072722465065,
+          14.012,
+          3.6614545454545464
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r4-raised-island": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island-lod0.glb",
+      "sha256": "59025f9c4301c39b3b91fb32db1b288f77bfec89ae11f56c6404f954ecff251c",
+      "bytes": 40288,
+      "triangles": 264,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -8.0,
+          -6.0,
+          -13.0
+        ],
+        "max": [
+          8.0,
+          6.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r4-raised-island-lod1.glb",
+      "sha256": "4fa5da7e055d3a6f122c3b08dd80f71d93e216b3e10a1d70de23073b5f8f0d2f",
+      "bytes": 12924,
+      "triangles": 240,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -8.0,
+          -6.0,
+          -13.0
+        ],
+        "max": [
+          8.0,
+          6.0,
+          2.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r5-glide-island": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r5-glide-island-lod0.glb",
+      "sha256": "333fcc4ea1bc423a3339b17f57440f13e48133a1783444a3ebdd987c2382ce69",
+      "bytes": 8864,
+      "triangles": 280,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -8.0,
+          -6.0,
+          -13.0
+        ],
+        "max": [
+          8.0,
+          6.0,
+          2.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r5-glide-island-lod1.glb",
+      "sha256": "9c6673c45973fb8b97903c5fbcbf3f005e4d065dfc85b676d643b0aa72e1a635",
+      "bytes": 7808,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -8.0,
+          -6.0,
+          -13.0
+        ],
+        "max": [
+          8.0,
+          6.0,
+          2.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.x04-garden-pillar-sanctuary.r5-glide-leaf": [
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r5-glide-leaf-lod0.glb",
+      "sha256": "e97511599994deaa8906e7456857d6c03da90a250424a715d4fc086f82350191",
+      "bytes": 1760,
+      "triangles": 36,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "max": [
+          1.7,
+          0.1,
+          1.1
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/r5-glide-leaf-lod1.glb",
+      "sha256": "e97511599994deaa8906e7456857d6c03da90a250424a715d4fc086f82350191",
+      "bytes": 1760,
+      "triangles": 36,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.1,
+          0.0
+        ],
+        "max": [
+          1.7,
+          0.1,
+          1.1
+        ]
+      }
+    }
+  ]
+}

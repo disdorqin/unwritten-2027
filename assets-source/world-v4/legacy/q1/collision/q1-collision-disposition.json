@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "baseline": "a127320457331d39971e911322666f2fdbcf0021",
+  "abRevision": "2e293bacdebdcf56ae80d88db21d31d386f4d43a",
+  "abBlobs": {
+    "assets-source/world-v4/legacy/collision/uw.mountain.front-ridge.ridge-proxy.01.visual-only.json": "2b2c657a3d1dc71f5e25c2501aa185a4acf55de0",
+    "assets-source/world-v4/legacy/collision/uw.mountain.north-ridge.middle-station.01.collision.json": "714d28d83ae90fe3fa6eb1e9392317fb9be62114",
+    "tools/voxel-tavern/town-blockout/north-ridge-middle-station.ts": "1e42870a5871e501473e32cd215955b2265c8eb8"
+  },
+  "note": "Candidate reconciliation only; original six-state ledger and authority remain unchanged.",
+  "assets": [
+    {
+      "assetId": "uw.crater.meteor-crater.floor-worklight.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/meteor-crater-floor-worklight-chain.ts",
+      "sourceBlobSha": "fabc8c0dd2e6c65159e019246890077e53a9cf22",
+      "category": "captured-sidecar",
+      "reason": "Original mounted physical envelopes; candidate requires AB promotion."
+    },
+    {
+      "assetId": "uw.crater.meteor-crater.interior-dressing.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/meteor-crater-interior-dressing.ts",
+      "sourceBlobSha": "b4591dcc4db9d394fa91f689592bd22d1b02916c",
+      "category": "unresolved-visual",
+      "reason": "No authored collision detected; final decorative disposition needs AB."
+    },
+    {
+      "assetId": "uw.mountain.front-ridge.ridge-proxy.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-front-ridge-proxy.ts",
+      "sourceBlobSha": "68918ed926180fb69dcd27d377b94cbab4069413",
+      "category": "external-terrain",
+      "reason": "Visual-only shell; AB records separate canonical terrain support."
+    },
+    {
+      "assetId": "uw.mountain.main-summit.cloud-terrace-art.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/main-summit-cloud-terrace-art.ts",
+      "sourceBlobSha": "3d9d1e4f2d7921da649edc263e2d73639b69bbc6",
+      "category": "component-provider",
+      "reason": "Ring feet and furnishings use distinct predicates; ring capture alone is not the full builder."
+    },
+    {
+      "assetId": "uw.mountain.main-summit.wing-rack.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/main-summit-wing-rack.ts",
+      "sourceBlobSha": "827b143b9c1036ed8b19a7b6da8817368d48058c",
+      "category": "dynamic-provider",
+      "reason": "Frame captured twice at the same transform; cloth visibility changes collision."
+    },
+    {
+      "assetId": "uw.mountain.north-ridge.middle-station.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/north-ridge-middle-station.ts",
+      "sourceBlobSha": "bb63f22e4034a511ebe545b820c71b1183d9c246",
+      "category": "external-sidecar",
+      "reason": "AB sidecar uses a different source revision and must be integrated with that source."
+    },
+    {
+      "assetId": "uw.starport.starport.carry-formation.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/starport-cooperation-procession.ts",
+      "sourceBlobSha": "d835c32407fe5b98612fe9dd304746062af260fa",
+      "category": "visual",
+      "reason": "Visual actors use external route and state authorities."
+    },
+    {
+      "assetId": "uw.starport.starport.flight-site.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/starport-flight-site.ts",
+      "sourceBlobSha": "b0e109f99117500c086eb828eef84f92add88d17",
+      "category": "external-provider",
+      "reason": "Aircraft world model supplies surface and sweep."
+    },
+    {
+      "assetId": "uw.underground.underground-crystal.crystal-vault.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/goal-a-crystal-vault.ts",
+      "sourceBlobSha": "c76a3797cc908b2e84d7ca4c2e735bef2a621d09",
+      "category": "external-authority",
+      "reason": "Decorative layer uses canonical host geometry."
+    },
+    {
+      "assetId": "uw.underground.underground-crystal.palace-dressing.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/underground-palace-dressing.ts",
+      "sourceBlobSha": "48958233357bc66e4610526443a79e7fb130b92a",
+      "category": "external-authority",
+      "reason": "Visual additive layer uses canonical collision."
+    },
+    {
+      "assetId": "uw.underground.underground-crystal.warrior-forge-dressing.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/underground-warrior-forge-dressing.ts",
+      "sourceBlobSha": "a393d2edb22559efcd5f0eef27dee8385bcd267f",
+      "category": "captured-sidecar",
+      "reason": "Original mounted physical envelopes; candidate requires AB promotion."
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-endcaps.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-endcaps.ts",
+      "sourceBlobSha": "2813e709fea23dd843e3722af46a6366fb72c97b",
+      "category": "external-authority",
+      "reason": "Host retains original endcap and passage predicates."
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-side-art.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-side-art.ts",
+      "sourceBlobSha": "34654ee1d83dd7c6d4bc4db83f41a7fc8890778a",
+      "category": "component-provider",
+      "reason": "Original rotated blocks predicate is required; world AABBs are conservative."
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-support.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-support.ts",
+      "sourceBlobSha": "581e6de76ef7404e3b01f36cc137b9e9070f7f7e",
+      "category": "component-provider",
+      "reason": "Sampled floor and route passage remain functions; projected envelopes omit slope semantics."
+    },
+    {
+      "assetId": "uw.underground.underground-mine.crystal-vestibule.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-vestibule.ts",
+      "sourceBlobSha": "b4721b449ca84b78f32d111f2080b9ce93608e35",
+      "category": "component-provider",
+      "reason": "Original local blocks predicate is required after frame transformation."
+    },
+    {
+      "assetId": "uw.underground.underground-mine.first-mine-deep-works.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-first-mine-deep-works.ts",
+      "sourceBlobSha": "d46ffae176c24728e21ed2188125705880c38c56",
+      "category": "external-authority",
+      "reason": "Visual deep works share the mine collision envelope."
+    },
+    {
+      "assetId": "uw.underground.underground-mine.interlayer-lift.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-interlayer-lift.ts",
+      "sourceBlobSha": "0295495e3753170d57e06855522c34ffd655afde",
+      "category": "dynamic-provider",
+      "reason": "Moving lift depends on original state authority and cannot be static."
+    },
+    {
+      "assetId": "uw.underground.underground-mine.return-relocation-candidate.01",
+      "sourcePath": "tools/voxel-tavern/town-blockout/town-c-r30-return-relocation-candidate.ts",
+      "sourceBlobSha": "e48320a8eb5d81852f1f93dd830ffede401481a9",
+      "category": "candidate-only",
+      "reason": "Original relocation builder is explicitly a candidate; production cut and authority remain separate."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 12,
+  "primitivesAfter": 3,
+  "triangles": 1104,
+  "bytes": 171504,
+  "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+  "boundsRender": [
+    [
+      9.447999954223633,
+      0.0,
+      -38.551998138427734
+    ],
+    [
+      38.551998138427734,
+      8.5,
+      -9.447999954223633
+    ]
+  ],
+  "scene": "r3-palace-west-archives",
+  "region": "pillars",
+  "dependencyHash": "9416e064797381f293d37f87f015021eb27c5d088b044f31a14c91ba5bc6ffb7",
+  "uri": "/models/world-v4/underground/scale-hlod/r3-palace-west-archives/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r3-palace-west-archives.native.000",
+    "uw.c.native-fusion.r3-palace-west-archives.native.001",
+    "uw.c.native-fusion.r3-palace-west-archives.native.002",
+    "uw.c.native-fusion.r3-palace-west-archives.native.003"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

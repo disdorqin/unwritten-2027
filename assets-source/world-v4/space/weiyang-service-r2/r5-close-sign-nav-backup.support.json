@@ -1,0 +1,9 @@
+{
+  "kind": "actual flush mounted overhead department sign",
+  "room": "nav-backup",
+  "deck": 6,
+  "support": false,
+  "clearanceBelowMetres": 2.7,
+  "sharedAtlas": "/models/world-v4/d-materials-r5/station-signage.png",
+  "noDynamicLight": true
+}

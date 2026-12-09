@@ -1,0 +1,43 @@
+/** Present the existing authorized actions without duplicating PC keys on touch. */
+export function createSceneInteractionHud(
+  action: HTMLButtonElement | null,
+  hold: HTMLButtonElement | null,
+  reticle: HTMLElement | null,
+  touch: () => boolean,
+) {
+  const show = (element: HTMLElement | null, visible: boolean, label?: string) => {
+    if (!element) return;
+    if (element.hidden === visible) element.hidden = !visible;
+    if (label !== undefined && element.textContent !== label) element.textContent = label;
+  };
+  let lastPercent: string | undefined;
+  return (label: string, turns: number | undefined) => {
+    const mobile = touch(), hasHold = turns !== undefined && Number.isFinite(turns);
+    const hasAction = !!label && !(mobile && hasHold);
+    show(action, hasAction, mobile ? label.replace(/^E · /, '') : label);
+    show(reticle, mobile && (hasHold || hasAction));
+    const percent = hasHold ? Math.floor(Math.max(0, Math.min(3, turns!)) * 100 / 3) : 0;
+    show(hold, hasHold, hasHold ? (mobile ? '按住绞盘' : '长按 E / 按住绞盘 · '+percent+'%') : '');
+    const value = percent+'%';
+    if (hold && value !== lastPercent) {
+      lastPercent = value;
+      hold.style.setProperty('--hold-progress', value);
+      hold.setAttribute('aria-label', '长按转动首井绞盘 · '+value);
+    }
+  };
+}
+
+/** Paint the existing pilot lease; static buttons do not need rediscovery every frame. */
+export function createPilotHud(panel: HTMLElement | null) {
+  const buttons = panel?.querySelectorAll<HTMLButtonElement>('button[data-throttle]');
+  type Mode = 'flight' | 'sky-wing' | undefined;
+  let last: Mode | null = null;
+  return (mode: Mode) => {
+    if (!panel || !buttons || mode === last) return;
+    last = mode;
+    if (panel.hidden !== !mode) panel.hidden = !mode;
+    for (const button of buttons) {
+      if (button.hidden !== (mode !== 'flight')) button.hidden = mode !== 'flight';
+    }
+  };
+}

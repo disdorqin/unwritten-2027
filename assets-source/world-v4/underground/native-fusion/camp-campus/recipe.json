@@ -1,0 +1,5750 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_mine.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "street",
+      "mat": "stone",
+      "c": [
+        26.0,
+        4.0,
+        -0.11
+      ],
+      "s": [
+        52,
+        8,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "floor",
+      "c": [
+        26.0,
+        23.5,
+        -0.11
+      ],
+      "s": [
+        52,
+        7,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "stone",
+      "c": [
+        2.9,
+        9.0,
+        -0.11
+      ],
+      "s": [
+        5.8,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "stone",
+      "c": [
+        13.1,
+        9.0,
+        -0.11
+      ],
+      "s": [
+        9.8,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "stone",
+      "c": [
+        25.5,
+        9.0,
+        -0.11
+      ],
+      "s": [
+        9,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "stone",
+      "c": [
+        37.5,
+        9.0,
+        -0.11
+      ],
+      "s": [
+        9,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "stone",
+      "c": [
+        48.5,
+        9.0,
+        -0.11
+      ],
+      "s": [
+        7,
+        2,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "alleys",
+      "mat": "stone",
+      "c": [
+        1.5,
+        15.0,
+        -0.11
+      ],
+      "s": [
+        3,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "alleys",
+      "mat": "stone",
+      "c": [
+        13.0,
+        15.0,
+        -0.11
+      ],
+      "s": [
+        4,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "alleys",
+      "mat": "stone",
+      "c": [
+        25.5,
+        15.0,
+        -0.11
+      ],
+      "s": [
+        3,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "alleys",
+      "mat": "stone",
+      "c": [
+        37.5,
+        15.0,
+        -0.11
+      ],
+      "s": [
+        3,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "alleys",
+      "mat": "stone",
+      "c": [
+        50.0,
+        15.0,
+        -0.11
+      ],
+      "s": [
+        4,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "stone",
+      "c": [
+        19.5,
+        19.5,
+        -0.11
+      ],
+      "s": [
+        9,
+        1,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "stone",
+      "c": [
+        31.5,
+        19.5,
+        -0.11
+      ],
+      "s": [
+        9,
+        1,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "stone",
+      "c": [
+        43.5,
+        19.5,
+        -0.11
+      ],
+      "s": [
+        9,
+        1,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "iron",
+      "c": [
+        6,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "warm",
+      "c": [
+        6,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "iron",
+      "c": [
+        18,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "warm",
+      "c": [
+        18,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "iron",
+      "c": [
+        30,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "warm",
+      "c": [
+        30,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "iron",
+      "c": [
+        42,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "warm",
+      "c": [
+        42,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "iron",
+      "c": [
+        49,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "street",
+      "mat": "warm",
+      "c": [
+        49,
+        2.8,
+        3.2
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        2,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        6,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        10,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        14,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        18,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        22,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        26,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        30,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        34,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        38,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        42,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        46,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        50,
+        13.5,
+        8.2
+      ],
+      "s": [
+        4,
+        27,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "shell",
+      "mat": "rock",
+      "c": [
+        26,
+        0,
+        4.0
+      ],
+      "s": [
+        52,
+        0.38,
+        8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "shell",
+      "mat": "rock",
+      "c": [
+        26,
+        27,
+        4.0
+      ],
+      "s": [
+        52,
+        0.38,
+        8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "shell",
+      "mat": "rock",
+      "c": [
+        52,
+        13.5,
+        4.0
+      ],
+      "s": [
+        0.38,
+        27,
+        8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "shell",
+      "mat": "rock",
+      "c": [
+        0,
+        1.5,
+        4.0
+      ],
+      "s": [
+        0.38,
+        3,
+        8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "shell",
+      "mat": "rock",
+      "c": [
+        0,
+        17,
+        4.0
+      ],
+      "s": [
+        0.38,
+        20,
+        8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        1.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          1.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          0.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          2.25,
+          0.4667165887355805,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            0.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            2.25,
+            0.4667165887355805,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        1.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          1.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          0.75,
+          26.53328341126442,
+          -0.8000000317891438
+        ],
+        [
+          2.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            0.75,
+            26.53328341126442,
+            -0.8000000317891438
+          ],
+          [
+            2.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        3.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          3.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          2.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          3.75,
+          0.460871573984623,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            2.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            3.75,
+            0.460871573984623,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        3.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          3.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          2.25,
+          26.539128426015377,
+          -0.8000000317891438
+        ],
+        [
+          3.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            2.25,
+            26.539128426015377,
+            -0.8000000317891438
+          ],
+          [
+            3.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        4.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          4.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          3.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          5.25,
+          0.4502781209349632,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            3.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            5.25,
+            0.4502781209349632,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        4.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          4.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          3.75,
+          26.54972187906504,
+          -0.8000000317891438
+        ],
+        [
+          5.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            3.75,
+            26.54972187906504,
+            -0.8000000317891438
+          ],
+          [
+            5.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        6.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          6.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          5.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          6.75,
+          0.4667165887355805,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            5.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            6.75,
+            0.4667165887355805,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        6.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          6.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          5.25,
+          26.53328341126442,
+          -0.8000000317891438
+        ],
+        [
+          6.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            5.25,
+            26.53328341126442,
+            -0.8000000317891438
+          ],
+          [
+            6.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        7.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          7.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          6.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          8.25,
+          0.460871573984623,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            6.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            8.25,
+            0.460871573984623,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        7.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          7.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          6.75,
+          26.539128426015377,
+          -0.8000000317891438
+        ],
+        [
+          8.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            6.75,
+            26.539128426015377,
+            -0.8000000317891438
+          ],
+          [
+            8.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        9.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          9.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          8.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          9.75,
+          0.4502781209349632,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            8.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            9.75,
+            0.4502781209349632,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        9.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          9.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          8.25,
+          26.54972187906504,
+          -0.8000000317891438
+        ],
+        [
+          9.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            8.25,
+            26.54972187906504,
+            -0.8000000317891438
+          ],
+          [
+            9.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        10.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          10.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          9.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          11.25,
+          0.4667165887355805,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            9.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            11.25,
+            0.4667165887355805,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        10.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          10.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          9.75,
+          26.53328341126442,
+          -0.8000000317891438
+        ],
+        [
+          11.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            9.75,
+            26.53328341126442,
+            -0.8000000317891438
+          ],
+          [
+            11.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        12.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          12.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          11.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          12.75,
+          0.460871573984623,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            11.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            12.75,
+            0.460871573984623,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        12.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          12.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          11.25,
+          26.539128426015377,
+          -0.8000000317891438
+        ],
+        [
+          12.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            11.25,
+            26.539128426015377,
+            -0.8000000317891438
+          ],
+          [
+            12.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        13.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          13.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          12.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          14.25,
+          0.4502781209349632,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            12.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            14.25,
+            0.4502781209349632,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        13.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          13.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          12.75,
+          26.54972187906504,
+          -0.8000000317891438
+        ],
+        [
+          14.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            12.75,
+            26.54972187906504,
+            -0.8000000317891438
+          ],
+          [
+            14.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        15.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          15.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          14.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          15.75,
+          0.4667165887355805,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            14.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            15.75,
+            0.4667165887355805,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        15.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          15.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          14.25,
+          26.53328341126442,
+          -0.8000000317891438
+        ],
+        [
+          15.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            14.25,
+            26.53328341126442,
+            -0.8000000317891438
+          ],
+          [
+            15.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        16.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          16.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          15.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          17.25,
+          0.460871573984623,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            15.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            17.25,
+            0.460871573984623,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        16.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          16.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          15.75,
+          26.539128426015377,
+          -0.8000000317891438
+        ],
+        [
+          17.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            15.75,
+            26.539128426015377,
+            -0.8000000317891438
+          ],
+          [
+            17.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        18.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          18.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          17.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          18.75,
+          0.4502781209349632,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            17.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            18.75,
+            0.4502781209349632,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        18.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          18.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          17.25,
+          26.54972187906504,
+          -0.8000000317891438
+        ],
+        [
+          18.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            17.25,
+            26.54972187906504,
+            -0.8000000317891438
+          ],
+          [
+            18.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        19.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          19.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          18.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          20.25,
+          0.4667165887355805,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            18.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            20.25,
+            0.4667165887355805,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        19.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          19.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          18.75,
+          26.53328341126442,
+          -0.8000000317891438
+        ],
+        [
+          20.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            18.75,
+            26.53328341126442,
+            -0.8000000317891438
+          ],
+          [
+            20.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        21.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          21.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          20.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          21.75,
+          0.460871573984623,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            20.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            21.75,
+            0.460871573984623,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        21.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          21.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          20.25,
+          26.539128426015377,
+          -0.8000000317891438
+        ],
+        [
+          21.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            20.25,
+            26.539128426015377,
+            -0.8000000317891438
+          ],
+          [
+            21.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        22.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          22.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          21.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          23.25,
+          0.4502781209349632,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            21.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            23.25,
+            0.4502781209349632,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        22.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          22.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          21.75,
+          26.54972187906504,
+          -0.8000000317891438
+        ],
+        [
+          23.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            21.75,
+            26.54972187906504,
+            -0.8000000317891438
+          ],
+          [
+            23.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        24.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          23.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          24.75,
+          0.4667165887355805,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            23.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            24.75,
+            0.4667165887355805,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        24.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          23.25,
+          26.53328341126442,
+          -0.8000000317891438
+        ],
+        [
+          24.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            23.25,
+            26.53328341126442,
+            -0.8000000317891438
+          ],
+          [
+            24.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        25.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          25.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          24.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          26.25,
+          0.460871573984623,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            24.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            26.25,
+            0.460871573984623,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        25.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          25.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          24.75,
+          26.539128426015377,
+          -0.8000000317891438
+        ],
+        [
+          26.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            24.75,
+            26.539128426015377,
+            -0.8000000317891438
+          ],
+          [
+            26.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        27.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          27.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          26.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          27.75,
+          0.4502781209349632,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            26.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            27.75,
+            0.4502781209349632,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        27.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          27.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          26.25,
+          26.54972187906504,
+          -0.8000000317891438
+        ],
+        [
+          27.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            26.25,
+            26.54972187906504,
+            -0.8000000317891438
+          ],
+          [
+            27.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        28.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          28.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          27.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          29.25,
+          0.4667165887355805,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            27.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            29.25,
+            0.4667165887355805,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        28.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          28.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          27.75,
+          26.53328341126442,
+          -0.8000000317891438
+        ],
+        [
+          29.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            27.75,
+            26.53328341126442,
+            -0.8000000317891438
+          ],
+          [
+            29.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        30.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          30.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          29.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          30.75,
+          0.460871573984623,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            29.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            30.75,
+            0.460871573984623,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        30.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          30.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          29.25,
+          26.539128426015377,
+          -0.8000000317891438
+        ],
+        [
+          30.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            29.25,
+            26.539128426015377,
+            -0.8000000317891438
+          ],
+          [
+            30.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        31.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          31.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          30.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          32.25,
+          0.4502781209349632,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            30.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            32.25,
+            0.4502781209349632,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        31.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          31.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          30.75,
+          26.54972187906504,
+          -0.8000000317891438
+        ],
+        [
+          32.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            30.75,
+            26.54972187906504,
+            -0.8000000317891438
+          ],
+          [
+            32.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        33.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          33.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          32.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          33.75,
+          0.4667165887355805,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            32.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            33.75,
+            0.4667165887355805,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        33.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          33.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          32.25,
+          26.53328341126442,
+          -0.8000000317891438
+        ],
+        [
+          33.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            32.25,
+            26.53328341126442,
+            -0.8000000317891438
+          ],
+          [
+            33.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        34.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          34.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          33.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          35.25,
+          0.460871573984623,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            33.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            35.25,
+            0.460871573984623,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        34.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          34.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          33.75,
+          26.539128426015377,
+          -0.8000000317891438
+        ],
+        [
+          35.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            33.75,
+            26.539128426015377,
+            -0.8000000317891438
+          ],
+          [
+            35.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        36.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          36.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          35.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          36.75,
+          0.4502781209349632,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            35.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            36.75,
+            0.4502781209349632,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        36.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          36.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          35.25,
+          26.54972187906504,
+          -0.8000000317891438
+        ],
+        [
+          36.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            35.25,
+            26.54972187906504,
+            -0.8000000317891438
+          ],
+          [
+            36.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        37.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          37.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          36.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          38.25,
+          0.4667165887355805,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            36.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            38.25,
+            0.4667165887355805,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        37.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          37.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          36.75,
+          26.53328341126442,
+          -0.8000000317891438
+        ],
+        [
+          38.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            36.75,
+            26.53328341126442,
+            -0.8000000317891438
+          ],
+          [
+            38.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        39.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          39.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          38.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          39.75,
+          0.460871573984623,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            38.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            39.75,
+            0.460871573984623,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        39.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          39.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          38.25,
+          26.539128426015377,
+          -0.8000000317891438
+        ],
+        [
+          39.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            38.25,
+            26.539128426015377,
+            -0.8000000317891438
+          ],
+          [
+            39.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        40.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          40.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          39.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          41.25,
+          0.4502781209349632,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            39.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            41.25,
+            0.4502781209349632,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        40.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          40.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          39.75,
+          26.54972187906504,
+          -0.8000000317891438
+        ],
+        [
+          41.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            39.75,
+            26.54972187906504,
+            -0.8000000317891438
+          ],
+          [
+            41.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        42.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          42.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          41.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          42.75,
+          0.4667165887355805,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            41.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            42.75,
+            0.4667165887355805,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        42.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          42.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          41.25,
+          26.53328341126442,
+          -0.8000000317891438
+        ],
+        [
+          42.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            41.25,
+            26.53328341126442,
+            -0.8000000317891438
+          ],
+          [
+            42.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        43.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          43.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          42.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          44.25,
+          0.460871573984623,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            42.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            44.25,
+            0.460871573984623,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        43.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          43.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          42.75,
+          26.539128426015377,
+          -0.8000000317891438
+        ],
+        [
+          44.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            42.75,
+            26.539128426015377,
+            -0.8000000317891438
+          ],
+          [
+            44.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        45.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          45.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          44.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          45.75,
+          0.4502781209349632,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            44.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            45.75,
+            0.4502781209349632,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        45.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          45.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          44.25,
+          26.54972187906504,
+          -0.8000000317891438
+        ],
+        [
+          45.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            44.25,
+            26.54972187906504,
+            -0.8000000317891438
+          ],
+          [
+            45.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        46.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          46.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          45.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          47.25,
+          0.4667165887355805,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            45.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            47.25,
+            0.4667165887355805,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_B",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-b",
+      "position": [
+        46.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          46.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          45.75,
+          26.53328341126442,
+          -0.8000000317891438
+        ],
+        [
+          47.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            45.75,
+            26.53328341126442,
+            -0.8000000317891438
+          ],
+          [
+            47.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        48.0,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          48.0,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.25,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          48.75,
+          0.460871573984623,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.25,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            48.75,
+            0.460871573984623,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        48.0,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          48.0,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.25,
+          26.539128426015377,
+          -0.8000000317891438
+        ],
+        [
+          48.75,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.25,
+            26.539128426015377,
+            -0.8000000317891438
+          ],
+          [
+            48.75,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        49.5,
+        0.22,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          49.5,
+          0.22,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          48.75,
+          -0.19250000000000003,
+          -0.8000000317891438
+        ],
+        [
+          50.25,
+          0.4502781209349632,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            48.75,
+            -0.19250000000000003,
+            -0.8000000317891438
+          ],
+          [
+            50.25,
+            0.4502781209349632,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "shell",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        49.5,
+        26.78,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1,
+        0.55,
+        2.6666666666666665
+      ],
+      "transform": {
+        "position": [
+          49.5,
+          26.78,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          2.6666666666666665,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          48.75,
+          26.54972187906504,
+          -0.8000000317891438
+        ],
+        [
+          50.25,
+          27.192500000000003,
+          8.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            48.75,
+            26.54972187906504,
+            -0.8000000317891438
+          ],
+          [
+            50.25,
+            27.192500000000003,
+            8.0
+          ]
+        ]
+      ],
+      "tag": "camp-rock"
+    },
+    {
+      "region": "street",
+      "sourceId": "Prop_Mine_Bench",
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "position": [
+        8.0,
+        3.05,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          8.0,
+          3.05,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          7.100000023841858,
+          2.6499999940395353,
+          -0.01933881640434265
+        ],
+        [
+          8.899999976158142,
+          3.4500000059604643,
+          0.9593313932418823
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            7.100000023841858,
+            2.6499999940395353,
+            -0.01933881640434265
+          ],
+          [
+            8.899999976158142,
+            3.4500000059604643,
+            0.9593313932418823
+          ]
+        ]
+      ],
+      "tag": "bench"
+    },
+    {
+      "region": "rear",
+      "sourceId": "Prop_Mine_OrePile",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "position": [
+        8.0,
+        25.4,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "transform": {
+        "position": [
+          8.0,
+          25.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.85,
+          0.85,
+          0.85
+        ]
+      },
+      "bounds": [
+        [
+          7.447314590215683,
+          24.911810860037804,
+          -0.004250000696629286
+        ],
+        [
+          8.57596508860588,
+          25.868381816148755,
+          0.9409466505050659
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            7.447314590215683,
+            24.911810860037804,
+            -0.004250000696629286
+          ],
+          [
+            8.57596508860588,
+            25.868381816148755,
+            0.9409466505050659
+          ]
+        ]
+      ],
+      "tag": "orepile"
+    },
+    {
+      "region": "street",
+      "sourceId": "Prop_Mine_Bench",
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "position": [
+        21.0,
+        3.05,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          21.0,
+          3.05,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          20.100000023841858,
+          2.6499999940395353,
+          -0.01933881640434265
+        ],
+        [
+          21.899999976158142,
+          3.4500000059604643,
+          0.9593313932418823
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            20.100000023841858,
+            2.6499999940395353,
+            -0.01933881640434265
+          ],
+          [
+            21.899999976158142,
+            3.4500000059604643,
+            0.9593313932418823
+          ]
+        ]
+      ],
+      "tag": "bench"
+    },
+    {
+      "region": "rear",
+      "sourceId": "Prop_Mine_OrePile",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "position": [
+        21.0,
+        25.4,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "transform": {
+        "position": [
+          21.0,
+          25.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.85,
+          0.85,
+          0.85
+        ]
+      },
+      "bounds": [
+        [
+          20.447314590215683,
+          24.911810860037804,
+          -0.004250000696629286
+        ],
+        [
+          21.57596508860588,
+          25.868381816148755,
+          0.9409466505050659
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            20.447314590215683,
+            24.911810860037804,
+            -0.004250000696629286
+          ],
+          [
+            21.57596508860588,
+            25.868381816148755,
+            0.9409466505050659
+          ]
+        ]
+      ],
+      "tag": "orepile"
+    },
+    {
+      "region": "street",
+      "sourceId": "Prop_Mine_Bench",
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "position": [
+        33.0,
+        3.05,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          33.0,
+          3.05,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          32.10000002384186,
+          2.6499999940395353,
+          -0.01933881640434265
+        ],
+        [
+          33.89999997615814,
+          3.4500000059604643,
+          0.9593313932418823
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            32.10000002384186,
+            2.6499999940395353,
+            -0.01933881640434265
+          ],
+          [
+            33.89999997615814,
+            3.4500000059604643,
+            0.9593313932418823
+          ]
+        ]
+      ],
+      "tag": "bench"
+    },
+    {
+      "region": "rear",
+      "sourceId": "Prop_Mine_OrePile",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "position": [
+        33.0,
+        25.4,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "transform": {
+        "position": [
+          33.0,
+          25.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.85,
+          0.85,
+          0.85
+        ]
+      },
+      "bounds": [
+        [
+          32.44731459021568,
+          24.911810860037804,
+          -0.004250000696629286
+        ],
+        [
+          33.575965088605884,
+          25.868381816148755,
+          0.9409466505050659
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            32.44731459021568,
+            24.911810860037804,
+            -0.004250000696629286
+          ],
+          [
+            33.575965088605884,
+            25.868381816148755,
+            0.9409466505050659
+          ]
+        ]
+      ],
+      "tag": "orepile"
+    },
+    {
+      "region": "street",
+      "sourceId": "Prop_Mine_Bench",
+      "assetId": "uw.c.native-vki.prop-mine-bench",
+      "position": [
+        44.0,
+        3.05,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          44.0,
+          3.05,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          43.10000002384186,
+          2.6499999940395353,
+          -0.01933881640434265
+        ],
+        [
+          44.89999997615814,
+          3.4500000059604643,
+          0.9593313932418823
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            43.10000002384186,
+            2.6499999940395353,
+            -0.01933881640434265
+          ],
+          [
+            44.89999997615814,
+            3.4500000059604643,
+            0.9593313932418823
+          ]
+        ]
+      ],
+      "tag": "bench"
+    },
+    {
+      "region": "rear",
+      "sourceId": "Prop_Mine_OrePile",
+      "assetId": "uw.c.native-vki.prop-mine-orepile",
+      "position": [
+        44.0,
+        25.4,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        0.85,
+        0.85,
+        0.85
+      ],
+      "transform": {
+        "position": [
+          44.0,
+          25.4,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.85,
+          0.85,
+          0.85
+        ]
+      },
+      "bounds": [
+        [
+          43.44731459021568,
+          24.911810860037804,
+          -0.004250000696629286
+        ],
+        [
+          44.575965088605884,
+          25.868381816148755,
+          0.9409466505050659
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            43.44731459021568,
+            24.911810860037804,
+            -0.004250000696629286
+          ],
+          [
+            44.575965088605884,
+            25.868381816148755,
+            0.9409466505050659
+          ]
+        ]
+      ],
+      "tag": "orepile"
+    },
+    {
+      "region": "street",
+      "sourceId": "Prop_Mine_LanternPole",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "position": [
+        6.0,
+        7.1,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          6.0,
+          7.1,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          5.639999985694885,
+          6.739999985694885,
+          -0.009999999776482582
+        ],
+        [
+          6.360000014305115,
+          7.460000014305114,
+          2.0999999046325684
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            5.639999985694885,
+            6.739999985694885,
+            -0.009999999776482582
+          ],
+          [
+            6.360000014305115,
+            7.460000014305114,
+            2.0999999046325684
+          ]
+        ]
+      ],
+      "tag": "lamp"
+    },
+    {
+      "region": "street",
+      "sourceId": "Prop_Mine_LanternPole",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "position": [
+        18.0,
+        7.1,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          18.0,
+          7.1,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          17.639999985694885,
+          6.739999985694885,
+          -0.009999999776482582
+        ],
+        [
+          18.360000014305115,
+          7.460000014305114,
+          2.0999999046325684
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            17.639999985694885,
+            6.739999985694885,
+            -0.009999999776482582
+          ],
+          [
+            18.360000014305115,
+            7.460000014305114,
+            2.0999999046325684
+          ]
+        ]
+      ],
+      "tag": "lamp"
+    },
+    {
+      "region": "street",
+      "sourceId": "Prop_Mine_LanternPole",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "position": [
+        30.0,
+        7.1,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          30.0,
+          7.1,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          29.639999985694885,
+          6.739999985694885,
+          -0.009999999776482582
+        ],
+        [
+          30.360000014305115,
+          7.460000014305114,
+          2.0999999046325684
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            29.639999985694885,
+            6.739999985694885,
+            -0.009999999776482582
+          ],
+          [
+            30.360000014305115,
+            7.460000014305114,
+            2.0999999046325684
+          ]
+        ]
+      ],
+      "tag": "lamp"
+    },
+    {
+      "region": "street",
+      "sourceId": "Prop_Mine_LanternPole",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "position": [
+        42.0,
+        7.1,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          42.0,
+          7.1,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          41.639999985694885,
+          6.739999985694885,
+          -0.009999999776482582
+        ],
+        [
+          42.360000014305115,
+          7.460000014305114,
+          2.0999999046325684
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            41.639999985694885,
+            6.739999985694885,
+            -0.009999999776482582
+          ],
+          [
+            42.360000014305115,
+            7.460000014305114,
+            2.0999999046325684
+          ]
+        ]
+      ],
+      "tag": "lamp"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "street",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          52,
+          10,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "rear",
+      "bounds": [
+        [
+          0,
+          20,
+          0
+        ],
+        [
+          52,
+          27,
+          8
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "street",
+      "b": "camp-dormitory",
+      "point": [
+        7,
+        8.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "street",
+      "b": "camp-canteen",
+      "point": [
+        19.5,
+        8.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "street",
+      "b": "camp-tool-house",
+      "point": [
+        31.5,
+        8.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "street",
+      "b": "camp-infirmary",
+      "point": [
+        43.5,
+        8.6,
+        0
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "mine-connector": [
+      0.8,
+      5.5,
+      0
+    ],
+    "return": [
+      0.8,
+      5.5,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "street-loop",
+      "points": [
+        [
+          0.8,
+          5.5,
+          0
+        ],
+        [
+          50,
+          5.5,
+          0
+        ],
+        [
+          50,
+          23,
+          0
+        ],
+        [
+          1.5,
+          23,
+          0
+        ],
+        [
+          1.5,
+          5.5,
+          0
+        ],
+        [
+          0.8,
+          5.5,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      6,
+      2.8,
+      3.2
+    ],
+    [
+      18,
+      2.8,
+      3.2
+    ],
+    [
+      30,
+      2.8,
+      3.2
+    ],
+    [
+      42,
+      2.8,
+      3.2
+    ],
+    [
+      49,
+      2.8,
+      3.2
+    ],
+    [
+      6,
+      7.1,
+      2.3
+    ],
+    [
+      18,
+      7.1,
+      2.3
+    ],
+    [
+      30,
+      7.1,
+      2.3
+    ],
+    [
+      42,
+      7.1,
+      2.3
+    ]
+  ],
+  "extra": {
+    "layoutPlacements": [
+      {
+        "assetPack": "camp-dormitory",
+        "localOffset": [
+          3,
+          10,
+          0
+        ],
+        "entry": [
+          7,
+          8.6,
+          0
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "assetPack": "camp-canteen",
+        "localOffset": [
+          15,
+          10,
+          0
+        ],
+        "entry": [
+          19.5,
+          8.6,
+          0
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "assetPack": "camp-tool-house",
+        "localOffset": [
+          27,
+          10,
+          0
+        ],
+        "entry": [
+          31.5,
+          8.6,
+          0
+        ],
+        "doorState": "unbound"
+      },
+      {
+        "assetPack": "camp-infirmary",
+        "localOffset": [
+          39,
+          10,
+          0
+        ],
+        "entry": [
+          43.5,
+          8.6,
+          0
+        ],
+        "doorState": "unbound"
+      }
+    ],
+    "assembledRouteSamples": 3156,
+    "assemblyAuthority": "unplaced",
+    "originalMineConnector": "survey-only; old return unchanged",
+    "materialProfile": {
+      "floor": [
+        "T_VKI_Flagstone",
+        3.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-vki.rock-cave-ooff-adit",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.75,
+        0.0,
+        -0.5
+      ],
+      "max": [
+        -0.5,
+        2.2,
+        0.25
+      ]
+    },
+    {
+      "min": [
+        0.5,
+        0.0,
+        -0.5
+      ],
+      "max": [
+        0.75,
+        2.2,
+        0.25
+      ]
+    },
+    {
+      "min": [
+        -0.75,
+        0.0,
+        -0.75
+      ],
+      "max": [
+        0.75,
+        2.2,
+        -0.5
+      ]
+    }
+  ]
+}

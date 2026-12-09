@@ -1,0 +1,33 @@
+{
+  "key": "bf09f643c2aa69fcbea754176227544bf61d0a85073f448e96cfa5cb7463ce4d",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/ceiling-lod0-e562aa9b2ef7.glb": "e562aa9b2ef70f3fdf7eec2a354885687a2adf3142713e6277dad6fe3072ce18",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/ceiling.collider.json": "4c585408824d8e89f47670dfdd75d3eae5fe761bf61ec4f5a06420ca7676a8bd",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/floor-lod0-bde7bf9215e3.glb": "bde7bf9215e35598c4221b11d004345327cd934f302879116265f1a9c930286c",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/floor.collider.json": "9a71704f93582aafb61d8d0a2080c7d362f9a6d01934dcdac8132ba077abf786",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/lamps-lod0-7e2eb699341c.glb": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/lamps-lod1-12e83a6055ca.glb": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/lamps.collider.json": "775a262500da09822d1a459d7a03f226902bf4d1e56d40a2564f3c36434cd370",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/rest-lod0-f3e62b243b39.glb": "f3e62b243b39b0e7f463606e1ecda4eaf52bca16063c8d2daff77731ac1cf540",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/rest-lod1-6135e46dcfed.glb": "6135e46dcfed47f3c5bec1668414e6324bf58f097073dbd654ecbfc1376cb36f",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/rest.collider.json": "054a3816cfbdaca1049f7d1ae96d62335ce240d6f5d38bd69704813492f8d1a7",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-E-lod0-7fc692b456c0.glb": "7fc692b456c02c34944e78c946dbd683e086645ea5e960760cb0269a038b1c01",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-E.collider.json": "8533ca0f6bf2278d4062f8397de7b6653bfa86447e7152b0364276270ef5689e",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-N-lod0-13d03786474c.glb": "13d03786474cb50b003d2abee6ba056afc7272fc7ad4f1a91e1162a3c50f45a3",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-N.collider.json": "02d4873b2eedb2f205d481c68a9ed5699aa7fa9a68a60c525c29be322fd50359",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-S-lod0-9771701c76e3.glb": "9771701c76e3737c34645f44b012892800fbdcdfd50ff12a3132f94f446d064f",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-S.collider.json": "e27b3b64ae488bd144c9dc1411a778a9e9a50eff0a91f0cda2a63bd6cb57cb4c",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-W-lod0-be4fc1012ca9.glb": "be4fc1012ca9d15c048eea0384a6cdd9abdd79e10729d62654784b539eca8bc5",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-W.collider.json": "1737b6341b38d2b08c87d0ab48147d3072710d3e1beb9af49efbb222f689cee3",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/workroom-partition-lod0-0915e60ba680.glb": "0915e60ba680d37d890ec93d4980e7f82f6f1ba6e2c6cfe9b2c8d77ce6b132d5",
+    "public/models/world-v4/underground/native-fusion/r3-mine-south-rest/workroom-partition.collider.json": "675fae81625258fee533d18086ae6ac591bf8346a9609475e6a3fc360e5c782e",
+    "public/models/world-v4/underground/native-vki/compiled/prop_rockpillar_full-743547ac8665.glb": "743547ac866556dffe4ced93ff7681d0e34ebf3447e9c3d19c3347a03284f93c",
+    "public/models/world-v4/underground/native-vki/compiled/prop_rockpillar_full.collider.json": "ec3d4b70beb7c8cc642e7591994507f12f6797af1fd11c3435948fca51f5a1cb",
+    "public/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a-251769eb0e3d.glb": "251769eb0e3d0076d1bcbef1063a1f49266a1b56c233724fe8f8afa093e32e6d",
+    "public/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_a.collider.json": "b4a66a3367466cc5c5490c277da44c768ac36d2cc77fb9646dc39f341fa86f48",
+    "public/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b-d67eb01260c9.glb": "d67eb01260c9d5763c0df55603c262f961144060f421e1c682b6633a1bb63a2c",
+    "public/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_b.collider.json": "b14a9ee6f360df42722fae156a0f3132ccd5322f8154f5e1002a9c2f3b9ce41d",
+    "public/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c-edf4c6528b93.glb": "edf4c6528b93b1461536c9418752e723faa2489718d7d3303edd92528bc54469",
+    "public/models/world-v4/underground/native-vki/compiled/rock_cave_ffoo_c.collider.json": "fc0c9f602db97a32973a63d1aac18a1806c7b54b96fb77e3d87ce8a0636f5f60"
+  }
+}

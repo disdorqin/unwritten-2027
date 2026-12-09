@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.f1-station-rear-cap",
+  "source": "full local ENH assembly transformed to XYZ, offline only",
+  "floors": [
+    {
+      "min": [
+        -1.7,
+        -0.22,
+        -0.32
+      ],
+      "max": [
+        1.7,
+        0.0,
+        -0.0
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "min": [
+        -1.7,
+        0.0,
+        -0.32
+      ],
+      "max": [
+        1.7,
+        3.5,
+        -0.0
+      ]
+    },
+    {
+      "min": [
+        -1.236,
+        0.075,
+        -0.35
+      ],
+      "max": [
+        -1.076,
+        3.425,
+        0.03
+      ]
+    },
+    {
+      "min": [
+        1.076,
+        0.075,
+        -0.35
+      ],
+      "max": [
+        1.236,
+        3.425,
+        0.03
+      ]
+    }
+  ]
+}

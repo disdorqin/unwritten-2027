@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "main-island-r2-1--3-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      64.0,
+      -192.0,
+      704.5320225847106
+    ],
+    "max": [
+      120.18,
+      -128.0,
+      751.14
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.main-island-r2.main-terrain-1--3",
+      "owner": "D",
+      "revision": "bbc3efd1618c6d8e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "main-island-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1--3-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1--3-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            -0.0,
+            -45.46797741528944
+          ],
+          "max": [
+            56.18,
+            64.0,
+            1.14
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/main-island-r2/main-terrain-1--3.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "main-terrain-1--3",
+      "assetId": "uw.sky.main-island-r2.main-terrain-1--3",
+      "domainId": "sky",
+      "chunkId": "main-island-r2-1--3-0",
+      "transform": {
+        "position": [
+          64.0,
+          -192.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

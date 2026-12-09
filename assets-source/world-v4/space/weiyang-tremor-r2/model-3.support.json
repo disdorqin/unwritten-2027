@@ -1,0 +1,13 @@
+{
+  "kind": "source-moving-bsp-model",
+  "model": 3,
+  "brushAuthority": "assets-source/world-v4/space/usstremor-v1/collision.json",
+  "dynamicGeometry": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+  "sourceMove": {
+    "angle": "-1",
+    "speed": "52",
+    "lip": "4",
+    "group": "60"
+  },
+  "runtime": "unbound"
+}

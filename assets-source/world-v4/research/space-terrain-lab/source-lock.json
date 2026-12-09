@@ -1,0 +1,381 @@
+{
+  "candidateOnly": true,
+  "sources": [
+    {
+      "repo": "jonjaques/inertialref",
+      "ref": "ebc469eae1247fa41f390d2b3d644ba1621893c1",
+      "prefix": "vendor/inertialref/",
+      "root": ""
+    },
+    {
+      "repo": "BarthPaleologue/CosmosJourneyer",
+      "ref": "10d95a4bb477e03b532bb0da8b4ddf492a323554",
+      "prefix": "vendor/cosmos-terrain/",
+      "root": "packages/terrain-generation/"
+    }
+  ],
+  "verified": [
+    {
+      "path": "vendor/inertialref/LICENSE",
+      "sha": "85c203f771268df50a75005e50cd892a9d18792f",
+      "upstream": "LICENSE",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/NOTICE",
+      "sha": "8f8ba0f75739e13c46e220c0b8ca16ef71f8055c",
+      "upstream": "NOTICE",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/procedural/src/field.ts",
+      "sha": "5498823abc23bc53be176efb956239c320550f54",
+      "upstream": "packages/procedural/src/field.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/procedural/src/hash.ts",
+      "sha": "8c84c8ba3d6d3368f3b41c14e539007509b9d6f2",
+      "upstream": "packages/procedural/src/hash.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/procedural/src/index.ts",
+      "sha": "4f29c571dc5b4f418b339d67120e4b422660518c",
+      "upstream": "packages/procedural/src/index.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/procedural/src/lattice.ts",
+      "sha": "d94baabfe4cd534a069dcfd1fbc278f2933a5f5d",
+      "upstream": "packages/procedural/src/lattice.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/procedural/src/noise.ts",
+      "sha": "ea1ff8acdd57de7751b7a6e01e644a122c5e05f4",
+      "upstream": "packages/procedural/src/noise.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/procedural/src/profile.ts",
+      "sha": "4adf2015f931b9904528e2f24beb542730d1fe11",
+      "upstream": "packages/procedural/src/profile.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/procedural/src/rng.ts",
+      "sha": "10def7988b476fc7d6b74d3db3cbb6c28dd7bacb",
+      "upstream": "packages/procedural/src/rng.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/procedural/src/seed.ts",
+      "sha": "0f3deb45567c18dcdbf9e2ac6226397ff1a9d6e2",
+      "upstream": "packages/procedural/src/seed.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/procedural/src/version.ts",
+      "sha": "499f31bfe78e14177bc7dcf2f99d4c36b0d31f1c",
+      "upstream": "packages/procedural/src/version.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/shared/src/brand.ts",
+      "sha": "d8e3f4d747ee7acb4931c7664ff1886e94eef9da",
+      "upstream": "packages/shared/src/brand.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/shared/src/index.ts",
+      "sha": "34765daed4c1da062948e3f4fd381ed7d4fcaf31",
+      "upstream": "packages/shared/src/index.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/shared/src/invariant.ts",
+      "sha": "c653512213b44a2b6cbaff31bb769bfc387f321b",
+      "upstream": "packages/shared/src/invariant.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/shared/src/log.ts",
+      "sha": "1223a5bd7b2bf4012f033be4b0599bc63f94b05f",
+      "upstream": "packages/shared/src/log.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/shared/src/readings.ts",
+      "sha": "af1398ccbafed3f8f7e28b17aef4a4e5faaa624e",
+      "upstream": "packages/shared/src/readings.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/shared/src/result.ts",
+      "sha": "84a038f25c23cfc5782a8a269058c666041d96a0",
+      "upstream": "packages/shared/src/result.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/shared/src/timing.ts",
+      "sha": "88de90b60fea4e7315ef2fbb0349913b3f698f92",
+      "upstream": "packages/shared/src/timing.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/shared/src/units.ts",
+      "sha": "db376a787c1f70251182700162fb871ccb7320a0",
+      "upstream": "packages/shared/src/units.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/spatial/src/frame.ts",
+      "sha": "e58639bf744cb5ff40696417ad6d6a7a3e1aa669",
+      "upstream": "packages/spatial/src/frame.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/spatial/src/index.ts",
+      "sha": "8ccfcadfbf194a17e845ca1871db82ff6272863b",
+      "upstream": "packages/spatial/src/index.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/spatial/src/origin.ts",
+      "sha": "0bb67456722c1a423bb962b06a188fe905db3920",
+      "upstream": "packages/spatial/src/origin.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/spatial/src/quat.ts",
+      "sha": "1eec7b98c590d5d84c24f29319ad36abb9bd5f84",
+      "upstream": "packages/spatial/src/quat.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/spatial/src/universeVector.ts",
+      "sha": "194ee00d3ba44c11a2bb573c6ae0561ad106a2f6",
+      "upstream": "packages/spatial/src/universeVector.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/spatial/src/vec3.ts",
+      "sha": "5e7f1f961a5e38c942bca4c3d8b42ddb69b0fa9f",
+      "upstream": "packages/spatial/src/vec3.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/address.ts",
+      "sha": "3249321857ba1df014fd4798ce5558b6611c3960",
+      "upstream": "packages/universe/src/address.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/archetype.ts",
+      "sha": "fdb58a8b38c9b3513e14e6e2afa441c0965ae235",
+      "upstream": "packages/universe/src/archetype.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/bandStack.ts",
+      "sha": "2fe490343dbf92d77275c8dd59f288b33d34126d",
+      "upstream": "packages/universe/src/bandStack.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/bands.ts",
+      "sha": "baad9ab14d71dd0669b84b13b031693beb114aea",
+      "upstream": "packages/universe/src/bands.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/cover.ts",
+      "sha": "ac4a27f993857e85d3b38fbe55c7a91688e024b9",
+      "upstream": "packages/universe/src/cover.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/craters.ts",
+      "sha": "8a39373a3df564a50c14d9036cca80978cb239f0",
+      "upstream": "packages/universe/src/craters.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/drainage.ts",
+      "sha": "a5a67c72d6a61db3a4430301e3570f585bd7015f",
+      "upstream": "packages/universe/src/drainage.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/drainageHeap.ts",
+      "sha": "5c60dce87dd704762a24d759ee9b255ea18e4e7d",
+      "upstream": "packages/universe/src/drainageHeap.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/drainageRefinement.ts",
+      "sha": "0eb3130b69e83f87da60a105ec90dba3d5ead138",
+      "upstream": "packages/universe/src/drainageRefinement.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/drainageShape.ts",
+      "sha": "48f5ca3e0620195824b947722f1ede430dd612aa",
+      "upstream": "packages/universe/src/drainageShape.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/grammar.ts",
+      "sha": "3e1fb7ebd7c8365fef0e8ebf062625ab0664667c",
+      "upstream": "packages/universe/src/grammar.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/latticeLandform.ts",
+      "sha": "b571f7cc3396637378e6744031ec145c22149d28",
+      "upstream": "packages/universe/src/latticeLandform.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/micro.ts",
+      "sha": "fb8869c485560fc0bb99dda63a062bc14c5adaff",
+      "upstream": "packages/universe/src/micro.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/regions.ts",
+      "sha": "6e650dc16722c26296321a6d0332474953847fe8",
+      "upstream": "packages/universe/src/regions.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/sketch.ts",
+      "sha": "4e030553e42b1c1a112362efc0d09e0558a46fa2",
+      "upstream": "packages/universe/src/sketch.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/surfaceIdentity.ts",
+      "sha": "d6413f03f82f0572adbbea057187d134f08a737f",
+      "upstream": "packages/universe/src/surfaceIdentity.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/inertialref/packages/universe/src/terrain.ts",
+      "sha": "dcf0caa4adf148cd3ac504b802d08531c2341205",
+      "upstream": "packages/universe/src/terrain.ts",
+      "repo": "jonjaques/inertialref",
+      "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1"
+    },
+    {
+      "path": "vendor/cosmos-terrain/Cargo.lock",
+      "sha": "3867e5a56870c819aaccfbd13057da0e962ebb37",
+      "upstream": "packages/terrain-generation/Cargo.lock",
+      "repo": "BarthPaleologue/CosmosJourneyer",
+      "commit": "10d95a4bb477e03b532bb0da8b4ddf492a323554"
+    },
+    {
+      "path": "vendor/cosmos-terrain/Cargo.toml",
+      "sha": "28e17ff94440f554f5e950fe18513b5776400ffc",
+      "upstream": "packages/terrain-generation/Cargo.toml",
+      "repo": "BarthPaleologue/CosmosJourneyer",
+      "commit": "10d95a4bb477e03b532bb0da8b4ddf492a323554"
+    },
+    {
+      "path": "vendor/cosmos-terrain/LICENSE",
+      "sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "upstream": "packages/terrain-generation/LICENSE",
+      "repo": "BarthPaleologue/CosmosJourneyer",
+      "commit": "10d95a4bb477e03b532bb0da8b4ddf492a323554"
+    },
+    {
+      "path": "vendor/cosmos-terrain/package.json",
+      "sha": "ca6136393a832807f5b07cd05b0a7ae6764a3f14",
+      "upstream": "packages/terrain-generation/package.json",
+      "repo": "BarthPaleologue/CosmosJourneyer",
+      "commit": "10d95a4bb477e03b532bb0da8b4ddf492a323554"
+    },
+    {
+      "path": "vendor/cosmos-terrain/pkg/terrain_generation.d.ts",
+      "sha": "680966a1e313872d3a13ffe858ee3d72ec3e167c",
+      "upstream": "packages/terrain-generation/pkg/terrain_generation.d.ts",
+      "repo": "BarthPaleologue/CosmosJourneyer",
+      "commit": "10d95a4bb477e03b532bb0da8b4ddf492a323554"
+    },
+    {
+      "path": "vendor/cosmos-terrain/pkg/terrain_generation_bg.js",
+      "sha": "2a97c834e589979c63910c14e42e95b05d617dec",
+      "upstream": "packages/terrain-generation/pkg/terrain_generation_bg.js",
+      "repo": "BarthPaleologue/CosmosJourneyer",
+      "commit": "10d95a4bb477e03b532bb0da8b4ddf492a323554"
+    },
+    {
+      "path": "vendor/cosmos-terrain/src/lib.rs",
+      "sha": "6fa00e222a49bdbea4743f1c90cfce5ba524c9a3",
+      "upstream": "packages/terrain-generation/src/lib.rs",
+      "repo": "BarthPaleologue/CosmosJourneyer",
+      "commit": "10d95a4bb477e03b532bb0da8b4ddf492a323554"
+    }
+  ],
+  "wasm": {
+    "sha256": "5527114c5ab508e692b5028f6d08bd12bde431ce8fa2d4087f38418c49c80a9d",
+    "bytes": 50954,
+    "officialMedia": "https://media.githubusercontent.com/media/BarthPaleologue/CosmosJourneyer/10d95a4bb477e03b532bb0da8b4ddf492a323554/packages/terrain-generation/pkg/terrain_generation_bg.wasm",
+    "storage": [
+      {
+        "path": "vendor/cosmos-terrain/pkg/wasm-part-0.b64",
+        "sha": "d8aa0eec95a37ee99e84fcbf8a97fd18218c7a42"
+      },
+      {
+        "path": "vendor/cosmos-terrain/pkg/wasm-part-1.b64",
+        "sha": "d60d66eb209379391b1debc1b2fab419388b6b10"
+      },
+      {
+        "path": "vendor/cosmos-terrain/pkg/wasm-part-2.b64",
+        "sha": "cec93c50b7e9cc76fedebf9e19aaaf274989e9d0"
+      }
+    ]
+  }
+}

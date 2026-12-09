@@ -7,7 +7,7 @@
  */
 import { enBoundsToFootprint, threeBoundsToEn } from '../../../shared/world-v4/coordinates';
 import type { Bounds, Transform } from '../../../shared/world-v4/schema';
-import { createTriangleSurfaceProvider, type SupportCollider, type Point2, type SupportSurfaceProvider } from './support';
+import { beginTriangleSurfaceProvider, beginTriangleObstacleProvider, type SupportCollider, type Point2, type SupportSurfaceProvider } from './support';
 
 export type CollisionFrame = Readonly<{
   space: 'world' | 'instance-local';
@@ -24,6 +24,8 @@ export interface CollisionSidecar {
   colliders: SupportBounds[];
   /** Optional exact piecewise-planar S meshes in the declared sidecar frame. */
   surfaces?: CollisionSurfaceSpec[];
+  /** Explicit two-sided mesh obstacles; never walkable support. */
+  obstacles?: CollisionSurfaceSpec[];
 }
 
 export interface CollisionSurfaceSpec {
@@ -45,6 +47,8 @@ export interface ResolvedSupport {
   floors: SupportCollider[];
   blockers: SupportCollider[];
   surfaces: SupportSurfaceProvider[];
+  /** Obstacle mesh providers are not evidence of walkable support. */
+  walkableSurfaceCount: number;
   truncated: boolean;
 }
 
@@ -71,10 +75,11 @@ export function parseCollisionSidecar(raw: unknown, expectedAssetId: string): Co
   if (s.schemaVersion !== 1 && s.schemaVersion !== 2) throw new Error(`unsupported collision sidecar version ${String(s.schemaVersion)}`);
   if (s.assetId !== expectedAssetId) throw new Error(`collision sidecar assetId mismatch: ${String(s.assetId)} != ${expectedAssetId}`);
   if (!Array.isArray(s.floors) || !Array.isArray(s.colliders)) throw new Error('collision sidecar floors/colliders must be arrays');
-  if (s.schemaVersion === 1 && s.surfaces?.length) throw new Error('world-space v1 sidecar cannot declare v2 triangle surfaces');
+  if (s.schemaVersion === 1 && (s.surfaces?.length || s.obstacles?.length)) throw new Error('world-space v1 sidecar cannot declare v2 triangle surfaces');
   if (s.surfaces !== undefined && !Array.isArray(s.surfaces)) throw new Error('collision sidecar surfaces must be an array');
+  if (s.obstacles !== undefined && !Array.isArray(s.obstacles)) throw new Error('collision sidecar obstacles must be an array');
   const surfaceIds = new Set<string>();
-  for (const surface of s.surfaces ?? []) {
+  for (const {surface,obstacle} of [...(s.surfaces??[]).map(surface=>({surface,obstacle:false})),...(s.obstacles??[]).map(surface=>({surface,obstacle:true}))]) {
     if (!surface || typeof surface.id !== 'string' || !surface.id.trim() || surfaceIds.has(surface.id)) {
       throw new Error('collision surface ids must be non-empty and unique');
     }
@@ -94,9 +99,12 @@ export function parseCollisionSidecar(raw: unknown, expectedAssetId: string): Co
       const ac = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
       const n = [ab[1] * ac[2] - ab[2] * ac[1], ab[2] * ac[0] - ab[0] * ac[2], ab[0] * ac[1] - ab[1] * ac[0]];
       const length = Math.hypot(...n);
-      return length >= 1e-9 && Math.abs(n[2]) / length >= 1e-5;
+      // Validate in the declared coordinate frame: THREE is Y-up, ENH
+      // is H-up. The old Z-only check rejected real flat THREE tread meshes.
+      const up = s.frame?.axes === 'THREE' ? n[1] : n[2];
+      return length >= 1e-9 && (obstacle || Math.abs(up) / length >= 1e-5);
     });
-    if (!hasUsableS) throw new Error(`collision surface ${surface.id} has no non-degenerate upward/downward floor triangles`);
+    if (!hasUsableS) throw new Error(obstacle?`collision obstacle ${surface.id} has no non-degenerate triangles`:`collision surface ${surface.id} has no non-degenerate upward/downward floor triangles`);
     if (surface.roomId !== undefined && (typeof surface.roomId !== 'string' || !surface.roomId.trim())) throw new Error('invalid collision surface roomId');
     if (surface.layerId !== undefined && (typeof surface.layerId !== 'string' || !surface.layerId.trim())) throw new Error('invalid collision surface layerId');
   }
@@ -109,7 +117,7 @@ export function parseCollisionSidecar(raw: unknown, expectedAssetId: string): Co
     throw new Error('v2 collision sidecar requires frame.space and frame.axes');
   }
   return { schemaVersion: s.schemaVersion, assetId: expectedAssetId, source: String(s.source ?? 'unknown'), frame,
-    floors: s.floors, colliders: s.colliders, ...(s.surfaces ? { surfaces: s.surfaces } : {}) };
+    floors: s.floors, colliders: s.colliders, ...(s.surfaces ? { surfaces: s.surfaces } : {}), ...(s.obstacles?{obstacles:s.obstacles}:{}) };
 }
 
 function enhBox(box: Bounds, axes: CollisionFrame['axes']): Bounds {
@@ -165,8 +173,8 @@ function transformedBox(box: SupportBounds, frame: CollisionFrame, transform?: T
   return { bounds, polygon: corners };
 }
 
-export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string, transform?: Transform,
-  scope: Readonly<{ domainId?: string; roomId?: string; layerId?: string }> = {}): ResolvedSupport {
+function prepareSupportColliders(sidecar: CollisionSidecar, instanceId: string, transform?: Transform,
+  scope: Readonly<{ domainId?: string; roomId?: string; layerId?: string }> = {}) {
   const convert = (box: SupportBounds, kind: 'floor' | 'block', i: number): SupportCollider => {
     const placed = transformedBox(box, sidecar.frame, transform);
     const footprint = enBoundsToFootprint(placed.bounds);
@@ -176,6 +184,7 @@ export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string
       canonicalId: placementId,
       sourceCanonicalId: `${sidecar.assetId}:${kind}:${i}`,
       ...(placed.polygon ? { polygon: placed.polygon } : {}),
+      ...(scope.domainId ? { domainId: scope.domainId } : {}),
       ...(box.roomId ?? scope.roomId ? { roomId: box.roomId ?? scope.roomId } : {}),
       ...(box.layerId ?? scope.layerId ? { layerId: box.layerId ?? scope.layerId } : {}),
       footprint,
@@ -187,36 +196,67 @@ export function toSupportColliders(sidecar: CollisionSidecar, instanceId: string
   const floors = sidecar.floors.map((box, i) => convert(box, 'floor', i));
   const blockers: SupportCollider[] = [];
   for (let i = 0; i < sidecar.colliders.length && blockers.length < MAX_BLOCKERS; i++) blockers.push(convert(sidecar.colliders[i], 'block', i));
-  const surfaces = (sidecar.surfaces ?? []).map((surface) => {
+  function* builders(){
+  for(const {surface,obstacle} of [...(sidecar.surfaces??[]).map(surface=>({surface,obstacle:false})),...(sidecar.obstacles??[]).map(surface=>({surface,obstacle:true}))]) {
     if (!scope.domainId) throw new Error(`exact collision surface requires placement domain: ${instanceId}/${surface.id}`);
+    const local=sidecar.frame.space==='instance-local';
+    if(local){
+      if(!transform)throw new Error('instance-local triangle surface requires instance transform');
+      if(![...transform.position,...transform.scale,...transform.rotation].every(Number.isFinite)
+        ||transform.scale.some(v=>v<=0)||Math.abs(Math.hypot(...transform.rotation)-1)>1e-3)
+        throw new Error('instance-local triangle surface requires finite positive scale and normalized rotation');
+    }
+    const placement=local?transform!:undefined;
     const vertices = surface.vertices.map(([a, b, c]) => {
       const p = sidecar.frame.axes === 'THREE' ? [a, -c, b] as const : [a, b, c] as const;
-      if (sidecar.frame.space === 'world') return p;
-      if (!transform) throw new Error('instance-local triangle surface requires instance transform');
-      if (![...transform.position, ...transform.scale, ...transform.rotation].every(Number.isFinite)
-        || transform.scale.some((v) => v <= 0) || Math.abs(Math.hypot(...transform.rotation) - 1) > 1e-3) {
-        throw new Error('instance-local triangle surface requires finite positive scale and normalized rotation');
-      }
-      const v = [p[0] * transform.scale[0], p[1] * transform.scale[1], p[2] * transform.scale[2]] as const;
-      const [qx, qy, qz, qw] = transform.rotation;
+      if (!placement) return p;
+      const v = [p[0] * placement.scale[0], p[1] * placement.scale[1], p[2] * placement.scale[2]] as const;
+      const [qx, qy, qz, qw] = placement.rotation;
       const tx = 2 * (qy * v[2] - qz * v[1]);
       const ty = 2 * (qz * v[0] - qx * v[2]);
       const tz = 2 * (qx * v[1] - qy * v[0]);
       return [
-        transform.position[0] + v[0] + qw * tx + qy * tz - qz * ty,
-        transform.position[1] + v[1] + qw * ty + qz * tx - qx * tz,
-        transform.position[2] + v[2] + qw * tz + qx * ty - qy * tx,
+        placement.position[0] + v[0] + qw * tx + qy * tz - qz * ty,
+        placement.position[1] + v[1] + qw * ty + qz * tx - qx * tz,
+        placement.position[2] + v[2] + qw * tz + qx * ty - qy * tx,
       ] as const;
     });
-    return createTriangleSurfaceProvider({
-      id: `${instanceId}:${sidecar.assetId}:surface:${surface.id}`,
+    yield (obstacle?beginTriangleObstacleProvider:beginTriangleSurfaceProvider)({
+      id: `${instanceId}:${sidecar.assetId}:${obstacle?'obstacle':'surface'}:${surface.id}`,
       domainId: scope.domainId,
       roomId: surface.roomId ?? scope.roomId,
       layerId: surface.layerId ?? scope.layerId,
       vertices, triangles: surface.triangles,
     });
-  });
-  return { assetId: sidecar.assetId, floors, blockers, surfaces, truncated: sidecar.colliders.length > MAX_BLOCKERS };
+  }
+  }
+  return { base:{ assetId: sidecar.assetId, floors, blockers, walkableSurfaceCount: sidecar.surfaces?.length ?? 0, truncated: sidecar.colliders.length > MAX_BLOCKERS },builders:builders() };
+}
+
+export function toSupportColliders(sidecar:CollisionSidecar,instanceId:string,transform?:Transform,scope:Readonly<{domainId?:string;roomId?:string;layerId?:string}>={}):ResolvedSupport{
+ const prepared=prepareSupportColliders(sidecar,instanceId,transform,scope),surfaces:SupportSurfaceProvider[]=[];
+ for(const builder of prepared.builders){builder.step(Math.max(1,builder.remaining));surfaces.push(builder.finish());}
+ return {...prepared.base,surfaces};
+}
+
+/** Prepare exactly the same indexed S off-scene with bounded triangle work
+ * between yields. The caller publishes the result only after all builders
+ * finish; abort never returns a partially indexed surface. */
+export async function toSupportCollidersCooperative(sidecar:CollisionSidecar,instanceId:string,transform:Transform|undefined,scope:Readonly<{domainId?:string;roomId?:string;layerId?:string}>,options:{yieldFrame:()=>Promise<void>;signal?:AbortSignal;maxTriangles?:number}):Promise<ResolvedSupport>{
+ const max=options.maxTriangles??512;
+ if(!Number.isSafeInteger(max)||max<1)throw new RangeError('invalid collision preparation batch');
+ options.signal?.throwIfAborted();
+ const prepared=prepareSupportColliders(sidecar,instanceId,transform,scope),surfaces:SupportSurfaceProvider[]=[];
+ let remaining=max;
+ for(const builder of prepared.builders){
+  while(builder.remaining>0){
+   if(!remaining){await options.yieldFrame();options.signal?.throwIfAborted();remaining=max;}
+   const count=Math.min(remaining,builder.remaining);builder.step(count);remaining-=count;
+  }
+  surfaces.push(builder.finish());
+ }
+ options.signal?.throwIfAborted();
+ return {...prepared.base,surfaces};
 }
 
 export function isUnresolvedUri(uri: string): boolean {

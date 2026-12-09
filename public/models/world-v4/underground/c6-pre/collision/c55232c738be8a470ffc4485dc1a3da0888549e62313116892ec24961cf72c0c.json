@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r5-river-docks.shell.mooring",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        15.09,
+        0,
+        -13.31
+      ],
+      "max": [
+        15.31,
+        0.9,
+        -13.09
+      ]
+    },
+    {
+      "min": [
+        15.09,
+        0,
+        -31.31
+      ],
+      "max": [
+        15.31,
+        0.9,
+        -31.09
+      ]
+    },
+    {
+      "min": [
+        32.69,
+        0,
+        -13.31
+      ],
+      "max": [
+        32.91,
+        0.9,
+        -13.09
+      ]
+    },
+    {
+      "min": [
+        32.69,
+        0,
+        -31.31
+      ],
+      "max": [
+        32.91,
+        0.9,
+        -31.09
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

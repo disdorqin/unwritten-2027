@@ -1,0 +1,40 @@
+{
+  "kind": "draft-flat-podium",
+  "polygon": [
+    [
+      -34,
+      -18,
+      0
+    ],
+    [
+      34,
+      -18,
+      0
+    ],
+    [
+      34,
+      24,
+      0
+    ],
+    [
+      -34,
+      24,
+      0
+    ]
+  ],
+  "elevation": 0,
+  "streetCenterline": [
+    [
+      28.35334,
+      11.90777,
+      0
+    ],
+    [
+      -27.406162000000002,
+      -11.606673999999998,
+      0
+    ]
+  ],
+  "width": 3.5,
+  "status": "offline unconnected support; not canonical sky terrain"
+}

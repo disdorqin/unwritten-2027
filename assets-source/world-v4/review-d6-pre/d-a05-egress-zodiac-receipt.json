@@ -1,0 +1,492 @@
+{
+  "scope": "D-A05 original mounted server, localhost protocol clients; 12-second sampled 64-connection stage, not production or real-browser load",
+  "change": "Exact duplicate Zodiac full snapshots use 2000ms heartbeat, unchanged 1000ms evaluation cadence, force/changed/reconnect preserved, successful send only recorded.",
+  "pre": {
+    "run": "run-eea995d1b294474da5f83a35ea77c412",
+    "sha256": "9a92e62d49aad95e81220992c4e12df32205aca1e2111d9bae3b508c3116b155",
+    "scratchRemoved": true,
+    "report": {
+      "stages": [
+        {
+          "online": 2,
+          "ws": 1,
+          "poll": 1,
+          "durationMs": 4057.282299999999,
+          "tiersSeen": [
+            0
+          ],
+          "sent12B": 41,
+          "acceptedPoseEchoes": 41,
+          "snapshots": 13,
+          "snapshotBytes": 169,
+          "wsSnapshotGapP95Ms": 1096.0608999999968,
+          "pollSnapshotGapP95Ms": 515.9599999999991,
+          "pollHttpHeadersP95Ms": 9.013400000003458,
+          "serverEgressP95BytesPerSecond": 7554.2,
+          "serverEgressMaxBytesPerSecond": 7554.2,
+          "combinedNodeEventLoopP95Ms": 34.209791,
+          "combinedNodeRssMaxMiB": 996.8828125,
+          "maxVisibleActors": 1,
+          "maxSnapshotRecords": 1,
+          "deliveredTextByKind": [
+            {
+              "kind": "ws:zodiac-star-runtime",
+              "frames": 3,
+              "bytes": 5541
+            },
+            {
+              "kind": "poll:zodiac-star-runtime",
+              "frames": 3,
+              "bytes": 5541
+            },
+            {
+              "kind": "ws:world-domain-foot",
+              "frames": 36,
+              "bytes": 4595
+            },
+            {
+              "kind": "poll:world-domain-foot",
+              "frames": 5,
+              "bytes": 634
+            }
+          ]
+        },
+        {
+          "online": 8,
+          "ws": 7,
+          "poll": 1,
+          "durationMs": 4066.8727,
+          "tiersSeen": [
+            0
+          ],
+          "sent12B": 267,
+          "acceptedPoseEchoes": 267,
+          "snapshots": 295,
+          "snapshotBytes": 25075,
+          "wsSnapshotGapP95Ms": 110.85139999999956,
+          "pollSnapshotGapP95Ms": 517.7156000000032,
+          "pollHttpHeadersP95Ms": 8.249000000003434,
+          "serverEgressP95BytesPerSecond": 43109,
+          "serverEgressMaxBytesPerSecond": 43109,
+          "combinedNodeEventLoopP95Ms": 34.111487,
+          "combinedNodeRssMaxMiB": 997.20703125,
+          "maxVisibleActors": 7,
+          "maxSnapshotRecords": 7,
+          "deliveredTextByKind": [
+            {
+              "kind": "ws:zodiac-star-runtime",
+              "frames": 28,
+              "bytes": 51716
+            },
+            {
+              "kind": "ws:world-domain-foot",
+              "frames": 259,
+              "bytes": 33040
+            },
+            {
+              "kind": "poll:zodiac-star-runtime",
+              "frames": 4,
+              "bytes": 7388
+            },
+            {
+              "kind": "poll:world-domain-foot",
+              "frames": 8,
+              "bytes": 1019
+            },
+            {
+              "kind": "poll:join",
+              "frames": 6,
+              "bytes": 234
+            },
+            {
+              "kind": "poll:pose",
+              "frames": 6,
+              "bytes": 186
+            }
+          ]
+        },
+        {
+          "online": 16,
+          "ws": 14,
+          "poll": 2,
+          "durationMs": 4077.3353999999963,
+          "tiersSeen": [
+            0
+          ],
+          "sent12B": 531,
+          "acceptedPoseEchoes": 517,
+          "snapshots": 533,
+          "snapshotBytes": 96473,
+          "wsSnapshotGapP95Ms": 197.2847000000038,
+          "pollSnapshotGapP95Ms": 529.1534000000102,
+          "pollHttpHeadersP95Ms": 18.395000000004075,
+          "serverEgressP95BytesPerSecond": 103371.4,
+          "serverEgressMaxBytesPerSecond": 103371.4,
+          "combinedNodeEventLoopP95Ms": 33.947647,
+          "combinedNodeRssMaxMiB": 929.9296875,
+          "maxVisibleActors": 15,
+          "maxSnapshotRecords": 15,
+          "deliveredTextByKind": [
+            {
+              "kind": "ws:zodiac-star-runtime",
+              "frames": 56,
+              "bytes": 103432
+            },
+            {
+              "kind": "ws:world-domain-foot",
+              "frames": 504,
+              "bytes": 64367
+            },
+            {
+              "kind": "poll:zodiac-star-runtime",
+              "frames": 8,
+              "bytes": 14776
+            },
+            {
+              "kind": "poll:world-domain-foot",
+              "frames": 13,
+              "bytes": 1655
+            }
+          ]
+        },
+        {
+          "online": 64,
+          "ws": 56,
+          "poll": 8,
+          "durationMs": 12485.687800000014,
+          "tiersSeen": [
+            2
+          ],
+          "sent12B": 6487,
+          "acceptedPoseEchoes": 6431,
+          "snapshots": 1925,
+          "snapshotBytes": 741125,
+          "wsSnapshotGapP95Ms": 459.29439999999886,
+          "pollSnapshotGapP95Ms": 562.4213000000018,
+          "pollHttpHeadersP95Ms": 46.33830000000307,
+          "serverEgressP95BytesPerSecond": 473462,
+          "serverEgressMaxBytesPerSecond": 477217.6,
+          "combinedNodeEventLoopP95Ms": 54.001663,
+          "combinedNodeRssMaxMiB": 930.4453125,
+          "maxVisibleActors": 40,
+          "maxSnapshotRecords": 40,
+          "deliveredTextByKind": [
+            {
+              "kind": "ws:zodiac-star-runtime",
+              "frames": 574,
+              "bytes": 1060178
+            },
+            {
+              "kind": "ws:world-domain-foot",
+              "frames": 6250,
+              "bytes": 800386
+            },
+            {
+              "kind": "ws:pose",
+              "frames": 7760,
+              "bytes": 247040
+            },
+            {
+              "kind": "poll:zodiac-star-runtime",
+              "frames": 80,
+              "bytes": 147760
+            },
+            {
+              "kind": "poll:pose",
+              "frames": 1217,
+              "bytes": 38755
+            },
+            {
+              "kind": "poll:world-domain-foot",
+              "frames": 181,
+              "bytes": 23076
+            }
+          ]
+        }
+      ],
+      "requestedFullDurationMs": 12000,
+      "tiers": [
+        {
+          "minOnline": 0,
+          "radius": 80,
+          "hz": 10
+        },
+        {
+          "minOnline": 25,
+          "radius": 64,
+          "hz": 5
+        },
+        {
+          "minOnline": 49,
+          "radius": 48,
+          "hz": 2.5
+        }
+      ],
+      "capacity65Http": 503,
+      "recoveredPersistentGuest": true,
+      "afterReconnect": 63,
+      "localhost": true,
+      "actualMountedPolicy": true,
+      "syntheticClients": true,
+      "realBrowsers": 0,
+      "serverOnlyCpu": null,
+      "errors": []
+    }
+  },
+  "post": {
+    "run": "run-6cc20dc49e7c482fa625d21cb604adab",
+    "sha256": "ab8b4792aae67948f9ce1313e93dda2b213226ada2ad829490dfabc29d5e8f6a",
+    "scratchRemoved": true,
+    "report": {
+      "stages": [
+        {
+          "online": 2,
+          "ws": 1,
+          "poll": 1,
+          "durationMs": 4038.364600000001,
+          "tiersSeen": [
+            0
+          ],
+          "sent12B": 41,
+          "acceptedPoseEchoes": 42,
+          "snapshots": 14,
+          "snapshotBytes": 182,
+          "wsSnapshotGapP95Ms": 1096.9123000000036,
+          "pollSnapshotGapP95Ms": 509.520199999999,
+          "pollHttpHeadersP95Ms": 10.741600000001199,
+          "serverEgressP95BytesPerSecond": 6058.8,
+          "serverEgressMaxBytesPerSecond": 6058.8,
+          "combinedNodeEventLoopP95Ms": 33.751039,
+          "combinedNodeRssMaxMiB": 968.1796875,
+          "maxVisibleActors": 1,
+          "maxSnapshotRecords": 1,
+          "zodiacGapP95Ms": 2099.5334000000003,
+          "zodiacGapMaxMs": 2099.5334000000003,
+          "deliveredTextByKind": [
+            {
+              "kind": "ws:world-domain-foot",
+              "frames": 36,
+              "bytes": 4599
+            },
+            {
+              "kind": "ws:zodiac-star-runtime",
+              "frames": 2,
+              "bytes": 3694
+            },
+            {
+              "kind": "poll:zodiac-star-runtime",
+              "frames": 2,
+              "bytes": 3694
+            },
+            {
+              "kind": "poll:world-domain-foot",
+              "frames": 6,
+              "bytes": 760
+            }
+          ]
+        },
+        {
+          "online": 8,
+          "ws": 7,
+          "poll": 1,
+          "durationMs": 4067.2027000000016,
+          "tiersSeen": [
+            0
+          ],
+          "sent12B": 260,
+          "acceptedPoseEchoes": 260,
+          "snapshots": 267,
+          "snapshotBytes": 22695,
+          "wsSnapshotGapP95Ms": 206.78979999999865,
+          "pollSnapshotGapP95Ms": 519.7829999999958,
+          "pollHttpHeadersP95Ms": 8.710500000001048,
+          "serverEgressP95BytesPerSecond": 35208.8,
+          "serverEgressMaxBytesPerSecond": 35208.8,
+          "combinedNodeEventLoopP95Ms": 33.488895,
+          "combinedNodeRssMaxMiB": 969.1015625,
+          "maxVisibleActors": 7,
+          "maxSnapshotRecords": 7,
+          "zodiacGapP95Ms": 2166.817600000002,
+          "zodiacGapMaxMs": 2166.817600000002,
+          "deliveredTextByKind": [
+            {
+              "kind": "ws:world-domain-foot",
+              "frames": 252,
+              "bytes": 32133
+            },
+            {
+              "kind": "ws:zodiac-star-runtime",
+              "frames": 14,
+              "bytes": 25858
+            },
+            {
+              "kind": "poll:zodiac-star-runtime",
+              "frames": 2,
+              "bytes": 3694
+            },
+            {
+              "kind": "poll:world-domain-foot",
+              "frames": 8,
+              "bytes": 1021
+            },
+            {
+              "kind": "poll:join",
+              "frames": 6,
+              "bytes": 234
+            },
+            {
+              "kind": "poll:pose",
+              "frames": 6,
+              "bytes": 186
+            }
+          ]
+        },
+        {
+          "online": 16,
+          "ws": 14,
+          "poll": 2,
+          "durationMs": 4028.696400000008,
+          "tiersSeen": [
+            0
+          ],
+          "sent12B": 532,
+          "acceptedPoseEchoes": 532,
+          "snapshots": 548,
+          "snapshotBytes": 99188,
+          "wsSnapshotGapP95Ms": 191.0332999999955,
+          "pollSnapshotGapP95Ms": 522.5897000000041,
+          "pollHttpHeadersP95Ms": 13.81930000000284,
+          "serverEgressP95BytesPerSecond": 91514,
+          "serverEgressMaxBytesPerSecond": 91514,
+          "combinedNodeEventLoopP95Ms": 33.685503,
+          "combinedNodeRssMaxMiB": 637.765625,
+          "maxVisibleActors": 15,
+          "maxSnapshotRecords": 15,
+          "zodiacGapP95Ms": 2198.018400000001,
+          "zodiacGapMaxMs": 2203.9017999999996,
+          "deliveredTextByKind": [
+            {
+              "kind": "ws:world-domain-foot",
+              "frames": 518,
+              "bytes": 66159
+            },
+            {
+              "kind": "ws:zodiac-star-runtime",
+              "frames": 28,
+              "bytes": 51716
+            },
+            {
+              "kind": "poll:zodiac-star-runtime",
+              "frames": 3,
+              "bytes": 5541
+            },
+            {
+              "kind": "poll:world-domain-foot",
+              "frames": 14,
+              "bytes": 1782
+            }
+          ]
+        },
+        {
+          "online": 64,
+          "ws": 56,
+          "poll": 8,
+          "durationMs": 12448.128499999992,
+          "tiersSeen": [
+            2
+          ],
+          "sent12B": 6385,
+          "acceptedPoseEchoes": 6385,
+          "snapshots": 1928,
+          "snapshotBytes": 742280,
+          "wsSnapshotGapP95Ms": 447.66650000000664,
+          "pollSnapshotGapP95Ms": 591.3255999999965,
+          "pollHttpHeadersP95Ms": 59.87619999999879,
+          "serverEgressP95BytesPerSecond": 431204.4,
+          "serverEgressMaxBytesPerSecond": 433350.2,
+          "combinedNodeEventLoopP95Ms": 62.226431,
+          "combinedNodeRssMaxMiB": 701.80078125,
+          "maxVisibleActors": 40,
+          "maxSnapshotRecords": 40,
+          "zodiacGapP95Ms": 2556.3986999999906,
+          "zodiacGapMaxMs": 2770.7467000000033,
+          "deliveredTextByKind": [
+            {
+              "kind": "ws:world-domain-foot",
+              "frames": 6194,
+              "bytes": 793079
+            },
+            {
+              "kind": "ws:zodiac-star-runtime",
+              "frames": 287,
+              "bytes": 530089
+            },
+            {
+              "kind": "ws:pose",
+              "frames": 7749,
+              "bytes": 246690
+            },
+            {
+              "kind": "poll:zodiac-star-runtime",
+              "frames": 41,
+              "bytes": 75727
+            },
+            {
+              "kind": "poll:pose",
+              "frames": 1246,
+              "bytes": 39677
+            },
+            {
+              "kind": "poll:world-domain-foot",
+              "frames": 191,
+              "bytes": 24345
+            }
+          ]
+        }
+      ],
+      "requestedFullDurationMs": 12000,
+      "tiers": [
+        {
+          "minOnline": 0,
+          "radius": 80,
+          "hz": 10
+        },
+        {
+          "minOnline": 25,
+          "radius": 64,
+          "hz": 5
+        },
+        {
+          "minOnline": 49,
+          "radius": 48,
+          "hz": 2.5
+        }
+      ],
+      "capacity65Http": 503,
+      "recoveredPersistentGuest": true,
+      "afterReconnect": 63,
+      "localhost": true,
+      "actualMountedPolicy": true,
+      "syntheticClients": true,
+      "realBrowsers": 0,
+      "serverOnlyCpu": null,
+      "errors": []
+    }
+  },
+  "comparison": {
+    "zodiacBefore": {
+      "frames": 654,
+      "bytes": 1207938
+    },
+    "zodiacAfter": {
+      "frames": 328,
+      "bytes": 605816
+    },
+    "egressP95Before": 473462,
+    "egressP95After": 431204.4,
+    "zodiacGapMaxMs": 2770.7467000000033,
+    "clientExpiryMs": 3500
+  },
+  "unitRegression": "10/10 mounted zodiac, authority and publication",
+  "caveats": "Single A/B sampled windows; egress estimates include 74B/frame and POLL queue accounting, not measured NIC throughput. Combined CPU/memory not server-only. Pre/post pose counts differ because windows have in-flight replies; no exact packet-loss estimate. Remaining egress and actual browser validation pending."
+}

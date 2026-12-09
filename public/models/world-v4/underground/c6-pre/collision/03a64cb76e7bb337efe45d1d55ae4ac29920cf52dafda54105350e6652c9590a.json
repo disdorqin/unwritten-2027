@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r4-return-station-rear-linked.shell.east-bay",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        12,
+        -0.22,
+        -18
+      ],
+      "max": [
+        18,
+        0,
+        -9
+      ]
+    }
+  ],
+  "colliders": [],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

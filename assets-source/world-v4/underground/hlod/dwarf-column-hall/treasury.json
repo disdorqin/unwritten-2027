@@ -1,0 +1,38 @@
+{
+  "primitivesBefore": 58,
+  "primitivesAfter": 13,
+  "triangles": 11380,
+  "bytes": 1446420,
+  "sha256": "338b91b34163a4687fafe5fdffde97a465ff72dfd152dd4f5c7e5eb995daad35",
+  "boundsRender": [
+    [
+      28.799999237060547,
+      -0.6400001645088196,
+      -7.385000228881836
+    ],
+    [
+      38.58176040649414,
+      6.760000228881836,
+      -2.2182400226593018
+    ]
+  ],
+  "scene": "dwarf-column-hall",
+  "region": "treasury",
+  "dependencyHash": "7f8091278521a22dc1ae4d77648d073cf9b046cfce1953b878061926a1208b02",
+  "uri": "/models/world-v4/underground/hlod/dwarf-column-hall/treasury.glb",
+  "replaces": [
+    "uw.c.native-fusion.dwarf-column-hall.shell.treasury.i00",
+    "uw.c.native-fusion.dwarf-column-hall.native.008",
+    "uw.c.native-fusion.dwarf-column-hall.native.030",
+    "uw.c.native-fusion.dwarf-column-hall.native.032",
+    "uw.c.native-fusion.dwarf-column-hall.native.036",
+    "uw.c.native-fusion.dwarf-column-hall.native.037",
+    "uw.c.native-fusion.dwarf-column-hall.native.040",
+    "uw.c.native-fusion.dwarf-column-hall.native.041",
+    "uw.c.native-fusion.dwarf-column-hall.native.042",
+    "uw.c.native-fusion.dwarf-column-hall.native.043"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

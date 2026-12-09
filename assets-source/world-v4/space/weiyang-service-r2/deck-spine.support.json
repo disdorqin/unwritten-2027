@@ -1,0 +1,300 @@
+{
+  "kind": "explicit-structure",
+  "boxes": [
+    {
+      "centerENH": [
+        0,
+        0,
+        -0.15
+      ],
+      "sizeENH": [
+        48,
+        8,
+        0.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0,
+        0,
+        3.45
+      ],
+      "sizeENH": [
+        48,
+        8,
+        0.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -24.15,
+        0,
+        1.65
+      ],
+      "sizeENH": [
+        0.3,
+        8,
+        3.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -17.8,
+        -4.15,
+        1.65
+      ],
+      "sizeENH": [
+        12.4,
+        0.3,
+        3.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.0,
+        -4.15,
+        1.65
+      ],
+      "sizeENH": [
+        16.8,
+        0.3,
+        3.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        17.8,
+        -4.15,
+        1.65
+      ],
+      "sizeENH": [
+        12.4,
+        0.3,
+        3.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -10,
+        -4.15,
+        2.95
+      ],
+      "sizeENH": [
+        3.2,
+        0.3,
+        0.7
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -11.65,
+        -4.15,
+        1.2
+      ],
+      "sizeENH": [
+        0.1,
+        0.42,
+        2.4
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -8.35,
+        -4.15,
+        1.2
+      ],
+      "sizeENH": [
+        0.1,
+        0.42,
+        2.4
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        10,
+        -4.15,
+        2.95
+      ],
+      "sizeENH": [
+        3.2,
+        0.3,
+        0.7
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        8.35,
+        -4.15,
+        1.2
+      ],
+      "sizeENH": [
+        0.1,
+        0.42,
+        2.4
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        11.65,
+        -4.15,
+        1.2
+      ],
+      "sizeENH": [
+        0.1,
+        0.42,
+        2.4
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -17.8,
+        4.15,
+        1.65
+      ],
+      "sizeENH": [
+        12.4,
+        0.3,
+        3.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.0,
+        4.15,
+        1.65
+      ],
+      "sizeENH": [
+        16.8,
+        0.3,
+        3.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        17.8,
+        4.15,
+        1.65
+      ],
+      "sizeENH": [
+        12.4,
+        0.3,
+        3.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -10,
+        4.15,
+        2.95
+      ],
+      "sizeENH": [
+        3.2,
+        0.3,
+        0.7
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -11.65,
+        4.15,
+        1.2
+      ],
+      "sizeENH": [
+        0.1,
+        0.42,
+        2.4
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -8.35,
+        4.15,
+        1.2
+      ],
+      "sizeENH": [
+        0.1,
+        0.42,
+        2.4
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        10,
+        4.15,
+        2.95
+      ],
+      "sizeENH": [
+        3.2,
+        0.3,
+        0.7
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        8.35,
+        4.15,
+        1.2
+      ],
+      "sizeENH": [
+        0.1,
+        0.42,
+        2.4
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        11.65,
+        4.15,
+        1.2
+      ],
+      "sizeENH": [
+        0.1,
+        0.42,
+        2.4
+      ],
+      "yawRadians": 0
+    }
+  ],
+  "floorPolygonENH": [
+    [
+      -24,
+      -4,
+      0
+    ],
+    [
+      24,
+      -4,
+      0
+    ],
+    [
+      24,
+      4,
+      0
+    ],
+    [
+      -24,
+      4,
+      0
+    ]
+  ]
+}

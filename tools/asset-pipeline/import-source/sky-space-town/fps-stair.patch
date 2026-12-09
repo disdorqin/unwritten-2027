@@ -1,0 +1,26 @@
+diff --git a/generator-1/crates/mde_dwelling/src/layout.rs b/generator-1/crates/mde_dwelling/src/layout.rs
+--- a/generator-1/crates/mde_dwelling/src/layout.rs
++++ b/generator-1/crates/mde_dwelling/src/layout.rs
+@@ -140,7 +140,7 @@
+             let across = axis.other();
+             let ca = g.size(axis);
+-            let run = ((storey_height * 0.92 / ca).round() as i32).max((storey_height * 0.68 / ca).ceil() as i32).max(2);
+-            let lane_cells = if wide { g.cells_for(across, 1.25) } else { g.cells_for(across, 0.8) };
+-            let landing_cells = g.cells_for(axis, 0.75);
++            let run = ((storey_height * 1.80 / ca).ceil() as i32).max(3);
++            let lane_cells = if wide { g.cells_for(across, 1.5) } else { g.cells_for(across, 1.35) };
++            let landing_cells = g.cells_for(axis, 1.0);
+             let width = 2 * lane_cells;
+             for a0 in landing_cells..=(g.n(axis) - run - landing_cells) {
+diff --git a/generator-1/crates/mde_mesh/src/interior.rs b/generator-1/crates/mde_mesh/src/interior.rs
+--- a/generator-1/crates/mde_mesh/src/interior.rs
++++ b/generator-1/crates/mde_mesh/src/interior.rs
+@@ -159,7 +159,7 @@
+     if length < 0.3 || s1 - s0 < 0.3 {
+         return;
+     }
+-    let n = ((rise.abs() / 0.19).round() as usize).clamp(3, 40);
++    let n = ((rise.abs() / 0.17).round() as usize).clamp(3, 40);
+     let run = length / n as f32;
+     let riser = rise / n as f32;
+     let b = Basis { o: w3(Vec2::ZERO, 0.0), x: wdir(up), y: Vec3::Y, z: wdir(side) };

@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 21,
+  "primitivesAfter": 3,
+  "triangles": 2592,
+  "bytes": 324548,
+  "sha256": "0f968f834123a65704bc0cb15a7eaa083268b26f6515443a18c9e16c6da28425",
+  "boundsRender": [
+    [
+      0.0,
+      -0.6800000071525574,
+      -48.23249816894531
+    ],
+    [
+      48.0,
+      6.800000190734863,
+      -47.57912826538086
+    ]
+  ],
+  "scene": "r3-river-west-workshop",
+  "region": "wall-N",
+  "dependencyHash": "9d41f9495d30a3e2c5ed127d8e7910778dab47f86816a67b5590136dbd7e1dae",
+  "uri": "/models/world-v4/underground/scale-hlod/r3-river-west-workshop/wall-N.glb",
+  "replaces": [
+    "uw.c.native-fusion.r3-river-west-workshop.shell.wall-N.i00",
+    "uw.c.native-fusion.r3-river-west-workshop.native.030",
+    "uw.c.native-fusion.r3-river-west-workshop.native.031",
+    "uw.c.native-fusion.r3-river-west-workshop.native.032",
+    "uw.c.native-fusion.r3-river-west-workshop.native.033",
+    "uw.c.native-fusion.r3-river-west-workshop.native.034",
+    "uw.c.native-fusion.r3-river-west-workshop.native.035",
+    "uw.c.native-fusion.r3-river-west-workshop.native.036",
+    "uw.c.native-fusion.r3-river-west-workshop.native.037",
+    "uw.c.native-fusion.r3-river-west-workshop.native.038",
+    "uw.c.native-fusion.r3-river-west-workshop.native.039"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

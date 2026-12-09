@@ -1,0 +1,11 @@
+{
+  "assetId": "uw.space.fleet-r3.station-exterior",
+  "colliders": [],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/space/fleet-r3/station-exterior.support.json"
+}

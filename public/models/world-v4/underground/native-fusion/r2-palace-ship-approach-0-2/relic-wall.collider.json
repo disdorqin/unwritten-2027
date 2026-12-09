@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r2-palace-ship-approach-0-2.shell.relic-wall",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        6.0,
+        0.0,
+        -41.2
+      ],
+      "max": [
+        18.0,
+        4.2,
+        -40.8
+      ]
+    },
+    {
+      "min": [
+        5.8,
+        0.0,
+        -47.0
+      ],
+      "max": [
+        6.2,
+        4.2,
+        -41.0
+      ]
+    },
+    {
+      "min": [
+        17.8,
+        0.0,
+        -47.0
+      ],
+      "max": [
+        18.2,
+        4.2,
+        -41.0
+      ]
+    },
+    {
+      "min": [
+        6.0,
+        0.0,
+        -47.2
+      ],
+      "max": [
+        18.0,
+        4.2,
+        -46.8
+      ]
+    }
+  ]
+}

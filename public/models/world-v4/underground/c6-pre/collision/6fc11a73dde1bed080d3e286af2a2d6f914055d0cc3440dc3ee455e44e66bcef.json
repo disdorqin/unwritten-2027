@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r3-mine-repair-0-0-extended.shell.lamps",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

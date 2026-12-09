@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "civic-r3-5-0-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      333.33,
+      18.05,
+      750.0
+    ],
+    "max": [
+      374.67,
+      51.95,
+      754.8
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.civic-r3.r5-func-yard",
+      "owner": "D",
+      "revision": "be53c997ad774d76",
+      "kind": "repeated-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "civic-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/civic-r3/r5-func-yard-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/civic-r3/r5-func-yard-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -4.67,
+            -3.95,
+            0.0
+          ],
+          "max": [
+            4.67,
+            3.95,
+            4.8
+          ]
+        },
+        "materialFamily": "sky"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/civic-r3/r5-func-yard.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "r5-func-yard-0",
+      "assetId": "uw.sky.civic-r3.r5-func-yard",
+      "domainId": "sky",
+      "chunkId": "civic-r3-5-0-0",
+      "transform": {
+        "position": [
+          338.0,
+          48.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-func-yard-1",
+      "assetId": "uw.sky.civic-r3.r5-func-yard",
+      "domainId": "sky",
+      "chunkId": "civic-r3-5-0-0",
+      "transform": {
+        "position": [
+          370.0,
+          22.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

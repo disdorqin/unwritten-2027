@@ -1,0 +1,45 @@
+{
+  "kind": "moving-barrier",
+  "obstacles": [
+    {
+      "centerENH": [
+        0,
+        0,
+        0.53
+      ],
+      "sizeENH": [
+        0.1,
+        1.28,
+        1.06
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0,
+        -0.58,
+        0.58
+      ],
+      "sizeENH": [
+        0.12,
+        0.12,
+        1.16
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0,
+        0.58,
+        0.58
+      ],
+      "sizeENH": [
+        0.12,
+        0.12,
+        1.16
+      ],
+      "yawRadians": 0
+    }
+  ],
+  "interlock": "closed unless platform at upper stop and all plates deployed"
+}

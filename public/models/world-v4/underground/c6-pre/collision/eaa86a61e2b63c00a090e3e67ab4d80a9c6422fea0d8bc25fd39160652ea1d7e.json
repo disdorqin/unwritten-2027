@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.palace-processional-linked.shell.east-gallery",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        20,
+        -0.22,
+        -32
+      ],
+      "max": [
+        28,
+        0,
+        -8
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "min": [
+        20,
+        7.8,
+        -32
+      ],
+      "max": [
+        22,
+        8.2,
+        -8
+      ]
+    },
+    {
+      "min": [
+        22,
+        7.8,
+        -32
+      ],
+      "max": [
+        24,
+        8.2,
+        -8
+      ]
+    },
+    {
+      "min": [
+        24,
+        7.8,
+        -32
+      ],
+      "max": [
+        26,
+        8.2,
+        -8
+      ]
+    },
+    {
+      "min": [
+        26,
+        7.8,
+        -32
+      ],
+      "max": [
+        28,
+        8.2,
+        -8
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

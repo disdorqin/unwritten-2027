@@ -1,0 +1,258 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 1320,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 9810,
+    "byType": {
+      "support": 1962,
+      "headroom": 1962,
+      "sweep": 5886
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.river-transfer.shell.ceiling.i00"
+    ],
+    "depot": [
+      "uw.c.native-fusion.river-transfer.shell.depot.i00",
+      "uw.c.native-fusion.river-transfer.native.000",
+      "uw.c.native-fusion.river-transfer.native.001"
+    ],
+    "dry-bridge": [
+      "uw.c.native-fusion.river-transfer.shell.dry-bridge.i00"
+    ],
+    "far-bank": [
+      "uw.c.native-fusion.river-transfer.shell.far-bank.i00"
+    ],
+    "ferry-hull": [
+      "uw.c.native-fusion.river-transfer.shell.ferry-hull.i00"
+    ],
+    "near-bank": [
+      "uw.c.native-fusion.river-transfer.shell.near-bank.i00"
+    ],
+    "pump-room": [
+      "uw.c.native-fusion.river-transfer.shell.pump-room.i00"
+    ],
+    "shell": [
+      "uw.c.native-fusion.river-transfer.shell.shell.i00"
+    ],
+    "water": [
+      "uw.c.native-fusion.river-transfer.shell.water.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/ceiling-lod0-ada733d8c9a5.glb",
+          "file": "ceiling-lod0-ada733d8c9a5.glb",
+          "sha256": "ada733d8c9a52e1fe49b88347db8ab219babec650614d9e0c39fc93347b72e3e",
+          "triangles": 168,
+          "materials": 1,
+          "bytes": 18884
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/ceiling-lod0-ada733d8c9a5.glb",
+          "file": "ceiling-lod0-ada733d8c9a5.glb",
+          "sha256": "ada733d8c9a52e1fe49b88347db8ab219babec650614d9e0c39fc93347b72e3e",
+          "triangles": 168,
+          "materials": 1,
+          "bytes": 18884
+        }
+      ]
+    },
+    {
+      "region": "depot",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/depot-lod0-283a4ecb52e6.glb",
+          "file": "depot-lod0-283a4ecb52e6.glb",
+          "sha256": "283a4ecb52e6f1c7e62833041946c3cb6b9296dbc4965ae5dbc7d7cc574e02dc",
+          "triangles": 852,
+          "materials": 3,
+          "bytes": 87596
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/depot-lod1-b2bb7e3726ba.glb",
+          "file": "depot-lod1-b2bb7e3726ba.glb",
+          "sha256": "b2bb7e3726bad53abc229c87ace3cac8a8cd6b051648b5149feb08c5d12afe98",
+          "triangles": 176,
+          "materials": 3,
+          "bytes": 21368
+        }
+      ]
+    },
+    {
+      "region": "dry-bridge",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/dry-bridge-lod0-de5361b74417.glb",
+          "file": "dry-bridge-lod0-de5361b74417.glb",
+          "sha256": "de5361b744178b8bcb4633f47a6c9b5174374e4f21cfc60aa9e3b23837540d43",
+          "triangles": 84,
+          "materials": 2,
+          "bytes": 11772
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/dry-bridge-lod0-de5361b74417.glb",
+          "file": "dry-bridge-lod0-de5361b74417.glb",
+          "sha256": "de5361b744178b8bcb4633f47a6c9b5174374e4f21cfc60aa9e3b23837540d43",
+          "triangles": 84,
+          "materials": 2,
+          "bytes": 11772
+        }
+      ]
+    },
+    {
+      "region": "far-bank",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/far-bank-lod0-0352647fc4c7.glb",
+          "file": "far-bank-lod0-0352647fc4c7.glb",
+          "sha256": "0352647fc4c71dc7c83866bf07ff6ac7eebdd34273df5299714378ec535ffef7",
+          "triangles": 120,
+          "materials": 4,
+          "bytes": 17768
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/far-bank-lod1-a4bdbafc731a.glb",
+          "file": "far-bank-lod1-a4bdbafc731a.glb",
+          "sha256": "a4bdbafc731a05b102fef02ab2209b82f89cd2842e1f88844e9c7c76c50e79ab",
+          "triangles": 84,
+          "materials": 3,
+          "bytes": 13180
+        }
+      ]
+    },
+    {
+      "region": "ferry-hull",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/ferry-hull-lod0-ff2b25627a09.glb",
+          "file": "ferry-hull-lod0-ff2b25627a09.glb",
+          "sha256": "ff2b25627a09a5dd1b5f8ffad02887d00855dde666c5d168752b5568fbb07ef1",
+          "triangles": 100,
+          "materials": 2,
+          "bytes": 13024
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/ferry-hull-lod0-ff2b25627a09.glb",
+          "file": "ferry-hull-lod0-ff2b25627a09.glb",
+          "sha256": "ff2b25627a09a5dd1b5f8ffad02887d00855dde666c5d168752b5568fbb07ef1",
+          "triangles": 100,
+          "materials": 2,
+          "bytes": 13024
+        }
+      ]
+    },
+    {
+      "region": "near-bank",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/near-bank-lod0-90919d06b7c8.glb",
+          "file": "near-bank-lod0-90919d06b7c8.glb",
+          "sha256": "90919d06b7c837dcfe77960540476c83dd12c8ab673a88b0d7e7a91d9475120a",
+          "triangles": 156,
+          "materials": 4,
+          "bytes": 21380
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/near-bank-lod1-8e29cf4056a2.glb",
+          "file": "near-bank-lod1-8e29cf4056a2.glb",
+          "sha256": "8e29cf4056a2d142b793b745d16c0e3e24515aad21363c542ce9f78c232e4225",
+          "triangles": 120,
+          "materials": 3,
+          "bytes": 16780
+        }
+      ]
+    },
+    {
+      "region": "pump-room",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/pump-room-lod0-9383fe890fa2.glb",
+          "file": "pump-room-lod0-9383fe890fa2.glb",
+          "sha256": "9383fe890fa2af1a71d1e2b91382356b37027b922ac4a128ae2aff65435c90b2",
+          "triangles": 528,
+          "materials": 8,
+          "bytes": 61928
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/pump-room-lod1-1e682dd38ff8.glb",
+          "file": "pump-room-lod1-1e682dd38ff8.glb",
+          "sha256": "1e682dd38ff804e440718577ebc1500c1bcbf734475a1512e6a4636bfa5310d4",
+          "triangles": 420,
+          "materials": 7,
+          "bytes": 51040
+        }
+      ]
+    },
+    {
+      "region": "shell",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/shell-lod0-65f95c8955b4.glb",
+          "file": "shell-lod0-65f95c8955b4.glb",
+          "sha256": "65f95c8955b4b249f6b31c9e5b82c45f639bcfc6d55417937ac359b12a0554b1",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 9284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/shell-lod0-65f95c8955b4.glb",
+          "file": "shell-lod0-65f95c8955b4.glb",
+          "sha256": "65f95c8955b4b249f6b31c9e5b82c45f639bcfc6d55417937ac359b12a0554b1",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 9284
+        }
+      ]
+    },
+    {
+      "region": "water",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/water-lod0-9fd163bd4de2.glb",
+          "file": "water-lod0-9fd163bd4de2.glb",
+          "sha256": "9fd163bd4de275eec3182aae2691b562df2c3047a2834fb510fb7cac4192dd91",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2896
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/river-transfer/water-lod0-9fd163bd4de2.glb",
+          "file": "water-lod0-9fd163bd4de2.glb",
+          "sha256": "9fd163bd4de275eec3182aae2691b562df2c3047a2834fb510fb7cac4192dd91",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 2896
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 1,
+  "nativeInstances": 2,
+  "nativeInstanceTriangles": 1592,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

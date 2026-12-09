@@ -1,0 +1,29 @@
+{
+  "schema": "uw.d.underground-departure-host.v1",
+  "base": "cc3c3a3be",
+  "sourceC": "0690dbc17",
+  "scope": "Original first/return/interlayer mounted runtime offers, candidate host E/touch preflight, same existing action and durable router, additive offer identity constraint and action ack",
+  "tests": "13/13 joint plus enhanced first-shaft and return 2/2; server tsc PASS",
+  "realWS": [
+    "interlayer wrong mode rejected, correct offer boarded, exact target landing both directions, durable restart",
+    "first shaft wrong expectedRevision denied, real night and crank contract, exact accepted departure and arrival"
+  ],
+  "host": {
+    "run": "run-7a3187fd48814ae888e77bb9a8e105ea",
+    "status": "PASS",
+    "elapsedSeconds": 108.462,
+    "modules": 1485,
+    "buildSeconds": 6.7,
+    "browser": "two real town visitors, keyboard E bell, walk, remote observation, WS reconnect and POLL",
+    "bellEvidenceSha256": "4b39412364a9cf9d95637e249a7766c3edf3af0064dcf771a65676113691ed8f",
+    "walkEvidenceSha256": "29229e5d123ed46eec179b6761a173cbb920dbe1f550cc4cee36c1ff227567e3",
+    "scratchRemoved": true,
+    "bytesReclaimed": 13507200
+  },
+  "limits": [
+    "No original dock admitted by this change. The 4.0 UI only offers a departure if both exact source and target are admitted and target lease is staged before the old action.",
+    "Real shaft server tests and browser town regression separate; not an actual browser shaft passage.",
+    "Existing first-shaft crank and shaft visuals remain dependent on matching original V/S and host interaction. No production grant, deployment or save migration."
+  ],
+  "releaseReady": false
+}

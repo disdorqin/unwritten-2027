@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r4-river-east-pump.shell.wall-N",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0,
+        0,
+        -48.18
+      ],
+      "max": [
+        38.3,
+        7.5,
+        -47.82
+      ]
+    },
+    {
+      "min": [
+        41.7,
+        0,
+        -48.18
+      ],
+      "max": [
+        48,
+        7.5,
+        -47.82
+      ]
+    },
+    {
+      "min": [
+        38.3,
+        3.8,
+        -48.18
+      ],
+      "max": [
+        41.7,
+        7.5,
+        -47.82
+      ]
+    },
+    {
+      "min": [
+        37.86,
+        0,
+        -47.97
+      ],
+      "max": [
+        38.28,
+        3.8,
+        -47.55
+      ]
+    },
+    {
+      "min": [
+        41.72,
+        0,
+        -47.97
+      ],
+      "max": [
+        42.14,
+        3.8,
+        -47.55
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

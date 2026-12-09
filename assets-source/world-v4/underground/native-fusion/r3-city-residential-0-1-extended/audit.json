@@ -1,0 +1,214 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 2238,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 16620,
+    "byType": {
+      "support": 3324,
+      "headroom": 3324,
+      "sweep": 9972
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r3-city-residential-0-1-extended.shell.ceiling.i00"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r3-city-residential-0-1-extended.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r3-city-residential-0-1-extended.shell.lamps.i00"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r3-city-residential-0-1-extended.shell.wall-E.i00"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r3-city-residential-0-1-extended.shell.wall-N.i00"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r3-city-residential-0-1-extended.shell.wall-S.i00"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r3-city-residential-0-1-extended.shell.wall-W.i00"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r3-city-residential-0-1-extended.native.000",
+      "uw.c.native-fusion.r3-city-residential-0-1-extended.native.001"
+    ],
+    "street-fixtures": [
+      "uw.c.native-fusion.r3-city-residential-0-1-extended.native.002",
+      "uw.c.native-fusion.r3-city-residential-0-1-extended.native.003",
+      "uw.c.native-fusion.r3-city-residential-0-1-extended.native.004",
+      "uw.c.native-fusion.r3-city-residential-0-1-extended.native.005"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-residential-0-1-extended/ceiling-lod0-fe7d05f2044d.glb",
+          "file": "ceiling-lod0-fe7d05f2044d.glb",
+          "sha256": "fe7d05f2044d650e0c6434c071544f7bf2dbee6ead3262000c87fc0688b6b95c",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-residential-0-1-extended/ceiling-lod0-fe7d05f2044d.glb",
+          "file": "ceiling-lod0-fe7d05f2044d.glb",
+          "sha256": "fe7d05f2044d650e0c6434c071544f7bf2dbee6ead3262000c87fc0688b6b95c",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-residential-0-1-extended/floor-lod0-b0af7b1bf638.glb",
+          "file": "floor-lod0-b0af7b1bf638.glb",
+          "sha256": "b0af7b1bf6380e59903c2bfc0d3d22c1a1d84b6dd61707ae934cd394f7b19844",
+          "triangles": 156,
+          "materials": 1,
+          "bytes": 17684
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-residential-0-1-extended/floor-lod0-b0af7b1bf638.glb",
+          "file": "floor-lod0-b0af7b1bf638.glb",
+          "sha256": "b0af7b1bf6380e59903c2bfc0d3d22c1a1d84b6dd61707ae934cd394f7b19844",
+          "triangles": 156,
+          "materials": 1,
+          "bytes": 17684
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-residential-0-1-extended/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-residential-0-1-extended/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-residential-0-1-extended/wall-E-lod0-3f42f27d0eaf.glb",
+          "file": "wall-E-lod0-3f42f27d0eaf.glb",
+          "sha256": "3f42f27d0eaf613e52cfd295df37dd8877e5ff7cb64e61bb37840d7bc9349b34",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-residential-0-1-extended/wall-E-lod0-3f42f27d0eaf.glb",
+          "file": "wall-E-lod0-3f42f27d0eaf.glb",
+          "sha256": "3f42f27d0eaf613e52cfd295df37dd8877e5ff7cb64e61bb37840d7bc9349b34",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-residential-0-1-extended/wall-N-lod0-0d694748b169.glb",
+          "file": "wall-N-lod0-0d694748b169.glb",
+          "sha256": "0d694748b169950499bcfafe80e18a421c8f589eca6db3039f2712bad6cd708d",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-residential-0-1-extended/wall-N-lod0-0d694748b169.glb",
+          "file": "wall-N-lod0-0d694748b169.glb",
+          "sha256": "0d694748b169950499bcfafe80e18a421c8f589eca6db3039f2712bad6cd708d",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-residential-0-1-extended/wall-S-lod0-0d7570ecfb09.glb",
+          "file": "wall-S-lod0-0d7570ecfb09.glb",
+          "sha256": "0d7570ecfb09da541b1fac701e8bd9b3cc3b69937e66aa201f8368f94d1c9299",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8092
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-residential-0-1-extended/wall-S-lod0-0d7570ecfb09.glb",
+          "file": "wall-S-lod0-0d7570ecfb09.glb",
+          "sha256": "0d7570ecfb09da541b1fac701e8bd9b3cc3b69937e66aa201f8368f94d1c9299",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8092
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-residential-0-1-extended/wall-W-lod0-337f74b159ab.glb",
+          "file": "wall-W-lod0-337f74b159ab.glb",
+          "sha256": "337f74b159ab0e706efbd11b2d68ce579f6ec56d9f4f685047c6c8dd9df0ad01",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8096
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-residential-0-1-extended/wall-W-lod0-337f74b159ab.glb",
+          "file": "wall-W-lod0-337f74b159ab.glb",
+          "sha256": "337f74b159ab0e706efbd11b2d68ce579f6ec56d9f4f685047c6c8dd9df0ad01",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8096
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 2,
+  "nativeInstances": 6,
+  "nativeInstanceTriangles": 4008,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

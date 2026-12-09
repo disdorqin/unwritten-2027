@@ -1,0 +1,26 @@
+{
+  "key": "bebb69ae1eea2aa51df841d519f850c0a581d7bd670d44175bce7c26af2c0843",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/ceiling-lod0-27a83f25f442.glb": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8",
+    "public/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/ceiling.collider.json": "8948b2c31d768b3fa4aa5f22fe5f296d985748443b3276a5a3561fd7b2648a72",
+    "public/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/floor-lod0-09f237f64720.glb": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+    "public/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/floor.collider.json": "ad90da5c7a2654bd66e5ce37a59220efeaaa4ba6df9813680ca099b90da490bb",
+    "public/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/lamps-lod0-7e2eb699341c.glb": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+    "public/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/lamps-lod1-12e83a6055ca.glb": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+    "public/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/lamps.collider.json": "621305e075ff843b0c6bf6456c191ba89f3a460c188a78cdfdc3e98df51f6b8f",
+    "public/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-E-lod0-1d953750d6ce.glb": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9",
+    "public/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-E.collider.json": "768e0af9d3ed2d6ec58d3f5fd6b255bcbfe236c5db9f01c2cf6109f7f8876eb2",
+    "public/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-N-lod0-796036f8f4e5.glb": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6",
+    "public/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-N.collider.json": "c6fd35ab9c46839fa365a12cbbda3cc7bbfcff083f44c9e90d0a8e443c20d5e6",
+    "public/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-S-lod0-50d70e526dda.glb": "50d70e526ddaea1ddd073c252e7246f28fbd50b0a6d8f59ea0742b4e545c8255",
+    "public/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-S.collider.json": "e5a64b80807a8d0d50e3cfa71f9c6b609083771de0116dc796058855d0998779",
+    "public/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-W-lod0-c894fedd0397.glb": "c894fedd039764eba1adb7d706e0b306cddfd4b095301a31ee722b7e736e68b3",
+    "public/models/world-v4/underground/native-fusion/r2-palace-ritual-1-1/wall-W.collider.json": "44da2df80f715b79edaec4e1a1cc72242e0124556acb67316af3ccbaaa2263ca",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json": "56d1473a09909fb59844d0538e9bc4f8f0e4c4ba0e1449c365e6691742b7030f",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json": "008a476b224c79973064cc08c64916b0361a65f0d647f8c19871a18bd42c1959",
+    "public/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb": "ec4ff83d95ae4eb10f758e5e61102037931d0447c0e18896b84687322e585880",
+    "public/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking.collider.json": "74766813f9cbbf7785f1ba8958ec1fe00cfa091b4df53f4b5f208ef4d333960d"
+  }
+}

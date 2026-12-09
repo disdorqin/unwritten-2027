@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-3",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        29.0,
+        3.5,
+        -9.7
+      ],
+      "max": [
+        57.0,
+        3.86,
+        -6.3
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

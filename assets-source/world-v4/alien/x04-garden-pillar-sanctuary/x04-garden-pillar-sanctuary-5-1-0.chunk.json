@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x04-garden-pillar-sanctuary-5-1-0",
+  "domainId": "candidate-x04",
+  "bounds": {
+    "min": [
+      318.1136638843117,
+      64.0,
+      0.0
+    ],
+    "max": [
+      384.0,
+      128.0,
+      26.902099609375
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock7",
+      "owner": "D",
+      "revision": "01c8e38a56be6555",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.38363468647003174,
+            -1.6187922113886088e-09
+          ],
+          "max": [
+            0.5,
+            0.3836347460746765,
+            0.8629487156867981
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock7.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-5-1",
+      "owner": "D",
+      "revision": "a137db17d7b5543d",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x04-garden-pillar-sanctuary"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-1-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-1-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            19.716100692749023
+          ],
+          "max": [
+            64.0,
+            64.0,
+            26.902099609375
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-5-1.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-5-1",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-5-1",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-5-1-0",
+      "transform": {
+        "position": [
+          320.0,
+          64.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-27",
+      "assetId": "uw.alien.shared-r2.rock7",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-5-1-0",
+      "transform": {
+        "position": [
+          320.0,
+          72.0,
+          21.258899688720703
+        ],
+        "rotation": [
+          0,
+          0.2238514877507747,
+          0,
+          0.9746232664120864
+        ],
+        "scale": [
+          3.0558525666221756,
+          3.0558525666221756,
+          3.0558525666221756
+        ]
+      }
+    }
+  ]
+}

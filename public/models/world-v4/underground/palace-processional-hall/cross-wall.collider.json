@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.underground.palace-processional-hall.cross-wall",
+  "source": "C offline independent support primitives; local render XYZ",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0.0,
+        0.0,
+        -32.15
+      ],
+      "max": [
+        12.0,
+        7.8,
+        -31.85
+      ]
+    },
+    {
+      "min": [
+        16.0,
+        0.0,
+        -32.15
+      ],
+      "max": [
+        28.0,
+        7.8,
+        -31.85
+      ]
+    },
+    {
+      "min": [
+        12.0,
+        2.8,
+        -32.15
+      ],
+      "max": [
+        16.0,
+        7.8,
+        -31.85
+      ]
+    }
+  ]
+}

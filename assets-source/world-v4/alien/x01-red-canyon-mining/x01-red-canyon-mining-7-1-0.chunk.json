@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x01-red-canyon-mining-7-1-0",
+  "domainId": "candidate-x01",
+  "bounds": {
+    "min": [
+      448.0,
+      64.0,
+      0.0
+    ],
+    "max": [
+      512.0,
+      128.0,
+      24.792999267578125
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x01-red-canyon-mining.terrain-7-1",
+      "owner": "D",
+      "revision": "0ea223dc753f76e2",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x01-red-canyon-mining"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-1-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x01-red-canyon-mining/terrain-7-1-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            17.91469955444336
+          ],
+          "max": [
+            64.0,
+            64.0,
+            24.792999267578125
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x01-red-canyon-mining/terrain-7-1.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-7-1",
+      "assetId": "uw.alien.x01-red-canyon-mining.terrain-7-1",
+      "domainId": "candidate-x01",
+      "chunkId": "x01-red-canyon-mining-7-1-0",
+      "transform": {
+        "position": [
+          448.0,
+          64.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

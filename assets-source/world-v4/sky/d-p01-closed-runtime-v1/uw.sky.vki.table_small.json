@@ -1,0 +1,1 @@
+{"schemaVersion":2,"assetId":"uw.sky.vki.table_small","source":"assets-source/world-v4/sky/three-source-v1/props/Table_Small.json#sha256=709ae57e6450478a29baf224dd52c025c8d7200f2143e7e0246882f96d8bc323","frame":{"space":"instance-local","axes":"ENH"},"floors":[],"colliders":[{"max":[0.550000011920929,0.375,0.7800000309944153],"min":[-0.550000011920929,-0.375,0]}],"surfaces":[]}

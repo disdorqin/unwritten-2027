@@ -1,0 +1,565 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "1bfc9764cef2a6a4c180a1b2202d2cd39c8f7132",
+  "sources": [
+    {
+      "path": "src/client/engine/physics/support.ts",
+      "sha256": "ab22097b26554962ffb6d73a5d984ce3cf1808844a2e52d62ce035e4900fdbe2"
+    },
+    {
+      "path": "src/client/engine/player/walk-sim.ts",
+      "sha256": "38affe1c1c85dfb05100be94224e3547b02dbbc369586c310d04240e383fddc7"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts",
+      "sha256": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3"
+    }
+  ],
+  "sourceContractSha256": "02a18d3cd7d2bbac778e2f978753249fe7049c5bff2d01d7e993ab0f92f8512d",
+  "rampSourceSha256": "4caf5f23b0e8d8c1ca68fb89d2a95e06fb986212b5bf82014a3c5509c7f96e47",
+  "endpointSourceSha256": "09d5f04a4a9ef0cbd69016f3cceb6b46bdf7edc300a4a72129c131ba6352baa5",
+  "rows": [
+    {
+      "id": "minus140-to-minus165",
+      "domainId": "underground/link/minus140-to-minus165",
+      "stations": 535,
+      "contractPass": 1605,
+      "rays": 74313,
+      "minSide": 0.551176337265846,
+      "minHead": 3.155768027672393,
+      "failedCount": 0,
+      "failures": [],
+      "journeys": [
+        {
+          "lane": -1,
+          "reversed": false,
+          "local": [
+            [
+              0.25,
+              -1
+            ],
+            [
+              40.199999999999996,
+              -1
+            ],
+            [
+              73.7,
+              1
+            ],
+            [
+              107.2,
+              1
+            ],
+            [
+              133.75,
+              -1
+            ]
+          ],
+          "frames": 1110,
+          "invalid": 0,
+          "maxError": 0.050808025011406244,
+          "blocked": 0,
+          "final": {
+            "east": 327.9864201237412,
+            "north": 80.53440267161072,
+            "height": -164.99999999999997,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "pass": true
+        },
+        {
+          "lane": -1,
+          "reversed": true,
+          "local": [
+            [
+              133.75,
+              -1
+            ],
+            [
+              107.2,
+              1
+            ],
+            [
+              73.7,
+              1
+            ],
+            [
+              40.199999999999996,
+              -1
+            ],
+            [
+              0.25,
+              -1
+            ]
+          ],
+          "frames": 1109,
+          "invalid": 0,
+          "maxError": 0.050808025011406244,
+          "blocked": 0,
+          "final": {
+            "east": 197.36280922478545,
+            "north": 108.05019775073589,
+            "height": -140,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "pass": true
+        },
+        {
+          "lane": 0,
+          "reversed": false,
+          "local": [
+            [
+              0.25,
+              0
+            ],
+            [
+              40.199999999999996,
+              0
+            ],
+            [
+              73.7,
+              0
+            ],
+            [
+              107.2,
+              0
+            ],
+            [
+              133.75,
+              0
+            ]
+          ],
+          "frames": 1107,
+          "invalid": 0,
+          "maxError": 0.050808025011406244,
+          "blocked": 0,
+          "final": {
+            "east": 328.1922728989893,
+            "north": 81.51261680064071,
+            "height": -165,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "pass": true
+        },
+        {
+          "lane": 0,
+          "reversed": true,
+          "local": [
+            [
+              133.75,
+              0
+            ],
+            [
+              107.2,
+              0
+            ],
+            [
+              73.7,
+              0
+            ],
+            [
+              40.199999999999996,
+              0
+            ],
+            [
+              0.25,
+              0
+            ]
+          ],
+          "frames": 1107,
+          "invalid": 0,
+          "maxError": 0.050808025011406244,
+          "blocked": 0,
+          "final": {
+            "east": 197.56893660752968,
+            "north": 109.02872288123125,
+            "height": -140,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "pass": true
+        },
+        {
+          "lane": 1,
+          "reversed": false,
+          "local": [
+            [
+              0.25,
+              1
+            ],
+            [
+              40.199999999999996,
+              1
+            ],
+            [
+              73.7,
+              -1
+            ],
+            [
+              107.2,
+              -1
+            ],
+            [
+              133.75,
+              1
+            ]
+          ],
+          "frames": 1110,
+          "invalid": 0,
+          "maxError": 0.050808025011406244,
+          "blocked": 0,
+          "final": {
+            "east": 328.3985283647902,
+            "north": 82.49074610197941,
+            "height": -165,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "pass": true
+        },
+        {
+          "lane": 1,
+          "reversed": true,
+          "local": [
+            [
+              133.75,
+              1
+            ],
+            [
+              107.2,
+              -1
+            ],
+            [
+              73.7,
+              -1
+            ],
+            [
+              40.199999999999996,
+              1
+            ],
+            [
+              0.25,
+              1
+            ]
+          ],
+          "frames": 1109,
+          "invalid": 0,
+          "maxError": 0.050808025011406244,
+          "blocked": 0,
+          "final": {
+            "east": 197.77506626059403,
+            "north": 110.00724753347842,
+            "height": -140,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "pass": true
+        }
+      ],
+      "unloadRejected": true,
+      "endpointRef": [
+        {
+          "side": "from",
+          "domainId": "underground/mine-2",
+          "socket": {
+            "east": 197.31945509523322,
+            "north": 109.08127673533107,
+            "height": -140
+          },
+          "exactBothSupport": 3
+        },
+        {
+          "side": "to",
+          "domainId": "underground/warrior-city",
+          "socket": {
+            "east": 328.4417951986408,
+            "north": 81.46005435459075,
+            "height": -165
+          },
+          "exactBothSupport": 3
+        }
+      ]
+    },
+    {
+      "id": "minus165-to-minus190",
+      "domainId": "underground/link/minus165-to-minus190",
+      "stations": 479,
+      "contractPass": 1437,
+      "rays": 66015,
+      "minSide": 0.5511763372658253,
+      "minHead": 3.1538783764017055,
+      "failedCount": 0,
+      "failures": [],
+      "journeys": [
+        {
+          "lane": -1,
+          "reversed": false,
+          "local": [
+            [
+              0.25,
+              -1
+            ],
+            [
+              36,
+              -1
+            ],
+            [
+              66,
+              1
+            ],
+            [
+              96,
+              1
+            ],
+            [
+              119.75,
+              -1
+            ]
+          ],
+          "frames": 997,
+          "invalid": 0,
+          "maxError": 0.05147378533914093,
+          "blocked": 0,
+          "final": {
+            "east": 619.5867916460677,
+            "north": 19.10816336937041,
+            "height": -187.59999999999997,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "pass": true
+        },
+        {
+          "lane": -1,
+          "reversed": true,
+          "local": [
+            [
+              119.75,
+              -1
+            ],
+            [
+              96,
+              1
+            ],
+            [
+              66,
+              1
+            ],
+            [
+              36,
+              -1
+            ],
+            [
+              0.25,
+              -1
+            ]
+          ],
+          "frames": 996,
+          "invalid": 0,
+          "maxError": 0.05147378533914093,
+          "blocked": 0,
+          "final": {
+            "east": 502.6626112959059,
+            "north": 43.738092599853005,
+            "height": -165,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "pass": true
+        },
+        {
+          "lane": 0,
+          "reversed": false,
+          "local": [
+            [
+              0.25,
+              0
+            ],
+            [
+              36,
+              0
+            ],
+            [
+              66,
+              0
+            ],
+            [
+              96,
+              0
+            ],
+            [
+              119.75,
+              0
+            ]
+          ],
+          "frames": 956,
+          "invalid": 0,
+          "maxError": 0.05147378533914093,
+          "blocked": 0,
+          "final": {
+            "east": 619.7975919582648,
+            "north": 20.085285967535295,
+            "height": -187.59999999999997,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "pass": true
+        },
+        {
+          "lane": 0,
+          "reversed": true,
+          "local": [
+            [
+              119.75,
+              0
+            ],
+            [
+              96,
+              0
+            ],
+            [
+              66,
+              0
+            ],
+            [
+              36,
+              0
+            ],
+            [
+              0.25,
+              0
+            ]
+          ],
+          "frames": 956,
+          "invalid": 0,
+          "maxError": 0.05147378533914093,
+          "blocked": 0,
+          "final": {
+            "east": 502.8638632839585,
+            "north": 44.71764473244898,
+            "height": -165,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "pass": true
+        },
+        {
+          "lane": 1,
+          "reversed": false,
+          "local": [
+            [
+              0.25,
+              1
+            ],
+            [
+              36,
+              1
+            ],
+            [
+              66,
+              -1
+            ],
+            [
+              96,
+              -1
+            ],
+            [
+              119.75,
+              1
+            ]
+          ],
+          "frames": 997,
+          "invalid": 0,
+          "maxError": 0.05147378533916935,
+          "blocked": 0,
+          "final": {
+            "east": 619.9988799909135,
+            "north": 21.064412349254873,
+            "height": -187.59999999999997,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "pass": true
+        },
+        {
+          "lane": 1,
+          "reversed": true,
+          "local": [
+            [
+              119.75,
+              1
+            ],
+            [
+              96,
+              -1
+            ],
+            [
+              66,
+              -1
+            ],
+            [
+              36,
+              1
+            ],
+            [
+              0.25,
+              1
+            ]
+          ],
+          "frames": 996,
+          "invalid": 0,
+          "maxError": 0.05147378533914093,
+          "blocked": 0,
+          "final": {
+            "east": 503.0748683272654,
+            "north": 45.69514236153429,
+            "height": -165,
+            "yaw": 0,
+            "pitch": 0,
+            "grounded": true
+          },
+          "pass": true
+        }
+      ],
+      "unloadRejected": true,
+      "endpointRef": [
+        {
+          "side": "from",
+          "domainId": "underground/warrior-city",
+          "socket": {
+            "east": 502.61923205242107,
+            "north": 44.769176863756584,
+            "height": -165
+          },
+          "exactBothSupport": 3
+        },
+        {
+          "side": "to",
+          "domainId": "underground/palace",
+          "socket": {
+            "east": 620.042223189801,
+            "north": 20.03375383622794,
+            "height": -187.6
+          },
+          "exactBothSupport": 3
+        }
+      ]
+    }
+  ],
+  "scope": "finite actual triangle lateral/head and motion rays, exact source passage per movement frame, AB actual controller on original exact ramp planes; no capsule CCD guarantee or live cross-domain transfer"
+}

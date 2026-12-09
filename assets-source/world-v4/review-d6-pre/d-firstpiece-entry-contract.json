@@ -1,0 +1,3064 @@
+{
+  "schema": "uw.d.firstpiece.entry-contract.v1",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "authority": null,
+  "sourceHashes": {
+    "assets-source/world-v4/review-d-r5/housing/house-25/support.json": "45d738cb6717a0708d6e7e147b7f1af6eb338eb4d759a677fc405e9a2017c673",
+    "assets-source/world-v4/review-d-r5/housing/house-89/support.json": "b7783856510844ab0b0dafff316fea488c60c161c3a0978c6b38886a5a124d3a",
+    "assets-source/world-v4/review-d-r5/housing/placed-route-report.json": "48d2f57666f142db03607f6c1a71f445fec87808bad90b4caaa896ecd4133e5d",
+    "assets-source/world-v4/review-d6-pre/d03-core-link-receipt.json": "76e0c93553e1307ebcb877b205b375931390578fdabf74caf245f6b92a73a119",
+    "assets-source/world-v4/review-d6-pre/d06-entry-closure-receipt.json": "999f95f22b0a6d4063a85f9c40bf709e306a6412c8110df09a24b7e4e29fa590",
+    "assets-source/world-v4/review-d6-pre/d06-original-tower-entry-receipt.json": "6797bcabbbda51e38c701444374ba2be314b4c4656aa8e0f8d592079d423f991",
+    "assets-source/world-v4/review-d6-pre/d07-canonical-joint-v2.json": "2e52036e3633544bf00d04033a41b2944cf339d58cd8171db853438c8f77e8b5",
+    "assets-source/world-v4/review-d6-pre/d07-joint-pressure-receipt.json": "b417455dee2c32379ad8ca3a3b05e63a04a0ce8e3cd75f3ed75fd39a7063da84",
+    "assets-source/world-v4/review-d6-pre/d09-four-ship-receipt.json": "b9042a1234054fe6178a7d0463786ad8363a8e354855b06f7fe16d6e0fd7306d",
+    "assets-source/world-v4/review-d6-pre/d10-original-entry-chain-receipt.json": "2905db93b90c8283749cd95ab7265f9db8d98d4f7dd76a4d505e270e98713e21",
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-base.json": "0b7ce229881eb44cb679d2a40265e8c1dd47ee9aa8e943073869532ee70de90c",
+    "assets-source/world-v4/review-d6-pre/d10-stable-station-portals.json": "956cc99a46f17e280f8b94f43232449cc9baf4758a947144de64db549100104f",
+    "assets-source/world-v4/review-d6-pre/r6-first-piece-sky.json": "c188851a85b10e195f54988a105cf02abb0c8f4df2be5d0a4cada07e82fe4248",
+    "assets-source/world-v4/review-d6-pre/r6-first-piece-station.json": "7310e4b0d573b17d07c825d0917bc7810c134e218abf7c860816265d6854a539",
+    "assets-source/world-v4/review-d6-pre/registry-candidate.json": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+    "assets-source/world-v4/review-d6-pre/room-streaming-candidate.json": "add47db402a04535398e1c323a8bfa67d7d63b669351490eafb515a8de42a6a7",
+    "assets-source/world-v4/sky/three-source-v1/house-25/door-4.json": "d541841295584140816ab88ad57842c1b1f9891b6e24700008b03156b2e38f4d",
+    "assets-source/world-v4/sky/three-source-v1/house-89/door-2.json": "bf90e6ad546d2158332e5b5c51ffceb10f7a9347e58fed634684005afc5de698",
+    "assets-source/world-v4/space/d07-pressure-leaves/variant.json": "60c976ce6869b7a2cffaa784cc33817960324793cdc4287b0f378bd38aca9aa9",
+    "public/models/world-v4/sky/three-source-v1/house-25/door-4.glb": "8a822694e47b3e119d9b5590f27595034db44ee0728b758dc744c956b17c1a8b",
+    "public/models/world-v4/sky/three-source-v1/house-89/door-2.glb": "c2128c14c70b35d1d4572af379368c08c90d43da93aa11fcf38d5ce6f097bdc8"
+  },
+  "sky": {
+    "originalTransfer": {
+      "summit": {
+        "east": 324,
+        "north": 656.64,
+        "height": 347
+      },
+      "sky": {
+        "east": -14,
+        "north": -250,
+        "height": 796
+      }
+    },
+    "originalS1": {
+      "east": 0,
+      "north": 34.65,
+      "height": 763.8
+    },
+    "originalS1Wire": {
+      "east": 320,
+      "north": 304.65,
+      "height": 13.799999999999955
+    },
+    "originalToD03": [
+      [
+        0,
+        34.65,
+        763.8
+      ],
+      [
+        0,
+        29.65,
+        763.8
+      ],
+      [
+        -3.7999999999999994,
+        29.65,
+        763.8
+      ],
+      [
+        -5.129289233141405,
+        29.070751146833214,
+        763.8
+      ],
+      [
+        -6.055227081971248,
+        30.02005773268786,
+        763.8
+      ],
+      [
+        -6.602332637392468,
+        30.772139578318342,
+        763.5
+      ],
+      [
+        -7.056529344270723,
+        31.583716403246623,
+        763.2
+      ],
+      [
+        -7.411425689883812,
+        32.44336759714459,
+        762.9
+      ],
+      [
+        -7.662027528581413,
+        33.33899604116648,
+        762.6
+      ],
+      [
+        -7.804808360025709,
+        34.257998340114526,
+        762.3
+      ],
+      [
+        -7.837758954544091,
+        35.1874421789884,
+        762
+      ],
+      [
+        -7.760415627259764,
+        36.11424830813532,
+        761.7
+      ],
+      [
+        -7.573866763123191,
+        37.02537459608286,
+        761.4
+      ],
+      [
+        -7.28073750102328,
+        37.907999560040075,
+        761.1
+      ],
+      [
+        -6.885152792505444,
+        38.749702791402875,
+        760.8
+      ],
+      [
+        -6.392679354938852,
+        39.53863973729339,
+        760.5
+      ],
+      [
+        -5.810247335975131,
+        40.263708378585754,
+        760.2
+      ],
+      [
+        -5.146052791646058,
+        40.91470545890426,
+        759.9
+      ],
+      [
+        -4.409442350440579,
+        41.48247006611994,
+        759.6
+      ],
+      [
+        -3.610781686382673,
+        41.95901254584898,
+        759.3
+      ],
+      [
+        -2.761309651973345,
+        42.33762693286589,
+        759
+      ],
+      [
+        -1.8729801236561143,
+        42.612985318282774,
+        758.7
+      ],
+      [
+        -0.9582937853764121,
+        42.781212824547914,
+        758.4
+      ],
+      [
+        -0.030122217397597684,
+        42.83994213320602,
+        758.1
+      ],
+      [
+        0.8984732341823162,
+        42.788346798098935,
+        757.8
+      ],
+      [
+        1.814425258322387,
+        42.62715287521902,
+        757.5
+      ],
+      [
+        2.7048444638699394,
+        42.35862870555867,
+        757.2
+      ],
+      [
+        3.5572007606808596,
+        41.98655299473292,
+        756.9
+      ],
+      [
+        4.359499684611279,
+        41.51616163856255,
+        756.6
+      ],
+      [
+        5.100451185113393,
+        40.954074042894945,
+        756.3
+      ],
+      [
+        5.7696285002352194,
+        40.30819997449922,
+        756
+      ],
+      [
+        6.357614883315603,
+        39.5876282538414,
+        755.7
+      ],
+      [
+        6.856136116617988,
+        38.80249885606905,
+        755.4
+      ],
+      [
+        7.25817694715466,
+        37.96386022001589,
+        755.1
+      ],
+      [
+        7.558079806201974,
+        37.08351377319228,
+        754.8
+      ],
+      [
+        7.751624423313235,
+        36.17384786062494,
+        754.5
+      ],
+      [
+        7.8360872144909255,
+        35.24766341452028,
+        754.2
+      ],
+      [
+        7.810279608800494,
+        34.317993817949414,
+        753.9
+      ],
+      [
+        7.674564774088825,
+        33.39792149745559,
+        753.6
+      ],
+      [
+        7.4308525064409965,
+        32.50039382551579,
+        753.3
+      ],
+      [
+        7.082572355291509,
+        31.638040923500036,
+        753
+      ],
+      [
+        6.634625362376793,
+        30.822997929027736,
+        752.7
+      ],
+      [
+        6.093315093664473,
+        30.066734228797245,
+        752.4
+      ],
+      [
+        5.466258934786669,
+        29.379892059945387,
+        752.1
+      ],
+      [
+        4.762280898239077,
+        28.772136751158772,
+        751.8
+      ],
+      [
+        3.991287450776305,
+        28.252020710962757,
+        751.5
+      ],
+      [
+        3.1641281083758206,
+        27.826863077161704,
+        751.2
+      ],
+      [
+        2.2924427604955904,
+        27.50264672101872,
+        750.9
+      ],
+      [
+        1.3884978720975063,
+        27.28393405554484,
+        750.6
+      ],
+      [
+        0.4650138684221453,
+        27.17380283265397,
+        750.3
+      ],
+      [
+        -0.6265312007183138,
+        27.185074622587464,
+        750
+      ],
+      [
+        0,
+        25,
+        750
+      ],
+      [
+        0,
+        25,
+        750
+      ],
+      [
+        -14,
+        11,
+        750
+      ],
+      [
+        -14,
+        -37,
+        750
+      ],
+      [
+        -14,
+        11,
+        750
+      ],
+      [
+        0,
+        25,
+        750
+      ],
+      [
+        0,
+        25,
+        750
+      ],
+      [
+        -0.6265312007183139,
+        27.185074622587464,
+        750
+      ],
+      [
+        0.4650138684221452,
+        27.17380283265397,
+        750.3
+      ],
+      [
+        1.3884978720975063,
+        27.28393405554484,
+        750.6
+      ],
+      [
+        2.2924427604955904,
+        27.50264672101872,
+        750.9
+      ],
+      [
+        3.1641281083758206,
+        27.826863077161704,
+        751.2
+      ],
+      [
+        3.991287450776305,
+        28.252020710962757,
+        751.5
+      ],
+      [
+        4.762280898239077,
+        28.772136751158772,
+        751.8
+      ],
+      [
+        5.466258934786669,
+        29.379892059945387,
+        752.1
+      ],
+      [
+        6.093315093664473,
+        30.066734228797245,
+        752.4
+      ],
+      [
+        6.634625362376793,
+        30.822997929027736,
+        752.7
+      ],
+      [
+        7.082572355291509,
+        31.638040923500036,
+        753
+      ],
+      [
+        7.4308525064409965,
+        32.50039382551579,
+        753.3
+      ],
+      [
+        7.674564774088825,
+        33.39792149745559,
+        753.6
+      ],
+      [
+        7.810279608800494,
+        34.317993817949414,
+        753.9
+      ],
+      [
+        7.8360872144909255,
+        35.24766341452028,
+        754.2
+      ],
+      [
+        7.751624423313235,
+        36.17384786062494,
+        754.5
+      ],
+      [
+        7.558079806201974,
+        37.08351377319228,
+        754.8
+      ],
+      [
+        7.25817694715466,
+        37.96386022001589,
+        755.1
+      ],
+      [
+        6.856136116617988,
+        38.80249885606905,
+        755.4
+      ],
+      [
+        6.357614883315603,
+        39.5876282538414,
+        755.7
+      ],
+      [
+        5.7696285002352194,
+        40.30819997449922,
+        756
+      ],
+      [
+        5.100451185113393,
+        40.954074042894945,
+        756.3
+      ],
+      [
+        4.359499684611279,
+        41.51616163856255,
+        756.6
+      ],
+      [
+        3.5572007606808596,
+        41.98655299473292,
+        756.9
+      ],
+      [
+        2.7048444638699394,
+        42.35862870555867,
+        757.2
+      ],
+      [
+        1.8144252583223872,
+        42.62715287521902,
+        757.5
+      ],
+      [
+        0.8984732341823163,
+        42.788346798098935,
+        757.8
+      ],
+      [
+        -0.030122217397597795,
+        42.83994213320602,
+        758.1
+      ],
+      [
+        -0.9582937853764122,
+        42.781212824547914,
+        758.4
+      ],
+      [
+        -1.8729801236561143,
+        42.612985318282774,
+        758.7
+      ],
+      [
+        -2.761309651973345,
+        42.33762693286589,
+        759
+      ],
+      [
+        -3.610781686382673,
+        41.95901254584898,
+        759.3
+      ],
+      [
+        -4.409442350440579,
+        41.48247006611994,
+        759.6
+      ],
+      [
+        -5.146052791646058,
+        40.91470545890426,
+        759.9
+      ],
+      [
+        -5.810247335975131,
+        40.263708378585754,
+        760.2
+      ],
+      [
+        -6.392679354938852,
+        39.53863973729339,
+        760.5
+      ],
+      [
+        -6.885152792505444,
+        38.749702791402875,
+        760.8
+      ],
+      [
+        -7.28073750102328,
+        37.907999560040075,
+        761.1
+      ],
+      [
+        -7.573866763123191,
+        37.02537459608286,
+        761.4
+      ],
+      [
+        -7.760415627259764,
+        36.11424830813532,
+        761.7
+      ],
+      [
+        -7.837758954544091,
+        35.1874421789884,
+        762
+      ],
+      [
+        -7.804808360025709,
+        34.257998340114526,
+        762.3
+      ],
+      [
+        -7.662027528581413,
+        33.33899604116648,
+        762.6
+      ],
+      [
+        -7.411425689883812,
+        32.44336759714459,
+        762.9
+      ],
+      [
+        -7.056529344270723,
+        31.583716403246623,
+        763.2
+      ],
+      [
+        -6.602332637392468,
+        30.772139578318342,
+        763.5
+      ],
+      [
+        -6.055227081971248,
+        30.02005773268786,
+        763.8
+      ],
+      [
+        -5.129289233141405,
+        29.070751146833214,
+        763.8
+      ],
+      [
+        -3.8,
+        29.65,
+        763.8
+      ],
+      [
+        -4.440892098500626e-16,
+        29.65,
+        763.8
+      ],
+      [
+        0,
+        34.65,
+        763.8
+      ],
+      [
+        0,
+        34.65,
+        763.8
+      ]
+    ],
+    "originalToD03Join": [
+      -14,
+      -37,
+      750
+    ],
+    "coreRoute": [
+      [
+        -14,
+        -37,
+        750
+      ],
+      [
+        24,
+        0,
+        750
+      ],
+      [
+        40,
+        0,
+        750
+      ],
+      [
+        40,
+        -5,
+        750
+      ],
+      [
+        43,
+        -5,
+        750
+      ],
+      [
+        95.08,
+        -5,
+        750
+      ],
+      [
+        101,
+        -5,
+        750
+      ]
+    ],
+    "wholeChunkDependencies": [
+      "civic-r3-1--1-0",
+      "civic-r3-1-0-0",
+      "core-link-r3-0--1-0",
+      "core-link-r3-1--1-0",
+      "main-island-r2-1--1-0",
+      "main-island-r2-1-0-0",
+      "sky-v4-annex-0-0",
+      "sky-v4-annex-0-1"
+    ],
+    "placementCount": 174,
+    "old112PieceIsInsufficient": true,
+    "roomEntrancePorts": [
+      {
+        "id": "annex-house-25",
+        "domain": "sky",
+        "frame": "legacy-sky",
+        "fromRoom": "exterior",
+        "toRoom": "annex-house-25/floor:0/room:1",
+        "layer": "floor:0",
+        "jambWorldENH": [
+          [
+            144.6386185043353,
+            50.000000372457606,
+            750
+          ],
+          [
+            143.36138504258446,
+            50.00000037245761,
+            750
+          ]
+        ],
+        "thresholdENH": [
+          144,
+          50,
+          750
+        ],
+        "approachENH": [
+          144,
+          51,
+          750
+        ],
+        "approachWireENH": [
+          464,
+          321,
+          0
+        ],
+        "return": "same approved surveyed route in reverse; no teleport",
+        "leaf": {
+          "id": "annex-house-25-door-4",
+          "assetId": "uw.sky.dwelling.25.door-4",
+          "closed": {
+            "position": [
+              144.6346165127508,
+              49.99999993741796,
+              750
+            ],
+            "rotation": [
+              0,
+              0,
+              -0.9999999999999969,
+              -7.895718472910788e-8
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "openYawWorldRadians": -1.5707964847092661,
+          "source": {
+            "bytes": 437,
+            "path": "assets-source/world-v4/sky/three-source-v1/house-25/door-4.json",
+            "sha256": "d541841295584140816ab88ad57842c1b1f9891b6e24700008b03156b2e38f4d",
+            "uri": "assets-source/world-v4/sky/three-source-v1/house-25/door-4.json"
+          },
+          "visualSha256": "8a822694e47b3e119d9b5590f27595034db44ee0728b758dc744c956b17c1a8b",
+          "dynamicProviderReady": false,
+          "enabled": false
+        },
+        "occupancyConservativeBoxENH": {
+          "min": [
+            143.36592404122257,
+            48.73130746588973,
+            750
+          ],
+          "max": [
+            145.90330898427902,
+            51.268692408946194,
+            752.6279816627502
+          ],
+          "meaning": "union bound for every leaf angle; host expands for body and checks actual sweep, not a new collision wall"
+        },
+        "roomsSource": "assets-source/world-v4/review-d-r5/housing/house-25/support.json",
+        "roomPortals": [
+          {
+            "level": 0,
+            "opening": 0,
+            "kind": "Doorway",
+            "rooms": [
+              1,
+              0
+            ],
+            "leaf": null,
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 1,
+            "kind": "Door",
+            "rooms": [
+              1,
+              2
+            ],
+            "leaf": "annex-house-25-door-0",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 2,
+            "kind": "Doorway",
+            "rooms": [
+              1,
+              3
+            ],
+            "leaf": null,
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 3,
+            "kind": "Door",
+            "rooms": [
+              3,
+              6
+            ],
+            "leaf": "annex-house-25-door-1",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 4,
+            "kind": "Door",
+            "rooms": [
+              4,
+              5
+            ],
+            "leaf": "annex-house-25-door-2",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 5,
+            "kind": "Door",
+            "rooms": [
+              5,
+              6
+            ],
+            "leaf": "annex-house-25-door-3",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 6,
+            "kind": "Entrance",
+            "rooms": [
+              null,
+              1
+            ],
+            "leaf": "annex-house-25-door-4",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 7,
+            "kind": "Window",
+            "rooms": [
+              null,
+              1
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 8,
+            "kind": "Window",
+            "rooms": [
+              null,
+              1
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 9,
+            "kind": "Window",
+            "rooms": [
+              null,
+              2
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 10,
+            "kind": "Window",
+            "rooms": [
+              4,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 11,
+            "kind": "Window",
+            "rooms": [
+              6,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 12,
+            "kind": "Window",
+            "rooms": [
+              6,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 13,
+            "kind": "Window",
+            "rooms": [
+              null,
+              1
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 14,
+            "kind": "Window",
+            "rooms": [
+              null,
+              0
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 15,
+            "kind": "Window",
+            "rooms": [
+              null,
+              4
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 16,
+            "kind": "Window",
+            "rooms": [
+              2,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 17,
+            "kind": "Window",
+            "rooms": [
+              2,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 18,
+            "kind": "Window",
+            "rooms": [
+              3,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 19,
+            "kind": "Window",
+            "rooms": [
+              6,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 0,
+            "kind": "Doorway",
+            "rooms": [
+              7,
+              8
+            ],
+            "leaf": null,
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 1,
+            "kind": "Door",
+            "rooms": [
+              8,
+              9
+            ],
+            "leaf": "annex-house-25-door-5",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 2,
+            "kind": "Door",
+            "rooms": [
+              8,
+              10
+            ],
+            "leaf": "annex-house-25-door-6",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 3,
+            "kind": "Door",
+            "rooms": [
+              8,
+              11
+            ],
+            "leaf": "annex-house-25-door-7",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 4,
+            "kind": "Door",
+            "rooms": [
+              8,
+              12
+            ],
+            "leaf": "annex-house-25-door-8",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 5,
+            "kind": "Door",
+            "rooms": [
+              8,
+              13
+            ],
+            "leaf": "annex-house-25-door-9",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 6,
+            "kind": "Door",
+            "rooms": [
+              14,
+              8
+            ],
+            "leaf": "annex-house-25-door-10",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 7,
+            "kind": "Door",
+            "rooms": [
+              8,
+              15
+            ],
+            "leaf": "annex-house-25-door-11",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 8,
+            "kind": "Window",
+            "rooms": [
+              null,
+              14
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 9,
+            "kind": "Window",
+            "rooms": [
+              null,
+              8
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 10,
+            "kind": "Window",
+            "rooms": [
+              null,
+              9
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 11,
+            "kind": "Window",
+            "rooms": [
+              15,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 12,
+            "kind": "Window",
+            "rooms": [
+              8,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 13,
+            "kind": "Window",
+            "rooms": [
+              13,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 14,
+            "kind": "Window",
+            "rooms": [
+              null,
+              14
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 15,
+            "kind": "Window",
+            "rooms": [
+              null,
+              7
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 16,
+            "kind": "Window",
+            "rooms": [
+              null,
+              15
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 17,
+            "kind": "Window",
+            "rooms": [
+              9,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 18,
+            "kind": "Window",
+            "rooms": [
+              10,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 19,
+            "kind": "Window",
+            "rooms": [
+              11,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 20,
+            "kind": "Window",
+            "rooms": [
+              12,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 21,
+            "kind": "Window",
+            "rooms": [
+              13,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          }
+        ],
+        "closedDefault": true,
+        "mountAllowed": false
+      },
+      {
+        "id": "annex-house-89",
+        "domain": "sky",
+        "frame": "legacy-sky",
+        "fromRoom": "exterior",
+        "toRoom": "annex-house-89/floor:0/room:3",
+        "layer": "floor:0",
+        "jambWorldENH": [
+          [
+            176.59595562817188,
+            49.999996889561366,
+            750
+          ],
+          [
+            175.404056753099,
+            49.99999688956136,
+            750
+          ]
+        ],
+        "thresholdENH": [
+          176,
+          50,
+          750
+        ],
+        "approachENH": [
+          176,
+          51,
+          750
+        ],
+        "approachWireENH": [
+          496,
+          321,
+          0
+        ],
+        "return": "same approved surveyed route in reverse; no teleport",
+        "leaf": {
+          "id": "annex-house-89-door-2",
+          "assetId": "uw.sky.dwelling.89.door-2",
+          "closed": {
+            "position": [
+              175.40805458384258,
+              49.99999703516546,
+              750
+            ],
+            "rotation": [
+              0,
+              0,
+              4.331728925554976e-7,
+              0.9999999999999062
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          },
+          "openYawWorldRadians": -1.5707954604491114,
+          "source": {
+            "bytes": 437,
+            "path": "assets-source/world-v4/sky/three-source-v1/house-89/door-2.json",
+            "sha256": "bf90e6ad546d2158332e5b5c51ffceb10f7a9347e58fed634684005afc5de698",
+            "uri": "assets-source/world-v4/sky/three-source-v1/house-89/door-2.json"
+          },
+          "visualSha256": "c2128c14c70b35d1d4572af379368c08c90d43da93aa11fcf38d5ce6f097bdc8",
+          "dynamicProviderReady": false,
+          "enabled": false
+        },
+        "occupancyConservativeBoxENH": {
+          "min": [
+            174.2253677835046,
+            48.81731023482747,
+            750
+          ],
+          "max": [
+            176.59074138418057,
+            51.18268383550345,
+            752.1900000572205
+          ],
+          "meaning": "union bound for every leaf angle; host expands for body and checks actual sweep, not a new collision wall"
+        },
+        "roomsSource": "assets-source/world-v4/review-d-r5/housing/house-89/support.json",
+        "roomPortals": [
+          {
+            "level": 0,
+            "opening": 0,
+            "kind": "Doorway",
+            "rooms": [
+              0,
+              3
+            ],
+            "leaf": null,
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 1,
+            "kind": "Door",
+            "rooms": [
+              1,
+              2
+            ],
+            "leaf": "annex-house-89-door-0",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 2,
+            "kind": "Door",
+            "rooms": [
+              2,
+              3
+            ],
+            "leaf": "annex-house-89-door-1",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 3,
+            "kind": "Entrance",
+            "rooms": [
+              null,
+              3
+            ],
+            "leaf": "annex-house-89-door-2",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 4,
+            "kind": "Window",
+            "rooms": [
+              null,
+              1
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 5,
+            "kind": "Window",
+            "rooms": [
+              null,
+              3
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 6,
+            "kind": "Window",
+            "rooms": [
+              0,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 7,
+            "kind": "Window",
+            "rooms": [
+              3,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 8,
+            "kind": "Window",
+            "rooms": [
+              null,
+              1
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 9,
+            "kind": "Window",
+            "rooms": [
+              null,
+              2
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 10,
+            "kind": "Window",
+            "rooms": [
+              null,
+              2
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 11,
+            "kind": "Window",
+            "rooms": [
+              null,
+              2
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 12,
+            "kind": "Window",
+            "rooms": [
+              3,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 13,
+            "kind": "Window",
+            "rooms": [
+              3,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 14,
+            "kind": "Window",
+            "rooms": [
+              3,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 0,
+            "opening": 15,
+            "kind": "Window",
+            "rooms": [
+              3,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 0,
+            "kind": "Doorway",
+            "rooms": [
+              5,
+              4
+            ],
+            "leaf": null,
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 1,
+            "kind": "Door",
+            "rooms": [
+              5,
+              6
+            ],
+            "leaf": "annex-house-89-door-3",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 2,
+            "kind": "Door",
+            "rooms": [
+              6,
+              8
+            ],
+            "leaf": "annex-house-89-door-4",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 3,
+            "kind": "Door",
+            "rooms": [
+              7,
+              8
+            ],
+            "leaf": "annex-house-89-door-5",
+            "travelGeometryOnly": true,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 4,
+            "kind": "Window",
+            "rooms": [
+              null,
+              5
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 5,
+            "kind": "Window",
+            "rooms": [
+              null,
+              6
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 6,
+            "kind": "Window",
+            "rooms": [
+              null,
+              6
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 7,
+            "kind": "Window",
+            "rooms": [
+              4,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 8,
+            "kind": "Window",
+            "rooms": [
+              8,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 9,
+            "kind": "Window",
+            "rooms": [
+              null,
+              5
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 10,
+            "kind": "Window",
+            "rooms": [
+              null,
+              5
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 11,
+            "kind": "Window",
+            "rooms": [
+              null,
+              5
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 12,
+            "kind": "Window",
+            "rooms": [
+              null,
+              5
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 13,
+            "kind": "Window",
+            "rooms": [
+              6,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 14,
+            "kind": "Window",
+            "rooms": [
+              8,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 15,
+            "kind": "Window",
+            "rooms": [
+              8,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          },
+          {
+            "level": 1,
+            "opening": 16,
+            "kind": "Window",
+            "rooms": [
+              8,
+              null
+            ],
+            "leaf": null,
+            "travelGeometryOnly": false,
+            "enabled": false
+          }
+        ],
+        "closedDefault": true,
+        "mountAllowed": false
+      }
+    ],
+    "closedFrontier": {
+      "policy": "permit only actual selected footprint with ready S and approved portal; all other endpoints closed; do not infer permission from AABB",
+      "requiredActualHostGuard": true,
+      "oldWholeCityReplacementApproved": false
+    },
+    "compiler": {
+      "AB": "1d424274238e7630531b0fc7ecc82af69378640e",
+      "chunks": 8,
+      "placements": 174,
+      "uniqueAssets": 45,
+      "digest": "be00d761d0f46f0459c511247aea221bb24fd9931dcfea63164977289da017b1",
+      "selectionDigest": "bb2fc321e7f713b58204ba24e98aac913c19e0e1a3acffe36b6ce73482d91eaa",
+      "mountAllowed": false
+    }
+  },
+  "station": {
+    "originalDock": {
+      "east": 256,
+      "north": 295.2,
+      "height": 0,
+      "yaw": 3.141592653589793
+    },
+    "originalDockWire": {
+      "east": 256,
+      "north": 295.2,
+      "height": 8
+    },
+    "lowerRingJoin": {
+      "east": 256,
+      "north": 294,
+      "height": -6,
+      "yaw": 0
+    },
+    "lowerRingJoinWire": {
+      "east": 256,
+      "north": 294,
+      "height": 2
+    },
+    "originalElevatorRequired": true,
+    "oldRingRoute": "d10-original-entry-chain.test.ts (south lift entry; west arc)",
+    "canonicalJoint": {
+      "from": "canonical-lower-ring",
+      "to": "r4-lower-approach",
+      "closedDefault": true,
+      "atomicReplacementRequired": true,
+      "authority": null,
+      "requireOccupancyClear": true,
+      "return": "same physical route",
+      "pressureInterlock": "unbound; require authoritative pressure + swept occupancy clear before motion; no pressure simulation",
+      "openSequence": [
+        "df2-joint-left",
+        "df2-joint-right"
+      ],
+      "closeSequence": [
+        "df2-joint-right",
+        "df2-joint-left"
+      ],
+      "routeENH": [
+        [
+          256,
+          294,
+          -6
+        ],
+        [
+          256,
+          296,
+          -6
+        ],
+        [
+          256,
+          298,
+          -6
+        ],
+        [
+          256,
+          320,
+          -6
+        ],
+        [
+          256,
+          364,
+          -6
+        ],
+        [
+          256,
+          371,
+          -6
+        ],
+        [
+          256,
+          387,
+          -6
+        ],
+        [
+          256,
+          404,
+          -6
+        ],
+        [
+          256,
+          409,
+          -6
+        ],
+        [
+          256,
+          422,
+          -6
+        ]
+      ],
+      "placements": [
+        {
+          "id": "df2-joint-frame",
+          "asset": "frame",
+          "position": [
+            256,
+            296,
+            -6
+          ],
+          "yaw": 0
+        },
+        {
+          "id": "df2-joint-left",
+          "asset": "left",
+          "position": [
+            255.1,
+            296.42,
+            -6
+          ],
+          "closedYaw": 0,
+          "openYaw": 1.5707963267948966
+        },
+        {
+          "id": "df2-joint-right",
+          "asset": "right",
+          "position": [
+            256.9,
+            296.42,
+            -6
+          ],
+          "closedYaw": 3.141592653589793,
+          "openYaw": 1.5707963267948966
+        },
+        {
+          "id": "d07-joint-hinge-mount",
+          "asset": "mount",
+          "position": [
+            256,
+            296,
+            -6
+          ],
+          "yaw": 0
+        }
+      ],
+      "defaultSelection": "original sealed wall + cap",
+      "source": "assets-source/world-v4/review-d6-pre/d07-canonical-joint-v2.json"
+    },
+    "pressureVestibule": {
+      "inner": [
+        "outfit-airlock-left",
+        "outfit-airlock-right"
+      ],
+      "outer": [
+        "dock-outer-airlock-left",
+        "dock-outer-airlock-right"
+      ],
+      "leaves": [
+        {
+          "closedENH": [
+            65.24,
+            -0.93,
+            -6
+          ],
+          "id": "outfit-airlock-left",
+          "motion": "slide sideways into frame pocket; actuator authority unbound",
+          "openENH": [
+            65.24,
+            -3.02,
+            -6
+          ],
+          "closedAssemblyENH": [
+            256.93,
+            409.24,
+            -6
+          ],
+          "openAssemblyENH": [
+            259.02,
+            409.24,
+            -6
+          ]
+        },
+        {
+          "closedENH": [
+            65.24,
+            0.93,
+            -6
+          ],
+          "id": "outfit-airlock-right",
+          "motion": "slide sideways into frame pocket; actuator authority unbound",
+          "openENH": [
+            65.24,
+            3.02,
+            -6
+          ],
+          "closedAssemblyENH": [
+            255.07,
+            409.24,
+            -6
+          ],
+          "openAssemblyENH": [
+            252.98,
+            409.24,
+            -6
+          ]
+        },
+        {
+          "closedENH": [
+            75.34,
+            -0.93,
+            -6
+          ],
+          "id": "dock-outer-airlock-left",
+          "motion": "slide sideways outside outer frame; independent interlock unbound",
+          "openENH": [
+            75.34,
+            -3.02,
+            -6
+          ],
+          "closedAssemblyENH": [
+            256.93,
+            419.34000000000003,
+            -6
+          ],
+          "openAssemblyENH": [
+            259.02,
+            419.34000000000003,
+            -6
+          ]
+        },
+        {
+          "closedENH": [
+            75.34,
+            0.93,
+            -6
+          ],
+          "id": "dock-outer-airlock-right",
+          "motion": "slide sideways outside outer frame; independent interlock unbound",
+          "openENH": [
+            75.34,
+            3.02,
+            -6
+          ],
+          "closedAssemblyENH": [
+            255.07,
+            419.34000000000003,
+            -6
+          ],
+          "openAssemblyENH": [
+            252.98,
+            419.34000000000003,
+            -6
+          ]
+        }
+      ],
+      "chamberWaitENH": [
+        256,
+        414.29,
+        -6
+      ],
+      "default": "both closed",
+      "sequence": [
+        "verify selected V/S + current room/frame/clock/generation",
+        "authorize actor and occupancy-clear swept volume",
+        "close and confirm other pair",
+        "confirm pressure readback",
+        "open requested pair and verify both leaf transforms + S",
+        "traverse physical path",
+        "close and verify before other side",
+        "on stale/failure deny motion and retain last accepted state; never close onto occupant"
+      ],
+      "forbidden": [
+        "both-open",
+        "client pressure value",
+        "teleport through unprepared target",
+        "remove old wall without approved atomic variant"
+      ],
+      "authority": null
+    },
+    "expeditionHatch": {
+      "approachAssemblyENH": [
+        274,
+        434.12,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "closedPoseLocal": {
+        "position": [
+          92.63000005722046,
+          -17.149999976158142,
+          -6
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "from": "port-common",
+      "id": "hatch-expedition",
+      "insideAssemblyENH": [
+        274,
+        437.6,
+        -6
+      ],
+      "insideLocalENH": [
+        93.6,
+        -18,
+        -6
+      ],
+      "leafPlacementId": "port-expedition-cabin-17",
+      "openPoseLocalOfflineOnly": {
+        "position": [
+          92.63000005722046,
+          -17.149999976158142,
+          -6
+        ],
+        "rotation": [
+          0,
+          -1,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "physicalApproachLocalENH": [
+        90.12,
+        -18,
+        -6
+      ],
+      "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+      "return": "reverse same surveyed route",
+      "to": "habitat-expedition",
+      "closedAssemblyPose": {
+        "position": [
+          273.14999997615814,
+          436.63000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "openAssemblyPoseCandidate": {
+        "position": [
+          273.14999997615814,
+          436.63000005722046,
+          -6
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865475,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "routeENH": [
+        [
+          256,
+          422,
+          -6
+        ],
+        [
+          274,
+          422,
+          -6
+        ],
+        [
+          274,
+          434.12,
+          -6
+        ],
+        [
+          274,
+          437.6,
+          -6
+        ],
+        [
+          274,
+          448.05,
+          -6
+        ],
+        [
+          274.92,
+          448.05,
+          -6
+        ],
+        [
+          274.92,
+          448.53,
+          -6
+        ]
+      ]
+    },
+    "blockedNeighborGroups": [
+      "cargo-sorting",
+      "engine-reserve",
+      "exterior-escort",
+      "exterior-expedition",
+      "exterior-interceptor",
+      "exterior-transport-engineering",
+      "repair-tools",
+      "stair--6"
+    ],
+    "coreGroups": [
+      "sealed-canonical-approach",
+      "deck--6",
+      "expedition-outfit",
+      "expedition-outfit-airlock",
+      "port-common"
+    ],
+    "sealedTremor": true,
+    "otherPortals": [
+      {
+        "approachAssemblyENH": [
+          202,
+          434.12,
+          -6
+        ],
+        "authority": null,
+        "closedDefault": true,
+        "closedPoseLocal": {
+          "position": [
+            92.63000005722046,
+            54.85000002384186,
+            -6
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "enabled": false,
+        "from": "port-common",
+        "id": "hatch-interceptor",
+        "insideAssemblyENH": [
+          202,
+          437.6,
+          -6
+        ],
+        "insideLocalENH": [
+          93.6,
+          54,
+          -6
+        ],
+        "leafPlacementId": "port-interceptor-cabin-17",
+        "openPoseLocalOfflineOnly": {
+          "position": [
+            92.63000005722046,
+            54.85000002384186,
+            -6
+          ],
+          "rotation": [
+            0,
+            -1,
+            0,
+            6.123233995736766e-17
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "physicalApproachLocalENH": [
+          90.11999999999999,
+          54,
+          -6
+        ],
+        "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+        "return": "reverse same surveyed route",
+        "to": "habitat-interceptor"
+      },
+      {
+        "approachAssemblyENH": [
+          238,
+          434.12,
+          -6
+        ],
+        "authority": null,
+        "closedDefault": true,
+        "closedPoseLocal": {
+          "position": [
+            92.63000005722046,
+            18.850000023841858,
+            -6
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "enabled": false,
+        "from": "port-common",
+        "id": "hatch-escort",
+        "insideAssemblyENH": [
+          238,
+          437.6,
+          -6
+        ],
+        "insideLocalENH": [
+          93.6,
+          18,
+          -6
+        ],
+        "leafPlacementId": "port-escort-cabin-17",
+        "openPoseLocalOfflineOnly": {
+          "position": [
+            92.63000005722046,
+            18.850000023841858,
+            -6
+          ],
+          "rotation": [
+            0,
+            -1,
+            0,
+            6.123233995736766e-17
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "physicalApproachLocalENH": [
+          90.12,
+          18,
+          -6
+        ],
+        "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+        "return": "reverse same surveyed route",
+        "to": "habitat-escort"
+      },
+      {
+        "approachAssemblyENH": [
+          310,
+          434.12,
+          -6
+        ],
+        "authority": null,
+        "closedDefault": true,
+        "closedPoseLocal": {
+          "position": [
+            92.63000005722046,
+            -53.14999997615814,
+            -6
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "enabled": false,
+        "from": "port-common",
+        "id": "hatch-transport-engineering",
+        "insideAssemblyENH": [
+          310,
+          437.6,
+          -6
+        ],
+        "insideLocalENH": [
+          93.60000000000001,
+          -54,
+          -6
+        ],
+        "leafPlacementId": "port-transport-engineering-cabin-17",
+        "openPoseLocalOfflineOnly": {
+          "position": [
+            92.63000005722046,
+            -53.14999997615814,
+            -6
+          ],
+          "rotation": [
+            0,
+            -1,
+            0,
+            6.123233995736766e-17
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "physicalApproachLocalENH": [
+          90.12,
+          -54,
+          -6
+        ],
+        "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+        "return": "reverse same surveyed route",
+        "to": "habitat-transport-engineering"
+      },
+      {
+        "approachAssemblyENH": [
+          251.7,
+          334,
+          -6
+        ],
+        "approachLocalENH": [
+          -10,
+          4.3,
+          -6
+        ],
+        "authority": null,
+        "closedDefault": true,
+        "enabled": false,
+        "from": "deck--6",
+        "id": "room-cargo-sorting",
+        "insideAssemblyENH": [
+          241.05,
+          334,
+          -6
+        ],
+        "insideLocalENH": [
+          -10,
+          14.95,
+          -6
+        ],
+        "leafPlacementIds": [
+          "cargo-sorting-15"
+        ],
+        "openPoseLocalOfflineOnly": {
+          "cargo-sorting-15": {
+            "position": [
+              -11.2,
+              5.35,
+              -6
+            ],
+            "rotation": [
+              0,
+              -0.7071067811865476,
+              0,
+              0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "to": "cargo-sorting"
+      },
+      {
+        "approachAssemblyENH": [
+          251.7,
+          354,
+          -6
+        ],
+        "approachLocalENH": [
+          10,
+          4.3,
+          -6
+        ],
+        "authority": null,
+        "closedDefault": true,
+        "enabled": false,
+        "from": "deck--6",
+        "id": "room-repair-tools",
+        "insideAssemblyENH": [
+          241.05,
+          354,
+          -6
+        ],
+        "insideLocalENH": [
+          10,
+          14.95,
+          -6
+        ],
+        "leafPlacementIds": [
+          "repair-tools-15"
+        ],
+        "openPoseLocalOfflineOnly": {
+          "repair-tools-15": {
+            "position": [
+              8.8,
+              5.35,
+              -6
+            ],
+            "rotation": [
+              0,
+              -0.7071067811865476,
+              0,
+              0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "to": "repair-tools"
+      },
+      {
+        "approachAssemblyENH": [
+          260.3,
+          334,
+          -6
+        ],
+        "approachLocalENH": [
+          -10,
+          -4.3,
+          -6
+        ],
+        "authority": null,
+        "closedDefault": true,
+        "enabled": false,
+        "from": "deck--6",
+        "id": "room-engine-reserve",
+        "insideAssemblyENH": [
+          270.95,
+          334,
+          -6
+        ],
+        "insideLocalENH": [
+          -10.000000000000002,
+          -14.95,
+          -6
+        ],
+        "leafPlacementIds": [
+          "engine-reserve-15"
+        ],
+        "openPoseLocalOfflineOnly": {
+          "engine-reserve-15": {
+            "position": [
+              -8.8,
+              -5.35,
+              -6
+            ],
+            "rotation": [
+              0,
+              0.7071067811865476,
+              0,
+              0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "to": "engine-reserve"
+      },
+      {
+        "approachAssemblyENH": [
+          260.3,
+          354,
+          -6
+        ],
+        "approachLocalENH": [
+          10,
+          -4.3,
+          -6
+        ],
+        "authority": null,
+        "closedDefault": true,
+        "enabled": false,
+        "from": "deck--6",
+        "id": "room-expedition-outfit",
+        "insideAssemblyENH": [
+          270.95,
+          354,
+          -6
+        ],
+        "insideLocalENH": [
+          9.999999999999998,
+          -14.95,
+          -6
+        ],
+        "leafPlacementIds": [
+          "expedition-outfit-15"
+        ],
+        "openPoseLocalOfflineOnly": {
+          "expedition-outfit-15": {
+            "position": [
+              11.2,
+              -5.35,
+              -6
+            ],
+            "rotation": [
+              0,
+              0.7071067811865476,
+              0,
+              0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "to": "expedition-outfit"
+      },
+      {
+        "approachAssemblyENH": [
+          251.7,
+          334,
+          0
+        ],
+        "approachLocalENH": [
+          -10,
+          4.3,
+          0
+        ],
+        "authority": null,
+        "closedDefault": true,
+        "enabled": false,
+        "from": "deck-+0",
+        "id": "room-bunk-reserve",
+        "insideAssemblyENH": [
+          241.05,
+          334,
+          0
+        ],
+        "insideLocalENH": [
+          -10,
+          14.95,
+          0
+        ],
+        "leafPlacementIds": [
+          "bunk-reserve-15"
+        ],
+        "openPoseLocalOfflineOnly": {
+          "bunk-reserve-15": {
+            "position": [
+              -11.2,
+              5.35,
+              0
+            ],
+            "rotation": [
+              0,
+              -0.7071067811865476,
+              0,
+              0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "to": "bunk-reserve"
+      },
+      {
+        "approachAssemblyENH": [
+          251.7,
+          354,
+          0
+        ],
+        "approachLocalENH": [
+          10,
+          4.3,
+          0
+        ],
+        "authority": null,
+        "closedDefault": true,
+        "enabled": false,
+        "from": "deck-+0",
+        "id": "room-galley-supply",
+        "insideAssemblyENH": [
+          241.05,
+          354,
+          0
+        ],
+        "insideLocalENH": [
+          10,
+          14.95,
+          0
+        ],
+        "leafPlacementIds": [
+          "galley-supply-15"
+        ],
+        "openPoseLocalOfflineOnly": {
+          "galley-supply-15": {
+            "position": [
+              8.8,
+              5.35,
+              0
+            ],
+            "rotation": [
+              0,
+              -0.7071067811865476,
+              0,
+              0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "to": "galley-supply"
+      },
+      {
+        "approachAssemblyENH": [
+          260.3,
+          334,
+          0
+        ],
+        "approachLocalENH": [
+          -10,
+          -4.3,
+          0
+        ],
+        "authority": null,
+        "closedDefault": true,
+        "enabled": false,
+        "from": "deck-+0",
+        "id": "room-medical-reserve",
+        "insideAssemblyENH": [
+          270.95,
+          333.2,
+          0
+        ],
+        "insideLocalENH": [
+          -10.8,
+          -14.95,
+          0
+        ],
+        "leafPlacementIds": [
+          "medical-reserve-14"
+        ],
+        "openPoseLocalOfflineOnly": {
+          "medical-reserve-14": {
+            "position": [
+              -8.8,
+              -5.35,
+              0
+            ],
+            "rotation": [
+              0,
+              0.7071067811865476,
+              0,
+              0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "to": "medical-reserve"
+      },
+      {
+        "approachAssemblyENH": [
+          260.3,
+          354,
+          0
+        ],
+        "approachLocalENH": [
+          10,
+          -4.3,
+          0
+        ],
+        "authority": null,
+        "closedDefault": true,
+        "enabled": false,
+        "from": "deck-+0",
+        "id": "room-hydro-samples",
+        "insideAssemblyENH": [
+          270.95,
+          353.2,
+          0
+        ],
+        "insideLocalENH": [
+          9.2,
+          -14.95,
+          0
+        ],
+        "leafPlacementIds": [
+          "hydro-samples-14"
+        ],
+        "openPoseLocalOfflineOnly": {
+          "hydro-samples-14": {
+            "position": [
+              11.2,
+              -5.35,
+              0
+            ],
+            "rotation": [
+              0,
+              0.7071067811865476,
+              0,
+              0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "to": "hydro-samples"
+      },
+      {
+        "approachAssemblyENH": [
+          251.7,
+          334,
+          6
+        ],
+        "approachLocalENH": [
+          -10,
+          4.3,
+          6
+        ],
+        "authority": null,
+        "closedDefault": true,
+        "enabled": false,
+        "from": "deck-+6",
+        "id": "room-nav-backup",
+        "insideAssemblyENH": [
+          241.05,
+          334.8,
+          6
+        ],
+        "insideLocalENH": [
+          -9.2,
+          14.95,
+          6
+        ],
+        "leafPlacementIds": [
+          "nav-backup-14"
+        ],
+        "openPoseLocalOfflineOnly": {
+          "nav-backup-14": {
+            "position": [
+              -11.2,
+              5.35,
+              6
+            ],
+            "rotation": [
+              0,
+              -0.7071067811865476,
+              0,
+              0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "to": "nav-backup"
+      },
+      {
+        "approachAssemblyENH": [
+          251.7,
+          354,
+          6
+        ],
+        "approachLocalENH": [
+          10,
+          4.3,
+          6
+        ],
+        "authority": null,
+        "closedDefault": true,
+        "enabled": false,
+        "from": "deck-+6",
+        "id": "room-charts-archive",
+        "insideAssemblyENH": [
+          241.05,
+          354.8,
+          6
+        ],
+        "insideLocalENH": [
+          10.8,
+          14.95,
+          6
+        ],
+        "leafPlacementIds": [
+          "charts-archive-14"
+        ],
+        "openPoseLocalOfflineOnly": {
+          "charts-archive-14": {
+            "position": [
+              8.8,
+              5.35,
+              6
+            ],
+            "rotation": [
+              0,
+              -0.7071067811865476,
+              0,
+              0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "to": "charts-archive"
+      },
+      {
+        "approachAssemblyENH": [
+          260.3,
+          334,
+          6
+        ],
+        "approachLocalENH": [
+          -10,
+          -4.3,
+          6
+        ],
+        "authority": null,
+        "closedDefault": true,
+        "enabled": false,
+        "from": "deck-+6",
+        "id": "room-comms-backup",
+        "insideAssemblyENH": [
+          270.95,
+          334,
+          6
+        ],
+        "insideLocalENH": [
+          -10.000000000000002,
+          -14.95,
+          6
+        ],
+        "leafPlacementIds": [
+          "comms-backup-15"
+        ],
+        "openPoseLocalOfflineOnly": {
+          "comms-backup-15": {
+            "position": [
+              -8.8,
+              -5.35,
+              6
+            ],
+            "rotation": [
+              0,
+              0.7071067811865476,
+              0,
+              0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "to": "comms-backup"
+      },
+      {
+        "approachAssemblyENH": [
+          260.3,
+          354,
+          6
+        ],
+        "approachLocalENH": [
+          10,
+          -4.3,
+          6
+        ],
+        "authority": null,
+        "closedDefault": true,
+        "enabled": false,
+        "from": "deck-+6",
+        "id": "room-observation-lab",
+        "insideAssemblyENH": [
+          270.95,
+          353.2,
+          6
+        ],
+        "insideLocalENH": [
+          9.2,
+          -14.95,
+          6
+        ],
+        "leafPlacementIds": [
+          "observation-lab-14"
+        ],
+        "openPoseLocalOfflineOnly": {
+          "observation-lab-14": {
+            "position": [
+              11.2,
+              -5.35,
+              6
+            ],
+            "rotation": [
+              0,
+              0.7071067811865476,
+              0,
+              0.7071067811865476
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "to": "observation-lab"
+      },
+      {
+        "authority": null,
+        "closedDefault": true,
+        "enabled": false,
+        "endpoint": {
+          "id": "canonical",
+          "newCapWorldENH": [
+            256,
+            296.8,
+            -6
+          ],
+          "oldSealedWallWorldENH": [
+            256,
+            296,
+            -6
+          ],
+          "status": "sealed; old bulkhead and support untouched, replacement requires approval"
+        },
+        "id": "sealed-canonical",
+        "traversalEdge": false,
+        "variantOnly": {
+          "from": "canonical-lower-ring",
+          "to": "r4-lower-approach",
+          "closedDefault": true,
+          "atomicReplacementRequired": true,
+          "authority": null,
+          "requireOccupancyClear": true,
+          "return": "same physical route",
+          "pressureInterlock": "unbound; require authoritative pressure + swept occupancy clear before motion; no pressure simulation",
+          "openSequence": [
+            "df2-joint-left",
+            "df2-joint-right"
+          ],
+          "closeSequence": [
+            "df2-joint-right",
+            "df2-joint-left"
+          ],
+          "leafPlacementIds": [
+            "df2-joint-left",
+            "df2-joint-right"
+          ],
+          "enabled": false
+        }
+      },
+      {
+        "authority": null,
+        "closedDefault": true,
+        "enabled": false,
+        "endpoint": {
+          "id": "tremor",
+          "newCapWorldENH": [
+            393,
+            310,
+            0
+          ],
+          "originalInnerAirlockWorldENH": [
+            406.5,
+            310,
+            0
+          ],
+          "originalVisibleWestWallWorldENH": [
+            399.125,
+            310,
+            0
+          ],
+          "status": "sealed, no original brush/geometry removal; existing source airlock remains separate"
+        },
+        "id": "sealed-tremor",
+        "traversalEdge": false
+      }
+    ],
+    "returnPolicy": "reverse same physical airlock and canonical route, original lower→middle lift and original S1; actual AB authority required"
+  }
+}

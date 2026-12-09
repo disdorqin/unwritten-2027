@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 12,
+  "primitivesAfter": 3,
+  "triangles": 1104,
+  "bytes": 171504,
+  "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+  "boundsRender": [
+    [
+      9.447999954223633,
+      0.0,
+      -38.551998138427734
+    ],
+    [
+      38.551998138427734,
+      8.5,
+      -9.447999954223633
+    ]
+  ],
+  "scene": "r3-palace-east-treasury",
+  "region": "pillars",
+  "dependencyHash": "a6ee713816f037a9ad30ffe5eb3259ed74514675eefd6954413a8fe3c8537b56",
+  "uri": "/models/world-v4/underground/r5-hlod/r3-palace-east-treasury/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r3-palace-east-treasury.native.000",
+    "uw.c.native-fusion.r3-palace-east-treasury.native.001",
+    "uw.c.native-fusion.r3-palace-east-treasury.native.002",
+    "uw.c.native-fusion.r3-palace-east-treasury.native.003"
+  ],
+  "candidateOnly": true,
+  "scope": "exact static structural alternative; no UV2 or authority",
+  "collision": "independent original S remains selected"
+}

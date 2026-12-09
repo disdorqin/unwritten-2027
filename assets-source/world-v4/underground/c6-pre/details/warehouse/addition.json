@@ -1,0 +1,230 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "group": "mine",
+  "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+  "sourcePack": "r3-mine-west-warehouse",
+  "detailPack": "c6-detail-warehouse",
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c6-detail-warehouse.shell.cargo-crates",
+      "owner": "C",
+      "revision": "51631a99e731d5fb",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c6-detail-warehouse/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/cargo-crates-lod0-51631a99e731.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/cargo-crates-lod1-d2de093530f3.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            5.925,
+            19.5525,
+            0.375
+          ],
+          "max": [
+            42.075,
+            28.41,
+            2.665
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/cargo-crates.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c6-detail-warehouse.shell.rack-shelves",
+      "owner": "C",
+      "revision": "b5f4d905f4592e03",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c6-detail-warehouse/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-shelves-lod0-b5f4d905f459.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-shelves-lod0-b5f4d905f459.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            5.25,
+            19.45,
+            0.26
+          ],
+          "max": [
+            42.75,
+            28.55,
+            2.16
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-shelves.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c6-detail-warehouse.shell.rack-uprights",
+      "owner": "C",
+      "revision": "71835138f5e6c31e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c6-detail-warehouse/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-uprights-lod0-71835138f5e6.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-uprights-lod0-71835138f5e6.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            5.34,
+            19.46,
+            0.0
+          ],
+          "max": [
+            42.66,
+            28.54,
+            2.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c6-detail-warehouse/rack-uprights.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.connected.c6-detail-warehouse.uw.c.native-fusion.c6-detail-warehouse.shell.cargo-crates.i00",
+      "assetId": "uw.c.native-fusion.c6-detail-warehouse.shell.cargo-crates",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+      "transform": {
+        "position": [
+          -192,
+          -13.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.connected.c6-detail-warehouse.uw.c.native-fusion.c6-detail-warehouse.shell.rack-shelves.i00",
+      "assetId": "uw.c.native-fusion.c6-detail-warehouse.shell.rack-shelves",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+      "transform": {
+        "position": [
+          -192,
+          -13.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.connected.c6-detail-warehouse.uw.c.native-fusion.c6-detail-warehouse.shell.rack-uprights.i00",
+      "assetId": "uw.c.native-fusion.c6-detail-warehouse.shell.rack-uprights",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+      "transform": {
+        "position": [
+          -192,
+          -13.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "localProof": {
+    "pathSamples": 2228,
+    "rayAudit": {
+      "rays": 16530,
+      "byType": {
+        "support": 3306,
+        "headroom": 3306,
+        "sweep": 9918
+      },
+      "failed": 0
+    },
+    "stairRays": 0,
+    "oldGateUnchanged": true,
+    "allOriginalRoutesUnchanged": true,
+    "withinOriginalBounds": true
+  },
+  "authority": "unbound"
+}

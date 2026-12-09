@@ -1,0 +1,48 @@
+{
+  "sourceRevision": "53992122f72afcbb0922f275f969bb5f4e229fbf",
+  "sourceObjects": 282,
+  "duplicatesRemoved": 8,
+  "flatEntryPiersOmitted": 2,
+  "materialGroups": 6,
+  "records": [
+    {
+      "id": "conservatory-body",
+      "uri": "/models/world-v4/sky/ecology-v1/conservatory-body.glb",
+      "boundsENH": {
+        "min": [
+          -24.261886596679688,
+          -16.302400588989258,
+          -9.536743306171047e-8
+        ],
+        "max": [
+          24.261886596679688,
+          16.302400588989258,
+          8.997281074523926
+        ]
+      },
+      "triangles": 3744,
+      "bytes": 364540,
+      "sha256": "53f90c9d703440da66a894b130efd19988d548f9de71b0c635150a1ab94a1d3a"
+    },
+    {
+      "id": "conservatory-glass",
+      "uri": "/models/world-v4/sky/ecology-v1/conservatory-glass.glb",
+      "boundsENH": {
+        "min": [
+          -24.079999923706055,
+          -16.079999923706055,
+          0.46000009775161743
+        ],
+        "max": [
+          24.079999923706055,
+          16.079999923706055,
+          8.909029006958008
+        ]
+      },
+      "triangles": 340,
+      "bytes": 33872,
+      "sha256": "75f36bfb0736265491668a212f06addbadf27567c4bb4e1562e4f3be9e5a1816"
+    }
+  ],
+  "state": "offline"
+}

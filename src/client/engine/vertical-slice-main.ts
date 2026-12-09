@@ -17,18 +17,56 @@
  * This is a candidate, not the live entry. It does not claim full-map FPS,
  * mobile parity or G2 completeness. Those gates need the real world + devices.
  */
-import { Color, Entity, KeyboardMouseSource } from 'playcanvas';
+import { Color, Entity, KeyboardMouseSource, Vec3 } from 'playcanvas';
 import { bootstrap, type EngineHost } from './bootstrap';
 import { SupportIndex } from './physics/support';
-import { createLegacyTownTerrainSupportFactory, LEGACY_TOWN_TERRAIN_SOURCES } from './physics/legacy-town-terrain';
+import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision, LEGACY_TOWN_TERRAIN_SOURCES, prepareLegacyTownTerrainSamples } from './physics/legacy-town-terrain';
+import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-terrain';
 import { ContainerRegistry } from './assets/registry';
-import { InputBridge } from './player/input';
+import { InputBridge, releaseOnTouchRotation } from './player/input';
+import { createPilotHud, createSceneInteractionHud } from './player/scene-interaction-hud';
+import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-device-admission';
+import { createLegacyPilotInput } from './player/legacy-pilot-input';
+import { spaceMissionHud } from './player/space-mission-input';
+import { createFirstShaftWinchInput } from './player/first-shaft-winch-input';
+import { firstShaftWinchAnchors } from './world/first-shaft-winch-intake';
+import {firstFallPoolOwner,firstFallBed,isFirstFallWater,isFirstFallBed,certifyFirstFallBed,idleFirstFallInput} from './world/first-fall-landing';
+import { sameWinchOffer,type WinchOffer } from './network/underground-winch-wire';
 import { LocalWalkSim, applyWalkCamera, walkInputFrom } from './player/walk-sim';
+import {createUndergroundTripHud} from './player/underground-trip-hud';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
-import { DomainLoader, type CompiledRegistry, type DomainLoadReport } from './world/domain-loader';
+import { createHostSidecarFetch } from './network/host-sidecar-fetch';
+import {originalSkyWireFoot} from './network/original-sky-wire-foot';
+import {originalOfficeWireFoot} from './network/original-office-wire-foot';
+import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
+import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
+import {createCableSceneVisual} from './world/occupied-upper-cabin';
+import {loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing} from './world/mounted-mountain-route';
+import {prepareQ1FormalActivityIntent} from '../world-v4/legacy/q1/activity-adapter';
+import {createZodiacDropVisual} from './interaction/zodiac-drop-visual';
+import {createZodiacOxSite} from './interaction/zodiac-ox-site';
+import {createZodiacOfficeSite} from './interaction/zodiac-office-site';
+import {loadOriginalTownOffice} from './world/original-town-office';
+import {selectOriginalMirrorTown} from './world/original-mirror-town';
+import {createZodiacTigerSite,tigerCircle} from './interaction/zodiac-tiger-site';
+import type {StarStoneLocation} from '../../shared/zodiac-star-stones';
+import { sameProtectedArrival, type ProtectedArrival } from './network/legacy-transport-bridge';
+import { sameUndergroundDeparture,type UndergroundDepartureOffer } from '../../../src/shared/underground-protected-wire';
+import { DomainLoader, type CompiledRegistry, type DomainLoadReport, type PreparedWorkset } from './world/domain-loader';
+import { AdaptiveStreamingBudget, predictStreamFoot } from './world/streaming';
 import { DomainTransitionWorksets } from './world/domain-transition-worksets';
+import { closedPreparationId, loadClosedPreparation, prepareClosedSelection } from './world/closed-candidate-intake';
+import {prepareClosedSkyCoreVisual} from './world/closed-sky-core-visual';
+import {loadJoinedHostIntake,prepareJoinedHost} from './world/d-joined-host-intake';
+import {createTownEnvironmentHost} from './world/town-environment-host';
+import { loadFullClosedUnderground,prepareFullClosedUnderground } from './world/closed-full-underground-intake';
+import {loadFullClosedHlod,prepareFullClosedHlod} from './world/closed-full-hlod-intake';
+import { loadClosedHlod, preparePreferredClosedHlod } from './world/closed-hlod-intake';
+import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findReadyDomainPortal, createPortalHudLookup, withinPortalReach, exactPortalLanding, hostGroundingMode, resolveHostGrounding, retainCurrentPortalLease, type HostGroundingMode, type DomainPortalBinding } from './world/domain-portal-transfer';
 import { MaterialFamilyRegistry } from './rendering/materials';
-import { RenderPipeline, FrameSampler, type PerfSummary } from './rendering/pipeline';
+import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
+import {createHostWarmupOwner} from './rendering/host-warmup-owner';
+import {currentMobileFacts} from './rendering/mobile-quality';
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
 import { enToRender } from '../../../src/shared/world-v4/coordinates';
 import { initialPerfPolicy } from '../../../tools/voxel-tavern/town-blockout/engine-perf/residency';
@@ -39,6 +77,14 @@ const diag = document.getElementById('diag') as HTMLDivElement;
 const announce = document.getElementById('announce') as HTMLDivElement | null;
 const touchJump = document.getElementById('touch-jump') as HTMLButtonElement | null;
 const sceneInteract = document.getElementById('scene-interact') as HTMLButtonElement | null;
+const tripHud=document.getElementById('underground-trip');
+const tripLabel=document.getElementById('underground-trip-label');
+const tripProgress=document.getElementById('underground-trip-progress') as HTMLProgressElement|null;
+const shaftWinch = document.getElementById('shaft-winch') as HTMLButtonElement | null;
+const pilotPanel = document.getElementById('legacy-pilot-controls');
+const missionPanel = document.getElementById('space-mission-status');
+const loadingCover = document.getElementById('loading-cover');
+const loadingCoverStatus = document.getElementById('loading-cover-status');
 
 interface SliceState {
   host: EngineHost;
@@ -60,6 +106,15 @@ interface SliceState {
   nearbyInteraction: ReturnType<typeof findInteractable>;
   domainWorksets: DomainTransitionWorksets;
   streaming: StreamingResources<unknown>;
+  shaderWarmup: ShaderWarmupResult | null;
+  mobileQuality?: ReturnType<RenderPipeline['installMobileQuality']>;
+  startupPrewarm?: {status:'waiting'|'preparing'|'ready'|'failed';steps:number;wallMs?:number;error?:string;result?:Awaited<ReturnType<RenderPipeline['warmCoveredFirstTurn']>>};
+  transitionPrewarm?: {domain:string; status:'fenced'|'fallback'; steps?:number; wallMs:number};
+  deviceRecovery: {phase:'ready'|'lost'|'rebuilding'|'failed';generation:number;expected:number;rebuilt:number;cancelledFresh:string[]};
+  /** Explicit local closed-resource preparation; never an authority grant. */
+  townEnvironment?: ReturnType<ReturnType<typeof createTownEnvironmentHost>['current']>;
+  zodiacOxStatus?: ReturnType<ReturnType<typeof createZodiacOxSite>['sync']>;
+  closedPreparation?: {status: 'preparing' | 'prepared' | 'rejected'; progress?:unknown; result?: Awaited<ReturnType<typeof prepareClosedSelection>>; residual?: number; error?: string};
 }
 
 const SPAWN = { east: 240, north: 470, height: 5.6 }; // pinewood floor region (real B sidecar support)
@@ -78,14 +133,14 @@ function fmt(r: DomainLoadReport | null): string {
 function say(s: SliceState, text: string): void {
   s.log.push(text);
   if (s.log.length > 5) s.log.shift();
-  if (announce) announce.textContent = s.log.join('\n');
+  if (announce) {const next=s.log.join('\n');if(announce.textContent!==next)announce.textContent=next;}
 }
 
 function renderDiag(s: SliceState): void {
   const p = s.presence;
   const pose = s.sim.pose;
   const supportAtFoot = s.support.query({ east: pose.east, north: pose.north, heightH: pose.height + 0.5, maxDrop: 1 });
-  diag.innerHTML =
+  let html =
     `<b>未写镇 4.0 · G1 纵切候选（正式协议）</b> <span class="warn">NON-PRODUCTION</span>\n`
     + `PlayCanvas 2.24.3 | backend: ${s.host.backend}\n`
     + `source: B compiled legacy-world registry\n`
@@ -93,16 +148,30 @@ function renderDiag(s: SliceState): void {
     + `presence: ${p.currentStatus} transport=${p.transportKind} self=${p.id ?? '-'} `
     + `online=${p.onlineCount} clientLed=${p.clientLedGuestMotion} rev=${p.domainRevisionValue}\n`
     + `guest=${p.guestMode ?? '…'} resume=${p.resumeToken ? 'held' : '-'} `
-    + `transferPending=${p.transferPending()}\n`
+    + `transferPending=${p.transferPending()} transportOwner=${p.legacyTransportState.owner ?? '-'}${p.legacyTransportLocked ? ' · walk held' : ''}\n`
     + `local: E${pose.east.toFixed(2)} N${pose.north.toFixed(2)} H${pose.height.toFixed(2)} `
     + `yaw=${(pose.yaw * 180 / Math.PI).toFixed(1)}° grounded=${pose.grounded} blocked=${s.sim.blockedCount}\n`
     + `support@foot: ${supportAtFoot ? `topH=${supportAtFoot.topH.toFixed(2)}` : 'none'}\n`
     + `input: ${s.input.state.active ? 'active' : 'released'} (pointerLock=OFF)`;
   const queue = s.streaming.lastFrameBudgetResult;
   const budget = s.streaming.frameBudgetSummary;
-  diag.innerHTML += `\nframe-stage: pending=${s.streaming.pending} total=${budget.completed} failed=${budget.failed} `
+  html += `\nframe-stage: pending=${s.streaming.pending} total=${budget.completed} failed=${budget.failed} `
     + `p95Drain=${budget.p95DrainMs.toFixed(2)}ms p95Over=${budget.p95OvershootMs.toFixed(2)}ms `
     + `last=${queue?.completed ?? 0}/${queue?.failures.length ?? 0}`;
+  const warm = s.shaderWarmup;
+  html += `\nshader-warmup: ${warm ? `${warm.status} cameras=${warm.cameraCount} draws=${warm.draws ?? 'n/a'} cpu=${warm.renderCpuMs?.toFixed(2) ?? 'n/a'}ms` : 'pending'}`;
+  if (warm?.q2) html += `\nQ2 shader-port: backend=${warm.q2.backend} renderer=${warm.q2.renderer ?? 'unknown'} `
+    + `variants=${warm.q2.variants} ready=${warm.q2.ready} failed=${warm.q2.failed} `
+    + `unverifiable=${warm.q2.unverifiable} skipped=${warm.q2.skipped} steps=${warm.q2.scheduledSteps} `
+    + `unknown=${warm.q2.unknownInputCount} versionMismatch=${warm.q2.versionMismatchCount} `
+    + `software=${warm.q2.software === null ? 'unknown' : warm.q2.software} `
+    + `realReady=${warm.q2.realReady}`;
+  const q2 = s.sampler.summarize(s.host.backend, s.render.software).q2;
+  html += `\nQ2 local: ${q2.frame.phases.active} active/${q2.frame.phases.loading} loading/${q2.frame.phases.hidden} hidden; `
+    + `staging n=${q2.stage.stages.staging?.count ?? 0} gpuPaired=${q2.frame.gpu.matched}; ${q2.assessment.kind}`;
+  // Preserve every diagnostic field and cadence while parsing/replacing the
+  // DOM at most once, instead of reparsing the growing panel four/five times.
+  diag.innerHTML=html;
 }
 
 function setupCamera(host: EngineHost): Entity {
@@ -117,6 +186,7 @@ function setupCamera(host: EngineHost): Entity {
 /** Remote players are painted from snapshots only — never predicted locally. */
 class RemoteAvatarHost {
   private readonly entities = new Map<number, Entity>();
+  private readonly applied = new Map<number, Pick<RemoteActor,'east'|'north'|'height'|'yaw'>>();
   constructor(private readonly root: Entity) {}
   sync(actors: readonly RemoteActor[]): void {
     const seen = new Set<number>();
@@ -130,6 +200,11 @@ class RemoteAvatarHost {
         this.root.addChild(entity);
         this.entities.set(actor.id, entity);
       }
+      const old=this.applied.get(actor.id);
+      // Snapshot pose is immutable between network deliveries. Avoid dirtying
+      // scene transforms/allocating conversion arrays for the same position.
+      if(old&&old.east===actor.east&&old.north===actor.north&&old.height===actor.height&&old.yaw===actor.yaw)continue;
+      this.applied.set(actor.id,{east:actor.east,north:actor.north,height:actor.height,yaw:actor.yaw});
       const [x, y, z] = enToRender([actor.east, actor.height + 0.85, actor.north]);
       entity.setPosition(x, y, z);
       entity.setEulerAngles(0, -actor.yaw * 180 / Math.PI, 0);
@@ -138,6 +213,7 @@ class RemoteAvatarHost {
       if (!seen.has(id)) {
         entity.destroy();
         this.entities.delete(id);
+        this.applied.delete(id);
       }
     }
   }
@@ -145,22 +221,74 @@ class RemoteAvatarHost {
   clear(): void {
     for (const entity of this.entities.values()) entity.destroy();
     this.entities.clear();
+    this.applied.clear();
   }
 }
 
 async function main(): Promise<void> {
   let disposeHost: (() => void) | undefined;
   try {
-    const host = await bootstrap({ canvas });
-    disposeHost = host.destroy;
     const params = new URLSearchParams(location.search);
+    // Q2 measured the real desktop entry with covered startup (893f5da24).
+    // Default only this startup path in the candidate; keep mobile and portal
+    // prewarm explicitly opt-in until their own route/device evidence passes.
+    // `prewarm=off` preserves the A/B baseline and emergency candidate fallback.
+    const coveredPrewarmEnabled=!!loadingCover&&params.get('prewarm')==='covered'&&!params.has('prepare');
+    let coverActive=coveredPrewarmEnabled||!!loadingCover&&!params.has('prepare')&&params.get('prewarm')!=='off'&&browserAllowsNewSpaceResources();
+    if(loadingCover)loadingCover.hidden=!coverActive;
+    let coveredWarmAbort:AbortController|undefined;
+    const host = await bootstrap({ canvas,preferred:params.get('backend')==='webgl2'?'webgl2':'auto' });
+    disposeHost = host.destroy;
+    const beforeCoverAuto=host.app.autoRender,beforeCoverNext=host.app.renderNextFrame;
+    // Do not upload the full workset in one ordinary draw before Q2 batches it.
+    if(coverActive){host.app.autoRender=false;host.app.renderNextFrame=false;}
     const sliceBase = params.get('assets') ?? '/vertical-slice';
 
     const support = new SupportIndex();
     const streaming = new StreamingResources<unknown>({ cacheBytes: 32 * 1024 * 1024,
       frameBudget: { ms: 2, bytes: 512 * 1024 } });
-    const containers = new ContainerRegistry(host.app, 12, 64 * 1024 * 1024,
+    const adaptiveBudget = new AdaptiveStreamingBudget(streaming.budget, 16.67);
+    // Explicit diagnostic only: the reviewed pins must be configured before
+    // the first decode. Legacy town resources are not in the shared pool.
+    const textureDiagnostic=params.get('prepare')==='c-p01-textures';
+    const fullDiagnostic=params.get('prepare')==='c-full-closed';
+    // The reviewed original town office and mirror island belong to the
+    // ordinary town, not to a new permission-bearing world. Keep closed
+    // preparation isolated and retain the old office-only regression route.
+    const legacyFinal=!params.has('prepare')&&params.get('runtime')!=='office';
+    const officeSelection=!params.has('prepare')?await loadOriginalTownOffice({signal:AbortSignal.timeout(20_000)}):undefined;
+    const normalMountain=!params.has('prepare');
+    const mountainAbort=new AbortController();
+    host.deferCleanup(()=>mountainAbort.abort());
+    let ownsMountainStep:Awaited<ReturnType<typeof loadMountedMountainRoute>>['ownsFrontAt']|undefined;
+    const activeVisualDependencies=new Map(officeSelection?.visualDependencies??[]);
+    const joinedDiagnostic=params.get('prepare')==='c-joined-host';
+    const joinedIntake=joinedDiagnostic?await loadJoinedHostIntake(AbortSignal.timeout(30_000)):undefined;
+    const fullHlodKind=params.get('prepare')==='c-full-hlod-scale'?'scale':params.get('prepare')==='c-full-hlod-legacy'?'legacy':undefined;
+    let fullHlodSelection:Awaited<ReturnType<typeof loadFullClosedHlod>>|undefined;
+    let fullSelection:Awaited<ReturnType<typeof loadFullClosedUnderground>>|undefined;
+    let textureSelection:Awaited<ReturnType<typeof loadClosedHlod>>|undefined,textureError:string|undefined;
+    if(textureDiagnostic){
+      try{textureSelection=await loadClosedHlod(AbortSignal.timeout(15_000),true);}
+      catch(error){textureError=String(error);}
+    }
+    if(fullDiagnostic){
+      try{fullSelection=await loadFullClosedUnderground(AbortSignal.timeout(20_000));}
+      catch(error){textureError=String(error);}
+    }
+    if(fullHlodKind){
+      try{fullHlodSelection=await loadFullClosedHlod(fullHlodKind,AbortSignal.timeout(20_000));}
+      catch(error){textureError=String(error);}
+    }
+    const sharedSelection=fullHlodSelection??fullSelection??textureSelection;
+    const containers = new ContainerRegistry(host.app, sharedSelection||joinedIntake?0:12, sharedSelection||joinedIntake?0:64 * 1024 * 1024,
       (task) => streaming.scheduleFrameTask(task));
+    if(sharedSelection)containers.enableVerifiedTextureSharing(sharedSelection.envelope.resources);
+    if(joinedIntake)containers.enableVerifiedTextureSharing(joinedIntake.selection.resources);
+    let deviceGeneration = 0;
+    let deviceWasLost = false;
+    let contextLost=false,disposed=false;
+    let closedPreparationAbort:AbortController|undefined;
     const materials = new MaterialFamilyRegistry(host.app);
     const render = new RenderPipeline(host.app, {
       clusteredLighting: true, shadows: true, dayNight: false, weather: 'none', backend: host.backend,
@@ -170,29 +298,48 @@ async function main(): Promise<void> {
     host.deferCleanup(() => materials.clear());
     host.deferCleanup(() => render.destroy());
     const sampler = new FrameSampler(host.app);
+    const endCoverLoading=coverActive?sampler.beginLoading():()=>{};
     host.deferCleanup(() => sampler.destroy());
     const camera = setupCamera(host);
+    const townEnvironmentHost=createTownEnvironmentHost(host.app,camera);
+    host.deferCleanup(townEnvironmentHost.reset);
 
     const loader = new DomainLoader({
       app: host.app,
       planner: new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 }),
       support,
       containers,
+      visualDependencies:normalMountain||officeSelection?activeVisualDependencies:joinedIntake?.selection.visualDependencies??sharedSelection?.visualDependencies,
+      worksetBudget:joinedIntake?.budget,
+      // C's reviewed exact-tavern pin: preserves S and falls back to original V.
+      enablePinnedQ2Clusters: !params.has('prepare') && params.get('q2') !== 'off',
       scheduleVisualInstance: (task) => streaming.scheduleFrameTask(task),
+      resourceIdentity: () => ({ decoderGeneration: 'playcanvas-2.24.3-default',
+        backendGeneration: host.backend, deviceGeneration }),
       assetBaseUrl: sliceBase,
-      fetchSidecar: async (uri) => {
-        const res = await fetch(`${sliceBase.replace(/\/$/, '')}/${uri}`);
-        if (!res.ok) throw new Error(`sidecar ${uri} -> HTTP ${res.status}`);
-        return res.json();
-      },
+      fetchSidecar: createHostSidecarFetch(sliceBase),
     });
 
     // One PlayCanvas host indexes every currently manifested captured domain.
     // Authority remains per-domain/server; this only unifies legacy rendering.
-    const regRes = await fetch(`${sliceBase.replace(/\/$/, '')}/legacy-world.registry.json`);
-    if (!regRes.ok) throw new Error(`registry fetch -> HTTP ${regRes.status}`);
-    const registry = await regRes.json() as CompiledRegistry;
+    let registry:CompiledRegistry=joinedIntake?.town??await (async()=>{
+      const regRes = await fetch(`${sliceBase.replace(/\/$/, '')}/legacy-world.registry.json`);
+      if (!regRes.ok) throw new Error(`registry fetch -> HTTP ${regRes.status}`);
+      return await regRes.json() as CompiledRegistry;
+    })();
+    // Candidate metadata is not a permission. On a mobile viewer never index
+    // new PC-only space chunks or their V/S resource dependencies.
+    if(!browserAllowsNewSpaceResources())registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
+    if(legacyFinal){const selected=selectOriginalMirrorTown(registry);registry=selected.registry;for(const [uri,pins] of selected.visualDependencies)activeVisualDependencies.set(uri,pins);}
     loader.index(registry);
+    if(officeSelection)loader.indexVerifiedSelection(officeSelection);
+
+    // The exact canonical 1m S grid is a reproducible CPU-derived artifact.
+    // Hydrate it from bounded IndexedDB before the first town chunk can mount;
+    // cache failure falls back to the builder's original sampler.
+    const terrainSourceRevision = legacyTownTerrainSourceRevision(registry);
+    const preparedTownTerrain = await prepareLegacyTownTerrainSamples({ sourceRevision: terrainSourceRevision });
+    console.info(`[terrain-cache] ${preparedTownTerrain.cacheHit ? 'hit' : terrainSourceRevision ? 'source' : 'source-unversioned'} samples=${preparedTownTerrain.samples.elevation.length}`);
 
     // S is sourced from the original 1 m Float32 town height triangles, not
     // the legacy 4 m horizontal AABB tiles. Each exact provider is leased to
@@ -209,14 +356,30 @@ async function main(): Promise<void> {
     }));
     let makeTerrainProvider: ReturnType<typeof createLegacyTownTerrainSupportFactory> | null = null;
     const terrainLeases = new Map<string, () => void>();
+    const northRidgeScopes = new Map(registry.chunks.flatMap(chunk => {
+      // Only the authored station chunk currently carries visible station
+      // geometry and a matching sidecar. The scenic front-ridge proxy is V-only;
+      // do not attach hidden ground to it before the terrain mesh is mounted.
+      if (chunk.domainId !== 'mountain' || chunk.chunkId !== 'north-ridge') return [];
+      return [[chunk.chunkId, { west: chunk.bounds.min[0], east: chunk.bounds.max[0],
+        south: chunk.bounds.min[1], north: chunk.bounds.max[1], bottomH: 18, topH: 350 }] as const];
+    }));
+    const northRidgeLeases = new Map<string, () => void>();
     const syncTerrainLeases = (mountedIds: ReadonlySet<string>) => {
       for (const [chunkId, release] of terrainLeases) {
         if (!mountedIds.has(chunkId)) { release(); terrainLeases.delete(chunkId); }
       }
       for (const [chunkId, scope] of terrainScopes) {
         if (!mountedIds.has(chunkId) || terrainLeases.has(chunkId)) continue;
-        makeTerrainProvider ??= createLegacyTownTerrainSupportFactory();
+        makeTerrainProvider ??= createLegacyTownTerrainSupportFactory(preparedTownTerrain.samples);
         terrainLeases.set(chunkId, support.registerSurface(makeTerrainProvider(scope)));
+      }
+      for (const [chunkId, release] of northRidgeLeases) {
+        if (!mountedIds.has(chunkId)) { release(); northRidgeLeases.delete(chunkId); }
+      }
+      for (const [chunkId, bounds] of northRidgeScopes) {
+        if (!mountedIds.has(chunkId) || northRidgeLeases.has(chunkId)) continue;
+        northRidgeLeases.set(chunkId, support.registerSurface(createNorthRidgeTerrainSupportProvider(chunkId, bounds)));
       }
     };
     host.deferCleanup(() => syncTerrainLeases(new Set()));
@@ -228,20 +391,35 @@ async function main(): Promise<void> {
     host.deferCleanup(() => window.removeEventListener('pagehide', onPageHide));
 
     // Real input (keyboard + touch; no pointer lock, no desktop takeover).
-    const input = new InputBridge({ canvas });
+    const input = new InputBridge({ canvas, stickFeedback:document.getElementById('touch-stick-feedback') });
+    const coarsePointer=matchMedia('(pointer: coarse)');
+    const paintInteraction=createSceneInteractionHud(sceneInteract,shaftWinch,document.getElementById('touch-reticle'),()=>coarsePointer.matches);
+    if(coverActive)input.release();
+    const closeCover=()=>{if(!coverActive)return;coverActive=false;host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=beforeCoverNext;if(loadingCover)loadingCover.hidden=true;endCoverLoading();input.release();};
+    host.deferCleanup(()=>{if(coverActive){coveredWarmAbort?.abort();closeCover();}});
     host.deferCleanup(() => input.destroy());
     // Blur/Esc releases input; an explicit user gesture on the canvas resumes
     // it (never auto: the player must click/tap back in).
-    const resumeInput = () => input.resumeFromUserGesture();
-    canvas.addEventListener('pointerdown', resumeInput);
-    host.deferCleanup(() => canvas.removeEventListener('pointerdown', resumeInput));
+    const resumeInput = () => {if(!coverActive)input.resumeFromUserGesture();};
+    // Capture before PlayCanvas' pointerdown so the first new thumb works immediately.
+    canvas.addEventListener('pointerdown', resumeInput, true);
+    host.deferCleanup(() => canvas.removeEventListener('pointerdown', resumeInput, true));
     const resumeFromKey = (e: KeyboardEvent) => {
-      if (e.target === canvas || e.target === document.body) input.resumeFromUserGesture();
+      if (!coverActive && !e.repeat && !e.altKey && !e.ctrlKey && !e.metaKey && ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyE'].includes(e.code)
+        && (e.target === canvas || e.target === document.body)) input.resumeFromUserGesture();
     };
     window.addEventListener('keydown', resumeFromKey);
     host.deferCleanup(() => window.removeEventListener('keydown', resumeFromKey));
     if (touchJump) {
-      const down = (e: PointerEvent) => { if (e.pointerType === 'touch') e.preventDefault(); input.setTouchJump(true); };
+      const down = (e: PointerEvent) => {
+        if (e.pointerType === 'touch') e.preventDefault();
+        // A trusted jump-button press is an explicit gesture just like a
+        // canvas tap. A touch-only visitor must not need a keyboard or a
+        // preliminary canvas click after a focus/visibility release.
+        if (coverActive || !e.isTrusted || document.hidden || touchJump.disabled) return;
+        input.resumeFromUserGesture();
+        if (input.state.active) input.setTouchJump(true);
+      };
       const up = () => input.setTouchJump(false);
       touchJump.addEventListener('pointerdown', down);
       touchJump.addEventListener('pointerup', up);
@@ -256,8 +434,21 @@ async function main(): Promise<void> {
     }
 
     // Client-led local motion: the sim is the single owner of the local player.
-    const sim = new LocalWalkSim(SPAWN, support);
+    let seamAttempt:ReturnType<typeof mountainCrossing>;
+    const sim = new LocalWalkSim(SPAWN, support,(from,to)=>{
+      if(!ownsMountainStep)return;
+      const cross=mountainCrossing(presence.currentDomain,from,to);
+      // A domain plane is not a new world-wide wall: the existing original
+      // mountain must actually own the cell AND elevation under this step.
+      if(!cross||!ownsMountainStep(cross.point))return;
+      seamAttempt=cross;
+      return cross?.point;
+    });
     let worldGroundReady = false;
+    let groundingMode: HostGroundingMode = 'unresolved';
+    let previousStreamPose = { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height };
+    let streamElapsedSeconds = 0;
+    let lastStreamFrame = -12;
 
     // FORMAL Presence (persistent guest + WS + 12B + POLL fallback).
     const state: SliceState = {
@@ -265,21 +456,196 @@ async function main(): Promise<void> {
       presence: null as unknown as FormalPresenceClient,
       report: null, sliceBase, log: [], activities: new ActivityRegistry(), anchors: new Map(), nearbyInteraction: null,
       domainWorksets: new DomainTransitionWorksets(),
-      streaming,
+      streaming, shaderWarmup: null,...(coverActive?{startupPrewarm:{status:'waiting' as const,steps:0}}:{}),deviceRecovery:{phase:'ready',generation:0,expected:0,rebuilt:0,cancelledFresh:[]},
     };
+    const normalWarmup=createHostWarmupOwner({
+      beginLoading:()=>sampler.beginLoading(),
+      start:()=>render.warmShaders([camera],(id,run,signal)=>streaming.scheduleFrameTask({id,priority:5,bytes:0,estimatedMs:.05,signal,run})),
+      cancelNative:()=>render.cancelOrdinaryWarmup(),
+      accept:result=>{state.shaderWarmup=result;sampler.reset();renderDiag(state);},
+      error:error=>say(state,'Shader warmup error: '+String(error)),
+    });
+    host.deferCleanup(normalWarmup.cancel);
+    // Bound the initial waiting phase. Failure reveals the original host UI,
+    // never creates a false ready state or changes the grounding/authority gate.
+    const coverWait=coverActive?setTimeout(()=>{if(!coverActive||coveredWarmAbort)return;state.startupPrewarm={status:'failed',steps:0,error:'initial world readiness timed out'};closeCover();},30_000):undefined;
+    host.deferCleanup(()=>clearTimeout(coverWait));
+    const onDeviceLost = () => {
+      if(disposed)return;
+      coveredWarmAbort?.abort();normalWarmup.cancel();render.invalidatePrewarmCoverage();
+      contextLost=true;deviceWasLost=true;deviceGeneration++;occupiedCabin.clear();
+      const cancelledFresh=loader.report().chunks.filter(c=>c.state==='loading'&&c.runtime.lod===-1).map(c=>c.chunkId);
+      state.deviceRecovery={phase:'lost',generation:deviceGeneration,expected:0,rebuilt:0,cancelledFresh};
+      loader.cancelVisualRecovery();
+      // Only uncommitted first loads can be retired here. Hot swaps retain
+      // their mounted V/S; a late callback cannot commit after unmount.
+      for(const id of cancelledFresh)loader.unmountChunk(id);
+      releasePortalLease();state.domainWorksets.cancelPreparedTarget();
+      preparedProtectedArrival=undefined;closedPreparationAbort?.abort();
+      streaming.setPaused(true);input.release();releaseProtectedControls();
+      presence.sample(true,sim.pose.east,sim.pose.north,sim.pose.height,sim.pose.yaw,false);
+      say(state,'GPU设备丢失：暂停移动、交互及新资源准备。');
+    };
+    const onDeviceRestored = () => {
+      if(!contextLost||disposed)return;
+      contextLost=false;streaming.setPaused(!pageVisible);
+      const epoch=deviceGeneration;
+      state.deviceRecovery={phase:'rebuilding',generation:epoch,expected:0,rebuilt:0,cancelledFresh:[...state.deviceRecovery.cancelledFresh]};
+      const current=()=>!disposed&&!contextLost&&epoch===deviceGeneration;
+      const endLoading=sampler.beginLoading();
+      void (async()=>{
+        // Retire superseded stream/closed worksets before C's mounted snapshot.
+        const deadline=performance.now()+30_000;
+        while(current()&&(streamBusy||state.closedPreparation?.status==='preparing'||pendingTransferDomain)){
+          if(performance.now()>=deadline)throw Error('previous workset did not retire');
+          await new Promise(r=>setTimeout(r,16));
+        }
+        if(!current())return;
+        const expected=loader.report().chunks.filter(c=>c.state==='mounted'||c.state==='blocked').length;
+        state.deviceRecovery.expected=expected;
+        const chunks=await loader.refreshMountedResources();
+        if(!current())return;
+        const rebuilt=chunks.filter(c=>!c.error&&(c.state==='mounted'||c.state==='blocked')).length;
+        state.deviceRecovery.rebuilt=rebuilt;
+        if(rebuilt!==expected)throw Error('incomplete mounted-resource refresh '+rebuilt+'/'+expected);
+        state.report=loader.report();
+        syncTerrainLeases(new Set(state.report.chunks.filter(c=>c.state==='mounted').map(c=>c.chunkId)));
+        // Keep the original authoritative landing transaction and local pose.
+        state.shaderWarmup=null;input.release();
+        lastStreamFrame=-12;visibilityResumed=true;deviceWasLost=false;
+        state.deviceRecovery.phase='ready';
+        say(state,'GPU恢复：实际资源重建 '+rebuilt+'/'+expected+'，请重新操作。');
+      })().catch(error=>{
+        if(!current())return;
+        state.deviceRecovery.phase='failed';
+        input.release();say(state,'GPU恢复未通过，保持移动锁定，请重新加载：'+String(error));
+      }).finally(endLoading);
+    };
+    host.deferCleanup(()=>{disposed=true;loader.cancelVisualRecovery();closedPreparationAbort?.abort();});
+    host.device.on('devicelost', onDeviceLost);
+    host.device.on('devicerestored', onDeviceRestored);
+    host.deferCleanup(() => host.device.off('devicelost', onDeviceLost));
+    host.deferCleanup(() => host.device.off('devicerestored', onDeviceRestored));
+    // Cancel only an in-flight preparation on hide, never an already sent
+    // authority transaction whose durable result still needs reconciliation.
+    let preparingPortal: AbortController | undefined;
+    let pageVisible = !document.hidden;
+    let visibilityResumed = false;
+    streaming.setPaused(!pageVisible);
+    const onVisibilityChange = () => {
+      const wasVisible = pageVisible;
+      pageVisible = !document.hidden;
+      if (wasVisible !== pageVisible) adaptiveBudget.resetWindow();
+      if (!wasVisible && pageVisible) visibilityResumed = true;
+      if (!pageVisible) {preparingPortal?.abort();coveredWarmAbort?.abort();normalWarmup.cancel();}
+      streaming.setPaused(!pageVisible||contextLost);
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    host.deferCleanup(() => document.removeEventListener('visibilitychange', onVisibilityChange));
     // The saved/resumed authoritative domain replaces this initial spawn value
     // in onSelfJoin before the client can issue a transfer.
     let streamedDomain = 'town';
     let pendingTransferDomain: string | undefined;
+    let portalLease: PreparedWorkset | undefined;
+    let portalAbort: AbortController | undefined;
+    let preparedProtectedArrival:ProtectedArrival|undefined;
+    let preparedDeparture:UndergroundDepartureOffer|undefined;
+    // Water is a protected arrival, not a walkable floor.
+    let firstFallSettling:{revision:number;bedSentAt?:number;ack:boolean}|undefined;
+    const firstFallOwner=firstFallPoolOwner(registry);
+    // Fixed initial admitted registry, NOT the closed diagnostic staging set.
+    const admittedDomains=new Set(registry.chunks.map(chunk=>chunk.domainId));
+    // Normal host indexes its full admitted registry before starting the tick.
+    // Cache only immutable authored metadata for the HUD, not V/S readiness,
+    // accepted feet or authority. Diagnostic hosts can index additional closed
+    // chunks later, and therefore retain the live lookup. Action dispatch
+    // always re-reads loader.getPortals and the exact current source gate.
+    const hudPortals=createPortalHudLookup(domain=>loader.getPortals(domain),params.has('prepare')?undefined:admittedDomains);
+    // This is a known original wire domain, not a permission or a movement target.
+    // A restored summit guest must be allowed to negotiate the original room before streaming its assets.
+    if(normalMountain)admittedDomains.add('summit');
+    const tryMountainIntake=mountainIntakeGate(()=>loadMountedMountainRoute({signal:mountainAbort.signal}),m=>{
+      if(mountainAbort.signal.aborted)return;
+      // C's atomic registry admission keeps a failed index from leaving
+      // partial pins/source-grid providers in the sole Host's next retry.
+      loader.indexVerifiedSelection({registry:m.registry,visualDependencies:m.pins,sourceGridSurfaces:m.surfaces});
+      ownsMountainStep=m.ownsFrontAt;
+    },e=>{if(!mountainAbort.signal.aborted)say(state,'山体原始资源未就绪：'+String(e));});
+    function warmMountain(domain:string,p:{east:number;north:number;height:number}){
+      if(normalMountain&&!mountainAbort.signal.aborted&&mountainActivation(domain,p))void tryMountainIntake(performance.now());
+    }
+    const occupiedCabin=createCableSceneVisual(host.app.root,containers,e=>say(state,'缆车车厢显示未就绪：'+String(e)));
+    let cabinNight=false,cabinWasVisible=false;
+    const hideCabin=()=>{if(document.hidden)occupiedCabin.clear();};
+    document.addEventListener('visibilitychange',hideCabin);
+    host.deferCleanup(()=>{document.removeEventListener('visibilitychange',hideCabin);occupiedCabin.clear();});
+    const winchAnchors=firstShaftWinchAnchors(registry);
+    const zodiacDrops=createZodiacDropVisual(host.app);
+    host.deferCleanup(zodiacDrops.dispose);
+    const zodiacOx=createZodiacOxSite(host.app,support);
+    host.deferCleanup(zodiacOx.dispose);
+    const zodiacOffice=createZodiacOfficeSite(host.app,officeSelection);
+    host.deferCleanup(zodiacOffice.dispose);
+    const zodiacTiger=createZodiacTigerSite(host.app);
+    host.deferCleanup(zodiacTiger.dispose);
+    const releasePortalLease = () => {
+      portalAbort?.abort(); portalAbort = undefined;
+      portalLease?.release(); portalLease = undefined;
+      preparedDeparture=undefined;
+    };
+    host.deferCleanup(releasePortalLease);
+    let joinedRevision = -1;
+    let recoveringAuthority = true;
     // Existing plaza bell action; the server remains the authority for start,
     // capacity and rejection. This is UI affordance only, not local gameplay.
     state.activities.register({ semanticId: 'plaza.bell.start', actionId: 'bell-start', radius: 7 });
-    const presence = new FormalPresenceClient({
+    const presence:FormalPresenceClient = new FormalPresenceClient({
       name: params.get('name') ?? `小镇游客${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`,
-      knownDomains: new Set(registry.chunks.map((chunk) => chunk.domainId)),
-      onStatus: (status, detail) => { if (status === 'error') say(state, `连接错误：${detail ?? ''}`); },
+      knownDomains: admittedDomains,
+      candidateMotion:true,
+      certifyOutgoingFoot:(domain,foot)=>{
+        if(deviceWasLost||recoveringAuthority||document.hidden||domain!==streamedDomain)return;
+        if(!sim.pose.grounded||!worldGroundReady)return {...foot};
+        const exact=domain==='sky'?originalSkyWireFoot(foot,support):domain==='town'&&officeSelection&&loader.getSlot('uw.c.legacy.town-office')?.state==='mounted'?originalOfficeWireFoot(foot,support):undefined;
+        return exact?.original?(exact.foot?{...exact.foot,yaw:foot.yaw}:undefined):{...foot};
+      },
+      allowCableRide:(action,line,cabin)=>{const offer=eligibleCableDock();return offer?.action===action&&offer.line===line&&offer.cabin===cabin;},
+      // Only a restored, already-accepted pilot can use these controls.
+      // No new launch/ride/assembly is admitted before its actual V/S route.
+      allowLegacyTransport: action=>action==='controls'&&pilotControlsAllowed(),
+      allowFirstShaftWinch: a=>winchSourceReady(a)&&sameWinchOffer(a,presence.firstShaftWinchOffer),
+      allowZodiacAction: intent=>sameZodiacIntent(intent,eligibleZodiac()?.intent),
+      allowUndergroundDeparture: a=>sameUndergroundDeparture(a,preparedDeparture)&&
+        departureSourceReady(a)&&pendingTransferDomain===a.targetDomain&&portalLease?.ready()===true&&
+        protectedTargetReady(a.kind,a.targetDomain,a.foot,portalLease),
+      allowProtectedArrival: a=>sameProtectedArrival(a,preparedProtectedArrival)&&
+        !recoveringAuthority&&!document.hidden&&!deviceWasLost&&pendingTransferDomain===a.targetDomain&&
+        portalLease?.ready()===true&&protectedTargetReady(a.receipt?.kind,a.targetDomain,a.foot,portalLease),
+      onStatus: (status, detail) => {
+        if (status === 'error') say(state, `连接错误：${detail ?? ''}`);
+        if (status !== 'connected' && status !== 'polling') {
+          recoveringAuthority = true;
+          coveredWarmAbort?.abort();normalWarmup.cancel();
+          portalAbort?.abort();
+          input.release();
+        }
+      },
       onSelfJoin: info => {
+        const changedAuthority = streamedDomain !== info.worldDomain || joinedRevision !== info.worldRevision || recoveringAuthority;
         streamedDomain = info.worldDomain;
+        joinedRevision = info.worldRevision;
+        recoveringAuthority = false;
+        firstFallSettling=info.restoredWorldFoot&&firstFallOwner&&isFirstFallWater(info.worldDomain,info.restoredWorldFoot)?{revision:info.worldRevision,ack:false}:undefined;
+        if (changedAuthority || info.restoredWorldFoot) {
+          groundingMode = hostGroundingMode(info.worldDomain, info.worldRevision, !!info.restoredWorldFoot);
+        }
+        if (changedAuthority) {
+          coveredWarmAbort?.abort();normalWarmup.cancel();
+          if (info.restoredWorldFoot) portalLease?.commit({domainId: info.worldDomain, ...info.restoredWorldFoot});
+          releasePortalLease();
+          state.domainWorksets.clear(); worldGroundReady = false;
+        }
+        sim.setDomainId(streamedDomain);
         say(state, `已入镇 #${info.id}（${info.clientLedGuestMotion ? 'client-led' : 'server-led'}，rev ${info.worldRevision}）`);
         // A server-restored durable checkpoint repositions the player (the
         // ONLY non-local landing source; ordinary walking never teleports).
@@ -289,21 +655,50 @@ async function main(): Promise<void> {
         }
       },
       onAnnounce: text => say(state, text),
-      onEvent: event => say(state, `event: ${String(event.kind ?? event.type ?? 'unknown')}`),
+      onEvent: event => {
+        const f=event.foot as {east:number;north:number;height:number}|undefined;
+        if(firstFallSettling?.bedSentAt!==undefined&&event.type==='world-domain-foot'&&event.domain===presence.currentDomain&&event.revision===firstFallSettling.revision&&f&&isFirstFallBed(presence.currentDomain,f))firstFallSettling.ack=true;
+        say(state, `event: ${String(event.kind ?? event.type ?? 'unknown')}`);
+      },
       onChat: event => say(state, `${event.name}：${event.text}`),
       onRejection: event => say(state, `请求被拒（${event.kind}：${event.reason}）`),
       onMotionCorrection: foot => sim.teleport(foot),
       onWorldDomainTransferAccepted: reply => {
         // Server acceptance is the only source of this transition. Keep the
         // source foot/workset resident while the target landing obtains real S.
-        state.domainWorksets.accept({
+        const sourceScope = loader.getSpatialScopeAt(streamedDomain, sim.pose.east, sim.pose.north, sim.pose.height);
+        const targetScope = loader.getSpatialScopeAt(reply.domain, reply.landing.east,
+          reply.landing.north, reply.landing.height);
+        const accepted = state.domainWorksets.accept({
           sourceDomain: streamedDomain,
-          sourceFoot: { east: sim.pose.east, north: sim.pose.north },
+          sourceFoot: { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height, ...sourceScope },
           targetDomain: reply.domain,
+          ...(targetScope ? { targetFoot: { east: reply.landing.east, north: reply.landing.north,
+            height: reply.landing.height, ...targetScope } } : {}),
         });
+        // A duplicate, stale, same-domain, or otherwise invalid accepted event
+        // must not partially mutate the local authority view. The transfer
+        // state machine owns the only commit point for the visual/physics host.
+        if (!accepted) {
+          // The server has already committed; reconcile via its resume
+          // handshake instead of locally inventing a source rollback.
+          recoveringAuthority = true;
+          input.release();
+          presence.recoverAuthority();
+          say(state, `域转场已获服务器接受但本地事务不匹配，恢复权威检查点。`);
+          return;
+        }
+        normalWarmup.cancel();
         streamedDomain = reply.domain;
+        joinedRevision = reply.revision;
+        groundingMode = 'authoritative';
+        firstFallSettling=firstFallOwner&&preparedProtectedArrival?.receipt?.kind==='first-shaft'&&isFirstFallWater(reply.domain,reply.landing)?{revision:reply.revision,ack:false}:undefined;
+        input.release();
         sim.setDomainId(reply.domain);
         sim.teleport(reply.landing);
+        previousStreamPose = { east: reply.landing.east, north: reply.landing.north, height: reply.landing.height };
+        streamElapsedSeconds = 0;
+        lastStreamFrame = -12;
         worldGroundReady = false;
       },
       onRosterChange: () => { /* avatars re-sync each frame from snapshots */ },
@@ -311,7 +706,152 @@ async function main(): Promise<void> {
     state.presence = presence;
     presence.connect();
     host.deferCleanup(() => presence.close());
+    // The original protected transport owner overrides ordinary walk input.
+    // Keep the accepted source support mounted; flight positions only guide P.
+    // The existing server continues to validate every original control intent.
+    const pilotHostOwner=()=>!coverActive&&!recoveringAuthority&&!deviceWasLost&&!document.hidden&&
+      !pendingTransferDomain&&!state.domainWorksets.pending&&worldGroundReady&&
+      admittedDomains.has(presence.currentDomain)?presence.legacyTransportControlOwner:undefined;
+    const paintPilot=createPilotHud(pilotPanel);
+    const pilotControlsAllowed=()=>input.state.active&&pilotHostOwner()!==undefined;
+    const pilotInput=createLegacyPilotInput({owner:()=>presence.legacyTransportControlOwner,
+      allowed:pilotControlsAllowed,send:i=>presence.controlLegacyTransport(i),release:()=>presence.releaseLegacyTransport()});
+    const onPilotKeyDown=(e:KeyboardEvent)=>{
+      if(coverActive||!e.isTrusted||e.repeat||e.altKey||e.ctrlKey||e.metaKey||
+        (e.target!==canvas&&e.target!==document.body)||!presence.legacyTransportControlOwner||
+        !/^(Key[ADWS]|Digit[123])$/.test(e.code))return;
+      input.resumeFromUserGesture();
+      if(pilotInput.keyDown(e.code))e.preventDefault();
+    };
+    const onPilotKeyUp=(e:KeyboardEvent)=>{pilotInput.keyUp(e.code);};
+    const onPilotGesture=(e:PointerEvent)=>{
+      if(!coverActive&&e.isTrusted&&presence.legacyTransportControlOwner){input.resumeFromUserGesture();pilotInput.arm();}
+    };
+    const onThrottle=(e:MouseEvent)=>{
+      if(coverActive||!e.isTrusted||!(e.target instanceof Element)||!presence.legacyTransportControlOwner)return;
+      const mode=e.target.closest<HTMLButtonElement>('button[data-throttle]')?.dataset.throttle;
+      if(mode!=='off'&&mode!=='cruise'&&mode!=='full')return;
+      input.resumeFromUserGesture();pilotInput.throttle(mode);
+    };
+    window.addEventListener('keydown',onPilotKeyDown);
+    window.addEventListener('keyup',onPilotKeyUp);
+    canvas.addEventListener('pointerdown',onPilotGesture);
+    pilotPanel?.addEventListener('click',onThrottle);
+    host.deferCleanup(()=>{
+      pilotInput.disarm();
+      window.removeEventListener('keydown',onPilotKeyDown);
+      window.removeEventListener('keyup',onPilotKeyUp);
+      canvas.removeEventListener('pointerdown',onPilotGesture);
+      pilotPanel?.removeEventListener('click',onThrottle);
+    });
+    // Blur/hidden/pagehide release the original authority control lease.
+    const winchSourceReady=(a:WinchOffer)=>{
+      if(coverActive||disposed||recoveringAuthority||deviceWasLost||document.hidden||presence.currentDomain!=='west'||!admittedDomains.has('west')||
+        presence.legacyTransportLocked||pendingTransferDomain||state.domainWorksets.pending||!worldGroundReady||!sim.pose.grounded||a.busy||winchAnchors.length!==1)return false;
+      const s=a.sourceFoot,p=sim.pose,h=a.handle,w=winchAnchors[0]!;
+      if(Math.hypot(p.east-s.east,p.north-s.north,p.height-s.height)>.035||
+         certifiedPortalFoot('west',p)===undefined||certifiedPortalFoot('west',s)===undefined)return false;
+      const chunk=loader.getChunkStatesAt('west',h.east,h.north,h.height).find(c=>c.chunkId===w.chunkId&&c.state==='mounted');
+      const root=host.app.root.findByName(w.instanceId);
+      if(!chunk||!root||!root.enabled)return false;
+      const local=new Vec3(...enToRender(w.position)),world=root.getWorldTransform().transformPoint(local);
+      return Math.hypot(world.x-h.east,-world.z-h.north,world.y-h.height)<=.025;
+    };
+    const eligibleWinch=()=>{
+      const a=presence.firstShaftWinchOffer;return a&&winchSourceReady(a)?a:undefined;
+    };
+    const winchInput=createFirstShaftWinchInput({offer:eligibleWinch,send:a=>presence.holdFirstShaftWinch(a),
+      release:()=>presence.releaseFirstShaftWinch(),now:()=>performance.now()});
+    let winchPointer:number|undefined;
+    const stopWinch=()=>{winchInput.stop();winchPointer=undefined;};
+    const releaseProtectedControls = () => {
+      presence.releaseSpaceMission();
+      stopWinch();
+      const wasArmed=pilotInput.armed();pilotInput.disarm();
+      if(!wasArmed)presence.releaseLegacyTransport();
+    };
+    host.deferCleanup(releaseOnTouchRotation(() => { input.release(); releaseProtectedControls(); }));
+    const onProtectedVisibility = () => { if (document.hidden) releaseProtectedControls(); };
+    const onProtectedEscape = (e: KeyboardEvent) => { if (e.key === 'Escape') releaseProtectedControls(); };
+    window.addEventListener('blur', releaseProtectedControls);
+    window.addEventListener('keydown', onProtectedEscape);
+    document.addEventListener('visibilitychange', onProtectedVisibility);
+    const onProtectedLeave=(event:PointerEvent)=>{if(event.pointerType!=='touch')releaseProtectedControls();};
+    canvas.addEventListener('pointerleave', onProtectedLeave);
+    host.deferCleanup(() => {
+      window.removeEventListener('blur', releaseProtectedControls);
+      window.removeEventListener('keydown', onProtectedEscape);
+      document.removeEventListener('visibilitychange', onProtectedVisibility);
+      canvas.removeEventListener('pointerleave', onProtectedLeave);
+    });
+    const zodiacDropReady=(p:StarStoneLocation)=>!disposed&&!deviceWasLost&&!recoveringAuthority&&
+      p.layer===presence.currentDomain&&admittedDomains.has(p.layer)&&certifiedPortalFoot(p.layer,p)!==undefined;
+    const eligibleZodiac=()=>{
+      const view=presence.zodiacActivity;
+      if(!view)return;
+      if(coverActive||disposed||document.hidden||recoveringAuthority||deviceWasLost||!worldGroundReady||!sim.pose.grounded||
+        presence.legacyTransportLocked||pendingTransferDomain||state.domainWorksets.pending||!admittedDomains.has(presence.currentDomain))return;
+      const p=sim.pose;
+      const offer=findZodiacAction(view,{layer:presence.currentDomain,east:p.east,north:p.north,height:p.height},
+        (point,id,kind)=>(kind==='drop'&&zodiacDrops.has(id)||kind==='site'&&id==='ox'&&zodiacOx.ready(point)||kind==='ring'&&zodiacOffice.ready(point,kind)||id==='mouse'&&(kind==='site'||kind==='prepare-site')&&zodiacOffice.ready(point,kind)||id==='tiger'&&(kind==='site'||kind==='prepare-site')&&zodiacTiger.ready(point))&&zodiacDropReady(point),presence.townEnvironment?.epochMs);
+      // Most frames are nowhere near an activity. Never traverse the full S
+      // index for an offer that already failed original distance/source gates.
+      return offer&&certifiedPortalFoot(presence.currentDomain,p)!==undefined?offer:undefined;
+    };
+    function eligibleCableDock(){
+      const offer=presence.cableDockOffer;
+      if(!offer||coverActive||disposed||document.hidden||deviceWasLost||recoveringAuthority||pendingTransferDomain||state.domainWorksets.pending)return;
+      const ride=presence.cableRideState;
+      if(ride.pending||ride.recovery)return;
+      if(offer.action==='board'){
+        const p=sim.pose,a=offer.anchor;
+        if(presence.legacyTransportLocked||!worldGroundReady||!p.grounded||Math.hypot(p.east-a.east,p.north-a.north)>.5||Math.abs(p.height-a.height)>.15||certifiedPortalFoot(offer.domain,p)===undefined)return;
+      }else if(!ride.ride||ride.ride.line!==offer.line||ride.ride.cabin!==offer.cabin)return;
+      return certifiedPortalFoot(offer.domain,offer.anchor)!==undefined?offer:undefined;
+    }
     const triggerInteraction = () => {
+      if (coverActive || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
+      const cable=eligibleCableDock();
+      if(cable){
+        void presence.requestCableRide(cable.action,cable.line,cable.cabin).then(r=>{
+          if(r.kind!=='accepted')say(state,'缆车未受理：请在站台等候下一班。');
+        }).catch(e=>say(state,'缆车请求异常：'+String(e)));
+        return true;
+      }
+      if(presence.legacyTransportLocked){
+        const a=eligibleProtectedArrival();
+        if(!a)return false;
+        void requestProtectedArrival(a).then(reply=>{
+          if(reply.kind==='rejected')say(state,'运输抵达未通过：'+reply.reason);
+        }).catch(error=>say(state,'运输抵达异常：'+String(error)));
+        return true;
+      }
+      if(!worldGroundReady)return false;
+      const departure=eligibleUndergroundDeparture();
+      if(departure){
+        void requestUndergroundDeparture(departure).then(sent=>say(state,sent?'运输请求已发送，等待原服务端裁定。':'运输目标或起点未就绪。')).catch(error=>say(state,'运输请求异常：'+String(error)));
+        return true;
+      }
+      const portal = findReadyDomainPortal(loader.getPortals(presence.currentDomain), presence.currentDomain, portalSourceStillReady);
+      if (portal) {
+        void requestPortalTransfer(portal).then(reply => {
+          if (reply.kind === 'rejected') say(state, '入口未通过：' + reply.reason);
+        }).catch(error => say(state, '入口异常：' + String(error)));
+        return true;
+      }
+      const zodiac=eligibleZodiac();
+      if(zodiac){
+        const {action,id,revision}=zodiac.intent;
+        const intent=action==='prepare'||action==='pickup'
+          ?prepareQ1FormalActivityIntent({semanticId:'zodiac.stone.pickup',operation:action,stone:id,revision})
+          :prepareQ1FormalActivityIntent({semanticId:'zodiac.stone.deposit',operation:action,stone:id,revision});
+        // The Q1 adapter translates only; FormalPresenceClient still re-reads
+        // the current mounted offer and owns authenticated dispatch.
+        const queued=!!intent&&sameZodiacIntent(intent.args[0],zodiac.intent)&&presence.requestZodiacAction(intent.args[0]);
+        if(queued)say(state,'星石请求已发送，等待原服务端裁定。');
+        return queued;
+      }
+      if (presence.currentDomain !== 'town') return false;
       const binding = state.nearbyInteraction;
       if (!binding || binding.actionId !== 'bell-start') return false;
       const queued = presence.requestBellStart();
@@ -319,32 +859,273 @@ async function main(): Promise<void> {
       return queued;
     };
     const interactDown = (event: KeyboardEvent) => {
-      if (event.repeat || event.key.toLowerCase() !== 'e' || !state.input.state.active) return;
+      if (!event.isTrusted || event.repeat || event.key.toLowerCase() !== 'e' || !state.input.state.active || (event.target!==canvas&&event.target!==document.body)) return;
+      if(event.isTrusted&&(event.target===canvas||event.target===document.body)&&eligibleWinch()){
+        if(winchInput.begin())event.preventDefault();return;
+      }
       if (triggerInteraction()) event.preventDefault();
     };
     window.addEventListener('keydown', interactDown);
     host.deferCleanup(() => window.removeEventListener('keydown', interactDown));
-    sceneInteract?.addEventListener('click', triggerInteraction);
-    host.deferCleanup(() => sceneInteract?.removeEventListener('click', triggerInteraction));
+    const onSceneInteract=(event:MouseEvent)=>{if(event.isTrusted&&!sceneInteract?.hidden){input.resumeFromUserGesture();triggerInteraction();}};
+    sceneInteract?.addEventListener('click', onSceneInteract);
+    host.deferCleanup(() => sceneInteract?.removeEventListener('click', onSceneInteract));
+    const winchDown=(event:PointerEvent)=>{
+      if(!event.isTrusted||event.button!==0||!shaftWinch||shaftWinch.hidden||winchInput.active())return;
+      input.resumeFromUserGesture();
+      if(winchInput.begin()){
+        winchPointer=event.pointerId;shaftWinch.setPointerCapture?.(event.pointerId);event.preventDefault();
+      }
+    };
+    const winchUp=(event:PointerEvent)=>{if(event.pointerId===winchPointer)stopWinch();};
+    const winchKeyUp=(event:KeyboardEvent)=>{if(event.code==='KeyE'&&winchPointer===undefined)stopWinch();};
+    window.addEventListener('keyup',winchKeyUp);
+    shaftWinch?.addEventListener('pointerdown',winchDown);
+    for(const type of ['pointerup','pointercancel','lostpointercapture','pointerleave'] as const)shaftWinch?.addEventListener(type,winchUp);
+    host.deferCleanup(()=>{
+      stopWinch();window.removeEventListener('keyup',winchKeyUp);
+      shaftWinch?.removeEventListener('pointerdown',winchDown);
+      for(const type of ['pointerup','pointercancel','lostpointercapture','pointerleave'] as const)shaftWinch?.removeEventListener(type,winchUp);
+    });
 
     const remotes = new RemoteAvatarHost(host.app.root);
+    let remoteActorsRevision=-1;
     host.deferCleanup(() => remotes.clear());
     (window as unknown as { __uw4Slice?: SliceState }).__uw4Slice = state;
-    (window as unknown as { __uw4Perf?: { summary: () => PerfSummary; reset: () => void } }).__uw4Perf = {
-      summary: () => sampler.summarize(host.backend, render.software),
-      reset: () => sampler.reset(),
+    (window as unknown as { __uw4Perf?: { summary: () => PerfSummary & { streaming: typeof state.streaming.frameBudgetSummary;
+      residency: ContainerRegistry['residencyDiagnostics'];
+      residencyHistory: ContainerRegistry['residencyHistory'];
+      assetLoad: ContainerRegistry['assetLoadDiagnostics'];
+      assetNetwork: ContainerRegistry['assetNetworkDiagnostics'];
+      support: SupportIndex['diagnostics'];
+      world: { chunks: number; mounted: number; blocked: number; failed: number; sceneEntities: number; colliders: number; blockers: number;
+        chunkStates: Array<{ chunkId: string; domainId: string; state: string; lod: number; sceneEntities: number; colliders: number; blockers: number }> };
+      shaderWarmup: ShaderWarmupResult | null;
+      network: FormalPresenceClient['networkDiagnostics']; mobileQuality?:unknown }; reset: () => void } }).__uw4Perf = {
+      summary: () => {
+        const world = loader.report();
+        return { ...sampler.summarize(host.backend, render.software),
+          streaming: state.streaming.frameBudgetSummary,
+          residency: containers.residencyDiagnostics,
+          residencyHistory: containers.residencyHistory,
+          assetLoad: containers.assetLoadDiagnostics,
+          assetNetwork: containers.assetNetworkDiagnostics,
+          support: support.diagnostics,
+          world: { chunks: world.structural.chunks, mounted: world.runtime.chunks,
+            blocked: world.chunks.filter((chunk) => chunk.state === 'blocked').length,
+            failed: world.chunks.filter((chunk) => chunk.state === 'failed').length,
+            sceneEntities: world.runtime.sceneEntities, colliders: world.runtime.colliders,
+            blockers: world.chunks.reduce((count, chunk) => count + chunk.runtime.blockers, 0),
+            chunkStates: world.chunks.map((chunk) => ({ chunkId: chunk.chunkId,
+              domainId: chunk.domainId, state: chunk.state,
+              lod: chunk.runtime.lod, sceneEntities: chunk.runtime.sceneEntities,
+              colliders: chunk.runtime.colliders, blockers: chunk.runtime.blockers })) },
+          shaderWarmup: state.shaderWarmup, network: presence.networkDiagnostics,
+          mobileQuality:state.mobileQuality&&{decision:state.mobileQuality.decision,actual:state.mobileQuality.controller?.diagnostics()} };
+      },
+      reset: () => { sampler.reset(); streaming.resetDiagnostics(); containers.resetDiagnostics(); },
     };
-    (window as unknown as { __uw4Presence?: { chat: (t: string) => boolean; fireworks: () => boolean; bell: () => boolean; transfer: (d: string) => Promise<unknown> } }).__uw4Presence = {
+    const certifiedPortalFoot = (domainId: string, foot: DomainPortalBinding['targetFoot']): number | undefined => {
+      if (foot.height === undefined) return undefined;
+      const scope = loader.getSpatialScopeAt(domainId, foot.east, foot.north, foot.height);
+      if (!scope) return undefined;
+      for (const key of ['frameId', 'roomId', 'layerId'] as const) {
+        if (foot[key] !== undefined && foot[key] !== scope[key]) return undefined;
+      }
+      if (!loader.hasTraversableChunkAt(domainId, foot.east, foot.north, foot.height + 0.12)) return undefined;
+      const query = { east: foot.east, north: foot.north, domainId,
+        ...(scope.roomId ? { roomId: scope.roomId } : {}),
+        ...(scope.layerId ? { layerId: scope.layerId } : {}) };
+      return exactPortalLanding(foot.height, (heightH, maxDrop) => support.query({ ...query, heightH, maxDrop }),
+        height => !support.bodyBlocked({ ...query, standH: height, supportHeight: height, radius: 0.27 }));
+    };
+    const portalSourceStillReady = (portal: DomainPortalBinding): boolean => {
+      if (disposed || document.hidden || recoveringAuthority || presence.legacyTransportLocked || !worldGroundReady || !sim.pose.grounded || deviceWasLost || presence.currentDomain !== portal.fromDomain) return false;
+      if (!withinPortalReach(portal, sim.pose)) return false;
+      const currentScope = loader.getSpatialScopeAt(portal.fromDomain, sim.pose.east, sim.pose.north, sim.pose.height);
+      const anchorScope = loader.getSpatialScopeAt(portal.fromDomain, portal.sourceAnchor.east,
+        portal.sourceAnchor.north, portal.sourceAnchor.height ?? sim.pose.height);
+      if (!currentScope || !anchorScope) return false;
+      for (const key of ['frameId', 'roomId', 'layerId'] as const) {
+        if (portal.sourceAnchor[key] !== undefined
+          && (portal.sourceAnchor[key] !== currentScope[key] || portal.sourceAnchor[key] !== anchorScope[key])) return false;
+        if (currentScope[key] !== anchorScope[key]) return false;
+      }
+      if (certifiedPortalFoot(portal.fromDomain, { ...sim.pose, ...currentScope }) === undefined) return false;
+      if (certifiedPortalFoot(portal.fromDomain, portal.sourceAnchor) === undefined) return false;
+      return true; // the unchanged inclusive reach predicate was checked first
+    };
+    const poolBedReady=(lease?:PreparedWorkset)=>certifyFirstFallBed(firstFallOwner,support,f=>certifiedPortalFoot(f.domainId,f)!==undefined,lease);
+    const protectedTargetReady=(kind:string|undefined,domain:string,foot:DomainPortalBinding['targetFoot'],lease:PreparedWorkset)=>{
+      if(kind==='first-shaft')return foot.height!==undefined&&isFirstFallWater(domain,{...foot,height:foot.height})&&poolBedReady(lease);
+      return foot.height!==undefined&&lease.query({domainId:domain,...foot,height:foot.height})&&certifiedPortalFoot(domain,foot)!==undefined;
+    };
+    const prepareDomainTarget = async (targetDomain:string,foot:DomainPortalBinding['targetFoot'],validateSource:()=>boolean,kind?:string): Promise<boolean> => {
+      if (disposed || recoveringAuthority || deviceWasLost || document.hidden || !validateSource() || !admittedDomains.has(targetDomain) || foot.height === undefined) return false;
+      if(kind==='first-shaft'&&(!firstFallOwner||!isFirstFallWater(targetDomain,{...foot,height:foot.height})))return false;
+      const targetScope = loader.getSpatialScopeAt(targetDomain,foot.east,foot.north,foot.height);
+      if (!targetScope) return false;
+      for (const key of ['frameId', 'roomId', 'layerId'] as const) {
+        if (foot[key] !== undefined && foot[key] !== targetScope[key]) return false;
+      }
+      const targetFoot = { ...foot, ...targetScope, height: foot.height, domainId: targetDomain };
+      const controller = new AbortController();
+      portalAbort = controller;
+      preparingPortal = controller;
+      const current = () => !disposed && !recoveringAuthority && !deviceWasLost && !document.hidden
+        && portalAbort === controller && !controller.signal.aborted && validateSource();
+      const timer = setTimeout(() => controller.abort(), 20_000);
+      const endLoading = sampler.beginLoading();
+      // Only the explicit A/B mode may cover an ordinary, authenticated transition.
+      // The existing preparation lease/input lock still decides if travel is legal.
+      const coverTarget=coveredPrewarmEnabled&&!!loadingCover&&!coverActive&&!kind&&targetDomain!==presence.currentDomain;
+      if(coverTarget)normalWarmup.cancel();
+      const restoreAuto=host.app.autoRender,restoreNext=host.app.renderNextFrame;
+      const restoreLabel=loadingCoverStatus?.textContent??'';
+      if(coverTarget&&loadingCover){
+        coverActive=true;coveredWarmAbort=controller;loadingCover.hidden=false;input.release();
+        host.app.autoRender=false;host.app.renderNextFrame=false;
+        if(loadingCoverStatus)loadingCoverStatus.textContent='正在准备目标区域…';
+      }
+      try {
+        while (streamBusy && !controller.signal.aborted) await new Promise(resolve => setTimeout(resolve, 16));
+        if (!current()) return false;
+        const ids = loader.getChunkStatesAt(targetDomain, targetFoot.east, targetFoot.north, targetFoot.height).map(c => c.chunkId);
+        if(kind==='first-shaft'&&isFirstFallWater(targetDomain,targetFoot)&&(!firstFallOwner||!ids.includes(firstFallOwner)))return false;
+        if (!ids.length) return false;
+        const lease = retainCurrentPortalLease(await loader.stageWorkset(ids, controller.signal), current);
+        if (!lease) return false;
+        portalLease = lease;
+        state.report = loader.report();
+        syncTerrainLeases(new Set(state.report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
+        const stillReady=()=>current()&&lease.ready()&&protectedTargetReady(kind,targetDomain,targetFoot,lease);
+        if(!stillReady())return false;
+        if(coverTarget){
+          const started=performance.now(),revision=presence.domainRevisionValue;
+          try {
+            const prepared=await render.warmCoveredMountedDelta({signal:controller.signal,timeoutMs:2500,maxSteps:24,
+              isLoadingCovered:()=>coverActive&&!!loadingCover&&!loadingCover.hidden&&!input.state.active&&!disposed
+                &&!document.hidden&&!deviceWasLost&&!recoveringAuthority&&portalAbort===controller
+                &&presence.domainRevisionValue===revision&&lease.ready()});
+            state.transitionPrewarm={domain:targetDomain,status:'fenced',steps:prepared.steps.length,wallMs:prepared.wallMs};
+          }catch(error){
+            // GPU warm-up is an optimization, never a new permission gate.
+            state.transitionPrewarm={domain:targetDomain,status:'fallback',wallMs:performance.now()-started};
+            if(current())say(state,'跨区增量预热未确认，恢复原渲染：'+String(error));
+          }
+        }
+        return stillReady();
+      } catch (error) {
+        say(state, '目标工作集未就绪：' + String(error));
+        return false;
+      } finally {
+        clearTimeout(timer);
+        if (preparingPortal === controller) preparingPortal = undefined;
+        if(coverTarget&&coveredWarmAbort===controller){
+          coveredWarmAbort=undefined;coverActive=false;
+          if(!disposed){host.app.autoRender=restoreAuto;host.app.renderNextFrame=restoreNext;input.release();}
+          if(loadingCover)loadingCover.hidden=true;
+          if(loadingCoverStatus)loadingCoverStatus.textContent=restoreLabel;
+        }
+        endLoading();
+      }
+    };
+    const releaseRejectedTarget=(targetDomain:string)=>{
+      // An ambiguous commit is resolved by the original durable checkpoint.
+      if(recoveringAuthority||presence.currentDomain===targetDomain)return;
+      releasePortalLease();
+      syncTerrainLeases(new Set(loader.report().chunks.filter(chunk=>chunk.state==='mounted').map(chunk=>chunk.chunkId)));
+    };
+    const departureSourceReady=(a:UndergroundDepartureOffer)=>{
+      if(recoveringAuthority||deviceWasLost||document.hidden||presence.legacyTransportLocked||!worldGroundReady||!sim.pose.grounded||
+        !admittedDomains.has(a.targetDomain)||!presence.undergroundDepartureOffers.some(b=>sameUndergroundDeparture(a,b)))return false;
+      const p=sim.pose,s=a.sourceFoot;
+      return Math.hypot(p.east-s.east,p.north-s.north,p.height-s.height)<=.035&&
+        certifiedPortalFoot(presence.currentDomain,p)!==undefined&&certifiedPortalFoot(presence.currentDomain,s)!==undefined;
+    };
+    const eligibleUndergroundDeparture=()=>{
+      if(pendingTransferDomain||state.domainWorksets.pending)return;
+      const ready=presence.undergroundDepartureOffers.filter(a=>departureSourceReady(a)&&
+        (a.kind!=='first-shaft'||!!firstFallOwner&&isFirstFallWater(a.targetDomain,a.foot))&&
+        loader.getSpatialScopeAt(a.targetDomain,a.foot.east,a.foot.north,a.foot.height));
+      // Ambiguous actions never choose a different transport on the user's behalf.
+      return ready.length===1?ready[0]:undefined;
+    };
+    const requestUndergroundDeparture=async(a:UndergroundDepartureOffer)=>{
+      if(!sameUndergroundDeparture(a,eligibleUndergroundDeparture()))return false;
+      pendingTransferDomain=a.targetDomain;input.release();
+      let sent=false;
+      try{
+        const ready=await prepareDomainTarget(a.targetDomain,a.foot,()=>departureSourceReady(a),a.kind);
+        if(!ready||!departureSourceReady(a))return false;
+        preparedDeparture=a;
+        sent=presence.requestUndergroundDeparture(a);
+        return sent;
+      }finally{
+        pendingTransferDomain=undefined;
+        if(!sent)releasePortalLease();
+      }
+    };
+    const eligibleProtectedArrival=()=>{
+      if(recoveringAuthority||deviceWasLost||document.hidden||pendingTransferDomain||state.domainWorksets.pending)return;
+      const a=presence.protectedArrival;
+      if(!a||!admittedDomains.has(a.targetDomain)||a.receipt?.kind==='first-shaft'&&(!firstFallOwner||!isFirstFallWater(a.targetDomain,a.foot))||!loader.getSpatialScopeAt(a.targetDomain,a.foot.east,a.foot.north,a.foot.height))return;
+      return a;
+    };
+    const requestProtectedArrival=(a:ProtectedArrival)=>{
+      if(!sameProtectedArrival(a,eligibleProtectedArrival()))
+        return Promise.resolve({kind:'rejected' as const,requestId:'',reason:'protected-arrival-not-ready'});
+      pendingTransferDomain=a.targetDomain;input.release();
+      const current=()=>!recoveringAuthority&&!deviceWasLost&&!document.hidden?presence.protectedArrival:undefined;
+      return requestPreparedProtectedArrival({
+        worksets:state.domainWorksets,currentDomain:presence.currentDomain,expected:a,readCurrent:current,
+        prepareTarget:async()=>{
+          // Reuse the retained boarding lease if it still covers the exact
+          // arrival. Otherwise release that speculation and prepare again.
+          let ready=portalLease?.ready()===true&&protectedTargetReady(a.receipt?.kind,a.targetDomain,a.foot,portalLease)&&sameProtectedArrival(a,current());
+          if(!ready){releasePortalLease();ready=await prepareDomainTarget(a.targetDomain,a.foot,()=>sameProtectedArrival(a,current()),a.receipt?.kind);}
+          preparedDeparture=undefined;
+          if(ready)preparedProtectedArrival=a;
+          return ready;
+        },
+        releasePreparedTarget:()=>releaseRejectedTarget(a.targetDomain),
+        request:()=>presence.requestProtectedArrival(a),
+      }).finally(()=>{preparedProtectedArrival=undefined;pendingTransferDomain=undefined;});
+    };
+    const requestPortalTransfer = (portal: DomainPortalBinding) => {
+      if (deviceWasLost || recoveringAuthority || presence.legacyTransportLocked || pendingTransferDomain || state.domainWorksets.pending) {
+        return Promise.resolve({ kind: 'rejected' as const, requestId: '', reason: 'transition-in-progress' });
+      }
+      pendingTransferDomain = portal.toDomain;
+      input.release();
+      const sourceScope = loader.getSpatialScopeAt(portal.fromDomain,
+        sim.pose.east, sim.pose.north, sim.pose.height);
+      return requestPreparedPortalTransfer({
+        worksets: state.domainWorksets,
+        currentDomain: presence.currentDomain,
+        currentFoot: { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height,
+          ...(sourceScope?.frameId ? { frameId: sourceScope.frameId } : {}),
+          ...(sourceScope?.roomId ? { roomId: sourceScope.roomId } : {}),
+          ...(sourceScope?.layerId ? { layerId: sourceScope.layerId } : {}) },
+        sourceReady: portalSourceStillReady(portal),
+        portal,
+        prepareTarget: () => prepareDomainTarget(portal.toDomain,portal.targetFoot,()=>portalSourceStillReady(portal)),
+        validateSource: () => portalSourceStillReady(portal),
+        releasePreparedTarget: () => releaseRejectedTarget(portal.toDomain),
+        request: domain => presence.requestWorldDomainTransfer(domain),
+      }).finally(() => { pendingTransferDomain = undefined; });
+    };
+    const requestPortalById = (portalId: string) => {
+      const portal = loader.getPortals(presence.currentDomain).find(candidate => candidate.portalId === portalId);
+      if (!portal) return Promise.resolve({ kind: 'rejected' as const, requestId: '', reason: 'unknown-authored-portal' });
+      return requestPortalTransfer(portal);
+    };
+    (window as unknown as { __uw4Presence?: { chat: (t: string) => boolean; fireworks: () => boolean;
+      bell: () => boolean; transfer: (portalId: string) => Promise<unknown> } }).__uw4Presence = {
       chat: text => presence.sendChat(text),
       fireworks: () => presence.requestFireworks(),
       bell: () => presence.requestBellStart(),
-      transfer: domain => {
-        if (pendingTransferDomain || state.domainWorksets.pending) {
-          return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'transition-in-progress' });
-        }
-        pendingTransferDomain = domain;
-        return presence.requestWorldDomainTransfer(domain).finally(() => { pendingTransferDomain = undefined; });
-      },
+      transfer: requestPortalById,
     };
     host.deferCleanup(() => {
       const globals = window as unknown as Record<string, unknown>;
@@ -358,78 +1139,348 @@ async function main(): Promise<void> {
     state.report = loader.report();
     renderDiag(state);
 
-    // Ground the CURRENT foot on the real sidecar support. The server-restored
-    // checkpoint (e.g. the formal 223/180/12 road anchor) is the authoritative
-    // landing; we only snap its height to the certified floor, never relocate
-    // the player to a host-invented spawn — that would ghost remote viewers.
-    const foot = sim.pose;
-    const groundAtFoot = support.query({ east: foot.east, north: foot.north, heightH: foot.height + 2, maxDrop: 6 });
-    if (groundAtFoot) sim.teleport({ east: foot.east, north: foot.north, height: groundAtFoot.topH });
+    // Do not ground before the join selects the authoritative domain and foot.
+    // The frame loop below waits for the matching mounted S.
 
     let frame = 0;
+    const undergroundTripHud=createUndergroundTripHud();
+    host.deferCleanup(()=>{if(tripHud)tripHud.hidden=true;});
+    let previousTransportLocked = false;
     let streamBusy = false;
-    let lastStreamFrame = -12;
-    let previousStreamPose = { east: sim.pose.east, north: sim.pose.north };
     const KEY = KeyboardMouseSource.keyCode;
     const onUpdate = (dt: number) => {
-      state.streaming.drainFrame();
-      input.update();
+      if (visibilityResumed) {
+        previousStreamPose = { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height };
+        streamElapsedSeconds = 0;
+        lastStreamFrame = -12;
+        visibilityResumed = false;
+      }
+      if (pageVisible) streamElapsedSeconds += Number.isFinite(dt) && dt > 0 ? dt : 0;
+      if (pageVisible&&!coverActive) streaming.setFrameBudget(adaptiveBudget.observe(dt * 1000, true));
+      const drain = state.streaming.drainFrame();
+      if (pageVisible) sampler.recordStreamingFrame({ elapsedMs: drain.elapsedMs, overshootMs: drain.overshootMs,
+        completed: drain.completed, failed: drain.failures.length, pending: state.streaming.pending,
+        budget: state.streaming.frameBudgetSummary });
+      if(!coverActive)input.update();
       // Client-led frame: real input -> local physics -> camera + publish.
       const walk = walkInputFrom(input.state, dt, KEY);
+      // The original authority requires <=6m/s while circling. Keep both
+      // keyboard and touch controllable on the actual ring (no auto walk).
+      if(zodiacTiger.orbit()&&Math.hypot(sim.pose.east-tigerCircle.east,sim.pose.north-tigerCircle.north)<3.5&&Math.abs(sim.pose.height-tigerCircle.height)<.12){walk.forward*=.60;walk.right*=.60;walk.sprintHeld=false;}
       sim.setDomainId(presence.currentDomain);
-      if (!worldGroundReady && loader.hasTraversableChunkAt(presence.currentDomain, sim.pose.east, sim.pose.north)) {
-        const certified = support.query({ east: sim.pose.east, north: sim.pose.north, heightH: sim.pose.height + 6, maxDrop: 12 });
-        if (certified) {
-          // Ground only against already-mounted certified S. Hold the server
-          // checkpoint in place while its region streams; never fall through
-          // an unloaded ground gap or invent a new horizontal landing.
-          sim.teleport({ east: sim.pose.east, north: sim.pose.north, height: certified.topH });
+      // Only the original accepted pool-water landing uses this path. It
+      // keeps all ordinary input locked until the old server certifies bed
+      // contact; no fake S, extra gravity engine or invented authority.
+      if(firstFallSettling&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!worldGroundReady){
+        const f=firstFallSettling;
+        if(f.revision!==presence.domainRevisionValue||presence.currentDomain!==firstFallBed.domainId){
+          firstFallSettling=undefined;presence.recoverAuthority();
+        }else if(poolBedReady(portalLease)){
+          if(!f.ack&&f.bedSentAt===undefined&&!presence.legacyTransportLocked){
+            if(!isFirstFallBed(presence.currentDomain,sim.pose)||!sim.pose.grounded){
+              sim.update(Math.min(.05,Math.max(0,dt)),idleFirstFallInput);
+            }
+            if(isFirstFallBed(presence.currentDomain,sim.pose)&&sim.pose.grounded){
+              // A single exact bed sample, before any horizontal movement.
+              f.bedSentAt=performance.now();
+            }
+          }
+          if(f.ack&&isFirstFallBed(presence.currentDomain,sim.pose)&&sim.pose.grounded){
+            const committed=!portalLease||portalLease.commit(firstFallBed);
+            if(committed){
+              releasePortalLease();
+              state.report=loader.report();
+              syncTerrainLeases(new Set(state.report.chunks.filter(c=>c.state==='mounted').map(c=>c.chunkId)));
+              if(poolBedReady()){
+                firstFallSettling=undefined;worldGroundReady=true;
+                state.domainWorksets.completeWhenTargetReady(presence.currentDomain,true);
+                input.release();
+              }
+            }
+          }
+        }
+        if(firstFallSettling===f&&f.bedSentAt!==undefined&&performance.now()-f.bedSentAt>6000){
+          firstFallSettling=undefined;recoveringAuthority=true;input.release();presence.recoverAuthority();
+        }
+      }
+      if (!firstFallSettling && !deviceWasLost && !recoveringAuthority && !worldGroundReady && state.domainWorksets.pending) {
+        const landingH = certifiedPortalFoot(presence.currentDomain, sim.pose);
+        if (landingH !== undefined) {
+          portalLease?.commit({domainId: presence.currentDomain, ...sim.pose});
+          releasePortalLease();
+          // A different accepted landing may not belong to the reserved
+          // target chunk. Re-check after release, since rollback can remove S.
+          state.report = loader.report();
+          syncTerrainLeases(new Set(state.report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
+          const retainedH = certifiedPortalFoot(presence.currentDomain, sim.pose);
+          if (retainedH !== undefined) {
+            sim.teleport({ ...sim.pose, height: retainedH });
+            worldGroundReady = true;
+            state.domainWorksets.completeWhenTargetReady(presence.currentDomain, true);
+          }
+        }
+      }
+      if (!firstFallSettling && !deviceWasLost && !recoveringAuthority && !presence.cableRideState.locked && !worldGroundReady && !state.domainWorksets.pending) {
+        const height = resolveHostGrounding(groundingMode,
+          () => certifiedPortalFoot(presence.currentDomain, sim.pose),
+          () => {
+            // Compatibility for an unpositioned initial town join only.
+            if (presence.currentDomain !== 'town' || presence.legacyTransportLocked || !loader.hasTraversableChunkAt('town', sim.pose.east, sim.pose.north, sim.pose.height + 6)) return undefined;
+            const scope = loader.getSpatialScopeAt('town', sim.pose.east, sim.pose.north, sim.pose.height + 6);
+            const query = { east: sim.pose.east, north: sim.pose.north, domainId: 'town',
+              ...(scope?.roomId ? { roomId: scope.roomId } : {}), ...(scope?.layerId ? { layerId: scope.layerId } : {}) };
+            const hit = scope && support.query({ ...query, heightH: sim.pose.height + 6, maxDrop: 12 });
+            return hit && !support.bodyBlocked({ ...query, standH: hit.topH, supportHeight: hit.topH, radius: 0.27 }) ? hit.topH : undefined;
+          });
+        if (height !== undefined) {
+          // Never select a different deck or layer for a restored checkpoint.
+          sim.teleport({ ...sim.pose, height });
           worldGroundReady = true;
           state.domainWorksets.completeWhenTargetReady(presence.currentDomain, true);
         }
       }
-      const pose = worldGroundReady ? sim.update(dt, walk) : sim.pose;
-      if (frame - lastStreamFrame >= 12) {
+      // Freeze input while the source pose is used by an outstanding portal
+      // request. The local sim remains the only walking owner otherwise.
+      const transportLocked = presence.legacyTransportLocked;
+      // A rejected departure or an empty call has no passenger owner.
+      // An accepted board retains the independently pinned target until arrival.
+      if(preparedDeparture&&!pendingTransferDomain&&!transportLocked)releasePortalLease();
+      if(touchJump)touchJump.disabled=coverActive||deviceWasLost||transportLocked||recoveringAuthority||!worldGroundReady||!!pendingTransferDomain||!!state.domainWorksets.pending;
+      if (transportLocked !== previousTransportLocked) {
+        input.release();
+        previousTransportLocked = transportLocked;
+      }
+      const activePilot=pilotInput.sync();
+      // HUD follows live authority, not the input-armed flag, so a released pilot can tap back in.
+      paintPilot(pilotHostOwner()?.kind);
+      if(activePilot)pilotInput.update(input.state.leftStick[0]??0,input.state.leftStick[1]??0);
+      // A mission snapshot can lock locomotion without a mounted combat scene.
+      // Never enable blind pilot input on the old ground/diagnostic camera.
+      // The actual mission scene owner must supply a matching live lease first.
+      if(missionPanel&&frame%6===0){
+        const label=browserAllowsNewSpaceResources()&&!document.hidden&&!params.has('prepare')
+          ?spaceMissionHud(presence.spaceMissionLocked,presence.spaceMissionPresentation,false,false):undefined;
+        missionPanel.hidden=label===undefined;
+        if(missionPanel.textContent!==(label??''))missionPanel.textContent=label??'';
+      }
+      warmMountain(presence.currentDomain,sim.pose);
+      seamAttempt=undefined;
+      const pose = !coverActive && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
+      const seam=seamAttempt as ReturnType<typeof mountainCrossing>;
+      if(seam&&pose.grounded&&Math.abs(pose.north-seam.point.north)<.00001&&Math.abs(pose.east-seam.point.east)<.00001&&!presence.legacyTransportLocked){
+        // Publish the locally accepted, unmodified foot before preparing the receiving domain.
+        presence.sample(true,pose.east,pose.north,pose.height,pose.yaw);
+        const anchor={east:pose.east,north:pose.north,height:pose.height};
+        void requestPortalTransfer({portalId:'original-mountain-walk',fromDomain:presence.currentDomain,toDomain:seam.target,sourceAnchor:anchor,targetFoot:anchor,radius:.08}).catch(e=>say(state,'山路衔接未通过：'+String(e)));
+      }
+      if (!coveredWarmAbort && !deviceWasLost && !recoveringAuthority && frame - lastStreamFrame >= 12 && !streamBusy && !pendingTransferDomain) {
         lastStreamFrame = frame;
-        const elapsed = Math.max(dt, (frame - lastStreamFrame + 12) * dt);
-        const predicted = {
-          east: pose.east + (pose.east - previousStreamPose.east) / elapsed * 1.5,
-          north: pose.north + (pose.north - previousStreamPose.north) / elapsed * 1.5,
-        };
-        previousStreamPose = { east: pose.east, north: pose.north };
+        const elapsed = Math.max(Number.isFinite(dt) ? dt : 0, streamElapsedSeconds);
+        streamElapsedSeconds = 0;
+        const predicted = predictStreamFoot(pose, previousStreamPose, elapsed, 1.5);
+        previousStreamPose = { east: pose.east, north: pose.north, height: pose.height };
+        const transportPrediction=presence.legacyTransportStreamPoint;
         const streamUpdate = loader.updateFromFoot(pose, {
           activeDomains: state.domainWorksets.activeDomains(presence.currentDomain),
           domainFeet: state.domainWorksets.domainFeet(presence.currentDomain, pose),
-          predictedFeet: [{ domainId: presence.currentDomain, ...predicted }],
+          predictedFeet: [{ domainId: presence.currentDomain, ...predicted },
+            ...(transportPrediction?[transportPrediction]:[])],
         });
-        if (!streamBusy) {
-          streamBusy = true;
-          void streamUpdate.then(report => {
-            state.report = report;
-            syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
-            if (!state.anchors.has('plaza.bell.start')) {
-              const bellFloor = support.query({ east: 224, north: 190, heightH: 64, maxDrop: 64 });
-              if (bellFloor) state.anchors.set('plaza.bell.start', [224, 190, bellFloor.topH]);
+        streamBusy = true;
+        const endStreamLoading = sampler.beginLoading();
+        void streamUpdate.then(report => {
+          state.report = report;
+          syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
+          if(coverActive && !coveredWarmAbort && !deviceWasLost && !recoveringAuthority && !document.hidden &&
+             worldGroundReady && report.chunks.some(chunk=>chunk.state==='mounted'&&chunk.runtime.sceneEntities>0)){
+            if(presence.legacyTransportLocked||pendingTransferDomain||state.domainWorksets.pending){
+              state.startupPrewarm={status:'failed',steps:0,error:'protected motion owns input'};closeCover();
+            }else{
+              const controller=new AbortController(),epoch=deviceGeneration,revision=presence.domainRevisionValue,domain=presence.currentDomain;
+              coveredWarmAbort=controller;clearTimeout(coverWait);input.release();
+              state.startupPrewarm={status:'preparing',steps:0};
+              if(loadingCoverStatus)loadingCoverStatus.textContent='正在分批准备图形资源…';
+              const end=sampler.beginLoading(),started=performance.now(),timer=setTimeout(()=>controller.abort(),30_000);
+              const guard=()=>coverActive&&!!loadingCover&&!loadingCover.hidden&&!input.state.active&&!disposed&&!document.hidden&&!deviceWasLost&&!recoveringAuthority&&epoch===deviceGeneration&&revision===presence.domainRevisionValue&&domain===presence.currentDomain&&worldGroundReady&&!presence.legacyTransportLocked;
+              void render.warmCoveredFirstTurn(camera,{signal:controller.signal,isLoadingCovered:guard,onStep:()=>{
+                if(state.startupPrewarm?.status!=='preparing')return;
+                state.startupPrewarm.steps++;
+                if(loadingCoverStatus)loadingCoverStatus.textContent='正在分批准备图形资源 · 已提交 '+state.startupPrewarm.steps+' 批';
+              }}).then(result=>{
+                if(!guard()||!result.ready)throw Error('covered GPU readiness not proven');
+                state.shaderWarmup=result.finalFrame;
+                state.startupPrewarm={status:'ready',steps:result.prewarm.steps.length,wallMs:performance.now()-started,result};
+              }).catch(error=>{
+                state.startupPrewarm={status:'failed',steps:state.startupPrewarm?.steps??0,wallMs:performance.now()-started,error:String(error)};
+                if(!disposed)say(state,'图形预热候选未通过，恢复原入口：'+String(error));
+              }).finally(()=>{
+                clearTimeout(timer);coveredWarmAbort=undefined;end();closeCover();
+                if(!disposed){adaptiveBudget.resetWindow();sampler.reset();renderDiag(state);}
+              });
             }
-          }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { streamBusy = false; });
+          }
+          if (!coverActive && !coveredWarmAbort && !normalWarmup.pending() && !state.shaderWarmup && report.chunks.some(chunk => chunk.state === 'mounted' && chunk.runtime.sceneEntities > 0)) {
+            const epoch=deviceGeneration,domain=presence.currentDomain,revision=presence.domainRevisionValue;
+            normalWarmup.start(()=>!disposed&&!deviceWasLost&&!recoveringAuthority&&!document.hidden&&
+              epoch===deviceGeneration&&domain===presence.currentDomain&&revision===presence.domainRevisionValue);
+          }
+          if (!state.anchors.has('plaza.bell.start')) {
+            const bellFloor = support.query({ east: 224, north: 190, heightH: 64, maxDrop: 64 });
+            if (bellFloor) state.anchors.set('plaza.bell.start', [224, 190, bellFloor.topH]);
+          }
+        }).catch(err => say(state, `分区流送错误：${String(err)}`)).finally(() => { endStreamLoading(); streamBusy = false; });
+      }
+      const canInteract = !coverActive && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending;
+      const zodiacView=!deviceWasLost&&!recoveringAuthority&&!document.hidden&&!params.has('prepare')?presence.zodiacActivity:undefined;
+      state.zodiacOxStatus=zodiacOx.sync(zodiacView,(point,requireClear)=>{
+        if(!loader.getChunkStatesAt('town',point.east,point.north,point.height).some(c=>c.chunkId==='town-core'&&c.state==='mounted'))return false;
+        if(requireClear)return zodiacDropReady(point);
+        const hit=support.query({east:point.east,north:point.north,heightH:point.height+.12,maxDrop:.24,domainId:'town'});
+        return hit?.canonicalId==='legacy-town.canonical-terrain.v1:town-core'&&Math.abs(hit.topH-point.height)<.025;
+      });
+      zodiacDrops.sync(zodiacView,zodiacDropReady);
+      zodiacOffice.sync(zodiacView,loader.getSlot('uw.c.legacy.town-office')?.state==='mounted',zodiacDropReady);
+      zodiacTiger.sync(zodiacView,legacyFinal&&loader.getSlot('mirror-lake-core')?.state==='mounted',zodiacDropReady,pose,state.townEnvironment?.phase==='nightfall'||state.townEnvironment?.phase==='deep-night',presence.townEnvironment?.epochMs??0);
+      const zodiac=canInteract?eligibleZodiac():undefined;
+      const winch=canInteract?eligibleWinch():undefined;
+      if(!winch||!input.state.active)stopWinch();
+      state.nearbyInteraction = canInteract && presence.currentDomain === 'town'
+        ? findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height) : null;
+      {
+        const portal = canInteract ? findReadyDomainPortal(hudPortals(presence.currentDomain),
+          presence.currentDomain, portalSourceStillReady) : undefined;
+        const arrival=eligibleProtectedArrival(),departure=canInteract?eligibleUndergroundDeparture():undefined;
+        const cable=eligibleCableDock();
+        const label = cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? 'E · 确认受理抵达 ' + arrival.targetDomain :
+          departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
+          portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
+        paintInteraction(label,winch?.turns);
+      }
+      if(tripHud&&tripLabel&&tripProgress){
+        const presentation=worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!document.hidden?presence.undergroundProtectedTrip:undefined;
+        const hud=undergroundTripHud.sample(presentation,presence.protectedArrival,!!eligibleProtectedArrival());
+        tripHud.hidden=!hud;
+        if(hud){
+          const label=hud.label+' · '+hud.phase;
+          if(tripLabel.textContent!==label)tripLabel.textContent=label;
+          if(tripProgress.value!==hud.percent)tripProgress.value=hud.percent;
         }
       }
-      state.nearbyInteraction = findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height);
-      if (sceneInteract) {
-        sceneInteract.hidden = !state.nearbyInteraction;
-        sceneInteract.textContent = state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
+      // The legacy clients interpolate accepted transport snapshots for V
+      // only. Local walk simulation and Presence publication keep pose.
+      const showCabins=normalMountain&&!document.hidden&&!deviceWasLost&&!recoveringAuthority&&(presence.currentDomain==='summit'||presence.currentDomain==='town');
+      const cabin=showCabins?presence.occupiedCableCabin:undefined,station=showCabins?presence.cableStationScene:undefined;
+      if((cabin||station)&&(!cabinWasVisible||frame%30===0)){
+        const env=presence.townEnvironment,phase=env&&env.dawnEpoch!==undefined?townNightWeatherAt(env.epochMs,env.dawnEpoch).phaseName:undefined;
+        cabinNight=phase==='nightfall'||phase==='deep-night';
       }
-      applyWalkCamera(camera, pose, 'first');
-      presence.sample(true, pose.east, pose.north, pose.height, pose.yaw);
+      cabinWasVisible=!!(cabin||station);occupiedCabin.update(cabin,station,cabinNight);
+      applyWalkCamera(camera, presence.legacyTransportPresentation ?? pose, 'first');
+      // Do not contaminate closed resource diagnostics or another world's look.
+      if(frame%6===0){
+        const scope=loader.getSpatialScopeAt(presence.currentDomain,pose.east,pose.north,pose.height);
+        townEnvironmentHost.apply(presence.townEnvironment,presence.currentDomain,pose,
+          !params.has('prepare')&&worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!transportLocked&&!!scope,scope?.roomId);
+        state.townEnvironment=townEnvironmentHost.current();
+      }
+      presence.sample(true, pose.east, pose.north, pose.height, pose.yaw,
+        (worldGroundReady||!!firstFallSettling?.bedSentAt&&isFirstFallBed(presence.currentDomain,pose)&&poolBedReady(portalLease)) && !deviceWasLost && !recoveringAuthority && !transportLocked && streamedDomain === presence.currentDomain);
+      winchInput.update();
       presence.update(dt);
-      remotes.sync(presence.remoteActors());
+      // No per-frame roster copy or entity walk while the published
+      // remote actor view is unchanged. Removal/transfer/reconnect changes
+      // the revision too; do not leave stale avatars behind.
+      if(remoteActorsRevision!==presence.remoteActorsRevision){remotes.sync(presence.remoteActors());remoteActorsRevision=presence.remoteActorsRevision;}
       if (++frame % 30 === 0) renderDiag(state);
     };
     host.app.on('update', onUpdate);
     host.deferCleanup(() => host.app.off('update', onUpdate));
+    // Mobile device admission is independent of performance tiering: the
+    // existing PC-only content gate remains in place before resource fetch.
+    // Install C/Q2's one render-only controller AFTER the ordinary update.
+    if(!params.has('prepare')&&!browserAllowsNewSpaceResources()){
+      state.mobileQuality=render.installMobileQuality(sampler,{
+        facts:currentMobileFacts(host.device),
+        active:()=>pageVisible&&!coverActive&&!deviceWasLost&&!recoveringAuthority&&worldGroundReady&&!pendingTransferDomain&&!state.domainWorksets.pending&&!disposed,
+        // No frame-paired GPU completion evidence yet. Do not use async
+        // profiler readings or CPU-only time to falsely prove 60Hz headroom.
+      });
+    }
     host.app.start();
+    const preparationId = closedPreparationId(params.get('prepare'));
+    if (preparationId) {
+      // The regular host, current guest and source workset stay in place.
+      // Only the exact fixed closed selection can be requested from the
+      // isolated local candidate server. No inspection-anchor teleport.
+      const controller = new AbortController();
+      closedPreparationAbort=controller;
+      host.deferCleanup(() => controller.abort());
+      const timeout = setTimeout(() => controller.abort(), fullDiagnostic||fullHlodKind?220_000:90_000);
+      state.closedPreparation = {status:'preparing'};
+      const endLoading = sampler.beginLoading();
+      void (async () => {
+        if(joinedIntake){
+          const deadline=performance.now()+40_000;
+          while(!worldGroundReady||streamBusy||loader.report().chunks.filter(c=>c.domainId==='town'&&c.state==='mounted').length!==3){
+            controller.signal.throwIfAborted();if(performance.now()>=deadline)throw Error('pinned town source did not mount');await new Promise(r=>setTimeout(r,20));
+          }
+          const result=await prepareJoinedHost({app:host.app,loader,containers,support,intake:joinedIntake,signal:controller.signal});
+          state.closedPreparation={status:'prepared',result,residual:result.diagnostic.residual};return;
+        }
+        if(preparationId==='d-p01-core-visual'){
+          const result=await prepareClosedSkyCoreVisual(host.app,containers,support,controller.signal,{backendGeneration:host.backend,deviceGeneration});
+          const residual=host.app.root.findByName('d-p01-original-core-diagnostic')?1:0;
+          state.closedPreparation={status:'prepared',result,residual};return;
+        }
+        if(fullHlodKind){
+          if(!fullHlodSelection)throw Error('full HLOD selection unavailable: '+textureError);
+          const result=await prepareFullClosedHlod(host.app,loader,containers,fullHlodSelection,controller.signal,progress=>{
+            if(state.closedPreparation?.status==='preparing')state.closedPreparation.progress=progress;
+          });
+          const residual=loader.report().chunks.filter(c=>fullHlodSelection!.envelope.chunkIds.includes(c.chunkId)&&c.runtime.lod>=0).length;
+          state.closedPreparation={status:'prepared',result,residual};return;
+        }
+        if(fullDiagnostic){
+          if(!fullSelection)throw Error('full closed underground selection unavailable: '+textureError);
+          const result=await prepareFullClosedUnderground(loader,containers,support,fullSelection,controller.signal,progress=>{
+            if(state.closedPreparation?.status==='preparing')state.closedPreparation.progress=progress;
+          });
+          const residual=loader.report().chunks.filter(c=>fullSelection!.envelope.chunkIds.includes(c.chunkId)&&c.runtime.lod>=0).length;
+          state.closedPreparation={status:'prepared',result,residual};return;
+        }
+        const shared=preparationId==='c-p01-textures';
+        const compressed=preparationId==='c-p01-hlod-meshopt'||shared;
+        if(shared&&!textureSelection)throw Error('verified texture selection unavailable: '+textureError);
+        const hlod = shared?textureSelection:preparationId==='c-p01-hlod'||compressed?await loadClosedHlod(controller.signal,compressed):undefined;
+        const candidate = hlod?.registry??await loadClosedPreparation(preparationId,controller.signal);
+        const result = await prepareClosedSelection(loader,candidate,preparationId,controller.signal,hlod?async()=>{
+          const pool=shared?containers.textureSharingDiagnostics:null;
+          if(shared&&(!pool||pool.references<=pool.textures||pool.hits<=0||pool.verifiedResources<=0))throw Error('verified texture sharing did not occur');
+          const rendered=await preparePreferredClosedHlod(host.app,loader,hlod,controller.signal,compressed);
+          return {...rendered,...(shared?{texturePool:pool,visualDependencyGlbs:hlod.visualDependencies.size}:{} )};
+        }:preparationId==='d-p02-station-exact'?async()=>{
+          const p={east:269.95,north:355.5,standH:-5.932,radius:.27,bodyHeight:1.8};
+          const crateBlocked=support.bodyBlockingSurfaces({...p,domainId:'candidate-weiyang-service'}).some(s=>s.instanceId==='expedition-outfit-14'&&s.id.includes(':obstacle:'));
+          const wrongDomainClear=support.bodyBlockingSurfaces({...p,domainId:'town'}).every(s=>s.instanceId!=='expedition-outfit-14');
+          const candidateIds=new Set(candidate.chunks.map(c=>c.chunkId));
+          const meshProviders=loader.report().chunks.filter(c=>candidateIds.has(c.chunkId)).reduce((n,c)=>n+c.runtime.colliders,0)-12;
+          if(!crateBlocked||!wrongDomainClear||meshProviders!==20)throw Error('D-P02 mounted exact source S/body probe mismatch');
+          return {meshProviders,crateBlocked,wrongDomainClear};
+        }:undefined);
+        if(shared){
+          const pool=containers.textureSharingDiagnostics;
+          if(!pool||pool.references!==0||pool.textures!==0||pool.gpuEstimatedBytes!==0)throw Error('closed texture references remain after exit');
+          Object.assign(result,{texturePoolAfter:pool});
+        }
+        const ids = new Set(candidate.chunks.map(c=>c.chunkId));
+        const residual = loader.report().chunks.filter(c=>ids.has(c.chunkId)&&c.state==='mounted').length;
+        state.closedPreparation={status:'prepared',result,residual};
+      })().catch(error=>{state.closedPreparation={status:'rejected',progress:state.closedPreparation?.progress,error:String(error)};})
+        .finally(()=>{closedPreparationAbort=undefined;clearTimeout(timeout);endLoading();state.report=loader.report();renderDiag(state);});
+    }
   } catch (err) {
     disposeHost?.();
+    if(loadingCover)loadingCover.hidden=true;
     diag.innerHTML = `<b>G1 纵切候选启动失败</b>\n<span class="err">${String(err)}</span>`;
     console.error(err);
   }

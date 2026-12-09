@@ -1,0 +1,199 @@
+{
+  "sourcePrototypeHash": "392c9dce05e06d3545b3640904a07199812b5c9b64ebc2da3b0a5f2ee694ce42",
+  "radius": 0.27,
+  "bodyHeight": 1.7,
+  "routes": [
+    {
+      "id": "house-25",
+      "status": "not-verified",
+      "entryENH": [
+        0.048826116655692094,
+        0.7484089860045273,
+        0.0
+      ],
+      "bottomENH": [
+        -2.574798391611553,
+        3.383421450796343,
+        0.0
+      ],
+      "topENH": [
+        -2.1899802354635893,
+        9.281916840826678,
+        3.0
+      ],
+      "pointsENH": null,
+      "counts": null,
+      "failure": "no graph path",
+      "lastFailedTrial": null,
+      "geometry": "actual selected donor meshes with actual open leaf poses; full lower/upper route to one activity point, not every room"
+    },
+    {
+      "id": "house-89",
+      "status": "not-verified",
+      "entryENH": [
+        0.7351001148872003,
+        0.14875423050395967,
+        0.0
+      ],
+      "bottomENH": [
+        5.737520634830742,
+        1.9359733263039507,
+        0.0
+      ],
+      "topENH": [
+        4.580475083674417,
+        7.653720362808836,
+        3.0
+      ],
+      "pointsENH": null,
+      "counts": null,
+      "failure": "no graph path",
+      "lastFailedTrial": null,
+      "geometry": "actual selected donor meshes with actual open leaf poses; full lower/upper route to one activity point, not every room"
+    },
+    {
+      "id": "house-105",
+      "status": "not-verified",
+      "entryENH": [
+        -0.2914280914853417,
+        0.6910641558446013,
+        0.0
+      ],
+      "bottomENH": [
+        -1.6233002116726696,
+        3.1828380534292697,
+        0.0
+      ],
+      "topENH": [
+        -7.017656218127645,
+        0.9079747257918331,
+        3.0
+      ],
+      "pointsENH": null,
+      "counts": null,
+      "failure": "no graph path",
+      "lastFailedTrial": null,
+      "geometry": "actual selected donor meshes with actual open leaf poses; full lower/upper route to one activity point, not every room"
+    },
+    {
+      "id": "house-106",
+      "status": "not-verified",
+      "entryENH": [
+        -0.2914283892230966,
+        0.6910640302857843,
+        0.0
+      ],
+      "bottomENH": [
+        -1.8718375890921473,
+        3.2118405290640384,
+        0.0
+      ],
+      "topENH": [
+        -7.259421448613697,
+        0.9398333877341564,
+        3.0
+      ],
+      "pointsENH": null,
+      "counts": null,
+      "failure": "no graph path",
+      "lastFailedTrial": null,
+      "geometry": "actual selected donor meshes with actual open leaf poses; full lower/upper route to one activity point, not every room"
+    },
+    {
+      "id": "house-220",
+      "status": "not-verified",
+      "entryENH": [
+        0.49528209371409393,
+        0.5632012496845009,
+        0.0
+      ],
+      "bottomENH": [
+        2.737136959682118,
+        6.7182040228155095,
+        0.0
+      ],
+      "topENH": [
+        -1.1252179858961628,
+        2.3261800498140914,
+        3.0
+      ],
+      "pointsENH": null,
+      "counts": null,
+      "failure": "no graph path",
+      "lastFailedTrial": null,
+      "geometry": "actual selected donor meshes with actual open leaf poses; full lower/upper route to one activity point, not every room"
+    },
+    {
+      "id": "house-246",
+      "status": "not-verified",
+      "entryENH": [
+        0.7240597565100326,
+        0.19554403341097437,
+        0.0
+      ],
+      "bottomENH": [
+        6.136929439069884,
+        3.3358068404129972,
+        0.0
+      ],
+      "topENH": [
+        0.5372052974064385,
+        1.8235596012097746,
+        3.0
+      ],
+      "pointsENH": null,
+      "counts": null,
+      "failure": "no graph path",
+      "lastFailedTrial": null,
+      "geometry": "actual selected donor meshes with actual open leaf poses; full lower/upper route to one activity point, not every room"
+    },
+    {
+      "id": "house-255",
+      "status": "not-verified",
+      "entryENH": [
+        0.4162698881794473,
+        -0.6238744907391793,
+        0.0
+      ],
+      "bottomENH": [
+        6.063537393536594,
+        -4.337685895545895,
+        0.0
+      ],
+      "topENH": [
+        2.7612740530584734,
+        0.6114826098253021,
+        3.0
+      ],
+      "pointsENH": null,
+      "counts": null,
+      "failure": "no graph path",
+      "lastFailedTrial": null,
+      "geometry": "actual selected donor meshes with actual open leaf poses; full lower/upper route to one activity point, not every room"
+    },
+    {
+      "id": "house-257",
+      "status": "not-verified",
+      "entryENH": [
+        0.4162705955530448,
+        -0.62387401875532,
+        0.0
+      ],
+      "bottomENH": [
+        5.919620174146493,
+        -4.106615942467874,
+        0.0
+      ],
+      "topENH": [
+        2.7432018449219244,
+        0.6539367901126165,
+        3.0
+      ],
+      "pointsENH": null,
+      "counts": null,
+      "failure": "no graph path",
+      "lastFailedTrial": null,
+      "geometry": "actual selected donor meshes with actual open leaf poses; full lower/upper route to one activity point, not every room"
+    }
+  ]
+}

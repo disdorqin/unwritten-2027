@@ -1,0 +1,135 @@
+{
+  "routes": [
+    {
+      "id": "main-ring",
+      "lod": 0,
+      "lengthMetres": 1822.0,
+      "supportHeadPairs": 10950,
+      "bothDirectionSweepRays": 65592,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    },
+    {
+      "id": "main-ring",
+      "lod": 1,
+      "lengthMetres": 1822.0,
+      "supportHeadPairs": 10950,
+      "bothDirectionSweepRays": 65592,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    },
+    {
+      "id": "main-to-residential",
+      "lod": 0,
+      "lengthMetres": 123.0,
+      "supportHeadPairs": 756,
+      "bothDirectionSweepRays": 4446,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    },
+    {
+      "id": "main-to-residential",
+      "lod": 1,
+      "lengthMetres": 123.0,
+      "supportHeadPairs": 756,
+      "bothDirectionSweepRays": 4446,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    },
+    {
+      "id": "main-to-starport",
+      "lod": 0,
+      "lengthMetres": 276.0,
+      "supportHeadPairs": 1680,
+      "bothDirectionSweepRays": 9936,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    },
+    {
+      "id": "main-to-starport",
+      "lod": 1,
+      "lengthMetres": 276.0,
+      "supportHeadPairs": 1680,
+      "bothDirectionSweepRays": 9936,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    },
+    {
+      "id": "residential-to-craft",
+      "lod": 0,
+      "lengthMetres": 240.0,
+      "supportHeadPairs": 1455,
+      "bothDirectionSweepRays": 8640,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    },
+    {
+      "id": "residential-to-craft",
+      "lod": 1,
+      "lengthMetres": 240.0,
+      "supportHeadPairs": 1455,
+      "bothDirectionSweepRays": 8640,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    },
+    {
+      "id": "residential-to-ecology",
+      "lod": 0,
+      "lengthMetres": 244.0,
+      "supportHeadPairs": 1488,
+      "bothDirectionSweepRays": 8784,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    },
+    {
+      "id": "residential-to-ecology",
+      "lod": 1,
+      "lengthMetres": 244.0,
+      "supportHeadPairs": 1488,
+      "bothDirectionSweepRays": 8784,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    },
+    {
+      "id": "core-bridge-to-ring",
+      "lod": 0,
+      "lengthMetres": 42.92,
+      "supportHeadPairs": 264,
+      "bothDirectionSweepRays": 1548,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    },
+    {
+      "id": "core-bridge-to-ring",
+      "lod": 1,
+      "lengthMetres": 42.92,
+      "supportHeadPairs": 264,
+      "bothDirectionSweepRays": 1548,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    },
+    {
+      "id": "nursery-access",
+      "lod": 0,
+      "lengthMetres": 42.0,
+      "supportHeadPairs": 258,
+      "bothDirectionSweepRays": 1512,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    },
+    {
+      "id": "nursery-access",
+      "lod": 1,
+      "lengthMetres": 42.0,
+      "supportHeadPairs": 258,
+      "bothDirectionSweepRays": 1512,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    },
+    {
+      "id": "craft-yard-access",
+      "lod": 0,
+      "lengthMetres": 16.0,
+      "supportHeadPairs": 99,
+      "bothDirectionSweepRays": 576,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    },
+    {
+      "id": "craft-yard-access",
+      "lod": 1,
+      "lengthMetres": 16.0,
+      "supportHeadPairs": 99,
+      "bothDirectionSweepRays": 576,
+      "maxSupportErrorMetres": 4.546363285840016e-14
+    }
+  ],
+  "archBaseProbes": 10,
+  "functionalBaseProbes": 16,
+  "status": "actual selected near/far geometry, offline, no live controller"
+}

@@ -1,0 +1,400 @@
+{
+  "candidateOnly": true,
+  "newCells": 6,
+  "newChunks": 6,
+  "seams": [
+    {
+      "a": "r2-river-gorge",
+      "b": "r3-river-upstream-extended",
+      "point": [
+        8,
+        144.0,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          8.0,
+          142.7,
+          0
+        ],
+        [
+          8.0,
+          145.3,
+          0
+        ],
+        [
+          8.0,
+          142.7,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-river-gorge",
+      "b": "r3-river-upstream-extended",
+      "point": [
+        40,
+        144.0,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          40.0,
+          142.7,
+          0
+        ],
+        [
+          40.0,
+          145.3,
+          0
+        ],
+        [
+          40.0,
+          142.7,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-river-industrial-extended",
+      "b": "r2-river-downstream",
+      "point": [
+        0.0,
+        24.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -1.3,
+          24.0,
+          0
+        ],
+        [
+          1.3,
+          24.0,
+          0
+        ],
+        [
+          -1.3,
+          24.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-river-industrial-extended",
+      "b": "r3-river-repair-extended",
+      "point": [
+        -24.0,
+        48.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -24.0,
+          46.7,
+          0
+        ],
+        [
+          -24.0,
+          49.3,
+          0
+        ],
+        [
+          -24.0,
+          46.7,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-river-repair-extended",
+      "b": "r2-river-docks",
+      "point": [
+        0.0,
+        72.0,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -1.3,
+          72.0,
+          0
+        ],
+        [
+          1.3,
+          72.0,
+          0
+        ],
+        [
+          -1.3,
+          72.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-river-upstream-extended",
+      "b": "cave-falls",
+      "point": [
+        48,
+        168,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          46.7,
+          168.0,
+          0
+        ],
+        [
+          49.3,
+          168.0,
+          0
+        ],
+        [
+          46.7,
+          168.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-river-west-depot",
+      "b": "r3-river-industrial-extended",
+      "point": [
+        -48,
+        24,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -49.3,
+          24.0,
+          0
+        ],
+        [
+          -46.7,
+          24.0,
+          0
+        ],
+        [
+          -49.3,
+          24.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-river-west-workshop",
+      "b": "r3-river-repair-extended",
+      "point": [
+        -48,
+        72,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -49.3,
+          72.0,
+          0
+        ],
+        [
+          -46.7,
+          72.0,
+          0
+        ],
+        [
+          -49.3,
+          72.0,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-river-west-depot",
+      "b": "r3-river-west-workshop",
+      "point": [
+        -72,
+        48,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -72.0,
+          46.7,
+          0
+        ],
+        [
+          -72.0,
+          49.3,
+          0
+        ],
+        [
+          -72.0,
+          46.7,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-river-upstream-extended",
+      "b": "r2-river-upstream-source",
+      "point": [
+        8,
+        192,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          8.0,
+          190.7,
+          0
+        ],
+        [
+          8.0,
+          193.3,
+          0
+        ],
+        [
+          8.0,
+          190.7,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-river-upstream-extended",
+      "b": "r2-river-upstream-source",
+      "point": [
+        40,
+        192,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          40.0,
+          190.7,
+          0
+        ],
+        [
+          40.0,
+          193.3,
+          0
+        ],
+        [
+          40.0,
+          190.7,
+          0
+        ]
+      ]
+    }
+  ],
+  "bounds": {
+    "min": [
+      -96.2325,
+      -0.23250000000000004,
+      -3.05
+    ],
+    "max": [
+      76.175,
+      240.23250000000002,
+      8.6
+    ]
+  },
+  "totalCost": {
+    "uniqueResources": 257,
+    "uniqueBytes": 6756055,
+    "instances": 614,
+    "triangleInstances": 166200,
+    "primitiveInstances": 1370
+  },
+  "cellCosts": [
+    {
+      "pack": "r3-river-industrial-extended",
+      "uniqueResources": 40,
+      "uniqueBytes": 4346853,
+      "instances": 64,
+      "triangleInstances": 19296,
+      "primitiveInstances": 160
+    },
+    {
+      "pack": "r3-river-repair-extended",
+      "uniqueResources": 42,
+      "uniqueBytes": 4380963,
+      "instances": 65,
+      "triangleInstances": 22032,
+      "primitiveInstances": 177
+    },
+    {
+      "pack": "r3-river-upstream-extended",
+      "uniqueResources": 46,
+      "uniqueBytes": 4249384,
+      "instances": 54,
+      "triangleInstances": 11480,
+      "primitiveInstances": 101
+    },
+    {
+      "pack": "r3-river-west-depot",
+      "uniqueResources": 42,
+      "uniqueBytes": 4347459,
+      "instances": 65,
+      "triangleInstances": 19212,
+      "primitiveInstances": 160
+    },
+    {
+      "pack": "r3-river-west-workshop",
+      "uniqueResources": 42,
+      "uniqueBytes": 4374903,
+      "instances": 65,
+      "triangleInstances": 21900,
+      "primitiveInstances": 176
+    },
+    {
+      "pack": "r2-river-upstream-source",
+      "uniqueResources": 44,
+      "uniqueBytes": 4201164,
+      "instances": 56,
+      "triangleInstances": 11768,
+      "primitiveInstances": 103
+    }
+  ],
+  "scope": "real local per-cell routes and actual two-mesh seams; not runtime or full-world walk",
+  "preservedR2Seams": 5,
+  "actualNewOrChangedCells": 6,
+  "newPhysicalCells": 3,
+  "selectedNativeSupportRecords": 11
+}

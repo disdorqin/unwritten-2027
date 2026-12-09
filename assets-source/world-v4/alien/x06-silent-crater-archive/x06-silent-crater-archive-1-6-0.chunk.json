@@ -1,0 +1,372 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x06-silent-crater-archive-1-6-0",
+  "domainId": "candidate-x06",
+  "bounds": {
+    "min": [
+      64.0,
+      384.0,
+      0.0
+    ],
+    "max": [
+      128.0,
+      448.0,
+      30.97224536622692
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock0",
+      "owner": "D",
+      "revision": "3fac8d2cd6257fa0",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock0_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.37134474515914917,
+            -2.654683806113667e-09
+          ],
+          "max": [
+            0.5,
+            0.37134480476379395,
+            0.41746678948402405
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock0.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock2",
+      "owner": "D",
+      "revision": "08147f493974841d",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock2.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock2_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.3851856291294098,
+            1.853972975141005e-09
+          ],
+          "max": [
+            0.5,
+            0.3851856589317322,
+            0.3882609009742737
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock2.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock6",
+      "owner": "D",
+      "revision": "4cd3254349d9d31d",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock6.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock6_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.36902084946632385,
+            2.041588287315932e-10
+          ],
+          "max": [
+            0.5,
+            0.36902090907096863,
+            0.7203117609024048
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock6.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock7",
+      "owner": "D",
+      "revision": "01c8e38a56be6555",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock7.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock7_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.38363468647003174,
+            -1.6187922113886088e-09
+          ],
+          "max": [
+            0.5,
+            0.3836347460746765,
+            0.8629487156867981
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock7.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x06-silent-crater-archive.terrain-1-6",
+      "owner": "D",
+      "revision": "c084f9fd1182c2b7",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x06-silent-crater-archive"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/terrain-1-6-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/terrain-1-6-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            23.19070053100586
+          ],
+          "max": [
+            64.0,
+            64.0,
+            27.142799377441406
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-1-6.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-1-6",
+      "assetId": "uw.alien.x06-silent-crater-archive.terrain-1-6",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-6-0",
+      "transform": {
+        "position": [
+          64.0,
+          384.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-32",
+      "assetId": "uw.alien.shared-r2.rock7",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-6-0",
+      "transform": {
+        "position": [
+          102.0,
+          432.0,
+          26.384899139404297
+        ],
+        "rotation": [
+          0,
+          0.9240493673014741,
+          0,
+          -0.38227315729690653
+        ],
+        "scale": [
+          5.31589669633111,
+          5.31589669633111,
+          5.31589669633111
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-33",
+      "assetId": "uw.alien.shared-r2.rock6",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-6-0",
+      "transform": {
+        "position": [
+          98.0,
+          434.0,
+          26.656600952148438
+        ],
+        "rotation": [
+          0,
+          0.9130033878737863,
+          0,
+          -0.4079519747850089
+        ],
+        "scale": [
+          5.542878924539291,
+          5.542878924539291,
+          5.542878924539291
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-34",
+      "assetId": "uw.alien.shared-r2.rock2",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-6-0",
+      "transform": {
+        "position": [
+          88.0,
+          434.0,
+          27.13479995727539
+        ],
+        "rotation": [
+          0,
+          0.09057917341526886,
+          0,
+          0.9958892575700405
+        ],
+        "scale": [
+          5.172974384897335,
+          5.172974384897335,
+          5.172974384897335
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-35",
+      "assetId": "uw.alien.shared-r2.rock0",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-6-0",
+      "transform": {
+        "position": [
+          104.0,
+          432.0,
+          26.186899185180664
+        ],
+        "rotation": [
+          0,
+          0.9501669364259179,
+          0,
+          -0.3117415482783546
+        ],
+        "scale": [
+          5.650928339438952,
+          5.650928339438952,
+          5.650928339438952
+        ]
+      }
+    }
+  ]
+}

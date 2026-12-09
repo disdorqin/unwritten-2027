@@ -1,0 +1,240 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 474,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 3510,
+    "byType": {
+      "support": 702,
+      "headroom": 702,
+      "sweep": 2106
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r3-city-south-civic.shell.ceiling.i00"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r3-city-south-civic.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r3-city-south-civic.shell.lamps.i00"
+    ],
+    "market-furniture": [
+      "uw.c.native-fusion.r3-city-south-civic.shell.market-furniture.i00",
+      "uw.c.native-fusion.r3-city-south-civic.native.004",
+      "uw.c.native-fusion.r3-city-south-civic.native.005",
+      "uw.c.native-fusion.r3-city-south-civic.native.006",
+      "uw.c.native-fusion.r3-city-south-civic.native.007"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r3-city-south-civic.shell.wall-E.i00"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r3-city-south-civic.shell.wall-N.i00"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r3-city-south-civic.shell.wall-S.i00"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r3-city-south-civic.shell.wall-W.i00"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r3-city-south-civic.native.000",
+      "uw.c.native-fusion.r3-city-south-civic.native.001",
+      "uw.c.native-fusion.r3-city-south-civic.native.002",
+      "uw.c.native-fusion.r3-city-south-civic.native.003"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/ceiling-lod0-fe7d05f2044d.glb",
+          "file": "ceiling-lod0-fe7d05f2044d.glb",
+          "sha256": "fe7d05f2044d650e0c6434c071544f7bf2dbee6ead3262000c87fc0688b6b95c",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/ceiling-lod0-fe7d05f2044d.glb",
+          "file": "ceiling-lod0-fe7d05f2044d.glb",
+          "sha256": "fe7d05f2044d650e0c6434c071544f7bf2dbee6ead3262000c87fc0688b6b95c",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/floor-lod0-09f237f64720.glb",
+          "file": "floor-lod0-09f237f64720.glb",
+          "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/floor-lod0-09f237f64720.glb",
+          "file": "floor-lod0-09f237f64720.glb",
+          "sha256": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "market-furniture",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/market-furniture-lod0-ccc6f12e7615.glb",
+          "file": "market-furniture-lod0-ccc6f12e7615.glb",
+          "sha256": "ccc6f12e7615325bd8913fec15a21c1503fde5334826ef040b137f0f5ec179dc",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26008
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/market-furniture-lod0-ccc6f12e7615.glb",
+          "file": "market-furniture-lod0-ccc6f12e7615.glb",
+          "sha256": "ccc6f12e7615325bd8913fec15a21c1503fde5334826ef040b137f0f5ec179dc",
+          "triangles": 240,
+          "materials": 1,
+          "bytes": 26008
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/wall-E-lod0-6c7a66f4a133.glb",
+          "file": "wall-E-lod0-6c7a66f4a133.glb",
+          "sha256": "6c7a66f4a1332995d33e1230d73b9bb875c46b2972e4106dca927005c05e2124",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/wall-E-lod0-6c7a66f4a133.glb",
+          "file": "wall-E-lod0-6c7a66f4a133.glb",
+          "sha256": "6c7a66f4a1332995d33e1230d73b9bb875c46b2972e4106dca927005c05e2124",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/wall-N-lod0-58b180f4b861.glb",
+          "file": "wall-N-lod0-58b180f4b861.glb",
+          "sha256": "58b180f4b861274825e093a7d2fc8fd2a44b8e720ce82413d9a9d2fefdde0e5c",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/wall-N-lod0-58b180f4b861.glb",
+          "file": "wall-N-lod0-58b180f4b861.glb",
+          "sha256": "58b180f4b861274825e093a7d2fc8fd2a44b8e720ce82413d9a9d2fefdde0e5c",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/wall-S-lod0-31ac120f34b3.glb",
+          "file": "wall-S-lod0-31ac120f34b3.glb",
+          "sha256": "31ac120f34b331971af2e3e93fa955c7c763cd4e28ade8aef4bc72dde9b939f1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/wall-S-lod0-31ac120f34b3.glb",
+          "file": "wall-S-lod0-31ac120f34b3.glb",
+          "sha256": "31ac120f34b331971af2e3e93fa955c7c763cd4e28ade8aef4bc72dde9b939f1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/wall-W-lod0-e0b3bd06b87e.glb",
+          "file": "wall-W-lod0-e0b3bd06b87e.glb",
+          "sha256": "e0b3bd06b87ecf1e8f6a38a128895ad19b3ed08d9170a9c2f800fb49e00e835a",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-city-south-civic/wall-W-lod0-e0b3bd06b87e.glb",
+          "file": "wall-W-lod0-e0b3bd06b87e.glb",
+          "sha256": "e0b3bd06b87ecf1e8f6a38a128895ad19b3ed08d9170a9c2f800fb49e00e835a",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 2,
+  "nativeInstances": 8,
+  "nativeInstanceTriangles": 4560,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

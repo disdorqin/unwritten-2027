@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.return-cage-station.shell.shaft-rail",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        5.93,
+        0.0,
+        -15.0
+      ],
+      "max": [
+        6.07,
+        1.24,
+        -9.0
+      ]
+    },
+    {
+      "min": [
+        11.93,
+        0.0,
+        -15.0
+      ],
+      "max": [
+        12.07,
+        1.24,
+        -9.0
+      ]
+    },
+    {
+      "min": [
+        6.0,
+        0.0,
+        -15.07
+      ],
+      "max": [
+        12.0,
+        1.24,
+        -14.93
+      ]
+    },
+    {
+      "min": [
+        6.0,
+        0.0,
+        -9.07
+      ],
+      "max": [
+        7.3,
+        1.24,
+        -8.93
+      ]
+    },
+    {
+      "min": [
+        10.7,
+        0.0,
+        -9.07
+      ],
+      "max": [
+        12.0,
+        1.24,
+        -8.93
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "assetId": "uw.sky.craft.anvil",
+  "colliders": [
+    {
+      "max": [
+        0.5699999928474426,
+        0.36000001430511475,
+        1.059999942779541
+      ],
+      "min": [
+        -0.3423803746700287,
+        -0.36000001430511475,
+        0.0
+      ]
+    }
+  ],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/sky/functional-islands-v1/smithy/anvil.json"
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "conservative-instrument-box",
+  "boundsENH": {
+    "min": [
+      -0.995,
+      -0.995,
+      -5.551115123125783e-17
+    ],
+    "max": [
+      0.995,
+      0.995,
+      3.145
+    ]
+  },
+  "activation": null
+}

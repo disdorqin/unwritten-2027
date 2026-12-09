@@ -1,0 +1,42 @@
+[
+  {
+    "level": 0,
+    "opening": 0,
+    "oldCenterEN": [
+      6.267168914550783,
+      2.201481694335939
+    ],
+    "targetStairEndEN": [
+      5.900402716962862,
+      3.271931103788585
+    ],
+    "newCenterEN": [
+      5.972805259534223,
+      3.291483977568439
+    ],
+    "oldOffset": -1.1290504589462653,
+    "newOffset": -2.636779683484747e-16,
+    "width": 1.55,
+    "originalWallRetained": true
+  },
+  {
+    "level": 1,
+    "opening": 0,
+    "oldCenterEN": [
+      0.9377694145507789,
+      0.7622416943359269
+    ],
+    "targetStairEndEN": [
+      0.7158070781518806,
+      1.8717924107336206
+    ],
+    "newCenterEN": [
+      0.6434062199206816,
+      1.852239950159457
+    ],
+    "oldOffset": -1.1290464507942861,
+    "newOffset": -2.0816681711721685e-17,
+    "width": 1.55,
+    "originalWallRetained": true
+  }
+]

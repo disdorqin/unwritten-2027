@@ -1,0 +1,13 @@
+{
+  "C": "a2963b21e58ca833351014ad975e54e940698fb5",
+  "AB": "05abb22f079e07c3d3aeb0e629a0fde790d1a1c0",
+  "lockSha256": "b5ddb1310936d6111265ed0f07f6e565ed1ddba6ba62499578dcb4e183e349d7",
+  "referenceD": "207481cdec8ee2bff662313a7d17ad073c894cd2",
+  "referenceC": "ce5bbaa0582bb9775f828cc4fa2f643a7d1d7ff7",
+  "routeSha256": "36d31a4beda4cce7bb827db84e42671476978e79b512a2b42651aedab60316d4",
+  "sceneSha256": "c999a32c1c207326dd6ee94cf33bfb4bb45381838a9009fd5323142ff0c1ec07",
+  "matchedSites": 6,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "Git blob identities and six selected source/mesh digests verified; not a repeat of C runtime tests"
+}

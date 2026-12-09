@@ -1,0 +1,12 @@
+{
+  "kind": "source-moving-bsp-model",
+  "model": 5,
+  "brushAuthority": "assets-source/world-v4/space/usstremor-v1/collision.json",
+  "dynamicGeometry": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+  "sourceMove": {
+    "speed": "130",
+    "target": "lift6",
+    "targetname": "lift5"
+  },
+  "runtime": "unbound"
+}

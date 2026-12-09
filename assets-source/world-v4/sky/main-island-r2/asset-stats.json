@@ -1,0 +1,3962 @@
+{
+  "uw.sky.main-island-r2.pavilion": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/pavilion-lod0.glb",
+      "sha256": "2ebeca5e7061c93671555b10f191dab3542aa380ca8a7af45a1472e0eb82b5c6",
+      "bytes": 4128,
+      "triangles": 136,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -6.1,
+          -4.65,
+          0.0
+        ],
+        "max": [
+          6.1,
+          4.65,
+          6.45
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/pavilion-lod1.glb",
+      "sha256": "1de9a6631dc38fb0e699eedb38bea3821367476cbf694b39b31fe52e83fb41bb",
+      "bytes": 2492,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -6.1,
+          -4.65,
+          0.0
+        ],
+        "max": [
+          6.1,
+          4.65,
+          6.45
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.star-view-terrace": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/star-view-terrace-lod0.glb",
+      "sha256": "371dcc541f3e92baa461fb26043a8db0b5077c2729e01d6b3f7b146a26253f01",
+      "bytes": 9088,
+      "triangles": 360,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -11.0,
+          -15.8,
+          0.0
+        ],
+        "max": [
+          11.0,
+          9.0,
+          7.8999999999999995
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/star-view-terrace-lod1.glb",
+      "sha256": "371dcc541f3e92baa461fb26043a8db0b5077c2729e01d6b3f7b146a26253f01",
+      "bytes": 9088,
+      "triangles": 360,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -11.0,
+          -15.8,
+          0.0
+        ],
+        "max": [
+          11.0,
+          9.0,
+          7.8999999999999995
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--9--4": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9--4-lod0.glb",
+      "sha256": "8280728e33c13bebcfd443d4c8363929d238c2c5dc4ceaea483311a794ad8d06",
+      "bytes": 3724,
+      "triangles": 62,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          37.87272077938642,
+          -18.8005584612151
+        ],
+        "max": [
+          64.12727922061357,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9--4-lod1.glb",
+      "sha256": "4b7ed2cbe773b3508664555b260bc7f9f7b19f55aedb69cb6e637a8501a75022",
+      "bytes": 2400,
+      "triangles": 40,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          37.87272077938642,
+          -18.8005584612151
+        ],
+        "max": [
+          64.12727922061357,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--9--3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9--3-lod0.glb",
+      "sha256": "0a3cd4e52e6ef93ddc9ac275d63ff33a678434cebfd8150f3f83dcca83816b7b",
+      "bytes": 7060,
+      "triangles": 110,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          -0.0,
+          -18.8005584612151
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9--3-lod1.glb",
+      "sha256": "5548dc170e8b38d0c4737e44e54866677692757c14ffbfd879229cd0939c8b59",
+      "bytes": 3216,
+      "triangles": 46,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          -0.0,
+          -18.8005584612151
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--9--2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9--2-lod0.glb",
+      "sha256": "700a2a577d543888ad3d3640f71a0113760fabd6467d66dddc37b4dd7a893572",
+      "bytes": 7060,
+      "triangles": 110,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          -0.0,
+          -18.75778978392551
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9--2-lod1.glb",
+      "sha256": "fc26bd73a5c6dca4bc150a1a8ff269179f06be6634420492ef8b8c1f54a6cda7",
+      "bytes": 3220,
+      "triangles": 46,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          -0.0,
+          -18.75778978392551
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--9--1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9--1-lod0.glb",
+      "sha256": "e259262b861bf8e0f46758d8aae2cf864738fb095aa25c790303618b46d096e0",
+      "bytes": 7332,
+      "triangles": 122,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          -0.0,
+          -18.733146119033833
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9--1-lod1.glb",
+      "sha256": "769c440e0eabbc101bd943b64fb10721d5dc6cb6ad854b4e8b31493a42417226",
+      "bytes": 3488,
+      "triangles": 58,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          -0.0,
+          -18.733146119033833
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--9-0": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9-0-lod0.glb",
+      "sha256": "c7d22c31f81e77cace7e93577a1808e2ef9558e8d736b9bddec5f990032b88d8",
+      "bytes": 7060,
+      "triangles": 110,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          -0.0,
+          -18.741260637493045
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9-0-lod1.glb",
+      "sha256": "bbc28a4c36997f0dffe06b6e2e91c0739858c2eeaaac307172813d8edfd06731",
+      "bytes": 3220,
+      "triangles": 46,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          -0.0,
+          -18.70638949818171
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--9-1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9-1-lod0.glb",
+      "sha256": "ac4627da83a7f0baa7aaa1cf054b3f7a26552846e74cdd9ea1b07d5b0f3e5eb5",
+      "bytes": 7060,
+      "triangles": 110,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          -0.0,
+          -18.765218571667745
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9-1-lod1.glb",
+      "sha256": "06eacdae9322983aad5312863b59ad794054457c909ff2e9ec88529e1bb9e3c0",
+      "bytes": 3220,
+      "triangles": 46,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          -0.0,
+          -18.64674080579385
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--9-2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9-2-lod0.glb",
+      "sha256": "19658f307cde0020db95f365f9dc46afbb9fdf25120add402401584f4c768928",
+      "bytes": 7060,
+      "triangles": 110,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          -0.0,
+          -18.787003744991146
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9-2-lod1.glb",
+      "sha256": "23d2df5397f4fb7c582e1f6ab8cf4076a3f72d2620f610e1f71e31069313d624",
+      "bytes": 3216,
+      "triangles": 46,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          -0.0,
+          -18.613959960037377
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--9-3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9-3-lod0.glb",
+      "sha256": "820d9a784eb4bdf2f12232f9eda17eb53552c395a31451b879ff3cfce2d525ea",
+      "bytes": 3724,
+      "triangles": 62,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          -0.0,
+          -18.579288402478408
+        ],
+        "max": [
+          64.12727922061357,
+          26.12727922061358,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--9-3-lod1.glb",
+      "sha256": "c5087d4ebe72fcdce38493e3139de9f3b4b1132d19c27150103504a72a44a461",
+      "bytes": 2400,
+      "triangles": 40,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          45.82,
+          -0.0,
+          -18.579288402478408
+        ],
+        "max": [
+          64.12727922061357,
+          26.12727922061358,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--8--4": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8--4-lod0.glb",
+      "sha256": "3ff882af6ee525bdc1fdf4c8de0b93391707ac6f39b8921d9c9d5f35e155b3df",
+      "bytes": 15600,
+      "triangles": 260,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.12727922061357688,
+          5.819999999999998,
+          -46.41816435216507
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8--4-lod1.glb",
+      "sha256": "c49264c81909598853051fc0afcd00f66981387b01ef90e12670cbd76a7c80b3",
+      "bytes": 5276,
+      "triangles": 88,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.12727922061357688,
+          5.819999999999998,
+          -46.41816435216507
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--8--3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8--3-lod0.glb",
+      "sha256": "5b74945f7be28c9c5313fe0d65fdee18b6ae3874ba70981ce70a535b79c192a0",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -63.670876989548205
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8--3-lod1.glb",
+      "sha256": "b80bac2cefe0359f7c2a2aa11b52f710f8b79b9cc01c18ee6b716878fc8b55c5",
+      "bytes": 4752,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -63.17490393590687
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--8--2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8--2-lod0.glb",
+      "sha256": "0dabb28bcbc4475929d92a465fd082f6b88655af9fa6b04dbd6a2de9f109c7ad",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -63.67627799534629
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8--2-lod1.glb",
+      "sha256": "a95eb3980db397425b138945f7ab2e6d431c2d6c40c1b9c8b9551901d390a14d",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -63.13019857105584
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--8--1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8--1-lod0.glb",
+      "sha256": "19d7d8cfc17e45083652f7afa145800a0e95ed271bc1c2386dde69f104798338",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -63.679299149903514
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8--1-lod1.glb",
+      "sha256": "ec90eb14f5e5c8ff5adba89334a16a62d0c50ea838bfb86f9ef9873aa8adf224",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -63.08413161885336
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--8-0": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8-0-lod0.glb",
+      "sha256": "715e5901f78c6f6b523e059459413196e605ca011ad11dd7639b37064f182a59",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -63.67993481973058
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8-0-lod1.glb",
+      "sha256": "c2674bb7c2b60a00136a65a17162738a2cb78fab00af998b1fb1178533f73b4e",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -63.10582615198936
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--8-1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8-1-lod0.glb",
+      "sha256": "33f3dbf1d18c6bcc483c1029200bd7e116955c0345d57fc48af1556c193d2160",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -63.67404941428679
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8-1-lod1.glb",
+      "sha256": "aa71c9bd1e4389daf2049d1b8110e49e15b740c467189e4d799c4cafaa205ec8",
+      "bytes": 4752,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -63.15126727550871
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--8-2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8-2-lod0.glb",
+      "sha256": "7dff209054184439519bc3ec5d43b088342af9750f3c61fe56b4e76c3ea61ea8",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -63.66753931341923
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8-2-lod1.glb",
+      "sha256": "aad90f570d610bbad11c9894622d23bf2f7d20f9c7473113877793e144eeceee",
+      "bytes": 4752,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -63.195307525265164
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--8-3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8-3-lod0.glb",
+      "sha256": "7e567bbdaa7a10f423d62b15f27d428cb734469a6ce027428e06e451bff38b42",
+      "bytes": 15600,
+      "triangles": 260,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.12727922061358043,
+          0.0,
+          -46.03645932422238
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--8-3-lod1.glb",
+      "sha256": "7b81ae71a65313de57074f87f0065f005c30beafd72a8024597fd182af88b5d1",
+      "bytes": 5276,
+      "triangles": 88,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.12727922061358043,
+          0.0,
+          -46.03645932422238
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--7--4": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7--4-lod0.glb",
+      "sha256": "2a773bc4323a4c200b7cb9b50a9465e32ea49bee762145366e110ad3aac4675f",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.86418677182378
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7--4-lod1.glb",
+      "sha256": "d94e91d6c5c13f551773e6f9c17fb573b7d0445144e620507470386b31cfcd8e",
+      "bytes": 5140,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.68268136335743
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--7--3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7--3-lod0.glb",
+      "sha256": "c7a5f2f5253199aa48071a44475d411310c95c1cc8c4f260c5416cf8099c4393",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.2755167047658
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7--3-lod1.glb",
+      "sha256": "0b771dae2cf64e5610acc7a72f0735527535d3c7e30641a0eb0faa11f17b9641",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.02951999022837
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--7--2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7--2-lod0.glb",
+      "sha256": "91be785f65c63f94f94856871c3ea3e061137528d6bf812b42ad059f1f807dd6",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.2755167047658
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7--2-lod1.glb",
+      "sha256": "7aed1c24dd38bcb746ce316cbcfa4b6f7a3f08156f14513dfa0e2715ca11c4b2",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.06139598836003
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--7--1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7--1-lod0.glb",
+      "sha256": "5d81bb9335cb5e899e1928504a5290083ff88fef893fdf8e62f977a96d325e9d",
+      "bytes": 16272,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.26564453976289
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7--1-lod1.glb",
+      "sha256": "7664c142f68c930260cb47ebe6654550a74bb0302941030ba0436d5d2a4998d1",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.09129282163173
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--7-0": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7-0-lod0.glb",
+      "sha256": "6371290ded9d5de20a0b109e38919237617df49dc3a4682352ac30e41f9320e2",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.2727174637093
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7-0-lod1.glb",
+      "sha256": "d95a4ee6165277aec1f41fc3ed9f6eb8b20140e349508b1481e379804ce17745",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.1449297958389
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--7-1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7-1-lod0.glb",
+      "sha256": "89323f06abe807922e70d48af733bfdbe14292f2b76aaa0ebf02734564681d64",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27973491218262
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7-1-lod1.glb",
+      "sha256": "15b974f417dd71a935ca0732ad19794153711e8a702600ed73aa5c2eecb4b385",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.16856992093136
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--7-2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7-2-lod0.glb",
+      "sha256": "ec3a1d3a520be4537fa4440ac3c90758146f425d79d915f98296faf09fce46f2",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.20657553506598
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7-2-lod1.glb",
+      "sha256": "6bfed518df6a0bce8cbaba1f79ca84c145e9135a5b85df3429172015d1b25fc9",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -89.62536290018882
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--7-3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7-3-lod0.glb",
+      "sha256": "b7be70264bbbfe3a4d64090c8ffe39a5bc65bcd341269b8d9e29747cf4ad5e13",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.84993509054117
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--7-3-lod1.glb",
+      "sha256": "deeb611a9a2aacae5106e44c84be4c29c2fa412420527314dde66790307700c1",
+      "bytes": 5136,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.84993509054117
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--6--4": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6--4-lod0.glb",
+      "sha256": "13932ea2f75964aaec54d3d21b734199581cd2a7c0419f071acc6cad972815d2",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.879003384068426
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6--4-lod1.glb",
+      "sha256": "c96ed869a54ddc73c2fe232618d7e8edf7910ddc58d6f4b7b445448a1f6f682c",
+      "bytes": 5140,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.879003384068426
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--6--3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6--3-lod0.glb",
+      "sha256": "327055cb2adbf26a8bb50980002b77066076789c57f2b7d433046bc6e39b2b11",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.271823034837
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6--3-lod1.glb",
+      "sha256": "ff4dfab9035044990568147cbc09cbcbeb3db79110b74c66db568b3fe37fefb5",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.271823034837
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--6--2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6--2-lod0.glb",
+      "sha256": "abafedb2e9aab91f6916319d260e20a38c6ebba047164ebafa80bea29eecbe8b",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27993481973058
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6--2-lod1.glb",
+      "sha256": "abb04cf213007035da3627f1bd492f6e81e9052cfdac41af685b4b516961b64c",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27859211615363
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--6--1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6--1-lod0.glb",
+      "sha256": "dfea8bc0bd3da41c594eac5624fc05b2c0b729ecefce5925995e71d0622ac21d",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27993481973058
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6--1-lod1.glb",
+      "sha256": "3b3e97ed069405ee4e1d69a5d549c2c4695f78fadffecd1515796820dbfd9379",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27954299590704
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--6-0": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6-0-lod0.glb",
+      "sha256": "45cc4e3b126a6e513073be6f05a4ac3e8d80342928845d8b0561aeaeb0c328c1",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27982655618695
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6-0-lod1.glb",
+      "sha256": "8dc2e6fe1bceb372f527c4aedc46839e7007c4beb58a0a0426f0e1a76633e883",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27982655618695
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--6-1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6-1-lod0.glb",
+      "sha256": "c9db1f76f8cf68a2d4171e30c39388d6175643640e13d4b4ade7cfa6ab9d9049",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27772364829225
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6-1-lod1.glb",
+      "sha256": "f47bb37fd1eed3a1ce2518c08f19ad7ef6d8f3f3d97a0d1b1655b8d403e11ff3",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27772364829225
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--6-2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6-2-lod0.glb",
+      "sha256": "49f188457c2164780db95b01072c3de5fdc2b390deccc43f47ad58a0e3bc1dbc",
+      "bytes": 16272,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.25866565616437
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6-2-lod1.glb",
+      "sha256": "49dc881a2929991c5749b6818b5cd6bdc0059aeaaf869b7dfb96a6777ed95e7c",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.09972712301631
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--6-3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6-3-lod0.glb",
+      "sha256": "c77ef8efb6349343adbb013f51f0bfcd520ae6e733ff9263b627970bb46e5e11",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.82053203155273
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--6-3-lod1.glb",
+      "sha256": "3028c632c1a1524a721a0a54474e6726c273af0e8b6460bd39ff9f5680c577bc",
+      "bytes": 5140,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.82053203155273
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--5--4": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5--4-lod0.glb",
+      "sha256": "d98407b084840d9579b7f3e78e1349eea1bd3cd0123e6864e1dd32ccba8aac30",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.8444362115898
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5--4-lod1.glb",
+      "sha256": "f83091faa29e2378783444d6be420312b2a881202fefe870052f3e17eeb4f810",
+      "bytes": 5140,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.733146119033826
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--5--3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5--3-lod0.glb",
+      "sha256": "5ea36bb6d35a1b23fe740f47e15e95402fb9a18270b70fd63d253ef9821cbcea",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.271823034837
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5--3-lod1.glb",
+      "sha256": "7ff4750b2471fb4dea8e77481e3ec137a3ab884829b32aafaf2177f7ef14c0d0",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.271823034837
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--5--2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5--2-lod0.glb",
+      "sha256": "2e821215c4d8871bbf27767216738138146145dd05c851b04d6321c1a49abf7f",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27687349620199
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5--2-lod1.glb",
+      "sha256": "6a3e706a96e150848b6972661bf35ca5d575d2045f832bf90b916790d52716eb",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27687349620199
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--5--1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5--1-lod0.glb",
+      "sha256": "04d831c28f7e018472f2941d59124fb1f46eeb138c8f3918d4d52499b1b0018c",
+      "bytes": 16272,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27954299590704
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5--1-lod1.glb",
+      "sha256": "51bc2a6f9574d11f24753ee75be05c9fd57d5551fd0d8a806770c4d75f30517f",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27954299590704
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--5-0": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5-0-lod0.glb",
+      "sha256": "dd5ff1202eedc27dd21176a707b7b3604a636c4484fcb6b67bbab484c392b1f9",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27982655618695
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5-0-lod1.glb",
+      "sha256": "10cedaf057f7ba5b4d4af795a92ebc04b17ab82697888c1c773c1e4036223993",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27982655618695
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--5-1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5-1-lod0.glb",
+      "sha256": "639452d91d8ebf15d0e6bb74ede4522997f5b6c317b26980bd2bbc35d2a41d6e",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27987489094141
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5-1-lod1.glb",
+      "sha256": "74e9107f122f547d6426b57c3eca80b47df8e829b47f3b60a6c7bea20c31babe",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27987489094141
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--5-2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5-2-lod0.glb",
+      "sha256": "70fdb5c07888697b9fa6ec41edf212b68a28a8f7618c745684885f14a81cdeff",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27987489094141
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5-2-lod1.glb",
+      "sha256": "2f985b800f5edfe9263af80b1ac360ad456d9f517a767228181b27d1c6a34d9f",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27987489094141
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--5-3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5-3-lod0.glb",
+      "sha256": "de4393d35adbd6f48e3c299f44360cffe7db4c83df33b73a02b80b8a651ba1f3",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.87237529881353
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--5-3-lod1.glb",
+      "sha256": "f3e3e8770cbd5cab9aa0f6dd17017fe9e79ca64c45d671ecc12dc75554102314",
+      "bytes": 5140,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.64856520742527
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--4--4": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4--4-lod0.glb",
+      "sha256": "9a75e7122e48f45f083174d68dc718cc851368c8039bd4bbe2972fb401ee2905",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.82767856095539
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4--4-lod1.glb",
+      "sha256": "1fd136cd51e7b6f69a14073853013dc4eecc870171af5297002b8da56e92f0f3",
+      "bytes": 5140,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.76181993248606
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--4--3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4--3-lod0.glb",
+      "sha256": "ed2300803d6595da6b2fe0718fe472f87135414172a722cd1051f03bc37635b5",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.21902282168803
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4--3-lod1.glb",
+      "sha256": "ab3901152c70870327276ec7c0e95deaf4bdfb10ececbfff5f32415ba3d23ef9",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.17386779469348
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--4--2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4--2-lod0.glb",
+      "sha256": "51c27710f2235f982d02126a32685000bf25ed87107b812d78ddfc1f4e0d8693",
+      "bytes": 16272,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27954299590704
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4--2-lod1.glb",
+      "sha256": "b0acdb5737140e80f28e2574a5a043dcec7eaa6dbd0d770fa77da33d87f4e1de",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.22534608242928
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--4--1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4--1-lod0.glb",
+      "sha256": "cfe55ff3179fb35223c47746d4a35cbc4e59a8ec641bbc9988142a6e0cbc1371",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27982655618695
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4--1-lod1.glb",
+      "sha256": "ea971142a5e139576ab74517d04090c1c4a0ab61f2bdfad6e2a185acf246b018",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.23686318334217
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--4-0": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4-0-lod0.glb",
+      "sha256": "fbf17920682c6cdc10cb4e1a3b6548b65977e84db3694df5d848c2ce0f2360d4",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27323819347522
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4-0-lod1.glb",
+      "sha256": "f6b66080eef8179c322f96459ddf44098bcea4cfc4b4bad9ff166ae3404d6b5f",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.24993509054119
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--4-1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4-1-lod0.glb",
+      "sha256": "912f0b1eea2a23d1016addb3dcdf70439299ae5bb7d712997f067e75d2e16213",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27435132910061
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4-1-lod1.glb",
+      "sha256": "59a3092eb4c3734f3e4d52fec16bd66e6013c7427c5b342b2b592a93aef3e1c1",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.2606762676116
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--4-2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4-2-lod0.glb",
+      "sha256": "5d6c1815fc968b8ced8577821bb69df30117c9aaabfb06e132134f21d0890e76",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.25166669111721
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4-2-lod1.glb",
+      "sha256": "b4ea539b1dca3a6348b32b7522a4ef9f5d6d41cf11563ad942d7d48205cb547a",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.11761021376962
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--4-3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4-3-lod0.glb",
+      "sha256": "078ce8afcfc14976084ca16837a61e2297b6de41b9fadf66149f61737ceb6064",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.87509069930987
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--4-3-lod1.glb",
+      "sha256": "341ef3d3ad9690d7ea7dfbfb16f7f21671d382037350a6d61005f2207502e969",
+      "bytes": 5140,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.87509069930987
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--3--4": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3--4-lod0.glb",
+      "sha256": "95f0691fe7d1c50bdac67ed2e88580ed30627816f743d67dfde74f99fbbae4db",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.87480892832517
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3--4-lod1.glb",
+      "sha256": "c4f884575aa0ed82497ccd55767d24c6c8bd45af874b305581dce3f812739ab8",
+      "bytes": 5140,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.87480892832517
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--3--3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3--3-lod0.glb",
+      "sha256": "3efdf3549a09e35ea71ab99941909bc0993608c84f13cc47b583ae8e8dcaeff4",
+      "bytes": 16272,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.25099841586209
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3--3-lod1.glb",
+      "sha256": "2719736ae4e60a161db1786486c6a83e0f045ac36938151250472f5103320271",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.11915474198855
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--3--2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3--2-lod0.glb",
+      "sha256": "9e2a7b41713a6c4c49370403380186f502d5e7ec6ead34454d1b190d56cfd326",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.2727174637093
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3--2-lod1.glb",
+      "sha256": "65a224979767c577509c6c5589f6d1f00d52a6dd6ba0cce72a49a5f4df8b09ca",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.11915474198855
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--3--1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3--1-lod0.glb",
+      "sha256": "2d514c4c87f3d632bc1765c90551f18f1f76b91a03c3dc25d933a6c2994b6206",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -87.0481856890587
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3--1-lod1.glb",
+      "sha256": "a89cb5d7ef973f9e802f2dc7b4e7b68d790cb86c69e1d5f2b5cadef4cc226c75",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -87.0481856890587
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--3-0": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3-0-lod0.glb",
+      "sha256": "9394905ad7c4ba0a2772df234e769a5d433e85c9d0d3028de643eae093ae882d",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -87.04534886687014
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3-0-lod1.glb",
+      "sha256": "d0a449ad1c1afdc25f3c233efa38af2470a3befee5a64049df5af4e08c98a49b",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -87.04534886687014
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--3-1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3-1-lod0.glb",
+      "sha256": "5d7fe38dc642466da3720170506fe0a36ecd43d83ca7b638c8907565a87e5d5c",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.27237529881354
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3-1-lod1.glb",
+      "sha256": "b6acf855abddaa301a3e56448864f8740345f5fe5e1351f6cdca391a98540ee7",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -90.22626030117021
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--3-2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3-2-lod0.glb",
+      "sha256": "809fa900096e2963ff1d01ec25c8c937e43ded0e72e11ddbc4f54601cdd311a9",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -89.76441016494387
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3-2-lod1.glb",
+      "sha256": "1c224c217f6ad1ed0a986213fc8cc562e9e39eb56e37010dc75c61f454d09f71",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -89.76441016494387
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--3-3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3-3-lod0.glb",
+      "sha256": "a69e8a08a58c297402ce92dc484cb42dc2087ea9457c11a368afa86341d10fe7",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.82857338832029
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--3-3-lod1.glb",
+      "sha256": "9abaf15b5d317d4a7069f99d48d51022e6549b8f62db16c0c9985d83caea5f07",
+      "bytes": 5136,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.760483688977914
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--2--4": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2--4-lod0.glb",
+      "sha256": "c5b5808bb2e8445a207226a80bd17b771287c85cb50b034d4cbcb320d5493927",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.87271746370929
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2--4-lod1.glb",
+      "sha256": "310e9ab1f8f7b4320a977045830e91ac70349dd8c4bdf6d86a4d7831fc7061c9",
+      "bytes": 5136,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.64674080579384
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--2--3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2--3-lod0.glb",
+      "sha256": "0ebe3a690b9e1f3f6295f0e130419ca2e434874cc4807b682902454e8b1d74f1",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -78.0185002725534
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2--3-lod1.glb",
+      "sha256": "a1da910175503582288ff179558f26e8d8660b8972f075c6da66dfd34d6561b8",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -78.0185002725534
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--2--2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2--2-lod0.glb",
+      "sha256": "d900e4b1c5a0473486f47a23ee24be2f6d647b0f4e8773b5d79dba93f3b2acf7",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -71.65956391841424
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2--2-lod1.glb",
+      "sha256": "8ddaa09f14266a597db9ea696a4b825ba64c05abd4aa17c39532329def002b1f",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -71.65956391841424
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--2--1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2--1-lod0.glb",
+      "sha256": "9ed16fa06632e97424f5f240514d750e294ab99be0dc9737e0d6c570bf952f69",
+      "bytes": 20156,
+      "triangles": 416,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.04855095314056
+        ],
+        "max": [
+          64.13137553308562,
+          64.00588943490791,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2--1-lod1.glb",
+      "sha256": "0728749284a15a0351a49702cf2da5fdb6d6a3a8f9459fbadf037ef0089d2322",
+      "bytes": 10312,
+      "triangles": 252,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.04855095314056
+        ],
+        "max": [
+          64.13137553308562,
+          64.00588943490791,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--2-0": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2-0-lod0.glb",
+      "sha256": "d1265329fd960a50b2d3d157fd83b974a008286262ad4644aea3e79809a8e762",
+      "bytes": 20160,
+      "triangles": 416,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0058894349079192665,
+          -44.90340701594434
+        ],
+        "max": [
+          64.13137553308562,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2-0-lod1.glb",
+      "sha256": "0479cd69bf102435c858230eb732714f4c70665bb65231954a90b321d654ffb1",
+      "bytes": 10316,
+      "triangles": 252,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0058894349079192665,
+          -44.90340701594434
+        ],
+        "max": [
+          64.13137553308562,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--2-1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2-1-lod0.glb",
+      "sha256": "61cd4d7a180fee78983013e65809b80eeaf3023754f8d278c51851acde483e4f",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -72.68866539620596
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2-1-lod1.glb",
+      "sha256": "a7f230560ce48a237448e18dfe72d2ae8a7b81dc40dbcc9fd6b38749474a00f5",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -72.68866539620596
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--2-2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2-2-lod0.glb",
+      "sha256": "928d4b572f13f9d4ff992b1f9445268dd1f0c5b5205482e4bb41b882b187913e",
+      "bytes": 16272,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -78.18410513427307
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2-2-lod1.glb",
+      "sha256": "33bd870cb70446848cfd17b872807e7ed76a6883ad1f67433b0c9aa2576c0705",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -78.18410513427307
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--2-3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2-3-lod0.glb",
+      "sha256": "89e205afed5382dbaa3d7127f167ffcf8e0346b52c3aab826d186294b96221ab",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.843689056141955
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--2-3-lod1.glb",
+      "sha256": "9cf04b6f97f3494c6040d14f9b474e3b7a8f81517c46efdd35a0ea9f934b9210",
+      "bytes": 5136,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.734619452470056
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--1--4": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1--4-lod0.glb",
+      "sha256": "3ecfe030b1e8264b6ac62cf0c231b6fcfdef7159372e2c10834fd789dea7a81c",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.821484920950645
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1--4-lod1.glb",
+      "sha256": "5980762ac1c21b18e58028588ecacfd9e5cc7a42d64d2b17c28dddb4269b7047",
+      "bytes": 5140,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.821484920950645
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--1--3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1--3-lod0.glb",
+      "sha256": "44652eddcdd53dc2c42ae184aa05c066cc146a9ee2f76ffb0534ee5c0c358f8a",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -66.70346018792817
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1--3-lod1.glb",
+      "sha256": "b12922abc67baba203a30b150a7e84f2b845e9a345416d91e56b2f6bdd2cec8e",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -66.70346018792817
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--1--2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1--2-lod0.glb",
+      "sha256": "e559144ec9de304f4b5a88d36a7297393f62b46d4a1f7cba2f6d6b27c17be54f",
+      "bytes": 20156,
+      "triangles": 416,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -44.46925464513621
+        ],
+        "max": [
+          64.00588943490791,
+          64.13137553308562,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1--2-lod1.glb",
+      "sha256": "13d251d444995a68dcf87f699ee7ab4dfad57572d12921d1ce7e5c40db2a6083",
+      "bytes": 10312,
+      "triangles": 252,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -44.46925464513621
+        ],
+        "max": [
+          64.00588943490791,
+          64.13137553308562,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--1--1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1--1-lod0.glb",
+      "sha256": "28031b87f8746db18108b3c8f2c89c401ce67b752e0202834d4a96857a5fae3d",
+      "bytes": 1932,
+      "triangles": 32,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.13137553308561056,
+          -0.13137553308561412,
+          -8.877135765131392
+        ],
+        "max": [
+          6.716528497966425,
+          6.716528497966432,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1--1-lod1.glb",
+      "sha256": "28031b87f8746db18108b3c8f2c89c401ce67b752e0202834d4a96857a5fae3d",
+      "bytes": 1932,
+      "triangles": 32,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.13137553308561056,
+          -0.13137553308561412,
+          -8.877135765131392
+        ],
+        "max": [
+          6.716528497966425,
+          6.716528497966432,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--1-0": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1-0-lod0.glb",
+      "sha256": "5bc976a5cc759fdbb44d11691b1cf3a79a19f77769a502f4630cb462b04be8b2",
+      "bytes": 1936,
+      "triangles": 32,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.13137553308561056,
+          57.28347150203358,
+          -7.760381893863516
+        ],
+        "max": [
+          6.716528497966415,
+          64.13137553308562,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1-0-lod1.glb",
+      "sha256": "d6e0b8dbcaa613b27b80fd291ac37ebb536e4de3b30557b364e9daea1233c9c3",
+      "bytes": 1936,
+      "triangles": 32,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.13137553308561056,
+          57.28347150203358,
+          -7.760381893863516
+        ],
+        "max": [
+          6.716528497966415,
+          64.13137553308562,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--1-1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1-1-lod0.glb",
+      "sha256": "be9ed4f2b62585f2879b785a19ead27e057a7427cbfadeeb6c7dfbf83b2834c7",
+      "bytes": 20160,
+      "triangles": 416,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.13137553308561056,
+          -46.2495866848536
+        ],
+        "max": [
+          64.00588943490791,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1-1-lod1.glb",
+      "sha256": "5ec25a0c26d50eeb2add2d20cf974d6db948a3c9fcdd40f3ae6a2baeac8204b1",
+      "bytes": 10316,
+      "triangles": 252,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.13137553308561056,
+          -46.2495866848536
+        ],
+        "max": [
+          64.00588943490791,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--1-2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1-2-lod0.glb",
+      "sha256": "f646fc699bda65d963be53e89111cada52034f04530b641514279a84a4e3acb8",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -64.64380652364005
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1-2-lod1.glb",
+      "sha256": "cc4bf623d77bb7e1d7b37e841f2855bb65f3bbd166ce141ce32271f41c28fa36",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -64.64380652364005
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain--1-3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1-3-lod0.glb",
+      "sha256": "bec092d3b1bc0aba3072808d9be26e17db2aaebd7e714f4b75f21ffdd3d249f9",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.87887416520798
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain--1-3-lod1.glb",
+      "sha256": "075ba827da0bf77401200d05f6465e49871f85ac3cea7b77d3bd9946d44424a2",
+      "bytes": 5140,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.87887416520798
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-0--4": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0--4-lod0.glb",
+      "sha256": "20d7d0355093023a45b9d4367db6df2c44bf51c059768ba9dcf0aaa7322ceeff",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.83717629265946
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0--4-lod1.glb",
+      "sha256": "426d86f94afda7d1d75315735c6d0e6e8257e036246ef0b591f5b410cd43f782",
+      "bytes": 5140,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999996,
+          -46.83717629265946
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-0--3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0--3-lod0.glb",
+      "sha256": "94166b56a378312217ff32898662487321493aee0d079468e914e970cadb4c88",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -63.67973491218262
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0--3-lod1.glb",
+      "sha256": "bb648cc372630efe23062222403d6d7a747a4e908bfc94ff423729fdbb6ac94c",
+      "bytes": 4752,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -58.01607609308874
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-0--2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0--2-lod0.glb",
+      "sha256": "b39bae77e08e8d027d1ecbc95dc17d4be1d51b4f18878e27f50675353740357d",
+      "bytes": 20164,
+      "triangles": 416,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.005889434907919711,
+          0.0,
+          -42.928539234678055
+        ],
+        "max": [
+          64.0,
+          64.13137553308562,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0--2-lod1.glb",
+      "sha256": "99c20f6a6107872a1c03ccd3b8e58a37d6473764212c4f56ad99558710efb3dd",
+      "bytes": 10320,
+      "triangles": 252,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.005889434907919711,
+          0.0,
+          -42.928539234678055
+        ],
+        "max": [
+          64.0,
+          64.13137553308562,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-0--1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0--1-lod0.glb",
+      "sha256": "52f8c2307141b6f7b3eed48d14a8149a8228a0351bcf335f79b71501608e3d45",
+      "bytes": 1932,
+      "triangles": 32,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          57.28347150203357,
+          -0.13137553308561434,
+          -8.553153294765798
+        ],
+        "max": [
+          64.13137553308562,
+          6.716528497966428,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0--1-lod1.glb",
+      "sha256": "3744995c7553f857bdc90ef596074fbdd3b26790112f523c589cb2c0a748364c",
+      "bytes": 1932,
+      "triangles": 32,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          57.28347150203357,
+          -0.13137553308561434,
+          -8.553153294765798
+        ],
+        "max": [
+          64.13137553308562,
+          6.716528497966428,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-0-0": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0-0-lod0.glb",
+      "sha256": "e604b8ca8a89484914ce08cf7bd6de72eeecd0a88b3197edd2cbc56911ad8d17",
+      "bytes": 1932,
+      "triangles": 32,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          57.28347150203357,
+          57.28347150203358,
+          -7.436399423497929
+        ],
+        "max": [
+          64.1313755330856,
+          64.1313755330856,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0-0-lod1.glb",
+      "sha256": "6b9c6adc1cf869d4ca73e4a9dbdd52dc189de74b8ca2f361d4de89254c69e7e6",
+      "bytes": 1932,
+      "triangles": 32,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          57.28347150203357,
+          57.28347150203358,
+          -7.436399423497929
+        ],
+        "max": [
+          64.1313755330856,
+          64.1313755330856,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-0-1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0-1-lod0.glb",
+      "sha256": "55768dc05fbb6a2b5c4a86c9c732b792867e206073509be210d350c8bf6cb655",
+      "bytes": 20164,
+      "triangles": 416,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.0058894349079192665,
+          -0.13137553308561745,
+          -44.708871274395435
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0-1-lod1.glb",
+      "sha256": "0a6bfd2f80a724e80ea80a3dab5c29760868226386ee199a16cbe0bec68d97bf",
+      "bytes": 10320,
+      "triangles": 252,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.0058894349079192665,
+          -0.13137553308561745,
+          -44.708871274395435
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-0-2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0-2-lod0.glb",
+      "sha256": "475729ee9e00f57745b129d8aca42bd70ac4f9c86b7b526df8fdbb222e7fc169",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -63.62946065453145
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0-2-lod1.glb",
+      "sha256": "e4753c56015dd78e32402e0a4eb7171366d04beed0a1cc16325c06bfeef82179",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -60.289197412371216
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-0-3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0-3-lod0.glb",
+      "sha256": "0ce6b4be8424d8c3926ab54bd0cd4787e1681006c5b7ca4a707c57282ad3c5fc",
+      "bytes": 16664,
+      "triangles": 270,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.66891340298864
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-0-3-lod1.glb",
+      "sha256": "6c782234855523c09426221135cf1bb4059d0c42d2b3fdeedc42b74620fea16b",
+      "bytes": 5140,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -46.66891340298864
+        ],
+        "max": [
+          64.0,
+          58.18,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-1--4": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1--4-lod0.glb",
+      "sha256": "13fcb221c96d139d1fa3c44421f2dd35198d4a47c37f8b8d050e4e6fd671ab10",
+      "bytes": 11876,
+      "triangles": 206,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999999,
+          -38.10777639970796
+        ],
+        "max": [
+          56.18,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1--4-lod1.glb",
+      "sha256": "dc40ab476c573ed7407f3a6d0cc1da80565e2ec0c087515f52ee91baa55334b6",
+      "bytes": 5272,
+      "triangles": 96,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          5.819999999999999,
+          -38.10777639970796
+        ],
+        "max": [
+          56.18,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-1--3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1--3-lod0.glb",
+      "sha256": "c327b35d01619145bdccd053dd0fa2ea2de845a4a55d418f6b6169b2f7692a18",
+      "bytes": 14740,
+      "triangles": 238,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0,
+          -45.46797741528944
+        ],
+        "max": [
+          56.18,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1--3-lod1.glb",
+      "sha256": "c6c1e105e1591b05ac3fa97fabec77a913d7e480f93063ea2a3cca4ae170f9e9",
+      "bytes": 5136,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0,
+          -44.9928169797382
+        ],
+        "max": [
+          56.18,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-1--2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1--2-lod0.glb",
+      "sha256": "203cc2c46032d58ab2524535b7673c03e3f2659826df5b32ca4ac1c1f80742f5",
+      "bytes": 14740,
+      "triangles": 238,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0,
+          -42.928539234678055
+        ],
+        "max": [
+          56.18,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1--2-lod1.glb",
+      "sha256": "95443ec4685c99fdee5fad6d690c71add336d82d60bb366a5043f73342b34410",
+      "bytes": 5136,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0,
+          -42.928539234678055
+        ],
+        "max": [
+          56.18,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-1--1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1--1-lod0.glb",
+      "sha256": "01bd57ab352f55d182ded6dd674d72e43bc1d0d9600e4d534bae38b571d0ede6",
+      "bytes": 18612,
+      "triangles": 398,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.13137553308560346,
+          -0.0,
+          -21.49704390259889
+        ],
+        "max": [
+          56.18,
+          64.00588943490791,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1--1-lod1.glb",
+      "sha256": "51f98118a32cc57c62864111708c6ebf4863447fafa48856a8a1dbfd33d8ed81",
+      "bytes": 10688,
+      "triangles": 266,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.13137553308560346,
+          -0.0,
+          -21.397354802411368
+        ],
+        "max": [
+          56.18,
+          64.00588943490791,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-1-0": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1-0-lod0.glb",
+      "sha256": "1f17ca403a47c3f02a6de8fa0e4b881b7fad7230e4d1227e73edbd5bb603a008",
+      "bytes": 18888,
+      "triangles": 410,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.13137553308561017,
+          -0.005889434907919711,
+          -23.015519843517943
+        ],
+        "max": [
+          56.18,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1-0-lod1.glb",
+      "sha256": "1fb410b04bc4d756816de901f602dc5abca7616a43f0f340bc2494b12d4cdd0b",
+      "bytes": 10968,
+      "triangles": 278,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.13137553308561017,
+          -0.005889434907919711,
+          -23.015519843517943
+        ],
+        "max": [
+          56.18,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-1-1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1-1-lod0.glb",
+      "sha256": "361fb91ba330bc238521da963d30840a124c217d10dddf2b93859fcb826e3d5f",
+      "bytes": 14740,
+      "triangles": 238,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0,
+          -44.708871274395435
+        ],
+        "max": [
+          56.18,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1-1-lod1.glb",
+      "sha256": "7951bd82cd458bd9b86f3dcd2ced41983355fc15b2953a3f8ea3b3837861a43f",
+      "bytes": 5136,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0,
+          -44.708871274395435
+        ],
+        "max": [
+          56.18,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-1-2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1-2-lod0.glb",
+      "sha256": "8600175ab543465aca91f4a9f31f35c0b0f2f85e844f88d88d14f6f610bedb46",
+      "bytes": 14740,
+      "triangles": 238,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0,
+          -45.470494630116434
+        ],
+        "max": [
+          56.18,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1-2-lod1.glb",
+      "sha256": "2d224a8ca896e916b1d998fe90b7ebb70b4bb5be268e977a6ebb5c5b28a1bce3",
+      "bytes": 5136,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0,
+          -44.97742896254538
+        ],
+        "max": [
+          56.18,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.main-terrain-1-3": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1-3-lod0.glb",
+      "sha256": "d7fe3ff0d813e4f3d9e0eed19acc11b6a7ae2a92b1a5cd0868385806fe9ca3a3",
+      "bytes": 11872,
+      "triangles": 206,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0,
+          -38.488937186985076
+        ],
+        "max": [
+          56.18,
+          58.18,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/main-terrain-1-3-lod1.glb",
+      "sha256": "bf05d88147d621795c610fe5276e7fc2c8d9cab43198957d9af639837a404ffd",
+      "bytes": 5272,
+      "triangles": 96,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0,
+          -38.488937186985076
+        ],
+        "max": [
+          56.18,
+          58.18,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.port-terrain--12--2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--12--2-lod0.glb",
+      "sha256": "1f97695aa3fe79adec1f9fb3de0c8afad380b9a028c5c522f662f522a2ed9a98",
+      "bytes": 6008,
+      "triangles": 100,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          37.82,
+          19.87272077938642,
+          -23.897859605347502
+        ],
+        "max": [
+          64.12727922061357,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--12--2-lod1.glb",
+      "sha256": "7a8e988c4f15641952b452cfe3d2944c972659c71093e4e338022ccbb1052c20",
+      "bytes": 2884,
+      "triangles": 48,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          37.82,
+          19.87272077938642,
+          -23.897859605347502
+        ],
+        "max": [
+          64.12727922061357,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.port-terrain--12--1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--12--1-lod0.glb",
+      "sha256": "73658865191b4cc5b0d2bd2eb90ec40506ede4dc6c995746799231b5677db2e3",
+      "bytes": 8980,
+      "triangles": 142,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          37.82,
+          -0.0,
+          -24.47999550764237
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--12--1-lod1.glb",
+      "sha256": "8099f56f93dca7a434150a8cfc866ce12870100a07fb1505b8742b2eedc9de06",
+      "bytes": 3220,
+      "triangles": 46,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          37.82,
+          -0.0,
+          -23.897859605347502
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.port-terrain--12-0": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--12-0-lod0.glb",
+      "sha256": "66759e29405755b92234caf59a7fc0b294fc97df5c4020ed9961c30c09119b81",
+      "bytes": 5048,
+      "triangles": 84,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          37.82,
+          -0.0,
+          -23.46412593320124
+        ],
+        "max": [
+          64.12727922061357,
+          36.12727922061358,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--12-0-lod1.glb",
+      "sha256": "1d07774d61ed07dfa31e65ed5d228b8a49ecb5c5f35e7e1c1d722441a2360b6b",
+      "bytes": 2880,
+      "triangles": 48,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          37.82,
+          -0.0,
+          -23.46412593320124
+        ],
+        "max": [
+          64.12727922061357,
+          36.12727922061358,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.port-terrain--11--2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--11--2-lod0.glb",
+      "sha256": "52fbdbca5a7416f860b49d31e656d0213d75b3a912d9d3e068cf8490582176f1",
+      "bytes": 13320,
+      "triangles": 222,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.1272792206135791,
+          15.82,
+          -39.10429886191649
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--11--2-lod1.glb",
+      "sha256": "26a8613b0d2419b10002870b93ea2e3bc3636d49d52e4e61c15ec22aa5fcdd98",
+      "bytes": 4676,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.1272792206135791,
+          15.82,
+          -38.66837796465309
+        ],
+        "max": [
+          64.0,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.port-terrain--11--1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--11--1-lod0.glb",
+      "sha256": "2f6243d32d059ef872ea570a6717f68c3ce83f31ef709b2c1a6ec68a0bca3111",
+      "bytes": 16276,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -56.66310620366179
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--11--1-lod1.glb",
+      "sha256": "05afb611ed1a80e616f57307ebbc23affe2aa6b9c6d6b222d15d5a96f873f31d",
+      "bytes": 4748,
+      "triangles": 64,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -55.860655542494904
+        ],
+        "max": [
+          64.0,
+          64.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.port-terrain--11-0": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--11-0-lod0.glb",
+      "sha256": "ecb1ab4fc47360eaab43462559d8955bc295d4c6851d40d7440d686c83e94ce1",
+      "bytes": 11400,
+      "triangles": 190,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.12727922061357866,
+          0.0,
+          -34.254348759691574
+        ],
+        "max": [
+          64.0,
+          40.18000000000001,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--11-0-lod1.glb",
+      "sha256": "7c13b136d029429ca50c0577e34ab3d2bb60695c471163c66d7d02a805957f76",
+      "bytes": 4676,
+      "triangles": 78,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.12727922061357866,
+          0.0,
+          -34.11114923184694
+        ],
+        "max": [
+          64.0,
+          40.18000000000001,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.port-terrain--10--2": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--10--2-lod0.glb",
+      "sha256": "13ca33cbfed13689e687b98ef2b9d8966e5dd460c3d8f8568222d6acdd169b2b",
+      "bytes": 13196,
+      "triangles": 220,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          15.82,
+          -39.49421417489955
+        ],
+        "max": [
+          60.18,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--10--2-lod1.glb",
+      "sha256": "edddbee4e9e50587fa4bda3e94bb08cbf2d876381ffc21029f7e9164c25dec84",
+      "bytes": 4552,
+      "triangles": 76,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          15.82,
+          -38.66837796465309
+        ],
+        "max": [
+          60.18,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.port-terrain--10--1": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--10--1-lod0.glb",
+      "sha256": "712869d53d621f2a6f15870203726eb65deee656122f1c326174f87b002e562c",
+      "bytes": 16936,
+      "triangles": 282,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0,
+          -48.08268136335744
+        ],
+        "max": [
+          60.18,
+          64.0,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--10--1-lod1.glb",
+      "sha256": "4ea5d6d47986d598826f70ec8c9987e0998834912c450fb05861a705f5afb7bb",
+      "bytes": 5412,
+      "triangles": 90,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0,
+          -48.08268136335744
+        ],
+        "max": [
+          60.18,
+          64.0,
+          1.14
+        ]
+      }
+    }
+  ],
+  "uw.sky.main-island-r2.port-terrain--10-0": [
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--10-0-lod0.glb",
+      "sha256": "d7632913f5afa831212b5cc24dcf96fe3d00266e41cd943bf969677121bdaa01",
+      "bytes": 11276,
+      "triangles": 188,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0,
+          -34.11114923184694
+        ],
+        "max": [
+          60.18,
+          40.18000000000001,
+          1.14
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/main-island-r2/port-terrain--10-0-lod1.glb",
+      "sha256": "55c96409bfbb07c50f7646f961048492cbbc3e4c4e324c8073d580413b6a6920",
+      "bytes": 4552,
+      "triangles": 76,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -0.0,
+          -34.11114923184694
+        ],
+        "max": [
+          60.18,
+          40.18000000000001,
+          1.14
+        ]
+      }
+    }
+  ]
+}

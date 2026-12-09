@@ -1,0 +1,53 @@
+{
+  "sourceC": "406b11ce6956a77f76ccb7d8ea74a28f8de913db",
+  "merge": "0bba5830a343b9d6ae14eea1fba42375dadd4db7",
+  "scope": "actual original mounted Node + two candidate WebGPU clients, existing public calendar/sky/field/fog, ordinary town exposed source only",
+  "run": "run-894140cfeef2476da15bb4ce4f1878a1",
+  "sha256": "a8841e10bdd8e9451a692418728b3f5da27f8437433d09e16f20989e7c2eeaa1",
+  "elapsedSeconds": 66.234,
+  "sharedWeather": "clear-snow",
+  "phaseChange": "day -> dusk",
+  "sameStartedAt": 1796649600000,
+  "skyColorAtJoin": 11452891,
+  "fogFarAtJoin": [
+    1284.9425002775333,
+    1284.91981417263
+  ],
+  "fogType": "linear",
+  "walkMetres": 4.125,
+  "touchJumpAboveGround": 0.795096653632456,
+  "landed": true,
+  "guestDomain": "town",
+  "revision": 0,
+  "remoteVisibility": true,
+  "clientLed": true,
+  "serverGeometry": {
+    "front": true,
+    "frontPrepared": true,
+    "rear": true,
+    "seam": true
+  },
+  "errors": 0,
+  "httpErrors": 0,
+  "unauthorizedPilotFrames": 0,
+  "checks": {
+    "unitAndServer": 9,
+    "typecheckFiles": 1240,
+    "typecheckDiagnostics": 0,
+    "serverTS": true,
+    "buildModules": 1509,
+    "buildSeconds": 4.94,
+    "browser": "1/1"
+  },
+  "scratchRemoved": true,
+  "notCovered": [
+    "snow particles",
+    "wind movement",
+    "ceremony and audio",
+    "all interior shelter",
+    "real storm browser",
+    "mountain and new regions",
+    "real device FPS"
+  ],
+  "releaseReady": false
+}

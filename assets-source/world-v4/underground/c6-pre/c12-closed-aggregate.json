@@ -1,0 +1,1141 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "completion": "PARTIAL_C_OWNED_CLOSED_AGGREGATE",
+  "referenceAB": "1bfc9764cef2a6a4c180a1b2202d2cd39c8f7132",
+  "baseHash": "0e0996eed7c713b7cc46a39944cac965ed976cf560bccc58be890d84c050d7c7",
+  "compiledSha256": "a72ed87715326c606ba25f8bc893c6000d130cd58fbcd87714c82b1b8d283056",
+  "counts": {
+    "chunks": 94,
+    "assets": 796,
+    "instances": 3529,
+    "changedChunks": 27,
+    "resources": 1727,
+    "closedDoors": 21,
+    "crystalCaps": 4,
+    "overlayRooms": 6,
+    "overlayPortals": 8
+  },
+  "changedChunks": [
+    "uw.c.connected.city-0-0",
+    "uw.c.connected.city-0-1",
+    "uw.c.connected.city-0-2",
+    "uw.c.connected.city-1-0",
+    "uw.c.connected.city-1-1",
+    "uw.c.connected.city-1-2",
+    "uw.c.connected.city-2-0",
+    "uw.c.connected.city-2-1",
+    "uw.c.connected.city-2-2",
+    "uw.c.connected.r2-city-civic-1-0-house-0",
+    "uw.c.connected.r2-city-civic-1-0-house-1",
+    "uw.c.connected.r2-city-market-0-0-house-0",
+    "uw.c.connected.r2-city-market-0-0-house-1",
+    "uw.c.connected.r2-city-market-2-1-house-0",
+    "uw.c.connected.r2-city-market-2-1-house-1",
+    "uw.c.connected.r2-city-residential-0-1-house-0",
+    "uw.c.connected.r2-city-residential-0-1-house-1",
+    "uw.c.connected.r3-city-west-residential-house-0",
+    "uw.c.connected.r3-city-west-residential-house-1",
+    "uw.c.connected.r3-city-west-trade-house-0",
+    "uw.c.connected.r3-city-west-trade-house-1",
+    "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed",
+    "uw.c.connected.r3-mine-west-warehouse",
+    "uw.c.connected.r3-palace-sealed-ship",
+    "uw.c.connected.r4-crystal-return-linked",
+    "uw.c.connected.r4-mine-return-west",
+    "uw.c.connected.wall"
+  ],
+  "domainReceipts": [
+    {
+      "domainId": "underground/mine",
+      "instances": 1716,
+      "colliders": 2602,
+      "released": 1716,
+      "capsTests": [
+        {
+          "id": "c03-cap-west-mine",
+          "blocked": true,
+          "safe": true
+        },
+        {
+          "id": "c03-cap-east-mine",
+          "blocked": true,
+          "safe": true
+        }
+      ]
+    },
+    {
+      "domainId": "underground/crystal",
+      "instances": 31,
+      "colliders": 72,
+      "released": 31,
+      "capsTests": [
+        {
+          "id": "c03-cap-west-crystal",
+          "blocked": true,
+          "safe": true
+        },
+        {
+          "id": "c03-cap-east-crystal",
+          "blocked": true,
+          "safe": true
+        }
+      ]
+    },
+    {
+      "domainId": "underground/mine-2",
+      "instances": 754,
+      "colliders": 1645,
+      "released": 754,
+      "capsTests": []
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "instances": 636,
+      "colliders": 3510,
+      "released": 636,
+      "capsTests": []
+    },
+    {
+      "domainId": "underground/palace",
+      "instances": 392,
+      "colliders": 1184,
+      "released": 392,
+      "capsTests": []
+    }
+  ],
+  "roomMetadata": {
+    "rooms": [
+      {
+        "id": "uw.c.connected.r3-palace-sealed-ship/control-room",
+        "layerId": "underground/palace@-190",
+        "boundsLocal": [
+          [
+            29.24,
+            28.24,
+            0
+          ],
+          [
+            43.76,
+            32.88,
+            4.15
+          ]
+        ],
+        "worldCorners": [
+          [
+            791.1792996391853,
+            -73.49092881149662,
+            -190
+          ],
+          [
+            791.1792996391853,
+            -73.49092881149662,
+            -185.85
+          ],
+          [
+            795.7196552964973,
+            -74.44736516856106,
+            -190
+          ],
+          [
+            795.7196552964973,
+            -74.44736516856106,
+            -185.85
+          ],
+          [
+            788.1863134528543,
+            -87.69911073911959,
+            -190
+          ],
+          [
+            788.1863134528543,
+            -87.69911073911959,
+            -185.85
+          ],
+          [
+            792.7266691101663,
+            -88.65554709618402,
+            -190
+          ],
+          [
+            792.7266691101663,
+            -88.65554709618402,
+            -185.85
+          ]
+        ],
+        "candidateOnly": true
+      },
+      {
+        "id": "uw.c.connected.r3-palace-sealed-ship/central-hall",
+        "layerId": "underground/palace@-190",
+        "boundsLocal": [
+          [
+            29.24,
+            33.12,
+            0
+          ],
+          [
+            43.76,
+            38.88,
+            4.15
+          ]
+        ],
+        "worldCorners": [
+          [
+            795.954501278772,
+            -74.49683601461612,
+            -190
+          ],
+          [
+            795.954501278772,
+            -74.49683601461612,
+            -185.85
+          ],
+          [
+            801.5908048533663,
+            -75.6841363199375,
+            -190
+          ],
+          [
+            801.5908048533663,
+            -75.6841363199375,
+            -185.85
+          ],
+          [
+            792.9615150924411,
+            -88.7050179422391,
+            -190
+          ],
+          [
+            792.9615150924411,
+            -88.7050179422391,
+            -185.85
+          ],
+          [
+            798.5978186670353,
+            -89.89231824756047,
+            -190
+          ],
+          [
+            798.5978186670353,
+            -89.89231824756047,
+            -185.85
+          ]
+        ],
+        "candidateOnly": true
+      },
+      {
+        "id": "uw.c.connected.r3-palace-sealed-ship/engineering",
+        "layerId": "underground/palace@-190",
+        "boundsLocal": [
+          [
+            29.24,
+            39.12,
+            0
+          ],
+          [
+            43.76,
+            43.76,
+            4.15
+          ]
+        ],
+        "worldCorners": [
+          [
+            801.825650835641,
+            -75.73360716599255,
+            -190
+          ],
+          [
+            801.825650835641,
+            -75.73360716599255,
+            -185.85
+          ],
+          [
+            806.366006492953,
+            -76.690043523057,
+            -190
+          ],
+          [
+            806.366006492953,
+            -76.690043523057,
+            -185.85
+          ],
+          [
+            798.8326646493101,
+            -89.94178909361551,
+            -190
+          ],
+          [
+            798.8326646493101,
+            -89.94178909361551,
+            -185.85
+          ],
+          [
+            803.3730203066222,
+            -90.89822545067996,
+            -190
+          ],
+          [
+            803.3730203066222,
+            -90.89822545067996,
+            -185.85
+          ]
+        ],
+        "candidateOnly": true
+      },
+      {
+        "id": "uw.c.connected.r3-mine-west-warehouse/storage-8",
+        "layerId": "underground/mine@-91",
+        "boundsLocal": [
+          [
+            3.6100000000000003,
+            18.12,
+            0
+          ],
+          [
+            12.39,
+            29.88,
+            3.2
+          ]
+        ],
+        "worldCorners": [
+          [
+            -83.60784649467072,
+            -224.56670800519618,
+            -91
+          ],
+          [
+            -83.60784649467072,
+            -224.56670800519618,
+            -87.8
+          ],
+          [
+            -95.11529962613396,
+            -222.14263654849836,
+            -91
+          ],
+          [
+            -95.11529962613396,
+            -222.14263654849836,
+            -87.8
+          ],
+          [
+            -81.79803804315655,
+            -215.97525915364454,
+            -91
+          ],
+          [
+            -81.79803804315655,
+            -215.97525915364454,
+            -87.8
+          ],
+          [
+            -93.30549117461979,
+            -213.55118769694673,
+            -91
+          ],
+          [
+            -93.30549117461979,
+            -213.55118769694673,
+            -87.8
+          ]
+        ],
+        "candidateOnly": true
+      },
+      {
+        "id": "uw.c.connected.r3-mine-west-warehouse/storage-40",
+        "layerId": "underground/mine@-91",
+        "boundsLocal": [
+          [
+            35.61,
+            18.12,
+            0
+          ],
+          [
+            44.39,
+            29.88,
+            3.2
+          ]
+        ],
+        "worldCorners": [
+          [
+            -77.01173368732977,
+            -193.25391036856152,
+            -91
+          ],
+          [
+            -77.01173368732977,
+            -193.25391036856152,
+            -87.8
+          ],
+          [
+            -88.519186818793,
+            -190.8298389118637,
+            -91
+          ],
+          [
+            -88.519186818793,
+            -190.8298389118637,
+            -87.8
+          ],
+          [
+            -75.2019252358156,
+            -184.6624615170099,
+            -91
+          ],
+          [
+            -75.2019252358156,
+            -184.6624615170099,
+            -87.8
+          ],
+          [
+            -86.70937836727882,
+            -182.23839006031207,
+            -91
+          ],
+          [
+            -86.70937836727882,
+            -182.23839006031207,
+            -87.8
+          ]
+        ],
+        "candidateOnly": true
+      },
+      {
+        "id": "uw.c.connected.wall/upper-gallery",
+        "layerId": "underground/warrior-city@-156",
+        "boundsLocal": [
+          [
+            6.5,
+            7.5,
+            3
+          ],
+          [
+            23.5,
+            16,
+            6.99
+          ]
+        ],
+        "worldCorners": [
+          [
+            535.3840046373512,
+            333.7206774264943,
+            -156
+          ],
+          [
+            535.3840046373512,
+            333.7206774264943,
+            -152.01
+          ],
+          [
+            537.136097101801,
+            342.0381392987254,
+            -156
+          ],
+          [
+            537.136097101801,
+            342.0381392987254,
+            -152.01
+          ],
+          [
+            552.0189283818132,
+            330.21649249759446,
+            -156
+          ],
+          [
+            552.0189283818132,
+            330.21649249759446,
+            -152.01
+          ],
+          [
+            553.7710208462632,
+            338.5339543698255,
+            -156
+          ],
+          [
+            553.7710208462632,
+            338.5339543698255,
+            -152.01
+          ]
+        ],
+        "candidateOnly": true
+      }
+    ],
+    "portals": [
+      {
+        "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+        "a": "uw.c.connected.r3-palace-sealed-ship/central-hall",
+        "b": "uw.c.connected.r3-palace-sealed-ship/control-room",
+        "point": [
+          794.5467137196986,
+          -80.59766662925524,
+          -190
+        ],
+        "width": 2.6,
+        "height": 2.7,
+        "authority": "unbound",
+        "enabled": false
+      },
+      {
+        "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+        "a": "uw.c.connected.r3-palace-sealed-ship/central-hall",
+        "b": "uw.c.connected.r3-palace-sealed-ship/engineering",
+        "point": [
+          800.4178632765676,
+          -81.83443778063167,
+          -190
+        ],
+        "width": 2.6,
+        "height": 2.7,
+        "authority": "unbound",
+        "enabled": false
+      },
+      {
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "a": "uw.c.connected.r3-mine-west-warehouse/base-room",
+        "b": "uw.c.connected.r3-mine-west-warehouse/storage-8",
+        "point": [
+          -89.38424719817758,
+          -223.4623100187232,
+          -91
+        ],
+        "width": 4,
+        "height": 2.7,
+        "authority": "unbound",
+        "enabled": false
+      },
+      {
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "a": "uw.c.connected.r3-mine-west-warehouse/base-room",
+        "b": "uw.c.connected.r3-mine-west-warehouse/storage-8",
+        "point": [
+          -87.52909047111294,
+          -214.6555856834197,
+          -91
+        ],
+        "width": 4,
+        "height": 2.7,
+        "authority": "unbound",
+        "enabled": false
+      },
+      {
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "a": "uw.c.connected.r3-mine-west-warehouse/base-room",
+        "b": "uw.c.connected.r3-mine-west-warehouse/storage-40",
+        "point": [
+          -82.78813439083662,
+          -192.14951238208855,
+          -91
+        ],
+        "width": 4,
+        "height": 2.7,
+        "authority": "unbound",
+        "enabled": false
+      },
+      {
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "a": "uw.c.connected.r3-mine-west-warehouse/base-room",
+        "b": "uw.c.connected.r3-mine-west-warehouse/storage-40",
+        "point": [
+          -80.93297766377196,
+          -183.34278804678505,
+          -91
+        ],
+        "width": 4,
+        "height": 2.7,
+        "authority": "unbound",
+        "enabled": false
+      },
+      {
+        "chunkId": "uw.c.connected.wall",
+        "a": "uw.c.connected.wall/upper-gallery",
+        "b": "uw.c.connected.wall/retained-walkway",
+        "point": [
+          538.4081795057893,
+          341.7701722159272,
+          -156
+        ],
+        "width": 2.4,
+        "height": 3.8,
+        "authority": "unbound",
+        "enabled": false
+      },
+      {
+        "chunkId": "uw.c.connected.wall",
+        "a": "uw.c.connected.wall/upper-gallery",
+        "b": "uw.c.connected.wall/retained-walkway",
+        "point": [
+          552.498938442275,
+          338.80192145262373,
+          -156
+        ],
+        "width": 2.4,
+        "height": 3.8,
+        "authority": "unbound",
+        "enabled": false
+      }
+    ],
+    "placements": [
+      {
+        "instanceId": "f1-ship-compartments.uw.c.native-fusion.f1-ship-compartments.shell.bulkheads.i00",
+        "assetId": "uw.c.native-fusion.f1-ship-compartments.shell.bulkheads",
+        "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+        "domainId": "underground/palace",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "f1-ship-compartments.uw.c.native-fusion.f1-ship-compartments.shell.consoles.i00",
+        "assetId": "uw.c.native-fusion.f1-ship-compartments.shell.consoles",
+        "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+        "domainId": "underground/palace",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "f1-west-warehouse-rooms.uw.c.native-fusion.f1-west-warehouse-rooms.shell.ore-bins.i00",
+        "assetId": "uw.c.native-fusion.f1-west-warehouse-rooms.shell.ore-bins",
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "domainId": "underground/mine",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "f1-west-warehouse-rooms.uw.c.native-fusion.f1-west-warehouse-rooms.shell.racks.i00",
+        "assetId": "uw.c.native-fusion.f1-west-warehouse-rooms.shell.racks",
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "domainId": "underground/mine",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "f1-west-warehouse-rooms.uw.c.native-fusion.f1-west-warehouse-rooms.shell.store-partitions.i00",
+        "assetId": "uw.c.native-fusion.f1-west-warehouse-rooms.shell.store-partitions",
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "domainId": "underground/mine",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "f1-upper-wall-loop.uw.c.native-fusion.f1-upper-wall-loop.shell.gallery-piers.i00",
+        "assetId": "uw.c.native-fusion.f1-upper-wall-loop.shell.gallery-piers",
+        "chunkId": "uw.c.connected.wall",
+        "domainId": "underground/warrior-city",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "f1-upper-wall-loop.uw.c.native-fusion.f1-upper-wall-loop.shell.gallery-rails.i00",
+        "assetId": "uw.c.native-fusion.f1-upper-wall-loop.shell.gallery-rails",
+        "chunkId": "uw.c.connected.wall",
+        "domainId": "underground/warrior-city",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "f1-upper-wall-loop.uw.c.native-fusion.f1-upper-wall-loop.shell.new-gallery.i00",
+        "assetId": "uw.c.native-fusion.f1-upper-wall-loop.shell.new-gallery",
+        "chunkId": "uw.c.connected.wall",
+        "domainId": "underground/warrior-city",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "f1-upper-wall-loop.uw.c.native-fusion.f1-upper-wall-loop.shell.walkway.i00",
+        "assetId": "uw.c.native-fusion.f1-upper-wall-loop.shell.walkway",
+        "chunkId": "uw.c.connected.wall",
+        "domainId": "underground/warrior-city",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "c03-cap-west-mine.uw.c.native-fusion.c03-crystal-west-mine-cap.shell.iron-brace.i00",
+        "assetId": "uw.c.native-fusion.c03-crystal-west-mine-cap.shell.iron-brace",
+        "chunkId": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed",
+        "domainId": "underground/mine",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "c03-cap-west-mine.uw.c.native-fusion.c03-crystal-west-mine-cap.shell.rock-bulkhead.i00",
+        "assetId": "uw.c.native-fusion.c03-crystal-west-mine-cap.shell.rock-bulkhead",
+        "chunkId": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed",
+        "domainId": "underground/mine",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "c03-cap-west-crystal.uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.iron-brace.i00",
+        "assetId": "uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.iron-brace",
+        "chunkId": "uw.c.connected.r4-crystal-return-linked",
+        "domainId": "underground/crystal",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "c03-cap-west-crystal.uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.rock-bulkhead.i00",
+        "assetId": "uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.rock-bulkhead",
+        "chunkId": "uw.c.connected.r4-crystal-return-linked",
+        "domainId": "underground/crystal",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "c03-cap-east-crystal.uw.c.native-fusion.c03-crystal-east-shared-cap.shell.iron-brace.i00",
+        "assetId": "uw.c.native-fusion.c03-crystal-east-shared-cap.shell.iron-brace",
+        "chunkId": "uw.c.connected.r4-crystal-return-linked",
+        "domainId": "underground/crystal",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "c03-cap-east-crystal.uw.c.native-fusion.c03-crystal-east-shared-cap.shell.rock-bulkhead.i00",
+        "assetId": "uw.c.native-fusion.c03-crystal-east-shared-cap.shell.rock-bulkhead",
+        "chunkId": "uw.c.connected.r4-crystal-return-linked",
+        "domainId": "underground/crystal",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "c03-cap-east-mine.uw.c.native-fusion.c03-crystal-east-shared-cap.shell.iron-brace.i00",
+        "assetId": "uw.c.native-fusion.c03-crystal-east-shared-cap.shell.iron-brace",
+        "chunkId": "uw.c.connected.r4-mine-return-west",
+        "domainId": "underground/mine",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      },
+      {
+        "instanceId": "c03-cap-east-mine.uw.c.native-fusion.c03-crystal-east-shared-cap.shell.rock-bulkhead.i00",
+        "assetId": "uw.c.native-fusion.c03-crystal-east-shared-cap.shell.rock-bulkhead",
+        "chunkId": "uw.c.connected.r4-mine-return-west",
+        "domainId": "underground/mine",
+        "strictInteriorRoom": null,
+        "collisionScope": "domain-shared",
+        "layerId": null
+      }
+    ],
+    "scope": "advisory room/layer only; shared S remains domain-scoped, no portal authority"
+  },
+  "resourceDigest": "c17af4034c46fab36b02e6ff1e8f4820bcdcdd0eb69a552e0dbe2ee046500df4",
+  "sourceInputs": {
+    "f1-interiors.json": "85f99386acbe8dc598b4aa66fc9b102aba672efb40b51781ec148742ffd6a821",
+    "f1-upper-ring.json": "65058d30fe5907463a5fd7d275d60bc5e0eca23d2dc3dda0e7e4bebbfa26c216",
+    "c03-crystal-closures.json": "f15ff9c6d7b8d4f24ef6bec709305f9402133f1382867f1ba2cbb1d1ceff719e",
+    "c05-doors.json": "3f86c4ae142e0c1f64db5f7e3d99f5b8696e00db2dcf84d46792e1131ebf1414",
+    "c10-context-bake-summary.json": "f907139309a030886523039d49eac26986c1319a2a2db085f74c4b084d8d60f0",
+    "c02-selection.json": "05c6822e608fea782d7527e3f6343b023088614782ff64b786b05fafc680a81b",
+    "c06-tread-minimal.json": "874f38349040a953b05ba6ffef68a8dac5d69b7cfdedf430be0eeebc145f4a2d",
+    "c08-ramp-clearance.json": "df21f5415e84cbb9841281cbdde484456d8826e690e499a615f0292e2f205672"
+  },
+  "chunkDigests": [
+    {
+      "id": "uw.c.connected.mine-m1",
+      "sha256": "d3fb640a7b7d11b6aafbba68444bdeaeb13d3288380205171494c83cf422c7a4"
+    },
+    {
+      "id": "uw.c.connected.mine-camp-link",
+      "sha256": "42003f5e8d523fde0187679bbf00fb30615b03a58a077e23243aba141cb9b9cc"
+    },
+    {
+      "id": "uw.c.connected.camp-campus-return-linked",
+      "sha256": "5d3286766b11fbafdddad1a0c03b2a9ca017e9b195b28e3fda7e729f68c935fd"
+    },
+    {
+      "id": "uw.c.connected.camp-dormitory",
+      "sha256": "51956510cf6e3ff086d49f07521000280e56e1819685c3be24b637a17a97c78d"
+    },
+    {
+      "id": "uw.c.connected.camp-canteen",
+      "sha256": "7c5251b58875a03f3c60f4e3ea163cb4b7451fbaf9d004e1ea0a3c3c9c245f0b"
+    },
+    {
+      "id": "uw.c.connected.camp-tool-house",
+      "sha256": "6dc9a989fb0e6fc7360e2105c1f7550f6d6db230823d8302ddda162912f1739a"
+    },
+    {
+      "id": "uw.c.connected.camp-infirmary",
+      "sha256": "69352a5f1b81f157d0b22980680a87eda9421ef0d4dfeb2099b224f2c719f0b9"
+    },
+    {
+      "id": "uw.c.connected.camp-return-link",
+      "sha256": "a0c49c733b421c85d9d2ade555b963b1e285a3c3e4b510ee1caecefe681cff0d"
+    },
+    {
+      "id": "uw.c.connected.r2-mine-gold-1-1",
+      "sha256": "d34727b71b8787b1457d4449bacf9137fdcf1bd850ec2ab37180af532ae72840"
+    },
+    {
+      "id": "uw.c.connected.r2-mine-geology-1-2",
+      "sha256": "5adef4a4259a28845f6b2496d49dbf5652ecaa05ec62f54c6232298954db3237"
+    },
+    {
+      "id": "uw.c.connected.r2-mine-rest-2-0",
+      "sha256": "3fcbfd59bd073f7fa3730fea5713c776fa4bfa93ad05e3f5290f1d9109af35dc"
+    },
+    {
+      "id": "uw.c.connected.r3-mine-repair-0-0-extended",
+      "sha256": "e6dd220d0337d06bc9784d6d856cc088fe3fc7baeb3abf2bd5c73d47f56cc537"
+    },
+    {
+      "id": "uw.c.connected.r3-mine-warehouse-0-1-extended",
+      "sha256": "bc49e9fb5982ab6f999e0016015595aad0e4a67ccb380525217d06ba5cc5e455"
+    },
+    {
+      "id": "uw.c.connected.r3-mine-deep-stope-0-2-extended",
+      "sha256": "a58da1d1f7021f6d0ee0292ae5ffb722383ae04eab7b629efbd0ae7a135bfa6e"
+    },
+    {
+      "id": "uw.c.connected.r3-mine-west-sorting",
+      "sha256": "f581dd21cf1bfa74643541eedbf9c91884c3ae126f54810987dc7e6d956e3692"
+    },
+    {
+      "id": "uw.c.connected.r3-mine-west-warehouse",
+      "sha256": "cd2ba117549399f166cd91c834c687ae877d9c669d786c16a4b3f7d6865ebac2"
+    },
+    {
+      "id": "uw.c.connected.r3-mine-west-geology",
+      "sha256": "b6b6f10d9a84f8fb3f66b71e0ad3413874486d2fe3a1b33ce7f855fc72cafd14"
+    },
+    {
+      "id": "uw.c.connected.r3-mine-south-rest",
+      "sha256": "9f03f4f165fe5f920634efc4ae9cd5bc0240d25cbd73e5d28647f0df841c0cfe"
+    },
+    {
+      "id": "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed",
+      "sha256": "c8c511352063a7f52e9d7f6fc6851ef30d5db95d78a23776c0b07f44fe2abc21"
+    },
+    {
+      "id": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed",
+      "sha256": "9dfb31bf62a58dbf9bec0155507e54f152c792b3e9b68bbf005269aecbf7c2d6"
+    },
+    {
+      "id": "uw.c.connected.r3-mine-iron-1-0-extended-rail-reviewed",
+      "sha256": "a103f73dfa477afec51d34f8417da3a0bbdf3a328824170e4044999ea41759f0"
+    },
+    {
+      "id": "uw.c.connected.r4-crystal-return-linked",
+      "sha256": "2ac8c1b919b3bd07c4dda0432d44017499aa2f119007894d59eab1877ac57699"
+    },
+    {
+      "id": "uw.c.connected.r4-return-station-rear-linked",
+      "sha256": "4b67bdd4d384d314381536e1a07291dc817a3f4fca182903d8c2713c48d65b52"
+    },
+    {
+      "id": "uw.c.connected.r4-mine-return-west",
+      "sha256": "e03d6586c1c7f9368ba9e2fc430f2927b36635eae61c463ee471b753de3f9165"
+    },
+    {
+      "id": "uw.c.connected.r4-mine-return-east",
+      "sha256": "dfe95610f4182f14aa9b23fa10a65cf4aec6042877bd692cea7e0a307795b587"
+    },
+    {
+      "id": "uw.c.connected.r4-mine-return-elbow",
+      "sha256": "c1de9377f910953868f71fad10277daa0fae7032d8775d7d8d2a005dedbbc634"
+    },
+    {
+      "id": "uw.c.connected.r2-river-docks",
+      "sha256": "5ec769a40557744f8b5c50a155d05089160b51630ad86327aa97df0f48347a34"
+    },
+    {
+      "id": "uw.c.connected.river-transfer",
+      "sha256": "603148ee76b9ba592ae9eacee2b3265db42d23dfe4429ebeda56d62ecedd2f70"
+    },
+    {
+      "id": "uw.c.connected.cave-falls",
+      "sha256": "a03344608492f4acfc95a040a3fdc50641c5a7371fd232043b1f0169d79bf534"
+    },
+    {
+      "id": "uw.c.connected.r3-river-industrial-extended",
+      "sha256": "a8724c36b4bb667f1edb7b22d18ac2bd56ab094062e53518f758e0cbb4c3447b"
+    },
+    {
+      "id": "uw.c.connected.r3-river-repair-extended",
+      "sha256": "e5ce56a5129e5b47da4b14dadb68be48e177c166288bcaed7fd52a31506cf403"
+    },
+    {
+      "id": "uw.c.connected.r3-river-upstream-extended",
+      "sha256": "34908430ac40ec45be7f9ea61142a4a25e91e8f0aa308616799c2253c1fa17e3"
+    },
+    {
+      "id": "uw.c.connected.r3-river-west-depot",
+      "sha256": "6a9899f8897a38df26b408057c270e71888019fd7466cdc903d46d3d852542ba"
+    },
+    {
+      "id": "uw.c.connected.r3-river-west-workshop",
+      "sha256": "7ec54b443cf8d188fe42c48d1f53258f886a175c30f41f67abe52c3e738f2a00"
+    },
+    {
+      "id": "uw.c.connected.r2-river-upstream-source",
+      "sha256": "69ff6900ad64ba72c180537ce1c629361c1d712294793c7d48de4c869540aeaa"
+    },
+    {
+      "id": "uw.c.connected.r3-river-downstream-extended",
+      "sha256": "babc705eeedf2daa79ef8027c58aa2ab9da433d6ced2bd384d4d61351c0d2254"
+    },
+    {
+      "id": "uw.c.connected.r3-river-gorge-extended",
+      "sha256": "2a8b681bda1021db6885c620e753b46fd6bac0a7a54b069608e0b9be62cf952e"
+    },
+    {
+      "id": "uw.c.connected.r4-river-east-pump",
+      "sha256": "41c2061b93c93ca75815d3cb047bb67fbba1291052beb3a614bb0b3afef87d4f"
+    },
+    {
+      "id": "uw.c.connected.r4-river-east-transfer",
+      "sha256": "d23fe7c313663f98145f51726c9bb6023ff1f3c5a15123bc298955928a9d6284"
+    },
+    {
+      "id": "uw.c.connected.r4-river-east-dry-gallery",
+      "sha256": "14335ee62fac517dcd12c29fdb3b171c4885a906ecd54d60898917a7d244116e"
+    },
+    {
+      "id": "uw.c.connected.city-0-0",
+      "sha256": "af4fd92f332e4520462b8de3267d4cc4659dd815ee3d30d1205e0098f4dac27e"
+    },
+    {
+      "id": "uw.c.connected.city-0-1",
+      "sha256": "73f99ae3af871fdad79fe89989cfeae2dc64ed67409d2fd421b2ad019349af09"
+    },
+    {
+      "id": "uw.c.connected.city-0-2",
+      "sha256": "e77fada501606ee7838e19ca25907ecbfff436d81068870db0466615d4b293f7"
+    },
+    {
+      "id": "uw.c.connected.city-1-0",
+      "sha256": "0e2212dcb6bca483c47c9f2ff9ef21c6bb8e00db947e003b8b6d35af5f542e34"
+    },
+    {
+      "id": "uw.c.connected.city-1-1",
+      "sha256": "20e23689d020d5b4b309000c503938cb41960b6363fe541052154a32a618906f"
+    },
+    {
+      "id": "uw.c.connected.city-1-2",
+      "sha256": "db5556a3aefa28ce881ced9d54e4ec9a7390b336b8d2df23f12a5d4d08ca2552"
+    },
+    {
+      "id": "uw.c.connected.city-2-0",
+      "sha256": "775a5672eb3a29c5d2cd826a3155c42f27c28ec24910e51b6b837a5c6bb83110"
+    },
+    {
+      "id": "uw.c.connected.city-2-1",
+      "sha256": "cfa66ba2fe09aa34c0af95ee9ec666f7c5af947b5541b03850d59f26ad5e285a"
+    },
+    {
+      "id": "uw.c.connected.city-2-2",
+      "sha256": "d282db4b74ecfb85719c2a5be21c7fac32494ca740e899b9a62f4a87f1197983"
+    },
+    {
+      "id": "uw.c.connected.wall",
+      "sha256": "a4a017be85cf2ca0c1245b97c3fe36ae91ae6276d183cba3cc8fee1e6c612106"
+    },
+    {
+      "id": "uw.c.connected.annex",
+      "sha256": "41343fb13de4943ab5923127e0bab4e06e23befe3d878a10db2770acd09058cd"
+    },
+    {
+      "id": "uw.c.connected.r2-city-civic-1-1",
+      "sha256": "112d0019988887f3b0f29c7e169dcda203c2278025c6aec00d58443d101d28bb"
+    },
+    {
+      "id": "uw.c.connected.r2-city-gate-2-0",
+      "sha256": "50a1ec601069bb5288886417872398824b4ac233214d2e6762ae717c6bff3f41"
+    },
+    {
+      "id": "uw.c.connected.r2-city-market-2-1",
+      "sha256": "4860a1eea55212d7bd88a5301ff31d69793c86365e80e317eda4521686ab10e9"
+    },
+    {
+      "id": "uw.c.connected.r2-city-market-0-0-house-0",
+      "sha256": "5b6d1f7fb849591ede5030d374fc00c2db8556ed6ebf00f1d01d67b40b12f2b8"
+    },
+    {
+      "id": "uw.c.connected.r2-city-market-0-0-house-1",
+      "sha256": "197d694629999103a8fd47b62a6ef9f598b7008747e7d2d3eda834312fcc9fb2"
+    },
+    {
+      "id": "uw.c.connected.r2-city-residential-0-1-house-0",
+      "sha256": "baae219871913f8634e1fd8ba6397a13eac1241cbfe8a44c61baa6bd87faed55"
+    },
+    {
+      "id": "uw.c.connected.r2-city-residential-0-1-house-1",
+      "sha256": "416671cbdc3ce69478ef9ca78d99940232741e5d6b6278bf63a8065c23bae1ae"
+    },
+    {
+      "id": "uw.c.connected.r2-city-civic-1-0-house-0",
+      "sha256": "c0f807228db36d20a4a654c69245fcc8d1bb1c8132cd462598f928a53ff00663"
+    },
+    {
+      "id": "uw.c.connected.r2-city-civic-1-0-house-1",
+      "sha256": "47c0702cdba840ad5869b58b26f48f8e76d7ba5dfbd6cdd0baac44973c88cf96"
+    },
+    {
+      "id": "uw.c.connected.r2-city-market-2-1-house-0",
+      "sha256": "9966b3d808f01bc2ea957b4cf57d56612ad78a6c216d752dc2c55fb425f335ff"
+    },
+    {
+      "id": "uw.c.connected.r2-city-market-2-1-house-1",
+      "sha256": "637c26ce8df407e3f63b1113d31f584b80127e6368aade9b5870fb4046219da8"
+    },
+    {
+      "id": "uw.c.connected.dwarf-column-hall",
+      "sha256": "58c7f03317da26db1e66757f26bb39009f300ccf8e04f999d50ab79c5504009e"
+    },
+    {
+      "id": "uw.c.connected.r3-city-market-0-0-extended",
+      "sha256": "893bf9923b59a5738ccec21af824045f2531aa3846d35689aff5978aaf7d8d56"
+    },
+    {
+      "id": "uw.c.connected.r3-city-residential-0-1-extended",
+      "sha256": "a1eaa0e405b3b268cfec69033571294bfc8e86a58e48bc7393f7ecda3bfa4952"
+    },
+    {
+      "id": "uw.c.connected.r3-city-civic-1-0-extended",
+      "sha256": "369c1106b64c2a81d3f2d3e87cc901bed8903a1b5b9c14f5ba6fbf69afaad6bb"
+    },
+    {
+      "id": "uw.c.connected.r3-city-west-trade",
+      "sha256": "23843f77ab9f6d626bf1862d81a8e9618ad59af9c2ff932bc4a2677b9444e038"
+    },
+    {
+      "id": "uw.c.connected.r3-city-west-residential",
+      "sha256": "c05dcbb992135d93e5413d9f95e6033bd8bc2569cd0f317a1945f78973b69a80"
+    },
+    {
+      "id": "uw.c.connected.r3-city-west-trade-house-0",
+      "sha256": "2913763036e3b1e790cdff2daca5c6a9f8331785670d0e6064d188034846699c"
+    },
+    {
+      "id": "uw.c.connected.r3-city-west-trade-house-1",
+      "sha256": "fcd78c5f24f55a23c795603f93fafcb2947556ca2971b924b6b2d3d8b5c592e8"
+    },
+    {
+      "id": "uw.c.connected.r3-city-west-residential-house-0",
+      "sha256": "a6587576d2276aa7c2a8446f2ef0da3fe8693a957d94be163e6bded678882dc0"
+    },
+    {
+      "id": "uw.c.connected.r3-city-west-residential-house-1",
+      "sha256": "6a1fb57e2119d95574e751f5e46acfe92c8cab85ec9c6f5001b9b8e055e76776"
+    },
+    {
+      "id": "uw.c.connected.r3-city-south-civic-extended",
+      "sha256": "98d4fbfdea9adce0c932d2e94ed5902e4e66fce43f1ce8c8b6013302fd46a104"
+    },
+    {
+      "id": "uw.c.connected.r4-city-palace-road",
+      "sha256": "31b8073c069b73f0992d810d5942d17d0174ae7ecec39193bb564a79acc03fa3"
+    },
+    {
+      "id": "uw.c.connected.r4-city-core-west",
+      "sha256": "a5ddca8c25910cb609ab278d40004224f095c3c7a9d4f69378e6df985aa45e50"
+    },
+    {
+      "id": "uw.c.connected.r4-city-core-east",
+      "sha256": "7b64f59e9cb9444d0d7566f3025111ef9ebc31d2cda47383773484350d677098"
+    },
+    {
+      "id": "uw.c.connected.palace-processional-linked",
+      "sha256": "21dd042f6429a79e622fe41bcfd87e7b3e2c17080287f309e12f1923de2ab1cb"
+    },
+    {
+      "id": "uw.c.connected.palace-guard-link",
+      "sha256": "14e1b25a055fda0efbdbccedf44d9cffc3592c1cf0bfbbaab1896398a9a79845"
+    },
+    {
+      "id": "uw.c.connected.guard-vault-ring",
+      "sha256": "2b99ad5de71ae7fb338b4b3a6104e07fd1decf5f16d31b2954fcd2da3b0f7adb"
+    },
+    {
+      "id": "uw.c.connected.r2-palace-gate-1-0",
+      "sha256": "6c456e3275c7bdf5d09d5385287f515e0dfb5e7ef6338a90673d9096b80a9278"
+    },
+    {
+      "id": "uw.c.connected.r2-palace-ritual-1-1",
+      "sha256": "89a12c54764c6d465ef15671a4cffb4e8bd43d7ce2b8698ab83304c5b6bf8973"
+    },
+    {
+      "id": "uw.c.connected.r2-palace-palace-wing-1-2",
+      "sha256": "09967113711b803700ce092d22cdc859414acc451b14b492acbb285242e3e6ce"
+    },
+    {
+      "id": "uw.c.connected.r3-palace-archives-0-0-extended",
+      "sha256": "f429ede2726e76f703324fd896cf2c3ee1198170c42d9e5ad67e76c6a87946db"
+    },
+    {
+      "id": "uw.c.connected.r3-palace-treasury-0-1-extended",
+      "sha256": "e123b35cc6c4dad1e0e0f9d575fb12e42e4b745fef898f56313df33433fa0780"
+    },
+    {
+      "id": "uw.c.connected.r3-palace-ship-approach-0-2-extended",
+      "sha256": "7e4c7344ef948f5c8dbe106ee55e06dcc5e2fa7a6606911a989975484b06c847"
+    },
+    {
+      "id": "uw.c.connected.r3-palace-west-archives",
+      "sha256": "ddea767bc1151a0c7567a3820a32a1b219abb837b386911d4f090ea27247cf54"
+    },
+    {
+      "id": "uw.c.connected.r3-palace-west-treasury",
+      "sha256": "4ffbd9b9d8dad32e48006a5afde3c0ad866cfa50a41c622c1f9671cf7d5bf6ec"
+    },
+    {
+      "id": "uw.c.connected.r3-palace-sealed-ship",
+      "sha256": "e1ef9b2bb1fed30eed353b4c0045d7a2a0b7d39f52ec3628527a3cae50ed0bd1"
+    },
+    {
+      "id": "uw.c.connected.r3-palace-palace-wing-2-0-extended",
+      "sha256": "c8cf799f8666ee988a78782f4f885201051317833b654e2b24f685d08bc0501b"
+    },
+    {
+      "id": "uw.c.connected.r3-palace-guard-2-1-extended",
+      "sha256": "ae8868d61e3f668fc81163be57d96d55fad538deefbf9614f270ce8c661ff4f6"
+    },
+    {
+      "id": "uw.c.connected.r3-palace-rest-2-2-extended",
+      "sha256": "6fbc8b0ed8c72abd11743aa36d275857199c8eeef267608dcf47ecdb146e7b10"
+    },
+    {
+      "id": "uw.c.connected.r3-palace-east-ritual",
+      "sha256": "ea76ce363d8d03566b596343bd9839563b89b582f96e18c865392a4bea75b6e7"
+    },
+    {
+      "id": "uw.c.connected.r3-palace-east-guard",
+      "sha256": "a557e89bd0e79630252b09358f8329a6a38af6afabcec4b2b2a649f0885021cd"
+    },
+    {
+      "id": "uw.c.connected.r3-palace-east-treasury",
+      "sha256": "243261eb8f390d058cd10b2601f465c25a8b1df3f4bf93bdd065c74d512625ae"
+    }
+  ],
+  "lighting": {
+    "selected": false,
+    "verified": [
+      "f1-west-warehouse-rooms",
+      "f1-ship-compartments",
+      "f1-upper-wall-loop"
+    ],
+    "reason": "runtime shader/quality pending"
+  },
+  "externalHold": [
+    "D fixed homes: AB step/contact and exact combined replay",
+    "original R4 link cut/open and legacy activity authority",
+    "original ramps and cross-domain transfer",
+    "AB room/layer integration",
+    "C18-C20 host approval"
+  ],
+  "scope": "default closed C-owned assets only, no old wall replacement, no omitted-neighbor frontier caps, no D assets or ramp authority. Not complete C12 and not host-ready."
+}

@@ -1,0 +1,1781 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_dwarf.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "floor-0",
+      "mat": "stone",
+      "c": [
+        0.0,
+        3.15,
+        -0.11
+      ],
+      "s": [
+        3.4,
+        6.3,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof-0",
+      "mat": "rock",
+      "c": [
+        0.0,
+        3.15,
+        3.68
+      ],
+      "s": [
+        3.4,
+        6.3,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "floor-1",
+      "mat": "stone",
+      "c": [
+        0.0,
+        8.0,
+        -0.11
+      ],
+      "s": [
+        3.4,
+        3.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof-1",
+      "mat": "rock",
+      "c": [
+        0.0,
+        8.0,
+        3.68
+      ],
+      "s": [
+        3.4,
+        3.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "floor-2",
+      "mat": "stone",
+      "c": [
+        15.35,
+        8.0,
+        -0.11
+      ],
+      "s": [
+        27.3,
+        3.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof-2",
+      "mat": "rock",
+      "c": [
+        15.35,
+        8.0,
+        3.68
+      ],
+      "s": [
+        27.3,
+        3.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "floor-3",
+      "mat": "stone",
+      "c": [
+        43.0,
+        8.0,
+        -0.11
+      ],
+      "s": [
+        28,
+        3.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof-3",
+      "mat": "rock",
+      "c": [
+        43.0,
+        8.0,
+        3.68
+      ],
+      "s": [
+        28,
+        3.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "floor-4",
+      "mat": "stone",
+      "c": [
+        69.4,
+        8.0,
+        -0.11
+      ],
+      "s": [
+        24.8,
+        3.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof-4",
+      "mat": "rock",
+      "c": [
+        69.4,
+        8.0,
+        3.68
+      ],
+      "s": [
+        24.8,
+        3.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "floor-5",
+      "mat": "stone",
+      "c": [
+        83.5,
+        8.0,
+        -0.11
+      ],
+      "s": [
+        3.4,
+        3.4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof-5",
+      "mat": "rock",
+      "c": [
+        83.5,
+        8.0,
+        3.68
+      ],
+      "s": [
+        3.4,
+        3.4,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "floor-6",
+      "mat": "stone",
+      "c": [
+        83.5,
+        10.85,
+        -0.11
+      ],
+      "s": [
+        3.4,
+        2.3,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof-6",
+      "mat": "rock",
+      "c": [
+        83.5,
+        10.85,
+        3.68
+      ],
+      "s": [
+        3.4,
+        2.3,
+        0.36
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls-0-0",
+      "mat": "rock",
+      "c": [
+        -1.86,
+        3.15,
+        1.75
+      ],
+      "s": [
+        0.32,
+        6.3,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls-1-0",
+      "mat": "rock",
+      "c": [
+        -1.86,
+        8.0,
+        1.75
+      ],
+      "s": [
+        0.32,
+        3.4,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls-2-0",
+      "mat": "rock",
+      "c": [
+        0.0,
+        9.86,
+        1.75
+      ],
+      "s": [
+        3.4,
+        0.32,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls-3-0",
+      "mat": "rock",
+      "c": [
+        15.35,
+        9.86,
+        1.75
+      ],
+      "s": [
+        27.3,
+        0.32,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls-4-0",
+      "mat": "rock",
+      "c": [
+        43.0,
+        9.86,
+        1.75
+      ],
+      "s": [
+        28.0,
+        0.32,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls-5-0",
+      "mat": "rock",
+      "c": [
+        69.4,
+        9.86,
+        1.75
+      ],
+      "s": [
+        24.8,
+        0.32,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls-6-0",
+      "mat": "rock",
+      "c": [
+        81.64,
+        10.85,
+        1.75
+      ],
+      "s": [
+        0.32,
+        2.3,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls-8-0",
+      "mat": "rock",
+      "c": [
+        85.36,
+        10.85,
+        1.75
+      ],
+      "s": [
+        0.32,
+        2.3,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls-9-0",
+      "mat": "rock",
+      "c": [
+        85.36,
+        8.0,
+        1.75
+      ],
+      "s": [
+        0.32,
+        3.4,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls-10-0",
+      "mat": "rock",
+      "c": [
+        83.5,
+        6.14,
+        1.75
+      ],
+      "s": [
+        3.4,
+        0.32,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls-11-0",
+      "mat": "rock",
+      "c": [
+        69.4,
+        6.14,
+        1.75
+      ],
+      "s": [
+        24.8,
+        0.32,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls-12-0",
+      "mat": "rock",
+      "c": [
+        43.0,
+        6.14,
+        1.75
+      ],
+      "s": [
+        28.0,
+        0.32,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls-13-0",
+      "mat": "rock",
+      "c": [
+        15.35,
+        6.14,
+        1.75
+      ],
+      "s": [
+        27.3,
+        0.32,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walls-14-0",
+      "mat": "rock",
+      "c": [
+        1.86,
+        3.15,
+        1.75
+      ],
+      "s": [
+        0.32,
+        6.3,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "corner-masonry",
+      "mat": "rock",
+      "c": [
+        -1.86,
+        9.86,
+        1.75
+      ],
+      "s": [
+        0.32,
+        0.32,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "corner-masonry",
+      "mat": "rock",
+      "c": [
+        81.64,
+        9.86,
+        1.75
+      ],
+      "s": [
+        0.32,
+        0.32,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "corner-masonry",
+      "mat": "rock",
+      "c": [
+        85.36,
+        6.14,
+        1.75
+      ],
+      "s": [
+        0.32,
+        0.32,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "corner-masonry",
+      "mat": "rock",
+      "c": [
+        1.86,
+        6.14,
+        1.75
+      ],
+      "s": [
+        0.32,
+        0.32,
+        3.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        5,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        5,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        5,
+        6.45,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        5,
+        9.55,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        11,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        11,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        11,
+        6.45,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        11,
+        9.55,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        17,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        17,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        17,
+        6.45,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        17,
+        9.55,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        23,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        23,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        23,
+        6.45,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        23,
+        9.55,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        29,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        29,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        29,
+        6.45,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        29,
+        9.55,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        35,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        35,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        35,
+        6.45,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        35,
+        9.55,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        41,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        41,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        41,
+        6.45,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        41,
+        9.55,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        47,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        47,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        47,
+        6.45,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        47,
+        9.55,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        53,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        53,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        53,
+        6.45,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        53,
+        9.55,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        59,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        59,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        59,
+        6.45,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        59,
+        9.55,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        65,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        65,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        65,
+        6.45,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        65,
+        9.55,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        71,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        71,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        71,
+        6.45,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        71,
+        9.55,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        77,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        77,
+        6.65,
+        2.8
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        77,
+        6.45,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ribs",
+      "mat": "stone",
+      "c": [
+        77,
+        9.55,
+        1.6
+      ],
+      "s": [
+        0.28,
+        0.3,
+        3.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [],
+  "rooms": [
+    {
+      "id": "walk-0",
+      "bounds": [
+        [
+          -1.7,
+          0,
+          0
+        ],
+        [
+          1.7,
+          6.3,
+          3.5
+        ]
+      ]
+    },
+    {
+      "id": "walk-1",
+      "bounds": [
+        [
+          -1.7,
+          6.3,
+          0
+        ],
+        [
+          1.7,
+          9.7,
+          3.5
+        ]
+      ]
+    },
+    {
+      "id": "walk-2",
+      "bounds": [
+        [
+          1.7,
+          6.3,
+          0
+        ],
+        [
+          29,
+          9.7,
+          3.5
+        ]
+      ]
+    },
+    {
+      "id": "walk-3",
+      "bounds": [
+        [
+          29,
+          6.3,
+          0
+        ],
+        [
+          57,
+          9.7,
+          3.5
+        ]
+      ]
+    },
+    {
+      "id": "walk-4",
+      "bounds": [
+        [
+          57,
+          6.3,
+          0
+        ],
+        [
+          81.8,
+          9.7,
+          3.5
+        ]
+      ]
+    },
+    {
+      "id": "walk-5",
+      "bounds": [
+        [
+          81.8,
+          6.3,
+          0
+        ],
+        [
+          85.2,
+          9.7,
+          3.5
+        ]
+      ]
+    },
+    {
+      "id": "walk-6",
+      "bounds": [
+        [
+          81.8,
+          9.7,
+          0
+        ],
+        [
+          85.2,
+          12,
+          3.5
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "old",
+      "b": "walk-0",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "walk-6",
+      "b": "new",
+      "point": [
+        83.5,
+        12,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "walk-0",
+      "b": "walk-1",
+      "point": [
+        0.0,
+        6.3,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "walk-1",
+      "b": "walk-2",
+      "point": [
+        1.7000000000000002,
+        8.0,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "walk-2",
+      "b": "walk-3",
+      "point": [
+        29.0,
+        8.0,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "walk-3",
+      "b": "walk-4",
+      "point": [
+        57.00000000000001,
+        8.0,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "walk-4",
+      "b": "walk-5",
+      "point": [
+        81.8,
+        8.0,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "walk-5",
+      "b": "walk-6",
+      "point": [
+        83.5,
+        9.7,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "old-in": [
+      0,
+      0.65,
+      0
+    ],
+    "new-out": [
+      83.5,
+      11.35,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "dogleg-return",
+      "points": [
+        [
+          0,
+          0.65,
+          0
+        ],
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          83.5,
+          8,
+          0
+        ],
+        [
+          83.5,
+          11.35,
+          0
+        ],
+        [
+          83.5,
+          8,
+          0
+        ],
+        [
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0.65,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      5,
+      6.65,
+      2.8
+    ],
+    [
+      11,
+      6.65,
+      2.8
+    ],
+    [
+      17,
+      6.65,
+      2.8
+    ],
+    [
+      23,
+      6.65,
+      2.8
+    ],
+    [
+      29,
+      6.65,
+      2.8
+    ],
+    [
+      35,
+      6.65,
+      2.8
+    ],
+    [
+      41,
+      6.65,
+      2.8
+    ],
+    [
+      47,
+      6.65,
+      2.8
+    ],
+    [
+      53,
+      6.65,
+      2.8
+    ],
+    [
+      59,
+      6.65,
+      2.8
+    ],
+    [
+      65,
+      6.65,
+      2.8
+    ],
+    [
+      71,
+      6.65,
+      2.8
+    ],
+    [
+      77,
+      6.65,
+      2.8
+    ]
+  ],
+  "extra": {
+    "authority": "unbound",
+    "oldOrigin": [
+      76.5,
+      30.0,
+      0.0
+    ],
+    "replacementFor": "r4-legacy-bridge-city-0",
+    "frozenNewAssembly": true
+  }
+}

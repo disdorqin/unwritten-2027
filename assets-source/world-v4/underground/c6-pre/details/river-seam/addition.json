@@ -1,0 +1,98 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "group": "river",
+  "chunkId": "uw.c.connected.river-transfer",
+  "sourcePack": "river-transfer",
+  "detailPack": "c6-detail-river-seam",
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c6-detail-river-seam.shell.bridge-joint",
+      "owner": "C",
+      "revision": "f6137e2bab7086b3",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c6-detail-river-seam/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-river-seam/bridge-joint-lod0-f6137e2bab70.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c6-detail-river-seam/bridge-joint-lod0-f6137e2bab70.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            9.88,
+            19.1,
+            -0.099
+          ],
+          "max": [
+            10.12,
+            20.9,
+            0.001
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c6-detail-river-seam/bridge-joint.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.connected.c6-detail-river-seam.uw.c.native-fusion.c6-detail-river-seam.shell.bridge-joint.i00",
+      "assetId": "uw.c.native-fusion.c6-detail-river-seam.shell.bridge-joint",
+      "domainId": "underground/mine-2",
+      "chunkId": "uw.c.connected.river-transfer",
+      "transform": {
+        "position": [
+          48,
+          66.5,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "localProof": {
+    "pathSamples": 1320,
+    "rayAudit": {
+      "rays": 9810,
+      "byType": {
+        "support": 1962,
+        "headroom": 1962,
+        "sweep": 5886
+      },
+      "failed": 0,
+      "jointRays": 375,
+      "jointMaxHeightDeviation": 0.0010000000474974513
+    },
+    "stairRays": 0,
+    "oldGateUnchanged": true,
+    "allOriginalRoutesUnchanged": true,
+    "withinOriginalBounds": true
+  },
+  "authority": "unbound"
+}

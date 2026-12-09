@@ -1,0 +1,20 @@
+{
+  "assetId": "uw.space.weiyang-tremor-r2.model-5",
+  "sourceSha256": "be8ce9b4d1e706c4b18d340145dc9840b4da76ac4651b5d062dd4ba89672d55d",
+  "geometrySha256": "8d3e1bc19424b3634761910461c47f7e272daa3d2fb1f5ea770a584030016a0a",
+  "probeSha256": "16bdb921b622408031cdb389b46d74fc7a56cf544bfce4bc472f42ee0c753916",
+  "ids": [
+    "lift6",
+    "lift7",
+    "lift8",
+    "lift9"
+  ],
+  "poses": 410,
+  "samples": 10250,
+  "maxError": 0,
+  "loopDistance": 60.81015505917752,
+  "scope": "isolated local car deck and source path only",
+  "boarding": "hold",
+  "authority": "none",
+  "mountAllowed": false
+}

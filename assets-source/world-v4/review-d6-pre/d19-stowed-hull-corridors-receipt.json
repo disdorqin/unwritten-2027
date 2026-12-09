@@ -1,0 +1,1783 @@
+{
+  "rows": [
+    {
+      "site": "candidate-x01",
+      "role": "interceptor",
+      "yawRadians": 0,
+      "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+      "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+      "rootENH": [
+        64,
+        64,
+        24.82
+      ],
+      "boundsLocalENH": [
+        [
+          -8,
+          -10.602160000018777,
+          -1.1720000505447388
+        ],
+        [
+          8,
+          7.6620001792907715,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 12.001309948814267,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 23,
+      "lowColumnClearanceM": 0.39326909519769515,
+      "footprintEN": [
+        [
+          55.745269145742434,
+          53.143109145723656
+        ],
+        [
+          72.25473085425756,
+          71.91673103354833
+        ]
+      ],
+      "overlapSources": [
+        "alien/x01-red-canyon-mining:landing-pad",
+        "alien/x01-red-canyon-mining:terrain-0-0",
+        "alien/x01-red-canyon-mining:terrain-0-1",
+        "alien/x01-red-canyon-mining:terrain-1-0",
+        "alien/x01-red-canyon-mining:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          17.001309948814267,
+          17.001309948814267,
+          60.131211834800595
+        ],
+        "max": [
+          110.99869005118573,
+          110.99869005118573,
+          30009.068690051186
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          24.82
+        ],
+        "max": [
+          64.15,
+          64.15,
+          274.82
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x01",
+      "role": "escort",
+      "yawRadians": 0,
+      "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+      "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+      "rootENH": [
+        64,
+        64,
+        25.32
+      ],
+      "boundsLocalENH": [
+        [
+          -10.199999809265137,
+          -11.423999786376953,
+          -1.5800000429153442
+        ],
+        [
+          10.199999809265137,
+          9.921378135681152,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 15.196638813316202,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 23,
+      "lowColumnClearanceM": 0.45738468662248977,
+      "footprintEN": [
+        [
+          53.5173849202727,
+          52.29338494316088
+        ],
+        [
+          74.4826150797273,
+          74.20399340614331
+        ]
+      ],
+      "overlapSources": [
+        "alien/x01-red-canyon-mining:landing-pad",
+        "alien/x01-red-canyon-mining:terrain-0-0",
+        "alien/x01-red-canyon-mining:terrain-0-1",
+        "alien/x01-red-canyon-mining:terrain-1-0",
+        "alien/x01-red-canyon-mining:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          20.196638813316202,
+          20.196638813316202,
+          63.32654069930253
+        ],
+        "max": [
+          107.8033611866838,
+          107.8033611866838,
+          30005.873361186685
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          25.32
+        ],
+        "max": [
+          64.15,
+          64.15,
+          275.32
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x01",
+      "role": "expedition",
+      "yawRadians": 0,
+      "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+      "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+      "rootENH": [
+        64,
+        64,
+        25.82
+      ],
+      "boundsLocalENH": [
+        [
+          -9.199999809265137,
+          -17.328001022338867,
+          -2.192000150680542
+        ],
+        [
+          9.199999809265137,
+          12.80665111541748,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.561353198016995,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 23,
+      "lowColumnClearanceM": 0.3072953812572301,
+      "footprintEN": [
+        [
+          54.47929572267263,
+          46.3512945095989
+        ],
+        [
+          73.52070427732737,
+          77.12735558347971
+        ]
+      ],
+      "overlapSources": [
+        "alien/x01-red-canyon-mining:landing-pad",
+        "alien/x01-red-canyon-mining:terrain-0-0",
+        "alien/x01-red-canyon-mining:terrain-0-1",
+        "alien/x01-red-canyon-mining:terrain-1-0",
+        "alien/x01-red-canyon-mining:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          24.561353198016995,
+          24.561353198016995,
+          67.69125508400333
+        ],
+        "max": [
+          103.438646801983,
+          103.438646801983,
+          30001.508646801984
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          25.82
+        ],
+        "max": [
+          64.15,
+          64.15,
+          275.82
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x01",
+      "role": "transport-engineering",
+      "yawRadians": 0,
+      "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+      "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+      "rootENH": [
+        64,
+        64,
+        26.07
+      ],
+      "boundsLocalENH": [
+        [
+          -12.549999237060547,
+          -14.553999900817871,
+          -1.9880000352859497
+        ],
+        [
+          12.549999237060547,
+          9.930403709411621,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.08081155141668,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 23.276899337768555,
+      "lowColumnClearanceM": 0.4885896625399049,
+      "footprintEN": [
+        [
+          51.13348979853386,
+          49.129489134776534
+        ],
+        [
+          76.86651020146614,
+          74.24691467381722
+        ]
+      ],
+      "overlapSources": [
+        "alien/x01-red-canyon-mining:landing-pad",
+        "alien/x01-red-canyon-mining:terrain-0-0",
+        "alien/x01-red-canyon-mining:terrain-0-1",
+        "alien/x01-red-canyon-mining:terrain-1-0",
+        "alien/x01-red-canyon-mining:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          24.08081155141668,
+          24.08081155141668,
+          67.210713437403
+        ],
+        "max": [
+          103.91918844858333,
+          103.91918844858333,
+          30001.989188448584
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          26.07
+        ],
+        "max": [
+          64.15,
+          64.15,
+          276.07
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x02",
+      "role": "interceptor",
+      "yawRadians": 0,
+      "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+      "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5",
+      "rootENH": [
+        64,
+        64,
+        33.82
+      ],
+      "boundsLocalENH": [
+        [
+          -8,
+          -10.602160000018777,
+          -1.1720000505447388
+        ],
+        [
+          8,
+          7.6620001792907715,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 12.001309948814267,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 32,
+      "lowColumnClearanceM": 0.39326909519769515,
+      "footprintEN": [
+        [
+          55.745269145742434,
+          53.143109145723656
+        ],
+        [
+          72.25473085425756,
+          71.91673103354833
+        ]
+      ],
+      "overlapSources": [
+        "alien/x02-red-plateau-power:landing-pad",
+        "alien/x02-red-plateau-power:terrain-0-0",
+        "alien/x02-red-plateau-power:terrain-0-1",
+        "alien/x02-red-plateau-power:terrain-1-0",
+        "alien/x02-red-plateau-power:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          17.001309948814267,
+          17.001309948814267,
+          61.46500928963458
+        ],
+        "max": [
+          110.99869005118573,
+          110.99869005118573,
+          30018.068690051186
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          33.82
+        ],
+        "max": [
+          64.15,
+          64.15,
+          283.82
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x02",
+      "role": "escort",
+      "yawRadians": 0,
+      "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+      "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5",
+      "rootENH": [
+        64,
+        64,
+        34.32
+      ],
+      "boundsLocalENH": [
+        [
+          -10.199999809265137,
+          -11.423999786376953,
+          -1.5800000429153442
+        ],
+        [
+          10.199999809265137,
+          9.921378135681152,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 15.196638813316202,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 32,
+      "lowColumnClearanceM": 0.45738468662248977,
+      "footprintEN": [
+        [
+          53.5173849202727,
+          52.29338494316088
+        ],
+        [
+          74.4826150797273,
+          74.20399340614331
+        ]
+      ],
+      "overlapSources": [
+        "alien/x02-red-plateau-power:landing-pad",
+        "alien/x02-red-plateau-power:terrain-0-0",
+        "alien/x02-red-plateau-power:terrain-0-1",
+        "alien/x02-red-plateau-power:terrain-1-0",
+        "alien/x02-red-plateau-power:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          20.196638813316202,
+          20.196638813316202,
+          64.66033815413651
+        ],
+        "max": [
+          107.8033611866838,
+          107.8033611866838,
+          30014.873361186685
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          34.32
+        ],
+        "max": [
+          64.15,
+          64.15,
+          284.32
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x02",
+      "role": "expedition",
+      "yawRadians": 3.141592653589793,
+      "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+      "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5",
+      "rootENH": [
+        64,
+        64,
+        34.82
+      ],
+      "boundsLocalENH": [
+        [
+          -9.199999809265137,
+          -17.328001022338867,
+          -2.192000150680542
+        ],
+        [
+          9.199999809265137,
+          12.80665111541748,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.561353198016995,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 32,
+      "lowColumnClearanceM": 0.30729538125722655,
+      "footprintEN": [
+        [
+          54.47929572267263,
+          50.87264441652029
+        ],
+        [
+          73.52070427732737,
+          81.6487054904011
+        ]
+      ],
+      "overlapSources": [
+        "alien/x02-red-plateau-power:landing-pad",
+        "alien/x02-red-plateau-power:terrain-0-0",
+        "alien/x02-red-plateau-power:terrain-0-1",
+        "alien/x02-red-plateau-power:terrain-1-0",
+        "alien/x02-red-plateau-power:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          24.561353198016995,
+          24.561353198016995,
+          69.02505253883731
+        ],
+        "max": [
+          103.438646801983,
+          103.438646801983,
+          30010.508646801984
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          34.82
+        ],
+        "max": [
+          64.15,
+          64.15,
+          284.82
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x02",
+      "role": "transport-engineering",
+      "yawRadians": 3.141592653589793,
+      "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+      "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5",
+      "rootENH": [
+        64,
+        64,
+        35.07
+      ],
+      "boundsLocalENH": [
+        [
+          -12.549999237060547,
+          -14.553999900817871,
+          -1.9880000352859497
+        ],
+        [
+          12.549999237060547,
+          9.930403709411621,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.08081155141668,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 32,
+      "lowColumnClearanceM": 0.765489000308456,
+      "footprintEN": [
+        [
+          51.13348979853386,
+          53.753085326182784
+        ],
+        [
+          76.86651020146614,
+          78.87051086522347
+        ]
+      ],
+      "overlapSources": [
+        "alien/x02-red-plateau-power:landing-pad",
+        "alien/x02-red-plateau-power:terrain-0-0",
+        "alien/x02-red-plateau-power:terrain-0-1",
+        "alien/x02-red-plateau-power:terrain-1-0",
+        "alien/x02-red-plateau-power:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          24.08081155141668,
+          24.08081155141668,
+          68.54451089223699
+        ],
+        "max": [
+          103.91918844858333,
+          103.91918844858333,
+          30010.989188448584
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          35.07
+        ],
+        "max": [
+          64.15,
+          64.15,
+          285.07
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x03",
+      "role": "interceptor",
+      "yawRadians": 0,
+      "sourceDigest": "e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03",
+      "meshHash": "66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd",
+      "rootENH": [
+        64,
+        64,
+        23.82
+      ],
+      "boundsLocalENH": [
+        [
+          -8,
+          -10.602160000018777,
+          -1.1720000505447388
+        ],
+        [
+          8,
+          7.6620001792907715,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 12.001309948814267,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 22,
+      "lowColumnClearanceM": 0.39326909519769515,
+      "footprintEN": [
+        [
+          55.745269145742434,
+          53.143109145723656
+        ],
+        [
+          72.25473085425756,
+          71.91673103354833
+        ]
+      ],
+      "overlapSources": [
+        "alien/x03-garden-lakeside-ecology:landing-pad",
+        "alien/x03-garden-lakeside-ecology:terrain-0-0",
+        "alien/x03-garden-lakeside-ecology:terrain-0-1",
+        "alien/x03-garden-lakeside-ecology:terrain-1-0",
+        "alien/x03-garden-lakeside-ecology:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          17.001309948814267,
+          17.001309948814267,
+          46.85221059883868
+        ],
+        "max": [
+          110.99869005118573,
+          110.99869005118573,
+          30008.068690051186
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          23.82
+        ],
+        "max": [
+          64.15,
+          64.15,
+          273.82
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x03",
+      "role": "escort",
+      "yawRadians": 0,
+      "sourceDigest": "e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03",
+      "meshHash": "66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd",
+      "rootENH": [
+        64,
+        64,
+        24.32
+      ],
+      "boundsLocalENH": [
+        [
+          -10.199999809265137,
+          -11.423999786376953,
+          -1.5800000429153442
+        ],
+        [
+          10.199999809265137,
+          9.921378135681152,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 15.196638813316202,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 22,
+      "lowColumnClearanceM": 0.45738468662248977,
+      "footprintEN": [
+        [
+          53.5173849202727,
+          52.29338494316088
+        ],
+        [
+          74.4826150797273,
+          74.20399340614331
+        ]
+      ],
+      "overlapSources": [
+        "alien/x03-garden-lakeside-ecology:landing-pad",
+        "alien/x03-garden-lakeside-ecology:terrain-0-0",
+        "alien/x03-garden-lakeside-ecology:terrain-0-1",
+        "alien/x03-garden-lakeside-ecology:terrain-1-0",
+        "alien/x03-garden-lakeside-ecology:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          20.196638813316202,
+          20.196638813316202,
+          50.04753946334061
+        ],
+        "max": [
+          107.8033611866838,
+          107.8033611866838,
+          30004.873361186685
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          24.32
+        ],
+        "max": [
+          64.15,
+          64.15,
+          274.32
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x03",
+      "role": "expedition",
+      "yawRadians": 0,
+      "sourceDigest": "e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03",
+      "meshHash": "66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd",
+      "rootENH": [
+        64,
+        64,
+        24.82
+      ],
+      "boundsLocalENH": [
+        [
+          -9.199999809265137,
+          -17.328001022338867,
+          -2.192000150680542
+        ],
+        [
+          9.199999809265137,
+          12.80665111541748,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.561353198016995,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 22,
+      "lowColumnClearanceM": 0.3072953812572301,
+      "footprintEN": [
+        [
+          54.47929572267263,
+          46.3512945095989
+        ],
+        [
+          73.52070427732737,
+          77.12735558347971
+        ]
+      ],
+      "overlapSources": [
+        "alien/x03-garden-lakeside-ecology:landing-pad",
+        "alien/x03-garden-lakeside-ecology:terrain-0-0",
+        "alien/x03-garden-lakeside-ecology:terrain-0-1",
+        "alien/x03-garden-lakeside-ecology:terrain-1-0",
+        "alien/x03-garden-lakeside-ecology:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          24.561353198016995,
+          24.561353198016995,
+          54.41225384804141
+        ],
+        "max": [
+          103.438646801983,
+          103.438646801983,
+          30000.508646801984
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          24.82
+        ],
+        "max": [
+          64.15,
+          64.15,
+          274.82
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x03",
+      "role": "transport-engineering",
+      "yawRadians": 0,
+      "sourceDigest": "e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03",
+      "meshHash": "66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd",
+      "rootENH": [
+        64,
+        64,
+        25.07
+      ],
+      "boundsLocalENH": [
+        [
+          -12.549999237060547,
+          -14.553999900817871,
+          -1.9880000352859497
+        ],
+        [
+          12.549999237060547,
+          9.930403709411621,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.08081155141668,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 22,
+      "lowColumnClearanceM": 0.7654890003084596,
+      "footprintEN": [
+        [
+          51.13348979853386,
+          49.129489134776534
+        ],
+        [
+          76.86651020146614,
+          74.24691467381722
+        ]
+      ],
+      "overlapSources": [
+        "alien/x03-garden-lakeside-ecology:landing-pad",
+        "alien/x03-garden-lakeside-ecology:terrain-0-0",
+        "alien/x03-garden-lakeside-ecology:terrain-0-1",
+        "alien/x03-garden-lakeside-ecology:terrain-1-0",
+        "alien/x03-garden-lakeside-ecology:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          24.08081155141668,
+          24.08081155141668,
+          53.931712201441094
+        ],
+        "max": [
+          103.91918844858333,
+          103.91918844858333,
+          30000.989188448584
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          25.07
+        ],
+        "max": [
+          64.15,
+          64.15,
+          275.07
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x04",
+      "role": "interceptor",
+      "yawRadians": 0,
+      "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+      "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a",
+      "rootENH": [
+        64,
+        64,
+        30.82
+      ],
+      "boundsLocalENH": [
+        [
+          -8,
+          -10.602160000018777,
+          -1.1720000505447388
+        ],
+        [
+          8,
+          7.6620001792907715,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 12.001309948814267,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 29,
+      "lowColumnClearanceM": 0.39326909519769515,
+      "footprintEN": [
+        [
+          55.745269145742434,
+          53.143109145723656
+        ],
+        [
+          72.25473085425756,
+          71.91673103354833
+        ]
+      ],
+      "overlapSources": [
+        "alien/x04-garden-pillar-sanctuary:landing-pad",
+        "alien/x04-garden-pillar-sanctuary:terrain-0-0",
+        "alien/x04-garden-pillar-sanctuary:terrain-0-1",
+        "alien/x04-garden-pillar-sanctuary:terrain-1-0",
+        "alien/x04-garden-pillar-sanctuary:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          17.001309948814267,
+          17.001309948814267,
+          71.22480924690997
+        ],
+        "max": [
+          110.99869005118573,
+          110.99869005118573,
+          30015.068690051186
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          30.82
+        ],
+        "max": [
+          64.15,
+          64.15,
+          280.82
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x04",
+      "role": "escort",
+      "yawRadians": 0,
+      "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+      "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a",
+      "rootENH": [
+        64,
+        64,
+        31.32
+      ],
+      "boundsLocalENH": [
+        [
+          -10.199999809265137,
+          -11.423999786376953,
+          -1.5800000429153442
+        ],
+        [
+          10.199999809265137,
+          9.921378135681152,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 15.196638813316202,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 29,
+      "lowColumnClearanceM": 0.45738468662248977,
+      "footprintEN": [
+        [
+          53.5173849202727,
+          52.29338494316088
+        ],
+        [
+          74.4826150797273,
+          74.20399340614331
+        ]
+      ],
+      "overlapSources": [
+        "alien/x04-garden-pillar-sanctuary:landing-pad",
+        "alien/x04-garden-pillar-sanctuary:terrain-0-0",
+        "alien/x04-garden-pillar-sanctuary:terrain-0-1",
+        "alien/x04-garden-pillar-sanctuary:terrain-1-0",
+        "alien/x04-garden-pillar-sanctuary:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          20.196638813316202,
+          20.196638813316202,
+          74.4201381114119
+        ],
+        "max": [
+          107.8033611866838,
+          107.8033611866838,
+          30011.873361186685
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          31.32
+        ],
+        "max": [
+          64.15,
+          64.15,
+          281.32
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x04",
+      "role": "expedition",
+      "yawRadians": 0,
+      "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+      "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a",
+      "rootENH": [
+        64,
+        64,
+        31.82
+      ],
+      "boundsLocalENH": [
+        [
+          -9.199999809265137,
+          -17.328001022338867,
+          -2.192000150680542
+        ],
+        [
+          9.199999809265137,
+          12.80665111541748,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.561353198016995,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 29,
+      "lowColumnClearanceM": 0.3072953812572301,
+      "footprintEN": [
+        [
+          54.47929572267263,
+          46.3512945095989
+        ],
+        [
+          73.52070427732737,
+          77.12735558347971
+        ]
+      ],
+      "overlapSources": [
+        "alien/x04-garden-pillar-sanctuary:landing-pad",
+        "alien/x04-garden-pillar-sanctuary:terrain-0-0",
+        "alien/x04-garden-pillar-sanctuary:terrain-0-1",
+        "alien/x04-garden-pillar-sanctuary:terrain-1-0",
+        "alien/x04-garden-pillar-sanctuary:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          24.561353198016995,
+          24.561353198016995,
+          78.7848524961127
+        ],
+        "max": [
+          103.438646801983,
+          103.438646801983,
+          30007.508646801984
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          31.82
+        ],
+        "max": [
+          64.15,
+          64.15,
+          281.82
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x04",
+      "role": "transport-engineering",
+      "yawRadians": 0,
+      "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+      "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a",
+      "rootENH": [
+        64,
+        64,
+        32.07
+      ],
+      "boundsLocalENH": [
+        [
+          -12.549999237060547,
+          -14.553999900817871,
+          -1.9880000352859497
+        ],
+        [
+          12.549999237060547,
+          9.930403709411621,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.08081155141668,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 29,
+      "lowColumnClearanceM": 0.7654890003084596,
+      "footprintEN": [
+        [
+          51.13348979853386,
+          49.129489134776534
+        ],
+        [
+          76.86651020146614,
+          74.24691467381722
+        ]
+      ],
+      "overlapSources": [
+        "alien/x04-garden-pillar-sanctuary:landing-pad",
+        "alien/x04-garden-pillar-sanctuary:terrain-0-0",
+        "alien/x04-garden-pillar-sanctuary:terrain-0-1",
+        "alien/x04-garden-pillar-sanctuary:terrain-1-0",
+        "alien/x04-garden-pillar-sanctuary:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          24.08081155141668,
+          24.08081155141668,
+          78.30431084951238
+        ],
+        "max": [
+          103.91918844858333,
+          103.91918844858333,
+          30007.989188448584
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          32.07
+        ],
+        "max": [
+          64.15,
+          64.15,
+          282.07
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x05",
+      "role": "interceptor",
+      "yawRadians": 0,
+      "sourceDigest": "f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b",
+      "meshHash": "242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561",
+      "rootENH": [
+        64,
+        64,
+        28.82
+      ],
+      "boundsLocalENH": [
+        [
+          -8,
+          -10.602160000018777,
+          -1.1720000505447388
+        ],
+        [
+          8,
+          7.6620001792907715,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 12.001309948814267,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 27,
+      "lowColumnClearanceM": 0.39326909519769515,
+      "footprintEN": [
+        [
+          55.745269145742434,
+          53.143109145723656
+        ],
+        [
+          72.25473085425756,
+          71.91673103354833
+        ]
+      ],
+      "overlapSources": [
+        "alien/x05-silent-rift-antenna:landing-pad",
+        "alien/x05-silent-rift-antenna:terrain-0-0",
+        "alien/x05-silent-rift-antenna:terrain-0-1",
+        "alien/x05-silent-rift-antenna:terrain-1-0",
+        "alien/x05-silent-rift-antenna:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          17.001309948814267,
+          17.001309948814267,
+          56.988848655952886
+        ],
+        "max": [
+          110.99869005118573,
+          110.99869005118573,
+          30013.068690051186
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          28.82
+        ],
+        "max": [
+          64.15,
+          64.15,
+          278.82
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x05",
+      "role": "escort",
+      "yawRadians": 0,
+      "sourceDigest": "f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b",
+      "meshHash": "242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561",
+      "rootENH": [
+        64,
+        64,
+        29.32
+      ],
+      "boundsLocalENH": [
+        [
+          -10.199999809265137,
+          -11.423999786376953,
+          -1.5800000429153442
+        ],
+        [
+          10.199999809265137,
+          9.921378135681152,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 15.196638813316202,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 27,
+      "lowColumnClearanceM": 0.45738468662248977,
+      "footprintEN": [
+        [
+          53.5173849202727,
+          52.29338494316088
+        ],
+        [
+          74.4826150797273,
+          74.20399340614331
+        ]
+      ],
+      "overlapSources": [
+        "alien/x05-silent-rift-antenna:landing-pad",
+        "alien/x05-silent-rift-antenna:terrain-0-0",
+        "alien/x05-silent-rift-antenna:terrain-0-1",
+        "alien/x05-silent-rift-antenna:terrain-1-0",
+        "alien/x05-silent-rift-antenna:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          20.196638813316202,
+          20.196638813316202,
+          60.184177520454824
+        ],
+        "max": [
+          107.8033611866838,
+          107.8033611866838,
+          30009.873361186685
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          29.32
+        ],
+        "max": [
+          64.15,
+          64.15,
+          279.32
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x05",
+      "role": "expedition",
+      "yawRadians": 0,
+      "sourceDigest": "f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b",
+      "meshHash": "242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561",
+      "rootENH": [
+        64,
+        64,
+        29.82
+      ],
+      "boundsLocalENH": [
+        [
+          -9.199999809265137,
+          -17.328001022338867,
+          -2.192000150680542
+        ],
+        [
+          9.199999809265137,
+          12.80665111541748,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.561353198016995,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 27,
+      "lowColumnClearanceM": 0.3072953812572301,
+      "footprintEN": [
+        [
+          54.47929572267263,
+          46.3512945095989
+        ],
+        [
+          73.52070427732737,
+          77.12735558347971
+        ]
+      ],
+      "overlapSources": [
+        "alien/x05-silent-rift-antenna:landing-pad",
+        "alien/x05-silent-rift-antenna:terrain-0-0",
+        "alien/x05-silent-rift-antenna:terrain-0-1",
+        "alien/x05-silent-rift-antenna:terrain-1-0",
+        "alien/x05-silent-rift-antenna:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          24.561353198016995,
+          24.561353198016995,
+          64.54889190515561
+        ],
+        "max": [
+          103.438646801983,
+          103.438646801983,
+          30005.508646801984
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          29.82
+        ],
+        "max": [
+          64.15,
+          64.15,
+          279.82
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x05",
+      "role": "transport-engineering",
+      "yawRadians": 0,
+      "sourceDigest": "f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b",
+      "meshHash": "242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561",
+      "rootENH": [
+        64,
+        64,
+        30.07
+      ],
+      "boundsLocalENH": [
+        [
+          -12.549999237060547,
+          -14.553999900817871,
+          -1.9880000352859497
+        ],
+        [
+          12.549999237060547,
+          9.930403709411621,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.08081155141668,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 27,
+      "lowColumnClearanceM": 0.7654890003084596,
+      "footprintEN": [
+        [
+          51.13348979853386,
+          49.129489134776534
+        ],
+        [
+          76.86651020146614,
+          74.24691467381722
+        ]
+      ],
+      "overlapSources": [
+        "alien/x05-silent-rift-antenna:landing-pad",
+        "alien/x05-silent-rift-antenna:terrain-0-0",
+        "alien/x05-silent-rift-antenna:terrain-0-1",
+        "alien/x05-silent-rift-antenna:terrain-1-0",
+        "alien/x05-silent-rift-antenna:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          24.08081155141668,
+          24.08081155141668,
+          64.0683502585553
+        ],
+        "max": [
+          103.91918844858333,
+          103.91918844858333,
+          30005.989188448584
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          30.07
+        ],
+        "max": [
+          64.15,
+          64.15,
+          280.07
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x06",
+      "role": "interceptor",
+      "yawRadians": 0,
+      "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+      "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e",
+      "rootENH": [
+        64,
+        64,
+        27.82
+      ],
+      "boundsLocalENH": [
+        [
+          -8,
+          -10.602160000018777,
+          -1.1720000505447388
+        ],
+        [
+          8,
+          7.6620001792907715,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 12.001309948814267,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 26,
+      "lowColumnClearanceM": 0.39326909519769515,
+      "footprintEN": [
+        [
+          55.745269145742434,
+          53.143109145723656
+        ],
+        [
+          72.25473085425756,
+          71.91673103354833
+        ]
+      ],
+      "overlapSources": [
+        "alien/x06-silent-crater-archive:landing-pad",
+        "alien/x06-silent-crater-archive:terrain-0-0",
+        "alien/x06-silent-crater-archive:terrain-0-1",
+        "alien/x06-silent-crater-archive:terrain-1-0",
+        "alien/x06-silent-crater-archive:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          17.001309948814267,
+          17.001309948814267,
+          55.13390882576739
+        ],
+        "max": [
+          110.99869005118573,
+          110.99869005118573,
+          30012.068690051186
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          27.82
+        ],
+        "max": [
+          64.15,
+          64.15,
+          277.82
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x06",
+      "role": "escort",
+      "yawRadians": 0,
+      "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+      "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e",
+      "rootENH": [
+        64,
+        64,
+        28.32
+      ],
+      "boundsLocalENH": [
+        [
+          -10.199999809265137,
+          -11.423999786376953,
+          -1.5800000429153442
+        ],
+        [
+          10.199999809265137,
+          9.921378135681152,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 15.196638813316202,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 26,
+      "lowColumnClearanceM": 0.45738468662248977,
+      "footprintEN": [
+        [
+          53.5173849202727,
+          52.29338494316088
+        ],
+        [
+          74.4826150797273,
+          74.20399340614331
+        ]
+      ],
+      "overlapSources": [
+        "alien/x06-silent-crater-archive:landing-pad",
+        "alien/x06-silent-crater-archive:terrain-0-0",
+        "alien/x06-silent-crater-archive:terrain-0-1",
+        "alien/x06-silent-crater-archive:terrain-1-0",
+        "alien/x06-silent-crater-archive:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          20.196638813316202,
+          20.196638813316202,
+          58.32923769026932
+        ],
+        "max": [
+          107.8033611866838,
+          107.8033611866838,
+          30008.873361186685
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          28.32
+        ],
+        "max": [
+          64.15,
+          64.15,
+          278.32
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x06",
+      "role": "expedition",
+      "yawRadians": 0,
+      "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+      "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e",
+      "rootENH": [
+        64,
+        64,
+        28.82
+      ],
+      "boundsLocalENH": [
+        [
+          -9.199999809265137,
+          -17.328001022338867,
+          -2.192000150680542
+        ],
+        [
+          9.199999809265137,
+          12.80665111541748,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.561353198016995,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 26,
+      "lowColumnClearanceM": 0.3072953812572301,
+      "footprintEN": [
+        [
+          54.47929572267263,
+          46.3512945095989
+        ],
+        [
+          73.52070427732737,
+          77.12735558347971
+        ]
+      ],
+      "overlapSources": [
+        "alien/x06-silent-crater-archive:landing-pad",
+        "alien/x06-silent-crater-archive:terrain-0-0",
+        "alien/x06-silent-crater-archive:terrain-0-1",
+        "alien/x06-silent-crater-archive:terrain-1-0",
+        "alien/x06-silent-crater-archive:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          24.561353198016995,
+          24.561353198016995,
+          62.69395207497012
+        ],
+        "max": [
+          103.438646801983,
+          103.438646801983,
+          30004.508646801984
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          28.82
+        ],
+        "max": [
+          64.15,
+          64.15,
+          278.82
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x06",
+      "role": "transport-engineering",
+      "yawRadians": 0,
+      "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+      "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e",
+      "rootENH": [
+        64,
+        64,
+        29.07
+      ],
+      "boundsLocalENH": [
+        [
+          -12.549999237060547,
+          -14.553999900817871,
+          -1.9880000352859497
+        ],
+        [
+          12.549999237060547,
+          9.930403709411621,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.08081155141668,
+      "closedHullComponents": 21,
+      "compressedGearComponents": 16,
+      "compressedRampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "maxObstacleTopH": 26,
+      "lowColumnClearanceM": 0.7654890003084596,
+      "footprintEN": [
+        [
+          51.13348979853386,
+          49.129489134776534
+        ],
+        [
+          76.86651020146614,
+          74.24691467381722
+        ]
+      ],
+      "overlapSources": [
+        "alien/x06-silent-crater-archive:landing-pad",
+        "alien/x06-silent-crater-archive:terrain-0-0",
+        "alien/x06-silent-crater-archive:terrain-0-1",
+        "alien/x06-silent-crater-archive:terrain-1-0",
+        "alien/x06-silent-crater-archive:terrain-1-1"
+      ],
+      "highBox": {
+        "min": [
+          24.08081155141668,
+          24.08081155141668,
+          62.213410428369805
+        ],
+        "max": [
+          103.91918844858333,
+          103.91918844858333,
+          30004.989188448584
+        ]
+      },
+      "lowBox": {
+        "min": [
+          63.85,
+          63.85,
+          29.07
+        ],
+        "max": [
+          64.15,
+          64.15,
+          279.07
+        ]
+      },
+      "attitudeToleranceDegrees": 0.5,
+      "candidateOnly": true,
+      "mountAllowed": false
+    }
+  ],
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "real closed ship with compressed gear/ramp, high sphere and low fixed-yaw corridor; no dock clearance, host or contact"
+}

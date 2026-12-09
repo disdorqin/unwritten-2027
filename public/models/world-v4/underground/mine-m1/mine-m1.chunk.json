@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.underground.mine-m1",
+  "domainId": "underground/mine",
+  "bounds": {
+    "min": [
+      -0.135,
+      1.365,
+      -0.22
+    ],
+    "max": [
+      33.0,
+      18.135,
+      4.6
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.mine-m1.crystal",
+      "owner": "C",
+      "revision": "5c44eb74d77c164a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/mine-m1/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "crystal-lod0-5c44eb74d77c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "crystal-lod1-ef84af894f1b.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            20.865,
+            12.0,
+            -0.22
+          ],
+          "max": [
+            30.135,
+            18.135,
+            4.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "crystal.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.mine-m1.gold",
+      "owner": "C",
+      "revision": "bb986bfa976ca7b0",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/mine-m1/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "gold-lod0-bb986bfa976c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "gold-lod1-f968f62a9d6b.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            -0.135,
+            10.5,
+            -0.22
+          ],
+          "max": [
+            15.135,
+            18.135,
+            4.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "gold.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.mine-m1.haul-east",
+      "owner": "C",
+      "revision": "12a20c8d346e4a4d",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/mine-m1/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "haul-east-lod0-12a20c8d346e.glb"
+          },
+          {
+            "level": 1,
+            "uri": "haul-east-lod1-74bc9230a407.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            16.5,
+            8.865,
+            -0.22
+          ],
+          "max": [
+            33.0,
+            12.135,
+            4.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "haul-east.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.mine-m1.haul-west",
+      "owner": "C",
+      "revision": "e0fd7843c64332b6",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/mine-m1/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "haul-west-lod0-e0fd7843c643.glb"
+          },
+          {
+            "level": 1,
+            "uri": "haul-west-lod1-d7c1134245a1.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            8.865,
+            -0.22
+          ],
+          "max": [
+            30.0,
+            12.135,
+            4.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "haul-west.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.mine-m1.iron",
+      "owner": "C",
+      "revision": "7955c7a4f321c209",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/mine-m1/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "iron-lod0-7955c7a4f321.glb"
+          },
+          {
+            "level": 1,
+            "uri": "iron-lod1-09c1c66d8e01.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            22.5,
+            2.865,
+            -0.22
+          ],
+          "max": [
+            31.635,
+            10.5,
+            4.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "iron.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.mine-m1.shaft",
+      "owner": "C",
+      "revision": "10f55f034559fe1f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/mine-m1/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "shaft-lod0-10f55f034559.glb"
+          },
+          {
+            "level": 1,
+            "uri": "shaft-lod1-bb9c46768d29.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            11.865,
+            1.365,
+            -0.22
+          ],
+          "max": [
+            22.635,
+            9.0,
+            4.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "shaft.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.mine-m1.store",
+      "owner": "C",
+      "revision": "5b2d4145840c1cae",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/mine-m1/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "store-lod0-5b2d4145840c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "store-lod1-f4fde0d67c09.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            1.365,
+            2.865,
+            -0.22
+          ],
+          "max": [
+            9.135,
+            9.0,
+            4.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "store.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.underground.mine-m1.crystal.i00",
+      "assetId": "uw.c.underground.mine-m1.crystal",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.mine-m1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.mine-m1.gold.i00",
+      "assetId": "uw.c.underground.mine-m1.gold",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.mine-m1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.mine-m1.haul-east.i00",
+      "assetId": "uw.c.underground.mine-m1.haul-east",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.mine-m1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.mine-m1.haul-west.i00",
+      "assetId": "uw.c.underground.mine-m1.haul-west",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.mine-m1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.mine-m1.iron.i00",
+      "assetId": "uw.c.underground.mine-m1.iron",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.mine-m1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.mine-m1.shaft.i00",
+      "assetId": "uw.c.underground.mine-m1.shaft",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.mine-m1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.mine-m1.store.i00",
+      "assetId": "uw.c.underground.mine-m1.store",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.mine-m1",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

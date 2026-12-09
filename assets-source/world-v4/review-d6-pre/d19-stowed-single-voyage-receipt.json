@@ -1,0 +1,37 @@
+{
+  "site": "candidate-x01",
+  "role": "expedition",
+  "legs": [
+    {
+      "direction": "out",
+      "ticks": 83393,
+      "poseErrorM": 0.01787425988391047,
+      "relativeSpeedMps": 0.14547056738824532,
+      "fuel": 136.23616720314854
+    },
+    {
+      "direction": "return",
+      "ticks": 61640,
+      "poseErrorM": 0.12722505841451967,
+      "relativeSpeedMps": 0.29694141302023436,
+      "fuel": 112.24227635644864
+    }
+  ],
+  "flightTicks": 145033,
+  "stats": {
+    "outer": 139096,
+    "near": 5937,
+    "denied": 0
+  },
+  "negativeCases": 2,
+  "sourceFiles": 118,
+  "standoffM": 50000,
+  "actualHullRadiusM": 19.561353198016995,
+  "strictTypecheck": "PASS",
+  "admittedGeometryConditional": true,
+  "stationBerthUnverified": true,
+  "landed": false,
+  "boarding": false,
+  "candidateOnly": true,
+  "mountAllowed": false
+}

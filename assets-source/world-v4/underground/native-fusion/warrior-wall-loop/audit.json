@@ -1,0 +1,266 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 971,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 7230,
+    "byType": {
+      "support": 1446,
+      "headroom": 1446,
+      "sweep": 4338
+    },
+    "failed": 0
+  },
+  "regions": {
+    "east-yard": [
+      "uw.c.native-fusion.warrior-wall-loop.shell.east-yard.i00"
+    ],
+    "outer": [
+      "uw.c.native-fusion.warrior-wall-loop.shell.outer.i00"
+    ],
+    "rear": [
+      "uw.c.native-fusion.warrior-wall-loop.shell.rear.i00"
+    ],
+    "roof": [
+      "uw.c.native-fusion.warrior-wall-loop.shell.roof.i00"
+    ],
+    "stair-25.9": [
+      "uw.c.native-fusion.warrior-wall-loop.shell.stair-25.9.i00"
+    ],
+    "stair-4.1": [
+      "uw.c.native-fusion.warrior-wall-loop.shell.stair-4.1.i00"
+    ],
+    "street": [
+      "uw.c.native-fusion.warrior-wall-loop.shell.street.i00",
+      "uw.c.native-fusion.warrior-wall-loop.native.004",
+      "uw.c.native-fusion.warrior-wall-loop.native.005",
+      "uw.c.native-fusion.warrior-wall-loop.native.006",
+      "uw.c.native-fusion.warrior-wall-loop.native.007"
+    ],
+    "walkway": [
+      "uw.c.native-fusion.warrior-wall-loop.shell.walkway.i00"
+    ],
+    "west-yard": [
+      "uw.c.native-fusion.warrior-wall-loop.shell.west-yard.i00"
+    ],
+    "guard-tower": [
+      "uw.c.native-fusion.warrior-wall-loop.native.000",
+      "uw.c.native-fusion.warrior-wall-loop.native.001",
+      "uw.c.native-fusion.warrior-wall-loop.native.002",
+      "uw.c.native-fusion.warrior-wall-loop.native.003"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "east-yard",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/east-yard-lod0-3ec651f98d23.glb",
+          "file": "east-yard-lod0-3ec651f98d23.glb",
+          "sha256": "3ec651f98d23a10da4256cd64bdf79c72c69a04f4e39813b62df87ad2ead6dd7",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/east-yard-lod0-3ec651f98d23.glb",
+          "file": "east-yard-lod0-3ec651f98d23.glb",
+          "sha256": "3ec651f98d23a10da4256cd64bdf79c72c69a04f4e39813b62df87ad2ead6dd7",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    },
+    {
+      "region": "outer",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/outer-lod0-000458f0fa13.glb",
+          "file": "outer-lod0-000458f0fa13.glb",
+          "sha256": "000458f0fa13ac93e1a2c748619b475dbb83ce753d352c42a3f9b322c7ed52c5",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 9284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/outer-lod0-000458f0fa13.glb",
+          "file": "outer-lod0-000458f0fa13.glb",
+          "sha256": "000458f0fa13ac93e1a2c748619b475dbb83ce753d352c42a3f9b322c7ed52c5",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 9284
+        }
+      ]
+    },
+    {
+      "region": "rear",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/rear-lod0-a21564b2d439.glb",
+          "file": "rear-lod0-a21564b2d439.glb",
+          "sha256": "a21564b2d439e004aafbd293c8392866796e2eb649906d3da9e5329220cd57cd",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/rear-lod0-a21564b2d439.glb",
+          "file": "rear-lod0-a21564b2d439.glb",
+          "sha256": "a21564b2d439e004aafbd293c8392866796e2eb649906d3da9e5329220cd57cd",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "roof",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/roof-lod0-e335c39e7f7b.glb",
+          "file": "roof-lod0-e335c39e7f7b.glb",
+          "sha256": "e335c39e7f7be6b56365bc19d2d714f347c143b538589b74dde60968f99db011",
+          "triangles": 120,
+          "materials": 1,
+          "bytes": 14080
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/roof-lod0-e335c39e7f7b.glb",
+          "file": "roof-lod0-e335c39e7f7b.glb",
+          "sha256": "e335c39e7f7be6b56365bc19d2d714f347c143b538589b74dde60968f99db011",
+          "triangles": 120,
+          "materials": 1,
+          "bytes": 14080
+        }
+      ]
+    },
+    {
+      "region": "stair-25.9",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/stair-25.9-lod0-f5c1b8c32670.glb",
+          "file": "stair-25.9-lod0-f5c1b8c32670.glb",
+          "sha256": "f5c1b8c32670235255d2b3132b3777f0e1f62fdc960a26e195177e8af9b8b2a0",
+          "triangles": 648,
+          "materials": 1,
+          "bytes": 66928
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/stair-25.9-lod0-f5c1b8c32670.glb",
+          "file": "stair-25.9-lod0-f5c1b8c32670.glb",
+          "sha256": "f5c1b8c32670235255d2b3132b3777f0e1f62fdc960a26e195177e8af9b8b2a0",
+          "triangles": 648,
+          "materials": 1,
+          "bytes": 66928
+        }
+      ]
+    },
+    {
+      "region": "stair-4.1",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/stair-4.1-lod0-e1c3f9637659.glb",
+          "file": "stair-4.1-lod0-e1c3f9637659.glb",
+          "sha256": "e1c3f9637659ed429a5ac60c7149944eb553548c3ab31af5c56b6469614a37c9",
+          "triangles": 648,
+          "materials": 1,
+          "bytes": 66924
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/stair-4.1-lod0-e1c3f9637659.glb",
+          "file": "stair-4.1-lod0-e1c3f9637659.glb",
+          "sha256": "e1c3f9637659ed429a5ac60c7149944eb553548c3ab31af5c56b6469614a37c9",
+          "triangles": 648,
+          "materials": 1,
+          "bytes": 66924
+        }
+      ]
+    },
+    {
+      "region": "street",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/street-lod0-18f32b97c0d5.glb",
+          "file": "street-lod0-18f32b97c0d5.glb",
+          "sha256": "18f32b97c0d5712798c8d09eb6dd6e6ea4a9a14801b88d12bb1b5b9e6a58007d",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/street-lod0-18f32b97c0d5.glb",
+          "file": "street-lod0-18f32b97c0d5.glb",
+          "sha256": "18f32b97c0d5712798c8d09eb6dd6e6ea4a9a14801b88d12bb1b5b9e6a58007d",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "walkway",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/walkway-lod0-b74200cf51df.glb",
+          "file": "walkway-lod0-b74200cf51df.glb",
+          "sha256": "b74200cf51df5b1d57e30d4ddad54a1ca5f86c3258d03ce9558223660264ec0d",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21300
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/walkway-lod0-b74200cf51df.glb",
+          "file": "walkway-lod0-b74200cf51df.glb",
+          "sha256": "b74200cf51df5b1d57e30d4ddad54a1ca5f86c3258d03ce9558223660264ec0d",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21300
+        }
+      ]
+    },
+    {
+      "region": "west-yard",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/west-yard-lod0-97f77b7d6b15.glb",
+          "file": "west-yard-lod0-97f77b7d6b15.glb",
+          "sha256": "97f77b7d6b152ea3151af1e9c7868a5687c71a9ab403f1755dd340be1df5e0d4",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/west-yard-lod0-97f77b7d6b15.glb",
+          "file": "west-yard-lod0-97f77b7d6b15.glb",
+          "sha256": "97f77b7d6b152ea3151af1e9c7868a5687c71a9ab403f1755dd340be1df5e0d4",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 3,
+  "nativeInstances": 8,
+  "nativeInstanceTriangles": 5432,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

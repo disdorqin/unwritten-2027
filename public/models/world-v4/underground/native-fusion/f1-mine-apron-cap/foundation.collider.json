@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.f1-mine-apron-cap.shell.foundation",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        0.0,
+        -0.22,
+        -1.5
+      ],
+      "max": [
+        0.18,
+        0.0,
+        1.5
+      ]
+    }
+  ],
+  "colliders": []
+}

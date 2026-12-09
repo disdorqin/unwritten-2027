@@ -1,0 +1,38 @@
+{
+  "current": "entered cell and required support",
+  "predicted": "neighbor cell dependencies",
+  "sharedBy": "assetId/revision + URI",
+  "fallback": "LOD0 when no authored distant mesh",
+  "cells": [
+    {
+      "chunkId": "core-link-r3-0--1-0",
+      "V": [
+        "uw.sky.core-link-r3.east-overpass"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/core-link-r3/east-overpass.support.json"
+      ],
+      "P": [
+        "core-link-r3-1--1-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 34448,
+      "farUniqueBytes": 26828
+    },
+    {
+      "chunkId": "core-link-r3-1--1-0",
+      "V": [
+        "uw.sky.core-link-r3.east-ring-inlay"
+      ],
+      "S": [
+        "assets-source/world-v4/sky/core-link-r3/east-ring-inlay.support.json"
+      ],
+      "P": [
+        "core-link-r3-0--1-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 1024,
+      "farUniqueBytes": 1024
+    }
+  ]
+}

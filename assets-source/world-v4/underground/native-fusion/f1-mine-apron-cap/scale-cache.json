@@ -1,0 +1,9 @@
+{
+  "key": "d3d1bb4ead3759737aa8e134c0954385402de5b570aa6b3e8a1cc78451a8b2ab",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/f1-mine-apron-cap/closure-lod0-8293d7917167.glb": "8293d79171676b6fa3ea8828dcf93fc663ceeac8a258dd54df9c81d23d3d0c7f",
+    "public/models/world-v4/underground/native-fusion/f1-mine-apron-cap/closure.collider.json": "2c6b22f18b63a5de4cd748fe261ce6e81b06d9b9320dab6058b22cdacbf36089",
+    "public/models/world-v4/underground/native-fusion/f1-mine-apron-cap/foundation-lod0-75fcda0e295d.glb": "75fcda0e295df2b08f60e9dc18daff6c7a4c1f6e2e6beda2133fb8dd2a4c53f8",
+    "public/models/world-v4/underground/native-fusion/f1-mine-apron-cap/foundation.collider.json": "f99bd0da1914ed0e046133ee59307955b840b22c927fa4356fdf3eaac78fa8fb"
+  }
+}

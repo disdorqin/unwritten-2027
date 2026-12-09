@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 8,
+  "primitivesAfter": 7,
+  "triangles": 1556,
+  "bytes": 251428,
+  "sha256": "d746c63fdcce3e28c2e460fa5ef088a5712f9c0e0cdced72fec70156077ccc6c",
+  "boundsRender": [
+    [
+      0.6618533134460449,
+      0.0,
+      -7.442500114440918
+    ],
+    [
+      7.650000095367432,
+      2.7300000190734863,
+      -3.549999952316284
+    ]
+  ],
+  "scene": "warrior-forge",
+  "region": "interior",
+  "dependencyHash": "90a3c020f92668082c73bcf2caf8f2d2f1529a6c843b3d4080907575245ecb44",
+  "uri": "/models/world-v4/underground/hlod/warrior-forge/interior.glb",
+  "replaces": [
+    "uw.c.native-fusion.warrior-forge.native.000",
+    "uw.c.native-fusion.warrior-forge.native.001"
+  ],
+  "excluded": [
+    "uw.c.native-fusion.warrior-forge.shell.interior.i00"
+  ],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

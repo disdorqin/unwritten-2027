@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r2-river-downstream.shell.wall-S",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0.0,
+        0.0,
+        -0.18
+      ],
+      "max": [
+        48.0,
+        8.2,
+        0.18
+      ]
+    }
+  ]
+}

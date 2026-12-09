@@ -1,0 +1,38 @@
+{
+  "source": "https://github.com/jonjaques/inertialref",
+  "commit": "ebc469eae1247fa41f390d2b3d644ba1621893c1",
+  "license": "Apache-2.0",
+  "scope": "pure spatial, physics, procedural and address functions; no upstream runtime, renderer, network or terrain generator",
+  "blobs": {
+    "shared/brand.ts": "d8e3f4d747ee7acb4931c7664ff1886e94eef9da",
+    "shared/invariant.ts": "c653512213b44a2b6cbaff31bb769bfc387f321b",
+    "shared/units.ts": "db376a787c1f70251182700162fb871ccb7320a0",
+    "spatial/vec3.ts": "5e7f1f961a5e38c942bca4c3d8b42ddb69b0fa9f",
+    "spatial/quat.ts": "1eec7b98c590d5d84c24f29319ad36abb9bd5f84",
+    "spatial/universeVector.ts": "194ee00d3ba44c11a2bb573c6ae0561ad106a2f6",
+    "spatial/frame.ts": "e58639bf744cb5ff40696417ad6d6a7a3e1aa669",
+    "spatial/origin.ts": "0bb67456722c1a423bb962b06a188fe905db3920",
+    "spatial/index.ts": "8ccfcadfbf194a17e845ca1871db82ff6272863b",
+    "physics/rigidBody.ts": "b10c92c2da494d67f5796ad1ba6eee83013b9930",
+    "physics/kepler.ts": "d0242e668369313b6bae493458762fe2b6e803a3",
+    "physics/universal.ts": "d18a2bf02ccccf26045d2de8a5f3446eec646fc8",
+    "physics/frameConvention.ts": "1c8dbc45b1b6741b9604fbd80621fc96f95c3cf3",
+    "procedural/seed.ts": "0f3deb45567c18dcdbf9e2ac6226397ff1a9d6e2",
+    "procedural/hash.ts": "8c84c8ba3d6d3368f3b41c14e539007509b9d6f2",
+    "procedural/rng.ts": "10def7988b476fc7d6b74d3db3cbb6c28dd7bacb",
+    "universe/address.ts": "3249321857ba1df014fd4798ce5558b6611c3960",
+    "universe/regions.ts": "6e650dc16722c26296321a6d0332474953847fe8",
+    "LICENSE": "85c203f771268df50a75005e50cd892a9d18792f",
+    "NOTICE": "8f8ba0f75739e13c46e220c0b8ca16ef71f8055c"
+  },
+  "modifications": [
+    "local relative imports",
+    "shared/index.ts small local export facade",
+    "regions.ts excludes terrain-dependent drainage and sea helpers",
+    "spatial/origin.ts: snap and threshold in rotated render axes; canonical state unchanged",
+    "spatial/frame.ts: reject malformed root and reference cycles before mutation; bounded three-exact-time pose cache to reuse current/next orbital evaluations; invalidate all on graph mutation",
+    "no upstream runtime imported"
+  ],
+  "candidateOnly": true,
+  "mountAllowed": false
+}

@@ -2,7 +2,7 @@ import {existsSync,readFileSync,renameSync,rmSync,writeFileSync} from 'node:fs';
 import {randomUUID} from 'node:crypto';
 import {join} from 'node:path';
 import type {GuestCheckpoint} from './anonymous-guest-ledger.js';
-import type {MountedUndergroundRuntime,UndergroundContext} from './underground-interlayer-transport.js';
+import type {MountedUndergroundRuntime,UndergroundContext,UndergroundProtectedArrival} from './underground-interlayer-transport.js';
 import type {TransferPose,WorldTransferPolicy} from './world-domain-transfer-router.js';
 
 export type ReturnDomain='west'|'underground/mine';
@@ -54,7 +54,21 @@ export function createReturnShaftTransport(o:{
   if(!domain(c.domainId))return;const ride=read(),eligible=o.eligible(c.principalId),at=eligible&&o.departure(c);
   return {revision:row.revision,dock:row.dock,eligible,boardReady:!!at&&!ride&&row.dock===c.domainId,callReady:!!at&&!ride&&row.dock!==c.domainId,ride,ownRide:!!owned(c)};
  }
+ function arrival(c:UndergroundContext):UndergroundProtectedArrival|undefined{
+  const t=owned(c);
+  if(!t?.rider||o.now()<t.departedAt+t.travelMs||distance(t.rider.foot,c.foot)>.025||!o.eligible(c.principalId)||!o.departure(c))return;
+  const foot=o.landing(t.toDomain,c.foot.yaw);
+  if(foot&&finite(foot))return {kind:'return-shaft',tripId:t.id,targetDomain:t.toDomain,foot};
+ }
  const runtime:MountedUndergroundRuntime={
+  protectedArrival:arrival,
+  protectedDepartures(c){
+   if(!domain(c.domainId)||!principal(c.principalId)||!finite(c.foot))return [];
+   const s=snapshot(c);
+   if(!s||(!s.boardReady&&!s.callReady)||row.lastId===Number.MAX_SAFE_INTEGER)return [];
+   const targetDomain=other(c.domainId),foot=o.landing(targetDomain,c.foot.yaw);
+   return foot&&finite(foot)?[{kind:'return-shaft',mode:s.boardReady?'board':'call',targetDomain,foot,expectedRevision:s.revision}]:[];
+  },
   action,tick:reconcile,snapshot(c){const s=snapshot(c);return s?{returnShaft:s}:{};},
   blocksMotion:c=>!!owned(c),allowsTransfer(c,t){const r=owned(c);return !r||t===r.toDomain&&o.now()>=r.departedAt+r.travelMs;},
   blocksStep:(_id,d,a,b)=>d==='west'&&o.blocksSurface(a,b)
@@ -63,7 +77,7 @@ export function createReturnShaftTransport(o:{
   const c={principalId:id,domainId:r.sourceDomain,domainRevision:r.sourceRevision,foot:r.acceptedPose,now:o.now()};
   const t=owned(c);
   if(r.principalId!==id||!t||!t.rider||t.toDomain!==r.targetDomain||o.now()<t.departedAt+t.travelMs||distance(t.rider.foot,c.foot)>.025||!o.eligible(id)||!o.departure(c))return {kind:'rejected',reason:'return-shaft-not-arrived'};
-  const landing=o.landing(t.toDomain,c.foot.yaw);return landing?{kind:'accepted',targetDomain:t.toDomain,landing}:{kind:'rejected',reason:'return-shaft-unsafe-landing'};
+  const arrived=arrival(c);return arrived?{kind:'accepted',targetDomain:arrived.targetDomain,landing:arrived.foot}:{kind:'rejected',reason:'return-shaft-unsafe-landing'};
  }};
  return {runtime,transfer,read,snapshot,dock:()=>{reconcile();return row.dock;}};
 }

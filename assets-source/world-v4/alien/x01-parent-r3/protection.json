@@ -1,0 +1,375 @@
+{
+  "shape": [
+    257,
+    257
+  ],
+  "spacingMetres": 2,
+  "bitMeaning": {
+    "1": "landing/return",
+    "2": "normal route",
+    "4": "actual POI or structure bounds"
+  },
+  "gridSha256": "7f78b38815efe940cec520eb490f946194e1ca89a64e71591d731951fbe57410",
+  "maskSha256": "070d3b187f443fd4dac0f5e17e69cdc60512aa031c46dc1258d59d7f17c5e347",
+  "protectedSampleCount": 3122,
+  "protectedHeightSha256": "6c808d04b44b7000d7848078b6430432f093b6a1ecf14a75f4ecce615308076e",
+  "regions": [
+    {
+      "id": "landing",
+      "type": "anchor",
+      "positionENH": [
+        64,
+        64,
+        22.07
+      ],
+      "radiusMetres": 18
+    },
+    {
+      "id": "return",
+      "type": "anchor",
+      "positionENH": [
+        64,
+        64,
+        22.07
+      ],
+      "radiusMetres": 18
+    },
+    {
+      "id": "outdoor-0",
+      "type": "route",
+      "pointsENH": [
+        [
+          64,
+          64,
+          22
+        ],
+        [
+          64,
+          256,
+          22
+        ],
+        [
+          210,
+          256,
+          22
+        ],
+        [
+          302,
+          256,
+          22
+        ],
+        [
+          382,
+          256,
+          22
+        ],
+        [
+          382,
+          318.95,
+          22
+        ]
+      ],
+      "halfWidthMetres": 8
+    },
+    {
+      "id": "outdoor-1",
+      "type": "route",
+      "pointsENH": [
+        [
+          382,
+          256,
+          22
+        ],
+        [
+          382,
+          212,
+          22
+        ]
+      ],
+      "halfWidthMetres": 8
+    },
+    {
+      "id": "facility-interior",
+      "type": "route",
+      "pointsENH": [
+        [
+          382.0,
+          318.95,
+          22
+        ],
+        [
+          382.0,
+          329.6,
+          22
+        ]
+      ],
+      "halfWidthMetres": 8
+    },
+    {
+      "id": "landing-pad",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x01-red-canyon-mining.landing-pad",
+      "boundsEN": [
+        48.0,
+        48.0,
+        80.0,
+        80.0
+      ]
+    },
+    {
+      "id": "physical-crossing",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x01-red-canyon-mining.bridge",
+      "boundsEN": [
+        203.5,
+        247.5,
+        308.5,
+        264.5
+      ]
+    },
+    {
+      "id": "ore-loading",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x01-red-canyon-mining.ore",
+      "boundsEN": [
+        368.8,
+        201.725,
+        395.2,
+        222.275
+      ]
+    },
+    {
+      "id": "r5-red-site-0",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x01-red-canyon-mining.r5-red-site-detail",
+      "boundsEN": [
+        372.065,
+        224.94,
+        385.935,
+        238.825
+      ]
+    },
+    {
+      "id": "facility-0-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        373.8770000934601,
+        315.42988353967667,
+        390.1229999065399,
+        328.56999999284744
+      ]
+    },
+    {
+      "id": "facility-1-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        373.8770000934601,
+        316.5298835396767,
+        390.1229999065399,
+        329.66999999284747
+      ]
+    },
+    {
+      "id": "facility-2-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        373.8770000934601,
+        317.62988353967665,
+        390.1229999065399,
+        330.76999999284743
+      ]
+    },
+    {
+      "id": "facility-3-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        373.8770000934601,
+        318.7298835396767,
+        390.1229999065399,
+        331.86999999284745
+      ]
+    },
+    {
+      "id": "facility-4-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        373.8770000934601,
+        319.82988353967664,
+        390.1229999065399,
+        332.9699999928474
+      ]
+    },
+    {
+      "id": "facility-5-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        373.8770000934601,
+        320.92988353967667,
+        390.1229999065399,
+        334.06999999284744
+      ]
+    },
+    {
+      "id": "facility-6-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        373.8770000934601,
+        322.0298835396767,
+        390.1229999065399,
+        335.16999999284747
+      ]
+    },
+    {
+      "id": "facility-7-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        373.8770000934601,
+        323.12988353967665,
+        390.1229999065399,
+        336.26999999284743
+      ]
+    },
+    {
+      "id": "facility-8-entry-frame",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.entry-frame",
+      "boundsEN": [
+        373.9,
+        315.115,
+        390.1,
+        327.59499999999997
+      ]
+    },
+    {
+      "id": "facility-9-entry-landing",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.entry-landing",
+      "boundsEN": [
+        374.42,
+        312.55,
+        389.58,
+        327.45
+      ]
+    },
+    {
+      "id": "facility-10-rear-endcap",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.rear-endcap",
+      "boundsEN": [
+        373.9,
+        324.17,
+        390.1,
+        336.3925
+      ]
+    },
+    {
+      "id": "facility-11-rack",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.rack",
+      "boundsEN": [
+        374.0346938073635,
+        317.4840000271797,
+        386.49997901916504,
+        330.4500000476837
+      ]
+    },
+    {
+      "id": "facility-12-locker",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.locker",
+      "boundsEN": [
+        377.14999999403955,
+        320.18899389505384,
+        389.9500090658665,
+        332.56875398159025
+      ]
+    },
+    {
+      "id": "facility-13-crate_a",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.crate_a",
+      "boundsEN": [
+        374.2199999988079,
+        321.9936956048012,
+        386.7800000011921,
+        334.5800000011921
+      ]
+    },
+    {
+      "id": "facility-14-crate_b",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.crate_b",
+      "boundsEN": [
+        374.2800000011921,
+        322.7536964863539,
+        386.7199999988079,
+        335.2199999988079
+      ]
+    },
+    {
+      "id": "facility-15-entry-leaf",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "boundsEN": [
+        374.8,
+        315.09499999999997,
+        389.2,
+        327.26
+      ]
+    },
+    {
+      "id": "r5-red-site-1",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x01-red-canyon-mining.r5-red-site-detail",
+      "boundsEN": [
+        378.065,
+        232.94,
+        391.935,
+        246.825
+      ]
+    },
+    {
+      "id": "ore-loading-activity",
+      "type": "POI activity protection",
+      "positionENH": [
+        382,
+        212,
+        22
+      ],
+      "radiusMetres": 10
+    },
+    {
+      "id": "mining-station-activity",
+      "type": "POI activity protection",
+      "positionENH": [
+        382,
+        322,
+        22
+      ],
+      "radiusMetres": 10
+    },
+    {
+      "id": "physical-crossing-activity",
+      "type": "POI activity protection",
+      "positionENH": [
+        256.0,
+        256,
+        22
+      ],
+      "radiusMetres": 10
+    }
+  ],
+  "oldDomainsProtected": [
+    "alien-red-landing",
+    "alien-red-quarry"
+  ],
+  "rule": "no terrain regeneration or near-support simplification inside this mask without independent revalidation; parent is visual-only"
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r5-crystal-return-linked.shell.bridge",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        10,
+        -0.22,
+        -10
+      ],
+      "max": [
+        14,
+        0,
+        -8
+      ]
+    }
+  ],
+  "colliders": [
+    {
+      "min": [
+        10,
+        0,
+        -8.14
+      ],
+      "max": [
+        14,
+        1.22,
+        -8.02
+      ]
+    },
+    {
+      "min": [
+        10,
+        0,
+        -9.98
+      ],
+      "max": [
+        14,
+        1.22,
+        -9.86
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

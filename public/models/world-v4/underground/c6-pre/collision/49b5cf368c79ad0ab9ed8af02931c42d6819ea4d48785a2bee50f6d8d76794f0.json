@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r4-river-east-transfer.shell.pump-wheel",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

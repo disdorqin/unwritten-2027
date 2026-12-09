@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 21,
+  "primitivesAfter": 3,
+  "triangles": 2592,
+  "bytes": 324548,
+  "sha256": "b35a855c0c3246fd59460d8b1f8c71d037181c0e52789e6df01139ac49a3bb1d",
+  "boundsRender": [
+    [
+      47.57912826538086,
+      -0.6800000071525574,
+      -48.0
+    ],
+    [
+      48.23249816894531,
+      6.800000190734863,
+      0.0
+    ]
+  ],
+  "scene": "r2-mine-rest-2-0",
+  "region": "wall-E",
+  "dependencyHash": "c3c6a1df5af1499ab76a97ab14e7b08431229d9ec82511cc59294e8481dfce50",
+  "uri": "/models/world-v4/underground/scale-hlod/r2-mine-rest-2-0/wall-E.glb",
+  "replaces": [
+    "uw.c.native-fusion.r2-mine-rest-2-0.shell.wall-E.i00",
+    "uw.c.native-fusion.r2-mine-rest-2-0.native.010",
+    "uw.c.native-fusion.r2-mine-rest-2-0.native.011",
+    "uw.c.native-fusion.r2-mine-rest-2-0.native.012",
+    "uw.c.native-fusion.r2-mine-rest-2-0.native.013",
+    "uw.c.native-fusion.r2-mine-rest-2-0.native.014",
+    "uw.c.native-fusion.r2-mine-rest-2-0.native.015",
+    "uw.c.native-fusion.r2-mine-rest-2-0.native.016",
+    "uw.c.native-fusion.r2-mine-rest-2-0.native.017",
+    "uw.c.native-fusion.r2-mine-rest-2-0.native.018",
+    "uw.c.native-fusion.r2-mine-rest-2-0.native.019"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

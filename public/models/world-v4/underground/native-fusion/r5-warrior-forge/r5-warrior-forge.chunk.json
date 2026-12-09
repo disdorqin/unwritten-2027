@@ -1,0 +1,1227 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+  "domainId": "underground/warrior-city",
+  "bounds": {
+    "min": [
+      -0.6,
+      -2.0,
+      -0.22
+    ],
+    "max": [
+      9.6,
+      9.67,
+      7.1455
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.awning",
+      "owner": "C",
+      "revision": "ae8272866ffa41e9",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/awning-lod0-ae8272866ffa.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/awning-lod0-ae8272866ffa.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.4,
+            -0.945,
+            2.75
+          ],
+          "max": [
+            8.6,
+            -0.195,
+            2.91
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/awning.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.awning-support",
+      "owner": "C",
+      "revision": "7e1ed202c2004bc7",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/awning-support-lod0-7e1ed202c200.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/awning-support-lod0-7e1ed202c200.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            1.02,
+            -0.89,
+            2.66
+          ],
+          "max": [
+            7.98,
+            -0.19,
+            2.84
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/awning-support.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.chimney",
+      "owner": "C",
+      "revision": "3d6e2fefd675b5d0",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/chimney-lod0-3d6e2fefd675.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/chimney-lod0-3d6e2fefd675.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            7.2,
+            7.2,
+            4.54875
+          ],
+          "max": [
+            8.3,
+            8.3,
+            7.1455
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/chimney.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.door-arch",
+      "owner": "C",
+      "revision": "822f62f0bb179abd",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/door-arch-lod0-822f62f0bb17.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/door-arch-lod0-822f62f0bb17.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            3.115,
+            -0.475,
+            0.0
+          ],
+          "max": [
+            5.885,
+            -0.045,
+            2.50298
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/door-arch.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.door-leaf",
+      "owner": "C",
+      "revision": "cf23b3d48c858af0",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/door-leaf-lod0-cf23b3d48c85.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/door-leaf-lod0-cf23b3d48c85.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            3.59,
+            0.0,
+            0.0
+          ],
+          "max": [
+            3.71,
+            1.5,
+            2.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/door-leaf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.eaves",
+      "owner": "C",
+      "revision": "aca247493a877e41",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/eaves-lod0-aca247493a87.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/eaves-lod0-aca247493a87.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.6,
+            -0.55,
+            4.62
+          ],
+          "max": [
+            9.6,
+            9.55,
+            4.82
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/eaves.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.facade",
+      "owner": "C",
+      "revision": "420544637ec2c693",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/facade-lod0-420544637ec2.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/facade-lod0-420544637ec2.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.27,
+            -0.33,
+            0.0
+          ],
+          "max": [
+            9.27,
+            8.195,
+            3.03
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/facade.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.facade-quoins",
+      "owner": "C",
+      "revision": "623de23f5c70d04f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/facade-quoins-lod0-623de23f5c70.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/facade-quoins-lod0-623de23f5c70.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.06,
+            -0.355,
+            0.09
+          ],
+          "max": [
+            8.94,
+            -0.105,
+            2.51
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/facade-quoins.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.gable",
+      "owner": "C",
+      "revision": "0a59ff267f6d8f1c",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/gable-lod0-0a59ff267f6d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/gable-lod0-0a59ff267f6d.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.48,
+            -0.55,
+            4.78
+          ],
+          "max": [
+            9.48,
+            9.67,
+            6.63
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/gable.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.gable-timber",
+      "owner": "C",
+      "revision": "91c2c0e80e888329",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/gable-timber-lod0-91c2c0e80e88.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/gable-timber-lod0-91c2c0e80e88.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.51308,
+            -0.675,
+            4.69095
+          ],
+          "max": [
+            9.51308,
+            9.575,
+            6.71905
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/gable-timber.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.interior",
+      "owner": "C",
+      "revision": "4b69fbb4e848a12a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/interior-lod0-4b69fbb4e848.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/interior-lod1-012b212ae14b.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.14,
+            -0.47,
+            -0.22
+          ],
+          "max": [
+            9.14,
+            9.14,
+            4.76
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/interior.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.lintel-emblem",
+      "owner": "C",
+      "revision": "94ca1adc1d29894f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/lintel-emblem-lod0-94ca1adc1d29.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/lintel-emblem-lod0-94ca1adc1d29.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            4.225,
+            -0.445,
+            2.55
+          ],
+          "max": [
+            4.775,
+            -0.315,
+            2.85
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/lintel-emblem.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.pitched-roof",
+      "owner": "C",
+      "revision": "1e9c73cbb3b39fc2",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/pitched-roof-lod0-1e9c73cbb3b3.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/pitched-roof-lod0-1e9c73cbb3b3.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.48,
+            -0.55,
+            4.78
+          ],
+          "max": [
+            9.48,
+            9.55,
+            6.79
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/pitched-roof.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.porch",
+      "owner": "C",
+      "revision": "57f28498a0886edf",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/porch-lod0-57f28498a088.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/porch-lod0-57f28498a088.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            3.0,
+            -2.0,
+            -0.185
+          ],
+          "max": [
+            6.0,
+            0.0,
+            0.035
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/porch.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.roof-courses",
+      "owner": "C",
+      "revision": "41852006bb4a03a0",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/roof-courses-lod0-41852006bb4a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/roof-courses-lod0-41852006bb4a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.02333,
+            -0.55,
+            5.11056
+          ],
+          "max": [
+            8.97667,
+            9.55,
+            6.65944
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/roof-courses.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.roof-ridge",
+      "owner": "C",
+      "revision": "6bcba6bb9ae2df75",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-warrior-forge/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/roof-ridge-lod0-6bcba6bb9ae2.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/roof-ridge-lod0-6bcba6bb9ae2.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            4.35,
+            -0.55,
+            6.71
+          ],
+          "max": [
+            4.65,
+            9.55,
+            6.91
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-warrior-forge/roof-ridge.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-forge-dwarf",
+      "owner": "C",
+      "revision": "fa5d202d30168409",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Forge_Dwarf",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_forge_dwarf-fa5d202d3016.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_forge_dwarf-fa5d202d3016.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.8528606295585632,
+            -0.44999998807907104,
+            0.0
+          ],
+          "max": [
+            0.8528606295585632,
+            0.550000011920929,
+            2.5999999046325684
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_forge_dwarf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-anvil-dwarf",
+      "owner": "C",
+      "revision": "52155a806038ae46",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Anvil_Dwarf",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_anvil_dwarf-52155a806038.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_anvil_dwarf-52155a806038.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.30000001192092896,
+            -0.20000000298023224,
+            0.0
+          ],
+          "max": [
+            0.4399999976158142,
+            0.20000000298023224,
+            0.7929999828338623
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_anvil_dwarf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.awning.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.awning",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.awning-support.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.awning-support",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.chimney.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.chimney",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.door-arch.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.door-arch",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.door-leaf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.eaves.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.eaves",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.facade.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.facade",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.facade-quoins.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.facade-quoins",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.gable.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.gable",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.gable-timber.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.gable-timber",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.interior.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.interior",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.lintel-emblem.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.lintel-emblem",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.pitched-roof.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.pitched-roof",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.porch.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.porch",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.roof-courses.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.roof-courses",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.shell.roof-ridge.i00",
+      "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.roof-ridge",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.native.000",
+      "assetId": "uw.c.native-vki.prop-forge-dwarf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          1.6,
+          6.7,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          1.05,
+          1.35
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-warrior-forge.native.001",
+      "assetId": "uw.c.native-vki.prop-anvil-dwarf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-warrior-forge",
+      "transform": {
+        "position": [
+          7.1,
+          3.8,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.25,
+          1.15,
+          1.25
+        ]
+      }
+    }
+  ]
+}

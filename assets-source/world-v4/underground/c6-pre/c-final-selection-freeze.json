@@ -1,0 +1,773 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "af694f8cabce53939640db29adf0f2af74781b81",
+  "selectionModes": [
+    {
+      "mode": "closed-isolated",
+      "script": "c02-selection",
+      "args": [
+        "--selection-packet=closed-isolated"
+      ],
+      "reviewReceiptSha256": "1c3d300d5820f9fcead6a8f7a502cf2946fc8a65b869b9acaa769fb8807e87d9",
+      "oldCompiledSha256": "c1d024a3a24db6d929fe904a7cf41da06bdb1271e258f42d08dfa8fd82a36856",
+      "ABCompiledSha256": "293e212e5b046daadeb89afb1433d494b31ebbf9b0021109fa08aafbab4ac7de",
+      "resourceDigest": "64938db005a8caf76edcd311710d6d62b40057abfc41bec2c01382e0aefd1912",
+      "counts": {
+        "chunks": 9,
+        "instances": 322,
+        "assets": 67,
+        "resources": 167
+      },
+      "byDomain": [
+        {
+          "id": "underground/mine",
+          "min": [
+            -78.95729539112149,
+            -41.90860464993962,
+            -96
+          ],
+          "max": [
+            -26.16190683468582,
+            65.47494884578434,
+            -82.6
+          ],
+          "chunks": 9,
+          "instances": 322
+        }
+      ],
+      "mountAllowed": false
+    },
+    {
+      "mode": "open-review-only",
+      "script": "c02-selection",
+      "args": [
+        "--selection-packet=open-review-only"
+      ],
+      "reviewReceiptSha256": "1c3d300d5820f9fcead6a8f7a502cf2946fc8a65b869b9acaa769fb8807e87d9",
+      "oldCompiledSha256": "8d73031807aef12575e4e1fc0daf089eb00e18132ad2970f1259b47390e7f6c6",
+      "ABCompiledSha256": "584bdeae636f6d90f11be89492255924fa596c29e6edaf0893fb6c81fb00ee34",
+      "resourceDigest": "6f08ac603f73c13164428445b7d9e2649e02a95a46902aba2b153ecce69bb357",
+      "counts": {
+        "chunks": 9,
+        "instances": 328,
+        "assets": 73,
+        "resources": 180
+      },
+      "byDomain": [
+        {
+          "id": "underground/mine",
+          "min": [
+            -78.9572953911215,
+            -41.90860464993962,
+            -96
+          ],
+          "max": [
+            -26.16190683468582,
+            77.13076766991718,
+            -82.6
+          ],
+          "chunks": 9,
+          "instances": 328
+        }
+      ],
+      "mountAllowed": false
+    },
+    {
+      "mode": "closed-r2",
+      "script": "c12-closed-aggregate",
+      "args": [
+        "--selection-packet=closed-r2"
+      ],
+      "reviewReceiptSha256": "2f958919f0a5d9d863de07dc7f29f5a332442ac43e785d57ff097e13de06dfc5",
+      "oldCompiledSha256": "ae3f62a7e551b0418f7ec77f923bad27ec9de98de63781da81f12da08847e9c8",
+      "ABCompiledSha256": "1e0414f03a99a168baf66831fdf798bfc231a137ad6b19c59b5be6c70220435b",
+      "resourceDigest": "c17af4034c46fab36b02e6ff1e8f4820bcdcdd0eb69a552e0dbe2ee046500df4",
+      "counts": {
+        "chunks": 94,
+        "instances": 3533,
+        "assets": 796,
+        "resources": 1727
+      },
+      "byDomain": [
+        {
+          "id": "underground/mine",
+          "min": [
+            -160.83492364635296,
+            -242.0038330041918,
+            -96
+          ],
+          "max": [
+            57.27523366137828,
+            65.47494884578434,
+            -82.6
+          ],
+          "chunks": 25,
+          "instances": 1716
+        },
+        {
+          "id": "underground/crystal",
+          "min": [
+            -110.45597137754439,
+            -30.38376554583267,
+            -91.68
+          ],
+          "max": [
+            -87.42157672088196,
+            -2.7149924836776993,
+            -83.6
+          ],
+          "chunks": 1,
+          "instances": 31
+        },
+        {
+          "id": "underground/mine-2",
+          "min": [
+            64.13796989040966,
+            -163.69548623517608,
+            -143.05
+          ],
+          "max": [
+            319.3231544420815,
+            54.414671072555194,
+            -131.4
+          ],
+          "chunks": 14,
+          "instances": 754
+        },
+        {
+          "id": "underground/warrior-city",
+          "min": [
+            394.8367661786999,
+            84.62334351444517,
+            -168.025
+          ],
+          "max": [
+            632.0884679070806,
+            349.43866882180544,
+            -147.1
+          ],
+          "chunks": 36,
+          "instances": 640
+        },
+        {
+          "id": "underground/palace",
+          "min": [
+            625.9504772163544,
+            -284.011179525562,
+            -190.4200000166893
+          ],
+          "max": [
+            886.1443066295087,
+            -19.056214375273008,
+            -180.6
+          ],
+          "chunks": 18,
+          "instances": 392
+        }
+      ],
+      "mountAllowed": false
+    },
+    {
+      "mode": "four-open-review-only",
+      "script": "c12-closed-aggregate",
+      "args": [
+        "--selection-packet=four-open-review-only"
+      ],
+      "reviewReceiptSha256": "b9c481bbb18c2274a112df3b31daf81e8329c85fbe659d25b8a9aa49364662b0",
+      "oldCompiledSha256": "ac67e63136b8cc4e88acfe46abe93dc0f10cb2d487add8c7534bc98d57b6d92e",
+      "ABCompiledSha256": "19db9a752c8363098a46a32e397333452360b90804f1d0b88b29c63648f7db3b",
+      "resourceDigest": "8ad1a4ef270371604d3966c779eb37bcc237d3b7859fc565b136c128ba5ad7de",
+      "counts": {
+        "chunks": 94,
+        "instances": 3584,
+        "assets": 848,
+        "resources": 1835
+      },
+      "byDomain": [
+        {
+          "id": "underground/mine",
+          "min": [
+            -160.83492364635296,
+            -242.0038330041918,
+            -96
+          ],
+          "max": [
+            57.27523366137828,
+            77.13076766991718,
+            -82.6
+          ],
+          "chunks": 25,
+          "instances": 1722
+        },
+        {
+          "id": "underground/crystal",
+          "min": [
+            -110.45597137754439,
+            -30.38376554583267,
+            -91.68
+          ],
+          "max": [
+            -87.42157672088196,
+            -2.7149924836776993,
+            -83.6
+          ],
+          "chunks": 1,
+          "instances": 31
+        },
+        {
+          "id": "underground/mine-2",
+          "min": [
+            64.13796989040966,
+            -163.69548623517608,
+            -143.05
+          ],
+          "max": [
+            319.3231544420815,
+            67.74554051215843,
+            -131.4
+          ],
+          "chunks": 14,
+          "instances": 760
+        },
+        {
+          "id": "underground/warrior-city",
+          "min": [
+            394.8367661786999,
+            77.62498700649688,
+            -168.025
+          ],
+          "max": [
+            632.0884679070806,
+            349.43866882180544,
+            -147.1
+          ],
+          "chunks": 36,
+          "instances": 672
+        },
+        {
+          "id": "underground/palace",
+          "min": [
+            625.9504772163544,
+            -284.011179525562,
+            -190.4200000166893
+          ],
+          "max": [
+            886.1443066295087,
+            -11.491853518412988,
+            -174
+          ],
+          "chunks": 18,
+          "instances": 399
+        }
+      ],
+      "mountAllowed": false
+    }
+  ],
+  "inputs": {
+    "registry-candidate.json": "0e0996eed7c713b7cc46a39944cac965ed976cf560bccc58be890d84c050d7c7",
+    "first-item-mine-camp.json": "0a2d1d4529cd72b5377ae8606cdc93692398d0bb0d64e4783b84e72c2f279294",
+    "f1-old-route.json": "66013c7dc881f3c2afd7c0c46f23e8870fe1da281a0e569486b5f9777ca90192",
+    "f1-frontier-caps.json": "1ab3423b8b5652493e34a098f8e9e32f136da22cca546dc0d124863921436a15",
+    "c02-selection-source-aperture-r2.json": "1c3d300d5820f9fcead6a8f7a502cf2946fc8a65b869b9acaa769fb8807e87d9",
+    "c12-closed-aggregate-light-r2.json": "2f958919f0a5d9d863de07dc7f29f5a332442ac43e785d57ff097e13de06dfc5",
+    "c12-four-seams-r2-aggregate.json": "b9c481bbb18c2274a112df3b31daf81e8329c85fbe659d25b8a9aa49364662b0",
+    "domain-admission-final.json": "55c23f202eb64debc457544f3e07f05b71d7749bf5d9c3d2b0672fcd6475b754",
+    "c08-mine-seam-source.json": "328628f087a833acf45b647757001f29c2a2cb8375e739d666f7bdd3cd456e90",
+    "c08-mine-seam-revision.json": "be11d57db3e654b8facd0eab931cf96a352e642215de91392567255481318f5d",
+    "c08-seam-source.json": "b32ae65b95dd44b98bd17100b93841c596f602ff85ad03ce4c46f27d12fc0296",
+    "c08-seam-revision.json": "eb9fce8a9be25eb0711d45862ca73a5052439a9e8d5371524b2aaf20ee862b73",
+    "c08-palace-seam-source.json": "3f8e74a14c563c26e921762e227c0c90ef8611eff227407b059891cdf0f1ad7d",
+    "c08-palace-seam-revision.json": "ef5da70ad89c9fc17237ee99384c58724f1c0fd930cb4d6934030ea7f3402828"
+  },
+  "compilerSha256": "533143ebccc1b4f0609c98c4c63a23766654d778350aefca1e0f3b4b3e9be01b",
+  "validatorSha256": "b64cfae1845429e0517f1257ff7d2418d83d0ec71a8b8ea316afff4c312c72bc",
+  "default": {
+    "firstItem": "closed-isolated",
+    "aggregate": "closed-r2"
+  },
+  "choices": [
+    {
+      "id": "underground/mine",
+      "old": {
+        "origin": [
+          -180,
+          70,
+          -128
+        ],
+        "size": [
+          210,
+          210,
+          64
+        ]
+      },
+      "origin": [
+        -180,
+        -244,
+        -128
+      ],
+      "extent": [
+        239,
+        524,
+        64
+      ],
+      "policy": "versioned-wire-frame",
+      "approved": false
+    },
+    {
+      "id": "underground/crystal",
+      "old": {
+        "origin": [
+          -9,
+          35,
+          -95.936
+        ],
+        "size": [
+          169,
+          226,
+          40
+        ]
+      },
+      "origin": [
+        -112,
+        -32,
+        -95.936
+      ],
+      "extent": [
+        272,
+        293,
+        40
+      ],
+      "policy": "versioned-wire-frame",
+      "approved": false
+    },
+    {
+      "id": "underground/mine-2",
+      "old": {
+        "origin": [
+          -20,
+          30,
+          -155
+        ],
+        "size": [
+          240,
+          190,
+          26
+        ]
+      },
+      "origin": [
+        -20,
+        -165,
+        -155
+      ],
+      "extent": [
+        341,
+        385,
+        26
+      ],
+      "policy": "versioned-wire-frame",
+      "approved": false
+    },
+    {
+      "id": "underground/warrior-city",
+      "old": {
+        "origin": [
+          318,
+          11,
+          -178
+        ],
+        "size": [
+          195,
+          104,
+          22
+        ]
+      },
+      "origin": [
+        318,
+        11,
+        -178
+      ],
+      "extent": [
+        316,
+        340,
+        32
+      ],
+      "policy": "retain-origin-extent-only",
+      "approved": false
+    },
+    {
+      "id": "underground/palace",
+      "old": {
+        "origin": [
+          613,
+          -30,
+          -202
+        ],
+        "size": [
+          175,
+          74,
+          23
+        ]
+      },
+      "origin": [
+        613,
+        -286,
+        -202
+      ],
+      "extent": [
+        275,
+        330,
+        30
+      ],
+      "extentRevision": {
+        "previous": [
+          275,
+          330,
+          23
+        ],
+        "reason": "actual R2 aperture owner upper bound -174; raise H limit to -172 without changing origin or stored world feet"
+      },
+      "policy": "versioned-wire-frame",
+      "approved": false
+    }
+  ],
+  "wireChecks": {
+    "checkedCorners": 96,
+    "checkedBoundaries": 30,
+    "maxWireError": 0.0049999999999954525
+  },
+  "firstItem": {
+    "chunkIds": [
+      "uw.c.connected.mine-m1",
+      "uw.c.connected.mine-camp-link",
+      "uw.c.connected.camp-campus-return-linked",
+      "uw.c.connected.camp-dormitory",
+      "uw.c.connected.camp-canteen",
+      "uw.c.connected.camp-tool-house",
+      "uw.c.connected.camp-infirmary",
+      "uw.c.connected.camp-return-link",
+      "uw.c.connected.r4-return-station-rear-linked"
+    ],
+    "originalFirstShaft": {
+      "source": "tools/voxel-tavern/town-blockout/town-c-r30-first-shaft.ts",
+      "registeredShaftFoot": "registration.connection.shaftFoot",
+      "winch": "registration.connection.winch",
+      "approaches": "firstShaft.approaches; require actual support and supportsDeparture",
+      "poolArrival": {
+        "east": -119,
+        "north": 189,
+        "height": -90
+      },
+      "poolStandingBed": {
+        "east": -119,
+        "north": 189,
+        "height": -91.19999999999999,
+        "local": [
+          0,
+          2
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 1.2000000000000028
+      },
+      "authority": "src/presence/underground-first-shaft-runtime.ts",
+      "arrivalReceiptRequired": true
+    },
+    "returnShaft": {
+      "host": "tools/voxel-tavern/town-blockout/underground-domain-host.ts",
+      "adapter": "tools/voxel-tavern/town-blockout/town-c-r30-return-shaft-production.ts",
+      "policy": "src/presence/underground-return-transport.ts",
+      "mineApproach": {
+        "east": -123.83645353074365,
+        "north": 178.59753124637282,
+        "height": -89.3705827604478
+      },
+      "surfaceApproach": "runtime top.survey.approach; host-derived only",
+      "departureGuard": "firstShaftPolicy.hasMineArrival; original mounted returnPort.supportsDeparture <=0.4m horizontal/0.035m vertical; real support on both domains; 25000ms original ride",
+      "status": "source contract only; no host or actual trip tested",
+      "oldSurvey": {
+        "world": {
+          "east": -124.5,
+          "north": 177.00000000000003,
+          "height": -89.35458276044781
+        },
+        "call": {
+          "east": -123.83645353074365,
+          "north": 178.59753124637282,
+          "height": -89.3705827604478
+        },
+        "previous": {
+          "east": -106.46516008777951,
+          "north": 181.55635919895352,
+          "height": -90.19
+        },
+        "path": [
+          {
+            "east": -106.46516008777951,
+            "north": 181.55635919895352,
+            "height": -90.19
+          },
+          {
+            "east": -107.53208257165332,
+            "north": 176.49150830763224,
+            "height": -90.19
+          },
+          {
+            "east": -123.88161442431178,
+            "north": 179.9355747784345,
+            "height": -89.35458276044781
+          },
+          {
+            "east": -124.5,
+            "north": 177.00000000000003,
+            "height": -89.35458276044781
+          }
+        ],
+        "planarOffset": 18.601501547168425,
+        "routeLength": 24.905223187429165,
+        "allFeetWithinPresence": true,
+        "axisError": 2.842170943040401e-14,
+        "productionReady": false
+      },
+      "returnSurface": "actual returnShaft.foot(west); require mounted supportsDeparture",
+      "required": "certify actual path from old camp to original return call; old survey is not a live proof"
+    },
+    "oldSafeFoot": [
+      -70.49286168833069,
+      77.25148755883781,
+      -91
+    ],
+    "oldBoundary": [
+      -70.6268452297298,
+      76.61544635684366,
+      -91
+    ],
+    "newBoundary": [
+      -73.10038753248267,
+      64.87314724310565,
+      -91
+    ],
+    "frontiers": [
+      {
+        "pack": "f1-mine-apron-cap",
+        "manifest": "public/models/world-v4/underground/native-fusion/f1-mine-apron-cap/f1-mine-apron-cap.f1.chunk.json",
+        "manifestSha256": "1469ab7a55dc251408f3c5554d0128afd7c0234078feac74cfe8998679294b5b",
+        "worldOrigin": [
+          -50.68361658635678,
+          -39.74425513503087,
+          -91
+        ],
+        "safeInteriorAnchor": [
+          -50.611471602526485,
+          -39.40177141088017,
+          -91
+        ],
+        "omittedNeighbour": "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed"
+      },
+      {
+        "pack": "f1-station-rear-cap",
+        "manifest": "public/models/world-v4/underground/native-fusion/f1-station-rear-cap/f1-station-rear-cap.f1.chunk.json",
+        "manifestSha256": "585ae851910ab3c454245a58874a2958144e8f5356bd51320877cdc05d8d4c63",
+        "worldOrigin": [
+          -76.91259411183697,
+          56.47867995826097,
+          -91
+        ],
+        "safeInteriorAnchor": [
+          -76.27655290984283,
+          56.344696416861865,
+          -91
+        ],
+        "omittedNeighbour": "uw.c.connected.r4-mine-return-elbow"
+      }
+    ],
+    "sourceSelectorCount": 12
+  },
+  "apertures": [
+    {
+      "group": "river",
+      "ownerChunk": "uw.c.connected.r3-river-west-depot",
+      "oldHash": "6a9899f8897a38df26b408057c270e71888019fd7466cdc903d46d3d852542ba",
+      "newHash": "0d720b337b502845a827baca8f566da7e21184874d225b3e1e7ec520773c8e53",
+      "links": [
+        {
+          "a": "uw.c.connected.r3-river-west-depot/r4-legacy-mouth-river/room",
+          "b": "uw.c.connected.r3-river-west-depot/r4-legacy-bridge-river-0/walk",
+          "point": [
+            127.474676889376,
+            49.19215453960495,
+            -140
+          ],
+          "gapM": 3.552713678800501e-14,
+          "width": 3.4,
+          "height": 3.5,
+          "replacesStubs": [
+            "uw.c.connected.r3-river-west-depot/r4-legacy-mouth-river/legacy-connector",
+            "uw.c.connected.r3-river-west-depot/r4-legacy-bridge-river-0/out"
+          ],
+          "enabled": false,
+          "authority": "unbound"
+        },
+        {
+          "a": "original/river/approved-source-aperture",
+          "b": "uw.c.connected.r3-river-west-depot/r4-legacy-bridge-river-0/walk",
+          "point": [
+            131.18499034350532,
+            66.80560321021196,
+            -140
+          ],
+          "oldSafeFoot": [
+            131.3911188687347,
+            67.7841281363568,
+            -140
+          ],
+          "width": 3.4,
+          "height": 3.5,
+          "enabled": false,
+          "authority": "unbound",
+          "requiresExactSourceSelectors": true
+        }
+      ]
+    },
+    {
+      "group": "city",
+      "ownerChunk": "uw.c.connected.r4-city-palace-road",
+      "oldHash": "31b8073c069b73f0992d810d5942d17d0174ae7ecec39193bb564a79acc03fa3",
+      "newHash": "8c79917026ce00370de55eed34fc8619cda42f7da64a1b78da182cda30f92eb7",
+      "links": [
+        {
+          "a": "uw.c.connected.r4-city-palace-road/r4-legacy-mouth-city/room",
+          "b": "uw.c.connected.r4-city-palace-road/c08-city-dogleg-r2/walk-6",
+          "point": [
+            492.6846565153043,
+            89.78366574119832,
+            -165
+          ],
+          "gapM": 8.038873388460929e-14,
+          "width": 3.4,
+          "height": 3.5,
+          "replacesStubs": [
+            "uw.c.connected.r4-city-palace-road/r4-legacy-mouth-city/legacy-connector",
+            "uw.c.connected.r4-city-palace-road/c08-city-dogleg-r2/new"
+          ],
+          "enabled": false,
+          "authority": "unbound"
+        },
+        {
+          "a": "original/city/approved-source-aperture",
+          "b": "uw.c.connected.r4-city-palace-road/c08-city-dogleg-r2/walk-0",
+          "point": [
+            408.5042828794579,
+            95.25309848411563,
+            -165
+          ],
+          "oldSafeFoot": [
+            408.37029933805877,
+            94.61705728212148,
+            -165
+          ],
+          "width": 3.4,
+          "height": 3.5,
+          "enabled": false,
+          "authority": "unbound",
+          "requiresExactSourceSelectors": true
+        }
+      ]
+    },
+    {
+      "group": "palace",
+      "ownerChunk": "uw.c.connected.r3-palace-west-archives",
+      "oldHash": "ddea767bc1151a0c7567a3820a32a1b219abb837b386911d4f090ea27247cf54",
+      "newHash": "27bbf072b1eef397c1dd8106eabc7b8c44f8b995fb1326ddf0310c34eb1ee3bf",
+      "links": [
+        {
+          "a": "uw.c.connected.r3-palace-west-archives/r4-legacy-mouth-palace/room",
+          "b": "uw.c.connected.r3-palace-west-archives/r4-legacy-bridge-palace-0/walk",
+          "point": [
+            699.1191591201351,
+            -24.216536602026117,
+            -190
+          ],
+          "gapM": 1.1374233532693354e-13,
+          "width": 3.4,
+          "height": 3.5,
+          "replacesStubs": [
+            "uw.c.connected.r3-palace-west-archives/r4-legacy-mouth-palace/legacy-connector",
+            "uw.c.connected.r3-palace-west-archives/r4-legacy-bridge-palace-0/out"
+          ],
+          "enabled": false,
+          "authority": "unbound"
+        },
+        {
+          "a": "original/palace/approved-source-aperture",
+          "b": "uw.c.connected.r3-palace-west-archives/r4-legacy-bridge-palace-0/walk",
+          "point": [
+            701.5927014228879,
+            -12.474237488288122,
+            -190
+          ],
+          "oldSafeFoot": [
+            701.8709749319476,
+            -11.153228837992593,
+            -190
+          ],
+          "width": 3.4,
+          "height": 3.5,
+          "enabled": false,
+          "authority": "unbound",
+          "requiresExactSourceSelectors": true
+        }
+      ]
+    },
+    {
+      "group": "mine",
+      "ownerChunk": "uw.c.connected.r4-return-station-rear-linked",
+      "oldHash": "4b67bdd4d384d314381536e1a07291dc817a3f4fca182903d8c2713c48d65b52",
+      "newHash": "ceb291a2326e8e69b1a80ec9f3b875c78b64ae9a1a4e5c7084e8bcbaf4bda3de",
+      "links": [
+        {
+          "a": "uw.c.connected.r4-return-station-rear-linked/r4-legacy-mouth-mine/east-bay",
+          "b": "uw.c.connected.r4-return-station-rear-linked/r4-legacy-bridge-mine-0/walk",
+          "point": [
+            -73.10038753248267,
+            64.87314724310565,
+            -91
+          ],
+          "gapM": 3.1776437161565096e-14,
+          "width": 3.4,
+          "height": 3.5,
+          "replacesStubs": [
+            "uw.c.connected.r4-return-station-rear-linked/r4-legacy-mouth-mine/legacy-connector",
+            "uw.c.connected.r4-return-station-rear-linked/r4-legacy-bridge-mine-0/out"
+          ],
+          "enabled": false,
+          "authority": "unbound"
+        },
+        {
+          "a": "original/mine/approved-source-aperture",
+          "b": "uw.c.connected.r4-return-station-rear-linked/r4-legacy-bridge-mine-0/walk",
+          "point": [
+            -70.6268452297298,
+            76.61544635684366,
+            -91
+          ],
+          "oldSafeFoot": [
+            -70.49286168833069,
+            77.25148755883781,
+            -91
+          ],
+          "width": 3.4,
+          "height": 3.5,
+          "enabled": false,
+          "authority": "unbound",
+          "requiresExactSourceSelectors": true
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "actual host authority and surface anchors must be obtained from mounted original ports",
+    "first item uses exact nine chunks with both caps; full aggregate omits caps only because neighbors included",
+    "no formal mount approval; old saves/registry unchanged",
+    "latest AB compiler used for content digest only; no repeat controller or live mount"
+  ]
+}

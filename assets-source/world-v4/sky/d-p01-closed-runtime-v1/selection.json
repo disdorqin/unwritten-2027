@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "selectionId": "d-p01-closed-runtime-v1",
+  "candidateOnly": true,
+  "entryAllowed": false,
+  "authority": "none",
+  "exclusiveWith": "d13-stable-selection-base",
+  "frozenRegistrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "originalEntryPreserved": true,
+  "converted": [
+    {
+      "assetId": "uw.sky.annex.bridge64",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.annex.bridge64.json",
+      "sha256": "ad20513bf6ac9a61e43ea5ea77c1bb62e09b0657537cd71d27b203401fca699d",
+      "sourceSha256": "feab0b2e268b7858c609db5b5bd7c4bd80a9104b7687549da10a0f1ed65213c8",
+      "method": "exact authored deck polygon and guards",
+      "surfaces": 1,
+      "triangles": 2,
+      "blockers": 2
+    },
+    {
+      "assetId": "uw.sky.annex.terrain-0-0",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.annex.terrain-0-0.json",
+      "sha256": "472e3b727e7ff597fad7f435f986811f0e7cb137fa5c5d5a1351dee5aef1731c",
+      "sourceSha256": "097220bbe4c0e7beb0a083600df83fc4adb4bed1b4301c70c1198d687f8490eb",
+      "method": "exact authored deck polygon and guards",
+      "surfaces": 1,
+      "triangles": 2,
+      "blockers": 3
+    },
+    {
+      "assetId": "uw.sky.annex.terrain-0-1",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.annex.terrain-0-1.json",
+      "sha256": "57f30c401cba81372b558c9220336af8a54905572f580065353aa98dce0254e6",
+      "sourceSha256": "a6e3363fb9a82672c38aaaebf9e445b3d271c3f857ce652585c537fd591fde5a",
+      "method": "exact authored deck polygon and guards",
+      "surfaces": 1,
+      "triangles": 2,
+      "blockers": 2
+    },
+    {
+      "assetId": "uw.sky.core-link-r3.east-overpass",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.core-link-r3.east-overpass.json",
+      "sha256": "a2ea5a334482b44019d64560e058a66febefe2bcf3343608d9f687e768fdab7b",
+      "sourceSha256": "1a1bbcae78f29355f5d2b6f4e0da6e57c99694e639c001ff3c38f5dd01a5fdeb",
+      "method": "exact authored step rectangles and guards",
+      "surfaces": 25,
+      "triangles": 50,
+      "blockers": 66
+    },
+    {
+      "assetId": "uw.sky.dwelling.220.d-r5-aligned",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.220.d-r5-aligned.json",
+      "sha256": "1ceda438df3f4126505ee378370eec0959622176922304fc76e753eaa7612c53",
+      "sourceSha256": "1b34ff815a061319127085b97f14690ea46d1344e38f66218a70cd639b6b5b5a",
+      "method": "source floor holes, treads and oriented wall prisms minus original openings; closed inspection, not full shell clearance",
+      "surfaces": 20,
+      "triangles": 46,
+      "blockers": 20
+    },
+    {
+      "assetId": "uw.sky.dwelling.220.door-0.d-r5-outward",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.220.door-0.d-r5-outward.json",
+      "sha256": "4ef5b120d53e3236396323b148bb29338bd32fcf7b7900a14a5091036aa46bca",
+      "sourceSha256": "a2f9d10b736b221e545a71b0753c5ff166f4855cccbb3467421eb110bd1b0f89",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.246.d-r5-aligned",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.246.d-r5-aligned.json",
+      "sha256": "3228315264f4fc5c848a07703af8f7a682bcbf3ee0337b94f51410067a5e505b",
+      "sourceSha256": "654ce2aeaafc84cd26755729cfcfd0ce6b63d8a67a8abb894a01c5b9c5168f6e",
+      "method": "source floor holes, treads and oriented wall prisms minus original openings; closed inspection, not full shell clearance",
+      "surfaces": 20,
+      "triangles": 46,
+      "blockers": 31
+    },
+    {
+      "assetId": "uw.sky.dwelling.246.door-0",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.246.door-0.json",
+      "sha256": "034c7f687de6413d049264c5c8889fc17b585cc1442e55cd1a840c1316b48025",
+      "sourceSha256": "a5fa5e11d994c8979879ce9da58f9888edff5bffecd60e56fa6d0733fd1a7ba6",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.246.door-1",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.246.door-1.json",
+      "sha256": "2487a43747e0c7d769b698974e24429b3302ddaafb1d3d0d97bbdbf44a94f971",
+      "sourceSha256": "2833c90794507cf191b57c2fc930b8c8b00a1407703e6443873b3fe9f6dd1cd2",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.246.door-2",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.246.door-2.json",
+      "sha256": "8964c5a23ccc5744dd1162afd962aea1342a18227540f25381107b003a813392",
+      "sourceSha256": "df9dd7ee7010f3a4f1dd9a63bf86e523c87afc99926ad0f63b9888d1e4c6fdda",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.246.door-3",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.246.door-3.json",
+      "sha256": "7db2474e77e073f6f781754b6e0e267cc4e3443ec66050fccc2c0a52b933044d",
+      "sourceSha256": "4202346b45a0087ec33fbb0bc9bd96b764503c9707a71f33a89be65a8f1fae42",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.246.door-4",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.246.door-4.json",
+      "sha256": "d3313fecad8a4650f8de02f416c6ec3dc9e4e641e41ac747e8efa86cace2b566",
+      "sourceSha256": "3c40c97ea115f3752c2a0b976fa9d7947807baf3bf9a5e457f6afe581a518209",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.25.d-r5-aligned",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.25.d-r5-aligned.json",
+      "sha256": "9a7f867d2bdffff46d469f2dff4d98dff0407fa80df014a25d0acab909f207fd",
+      "sourceSha256": "45d738cb6717a0708d6e7e147b7f1af6eb338eb4d759a677fc405e9a2017c673",
+      "method": "source floor holes, treads and oriented wall prisms minus original openings; closed inspection, not full shell clearance",
+      "surfaces": 20,
+      "triangles": 46,
+      "blockers": 54
+    },
+    {
+      "assetId": "uw.sky.dwelling.25.door-0",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.25.door-0.json",
+      "sha256": "89148c26159b4688e4f6a2b1400e85823fb0b81bc19584f292bb6527bc47d3d1",
+      "sourceSha256": "b55be551ad5da5abc04b7b7b616544af975ac7383dfd7b469dd03f7d40831ae4",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.25.door-1",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.25.door-1.json",
+      "sha256": "5d977ee7e1de2582d7f8e90f35f53d8153d50b9803ca2a59576e348c785ef9c3",
+      "sourceSha256": "891d1e0750ca3c78302f0973b22893b40dc631e10db80d6e4d24d9e4a4b66781",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.25.door-10",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.25.door-10.json",
+      "sha256": "43db6a6de8f81847b000cb84b8926d449da91e5bc3bb6afde3071f43a7def861",
+      "sourceSha256": "51c2be731091ba9c2faf03dfc3f70bbe0ea72ae4a536d36a391074739ce3157e",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.25.door-11",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.25.door-11.json",
+      "sha256": "693657d5695fb23b5ca3cf340db51f4168fb30dc01da0b5c0045a6a59ab41df1",
+      "sourceSha256": "7a2b0de53511caf69173a97777ba5f94be864be3a49d627e96a6485b3577d708",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.25.door-2",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.25.door-2.json",
+      "sha256": "1a1351e61ff27beb4765bb88c48d111f0abe4717bc3cceeb3bc9a7fd1ba3807b",
+      "sourceSha256": "77acac876fc4a5e5345ca03d1cd1fc74f2357471f38f0441f8689755e794f0da",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.25.door-3",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.25.door-3.json",
+      "sha256": "f983c7c87bcd226ab4a818b619693b5030004ade5742fdbd519871defe668777",
+      "sourceSha256": "5b94ac954e40c2871d687946c20b117136e41f3de05fbe65faf29bf1991d989c",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.25.door-4",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.25.door-4.json",
+      "sha256": "c7514aba859d3bad2c5347e617b9954aef3fc3747663bba83a3d9bab735455b4",
+      "sourceSha256": "d541841295584140816ab88ad57842c1b1f9891b6e24700008b03156b2e38f4d",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.25.door-5",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.25.door-5.json",
+      "sha256": "6e90f8c09c1af3dcfc65d9c743c69265e64b454c0f774138ea45c3e8dbecd1c5",
+      "sourceSha256": "49a579c687e7e71f933c07725c03f5138fccdf092aa8e5b68af90f1087aaf253",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.25.door-6",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.25.door-6.json",
+      "sha256": "83ae4ad7bd09e281ec9d1978e46d26da698a85a5a05dfe7981ff2ec67afb805a",
+      "sourceSha256": "fdc3ac4f54cce1fd2b167cf2d60c0431e9700d8266b928068f18007a65ee7d55",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.25.door-7",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.25.door-7.json",
+      "sha256": "9c3811bee507b54072d9134c9beb1a98cc0b414aa80b1f08de79e7ad4240c756",
+      "sourceSha256": "a195acbacf3fe4a127730cf184b8578a70c7be1f382e8e5c88757cbbe8ecdb5b",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.25.door-8",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.25.door-8.json",
+      "sha256": "59ebe55e9f6d84e3471c1c93982ba146e530e5784ba8c207a55b28bf9cae66fb",
+      "sourceSha256": "884238e9fa665dde9fa6031ca3ddc0b9c580a6c64a4a331a6d8de0c6c6c7a342",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.25.door-9",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.25.door-9.json",
+      "sha256": "c4dc1e0e553d10f1525e4d03b2f06089d34f86a9a1e61197f631149b0e16c634",
+      "sourceSha256": "15f9606f15a6ca1caa4fa4ae78910ec994f518fa8f91b8cd814d2d1e09b6929a",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.89.d-r5-aligned",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.89.d-r5-aligned.json",
+      "sha256": "77f32f2ce3a5829e48be196b9f3b6a9223a7dad0b84244d5b506913d4584d178",
+      "sourceSha256": "b7783856510844ab0b0dafff316fea488c60c161c3a0978c6b38886a5a124d3a",
+      "method": "source floor holes, treads and oriented wall prisms minus original openings; closed inspection, not full shell clearance",
+      "surfaces": 20,
+      "triangles": 46,
+      "blockers": 34
+    },
+    {
+      "assetId": "uw.sky.dwelling.89.door-0",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.89.door-0.json",
+      "sha256": "7b18c5b194548511d0273e791004d6f06d2995beb1a3eda6000bfe2e69d886f6",
+      "sourceSha256": "ebba2c2d2c04cdbd83e2a43841cc52d55792fb76c790bea263494c24118d7549",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.89.door-1",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.89.door-1.json",
+      "sha256": "7c0b1fd71fb0adf76558230a63c4eb9967f059dab5a47dc54aab9abf82bdc70c",
+      "sourceSha256": "a4df8f63fd66338ae2907c8d54caacdd79d98ac842405c7224da286439b5634f",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.89.door-2",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.89.door-2.json",
+      "sha256": "d5fca5ff6f4e5006a702f67de52bdf45780f87d41a8939d46e909d0674b167f1",
+      "sourceSha256": "bf90e6ad546d2158332e5b5c51ffceb10f7a9347e58fed634684005afc5de698",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.89.door-3",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.89.door-3.json",
+      "sha256": "73450552482511da2bb7a606de70d766e497b2c167b94c8445bc4da0448964aa",
+      "sourceSha256": "5188ecd005eaf44c9fbd1cb05be2287e9fa79c8425ad104e91b3ad7e96872a0d",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.89.door-4",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.89.door-4.json",
+      "sha256": "76d8c71aae9c860e481d7b119584cf3add3372c801aef63da00eb3e13cc4f2fd",
+      "sourceSha256": "b8b9124f0210609ea65d7c4da982d740913723ecf10f9684a4615169ce07d1ed",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.dwelling.89.door-5",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.dwelling.89.door-5.json",
+      "sha256": "92bd2ba09240399d51591bb5c36f7ab5f1d1ca229411d75d32d3091d9cb88d27",
+      "sourceSha256": "3ce1c5a6798566fa322e82c6f27a8be05d66a1d3f553323bb479fa5a99038333",
+      "method": "closed leaf source visual bounds (conservative)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.ircss.casement01",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.ircss.casement01.json",
+      "sha256": "55a20cf6854246922c24635ba5b764be4c2ea906f61479d237841db9b41b685f",
+      "sourceSha256": "96acb79e193a12b80b424cb712746cf30deb70ec8c18b6d5a5dab964b826ee84",
+      "method": "source occupied envelope (conservative, not exact mesh)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.main-island-r2.main-terrain-1--1",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.main-island-r2.main-terrain-1--1.json",
+      "sha256": "9e9264be133cec541e08621d933ee3dade9ab06d4ea5dd3daead35714f593c27",
+      "sourceSha256": "76617c736ca1e31bd69b4cd9f601ab42f582bd7e1241c0dc9f3a54123f8a514a",
+      "method": "exact source triangles and guards",
+      "surfaces": 1,
+      "triangles": 108,
+      "blockers": 13
+    },
+    {
+      "assetId": "uw.sky.main-island-r2.main-terrain-1-0",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.main-island-r2.main-terrain-1-0.json",
+      "sha256": "6919fed1c4be52f0cb8891d8ad38ef33d2637b27c531eeca523835367785c805",
+      "sourceSha256": "1646673bf0997a2cd15b083ca0784f53c9818e472a20b6f0f6571e18376bfe18",
+      "method": "exact source triangles and guards",
+      "surfaces": 1,
+      "triangles": 108,
+      "blockers": 14
+    },
+    {
+      "assetId": "uw.sky.vki.barrel",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.vki.barrel.json",
+      "sha256": "9a31a0ea789419a26646507768eb0bf515a8c0c186cbbfa1b933d6671b361f68",
+      "sourceSha256": "88b31a14bfa46fbf3c14074cd2f8d9f1795149b89958ac50bf3f2afad93862c3",
+      "method": "source occupied envelope (conservative, not exact mesh)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.vki.bed_box",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.vki.bed_box.json",
+      "sha256": "fec5276b9f3f5fb5a974d3c9b466d11374db4b25e6075ab257e7107c2a1acb14",
+      "sourceSha256": "2fb808e9c71b986ebee24336d71c5366239de7ee4ebc171e32a28b789032e0ca",
+      "method": "source occupied envelope (conservative, not exact mesh)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.vki.chest",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.vki.chest.json",
+      "sha256": "d642d08a29c17da6acb964dfdcfe012ad3bb51c8b2fb6f00c92ac9cdf63a0320",
+      "sourceSha256": "088b1b2fee8cc4a20aca8cc407ccc862605308b6a3e8da435996bc06d9a653b5",
+      "method": "source occupied envelope (conservative, not exact mesh)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.vki.crate",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.vki.crate.json",
+      "sha256": "68b2837afabf9327a5b9eee19a3588e0bd7cbdc9e883ef4fe6db8a7f8c34acf8",
+      "sourceSha256": "1dcf3e98fd40780612e19f29c6ade65b8ce46bdd368e6bc82dd01d9c2f816afd",
+      "method": "source occupied envelope (conservative, not exact mesh)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.vki.form_150",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.vki.form_150.json",
+      "sha256": "aa0cb950ecb3bfe88f68f404d4d225e8fb7b3e25a38b699cb61f9606f453eefb",
+      "sourceSha256": "de33136344dea2d3aa6a536f5fb41ae6ab5f3bad722f9b5ceef65f39851432dc",
+      "method": "source occupied envelope (conservative, not exact mesh)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    },
+    {
+      "assetId": "uw.sky.vki.table_small",
+      "path": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/uw.sky.vki.table_small.json",
+      "sha256": "99633760bd68a4f8199067015c4841c7d26a3869edde3f7008415d1d8a9e29c1",
+      "sourceSha256": "709ae57e6450478a29baf224dd52c025c8d7200f2143e7e0246882f96d8bc323",
+      "method": "source occupied envelope (conservative, not exact mesh)",
+      "surfaces": 0,
+      "triangles": 0,
+      "blockers": 1
+    }
+  ]
+}

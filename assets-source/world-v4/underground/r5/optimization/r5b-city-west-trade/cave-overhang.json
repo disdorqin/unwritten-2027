@@ -1,0 +1,36 @@
+{
+  "primitivesBefore": 16,
+  "primitivesAfter": 2,
+  "triangles": 2064,
+  "bytes": 258232,
+  "sha256": "ac71a7d02f670b054119c86217ca85c9ba4e475cf912f2bf4ebce6db878b0836",
+  "boundsRender": [
+    [
+      1.3496413230895996,
+      5.699999809265137,
+      -42.20000076293945
+    ],
+    [
+      46.650360107421875,
+      9.0,
+      -3.799999952316284
+    ]
+  ],
+  "scene": "r5b-city-west-trade",
+  "region": "cave-overhang",
+  "dependencyHash": "eff4dc04c44e9e518fbf8aaaf29b9e52d7115b85fafe346c586b4c10b9b6152f",
+  "uri": "/models/world-v4/underground/r5-hlod/r5b-city-west-trade/cave-overhang.glb",
+  "replaces": [
+    "uw.c.native-fusion.r5b-city-west-trade.native.006",
+    "uw.c.native-fusion.r5b-city-west-trade.native.007",
+    "uw.c.native-fusion.r5b-city-west-trade.native.008",
+    "uw.c.native-fusion.r5b-city-west-trade.native.009",
+    "uw.c.native-fusion.r5b-city-west-trade.native.010",
+    "uw.c.native-fusion.r5b-city-west-trade.native.011",
+    "uw.c.native-fusion.r5b-city-west-trade.native.012",
+    "uw.c.native-fusion.r5b-city-west-trade.native.013"
+  ],
+  "candidateOnly": true,
+  "scope": "exact static structural alternative; no UV2 or authority",
+  "collision": "independent original S remains selected"
+}

@@ -1,0 +1,11 @@
+{
+  "assetId": "uw.space.fleet-r3.fleet-distant-nose",
+  "colliders": [],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/space/fleet-r3/fleet-distant-nose.support.json"
+}

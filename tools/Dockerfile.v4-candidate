@@ -1,0 +1,43 @@
+# Isolated 4.0 smoke image, NOT used by pull-deploy or town-release.
+# Build only from an immutable candidate checkout. No public listener, no real guest volume.
+FROM node:22.22.0-bookworm-slim AS authority
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund
+COPY tools/voxel-tavern/package.json tools/voxel-tavern/package-lock.json ./tools/voxel-tavern/
+RUN cd tools/voxel-tavern && npm ci --ignore-scripts --no-audit --no-fund
+COPY src/presence/ ./src/presence/
+COPY src/shared/ ./src/shared/
+COPY src/server/ ./src/server/
+COPY tools/start-j-a02-v4-slice.ts ./tools/
+COPY tools/asset-pipeline/ ./tools/asset-pipeline/
+COPY tools/voxel-tavern/town-blockout/ ./tools/voxel-tavern/town-blockout/
+COPY tools/voxel-tavern/build-grand-clocktower.mjs ./tools/voxel-tavern/
+COPY tools/fixtures/main-summit-snow-belt-survey.json ./tools/fixtures/
+COPY docs/p0-layout-draft.json ./docs/
+COPY assets-source/goal-world/ ./assets-source/goal-world/
+COPY assets-source/world-v4/legacy/ ./assets-source/world-v4/legacy/
+COPY public/models/ ./public/models/
+COPY public/images/goal-world/ ./public/images/goal-world/
+COPY public/licenses/ ./public/licenses/
+
+FROM authority AS web
+COPY v4-slice.html ./
+COPY src/client/ ./src/client/
+RUN node --input-type=module -e 'import {build} from "vite"; await build({configFile:false,publicDir:false,worker:{format:"es"},build:{target:"es2022",outDir:"dist/client",rollupOptions:{input:"v4-slice.html"}}})'
+
+FROM authority
+COPY tools/verify-v4-package.mjs ./tools/
+COPY src/client/engine/world/original-upper-cabin-visual-pins.json ./src/client/engine/world/
+COPY --from=web /app/dist/client/ ./dist/client/
+ARG TOWN_RELEASE
+RUN node -e 'if (!/^[a-f0-9]{40}$/.test(process.env.TOWN_RELEASE)) process.exit(1)'
+ENV NODE_ENV=production JA02_TAG=${TOWN_RELEASE} PRESENCE_HOST=127.0.0.1 PRESENCE_PORT=8090 \
+    PRESENCE_PERSISTENT_GUESTS=on PRESENCE_UNIFIED_DOMAINS=on PRESENCE_WAKE_FRONT_ON_START=on \
+    PRESENCE_LOCAL_WEB_DIR=/app/dist/client PRESENCE_LOCAL_ASSET_DIR=/app/assets-source/world-v4/legacy \
+    PRESENCE_GUEST_LEDGER_DIR=/tmp/uw4-qa/guests TOWN_NIGHT_BEACON_RECEIPT=/tmp/uw4-qa/guests/beacon.json \
+    TOWN_WEATHER_WARNING_RECEIPT=/tmp/uw4-qa/guests/weather.json TEST_FIREWORKS=off
+LABEL org.opencontainers.image.revision=${TOWN_RELEASE}
+USER node
+HEALTHCHECK --interval=10s --timeout=5s --start-period=120s CMD ["node","-e","fetch('http://127.0.0.1:8090/healthz').then(async r=>{if(!r.ok||await r.text()!=='v4-slice ja02 '+process.env.JA02_TAG)process.exit(1)}).catch(()=>process.exit(1))"]
+CMD ["node","--import","tsx","tools/start-j-a02-v4-slice.ts"]

@@ -1,0 +1,33 @@
+{
+  "primitivesBefore": 18,
+  "primitivesAfter": 6,
+  "triangles": 3552,
+  "bytes": 549432,
+  "sha256": "328249a09e0856d1f08221aa051dff89c4c1b45478ac3bdc09bddc33eea79737",
+  "boundsRender": [
+    [
+      8.0,
+      -0.2199999988079071,
+      -29.0
+    ],
+    [
+      28.0,
+      8.600000381469727,
+      -8.0
+    ]
+  ],
+  "scene": "guard-vault-ring",
+  "region": "arena",
+  "dependencyHash": "349167ffba5168af4e28c490f1dd4c344f2a1f646cb9a63e42cfaca48106e558",
+  "uri": "/models/world-v4/underground/hlod/guard-vault-ring/arena.glb",
+  "replaces": [
+    "uw.c.native-fusion.guard-vault-ring.shell.arena.i00",
+    "uw.c.native-fusion.guard-vault-ring.native.008",
+    "uw.c.native-fusion.guard-vault-ring.native.009",
+    "uw.c.native-fusion.guard-vault-ring.native.010",
+    "uw.c.native-fusion.guard-vault-ring.native.011"
+  ],
+  "excluded": [],
+  "collision": "original independent support unchanged; never mount as footing",
+  "candidateOnly": true
+}

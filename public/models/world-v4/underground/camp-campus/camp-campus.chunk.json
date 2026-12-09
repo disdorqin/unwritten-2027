@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.underground.camp-campus",
+  "domainId": "underground/mine",
+  "bounds": {
+    "min": [
+      -0.19,
+      -0.19,
+      -0.22
+    ],
+    "max": [
+      52.19,
+      27.19,
+      8.4
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.camp-campus.alleys",
+      "owner": "C",
+      "revision": "eff74d9b174613db",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/camp-campus/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "alleys-lod0-eff74d9b1746.glb"
+          },
+          {
+            "level": 1,
+            "uri": "alleys-lod0-eff74d9b1746.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            10.0,
+            -0.22
+          ],
+          "max": [
+            52.0,
+            20.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "alleys.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.camp-campus.ceiling",
+      "owner": "C",
+      "revision": "dd009d09d0ccfb83",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/camp-campus/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "ceiling-lod0-dd009d09d0cc.glb"
+          },
+          {
+            "level": 1,
+            "uri": "ceiling-lod0-dd009d09d0cc.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            8.0
+          ],
+          "max": [
+            52.0,
+            27.0,
+            8.4
+          ]
+        }
+      },
+      "collision": {
+        "uri": "ceiling.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.camp-campus.rear",
+      "owner": "C",
+      "revision": "4d55e0d1478f3341",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/camp-campus/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "rear-lod0-4d55e0d1478f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "rear-lod0-4d55e0d1478f.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            19.0,
+            -0.22
+          ],
+          "max": [
+            52.0,
+            27.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "rear.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.camp-campus.shell",
+      "owner": "C",
+      "revision": "cd1b5eb98793b0ca",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/camp-campus/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "shell-lod0-cd1b5eb98793.glb"
+          },
+          {
+            "level": 1,
+            "uri": "shell-lod0-cd1b5eb98793.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            -0.19,
+            -0.19,
+            0.0
+          ],
+          "max": [
+            52.19,
+            27.19,
+            8.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "shell.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.underground.camp-campus.street",
+      "owner": "C",
+      "revision": "a2d4e3e0a8953bf5",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/camp-campus/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "street-lod0-a2d4e3e0a895.glb"
+          },
+          {
+            "level": 1,
+            "uri": "street-lod1-116128402e9b.glb"
+          }
+        ],
+        "materialFamily": "uw-underground-stone-wood",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            52.0,
+            10.0,
+            3.41
+          ]
+        }
+      },
+      "collision": {
+        "uri": "street.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.underground.camp-campus.alleys.i00",
+      "assetId": "uw.c.underground.camp-campus.alleys",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.camp-campus",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.camp-campus.ceiling.i00",
+      "assetId": "uw.c.underground.camp-campus.ceiling",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.camp-campus",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.camp-campus.rear.i00",
+      "assetId": "uw.c.underground.camp-campus.rear",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.camp-campus",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.camp-campus.shell.i00",
+      "assetId": "uw.c.underground.camp-campus.shell",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.camp-campus",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.underground.camp-campus.street.i00",
+      "assetId": "uw.c.underground.camp-campus.street",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.underground.camp-campus",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

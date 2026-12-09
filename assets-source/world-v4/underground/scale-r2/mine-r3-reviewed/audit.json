@@ -1,0 +1,347 @@
+{
+  "candidateOnly": true,
+  "newCells": 3,
+  "newChunks": 3,
+  "seams": [
+    {
+      "a": "r3-mine-repair-0-0-extended",
+      "b": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "point": [
+        -96.0,
+        -37.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -97.3,
+          -37.5,
+          0
+        ],
+        [
+          -94.7,
+          -37.5,
+          0
+        ],
+        [
+          -97.3,
+          -37.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "b": "r2-mine-rest-2-0",
+      "point": [
+        -48.0,
+        -37.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -49.3,
+          -37.5,
+          0
+        ],
+        [
+          -46.7,
+          -37.5,
+          0
+        ],
+        [
+          -49.3,
+          -37.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "b": "r2-mine-gold-1-1",
+      "point": [
+        -72.0,
+        -13.5,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          -72.0,
+          -14.8,
+          0
+        ],
+        [
+          -72.0,
+          -12.2,
+          0
+        ],
+        [
+          -72.0,
+          -14.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-mine-south-rest",
+      "b": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "point": [
+        -72,
+        -61.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -72.0,
+          -62.8,
+          0
+        ],
+        [
+          -72.0,
+          -60.2,
+          0
+        ],
+        [
+          -72.0,
+          -62.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-gold-1-1",
+      "b": "r3-mine-sorting-2-1-rail-reviewed",
+      "point": [
+        -48.0,
+        10.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -49.3,
+          10.5,
+          0
+        ],
+        [
+          -46.7,
+          10.5,
+          0
+        ],
+        [
+          -49.3,
+          10.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-geology-1-2",
+      "b": "r3-mine-crystal-2-2-rail-reviewed",
+      "point": [
+        -48.0,
+        58.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -49.3,
+          58.5,
+          0
+        ],
+        [
+          -46.7,
+          58.5,
+          0
+        ],
+        [
+          -49.3,
+          58.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-rest-2-0",
+      "b": "r3-mine-sorting-2-1-rail-reviewed",
+      "point": [
+        -24.0,
+        -13.5,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          -24.0,
+          -14.8,
+          0
+        ],
+        [
+          -24.0,
+          -12.2,
+          0
+        ],
+        [
+          -24.0,
+          -14.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-mine-sorting-2-1-rail-reviewed",
+      "b": "r3-mine-crystal-2-2-rail-reviewed",
+      "point": [
+        -24.0,
+        34.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -24.0,
+          33.2,
+          0
+        ],
+        [
+          -24.0,
+          35.8,
+          0
+        ],
+        [
+          -24.0,
+          33.2,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-mine-sorting-2-1-rail-reviewed",
+      "b": "mine-m1",
+      "point": [
+        0,
+        10.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -1.3,
+          10.5,
+          0
+        ],
+        [
+          1.3,
+          10.5,
+          0
+        ],
+        [
+          -1.3,
+          10.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r3-mine-crystal-2-2-rail-reviewed",
+      "b": "crystal-hall",
+      "point": [
+        0,
+        58.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -1.3,
+          58.5,
+          0
+        ],
+        [
+          1.3,
+          58.5,
+          0
+        ],
+        [
+          -1.3,
+          58.5,
+          0
+        ]
+      ]
+    }
+  ],
+  "bounds": {
+    "min": [
+      -192.2325,
+      -109.7325,
+      -5.0
+    ],
+    "max": [
+      97.16,
+      82.7325,
+      8.4
+    ]
+  },
+  "totalCost": {
+    "uniqueResources": 378,
+    "uniqueBytes": 10938515,
+    "instances": 1696,
+    "triangleInstances": 386408,
+    "primitiveInstances": 3712
+  },
+  "cellCosts": [
+    {
+      "pack": "r3-mine-sorting-2-1-rail-reviewed",
+      "uniqueResources": 44,
+      "uniqueBytes": 4424885,
+      "instances": 126,
+      "triangleInstances": 28238,
+      "primitiveInstances": 303
+    },
+    {
+      "pack": "r3-mine-crystal-2-2-rail-reviewed",
+      "uniqueResources": 40,
+      "uniqueBytes": 4236394,
+      "instances": 94,
+      "triangleInstances": 17876,
+      "primitiveInstances": 185
+    },
+    {
+      "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "uniqueResources": 42,
+      "uniqueBytes": 4394447,
+      "instances": 111,
+      "triangleInstances": 26238,
+      "primitiveInstances": 222
+    }
+  ],
+  "scope": "real local per-cell routes and actual two-mesh seams; not runtime or full-world walk",
+  "preservedR2Seams": 10,
+  "actualNewOrChangedCells": 3,
+  "newPhysicalCells": 0,
+  "selectedNativeSupportRecords": 23
+}

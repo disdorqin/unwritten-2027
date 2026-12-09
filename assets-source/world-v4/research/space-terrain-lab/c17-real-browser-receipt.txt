@@ -1,0 +1,10 @@
+C17_REAL_BROWSER {"secureContext":true,"wasmDetached":true,"gridDetached":true,"patchHash":"83454ee59153ab14c5afa7eee2d9bd08a4005db4e613ac4fd0d18112e423c978","patchReturnedHash":"83454ee59153ab14c5afa7eee2d9bd08a4005db4e613ac4fd0d18112e423c978","siteHash":"5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102","siteReturnedHash":"5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102","canonicalMetrics":{"regeneratedHash":"d44482594550841d31cb6cbcc95c55f2b3229693ae771e1918fefc24d4758221","canonicalPacketConsumed":true,"canonicalMaxPositionDeltaM":5.820766091346741e-11,"canonicalMaxNormalDelta":0,"edgeGap":0.00006609046235252626,"nativeNeighborGap":0.0003146209127682203,"minWidth":525.0748267299305,"maxResidual":80.16212346375687,"maxSlopeDegrees":51.30014317596639,"minTriangleAreaM2":0.005694470895705987,"vertices":30720,"triangles":57600,"bytes":1082904,"nativePatches":160,"retainedConstructionPatches":0},"canonicalDetached":true,"hitKind":"chart","staleDenied":true,"released":true,"lateDenied":true,"browser":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"}
+✔ real Chromium Web Worker consumes canonical patch and one authored site (7543.9462ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8453.205

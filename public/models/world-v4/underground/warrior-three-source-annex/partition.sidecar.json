@@ -1,0 +1,186 @@
+{
+  "placement": "unplaced; local coordinates only; legacy anchor reconciliation required",
+  "candidateOnly": true,
+  "compileKey": "17bc37eee466bcd1b867a04884a3355cac1513365c31032816c4d47133a5b7d1",
+  "rooms": [
+    {
+      "id": "annex-street",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          40,
+          24,
+          17.5
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "annex-street",
+      "b": "house-220",
+      "point": [
+        10.573921827984867,
+        6.0,
+        0.0
+      ],
+      "width": 0.85,
+      "height": 2.2,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    },
+    {
+      "a": "annex-street",
+      "b": "house-246",
+      "point": [
+        29.402310713568074,
+        6.0,
+        0.0
+      ],
+      "width": 0.85,
+      "height": 2.2,
+      "kind": "dynamicDoor",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "entry": [
+      0.7,
+      3,
+      0
+    ],
+    "return": [
+      0.7,
+      3,
+      0
+    ]
+  },
+  "visualSupportSeparated": true,
+  "authority": "not mounted",
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "stats": [
+    {
+      "region": "annex-rock",
+      "lod0": {
+        "bytes": 7520,
+        "triangles": 60,
+        "materials": 1,
+        "sha256": "4eeec11eb863e376f9a157d410407bd6d35fdd542f20b3a62905f6d0336d7fcd"
+      },
+      "lod1": {
+        "bytes": 7520,
+        "triangles": 60,
+        "materials": 1,
+        "sha256": "4eeec11eb863e376f9a157d410407bd6d35fdd542f20b3a62905f6d0336d7fcd"
+      }
+    },
+    {
+      "region": "annex-roof",
+      "lod0": {
+        "bytes": 13524,
+        "triangles": 120,
+        "materials": 1,
+        "sha256": "ef5aef20c0bfcfe3b80167c7d19aa7a13b2a2489d6fd921709f2707f27e8514d"
+      },
+      "lod1": {
+        "bytes": 13524,
+        "triangles": 120,
+        "materials": 1,
+        "sha256": "ef5aef20c0bfcfe3b80167c7d19aa7a13b2a2489d6fd921709f2707f27e8514d"
+      }
+    },
+    {
+      "region": "annex-street",
+      "lod0": {
+        "bytes": 36076,
+        "triangles": 324,
+        "materials": 3,
+        "sha256": "ab31695d70c3ece9d8051cbacd062cb6a2d6ddfab9952778a5c16bb1b399a096"
+      },
+      "lod1": {
+        "bytes": 31384,
+        "triangles": 288,
+        "materials": 2,
+        "sha256": "d092184c328f51963a445600816265e091199628fa64b7629053d0f3af26d829"
+      }
+    },
+    {
+      "region": "thresholds",
+      "lod0": {
+        "bytes": 3948,
+        "triangles": 24,
+        "materials": 1,
+        "sha256": "31161fa3a2cd52c1bab374661a9dad3fe38eac2ba6e07b96b7e40ff055f2628b"
+      },
+      "lod1": {
+        "bytes": 3948,
+        "triangles": 24,
+        "materials": 1,
+        "sha256": "31161fa3a2cd52c1bab374661a9dad3fe38eac2ba6e07b96b7e40ff055f2628b"
+      }
+    }
+  ],
+  "routeSamples": 854,
+  "textureFiles": {
+    "rock": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "stone": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "floor": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "wood": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "beam": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "iron": {
+      "uri": "../shared/grain-b0948c7f1ecf.png",
+      "sha256": "b0948c7f1ecfa51b21a55e6f087f4e5f29edbfec2241510ee7a43158a61da916",
+      "bytes": 3488
+    },
+    "cloth": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "plaster": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "water": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "crystal": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    }
+  },
+  "extra": {
+    "sharedDonorCommit": "347130b692850a2eddbf96604f6b12193d0b8faf",
+    "sharedAssembly": "cross-branch-assembly.json",
+    "authority": "unmounted; city east access seam needs G2 placement approval"
+  },
+  "lighting": "offline vertex ambient + distance-weighted lantern tint; no UV2 lightmap yet"
+}

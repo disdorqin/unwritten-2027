@@ -1,0 +1,71 @@
+{
+  "builds": [
+    "run-e247f167496a4e6ca7c1146dee5bed0a",
+    "run-9b1b5319b5174b1d8f2d0b3698e7b0f3"
+  ],
+  "rebuild": "run-02c3f1bbf2ba437c9f73cedc2c1c7bcf",
+  "runtime": "run-09b92d6ddd8941bbba165a8df6f5252b",
+  "renderer": "SwiftShader WebGL2",
+  "testsPassed": 5,
+  "groups": [
+    {
+      "group": "river",
+      "supportSha256": "43ed33d498e399db645163392457dae9c17d8e442da57844b23f59f19257d4d7",
+      "selected": 18,
+      "removedInstances": 18,
+      "floorTriangles": 40,
+      "frames": 542,
+      "metres": 54,
+      "samples": 273,
+      "maxHeightErrorM": 0.019999995827674866
+    },
+    {
+      "group": "city",
+      "supportSha256": "e62adc45e273d4ebff91da7570dc24467f6ffe2c28c72fcbb82481b470b0b525",
+      "selected": 7,
+      "removedInstances": 6,
+      "retainedWholeBaseWitness": true,
+      "floorTriangles": 8,
+      "frames": 2006,
+      "metres": 200.3,
+      "samples": 1006,
+      "maxHeightErrorM": 0.0009999871253967285
+    },
+    {
+      "group": "palace",
+      "supportSha256": "1c1ebbc3862c2ca5817b720316a7e3d6db6fab8f37bc542959573727009d9a2a",
+      "selected": 26,
+      "removedInstances": 26,
+      "floorTriangles": 56,
+      "frames": 430,
+      "metres": 42.7,
+      "samples": 217,
+      "maxHeightErrorM": 1.639131141928374e-8
+    }
+  ],
+  "combinedIncludingMine": {
+    "groups": 4,
+    "frames": 3334,
+    "metres": 332.38236870098285,
+    "samples": 1677,
+    "supported": 1677,
+    "blocked": 0,
+    "closedWallBlocked": true,
+    "openWallClear": true,
+    "sourceFootReady": true,
+    "restored": true,
+    "after": 0
+  },
+  "failures": [
+    "run-509ccc9334844131b0a8644438454474 river actual deck top -0.02 was not captured, gravel decoration falsely treated as solid; city null selector was retained base slab, not approved wall",
+    "run-dd2d04e3a4444a4584dcea7cae47614 city one exact rotated shared edge missed by point-in-polygon"
+  ],
+  "fixes": [
+    "river actual source deck top and original non-solid gravel preserved, no new floor",
+    "city original full base slab retained, 6 exact wall instances only",
+    "point-in-polygon includes numerical equality of shared edge within 1nm, 10um outside remains rejected"
+  ],
+  "scope": "All four original-side and new-side scoped actual V/S closed-open-closed reviews. Not an atomic production cutover or full old domain owner replacement. Candidate encoded-byte budget in browser rows excludes separately loaded old review V. No player permission. No hardware GPU claim.",
+  "scratch_removed": true,
+  "authority": "none"
+}

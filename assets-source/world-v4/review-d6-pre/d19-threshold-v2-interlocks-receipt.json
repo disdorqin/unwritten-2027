@@ -1,0 +1,67 @@
+{
+  "schema": "uw.d19.threshold-v2-interlocks.v1",
+  "sourceD": "7ac58add6a50211c85b1914e39fd0ba4d57eac4c",
+  "positive": 12,
+  "denied": 385,
+  "sourceProofDigest": "c24fa13522345544f4838fcc73820cf7f6efd640b4deca2d85354f343906455d",
+  "sourceFiles": [
+    [
+      "assets-source/world-v4/review-d6-pre/d12-d19-variant-ab-compiler-receipt.json",
+      "32b8188e467532d21d76d376da5b5ceb7e839a6cc8544c8d2917dfa47225517e"
+    ],
+    [
+      "assets-source/world-v4/review-d6-pre/d19-expedition-berth-route-receipt.json",
+      "21702f2bfeecbd635561d42f9ad38bca468b0879e990a1950e59b3c4cb012872"
+    ],
+    [
+      "assets-source/world-v4/review-d6-pre/d19-station-transit-envelope-receipt.json",
+      "a16ff2aafe19d059518618122d84521b9e5cba7be9331259dcc9c2545f84f74e"
+    ],
+    [
+      "assets-source/world-v4/review-d6-pre/d19-stowed-hull-corridors-receipt.json",
+      "df0bef8b2ed55c9a727b58eabd3f68b54e30368787b609bfaa7c9fbc21919d97"
+    ],
+    [
+      "assets-source/world-v4/review-d6-pre/d19-threshold-v2-berth-voyage-receipt.json",
+      "2953f82c938df8dacbbd72f7e7636ede2a7ca7d243e17cdb7c2c9f7702e9051a"
+    ],
+    [
+      "assets-source/world-v4/review-d6-pre/d19-threshold-v2-hull-envelope-receipt.json",
+      "e1ebee2cb8a5c4aa43e46dcb790bed424bed0ca6ee3bd90b8ab1eb8910f30961"
+    ],
+    [
+      "assets-source/world-v4/review-d6-pre/d19-x01-contact-motion-receipt.json",
+      "5079a310532df47b74561872fc5c46b55b2c900ba80efe0b997bca408baeff84"
+    ],
+    [
+      "assets-source/world-v4/review-d6-pre/d19-x01-contact-supplement.json",
+      "78a6b92337539ecb96c75685abbfcbc2b000e171771571f243e603d22cde613c"
+    ],
+    [
+      "assets-source/world-v4/review-d6-pre/d19-x01-threshold-v2-controller-receipt.json",
+      "4ef655451365468553e8f4db6921411e4c20a13d82de50904d036bf2295a6bbc"
+    ],
+    [
+      "assets-source/world-v4/review-d6-pre/d19-x01-threshold-v2-feet.json",
+      "96ef8fa21041f8056daa1c4518988c15fb1bed07e6baa8c0d59d85895834ed81"
+    ],
+    [
+      "assets-source/world-v4/review-d6-pre/d19-x01-threshold-v2-geometry-receipt.json",
+      "d8ec4edac7c8a051054f297fc2586d02d4721e3686e1998c29262768b088a2e9"
+    ],
+    [
+      "assets-source/world-v4/space/d19-threshold-v2/variant.json",
+      "6c84a6103010262630bff663f2aeb293c9491010521ba61fd2b829615be1fb1f"
+    ]
+  ],
+  "actualFeet": true,
+  "graphRevision": "d19-real-berth-x01-threshold-v2",
+  "sourceAndSelectionSeparate": true,
+  "allStancesBound": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "liveHost": false,
+  "requiresAuthority": true,
+  "strictTypecheck": true,
+  "relatedRegressionPassed": 4
+}

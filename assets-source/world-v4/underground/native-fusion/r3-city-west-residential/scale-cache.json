@@ -1,0 +1,26 @@
+{
+  "key": "aad30fef721fba997a1856e00974b88f74a5d398537c4b82c92c0a103e996b05",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/ceiling-lod0-fe7d05f2044d.glb": "fe7d05f2044d650e0c6434c071544f7bf2dbee6ead3262000c87fc0688b6b95c",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/ceiling.collider.json": "63548cf72627c4bdc736769b22ec131055f776d164d02689e539e56a09da6988",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/floor-lod0-4310ebf5f649.glb": "4310ebf5f649c7faab728e7e741cd7fc3fcf9b091fb05ca30f734442e42bfba8",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/floor.collider.json": "4eb2aec17c2af7be660aa138d631a6c4fff8c9742e91f440a1f2f4205f4dfa70",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/lamps-lod0-7e2eb699341c.glb": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/lamps-lod1-12e83a6055ca.glb": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/lamps.collider.json": "b6033dc6849f9e2468e011700ff1a2118d748a4debc3b2264247db59da21c47c",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/market-furniture-lod0-ccc6f12e7615.glb": "ccc6f12e7615325bd8913fec15a21c1503fde5334826ef040b137f0f5ec179dc",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/market-furniture.collider.json": "0f29f22c1522fb7108689d371bb86d0ad6fc7f0c05bea4f4fd4040a503c0f607",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/wall-E-lod0-3f42f27d0eaf.glb": "3f42f27d0eaf613e52cfd295df37dd8877e5ff7cb64e61bb37840d7bc9349b34",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/wall-E.collider.json": "ffc7d12a4bffa7bc66e5e75176803a34098f2aeac97f2e30c82c6a746d607365",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/wall-N-lod0-0d694748b169.glb": "0d694748b169950499bcfafe80e18a421c8f589eca6db3039f2712bad6cd708d",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/wall-N.collider.json": "3f8db665d4de0a677f4a8a4e77b2324475c12b2f9084b5c18be81e4b9a509eda",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/wall-S-lod0-31ac120f34b3.glb": "31ac120f34b331971af2e3e93fa955c7c763cd4e28ade8aef4bc72dde9b939f1",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/wall-S.collider.json": "f0989560adbd51535d048e1a39932c62fa1467445187a616d5870dabb2273460",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/wall-W-lod0-e0b3bd06b87e.glb": "e0b3bd06b87ecf1e8f6a38a128895ad19b3ed08d9170a9c2f800fb49e00e835a",
+    "public/models/world-v4/underground/native-fusion/r3-city-west-residential/wall-W.collider.json": "fff54b28044fd6ceccb942c61e64b7674dab5aa7e1c3b18b5ace8aa0f4888846",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json": "56d1473a09909fb59844d0538e9bc4f8f0e4c4ba0e1449c365e6691742b7030f",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json": "008a476b224c79973064cc08c64916b0361a65f0d647f8c19871a18bd42c1959"
+  }
+}

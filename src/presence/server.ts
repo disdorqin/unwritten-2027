@@ -15,6 +15,8 @@ import {
   fireworksCooldownMs, fireworksShowMs, fireworksSiteRangeMetres, isFireworksSeed, isFireworksTheme, publicFireworksStand, type FireworksTheme,
 } from './firework-sites.js';
 import { createPresenceEgress } from './egress.js';
+import {candidateMotionCapability,candidateNearLimit,candidateNearRadius,writeCandidateFoot,writeCandidateNear} from './candidate-motion-wire.js';
+import { shouldPublishSnapshot, type SnapshotPublication } from './snapshot-publication.js';
 import { createUndergroundWaterState, type UndergroundWaterState } from './underground-water-state.js';
 import type { AcceptedUndergroundWaterSnapshot } from '../shared/town-c-water-snapshot-port.js';
 import { createIceThroneAuthority } from './ice-throne-authority.js';
@@ -30,16 +32,19 @@ import { createIcePalaceFragment } from './ice-palace-fragment.js';
 import type {
   Za36CableRepairEvent, Za36CableRepairLine,
 } from '../shared/za36-cable-repair.js';
-import { isCableRideLanding, isCableRideRequest, isCableRideSnapshot,
+import { isCableCarView, type CableCarView, type MountedRidePose, isCableRideLanding, isCableRideRequest, isCableRideSnapshot,
   type CableRideAction, type CableRideLanding, type CableRideLine, type CableRideSnapshot } from '../shared/cable-ride.js';
 import { createCableRideStore } from './cable-ride-store.js';
 import type {AnonymousGuestLedger,GuestCheckpoint} from './anonymous-guest-ledger.js';
 import type {MountedFlightFactory,MountedFlightContext} from './mounted-flight-port.js';
+import {parseSpaceMissionIntent,type MountedSpaceMissionRuntime,type SpaceMissionContact} from './mounted-space-mission.js';
 import type {MountedGoalBTransportFactory,MountedGoalBTransport,GoalBContact} from './mounted-goal-b-transport-port.js';
 import type {SkyWingRecord} from '../shared/goal-b-sky-wing-wire.js';
 import {validGoalBFlightIntent} from '../shared/goal-b-flight-wire.js';
 import type {MountedRepairRequest,MountedGuestMotion} from './mounted-cable-policy.js';
 import type {MountedUndergroundRuntime,UndergroundContext} from './underground-interlayer-transport.js';
+import {parseUndergroundDepartureOffer,sameUndergroundDeparture,matchesUndergroundDepartureIntent,type UndergroundDepartureOffer} from '../shared/underground-protected-wire.js';
+import {projectUndergroundTrip,projectReturnCabin} from './underground-trip-presentation.js';
 import {parseMineGameplayIntent,parseForgeIntent,parseMaterialStockIntent,parseVaultNavigationIntent} from '../shared/underground-gameplay-protocol.js';
 import { isSummitPassportAction } from '../shared/summit-passport.js';
 import {summitWingPickupAvailability} from '../shared/summit-wing-pickup.js';
@@ -124,6 +129,8 @@ type Options = {
   depth?: number;
   height?: number;
   tiers?: readonly PresenceTier[];
+  /** Explicit candidate-only opt-in; legacy WS and POLL remain byte-compatible. */
+  candidateMotion?:boolean;
   now?: () => number;
   wallNow?: () => number;
   townNight?: PresenceTownNightOptions;
@@ -142,7 +149,11 @@ type Options = {
     contactsForDomain(domain:string):readonly {principalId:string;domainId:string;foot:NonNullable<GuestCheckpoint['foot']>}[];
   }>;
   mountedGoalBTransport?:MountedGoalBTransportFactory;
-  resolveCableRidePose?: (ride:CableRideSnapshot)=>CableRideLanding|undefined;
+  /** Optional exact D19/D22 mounted source port. Absent in the old world. */
+  mountedSpaceMission?:MountedSpaceMissionRuntime;
+  readCableStationScene?:import('./mounted-cable-policy.js').ReadCableStationScene;
+  readCableDockOffer?:import('./mounted-cable-policy.js').ReadCableDockOffer;
+  resolveCableRidePose?: (ride:CableRideSnapshot)=>MountedRidePose|undefined;
   authorizeMountedCableRepair?: (request:MountedRepairRequest)=>boolean;
   mountedGuestMotion?:MountedGuestMotion;
   /** Opt-in relaxed locomotion for a cooperative visitor build. */
@@ -229,6 +240,11 @@ function requestPath(url: string | undefined) {
 }
 
 type Peer = {
+  cableScene?:boolean;
+  stationView?:{next:number;seq:number;last:string;refresh:number};
+  cableDockHints?:boolean;
+  cableHintNext?:number;
+  cableHintSent?:{value:import('../shared/cable-ride.js').CableDockOffer;time:number};
   transport: 'ws' | 'poll';
   socket?: WebSocket;
   /** 轮询通道的待发队列（WS 通道为空）；快照帧只保留最新一帧。 */
@@ -254,6 +270,7 @@ type Peer = {
   guestCorrectionAt?:number;
   guestCheckpointAt?:number;
   undergroundSequence?:number;
+  undergroundDepartureAck?:{sequence:number;domainRevision:number;accepted:boolean};
   undergroundVersion?:number;
   undergroundSnapshotAt?:number;
   name?: string;
@@ -262,6 +279,7 @@ type Peer = {
   passportProfileKey?: string;
   version: number;
   visible: { id: number; version: number }[];
+  candidateMotion?:boolean;
   joinTimer?: ReturnType<typeof setTimeout>;
   alive: boolean;
   tokens: number;
@@ -611,6 +629,10 @@ export async function createPresenceServer(options: Options = {}) {
   let tierIndex = 0;
   let egressBytesPerSecond = 0;
   let lastTick = now();
+  let lastNearTick=lastTick;
+  const nearVersions=new WeakMap<Peer,Map<number,number>>();
+  const nearInterest=new WeakMap<Peer,{domain:string;revision:number;ids:Set<number>}>();
+  let candidateFootFrames=0,candidateNearFrames=0,candidateNearRecords=0;
   let closing = false;
   let stop: Promise<void> | undefined;
   const flightOptions=options.mountedFlight,flightLedger=options.anonymousGuest;
@@ -716,7 +738,7 @@ export async function createPresenceServer(options: Options = {}) {
   function tickGoalB(time:number){
     if(!mountedGoalB||goalBTickBusy||time-lastGoalBTick<100)return;
     lastGoalBTick=time;goalBTickBusy=true;
-    const active=[...peers.values()].filter(p=>p.guestPrincipal&&['sky','weiyang-hub'].includes(p.worldDomain));
+    const active=[...peers.values()].filter(p=>p.guestPrincipal&&!spaceBlocks(p)&&['sky','weiyang-hub'].includes(p.worldDomain));
     for(const p of active)if(goalBBlocked(p))p.recordAt=time;
     void mountedGoalB.tick(active.flatMap(p=>p.guestPrincipal&&!goalBFault.has(p)?[p.guestPrincipal]:[]))
       .then(()=>{for(const p of active)if(peers.get(p.id)===p)publishGoalB(p);})
@@ -729,6 +751,7 @@ export async function createPresenceServer(options: Options = {}) {
     }catch{return true;}
   }
   function flightAllowsTransfer(p:Peer,target:string){
+    if(spaceBlocks(p))return false;
     if(goalBBlocked(p)){
       if(!p.guestPrincipal||goalBFault.has(p)||goalBBusy.has(p)||!mountedGoalB?.allowsTransfer(p.guestPrincipal,target))return false;
     }
@@ -757,11 +780,73 @@ export async function createPresenceServer(options: Options = {}) {
     if(!mountedFlight||time-lastFlightTick<100)return;
     lastFlightTick=time;
     for(const p of peers.values()){
-      if(!p.guestPrincipal||!flightBlocks(p)||flightBusy.has(p))continue;
+      if(!p.guestPrincipal||spaceBlocks(p)||!flightBlocks(p)||flightBusy.has(p))continue;
       const id=p.guestPrincipal;
       if(mountedFlight.awaitingSky(id)){p.recordAt=time;continue;}
       flightBusy.add(p);p.recordAt=time;
       void mountedFlight.tick(id).catch(()=>false).finally(()=>{flightBusy.delete(p);});
+    }
+  }
+
+  // Existing Node timer is the sole scheduler. The mounted source supplies
+  // accepted state and atomic commits; no client position/tick starts a mission.
+  const spaceRuntime=options.mountedSpaceMission;
+  const spaceFault=new WeakSet<Peer>(),spaceVersions=new WeakMap<Peer,number>();
+  function spaceContext(p:Peer):SpaceMissionContact|undefined{
+    if(!spaceRuntime||!p.name||!p.guestPrincipal||options.anonymousGuest?.principal(p.guestPrincipal,p)!==p.guestPrincipal)return;
+    const time=now();
+    return {principalId:p.guestPrincipal,domainId:p.worldDomain,domainRevision:p.worldRevision,connected:true,
+      fresh:!p.guestAir&&!pendingPresentation(p)&&p.recordAt!==undefined&&time>=p.recordAt&&time-p.recordAt<=cableRidePoseMaxAgeMs};
+  }
+  function spaceBlocks(p:Peer){
+    const c=spaceContext(p);if(!c)return false;
+    try{return spaceFault.has(p)||spaceRuntime!.blocksMotion(c);}catch{spaceFault.add(p);return true;}
+  }
+  function spaceConflicts(p:Peer){
+    if(flightBlocks(p)||goalBBlocked(p)||cableRideStore.get(String(p.id))||p.guestCheckpoint?.ride)return true;
+    if(!(p.worldDomain==='west'||p.worldDomain.startsWith('underground/'))||!options.undergroundRuntime)return false;
+    try{const c=authenticatedContact(p,true);return !c||options.undergroundRuntime.blocksMotion(c);}catch{return true;}
+  }
+  function publishSpaceMission(p:Peer,c:SpaceMissionContact){
+    if(spaceFault.has(p))return;
+    try{
+      const state=spaceRuntime!.snapshot(c);if(!state)return;
+      const version=(spaceVersions.get(p)??0)+1;
+      const payload=JSON.stringify({type:'event',kind:'space-mission-runtime',version,state});
+      if(Buffer.byteLength(payload)>64*1024)throw Error('space snapshot too large');
+      // Only superseding mission snapshots may coalesce. Do not discard
+      // reliable gameplay/transfer events or another session's frames.
+      if(p.transport==='poll'){
+        const prefix='{"type":"event","kind":"space-mission-runtime",';
+        const i=p.outbox.findIndex(f=>f.t==='text'&&f.d.startsWith(prefix));
+        if(i>=0){const [old]=p.outbox.splice(i,1);if(old?.t==='text')p.outboxBytes-=Buffer.byteLength(old.d);}
+      }
+      if(send(p,payload))spaceVersions.set(p,version);
+    }catch{spaceFault.add(p);}
+  }
+  function receiveSpaceMissionAction(p:Peer,m:Record<string,unknown>){
+    const c=spaceContext(p),intent=parseSpaceMissionIntent(m.intent);
+    if(!c||!intent||m.domainRevision!==c.domainRevision||!spaceBlocks(p)||spaceFault.has(p)||!c.fresh||
+       spaceConflicts(p)||!allowEvent(p,now()))return;
+    try{if(spaceRuntime!.action(c,intent,now()))publishSpaceMission(p,c);}catch{spaceFault.add(p);}
+  }
+  let lastSpaceTick=now(),spaceFrame=0;
+  function tickSpaceMissions(time:number){
+    if(!spaceRuntime||time-lastSpaceTick<50)return;
+    lastSpaceTick+=50;
+    if(time-lastSpaceTick>=50)lastSpaceTick=time;
+    const publish=++spaceFrame%2===0;
+    for(const p of peers.values()){
+      if(!spaceBlocks(p)||spaceFault.has(p))continue;
+      const c=spaceContext(p);if(!c)continue;
+      // No overlapping legacy transport owner. A source inconsistency locks
+      // movement and requires recovery; it must not advance two reducers.
+      if(spaceConflicts(p)){spaceFault.add(p);continue;}
+      try{
+        p.recordAt=time;
+        spaceRuntime.tick(c,time);
+        if(publish)publishSpaceMission(p,c);
+      }catch{spaceFault.add(p);try{spaceRuntime.disconnect(c.principalId);}catch{/* isolate faulty source */}}
     }
   }
 
@@ -948,7 +1033,7 @@ export async function createPresenceServer(options: Options = {}) {
         return;
       }
     }
-    let body: { name?: unknown; state?: unknown; events?: unknown; presenceFrame?:unknown; passportCredential?:unknown; resumeToken?:unknown };
+    let body: { name?: unknown; cableScene?:unknown; cableDockHints?:unknown; state?: unknown; events?: unknown; presenceFrame?:unknown; passportCredential?:unknown; resumeToken?:unknown };
     try { body = JSON.parse(await readBody(req) || '{}') as typeof body; }
     catch {
       if (route.action === 'join') connLog('poll', '-', 'attempt', 'body');
@@ -971,7 +1056,7 @@ export async function createPresenceServer(options: Options = {}) {
       connLog('poll', '-', 'attempt', 'accepted');
       const peer = createPeer('poll', undefined, route.domainId,req);
       connLog('poll', peer.id, 'session', 'ok');
-      receiveText(peer, Buffer.from(JSON.stringify({ type: 'join', name: body.name, presenceFrame:body.presenceFrame,
+      receiveText(peer, Buffer.from(JSON.stringify({ type: 'join', name: body.name,cableScene:body.cableScene, cableDockHints:body.cableDockHints, presenceFrame:body.presenceFrame,
         passportCredential:body.passportCredential, resumeToken:body.resumeToken }), 'utf8'));
       if (!peer.name || !peers.has(peer.id)) { reply(400, { error: 'name' }); return; }
       const session = randomBytes(16).toString('hex');
@@ -1509,6 +1594,7 @@ export async function createPresenceServer(options: Options = {}) {
     checkpointGuestWalk(peer,true);
     if(peer.guestPrincipal){
       mountedGoalB?.disconnect(peer.guestPrincipal);mountedFlight?.disconnect(peer.guestPrincipal);
+      try{spaceRuntime?.disconnect(peer.guestPrincipal);}catch{/* preserve identity cleanup */}
       try{if(peer.name&&options.anonymousGuest?.principal(peer.guestPrincipal,peer)===peer.guestPrincipal)options.undergroundRuntime?.disconnect?.(peer.guestPrincipal);}catch{/* preserve transport cleanup */}
       options.anonymousGuest?.release(peer.guestPrincipal,peer);
     }
@@ -1669,6 +1755,7 @@ export async function createPresenceServer(options: Options = {}) {
     }catch{send(peer,JSON.stringify({type:'world-domain-transfer-result',requestId,kind:'rejected',reason:'unavailable'}));return;}
     const requestKey = String(peer.id);
     let reply: Readonly<Record<string, unknown>>;
+    let committedRoster = false;
     try {
       reply = await transferReplies.run(requestKey, requestId, `domain-transfer:${targetDomain}`, async () => {
         const domain = worldDomains.get(targetDomain);
@@ -1713,8 +1800,17 @@ export async function createPresenceServer(options: Options = {}) {
         const rollbackPrepared = async () => {
           try { await decision.rollback?.(); } catch { /* source remains authoritative even if cleanup fails */ }
         };
+        // Preparation can yield while a protected underground journey is
+        // acquired without changing the accepted pedestrian record. Recheck
+        // the original owner's current transfer permission before committing.
+        let undergroundStillAllows=true;
+        if(underground&&options.undergroundRuntime){
+          try{const c=undergroundContext(peer);undergroundStillAllows=!!c&&options.undergroundRuntime.allowsTransfer(c,targetDomain);}
+          catch{undergroundStillAllows=false;}
+        }
         if (peers.get(peer.id)!==peer || peer.worldDomain !== sourceDomain || peer.worldRevision !== sourceRevision ||
-            peer.record !== accepted || cableRideStore.get(String(peer.id))||!flightAllowsTransfer(peer,targetDomain)) {
+            peer.record !== accepted || peer.guestAir || pendingPresentation(peer) || !undergroundStillAllows ||
+            cableRideStore.get(String(peer.id))||!flightAllowsTransfer(peer,targetDomain)) {
           await rollbackPrepared();
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'conflict' };
         }
@@ -1752,6 +1848,7 @@ export async function createPresenceServer(options: Options = {}) {
         syncWorldResumeTicket(peer);
         peer.version++;
         peer.visible = [];
+        committedRoster = true;
         for (const recipient of peers.values()) {
           if (recipient !== peer && recipient.name && recipient.worldDomain === targetDomain) {
             send(recipient, JSON.stringify({ type: 'join', id: peer.id, name: peer.name }));
@@ -1771,7 +1868,20 @@ export async function createPresenceServer(options: Options = {}) {
       // Publish after the domain-result frame, never before the client
       // installs the new accepted revision. Reconcile the durable well
       // arrival here so the first inventory view is immediately usable.
-      if(reply.kind==='accepted')refreshUnderground(peer,true);
+      if(reply.kind==='accepted'){
+        // The moving visitor needs the destination roster as well as the
+        // destination peers needing its join. Order after accepted so the
+        // client never decodes a destination snapshot in its source frame.
+        // Do not repeat roster changes on idempotent request replay.
+        if (committedRoster && sourceDomain !== peer.worldDomain) {
+          for (const other of peers.values()) {
+            if (other === peer || !other.name) continue;
+            if (other.worldDomain === sourceDomain) send(peer, JSON.stringify({ type: 'leave', id: other.id }));
+            if (other.worldDomain === peer.worldDomain) send(peer, JSON.stringify({ type: 'join', id: other.id, name: other.name, pose: other.pose, ...(other.id === crownOwner ? { crowned: true } : {}) }));
+          }
+        }
+        refreshUnderground(peer,true);
+      }
     }
   }
 
@@ -1787,19 +1897,29 @@ export async function createPresenceServer(options: Options = {}) {
     return {principalId:peer.guestPrincipal,domainId:peer.worldDomain,domainRevision:peer.worldRevision,
       foot:{...foot,yaw:r.yaw*Math.PI*2/65536},now:wallNow()};
   }
-  const zodiacPublishedAt=new WeakMap<Peer,number>();
+  const zodiacCheckedAt=new WeakMap<Peer,number>();
+  const zodiacPublished=new WeakMap<Peer,SnapshotPublication>();
+  // The legacy client expires snapshots at 3500ms. At tier 2 (400ms
+  // ticks), 2000ms + at most one 1000ms check cycle + POLL latency
+  // ordinarily fits that lease; changed payloads retain the old cadence.
+  const zodiacHeartbeatMs=2000;
   function zodiacContact(peer:Peer){
     const context=authenticatedContact(peer);if(!context)return;
     const blocked=options.undergroundRuntime?.blocksMotion(context)===true;
     const life=options.undergroundRuntime?.snapshot(context).survival as {down?:unknown;spawn?:unknown}|undefined;
     const time=now(),fresh=peer.recordAt!==undefined&&time>=peer.recordAt&&time-peer.recordAt<=cableRidePoseMaxAgeMs;
-    return {peerId:peer.id,context,available:fresh&&!blocked&&!flightBlocks(peer)&&!goalBBlocked(peer)&&!cableRideStore.get(String(peer.id)),down:!!(life?.down||life?.spawn)};
+    return {peerId:peer.id,context,available:fresh&&!blocked&&!spaceBlocks(peer)&&!flightBlocks(peer)&&!goalBBlocked(peer)&&!cableRideStore.get(String(peer.id)),down:!!(life?.down||life?.spawn),motionVersion:peer.version};
   }
   function publishZodiac(peer:Peer,force=false){
     if(!options.mountedZodiac)return;
-    const time=now();if(!force&&time-(zodiacPublishedAt.get(peer)??-Infinity)<1000)return;
+    const time=now(),lastCheck=zodiacCheckedAt.get(peer);
+    if(!force&&lastCheck!==undefined&&time>=lastCheck&&time-lastCheck<1000)return;
     const c=zodiacContact(peer);if(!c)return;
-    zodiacPublishedAt.set(peer,time);send(peer,JSON.stringify({type:'event',kind:'zodiac-star-runtime',state:options.mountedZodiac.snapshot(c)}));
+    zodiacCheckedAt.set(peer,time);
+    const payload=JSON.stringify({type:'event',kind:'zodiac-star-runtime',state:options.mountedZodiac.snapshot(c)});
+    if(!shouldPublishSnapshot(zodiacPublished.get(peer),payload,time,zodiacHeartbeatMs,force))return;
+    if(send(peer,payload))zodiacPublished.set(peer,{at:time,payload});
+    else zodiacCheckedAt.delete(peer); // Backpressure must not acknowledge a lost state.
   }
   function receiveZodiacAction(peer:Peer,message:Record<string,unknown>){
     if(!options.mountedZodiac||!allowEvent(peer,now())||message.domainRevision!==peer.worldRevision||peer.recordAt===undefined||now()<peer.recordAt||now()-peer.recordAt>cableRidePoseMaxAgeMs)return;
@@ -1818,8 +1938,17 @@ export async function createPresenceServer(options: Options = {}) {
         peer.undergroundSnapshotAt=time;
         if(options.anonymousGuest?.principal(c.principalId,peer)){
           const state=runtime.snapshot(c);
+          const arrival=riding?runtime.protectedArrival?.(c):undefined;
+          const target=arrival&&worldDomains.get(arrival.targetDomain);
+          const protectedMotion={locked:riding,arrival:arrival&&target&&worldFootToPresenceLocal(target,arrival.foot)&&runtime.allowsTransfer(c,arrival.targetDomain)?arrival:null};
+          // Predictions only, based on the same mounted server geometry. Never
+          // derive a departure from presentation feet or from a client target.
+          const departures=riding?[]:(runtime.protectedDepartures?.(c)??[]).filter(a=>{
+            const d=worldDomains.get(a.targetDomain);return !!d&&!!worldFootToPresenceLocal(d,a.foot);
+          }).map(a=>({...a,sourceFoot:c.foot}));
+          const departureAck=peer.undergroundDepartureAck?.domainRevision===c.domainRevision?peer.undergroundDepartureAck:undefined;
           send(peer,JSON.stringify({type:'event',kind:'underground-runtime',state:{...state,domainId:c.domainId,
-           domainRevision:c.domainRevision,playerId:c.principalId,version:peer.undergroundVersion=(peer.undergroundVersion??0)+1}}));
+           domainRevision:c.domainRevision,playerId:c.principalId,protectedMotion,protectedTrip:projectUndergroundTrip(c,state,riding,protectedMotion.arrival),returnCabin:projectReturnCabin(c,state),departures,departureAck,version:peer.undergroundVersion=(peer.undergroundVersion??0)+1}}));
         }
       }
       return riding;
@@ -1848,11 +1977,31 @@ export async function createPresenceServer(options: Options = {}) {
       // domain commit. Only the transport's own arrival/retry may proceed;
       // a fresh client pose must not authorize inventory or interaction work.
       if(runtime.blocksMotion(c)&&intent.action!=='lift'&&intent.action!=='first-shaft'&&intent.action!=='ferry')return;
+      // The optional v4 preflight echo is only a constraint, never permission.
+      // Recompute the current original port offer before allocating a trip;
+      // in particular a call must not turn into boarding after a dock race.
+      let prepared:UndergroundDepartureOffer|undefined;
+      if(message.expectedDeparture!==undefined){
+        const validFoot=(domainId:string,p:{east:number;north:number;height:number})=>{
+          const d=worldDomains.get(domainId);return !!d&&!!worldFootToPresenceLocal(d,p);
+        };
+        const expected=parseUndergroundDepartureOffer(message.expectedDeparture,c.domainId,validFoot);
+        const available=runtime.blocksMotion(c)?[]:runtime.protectedDepartures?.(c)??[];
+        const matches=available.filter(a=>sameUndergroundDeparture(expected,parseUndergroundDepartureOffer({...a,sourceFoot:c.foot},c.domainId,validFoot),.025));
+        if(!expected||!matchesUndergroundDepartureIntent(expected,intent)||matches.length!==1){
+          peer.undergroundDepartureAck={sequence:message.sequence,domainRevision:c.domainRevision,accepted:false};
+          refreshUnderground(peer,true);return;
+        }
+        prepared=expected;
+      }
       // The receipt's source foot must survive restart before its trip is published.
       const old=peer.guestCheckpoint?.foot;
       if(!runtime.blocksMotion(c)&&(!old||Math.hypot(old.east-c.foot.east,old.north-c.foot.north,old.height-c.foot.height)>.005||Math.abs(old.yaw-c.foot.yaw)>.005)&&
         !persistGuest(peer,{domain:c.domainId,revision:c.domainRevision,foot:{...c.foot}}))return;
-      await runtime.action(c,message.intent,message.sequence);
+      const accepted=await runtime.action(c,message.intent,message.sequence,prepared);
+      if(intent.operation==='depart'&&['first-shaft','return-shaft','lift'].includes(String(intent.action))&&
+       peers.get(peer.id)===peer&&peer.worldDomain===c.domainId&&peer.worldRevision===c.domainRevision&&peer.undergroundSequence===message.sequence)
+        peer.undergroundDepartureAck={sequence:message.sequence,domainRevision:c.domainRevision,accepted:accepted===true};
       refreshUnderground(peer,true);
     }catch{/* no grant on failure */}
   }
@@ -1868,7 +2017,7 @@ export async function createPresenceServer(options: Options = {}) {
    * checkpoints every five seconds and flush on graceful disconnect. */
   function checkpointGuestWalk(peer:Peer,flush=false){
     if(!options.anonymousGuest||!options.mountedGuestMotion||!peer.guestCheckpoint||
-       !peer.record||peer.guestAir||pendingPresentation(peer)||peer.guestCheckpoint.ride||cableRideStore.get(String(peer.id))||flightBlocks(peer)||goalBBlocked(peer))return;
+       !peer.record||peer.guestAir||pendingPresentation(peer)||peer.guestCheckpoint.ride||cableRideStore.get(String(peer.id))||spaceBlocks(peer)||flightBlocks(peer)||goalBBlocked(peer))return;
     const time=now();
     if(!flush&&time-(peer.guestCheckpointAt??time)<5000)return;
     const d=worldDomains.get(peer.worldDomain),r=peer.record;
@@ -1887,11 +2036,12 @@ export async function createPresenceServer(options: Options = {}) {
     if(!options.resolveCableRidePose)return false;
     const ride=cableRideStore.get(String(peer.id));
     if(!ride)return false;
-    let foot:CableRideLanding|undefined;
+    let foot:MountedRidePose|undefined;
     try{foot=options.resolveCableRidePose(ride);}catch{/* keep the last valid foot and lock */}
     const domain=worldDomains.get(peer.worldDomain);
     if(!foot||!isCableRideLanding(foot)||!domain||ride.domain!==peer.worldDomain||ride.domainRevision!==peer.worldRevision||
         !presenceLocalFootToWorld(domain,foot)){peer.recordAt=undefined;return true;}
+    if(peer.cableDockHints&&ride.line===2&&isCableCarView(foot.carView))cableView.set(peer,foot.carView);else cableView.delete(peer);
     const old=peer.record,next:PresenceRecord={id:peer.id,east:Math.round(foot.east*100),north:Math.round(foot.north*100),height:Math.round(foot.height*100),
       yaw:Math.round(((foot.yaw%(Math.PI*2)+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*65536)&65535,seq:((old?.seq??0)+1)&65535};
     if(!old||old.east!==next.east||old.north!==next.north||old.height!==next.height||old.yaw!==next.yaw){
@@ -1899,6 +2049,62 @@ export async function createPresenceServer(options: Options = {}) {
     }
     peer.recordAt=now();
     return true;
+  }
+  function publishCableStationScene(peer:Peer){
+    if(!peer.cableScene||!options.readCableStationScene||!peer.guestPrincipal||!peer.record)return;
+    const t=now(),s=peer.stationView??={next:0,seq:0,last:'',refresh:0};
+    if(t<s.next)return;s.next=t+350;
+    const r=peer.record;
+    let scene;
+    if(peer.recordAt!==undefined&&!pendingPresentation(peer))try{scene=options.readCableStationScene(peer.worldDomain,{east:r.east/100,north:r.north/100,height:r.height/100});}catch{/* fail closed */}
+    if(!scene&&!s.last)return;
+    const signature=scene?peer.worldRevision+':'+JSON.stringify(scene):'';
+    if(signature===s.last&&t<s.refresh)return;
+    const wire=JSON.stringify({type:'event',kind:'cable-station-view',domain:peer.worldDomain,revision:peer.worldRevision,seq:++s.seq,state:scene??null});
+    if(Buffer.byteLength(wire)>512)return;
+    if(peer.transport==='poll'){
+      const i=peer.outbox.findIndex(f=>f.t==='text'&&f.d.startsWith('{"type":"event","kind":"cable-station-view",'));
+      if(i>=0){const [old]=peer.outbox.splice(i,1);if(old?.t==='text')peer.outboxBytes-=Buffer.byteLength(old.d);}
+    }
+    if(send(peer,wire)){
+      s.last=signature;s.refresh=t+1300;
+    }
+  }
+  function publishCableDockHint(peer:Peer){
+    if(!peer.cableDockHints||!options.readCableDockOffer||!peer.guestPrincipal||!peer.record)return;
+    const t=now();if(t<(peer.cableHintNext??0))return;peer.cableHintNext=t+350;
+    let offer;
+    // A stationary guest waiting for the next cabin may have no recent pose packet.
+    // This is a hint only: board still sends a new foot and the request enforces its original 2s limit.
+    if(peer.recordAt!==undefined&&!peer.guestAir&&!pendingPresentation(peer)){
+      const r=peer.record;
+      try{offer=options.readCableDockOffer(peer.worldDomain,peer.worldRevision,{east:r.east/100,north:r.north/100,height:r.height/100,yaw:r.yaw*Math.PI*2/65536},cableRideStore.get(String(peer.id)));}catch{/* no action when original service is unavailable */}
+    }
+    const last=peer.cableHintSent;
+    if(!offer&&!last)return;
+    if(offer&&last&&t-last.time<1500){
+      const a=offer,b=last.value;
+      if(a.action===b.action&&a.line===b.line&&a.cabin===b.cabin&&a.domain===b.domain&&a.revision===b.revision&&
+        Math.hypot(a.anchor.east-b.anchor.east,a.anchor.north-b.anchor.north,a.anchor.height-b.anchor.height)<.15)return;
+    }
+    if(send(peer,JSON.stringify({type:'event',kind:'cable-dock-offer',state:offer??null})))peer.cableHintSent=offer?{value:offer,time:t}:undefined;
+  }
+  const cableView=new WeakMap<Peer,CableCarView>();
+  const cableRuntimeSent=new WeakMap<Peer,{rideId:string;version:number;wireVersion:number;view?:CableCarView}>();
+  function publishCableRuntime(peer:Peer){
+    const ride=cableRideStore.get(String(peer.id)),r=peer.record,d=worldDomains.get(peer.worldDomain);
+    if(!peer.guestPrincipal||!ride||!r||!d||peer.recordAt===undefined||
+       ride.domain!==peer.worldDomain||ride.domainRevision!==peer.worldRevision)return;
+    const foot=presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
+    if(!foot)return;
+    const last=cableRuntimeSent.get(peer);
+    const view=ride.line===2&&peer.cableDockHints?cableView.get(peer):undefined;
+    if(last?.rideId===ride.rideId&&last.version===peer.version&&last.view?.heading===view?.heading&&last.view?.doorOpen===view?.doorOpen)return;
+    const wireVersion=Math.max(peer.version,(last?.wireVersion??-1)+1);
+    if(send(peer,JSON.stringify({type:'event',kind:'cable-ride-runtime',state:{
+      rideId:ride.rideId,domainId:ride.domain,domainRevision:ride.domainRevision,version:wireVersion,...(view?{carView:view}:{}),
+      foot:{...foot,yaw:r.yaw*Math.PI*2/65536}
+    }})))cableRuntimeSent.set(peer,{rideId:ride.rideId,version:peer.version,wireVersion,view});
   }
   function acceptMountedRepair(peer:Peer,line:1|2,event:Za36CableRepairEvent){
     const time=now(),p=peer.record,principalId=peer.guestPrincipal;
@@ -1908,6 +2114,17 @@ export async function createPresenceServer(options: Options = {}) {
       acceptedFoot:{east:p.east/100,north:p.north/100,height:p.height/100,yaw:p.yaw*Math.PI*2/65536},line,event,now:wallNow()})===true;}catch{return false;}
   }
 
+  // A cable request can await the mounted resolver. Revalidate the
+  // other original motion owners on both sides of that await, even if
+  // the last accepted pedestrian record itself did not change.
+  function cableConflicts(peer:Peer){
+    if(peer.guestAir||pendingPresentation(peer)||spaceBlocks(peer)||flightBlocks(peer)||goalBBlocked(peer))return true;
+    if(options.anonymousGuest&&options.undergroundRuntime){
+      try{const contact=authenticatedContact(peer);return !contact||options.undergroundRuntime.blocksMotion(contact);}
+      catch{return true;}
+    }
+    return false;
+  }
   async function requestCableRide(peer: Peer, value: unknown) {
     if (!isCableRideRequest(value)) return;
     const {requestId,action,line,cabin}=value,playerId=String(peer.id);
@@ -1927,6 +2144,7 @@ export async function createPresenceServer(options: Options = {}) {
         if(peers.get(peer.id)!==peer)return rejected('disconnected');
         if(!peer.record||peer.recordAt===undefined||time<peer.recordAt||time-peer.recordAt>cableRidePoseMaxAgeMs)return rejected('stale-pose');
         if(action==='board'&&ride)return rejected('already-riding');
+        if(cableConflicts(peer))return rejected('protected-transport');
         if(action==='exit'&&!ride)return rejected('not-riding');
         if(ride&&(ride.line!==line||ride.cabin!==cabin))return rejected('ride-mismatch');
         if(ride&&(ride.domain!==peer.worldDomain||ride.domainRevision!==peer.worldRevision))return rejected('domain-changed');
@@ -1944,6 +2162,7 @@ export async function createPresenceServer(options: Options = {}) {
         if(peer.record!==acceptedRecord||peer.worldDomain!==acceptedDomain||peer.worldRevision!==acceptedRevision||currentRide()!==ride) {
           return rejected('state-changed');
         }
+        if(cableConflicts(peer))return rejected('protected-transport');
         if(decision.kind==='rejected')return rejected(typeof decision.reason==='string'&&decision.reason?decision.reason:'host-rejected');
         if(action==='board'){
           if(!('rideEpochMs'in decision)||!Number.isSafeInteger(decision.rideEpochMs))return rejected('unsafe-ride-state');
@@ -2010,7 +2229,7 @@ export async function createPresenceServer(options: Options = {}) {
     }
     if (peer.worldDomain !== defaultWorldDomain &&
         message.type !== 'join' && message.type !== 'leave' && message.type !== 'clock' && message.type !== 'pose' &&
-        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action'].includes(String(message.kind)))))) return;
+        !(message.type === 'event' && 'kind' in message && (['world-domain-transfer','cable-ride-request'].includes(String(message.kind))||(!!options.anonymousGuest&&['cable-repair','cable-release-summit','underground-action','summit-passport','flight-action','zodiac-star-action','sky-wing-action','weiyang-elevator-action','space-mission-action'].includes(String(message.kind)))))) return;
     // Do not interpret compressed coordinates as old town game positions.
     if(options.summitRoom&&peer.name&&!['leave','chat','clock','pose'].includes(String(message.type))&&!(message.type==='event'&&'kind' in message&&['cable-release-summit','cable-repair','cable-ride-request','summit-passport'].includes(String(message.kind))))return;
     if (message.type === 'event' && 'kind' in message && message.kind === 'fireworks' && peer.name) {
@@ -2076,6 +2295,8 @@ export async function createPresenceServer(options: Options = {}) {
         void requestWorldDomainTransfer(peer, requestId, targetDomain);
         return;
       }
+      if(message.kind==='space-mission-action'){receiveSpaceMissionAction(peer,message as Record<string,unknown>);return;}
+      if(spaceBlocks(peer))return;
       if(message.kind==='flight-action'){void receiveFlightAction(peer,message as Record<string,unknown>);return;}
       if(message.kind==='sky-wing-action'||message.kind==='weiyang-elevator-action'){void receiveGoalBAction(peer,message as Record<string,unknown>);return;}
       if((flightBlocks(peer)||goalBBlocked(peer))&&message.kind!=='world-domain-transfer')return;
@@ -2259,6 +2480,9 @@ export async function createPresenceServer(options: Options = {}) {
     }
     clearTimeout(peer.joinTimer);
     peer.name = name;
+    peer.cableScene=!!options.readCableStationScene&&'cableScene' in message&&message.cableScene===true;
+    peer.cableDockHints=!!options.readCableDockOffer&&'cableDockHints' in message&&message.cableDockHints===true;
+    peer.candidateMotion=options.candidateMotion===true&&peer.transport==='ws'&&'candidateMotion' in message&&message.candidateMotion===candidateMotionCapability;
     const resumeToken = issueWorldResumeTicket(peer, resumed.ticket);
     const restoredCableRide=resumed.ticket||peer.guestPrincipal?cableRideStore.get(String(peer.id))??null:null;
     const passportGuest=options.summitPassportGuest?.authority.bind('passportCredential' in message?message.passportCredential:undefined);
@@ -2273,11 +2497,22 @@ export async function createPresenceServer(options: Options = {}) {
     const resumeWorldFoot=resumeRegistration&&(resumed.ticket||restoredCableRide)&&peer.record?presenceLocalFootToWorld(resumeRegistration,{east:peer.record.east/100,north:peer.record.north/100,height:peer.record.height/100}):undefined;
     send(peer, JSON.stringify({ type: 'join', id: peer.id, name, self: true, epochMs: joinedAt, tier: tierIndex, fireworks: true, plazaPhoto: true, bell: true, snowfight: true, freeSnowWalls: true, firecrackers: true, iceThrone: true, cableLine: true, icePalaceRites: true,
       worldDomain: peer.worldDomain, worldRevision: peer.worldRevision,
+      ...(peer.candidateMotion?{candidateMotion:candidateMotionCapability}:{}),
       clientLedGuestMotion:!!(options.clientLedGuestMotion&&options.anonymousGuest&&options.mountedGuestMotion),
       ...(resumeToken ? { worldResumeToken: resumeToken } : {}),
       ...(peer.guestCheckpoint?{persistentGuest:true,restoredWorldFoot:resumeWorldFoot&&peer.record?{...resumeWorldFoot,yaw:peer.record.yaw*Math.PI*2/65536}:peer.guestCheckpoint.foot}:{}),
+      undergroundMotionSupported:!!(peer.guestPrincipal&&options.undergroundRuntime),
       cableRideSupported:!!options.resolveCableRideRequest,
       cableRide:restoredCableRide,
+      // Advertise only installed original protected-runtime publishers.
+      // A v4 client must not publish restored walk feet before the first
+      // accepted owner snapshot in one of these domains. Older viewers
+      // ignore this additive field; it grants no permission.
+      ...(peer.guestPrincipal&&spaceRuntime?{spaceMissionSupported:true,spaceMissionActive:spaceBlocks(peer)}:{}),
+      ...(peer.guestPrincipal ? {protectedTransportDomains:[
+        ...(mountedFlight?['mountain']:[]),
+        ...(mountedGoalB?['sky','weiyang-hub']:[]),
+      ]}:{}),
       ...(options.summitRoom?{presenceFrame:'summit-v1',fireworks:false,plazaPhoto:false,bell:false,snowfight:false,freeSnowWalls:false,firecrackers:false,iceThrone:false,icePalaceRites:false}:{}),
       ...(summitPassport || passportGuest ? { summitPassport: true } : {}),
       ...(passportGuest?{passportCredential:passportGuest.credential}:{}),
@@ -2286,6 +2521,7 @@ export async function createPresenceServer(options: Options = {}) {
       townOutdoorWeather: weatherFeed?.snapshot(),
       townOutdoorWeatherDawnEpoch: weatherFeed?.dawnEpoch,
     }));
+    const space=spaceContext(peer);if(space&&spaceBlocks(peer))publishSpaceMission(peer,space);
     if (photo && !photo.ended && wallNow() < photo.invite.captureAt - plazaPhotoLockMs) send(peer, JSON.stringify(photo.invite));
     const bellEvent = bellStateEvent();
     if (bellEvent) send(peer, JSON.stringify(bellEvent));
@@ -2357,7 +2593,7 @@ export async function createPresenceServer(options: Options = {}) {
       record.north = Math.min(record.north, Math.round(domain.depth * 100));
       record.height = Math.min(record.height, Math.round(domain.height * 100));
     }
-    if(flightBlocks(peer)||goalBBlocked(peer)||refreshMountedRide(peer)||refreshUnderground(peer))return;
+    if(spaceBlocks(peer)||flightBlocks(peer)||goalBBlocked(peer)||refreshMountedRide(peer)||refreshUnderground(peer))return;
     if (displayedRecord(peer)?.seq === record.seq) return;
     if(options.clientLedGuestMotion&&options.anonymousGuest&&options.mountedGuestMotion&&peer.record&&domain){
       const certified=peer.record, pending=pendingPresentation(peer);
@@ -2394,6 +2630,7 @@ export async function createPresenceServer(options: Options = {}) {
       }
       if(!supported){
         peer.recordAt=undefined;
+        options.mountedZodiac?.observeOrbitContact(peer.id,undefined);
         if(plausible){
           peer.guestPresentation={anchor:certified,record,at:time,domain:peer.worldDomain,revision:peer.worldRevision};
           peer.version++;
@@ -2458,6 +2695,7 @@ export async function createPresenceServer(options: Options = {}) {
       if(!supported){
         peer.guestMotionCarry=undefined;
         peer.recordAt=undefined;
+        options.mountedZodiac?.observeOrbitContact(peer.id,undefined);
         if(from&&previous&&(peer.guestCorrectionAt===undefined||time-peer.guestCorrectionAt>=250)){
           peer.guestCorrectionAt=time;
           const safe=peer.guestAir?.ground??previous;
@@ -2485,19 +2723,64 @@ export async function createPresenceServer(options: Options = {}) {
     checkpointGuestWalk(peer);
     syncWorldResumeTicket(peer);
     peer.version++;
+    // Timed orbit is a continuous physical activity, not an AOI rendering
+    // update. Reuse this exact accepted record at the original input cadence,
+    // even when a crowded room's complete roster snapshot runs at 2.5Hz.
+    if(options.mountedZodiac?.hasActiveOrbit(peer.id))try{
+      options.mountedZodiac.observeOrbitContact(peer.id,zodiacContact(peer));
+    }catch{options.mountedZodiac.observeOrbitContact(peer.id,undefined);}
     // Once the sole unified service has accepted a domain transition, echo its
     // normalized v1 pose to this peer only. This lets existing scene hosts read
     // the server's current Presence record without changing the 12-byte frame;
     // it is not a claim that Presence simulates collision or walking physics.
     if (options.worldDomainEndpoints?.length && (peer.worldRevision > 0||options.anonymousGuest) && domain) {
       const foot = presenceLocalFootToWorld(domain, { east: record.east / 100, north: record.north / 100, height: record.height / 100 });
-      if (foot&&!peer.guestAir) send(peer, JSON.stringify({ type: 'world-domain-foot', domain: peer.worldDomain,
-        revision: peer.worldRevision, version: peer.version,
-        foot: { ...foot, yaw: record.yaw * Math.PI * 2 / 65_536 } }));
+      if (foot&&!peer.guestAir){
+        const compact=peer.candidateMotion?writeCandidateFoot(record,peer.worldRevision,peer.version):undefined;
+        if(compact){if(send(peer,compact))candidateFootFrames++;}
+        else send(peer,JSON.stringify({type:'world-domain-foot',domain:peer.worldDomain,revision:peer.worldRevision,version:peer.version,foot:{...foot,yaw:record.yaw*Math.PI*2/65536}}));
+      }
     }
     if(!options.summitRoom)observeIceThrone(peer, time);
   }
 
+  /** A fast lane changes poses of already visible near WS actors only.
+   * Full AOI membership and all reliable actions still use original frames.
+   * Backpressure skips an unsent sample, never advances its published version. */
+  function sendNearSnapshots(){
+    const byId=new Map<number,{peer:Peer;record:PresenceRecord}>();
+    for(const p of peers.values())if(p.name){const record=displayedRecord(p);if(record)byId.set(p.id,{peer:p,record});}
+    // A synchronous publication pass has one immutable displayed foot per
+    // live peer. Reuse it across all observers, never across ticks/actions.
+    for(const {peer:p,record:state} of byId.values()){
+      if(!p.candidateMotion||p.transport!=='ws'||!p.visible.length||!p.socket||p.socket.bufferedAmount>backlogLimit/2)continue;
+      const scale=worldDomains.get(p.worldDomain)?.scale;
+      const eastScale=options.summitRoom?horizontalWireScale:scale?.east??1;
+      const northScale=options.summitRoom?horizontalWireScale:scale?.north??1;
+      const heightScale=options.summitRoom?verticalWireScale:scale?.height??1;
+      const previous=nearVersions.get(p);if(!previous)continue;
+      const old=nearInterest.get(p),retained=old?.domain===p.worldDomain&&old.revision===p.worldRevision?old.ids:undefined;
+      const nearby:{peer:Peer;record:PresenceRecord;rank:number}[]=[];
+      for(const member of p.visible){
+        const other=byId.get(member.id);if(!other||other.peer.worldDomain!==p.worldDomain)continue;
+        const {peer:q,record:r}=other;
+        const distance=((state.east-r.east)*eastScale/100)**2+((state.north-r.north)*northScale/100)**2;
+        if(distance>candidateNearRadius**2||Math.abs(state.height-r.height)*heightScale>1000)continue;
+        nearby.push({peer:q,record:r,rank:Math.sqrt(distance)-(retained?.has(q.id)?.75:0)});
+      }
+      // Rank is invariant for this synchronous pass. Compute it once per
+      // member, not twice per sort comparison; retain the exact tie rule.
+      nearby.sort((a,b)=>a.rank-b.rank||a.peer.id-b.peer.id);
+      const selected=nearby.slice(0,candidateNearLimit);
+      nearInterest.set(p,{domain:p.worldDomain,revision:p.worldRevision,ids:new Set(selected.map(q=>q.peer.id))});
+      const changed=selected.filter(q=>previous.get(q.peer.id)!==q.peer.version);
+      if(!changed.length)continue;
+      if(send(p,writeCandidateNear(changed.map(q=>q.record)))){
+        candidateNearFrames++;candidateNearRecords+=changed.length;
+        for(const q of changed)previous.set(q.peer.id,q.peer.version);
+      }
+    }
+  }
   function sendSnapshots() {
     try{
       const runtime=options.undergroundRuntime;
@@ -2511,14 +2794,26 @@ export async function createPresenceServer(options: Options = {}) {
       }
       runtime?.tick?.();
     }catch{/* storage failure: retry without granting */}
-    try{options.mountedZodiac?.observe([...peers.values()].flatMap(p=>{const c=zodiacContact(p);return c?[c]:[];}));}catch{/* storage failure */}
-    for(const peer of peers.values())if(peer.name){refreshMountedRide(peer);refreshUnderground(peer);void publishFlight(peer);try{publishZodiac(peer);}catch{/* storage failure */}}
-    const grid = new Map<number, Peer[]>();
+    try{
+      if(options.mountedZodiac){
+        const connected=new Set<number>(),contacts:NonNullable<ReturnType<typeof zodiacContact>>[]=[];
+        for(const p of peers.values()){
+          if(p.name&&p.guestPrincipal&&options.anonymousGuest?.principal(p.guestPrincipal,p)===p.guestPrincipal)connected.add(p.id);
+          const c=zodiacContact(p);if(c)contacts.push(c);
+        }
+        options.mountedZodiac.observe(contacts,connected);
+      }
+    }catch{/* storage failure */}
+    for(const peer of peers.values())if(peer.name){if(refreshMountedRide(peer))publishCableRuntime(peer);publishCableDockHint(peer);publishCableStationScene(peer);refreshUnderground(peer);void publishFlight(peer);try{publishZodiac(peer);}catch{/* storage failure */}}
+    const grid = new Map<string, Peer[]>();
     const cellStride = Math.ceil(eastLimit / wireCell) + 1;
+    const displayed=new Map<Peer,PresenceRecord>();
+    const cellKey=(domain:string,east:number,north:number)=>domain+':'+(east+north*cellStride);
     for (const peer of peers.values()) {
       const state = displayedRecord(peer);
       if (!state) continue;
-      const key = Math.floor(state.east / wireCell) + Math.floor(state.north / wireCell) * cellStride;
+      displayed.set(peer,state);
+      const key = cellKey(peer.worldDomain,Math.floor(state.east / wireCell),Math.floor(state.north / wireCell));
       const bucket = grid.get(key);
       if (bucket) bucket.push(peer);
       else grid.set(key, [peer]);
@@ -2526,41 +2821,51 @@ export async function createPresenceServer(options: Options = {}) {
 
     const radius = tier.radius * 100 / horizontalWireScale;
     const radiusSquared = radius * radius;
-    for (const peer of peers.values()) {
-      const state = displayedRecord(peer);
-      if (!state) continue;
-      const nearby: { peer: Peer; distance: number }[] = [];
+    for (const [peer,state] of displayed) {
+      const prior=peer.candidateMotion?new Set(peer.visible.map(v=>v.id)):undefined;
+      const nearby: { peer: Peer; rank: number }[] = [];
       const minX = Math.floor(Math.max(0, state.east - radius) / wireCell);
       const maxX = Math.floor(Math.min(eastLimit, state.east + radius) / wireCell);
       const minN = Math.floor(Math.max(0, state.north - radius) / wireCell);
       const maxN = Math.floor(Math.min(northLimit, state.north + radius) / wireCell);
       for (let north = minN; north <= maxN; north++) {
         for (let east = minX; east <= maxX; east++) {
-          for (const other of grid.get(east + north * cellStride) ?? []) {
+          for (const other of grid.get(cellKey(peer.worldDomain,east,north)) ?? []) {
             if (other === peer || other.worldDomain !== peer.worldDomain) continue;
-            const position = displayedRecord(other)!;
+            const position = displayed.get(other)!;
             const distance = (position.east - state.east) ** 2 + (position.north - state.north) ** 2;
-            if (distance <= radiusSquared) nearby.push({ peer: other, distance });
+            if (distance <= radiusSquared) nearby.push({ peer: other, rank:prior?Math.sqrt(distance)-(prior.has(other.id)?150/horizontalWireScale:0):distance });
           }
         }
       }
-      nearby.sort((a, b) => a.distance - b.distance || a.peer.id - b.peer.id);
+      // Retain near-equivalent AOI members under dense sub-metre movement.
+      // Never retain a peer outside the actual domain/radius. Legacy clients
+      // keep their original strict nearest ordering.
+      nearby.sort((a,b)=>a.rank-b.rank||a.peer.id-b.peer.id);
       const visible: { id: number; record?: PresenceRecord; version: number; pose: number }[] =
-        nearby.slice(0, eventVisibleLimits[tierIndex]).map(({peer:p})=>({id:p.id,record:displayedRecord(p),version:p.version,pose:p.pose}));
+        nearby.slice(0, eventVisibleLimits[tierIndex]).map(({peer:p})=>({id:p.id,record:displayed.get(p),version:p.version,pose:p.pose}));
       if (peer.worldDomain === defaultWorldDomain && mascot && horizontalDistanceSquared(state, mascot.record) <= radiusSquared &&
           Math.abs(state.height - mascot.record.height) <= 1000) {
         if (visible.length === eventVisibleLimits[tierIndex]) visible.pop();
         visible.push(mascot);
       }
       visible.sort((a, b) => a.id - b.id);
+      // The negotiated ordered WS delta has already published these exact
+      // record versions. Suppress a redundant full frame only when the
+      // complete membership is unchanged AND all versions were sent.
+      // A membership change, unsent/backpressured record, legacy WS or POLL
+      // retains the original full-snapshot replacement semantics.
+      const published=peer.candidateMotion?nearVersions.get(peer):undefined;
       if (visible.length === peer.visible.length &&
-          visible.every((other, i) => other.id === peer.visible[i].id && other.version === peer.visible[i].version)) continue;
+          visible.every((other, i) => other.id === peer.visible[i].id &&
+            (other.version === peer.visible[i].version || published?.get(other.id)===other.version))) continue;
       if (send(peer, writeSnapshot(visible.map(other => other.record!)))) {
         // The returning peer may have cached another pose before it moved beyond interest.
         for (const other of visible) if (other.id !== MASCOT_ACTOR_ID && !peer.visible.some(previous => previous.id === other.id)) {
           send(peer, poseMessage(other));
         }
         peer.visible = visible.map(other => ({ id: other.id, version: other.version }));
+        if(peer.candidateMotion)nearVersions.set(peer,new Map(peer.visible.map(v=>[v.id,v.version])));
       }
     }
   }
@@ -2622,7 +2927,7 @@ export async function createPresenceServer(options: Options = {}) {
   const tick = setInterval(() => {
     const time = now();
     sweepWorldResumeTickets(time);
-    tickFlights(time);tickGoalB(time);
+    tickFlights(time);tickGoalB(time);tickSpaceMissions(time);
     // 轮询会话回收：超时未轮询的对等端视为离线（WS 侧由心跳负责）。
     for (const peer of [...peers.values()]) {
       if (peer.transport === 'poll' && time - peer.lastPollAt > POLL_SESSION_TIMEOUT_MS) {
@@ -2651,10 +2956,16 @@ export async function createPresenceServer(options: Options = {}) {
       broadcast(JSON.stringify({ type: 'tier', tier: tierIndex, egressBytesPerSecond }));
     }
     tier = tiers[tierIndex] ?? fallbackLoadTier;
-    if (!online || time - lastTick < 1000 / tier.hz) return;
-    lastTick += 1000 / tier.hz;
-    if (time - lastTick >= 1000 / tier.hz) lastTick = time;
-    sendSnapshots();
+    if(!online)return;
+    const fullDue=time-lastTick>=1000/tier.hz;
+    if(fullDue){
+      lastTick+=1000/tier.hz;
+      if(time-lastTick>=1000/tier.hz)lastTick=time;
+      sendSnapshots();
+      lastNearTick=time;
+    }else if(options.candidateMotion&&tier.hz<10&&time-lastNearTick>=100){
+      lastNearTick=time;sendNearSnapshots();
+    }
   }, 10);
   const heartbeat = setInterval(() => {
     for (const peer of peers.values()) {
@@ -2671,7 +2982,7 @@ export async function createPresenceServer(options: Options = {}) {
 
   return {
     address: () => http.address() as AddressInfo,
-    stats: () => ({ online, tier: tierIndex, egressBytesPerSecond }),
+    stats: () => ({ online, tier: tierIndex, egressBytesPerSecond, candidateFootFrames,candidateNearFrames,candidateNearRecords }),
     townNightFeed: ownedNightFeed,
     undergroundWaterFeed: ownedWaterFeed,
     townOutdoorWeatherFeed: ownedWeatherFeed,

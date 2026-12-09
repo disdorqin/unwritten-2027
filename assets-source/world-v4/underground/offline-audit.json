@@ -1,0 +1,114 @@
+{
+  "packs": 17,
+  "regions": 98,
+  "uniqueGlbFiles": 148,
+  "importedLod0Triangles": 44482,
+  "importedLod1Triangles": 30382,
+  "lod0Bytes": 4761792,
+  "pathSamples": 15856,
+  "rows": [
+    {
+      "assetPack": "camp-campus",
+      "regions": 5,
+      "samples": 1339,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "camp-canteen",
+      "regions": 3,
+      "samples": 182,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "camp-dormitory",
+      "regions": 6,
+      "samples": 370,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "camp-infirmary",
+      "regions": 3,
+      "samples": 182,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "camp-tool-house",
+      "regions": 3,
+      "samples": 182,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "cave-falls",
+      "regions": 4,
+      "samples": 608,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "crystal-hall",
+      "regions": 10,
+      "samples": 613,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "dwarf-column-hall",
+      "regions": 8,
+      "samples": 3820,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "mine-m1",
+      "regions": 7,
+      "samples": 1482,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "palace-processional-hall",
+      "regions": 12,
+      "samples": 2946,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "river-transfer",
+      "regions": 9,
+      "samples": 1320,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "warrior-forge",
+      "regions": 3,
+      "samples": 182,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "warrior-market",
+      "regions": 3,
+      "samples": 182,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "warrior-residence",
+      "regions": 7,
+      "samples": 370,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "warrior-tavern",
+      "regions": 3,
+      "samples": 182,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "warrior-terraces",
+      "regions": 8,
+      "samples": 1042,
+      "overheadClearance": "pass"
+    },
+    {
+      "assetPack": "warrior-three-source-annex",
+      "regions": 4,
+      "samples": 854,
+      "overheadClearance": "pass"
+    }
+  ],
+  "scope": "C emitted local assets only; D referenced geometry audited separately; no runtime or GPU"
+}

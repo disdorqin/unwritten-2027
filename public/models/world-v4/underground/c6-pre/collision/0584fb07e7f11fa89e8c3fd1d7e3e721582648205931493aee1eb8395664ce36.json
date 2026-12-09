@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.camp-campus-return-linked.shell.street",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        0,
+        -0.22,
+        -8
+      ],
+      "max": [
+        52,
+        0,
+        0
+      ]
+    },
+    {
+      "min": [
+        0,
+        -0.22,
+        -10
+      ],
+      "max": [
+        5.8,
+        0,
+        -8
+      ]
+    },
+    {
+      "min": [
+        8.2,
+        -0.22,
+        -10
+      ],
+      "max": [
+        18,
+        0,
+        -8
+      ]
+    },
+    {
+      "min": [
+        21,
+        -0.22,
+        -10
+      ],
+      "max": [
+        30,
+        0,
+        -8
+      ]
+    },
+    {
+      "min": [
+        33,
+        -0.22,
+        -10
+      ],
+      "max": [
+        42,
+        0,
+        -8
+      ]
+    },
+    {
+      "min": [
+        45,
+        -0.22,
+        -10
+      ],
+      "max": [
+        52,
+        0,
+        -8
+      ]
+    }
+  ],
+  "colliders": [],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

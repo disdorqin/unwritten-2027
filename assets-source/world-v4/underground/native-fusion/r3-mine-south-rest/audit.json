@@ -1,0 +1,302 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 1118,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 8310,
+    "byType": {
+      "support": 1662,
+      "headroom": 1662,
+      "sweep": 4986
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r3-mine-south-rest.shell.ceiling.i00"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r3-mine-south-rest.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r3-mine-south-rest.shell.lamps.i00"
+    ],
+    "rest": [
+      "uw.c.native-fusion.r3-mine-south-rest.shell.rest.i00"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r3-mine-south-rest.shell.wall-E.i00",
+      "uw.c.native-fusion.r3-mine-south-rest.native.010",
+      "uw.c.native-fusion.r3-mine-south-rest.native.011",
+      "uw.c.native-fusion.r3-mine-south-rest.native.012",
+      "uw.c.native-fusion.r3-mine-south-rest.native.013",
+      "uw.c.native-fusion.r3-mine-south-rest.native.014",
+      "uw.c.native-fusion.r3-mine-south-rest.native.015",
+      "uw.c.native-fusion.r3-mine-south-rest.native.016",
+      "uw.c.native-fusion.r3-mine-south-rest.native.017",
+      "uw.c.native-fusion.r3-mine-south-rest.native.018",
+      "uw.c.native-fusion.r3-mine-south-rest.native.019"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r3-mine-south-rest.shell.wall-N.i00",
+      "uw.c.native-fusion.r3-mine-south-rest.native.030",
+      "uw.c.native-fusion.r3-mine-south-rest.native.031",
+      "uw.c.native-fusion.r3-mine-south-rest.native.032",
+      "uw.c.native-fusion.r3-mine-south-rest.native.033",
+      "uw.c.native-fusion.r3-mine-south-rest.native.034",
+      "uw.c.native-fusion.r3-mine-south-rest.native.035",
+      "uw.c.native-fusion.r3-mine-south-rest.native.036",
+      "uw.c.native-fusion.r3-mine-south-rest.native.037",
+      "uw.c.native-fusion.r3-mine-south-rest.native.038",
+      "uw.c.native-fusion.r3-mine-south-rest.native.039"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r3-mine-south-rest.shell.wall-S.i00",
+      "uw.c.native-fusion.r3-mine-south-rest.native.020",
+      "uw.c.native-fusion.r3-mine-south-rest.native.021",
+      "uw.c.native-fusion.r3-mine-south-rest.native.022",
+      "uw.c.native-fusion.r3-mine-south-rest.native.023",
+      "uw.c.native-fusion.r3-mine-south-rest.native.024",
+      "uw.c.native-fusion.r3-mine-south-rest.native.025",
+      "uw.c.native-fusion.r3-mine-south-rest.native.026",
+      "uw.c.native-fusion.r3-mine-south-rest.native.027",
+      "uw.c.native-fusion.r3-mine-south-rest.native.028",
+      "uw.c.native-fusion.r3-mine-south-rest.native.029"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r3-mine-south-rest.shell.wall-W.i00",
+      "uw.c.native-fusion.r3-mine-south-rest.native.000",
+      "uw.c.native-fusion.r3-mine-south-rest.native.001",
+      "uw.c.native-fusion.r3-mine-south-rest.native.002",
+      "uw.c.native-fusion.r3-mine-south-rest.native.003",
+      "uw.c.native-fusion.r3-mine-south-rest.native.004",
+      "uw.c.native-fusion.r3-mine-south-rest.native.005",
+      "uw.c.native-fusion.r3-mine-south-rest.native.006",
+      "uw.c.native-fusion.r3-mine-south-rest.native.007",
+      "uw.c.native-fusion.r3-mine-south-rest.native.008",
+      "uw.c.native-fusion.r3-mine-south-rest.native.009"
+    ],
+    "workroom-partition": [
+      "uw.c.native-fusion.r3-mine-south-rest.shell.workroom-partition.i00"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r3-mine-south-rest.native.040",
+      "uw.c.native-fusion.r3-mine-south-rest.native.041",
+      "uw.c.native-fusion.r3-mine-south-rest.native.042",
+      "uw.c.native-fusion.r3-mine-south-rest.native.043"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/ceiling-lod0-e562aa9b2ef7.glb",
+          "file": "ceiling-lod0-e562aa9b2ef7.glb",
+          "sha256": "e562aa9b2ef70f3fdf7eec2a354885687a2adf3142713e6277dad6fe3072ce18",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/ceiling-lod0-e562aa9b2ef7.glb",
+          "file": "ceiling-lod0-e562aa9b2ef7.glb",
+          "sha256": "e562aa9b2ef70f3fdf7eec2a354885687a2adf3142713e6277dad6fe3072ce18",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21284
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/floor-lod0-bde7bf9215e3.glb",
+          "file": "floor-lod0-bde7bf9215e3.glb",
+          "sha256": "bde7bf9215e35598c4221b11d004345327cd934f302879116265f1a9c930286c",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/floor-lod0-bde7bf9215e3.glb",
+          "file": "floor-lod0-bde7bf9215e3.glb",
+          "sha256": "bde7bf9215e35598c4221b11d004345327cd934f302879116265f1a9c930286c",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "rest",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/rest-lod0-f3e62b243b39.glb",
+          "file": "rest-lod0-f3e62b243b39.glb",
+          "sha256": "f3e62b243b39b0e7f463606e1ecda4eaf52bca16063c8d2daff77731ac1cf540",
+          "triangles": 432,
+          "materials": 4,
+          "bytes": 48804
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/rest-lod1-6135e46dcfed.glb",
+          "file": "rest-lod1-6135e46dcfed.glb",
+          "sha256": "6135e46dcfed47f3c5bec1668414e6324bf58f097073dbd654ecbfc1376cb36f",
+          "triangles": 384,
+          "materials": 3,
+          "bytes": 42896
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-E-lod0-7fc692b456c0.glb",
+          "file": "wall-E-lod0-7fc692b456c0.glb",
+          "sha256": "7fc692b456c02c34944e78c946dbd683e086645ea5e960760cb0269a038b1c01",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-E-lod0-7fc692b456c0.glb",
+          "file": "wall-E-lod0-7fc692b456c0.glb",
+          "sha256": "7fc692b456c02c34944e78c946dbd683e086645ea5e960760cb0269a038b1c01",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-N-lod0-13d03786474c.glb",
+          "file": "wall-N-lod0-13d03786474c.glb",
+          "sha256": "13d03786474cb50b003d2abee6ba056afc7272fc7ad4f1a91e1162a3c50f45a3",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-N-lod0-13d03786474c.glb",
+          "file": "wall-N-lod0-13d03786474c.glb",
+          "sha256": "13d03786474cb50b003d2abee6ba056afc7272fc7ad4f1a91e1162a3c50f45a3",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-S-lod0-9771701c76e3.glb",
+          "file": "wall-S-lod0-9771701c76e3.glb",
+          "sha256": "9771701c76e3737c34645f44b012892800fbdcdfd50ff12a3132f94f446d064f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3264
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-S-lod0-9771701c76e3.glb",
+          "file": "wall-S-lod0-9771701c76e3.glb",
+          "sha256": "9771701c76e3737c34645f44b012892800fbdcdfd50ff12a3132f94f446d064f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3264
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-W-lod0-be4fc1012ca9.glb",
+          "file": "wall-W-lod0-be4fc1012ca9.glb",
+          "sha256": "be4fc1012ca9d15c048eea0384a6cdd9abdd79e10729d62654784b539eca8bc5",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/wall-W-lod0-be4fc1012ca9.glb",
+          "file": "wall-W-lod0-be4fc1012ca9.glb",
+          "sha256": "be4fc1012ca9d15c048eea0384a6cdd9abdd79e10729d62654784b539eca8bc5",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    },
+    {
+      "region": "workroom-partition",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/workroom-partition-lod0-0915e60ba680.glb",
+          "file": "workroom-partition-lod0-0915e60ba680.glb",
+          "sha256": "0915e60ba680d37d890ec93d4980e7f82f6f1ba6e2c6cfe9b2c8d77ce6b132d5",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6880
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-south-rest/workroom-partition-lod0-0915e60ba680.glb",
+          "file": "workroom-partition-lod0-0915e60ba680.glb",
+          "sha256": "0915e60ba680d37d890ec93d4980e7f82f6f1ba6e2c6cfe9b2c8d77ce6b132d5",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6880
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 4,
+  "nativeInstances": 44,
+  "nativeInstanceTriangles": 10948,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

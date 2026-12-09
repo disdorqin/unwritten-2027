@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.c08-palace-source-jamb-r2",
+  "domainId": "underground/palace",
+  "bounds": {
+    "min": [
+      -0.57,
+      -2.06,
+      0.0
+    ],
+    "max": [
+      0.48,
+      2.21,
+      16.0
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-palace-source-jamb-r2.shell.jambs",
+      "owner": "C",
+      "revision": "06bbf89235328dc4",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-palace-source-jamb-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-palace-source-jamb-r2/jambs-lod0-02dd2972bed2.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-palace-source-jamb-r2/jambs-lod0-02dd2972bed2.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          "max": [
+            0.48,
+            2.0,
+            16.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-palace-source-jamb-r2/jambs.collider.v2.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-palace-source-jamb-r2.shell.relief-remnants",
+      "owner": "C",
+      "revision": "12ce4a347f377ca4",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-palace-source-jamb-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-palace-source-jamb-r2/relief-remnants-lod0-58d133d965ec.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-palace-source-jamb-r2/relief-remnants-lod0-58d133d965ec.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.57,
+            -2.06,
+            0.625
+          ],
+          "max": [
+            0.08,
+            2.21,
+            2.975
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-palace-source-jamb-r2/relief-remnants.collider.v2.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.c08-palace-source-jamb-r2.shell.jambs.i00",
+      "assetId": "uw.c.native-fusion.c08-palace-source-jamb-r2.shell.jambs",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.c08-palace-source-jamb-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-palace-source-jamb-r2.shell.relief-remnants.i00",
+      "assetId": "uw.c.native-fusion.c08-palace-source-jamb-r2.shell.relief-remnants",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.c08-palace-source-jamb-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

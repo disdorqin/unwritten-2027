@@ -1,0 +1,55 @@
+{
+  "schema": "uw.d.d04.functional-geometry.v1",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "base": "2d3ef8e812de1c58400e139954c1f256fdbf5593",
+  "binaryCommit": "4e2d7e8534bf6869cc1c59c0ce23a1f677c697ec",
+  "variant": "assets-source/world-v4/sky/d04-academy-leaves/variant.json",
+  "variantSha256": "d8306cc6bcccc966853c227c519c7fa06a1e15b80a885105857a423add7b675b",
+  "newRoutes": {
+    "count": 18,
+    "passed": 18,
+    "supportHeadPairs": 88152,
+    "bothDirectionSweepRays": 262206,
+    "scope": "initial actual selected meshes; subsequent changed academy routes separately rechecked"
+  },
+  "academyRetest": {
+    "count": 7,
+    "passed": 7,
+    "supportHeadPairs": 10764,
+    "bothDirectionSweepRays": 30996,
+    "closedCenterRays": 15,
+    "closedCenterHits": 15,
+    "wholeApertureRays": 4579,
+    "originalBlocked": 4378,
+    "revisedBlocked": 4579,
+    "openRays": 51,
+    "openClear": 51,
+    "stagedSweepSamples": 362,
+    "interleafFailures": 0,
+    "jambFailures": 0,
+    "shellHeightBands": 45,
+    "maxNewOverlapM2": 0
+  },
+  "provider": {
+    "referenceAB": "3e7240865b4d22e98dca2e177e7461d2a2aff27c",
+    "compiledChunks": 1,
+    "selectedChunkIds": 704,
+    "instances": 139,
+    "assets": 34,
+    "colliders": 14,
+    "duplicateRejected": true,
+    "closedBlocked": true,
+    "openLaneClear": true,
+    "sweepOccupiedRejected": true,
+    "wrongDomainClear": true,
+    "noPhantomSupport": true
+  },
+  "classification": {
+    "housing": "20 existing R5 placed residence routes retained; no donor replacement",
+    "academy": "two accessible levels with stairs and mid-landing; roof not certified walkable",
+    "civic": "mother court, repair hangar, taxi and watchtower actual routes",
+    "functional": "ecology/craft public routes and existing archive/store access; no decorative shell interior permission inferred"
+  },
+  "limits": "Offline geometry, public collision provider and candidate registry only. AB must bind staged door state and occupancy authority, load mutually exclusive chunk, certify actual client/controller and performance. Original selection frozen; do not simultaneously mount original and replacement."
+}

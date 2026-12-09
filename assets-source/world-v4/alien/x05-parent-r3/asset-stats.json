@@ -1,0 +1,23 @@
+{
+  "uw.alien.x05-parent-r3.whole-parent": [
+    {
+      "uri": "/models/world-v4/alien/x05-parent-r3/whole-parent.glb",
+      "sha256": "bdeb3dff2cfa10cdc68fd6ea10a350a4cedbfa8979d7ef4f44dc55e3164f4e63",
+      "bytes": 68024,
+      "triangles": 2944,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -0.5873000025749207
+        ],
+        "max": [
+          512.0,
+          512.0,
+          41.0702018737793
+        ]
+      }
+    }
+  ]
+}

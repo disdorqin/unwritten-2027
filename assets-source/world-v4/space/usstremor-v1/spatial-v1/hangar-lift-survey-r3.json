@@ -1,0 +1,127 @@
+{
+  "sourceBspSha256": "4eaea9e60c41dadf2e4905f1888afaa863a991c47f31d75c1c994fe4a61aff09",
+  "tested": 189,
+  "candidates": [
+    {
+      "upper": [
+        82.0,
+        2.75,
+        0.0
+      ],
+      "carLow": [
+        80.5,
+        2.5,
+        -2.0
+      ],
+      "carHigh": [
+        80.5,
+        2.5,
+        0.0
+      ],
+      "distance": 2.5124689052802225,
+      "carWidth": 1.2,
+      "sourcePrism": "clear sampled"
+    },
+    {
+      "upper": [
+        82.0,
+        2.75,
+        0.0
+      ],
+      "carLow": [
+        80.5,
+        2.0,
+        -2.0
+      ],
+      "carHigh": [
+        80.5,
+        2.0,
+        0.0
+      ],
+      "distance": 2.6100766272276377,
+      "carWidth": 1.2,
+      "sourcePrism": "clear sampled"
+    },
+    {
+      "upper": [
+        64.5,
+        2.75,
+        0.0
+      ],
+      "carLow": [
+        64.5,
+        1.0,
+        -2.0
+      ],
+      "carHigh": [
+        64.5,
+        1.0,
+        0.0
+      ],
+      "distance": 2.6575364531836625,
+      "carWidth": 1.2,
+      "sourcePrism": "clear sampled"
+    },
+    {
+      "upper": [
+        82.0,
+        2.75,
+        0.0
+      ],
+      "carLow": [
+        82.0,
+        1.0,
+        -2.0
+      ],
+      "carHigh": [
+        82.0,
+        1.0,
+        0.0
+      ],
+      "distance": 2.6575364531836625,
+      "carWidth": 1.2,
+      "sourcePrism": "clear sampled"
+    },
+    {
+      "upper": [
+        64.5,
+        2.75,
+        0.0
+      ],
+      "carLow": [
+        65.0,
+        1.0,
+        -2.0
+      ],
+      "carHigh": [
+        65.0,
+        1.0,
+        0.0
+      ],
+      "distance": 2.704163456597992,
+      "carWidth": 1.2,
+      "sourcePrism": "clear sampled"
+    },
+    {
+      "upper": [
+        82.0,
+        2.75,
+        0.0
+      ],
+      "carLow": [
+        81.5,
+        1.0,
+        -2.0
+      ],
+      "carHigh": [
+        81.5,
+        1.0,
+        0.0
+      ],
+      "distance": 2.704163456597992,
+      "carWidth": 1.2,
+      "sourcePrism": "clear sampled"
+    }
+  ],
+  "status": "survey only; no new platform or permission"
+}

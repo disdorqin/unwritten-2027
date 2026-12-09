@@ -1,0 +1,131 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 182,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 1350,
+    "byType": {
+      "support": 270,
+      "headroom": 270,
+      "sweep": 810
+    },
+    "failed": 0
+  },
+  "regions": {
+    "door-leaf": [
+      "uw.c.native-fusion.camp-tool-house.shell.door-leaf.i00"
+    ],
+    "facade": [
+      "uw.c.native-fusion.camp-tool-house.shell.facade.i00"
+    ],
+    "interior": [
+      "uw.c.native-fusion.camp-tool-house.shell.interior.i00",
+      "uw.c.native-fusion.camp-tool-house.native.000",
+      "uw.c.native-fusion.camp-tool-house.native.001",
+      "uw.c.native-fusion.camp-tool-house.native.002",
+      "uw.c.native-fusion.camp-tool-house.native.003",
+      "uw.c.native-fusion.camp-tool-house.native.004"
+    ],
+    "porch": [
+      "uw.c.native-fusion.camp-tool-house.shell.porch.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "door-leaf",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-tool-house/door-leaf-lod0-c0f94956b366.glb",
+          "file": "door-leaf-lod0-c0f94956b366.glb",
+          "sha256": "c0f94956b36657ff6f2d706dd87edcc297732b018474474f164c07c17179658e",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3192
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-tool-house/door-leaf-lod0-c0f94956b366.glb",
+          "file": "door-leaf-lod0-c0f94956b366.glb",
+          "sha256": "c0f94956b36657ff6f2d706dd87edcc297732b018474474f164c07c17179658e",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3192
+        }
+      ]
+    },
+    {
+      "region": "facade",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-tool-house/facade-lod0-1f60283b9a9f.glb",
+          "file": "facade-lod0-1f60283b9a9f.glb",
+          "sha256": "1f60283b9a9f910d2fdd42b86ea38d5139ec956923822fee2f5c9c82ffdca022",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-tool-house/facade-lod0-1f60283b9a9f.glb",
+          "file": "facade-lod0-1f60283b9a9f.glb",
+          "sha256": "1f60283b9a9f910d2fdd42b86ea38d5139ec956923822fee2f5c9c82ffdca022",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        }
+      ]
+    },
+    {
+      "region": "interior",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-tool-house/interior-lod0-07832ed1b539.glb",
+          "file": "interior-lod0-07832ed1b539.glb",
+          "sha256": "07832ed1b5396e491871225d255c2bdabc710cdc91ea816c42c23c1345dfc1fd",
+          "triangles": 960,
+          "materials": 9,
+          "bytes": 109516
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-tool-house/interior-lod1-214423c1b2d9.glb",
+          "file": "interior-lod1-214423c1b2d9.glb",
+          "sha256": "214423c1b2d92b2380a5b67a65cdbff305ef45cf9baad97303cc2853431dfd53",
+          "triangles": 612,
+          "materials": 8,
+          "bytes": 73676
+        }
+      ]
+    },
+    {
+      "region": "porch",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/camp-tool-house/porch-lod0-f9cfb0b2e239.glb",
+          "file": "porch-lod0-f9cfb0b2e239.glb",
+          "sha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/camp-tool-house/porch-lod0-f9cfb0b2e239.glb",
+          "file": "porch-lod0-f9cfb0b2e239.glb",
+          "sha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 2,
+  "nativeInstances": 5,
+  "nativeInstanceTriangles": 4036,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

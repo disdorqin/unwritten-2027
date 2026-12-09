@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r4-river-east-pump.shell.pump-body",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        8.65,
+        0.325,
+        -9.8
+      ],
+      "max": [
+        11.35,
+        1.875,
+        -8.2
+      ]
+    },
+    {
+      "min": [
+        8.65,
+        0.325,
+        -36.8
+      ],
+      "max": [
+        11.35,
+        1.875,
+        -35.2
+      ]
+    },
+    {
+      "min": [
+        27.65,
+        0.325,
+        -9.8
+      ],
+      "max": [
+        30.35,
+        1.875,
+        -8.2
+      ]
+    },
+    {
+      "min": [
+        27.65,
+        0.325,
+        -36.8
+      ],
+      "max": [
+        30.35,
+        1.875,
+        -35.2
+      ]
+    }
+  ]
+}

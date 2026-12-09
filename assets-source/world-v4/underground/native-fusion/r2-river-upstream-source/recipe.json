@@ -1,0 +1,3869 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_water.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "floor",
+      "mat": "stone",
+      "c": [
+        9.0,
+        24.0,
+        -0.11
+      ],
+      "s": [
+        18,
+        48.0,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "floor",
+      "mat": "stone",
+      "c": [
+        39.0,
+        24.0,
+        -0.11
+      ],
+      "s": [
+        18.0,
+        48.0,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        6,
+        6,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        6,
+        18,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        6,
+        30,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        6,
+        42,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        18,
+        6,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        18,
+        18,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        18,
+        30,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        18,
+        42,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        30,
+        6,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        30,
+        18,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        30,
+        30,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        30,
+        42,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        42,
+        6,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        42,
+        18,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        42,
+        30,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "ceiling",
+      "mat": "rock",
+      "c": [
+        42,
+        42,
+        8.4
+      ],
+      "s": [
+        12,
+        12,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-W",
+      "mat": "rock",
+      "c": [
+        0,
+        24.0,
+        4.1
+      ],
+      "s": [
+        0.36,
+        48.0,
+        8.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-E",
+      "mat": "rock",
+      "c": [
+        48.0,
+        24.0,
+        4.1
+      ],
+      "s": [
+        0.36,
+        48.0,
+        8.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-S",
+      "mat": "rock",
+      "c": [
+        2.75,
+        0,
+        4.1
+      ],
+      "s": [
+        5.5,
+        0.36,
+        8.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-S",
+      "mat": "rock",
+      "c": [
+        24.0,
+        0,
+        4.1
+      ],
+      "s": [
+        27.0,
+        0.36,
+        8.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-S",
+      "mat": "rock",
+      "c": [
+        45.25,
+        0,
+        4.1
+      ],
+      "s": [
+        5.5,
+        0.36,
+        8.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-S",
+      "mat": "rock",
+      "c": [
+        8,
+        0,
+        6.0
+      ],
+      "s": [
+        5.0,
+        0.36,
+        4.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-S",
+      "mat": "beam",
+      "c": [
+        5.27,
+        0.24,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-S",
+      "mat": "beam",
+      "c": [
+        10.73,
+        0.24,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-S",
+      "mat": "rock",
+      "c": [
+        40,
+        0,
+        6.0
+      ],
+      "s": [
+        5.0,
+        0.36,
+        4.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-S",
+      "mat": "beam",
+      "c": [
+        37.27,
+        0.24,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-S",
+      "mat": "beam",
+      "c": [
+        42.73,
+        0.24,
+        1.9
+      ],
+      "s": [
+        0.42,
+        0.42,
+        3.8
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "wall-N",
+      "mat": "rock",
+      "c": [
+        24.0,
+        48.0,
+        4.1
+      ],
+      "s": [
+        48.0,
+        0.36,
+        8.2
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        8,
+        19,
+        3.1
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        8,
+        19,
+        3.1
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        40,
+        19,
+        3.1
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        40,
+        19,
+        3.1
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        8,
+        29,
+        3.1
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        8,
+        29,
+        3.1
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "iron",
+      "c": [
+        40,
+        29,
+        3.1
+      ],
+      "s": [
+        0.28,
+        0.28,
+        0.42
+      ],
+      "role": "decor",
+      "detail": true,
+      "tag": null
+    },
+    {
+      "region": "lamps",
+      "mat": "warm",
+      "c": [
+        40,
+        29,
+        3.1
+      ],
+      "s": [
+        0.21,
+        0.21,
+        0.24
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "river-bed",
+      "mat": "rock",
+      "c": [
+        24,
+        24,
+        -2.8
+      ],
+      "s": [
+        12,
+        48,
+        0.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "water",
+      "mat": "water",
+      "c": [
+        24,
+        24,
+        -0.85
+      ],
+      "s": [
+        12,
+        48,
+        0.08
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bank-revetment",
+      "mat": "rock",
+      "c": [
+        18,
+        24,
+        -1.275
+      ],
+      "s": [
+        0.3,
+        48,
+        2.55
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bank-rail",
+      "mat": "iron",
+      "c": [
+        18,
+        2.5,
+        0.52
+      ],
+      "s": [
+        0.12,
+        5,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bank-rail",
+      "mat": "iron",
+      "c": [
+        18,
+        15.0,
+        0.52
+      ],
+      "s": [
+        0.12,
+        12,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bank-rail",
+      "mat": "iron",
+      "c": [
+        18,
+        33.0,
+        0.52
+      ],
+      "s": [
+        0.12,
+        12,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bank-rail",
+      "mat": "iron",
+      "c": [
+        18,
+        45.5,
+        0.52
+      ],
+      "s": [
+        0.12,
+        5,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bank-revetment",
+      "mat": "rock",
+      "c": [
+        30,
+        24,
+        -1.275
+      ],
+      "s": [
+        0.3,
+        48,
+        2.55
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bank-rail",
+      "mat": "iron",
+      "c": [
+        30,
+        2.5,
+        0.52
+      ],
+      "s": [
+        0.12,
+        5,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bank-rail",
+      "mat": "iron",
+      "c": [
+        30,
+        15.0,
+        0.52
+      ],
+      "s": [
+        0.12,
+        12,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bank-rail",
+      "mat": "iron",
+      "c": [
+        30,
+        33.0,
+        0.52
+      ],
+      "s": [
+        0.12,
+        12,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "bank-rail",
+      "mat": "iron",
+      "c": [
+        30,
+        45.5,
+        0.52
+      ],
+      "s": [
+        0.12,
+        5,
+        1.04
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "dry-bridges",
+      "mat": "stone",
+      "c": [
+        24.0,
+        7.0,
+        -0.11
+      ],
+      "s": [
+        13.0,
+        4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "dry-bridges",
+      "mat": "iron",
+      "c": [
+        24,
+        5.06,
+        0.55
+      ],
+      "s": [
+        12,
+        0.12,
+        1.1
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "dry-bridges",
+      "mat": "iron",
+      "c": [
+        24,
+        8.94,
+        0.55
+      ],
+      "s": [
+        12,
+        0.12,
+        1.1
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "dry-bridges",
+      "mat": "stone",
+      "c": [
+        24.0,
+        24.0,
+        -0.11
+      ],
+      "s": [
+        13.0,
+        4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "dry-bridges",
+      "mat": "iron",
+      "c": [
+        24,
+        22.06,
+        0.55
+      ],
+      "s": [
+        12,
+        0.12,
+        1.1
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "dry-bridges",
+      "mat": "iron",
+      "c": [
+        24,
+        25.94,
+        0.55
+      ],
+      "s": [
+        12,
+        0.12,
+        1.1
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "dry-bridges",
+      "mat": "stone",
+      "c": [
+        24.0,
+        41.0,
+        -0.11
+      ],
+      "s": [
+        13.0,
+        4,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "dry-bridges",
+      "mat": "iron",
+      "c": [
+        24,
+        39.06,
+        0.55
+      ],
+      "s": [
+        12,
+        0.12,
+        1.1
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "dry-bridges",
+      "mat": "iron",
+      "c": [
+        24,
+        42.94,
+        0.55
+      ],
+      "s": [
+        12,
+        0.12,
+        1.1
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        0.18,
+        2.0,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          2.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          0.875,
+          -0.7500000298023224
+        ],
+        [
+          0.42087157398462305,
+          3.125,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            0.875,
+            -0.7500000298023224
+          ],
+          [
+            0.42087157398462305,
+            3.125,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        0.18,
+        6.5,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          6.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          5.375,
+          -0.7500000298023224
+        ],
+        [
+          0.4102781209349633,
+          7.625,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            5.375,
+            -0.7500000298023224
+          ],
+          [
+            0.4102781209349633,
+            7.625,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        0.18,
+        11.0,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          11.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          9.875,
+          -0.7500000298023224
+        ],
+        [
+          0.42087157398462305,
+          12.125,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            9.875,
+            -0.7500000298023224
+          ],
+          [
+            0.42087157398462305,
+            12.125,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        0.18,
+        15.5,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          15.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          14.375,
+          -0.7500000298023224
+        ],
+        [
+          0.4102781209349633,
+          16.625,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            14.375,
+            -0.7500000298023224
+          ],
+          [
+            0.4102781209349633,
+            16.625,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        0.18,
+        20.0,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          20.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          18.875,
+          -0.7500000298023224
+        ],
+        [
+          0.42087157398462305,
+          21.125,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            18.875,
+            -0.7500000298023224
+          ],
+          [
+            0.42087157398462305,
+            21.125,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        0.18,
+        24.5,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          24.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          23.375,
+          -0.7500000298023224
+        ],
+        [
+          0.4102781209349633,
+          25.625,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            23.375,
+            -0.7500000298023224
+          ],
+          [
+            0.4102781209349633,
+            25.625,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        0.18,
+        29.0,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          29.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          27.875,
+          -0.7500000298023224
+        ],
+        [
+          0.42087157398462305,
+          30.125,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            27.875,
+            -0.7500000298023224
+          ],
+          [
+            0.42087157398462305,
+            30.125,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        0.18,
+        33.5,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          33.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          32.375,
+          -0.7500000298023224
+        ],
+        [
+          0.4102781209349633,
+          34.625,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            32.375,
+            -0.7500000298023224
+          ],
+          [
+            0.4102781209349633,
+            34.625,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        0.18,
+        38.0,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          38.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          36.875,
+          -0.7500000298023224
+        ],
+        [
+          0.42087157398462305,
+          39.125,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            36.875,
+            -0.7500000298023224
+          ],
+          [
+            0.42087157398462305,
+            39.125,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-W",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        0.18,
+        42.5,
+        0.0
+      ],
+      "yawDegrees": -90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          0.18,
+          42.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          -0.2325000000000001,
+          41.375,
+          -0.7500000298023224
+        ],
+        [
+          0.4102781209349633,
+          43.625,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -0.2325000000000001,
+            41.375,
+            -0.7500000298023224
+          ],
+          [
+            0.4102781209349633,
+            43.625,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        47.82,
+        2.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          2.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.57912842601538,
+          0.875,
+          -0.7500000298023224
+        ],
+        [
+          48.2325,
+          3.125,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.57912842601538,
+            0.875,
+            -0.7500000298023224
+          ],
+          [
+            48.2325,
+            3.125,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        47.82,
+        6.5,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          6.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.58972187906504,
+          5.375,
+          -0.7500000298023224
+        ],
+        [
+          48.2325,
+          7.625,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.58972187906504,
+            5.375,
+            -0.7500000298023224
+          ],
+          [
+            48.2325,
+            7.625,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        47.82,
+        11.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          11.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.57912842601538,
+          9.875,
+          -0.7500000298023224
+        ],
+        [
+          48.2325,
+          12.125,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.57912842601538,
+            9.875,
+            -0.7500000298023224
+          ],
+          [
+            48.2325,
+            12.125,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        47.82,
+        15.5,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          15.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.58972187906504,
+          14.375,
+          -0.7500000298023224
+        ],
+        [
+          48.2325,
+          16.625,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.58972187906504,
+            14.375,
+            -0.7500000298023224
+          ],
+          [
+            48.2325,
+            16.625,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        47.82,
+        20.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          20.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.57912842601538,
+          18.875,
+          -0.7500000298023224
+        ],
+        [
+          48.2325,
+          21.125,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.57912842601538,
+            18.875,
+            -0.7500000298023224
+          ],
+          [
+            48.2325,
+            21.125,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        47.82,
+        24.5,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          24.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.58972187906504,
+          23.375,
+          -0.7500000298023224
+        ],
+        [
+          48.2325,
+          25.625,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.58972187906504,
+            23.375,
+            -0.7500000298023224
+          ],
+          [
+            48.2325,
+            25.625,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        47.82,
+        29.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          29.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.57912842601538,
+          27.875,
+          -0.7500000298023224
+        ],
+        [
+          48.2325,
+          30.125,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.57912842601538,
+            27.875,
+            -0.7500000298023224
+          ],
+          [
+            48.2325,
+            30.125,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        47.82,
+        33.5,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          33.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.58972187906504,
+          32.375,
+          -0.7500000298023224
+        ],
+        [
+          48.2325,
+          34.625,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.58972187906504,
+            32.375,
+            -0.7500000298023224
+          ],
+          [
+            48.2325,
+            34.625,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        47.82,
+        38.0,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          38.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.57912842601538,
+          36.875,
+          -0.7500000298023224
+        ],
+        [
+          48.2325,
+          39.125,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.57912842601538,
+            36.875,
+            -0.7500000298023224
+          ],
+          [
+            48.2325,
+            39.125,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-E",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        47.82,
+        42.5,
+        0.0
+      ],
+      "yawDegrees": 90,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          47.82,
+          42.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7071067811865476,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          47.58972187906504,
+          41.375,
+          -0.7500000298023224
+        ],
+        [
+          48.2325,
+          43.625,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            47.58972187906504,
+            41.375,
+            -0.7500000298023224
+          ],
+          [
+            48.2325,
+            43.625,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        2.0,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          2.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          0.875,
+          -0.23250000000000004,
+          -0.7500000298023224
+        ],
+        [
+          3.125,
+          0.42087157398462294,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            0.875,
+            -0.23250000000000004,
+            -0.7500000298023224
+          ],
+          [
+            3.125,
+            0.42087157398462294,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        12.5,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          12.5,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          11.375,
+          -0.23250000000000004,
+          -0.7500000298023224
+        ],
+        [
+          13.625,
+          0.41027812093496324,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            11.375,
+            -0.23250000000000004,
+            -0.7500000298023224
+          ],
+          [
+            13.625,
+            0.41027812093496324,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        17.0,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          17.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          15.875,
+          -0.23250000000000004,
+          -0.7500000298023224
+        ],
+        [
+          18.125,
+          0.42087157398462294,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            15.875,
+            -0.23250000000000004,
+            -0.7500000298023224
+          ],
+          [
+            18.125,
+            0.42087157398462294,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        21.5,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          21.5,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          20.375,
+          -0.23250000000000004,
+          -0.7500000298023224
+        ],
+        [
+          22.625,
+          0.41027812093496324,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            20.375,
+            -0.23250000000000004,
+            -0.7500000298023224
+          ],
+          [
+            22.625,
+            0.41027812093496324,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        26.0,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          26.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          24.875,
+          -0.23250000000000004,
+          -0.7500000298023224
+        ],
+        [
+          27.125,
+          0.42087157398462294,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            24.875,
+            -0.23250000000000004,
+            -0.7500000298023224
+          ],
+          [
+            27.125,
+            0.42087157398462294,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        30.5,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          30.5,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          29.375,
+          -0.23250000000000004,
+          -0.7500000298023224
+        ],
+        [
+          31.625,
+          0.41027812093496324,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            29.375,
+            -0.23250000000000004,
+            -0.7500000298023224
+          ],
+          [
+            31.625,
+            0.41027812093496324,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        35.0,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          35.0,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          33.875,
+          -0.23250000000000004,
+          -0.7500000298023224
+        ],
+        [
+          36.125,
+          0.42087157398462294,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            33.875,
+            -0.23250000000000004,
+            -0.7500000298023224
+          ],
+          [
+            36.125,
+            0.42087157398462294,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-S",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        44.5,
+        0.18,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          44.5,
+          0.18,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          43.375,
+          -0.23250000000000004,
+          -0.7500000298023224
+        ],
+        [
+          45.625,
+          0.42087157398462294,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            43.375,
+            -0.23250000000000004,
+            -0.7500000298023224
+          ],
+          [
+            45.625,
+            0.42087157398462294,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        2.0,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          2.0,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          0.875,
+          47.57912842601538,
+          -0.7500000298023224
+        ],
+        [
+          3.125,
+          48.2325,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            0.875,
+            47.57912842601538,
+            -0.7500000298023224
+          ],
+          [
+            3.125,
+            48.2325,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        6.5,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          6.5,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          5.375,
+          47.58972187906504,
+          -0.7500000298023224
+        ],
+        [
+          7.625,
+          48.2325,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            5.375,
+            47.58972187906504,
+            -0.7500000298023224
+          ],
+          [
+            7.625,
+            48.2325,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        11.0,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          11.0,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          9.875,
+          47.57912842601538,
+          -0.7500000298023224
+        ],
+        [
+          12.125,
+          48.2325,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            9.875,
+            47.57912842601538,
+            -0.7500000298023224
+          ],
+          [
+            12.125,
+            48.2325,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        15.5,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          15.5,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          14.375,
+          47.58972187906504,
+          -0.7500000298023224
+        ],
+        [
+          16.625,
+          48.2325,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            14.375,
+            47.58972187906504,
+            -0.7500000298023224
+          ],
+          [
+            16.625,
+            48.2325,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        20.0,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          20.0,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          18.875,
+          47.57912842601538,
+          -0.7500000298023224
+        ],
+        [
+          21.125,
+          48.2325,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            18.875,
+            47.57912842601538,
+            -0.7500000298023224
+          ],
+          [
+            21.125,
+            48.2325,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        24.5,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          24.5,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          23.375,
+          47.58972187906504,
+          -0.7500000298023224
+        ],
+        [
+          25.625,
+          48.2325,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            23.375,
+            47.58972187906504,
+            -0.7500000298023224
+          ],
+          [
+            25.625,
+            48.2325,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        29.0,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          29.0,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          27.875,
+          47.57912842601538,
+          -0.7500000298023224
+        ],
+        [
+          30.125,
+          48.2325,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            27.875,
+            47.57912842601538,
+            -0.7500000298023224
+          ],
+          [
+            30.125,
+            48.2325,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        33.5,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          33.5,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          32.375,
+          47.58972187906504,
+          -0.7500000298023224
+        ],
+        [
+          34.625,
+          48.2325,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            32.375,
+            47.58972187906504,
+            -0.7500000298023224
+          ],
+          [
+            34.625,
+            48.2325,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_C",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-c",
+      "position": [
+        38.0,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          38.0,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          36.875,
+          47.57912842601538,
+          -0.7500000298023224
+        ],
+        [
+          39.125,
+          48.2325,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            36.875,
+            47.57912842601538,
+            -0.7500000298023224
+          ],
+          [
+            39.125,
+            48.2325,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "wall-N",
+      "sourceId": "Rock_Cave_FFOO_A",
+      "assetId": "uw.c.native-vki.rock-cave-ffoo-a",
+      "position": [
+        42.5,
+        47.82,
+        0.0
+      ],
+      "yawDegrees": 180,
+      "scaleENH": [
+        1.5,
+        0.55,
+        2.5
+      ],
+      "transform": {
+        "position": [
+          42.5,
+          47.82,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          1.0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.5,
+          2.5,
+          0.55
+        ]
+      },
+      "bounds": [
+        [
+          41.375,
+          47.58972187906504,
+          -0.7500000298023224
+        ],
+        [
+          43.625,
+          48.2325,
+          7.5
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            41.375,
+            47.58972187906504,
+            -0.7500000298023224
+          ],
+          [
+            43.625,
+            48.2325,
+            7.5
+          ]
+        ]
+      ],
+      "tag": "rock-face"
+    },
+    {
+      "region": "pillars",
+      "sourceId": "Prop_RockPillar_Full",
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "position": [
+        10.0,
+        10.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.4,
+        1.4,
+        2.733333333333333
+      ],
+      "transform": {
+        "position": [
+          10.0,
+          10.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.733333333333333,
+          1.4
+        ]
+      },
+      "bounds": [
+        [
+          9.355999988317489,
+          9.38751960992813,
+          -0.05466666544477144
+        ],
+        [
+          10.644000011682511,
+          10.61248039007187,
+          8.145333385467529
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            9.355999988317489,
+            9.38751960992813,
+            -0.05466666544477144
+          ],
+          [
+            10.644000011682511,
+            10.61248039007187,
+            8.145333385467529
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "pillars",
+      "sourceId": "Prop_RockPillar_Full",
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "position": [
+        38.0,
+        10.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.4,
+        1.4,
+        2.733333333333333
+      ],
+      "transform": {
+        "position": [
+          38.0,
+          10.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.733333333333333,
+          1.4
+        ]
+      },
+      "bounds": [
+        [
+          37.35599998831749,
+          9.38751960992813,
+          -0.05466666544477144
+        ],
+        [
+          38.64400001168251,
+          10.61248039007187,
+          8.145333385467529
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            37.35599998831749,
+            9.38751960992813,
+            -0.05466666544477144
+          ],
+          [
+            38.64400001168251,
+            10.61248039007187,
+            8.145333385467529
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "pillars",
+      "sourceId": "Prop_RockPillar_Full",
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "position": [
+        10.0,
+        38.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.4,
+        1.4,
+        2.733333333333333
+      ],
+      "transform": {
+        "position": [
+          10.0,
+          38.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.733333333333333,
+          1.4
+        ]
+      },
+      "bounds": [
+        [
+          9.355999988317489,
+          37.387519609928134,
+          -0.05466666544477144
+        ],
+        [
+          10.644000011682511,
+          38.612480390071866,
+          8.145333385467529
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            9.355999988317489,
+            37.387519609928134,
+            -0.05466666544477144
+          ],
+          [
+            10.644000011682511,
+            38.612480390071866,
+            8.145333385467529
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "pillars",
+      "sourceId": "Prop_RockPillar_Full",
+      "assetId": "uw.c.native-vki.prop-rockpillar-full",
+      "position": [
+        38.0,
+        38.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.4,
+        1.4,
+        2.733333333333333
+      ],
+      "transform": {
+        "position": [
+          38.0,
+          38.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.4,
+          2.733333333333333,
+          1.4
+        ]
+      },
+      "bounds": [
+        [
+          37.35599998831749,
+          37.387519609928134,
+          -0.05466666544477144
+        ],
+        [
+          38.64400001168251,
+          38.612480390071866,
+          8.145333385467529
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            37.35599998831749,
+            37.387519609928134,
+            -0.05466666544477144
+          ],
+          [
+            38.64400001168251,
+            38.612480390071866,
+            8.145333385467529
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "water",
+      "sourceId": "Prop_Waterfall_Rock",
+      "assetId": "uw.c.native-vki.prop-waterfall-rock",
+      "position": [
+        24.0,
+        13.0,
+        -1.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        2.0,
+        1.4,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          13.0,
+          -1.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          2.0,
+          2.4,
+          1.4
+        ]
+      },
+      "bounds": [
+        [
+          22.78590750694275,
+          11.491085624694824,
+          -1.516000008583069
+        ],
+        [
+          25.135634303092957,
+          13.56000000834465,
+          4.548623847961426
+        ]
+      ],
+      "blockers": [],
+      "tag": "waterfall"
+    },
+    {
+      "region": "water",
+      "sourceId": "Prop_Waterfall_Rock",
+      "assetId": "uw.c.native-vki.prop-waterfall-rock",
+      "position": [
+        24.0,
+        33.0,
+        -1.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        2.0,
+        1.4,
+        2.4
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          33.0,
+          -1.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          2.0,
+          2.4,
+          1.4
+        ]
+      },
+      "bounds": [
+        [
+          22.78590750694275,
+          31.491085624694826,
+          -1.516000008583069
+        ],
+        [
+          25.135634303092957,
+          33.56000000834465,
+          4.548623847961426
+        ]
+      ],
+      "blockers": [],
+      "tag": "waterfall"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          48.0,
+          48.0,
+          8.2
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "room",
+      "b": "S",
+      "point": [
+        8,
+        0,
+        0
+      ],
+      "width": 5.0,
+      "height": 3.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "room",
+      "b": "S",
+      "point": [
+        40,
+        0,
+        0
+      ],
+      "width": 5.0,
+      "height": 3.8,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "bridge": [
+      24,
+      24,
+      0
+    ],
+    "S0": [
+      8,
+      0.65,
+      0
+    ],
+    "S1": [
+      40,
+      0.65,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "bank-to-bank-return",
+      "points": [
+        [
+          8,
+          24,
+          0
+        ],
+        [
+          40,
+          24,
+          0
+        ],
+        [
+          8,
+          24,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "dry-bypass-return",
+      "points": [
+        [
+          8,
+          24,
+          0
+        ],
+        [
+          8,
+          7,
+          0
+        ],
+        [
+          40,
+          7,
+          0
+        ],
+        [
+          40,
+          41,
+          0
+        ],
+        [
+          8,
+          41,
+          0
+        ],
+        [
+          8,
+          24,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "bank-port-S0",
+      "points": [
+        [
+          8,
+          24,
+          0
+        ],
+        [
+          8,
+          0.65,
+          0
+        ],
+        [
+          8,
+          24,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "bank-port-S1",
+      "points": [
+        [
+          40,
+          24,
+          0
+        ],
+        [
+          40,
+          0.65,
+          0
+        ],
+        [
+          40,
+          24,
+          0
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      8,
+      19,
+      3.1
+    ],
+    [
+      40,
+      19,
+      3.1
+    ],
+    [
+      8,
+      29,
+      3.1
+    ],
+    [
+      40,
+      29,
+      3.1
+    ]
+  ],
+  "extra": {
+    "function": "upstream",
+    "localPorts": {
+      "S": [
+        [
+          8,
+          5.0
+        ],
+        [
+          40,
+          5.0
+        ]
+      ]
+    },
+    "waterIndependent": true,
+    "authority": "unbound; existing water/ferry/pump unchanged"
+  }
+}

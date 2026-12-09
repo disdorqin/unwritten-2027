@@ -1,0 +1,17 @@
+{
+  "kind": "conservative trunk-foot envelope",
+  "boundsENH": {
+    "min": [
+      -1.0301651046945768,
+      -3.0023557367904976,
+      0.0
+    ],
+    "max": [
+      1.3137896537307983,
+      0.23595943820342594,
+      1.79901886709908
+    ]
+  },
+  "crownVisualOnly": true,
+  "sourceNotice": "assets-source/goal-world/alien-world/floating-garden/EZ-TREE-NOTICE.md"
+}

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-vki.overlay-runecircle",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": []
+}

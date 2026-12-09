@@ -1,0 +1,945 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+  "domainId": "underground/warrior-city",
+  "bounds": {
+    "min": [
+      -0.16,
+      -0.16,
+      -0.22
+    ],
+    "max": [
+      30.16,
+      22.16,
+      7.4
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.east-yard",
+      "owner": "C",
+      "revision": "3ec651f98d23a10d",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-wall-loop/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/east-yard-lod0-3ec651f98d23.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/east-yard-lod0-3ec651f98d23.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            22.0,
+            12.0,
+            -0.22
+          ],
+          "max": [
+            30.0,
+            22.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/east-yard.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.outer",
+      "owner": "C",
+      "revision": "000458f0fa13ac93",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-wall-loop/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/outer-lod0-000458f0fa13.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/outer-lod0-000458f0fa13.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.16,
+            -0.16,
+            0.0
+          ],
+          "max": [
+            30.16,
+            22.16,
+            7.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/outer.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.rear",
+      "owner": "C",
+      "revision": "a21564b2d439e004",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-wall-loop/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/rear-lod0-a21564b2d439.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/rear-lod0-a21564b2d439.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            8.0,
+            12.0,
+            -0.22
+          ],
+          "max": [
+            22.0,
+            22.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/rear.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.roof",
+      "owner": "C",
+      "revision": "e335c39e7f7be6b5",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-wall-loop/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/roof-lod0-e335c39e7f7b.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/roof-lod0-e335c39e7f7b.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            7.0
+          ],
+          "max": [
+            30.0,
+            22.0,
+            7.4
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/roof.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.stair-25.9",
+      "owner": "C",
+      "revision": "f5c1b8c326702352",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-wall-loop/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/stair-25.9-lod0-f5c1b8c32670.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/stair-25.9-lod0-f5c1b8c32670.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            24.84,
+            10.6,
+            0.00667
+          ],
+          "max": [
+            26.96,
+            16.0,
+            4.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/stair-25.9.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.stair-4.1",
+      "owner": "C",
+      "revision": "e1c3f9637659ed42",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-wall-loop/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/stair-4.1-lod0-e1c3f9637659.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/stair-4.1-lod0-e1c3f9637659.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            3.04,
+            10.6,
+            0.00667
+          ],
+          "max": [
+            5.16,
+            16.0,
+            4.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/stair-4.1.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.street",
+      "owner": "C",
+      "revision": "18f32b97c0d57127",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-wall-loop/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/street-lod0-18f32b97c0d5.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/street-lod0-18f32b97c0d5.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            30.0,
+            12.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/street.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.walkway",
+      "owner": "C",
+      "revision": "b74200cf51df5b1d",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-wall-loop/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/walkway-lod0-b74200cf51df.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/walkway-lod0-b74200cf51df.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            2.0,
+            15.95,
+            2.7
+          ],
+          "max": [
+            28.0,
+            20.12,
+            4.425
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/walkway.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.west-yard",
+      "owner": "C",
+      "revision": "97f77b7d6b152ea3",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-wall-loop/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/west-yard-lod0-97f77b7d6b15.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/west-yard-lod0-97f77b7d6b15.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            12.0,
+            -0.22
+          ],
+          "max": [
+            8.0,
+            22.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-wall-loop/west-yard.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "owner": "C",
+      "revision": "b9fa47784328bdf0",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Pillar_Dwarf_Full",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.47999998927116394,
+            -0.47999998927116394,
+            0.0
+          ],
+          "max": [
+            0.47999998927116394,
+            0.47999998927116394,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "owner": "C",
+      "revision": "b7e909c4b9a10363",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Brazier_Dwarf",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.28991377353668213,
+            -0.28991377353668213,
+            0.0
+          ],
+          "max": [
+            0.28991377353668213,
+            0.28991377353668213,
+            1.4199999570846558
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "owner": "C",
+      "revision": "ec4ff83d95ae4eb1",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Statue_DwarfKing",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.550000011920929,
+            -0.6259999871253967,
+            0.0
+          ],
+          "max": [
+            0.550000011920929,
+            0.550000011920929,
+            2.109999895095825
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.shell.east-yard.i00",
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.east-yard",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.shell.outer.i00",
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.outer",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.shell.rear.i00",
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.rear",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.shell.roof.i00",
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.roof",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.shell.stair-25.9.i00",
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.stair-25.9",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.shell.stair-4.1.i00",
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.stair-4.1",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.shell.street.i00",
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.street",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.shell.walkway.i00",
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.walkway",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.shell.west-yard.i00",
+      "assetId": "uw.c.native-fusion.warrior-wall-loop.shell.west-yard",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.native.000",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          2.3,
+          20.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3333333333333335,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.native.001",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          5.8999999999999995,
+          20.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3333333333333335,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.native.002",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          24.099999999999998,
+          20.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3333333333333335,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.native.003",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          27.7,
+          20.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3333333333333335,
+          1.1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.native.004",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          6.0,
+          5.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.native.005",
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          6.0,
+          1.8,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.native.006",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          24.0,
+          5.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-wall-loop.native.007",
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-wall-loop",
+      "transform": {
+        "position": [
+          24.0,
+          1.8,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

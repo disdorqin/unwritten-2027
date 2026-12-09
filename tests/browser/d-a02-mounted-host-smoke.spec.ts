@@ -1,0 +1,94 @@
+/** Actual original mounted Node authority + 4.0 PlayCanvas host. No seeded
+ * identities, pose mutations, fake policy or production grants. Narrow
+ * ordinary walking/touch safety gate; not cross-domain or real phone proof. */
+import { test, expect } from '@playwright/test';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+test('D-A02 original mounted policy: two live visitors, keyboard/touch and input safety',async({browser})=>{
+ test.setTimeout(120000);
+ const a=await browser.newContext(),b=await browser.newContext({hasTouch:true,viewport:{width:1000,height:700}});
+ const pa=await a.newPage(),pb=await b.newPage();
+ const errors:string[]=[],httpErrors:string[]=[],pilotFrames:string[]=[];
+ for(const p of [pa,pb]){
+  p.on('pageerror',e=>errors.push(String(e)));
+  p.on('websocket',ws=>ws.on('framesent',f=>{if(typeof f.payload==='string'&&/"kind":"(?:flight|sky-wing|space-mission)-action"/.test(f.payload))pilotFrames.push(f.payload);}));
+  p.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))httpErrors.push(r.status()+' '+r.url())});
+ }
+ const out=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(out,{recursive:true});
+ const info=(p:typeof pa)=>p.evaluate(()=>{
+  const s=(window as any).__uw4Slice;
+  if(!s?.presence)return null;
+  const f=s.sim.pose,d=s.presence.currentDomain;
+  return {id:s.presence.id,status:s.presence.currentStatus,transport:s.presence.transportKind,clientLed:s.presence.clientLedGuestMotion,
+    domain:d,revision:s.presence.domainRevisionValue,restored:s.presence.restoredWorldFoot,pose:{...f},backend:s.host.backend,
+    ready:s.loader.hasTraversableChunkAt(d,f.east,f.north,f.height+.12)&&!!s.support.query({east:f.east,north:f.north,heightH:f.height+.12,maxDrop:.24,domainId:d}),
+    remotes:s.presence.remoteActors().map((v:any)=>({...v})),active:s.input.state.active,
+    locked:s.presence.legacyTransportLocked,world:s.loader.report().runtime,
+    environment:s.townEnvironment,weather:s.presence.townEnvironment?.weather,night:s.presence.townEnvironment?.night,
+    zodiac:s.presence.zodiacActivity,zodiacDropMarkers:s.host.app.root.findByName('server-zodiac-dropped-stones')?.children.length??0,
+    fog:{type:s.host.app.scene.fog.type,start:s.host.app.scene.fog.start,end:s.host.app.scene.fog.end}};
+ });
+ let evidence:any={};
+ try{
+  await pa.goto('/?name=D原权威甲',{waitUntil:'domcontentloaded'});
+  await expect.poll(async()=>{const x=await info(pa);return !!(x?.ready&&x.status==='connected'&&x.restored&&x.pose.grounded)},{timeout:50000}).toBe(true);
+  await pb.goto('/?name=D原权威乙',{waitUntil:'domcontentloaded'});
+  await expect.poll(async()=>{const x=await info(pb);return !!(x?.ready&&x.status==='connected'&&x.remotes.length===1&&x.restored)},{timeout:50000}).toBe(true);
+  await expect.poll(async()=>{const x=await info(pa),y=await info(pb);return !!(x?.environment&&y?.environment&&x.weather?.startedAt===y.weather?.startedAt&&x.environment.weather===x.weather.weather&&y.environment.weather===y.weather.weather)},{timeout:18000}).toBe(true);
+  await expect.poll(async()=>{const x=await info(pa),y=await info(pb);return !!(x?.zodiac&&y?.zodiac&&x.zodiac.domainId==='town'&&y.zodiac.domainId==='town'&&x.zodiac.domainRevision===0&&y.zodiac.domainRevision===0&&x.zodiac.ringCount===y.zodiac.ringCount)},{timeout:18000}).toBe(true);
+  const aa=(await info(pa))!,bb=(await info(pb))!;
+  expect(aa.zodiacDropMarkers).toBe(0);expect(bb.zodiacDropMarkers).toBe(0);
+  expect(aa.fog.type).toBe('linear');expect(bb.fog.type).toBe('linear');
+  expect(aa.fog.end).toBeGreaterThan(aa.fog.start);expect(bb.fog.end).toBeGreaterThan(bb.fog.start);
+  expect(Math.abs(aa.environment.fogFar-aa.fog.end)).toBeLessThan(.001);expect(Math.abs(bb.environment.fogFar-bb.fog.end)).toBeLessThan(.001);
+  evidence.before={aa,bb};expect(aa.clientLed&&bb.clientLed).toBe(true);
+  expect(aa.domain).toBe('town');expect(bb.domain).toBe('town');expect(aa.id).not.toBe(bb.id);
+  expect(aa.revision).toBe(0);expect(bb.revision).toBe(0);
+  expect(aa.locked||bb.locked).toBe(false);
+  await expect(pa.locator('#legacy-pilot-controls')).toBeHidden();
+  await expect(pb.locator('#legacy-pilot-controls')).toBeHidden();
+  await expect(pa.locator('#space-mission-status')).toBeHidden();
+  await expect(pb.locator('#space-mission-status')).toBeHidden();
+  await pa.keyboard.press('Digit3');expect(pilotFrames).toEqual([]);
+  // Select a short real traversable segment at the server-issued checkpoint.
+  // Use actual support and body clearance, never mutate pose to reach it.
+  const direction=await pa.evaluate(()=>{
+   const s=(window as any).__uw4Slice,p=s.sim.pose,d=s.presence.currentDomain;
+   for(const [key,angle] of [['d',Math.PI/2],['a',-Math.PI/2],['w',0],['s',Math.PI]] as const){
+    const heading=p.yaw+angle;let ok=true;
+    for(let t=.15;t<=3;t+=.15){
+     const east=p.east+Math.sin(heading)*t,north=p.north+Math.cos(heading)*t;
+     const hit=s.support.query({east,north,heightH:p.height+.43,maxDrop:.89,domainId:d});
+     if(!hit||s.support.bodyBlocked({east,north,standH:hit.topH,supportHeight:hit.topH,radius:.27,domainId:d})){ok=false;break;}
+    }
+    if(ok)return key;
+   }
+   return null;
+  });
+  expect(direction).not.toBeNull();
+  await pa.bringToFront();await pa.keyboard.down(direction!);await pa.waitForTimeout(650);await pa.keyboard.up(direction!);
+  const walked=(await info(pa))!;evidence.walked=walked;
+  expect(Math.hypot(walked.pose.east-aa.pose.east,walked.pose.north-aa.pose.north)).toBeGreaterThan(.6);
+  await expect.poll(async()=>{const x=await info(pb);const r=x?.remotes.find((r:any)=>r.id===aa.id);return !!r&&Math.hypot(r.east-aa.pose.east,r.north-aa.pose.north)>.3},{timeout:12000}).toBe(true);
+  await pa.keyboard.press('Escape');await expect.poll(async()=>(await info(pa))?.active).toBe(false);
+  // Escape must not be immediately reactivated by the global resume handler.
+  await pa.keyboard.press('Shift');await expect.poll(async()=>(await info(pa))?.active).toBe(false);
+  await pa.locator('#app-canvas').click({position:{x:600,y:300}});await expect.poll(async()=>(await info(pa))?.active).toBe(true);
+  // Existing touch jump button, real touch event, no forced coordinates.
+  await pb.bringToFront();const ground=(await info(pb))!.pose.height;
+  evidence.touchBefore=await info(pb);
+  const jump=await pb.locator('#touch-jump').boundingBox();expect(jump).not.toBeNull();
+  await pb.touchscreen.tap(jump!.x+jump!.width/2,jump!.y+jump!.height/2);
+  await expect.poll(async()=>(await info(pb))?.active).toBe(true);
+  await expect.poll(async()=>(await info(pb))?.pose.height??-999,{timeout:5000}).toBeGreaterThan(ground+.5);
+  evidence.touchAir=await info(pb);
+  await expect.poll(async()=>(await info(pb))?.pose.grounded,{timeout:7000}).toBe(true);
+  evidence.after={aa:await info(pa),bb:await info(pb),direction,ground};
+  expect(errors).toEqual([]);expect(httpErrors).toEqual([]);expect(pilotFrames).toEqual([]);
+ }finally{
+  evidence.final={aa:await info(pa).catch(()=>null),bb:await info(pb).catch(()=>null)};
+  await writeFile(resolve(out,'d-a02-mounted-host-smoke.json'),JSON.stringify({evidence,errors,httpErrors,pilotFrames},null,2));
+  console.log('D_A02_MOUNTED_HOST '+JSON.stringify({evidence,errors,httpErrors,pilotFrames}));
+  await a.close();await b.close();
+ }
+});

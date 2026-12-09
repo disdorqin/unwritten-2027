@@ -1,0 +1,67 @@
+{
+  "AB": "3e7240865b4d22e98dca2e177e7461d2a2aff27c",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "skyChunks": 160,
+  "skyPlacements": 1211,
+  "skyUniqueAssets": 219,
+  "firstPiecePlacements": 112,
+  "firstPieceClosedDynamics": 18,
+  "firstPieceRooms": [
+    {
+      "id": "annex-house-25",
+      "levels": [
+        {
+          "level": 0,
+          "count": 7,
+          "sourceRef": "assets-source/world-v4/review-d-r5/housing/house-25/support.json#/floors/0/rooms"
+        },
+        {
+          "level": 1,
+          "count": 9,
+          "sourceRef": "assets-source/world-v4/review-d-r5/housing/house-25/support.json#/floors/1/rooms"
+        }
+      ]
+    },
+    {
+      "id": "annex-house-89",
+      "levels": [
+        {
+          "level": 0,
+          "count": 4,
+          "sourceRef": "assets-source/world-v4/review-d-r5/housing/house-89/support.json#/floors/0/rooms"
+        },
+        {
+          "level": 1,
+          "count": 5,
+          "sourceRef": "assets-source/world-v4/review-d-r5/housing/house-89/support.json#/floors/1/rooms"
+        }
+      ]
+    }
+  ],
+  "firstPieceChunks": [
+    "main-island-r2-1-0-0",
+    "sky-v4-annex-0-0"
+  ],
+  "uniqueOriginalEntry": "original-starport-S1",
+  "sourceHashes": {
+    "assets-source/world-v4/review-d6-pre/registry-candidate.json": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+    "assets-source/world-v4/review-d6-pre/r6-first-piece-sky.json": "c188851a85b10e195f54988a105cf02abb0c8f4df2be5d0a4cada07e82fe4248",
+    "assets-source/world-v4/review-d6-pre/r6-first-piece-admission.json": "499e488ee775f0c3d11942dc58d9137c54866baff96106a658840da66205e3fa",
+    "assets-source/world-v4/review-d6-pre/d03-core-link-receipt.json": "76e0c93553e1307ebcb877b205b375931390578fdabf74caf245f6b92a73a119",
+    "assets-source/world-v4/review-d6-pre/d04-function-route-receipt.json": "75433633c4f70224d80f977ea1b057eacab066ccac8abe5f380d5866c7107e88",
+    "assets-source/world-v4/review-d6-pre/d05-sky-frame-candidate.json": "a99eabf82469fb8993ee1c76e7f27cef805af0be245e46cbb00b94698fe1ac42",
+    "assets-source/world-v4/review-d6-pre/d05-sky-frame-receipt.json": "18a691d267bee4b5806f5ca1bf6fd1ea06e4c76ad31ff09deb0cf645cf14c92e",
+    "assets-source/world-v4/sky/d04-academy-leaves/variant.json": "460d50d377c2c9db80b25a2d2651a3f94028a63a7fe4ec6bbcab6aad89512419",
+    "assets-source/world-v4/sky/d04-academy-leaves/sky-v4-annex-1-1.chunk.json": "d8306cc6bcccc966853c227c519c7fa06a1e15b80a885105857a423add7b675b"
+  },
+  "compiledDigest": "56cc90a9019020193a21beae6f90dea9f704c44a02a17b2ab498e9a4e2fe878b",
+  "originalFrontierPolicy": "all omitted neighbor seams incl annex E192/N64 and main tile west/north/south remain fail-closed; no new collision wall or traversal claim; bridge only inside offline fixture",
+  "frontierAuthority": "unbound; AB must enforce closed frontier on actual mounted provider before first entry",
+  "scope": "stable content selection and actual compiler; whole sky replacement remains atomic, 112-placement first piece diagnostic only",
+  "sourceCommit": "d069daf228ffc9133af2e8160623cda562f43b0a",
+  "selectionRule": "Use frozen registry sky partition with exactly one replacement of sky-v4-annex-1-1; no old/new coexistence. First piece remains diagnostic, cannot alone replace the atomic district.",
+  "entryReturn": "Preserve original sky transfer and original starport S1. D03 old core connection and D04 bidirectional geometric route receipts are content evidence; no new transfer or authority.",
+  "firstPieceResourceClosure": "r6-first-piece-sky.json#/resourceClosure",
+  "licenseReference": "Original frozen registry asset definitions and source license identifiers preserved; new D04 assets Project-authored."
+}

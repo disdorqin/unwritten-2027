@@ -1,0 +1,331 @@
+{
+  "placement": "unplaced; local coordinates only; legacy anchor reconciliation required",
+  "candidateOnly": true,
+  "compileKey": "449c6a5b3bf88b2f2012d56fc039a757ea6bc3f0fd471b2073ae6ba8bd1f1dab",
+  "rooms": [
+    {
+      "id": "crystal",
+      "bounds": [
+        [
+          21.0,
+          12.0,
+          0
+        ],
+        [
+          30.0,
+          18.0,
+          4.2
+        ]
+      ]
+    },
+    {
+      "id": "gold",
+      "bounds": [
+        [
+          0.0,
+          12.0,
+          0
+        ],
+        [
+          15.0,
+          18.0,
+          4.2
+        ]
+      ]
+    },
+    {
+      "id": "haul-east",
+      "bounds": [
+        [
+          16.5,
+          9.0,
+          0
+        ],
+        [
+          33.0,
+          12.0,
+          4.2
+        ]
+      ]
+    },
+    {
+      "id": "haul-west",
+      "bounds": [
+        [
+          0.0,
+          9.0,
+          0
+        ],
+        [
+          16.5,
+          12.0,
+          4.2
+        ]
+      ]
+    },
+    {
+      "id": "iron",
+      "bounds": [
+        [
+          22.5,
+          3.0,
+          0
+        ],
+        [
+          31.5,
+          9.0,
+          4.2
+        ]
+      ]
+    },
+    {
+      "id": "shaft",
+      "bounds": [
+        [
+          12.0,
+          1.5,
+          0
+        ],
+        [
+          22.5,
+          9.0,
+          4.2
+        ]
+      ]
+    },
+    {
+      "id": "store",
+      "bounds": [
+        [
+          1.5,
+          3.0,
+          0
+        ],
+        [
+          9.0,
+          9.0,
+          4.2
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "haul-west",
+      "b": "haul-east",
+      "point": [
+        16.5,
+        10.5,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "haul-west",
+      "b": "gold",
+      "point": [
+        9,
+        12,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "haul-east",
+      "b": "crystal",
+      "point": [
+        25.5,
+        12,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "haul-west",
+      "b": "store",
+      "point": [
+        4.5,
+        9,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "haul-west",
+      "b": "shaft",
+      "point": [
+        13.5,
+        9,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "haul-east",
+      "b": "iron",
+      "point": [
+        30,
+        9,
+        0
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "entry": [
+      0.6,
+      10.5,
+      0
+    ],
+    "return": [
+      32.4,
+      10.5,
+      0
+    ],
+    "gold-workface": [
+      9,
+      15,
+      0
+    ],
+    "crystal-approach": [
+      25.5,
+      14.5,
+      0
+    ],
+    "shaft-safety": [
+      15,
+      7.5,
+      0
+    ]
+  },
+  "visualSupportSeparated": true,
+  "authority": "not mounted",
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "stats": [
+    {
+      "region": "crystal",
+      "lod0": {
+        "bytes": 147572,
+        "triangles": 1440,
+        "materials": 3,
+        "sha256": "5c44eb74d77c164ab97eed776b1d89a1128024593e8badfcc2248f1a75af5ce8"
+      },
+      "lod1": {
+        "bytes": 73188,
+        "triangles": 696,
+        "materials": 3,
+        "sha256": "ef84af894f1b9ab704cbe07b745ebf600e6455e9e49178ec6f1799c036120445"
+      }
+    },
+    {
+      "region": "gold",
+      "lod0": {
+        "bytes": 234944,
+        "triangles": 2280,
+        "materials": 6,
+        "sha256": "bb986bfa976ca7b0d1e26de2fc47c74776c19031d7cc5308f0262088da77c2a1"
+      },
+      "lod1": {
+        "bytes": 125820,
+        "triangles": 1200,
+        "materials": 5,
+        "sha256": "f968f62a9d6b11399bbfc5882c9a5c30a817cddc6c294da99aa2b480c8f47e95"
+      }
+    },
+    {
+      "region": "haul-east",
+      "lod0": {
+        "bytes": 175704,
+        "triangles": 1680,
+        "materials": 7,
+        "sha256": "12a20c8d346e4a4db8a5e34b6f202ea40f9bb54a377c0c0e4f694ffd7da48dbf"
+      },
+      "lod1": {
+        "bytes": 97868,
+        "triangles": 912,
+        "materials": 6,
+        "sha256": "74bc9230a4076a78d958ffe6d443db3494aa08905b0c4e88f67ee2c751c9d1b1"
+      }
+    },
+    {
+      "region": "haul-west",
+      "lod0": {
+        "bytes": 271728,
+        "triangles": 2640,
+        "materials": 7,
+        "sha256": "e0fd7843c64332b67817b0311f1ea1a57c4404f67316bd140a7084bec2407389"
+      },
+      "lod1": {
+        "bytes": 99096,
+        "triangles": 924,
+        "materials": 6,
+        "sha256": "d7c1134245a115220db392ca34d73a456264a8874ab14e44a59ca016213d565e"
+      }
+    },
+    {
+      "region": "iron",
+      "lod0": {
+        "bytes": 164192,
+        "triangles": 1584,
+        "materials": 5,
+        "sha256": "7955c7a4f321c2093a2257057b7aec984cc31f3d8279ea764ca055c5593ed5a7"
+      },
+      "lod1": {
+        "bytes": 86288,
+        "triangles": 816,
+        "materials": 4,
+        "sha256": "09c1c66d8e01bdda846a5b9565e44132ccca57c6a0e4a46017e67c43919b8c90"
+      }
+    },
+    {
+      "region": "shaft",
+      "lod0": {
+        "bytes": 165456,
+        "triangles": 1608,
+        "materials": 4,
+        "sha256": "10f55f034559fe1f3d19e8218ae4dc4e96aaf6adf465a206b98e8c8c28fef772"
+      },
+      "lod1": {
+        "bytes": 110332,
+        "triangles": 1068,
+        "materials": 3,
+        "sha256": "bb9c46768d29d5ef881dee4dea673076851d45d7bb36c2a9394f5fd20abef0ba"
+      }
+    },
+    {
+      "region": "store",
+      "lod0": {
+        "bytes": 129464,
+        "triangles": 1248,
+        "materials": 4,
+        "sha256": "5b2d4145840c1caef2176828585fde1b46cba99d1ed01653e4299101e99cbf3e"
+      },
+      "lod1": {
+        "bytes": 70740,
+        "triangles": 672,
+        "materials": 3,
+        "sha256": "f4fde0d67c098fc76287ba943a587ab70aa440076b9fa71d7a5601b1fc282671"
+      }
+    }
+  ],
+  "routeSamples": 1482,
+  "lighting": "offline vertex ambient + distance-weighted lantern tint; no UV2 lightmap yet"
+}

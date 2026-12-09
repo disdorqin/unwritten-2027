@@ -1,0 +1,23 @@
+{
+  "candidateOnly": true,
+  "chunks": [
+    "uw.c.connected.r2-river-docks"
+  ],
+  "cameraEyeLocal": [
+    12.9,
+    15,
+    1.65
+  ],
+  "cameraTargetLocal": [
+    24,
+    16,
+    0.3
+  ],
+  "actualImportedMeshes": 56,
+  "previewOnlyFill": true,
+  "isolatedLockedInterior": false,
+  "sha256": "fa825c714fcba5a6ef5d8bb75b326ab284bf9f358dc066bc63172161b16cff74",
+  "mean": 59.175876736111114,
+  "std": 41.062257330740074,
+  "scope": "actual textured GLB CPU render, not live game screenshot"
+}

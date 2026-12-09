@@ -1,0 +1,23 @@
+{
+  "candidateOnly": true,
+  "chunks": [
+    "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed"
+  ],
+  "cameraEyeLocal": [
+    24,
+    24,
+    1.65
+  ],
+  "cameraTargetLocal": [
+    13,
+    13,
+    1.3
+  ],
+  "actualImportedMeshes": 126,
+  "previewOnlyFill": true,
+  "isolatedLockedInterior": false,
+  "sha256": "0d66b9467070f2c2069df29c1eb6ea82b5b4f1a4e1c6867bb162ca616a1a10ce",
+  "mean": 62.92600954861111,
+  "std": 44.17621298439093,
+  "scope": "actual textured GLB CPU render, not live game screenshot"
+}

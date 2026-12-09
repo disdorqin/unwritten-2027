@@ -1,0 +1,7 @@
+{
+  "kind": "actual-source-mesh-collision-reference",
+  "geometryUri": "/models/world-v4/space/tls-v1/cabin_props.glb",
+  "sourceSha256": "692279226ed22c4c9a4e56ad71e021165980168dfba5b31a6ed1744e080ce564",
+  "lowSupport": null,
+  "runtime": "unbound; evaluate canonical slope and capsule"
+}

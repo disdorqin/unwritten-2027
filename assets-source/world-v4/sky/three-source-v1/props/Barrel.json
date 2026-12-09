@@ -1,0 +1,21 @@
+{
+  "id": "SM_VKI_Prop_Barrel",
+  "file": "SM_VKI_Prop_Barrel.glb",
+  "blenderBounds": [
+    [
+      -0.4000000059604645,
+      -0.4000000059604645,
+      0.0
+    ],
+    [
+      0.4000000059604645,
+      0.4000000059604645,
+      1.0
+    ]
+  ],
+  "triangles": 780,
+  "materialStatus": "first-pass flat PBR; original UV retained",
+  "source": "src/interior/vki_props_home.py",
+  "kind": "furniture",
+  "collision": "occupied footprint from original dwelling plan"
+}

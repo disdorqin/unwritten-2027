@@ -1,0 +1,64 @@
+{
+  "referenceAB": "cd57638c935c2177b8af5a4ad0ef1467fa4d30cf",
+  "sourceExtraction": {
+    "groups": [
+      {
+        "group": "river",
+        "sourceSelectors": 18,
+        "originalClosedRays": 9,
+        "actualDependencyChecks": 73,
+        "openHistoricalRays": 4050
+      },
+      {
+        "group": "city",
+        "sourceSelectors": 7,
+        "originalClosedRays": 9,
+        "actualDependencyChecks": 113,
+        "openHistoricalRays": 15060
+      },
+      {
+        "group": "palace",
+        "sourceSelectors": 26,
+        "originalClosedRays": 9,
+        "actualDependencyChecks": 59,
+        "openHistoricalRays": 3210
+      },
+      {
+        "group": "mine",
+        "sourceSelectors": 12,
+        "originalClosedRays": 9,
+        "actualDependencyChecks": 65,
+        "openHistoricalRays": 2685
+      }
+    ],
+    "actualSourceDeepEqual": true,
+    "latestSourceBytesMatch": true,
+    "pass": 1,
+    "fail": 0,
+    "elapsedMs": 5376.1807
+  },
+  "selection": {
+    "closedChunks": 94,
+    "openChunks": 94,
+    "unchangedChunks": 90,
+    "replacedOwners": [
+      "uw.c.connected.r4-return-station-rear-linked",
+      "uw.c.connected.r3-river-west-depot",
+      "uw.c.connected.r4-city-palace-road",
+      "uw.c.connected.r3-palace-west-archives"
+    ],
+    "closedDoors": 21,
+    "closedHash": "ae3f62a7e551b0418f7ec77f923bad27ec9de98de63781da81f12da08847e9c8",
+    "openHash": "ac67e63136b8cc4e88acfe46abe93dc0f10cb2d487add8c7534bc98d57b6d92e",
+    "pass": 1,
+    "fail": 0,
+    "elapsedMs": 64898.7587
+  },
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "commands": [
+    "node --import tsx --test --test-name-pattern='four original source cutouts' tests/world-v4/underground/c12-final-source-audit.test.mjs",
+    "node --import tsx --test --test-name-pattern='actual 94 chunks' tests/world-v4/underground/c12-final-source-audit.test.mjs"
+  ],
+  "scope": "real original source extraction, closed wall rays and frozen resource bytes; closed doors checked by actual selected poses and prototype hashes, historical door/open route ray receipts retained not rerun. Historical selected compiler hashes, no mount or permission."
+}

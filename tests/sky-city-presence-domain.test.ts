@@ -119,7 +119,12 @@ test('formal sky transfer actions compare canonical endpoints in the active room
     'outside authored activation radius stays inert');
 
   const viewer = await readFile(new URL('../tools/voxel-tavern/town-blockout/viewer.ts', import.meta.url), 'utf8');
-  assert.match(viewer, /function skyEndpointNear\(domainId: 'sky' \| 'summit'\)[\s\S]*isSkyTransferEndpointNear\(presence\.currentRoom\(\), domainId/);
-  assert.match(viewer, /if \(skyEndpointNear\('sky'\)\)/);
-  assert.match(viewer, /if \(skyEndpointNear\('summit'\)\)/);
+  assert.match(viewer, /function skyEndpointNear\(domainId: 'sky' \| 'summit'\)[\s\S]*isSkyTransferEndpointNear\(presence\.currentRoom\(\),\s*domainId/);
+  // The older proximity-only actions are unavailable to persistent guests.
+  // Their flight/wing owner must instead publish an accepted terminal state.
+  const actions=viewer.split('function currentAction()')[1]!.split(/\nfunction /)[0]!.replace(/\s/g,'');
+  assert.equal(actions.match(/skyEndpointNear\(/g)?.length,2);
+  for(const room of ['sky','summit'])assert.ok(actions.includes(`if(!presence.persistentGuestMode()&&skyEndpointNear('${room}'))`));
+  assert.match(actions,/if\(presence\.goalBFlight\.locked\(\)\)returnflight\?\.awaitingSky\?[^;]*requestSkyDomain\('sky'\)\}:undefined;/);
+  assert.match(actions,/if\(presence\.goalBSkyWing\.locked\(\)\)returnwing\?\.arrivalDomain\?[^;]*requestWingArrival\(\)\}:undefined;/);
 });

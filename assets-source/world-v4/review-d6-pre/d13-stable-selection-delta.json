@@ -1,0 +1,786 @@
+{
+  "changed": [
+    {
+      "assetId": "uw.sky.academy.door-jamb.d04-inset",
+      "definition": {
+        "schemaVersion": 1,
+        "assetId": "uw.sky.academy.door-jamb.d04-inset",
+        "owner": "D",
+        "revision": "beff23cbcdc31281",
+        "kind": "fixed-static",
+        "source": {
+          "path": "D04 independent revised academy jamb; original academy shell retained",
+          "sourceRevision": "d04-inset-jamb",
+          "licenseId": "Project-authored"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/sky/d04-academy-leaves/door-jamb.glb"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -1.2599999999999998,
+              -0.17,
+              0
+            ],
+            "max": [
+              1.2599999999999998,
+              -0.060000000000000005,
+              4.5
+            ]
+          },
+          "materialFamily": "sky-storybook"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/sky/d04-academy-leaves/door-jamb-collision.json",
+          "supportRequired": false
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      "resourceHashes": [
+        [
+          "/models/world-v4/sky/d04-academy-leaves/door-jamb.glb",
+          {
+            "path": "public/models/world-v4/sky/d04-academy-leaves/door-jamb.glb",
+            "sha256": "beff23cbcdc31281cf3842491ce046c32aa1ab450a758958b9b89a814a2ad1c3",
+            "bytes": 3124
+          }
+        ],
+        [
+          "assets-source/world-v4/sky/d04-academy-leaves/door-jamb-collision.json",
+          {
+            "path": "assets-source/world-v4/sky/d04-academy-leaves/door-jamb-collision.json",
+            "sha256": "cf99b510698bf142bd6583e6fd71f3222248c83b156272ac9e45bad47df6cf63",
+            "bytes": 1777
+          }
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.sky.academy.door-left.d04-inset",
+      "definition": {
+        "schemaVersion": 1,
+        "assetId": "uw.sky.academy.door-left.d04-inset",
+        "owner": "D",
+        "revision": "d89c54803090337d",
+        "kind": "dynamic-interactive",
+        "source": {
+          "path": "D04 independent revised academy left; original academy shell retained",
+          "sourceRevision": "8cf7e7efa0009c44b90f60ac3062a8d4d3db811ee5cc9828779b6a70d9813716",
+          "licenseId": "Project-authored"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/sky/d04-academy-leaves/door-left.glb"
+            }
+          ],
+          "bounds": {
+            "min": [
+              0,
+              -0.19499999284744263,
+              0
+            ],
+            "max": [
+              1.1544079780578613,
+              0.11699999868869781,
+              4.5
+            ]
+          },
+          "materialFamily": "sky-storybook"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/sky/d04-academy-leaves/door-left-collision.json",
+          "supportRequired": false
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      "resourceHashes": [
+        [
+          "/models/world-v4/sky/d04-academy-leaves/door-left.glb",
+          {
+            "path": "public/models/world-v4/sky/d04-academy-leaves/door-left.glb",
+            "sha256": "d89c54803090337db9d19265269e081317d0bbcd3af49e9dae4cd5e26fa69676",
+            "bytes": 6636
+          }
+        ],
+        [
+          "assets-source/world-v4/sky/d04-academy-leaves/door-left-collision.json",
+          {
+            "path": "assets-source/world-v4/sky/d04-academy-leaves/door-left-collision.json",
+            "sha256": "bff9af6709d821ab76f644205218a76c5fd0f575d85f6bbb1e4de2535b21a645",
+            "bytes": 1221
+          }
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.sky.academy.door-right.d04-inset",
+      "definition": {
+        "schemaVersion": 1,
+        "assetId": "uw.sky.academy.door-right.d04-inset",
+        "owner": "D",
+        "revision": "42b21343583e3423",
+        "kind": "dynamic-interactive",
+        "source": {
+          "path": "D04 independent revised academy right; original academy shell retained",
+          "sourceRevision": "550d3982314be933457186783ff7a917beaac07d6f0fad80e93c6c15d004f065",
+          "licenseId": "Project-authored"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/sky/d04-academy-leaves/door-right.glb"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -1.1227680444717407,
+              -0.19499999284744263,
+              0
+            ],
+            "max": [
+              0,
+              0.09000000357627869,
+              4.5
+            ]
+          },
+          "materialFamily": "sky-storybook"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/sky/d04-academy-leaves/door-right-collision.json",
+          "supportRequired": false
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      "resourceHashes": [
+        [
+          "/models/world-v4/sky/d04-academy-leaves/door-right.glb",
+          {
+            "path": "public/models/world-v4/sky/d04-academy-leaves/door-right.glb",
+            "sha256": "42b21343583e34237165ab89ad9f61bcf507f20d1385c9daf3d441e7952e7dab",
+            "bytes": 6092
+          }
+        ],
+        [
+          "assets-source/world-v4/sky/d04-academy-leaves/door-right-collision.json",
+          {
+            "path": "assets-source/world-v4/sky/d04-academy-leaves/door-right-collision.json",
+            "sha256": "4989c99f7b18b5f9a476cfcd84eee18ab3afb8c7cea227abb335a74057ec03d6",
+            "bytes": 893
+          }
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.space.d07-joint.left",
+      "definition": {
+        "schemaVersion": 1,
+        "assetId": "uw.space.d07-joint.left",
+        "revision": "e965e520a96dc631",
+        "owner": "D",
+        "kind": "dynamic-interactive",
+        "source": {
+          "licenseId": "Project-authored",
+          "path": "D independent geometry revision; original source preserved",
+          "sourceRevision": "D07-D09"
+        },
+        "visual": {
+          "bounds": {
+            "min": [
+              0,
+              -0.05,
+              0
+            ],
+            "max": [
+              0.917,
+              0.11000000000000001,
+              2.34
+            ]
+          },
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/d07-joint-leaves/left.glb"
+            }
+          ],
+          "materialFamily": "space"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/space/d07-joint-leaves/left-collision.json",
+          "supportRequired": false
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      "resourceHashes": [
+        [
+          "/models/world-v4/space/d07-joint-leaves/left.glb",
+          {
+            "path": "public/models/world-v4/space/d07-joint-leaves/left.glb",
+            "sha256": "e965e520a96dc63148fbb67b9b091d35d84180468f620b845ec9d230c131e7d7",
+            "bytes": 2580
+          }
+        ],
+        [
+          "assets-source/world-v4/space/d07-joint-leaves/left-collision.json",
+          {
+            "path": "assets-source/world-v4/space/d07-joint-leaves/left-collision.json",
+            "sha256": "6d23ff8cbb83640696c9cdbb24c99034be158588992999d71819801f6b176661",
+            "bytes": 1214
+          }
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.space.d07-joint.mount",
+      "definition": {
+        "schemaVersion": 1,
+        "assetId": "uw.space.d07-joint.mount",
+        "revision": "291e6de41b74705a",
+        "owner": "D",
+        "kind": "repeated-static",
+        "source": {
+          "licenseId": "Project-authored",
+          "path": "D independent geometry revision; original source preserved",
+          "sourceRevision": "D07-D09"
+        },
+        "visual": {
+          "bounds": {
+            "min": [
+              -1.22,
+              0.10000000000000003,
+              0
+            ],
+            "max": [
+              1.22,
+              0.46,
+              2.425
+            ]
+          },
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/d07-joint-leaves/mount.glb"
+            }
+          ],
+          "materialFamily": "space"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/space/d07-joint-leaves/mount-collision.json",
+          "supportRequired": false
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      "resourceHashes": [
+        [
+          "/models/world-v4/space/d07-joint-leaves/mount.glb",
+          {
+            "path": "public/models/world-v4/space/d07-joint-leaves/mount.glb",
+            "sha256": "291e6de41b74705ad30294e9a7ed1989c4a6eff17804f3a60a8f4c81212f4146",
+            "bytes": 2048
+          }
+        ],
+        [
+          "assets-source/world-v4/space/d07-joint-leaves/mount-collision.json",
+          {
+            "path": "assets-source/world-v4/space/d07-joint-leaves/mount-collision.json",
+            "sha256": "0608aab907a55d636026ed877b940043b8e661b5280671e183d72ec608f03694",
+            "bytes": 889
+          }
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.space.d07-joint.right",
+      "definition": {
+        "schemaVersion": 1,
+        "assetId": "uw.space.d07-joint.right",
+        "revision": "31c1bab6d131c5a7",
+        "owner": "D",
+        "kind": "dynamic-interactive",
+        "source": {
+          "licenseId": "Project-authored",
+          "path": "D independent geometry revision; original source preserved",
+          "sourceRevision": "D07-D09"
+        },
+        "visual": {
+          "bounds": {
+            "min": [
+              0,
+              -0.05,
+              0
+            ],
+            "max": [
+              0.894,
+              0.11000000000000001,
+              2.34
+            ]
+          },
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/d07-joint-leaves/right.glb"
+            }
+          ],
+          "materialFamily": "space"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/space/d07-joint-leaves/right-collision.json",
+          "supportRequired": false
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      "resourceHashes": [
+        [
+          "/models/world-v4/space/d07-joint-leaves/right.glb",
+          {
+            "path": "public/models/world-v4/space/d07-joint-leaves/right.glb",
+            "sha256": "31c1bab6d131c5a7e4739441ab695068547710c42968fcde2c998dad9977db15",
+            "bytes": 2032
+          }
+        ],
+        [
+          "assets-source/world-v4/space/d07-joint-leaves/right-collision.json",
+          {
+            "path": "assets-source/world-v4/space/d07-joint-leaves/right-collision.json",
+            "sha256": "d82da05ad3dcec0ee92a2fada7a8848a4b5792410ed8d6ebb68544bd902599c4",
+            "bytes": 915
+          }
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.space.d07-pressure.left",
+      "definition": {
+        "schemaVersion": 1,
+        "assetId": "uw.space.d07-pressure.left",
+        "owner": "D",
+        "revision": "3d9fd944b1f7d4f2",
+        "kind": "dynamic-interactive",
+        "source": {
+          "path": "D authored pressure leaf revision of original split sliding gate",
+          "sourceRevision": "d07-pressure-leaves",
+          "licenseId": "Project-authored"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/d07-pressure-leaves/left.glb"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -0.1,
+              -0.925,
+              0.040000000000000036
+            ],
+            "max": [
+              0.16,
+              0.9500000000000001,
+              2.54
+            ]
+          },
+          "materialFamily": "space"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/space/d07-pressure-leaves/left-collision.json",
+          "supportRequired": false
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      "resourceHashes": [
+        [
+          "/models/world-v4/space/d07-pressure-leaves/left.glb",
+          {
+            "path": "public/models/world-v4/space/d07-pressure-leaves/left.glb",
+            "sha256": "3d9fd944b1f7d4f27567915311b8d7d881fb68b3138dfb43eaaeffabcfdaf746",
+            "bytes": 2336
+          }
+        ],
+        [
+          "assets-source/world-v4/space/d07-pressure-leaves/left-collision.json",
+          {
+            "path": "assets-source/world-v4/space/d07-pressure-leaves/left-collision.json",
+            "sha256": "a852b32fa5ed5e565ffbe12b4486c5febd8d3d75803baa8517864036091df2eb",
+            "bytes": 1106
+          }
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.space.d07-pressure.right",
+      "definition": {
+        "schemaVersion": 1,
+        "assetId": "uw.space.d07-pressure.right",
+        "owner": "D",
+        "revision": "cb5ce7b689088360",
+        "kind": "dynamic-interactive",
+        "source": {
+          "path": "D authored pressure leaf revision of original split sliding gate",
+          "sourceRevision": "d07-pressure-leaves",
+          "licenseId": "Project-authored"
+        },
+        "visual": {
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/d07-pressure-leaves/right.glb"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -0.1,
+              -0.925,
+              0.040000000000000036
+            ],
+            "max": [
+              0.16,
+              0.925,
+              2.54
+            ]
+          },
+          "materialFamily": "space"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/space/d07-pressure-leaves/right-collision.json",
+          "supportRequired": false
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      "resourceHashes": [
+        [
+          "/models/world-v4/space/d07-pressure-leaves/right.glb",
+          {
+            "path": "public/models/world-v4/space/d07-pressure-leaves/right.glb",
+            "sha256": "cb5ce7b689088360587613322beb3899e90f7f498b6cd3af1cfa33a373d41446",
+            "bytes": 1788
+          }
+        ],
+        [
+          "assets-source/world-v4/space/d07-pressure-leaves/right-collision.json",
+          {
+            "path": "assets-source/world-v4/space/d07-pressure-leaves/right-collision.json",
+            "sha256": "176017d7c15af28967865458c9ee8b87d22e5aa4365c6502813c9927ec535f74",
+            "bytes": 745
+          }
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.space.d09-hatch.leaf",
+      "definition": {
+        "anchors": [],
+        "assetId": "uw.space.d09-hatch.leaf",
+        "collision": {
+          "supportRequired": false,
+          "uri": "assets-source/world-v4/space/d09-hatch-mount/leaf-collision.json"
+        },
+        "dependencies": [],
+        "kind": "dynamic-interactive",
+        "owner": "D",
+        "revision": "590e66cc7fb6ab81",
+        "schemaVersion": 1,
+        "source": {
+          "licenseId": "MIT",
+          "path": "D solid pressure leaf plus original TLS stencil",
+          "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+        },
+        "visual": {
+          "bounds": {
+            "max": [
+              1.7000000476837158,
+              0.07749994099140167,
+              2.1700000762939453
+            ],
+            "min": [
+              0,
+              -0.1150001734495163,
+              0.1549999713897705
+            ]
+          },
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb"
+            }
+          ],
+          "materialFamily": "space"
+        }
+      },
+      "resourceHashes": [
+        [
+          "/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+          {
+            "path": "public/models/world-v4/space/tls-v1/boarding-v1/aft-pressure-leaf.glb",
+            "sha256": "8452f85ac4d256927042252c24d602f6dbed4e20bd2b6ee0190dbae4a05a57d2",
+            "bytes": 205460
+          }
+        ],
+        [
+          "assets-source/world-v4/space/d09-hatch-mount/leaf-collision.json",
+          {
+            "path": "assets-source/world-v4/space/d09-hatch-mount/leaf-collision.json",
+            "sha256": "590e66cc7fb6ab8142a8061f7177f828b17ec1a304a298a421a07426a581a4f0",
+            "bytes": 1151
+          }
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.space.d09-hatch.mount",
+      "definition": {
+        "schemaVersion": 1,
+        "assetId": "uw.space.d09-hatch.mount",
+        "revision": "ddccabfb7af20fc5",
+        "owner": "D",
+        "kind": "repeated-static",
+        "source": {
+          "licenseId": "Project-authored",
+          "path": "D independent geometry revision; original source preserved",
+          "sourceRevision": "D07-D09"
+        },
+        "visual": {
+          "bounds": {
+            "min": [
+              -0.08,
+              -0.08499999999999999,
+              0.10250000000000001
+            ],
+            "max": [
+              0.015,
+              0.06,
+              2.2275
+            ]
+          },
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/d09-hatch-mount/mount.glb"
+            }
+          ],
+          "materialFamily": "space"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/space/d09-hatch-mount/mount-collision.json",
+          "supportRequired": false
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      "resourceHashes": [
+        [
+          "/models/world-v4/space/d09-hatch-mount/mount.glb",
+          {
+            "path": "public/models/world-v4/space/d09-hatch-mount/mount.glb",
+            "sha256": "ddccabfb7af20fc5ece1930fa3fc0725eae2c150a843dcfb02ef8e4e574444bb",
+            "bytes": 2072
+          }
+        ],
+        [
+          "assets-source/world-v4/space/d09-hatch-mount/mount-collision.json",
+          {
+            "path": "assets-source/world-v4/space/d09-hatch-mount/mount-collision.json",
+            "sha256": "766fe3f620e8259bcbbc0972cfa6497a01b00d1e76f95a9a7d09d306a6c5d95c",
+            "bytes": 885
+          }
+        ]
+      ]
+    },
+    {
+      "assetId": "uw.space.df2-canonical-joint.frame",
+      "definition": {
+        "schemaVersion": 1,
+        "assetId": "uw.space.df2-canonical-joint.frame",
+        "revision": "51166f07ca1c3b3e",
+        "owner": "D",
+        "kind": "repeated-static",
+        "source": {
+          "licenseId": "Project-authored",
+          "path": "D independent geometry revision; original source preserved",
+          "sourceRevision": "D07-D09"
+        },
+        "visual": {
+          "bounds": {
+            "min": [
+              -2.175,
+              -0.12,
+              -0.20500000000000002
+            ],
+            "max": [
+              2.175,
+              0.84,
+              3.4899999999999998
+            ]
+          },
+          "lods": [
+            {
+              "level": 0,
+              "uri": "/models/world-v4/space/df2-canonical-joint/frame.glb"
+            }
+          ],
+          "materialFamily": "space"
+        },
+        "collision": {
+          "uri": "assets-source/world-v4/space/d07-joint-leaves/frame-collision.json",
+          "supportRequired": true
+        },
+        "anchors": [],
+        "dependencies": []
+      },
+      "resourceHashes": [
+        [
+          "/models/world-v4/space/df2-canonical-joint/frame.glb",
+          {
+            "path": "public/models/world-v4/space/df2-canonical-joint/frame.glb",
+            "sha256": "51166f07ca1c3b3e57ae573b4579838575647e3c9499289661391d7560c02eb4",
+            "bytes": 4500
+          }
+        ],
+        [
+          "assets-source/world-v4/space/d07-joint-leaves/frame-collision.json",
+          {
+            "path": "assets-source/world-v4/space/d07-joint-leaves/frame-collision.json",
+            "sha256": "630f201bb96b663ece4f65d28eec0ca43cbed56eb8c1b974912f415e015950a0",
+            "bytes": 2480
+          }
+        ]
+      ]
+    }
+  ],
+  "deltaResources": {
+    "/models/world-v4/sky/d04-academy-leaves/door-left.glb": {
+      "path": "public/models/world-v4/sky/d04-academy-leaves/door-left.glb",
+      "sha256": "d89c54803090337db9d19265269e081317d0bbcd3af49e9dae4cd5e26fa69676",
+      "bytes": 6636
+    },
+    "assets-source/world-v4/sky/d04-academy-leaves/door-left-collision.json": {
+      "path": "assets-source/world-v4/sky/d04-academy-leaves/door-left-collision.json",
+      "sha256": "bff9af6709d821ab76f644205218a76c5fd0f575d85f6bbb1e4de2535b21a645",
+      "bytes": 1221
+    },
+    "/models/world-v4/sky/d04-academy-leaves/door-right.glb": {
+      "path": "public/models/world-v4/sky/d04-academy-leaves/door-right.glb",
+      "sha256": "42b21343583e34237165ab89ad9f61bcf507f20d1385c9daf3d441e7952e7dab",
+      "bytes": 6092
+    },
+    "assets-source/world-v4/sky/d04-academy-leaves/door-right-collision.json": {
+      "path": "assets-source/world-v4/sky/d04-academy-leaves/door-right-collision.json",
+      "sha256": "4989c99f7b18b5f9a476cfcd84eee18ab3afb8c7cea227abb335a74057ec03d6",
+      "bytes": 893
+    },
+    "/models/world-v4/sky/d04-academy-leaves/door-jamb.glb": {
+      "path": "public/models/world-v4/sky/d04-academy-leaves/door-jamb.glb",
+      "sha256": "beff23cbcdc31281cf3842491ce046c32aa1ab450a758958b9b89a814a2ad1c3",
+      "bytes": 3124
+    },
+    "assets-source/world-v4/sky/d04-academy-leaves/door-jamb-collision.json": {
+      "path": "assets-source/world-v4/sky/d04-academy-leaves/door-jamb-collision.json",
+      "sha256": "cf99b510698bf142bd6583e6fd71f3222248c83b156272ac9e45bad47df6cf63",
+      "bytes": 1777
+    },
+    "/models/world-v4/space/df2-canonical-joint/frame.glb": {
+      "path": "public/models/world-v4/space/df2-canonical-joint/frame.glb",
+      "sha256": "51166f07ca1c3b3e57ae573b4579838575647e3c9499289661391d7560c02eb4",
+      "bytes": 4500
+    },
+    "assets-source/world-v4/space/d07-joint-leaves/frame-collision.json": {
+      "path": "assets-source/world-v4/space/d07-joint-leaves/frame-collision.json",
+      "sha256": "630f201bb96b663ece4f65d28eec0ca43cbed56eb8c1b974912f415e015950a0",
+      "bytes": 2480
+    },
+    "/models/world-v4/space/d07-joint-leaves/left.glb": {
+      "path": "public/models/world-v4/space/d07-joint-leaves/left.glb",
+      "sha256": "e965e520a96dc63148fbb67b9b091d35d84180468f620b845ec9d230c131e7d7",
+      "bytes": 2580
+    },
+    "assets-source/world-v4/space/d07-joint-leaves/left-collision.json": {
+      "path": "assets-source/world-v4/space/d07-joint-leaves/left-collision.json",
+      "sha256": "6d23ff8cbb83640696c9cdbb24c99034be158588992999d71819801f6b176661",
+      "bytes": 1214
+    },
+    "/models/world-v4/space/d07-joint-leaves/right.glb": {
+      "path": "public/models/world-v4/space/d07-joint-leaves/right.glb",
+      "sha256": "31c1bab6d131c5a7e4739441ab695068547710c42968fcde2c998dad9977db15",
+      "bytes": 2032
+    },
+    "assets-source/world-v4/space/d07-joint-leaves/right-collision.json": {
+      "path": "assets-source/world-v4/space/d07-joint-leaves/right-collision.json",
+      "sha256": "d82da05ad3dcec0ee92a2fada7a8848a4b5792410ed8d6ebb68544bd902599c4",
+      "bytes": 915
+    },
+    "/models/world-v4/space/d07-joint-leaves/mount.glb": {
+      "path": "public/models/world-v4/space/d07-joint-leaves/mount.glb",
+      "sha256": "291e6de41b74705ad30294e9a7ed1989c4a6eff17804f3a60a8f4c81212f4146",
+      "bytes": 2048
+    },
+    "assets-source/world-v4/space/d07-joint-leaves/mount-collision.json": {
+      "path": "assets-source/world-v4/space/d07-joint-leaves/mount-collision.json",
+      "sha256": "0608aab907a55d636026ed877b940043b8e661b5280671e183d72ec608f03694",
+      "bytes": 889
+    },
+    "assets-source/world-v4/space/d09-hatch-mount/leaf-collision.json": {
+      "path": "assets-source/world-v4/space/d09-hatch-mount/leaf-collision.json",
+      "sha256": "590e66cc7fb6ab8142a8061f7177f828b17ec1a304a298a421a07426a581a4f0",
+      "bytes": 1151
+    },
+    "/models/world-v4/space/d09-hatch-mount/mount.glb": {
+      "path": "public/models/world-v4/space/d09-hatch-mount/mount.glb",
+      "sha256": "ddccabfb7af20fc5ece1930fa3fc0725eae2c150a843dcfb02ef8e4e574444bb",
+      "bytes": 2072
+    },
+    "assets-source/world-v4/space/d09-hatch-mount/mount-collision.json": {
+      "path": "assets-source/world-v4/space/d09-hatch-mount/mount-collision.json",
+      "sha256": "766fe3f620e8259bcbbc0972cfa6497a01b00d1e76f95a9a7d09d306a6c5d95c",
+      "bytes": 885
+    },
+    "/models/world-v4/space/d07-pressure-leaves/left.glb": {
+      "path": "public/models/world-v4/space/d07-pressure-leaves/left.glb",
+      "sha256": "3d9fd944b1f7d4f27567915311b8d7d881fb68b3138dfb43eaaeffabcfdaf746",
+      "bytes": 2336
+    },
+    "assets-source/world-v4/space/d07-pressure-leaves/left-collision.json": {
+      "path": "assets-source/world-v4/space/d07-pressure-leaves/left-collision.json",
+      "sha256": "a852b32fa5ed5e565ffbe12b4486c5febd8d3d75803baa8517864036091df2eb",
+      "bytes": 1106
+    },
+    "/models/world-v4/space/d07-pressure-leaves/right.glb": {
+      "path": "public/models/world-v4/space/d07-pressure-leaves/right.glb",
+      "sha256": "cb5ce7b689088360587613322beb3899e90f7f498b6cd3af1cfa33a373d41446",
+      "bytes": 1788
+    },
+    "assets-source/world-v4/space/d07-pressure-leaves/right-collision.json": {
+      "path": "assets-source/world-v4/space/d07-pressure-leaves/right-collision.json",
+      "sha256": "176017d7c15af28967865458c9ee8b87d22e5aa4365c6502813c9927ec535f74",
+      "bytes": 745
+    },
+    "assets-source/world-v4/space/usstremor-v1/spatial-v1/upper-route-r2.json": {
+      "path": "assets-source/world-v4/space/usstremor-v1/spatial-v1/upper-route-r2.json",
+      "sha256": "279e48a0705ce6873e8ac75e7695ada979c178e2a4d3e713c8319a3c347f9784",
+      "bytes": 232024
+    },
+    "assets-source/world-v4/space/usstremor-v1/spatial-v1/machine-deck-routes.json": {
+      "path": "assets-source/world-v4/space/usstremor-v1/spatial-v1/machine-deck-routes.json",
+      "sha256": "f9fab2aad43bdc25e97e6953ebf883e8dc3537459aed072dd42bd9e32ad77a0f",
+      "bytes": 40521
+    },
+    "assets-source/world-v4/review-d6-pre/d08-plant-source-support.json": {
+      "path": "assets-source/world-v4/review-d6-pre/d08-plant-source-support.json",
+      "sha256": "cbb43f9a1a062663afa14c5b8849bcf97b5812e737f79c11c0f6f1727eae97f1",
+      "bytes": 5403
+    }
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "schema": "uw.d.c-p01-meshopt.actual-host.v1",
+  "sourceC": "d69a4b1c9",
+  "baseD": "2b024269338c78c3745f72215ee3d4ea71756095",
+  "rawPin": "7f5fb7b13a9ddbc4a41a1da607b45d26376c5ac7729831bd34beaa65f9d5883e",
+  "compressedPin": "e6744106bf55f76ae31c7280eeadc161fa351fa52d8e921e7c26a7a6694c99d4",
+  "run": "run-6a6fca75a5374b82bf2ac5db2bae3fb8",
+  "evidenceSha256": "2c65b56cd776abbe565ec5fb622dfe995cb96943e3a95cf42812a3f667481ffe",
+  "scratchRemoved": true,
+  "build": {
+    "modules": 1480,
+    "seconds": 5.64
+  },
+  "encodedParentBytes": {
+    "raw": 10468776,
+    "meshopt": 4011980,
+    "reductionPct": 61.6767
+  },
+  "result": [
+    {
+      "fail": false,
+      "actual": {
+        "preparation": {
+          "status": "prepared",
+          "result": {
+            "id": "c-p01-hlod-meshopt",
+            "chunks": 9,
+            "instances": 322,
+            "diagnostic": {
+              "groups": 12,
+              "members": 267,
+              "extraEncodedBytes": 4011980,
+              "drawn": [
+                {
+                  "id": "uw.c.connected.camp-campus-return-linked/rear",
+                  "pixels": 330
+                },
+                {
+                  "id": "uw.c.connected.camp-campus-return-linked/shell",
+                  "pixels": 844
+                },
+                {
+                  "id": "uw.c.connected.camp-campus-return-linked/street",
+                  "pixels": 404
+                },
+                {
+                  "id": "uw.c.connected.camp-tool-house/interior",
+                  "pixels": 301
+                },
+                {
+                  "id": "uw.c.connected.mine-camp-link/passage",
+                  "pixels": 2058
+                },
+                {
+                  "id": "uw.c.connected.mine-m1/crystal",
+                  "pixels": 1475
+                },
+                {
+                  "id": "uw.c.connected.mine-m1/gold",
+                  "pixels": 1183
+                },
+                {
+                  "id": "uw.c.connected.mine-m1/haul-east",
+                  "pixels": 1155
+                },
+                {
+                  "id": "uw.c.connected.mine-m1/haul-west",
+                  "pixels": 1139
+                },
+                {
+                  "id": "uw.c.connected.mine-m1/iron",
+                  "pixels": 1587
+                },
+                {
+                  "id": "uw.c.connected.mine-m1/shaft",
+                  "pixels": 1680
+                },
+                {
+                  "id": "uw.c.connected.mine-m1/store",
+                  "pixels": 1738
+                }
+              ],
+              "restored": true,
+              "sourceColliders": 173,
+              "selectedColliders": 173,
+              "sourceBlockers": 605,
+              "selectedBlockers": 605,
+              "playerEntry": false,
+              "authority": "none",
+              "scope": "closed-offscreen-diagnostic",
+              "fullHostBudget": false,
+              "encoding": "meshopt",
+              "fallback": null
+            },
+            "colliders": 207,
+            "blockers": 820,
+            "probes": [
+              {
+                "foot": {
+                  "domainId": "underground/mine",
+                  "east": -50.405343077297076,
+                  "north": -38.423246484735344,
+                  "height": -91
+                },
+                "ready": true
+              },
+              {
+                "foot": {
+                  "domainId": "underground/mine",
+                  "east": -119,
+                  "north": 189,
+                  "height": -90
+                },
+                "ready": false
+              }
+            ],
+            "entryAllowed": false,
+            "authority": "none"
+          },
+          "residual": 0
+        },
+        "domain": "town",
+        "revision": 0,
+        "backend": "webgpu",
+        "mounted": 0,
+        "extraCameras": false
+      },
+      "errors": [],
+      "httpErrors": [],
+      "injected": 0,
+      "compressedRequests": [
+        "/models/world-v4/underground/hlod/camp-campus-return-linked/rear.meshopt.glb",
+        "/models/world-v4/underground/hlod/camp-campus-return-linked/shell.meshopt.glb",
+        "/models/world-v4/underground/hlod/camp-campus-return-linked/street.meshopt.glb",
+        "/models/world-v4/underground/hlod/camp-tool-house/interior.meshopt.glb",
+        "/models/world-v4/underground/hlod/mine-camp-link/passage.meshopt.glb",
+        "/models/world-v4/underground/hlod/mine-m1/crystal.meshopt.glb",
+        "/models/world-v4/underground/hlod/mine-m1/gold.meshopt.glb",
+        "/models/world-v4/underground/hlod/mine-m1/haul-east.meshopt.glb",
+        "/models/world-v4/underground/hlod/mine-m1/haul-west.meshopt.glb",
+        "/models/world-v4/underground/hlod/mine-m1/iron.meshopt.glb",
+        "/models/world-v4/underground/hlod/mine-m1/shaft.meshopt.glb",
+        "/models/world-v4/underground/hlod/mine-m1/store.meshopt.glb"
+      ],
+      "rawRequests": []
+    },
+    {
+      "fail": true,
+      "actual": {
+        "preparation": {
+          "status": "prepared",
+          "result": {
+            "id": "c-p01-hlod-meshopt",
+            "chunks": 9,
+            "instances": 322,
+            "diagnostic": {
+              "groups": 12,
+              "members": 267,
+              "extraEncodedBytes": 10468776,
+              "drawn": [
+                {
+                  "id": "uw.c.connected.camp-campus-return-linked/rear",
+                  "pixels": 330
+                },
+                {
+                  "id": "uw.c.connected.camp-campus-return-linked/shell",
+                  "pixels": 844
+                },
+                {
+                  "id": "uw.c.connected.camp-campus-return-linked/street",
+                  "pixels": 404
+                },
+                {
+                  "id": "uw.c.connected.camp-tool-house/interior",
+                  "pixels": 301
+                },
+                {
+                  "id": "uw.c.connected.mine-camp-link/passage",
+                  "pixels": 2058
+                },
+                {
+                  "id": "uw.c.connected.mine-m1/crystal",
+                  "pixels": 1475
+                },
+                {
+                  "id": "uw.c.connected.mine-m1/gold",
+                  "pixels": 1183
+                },
+                {
+                  "id": "uw.c.connected.mine-m1/haul-east",
+                  "pixels": 1155
+                },
+                {
+                  "id": "uw.c.connected.mine-m1/haul-west",
+                  "pixels": 1139
+                },
+                {
+                  "id": "uw.c.connected.mine-m1/iron",
+                  "pixels": 1587
+                },
+                {
+                  "id": "uw.c.connected.mine-m1/shaft",
+                  "pixels": 1680
+                },
+                {
+                  "id": "uw.c.connected.mine-m1/store",
+                  "pixels": 1738
+                }
+              ],
+              "restored": true,
+              "sourceColliders": 173,
+              "selectedColliders": 173,
+              "sourceBlockers": 605,
+              "selectedBlockers": 605,
+              "playerEntry": false,
+              "authority": "none",
+              "scope": "closed-offscreen-diagnostic",
+              "fullHostBudget": false,
+              "encoding": "raw",
+              "fallback": "TypeError: Failed to fetch"
+            },
+            "colliders": 207,
+            "blockers": 820,
+            "probes": [
+              {
+                "foot": {
+                  "domainId": "underground/mine",
+                  "east": -50.405343077297076,
+                  "north": -38.423246484735344,
+                  "height": -91
+                },
+                "ready": true
+              },
+              {
+                "foot": {
+                  "domainId": "underground/mine",
+                  "east": -119,
+                  "north": 189,
+                  "height": -90
+                },
+                "ready": false
+              }
+            ],
+            "entryAllowed": false,
+            "authority": "none"
+          },
+          "residual": 0
+        },
+        "domain": "town",
+        "revision": 0,
+        "backend": "webgpu",
+        "mounted": 0,
+        "extraCameras": false
+      },
+      "errors": [],
+      "httpErrors": [],
+      "injected": 1,
+      "compressedRequests": [
+        "/models/world-v4/underground/hlod/camp-campus-return-linked/rear.meshopt.glb"
+      ],
+      "rawRequests": [
+        "/models/world-v4/underground/hlod/camp-campus-return-linked/rear.glb",
+        "/models/world-v4/underground/hlod/camp-campus-return-linked/shell.glb",
+        "/models/world-v4/underground/hlod/camp-campus-return-linked/street.glb",
+        "/models/world-v4/underground/hlod/camp-tool-house/interior.glb",
+        "/models/world-v4/underground/hlod/mine-camp-link/passage.glb",
+        "/models/world-v4/underground/hlod/mine-m1/crystal.glb",
+        "/models/world-v4/underground/hlod/mine-m1/gold.glb",
+        "/models/world-v4/underground/hlod/mine-m1/haul-east.glb",
+        "/models/world-v4/underground/hlod/mine-m1/haul-west.glb",
+        "/models/world-v4/underground/hlod/mine-m1/iron.glb",
+        "/models/world-v4/underground/hlod/mine-m1/shaft.glb",
+        "/models/world-v4/underground/hlod/mine-m1/store.glb"
+      ]
+    }
+  ],
+  "limits": [
+    "Actual same-Application closed resource preparation, not a guest domain entry or whole-world performance measurement.",
+    "D measured parent-only draw readback, not route pixel comparison; C independently measured route pixel parity.",
+    "Fallback fault injected at first compressed fetch; not every decode stage failure tested.",
+    "Encoded parent bytes are not GPU allocation or total working-set size."
+  ],
+  "authority": "none",
+  "entryAllowed": false
+}

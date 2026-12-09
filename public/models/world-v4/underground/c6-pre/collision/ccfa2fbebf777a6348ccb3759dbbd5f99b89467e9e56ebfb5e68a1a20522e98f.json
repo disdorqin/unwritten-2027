@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.47999998927116394,
+        0,
+        -0.47999998927116394
+      ],
+      "max": [
+        0.47999998927116394,
+        3,
+        0.47999998927116394
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

@@ -1,0 +1,855 @@
+{
+  "shape": [
+    257,
+    257
+  ],
+  "spacingMetres": 2,
+  "bitMeaning": {
+    "1": "landing/return",
+    "2": "normal route",
+    "4": "actual POI or structure bounds"
+  },
+  "gridSha256": "0f81f97b4b757a3a1f247b5901b99ae77d00ab8dc343f64a33cc8f41cb0e35b1",
+  "maskSha256": "142c58d27819ec79fa8c6849c25583a53d7b874421da76a2e6f85ff3ac8c44c8",
+  "protectedSampleCount": 4274,
+  "protectedHeightSha256": "eee48a1f1927a06369d8a1edcb3fdfca3190763ac4c433268cc1d55fd500bbef",
+  "regions": [
+    {
+      "id": "landing",
+      "type": "anchor",
+      "positionENH": [
+        64,
+        64,
+        28.07
+      ],
+      "radiusMetres": 18
+    },
+    {
+      "id": "return",
+      "type": "anchor",
+      "positionENH": [
+        64,
+        64,
+        28.07
+      ],
+      "radiusMetres": 18
+    },
+    {
+      "id": "outdoor-0",
+      "type": "route",
+      "pointsENH": [
+        [
+          64,
+          64,
+          28
+        ],
+        [
+          64,
+          170,
+          28
+        ],
+        [
+          166,
+          170,
+          28
+        ],
+        [
+          340,
+          170,
+          28
+        ],
+        [
+          340,
+          252,
+          28
+        ],
+        [
+          340,
+          270,
+          28
+        ],
+        [
+          340,
+          288,
+          28
+        ],
+        [
+          340,
+          345,
+          28
+        ],
+        [
+          390,
+          345,
+          28
+        ],
+        [
+          390,
+          382.95,
+          28
+        ]
+      ],
+      "halfWidthMetres": 8
+    },
+    {
+      "id": "facility-interior",
+      "type": "route",
+      "pointsENH": [
+        [
+          390.0,
+          382.95,
+          28
+        ],
+        [
+          390.0,
+          393.6,
+          28
+        ]
+      ],
+      "halfWidthMetres": 8
+    },
+    {
+      "id": "r4-island-foot-return",
+      "type": "route",
+      "pointsENH": [
+        [
+          270,
+          170,
+          28.0
+        ],
+        [
+          270,
+          172,
+          28.363636363636363
+        ],
+        [
+          270,
+          174,
+          28.727272727272727
+        ],
+        [
+          270,
+          176,
+          29.09090909090909
+        ],
+        [
+          270,
+          178,
+          29.454545454545453
+        ],
+        [
+          270,
+          180,
+          29.818181818181817
+        ],
+        [
+          270,
+          182,
+          30.18181818181818
+        ],
+        [
+          270,
+          184,
+          30.545454545454547
+        ],
+        [
+          270,
+          186,
+          30.90909090909091
+        ],
+        [
+          270,
+          188,
+          31.272727272727273
+        ],
+        [
+          270,
+          190,
+          31.636363636363637
+        ],
+        [
+          270,
+          192,
+          32.0
+        ],
+        [
+          270,
+          194,
+          32.36363636363636
+        ],
+        [
+          270,
+          196,
+          32.72727272727273
+        ],
+        [
+          270,
+          198,
+          33.09090909090909
+        ],
+        [
+          270,
+          200,
+          33.45454545454545
+        ],
+        [
+          270,
+          202,
+          33.81818181818182
+        ],
+        [
+          270,
+          204,
+          34.18181818181818
+        ],
+        [
+          270,
+          206,
+          34.54545454545455
+        ],
+        [
+          270,
+          208,
+          34.90909090909091
+        ],
+        [
+          270,
+          210,
+          35.27272727272727
+        ],
+        [
+          270,
+          212,
+          35.63636363636364
+        ],
+        [
+          270,
+          214,
+          36.0
+        ],
+        [
+          270,
+          216,
+          36.36363636363636
+        ],
+        [
+          270,
+          218,
+          36.72727272727273
+        ],
+        [
+          270,
+          220,
+          37.09090909090909
+        ],
+        [
+          270,
+          222,
+          37.45454545454545
+        ],
+        [
+          270,
+          224,
+          37.81818181818182
+        ],
+        [
+          270,
+          226,
+          38.18181818181818
+        ],
+        [
+          270,
+          228,
+          38.54545454545455
+        ],
+        [
+          270,
+          230,
+          38.90909090909091
+        ],
+        [
+          270,
+          232,
+          39.27272727272727
+        ],
+        [
+          270,
+          234,
+          39.63636363636364
+        ],
+        [
+          270,
+          236,
+          40.0
+        ],
+        [
+          270,
+          238,
+          40.36363636363636
+        ],
+        [
+          270,
+          240,
+          40.72727272727273
+        ],
+        [
+          270,
+          242,
+          41.09090909090909
+        ],
+        [
+          270,
+          244,
+          41.45454545454545
+        ],
+        [
+          270,
+          246,
+          41.81818181818182
+        ],
+        [
+          270,
+          248,
+          42.18181818181818
+        ],
+        [
+          270,
+          250,
+          42.54545454545455
+        ],
+        [
+          270,
+          252,
+          42.90909090909091
+        ],
+        [
+          270,
+          254,
+          43.27272727272727
+        ],
+        [
+          270,
+          256,
+          43.63636363636364
+        ],
+        [
+          270,
+          258,
+          44.0
+        ],
+        [
+          270,
+          260,
+          44.36363636363636
+        ],
+        [
+          270,
+          262,
+          44.72727272727273
+        ],
+        [
+          270,
+          264,
+          45.09090909090909
+        ],
+        [
+          270,
+          266,
+          45.45454545454545
+        ],
+        [
+          270,
+          268,
+          45.81818181818181
+        ],
+        [
+          270,
+          270,
+          46.18181818181819
+        ],
+        [
+          270,
+          272,
+          46.54545454545455
+        ],
+        [
+          270,
+          274,
+          46.90909090909091
+        ],
+        [
+          270,
+          276,
+          47.27272727272727
+        ],
+        [
+          270,
+          278,
+          47.63636363636364
+        ],
+        [
+          270,
+          280,
+          48.0
+        ],
+        [
+          270,
+          286,
+          48
+        ]
+      ],
+      "halfWidthMetres": 8
+    },
+    {
+      "id": "r5-glide-staging",
+      "type": "route",
+      "pointsENH": [
+        [
+          270,
+          286,
+          48
+        ],
+        [
+          270,
+          283,
+          48
+        ],
+        [
+          275,
+          283,
+          48
+        ],
+        [
+          275,
+          280.4,
+          48
+        ]
+      ],
+      "halfWidthMetres": 8
+    },
+    {
+      "id": "r5-glide-touchdown-return",
+      "type": "route",
+      "pointsENH": [
+        [
+          275,
+          168.4162499999963,
+          28
+        ],
+        [
+          265,
+          168.4162499999963,
+          28
+        ],
+        [
+          265,
+          170,
+          28
+        ],
+        [
+          166,
+          170,
+          28
+        ]
+      ],
+      "halfWidthMetres": 8
+    },
+    {
+      "id": "landing-pad",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.landing-pad",
+      "boundsEN": [
+        48.0,
+        48.0,
+        80.0,
+        80.0
+      ]
+    },
+    {
+      "id": "r4-island-ramp-00",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-00",
+      "boundsEN": [
+        262.1449927277535,
+        163.92,
+        277.8550072722465,
+        192.012
+      ]
+    },
+    {
+      "id": "r4-island-ramp-01",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-01",
+      "boundsEN": [
+        262.1449927277535,
+        179.92,
+        277.8550072722465,
+        208.012
+      ]
+    },
+    {
+      "id": "r5-garden-site-0",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "boundsEN": [
+        287.05,
+        160.0254506115265,
+        301.04,
+        173.9745493884735
+      ]
+    },
+    {
+      "id": "r5-garden-site-1",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "boundsEN": [
+        299.05,
+        166.0254506115265,
+        313.04,
+        179.9745493884735
+      ]
+    },
+    {
+      "id": "r5-garden-site-2",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+      "boundsEN": [
+        311.05,
+        160.0254506115265,
+        325.04,
+        173.9745493884735
+      ]
+    },
+    {
+      "id": "r4-island-ramp-02",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-02",
+      "boundsEN": [
+        262.1449927277535,
+        195.92,
+        277.8550072722465,
+        224.012
+      ]
+    },
+    {
+      "id": "r4-island-ramp-03",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-03",
+      "boundsEN": [
+        262.1449927277535,
+        211.92,
+        277.8550072722465,
+        240.012
+      ]
+    },
+    {
+      "id": "r4-island-ramp-04",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-04",
+      "boundsEN": [
+        262.1449927277535,
+        227.92,
+        277.8550072722465,
+        256.012
+      ]
+    },
+    {
+      "id": "r4-island-ramp-05",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-05",
+      "boundsEN": [
+        262.1449927277535,
+        243.92,
+        277.8550072722465,
+        272.012
+      ]
+    },
+    {
+      "id": "r4-island-ramp-06",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r4-island-ramp-06",
+      "boundsEN": [
+        262.1449927277535,
+        259.92,
+        277.8550072722465,
+        286.012
+      ]
+    },
+    {
+      "id": "r5-glide-island",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r5-glide-island",
+      "boundsEN": [
+        256.0,
+        274.0,
+        284.0,
+        298.0
+      ]
+    },
+    {
+      "id": "r5-glide-left",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r5-glide-leaf",
+      "boundsEN": [
+        267.3,
+        274.04999999999995,
+        281.0,
+        286.25
+      ]
+    },
+    {
+      "id": "r5-glide-right",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.r5-glide-leaf",
+      "boundsEN": [
+        269.0,
+        274.04999999999995,
+        282.7,
+        286.25
+      ]
+    },
+    {
+      "id": "greenhouse-conservatory-body",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.sky.ecology.conservatory-body",
+      "boundsEN": [
+        309.7381134033203,
+        247.69759941101074,
+        370.2618865966797,
+        292.30240058898926
+      ]
+    },
+    {
+      "id": "greenhouse-conservatory-glass",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.sky.ecology.conservatory-glass",
+      "boundsEN": [
+        309.92000007629395,
+        247.92000007629395,
+        370.07999992370605,
+        292.07999992370605
+      ]
+    },
+    {
+      "id": "facility-0-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        381.8770000934601,
+        379.42988353967667,
+        398.1229999065399,
+        392.56999999284744
+      ]
+    },
+    {
+      "id": "facility-1-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        381.8770000934601,
+        380.5298835396767,
+        398.1229999065399,
+        393.66999999284747
+      ]
+    },
+    {
+      "id": "facility-2-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        381.8770000934601,
+        381.62988353967665,
+        398.1229999065399,
+        394.76999999284743
+      ]
+    },
+    {
+      "id": "facility-3-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        381.8770000934601,
+        382.7298835396767,
+        398.1229999065399,
+        395.86999999284745
+      ]
+    },
+    {
+      "id": "facility-4-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        381.8770000934601,
+        383.82988353967664,
+        398.1229999065399,
+        396.9699999928474
+      ]
+    },
+    {
+      "id": "facility-5-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        381.8770000934601,
+        384.92988353967667,
+        398.1229999065399,
+        398.06999999284744
+      ]
+    },
+    {
+      "id": "facility-6-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        381.8770000934601,
+        386.0298835396767,
+        398.1229999065399,
+        399.16999999284747
+      ]
+    },
+    {
+      "id": "facility-7-hab_bay",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "boundsEN": [
+        381.8770000934601,
+        387.12988353967665,
+        398.1229999065399,
+        400.26999999284743
+      ]
+    },
+    {
+      "id": "facility-8-entry-frame",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.entry-frame",
+      "boundsEN": [
+        381.9,
+        379.115,
+        398.1,
+        391.59499999999997
+      ]
+    },
+    {
+      "id": "facility-9-entry-landing",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.entry-landing",
+      "boundsEN": [
+        382.42,
+        376.55,
+        397.58,
+        391.45
+      ]
+    },
+    {
+      "id": "facility-10-rear-endcap",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.rear-endcap",
+      "boundsEN": [
+        381.9,
+        388.17,
+        398.1,
+        400.3925
+      ]
+    },
+    {
+      "id": "facility-11-locker",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.locker",
+      "boundsEN": [
+        382.09999999403954,
+        381.5889938950539,
+        394.90000906586647,
+        393.9687539815903
+      ]
+    },
+    {
+      "id": "facility-12-locker",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.locker",
+      "boundsEN": [
+        385.09999999403954,
+        383.0889938950539,
+        397.90000906586647,
+        395.4687539815903
+      ]
+    },
+    {
+      "id": "facility-13-rack",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.rack",
+      "boundsEN": [
+        385.45002098083495,
+        385.7499999523163,
+        397.9153061926365,
+        398.71599997282027
+      ]
+    },
+    {
+      "id": "facility-14-crate_a",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.crate_a",
+      "boundsEN": [
+        382.2199999988079,
+        386.2936956048012,
+        394.7800000011921,
+        398.8800000011921
+      ]
+    },
+    {
+      "id": "facility-15-entry-leaf",
+      "type": "actual placed feature bounds",
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "boundsEN": [
+        382.8,
+        379.09499999999997,
+        397.2,
+        391.26
+      ]
+    },
+    {
+      "id": "rock-garden-activity",
+      "type": "POI activity protection",
+      "positionENH": [
+        166,
+        170,
+        28
+      ],
+      "radiusMetres": 10
+    },
+    {
+      "id": "ancient-conservatory-activity",
+      "type": "POI activity protection",
+      "positionENH": [
+        340,
+        270,
+        28
+      ],
+      "radiusMetres": 10
+    },
+    {
+      "id": "habitat-activity",
+      "type": "POI activity protection",
+      "positionENH": [
+        390,
+        386,
+        28
+      ],
+      "radiusMetres": 10
+    },
+    {
+      "id": "r4-raised-island-activity",
+      "type": "POI activity protection",
+      "positionENH": [
+        270,
+        286,
+        48
+      ],
+      "radiusMetres": 10
+    }
+  ],
+  "oldDomainsProtected": [
+    "alien-garden-dome",
+    "alien-garden-isles"
+  ],
+  "rule": "no terrain regeneration or near-support simplification inside this mask without independent revalidation; parent is visual-only"
+}

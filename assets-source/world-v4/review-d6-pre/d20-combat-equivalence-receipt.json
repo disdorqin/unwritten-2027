@@ -1,0 +1,35 @@
+{
+  "base": "76798e63c64b17f2f971f188543473f507b629c1",
+  "source": "8edefb67fe1b449ed805a4405138a014a78176d7",
+  "cases": 24,
+  "ticks": 14293,
+  "roles": 4,
+  "modes": 2,
+  "seeds": 3,
+  "victories": 22,
+  "defeats": 2,
+  "bitExact": true,
+  "benchmarks": [
+    {
+      "oldMs": 45.4186,
+      "newMs": 32.4848,
+      "ticks": 4762
+    },
+    {
+      "oldMs": 44.917,
+      "newMs": 31.8584,
+      "ticks": 4762
+    },
+    {
+      "oldMs": 44.8275,
+      "newMs": 32.0942,
+      "ticks": 4762
+    }
+  ],
+  "eventFacts": "same reducer, integrated in 8edefb67f",
+  "test": "4/4 equivalence, event facts, berth adapter",
+  "strictTypeScript": "pass",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "CPU only; existing gameplay balance preserved; no live host, reward, or production FPS"
+}

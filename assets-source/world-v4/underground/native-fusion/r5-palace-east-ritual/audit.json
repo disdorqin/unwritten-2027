@@ -1,0 +1,308 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 1592,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 11820,
+    "byType": {
+      "support": 2364,
+      "headroom": 2364,
+      "sweep": 7092
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r5-palace-east-ritual.shell.ceiling.i00"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r5-palace-east-ritual.shell.floor.i00"
+    ],
+    "inlaid-border": [
+      "uw.c.native-fusion.r5-palace-east-ritual.shell.inlaid-border.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r5-palace-east-ritual.shell.lamps.i00"
+    ],
+    "ritual-arches": [
+      "uw.c.native-fusion.r5-palace-east-ritual.shell.ritual-arches.i00"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r5-palace-east-ritual.shell.wall-E.i00"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r5-palace-east-ritual.shell.wall-N.i00"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r5-palace-east-ritual.shell.wall-S.i00"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r5-palace-east-ritual.shell.wall-W.i00"
+    ],
+    "workroom-partition": [
+      "uw.c.native-fusion.r5-palace-east-ritual.shell.workroom-partition.i00"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r5-palace-east-ritual.native.000",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.001",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.002",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.003"
+    ],
+    "ornament": [
+      "uw.c.native-fusion.r5-palace-east-ritual.native.004",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.005",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.006",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.007",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.008",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.009",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.010",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.011"
+    ],
+    "palace-crystal": [
+      "uw.c.native-fusion.r5-palace-east-ritual.native.012",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.013",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.014",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.015",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.016",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.017",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.018",
+      "uw.c.native-fusion.r5-palace-east-ritual.native.019"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/ceiling-lod0-aa564618eb14.glb",
+          "file": "ceiling-lod0-aa564618eb14.glb",
+          "sha256": "aa564618eb1475620fcf61bfbce8ecb825bad4ad672c6348c90b127ad1fd9655",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/ceiling-lod0-aa564618eb14.glb",
+          "file": "ceiling-lod0-aa564618eb14.glb",
+          "sha256": "aa564618eb1475620fcf61bfbce8ecb825bad4ad672c6348c90b127ad1fd9655",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21296
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/floor-lod0-5cfbdfa409d2.glb",
+          "file": "floor-lod0-5cfbdfa409d2.glb",
+          "sha256": "5cfbdfa409d2199c628f9fd035a0cdc79973f9b947d819985ba3923192db4d31",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/floor-lod0-5cfbdfa409d2.glb",
+          "file": "floor-lod0-5cfbdfa409d2.glb",
+          "sha256": "5cfbdfa409d2199c628f9fd035a0cdc79973f9b947d819985ba3923192db4d31",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "inlaid-border",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/inlaid-border-lod0-05be8ce39845.glb",
+          "file": "inlaid-border-lod0-05be8ce39845.glb",
+          "sha256": "05be8ce3984574e7178072e51d5261eca63acef29181a5bc19a52496a5be5dfa",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11032
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/inlaid-border-lod0-05be8ce39845.glb",
+          "file": "inlaid-border-lod0-05be8ce39845.glb",
+          "sha256": "05be8ce3984574e7178072e51d5261eca63acef29181a5bc19a52496a5be5dfa",
+          "triangles": 96,
+          "materials": 1,
+          "bytes": 11032
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "ritual-arches",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/ritual-arches-lod0-3ec4521ed5b7.glb",
+          "file": "ritual-arches-lod0-3ec4521ed5b7.glb",
+          "sha256": "3ec4521ed5b7984ca33b7c9b05f636e06a3d2506e2493608297accea4b9c2922",
+          "triangles": 1392,
+          "materials": 1,
+          "bytes": 141316
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/ritual-arches-lod0-3ec4521ed5b7.glb",
+          "file": "ritual-arches-lod0-3ec4521ed5b7.glb",
+          "sha256": "3ec4521ed5b7984ca33b7c9b05f636e06a3d2506e2493608297accea4b9c2922",
+          "triangles": 1392,
+          "materials": 1,
+          "bytes": 141316
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/wall-E-lod0-ebd2f9ca00a2.glb",
+          "file": "wall-E-lod0-ebd2f9ca00a2.glb",
+          "sha256": "ebd2f9ca00a20438ac7f1dd777c32cef5b93278039c340fb5cf8bfea5328e201",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/wall-E-lod0-ebd2f9ca00a2.glb",
+          "file": "wall-E-lod0-ebd2f9ca00a2.glb",
+          "sha256": "ebd2f9ca00a20438ac7f1dd777c32cef5b93278039c340fb5cf8bfea5328e201",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/wall-N-lod0-55d0255ef19e.glb",
+          "file": "wall-N-lod0-55d0255ef19e.glb",
+          "sha256": "55d0255ef19e5a5e3cfcb1d6ebbb29713ed9387edf51d459faa63fcb99b666ea",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/wall-N-lod0-55d0255ef19e.glb",
+          "file": "wall-N-lod0-55d0255ef19e.glb",
+          "sha256": "55d0255ef19e5a5e3cfcb1d6ebbb29713ed9387edf51d459faa63fcb99b666ea",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8080
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/wall-S-lod0-654e579de54c.glb",
+          "file": "wall-S-lod0-654e579de54c.glb",
+          "sha256": "654e579de54cbb7c0e19fc641feead3cbd6bc6eb96d9ef7f4c7ff041a32c7e68",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/wall-S-lod0-654e579de54c.glb",
+          "file": "wall-S-lod0-654e579de54c.glb",
+          "sha256": "654e579de54cbb7c0e19fc641feead3cbd6bc6eb96d9ef7f4c7ff041a32c7e68",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/wall-W-lod0-9f9ed613712e.glb",
+          "file": "wall-W-lod0-9f9ed613712e.glb",
+          "sha256": "9f9ed613712edb51675cf788b1d66d46ccc6576fd271cbce7c8ed0b24ae37e27",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8096
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/wall-W-lod0-9f9ed613712e.glb",
+          "file": "wall-W-lod0-9f9ed613712e.glb",
+          "sha256": "9f9ed613712edb51675cf788b1d66d46ccc6576fd271cbce7c8ed0b24ae37e27",
+          "triangles": 60,
+          "materials": 1,
+          "bytes": 8096
+        }
+      ]
+    },
+    {
+      "region": "workroom-partition",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/workroom-partition-lod0-8892ad209810.glb",
+          "file": "workroom-partition-lod0-8892ad209810.glb",
+          "sha256": "8892ad209810f5b1bd76b03d09d2c40371d7ac5f1c24e62c069d9fdde655eb6d",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6876
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r5-palace-east-ritual/workroom-partition-lod0-8892ad209810.glb",
+          "file": "workroom-partition-lod0-8892ad209810.glb",
+          "sha256": "8892ad209810f5b1bd76b03d09d2c40371d7ac5f1c24e62c069d9fdde655eb6d",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6876
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 4,
+  "nativeInstances": 20,
+  "nativeInstanceTriangles": 11856,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

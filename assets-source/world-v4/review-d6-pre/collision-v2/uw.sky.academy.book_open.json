@@ -1,0 +1,24 @@
+{
+  "assetId": "uw.sky.academy.book_open",
+  "colliders": [
+    {
+      "max": [
+        0.21400000154972076,
+        0.15600000321865082,
+        0.0332176648080349
+      ],
+      "min": [
+        -0.21400000154972076,
+        -0.16200000047683716,
+        -0.000266385730355978
+      ]
+    }
+  ],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/sky/academy-full-v1/book_open-occupancy.json"
+}

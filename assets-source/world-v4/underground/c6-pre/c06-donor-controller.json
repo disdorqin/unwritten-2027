@@ -1,0 +1,1478 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "1bfc9764cef2a6a4c180a1b2202d2cd39c8f7132",
+  "sources": [
+    {
+      "path": "src/client/engine/player/walk-sim.ts",
+      "sha256": "38affe1c1c85dfb05100be94224e3547b02dbbc369586c310d04240e383fddc7"
+    },
+    {
+      "path": "src/client/engine/physics/support.ts",
+      "sha256": "ab22097b26554962ffb6d73a5d984ce3cf1808844a2e52d62ce035e4900fdbe2"
+    },
+    {
+      "path": "src/client/engine/physics/collision-sidecar.ts",
+      "sha256": "bba9be7dada7a5827a647232d10f5afe13bf2564c4aece59ab2797629453fe86"
+    },
+    {
+      "path": "src/shared/world-v4/coordinates.ts",
+      "sha256": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts",
+      "sha256": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3"
+    }
+  ],
+  "sourceD": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+  "doorManifest": {
+    "path": "assets-source/world-v4/review-d6-pre/df2-fixed-donor-doors.json",
+    "sha256": "6392750c95a7d83cff685e3af111cf7e57c0c77c78a7b3d91d9955768fc525aa"
+  },
+  "routeSha256": "89a8fde1482c9d3fbac861f9e802a85bfb5145ad3b4baf7dfad9976a40b731f8",
+  "rows": [
+    {
+      "house": "house-220",
+      "closedIn": {
+        "pass": false,
+        "frames": 13,
+        "nonflat": 0,
+        "maxHError": 0,
+        "segment": 1,
+        "goal": [
+          589.1408114330292,
+          275.64263796717944,
+          -165
+        ],
+        "final": {
+          "east": 588.8573847108387,
+          "north": 274.2971661937303,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "diagnostic": {
+          "next": [
+            588.8831507764924,
+            274.4194818094984
+          ],
+          "landing": -165,
+          "blockers": [
+            "c-annex-house-220-door-0:uw.sky.dwelling.220.door-0.df2-solid-hinge-v1:block:0"
+          ]
+        }
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 17,
+        "nonflat": 0,
+        "maxHError": 0,
+        "segment": 1,
+        "goal": [
+          588.831618645185,
+          274.17485057796216,
+          -165
+        ],
+        "final": {
+          "east": 589.0119811047608,
+          "north": 275.03105988833886,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "diagnostic": {
+          "next": [
+            588.9862150391072,
+            274.90874427257074
+          ],
+          "landing": -165,
+          "blockers": [
+            "c-annex-house-220-door-0:uw.sky.dwelling.220.door-0.df2-solid-hinge-v1:block:0"
+          ]
+        }
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "maxHError": 0,
+        "final": {
+          "east": 589.1408114330292,
+          "north": 275.6426379671793,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "maxHError": 0,
+        "final": {
+          "east": 588.831618645185,
+          "north": 274.1748505779623,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "oldFull": {
+        "pass": false,
+        "frames": 251,
+        "nonflat": 0,
+        "maxHError": 0,
+        "segment": 12,
+        "goal": [
+          590.6846120035867,
+          275.47072270612165,
+          -165
+        ],
+        "final": {
+          "east": 590.6824399718821,
+          "north": 275.4616229686789,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "diagnostic": {
+          "next": [
+            590.6846120035867,
+            275.47072270612165
+          ],
+          "landing": -165,
+          "blockers": [
+            "house-220-fixed:uw.c.c6-pre.donor-support.house-220:block:3",
+            "house-220-fixed:uw.c.c6-pre.donor-support.house-220:block:9"
+          ]
+        }
+      },
+      "lower": {
+        "pass": true,
+        "points": [
+          [
+            76.57391602148675,
+            9.750002033272382,
+            0
+          ],
+          [
+            77.94633785587868,
+            9.699998402175263,
+            0
+          ],
+          [
+            78.24633785587868,
+            9.999998402175262,
+            0
+          ],
+          [
+            78.24633785587868,
+            15.799998402175262,
+            0
+          ],
+          [
+            77.94633785587868,
+            16.099998402175263,
+            0
+          ],
+          [
+            74.92550661599252,
+            16.151955399821404,
+            0
+          ]
+        ],
+        "visited": 682,
+        "gridStep": 0.1,
+        "radius": 0.27
+      },
+      "upper": {
+        "pass": true,
+        "points": [
+          [
+            74.92551798215885,
+            9.674264526935572,
+            3
+          ],
+          [
+            77.94633785587868,
+            9.699998402175263,
+            3
+          ],
+          [
+            78.24633785587868,
+            9.999998402175262,
+            3
+          ],
+          [
+            78.66000000000021,
+            16.19999999999999,
+            3
+          ]
+        ],
+        "visited": 1723,
+        "gridStep": 0.1,
+        "radius": 0.27
+      },
+      "replacementRoute": [
+        [
+          76.57391602148675,
+          8.250002033272382,
+          0
+        ],
+        [
+          76.57391602148675,
+          9.750002033272382,
+          0
+        ],
+        [
+          77.94633785587868,
+          9.699998402175263,
+          0
+        ],
+        [
+          78.24633785587868,
+          9.999998402175262,
+          0
+        ],
+        [
+          78.24633785587868,
+          15.799998402175262,
+          0
+        ],
+        [
+          77.94633785587868,
+          16.099998402175263,
+          0
+        ],
+        [
+          74.92550661599252,
+          16.151955399821404,
+          0
+        ],
+        [
+          74.92550780916355,
+          15.471955399822452,
+          0.16666666666666666
+        ],
+        [
+          74.92550833738851,
+          15.170914760240809,
+          0.3333333333333333
+        ],
+        [
+          74.92550886561347,
+          14.869874120659162,
+          0.5
+        ],
+        [
+          74.92550939383842,
+          14.568833481077522,
+          0.6666666666666666
+        ],
+        [
+          74.92550992206338,
+          14.267792841495876,
+          0.8333333333333334
+        ],
+        [
+          74.92551045028834,
+          13.96675220191424,
+          1
+        ],
+        [
+          74.92551097851329,
+          13.665711562332595,
+          1.1666666666666667
+        ],
+        [
+          74.92551150673825,
+          13.364670922750953,
+          1.3333333333333333
+        ],
+        [
+          74.9255120349632,
+          13.063630283169305,
+          1.5
+        ],
+        [
+          74.92551256318816,
+          12.762589643587667,
+          1.6666666666666667
+        ],
+        [
+          74.92551309141312,
+          12.461549004006018,
+          1.8333333333333333
+        ],
+        [
+          74.92551361963808,
+          12.160508364424377,
+          2
+        ],
+        [
+          74.92551414786304,
+          11.859467724842732,
+          2.1666666666666665
+        ],
+        [
+          74.925514676088,
+          11.558427085261096,
+          2.3333333333333335
+        ],
+        [
+          74.92551520431296,
+          11.257386445679453,
+          2.5
+        ],
+        [
+          74.9255157325379,
+          10.956345806097804,
+          2.6666666666666665
+        ],
+        [
+          74.92551626076286,
+          10.655305166516168,
+          2.8333333333333335
+        ],
+        [
+          74.92551678898782,
+          10.354264526934525,
+          3
+        ],
+        [
+          74.92551798215885,
+          9.674264526935572,
+          3
+        ],
+        [
+          77.94633785587868,
+          9.699998402175263,
+          3
+        ],
+        [
+          78.24633785587868,
+          9.999998402175262,
+          3
+        ],
+        [
+          78.66000000000021,
+          16.19999999999999,
+          3
+        ]
+      ],
+      "full": {
+        "pass": false,
+        "frames": 191,
+        "nonflat": 1,
+        "maxHError": 0.1666666666666572,
+        "segment": 7,
+        "goal": [
+          588.7072607176874,
+          281.58149591636925,
+          -164.83333333333334
+        ],
+        "final": {
+          "east": 588.8255178724573,
+          "north": 282.1236772530638,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "diagnostic": {
+          "next": [
+            588.798879934141,
+            282.0015485494669
+          ],
+          "support": {
+            "colliderId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+            "canonicalId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+            "topH": -165,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "drop": 0.4300000000000068
+          },
+          "probes": [
+            {
+              "east": 588.798879934141,
+              "north": 282.0015485494669,
+              "hit": {
+                "colliderId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+                "canonicalId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+                "topH": -165,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "drop": 0.4300000000000068
+              }
+            },
+            {
+              "east": 588.5288799341411,
+              "north": 282.0015485494669,
+              "hit": {
+                "colliderId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+                "canonicalId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+                "topH": -165,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "drop": 0.4300000000000068
+              }
+            },
+            {
+              "east": 589.068879934141,
+              "north": 282.0015485494669,
+              "hit": {
+                "colliderId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+                "canonicalId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+                "topH": -165,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "drop": 0.4300000000000068
+              }
+            },
+            {
+              "east": 588.798879934141,
+              "north": 281.73154854946694,
+              "hit": {
+                "colliderId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+                "canonicalId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+                "topH": -165,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "drop": 0.4300000000000068
+              }
+            },
+            {
+              "east": 588.798879934141,
+              "north": 282.2715485494669,
+              "hit": {
+                "colliderId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+                "canonicalId": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:0",
+                "topH": -165,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "drop": 0.4300000000000068
+              }
+            }
+          ],
+          "landing": -165,
+          "blockers": [
+            {
+              "id": "house-220-fixed:uw.c.c6-pre.donor-support.house-220:floor:9",
+              "bottomH": -165,
+              "topH": -164.83333333333334,
+              "polygon": [
+                [
+                  586.8538841833215,
+                  281.80275771962783
+                ],
+                [
+                  589.0584393799012,
+                  281.3383630994028
+                ],
+                [
+                  589.1266771135852,
+                  281.66229848505134
+                ],
+                [
+                  586.9221219170055,
+                  282.1266931052764
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "pass": false
+    },
+    {
+      "house": "house-246",
+      "closedIn": {
+        "pass": false,
+        "frames": 13,
+        "nonflat": 0,
+        "maxHError": 0,
+        "segment": 1,
+        "goal": [
+          607.564865261683,
+          271.7615718952557,
+          -165
+        ],
+        "final": {
+          "east": 607.2814385394926,
+          "north": 270.4161001218066,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "diagnostic": {
+          "next": [
+            607.3072046051462,
+            270.5384157375747
+          ],
+          "landing": -165,
+          "blockers": [
+            "c-annex-house-246-door-2:uw.sky.dwelling.246.door-2.df2-solid-hinge-v1:block:0"
+          ]
+        }
+      },
+      "closedOut": {
+        "pass": false,
+        "frames": 17,
+        "nonflat": 0,
+        "maxHError": 0,
+        "segment": 1,
+        "goal": [
+          607.2556724738389,
+          270.2937845060385,
+          -165
+        ],
+        "final": {
+          "east": 607.4360349334147,
+          "north": 271.14999381641513,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "diagnostic": {
+          "next": [
+            607.410268867761,
+            271.027678200647
+          ],
+          "landing": -165,
+          "blockers": [
+            "c-annex-house-246-door-2:uw.sky.dwelling.246.door-2.df2-solid-hinge-v1:block:0"
+          ]
+        }
+      },
+      "openIn": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "maxHError": 0,
+        "final": {
+          "east": 607.564865261683,
+          "north": 271.76157189525554,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "openOut": {
+        "pass": true,
+        "frames": 32,
+        "nonflat": 0,
+        "maxHError": 0,
+        "final": {
+          "east": 607.2556724738389,
+          "north": 270.29378450603866,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      "oldFull": {
+        "pass": false,
+        "frames": 288,
+        "nonflat": 0,
+        "maxHError": 0,
+        "segment": 14,
+        "goal": [
+          609.5310020811362,
+          271.5006873102033,
+          -165
+        ],
+        "final": {
+          "east": 609.5266132963501,
+          "north": 271.4823004748912,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "diagnostic": {
+          "next": [
+            609.5310020811362,
+            271.5006873102033
+          ],
+          "landing": -165,
+          "blockers": [
+            "house-246-fixed:uw.c.c6-pre.donor-support.house-246:block:12",
+            "house-246-fixed:uw.c.c6-pre.donor-support.house-246:block:3"
+          ]
+        }
+      },
+      "lower": {
+        "pass": true,
+        "points": [
+          [
+            95.40231035918222,
+            9.750005186327638,
+            0
+          ],
+          [
+            97.54534409158303,
+            9.699963526595456,
+            0
+          ],
+          [
+            98.24534409158304,
+            10.399963526595455,
+            0
+          ],
+          [
+            98.24534409158304,
+            15.599963526595456,
+            0
+          ],
+          [
+            97.34534409158303,
+            16.499963526595455,
+            0
+          ],
+          [
+            94.94534409158302,
+            16.499963526595455,
+            0
+          ],
+          [
+            94.40473171008429,
+            16.09522019123139,
+            0
+          ]
+        ],
+        "visited": 1121,
+        "gridStep": 0.1,
+        "radius": 0.27
+      },
+      "upper": {
+        "pass": true,
+        "points": [
+          [
+            94.4046795521455,
+            9.663243969449562,
+            3
+          ],
+          [
+            97.24534409158304,
+            9.699963526595456,
+            3
+          ],
+          [
+            97.54534409158303,
+            9.999963526595455,
+            3
+          ],
+          [
+            98.04534409158303,
+            12.399963526595455,
+            3
+          ],
+          [
+            98.82000000000023,
+            17.279999999999987,
+            3
+          ]
+        ],
+        "visited": 2068,
+        "gridStep": 0.1,
+        "radius": 0.27
+      },
+      "replacementRoute": [
+        [
+          95.40231035918222,
+          8.250005186327638,
+          0
+        ],
+        [
+          95.40231035918222,
+          9.750005186327638,
+          0
+        ],
+        [
+          97.54534409158303,
+          9.699963526595456,
+          0
+        ],
+        [
+          98.24534409158304,
+          10.399963526595455,
+          0
+        ],
+        [
+          98.24534409158304,
+          15.599963526595456,
+          0
+        ],
+        [
+          97.34534409158303,
+          16.499963526595455,
+          0
+        ],
+        [
+          94.94534409158302,
+          16.499963526595455,
+          0
+        ],
+        [
+          94.40473171008429,
+          16.09522019123139,
+          0
+        ],
+        [
+          94.40472619585395,
+          15.41522019125375,
+          0.16666666666666666
+        ],
+        [
+          94.40472377647289,
+          15.11686864879337,
+          0.3333333333333333
+        ],
+        [
+          94.40472135709182,
+          14.81851710633298,
+          0.5
+        ],
+        [
+          94.40471893771075,
+          14.520165563872597,
+          0.6666666666666666
+        ],
+        [
+          94.40471651832969,
+          14.221814021412213,
+          0.8333333333333334
+        ],
+        [
+          94.40471409894862,
+          13.923462478951825,
+          1
+        ],
+        [
+          94.40471167956755,
+          13.625110936491442,
+          1.1666666666666667
+        ],
+        [
+          94.4047092601865,
+          13.326759394031058,
+          1.3333333333333333
+        ],
+        [
+          94.40470684080542,
+          13.028407851570671,
+          1.5
+        ],
+        [
+          94.40470442142436,
+          12.730056309110282,
+          1.6666666666666667
+        ],
+        [
+          94.4047020020433,
+          12.431704766649903,
+          1.8333333333333333
+        ],
+        [
+          94.40469958266222,
+          12.13335322418952,
+          2
+        ],
+        [
+          94.40469716328116,
+          11.835001681729132,
+          2.1666666666666665
+        ],
+        [
+          94.4046947439001,
+          11.536650139268742,
+          2.3333333333333335
+        ],
+        [
+          94.40469232451903,
+          11.238298596808363,
+          2.5
+        ],
+        [
+          94.40468990513796,
+          10.93994705434798,
+          2.6666666666666665
+        ],
+        [
+          94.4046874857569,
+          10.641595511887587,
+          2.8333333333333335
+        ],
+        [
+          94.40468506637583,
+          10.343243969427204,
+          3
+        ],
+        [
+          94.4046795521455,
+          9.663243969449562,
+          3
+        ],
+        [
+          97.24534409158304,
+          9.699963526595456,
+          3
+        ],
+        [
+          97.54534409158303,
+          9.999963526595455,
+          3
+        ],
+        [
+          98.04534409158303,
+          12.399963526595455,
+          3
+        ],
+        [
+          98.82000000000023,
+          17.279999999999987,
+          3
+        ]
+      ],
+      "full": {
+        "pass": false,
+        "frames": 225,
+        "nonflat": 1,
+        "maxHError": 0.1666666666666572,
+        "segment": 8,
+        "goal": [
+          607.7564667060119,
+          277.5107565419247,
+          -164.83333333333334
+        ],
+        "final": {
+          "east": 607.8746946952208,
+          "north": 278.056076455698,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "diagnostic": {
+          "next": [
+            607.8482094060207,
+            277.93391455715357
+          ],
+          "support": {
+            "colliderId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+            "canonicalId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+            "topH": -165,
+            "normal": [
+              0,
+              0,
+              1
+            ],
+            "drop": 0.4300000000000068
+          },
+          "probes": [
+            {
+              "east": 607.8482094060207,
+              "north": 277.93391455715357,
+              "hit": {
+                "colliderId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+                "canonicalId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+                "topH": -165,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "drop": 0.4300000000000068
+              }
+            },
+            {
+              "east": 607.5782094060207,
+              "north": 277.93391455715357,
+              "hit": {
+                "colliderId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+                "canonicalId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+                "topH": -165,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "drop": 0.4300000000000068
+              }
+            },
+            {
+              "east": 608.1182094060207,
+              "north": 277.93391455715357,
+              "hit": {
+                "colliderId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+                "canonicalId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+                "topH": -165,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "drop": 0.4300000000000068
+              }
+            },
+            {
+              "east": 607.8482094060207,
+              "north": 277.6639145571536,
+              "hit": {
+                "colliderId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+                "canonicalId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+                "topH": -165,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "drop": 0.4300000000000068
+              }
+            },
+            {
+              "east": 607.8482094060207,
+              "north": 278.20391455715355,
+              "hit": {
+                "colliderId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+                "canonicalId": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:0",
+                "topH": -165,
+                "normal": [
+                  0,
+                  0,
+                  1
+                ],
+                "drop": 0.4300000000000068
+              }
+            }
+          ],
+          "landing": -165,
+          "blockers": [
+            {
+              "id": "house-246-fixed:uw.c.c6-pre.donor-support.house-246:floor:9",
+              "bottomH": -165,
+              "topH": -164.83333333333334,
+              "polygon": [
+                [
+                  606.1184873626349,
+                  277.68801855904627
+                ],
+                [
+                  608.1079180645788,
+                  277.2689404081673
+                ],
+                [
+                  608.175604082151,
+                  277.5902567095971
+                ],
+                [
+                  606.1861733802072,
+                  278.0093348604761
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "pass": false
+    }
+  ],
+  "doors": [
+    {
+      "id": "c-annex-house-220-door-0",
+      "home": "house-220",
+      "oldAsset": "uw.sky.dwelling.220.door-0",
+      "leaf": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-220-door-0-leaf.glb",
+        "sha256": "8afd5acc2dcb18b40392d0e0305b0b9cc30ff2bcd4875ffd92b72ab3c423d644",
+        "bytes": 39228,
+        "lod": 0
+      },
+      "jamb": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-220-door-0-jamb.glb",
+        "sha256": "1f8de7164dec85a5a72037d66e4ea38ded290fe2c0908b0ee8752d88999f1087",
+        "bytes": 11508,
+        "lod": 0
+      },
+      "raw": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.220.door-0.df2-solid-hinge-v1",
+        "source": "D pinned DF2 real leaf local ENH bounds",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              0.003000000026070919,
+              -0.06499999761581457,
+              0
+            ],
+            "max": [
+              1.1777826547622756,
+              0.06499999761581404,
+              2.190000057220459
+            ]
+          }
+        ]
+      },
+      "closed": {
+        "position": [
+          589.5062144259608,
+          274.5130595180925,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          0.9946167756536897,
+          0.10362176213642557
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "opened": {
+        "position": [
+          589.5062144259608,
+          274.5130595180925,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          0.7765719174317889,
+          -0.630028616061457
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false
+    },
+    {
+      "id": "c-annex-house-246-door-0",
+      "home": "house-246",
+      "oldAsset": "uw.sky.dwelling.246.door-0",
+      "leaf": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-0-leaf.glb",
+        "sha256": "a38cafb53503e509aea759d9fb80ee51890de28b643f5b664fe497121f2af08a",
+        "bytes": 28108,
+        "lod": 0
+      },
+      "jamb": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-0-jamb.glb",
+        "sha256": "649f6906d7ff5d612c43c774626fa726f1b8e35b97d95fca4a0685eb935673b1",
+        "bytes": 11516,
+        "lod": 0
+      },
+      "raw": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.246.door-0.df2-solid-hinge-v1",
+        "source": "D pinned DF2 real leaf local ENH bounds",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              0.003000000026074177,
+              -0.05499999970197664,
+              0
+            ],
+            "max": [
+              0.9222139716148376,
+              0.0549999997019773,
+              2.0899999141693115
+            ]
+          }
+        ]
+      },
+      "closed": {
+        "position": [
+          610.8867050534913,
+          276.0594412298513,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.10362586894049705,
+          0.9946163477875913
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "opened": {
+        "position": [
+          610.8867050534913,
+          276.0594412298513,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          0.6300254095654295,
+          0.7765745188337774
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false
+    },
+    {
+      "id": "c-annex-house-246-door-1",
+      "home": "house-246",
+      "oldAsset": "uw.sky.dwelling.246.door-1",
+      "leaf": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-1-leaf.glb",
+        "sha256": "211a4a3cba931009b2b68efe4f564fcdec1ca2174c11336213c42b29998795d5",
+        "bytes": 29384,
+        "lod": 0
+      },
+      "jamb": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-1-jamb.glb",
+        "sha256": "2f1e87fa8e6003fb723ff0ea4acc2e715ba3ac396d254260ffa36a2b0fa4aa62",
+        "bytes": 11520,
+        "lod": 0
+      },
+      "raw": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.246.door-1.df2-solid-hinge-v1",
+        "source": "D pinned DF2 real leaf local ENH bounds",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              0.003000000026076385,
+              -0.054999999701977824,
+              0
+            ],
+            "max": [
+              0.9848237633705146,
+              0.05499999970198039,
+              2.0899999141693115
+            ]
+          }
+        ]
+      },
+      "closed": {
+        "position": [
+          610.6980594833022,
+          278.7312507828111,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765748705752661,
+          0.6300249760057205
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "opened": {
+        "position": [
+          610.6980594833022,
+          278.7312507828111,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.994616289933373,
+          -0.10362642423229938
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false
+    },
+    {
+      "id": "c-annex-house-246-door-2",
+      "home": "house-246",
+      "oldAsset": "uw.sky.dwelling.246.door-2",
+      "leaf": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-2-leaf.glb",
+        "sha256": "a33956b1cd1d20f8400547888565dd8be69ec8d81168156e42eec4953ee3fb8d",
+        "bytes": 30648,
+        "lod": 0
+      },
+      "jamb": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-2-jamb.glb",
+        "sha256": "d7fd58b15a997667b7de1e8b5d0b3862d7de02844b79a6f7f8af3aa883984815",
+        "bytes": 11516,
+        "lod": 0
+      },
+      "raw": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.246.door-2.df2-solid-hinge-v1",
+        "source": "D pinned DF2 real leaf local ENH bounds",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              0.003000000026071873,
+              -0.0649999976158151,
+              0
+            ],
+            "max": [
+              1.1774421930313161,
+              0.0649999976158141,
+              2.190000057220459
+            ]
+          }
+        ]
+      },
+      "closed": {
+        "position": [
+          606.7750058873326,
+          270.8753562602,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.10362640249426902,
+          0.9946162921982002
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "opened": {
+        "position": [
+          606.7750058873326,
+          270.8753562602,
+          -165
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.7765748568056322,
+          0.6300249929783039
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false
+    },
+    {
+      "id": "c-annex-house-246-door-3",
+      "home": "house-246",
+      "oldAsset": "uw.sky.dwelling.246.door-3",
+      "leaf": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-3-leaf.glb",
+        "sha256": "6f75e26b41bebc94f535a54791a95ffe78b1d63196fe7fa939dcd1c2f3836cd9",
+        "bytes": 29384,
+        "lod": 0
+      },
+      "jamb": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-3-jamb.glb",
+        "sha256": "1c2342d07f893d642dac768db366b4214f6b9dff10c072cc5807539ce5b363e7",
+        "bytes": 11508,
+        "lod": 0
+      },
+      "raw": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.246.door-3.df2-solid-hinge-v1",
+        "source": "D pinned DF2 real leaf local ENH bounds",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              0.003000000026074159,
+              -0.05499999970197689,
+              0
+            ],
+            "max": [
+              0.95186638832093,
+              0.0549999997019773,
+              2.0899999141693115
+            ]
+          }
+        ]
+      },
+      "closed": {
+        "position": [
+          610.373779951595,
+          273.91090079284436,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.10362586894049705,
+          0.9946163477875913
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "opened": {
+        "position": [
+          610.373779951595,
+          273.91090079284436,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          0.6300254095654295,
+          0.7765745188337774
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false
+    },
+    {
+      "id": "c-annex-house-246-door-4",
+      "home": "house-246",
+      "oldAsset": "uw.sky.dwelling.246.door-4",
+      "leaf": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-4-leaf.glb",
+        "sha256": "84f018bae51703ec6a96c367515714b99d4208e4efbb08a36949f7eb301d0b13",
+        "bytes": 28112,
+        "lod": 0
+      },
+      "jamb": {
+        "uri": "/models/world-v4/sky/df2-fixed-donor/c-annex-house-246-door-4-jamb.glb",
+        "sha256": "649f6906d7ff5d612c43c774626fa726f1b8e35b97d95fca4a0685eb935673b1",
+        "bytes": 11516,
+        "lod": 0
+      },
+      "raw": {
+        "schemaVersion": 2,
+        "assetId": "uw.sky.dwelling.246.door-4.df2-solid-hinge-v1",
+        "source": "D pinned DF2 real leaf local ENH bounds",
+        "frame": {
+          "space": "instance-local",
+          "axes": "ENH"
+        },
+        "floors": [],
+        "colliders": [
+          {
+            "min": [
+              0.0030000000260753225,
+              -0.05499999970197762,
+              0
+            ],
+            "max": [
+              0.909209191799162,
+              0.0549999997019773,
+              2.0899999141693115
+            ]
+          }
+        ]
+      },
+      "closed": {
+        "position": [
+          610.9458472657964,
+          276.0469830432219,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          -0.10362586894049705,
+          0.9946163477875913
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "opened": {
+        "position": [
+          610.9458472657964,
+          276.0469830432219,
+          -162
+        ],
+        "rotation": [
+          0,
+          0,
+          0.6300254095654295,
+          0.7765745188337774
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false
+    }
+  ],
+  "scope": "actual AB controller consumes original static C donor sidecars, actual D six revised leaf bounds and unchanged real component furniture bounds; exact real mesh proof separate. No permission, no source replacement in production."
+}

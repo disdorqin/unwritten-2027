@@ -1,0 +1,283 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "exclusiveWith": "assets-source/world-v4/sky/residential-island-main-link-v2/sky-v4-annex-1-1.chunk.json",
+  "sourceChunkSha256": "da8f87268247eccbfc2ef82e13e2560d6b702df5dadc307eaa6fc9fca40ca5f1",
+  "replacement": "assets-source/world-v4/sky/d04-academy-leaves/sky-v4-annex-1-1.chunk.json",
+  "assets": [
+    {
+      "assetId": "uw.sky.academy.door-left.d04-inset",
+      "source": {
+        "side": "left",
+        "originalSha256": "8cf7e7efa0009c44b90f60ac3062a8d4d3db811ee5cc9828779b6a70d9813716",
+        "sha256": "d89c54803090337db9d19265269e081317d0bbcd3af49e9dae4cd5e26fa69676",
+        "bytes": 6636,
+        "triangles": 220,
+        "originalTriangles": 184,
+        "boundsENH": {
+          "min": [
+            0,
+            -0.19499999284744263,
+            0
+          ],
+          "max": [
+            1.1544079780578613,
+            0.11699999868869781,
+            4.5
+          ]
+        },
+        "addedBoxes": [
+          {
+            "centerENH": [
+              0.5622879999999999,
+              0,
+              2.25
+            ],
+            "sizeENH": [
+              1.12096,
+              0.12,
+              4.5
+            ],
+            "yawRadians": 0
+          },
+          {
+            "centerENH": [
+              1.12774,
+              0.105,
+              2.25
+            ],
+            "sizeENH": [
+              0.053335999999999995,
+              0.024,
+              4.5
+            ],
+            "yawRadians": 0
+          },
+          {
+            "centerENH": [
+              1.111016,
+              0.085,
+              2.25
+            ],
+            "sizeENH": [
+              0.0226,
+              0.064,
+              4.5
+            ],
+            "yawRadians": 0
+          }
+        ],
+        "widthScale": 0.9039999999999999,
+        "localHingeENH": [
+          -1.13,
+          14.6232,
+          0.1
+        ],
+        "pivotENH": [
+          0,
+          0,
+          0
+        ],
+        "openYawRadians": 1.5707963267948966
+      },
+      "collisionUri": "assets-source/world-v4/sky/d04-academy-leaves/door-left-collision.json"
+    },
+    {
+      "assetId": "uw.sky.academy.door-right.d04-inset",
+      "source": {
+        "side": "right",
+        "originalSha256": "550d3982314be933457186783ff7a917beaac07d6f0fad80e93c6c15d004f065",
+        "sha256": "42b21343583e34237165ab89ad9f61bcf507f20d1385c9daf3d441e7952e7dab",
+        "bytes": 6092,
+        "triangles": 196,
+        "originalTriangles": 184,
+        "boundsENH": {
+          "min": [
+            -1.1227680444717407,
+            -0.19499999284744263,
+            0
+          ],
+          "max": [
+            0,
+            0.09000000357627869,
+            4.5
+          ]
+        },
+        "addedBoxes": [
+          {
+            "centerENH": [
+              -0.5622879999999999,
+              0,
+              2.25
+            ],
+            "sizeENH": [
+              1.12096,
+              0.12,
+              4.5
+            ],
+            "yawRadians": 0
+          }
+        ],
+        "widthScale": 0.9039999999999999,
+        "localHingeENH": [
+          1.13,
+          14.6232,
+          0.1
+        ],
+        "pivotENH": [
+          0,
+          0,
+          0
+        ],
+        "openYawRadians": -1.5707963267948966
+      },
+      "collisionUri": "assets-source/world-v4/sky/d04-academy-leaves/door-right-collision.json"
+    },
+    {
+      "assetId": "uw.sky.academy.door-jamb.d04-inset",
+      "source": {
+        "side": "jamb",
+        "sha256": "beff23cbcdc31281cf3842491ce046c32aa1ab450a758958b9b89a814a2ad1c3",
+        "bytes": 3124,
+        "triangles": 96,
+        "boundsENH": {
+          "min": [
+            -1.2599999999999998,
+            -0.17,
+            0
+          ],
+          "max": [
+            1.2599999999999998,
+            -0.060000000000000005,
+            4.5
+          ]
+        },
+        "boxes": [
+          {
+            "centerENH": [
+              -1.1949999999999998,
+              -0.115,
+              2.25
+            ],
+            "sizeENH": [
+              0.13000000000000012,
+              0.11,
+              4.5
+            ],
+            "yawRadians": 0
+          },
+          {
+            "centerENH": [
+              -1.1529999999999998,
+              -0.074,
+              0.32
+            ],
+            "sizeENH": [
+              0.046,
+              0.024,
+              0.16
+            ],
+            "yawRadians": 0
+          },
+          {
+            "centerENH": [
+              -1.1529999999999998,
+              -0.074,
+              2.18
+            ],
+            "sizeENH": [
+              0.046,
+              0.024,
+              0.16
+            ],
+            "yawRadians": 0
+          },
+          {
+            "centerENH": [
+              -1.1529999999999998,
+              -0.074,
+              4.18
+            ],
+            "sizeENH": [
+              0.046,
+              0.024,
+              0.16
+            ],
+            "yawRadians": 0
+          },
+          {
+            "centerENH": [
+              1.1949999999999998,
+              -0.115,
+              2.25
+            ],
+            "sizeENH": [
+              0.13000000000000012,
+              0.11,
+              4.5
+            ],
+            "yawRadians": 0
+          },
+          {
+            "centerENH": [
+              1.1529999999999998,
+              -0.074,
+              0.32
+            ],
+            "sizeENH": [
+              0.046,
+              0.024,
+              0.16
+            ],
+            "yawRadians": 0
+          },
+          {
+            "centerENH": [
+              1.1529999999999998,
+              -0.074,
+              2.18
+            ],
+            "sizeENH": [
+              0.046,
+              0.024,
+              0.16
+            ],
+            "yawRadians": 0
+          },
+          {
+            "centerENH": [
+              1.1529999999999998,
+              -0.074,
+              4.18
+            ],
+            "sizeENH": [
+              0.046,
+              0.024,
+              0.16
+            ],
+            "yawRadians": 0
+          }
+        ],
+        "localPositionENH": [
+          0,
+          14.6232,
+          0.1
+        ]
+      },
+      "collisionUri": "assets-source/world-v4/sky/d04-academy-leaves/door-jamb-collision.json"
+    }
+  ],
+  "sequence": {
+    "open": [
+      "left",
+      "right"
+    ],
+    "close": [
+      "right",
+      "left"
+    ],
+    "occupancy": "require AB authoritative swept occupancy check; do not move a leaf into an occupied sweep"
+  },
+  "owner": "D",
+  "scope": "same chunk/domain; two asset revisions and one fixed jamb placement only"
+}

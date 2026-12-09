@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r2-mine-rest-2-0.shell.wall-W",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.18,
+        0,
+        -21.5
+      ],
+      "max": [
+        0.18,
+        6.8,
+        0
+      ]
+    },
+    {
+      "min": [
+        -0.18,
+        0,
+        -48
+      ],
+      "max": [
+        0.18,
+        6.8,
+        -26.5
+      ]
+    },
+    {
+      "min": [
+        -0.18,
+        3.8,
+        -26.5
+      ],
+      "max": [
+        0.18,
+        6.8,
+        -21.5
+      ]
+    },
+    {
+      "min": [
+        0.03,
+        0,
+        -21.48
+      ],
+      "max": [
+        0.45,
+        3.8,
+        -21.06
+      ]
+    },
+    {
+      "min": [
+        0.03,
+        0,
+        -26.94
+      ],
+      "max": [
+        0.45,
+        3.8,
+        -26.52
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

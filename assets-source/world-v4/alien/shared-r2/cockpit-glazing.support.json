@@ -1,0 +1,7 @@
+{
+  "kind": "actual-source-mesh-collision-reference",
+  "geometryUri": "/models/world-v4/space/tls-v1/cockpit-glazing.glb",
+  "sourceSha256": "834c1982357750c362cc545e237d66dccebdee5253c7afc9d6a5700839400820",
+  "lowSupport": null,
+  "runtime": "unbound; evaluate canonical slope and capsule"
+}

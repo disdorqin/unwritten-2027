@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 22,
+  "primitivesAfter": 4,
+  "triangles": 2724,
+  "bytes": 344392,
+  "sha256": "3e175e57fe67fd4e90cf336e4ecd7609ef86abb3dd186f18c8bcce8baba76042",
+  "boundsRender": [
+    [
+      0.0,
+      -0.75,
+      -0.44999998807907104
+    ],
+    [
+      48.0,
+      7.5,
+      0.23250000178813934
+    ]
+  ],
+  "scene": "r3-river-repair-extended",
+  "region": "wall-S",
+  "dependencyHash": "b4e489661f052fcda8f4591066d627d1b09b3a01b0ca5a6c09ee4cfaf080254e",
+  "uri": "/models/world-v4/underground/scale-hlod/r3-river-repair-extended/wall-S.glb",
+  "replaces": [
+    "uw.c.native-fusion.r3-river-repair-extended.shell.wall-S.i00",
+    "uw.c.native-fusion.r3-river-repair-extended.native.010",
+    "uw.c.native-fusion.r3-river-repair-extended.native.011",
+    "uw.c.native-fusion.r3-river-repair-extended.native.012",
+    "uw.c.native-fusion.r3-river-repair-extended.native.013",
+    "uw.c.native-fusion.r3-river-repair-extended.native.014",
+    "uw.c.native-fusion.r3-river-repair-extended.native.015",
+    "uw.c.native-fusion.r3-river-repair-extended.native.016",
+    "uw.c.native-fusion.r3-river-repair-extended.native.017",
+    "uw.c.native-fusion.r3-river-repair-extended.native.018",
+    "uw.c.native-fusion.r3-river-repair-extended.native.019"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

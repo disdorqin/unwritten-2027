@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-vki.prop-mine-toolrack",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.7200000286102295,
+        -0.019999980926513672,
+        -0.17000000178813934
+      ],
+      "max": [
+        0.7200000286102295,
+        1.6200000047683716,
+        0.5216796398162842
+      ]
+    }
+  ]
+}

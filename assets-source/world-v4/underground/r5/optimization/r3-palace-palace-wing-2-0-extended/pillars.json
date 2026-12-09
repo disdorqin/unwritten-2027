@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 12,
+  "primitivesAfter": 3,
+  "triangles": 1104,
+  "bytes": 171504,
+  "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+  "boundsRender": [
+    [
+      9.447999954223633,
+      0.0,
+      -38.551998138427734
+    ],
+    [
+      38.551998138427734,
+      8.5,
+      -9.447999954223633
+    ]
+  ],
+  "scene": "r3-palace-palace-wing-2-0-extended",
+  "region": "pillars",
+  "dependencyHash": "9c14d9da1641c76f7bab1fc1992a09d8f764f6cb1414da5db11faec5233542fb",
+  "uri": "/models/world-v4/underground/r5-hlod/r3-palace-palace-wing-2-0-extended/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.000",
+    "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.001",
+    "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.002",
+    "uw.c.native-fusion.r3-palace-palace-wing-2-0-extended.native.003"
+  ],
+  "candidateOnly": true,
+  "scope": "exact static structural alternative; no UV2 or authority",
+  "collision": "independent original S remains selected"
+}

@@ -1,0 +1,2722 @@
+{
+  "uw.alien.x05-silent-rift-antenna.terrain-0-0": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-0-lod0.glb",
+      "sha256": "38f32d5e22a876b3cd43260846a3040110405a28e510d12fb99f359cc5d703f9",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.791000366210938
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.23900032043457
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-0-lod1.glb",
+      "sha256": "a5bca0a2dd1335b108b63f2499207ee220189ac3dc757dee244acea75e99961c",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.791000366210938
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.23900032043457
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-0-1": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-1-lod0.glb",
+      "sha256": "3a4dcc88d69ce4c61552fba8629849a261f6880fb60df22edd7785f01e5c1f87",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.512399673461914
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.03700065612793
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-1-lod1.glb",
+      "sha256": "e7b39f863f3315cf18b8d881726f571034757ee58076c266e7899b7a8381b71b",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.512399673461914
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.021699905395508
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-0-2": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-2-lod0.glb",
+      "sha256": "0a5d678d26aa1f6e59a608424644ed68a3249f60d30c463a1696b0ba146ea4e0",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.655899047851562
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.683700561523438
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-2-lod1.glb",
+      "sha256": "08c591b3672222e496e2680a77a83b930e70f2fbd0ab2c3daa67f36832d5e8e1",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.655899047851562
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.683700561523438
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-0-3": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-3-lod0.glb",
+      "sha256": "3d6e29d2f81e4948023f0a32a5ca9c914c07233ffb689fe5509f692c41d4a1d1",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.655899047851562
+        ],
+        "max": [
+          64.0,
+          64.0,
+          26.80769920349121
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-3-lod1.glb",
+      "sha256": "61951b04232412c9154c4b332fa9af6e226d1606a3dfc0fa55dd7168f1acb201",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.655899047851562
+        ],
+        "max": [
+          64.0,
+          64.0,
+          26.80769920349121
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-0-4": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-4-lod0.glb",
+      "sha256": "bf7ccc8c32b53e6fdeeb825f94957041367a1096d477e0966b0171edb40ad7d4",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.581499099731445
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.030899047851562
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-4-lod1.glb",
+      "sha256": "94b174f4d3c92190b89eab18e79fece7830807c0437b605158938033735d764a",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.581499099731445
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.030899047851562
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-0-5": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-5-lod0.glb",
+      "sha256": "1c7ac45697a6a4229baef8395767b5a8f43a681cb53b26797bfe3e8154d0be2c",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          25.147899627685547
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.97439956665039
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-5-lod1.glb",
+      "sha256": "92ff353f9f9cc94a92392f3f3e016eb3a7de47c1138b69a42cc5324c972f99d6",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          25.147899627685547
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.940799713134766
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-0-6": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-6-lod0.glb",
+      "sha256": "a0d66bb3e4f9d049004a83b3550ab69f051a1e8abf24a6bb93900c19f32c3798",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.286699295043945
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.46489906311035
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-6-lod1.glb",
+      "sha256": "6a93fdd058d1b739ceb66e24534ce39aaccc18982931163a4758e5c17bd2757d",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.286699295043945
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.46489906311035
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-0-7": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-7-lod0.glb",
+      "sha256": "a9e06ae88441b206c6adb3adf4b4e6fe498c466b6f4c0d6f010bdd17d7f1c35f",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.202800750732422
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.119300842285156
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-0-7-lod1.glb",
+      "sha256": "d6b91ecb619d38e4cddd807b09f58a228accd343e828069af4f4f6c64a3de50f",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.257299423217773
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.119300842285156
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-1-0": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-0-lod0.glb",
+      "sha256": "0d9bf06cbc5cbced995165e34f7a2b47fd383c9dce2a75c43a33047f49811d04",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.729299545288086
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.230300903320312
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-0-lod1.glb",
+      "sha256": "d6db605e9f6c2f574dba4e74540b489bbb96d9e1b76493f06e6ec84748e4deff",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.729299545288086
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.10770034790039
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-1-1": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-1-lod0.glb",
+      "sha256": "ded4e32be12ddab113416072d025904275e72e7e55db2149aaa62269585e1d92",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.3794002532959
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.255699157714844
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-1-lod1.glb",
+      "sha256": "4f1a7fce8b0da248e356c352db12837bdeff4a9b046b15b46adc957e5f8a3381",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.3794002532959
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.255699157714844
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-1-2": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-2-lod0.glb",
+      "sha256": "adfb7c9eae14d895ae55274ff6050946ef5cd5bd76c542993d7639df3c9bac5e",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.92970085144043
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.943899154663086
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-2-lod1.glb",
+      "sha256": "dcf9fdcbc3800348f239fc3f26aae753814deb4806255daace054637c6e0d112",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.92970085144043
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.889299392700195
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-1-3": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-3-lod0.glb",
+      "sha256": "bc12b75b31a747ffcea1d0e3ef72e663915115171a4a58dcc092454bae53c36c",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.57550048828125
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.33679962158203
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-3-lod1.glb",
+      "sha256": "1b4affe421f493fe3eb6cee65dd733584879a5bc1b0886981dc2fbc10c32e737",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.57550048828125
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.33679962158203
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-1-4": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-4-lod0.glb",
+      "sha256": "1853aac73814761ce75a03685a885e071293e9dec5065bdec83401250bab7b5b",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.420799255371094
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.042499542236328
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-4-lod1.glb",
+      "sha256": "c8218f06f200480e70e1865839e9964b1128a67180aa3d00be10e0a8eb140c3a",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.420799255371094
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.042499542236328
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-1-5": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-5-lod0.glb",
+      "sha256": "0bdf432d84afabf2bca1988a6c2bc4a4a5b02ecd9cde0d0266736c487754e598",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.372499465942383
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.184200286865234
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-5-lod1.glb",
+      "sha256": "c0e1c971d69a485de96329cd627bd855dbc29787885e89b02993cadea8d73811",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.389299392700195
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.184200286865234
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-1-6": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-6-lod0.glb",
+      "sha256": "3c0e2d0e73ea4eb87ff6769f48cb2f4bf5e0aa45c7189bb84f3ce31a0a931ccf",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.19219970703125
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.14299964904785
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-6-lod1.glb",
+      "sha256": "3d16c2584aca9ca4fb1f4feffdb18002513d4875260e68c80679f60a7cc3ce31",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.19219970703125
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.13990020751953
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-1-7": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-7-lod0.glb",
+      "sha256": "9f5892cda2eb2f8c89c56671d8e84fde13bb6aedb0a1962882cabb80731fdebc",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.269100189208984
+        ],
+        "max": [
+          64.0,
+          64.0,
+          31.241100311279297
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-1-7-lod1.glb",
+      "sha256": "9c43691d0c7909cce3f04ab0dbccd2a100bd561bd8c1fd5408783106faae1058",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.269100189208984
+        ],
+        "max": [
+          64.0,
+          64.0,
+          31.241100311279297
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-2-0": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-0-lod0.glb",
+      "sha256": "2c46e4ef9dea4fdad5c4830f77154986a3b5327eb078e0821a6feecba1d9d764",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.71980094909668
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.959999084472656
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-0-lod1.glb",
+      "sha256": "a89da685591257f240cc831c06f9c922cb7a6b2d393e5b2df4f6f1bad2711f49",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.729299545288086
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.959999084472656
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-2-1": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-1-lod0.glb",
+      "sha256": "c676093d95ee3398e52c529ad16d37e160c8da8d91c4bea0f08d60f7a9605e90",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.952899932861328
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.460899353027344
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-1-lod1.glb",
+      "sha256": "8d70db0af4e82edbb0818fff4b55c2ff7927f214c09f49687facdb3eaad3fa1e",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.952899932861328
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.460899353027344
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-2-2": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-2-lod0.glb",
+      "sha256": "b847f796ca37e42f061ef83fe164828a535269cc7f3a72682de2808c124b3f6f",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.2460994720459
+        ],
+        "max": [
+          64.0,
+          64.0,
+          33.56340026855469
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-2-lod1.glb",
+      "sha256": "5c02d68c9b3d650295fff5566aade4357a8eee9e910f76f5a00f1b2362d226ec",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.2460994720459
+        ],
+        "max": [
+          64.0,
+          64.0,
+          33.56340026855469
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-2-3": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-3-lod0.glb",
+      "sha256": "d0e34d02faa2affea5fa3a0bf7cc20ad7bed270d03e6220b6524f963a6515d8b",
+      "bytes": 42924,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          26.0
+        ],
+        "max": [
+          64.0,
+          64.0,
+          36.41339874267578
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-3-lod1.glb",
+      "sha256": "a71547afd54493bf98c15af52fc6616563cb0339987166d1ac5d88a005aa5405",
+      "bytes": 6432,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          26.0
+        ],
+        "max": [
+          64.0,
+          64.0,
+          36.41339874267578
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-2-4": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-4-lod0.glb",
+      "sha256": "26f58491f7b3c7f6c0dcac22eb2c9e9ae29a40eb43238adef4c8c486734ff240",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.541099548339844
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.648799896240234
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-4-lod1.glb",
+      "sha256": "85a218c7f618e77d5124d98199389f95177fcfe47523a224e5239075d4144121",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.541099548339844
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.546199798583984
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-2-5": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-5-lod0.glb",
+      "sha256": "18c5339d786a306261c5852df714724f9c11dc9b02ddee3b4a3344c0230c2b96",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.554899215698242
+        ],
+        "max": [
+          64.0,
+          64.0,
+          35.61909866333008
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-5-lod1.glb",
+      "sha256": "e2048bc44f2c3bb4fb78422cabc2cf98498acc89886dae90f596cd4d1eb1047b",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.554899215698242
+        ],
+        "max": [
+          64.0,
+          64.0,
+          35.61909866333008
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-2-6": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-6-lod0.glb",
+      "sha256": "50d9cdc3af6df745571a30e9d3e234536e73d27d5dec6c7a7c538112feae096e",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.367700576782227
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.037799835205078
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-6-lod1.glb",
+      "sha256": "6ff3216628d44a43b2348528a9070ddc58ef41b1f811cf42bc46b95e48a681fa",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.367700576782227
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.037799835205078
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-2-7": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-7-lod0.glb",
+      "sha256": "b479616f5744fa61651ef4b1e038ba2774d0ff4f2edf7fc0864e59fe17759a76",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.700599670410156
+        ],
+        "max": [
+          64.0,
+          64.0,
+          31.399200439453125
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-2-7-lod1.glb",
+      "sha256": "8221c7a946306d7414091177751796183507662604c34fa55a43556402dc775a",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.700599670410156
+        ],
+        "max": [
+          64.0,
+          64.0,
+          31.39069938659668
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-3-0": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-0-lod0.glb",
+      "sha256": "b7e71400b1e5bab30864206cb1b40741749f09443ca01f1fdf89f2f00a9c6177",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          4.853499889373779
+        ],
+        "max": [
+          64.0,
+          64.0,
+          40.48429870605469
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-0-lod1.glb",
+      "sha256": "7b18c2e67956224a97f150cc64dfe38ecaeffc4d036bc0238fda6a87287e6359",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          4.853499889373779
+        ],
+        "max": [
+          64.0,
+          64.0,
+          40.48429870605469
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-3-1": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-1-lod0.glb",
+      "sha256": "ebc99a9776e6908613ffc2550ed53be5d6babd138a6f3ff5d93b3f6ad1540067",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.731300354003906
+        ],
+        "max": [
+          64.0,
+          64.0,
+          41.230201721191406
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-1-lod1.glb",
+      "sha256": "8e1506a5a86a0e814479c2b6901e94be68968d55e7adae22dc94d75d8d330682",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.731300354003906
+        ],
+        "max": [
+          64.0,
+          64.0,
+          41.0702018737793
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-3-2": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-2-lod0.glb",
+      "sha256": "5e19d5ace1d17dec1f01d34d09e52adf5d68ad674f9428dfb0a2764b6f652ca2",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          2.031399965286255
+        ],
+        "max": [
+          64.0,
+          64.0,
+          37.11309814453125
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-2-lod1.glb",
+      "sha256": "1eb6cb2917be5b90886cc96088f75e3e2b77f1c889de534705df0935d4520acf",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          2.031399965286255
+        ],
+        "max": [
+          64.0,
+          64.0,
+          37.11309814453125
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-3-3": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-3-lod0.glb",
+      "sha256": "799f6dd99558556a1d7c679a5a8628ab0433c67d12da05138080db643e7a53a0",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          2.141400098800659
+        ],
+        "max": [
+          64.0,
+          64.0,
+          35.80839920043945
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-3-lod1.glb",
+      "sha256": "f683c47a591ecc2a7d29ecb1bf109569a5f4eb7b318ccbd6017315db37048979",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          2.141400098800659
+        ],
+        "max": [
+          64.0,
+          64.0,
+          35.80839920043945
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-3-4": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-4-lod0.glb",
+      "sha256": "e65fca2d77ddfff997a46c45c5d83e8449c5bea9baa129597cec2eab9d0db366",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          3.3208999633789062
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.546199798583984
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-4-lod1.glb",
+      "sha256": "9d5a9241588b76c47d47ff3bc3aa8a05a8cc9a595fa213e5851dae5ec2d80555",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          3.7065999507904053
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.546199798583984
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-3-5": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-5-lod0.glb",
+      "sha256": "841fbe3e015d50ff6cc3cb34154e99883edd93d62728bda39367c56bb3fd644a",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          7.189599990844727
+        ],
+        "max": [
+          64.0,
+          64.0,
+          40.95859909057617
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-5-lod1.glb",
+      "sha256": "4e4701a967a42ca5a1f6d67dfb40c64ae5f5df1afa3206ac8aa07ef7d61bbe87",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          7.189599990844727
+        ],
+        "max": [
+          64.0,
+          64.0,
+          40.66619873046875
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-3-6": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-6-lod0.glb",
+      "sha256": "f36a65123e2656fcd090afc9ffed9d7b09dccf608b6ffc7a900aca64b739e4e8",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.617900848388672
+        ],
+        "max": [
+          64.0,
+          64.0,
+          40.517601013183594
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-6-lod1.glb",
+      "sha256": "50e8809a4b56f2a93ef35e0ea6d3f904824058dacc54cf2f37ea9ff44bc6cc5b",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.617900848388672
+        ],
+        "max": [
+          64.0,
+          64.0,
+          40.517601013183594
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-3-7": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-7-lod0.glb",
+      "sha256": "31fdf6c84d58bd34ba3054444d09a284cb5ca554d49e8dc1365ea166e86b90ed",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          5.078400135040283
+        ],
+        "max": [
+          64.0,
+          64.0,
+          36.7052001953125
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-3-7-lod1.glb",
+      "sha256": "0ae28c5b841720ad2f060b27ab18e73969e2583840d26cd7138c6409ca64c0b5",
+      "bytes": 6440,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          5.078400135040283
+        ],
+        "max": [
+          64.0,
+          64.0,
+          36.7052001953125
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-4-0": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-0-lod0.glb",
+      "sha256": "461245fdf8706f5402736749acde8358e8f244eeba93588d575f170dbc77785d",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          3.894399881362915
+        ],
+        "max": [
+          64.0,
+          64.0,
+          39.051700592041016
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-0-lod1.glb",
+      "sha256": "99a248d899f4aef9772a028dcd3bb949a68ff8e24850a57726f95a680724ce5b",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          3.894399881362915
+        ],
+        "max": [
+          64.0,
+          64.0,
+          39.051700592041016
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-4-1": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-1-lod0.glb",
+      "sha256": "43ebc0df411ea4ecbc850a9ced5623c64110b77b2805750b9ddd79ff05e5602c",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          3.077399969100952
+        ],
+        "max": [
+          64.0,
+          64.0,
+          37.15639877319336
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-1-lod1.glb",
+      "sha256": "b7cd4c78b19f15b56df278d0f8f0a634e6224c8dd1581904a720eee1c19a1cb0",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          3.077399969100952
+        ],
+        "max": [
+          64.0,
+          64.0,
+          37.15639877319336
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-4-2": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-2-lod0.glb",
+      "sha256": "c632211be49cdeac04a1fa230f461311896ac56eb5dcc98cb96c23ea0b2bedf6",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          2.031399965286255
+        ],
+        "max": [
+          64.0,
+          64.0,
+          37.84130096435547
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-2-lod1.glb",
+      "sha256": "efc2ab49d0a7baf391356c15252147c94bfad5844ac1fe7d79e23f8bf2c4b249",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          2.031399965286255
+        ],
+        "max": [
+          64.0,
+          64.0,
+          37.84130096435547
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-4-3": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-3-lod0.glb",
+      "sha256": "6a46ac40d03f121e60225dee9f77f097d96360eb58973bb997a2ba979cb1483a",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          3.7460999488830566
+        ],
+        "max": [
+          64.0,
+          64.0,
+          34.621498107910156
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-3-lod1.glb",
+      "sha256": "28650cc4659cb77e30141390f54a810e123a14d9dee7fe182456cb0d65b2a01f",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          3.7460999488830566
+        ],
+        "max": [
+          64.0,
+          64.0,
+          34.621498107910156
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-4-4": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-4-lod0.glb",
+      "sha256": "54c34ed2344a8435d189cbc5d6a0a708125f40443cc17fed44e112cce5aa4793",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          13.433199882507324
+        ],
+        "max": [
+          64.0,
+          64.0,
+          40.0369987487793
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-4-lod1.glb",
+      "sha256": "a94effc93d95473f3393c12ccb3a281c65da1813a5c1d09a07f9bb09ffa09550",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          13.433199882507324
+        ],
+        "max": [
+          64.0,
+          64.0,
+          39.758201599121094
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-4-5": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-5-lod0.glb",
+      "sha256": "d1696de326804b5b682e96bac23197f65fc6ce5c9650b47324d562ed4cd1150a",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          4.279300212860107
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.61479949951172
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-5-lod1.glb",
+      "sha256": "ac6dcfb6a141bc6726c61e0613507e1faae84e4c3065ea7efb47c966a2703489",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          4.279300212860107
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.61479949951172
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-4-6": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-6-lod0.glb",
+      "sha256": "969d94f8b67e680172a1909ce4a1cf2feaad1b89e1d80e6e2ead7c9731fd7976",
+      "bytes": 42932,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          4.279300212860107
+        ],
+        "max": [
+          64.0,
+          64.0,
+          37.979400634765625
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-6-lod1.glb",
+      "sha256": "d307a39ffd9a5363560fd687d9e5128a83984ae7bc27790ac2683af8aea86abd",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          4.279300212860107
+        ],
+        "max": [
+          64.0,
+          64.0,
+          37.979400634765625
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-4-7": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-7-lod0.glb",
+      "sha256": "98ea80cf1a4c8bebdf84cceb0563d027d215890f8a4b6fa3c7921f906790bce5",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -0.5873000025749207
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.87990188598633
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-4-7-lod1.glb",
+      "sha256": "bda0ebeda4f9bb836015184b1f2a5a1ad4633e31a214ad19fc8c1abf2a0f6194",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          -0.5873000025749207
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.87990188598633
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-5-0": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-0-lod0.glb",
+      "sha256": "80c4b8c7257615498e90827b54f9d41dfb285e8a1d5ce22513b34765fb60290f",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.108299255371094
+        ],
+        "max": [
+          64.0,
+          64.0,
+          35.652801513671875
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-0-lod1.glb",
+      "sha256": "017d713049fa8c1f8816cd8178e715ea8899a1b6258f38e0a3f8ccb7e0371068",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.163299560546875
+        ],
+        "max": [
+          64.0,
+          64.0,
+          35.652801513671875
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-5-1": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-1-lod0.glb",
+      "sha256": "3349eae291c023ec8bb28c9ece808d58f05dbbb9ed4e65e4cdb0e669dd0d3be8",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.1737003326416
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.24150085449219
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-1-lod1.glb",
+      "sha256": "a2daf0efc20e8af2830bd313ea8a1c60e1fa5890fce2fc5e7fc4467f6946118f",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.1737003326416
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.24150085449219
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-5-2": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-2-lod0.glb",
+      "sha256": "38b422d8ebc637bb469e84fe3e879e2d60136e3a3ffc4d4ded88b75b14cda57e",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.79159927368164
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.18080139160156
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-2-lod1.glb",
+      "sha256": "b8ec27f0034d0e8c45bd6b4c38d9c4f957653fb7a82b472dc30677d5877aa585",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.79159927368164
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.18080139160156
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-5-3": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-3-lod0.glb",
+      "sha256": "d25c3ccc21de40c17c271fecb47fc37c0e17efdbf770c48d419f60e4b37333f1",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          25.190200805664062
+        ],
+        "max": [
+          64.0,
+          64.0,
+          31.344200134277344
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-3-lod1.glb",
+      "sha256": "3a331633146a0e74e7a3118d9c29faef9a17b341ba28714f90efe7282af0c1f5",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          25.190200805664062
+        ],
+        "max": [
+          64.0,
+          64.0,
+          31.34309959411621
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-5-4": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-4-lod0.glb",
+      "sha256": "1184d03387a34d56a83c3ad62440e989d06b76e98ec568a51a40e4398e31ebed",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.893400192260742
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.524999618530273
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-4-lod1.glb",
+      "sha256": "79c2b7346702c6216519f3765caea423cddd1051323804982d7ba13d81514923",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.904699325561523
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.524999618530273
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-5-5": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-5-lod0.glb",
+      "sha256": "4b4ae4114b7551f6eb75d8150f95c1f58227f5e1681645c24c083b094f3a36bd",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.26930046081543
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.094200134277344
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-5-lod1.glb",
+      "sha256": "a7c8a05e674de3528e5365e7a3663c508ef3cdb46fce36f066f680952a6317ec",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.53820037841797
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.094200134277344
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-5-6": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-6-lod0.glb",
+      "sha256": "3ca2b0ab5403f6b3ec4d87026375ec335694a5d38e0bb9c035addb3f8c1d72d2",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.754600524902344
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.07699966430664
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-6-lod1.glb",
+      "sha256": "5b3ec14050b7e42b72816608e8bcf721a7f8ee4ec6bb47ceb15396ddc699d25f",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.83650016784668
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.07699966430664
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-5-7": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-7-lod0.glb",
+      "sha256": "ff57f7d8d2d773b395bfe3014049aa45da5f667fccebf455a353c87cca303a16",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          27.135299682617188
+        ],
+        "max": [
+          64.0,
+          64.0,
+          39.00910186767578
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-5-7-lod1.glb",
+      "sha256": "747bd5dd9946bfac547b47991e72ddc00fd8dd8acf039623e68cea4fb8c5c1c7",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          27.135299682617188
+        ],
+        "max": [
+          64.0,
+          64.0,
+          38.98809814453125
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-6-0": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-0-lod0.glb",
+      "sha256": "74f3a8041b888d2c5873a21f381e87ba9c17a8329c1017acd14e92d1ed60005f",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.18160057067871
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.180299758911133
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-0-lod1.glb",
+      "sha256": "9dcc4605173bef2cad329cd3ebf1b6128489f6ee8bb0750e72570fca69982f61",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.18160057067871
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.180299758911133
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-6-1": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-1-lod0.glb",
+      "sha256": "9ea43ad5726c8e5b693c58761f7a01036e069639d8f48755de923cb4b0b1862e",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.932100296020508
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.470500946044922
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-1-lod1.glb",
+      "sha256": "4ed69775898beb0c64c667f1abaa79d2bca4abb62757a9d5ba325a65e449b68b",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.93829917907715
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.470500946044922
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-6-2": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-2-lod0.glb",
+      "sha256": "d1916827265029ce90944eea7ecd1c8dba43c6b7c897e86cd4b723c55df8d996",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.059600830078125
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.575700759887695
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-2-lod1.glb",
+      "sha256": "cc7b21b5c8b84f19bda2f9f11970e54828edaddb9d0b12cb71f25f69aa554031",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.059600830078125
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.575700759887695
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-6-3": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-3-lod0.glb",
+      "sha256": "f1c27fcc374ef408beb740a5e1d9fd6f3b4cb01e192abf130f70026fdfd693bd",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.524799346923828
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.737499237060547
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-3-lod1.glb",
+      "sha256": "f5b6cfb0348673a3c31eeb35190218aa249144833b6d532256343d045f335e6c",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.524799346923828
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.737499237060547
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-6-4": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-4-lod0.glb",
+      "sha256": "3779aae135e13c9569183d33f0febeccc6f34c06fa397a3d35daa09651fd4cd5",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.97089958190918
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.420000076293945
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-4-lod1.glb",
+      "sha256": "920f6670d031e8d71a02e3bbcdcf8ad3e7e5a6a92bb2bf2ce77607bd919615ec",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.97089958190918
+        ],
+        "max": [
+          64.0,
+          64.0,
+          28.420000076293945
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-6-5": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-5-lod0.glb",
+      "sha256": "4e133375ad151809ad48ea40ce9f912ff366d79e645dd85b180d27e13f8a3871",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.490699768066406
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.781400680541992
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-5-lod1.glb",
+      "sha256": "f352fe54f3c5c3ae31a14da880549454bff5b0b7863780ef574459b717fc46d3",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.493900299072266
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.781400680541992
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-6-6": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-6-lod0.glb",
+      "sha256": "070c304df18f45442164343c843ce09a2d7ed0d633e79bd52275678fc3adb51e",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.40760040283203
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.1560001373291
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-6-lod1.glb",
+      "sha256": "21577d70a115d72205528fde049315162b5141098919b4dd45c3fb359a10e728",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.40760040283203
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.1560001373291
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-6-7": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-7-lod0.glb",
+      "sha256": "e0e50667d65887ced89605197fab4812a8ee444d4aa3d73023806c446eb014c2",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.09869956970215
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.152000427246094
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-6-7-lod1.glb",
+      "sha256": "dbcc5e030dbd4b26b841cceec7d1d2d37f5dff3bd3cbb6c3512a2be4df476c60",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          24.09869956970215
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.152000427246094
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-7-0": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-0-lod0.glb",
+      "sha256": "1413f848a8c13e83de76729ded51c9abc14f1cabe2770185b2e231d56fde8877",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          25.20549964904785
+        ],
+        "max": [
+          64.0,
+          64.0,
+          31.279300689697266
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-0-lod1.glb",
+      "sha256": "97430612bb609e644cf47b2cf3453bbefd324f86cb1433ecb4497bb227feb951",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          25.20549964904785
+        ],
+        "max": [
+          64.0,
+          64.0,
+          31.279300689697266
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-7-1": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-1-lod0.glb",
+      "sha256": "e2d6d0615a613d38c7c5d6d6f8294614368845e33c5666a705d5b84c06245f56",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.743000030517578
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.6200008392334
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-1-lod1.glb",
+      "sha256": "59c3ff82f0bad4eb74fe88670105846fbae232dde6db927e8511ae923b1a2a17",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.743000030517578
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.6200008392334
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-7-2": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-2-lod0.glb",
+      "sha256": "cf8c7cbca64d48829dae1066fdc654ddd614106cda9f46cf32f83bbe4a7e993f",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.350099563598633
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.756000518798828
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-2-lod1.glb",
+      "sha256": "fb099bd3e75a8e00cef9cc4d454a1b9a22ab16b2aff2e68268273abef0fb3e96",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          21.350099563598633
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.756000518798828
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-7-3": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-3-lod0.glb",
+      "sha256": "3cbb4c1cbf0330016f3525d1e3ca81351a77bbb04157c6d3511fc3fd562f974b",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.895700454711914
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.03499984741211
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-3-lod1.glb",
+      "sha256": "57c4c98c21a12446e9b6df0e4aa842631c51993f0ea70ffb449e4eb65d3d6ebc",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.92930030822754
+        ],
+        "max": [
+          64.0,
+          64.0,
+          27.03499984741211
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-7-4": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-4-lod0.glb",
+      "sha256": "209bf8b79b6c52e0ddab5b81e0c5f76d10b926278dd226bfc30d9fdaae85f0a4",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.95549964904785
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.580699920654297
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-4-lod1.glb",
+      "sha256": "290f5406021f79b9c3f00b6381927bf7854ae5abf8e6ddc00ba6f23859861c03",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          22.95549964904785
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.580699920654297
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-7-5": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-5-lod0.glb",
+      "sha256": "b503b44317f961e84843bde483b7ad1f8fa781de772cc7217953d3c8437c54fe",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          26.197399139404297
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.629100799560547
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-5-lod1.glb",
+      "sha256": "ad5f144ccb066790429ba1d89ccf376612870769dd92cb8b2a508ea7a21450c8",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          26.197399139404297
+        ],
+        "max": [
+          64.0,
+          64.0,
+          30.580699920654297
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-7-6": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-6-lod0.glb",
+      "sha256": "a694bba2fcf1aa58918efcdb180ec52e994bef87aeea60182460612bc2db8456",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.09269905090332
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.626699447631836
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-6-lod1.glb",
+      "sha256": "7ed3f7268834bf43b021585b07c2aa6c3c71c1ce966cde357aa7bf1e4ff62343",
+      "bytes": 6448,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          23.09269905090332
+        ],
+        "max": [
+          64.0,
+          64.0,
+          29.626699447631836
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.terrain-7-7": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-7-lod0.glb",
+      "sha256": "c2d1a7be4d46e8da7c59d63de8e24a24615c4f48e8586f4720cb05f4e90da13d",
+      "bytes": 42936,
+      "triangles": 2048,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.602399826049805
+        ],
+        "max": [
+          64.0,
+          64.0,
+          26.40850067138672
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/terrain-7-7-lod1.glb",
+      "sha256": "301152479f0e418176fedebbd705ee5d72f31f95599601d01e654b536e9f58e5",
+      "bytes": 6444,
+      "triangles": 224,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          0.0,
+          20.61829948425293
+        ],
+        "max": [
+          64.0,
+          64.0,
+          26.40850067138672
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.landing-pad": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/landing-pad-lod0.glb",
+      "sha256": "93b560f4d3e3c419b97e9018e56db584da084d3ca2865bbc0754db51dfc87cd6",
+      "bytes": 2800,
+      "triangles": 84,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -10.0,
+          -10.0,
+          0.0
+        ],
+        "max": [
+          10.0,
+          10.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/landing-pad-lod1.glb",
+      "sha256": "a8af2bf52d897df256d10a43a2686a198beef64bcfb7899ec8d280b9660d9d59",
+      "bytes": 2252,
+      "triangles": 60,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -10.0,
+          -10.0,
+          0.0
+        ],
+        "max": [
+          10.0,
+          10.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.shelter": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/shelter-lod0.glb",
+      "sha256": "6504ecc9cb414e45d9d95cafab47b433714907cc8cf55973a6e543c0c8c7db82",
+      "bytes": 3680,
+      "triangles": 120,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -4.4,
+          -3.4,
+          0.0
+        ],
+        "max": [
+          4.4,
+          3.4,
+          4.225
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/shelter-lod1.glb",
+      "sha256": "6504ecc9cb414e45d9d95cafab47b433714907cc8cf55973a6e543c0c8c7db82",
+      "bytes": 3680,
+      "triangles": 120,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -4.4,
+          -3.4,
+          0.0
+        ],
+        "max": [
+          4.4,
+          3.4,
+          4.225
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.antenna": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/antenna-lod0.glb",
+      "sha256": "e4781e6371a768a19f836876d0acc7bf8d5f99c3b497704248a646111fe4d6f6",
+      "bytes": 19084,
+      "triangles": 720,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -11.21374867399585,
+          -3.2185207328833174,
+          0.0
+        ],
+        "max": [
+          11.21374867399585,
+          5.9,
+          11.299999999999999
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/antenna-lod1.glb",
+      "sha256": "3cf234d79eb47f61ed1f898bf99a91a452972b9170eb16cd6e0f6e025f4c13b6",
+      "bytes": 4580,
+      "triangles": 120,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -11.2,
+          -3.2,
+          0.0
+        ],
+        "max": [
+          11.2,
+          5.9,
+          11.299999999999999
+        ]
+      }
+    }
+  ],
+  "uw.alien.x05-silent-rift-antenna.r5-silent-site-detail": [
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/r5-silent-site-detail-lod0.glb",
+      "sha256": "e6d928557faae93a6e46c0158f8383c01b4b3a73eb4b8b640dccd704d3a9efe6",
+      "bytes": 18700,
+      "triangles": 108,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.875,
+          -0.8,
+          0.0
+        ],
+        "max": [
+          0.875,
+          0.8,
+          2.3600000000000003
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/alien/x05-silent-rift-antenna/r5-silent-site-detail-lod1.glb",
+      "sha256": "cc4d99c3d23b1ceca644a7d15d0cb82514a05c46ea2e5b9e79d1650da4449771",
+      "bytes": 5036,
+      "triangles": 84,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.875,
+          -0.8,
+          0.0
+        ],
+        "max": [
+          0.875,
+          0.8,
+          2.3600000000000003
+        ]
+      }
+    }
+  ]
+}

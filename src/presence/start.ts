@@ -183,7 +183,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     ...(flightFactory&&undergroundInventory?{mountedFlight:{inventory:undergroundInventory,readKeyOne:mountedZodiac?()=>mountedZodiac!.authority.snapshot().firstKeyLit:options.readFlightKeyOne??(forgePolicy?()=>forgePolicy.ring.snapshot().firstKeyLit:undefined),create:(tx,fuel)=>mountedFlight=flightFactory(tx,fuel)}}:{}),
     ...(undergroundInventory&&cablePolicy?.supportsIceRite?{mountedIcePalace:{inventory:undergroundInventory,supports:cablePolicy.supportsIceRite}}:{}),
     ...(resolveWorldDomainTransfer ? {resolveWorldDomainTransfer} : {}),
-    ...(cablePolicy?{resolveCableRideRequest:cablePolicy.resolveCableRideRequest,resolveCableRidePose:cablePolicy.resolveCableRidePose,
+    ...(cablePolicy?{readCableDockOffer:cablePolicy.readCableDockOffer,readCableStationScene:cablePolicy.readCableStationScene,resolveCableRideRequest:cablePolicy.resolveCableRideRequest,resolveCableRidePose:cablePolicy.resolveCableRidePose,
       authorizeMountedCableRepair:cablePolicy.authorizeMountedCableRepair,mountedGuestMotion:cablePolicy.mountedGuestMotion,
       // Casual world: ordinary movement must not snap back to a pedestrian
       // prediction anchor. Strict mode remains an explicit rollback option.
@@ -199,6 +199,7 @@ export async function startPresence(requestListener?: RequestListener, ceremonyS
     host,
     port: Number(process.env.PRESENCE_PORT ?? 8090),
     tiers: process.env.PRESENCE_TIERS ? JSON.parse(process.env.PRESENCE_TIERS) : undefined,
+    candidateMotion:durableGuests&&process.env.PRESENCE_CANDIDATE_MOTION==='on',
     testFireworks: process.env.TEST_FIREWORKS === 'on',
     ownerKey: process.env.OWNER_KEY,
     onMascotClaimRejected: total => console.info('Mascot actor rejected claims:', total),

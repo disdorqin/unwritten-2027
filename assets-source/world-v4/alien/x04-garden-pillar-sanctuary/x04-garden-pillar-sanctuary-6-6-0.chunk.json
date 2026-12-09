@@ -1,0 +1,785 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+  "domainId": "candidate-x04",
+  "bounds": {
+    "min": [
+      384.0,
+      382.55,
+      0.0
+    ],
+    "max": [
+      448.0,
+      448.0,
+      30.622973680496216
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.crate_a",
+      "owner": "D",
+      "revision": "26c28fb402c49621",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS interiors-v1 / crate_a",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/tls-v1/crate_a.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.2800000011920929,
+            -0.306304395198822,
+            -0.00800000037997961
+          ],
+          "max": [
+            0.2800000011920929,
+            0.2800000011920929,
+            0.49399349093437195
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/crate_a.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.entry-frame",
+      "owner": "D",
+      "revision": "fdba9f2a80192024",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS interiors-v1 / entry-frame",
+        "licenseId": "Project-authored",
+        "sourceRevision": "interiors-v1"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -2.1,
+            -0.33499999999999996,
+            0.0
+          ],
+          "max": [
+            2.1,
+            0.145,
+            2.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.entry-landing",
+      "owner": "D",
+      "revision": "4ae1d6eaef2b6a7f",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS interiors-v1 / entry-landing",
+        "licenseId": "Project-authored",
+        "sourceRevision": "interiors-v1"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -1.58,
+            -1.45,
+            0.0
+          ],
+          "max": [
+            1.58,
+            1.45,
+            1.05
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "owner": "D",
+      "revision": "b790721905c57c83",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "TLS interiors-v1 / entry-leaf",
+        "licenseId": "Project-authored",
+        "sourceRevision": "interiors-v1"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -1.2,
+            -0.105,
+            0.07000000000000006
+          ],
+          "max": [
+            1.2,
+            0.06,
+            2.33
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "owner": "D",
+      "revision": "d21e2e460d38a2d3",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS interiors-v1 / hab_bay",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/tls-v1/hab_bay.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -2.122999906539917,
+            -0.5701164603233337,
+            -0.0013929471606388688
+          ],
+          "max": [
+            2.122999906539917,
+            0.5699999928474426,
+            2.622973680496216
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.locker",
+      "owner": "D",
+      "revision": "6dd73bc52900e085",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS interiors-v1 / locker",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/tls-v1/locker.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.4000000059604645,
+            -0.21100610494613647,
+            0.0
+          ],
+          "max": [
+            0.40000906586647034,
+            0.168753981590271,
+            1.544319987297058
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/locker.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rack",
+      "owner": "D",
+      "revision": "d8f9a58895e7dbf3",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS interiors-v1 / rack",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/tls-v1/rack.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.515999972820282,
+            2.09808349609375e-05,
+            0.0
+          ],
+          "max": [
+            0.4500000476837158,
+            0.46530619263648987,
+            1.7799999713897705
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rack.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rear-endcap",
+      "owner": "D",
+      "revision": "34b47d8f0341a5f5",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS interiors-v1 / rear-endcap",
+        "licenseId": "Project-authored",
+        "sourceRevision": "interiors-v1"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -2.1,
+            -0.08,
+            0.0
+          ],
+          "max": [
+            2.1,
+            0.1425,
+            2.6
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-6-6",
+      "owner": "D",
+      "revision": "e15cee47fc8e39e0",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x04-garden-pillar-sanctuary"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-6-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-6-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            22.95170021057129
+          ],
+          "max": [
+            64.0,
+            64.0,
+            30.38360023498535
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/terrain-6-6.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-6-6",
+      "assetId": "uw.alien.x04-garden-pillar-sanctuary.terrain-6-6",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          384.0,
+          384.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-0-hab_bay",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          390.0,
+          386.0,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-1-hab_bay",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          390.0,
+          387.1,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-2-hab_bay",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          390.0,
+          388.2,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-3-hab_bay",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          390.0,
+          389.3,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-4-hab_bay",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          390.0,
+          390.4,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-5-hab_bay",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          390.0,
+          391.5,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-6-hab_bay",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          390.0,
+          392.6,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-7-hab_bay",
+      "assetId": "uw.alien.shared-r2.hab_bay",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          390.0,
+          393.7,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-8-entry-frame",
+      "assetId": "uw.alien.shared-r2.entry-frame",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          390.0,
+          385.45,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-9-entry-landing",
+      "assetId": "uw.alien.shared-r2.entry-landing",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          390.0,
+          384.0,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-10-rear-endcap",
+      "assetId": "uw.alien.shared-r2.rear-endcap",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          390.0,
+          394.25,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-11-locker",
+      "assetId": "uw.alien.shared-r2.locker",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          388.5,
+          387.8,
+          28.068
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-12-locker",
+      "assetId": "uw.alien.shared-r2.locker",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          391.5,
+          389.3,
+          28.068
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-13-rack",
+      "assetId": "uw.alien.shared-r2.rack",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          391.45,
+          392.2,
+          28.068
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-14-crate_a",
+      "assetId": "uw.alien.shared-r2.crate_a",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          388.5,
+          392.6,
+          28.068
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "facility-15-entry-leaf",
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "domainId": "candidate-x04",
+      "chunkId": "x04-garden-pillar-sanctuary-6-6-0",
+      "transform": {
+        "position": [
+          390.0,
+          385.2,
+          28.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "stateBinding": "candidate.x04.facility.entry"
+    }
+  ]
+}

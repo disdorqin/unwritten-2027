@@ -1,0 +1,1 @@
+{"schemaVersion":2,"assetId":"uw.sky.vki.crate","source":"assets-source/world-v4/sky/three-source-v1/props/Crate.json#sha256=1dcf3e98fd40780612e19f29c6ade65b8ce46bdd368e6bc82dd01d9c2f816afd","frame":{"space":"instance-local","axes":"ENH"},"floors":[],"colliders":[{"max":[0.375,0.375,0.7450000047683716],"min":[-0.375,-0.375,0]}],"surfaces":[]}

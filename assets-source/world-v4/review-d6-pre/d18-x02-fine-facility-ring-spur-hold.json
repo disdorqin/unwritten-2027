@@ -1,0 +1,12 @@
+{
+  "site": "candidate-x02",
+  "status": "HOLD",
+  "reason": "('no conservative grid route', 5914, 'edgeRejects', 3239, 'blockedFraction', 0.13184303622387136, 'originalRoadBranches', 521, 'searchGridM', 1, 'searchSlopeLimitDeg', 30)",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceD": "d2f59392ac234f0badff70495c2267323b4ac543",
+  "searchOnly": true,
+  "exactProofOfNoRoute": false,
+  "originalGridPreserved": true,
+  "originalPoiPreserved": true
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r5-warrior-forge.shell.porch",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        3,
+        -0.185,
+        0
+      ],
+      "max": [
+        6,
+        0.035,
+        2
+      ]
+    }
+  ],
+  "colliders": [],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

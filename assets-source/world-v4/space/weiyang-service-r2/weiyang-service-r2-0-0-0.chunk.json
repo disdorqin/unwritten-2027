@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "weiyang-service-r2-0-0-0",
+  "domainId": "candidate-weiyang-service",
+  "bounds": {
+    "min": [
+      -24.622500000000002,
+      -4.36,
+      -0.3
+    ],
+    "max": [
+      24.0,
+      4.36,
+      3.6
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+      "owner": "D",
+      "revision": "4d187c4d47284278",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -24.299999999999997,
+            -4.36,
+            -0.3
+          ],
+          "max": [
+            24.0,
+            4.36,
+            3.6
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-bunk-reserve",
+      "owner": "D",
+      "revision": "c039961b5b927756",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-bunk-reserve.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.43,
+            -0.045,
+            -0.24
+          ],
+          "max": [
+            1.43,
+            0.045,
+            0.24
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-bunk-reserve.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-galley-supply",
+      "owner": "D",
+      "revision": "49859cf5214478b0",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-galley-supply.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.43,
+            -0.045,
+            -0.24
+          ],
+          "max": [
+            1.43,
+            0.045,
+            0.24
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-galley-supply.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-hydro-samples",
+      "owner": "D",
+      "revision": "54456a9c76d82a7c",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-hydro-samples.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.43,
+            -0.045,
+            -0.24
+          ],
+          "max": [
+            1.43,
+            0.045,
+            0.24
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-hydro-samples.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-medical-reserve",
+      "owner": "D",
+      "revision": "a1541dcbdb502a7a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-medical-reserve.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.43,
+            -0.045,
+            -0.24
+          ],
+          "max": [
+            1.43,
+            0.045,
+            0.24
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-medical-reserve.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "owner": "D",
+      "revision": "fe5c111532be269a",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4-lod0.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.1625,
+            -0.94,
+            0.040000000000000036
+          ],
+          "max": [
+            0.1,
+            0.94,
+            2.54
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "spine-0",
+      "assetId": "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0-0",
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "west-leaf-0--1",
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0-0",
+      "transform": {
+        "position": [
+          -24.46,
+          -0.945,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "stateBinding": "candidate.service.west-leaf-0--1"
+    },
+    {
+      "instanceId": "west-leaf-0-1",
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0-0",
+      "transform": {
+        "position": [
+          -24.46,
+          0.945,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "stateBinding": "candidate.service.west-leaf-0-1"
+    },
+    {
+      "instanceId": "r5-close-sign-bunk-reserve",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-bunk-reserve",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0-0",
+      "transform": {
+        "position": [
+          -10.0,
+          3.94,
+          2.96
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-sign-galley-supply",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-galley-supply",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0-0",
+      "transform": {
+        "position": [
+          10.0,
+          3.94,
+          2.96
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-sign-medical-reserve",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-medical-reserve",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0-0",
+      "transform": {
+        "position": [
+          -10.0,
+          -3.94,
+          2.96
+        ],
+        "rotation": [
+          0,
+          1.0,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-sign-hydro-samples",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-hydro-samples",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0-0",
+      "transform": {
+        "position": [
+          10.0,
+          -3.94,
+          2.96
+        ],
+        "rotation": [
+          0,
+          1.0,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

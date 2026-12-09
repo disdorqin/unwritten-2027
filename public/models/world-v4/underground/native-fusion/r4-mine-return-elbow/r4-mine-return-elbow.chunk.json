@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.r4-mine-return-elbow",
+  "domainId": "underground/mine",
+  "bounds": {
+    "min": [
+      -0.32,
+      0.0,
+      -0.22
+    ],
+    "max": [
+      3.72,
+      4.52,
+      4.2
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-mine-return-elbow.shell.lamps",
+      "owner": "C",
+      "revision": "fc186a098a57c826",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-mine-return-elbow/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/lamps-lod0-fc186a098a57.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/lamps-lod1-1580be6e43b6.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            2.66,
+            3.56,
+            2.69
+          ],
+          "max": [
+            2.94,
+            3.84,
+            3.11
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/lamps.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-mine-return-elbow.shell.roof",
+      "owner": "C",
+      "revision": "8a3693fbe81e0295",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-mine-return-elbow/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/roof-lod0-8a3693fbe81e.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/roof-lod0-8a3693fbe81e.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.16,
+            0.0,
+            3.8
+          ],
+          "max": [
+            3.56,
+            4.2,
+            4.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/roof.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-mine-return-elbow.shell.walk",
+      "owner": "C",
+      "revision": "70acb5bca805258d",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-mine-return-elbow/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/walk-lod0-70acb5bca805.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/walk-lod0-70acb5bca805.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            3.4,
+            4.2,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/walk.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r4-mine-return-elbow.shell.walls",
+      "owner": "C",
+      "revision": "645e8f6e13f558e2",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r4-mine-return-elbow/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/walls-lod0-645e8f6e13f5.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/walls-lod0-645e8f6e13f5.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.32,
+            0.0,
+            0.0
+          ],
+          "max": [
+            3.72,
+            4.52,
+            3.8
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r4-mine-return-elbow/walls.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.r4-mine-return-elbow.shell.lamps.i00",
+      "assetId": "uw.c.native-fusion.r4-mine-return-elbow.shell.lamps",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r4-mine-return-elbow",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-mine-return-elbow.shell.roof.i00",
+      "assetId": "uw.c.native-fusion.r4-mine-return-elbow.shell.roof",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r4-mine-return-elbow",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-mine-return-elbow.shell.walk.i00",
+      "assetId": "uw.c.native-fusion.r4-mine-return-elbow.shell.walk",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r4-mine-return-elbow",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r4-mine-return-elbow.shell.walls.i00",
+      "assetId": "uw.c.native-fusion.r4-mine-return-elbow.shell.walls",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.r4-mine-return-elbow",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "uw.d12.facility-aperture-v1",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "rows": [
+    {
+      "assetId": "uw.alien.shared-r2.entry-leaf",
+      "sourceUri": "/models/world-v4/space/tls-v1/interiors-v1/entry-leaf.glb",
+      "sourceSha256": "3ef7d69758fff0c9d16f382b866a6a10c5353b1b34f1d01fb06b395f83b8bae3",
+      "originalSidecar": "assets-source/world-v4/alien/shared-r2/entry-leaf.support.json",
+      "originalSidecarSha256": "fc1bab60f417874af8f4e900d80440eca9a80aff7624cf7c112dca3959d9db7e",
+      "solidComponents": 3,
+      "maxVolumeErrorM3": 0,
+      "floorComponents": [],
+      "candidateSidecar": "assets-source/world-v4/space/d12-facility-aperture-v1/entry-leaf.support.json"
+    },
+    {
+      "assetId": "uw.alien.shared-r2.entry-frame",
+      "sourceUri": "/models/world-v4/space/tls-v1/interiors-v1/entry-frame.glb",
+      "sourceSha256": "2f61a1181272bfee94ba331f5582dcb8b95a83dd9e2d99ad0d4a91ed71396516",
+      "originalSidecar": "assets-source/world-v4/alien/shared-r2/entry-frame.support.json",
+      "originalSidecarSha256": "b70744ed2bd4663cc724fffc19c039c7988c5aab19a2ba2aee88bdac30ff1e99",
+      "solidComponents": 8,
+      "maxVolumeErrorM3": 5.551115123125783e-17,
+      "floorComponents": [
+        {
+          "min": [
+            -1.2599999904632568,
+            -0.10999999940395355,
+            0
+          ],
+          "max": [
+            1.2599999904632568,
+            0.10999999940395355,
+            0.06800000369548798
+          ]
+        }
+      ],
+      "candidateSidecar": "assets-source/world-v4/space/d12-facility-aperture-v1/entry-frame.support.json"
+    },
+    {
+      "assetId": "uw.alien.shared-r2.entry-landing",
+      "sourceUri": "/models/world-v4/space/tls-v1/interiors-v1/entry-landing.glb",
+      "sourceSha256": "6569e0f2d487a862986cb9665543d1deb00155f001c7105b4cc97dcb5dfa7919",
+      "originalSidecar": "assets-source/world-v4/alien/shared-r2/entry-landing.support.json",
+      "originalSidecarSha256": "818f093ad1c63c0ff63a12e549e9390900b1da01b607ccc3ddc2079de531d1a9",
+      "solidComponents": 3,
+      "maxVolumeErrorM3": 2.220446049250313e-16,
+      "floorComponents": [
+        {
+          "min": [
+            -1.5800000429153442,
+            -1.4500000476837158,
+            0
+          ],
+          "max": [
+            1.5800000429153442,
+            1.4500000476837158,
+            0.06800000369548798
+          ]
+        }
+      ],
+      "candidateSidecar": "assets-source/world-v4/space/d12-facility-aperture-v1/entry-landing.support.json"
+    },
+    {
+      "assetId": "uw.alien.shared-r2.rear-endcap",
+      "sourceUri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+      "sourceSha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd",
+      "originalSidecar": "assets-source/world-v4/alien/shared-r2/rear-endcap.support.json",
+      "originalSidecarSha256": "b4728f63d87c73803eb6378ac7108f3c2879ecf825c0367604b7d86cf0d7ac6e",
+      "solidComponents": 3,
+      "maxVolumeErrorM3": 2.220446049250313e-16,
+      "floorComponents": [],
+      "candidateSidecar": "assets-source/world-v4/space/d12-facility-aperture-v1/rear-endcap.support.json"
+    }
+  ]
+}

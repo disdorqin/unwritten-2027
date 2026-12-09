@@ -1,0 +1,31 @@
+{
+  "assetId": "uw.space.d19-expedition-berth.dock-deck",
+  "uri": "/models/world-v4/space/d19-expedition-berth/dock-deck.glb",
+  "sha256": "4f173da512eebc73260664bc7f4c66aa493db3062bd627a930a2a07c1d2094ef",
+  "bytes": 6912,
+  "sourceUri": "/models/world-v4/space/fleet-r3/dock-deck-lod0.glb",
+  "sourceSha256": "0a2059c0cb718a032eca37e366569904a8d284682d37e0526d2e5eea78458996",
+  "sidecar": "assets-source/world-v4/space/d19-expedition-berth/dock-deck.support.json",
+  "boundsENH": {
+    "min": [
+      -15,
+      -20,
+      -0.4399999976158142
+    ],
+    "max": [
+      15,
+      20,
+      1.2000000476837158
+    ]
+  },
+  "triangles": 264,
+  "changedVertices": 12,
+  "exactFloors": 4,
+  "exactGuardBoxes": 16,
+  "visualOnlyPaintBoxes": 2,
+  "defaultOriginalUnchanged": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "replaceOnly": "port-dock-expedition",
+  "lodPolicy": "same small exact GLB all tiers, no geometry swap at distance"
+}

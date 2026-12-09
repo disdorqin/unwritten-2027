@@ -1,0 +1,52 @@
+{
+  "AB": "c14824d204f85d7476c23ec0de574e9c72b1a651",
+  "sourceBspSha256": "4eaea9e60c41dadf2e4905f1888afaa863a991c47f31d75c1c994fe4a61aff09",
+  "carSha256": "8d3e1bc19424b3634761910461c47f7e272daa3d2fb1f5ea770a584030016a0a",
+  "modelId": 5,
+  "motionPathENH": [
+    [
+      -5,
+      -74.25,
+      -3.25
+    ],
+    [
+      -5,
+      -74.25,
+      -12
+    ],
+    [
+      -5,
+      -53.1875,
+      -17.03125
+    ],
+    [
+      -5,
+      -74.25,
+      -12
+    ],
+    [
+      -5,
+      -74.25,
+      -3.25
+    ]
+  ],
+  "pathMetres": 60.81015505917752,
+  "segments": 4,
+  "staticCells": 95,
+  "movingDoors": 18,
+  "oneCargoLease": true,
+  "surfaceIdentityStable": true,
+  "knots": 8,
+  "samples": 10300,
+  "missing": 0,
+  "blocked": 0,
+  "maxErrorM": 0,
+  "wrongDomain": 0,
+  "offPathRejected": 4,
+  "duplicateRejected": true,
+  "failedPoseUnchanged": true,
+  "releaseDomainZeroResidual": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "authority": null
+}

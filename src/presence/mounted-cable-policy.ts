@@ -1,8 +1,10 @@
 import {defaultPresenceWorldDomains,validatePresenceWorldDomains,presenceLocalFootToWorld,worldFootToPresenceLocal} from './world-domain-registry.js';
-import type {CableRideSnapshot,CableRideLanding,CableRideLine} from '../shared/cable-ride.js';
+import {isCableCarView} from '../shared/cable-ride.js';
+import type {CableRideSnapshot,CableRideLanding,CableRideLine,MountedRidePose,CableCarView} from '../shared/cable-ride.js';
 import type {Za36CableRepairEvent} from '../shared/za36-cable-repair.js';
 import type {PresenceCableRideResolver} from './start.js';
 import type {MountedUndergroundRuntime} from './underground-interlayer-transport.js';
+import {sameUndergroundDeparture,matchesUndergroundDepartureIntent} from '../shared/underground-protected-wire.js';
 import type {WorldTransferPolicy} from './world-domain-transfer-router.js';
 import type {MountedFlightFactory} from './mounted-flight-port.js';
 import type {MountedGoalBTransportFactory} from './mounted-goal-b-transport-port.js';
@@ -10,10 +12,16 @@ import type {createUndergroundFirstShaftRuntime} from './underground-first-shaft
 
 type Foot=Readonly<{east:number;north:number;height:number}>;
 type Cabin=0|1;
+export type ReadCableDockOffer=(domain:string,revision:number,accepted:CableRideLanding,ride:CableRideSnapshot|undefined)=>import('../shared/cable-ride.js').CableDockOffer|undefined;
+// Read-only, world-space V from the original service. The front legacy car
+// has no animated door/heading; do not invent those from boarding permission.
+type StationScene=import('../shared/cable-ride.js').CableStationScene;
+export type ReadCableStationScene=(domainId:string,acceptedWireFoot:Foot)=>StationScene|undefined;
 export type MountedLine=Readonly<{
+ nearDock?:(p:Foot)=>boolean;
  domain:'town'|'summit'; certified:()=>boolean; epoch:()=>number|undefined;
  board:(world:Foot,cabin:Cabin)=>boolean;
- pose:(cabin:Cabin)=>Foot|undefined;
+ pose:(cabin:Cabin)=>(Foot&{carView?:CableCarView})|undefined;
  exit:(cabin:Cabin)=>Foot|undefined;
  // Every receiving foot comes from the original installed dock and is
  // checked again against the final owner, not a coordinate whitelist.
@@ -29,8 +37,10 @@ export type MountedGuestMotion=Readonly<{
  supportsAirStep?:(domainId:string,from:CableRideLanding,to:CableRideLanding,ground:CableRideLanding)=>boolean;
 }>;
 export type MountedCablePolicy=Readonly<{
+ readCableDockOffer?:ReadCableDockOffer;
+ readCableStationScene?:ReadCableStationScene;
  resolveCableRideRequest:PresenceCableRideResolver;
- resolveCableRidePose:(ride:CableRideSnapshot)=>CableRideLanding|undefined;
+ resolveCableRidePose:(ride:CableRideSnapshot)=>MountedRidePose|undefined;
  authorizeMountedCableRepair?:(r:MountedRepairRequest)=>boolean;
  /** Actual front cable service certification, never a client-supplied wake. */
  frontReleaseReady?:boolean;
@@ -63,7 +73,7 @@ export function createMountedCablePolicy(lines:Readonly<Partial<Record<CableRide
   const line=lines[ride.line],domain=domains.get(ride.domain);
   if(!line||!domain||!line.certified()||line.domain!==ride.domain||line.epoch()!==ride.rideEpochMs)return;
   const world=line.pose(ride.cabin),local=world&&worldFootToPresenceLocal(domain,world);
-  return local?{...local,yaw:0}:undefined;
+  return local?{...local,yaw:0,...(world?.carView?{carView:world.carView}:{})}:undefined;
  }
  const resolveCableRideRequest:PresenceCableRideResolver=(r)=>{
   const line=lines[r.line],domain=domains.get(r.domainId);
@@ -87,19 +97,70 @@ export function createMountedCablePolicy(lines:Readonly<Partial<Record<CableRide
   return local?{kind:'accepted',landing:{...local,yaw:r.acceptedFoot.yaw}}:reject('not-at-clear-dock');
  };
 
- return {resolveCableRideRequest,resolveCableRidePose};
+ // Projections never change ride state or send player coordinates to the server.
+ const readCableDockOffer:ReadCableDockOffer=(domainId,revision,accepted,ride)=>{
+  const domain=domains.get(domainId),world=domain&&presenceLocalFootToWorld(domain,accepted);
+  const n=domainId==='town'?1:domainId==='summit'?2:undefined,line=n&&lines[n];
+  if(!world||!line||!n||!line.nearDock?.(world)||!line.certified())return;
+  const epoch=line.epoch();if(epoch===undefined)return;
+  if(ride){
+   if(ride.domain!==domainId||ride.domainRevision!==revision||ride.line!==n||ride.rideEpochMs!==epoch)return;
+   const car=line.pose(ride.cabin),exit=car&&distance(world,car)<=1.5&&line.exit(ride.cabin);
+   if(exit&&line.supported(exit))return {action:'exit',line:n,cabin:ride.cabin,domain:domainId,revision,anchor:{...exit,yaw:0}};
+  }else if(line.supported(world)){
+   for(const cabin of [0,1] as const)if(line.board(world,cabin)&&line.pose(cabin))
+    return {action:'board',line:n,cabin,domain:domainId,revision,anchor:{...world,yaw:0}};
+  }
+ };
+ // Observers (including empty-station observers) never call board/exit, read
+ // player records or create rides. Outside the canonical dock AOI no car is queried.
+ const readCableStationScene:ReadCableStationScene=(domainId,acceptedWireFoot)=>{
+  const domain=domains.get(domainId),world=domain&&presenceLocalFootToWorld(domain,acceptedWireFoot);
+  const n=domainId==='town'?1:domainId==='summit'?2:undefined,line=n&&lines[n];
+  if(!world||!domain||!line||!n||line.domain!==domainId||!line.nearDock?.(world)||!line.certified())return;
+  const epoch=line.epoch();if(epoch===undefined||!Number.isSafeInteger(epoch)||epoch<0)return;
+  const cabins:StationScene['cabins'][number][]=[];
+  for(const cabin of [0,1] as const){
+   const p=line.pose(cabin);
+   if(!p||!worldFootToPresenceLocal(domain,p)||(n===2&&!isCableCarView(p.carView)))return;
+   cabins.push({cabin,east:p.east,north:p.north,height:p.height,...(p.carView?{carView:{...p.carView}}:{})});
+  }
+  return {line:n,epoch,cabins};
+ };
+ return {resolveCableRideRequest,resolveCableRidePose,readCableDockOffer,readCableStationScene};
 }
 
 /** Compose policies inside the existing Presence authority; no parallel router or server. */
 export function composeMountedUndergroundRuntimes(...items:readonly (MountedUndergroundRuntime|undefined)[]):MountedUndergroundRuntime|undefined{
  const runtimes=items.filter((x):x is MountedUndergroundRuntime=>!!x);if(!runtimes.length)return;
  return {
-  async action(c,i,s){for(const r of runtimes)if(await r.action(c,i,s))return true;return false;},
+  async action(c,i,s,prepared){
+   if(prepared){
+    // A prepared trip must dispatch directly to its single current owner.
+    // The generic sequential await chain can otherwise yield to another
+    // request between checking the offer and allocating the durable trip.
+    if(!i||typeof i!=='object'||!matchesUndergroundDepartureIntent(prepared,i as Record<string,unknown>)||runtimes.some(r=>r.blocksMotion(c)))return false;
+    const owners=runtimes.flatMap(r=>(r.protectedDepartures?.(c)??[]).filter(a=>sameUndergroundDeparture(prepared,{...a,sourceFoot:c.foot},.025)).map(()=>r));
+    if(owners.length!==1)return false;
+    return owners[0]!.action(c,i,s,prepared);
+   }
+   for(const r of runtimes)if(await r.action(c,i,s))return true;return false;
+  },
   tick:()=>{for(const r of runtimes)r.tick?.();},
   observe:(c,connected)=>{for(const r of runtimes)r.observe?.(c,connected);},
   disconnect:p=>{for(const r of runtimes)r.disconnect?.(p);},
   recoveryLanding(c,t){for(const r of runtimes){const p=r.recoveryLanding?.(c,t);if(p)return p;}},
   transportLanding(c,t){for(const r of runtimes){const p=r.transportLanding?.(c,t);if(p)return p;}},
+  protectedDepartures(c){
+   if(runtimes.some(r=>r.blocksMotion(c)))return [];
+   return runtimes.flatMap(r=>r.protectedDepartures?.(c)??[]);
+  },
+  protectedArrival(c){
+   const owners=runtimes.filter(r=>r.blocksMotion(c));
+   if(owners.length!==1)return;
+   const a=owners[0]!.protectedArrival?.(c);
+   if(a&&runtimes.every(r=>r.allowsTransfer(c,a.targetDomain)))return a;
+  },
   snapshot:c=>Object.assign({},...runtimes.map(r=>r.snapshot(c))),
   blocksMotion:c=>runtimes.some(r=>r.blocksMotion(c)),
   allowsTransfer:(c,t)=>runtimes.every(r=>r.allowsTransfer(c,t)),

@@ -1,0 +1,959 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.r5-city-house-guard",
+  "domainId": "underground/warrior-city",
+  "bounds": {
+    "min": [
+      -0.6,
+      -2.0,
+      -0.22
+    ],
+    "max": [
+      9.6,
+      9.67,
+      6.31
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.door-arch",
+      "owner": "C",
+      "revision": "5639f4214f869053",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-city-house-guard/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/door-arch-lod0-5639f4214f86.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/door-arch-lod0-5639f4214f86.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            3.115,
+            -0.475,
+            0.0
+          ],
+          "max": [
+            5.885,
+            -0.045,
+            2.50298
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/door-arch.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.door-leaf",
+      "owner": "C",
+      "revision": "132996aed9d644e7",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-city-house-guard/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/door-leaf-lod0-132996aed9d6.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/door-leaf-lod0-132996aed9d6.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            3.76,
+            -0.01,
+            0.0
+          ],
+          "max": [
+            3.88,
+            1.39,
+            2.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/door-leaf.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.eaves",
+      "owner": "C",
+      "revision": "528d17a42b1a5f94",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-city-house-guard/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/eaves-lod0-528d17a42b1a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/eaves-lod0-528d17a42b1a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.6,
+            -0.55,
+            4.02
+          ],
+          "max": [
+            9.6,
+            9.55,
+            4.22
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/eaves.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.facade",
+      "owner": "C",
+      "revision": "29c771786637d871",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-city-house-guard/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/facade-lod0-29c771786637.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/facade-lod0-29c771786637.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.27,
+            -0.33,
+            0.0
+          ],
+          "max": [
+            9.27,
+            8.195,
+            3.03
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/facade.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.facade-quoins",
+      "owner": "C",
+      "revision": "92420aafd647c059",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-city-house-guard/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/facade-quoins-lod0-92420aafd647.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/facade-quoins-lod0-92420aafd647.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.06,
+            -0.355,
+            0.09
+          ],
+          "max": [
+            8.94,
+            -0.105,
+            2.51
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/facade-quoins.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.gable",
+      "owner": "C",
+      "revision": "942e76f3da2c2ec7",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-city-house-guard/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/gable-lod0-942e76f3da2c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/gable-lod0-942e76f3da2c.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.48,
+            -0.55,
+            4.18
+          ],
+          "max": [
+            9.48,
+            9.67,
+            6.03
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/gable.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.gable-timber",
+      "owner": "C",
+      "revision": "6bec7671540a1354",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-city-house-guard/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/gable-timber-lod0-6bec7671540a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/gable-timber-lod0-6bec7671540a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.51308,
+            -0.675,
+            4.09095
+          ],
+          "max": [
+            9.51308,
+            9.575,
+            6.11905
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/gable-timber.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.interior",
+      "owner": "C",
+      "revision": "f40092695570f68e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-city-house-guard/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/interior-lod0-f40092695570.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/interior-lod1-8dffb400b5ad.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.14,
+            -0.47,
+            -0.22
+          ],
+          "max": [
+            9.14,
+            9.14,
+            4.16
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/interior.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.lintel-emblem",
+      "owner": "C",
+      "revision": "8007c7bc32e7d7fa",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-city-house-guard/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/lintel-emblem-lod0-8007c7bc32e7.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/lintel-emblem-lod0-8007c7bc32e7.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            4.225,
+            -0.445,
+            2.55
+          ],
+          "max": [
+            4.775,
+            -0.315,
+            2.85
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/lintel-emblem.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.pitched-roof",
+      "owner": "C",
+      "revision": "f46cef5f947fffb4",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-city-house-guard/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/pitched-roof-lod0-f46cef5f947f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/pitched-roof-lod0-f46cef5f947f.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.48,
+            -0.55,
+            4.18
+          ],
+          "max": [
+            9.48,
+            9.55,
+            6.19
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/pitched-roof.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.porch",
+      "owner": "C",
+      "revision": "2f7befb1cf74875b",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-city-house-guard/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/porch-lod0-2f7befb1cf74.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/porch-lod0-2f7befb1cf74.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            3.0,
+            -2.0,
+            -0.185
+          ],
+          "max": [
+            6.0,
+            0.0,
+            0.035
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/porch.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.roof-courses",
+      "owner": "C",
+      "revision": "0717bd8974e4c740",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-city-house-guard/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/roof-courses-lod0-0717bd8974e4.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/roof-courses-lod0-0717bd8974e4.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.02333,
+            -0.55,
+            4.51056
+          ],
+          "max": [
+            8.97667,
+            9.55,
+            6.05944
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/roof-courses.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.roof-ridge",
+      "owner": "C",
+      "revision": "08b5493351ac561b",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r5-city-house-guard/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/roof-ridge-lod0-08b5493351ac.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/roof-ridge-lod0-08b5493351ac.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            4.35,
+            -0.55,
+            6.11
+          ],
+          "max": [
+            4.65,
+            9.55,
+            6.31
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r5-city-house-guard/roof-ridge.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-toolrack",
+      "owner": "C",
+      "revision": "0527ce9b72577e50",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_ToolRack",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack-0527ce9b7257.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack-0527ce9b7257.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.7200000286102295,
+            -0.5216796398162842,
+            -0.019999980926513672
+          ],
+          "max": [
+            0.7200000286102295,
+            0.17000000178813934,
+            1.6200000047683716
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_toolrack.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.r5-city-house-guard.shell.door-arch.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.door-arch",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-city-house-guard",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-city-house-guard.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.door-leaf",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-city-house-guard",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-city-house-guard.shell.eaves.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.eaves",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-city-house-guard",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-city-house-guard.shell.facade.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.facade",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-city-house-guard",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-city-house-guard.shell.facade-quoins.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.facade-quoins",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-city-house-guard",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-city-house-guard.shell.gable.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.gable",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-city-house-guard",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-city-house-guard.shell.gable-timber.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.gable-timber",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-city-house-guard",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-city-house-guard.shell.interior.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.interior",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-city-house-guard",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-city-house-guard.shell.lintel-emblem.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.lintel-emblem",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-city-house-guard",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-city-house-guard.shell.pitched-roof.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.pitched-roof",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-city-house-guard",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-city-house-guard.shell.porch.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.porch",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-city-house-guard",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-city-house-guard.shell.roof-courses.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.roof-courses",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-city-house-guard",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-city-house-guard.shell.roof-ridge.i00",
+      "assetId": "uw.c.native-fusion.r5-city-house-guard.shell.roof-ridge",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-city-house-guard",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r5-city-house-guard.native.000",
+      "assetId": "uw.c.native-vki.prop-mine-toolrack",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.r5-city-house-guard",
+      "transform": {
+        "position": [
+          7.5,
+          1.5,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          0.75,
+          0.75,
+          0.75
+        ]
+      }
+    }
+  ]
+}

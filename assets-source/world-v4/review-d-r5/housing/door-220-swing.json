@@ -1,0 +1,8 @@
+{
+  "source": "real revised house-220 mesh, original leaf GLB and all other actual closed fixture meshes",
+  "angles": 66,
+  "samples": 39390,
+  "collisions": [],
+  "result": "pass sampled non-hinge vertex/face-centre arcs",
+  "exclusions": "within 8.5cm hinge, lowest 2.5cm, highest 1.2cm of door; not full swept-volume/physics proof"
+}

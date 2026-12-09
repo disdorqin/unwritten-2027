@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {createFirstShaftWinchInput} from '../../src/client/engine/player/first-shaft-winch-input';
+import { InputBridge, releaseOnTouchRotation } from '../../src/client/engine/player/input';
+
+// Real PlayCanvas 2.24.3 input sources; no renderer or simulated character pose.
+test('a hidden page discards both live touch identities, pending drag and jump; only fresh gestures survive', () => {
+  const win = Object.assign(new EventTarget(), { innerWidth: 390 });
+  const doc = Object.assign(new EventTarget(), { hidden: false });
+  const canvas = Object.assign(new EventTarget(), { setPointerCapture() {}, releasePointerCapture() {} });
+  Object.assign(globalThis, { window: win, document: doc });
+  const input = new InputBridge({ canvas: canvas as unknown as HTMLCanvasElement });
+  const touch = (type: string, id: number, x: number, y: number) => canvas.dispatchEvent(Object.assign(new Event(type), {
+    pointerType: 'touch', pointerId: id, clientX: x, clientY: y, screenX: x, screenY: y,
+  }));
+  try {
+    touch('pointerdown',1,80,500); touch('pointermove',1,80,445);
+    touch('pointerdown',2,250,300); touch('pointermove',2,280,300);
+    input.update();
+    assert.ok(input.state.leftStick[1] > .5);
+    assert.equal(input.state.mouse[0],30);
+    input.setTouchJump(true);
+    doc.hidden=true; doc.dispatchEvent(new Event('visibilitychange'));
+    assert.equal(input.state.active,false);
+    touch('pointermove',1,85,440); touch('pointermove',2,285,300);
+    doc.hidden=false; doc.dispatchEvent(new Event('visibilitychange'));
+    assert.equal(input.state.active,false);
+    input.resumeFromUserGesture(); // e.g. a different finger presses a HUD button
+    touch('pointermove',1,90,430); touch('pointermove',2,305,300);
+    input.update();
+    assert.equal(Math.hypot(...input.state.leftStick),0,'old thumb must not restart walking');
+    assert.deepEqual(input.state.mouse,[0,0],'old drag must not kick the camera');
+    assert.equal(input.state.touchJump,false);
+    touch('pointerdown',3,90,510); touch('pointermove',3,90,440);
+    touch('pointerdown',4,290,290); touch('pointermove',4,310,290);
+    input.update();
+    assert.equal(input.state.leftStick[1],1); assert.equal(input.state.mouse[0],20);
+  } finally {
+    input.destroy(); Reflect.deleteProperty(globalThis,'document'); Reflect.deleteProperty(globalThis,'window');
+  }
+});
+
+test('legacy touch orientation releases a held winch once; resizing or rotating a fine-pointer screen does not', () => {
+  let coarse=true,releases=0;
+  const win=Object.assign(new EventTarget(),{orientation:0,matchMedia:()=>({matches:coarse})});
+  Object.assign(globalThis,{window:win});
+  const point={east:0,north:0,height:0,yaw:0};
+  const hold=createFirstShaftWinchInput({offer:()=>({sourceFoot:point,handle:point,revision:0,busy:false,turns:0}),
+    send:()=>true,release:()=>{++releases;return true},now:()=>100});
+  const off=releaseOnTouchRotation(()=>hold.stop());
+  try {
+    assert(hold.begin());
+    win.dispatchEvent(new Event('resize'));assert(hold.active());
+    win.orientation=90;win.dispatchEvent(new Event('orientationchange'));assert(!hold.active());assert.equal(releases,1);
+    assert(hold.begin());win.dispatchEvent(new Event('orientationchange'));assert(hold.active());
+    coarse=false;win.orientation=180;win.dispatchEvent(new Event('orientationchange'));assert(hold.active());
+    off();coarse=true;win.orientation=0;win.dispatchEvent(new Event('orientationchange'));assert(hold.active());
+  } finally {off();Reflect.deleteProperty(globalThis,'window')}
+});

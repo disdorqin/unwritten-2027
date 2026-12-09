@@ -1,0 +1,348 @@
+{
+  "site": "candidate-x06",
+  "rows": [
+    {
+      "role": "interceptor",
+      "gearAsset": "uw.space.d19-landing-kit.interceptor",
+      "gearSha256": "ec744fb1e856e5b26cb1e81e4653b1914eb5bb54819dd5ed9bf2318da9fb41bc",
+      "gearPlacementENH": [
+        64,
+        64,
+        27.82
+      ],
+      "gearSupportContacts": 36,
+      "hullAttachmentSamples": 100,
+      "gearDatumContactM": 1.4155343563970746e-15,
+      "gearGroundContactM": 2.980229396598588e-10,
+      "rampCertified": true,
+      "mountAllowed": false,
+      "rampAsset": "uw.space.d19-landing-kit.ramp",
+      "rampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "rampTransformENH": {
+        "position": [
+          64,
+          47.76,
+          25.12469983100892
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6,
+          2.7453001689910828
+        ]
+      },
+      "slopeDegrees": 24.58646493744253,
+      "deckSupportRays": 605,
+      "headRays": 363,
+      "bidirectionalSweepRays": 2160,
+      "maxDeckErrorM": 4.260480856999038e-15,
+      "minimumUndersideClearanceM": 0.05060457643508638,
+      "upperApronRays": 3,
+      "upperApronStepM": 0.01800000369548585,
+      "lowerStepGapM": [
+        0.09048687934875943,
+        0.09330082893372094,
+        0.09318894386291987
+      ],
+      "supportTrianglesWorldENH": [
+        [
+          [
+            63.45,
+            47.76,
+            25.12469983100892
+          ],
+          [
+            64.55,
+            47.76,
+            25.12469983100892
+          ],
+          [
+            64.55,
+            53.76,
+            27.87
+          ]
+        ],
+        [
+          [
+            63.45,
+            47.76,
+            25.12469983100892
+          ],
+          [
+            64.55,
+            53.76,
+            27.87
+          ],
+          [
+            63.45,
+            53.76,
+            27.87
+          ]
+        ]
+      ]
+    },
+    {
+      "role": "escort",
+      "gearAsset": "uw.space.d19-landing-kit.escort",
+      "gearSha256": "e71539de1033705c70c9fd013a61412cfa71b9230f15aff080bdc8cd88e0d079",
+      "gearPlacementENH": [
+        64,
+        64,
+        28.32
+      ],
+      "gearSupportContacts": 36,
+      "hullAttachmentSamples": 100,
+      "gearDatumContactM": 1.4155343563970746e-15,
+      "gearGroundContactM": 2.980229396598588e-10,
+      "rampCertified": true,
+      "mountAllowed": false,
+      "rampAsset": "uw.space.d19-landing-kit.ramp",
+      "rampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "rampTransformENH": {
+        "position": [
+          64,
+          47.76,
+          25.12469983100892
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6,
+          3.2453001689910828
+        ]
+      },
+      "slopeDegrees": 28.408218012276542,
+      "deckSupportRays": 605,
+      "headRays": 363,
+      "bidirectionalSweepRays": 2160,
+      "maxDeckErrorM": 4.260480856999038e-15,
+      "minimumUndersideClearanceM": 0.04160457643508638,
+      "upperApronRays": 3,
+      "upperApronStepM": 0.01800000369548585,
+      "lowerStepGapM": [
+        0.09048687934875943,
+        0.09330082893372094,
+        0.09318894386291987
+      ],
+      "supportTrianglesWorldENH": [
+        [
+          [
+            63.45,
+            47.76,
+            25.12469983100892
+          ],
+          [
+            64.55,
+            47.76,
+            25.12469983100892
+          ],
+          [
+            64.55,
+            53.76,
+            28.37
+          ]
+        ],
+        [
+          [
+            63.45,
+            47.76,
+            25.12469983100892
+          ],
+          [
+            64.55,
+            53.76,
+            28.37
+          ],
+          [
+            63.45,
+            53.76,
+            28.37
+          ]
+        ]
+      ]
+    },
+    {
+      "role": "expedition",
+      "gearAsset": "uw.space.d19-landing-kit.expedition",
+      "gearSha256": "9324a3a4e696365ec7fb8ed757520a518a2d3b6c781ddb6aaf54effaed4a907b",
+      "gearPlacementENH": [
+        64,
+        64,
+        28.82
+      ],
+      "gearSupportContacts": 36,
+      "hullAttachmentSamples": 100,
+      "gearDatumContactM": 1.4155343563970746e-15,
+      "gearGroundContactM": 2.980229396598588e-10,
+      "rampCertified": true,
+      "mountAllowed": false,
+      "rampAsset": "uw.space.d19-landing-kit.ramp",
+      "rampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "rampTransformENH": {
+        "position": [
+          64,
+          47.26,
+          25.173866405487054
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          6.5,
+          3.696133594512947
+        ]
+      },
+      "slopeDegrees": 29.62411619094379,
+      "deckSupportRays": 655,
+      "headRays": 393,
+      "bidirectionalSweepRays": 2340,
+      "maxDeckErrorM": 4.260480856999038e-15,
+      "minimumUndersideClearanceM": 0.0339720862960743,
+      "upperApronRays": 3,
+      "upperApronStepM": 0.01800000369548585,
+      "lowerStepGapM": [
+        0.09347845077513739,
+        0.0962924003600989,
+        0.09618051528929783
+      ],
+      "supportTrianglesWorldENH": [
+        [
+          [
+            63.45,
+            47.26,
+            25.173866405487054
+          ],
+          [
+            64.55,
+            47.26,
+            25.173866405487054
+          ],
+          [
+            64.55,
+            53.76,
+            28.87
+          ]
+        ],
+        [
+          [
+            63.45,
+            47.26,
+            25.173866405487054
+          ],
+          [
+            64.55,
+            53.76,
+            28.87
+          ],
+          [
+            63.45,
+            53.76,
+            28.87
+          ]
+        ]
+      ]
+    },
+    {
+      "role": "transport-engineering",
+      "gearAsset": "uw.space.d19-landing-kit.transport-engineering",
+      "gearSha256": "9634baf235a2dfc8cf68fb932cb496136a06646f34798b742193ad85cd4d2cc6",
+      "gearPlacementENH": [
+        64,
+        64,
+        29.07
+      ],
+      "gearSupportContacts": 36,
+      "hullAttachmentSamples": 100,
+      "gearDatumContactM": 1.4155343563970746e-15,
+      "gearGroundContactM": 2.980229396598588e-10,
+      "rampCertified": true,
+      "mountAllowed": false,
+      "rampAsset": "uw.space.d19-landing-kit.ramp",
+      "rampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "rampTransformENH": {
+        "position": [
+          64,
+          46.76,
+          25.22004140853882
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          7,
+          3.899958591461182
+        ]
+      },
+      "slopeDegrees": 29.123794846851244,
+      "deckSupportRays": 705,
+      "headRays": 423,
+      "bidirectionalSweepRays": 2520,
+      "maxDeckErrorM": 4.260480856999038e-15,
+      "minimumUndersideClearanceM": 0.030303236351006083,
+      "upperApronRays": 3,
+      "upperApronStepM": 0.01800000369548585,
+      "lowerStepGapM": [
+        0.0934784507751445,
+        0.096292400360106,
+        0.09618051528930494
+      ],
+      "supportTrianglesWorldENH": [
+        [
+          [
+            63.45,
+            46.76,
+            25.22004140853882
+          ],
+          [
+            64.55,
+            46.76,
+            25.22004140853882
+          ],
+          [
+            64.55,
+            53.76,
+            29.12
+          ]
+        ],
+        [
+          [
+            63.45,
+            46.76,
+            25.22004140853882
+          ],
+          [
+            64.55,
+            53.76,
+            29.12
+          ],
+          [
+            63.45,
+            53.76,
+            29.12
+          ]
+        ]
+      ]
+    }
+  ],
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "actual deployed kit geometry and source geometry; no continuous hull CCD, gear deploy/retract motion, structural simulation, airlock authority or runtime boarding"
+}

@@ -1,0 +1,28 @@
+{
+  "key": "d02b9c85e283331bcd72492f2c55b80e87cc77cc4fff432fb6e354839d44737a",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/ceiling-lod0-27a83f25f442.glb": "27a83f25f4422535147932366df37305ac7fbabf962622025e3a561ebac824c8",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/ceiling.collider.json": "250003746b03c2f22af60368dd1c6901b73190637a0a5a6770e4d4758cc164ad",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/floor-lod0-09f237f64720.glb": "09f237f647206a1e91ab07df3e6e8ff99102a7ca480273604cd9c5b688080b54",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/floor.collider.json": "cd37a48b4b574ca84fe53c19cd54f46c1d84814ed035001af90523a84f43f841",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/lamps-lod0-7e2eb699341c.glb": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/lamps-lod1-12e83a6055ca.glb": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/lamps.collider.json": "0b97a60da0bd02ab0a3c17357401ca29104e7c3a4e71c7024555d1fb0c451bd4",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/ornament-lod0-25f3a7de2a23.glb": "25f3a7de2a23e897c3b8228e2432721360839cbf4b18a924a3785ae88a06a4dd",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/ornament.collider.json": "02630a67bcc8796f44f452b5eedf3838e55c508b5c1ac2339b0be0e48271ba3f",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-E-lod0-1d953750d6ce.glb": "1d953750d6ceedab2fe9544c4df5e79196533cf3002b02684278d5879a8395c9",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-E.collider.json": "ea4d86400d020cb15bb7a119b2432d62dd6b9cb565d6aa2fe89673f0768ca6da",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-N-lod0-796036f8f4e5.glb": "796036f8f4e5373f3bac5459dc8bb5e89f5f24f1f6c42a318f2e7c08af30caa6",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-N.collider.json": "71fb4b9beb7b7cea5439fa53f5ea2acc4593fc53dacbdbb3c5d58fac7deca267",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-S-lod0-e8c3f7c365c7.glb": "e8c3f7c365c7886e9a7965b3ddaf38cda5760730fd8fe21f322f17bfc523cf55",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-S.collider.json": "779c9532566a022707418cee11db2ba7247455eb975c740410312f7b33972575",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-W-lod0-c203d674811d.glb": "c203d674811d7171f45d54c1378c9ece5e2f9216f621fa419a6dd8902ee3b8e8",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/wall-W.collider.json": "42099595d03d03e6a84b1a3b722f0781075d76781df55cea96aff125392bcd7f",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/workroom-partition-lod0-10a2dea681e0.glb": "10a2dea681e03fc41eeeca56ea172ec26314bd072385e8fb36f38e5e61d15870",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-palace/workroom-partition.collider.json": "1aa82b069a1cf4b7d4f890278ecf0a1bbf7be8c9cbaa7773c76d8f3689207ae2",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json": "56d1473a09909fb59844d0538e9bc4f8f0e4c4ba0e1449c365e6691742b7030f",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json": "008a476b224c79973064cc08c64916b0361a65f0d647f8c19871a18bd42c1959"
+  }
+}

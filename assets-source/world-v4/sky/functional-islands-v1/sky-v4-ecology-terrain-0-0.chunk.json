@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "sky-v4-ecology-terrain-0-0",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      128.0,
+      192.0,
+      706.0
+    ],
+    "max": [
+      192.0,
+      256.0,
+      775.0
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.annex.ecology-terrain-0-0",
+      "owner": "D",
+      "revision": "be5d8ccb78542063",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D tiled annex geometry",
+        "licenseId": "Project-authored",
+        "sourceRevision": "functional-islands-v1"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/functional-islands-v1/ecology-terrain-0-0-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/functional-islands-v1/ecology-terrain-0-0-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.25,
+            -0.25,
+            -42.0
+          ],
+          "max": [
+            64.0,
+            64.0,
+            1.149999976158142
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/ecology-terrain-0-0-support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.ecology.conservatory-body",
+      "owner": "D",
+      "revision": "c9f70301e6859310",
+      "kind": "fixed-static",
+      "source": {
+        "path": "goal-b-floating-garden-dome.ts greenhouse only",
+        "licenseId": "Project-authored",
+        "sourceRevision": "53992122f72afcbb0922f275f969bb5f4e229fbf"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/ecology-v1/conservatory-body.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -24.261886596679688,
+            -16.302400588989258,
+            -9.536743306171047e-08
+          ],
+          "max": [
+            24.261886596679688,
+            16.302400588989258,
+            8.997281074523926
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/ecology-v1/body-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": [
+        "uw.sky.ecology.conservatory-glass"
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.ecology.conservatory-glass",
+      "owner": "D",
+      "revision": "3ccbf1b1a25b08ac",
+      "kind": "fixed-static",
+      "source": {
+        "path": "goal-b-floating-garden-dome.ts greenhouse only",
+        "licenseId": "Project-authored",
+        "sourceRevision": "53992122f72afcbb0922f275f969bb5f4e229fbf"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/ecology-v1/conservatory-glass.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -24.079999923706055,
+            -16.079999923706055,
+            0.46000009775161743
+          ],
+          "max": [
+            24.079999923706055,
+            16.079999923706055,
+            8.909029006958008
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/ecology-v1/glass-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.tree.4101",
+      "owner": "D",
+      "revision": "e159067608951ec8",
+      "kind": "repeated-static",
+      "source": {
+        "path": "legacy EZ-tree seed 4101",
+        "licenseId": "MIT",
+        "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4101-blue-crown-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -2.8440220556247624,
+            -3.5622664268222755,
+            0.0
+          ],
+          "max": [
+            3.313219692209618,
+            2.4450061348707304,
+            8.0
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/tree-4101-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.tree.4103",
+      "owner": "D",
+      "revision": "bc97add9a41cb632",
+      "kind": "repeated-static",
+      "source": {
+        "path": "legacy EZ-tree seed 4103",
+        "licenseId": "MIT",
+        "sourceRevision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/goal-world/alien-world/floating-garden/tree-4103-pale-gold-crystal-lod2.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -2.0348860967526594,
+            -2.130916715708583,
+            0.0
+          ],
+          "max": [
+            1.381008128852014,
+            1.8858629079558589,
+            5.0
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/tree-4103-support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "assetId": "uw.sky.annex.ecology-terrain-0-0",
+      "instanceId": "ecology-terrain-0-0",
+      "transform": {
+        "position": [
+          128.0,
+          192.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-ecology-terrain-0-0"
+    },
+    {
+      "assetId": "uw.sky.ecology.conservatory-body",
+      "instanceId": "ecology-conservatory-body",
+      "transform": {
+        "position": [
+          160.0,
+          224.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-ecology-terrain-0-0"
+    },
+    {
+      "assetId": "uw.sky.ecology.conservatory-glass",
+      "instanceId": "ecology-conservatory-glass",
+      "transform": {
+        "position": [
+          160.0,
+          224.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-ecology-terrain-0-0"
+    },
+    {
+      "assetId": "uw.sky.tree.4101",
+      "instanceId": "ecology-tree-0",
+      "transform": {
+        "position": [
+          140.0,
+          204.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-ecology-terrain-0-0"
+    },
+    {
+      "assetId": "uw.sky.tree.4103",
+      "instanceId": "ecology-tree-1",
+      "transform": {
+        "position": [
+          146.0,
+          252.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.281157451295294,
+          0,
+          0.9596616526574011
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-ecology-terrain-0-0"
+    }
+  ]
+}

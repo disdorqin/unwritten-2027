@@ -39,6 +39,9 @@ export function createWorldDomainTransferClient(
     if (!/^[a-z0-9][a-z0-9-]*(?:\/[a-z0-9][a-z0-9-]*)*$/.test(targetDomain) || targetDomain.length > 64) {
       return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'invalid-target' });
     }
+    if (pending.size > 0) {
+      return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'transfer-in-flight' });
+    }
     const requestId = makeId();
     if (!/^[\w:.-]{8,128}$/.test(requestId) || pending.has(requestId)) {
       return Promise.resolve({ kind: 'rejected', requestId: '', reason: 'invalid-request-id' });
@@ -63,7 +66,7 @@ export function createWorldDomainTransferClient(
     return reply;
   }
 
-  function receive(value: unknown): WorldDomainTransferReply | false {
+  function receive(value: unknown, validate?: (reply: Extract<WorldDomainTransferReply, { kind: 'accepted' }>) => boolean): WorldDomainTransferReply | false {
     if (!value || typeof value !== 'object') return false;
     const result = value as Record<string, unknown>;
     if (result.type !== 'world-domain-transfer-result' || typeof result.requestId !== 'string') return false;
@@ -74,8 +77,16 @@ export function createWorldDomainTransferClient(
       if (result.domain !== slot.targetDomain) {
         return settle({ kind: 'rejected', requestId: result.requestId, reason: 'domain-mismatch' });
       }
-      return settle({ kind: 'accepted', requestId: result.requestId, domain: result.domain,
-        revision: result.revision as number, landing: { ...result.landing } });
+      const accepted = { kind: 'accepted' as const, requestId: result.requestId, domain: result.domain,
+        revision: result.revision as number, landing: { ...result.landing } };
+      try {
+        if (validate && validate(accepted) !== true) {
+          return settle({ kind: 'rejected', requestId: result.requestId, reason: 'invalid-accepted-result' });
+        }
+      } catch {
+        return settle({ kind: 'rejected', requestId: result.requestId, reason: 'invalid-accepted-result' });
+      }
+      return settle(accepted);
     }
     if (result.kind === 'rejected' && typeof result.reason === 'string') {
       return settle({ kind: 'rejected', requestId: result.requestId, reason: result.reason });

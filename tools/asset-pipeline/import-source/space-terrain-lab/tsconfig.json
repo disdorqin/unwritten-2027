@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@inertialref/shared": [
+        "vendor/inertialref/packages/shared/src/index.ts"
+      ],
+      "@inertialref/spatial": [
+        "vendor/inertialref/packages/spatial/src/index.ts"
+      ],
+      "@inertialref/procedural": [
+        "vendor/inertialref/packages/procedural/src/index.ts"
+      ]
+    }
+  }
+}

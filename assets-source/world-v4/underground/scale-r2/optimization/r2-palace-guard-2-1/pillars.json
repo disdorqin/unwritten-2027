@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 12,
+  "primitivesAfter": 3,
+  "triangles": 1104,
+  "bytes": 171504,
+  "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+  "boundsRender": [
+    [
+      9.447999954223633,
+      0.0,
+      -38.551998138427734
+    ],
+    [
+      38.551998138427734,
+      8.5,
+      -9.447999954223633
+    ]
+  ],
+  "scene": "r2-palace-guard-2-1",
+  "region": "pillars",
+  "dependencyHash": "31a9d75f0eba004235719104b23c4f6c1dd73c3bb8d566d8942ce350c7d55d56",
+  "uri": "/models/world-v4/underground/scale-hlod/r2-palace-guard-2-1/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r2-palace-guard-2-1.native.000",
+    "uw.c.native-fusion.r2-palace-guard-2-1.native.001",
+    "uw.c.native-fusion.r2-palace-guard-2-1.native.002",
+    "uw.c.native-fusion.r2-palace-guard-2-1.native.003"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

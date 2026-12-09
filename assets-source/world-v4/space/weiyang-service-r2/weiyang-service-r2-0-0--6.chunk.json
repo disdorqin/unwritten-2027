@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "weiyang-service-r2-0-0--6",
+  "domainId": "candidate-weiyang-service",
+  "bounds": {
+    "min": [
+      -24.622500000000002,
+      -4.36,
+      -6.3
+    ],
+    "max": [
+      24.0,
+      4.36,
+      -2.4
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+      "owner": "D",
+      "revision": "4d187c4d47284278",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -24.299999999999997,
+            -4.36,
+            -0.3
+          ],
+          "max": [
+            24.0,
+            4.36,
+            3.6
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/deck-spine-west-port-r4.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-cargo-sorting",
+      "owner": "D",
+      "revision": "2a4e3df9271cf47f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.43,
+            -0.045,
+            -0.24
+          ],
+          "max": [
+            1.43,
+            0.045,
+            0.24
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-cargo-sorting.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-engine-reserve",
+      "owner": "D",
+      "revision": "b64c45d0a602f73b",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.43,
+            -0.045,
+            -0.24
+          ],
+          "max": [
+            1.43,
+            0.045,
+            0.24
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-engine-reserve.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-expedition-outfit",
+      "owner": "D",
+      "revision": "fae18dc93ccd6fce",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.43,
+            -0.045,
+            -0.24
+          ],
+          "max": [
+            1.43,
+            0.045,
+            0.24
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-expedition-outfit.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-repair-tools",
+      "owner": "D",
+      "revision": "e6fcbe913156ef11",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.43,
+            -0.045,
+            -0.24
+          ],
+          "max": [
+            1.43,
+            0.045,
+            0.24
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/r5-close-sign-repair-tools.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "owner": "D",
+      "revision": "fe5c111532be269a",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "weiyang-service-r2"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4-lod0.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.1625,
+            -0.94,
+            0.040000000000000036
+          ],
+          "max": [
+            0.1,
+            0.94,
+            2.54
+          ]
+        },
+        "materialFamily": "space"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/space/weiyang-service-r2/west-pressure-leaf-r4.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "spine--6",
+      "assetId": "uw.space.weiyang-service-r2.deck-spine-west-port-r4",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0--6",
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          -6.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "west-leaf--6--1",
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0--6",
+      "transform": {
+        "position": [
+          -24.46,
+          -0.945,
+          -6.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "stateBinding": "candidate.service.west-leaf--6--1"
+    },
+    {
+      "instanceId": "west-leaf--6-1",
+      "assetId": "uw.space.weiyang-service-r2.west-pressure-leaf-r4",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0--6",
+      "transform": {
+        "position": [
+          -24.46,
+          0.945,
+          -6.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "stateBinding": "candidate.service.west-leaf--6-1"
+    },
+    {
+      "instanceId": "r5-close-sign-cargo-sorting",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-cargo-sorting",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0--6",
+      "transform": {
+        "position": [
+          -10.0,
+          3.94,
+          -3.04
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-sign-repair-tools",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-repair-tools",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0--6",
+      "transform": {
+        "position": [
+          10.0,
+          3.94,
+          -3.04
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-sign-engine-reserve",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-engine-reserve",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0--6",
+      "transform": {
+        "position": [
+          -10.0,
+          -3.94,
+          -3.04
+        ],
+        "rotation": [
+          0,
+          1.0,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r5-close-sign-expedition-outfit",
+      "assetId": "uw.space.weiyang-service-r2.r5-close-sign-expedition-outfit",
+      "domainId": "candidate-weiyang-service",
+      "chunkId": "weiyang-service-r2-0-0--6",
+      "transform": {
+        "position": [
+          10.0,
+          -3.94,
+          -3.04
+        ],
+        "rotation": [
+          0,
+          1.0,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

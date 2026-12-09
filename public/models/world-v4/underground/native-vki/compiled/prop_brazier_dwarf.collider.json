@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.28991377353668213,
+        0.0,
+        -0.28991377353668213
+      ],
+      "max": [
+        0.28991377353668213,
+        1.4199999570846558,
+        0.28991377353668213
+      ]
+    }
+  ]
+}

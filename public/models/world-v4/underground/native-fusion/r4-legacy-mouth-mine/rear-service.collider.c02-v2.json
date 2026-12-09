@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.r4-legacy-mouth-mine.shell.rear-service",
+  "source": "C enclosed shell independent support",
+  "floors": [
+    {
+      "min": [
+        6,
+        -0.22,
+        -18
+      ],
+      "max": [
+        12,
+        0,
+        -15
+      ]
+    }
+  ],
+  "colliders": [],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

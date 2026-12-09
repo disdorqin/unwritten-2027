@@ -1,0 +1,45 @@
+{
+  "results": [
+    {
+      "mode": "escort",
+      "ticks": 609,
+      "hits": 32,
+      "damage": 372,
+      "hostTick": 254893,
+      "exactBerth": {
+        "x": 18,
+        "y": -6,
+        "z": -188
+      },
+      "returned": "returned"
+    },
+    {
+      "mode": "defense",
+      "ticks": 624,
+      "hits": 32,
+      "damage": 376,
+      "hostTick": 254908,
+      "exactBerth": {
+        "x": 18,
+        "y": -6,
+        "z": -188
+      },
+      "returned": "returned"
+    }
+  ],
+  "negative": 34,
+  "selectionDigest": "b5605bc5288fa2ca2643c4a5f3c0739c5d0d094439b232936d8164949761133f",
+  "sourceFiles": [
+    "d19-station-transit-envelope-receipt.json",
+    "d19-expedition-berth-voyage-receipt.json",
+    "d19-expedition-interlocks-receipt.json"
+  ],
+  "sharedTick": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "hostReadbackFixture": true,
+  "continuousCombatFlight": false,
+  "regression": "7/7",
+  "strictTypeScript": "pass",
+  "scope": "Pure D22 adapter uses same combat reducer and D19 real berth endpoint, tests trusted readback fixture, does not independently rerun full voyage, no host or reward authority."
+}

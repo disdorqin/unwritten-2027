@@ -1,0 +1,19 @@
+{
+  "candidateOnly": true,
+  "scope": "actual CPU GLB preview, not live game",
+  "phase": "before",
+  "cameraEyeLocal": [
+    14.5,
+    24,
+    1.65
+  ],
+  "cameraTargetLocal": [
+    8,
+    20.7,
+    1.65
+  ],
+  "sha256": "279daa8f8706e6c53d7dd8c9f1568737f75600f2a3b9f30490388b615d1dc129",
+  "actualImportedMeshes": 113,
+  "mean": 64.25161284722222,
+  "std": 41.215236698507525
+}

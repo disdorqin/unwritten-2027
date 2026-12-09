@@ -1,0 +1,1007 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+  "domainId": "underground/palace",
+  "bounds": {
+    "min": [
+      -0.18,
+      -0.18,
+      -0.36
+    ],
+    "max": [
+      48.18,
+      48.18,
+      9.4
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ceiling",
+      "owner": "C",
+      "revision": "f47106f37d0aae60",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-sealed-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ceiling-lod0-f47106f37d0a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ceiling-lod0-f47106f37d0a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            9.0
+          ],
+          "max": [
+            48.0,
+            48.0,
+            9.4
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ceiling.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.floor",
+      "owner": "C",
+      "revision": "d746b191c0a2153a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-sealed-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/floor-lod0-d746b191c0a2.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/floor-lod0-d746b191c0a2.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            48.0,
+            48.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/floor.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.lamps",
+      "owner": "C",
+      "revision": "7e2eb699341c8894",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-sealed-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/lamps-lod0-7e2eb699341c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/lamps-lod1-12e83a6055ca.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            7.86,
+            18.86,
+            2.89
+          ],
+          "max": [
+            40.14,
+            29.14,
+            3.31
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/lamps.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.locked-ship-gate",
+      "owner": "C",
+      "revision": "5b6e17a2c1b4693f",
+      "kind": "dynamic-interactive",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-sealed-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/locked-ship-gate-lod0-5b6e17a2c1b4.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/locked-ship-gate-lod0-5b6e17a2c1b4.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            28.87,
+            34.5,
+            0.0
+          ],
+          "max": [
+            29.13,
+            37.5,
+            3.1
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/locked-ship-gate.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ship-deck",
+      "owner": "C",
+      "revision": "a46f3be890b08695",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-sealed-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-deck-lod0-a46f3be890b0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-deck-lod0-a46f3be890b0.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            29.0,
+            28.0,
+            -0.36
+          ],
+          "max": [
+            44.0,
+            44.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-deck.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ship-equipment",
+      "owner": "C",
+      "revision": "2f5e0cfd9b321eeb",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-sealed-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-equipment-lod0-2f5e0cfd9b32.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-equipment-lod0-2f5e0cfd9b32.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            31.0,
+            29.6,
+            0.0
+          ],
+          "max": [
+            42.4,
+            42.4,
+            2.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-equipment.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ship-hull",
+      "owner": "C",
+      "revision": "f3dd28e8052e7103",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-sealed-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-hull-lod0-f3dd28e8052e.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-hull-lod0-f3dd28e8052e.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            28.76,
+            27.76,
+            0.0
+          ],
+          "max": [
+            44.24,
+            44.24,
+            4.4
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-hull.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ship-light",
+      "owner": "C",
+      "revision": "711c36dfb48fe997",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-sealed-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-light-lod0-711c36dfb48f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-light-lod1-27fee890e921.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            31.86,
+            35.86,
+            3.54
+          ],
+          "max": [
+            41.14,
+            36.14,
+            3.96
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-light.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ship-roof",
+      "owner": "C",
+      "revision": "b85e2099940d3b88",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-sealed-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-roof-lod0-b85e2099940d.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-roof-lod0-b85e2099940d.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            29.0,
+            28.0,
+            4.4
+          ],
+          "max": [
+            44.0,
+            44.0,
+            4.8
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/ship-roof.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.wall-E",
+      "owner": "C",
+      "revision": "42db800624426679",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-sealed-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-E-lod0-42db80062442.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-E-lod0-42db80062442.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            47.55,
+            0.0,
+            0.0
+          ],
+          "max": [
+            48.18,
+            48.0,
+            9.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-E.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.wall-N",
+      "owner": "C",
+      "revision": "3d2f5b8eff8771f0",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-sealed-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-N-lod0-3d2f5b8eff87.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-N-lod0-3d2f5b8eff87.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            47.82,
+            0.0
+          ],
+          "max": [
+            48.0,
+            48.18,
+            9.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-N.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.wall-S",
+      "owner": "C",
+      "revision": "b0981124c063d5ef",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-sealed-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-S-lod0-b0981124c063.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-S-lod0-b0981124c063.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            -0.18,
+            0.0
+          ],
+          "max": [
+            48.0,
+            0.45,
+            9.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-S.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.wall-W",
+      "owner": "C",
+      "revision": "bcf69c5a640a0bb6",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/r3-palace-sealed-ship/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-W-lod0-bcf69c5a640a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-W-lod0-bcf69c5a640a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.18,
+            0.0,
+            0.0
+          ],
+          "max": [
+            0.18,
+            48.0,
+            9.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/r3-palace-sealed-ship/wall-W.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "owner": "C",
+      "revision": "b9fa47784328bdf0",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Pillar_Dwarf_Full",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.47999998927116394,
+            -0.47999998927116394,
+            0.0
+          ],
+          "max": [
+            0.47999998927116394,
+            0.47999998927116394,
+            3.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ceiling.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ceiling",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.floor.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.floor",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.lamps.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.lamps",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.locked-ship-gate.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.locked-ship-gate",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ship-deck.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ship-deck",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ship-equipment.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ship-equipment",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ship-hull.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ship-hull",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ship-light.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ship-light",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ship-roof.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.ship-roof",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.wall-E.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.wall-E",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.wall-N.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.wall-N",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.wall-S.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.wall-S",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.wall-W.i00",
+      "assetId": "uw.c.native-fusion.r3-palace-sealed-ship.shell.wall-W",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.native.000",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          10.0,
+          10.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.15,
+          3.0,
+          1.15
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.native.001",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          38.0,
+          10.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.15,
+          3.0,
+          1.15
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.r3-palace-sealed-ship.native.002",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "domainId": "underground/palace",
+      "chunkId": "uw.c.native-fusion.r3-palace-sealed-ship",
+      "transform": {
+        "position": [
+          10.0,
+          38.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.15,
+          3.0,
+          1.15
+        ]
+      }
+    }
+  ]
+}

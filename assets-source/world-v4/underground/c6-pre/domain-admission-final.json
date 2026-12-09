@@ -1,0 +1,4116 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceRef": "053d5b81f6c99351cfb000e0696b443a1f879343",
+  "sources": [
+    {
+      "path": "src/presence/world-domain-registry.ts",
+      "sha256": "6af1131f9fc48a9e39034e35cb648fb8fbf66938a8e6ced511f06720b44a4661"
+    },
+    {
+      "path": "src/presence/protocol.ts",
+      "sha256": "8887e52c4c7b9a8e211a93766df108af982a2d7ea84a4e92dd540e17cf663eee"
+    }
+  ],
+  "baseDiffSha256": "df42fc1361d1947a41eec17688e38e4366e00faf007904fd8d6f43638b7ae848",
+  "decisions": [
+    {
+      "domainId": "underground/mine",
+      "old": {
+        "origin": [
+          -180,
+          70,
+          -128
+        ],
+        "size": [
+          210,
+          210,
+          64
+        ]
+      },
+      "retainOrigin": {
+        "origin": [
+          -180,
+          70,
+          -128
+        ],
+        "extent": [
+          239,
+          210,
+          64
+        ],
+        "negativeShortfall": [
+          {
+            "axis": "N",
+            "shortfall": 312.0038330041918
+          }
+        ],
+        "geometryCornersEncodable": 0,
+        "minimumPositiveTranslationToFit": [
+          0,
+          312.0038330041918,
+          0
+        ],
+        "choice": "reject moving existing geometry; translation would disconnect fixed sockets"
+      },
+      "versionedWireOrigin": {
+        "origin": [
+          -180,
+          -244,
+          -128
+        ],
+        "extent": [
+          239,
+          524,
+          64
+        ],
+        "deltaFromOld": [
+          0,
+          -314,
+          0
+        ],
+        "candidateOnly": true,
+        "usesExistingUint16Codec": true
+      },
+      "preferred": "versioned wire origin, old geometry/checkpoint remains world ENH",
+      "corners": [
+        {
+          "world": [
+            -160.83492364635296,
+            -242.0038330041918,
+            -96
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              1917,
+              200,
+              3200
+            ],
+            "wireHex": "0101007d07c800800c00000100",
+            "back": [
+              -160.82999999999998,
+              -242,
+              -96
+            ],
+            "maxError": 0.004923646352978039
+          }
+        },
+        {
+          "world": [
+            57.27523366137828,
+            -242.0038330041918,
+            -96
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              23728,
+              200,
+              3200
+            ],
+            "wireHex": "010100b05cc800800c00000100",
+            "back": [
+              57.28,
+              -242,
+              -96
+            ],
+            "maxError": 0.004766338621720934
+          }
+        },
+        {
+          "world": [
+            -160.83492364635296,
+            65.47494884578434,
+            -96
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              1917,
+              30947,
+              3200
+            ],
+            "wireHex": "0101007d07e378800c00000100",
+            "back": [
+              -160.82999999999998,
+              65.47000000000003,
+              -96
+            ],
+            "maxError": 0.004948845784312539
+          }
+        },
+        {
+          "world": [
+            57.27523366137828,
+            65.47494884578434,
+            -96
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              23728,
+              30947,
+              3200
+            ],
+            "wireHex": "010100b05ce378800c00000100",
+            "back": [
+              57.28,
+              65.47000000000003,
+              -96
+            ],
+            "maxError": 0.004948845784312539
+          }
+        },
+        {
+          "world": [
+            -160.83492364635296,
+            -242.0038330041918,
+            -82.6
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              1917,
+              200,
+              4540
+            ],
+            "wireHex": "0101007d07c800bc1100000100",
+            "back": [
+              -160.82999999999998,
+              -242,
+              -82.6
+            ],
+            "maxError": 0.004923646352978039
+          }
+        },
+        {
+          "world": [
+            57.27523366137828,
+            -242.0038330041918,
+            -82.6
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              23728,
+              200,
+              4540
+            ],
+            "wireHex": "010100b05cc800bc1100000100",
+            "back": [
+              57.28,
+              -242,
+              -82.6
+            ],
+            "maxError": 0.004766338621720934
+          }
+        },
+        {
+          "world": [
+            -160.83492364635296,
+            65.47494884578434,
+            -82.6
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              1917,
+              30947,
+              4540
+            ],
+            "wireHex": "0101007d07e378bc1100000100",
+            "back": [
+              -160.82999999999998,
+              65.47000000000003,
+              -82.6
+            ],
+            "maxError": 0.004948845784312539
+          }
+        },
+        {
+          "world": [
+            57.27523366137828,
+            65.47494884578434,
+            -82.6
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              23728,
+              30947,
+              4540
+            ],
+            "wireHex": "010100b05ce378bc1100000100",
+            "back": [
+              57.28,
+              65.47000000000003,
+              -82.6
+            ],
+            "maxError": 0.004948845784312539
+          }
+        }
+      ],
+      "boundaries": [
+        {
+          "axis": "E",
+          "sign": -1,
+          "edge": [
+            -180,
+            18,
+            -96
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            -180.01,
+            18,
+            -96
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "E",
+          "sign": 1,
+          "edge": [
+            59,
+            18,
+            -96
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            59.01,
+            18,
+            -96
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "N",
+          "sign": -1,
+          "edge": [
+            -60.5,
+            -244,
+            -96
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            -60.5,
+            -244.01,
+            -96
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "N",
+          "sign": 1,
+          "edge": [
+            -60.5,
+            280,
+            -96
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            -60.5,
+            280.01,
+            -96
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "H",
+          "sign": -1,
+          "edge": [
+            -60.5,
+            18,
+            -128
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            -60.5,
+            18,
+            -128.01
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "H",
+          "sign": 1,
+          "edge": [
+            -60.5,
+            18,
+            -64
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            -60.5,
+            18,
+            -63.99
+          ],
+          "outsideRejected": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "domainId": "underground/crystal",
+      "old": {
+        "origin": [
+          -9,
+          35,
+          -95.936
+        ],
+        "size": [
+          169,
+          226,
+          40
+        ]
+      },
+      "retainOrigin": {
+        "origin": [
+          -9,
+          35,
+          -95.936
+        ],
+        "extent": [
+          169,
+          226,
+          40
+        ],
+        "negativeShortfall": [
+          {
+            "axis": "E",
+            "shortfall": 101.45597137754439
+          },
+          {
+            "axis": "N",
+            "shortfall": 65.38376554583267
+          }
+        ],
+        "geometryCornersEncodable": 0,
+        "minimumPositiveTranslationToFit": [
+          101.45597137754439,
+          65.38376554583267,
+          0
+        ],
+        "choice": "reject moving existing geometry; translation would disconnect fixed sockets"
+      },
+      "versionedWireOrigin": {
+        "origin": [
+          -112,
+          -32,
+          -95.936
+        ],
+        "extent": [
+          272,
+          293,
+          40
+        ],
+        "deltaFromOld": [
+          -103,
+          -67,
+          0
+        ],
+        "candidateOnly": true,
+        "usesExistingUint16Codec": true
+      },
+      "preferred": "versioned wire origin, old geometry/checkpoint remains world ENH",
+      "corners": [
+        {
+          "world": [
+            -110.45597137754439,
+            -30.38376554583267,
+            -91.68
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              154,
+              162,
+              426
+            ],
+            "wireHex": "0101009a00a200aa0100000100",
+            "back": [
+              -110.46,
+              -30.38,
+              -91.676
+            ],
+            "maxError": 0.004028622455606978
+          }
+        },
+        {
+          "world": [
+            -87.42157672088196,
+            -30.38376554583267,
+            -91.68
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              2458,
+              162,
+              426
+            ],
+            "wireHex": "0101009a09a200aa0100000100",
+            "back": [
+              -87.42,
+              -30.38,
+              -91.676
+            ],
+            "maxError": 0.0040000000000048885
+          }
+        },
+        {
+          "world": [
+            -110.45597137754439,
+            -2.7149924836776993,
+            -91.68
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              154,
+              2929,
+              426
+            ],
+            "wireHex": "0101009a00710baa0100000100",
+            "back": [
+              -110.46,
+              -2.710000000000001,
+              -91.676
+            ],
+            "maxError": 0.004992483677698445
+          }
+        },
+        {
+          "world": [
+            -87.42157672088196,
+            -2.7149924836776993,
+            -91.68
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              2458,
+              2929,
+              426
+            ],
+            "wireHex": "0101009a09710baa0100000100",
+            "back": [
+              -87.42,
+              -2.710000000000001,
+              -91.676
+            ],
+            "maxError": 0.004992483677698445
+          }
+        },
+        {
+          "world": [
+            -110.45597137754439,
+            -30.38376554583267,
+            -83.6
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              154,
+              162,
+              1234
+            ],
+            "wireHex": "0101009a00a200d20400000100",
+            "back": [
+              -110.46,
+              -30.38,
+              -83.596
+            ],
+            "maxError": 0.004028622455606978
+          }
+        },
+        {
+          "world": [
+            -87.42157672088196,
+            -30.38376554583267,
+            -83.6
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              2458,
+              162,
+              1234
+            ],
+            "wireHex": "0101009a09a200d20400000100",
+            "back": [
+              -87.42,
+              -30.38,
+              -83.596
+            ],
+            "maxError": 0.003999999999990678
+          }
+        },
+        {
+          "world": [
+            -110.45597137754439,
+            -2.7149924836776993,
+            -83.6
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              154,
+              2929,
+              1234
+            ],
+            "wireHex": "0101009a00710bd20400000100",
+            "back": [
+              -110.46,
+              -2.710000000000001,
+              -83.596
+            ],
+            "maxError": 0.004992483677698445
+          }
+        },
+        {
+          "world": [
+            -87.42157672088196,
+            -2.7149924836776993,
+            -83.6
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              2458,
+              2929,
+              1234
+            ],
+            "wireHex": "0101009a09710bd20400000100",
+            "back": [
+              -87.42,
+              -2.710000000000001,
+              -83.596
+            ],
+            "maxError": 0.004992483677698445
+          }
+        }
+      ],
+      "boundaries": [
+        {
+          "axis": "E",
+          "sign": -1,
+          "edge": [
+            -112,
+            114.5,
+            -75.936
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            -112.01,
+            114.5,
+            -75.936
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "E",
+          "sign": 1,
+          "edge": [
+            160,
+            114.5,
+            -75.936
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            160.01,
+            114.5,
+            -75.936
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "N",
+          "sign": -1,
+          "edge": [
+            24,
+            -32,
+            -75.936
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            24,
+            -32.01,
+            -75.936
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "N",
+          "sign": 1,
+          "edge": [
+            24,
+            261,
+            -75.936
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            24,
+            261.01,
+            -75.936
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "H",
+          "sign": -1,
+          "edge": [
+            24,
+            114.5,
+            -95.936
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            24,
+            114.5,
+            -95.94600000000001
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "H",
+          "sign": 1,
+          "edge": [
+            24,
+            114.5,
+            -55.93600000000001
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            24,
+            114.5,
+            -55.92600000000001
+          ],
+          "outsideRejected": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "domainId": "underground/mine-2",
+      "old": {
+        "origin": [
+          -20,
+          30,
+          -155
+        ],
+        "size": [
+          240,
+          190,
+          26
+        ]
+      },
+      "retainOrigin": {
+        "origin": [
+          -20,
+          30,
+          -155
+        ],
+        "extent": [
+          341,
+          190,
+          26
+        ],
+        "negativeShortfall": [
+          {
+            "axis": "N",
+            "shortfall": 193.69548623517608
+          }
+        ],
+        "geometryCornersEncodable": 4,
+        "minimumPositiveTranslationToFit": [
+          0,
+          193.69548623517608,
+          0
+        ],
+        "choice": "reject moving existing geometry; translation would disconnect fixed sockets"
+      },
+      "versionedWireOrigin": {
+        "origin": [
+          -20,
+          -165,
+          -155
+        ],
+        "extent": [
+          341,
+          385,
+          26
+        ],
+        "deltaFromOld": [
+          0,
+          -195,
+          0
+        ],
+        "candidateOnly": true,
+        "usesExistingUint16Codec": true
+      },
+      "preferred": "versioned wire origin, old geometry/checkpoint remains world ENH",
+      "corners": [
+        {
+          "world": [
+            64.13796989040966,
+            -163.69548623517608,
+            -143.05
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              8414,
+              130,
+              1195
+            ],
+            "wireHex": "010100de208200ab0400000100",
+            "back": [
+              64.14,
+              -163.7,
+              -143.05
+            ],
+            "maxError": 0.00451376482391197
+          }
+        },
+        {
+          "world": [
+            319.3231544420815,
+            -163.69548623517608,
+            -143.05
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              33932,
+              130,
+              1195
+            ],
+            "wireHex": "0101008c848200ab0400000100",
+            "back": [
+              319.32,
+              -163.7,
+              -143.05
+            ],
+            "maxError": 0.00451376482391197
+          }
+        },
+        {
+          "world": [
+            64.13796989040966,
+            54.414671072555194,
+            -143.05
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              8414,
+              2441,
+              1195
+            ],
+            "wireHex": "010100de208909ab0400000100",
+            "back": [
+              64.14,
+              54.41,
+              -143.05
+            ],
+            "maxError": 0.004671072555197497
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              8414,
+              21941,
+              1195
+            ],
+            "wireHex": "010100de20b555ab0400000100",
+            "back": [
+              64.14,
+              54.41,
+              -143.05
+            ],
+            "maxError": 0.004671072555197497
+          }
+        },
+        {
+          "world": [
+            319.3231544420815,
+            54.414671072555194,
+            -143.05
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              33932,
+              2441,
+              1195
+            ],
+            "wireHex": "0101008c848909ab0400000100",
+            "back": [
+              319.32,
+              54.41,
+              -143.05
+            ],
+            "maxError": 0.004671072555197497
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              33932,
+              21941,
+              1195
+            ],
+            "wireHex": "0101008c84b555ab0400000100",
+            "back": [
+              319.32,
+              54.41,
+              -143.05
+            ],
+            "maxError": 0.004671072555197497
+          }
+        },
+        {
+          "world": [
+            64.13796989040966,
+            -163.69548623517608,
+            -131.4
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              8414,
+              130,
+              2360
+            ],
+            "wireHex": "010100de208200380900000100",
+            "back": [
+              64.14,
+              -163.7,
+              -131.4
+            ],
+            "maxError": 0.00451376482391197
+          }
+        },
+        {
+          "world": [
+            319.3231544420815,
+            -163.69548623517608,
+            -131.4
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              33932,
+              130,
+              2360
+            ],
+            "wireHex": "0101008c848200380900000100",
+            "back": [
+              319.32,
+              -163.7,
+              -131.4
+            ],
+            "maxError": 0.00451376482391197
+          }
+        },
+        {
+          "world": [
+            64.13796989040966,
+            54.414671072555194,
+            -131.4
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              8414,
+              2441,
+              2360
+            ],
+            "wireHex": "010100de208909380900000100",
+            "back": [
+              64.14,
+              54.41,
+              -131.4
+            ],
+            "maxError": 0.004671072555197497
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              8414,
+              21941,
+              2360
+            ],
+            "wireHex": "010100de20b555380900000100",
+            "back": [
+              64.14,
+              54.41,
+              -131.4
+            ],
+            "maxError": 0.004671072555197497
+          }
+        },
+        {
+          "world": [
+            319.3231544420815,
+            54.414671072555194,
+            -131.4
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              33932,
+              2441,
+              2360
+            ],
+            "wireHex": "0101008c848909380900000100",
+            "back": [
+              319.32,
+              54.41,
+              -131.4
+            ],
+            "maxError": 0.004671072555197497
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              33932,
+              21941,
+              2360
+            ],
+            "wireHex": "0101008c84b555380900000100",
+            "back": [
+              319.32,
+              54.41,
+              -131.4
+            ],
+            "maxError": 0.004671072555197497
+          }
+        }
+      ],
+      "boundaries": [
+        {
+          "axis": "E",
+          "sign": -1,
+          "edge": [
+            -20,
+            27.5,
+            -142
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            -20.01,
+            27.5,
+            -142
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "E",
+          "sign": 1,
+          "edge": [
+            321,
+            27.5,
+            -142
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            321.01,
+            27.5,
+            -142
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "N",
+          "sign": -1,
+          "edge": [
+            150.5,
+            -165,
+            -142
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            150.5,
+            -165.01,
+            -142
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "N",
+          "sign": 1,
+          "edge": [
+            150.5,
+            220,
+            -142
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            150.5,
+            220.01,
+            -142
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "H",
+          "sign": -1,
+          "edge": [
+            150.5,
+            27.5,
+            -155
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            150.5,
+            27.5,
+            -155.01
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "H",
+          "sign": 1,
+          "edge": [
+            150.5,
+            27.5,
+            -129
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            150.5,
+            27.5,
+            -128.99
+          ],
+          "outsideRejected": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "domainId": "underground/warrior-city",
+      "old": {
+        "origin": [
+          318,
+          11,
+          -178
+        ],
+        "size": [
+          195,
+          104,
+          22
+        ]
+      },
+      "retainOrigin": {
+        "origin": [
+          318,
+          11,
+          -178
+        ],
+        "extent": [
+          316,
+          340,
+          32
+        ],
+        "negativeShortfall": [],
+        "geometryCornersEncodable": 8,
+        "minimumPositiveTranslationToFit": [
+          0,
+          0,
+          0
+        ],
+        "choice": "preferred extent-only; no wire version change"
+      },
+      "versionedWireOrigin": {
+        "origin": [
+          318,
+          11,
+          -178
+        ],
+        "extent": [
+          316,
+          340,
+          32
+        ],
+        "deltaFromOld": [
+          0,
+          0,
+          0
+        ],
+        "candidateOnly": true,
+        "usesExistingUint16Codec": true
+      },
+      "preferred": "extent-only",
+      "corners": [
+        {
+          "world": [
+            394.8367661786999,
+            84.62334351444517,
+            -168.025
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              7684,
+              7362,
+              997
+            ],
+            "wireHex": "010100041ec21ce50300000100",
+            "back": [
+              394.84000000000003,
+              84.62,
+              -168.03
+            ],
+            "maxError": 0.0049999999999954525
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              7684,
+              7362,
+              997
+            ],
+            "wireHex": "010100041ec21ce50300000100",
+            "back": [
+              394.84000000000003,
+              84.62,
+              -168.03
+            ],
+            "maxError": 0.0049999999999954525
+          }
+        },
+        {
+          "world": [
+            632.0884679070806,
+            84.62334351444517,
+            -168.025
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              31409,
+              7362,
+              997
+            ],
+            "wireHex": "010100b17ac21ce50300000100",
+            "back": [
+              632.0899999999999,
+              84.62,
+              -168.03
+            ],
+            "maxError": 0.0049999999999954525
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              31409,
+              7362,
+              997
+            ],
+            "wireHex": "010100b17ac21ce50300000100",
+            "back": [
+              632.0899999999999,
+              84.62,
+              -168.03
+            ],
+            "maxError": 0.0049999999999954525
+          }
+        },
+        {
+          "world": [
+            394.8367661786999,
+            349.43866882180544,
+            -168.025
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              7684,
+              33844,
+              997
+            ],
+            "wireHex": "010100041e3484e50300000100",
+            "back": [
+              394.84000000000003,
+              349.44,
+              -168.03
+            ],
+            "maxError": 0.0049999999999954525
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              7684,
+              33844,
+              997
+            ],
+            "wireHex": "010100041e3484e50300000100",
+            "back": [
+              394.84000000000003,
+              349.44,
+              -168.03
+            ],
+            "maxError": 0.0049999999999954525
+          }
+        },
+        {
+          "world": [
+            632.0884679070806,
+            349.43866882180544,
+            -168.025
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              31409,
+              33844,
+              997
+            ],
+            "wireHex": "010100b17a3484e50300000100",
+            "back": [
+              632.0899999999999,
+              349.44,
+              -168.03
+            ],
+            "maxError": 0.0049999999999954525
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              31409,
+              33844,
+              997
+            ],
+            "wireHex": "010100b17a3484e50300000100",
+            "back": [
+              632.0899999999999,
+              349.44,
+              -168.03
+            ],
+            "maxError": 0.0049999999999954525
+          }
+        },
+        {
+          "world": [
+            394.8367661786999,
+            84.62334351444517,
+            -147.1
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              7684,
+              7362,
+              3090
+            ],
+            "wireHex": "010100041ec21c120c00000100",
+            "back": [
+              394.84000000000003,
+              84.62,
+              -147.1
+            ],
+            "maxError": 0.0033435144451630094
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              7684,
+              7362,
+              3090
+            ],
+            "wireHex": "010100041ec21c120c00000100",
+            "back": [
+              394.84000000000003,
+              84.62,
+              -147.1
+            ],
+            "maxError": 0.0033435144451630094
+          }
+        },
+        {
+          "world": [
+            632.0884679070806,
+            84.62334351444517,
+            -147.1
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              31409,
+              7362,
+              3090
+            ],
+            "wireHex": "010100b17ac21c120c00000100",
+            "back": [
+              632.0899999999999,
+              84.62,
+              -147.1
+            ],
+            "maxError": 0.0033435144451630094
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              31409,
+              7362,
+              3090
+            ],
+            "wireHex": "010100b17ac21c120c00000100",
+            "back": [
+              632.0899999999999,
+              84.62,
+              -147.1
+            ],
+            "maxError": 0.0033435144451630094
+          }
+        },
+        {
+          "world": [
+            394.8367661786999,
+            349.43866882180544,
+            -147.1
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              7684,
+              33844,
+              3090
+            ],
+            "wireHex": "010100041e3484120c00000100",
+            "back": [
+              394.84000000000003,
+              349.44,
+              -147.1
+            ],
+            "maxError": 0.0032338213001139593
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              7684,
+              33844,
+              3090
+            ],
+            "wireHex": "010100041e3484120c00000100",
+            "back": [
+              394.84000000000003,
+              349.44,
+              -147.1
+            ],
+            "maxError": 0.0032338213001139593
+          }
+        },
+        {
+          "world": [
+            632.0884679070806,
+            349.43866882180544,
+            -147.1
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              31409,
+              33844,
+              3090
+            ],
+            "wireHex": "010100b17a3484120c00000100",
+            "back": [
+              632.0899999999999,
+              349.44,
+              -147.1
+            ],
+            "maxError": 0.0015320929193194388
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              31409,
+              33844,
+              3090
+            ],
+            "wireHex": "010100b17a3484120c00000100",
+            "back": [
+              632.0899999999999,
+              349.44,
+              -147.1
+            ],
+            "maxError": 0.0015320929193194388
+          }
+        }
+      ],
+      "boundaries": [
+        {
+          "axis": "E",
+          "sign": -1,
+          "edge": [
+            318,
+            181,
+            -162
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            317.99,
+            181,
+            -162
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "E",
+          "sign": 1,
+          "edge": [
+            634,
+            181,
+            -162
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            634.01,
+            181,
+            -162
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "N",
+          "sign": -1,
+          "edge": [
+            476,
+            11,
+            -162
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            476,
+            10.99,
+            -162
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "N",
+          "sign": 1,
+          "edge": [
+            476,
+            351,
+            -162
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            476,
+            351.01,
+            -162
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "H",
+          "sign": -1,
+          "edge": [
+            476,
+            181,
+            -178
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            476,
+            181,
+            -178.01
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "H",
+          "sign": 1,
+          "edge": [
+            476,
+            181,
+            -146
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            476,
+            181,
+            -145.99
+          ],
+          "outsideRejected": true
+        }
+      ],
+      "approved": false
+    },
+    {
+      "domainId": "underground/palace",
+      "old": {
+        "origin": [
+          613,
+          -30,
+          -202
+        ],
+        "size": [
+          175,
+          74,
+          23
+        ]
+      },
+      "retainOrigin": {
+        "origin": [
+          613,
+          -30,
+          -202
+        ],
+        "extent": [
+          275,
+          74,
+          23
+        ],
+        "negativeShortfall": [
+          {
+            "axis": "N",
+            "shortfall": 254.011179525562
+          }
+        ],
+        "geometryCornersEncodable": 4,
+        "minimumPositiveTranslationToFit": [
+          0,
+          254.011179525562,
+          0
+        ],
+        "choice": "reject moving existing geometry; translation would disconnect fixed sockets"
+      },
+      "versionedWireOrigin": {
+        "origin": [
+          613,
+          -286,
+          -202
+        ],
+        "extent": [
+          275,
+          330,
+          23
+        ],
+        "deltaFromOld": [
+          0,
+          -256,
+          0
+        ],
+        "candidateOnly": true,
+        "usesExistingUint16Codec": true
+      },
+      "preferred": "versioned wire origin, old geometry/checkpoint remains world ENH",
+      "corners": [
+        {
+          "world": [
+            625.9504772163544,
+            -284.011179525562,
+            -190.4200000166893
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              1295,
+              199,
+              1158
+            ],
+            "wireHex": "0101000f05c700860400000100",
+            "back": [
+              625.95,
+              -284.01,
+              -190.42
+            ],
+            "maxError": 0.001179525562008621
+          }
+        },
+        {
+          "world": [
+            886.1443066295087,
+            -284.011179525562,
+            -190.4200000166893
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              27314,
+              199,
+              1158
+            ],
+            "wireHex": "010100b26ac700860400000100",
+            "back": [
+              886.14,
+              -284.01,
+              -190.42
+            ],
+            "maxError": 0.00430662950873284
+          }
+        },
+        {
+          "world": [
+            625.9504772163544,
+            -19.056214375273008,
+            -190.4200000166893
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              1295,
+              1094,
+              1158
+            ],
+            "wireHex": "0101000f054604860400000100",
+            "back": [
+              625.95,
+              -19.060000000000002,
+              -190.42
+            ],
+            "maxError": 0.0037856247269942855
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              1295,
+              26694,
+              1158
+            ],
+            "wireHex": "0101000f054668860400000100",
+            "back": [
+              625.95,
+              -19.060000000000002,
+              -190.42
+            ],
+            "maxError": 0.0037856247269942855
+          }
+        },
+        {
+          "world": [
+            886.1443066295087,
+            -19.056214375273008,
+            -190.4200000166893
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              27314,
+              1094,
+              1158
+            ],
+            "wireHex": "010100b26a4604860400000100",
+            "back": [
+              886.14,
+              -19.060000000000002,
+              -190.42
+            ],
+            "maxError": 0.00430662950873284
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              27314,
+              26694,
+              1158
+            ],
+            "wireHex": "010100b26a4668860400000100",
+            "back": [
+              886.14,
+              -19.060000000000002,
+              -190.42
+            ],
+            "maxError": 0.00430662950873284
+          }
+        },
+        {
+          "world": [
+            625.9504772163544,
+            -284.011179525562,
+            -180.6
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              1295,
+              199,
+              2140
+            ],
+            "wireHex": "0101000f05c7005c0800000100",
+            "back": [
+              625.95,
+              -284.01,
+              -180.6
+            ],
+            "maxError": 0.001179525562008621
+          }
+        },
+        {
+          "world": [
+            886.1443066295087,
+            -284.011179525562,
+            -180.6
+          ],
+          "retain": {
+            "admitted": false
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              27314,
+              199,
+              2140
+            ],
+            "wireHex": "010100b26ac7005c0800000100",
+            "back": [
+              886.14,
+              -284.01,
+              -180.6
+            ],
+            "maxError": 0.00430662950873284
+          }
+        },
+        {
+          "world": [
+            625.9504772163544,
+            -19.056214375273008,
+            -180.6
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              1295,
+              1094,
+              2140
+            ],
+            "wireHex": "0101000f0546045c0800000100",
+            "back": [
+              625.95,
+              -19.060000000000002,
+              -180.6
+            ],
+            "maxError": 0.0037856247269942855
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              1295,
+              26694,
+              2140
+            ],
+            "wireHex": "0101000f0546685c0800000100",
+            "back": [
+              625.95,
+              -19.060000000000002,
+              -180.6
+            ],
+            "maxError": 0.0037856247269942855
+          }
+        },
+        {
+          "world": [
+            886.1443066295087,
+            -19.056214375273008,
+            -180.6
+          ],
+          "retain": {
+            "admitted": true,
+            "localCm": [
+              27314,
+              1094,
+              2140
+            ],
+            "wireHex": "010100b26a46045c0800000100",
+            "back": [
+              886.14,
+              -19.060000000000002,
+              -180.6
+            ],
+            "maxError": 0.00430662950873284
+          },
+          "versioned": {
+            "admitted": true,
+            "localCm": [
+              27314,
+              26694,
+              2140
+            ],
+            "wireHex": "010100b26a46685c0800000100",
+            "back": [
+              886.14,
+              -19.060000000000002,
+              -180.6
+            ],
+            "maxError": 0.00430662950873284
+          }
+        }
+      ],
+      "boundaries": [
+        {
+          "axis": "E",
+          "sign": -1,
+          "edge": [
+            613,
+            -121,
+            -190.5
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            612.99,
+            -121,
+            -190.5
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "E",
+          "sign": 1,
+          "edge": [
+            888,
+            -121,
+            -190.5
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            888.01,
+            -121,
+            -190.5
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "N",
+          "sign": -1,
+          "edge": [
+            750.5,
+            -286,
+            -190.5
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            750.5,
+            -286.01,
+            -190.5
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "N",
+          "sign": 1,
+          "edge": [
+            750.5,
+            44,
+            -190.5
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            750.5,
+            44.01,
+            -190.5
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "H",
+          "sign": -1,
+          "edge": [
+            750.5,
+            -121,
+            -202
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            750.5,
+            -121,
+            -202.01
+          ],
+          "outsideRejected": true
+        },
+        {
+          "axis": "H",
+          "sign": 1,
+          "edge": [
+            750.5,
+            -121,
+            -179
+          ],
+          "edgeAdmitted": true,
+          "outside": [
+            750.5,
+            -121,
+            -178.99
+          ],
+          "outsideRejected": true
+        }
+      ],
+      "approved": false
+    }
+  ],
+  "oldFeet": [
+    {
+      "id": "first-shaft-landing",
+      "domain": "underground/mine",
+      "world": [
+        -119,
+        189,
+        -90
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          6100,
+          11900,
+          3800
+        ],
+        "wireHex": "010100d4177c2ed80e00000100",
+        "back": [
+          -119,
+          189,
+          -90
+        ],
+        "maxError": 0
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          6100,
+          43300,
+          3800
+        ],
+        "wireHex": "010100d41724a9d80e00000100",
+        "back": [
+          -119,
+          189,
+          -90
+        ],
+        "maxError": 0
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine",
+        "revision": 7,
+        "foot": {
+          "east": -119,
+          "north": 189,
+          "height": -90,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "first-mine-down",
+      "domain": "underground/mine",
+      "world": [
+        7.485619423135674,
+        149.0702106298357,
+        -91
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          18749,
+          7907,
+          3700
+        ],
+        "wireHex": "0101003d49e31e740e00000100",
+        "back": [
+          7.490000000000009,
+          149.07,
+          -91
+        ],
+        "maxError": 0.004380576864335239
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          18749,
+          39307,
+          3700
+        ],
+        "wireHex": "0101003d498b99740e00000100",
+        "back": [
+          7.490000000000009,
+          149.07,
+          -91
+        ],
+        "maxError": 0.004380576864335239
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine",
+        "revision": 7,
+        "foot": {
+          "east": 7.485619423135674,
+          "north": 149.0702106298357,
+          "height": -91,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "return-world",
+      "domain": "underground/mine",
+      "world": [
+        -124.5,
+        177.00000000000003,
+        -89.35458276044781
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          5550,
+          10700,
+          3865
+        ],
+        "wireHex": "010100ae15cc29190f00000100",
+        "back": [
+          -124.5,
+          177,
+          -89.35
+        ],
+        "maxError": 0.004582760447817691
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          5550,
+          42100,
+          3865
+        ],
+        "wireHex": "010100ae1574a4190f00000100",
+        "back": [
+          -124.5,
+          177,
+          -89.35
+        ],
+        "maxError": 0.004582760447817691
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine",
+        "revision": 7,
+        "foot": {
+          "east": -124.5,
+          "north": 177.00000000000003,
+          "height": -89.35458276044781,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "return-call",
+      "domain": "underground/mine",
+      "world": [
+        -123.83645353074365,
+        178.59753124637282,
+        -89.3705827604478
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          5616,
+          10860,
+          3863
+        ],
+        "wireHex": "010100f0156c2a170f00000100",
+        "back": [
+          -123.84,
+          178.6,
+          -89.37
+        ],
+        "maxError": 0.0035464692563493827
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          5616,
+          42260,
+          3863
+        ],
+        "wireHex": "010100f01514a5170f00000100",
+        "back": [
+          -123.84,
+          178.60000000000002,
+          -89.37
+        ],
+        "maxError": 0.0035464692563493827
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine",
+        "revision": 7,
+        "foot": {
+          "east": -123.83645353074365,
+          "north": 178.59753124637282,
+          "height": -89.3705827604478,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "return-previous",
+      "domain": "underground/mine",
+      "world": [
+        -106.46516008777951,
+        181.55635919895352,
+        -90.19
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          7353,
+          11156,
+          3781
+        ],
+        "wireHex": "010100b91c942bc50e00000100",
+        "back": [
+          -106.47,
+          181.56,
+          -90.19
+        ],
+        "maxError": 0.00483991222048985
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          7353,
+          42556,
+          3781
+        ],
+        "wireHex": "010100b91c3ca6c50e00000100",
+        "back": [
+          -106.47,
+          181.56,
+          -90.19
+        ],
+        "maxError": 0.00483991222048985
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine",
+        "revision": 7,
+        "foot": {
+          "east": -106.46516008777951,
+          "north": 181.55635919895352,
+          "height": -90.19,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "second-mine-entry",
+      "domain": "underground/mine-2",
+      "world": [
+        7.485619423135674,
+        149.0702106298357,
+        -140
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          2749,
+          11907,
+          1500
+        ],
+        "wireHex": "010100bd0a832edc0500000100",
+        "back": [
+          7.489999999999998,
+          149.07,
+          -140
+        ],
+        "maxError": 0.004380576864324581
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          2749,
+          31407,
+          1500
+        ],
+        "wireHex": "010100bd0aaf7adc0500000100",
+        "back": [
+          7.489999999999998,
+          149.07,
+          -140
+        ],
+        "maxError": 0.004380576864324581
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine-2",
+        "revision": 7,
+        "foot": {
+          "east": 7.485619423135674,
+          "north": 149.0702106298357,
+          "height": -140,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "second-mine-exit",
+      "domain": "underground/mine-2",
+      "world": [
+        197.31945509523322,
+        109.08127673533107,
+        -140
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          21732,
+          7908,
+          1500
+        ],
+        "wireHex": "010100e454e41edc0500000100",
+        "back": [
+          197.32,
+          109.08,
+          -140
+        ],
+        "maxError": 0.001276735331074974
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          21732,
+          27408,
+          1500
+        ],
+        "wireHex": "010100e454106bdc0500000100",
+        "back": [
+          197.32,
+          109.07999999999998,
+          -140
+        ],
+        "maxError": 0.001276735331089185
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine-2",
+        "revision": 7,
+        "foot": {
+          "east": 197.31945509523322,
+          "north": 109.08127673533107,
+          "height": -140,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "second-mine-nearPier",
+      "domain": "underground/mine-2",
+      "world": [
+        128.82271026509494,
+        123.51027350138943,
+        -140
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          14882,
+          9351,
+          1500
+        ],
+        "wireHex": "010100223a8724dc0500000100",
+        "back": [
+          128.82,
+          123.51,
+          -140
+        ],
+        "maxError": 0.0027102650949473173
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          14882,
+          28851,
+          1500
+        ],
+        "wireHex": "010100223ab370dc0500000100",
+        "back": [
+          128.82,
+          123.50999999999999,
+          -140
+        ],
+        "maxError": 0.0027102650949473173
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine-2",
+        "revision": 7,
+        "foot": {
+          "east": 128.82271026509494,
+          "north": 123.51027350138943,
+          "height": -140,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "second-mine-farPier",
+      "domain": "underground/mine-2",
+      "world": [
+        150.35025864028125,
+        118.97544594634252,
+        -140
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          17035,
+          8898,
+          1500
+        ],
+        "wireHex": "0101008b42c222dc0500000100",
+        "back": [
+          150.35,
+          118.98,
+          -140
+        ],
+        "maxError": 0.004554053657486179
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          17035,
+          28398,
+          1500
+        ],
+        "wireHex": "0101008b42ee6edc0500000100",
+        "back": [
+          150.35,
+          118.98000000000002,
+          -140
+        ],
+        "maxError": 0.00455405365750039
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine-2",
+        "revision": 7,
+        "foot": {
+          "east": 150.35025864028125,
+          "north": 118.97544594634252,
+          "height": -140,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "minus140-entry",
+      "domain": "underground/mine-2",
+      "world": [
+        7.485619423135674,
+        149.0702106298357,
+        -140
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          2749,
+          11907,
+          1500
+        ],
+        "wireHex": "010100bd0a832edc0500000100",
+        "back": [
+          7.489999999999998,
+          149.07,
+          -140
+        ],
+        "maxError": 0.004380576864324581
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          2749,
+          31407,
+          1500
+        ],
+        "wireHex": "010100bd0aaf7adc0500000100",
+        "back": [
+          7.489999999999998,
+          149.07,
+          -140
+        ],
+        "maxError": 0.004380576864324581
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine-2",
+        "revision": 7,
+        "foot": {
+          "east": 7.485619423135674,
+          "north": 149.0702106298357,
+          "height": -140,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "minus140-exit",
+      "domain": "underground/mine-2",
+      "world": [
+        197.31945509523322,
+        109.08127673533107,
+        -140
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          21732,
+          7908,
+          1500
+        ],
+        "wireHex": "010100e454e41edc0500000100",
+        "back": [
+          197.32,
+          109.08,
+          -140
+        ],
+        "maxError": 0.001276735331074974
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          21732,
+          27408,
+          1500
+        ],
+        "wireHex": "010100e454106bdc0500000100",
+        "back": [
+          197.32,
+          109.07999999999998,
+          -140
+        ],
+        "maxError": 0.001276735331089185
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine-2",
+        "revision": 7,
+        "foot": {
+          "east": 197.31945509523322,
+          "north": 109.08127673533107,
+          "height": -140,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "minus165-entry",
+      "domain": "underground/warrior-city",
+      "world": [
+        328.4417951986408,
+        81.46005435459075,
+        -165
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          1044,
+          7046,
+          1300
+        ],
+        "wireHex": "0101001404861b140500000100",
+        "back": [
+          328.44,
+          81.46,
+          -165
+        ],
+        "maxError": 0.0017951986408206722
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          1044,
+          7046,
+          1300
+        ],
+        "wireHex": "0101001404861b140500000100",
+        "back": [
+          328.44,
+          81.46,
+          -165
+        ],
+        "maxError": 0.0017951986408206722
+      },
+      "sameWire": true,
+      "checkpoint": {
+        "domain": "underground/warrior-city",
+        "revision": 7,
+        "foot": {
+          "east": 328.4417951986408,
+          "north": 81.46005435459075,
+          "height": -165,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "minus165-exit",
+      "domain": "underground/warrior-city",
+      "world": [
+        502.61923205242107,
+        44.769176863756584,
+        -165
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          18462,
+          3377,
+          1300
+        ],
+        "wireHex": "0101001e48310d140500000100",
+        "back": [
+          502.62,
+          44.77,
+          -165
+        ],
+        "maxError": 0.0008231362434187872
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          18462,
+          3377,
+          1300
+        ],
+        "wireHex": "0101001e48310d140500000100",
+        "back": [
+          502.62,
+          44.77,
+          -165
+        ],
+        "maxError": 0.0008231362434187872
+      },
+      "sameWire": true,
+      "checkpoint": {
+        "domain": "underground/warrior-city",
+        "revision": 7,
+        "foot": {
+          "east": 502.61923205242107,
+          "north": 44.769176863756584,
+          "height": -165,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "minus190-entry",
+      "domain": "underground/palace",
+      "world": [
+        620.042223189801,
+        20.03375383622794,
+        -187.6
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          704,
+          5003,
+          1440
+        ],
+        "wireHex": "010100c0028b13a00500000100",
+        "back": [
+          620.04,
+          20.03,
+          -187.6
+        ],
+        "maxError": 0.0037538362279398996
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          704,
+          30603,
+          1440
+        ],
+        "wireHex": "010100c0028b77a00500000100",
+        "back": [
+          620.04,
+          20.029999999999973,
+          -187.6
+        ],
+        "maxError": 0.0037538362279683213
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/palace",
+        "revision": 7,
+        "foot": {
+          "east": 620.042223189801,
+          "north": 20.03375383622794,
+          "height": -187.6,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "minus190-antechamber",
+      "domain": "underground/palace",
+      "world": [
+        722.9830454202374,
+        -1.6509670179055043,
+        -190
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          10998,
+          2835,
+          1200
+        ],
+        "wireHex": "010100f62a130bb00400000100",
+        "back": [
+          722.98,
+          -1.6499999999999986,
+          -190
+        ],
+        "maxError": 0.0030454202374130546
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          10998,
+          28435,
+          1200
+        ],
+        "wireHex": "010100f62a136fb00400000100",
+        "back": [
+          722.98,
+          -1.6499999999999773,
+          -190
+        ],
+        "maxError": 0.0030454202374130546
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/palace",
+        "revision": 7,
+        "foot": {
+          "east": 722.9830454202374,
+          "north": -1.6509670179055043,
+          "height": -190,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "minus190-exit",
+      "domain": "underground/palace",
+      "world": [
+        742.2599864652906,
+        -5.711698964924793,
+        -190
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          12926,
+          2429,
+          1200
+        ],
+        "wireHex": "0101007e327d09b00400000100",
+        "back": [
+          742.26,
+          -5.710000000000001,
+          -190
+        ],
+        "maxError": 0.0016989649247918237
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          12926,
+          28029,
+          1200
+        ],
+        "wireHex": "0101007e327d6db00400000100",
+        "back": [
+          742.26,
+          -5.7099999999999795,
+          -190
+        ],
+        "maxError": 0.00169896492481314
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/palace",
+        "revision": 7,
+        "foot": {
+          "east": 742.2599864652906,
+          "north": -5.711698964924793,
+          "height": -190,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "crystal-entry",
+      "domain": "underground/crystal",
+      "world": [
+        27.28947645865249,
+        158.18378547820393,
+        -91
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          3629,
+          12318,
+          494
+        ],
+        "wireHex": "0101002d0e1e30ee0100000100",
+        "back": [
+          27.29,
+          158.18,
+          -90.99600000000001
+        ],
+        "maxError": 0.003999999999990678
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          13929,
+          19018,
+          494
+        ],
+        "wireHex": "01010069364a4aee0100000100",
+        "back": [
+          27.289999999999992,
+          158.18,
+          -90.99600000000001
+        ],
+        "maxError": 0.003999999999990678
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/crystal",
+        "revision": 7,
+        "foot": {
+          "east": 27.28947645865249,
+          "north": 158.18378547820393,
+          "height": -91,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "crystal-exit",
+      "domain": "underground/crystal",
+      "world": [
+        120.41307612520544,
+        129.67615167349157,
+        -93.896
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          12941,
+          9468,
+          204
+        ],
+        "wireHex": "0101008d32fc24cc0000000100",
+        "back": [
+          120.41,
+          129.68,
+          -93.896
+        ],
+        "maxError": 0.003848326508432365
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          23241,
+          16168,
+          204
+        ],
+        "wireHex": "010100c95a283fcc0000000100",
+        "back": [
+          120.41,
+          129.68,
+          -93.896
+        ],
+        "maxError": 0.003848326508432365
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/crystal",
+        "revision": 7,
+        "foot": {
+          "east": 120.41307612520544,
+          "north": 129.67615167349157,
+          "height": -93.896,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "mine-crystal-threshold",
+      "domain": "underground/mine",
+      "world": [
+        16.623554763673816,
+        160.43058640320447,
+        -91
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          19662,
+          9043,
+          3700
+        ],
+        "wireHex": "010100ce4c5323740e00000100",
+        "back": [
+          16.620000000000005,
+          160.43,
+          -91
+        ],
+        "maxError": 0.0035547636738115784
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          19662,
+          40443,
+          3700
+        ],
+        "wireHex": "010100ce4cfb9d740e00000100",
+        "back": [
+          16.620000000000005,
+          160.43,
+          -91
+        ],
+        "maxError": 0.0035547636738115784
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine",
+        "revision": 7,
+        "foot": {
+          "east": 16.623554763673816,
+          "north": 160.43058640320447,
+          "height": -91,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "crystal-threshold",
+      "domain": "underground/crystal",
+      "world": [
+        16.623554763673816,
+        160.43058640320447,
+        -91
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          2562,
+          12543,
+          494
+        ],
+        "wireHex": "010100020aff30ee0100000100",
+        "back": [
+          16.62,
+          160.43,
+          -90.99600000000001
+        ],
+        "maxError": 0.003999999999990678
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          12862,
+          19243,
+          494
+        ],
+        "wireHex": "0101003e322b4bee0100000100",
+        "back": [
+          16.620000000000005,
+          160.43,
+          -90.99600000000001
+        ],
+        "maxError": 0.003999999999990678
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/crystal",
+        "revision": 7,
+        "foot": {
+          "east": 16.623554763673816,
+          "north": 160.43058640320447,
+          "height": -91,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "minus140-to-minus165-start",
+      "domain": "underground/link/minus140-to-minus165",
+      "world": [
+        197.31945509523322,
+        109.08127673533107,
+        -140
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          232,
+          3108,
+          2700
+        ],
+        "wireHex": "010100e800240c8c0a00000100",
+        "back": [
+          197.32,
+          109.08,
+          -140
+        ],
+        "maxError": 0.001276735331074974
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          232,
+          3108,
+          2700
+        ],
+        "wireHex": "010100e800240c8c0a00000100",
+        "back": [
+          197.32,
+          109.08,
+          -140
+        ],
+        "maxError": 0.001276735331074974
+      },
+      "sameWire": true,
+      "checkpoint": {
+        "domain": "underground/link/minus140-to-minus165",
+        "revision": 7,
+        "foot": {
+          "east": 197.31945509523322,
+          "north": 109.08127673533107,
+          "height": -140,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "minus140-to-minus165-end",
+      "domain": "underground/link/minus140-to-minus165",
+      "world": [
+        328.4417951986408,
+        81.46005435459075,
+        -165
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          13344,
+          346,
+          200
+        ],
+        "wireHex": "01010020345a01c80000000100",
+        "back": [
+          328.44,
+          81.46,
+          -165
+        ],
+        "maxError": 0.0017951986408206722
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          13344,
+          346,
+          200
+        ],
+        "wireHex": "01010020345a01c80000000100",
+        "back": [
+          328.44,
+          81.46,
+          -165
+        ],
+        "maxError": 0.0017951986408206722
+      },
+      "sameWire": true,
+      "checkpoint": {
+        "domain": "underground/link/minus140-to-minus165",
+        "revision": 7,
+        "foot": {
+          "east": 328.4417951986408,
+          "north": 81.46005435459075,
+          "height": -165,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "minus165-to-minus190-start",
+      "domain": "underground/link/minus165-to-minus190",
+      "world": [
+        502.61923205242107,
+        44.769176863756584,
+        -165
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          162,
+          2777,
+          2500
+        ],
+        "wireHex": "010100a200d90ac40900000100",
+        "back": [
+          502.62,
+          44.769999999999996,
+          -165
+        ],
+        "maxError": 0.0008231362434116818
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          162,
+          2777,
+          2500
+        ],
+        "wireHex": "010100a200d90ac40900000100",
+        "back": [
+          502.62,
+          44.769999999999996,
+          -165
+        ],
+        "maxError": 0.0008231362434116818
+      },
+      "sameWire": true,
+      "checkpoint": {
+        "domain": "underground/link/minus165-to-minus190",
+        "revision": 7,
+        "foot": {
+          "east": 502.61923205242107,
+          "north": 44.769176863756584,
+          "height": -165,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "minus165-to-minus190-end",
+      "domain": "underground/link/minus165-to-minus190",
+      "world": [
+        620.042223189801,
+        20.03375383622794,
+        -187.6
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          11904,
+          303,
+          240
+        ],
+        "wireHex": "010100802e2f01f00000000100",
+        "back": [
+          620.04,
+          20.03,
+          -187.6
+        ],
+        "maxError": 0.0037538362279398996
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          11904,
+          303,
+          240
+        ],
+        "wireHex": "010100802e2f01f00000000100",
+        "back": [
+          620.04,
+          20.03,
+          -187.6
+        ],
+        "maxError": 0.0037538362279398996
+      },
+      "sameWire": true,
+      "checkpoint": {
+        "domain": "underground/link/minus165-to-minus190",
+        "revision": 7,
+        "foot": {
+          "east": 620.042223189801,
+          "north": 20.03375383622794,
+          "height": -187.6,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "old-pickaxe",
+      "domain": "underground/mine",
+      "world": [
+        -81.59345742199639,
+        182.02975808454232,
+        -91
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          9841,
+          11203,
+          3700
+        ],
+        "wireHex": "0101007126c32b740e00000100",
+        "back": [
+          -81.59,
+          182.03,
+          -91
+        ],
+        "maxError": 0.003457421996387211
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          9841,
+          42603,
+          3700
+        ],
+        "wireHex": "01010071266ba6740e00000100",
+        "back": [
+          -81.59,
+          182.02999999999997,
+          -91
+        ],
+        "maxError": 0.003457421996387211
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine",
+        "revision": 7,
+        "foot": {
+          "east": -81.59345742199639,
+          "north": 182.02975808454232,
+          "height": -91,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "old-recovery",
+      "domain": "underground/mine",
+      "world": [
+        -81.30073149342283,
+        183.6134283566447,
+        -91
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          9870,
+          11361,
+          3700
+        ],
+        "wireHex": "0101008e26612c740e00000100",
+        "back": [
+          -81.3,
+          183.61,
+          -91
+        ],
+        "maxError": 0.0034283566446902114
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          9870,
+          42761,
+          3700
+        ],
+        "wireHex": "0101008e2609a7740e00000100",
+        "back": [
+          -81.3,
+          183.61,
+          -91
+        ],
+        "maxError": 0.0034283566446902114
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine",
+        "revision": 7,
+        "foot": {
+          "east": -81.30073149342283,
+          "north": 183.6134283566447,
+          "height": -91,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "workface-1",
+      "domain": "underground/mine",
+      "world": [
+        -52.78747539477551,
+        152.5693592507277,
+        -91
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          12721,
+          8257,
+          3700
+        ],
+        "wireHex": "010100b1314120740e00000100",
+        "back": [
+          -52.790000000000006,
+          152.57,
+          -91
+        ],
+        "maxError": 0.0025246052244938255
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          12721,
+          39657,
+          3700
+        ],
+        "wireHex": "010100b131e99a740e00000100",
+        "back": [
+          -52.790000000000006,
+          152.57,
+          -91
+        ],
+        "maxError": 0.0025246052244938255
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine",
+        "revision": 7,
+        "foot": {
+          "east": -52.78747539477551,
+          "north": 152.5693592507277,
+          "height": -91,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "workface-2",
+      "domain": "underground/mine",
+      "world": [
+        -59.38358820211646,
+        121.25656161409304,
+        -91
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          12062,
+          5126,
+          3700
+        ],
+        "wireHex": "0101001e2f0614740e00000100",
+        "back": [
+          -59.379999999999995,
+          121.25999999999999,
+          -91
+        ],
+        "maxError": 0.003588202116461048
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          12062,
+          36526,
+          3700
+        ],
+        "wireHex": "0101001e2fae8e740e00000100",
+        "back": [
+          -59.379999999999995,
+          121.25999999999999,
+          -91
+        ],
+        "maxError": 0.003588202116461048
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine",
+        "revision": 7,
+        "foot": {
+          "east": -59.38358820211646,
+          "north": 121.25656161409304,
+          "height": -91,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "workface-3",
+      "domain": "underground/mine",
+      "world": [
+        -67.74104587651813,
+        90.31479532287132,
+        -91
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          11226,
+          2031,
+          3700
+        ],
+        "wireHex": "010100da2bef07740e00000100",
+        "back": [
+          -67.74,
+          90.31,
+          -91
+        ],
+        "maxError": 0.004795322871316898
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          11226,
+          33431,
+          3700
+        ],
+        "wireHex": "010100da2b9782740e00000100",
+        "back": [
+          -67.74,
+          90.31,
+          -91
+        ],
+        "maxError": 0.004795322871316898
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine",
+        "revision": 7,
+        "foot": {
+          "east": -67.74104587651813,
+          "north": 90.31479532287132,
+          "height": -91,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "workface-4",
+      "domain": "underground/mine",
+      "world": [
+        -25.542144370999196,
+        198.94933270269135,
+        -91
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          15446,
+          12895,
+          3700
+        ],
+        "wireHex": "010100563c5f32740e00000100",
+        "back": [
+          -25.539999999999992,
+          198.95,
+          -91
+        ],
+        "maxError": 0.0021443709992041704
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          15446,
+          44295,
+          3700
+        ],
+        "wireHex": "010100563c07ad740e00000100",
+        "back": [
+          -25.539999999999992,
+          198.95,
+          -91
+        ],
+        "maxError": 0.0021443709992041704
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine",
+        "revision": 7,
+        "foot": {
+          "east": -25.542144370999196,
+          "north": 198.94933270269135,
+          "height": -91,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "workface-5",
+      "domain": "underground/mine",
+      "world": [
+        -16.378677400901438,
+        251.18218513378037,
+        -91
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          16362,
+          18118,
+          3700
+        ],
+        "wireHex": "010100ea3fc646740e00000100",
+        "back": [
+          -16.379999999999995,
+          251.18,
+          -91
+        ],
+        "maxError": 0.0021851337803582283
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          16362,
+          49518,
+          3700
+        ],
+        "wireHex": "010100ea3f6ec1740e00000100",
+        "back": [
+          -16.379999999999995,
+          251.18,
+          -91
+        ],
+        "maxError": 0.0021851337803582283
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/mine",
+        "revision": 7,
+        "foot": {
+          "east": -16.378677400901438,
+          "north": 251.18218513378037,
+          "height": -91,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "old-forge",
+      "domain": "underground/warrior-city",
+      "world": [
+        467.4238395586863,
+        57.19070443535426,
+        -165
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          14942,
+          4619,
+          1300
+        ],
+        "wireHex": "0101005e3a0b12140500000100",
+        "back": [
+          467.41999999999996,
+          57.19,
+          -165
+        ],
+        "maxError": 0.0038395586863657627
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          14942,
+          4619,
+          1300
+        ],
+        "wireHex": "0101005e3a0b12140500000100",
+        "back": [
+          467.41999999999996,
+          57.19,
+          -165
+        ],
+        "maxError": 0.0038395586863657627
+      },
+      "sameWire": true,
+      "checkpoint": {
+        "domain": "underground/warrior-city",
+        "revision": 7,
+        "foot": {
+          "east": 467.4238395586863,
+          "north": 57.19070443535426,
+          "height": -165,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "old-guardian",
+      "domain": "underground/palace",
+      "world": [
+        739.911526642543,
+        -5.216990504374216,
+        -190
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          12691,
+          2478,
+          1200
+        ],
+        "wireHex": "0101009331ae09b00400000100",
+        "back": [
+          739.91,
+          -5.219999999999999,
+          -190
+        ],
+        "maxError": 0.0030094956257826766
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          12691,
+          28078,
+          1200
+        ],
+        "wireHex": "0101009331ae6db00400000100",
+        "back": [
+          739.91,
+          -5.220000000000027,
+          -190
+        ],
+        "maxError": 0.0030094956258110983
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/palace",
+        "revision": 7,
+        "foot": {
+          "east": 739.911526642543,
+          "north": -5.216990504374216,
+          "height": -190,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    },
+    {
+      "id": "old-navigation",
+      "domain": "underground/palace",
+      "world": [
+        759.2863201802106,
+        -9.298335303916446,
+        -190
+      ],
+      "old": {
+        "admitted": true,
+        "localCm": [
+          14629,
+          2070,
+          1200
+        ],
+        "wireHex": "01010025391608b00400000100",
+        "back": [
+          759.29,
+          -9.3,
+          -190
+        ],
+        "maxError": 0.0036798197893403994
+      },
+      "proposed": {
+        "admitted": true,
+        "localCm": [
+          14629,
+          27670,
+          1200
+        ],
+        "wireHex": "0101002539166cb00400000100",
+        "back": [
+          759.29,
+          -9.300000000000011,
+          -190
+        ],
+        "maxError": 0.0036798197893403994
+      },
+      "sameWire": false,
+      "checkpoint": {
+        "domain": "underground/palace",
+        "revision": 7,
+        "foot": {
+          "east": 759.2863201802106,
+          "north": -9.298335303916446,
+          "height": -190,
+          "yaw": 0
+        }
+      },
+      "persistentUnchanged": true
+    }
+  ],
+  "transitions": [
+    {
+      "from": "underground/mine-2",
+      "to": "underground/link/minus140-to-minus165",
+      "world": [
+        197.31945509523322,
+        109.08127673533107,
+        -140
+      ],
+      "fromWire": {
+        "admitted": true,
+        "localCm": [
+          21732,
+          27408,
+          1500
+        ],
+        "wireHex": "010100e454106bdc0500000100",
+        "back": [
+          197.32,
+          109.07999999999998,
+          -140
+        ],
+        "maxError": 0.001276735331089185
+      },
+      "toWire": {
+        "admitted": true,
+        "localCm": [
+          232,
+          3108,
+          2700
+        ],
+        "wireHex": "010100e800240c8c0a00000100",
+        "back": [
+          197.32,
+          109.08,
+          -140
+        ],
+        "maxError": 0.001276735331074974
+      },
+      "sharedSocket": true,
+      "approved": false,
+      "needs": "original accepted foot and ready/permission handoff"
+    },
+    {
+      "from": "underground/link/minus140-to-minus165",
+      "to": "underground/mine-2",
+      "world": [
+        197.31945509523322,
+        109.08127673533107,
+        -140
+      ],
+      "fromWire": {
+        "admitted": true,
+        "localCm": [
+          232,
+          3108,
+          2700
+        ],
+        "wireHex": "010100e800240c8c0a00000100",
+        "back": [
+          197.32,
+          109.08,
+          -140
+        ],
+        "maxError": 0.001276735331074974
+      },
+      "toWire": {
+        "admitted": true,
+        "localCm": [
+          21732,
+          27408,
+          1500
+        ],
+        "wireHex": "010100e454106bdc0500000100",
+        "back": [
+          197.32,
+          109.07999999999998,
+          -140
+        ],
+        "maxError": 0.001276735331089185
+      },
+      "sharedSocket": true,
+      "approved": false,
+      "needs": "original accepted foot and ready/permission handoff"
+    },
+    {
+      "from": "underground/warrior-city",
+      "to": "underground/link/minus140-to-minus165",
+      "world": [
+        328.4417951986408,
+        81.46005435459075,
+        -165
+      ],
+      "fromWire": {
+        "admitted": true,
+        "localCm": [
+          1044,
+          7046,
+          1300
+        ],
+        "wireHex": "0101001404861b140500000100",
+        "back": [
+          328.44,
+          81.46,
+          -165
+        ],
+        "maxError": 0.0017951986408206722
+      },
+      "toWire": {
+        "admitted": true,
+        "localCm": [
+          13344,
+          346,
+          200
+        ],
+        "wireHex": "01010020345a01c80000000100",
+        "back": [
+          328.44,
+          81.46,
+          -165
+        ],
+        "maxError": 0.0017951986408206722
+      },
+      "sharedSocket": true,
+      "approved": false,
+      "needs": "original accepted foot and ready/permission handoff"
+    },
+    {
+      "from": "underground/link/minus140-to-minus165",
+      "to": "underground/warrior-city",
+      "world": [
+        328.4417951986408,
+        81.46005435459075,
+        -165
+      ],
+      "fromWire": {
+        "admitted": true,
+        "localCm": [
+          13344,
+          346,
+          200
+        ],
+        "wireHex": "01010020345a01c80000000100",
+        "back": [
+          328.44,
+          81.46,
+          -165
+        ],
+        "maxError": 0.0017951986408206722
+      },
+      "toWire": {
+        "admitted": true,
+        "localCm": [
+          1044,
+          7046,
+          1300
+        ],
+        "wireHex": "0101001404861b140500000100",
+        "back": [
+          328.44,
+          81.46,
+          -165
+        ],
+        "maxError": 0.0017951986408206722
+      },
+      "sharedSocket": true,
+      "approved": false,
+      "needs": "original accepted foot and ready/permission handoff"
+    },
+    {
+      "from": "underground/warrior-city",
+      "to": "underground/link/minus165-to-minus190",
+      "world": [
+        502.61923205242107,
+        44.769176863756584,
+        -165
+      ],
+      "fromWire": {
+        "admitted": true,
+        "localCm": [
+          18462,
+          3377,
+          1300
+        ],
+        "wireHex": "0101001e48310d140500000100",
+        "back": [
+          502.62,
+          44.77,
+          -165
+        ],
+        "maxError": 0.0008231362434187872
+      },
+      "toWire": {
+        "admitted": true,
+        "localCm": [
+          162,
+          2777,
+          2500
+        ],
+        "wireHex": "010100a200d90ac40900000100",
+        "back": [
+          502.62,
+          44.769999999999996,
+          -165
+        ],
+        "maxError": 0.0008231362434116818
+      },
+      "sharedSocket": true,
+      "approved": false,
+      "needs": "original accepted foot and ready/permission handoff"
+    },
+    {
+      "from": "underground/link/minus165-to-minus190",
+      "to": "underground/warrior-city",
+      "world": [
+        502.61923205242107,
+        44.769176863756584,
+        -165
+      ],
+      "fromWire": {
+        "admitted": true,
+        "localCm": [
+          162,
+          2777,
+          2500
+        ],
+        "wireHex": "010100a200d90ac40900000100",
+        "back": [
+          502.62,
+          44.769999999999996,
+          -165
+        ],
+        "maxError": 0.0008231362434116818
+      },
+      "toWire": {
+        "admitted": true,
+        "localCm": [
+          18462,
+          3377,
+          1300
+        ],
+        "wireHex": "0101001e48310d140500000100",
+        "back": [
+          502.62,
+          44.77,
+          -165
+        ],
+        "maxError": 0.0008231362434187872
+      },
+      "sharedSocket": true,
+      "approved": false,
+      "needs": "original accepted foot and ready/permission handoff"
+    },
+    {
+      "from": "underground/palace",
+      "to": "underground/link/minus165-to-minus190",
+      "world": [
+        620.042223189801,
+        20.03375383622794,
+        -187.6
+      ],
+      "fromWire": {
+        "admitted": true,
+        "localCm": [
+          704,
+          30603,
+          1440
+        ],
+        "wireHex": "010100c0028b77a00500000100",
+        "back": [
+          620.04,
+          20.029999999999973,
+          -187.6
+        ],
+        "maxError": 0.0037538362279683213
+      },
+      "toWire": {
+        "admitted": true,
+        "localCm": [
+          11904,
+          303,
+          240
+        ],
+        "wireHex": "010100802e2f01f00000000100",
+        "back": [
+          620.04,
+          20.03,
+          -187.6
+        ],
+        "maxError": 0.0037538362279398996
+      },
+      "sharedSocket": true,
+      "approved": false,
+      "needs": "original accepted foot and ready/permission handoff"
+    },
+    {
+      "from": "underground/link/minus165-to-minus190",
+      "to": "underground/palace",
+      "world": [
+        620.042223189801,
+        20.03375383622794,
+        -187.6
+      ],
+      "fromWire": {
+        "admitted": true,
+        "localCm": [
+          11904,
+          303,
+          240
+        ],
+        "wireHex": "010100802e2f01f00000000100",
+        "back": [
+          620.04,
+          20.03,
+          -187.6
+        ],
+        "maxError": 0.0037538362279398996
+      },
+      "toWire": {
+        "admitted": true,
+        "localCm": [
+          704,
+          30603,
+          1440
+        ],
+        "wireHex": "010100c0028b77a00500000100",
+        "back": [
+          620.04,
+          20.029999999999973,
+          -187.6
+        ],
+        "maxError": 0.0037538362279683213
+      },
+      "sharedSocket": true,
+      "approved": false,
+      "needs": "original accepted foot and ready/permission handoff"
+    }
+  ],
+  "deniedCrystalSeams": [
+    {
+      "a": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed",
+      "b": "uw.c.connected.r4-crystal-return-linked",
+      "fromDomain": "underground/mine",
+      "toDomain": "underground/crystal",
+      "authority": "unbound",
+      "transferAllowed": false,
+      "reason": "preserve original crystal gate and original transfer router"
+    },
+    {
+      "a": "uw.c.connected.r4-crystal-return-linked",
+      "b": "uw.c.connected.r4-mine-return-west",
+      "fromDomain": "underground/crystal",
+      "toDomain": "underground/mine",
+      "authority": "unbound",
+      "transferAllowed": false,
+      "reason": "preserve original crystal gate and original transfer router"
+    }
+  ],
+  "protocolPlan": {
+    "status": "proposal only, no new wire implementation",
+    "v1": "old registry origins and old accepted routes only; reject expanded region and no mixed-origin frames",
+    "v2": "negotiate explicit immutable frame revision for both guest session and domain before any snapshot; same 12-byte record only within agreed frame, server decodes to world ENH and encodes separately for each negotiated recipient; absent/mismatched revision reject transfer or reconnect; do not silently use new origin for old bytes",
+    "checkpoint": "durable world ENH/yaw and existing domain/revision/principal/ride/permission unchanged; original old feet and old router preserved",
+    "cutover": "isolated backup/restore of fixture, drain old frames, bind negotiated revision, test both clients and return; rollback disables expanded admissions, return through authorized route to original representable foot before reverting frame, no arbitrary teleport; preserve checkpoint and restore original registry/protocol; refuse rollback while guest trapped in expansion",
+    "permissions": "AABB and encodability never grant membership; both crystal seams remain denied; no production data read/written"
+  }
+}

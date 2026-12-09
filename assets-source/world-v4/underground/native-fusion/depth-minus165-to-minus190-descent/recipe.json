@@ -1,0 +1,1023 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_mine.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "walk",
+      "mat": "stone",
+      "c": [
+        0.0,
+        0.29,
+        -0.233
+      ],
+      "s": [
+        3.4,
+        0.58,
+        0.24
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        -1.86,
+        0.29,
+        1.647
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        1.86,
+        0.29,
+        1.647
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        0,
+        0.29,
+        3.587
+      ],
+      "s": [
+        3.72,
+        0.58,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "stone",
+      "c": [
+        0.0,
+        0.87,
+        -0.346
+      ],
+      "s": [
+        3.4,
+        0.58,
+        0.24
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        -1.86,
+        0.87,
+        1.534
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        1.86,
+        0.87,
+        1.534
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        0,
+        0.87,
+        3.474
+      ],
+      "s": [
+        3.72,
+        0.58,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "stone",
+      "c": [
+        0.0,
+        1.45,
+        -0.459
+      ],
+      "s": [
+        3.4,
+        0.58,
+        0.24
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        -1.86,
+        1.45,
+        1.421
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        1.86,
+        1.45,
+        1.421
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        0,
+        1.45,
+        3.361
+      ],
+      "s": [
+        3.72,
+        0.58,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "stone",
+      "c": [
+        0.0,
+        2.03,
+        -0.572
+      ],
+      "s": [
+        3.4,
+        0.58,
+        0.24
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        -1.86,
+        2.03,
+        1.308
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        1.86,
+        2.03,
+        1.308
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        0,
+        2.03,
+        3.248
+      ],
+      "s": [
+        3.72,
+        0.58,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "stone",
+      "c": [
+        0.0,
+        2.61,
+        -0.685
+      ],
+      "s": [
+        3.4,
+        0.58,
+        0.24
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        -1.86,
+        2.61,
+        1.195
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        1.86,
+        2.61,
+        1.195
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        0,
+        2.61,
+        3.135
+      ],
+      "s": [
+        3.72,
+        0.58,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "stone",
+      "c": [
+        0.0,
+        3.19,
+        -0.798
+      ],
+      "s": [
+        3.4,
+        0.58,
+        0.24
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        -1.86,
+        3.19,
+        1.082
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        1.86,
+        3.19,
+        1.082
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        0,
+        3.19,
+        3.022
+      ],
+      "s": [
+        3.72,
+        0.58,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "stone",
+      "c": [
+        0.0,
+        3.77,
+        -0.911
+      ],
+      "s": [
+        3.4,
+        0.58,
+        0.24
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        -1.86,
+        3.77,
+        0.969
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        1.86,
+        3.77,
+        0.969
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        0,
+        3.77,
+        2.909
+      ],
+      "s": [
+        3.72,
+        0.58,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "stone",
+      "c": [
+        0.0,
+        4.35,
+        -1.024
+      ],
+      "s": [
+        3.4,
+        0.58,
+        0.24
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        -1.86,
+        4.35,
+        0.856
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        1.86,
+        4.35,
+        0.856
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        0,
+        4.35,
+        2.796
+      ],
+      "s": [
+        3.72,
+        0.58,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "stone",
+      "c": [
+        0.0,
+        4.93,
+        -1.137
+      ],
+      "s": [
+        3.4,
+        0.58,
+        0.24
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        -1.86,
+        4.93,
+        0.743
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        1.86,
+        4.93,
+        0.743
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        0,
+        4.93,
+        2.683
+      ],
+      "s": [
+        3.72,
+        0.58,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "stone",
+      "c": [
+        0.0,
+        5.51,
+        -1.25
+      ],
+      "s": [
+        3.4,
+        0.58,
+        0.24
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        -1.86,
+        5.51,
+        0.63
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        1.86,
+        5.51,
+        0.63
+      ],
+      "s": [
+        0.32,
+        0.58,
+        4.08
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walk",
+      "mat": "rock",
+      "c": [
+        0,
+        5.51,
+        2.57
+      ],
+      "s": [
+        3.72,
+        0.58,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [
+    {
+      "region": "walk",
+      "sourceId": "Prop_Mine_Set_Lamp",
+      "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+      "position": [
+        0.0,
+        2.9,
+        -0.678
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.11,
+        1,
+        1.3218390804597702
+      ],
+      "transform": {
+        "position": [
+          0.0,
+          2.9,
+          -0.678
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.11,
+          1.3218390804597702,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          -1.665,
+          2.7700000047683715,
+          -0.7207796351241655
+        ],
+        [
+          1.665,
+          3.0299999952316283,
+          2.7719998613335624
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            -1.554,
+            2.78,
+            -0.678
+          ],
+          [
+            -1.2654000000000003,
+            3.02,
+            2.362229885057471
+          ]
+        ],
+        [
+          [
+            1.2654000000000003,
+            2.78,
+            -0.678
+          ],
+          [
+            1.554,
+            3.02,
+            2.362229885057471
+          ]
+        ],
+        [
+          [
+            -1.665,
+            2.77,
+            2.362229885057471
+          ],
+          [
+            1.665,
+            3.03,
+            2.7720000000000002
+          ]
+        ]
+      ],
+      "tag": "support"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "walk",
+      "bounds": [
+        [
+          -1.7,
+          0,
+          -1.1300000000000001
+        ],
+        [
+          1.7,
+          5.8,
+          3.5
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "in",
+      "b": "walk",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "walk",
+      "b": "out",
+      "point": [
+        0,
+        5.8,
+        -1.1300000000000001
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "in": [
+      0,
+      0.29,
+      -0.113
+    ],
+    "out": [
+      0,
+      5.51,
+      -1.1300000000000001
+    ]
+  },
+  "routes": [
+    {
+      "id": "module-walk",
+      "points": [
+        [
+          0,
+          0.29,
+          -0.113
+        ],
+        [
+          0,
+          0.8699999999999999,
+          -0.226
+        ],
+        [
+          0,
+          1.45,
+          -0.339
+        ],
+        [
+          0,
+          2.03,
+          -0.452
+        ],
+        [
+          0,
+          2.61,
+          -0.5650000000000001
+        ],
+        [
+          0,
+          3.19,
+          -0.678
+        ],
+        [
+          0,
+          3.7699999999999996,
+          -0.791
+        ],
+        [
+          0,
+          4.35,
+          -0.904
+        ],
+        [
+          0,
+          4.93,
+          -1.0170000000000001
+        ],
+        [
+          0,
+          5.51,
+          -1.1300000000000001
+        ],
+        [
+          0,
+          4.93,
+          -1.0170000000000001
+        ],
+        [
+          0,
+          4.35,
+          -0.904
+        ],
+        [
+          0,
+          3.7699999999999996,
+          -0.791
+        ],
+        [
+          0,
+          3.19,
+          -0.678
+        ],
+        [
+          0,
+          2.61,
+          -0.5650000000000001
+        ],
+        [
+          0,
+          2.03,
+          -0.452
+        ],
+        [
+          0,
+          1.45,
+          -0.339
+        ],
+        [
+          0,
+          0.8699999999999999,
+          -0.226
+        ],
+        [
+          0,
+          0.29,
+          -0.113
+        ]
+      ]
+    },
+    {
+      "id": "cross-tread",
+      "points": [
+        [
+          0,
+          0.29,
+          -0.113
+        ],
+        [
+          0.45,
+          0.29,
+          -0.113
+        ],
+        [
+          0,
+          0.29,
+          -0.113
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      1.1,
+      2.9,
+      1.8719999999999999
+    ]
+  ],
+  "extra": {
+    "stepSamples": [
+      [
+        0,
+        0.29,
+        -0.113
+      ],
+      [
+        0,
+        0.8699999999999999,
+        -0.226
+      ],
+      [
+        0,
+        1.45,
+        -0.339
+      ],
+      [
+        0,
+        2.03,
+        -0.452
+      ],
+      [
+        0,
+        2.61,
+        -0.5650000000000001
+      ],
+      [
+        0,
+        3.19,
+        -0.678
+      ],
+      [
+        0,
+        3.7699999999999996,
+        -0.791
+      ],
+      [
+        0,
+        4.35,
+        -0.904
+      ],
+      [
+        0,
+        4.93,
+        -1.0170000000000001
+      ],
+      [
+        0,
+        5.51,
+        -1.1300000000000001
+      ]
+    ],
+    "oldSource": "town-c-r30-deep-layer-contract.ts",
+    "authority": "unplaced; no old ramp replacement",
+    "profile": {
+      "run": 0.58,
+      "rise": 0.113,
+      "count": 10,
+      "length": 5.8
+    }
+  }
+}

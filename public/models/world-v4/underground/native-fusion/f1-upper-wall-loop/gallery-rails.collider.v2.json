@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.f1-upper-wall-loop.shell.gallery-rails",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        6.5,
+        3.0,
+        -16.0
+      ],
+      "max": [
+        6.7,
+        4.1,
+        -7.5
+      ]
+    },
+    {
+      "min": [
+        23.3,
+        3.0,
+        -16.0
+      ],
+      "max": [
+        23.5,
+        4.1,
+        -7.5
+      ]
+    },
+    {
+      "min": [
+        8.9,
+        3.0,
+        -16.0
+      ],
+      "max": [
+        9.1,
+        4.1,
+        -10.1
+      ]
+    },
+    {
+      "min": [
+        20.9,
+        3.0,
+        -16.0
+      ],
+      "max": [
+        21.1,
+        4.1,
+        -10.1
+      ]
+    },
+    {
+      "min": [
+        6.7,
+        3.0,
+        -7.7
+      ],
+      "max": [
+        23.3,
+        4.1,
+        -7.5
+      ]
+    },
+    {
+      "min": [
+        9.1,
+        3.0,
+        -10.1
+      ],
+      "max": [
+        20.9,
+        4.1,
+        -9.9
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

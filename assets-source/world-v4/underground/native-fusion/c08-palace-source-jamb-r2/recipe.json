@@ -1,0 +1,285 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_dwarf.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        0.24,
+        -1.85,
+        8.0
+      ],
+      "s": [
+        0.48,
+        0.3,
+        16.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "palace-masonry/3535"
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        0.24,
+        -1.35,
+        9.75
+      ],
+      "s": [
+        0.48,
+        0.7,
+        12.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "palace-masonry/3535"
+    },
+    {
+      "region": "relief-remnants",
+      "mat": "stone",
+      "c": [
+        0.035,
+        -1.85,
+        1.13
+      ],
+      "s": [
+        0.09,
+        0.3,
+        0.16
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": "palace-masonry/3536"
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        0.24,
+        -0.5,
+        9.75
+      ],
+      "s": [
+        0.48,
+        1.0,
+        12.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "palace-masonry/3601"
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        0.24,
+        0.5,
+        9.75
+      ],
+      "s": [
+        0.48,
+        1.0,
+        12.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "palace-masonry/3667"
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        0.24,
+        1.85,
+        8.0
+      ],
+      "s": [
+        0.48,
+        0.3,
+        16.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "palace-masonry/3733"
+    },
+    {
+      "region": "jambs",
+      "mat": "rock",
+      "c": [
+        0.24,
+        1.35,
+        9.75
+      ],
+      "s": [
+        0.48,
+        0.7,
+        12.5
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": "palace-masonry/3733"
+    },
+    {
+      "region": "relief-remnants",
+      "mat": "stone",
+      "c": [
+        0.035,
+        1.85,
+        1.13
+      ],
+      "s": [
+        0.09,
+        0.3,
+        0.16
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": "palace-masonry/3734"
+    },
+    {
+      "region": "relief-remnants",
+      "mat": "rock",
+      "c": [
+        -0.48,
+        -1.88,
+        1.8
+      ],
+      "s": [
+        0.18,
+        0.36,
+        0.31
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": "u11-blue/1474"
+    },
+    {
+      "region": "relief-remnants",
+      "mat": "rock",
+      "c": [
+        -0.48,
+        -1.88,
+        2.82
+      ],
+      "s": [
+        0.18,
+        0.36,
+        0.31
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": "u11-blue/1475"
+    },
+    {
+      "region": "relief-remnants",
+      "mat": "rock",
+      "c": [
+        -0.48,
+        1.955,
+        1.8
+      ],
+      "s": [
+        0.18,
+        0.51,
+        0.31
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": "u11-blue/1504"
+    },
+    {
+      "region": "relief-remnants",
+      "mat": "rock",
+      "c": [
+        -0.48,
+        1.955,
+        2.82
+      ],
+      "s": [
+        0.18,
+        0.51,
+        0.31
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": "u11-blue/1505"
+    },
+    {
+      "region": "relief-remnants",
+      "mat": "gold",
+      "c": [
+        -0.48,
+        -1.88,
+        0.78
+      ],
+      "s": [
+        0.18,
+        0.36,
+        0.31
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": "u11-gold/463"
+    },
+    {
+      "region": "relief-remnants",
+      "mat": "gold",
+      "c": [
+        -0.48,
+        1.955,
+        0.78
+      ],
+      "s": [
+        0.18,
+        0.51,
+        0.31
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": "u11-gold/478"
+    }
+  ],
+  "native": [],
+  "rooms": [],
+  "portals": [],
+  "anchors": {},
+  "routes": [],
+  "lamps": [],
+  "extra": {
+    "authority": "unbound",
+    "oldSourceReplacement": true,
+    "oldSourceIds": [
+      "palace-masonry/3535",
+      "palace-masonry/3536",
+      "palace-masonry/3601",
+      "palace-masonry/3602",
+      "palace-masonry/3667",
+      "palace-masonry/3668",
+      "palace-masonry/3733",
+      "palace-masonry/3734",
+      "u11-blue/1474",
+      "u11-blue/1475",
+      "u11-blue/1480",
+      "u11-blue/1481",
+      "u11-blue/1486",
+      "u11-blue/1487",
+      "u11-blue/1492",
+      "u11-blue/1493",
+      "u11-blue/1498",
+      "u11-blue/1499",
+      "u11-blue/1504",
+      "u11-blue/1505",
+      "u11-gold/463",
+      "u11-gold/466",
+      "u11-gold/469",
+      "u11-gold/472",
+      "u11-gold/475",
+      "u11-gold/478"
+    ],
+    "sourceSha256": "3f8e74a14c563c26e921762e227c0c90ef8611eff227407b059891cdf0f1ad7d"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 0,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 0,
+    "byType": {},
+    "failed": 0
+  },
+  "regions": {
+    "closure": [
+      "uw.c.native-fusion.f1-mine-apron-cap.shell.closure.i00"
+    ],
+    "foundation": [
+      "uw.c.native-fusion.f1-mine-apron-cap.shell.foundation.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "closure",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/closure-lod0-8293d7917167.glb",
+          "file": "closure-lod0-8293d7917167.glb",
+          "sha256": "8293d79171676b6fa3ea8828dcf93fc663ceeac8a258dd54df9c81d23d3d0c7f",
+          "triangles": 36,
+          "materials": 2,
+          "bytes": 6668
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/closure-lod0-8293d7917167.glb",
+          "file": "closure-lod0-8293d7917167.glb",
+          "sha256": "8293d79171676b6fa3ea8828dcf93fc663ceeac8a258dd54df9c81d23d3d0c7f",
+          "triangles": 36,
+          "materials": 2,
+          "bytes": 6668
+        }
+      ]
+    },
+    {
+      "region": "foundation",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/foundation-lod0-75fcda0e295d.glb",
+          "file": "foundation-lod0-75fcda0e295d.glb",
+          "sha256": "75fcda0e295df2b08f60e9dc18daff6c7a4c1f6e2e6beda2133fb8dd2a4c53f8",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3240
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/f1-mine-apron-cap/foundation-lod0-75fcda0e295d.glb",
+          "file": "foundation-lod0-75fcda0e295d.glb",
+          "sha256": "75fcda0e295df2b08f60e9dc18daff6c7a4c1f6e2e6beda2133fb8dd2a4c53f8",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3240
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 0,
+  "nativeInstances": 0,
+  "nativeInstanceTriangles": 0,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

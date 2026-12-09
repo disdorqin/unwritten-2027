@@ -1,0 +1,27 @@
+{
+  "kind": "actual-sliding-plate",
+  "localSupportPolygonENH": [
+    [
+      0,
+      -0.58,
+      0
+    ],
+    [
+      0.88,
+      -0.58,
+      0
+    ],
+    [
+      0.88,
+      0.58,
+      0
+    ],
+    [
+      0,
+      0.58,
+      0
+    ]
+  ],
+  "heightLocal": 0,
+  "width": 1.16
+}

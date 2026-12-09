@@ -1,0 +1,663 @@
+{
+  "uw.sky.civic-r3.crystal-court": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/crystal-court-lod0.glb",
+      "sha256": "eb8fb077f516b904c10f2a201d51862dc14c504994819713d11d2b2eb04f8948",
+      "bytes": 145972,
+      "triangles": 1044,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -22.0,
+          -18.0,
+          0.0
+        ],
+        "max": [
+          22.0,
+          18.0,
+          2.25
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/crystal-court-lod1.glb",
+      "sha256": "b0b9504bd9b6f7f42ba56df13075af62fedcd2aed7f29abaef19848f55bc1635",
+      "bytes": 44744,
+      "triangles": 804,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -22.0,
+          -18.0,
+          0.0
+        ],
+        "max": [
+          22.0,
+          18.0,
+          2.25
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.court-approach": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/court-approach-lod0.glb",
+      "sha256": "169c30d7e114af43e603ce421902a27b66d7353e0ac5ed0e71999fb2048217ef",
+      "bytes": 1172,
+      "triangles": 12,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -2.0,
+          -10.0,
+          0.0
+        ],
+        "max": [
+          2.0,
+          10.0,
+          0.012
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.repair-hangar": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/repair-hangar-lod0.glb",
+      "sha256": "3f5f5153c451660f3dbaac34a15f66003434eb798171d35779774d172b4b692a",
+      "bytes": 127640,
+      "triangles": 896,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -13.5,
+          -12.5,
+          0.0
+        ],
+        "max": [
+          13.5,
+          12.5,
+          8.239061772104725
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/repair-hangar-lod1.glb",
+      "sha256": "7dea9e7aa1885d869ab60efd7c5cc17c65a476db9af923bad435907b166b128e",
+      "bytes": 27856,
+      "triangles": 704,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -13.5,
+          -12.5,
+          0.0
+        ],
+        "max": [
+          13.5,
+          12.5,
+          8.239061772104725
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.cloud-watchtower": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/cloud-watchtower-lod0.glb",
+      "sha256": "416a5756e4148eefe643693484e36990f401d2b6d99bb5c5a0e90c2d861a17d2",
+      "bytes": 102644,
+      "triangles": 700,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -6.3,
+          -12.84110810810811,
+          0.0
+        ],
+        "max": [
+          6.3,
+          6.3,
+          10.1
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/cloud-watchtower-lod1.glb",
+      "sha256": "545fe78c19fa678d108b4634fe5f517ee22a10b0a5acfe1e276e62b87ce4bae0",
+      "bytes": 21384,
+      "triangles": 532,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -6.3,
+          -12.84110810810811,
+          0.0
+        ],
+        "max": [
+          6.3,
+          6.3,
+          10.1
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.academy-entry-court": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/academy-entry-court-lod0.glb",
+      "sha256": "a6b9397cd3ea76a6eacf8dfe0c3f1de84289e5c40f772272e4b6f5dc2a58e0cb",
+      "bytes": 14996,
+      "triangles": 84,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -3.7,
+          -3.3,
+          0.0
+        ],
+        "max": [
+          3.7,
+          3.3,
+          0.56
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/academy-entry-court-lod1.glb",
+      "sha256": "1862bcfd09e8f1bff927e2ecbdebf7b67903d202b1d38dae53ff19612b974a4b",
+      "bytes": 5048,
+      "triangles": 84,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -3.7,
+          -3.3,
+          0.0
+        ],
+        "max": [
+          3.7,
+          3.3,
+          0.56
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r4-runway-furniture": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r4-runway-furniture-lod0.glb",
+      "sha256": "9c6d977e9b0b9a00f2f70663337af2e650b9750aee31cdd9d8a58a0e5ae672c8",
+      "bytes": 14288,
+      "triangles": 536,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -7.35,
+          -41.0,
+          0.0
+        ],
+        "max": [
+          7.35,
+          41.0,
+          0.325
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r4-runway-furniture-lod1.glb",
+      "sha256": "2bc37914888aa1494ada51a5f54e71efe7531f3cd53c99ad915faf268b92298d",
+      "bytes": 8844,
+      "triangles": 296,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -7.35,
+          -41.0,
+          0.0
+        ],
+        "max": [
+          7.35,
+          41.0,
+          0.325
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r4-taxi-guide": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r4-taxi-guide-lod0.glb",
+      "sha256": "da395ab285fb2d634e6126ceb18d6c95d642685f148573a2e26d704a87f20b80",
+      "bytes": 1312,
+      "triangles": 8,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.11,
+          0.0,
+          0.012
+        ],
+        "max": [
+          51.11,
+          18.11,
+          0.012
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r4-taxi-guide-lod1.glb",
+      "sha256": "da395ab285fb2d634e6126ceb18d6c95d642685f148573a2e26d704a87f20b80",
+      "bytes": 1312,
+      "triangles": 8,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.11,
+          0.0,
+          0.012
+        ],
+        "max": [
+          51.11,
+          18.11,
+          0.012
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r4-apron-service": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r4-apron-service-lod0.glb",
+      "sha256": "d96b96258e13dbaf60e1ae2d86b07341ef1df7c4de101a4d98d3ff05c73a6129",
+      "bytes": 25612,
+      "triangles": 156,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -3.1,
+          -2.9,
+          0.0
+        ],
+        "max": [
+          3.1,
+          2.9,
+          3.86
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r4-apron-service-lod1.glb",
+      "sha256": "346e8e0b18f98b07c6bcff6e18fe3f8919ae3fa304f3960c1464a9e93ac871cc",
+      "bytes": 5916,
+      "triangles": 108,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -3.1,
+          -2.9,
+          0.0
+        ],
+        "max": [
+          3.1,
+          2.9,
+          3.86
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r5-street-lantern": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-street-lantern-lod0.glb",
+      "sha256": "a635ccd247d7c5ea09096474cb0a397bfd33f621eeab52fbbe601c69630debe3",
+      "bytes": 24732,
+      "triangles": 148,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.37,
+          -0.37,
+          0.0
+        ],
+        "max": [
+          0.37,
+          0.37,
+          3.08
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-street-lantern-lod1.glb",
+      "sha256": "92b502bebc1e2cefb7517981f71eec444a89ad60887d79224929187a764a34fa",
+      "bytes": 6832,
+      "triangles": 124,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.37,
+          -0.37,
+          0.0
+        ],
+        "max": [
+          0.37,
+          0.37,
+          3.08
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r5-hangar-roof-ribs": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-hangar-roof-ribs-lod0.glb",
+      "sha256": "12880b0aada023fade879b078a1aa4c0f5549cc467be4c53c902760c39e77126",
+      "bytes": 66444,
+      "triangles": 468,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -13.566686541469908,
+          -12.520929294183375,
+          5.921083555776274
+        ],
+        "max": [
+          13.566686541469908,
+          12.520929294183375,
+          8.41
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-hangar-roof-ribs-lod1.glb",
+      "sha256": "3089cb7339bd6dd3c60e2c82cae73431802e64b19977e4c9ad1077f34caf6689",
+      "bytes": 10256,
+      "triangles": 228,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -13.566686541469908,
+          -12.520929294183375,
+          5.921083555776274
+        ],
+        "max": [
+          13.566686541469908,
+          12.520929294183375,
+          8.41
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r5-clock-face": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-clock-face-lod0.glb",
+      "sha256": "af7ec3f0fe1c6d37e63c1c5d599b0fe6808b151b513c3d837591593cebd79e19",
+      "bytes": 63512,
+      "triangles": 424,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.94,
+          -6.4225,
+          7.3100000000000005
+        ],
+        "max": [
+          0.94,
+          -6.105,
+          9.19
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-clock-face-lod1.glb",
+      "sha256": "37972e2355dd572990dfbcaa83820fa74c224d42a0763d710f29f33b7d725430",
+      "bytes": 7660,
+      "triangles": 168,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.94,
+          -6.4225,
+          7.3100000000000005
+        ],
+        "max": [
+          0.94,
+          -6.105,
+          9.19
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r5-rock-root-bundle": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-rock-root-bundle-lod0.glb",
+      "sha256": "40dc941bb66825b2eec1be69f5ac4808762a1a00778d4b992613361ae93876d1",
+      "bytes": 45052,
+      "triangles": 300,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -6.82801446496402,
+          -3.056,
+          -25.0
+        ],
+        "max": [
+          6.3999999999999995,
+          1.26,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-rock-root-bundle-lod1.glb",
+      "sha256": "3519f9e058c5abfe1e777c5bdcd5d9d81c9a7dec8d3b6b3e015c486ce932ec54",
+      "bytes": 10880,
+      "triangles": 126,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -6.82801446496402,
+          -3.0532591649125287,
+          -25.0
+        ],
+        "max": [
+          1.8,
+          1.1983312105318935,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r5-cloudfall": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-cloudfall-lod0.glb",
+      "sha256": "eb38379047761af8a106974d15445b95357d1121ef2e5dac345ddb8efc9f8249",
+      "bytes": 3164,
+      "triangles": 40,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -3.4000000000000004,
+          -6.0,
+          -35.0
+        ],
+        "max": [
+          3.4000000000000004,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-cloudfall-lod1.glb",
+      "sha256": "cd9df9afbbed8eba846315a5ce6bdaddeaa3437ea8c25942e41a15986e496477",
+      "bytes": 2108,
+      "triangles": 16,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -3.4000000000000004,
+          -6.0,
+          -35.0
+        ],
+        "max": [
+          0.09999999999999987,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r5-close-ring-pavers": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-close-ring-pavers-lod0.glb",
+      "sha256": "ba2091cc6629e0be12a2a6f5b376eb8a8714d5d680dcb88cce7b615048a0249e",
+      "bytes": 9580,
+      "triangles": 196,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -4.94,
+          0.008
+        ],
+        "max": [
+          24.0,
+          4.94,
+          0.008
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-close-ring-pavers-lod1.glb",
+      "sha256": "9ad6a787c1ccd8469863f8a7a26c3f6dd21f6d5fa3382b88bf41e22885d7804f",
+      "bytes": 2180,
+      "triangles": 28,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -4.94,
+          0.008
+        ],
+        "max": [
+          24.0,
+          4.94,
+          0.008
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r5-close-bridge-gateway": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-close-bridge-gateway-lod0.glb",
+      "sha256": "76616a3e7bc2e24d04a256ebf864e62c8b8ead58a06bf8c18ca3f1c382b01dd9",
+      "bytes": 9028,
+      "triangles": 352,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -4.45,
+          -1.02,
+          0.0
+        ],
+        "max": [
+          4.45,
+          1.02,
+          5.38
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-close-bridge-gateway-lod1.glb",
+      "sha256": "39a29eef78cfbfffc71f2b31d07a2ed5b0afd71e6f581c3dde361a9e1732afd1",
+      "bytes": 4676,
+      "triangles": 160,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -4.45,
+          -1.02,
+          0.0
+        ],
+        "max": [
+          4.45,
+          1.02,
+          5.38
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r5-func-nursery": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-func-nursery-lod0.glb",
+      "sha256": "0fd8001cb4ff2f98c99946456b448b5320b7dd2633be0baa835f031a148411db",
+      "bytes": 28440,
+      "triangles": 1212,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -5.05,
+          -3.62,
+          0.0
+        ],
+        "max": [
+          5.05,
+          3.62,
+          3.325
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-func-nursery-lod1.glb",
+      "sha256": "98cc4dd982e147e21c20a3d1aa6de2187612192efb0c0e5951e4e906fd807978",
+      "bytes": 9396,
+      "triangles": 372,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -5.05,
+          -3.62,
+          0.0
+        ],
+        "max": [
+          5.05,
+          3.62,
+          3.325
+        ]
+      }
+    }
+  ],
+  "uw.sky.civic-r3.r5-func-yard": [
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-func-yard-lod0.glb",
+      "sha256": "c96c3ef91433d40a7ee32010b8dcee9a25563c5901d279dbcadce7f640c10f5b",
+      "bytes": 9028,
+      "triangles": 352,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -4.67,
+          -3.95,
+          0.0
+        ],
+        "max": [
+          4.67,
+          3.95,
+          4.8
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/civic-r3/r5-func-yard-lod1.glb",
+      "sha256": "a357fce7f59b108dd233deaa23e636f5e893c87435c8ff733b32733890ec130d",
+      "bytes": 6852,
+      "triangles": 256,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -4.67,
+          -3.95,
+          0.0
+        ],
+        "max": [
+          4.67,
+          3.95,
+          4.8
+        ]
+      }
+    }
+  ]
+}

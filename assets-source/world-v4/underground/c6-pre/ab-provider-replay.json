@@ -1,0 +1,185 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "3a6cb13298a1783c75a0ff8ee4f727d5c9f3d1d0",
+  "sources": [
+    {
+      "path": "src/client/engine/physics/support.ts",
+      "sha256": "4123fc6edc9f5e62f2aed44f1b4dab2129da879d14bb05fd496601ef7c4cd065"
+    },
+    {
+      "path": "src/client/engine/player/walk-sim.ts",
+      "sha256": "38affe1c1c85dfb05100be94224e3547b02dbbc369586c310d04240e383fddc7"
+    }
+  ],
+  "links": [
+    {
+      "id": "minus140-to-minus165",
+      "sourceTriangleCount": 134,
+      "rawMeshSamples": {
+        "pass": 1611,
+        "miss": 0,
+        "misses": [],
+        "maxError": 0.000001396986846202708,
+        "maxNormalError": 0.0000010584356727777655
+      },
+      "exactPlaneSamples": {
+        "pass": 1611,
+        "miss": []
+      },
+      "downhill": {
+        "pass": true,
+        "frames": 1068,
+        "pose": {
+          "east": 328.19716396709197,
+          "north": 81.51158648590078,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "blockedFrames": 0
+      },
+      "uphill": {
+        "pass": true,
+        "frames": 1068,
+        "pose": {
+          "east": 197.5640863267821,
+          "north": 109.02974460402105,
+          "height": -140,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "blockedFrames": 0
+      },
+      "closedGate": {
+        "pass": false,
+        "frames": 1077,
+        "pose": {
+          "east": 262.3913626838709,
+          "north": 95.37372980757512,
+          "height": -152.35303833763948,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "blockedFrames": 547
+      },
+      "wrongDomainRejected": true,
+      "unloadRejected": true,
+      "unloadedWalk": {
+        "pass": false,
+        "frames": 1077,
+        "pose": {
+          "east": 197.56408632676943,
+          "north": 109.02974460402372,
+          "height": -3677.6488888889075,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": false
+        },
+        "blockedFrames": 1077
+      },
+      "limitations": "centerline only. Original rib/lantern/roof clearance remains source contract; provider is not capsule or transfer authority. Gate is explicit diagnostic closure not production state."
+    },
+    {
+      "id": "minus165-to-minus190",
+      "sourceTriangleCount": 120,
+      "rawMeshSamples": {
+        "pass": 1440,
+        "miss": 3,
+        "misses": [
+          {
+            "along": 120,
+            "lateral": -1,
+            "point": [
+              619.8360946645716,
+              19.05522891008311,
+              -187.6
+            ]
+          },
+          {
+            "along": 120,
+            "lateral": 0,
+            "point": [
+              620.042223189801,
+              20.03375383622794,
+              -187.6
+            ]
+          },
+          {
+            "along": 120,
+            "lateral": 1,
+            "point": [
+              620.2483517150304,
+              21.012278762372773,
+              -187.6
+            ]
+          }
+        ],
+        "maxError": 0.0000014462078752330854,
+        "maxNormalError": 9.049005225573653e-7
+      },
+      "exactPlaneSamples": {
+        "pass": 1443,
+        "miss": []
+      },
+      "downhill": {
+        "pass": true,
+        "frames": 956,
+        "pose": {
+          "east": 619.7975919582534,
+          "north": 20.085285967537683,
+          "height": -187.60000038146973,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "blockedFrames": 0
+      },
+      "uphill": {
+        "pass": true,
+        "frames": 956,
+        "pose": {
+          "east": 502.8638632839687,
+          "north": 44.71764473244683,
+          "height": -165,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "blockedFrames": 0
+      },
+      "closedGate": {
+        "pass": false,
+        "frames": 964,
+        "pose": {
+          "east": 560.8414651580442,
+          "north": 32.50452961260628,
+          "height": -176.15111288139155,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        },
+        "blockedFrames": 490
+      },
+      "wrongDomainRejected": true,
+      "unloadRejected": true,
+      "unloadedWalk": {
+        "pass": false,
+        "frames": 964,
+        "pose": {
+          "east": 502.8638632839573,
+          "north": 44.71764473244923,
+          "height": -2998.62750000001,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": false
+        },
+        "blockedFrames": 964
+      },
+      "limitations": "centerline only. Original rib/lantern/roof clearance remains source contract; provider is not capsule or transfer authority. Gate is explicit diagnostic closure not production state."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.f1-station-rear-cap.shell.closure",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -1.7,
+        0.0,
+        -0.32
+      ],
+      "max": [
+        1.7,
+        3.5,
+        -0.0
+      ]
+    },
+    {
+      "min": [
+        -1.236,
+        0.075,
+        -0.35
+      ],
+      "max": [
+        -1.076,
+        3.425,
+        0.03
+      ]
+    },
+    {
+      "min": [
+        1.076,
+        0.075,
+        -0.35
+      ],
+      "max": [
+        1.236,
+        3.425,
+        0.03
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

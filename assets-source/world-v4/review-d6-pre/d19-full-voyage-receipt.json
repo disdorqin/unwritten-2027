@@ -1,0 +1,90 @@
+{
+  "rows": [
+    {
+      "site": "candidate-x01",
+      "hostTick": 0,
+      "outTicks": 78597,
+      "returnTicks": 52060,
+      "totalTicks": 130657,
+      "simSeconds": 6532.85,
+      "remainingFuel": 108.07106381814323,
+      "segmentChecks": 2717,
+      "walkSteps": 8,
+      "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+      "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102"
+    },
+    {
+      "site": "candidate-x02",
+      "hostTick": 0,
+      "outTicks": 81100,
+      "returnTicks": 56355,
+      "totalTicks": 137455,
+      "simSeconds": 6872.75,
+      "remainingFuel": 105.91997033722934,
+      "segmentChecks": 2758,
+      "walkSteps": 8,
+      "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+      "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5"
+    },
+    {
+      "site": "candidate-x03",
+      "hostTick": 0,
+      "outTicks": 76203,
+      "returnTicks": 74233,
+      "totalTicks": 150436,
+      "simSeconds": 7521.8,
+      "remainingFuel": 105.34899291909734,
+      "segmentChecks": 2006,
+      "walkSteps": 8,
+      "sourceDigest": "e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03",
+      "meshHash": "66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd"
+    },
+    {
+      "site": "candidate-x04",
+      "hostTick": 0,
+      "outTicks": 78747,
+      "returnTicks": 72497,
+      "totalTicks": 151244,
+      "simSeconds": 7562.200000000001,
+      "remainingFuel": 104.65118753794927,
+      "segmentChecks": 1996,
+      "walkSteps": 8,
+      "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+      "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a"
+    },
+    {
+      "site": "candidate-x05",
+      "hostTick": 0,
+      "outTicks": 104269,
+      "returnTicks": 74886,
+      "totalTicks": 179155,
+      "simSeconds": 8957.75,
+      "remainingFuel": 106.30186373448782,
+      "segmentChecks": 1811,
+      "walkSteps": 8,
+      "sourceDigest": "f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b",
+      "meshHash": "242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561"
+    },
+    {
+      "site": "candidate-x06",
+      "hostTick": 0,
+      "outTicks": 106773,
+      "returnTicks": 78559,
+      "totalTicks": 185332,
+      "simSeconds": 9266.6,
+      "remainingFuel": 105.57797200495112,
+      "segmentChecks": 1828,
+      "walkSteps": 8,
+      "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+      "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e"
+    }
+  ],
+  "segmentChecks": 13116,
+  "rejections": 0,
+  "uniqueGeometryResources": 465,
+  "sharedGraph": true,
+  "pointOnly": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "independent dock roundtrip trials on one graph, each starts tick 0; local geometry verified near-body corridors; global relief envelope is assumed candidate and hull/actual host unverified"
+}

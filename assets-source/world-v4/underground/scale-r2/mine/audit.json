@@ -1,0 +1,507 @@
+{
+  "candidateOnly": true,
+  "newCells": 9,
+  "newChunks": 10,
+  "seams": [
+    {
+      "a": "r2-mine-repair-0-0",
+      "b": "r2-mine-iron-1-0",
+      "point": [
+        -96.0,
+        -37.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -97.3,
+          -37.5,
+          0
+        ],
+        [
+          -94.7,
+          -37.5,
+          0
+        ],
+        [
+          -97.3,
+          -37.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-repair-0-0",
+      "b": "r2-mine-warehouse-0-1",
+      "point": [
+        -120.0,
+        -13.5,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          -120.0,
+          -14.8,
+          0
+        ],
+        [
+          -120.0,
+          -12.2,
+          0
+        ],
+        [
+          -120.0,
+          -14.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-warehouse-0-1",
+      "b": "r2-mine-gold-1-1",
+      "point": [
+        -96.0,
+        10.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -97.3,
+          10.5,
+          0
+        ],
+        [
+          -94.7,
+          10.5,
+          0
+        ],
+        [
+          -97.3,
+          10.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-warehouse-0-1",
+      "b": "r2-mine-deep-stope-0-2",
+      "point": [
+        -120.0,
+        34.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -120.0,
+          33.2,
+          0
+        ],
+        [
+          -120.0,
+          35.8,
+          0
+        ],
+        [
+          -120.0,
+          33.2,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-deep-stope-0-2",
+      "b": "r2-mine-geology-1-2",
+      "point": [
+        -96.0,
+        58.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -97.3,
+          58.5,
+          0
+        ],
+        [
+          -94.7,
+          58.5,
+          0
+        ],
+        [
+          -97.3,
+          58.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-iron-1-0",
+      "b": "r2-mine-rest-2-0",
+      "point": [
+        -48.0,
+        -37.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -49.3,
+          -37.5,
+          0
+        ],
+        [
+          -46.7,
+          -37.5,
+          0
+        ],
+        [
+          -49.3,
+          -37.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-iron-1-0",
+      "b": "r2-mine-gold-1-1",
+      "point": [
+        -72.0,
+        -13.5,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          -72.0,
+          -14.8,
+          0
+        ],
+        [
+          -72.0,
+          -12.2,
+          0
+        ],
+        [
+          -72.0,
+          -14.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-gold-1-1",
+      "b": "r2-mine-sorting-2-1",
+      "point": [
+        -48.0,
+        10.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -49.3,
+          10.5,
+          0
+        ],
+        [
+          -46.7,
+          10.5,
+          0
+        ],
+        [
+          -49.3,
+          10.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-gold-1-1",
+      "b": "r2-mine-geology-1-2",
+      "point": [
+        -72.0,
+        34.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -72.0,
+          33.2,
+          0
+        ],
+        [
+          -72.0,
+          35.8,
+          0
+        ],
+        [
+          -72.0,
+          33.2,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-geology-1-2",
+      "b": "r2-mine-crystal-2-2",
+      "point": [
+        -48.0,
+        58.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -49.3,
+          58.5,
+          0
+        ],
+        [
+          -46.7,
+          58.5,
+          0
+        ],
+        [
+          -49.3,
+          58.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-rest-2-0",
+      "b": "r2-mine-sorting-2-1",
+      "point": [
+        -24.0,
+        -13.5,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          -24.0,
+          -14.8,
+          0
+        ],
+        [
+          -24.0,
+          -12.2,
+          0
+        ],
+        [
+          -24.0,
+          -14.8,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-sorting-2-1",
+      "b": "r2-mine-crystal-2-2",
+      "point": [
+        -24.0,
+        34.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -24.0,
+          33.2,
+          0
+        ],
+        [
+          -24.0,
+          35.8,
+          0
+        ],
+        [
+          -24.0,
+          33.2,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-sorting-2-1",
+      "b": "mine-m1",
+      "point": [
+        0,
+        10.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -1.3,
+          10.5,
+          0
+        ],
+        [
+          1.3,
+          10.5,
+          0
+        ],
+        [
+          -1.3,
+          10.5,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r2-mine-crystal-2-2",
+      "b": "crystal-hall",
+      "point": [
+        0,
+        58.5,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          -1.3,
+          58.5,
+          0
+        ],
+        [
+          1.3,
+          58.5,
+          0
+        ],
+        [
+          -1.3,
+          58.5,
+          0
+        ]
+      ]
+    }
+  ],
+  "bounds": {
+    "min": [
+      -144.2325,
+      -61.7325,
+      -5.0
+    ],
+    "max": [
+      97.16,
+      82.7325,
+      8.4
+    ]
+  },
+  "totalCost": {
+    "uniqueResources": 308,
+    "uniqueBytes": 10521006,
+    "instances": 1308,
+    "triangleInstances": 304120,
+    "primitiveInstances": 2860
+  },
+  "cellCosts": [
+    {
+      "pack": "r2-mine-repair-0-0",
+      "uniqueResources": 44,
+      "uniqueBytes": 4403857,
+      "instances": 97,
+      "triangleInstances": 25168,
+      "primitiveInstances": 241
+    },
+    {
+      "pack": "r2-mine-warehouse-0-1",
+      "uniqueResources": 44,
+      "uniqueBytes": 4390370,
+      "instances": 112,
+      "triangleInstances": 24074,
+      "primitiveInstances": 258
+    },
+    {
+      "pack": "r2-mine-deep-stope-0-2",
+      "uniqueResources": 42,
+      "uniqueBytes": 4373408,
+      "instances": 95,
+      "triangleInstances": 24416,
+      "primitiveInstances": 186
+    },
+    {
+      "pack": "r2-mine-iron-1-0",
+      "uniqueResources": 42,
+      "uniqueBytes": 4387256,
+      "instances": 111,
+      "triangleInstances": 26106,
+      "primitiveInstances": 221
+    },
+    {
+      "pack": "r2-mine-gold-1-1",
+      "uniqueResources": 42,
+      "uniqueBytes": 4392219,
+      "instances": 126,
+      "triangleInstances": 28446,
+      "primitiveInstances": 260
+    },
+    {
+      "pack": "r2-mine-geology-1-2",
+      "uniqueResources": 40,
+      "uniqueBytes": 4243166,
+      "instances": 110,
+      "triangleInstances": 19434,
+      "primitiveInstances": 219
+    },
+    {
+      "pack": "r2-mine-rest-2-0",
+      "uniqueResources": 40,
+      "uniqueBytes": 4250971,
+      "instances": 84,
+      "triangleInstances": 15128,
+      "primitiveInstances": 166
+    },
+    {
+      "pack": "r2-mine-sorting-2-1",
+      "uniqueResources": 44,
+      "uniqueBytes": 4424773,
+      "instances": 127,
+      "triangleInstances": 28334,
+      "primitiveInstances": 305
+    },
+    {
+      "pack": "r2-mine-crystal-2-2",
+      "uniqueResources": 40,
+      "uniqueBytes": 4243166,
+      "instances": 110,
+      "triangleInstances": 19434,
+      "primitiveInstances": 219
+    }
+  ],
+  "scope": "real local per-cell routes and actual two-mesh seams; not runtime or full-world walk"
+}

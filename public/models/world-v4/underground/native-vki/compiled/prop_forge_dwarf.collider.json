@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-vki.prop-forge-dwarf",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.8528606295585632,
+        0.0,
+        -0.550000011920929
+      ],
+      "max": [
+        0.8528606295585632,
+        2.5999999046325684,
+        0.44999998807907104
+      ]
+    }
+  ]
+}

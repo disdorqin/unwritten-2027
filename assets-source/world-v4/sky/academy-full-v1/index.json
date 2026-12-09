@@ -1,0 +1,76 @@
+[
+  {
+    "id": "academy-shell",
+    "sourceObject": "BuildingB-sides.003",
+    "nodeGroup": "GenerateChurchBuildingB",
+    "sourceRevision": "b49b3c1dca15a57f3696e23c6f3ba8badf1fa6a3",
+    "license": "MIT",
+    "vertices": 76456,
+    "triangles": 129693,
+    "sourceDimensions": [
+      24.49111557006836,
+      33.20219421386719,
+      30.00117301940918
+    ],
+    "boundsENH": {
+      "min": [
+        -12.24555778503418,
+        -16.601097106933594,
+        0.0
+      ],
+      "max": [
+        12.24555778503418,
+        16.601097106933594,
+        30.00117301940918
+      ]
+    },
+    "uri": "/models/world-v4/sky/academy-full-v1/academy-shell.glb",
+    "sha256": "171903eddc69e775444e8d96e71e01d28cbae2e0675c7714f8f27911e50def9f",
+    "bytes": 12762420,
+    "materialSlots": [
+      "GroundFloorWalls",
+      null,
+      "RoundWindwos",
+      "GroundFloorWalls.006",
+      "FakeRoof",
+      "BeamFakeTextureVertical"
+    ],
+    "classification": "full source graph, original center door quad separated; floor and interior validation in assembly",
+    "shaderStatus": "native glTF translation; procedural bake pending",
+    "rawSourceSha256": "cb3f909089cf06324ef0c2738183cc52e86819aa0ae7e33e3be6dcab3dbf8b81",
+    "lods": [
+      {
+        "level": 0,
+        "uri": "/models/world-v4/sky/academy-full-v1/academy-shell.glb",
+        "triangles": 129693,
+        "bytes": 12762420,
+        "sha256": "171903eddc69e775444e8d96e71e01d28cbae2e0675c7714f8f27911e50def9f"
+      },
+      {
+        "level": 1,
+        "uri": "/models/world-v4/sky/academy-full-v1/academy-shell-lod1.glb",
+        "triangles": 26670,
+        "bytes": 3496596,
+        "sha256": "e82a4977705252fa614ed5ccf8e9bf4dffc6928df8894379cfd402299db20387"
+      }
+    ],
+    "doorSource": {
+      "material": "BeamFakeTextureVertical",
+      "centerQuadRemoved": true,
+      "spanMetres": 2.5,
+      "heightMetres": 4.56664393,
+      "baseHeight": 0.08793476,
+      "north": 14.6232
+    },
+    "nodeOverrides": {
+      "BackBuildingType": "WholeBuilding",
+      "Spawn Door": true
+    },
+    "sourceAligned": true,
+    "sourceMeshOrigin": [
+      -4.76837158203125e-07,
+      -5.137226104736328,
+      -0.08793476223945618
+    ]
+  }
+]

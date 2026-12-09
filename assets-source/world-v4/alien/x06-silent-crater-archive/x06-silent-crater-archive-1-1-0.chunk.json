@@ -1,0 +1,660 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x06-silent-crater-archive-1-1-0",
+  "domainId": "candidate-x06",
+  "bounds": {
+    "min": [
+      54.0,
+      54.0,
+      0.0
+    ],
+    "max": [
+      128.0,
+      128.0,
+      28.72549696045244
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock3",
+      "owner": "D",
+      "revision": "824517d811777f3b",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock3.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock3_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.3722683787345886,
+            -1.717715414351062e-09
+          ],
+          "max": [
+            0.5,
+            0.3722684979438782,
+            0.9994838833808899
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock3.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock4",
+      "owner": "D",
+      "revision": "973dbb41d09e0575",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock4.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock4_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.38871997594833374,
+            1.1929822407719115e-10
+          ],
+          "max": [
+            0.5,
+            0.3887200355529785,
+            0.8969787359237671
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock4.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.shared-r2.rock8",
+      "owner": "D",
+      "revision": "380618b6da3a1992",
+      "kind": "repeated-static",
+      "source": {
+        "path": "TLS source",
+        "licenseId": "MIT",
+        "sourceRevision": "69b3296b4b6ecb3ca75ed6193e4b785c4c791c0f"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock8.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod1.glb"
+          },
+          {
+            "level": 2,
+            "uri": "/models/world-v4/alien/tls-rocks-v1/rock8_lod2.glb"
+          }
+        ],
+        "materialFamily": "alien-industrial",
+        "bounds": {
+          "min": [
+            -0.5,
+            -0.182353213429451,
+            -4.237275419427533e-09
+          ],
+          "max": [
+            0.5,
+            0.18235324323177338,
+            0.3444836735725403
+          ]
+        }
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/shared-r2/rock8.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x06-silent-crater-archive.landing-pad",
+      "owner": "D",
+      "revision": "38a28ff7a1872fa2",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x06-silent-crater-archive"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/landing-pad-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/landing-pad-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -10.0,
+            -10.0,
+            0.0
+          ],
+          "max": [
+            10.0,
+            10.0,
+            1.0
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x06-silent-crater-archive/landing-pad.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-00",
+      "owner": "D",
+      "revision": "211c1538be75b3a1",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x06-silent-crater-archive"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-00-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-00-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.08,
+            -1.854999999999997,
+            -1.6511003875732417
+          ],
+          "max": [
+            16.010055729636033,
+            1.854999999999997,
+            1.11
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-00.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-01",
+      "owner": "D",
+      "revision": "cff09af08c644d85",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x06-silent-crater-archive"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-01-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-01-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.08,
+            -1.854999999999997,
+            -0.6146003723144535
+          ],
+          "max": [
+            16.00591403414522,
+            1.854999999999997,
+            1.6652073963629537
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-01.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-02",
+      "owner": "D",
+      "revision": "66ff85c514d83ce3",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x06-silent-crater-archive"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-02-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-02-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.08,
+            -1.854999999999997,
+            -0.35
+          ],
+          "max": [
+            16.004612299689473,
+            1.854999999999997,
+            2.651223369182471
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-02.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-03",
+      "owner": "D",
+      "revision": "96ac3e82a6962c56",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x06-silent-crater-archive"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-03-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-03-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.08,
+            -1.854999999999997,
+            -0.35
+          ],
+          "max": [
+            16.0,
+            1.854999999999997,
+            1.5288003540039063
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x06-silent-crater-archive/r4-southern-rim-03.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x06-silent-crater-archive.terrain-1-1",
+      "owner": "D",
+      "revision": "febd56df11d08807",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x06-silent-crater-archive"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/terrain-1-1-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x06-silent-crater-archive/terrain-1-1-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            20.377399444580078
+          ],
+          "max": [
+            64.0,
+            64.0,
+            27.252899169921875
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x06-silent-crater-archive/terrain-1-1.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-1-1",
+      "assetId": "uw.alien.x06-silent-crater-archive.terrain-1-1",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-1-0",
+      "transform": {
+        "position": [
+          64.0,
+          64.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "landing-pad",
+      "assetId": "uw.alien.x06-silent-crater-archive.landing-pad",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-1-0",
+      "transform": {
+        "position": [
+          64.0,
+          64.0,
+          25.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-0",
+      "assetId": "uw.alien.shared-r2.rock3",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-1-0",
+      "transform": {
+        "position": [
+          116.0,
+          96.0,
+          23.96929931640625
+        ],
+        "rotation": [
+          0,
+          0.8953242168027374,
+          0,
+          -0.44541502759400103
+        ],
+        "scale": [
+          4.758653664286918,
+          4.758653664286918,
+          4.758653664286918
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-1",
+      "assetId": "uw.alien.shared-r2.rock4",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-1-0",
+      "transform": {
+        "position": [
+          116.0,
+          96.0,
+          23.96929931640625
+        ],
+        "rotation": [
+          0,
+          0.11618530994071573,
+          0,
+          -0.993227553863655
+        ],
+        "scale": [
+          4.814384410324549,
+          4.814384410324549,
+          4.814384410324549
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-2",
+      "assetId": "uw.alien.shared-r2.rock8",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-1-0",
+      "transform": {
+        "position": [
+          122.0,
+          96.0,
+          24.50279998779297
+        ],
+        "rotation": [
+          0,
+          0.9996613572683072,
+          0,
+          -0.026022505346064085
+        ],
+        "scale": [
+          2.7328508813315278,
+          2.7328508813315278,
+          2.7328508813315278
+        ]
+      }
+    },
+    {
+      "instanceId": "rock-3",
+      "assetId": "uw.alien.shared-r2.rock8",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-1-0",
+      "transform": {
+        "position": [
+          120.0,
+          102.0,
+          25.111000061035156
+        ],
+        "rotation": [
+          0,
+          0.03454131689096908,
+          0,
+          0.9994032706707726
+        ],
+        "scale": [
+          2.4094539832177433,
+          2.4094539832177433,
+          2.4094539832177433
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-southern-rim-00",
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-00",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-1-0",
+      "transform": {
+        "position": [
+          64.0,
+          108.0,
+          25.06
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-southern-rim-01",
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-01",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-1-0",
+      "transform": {
+        "position": [
+          80.0,
+          108.0,
+          23.628899612426757
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-southern-rim-02",
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-02",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-1-0",
+      "transform": {
+        "position": [
+          96.0,
+          108.0,
+          24.184399185180663
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "r4-southern-rim-03",
+      "assetId": "uw.alien.x06-silent-crater-archive.r4-southern-rim-03",
+      "domainId": "candidate-x06",
+      "chunkId": "x06-silent-crater-archive-1-1-0",
+      "transform": {
+        "position": [
+          112.0,
+          108.0,
+          25.72580009460449
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "sourceGlbSha256": "171903eddc69e775444e8d96e71e01d28cbae2e0675c7714f8f27911e50def9f",
+  "routes": [
+    {
+      "id": "entry-library",
+      "centerSamples": 388,
+      "supportRays": 1164,
+      "maxRise": 0.10000000149011612,
+      "maxShoulderDelta": 0.0,
+      "lengthMetres": 57.5333333342274
+    },
+    {
+      "id": "library-east",
+      "centerSamples": 94,
+      "supportRays": 282,
+      "maxRise": 0.0,
+      "maxShoulderDelta": 0.0,
+      "lengthMetres": 13.699999999999989
+    },
+    {
+      "id": "stairs",
+      "centerSamples": 62,
+      "supportRays": 186,
+      "maxRise": 0.0,
+      "maxShoulderDelta": 0.0,
+      "lengthMetres": 8.887817782917157
+    },
+    {
+      "id": "upper-reading",
+      "centerSamples": 168,
+      "supportRays": 504,
+      "maxRise": 0.0,
+      "maxShoulderDelta": 0.0,
+      "lengthMetres": 24.80000000000001
+    },
+    {
+      "id": "stairs-first-flight",
+      "centerSamples": 78,
+      "supportRays": 234,
+      "maxRise": 0.1989586353302002,
+      "maxShoulderDelta": 0.0,
+      "lengthMetres": 11.533287997521377
+    },
+    {
+      "id": "stairs-mid-landing",
+      "centerSamples": 29,
+      "supportRays": 87,
+      "maxRise": 0.0,
+      "maxShoulderDelta": 0.0,
+      "lengthMetres": 4.0
+    },
+    {
+      "id": "stairs-second-flight",
+      "centerSamples": 78,
+      "supportRays": 234,
+      "maxRise": 0.1989583969116211,
+      "maxShoulderDelta": 0.0,
+      "lengthMetres": 11.533287666824915
+    }
+  ],
+  "centerSamples": 897,
+  "supportRays": 2691,
+  "clearanceRays": 8010,
+  "nearbyMeshes": 42,
+  "closedLeafRays": 12,
+  "status": "offline actual geometric witness only"
+}

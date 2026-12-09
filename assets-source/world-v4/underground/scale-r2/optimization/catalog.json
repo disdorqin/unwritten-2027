@@ -1,0 +1,4792 @@
+{
+  "candidateOnly": true,
+  "groups": [
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04533333331346512,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          6.754666805267334,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r2-mine-geology-1-2",
+      "region": "pillars",
+      "dependencyHash": "990f905eb3d722146fb9cfaa91555fcd296781642254c115081a7fdc314584f7",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-mine-geology-1-2/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.040",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.041",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.042",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.043"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "ae73eb552de7a363f357758f59ffe67d5150a09d1b9fe35e2578290d2ec1b116",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r2-mine-geology-1-2",
+      "region": "wall-E",
+      "dependencyHash": "08b07f8f0c2caa82dee57ace845f944ab47d316090f72db7f0d447ffabba0e0c",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-mine-geology-1-2/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-E.i00",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.010",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.011",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.012",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.013",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.014",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.015",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.016",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.017",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.018",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324548,
+      "sha256": "0f968f834123a65704bc0cb15a7eaa083268b26f6515443a18c9e16c6da28425",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          -47.57912826538086
+        ]
+      ],
+      "scene": "r2-mine-geology-1-2",
+      "region": "wall-N",
+      "dependencyHash": "e478fe0729491147755a29c5e8c039997c531d0e396c99749c8b1a05fe39bd68",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-mine-geology-1-2/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-N.i00",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.030",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.031",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.032",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.033",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.034",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.035",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.036",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.037",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.038",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.039"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344448,
+      "sha256": "880a3ea40d7eab8817daa3070a67053ca19b56c3dd4b55d10c22904f6c3a1da6",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -0.44999998807907104
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r2-mine-geology-1-2",
+      "region": "wall-S",
+      "dependencyHash": "e11a4dcad4bf251c093293f019402be76db5e369f8e23475d5c992441035dcfe",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-mine-geology-1-2/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-S.i00",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.020",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.021",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.022",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.023",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.024",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.025",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.026",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.027",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.028",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344456,
+      "sha256": "3c836777d9aa5a17443ef39b7530c86bda87f1660e5dc31dec95e5ba0a45f53b",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          0.44999998807907104,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r2-mine-geology-1-2",
+      "region": "wall-W",
+      "dependencyHash": "4fceba621d368c8240cde6c76bd8fd77e2971359d2b699a4d83754a0df6437c4",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-mine-geology-1-2/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-mine-geology-1-2.shell.wall-W.i00",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.000",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.001",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.002",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.003",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.004",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.005",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.006",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.007",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.008",
+        "uw.c.native-fusion.r2-mine-geology-1-2.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04533333331346512,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          6.754666805267334,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r2-mine-gold-1-1",
+      "region": "pillars",
+      "dependencyHash": "1376fd424d9f8dcbb95f34bdb1f09f8e8c386213cabf9f755080c83cd3670637",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-mine-gold-1-1/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.040",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.041",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.042",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.043"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "ae73eb552de7a363f357758f59ffe67d5150a09d1b9fe35e2578290d2ec1b116",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r2-mine-gold-1-1",
+      "region": "wall-E",
+      "dependencyHash": "cc179714fe5664b75d7ad601dad7368e49f4d85e9ce42e177d9706cc926d587b",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-mine-gold-1-1/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-mine-gold-1-1.shell.wall-E.i00",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.010",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.011",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.012",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.013",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.014",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.015",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.016",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.017",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.018",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "9a9dac5b49e6eb00c6f13e18880fe784040cf401a307d9e880d0d219461c1bca",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          -47.54999923706055
+        ]
+      ],
+      "scene": "r2-mine-gold-1-1",
+      "region": "wall-N",
+      "dependencyHash": "e82eea7076578794083f0a88851da72dd338fd2dfc85be84fcc23130ef18356b",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-mine-gold-1-1/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-mine-gold-1-1.shell.wall-N.i00",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.030",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.031",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.032",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.033",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.034",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.035",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.036",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.037",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.038",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.039"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344448,
+      "sha256": "880a3ea40d7eab8817daa3070a67053ca19b56c3dd4b55d10c22904f6c3a1da6",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -0.44999998807907104
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r2-mine-gold-1-1",
+      "region": "wall-S",
+      "dependencyHash": "38121b15cf70d2b60455192e80f2b0229b186c95ca607851743bfec33811b56a",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-mine-gold-1-1/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-mine-gold-1-1.shell.wall-S.i00",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.020",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.021",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.022",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.023",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.024",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.025",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.026",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.027",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.028",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344456,
+      "sha256": "3c836777d9aa5a17443ef39b7530c86bda87f1660e5dc31dec95e5ba0a45f53b",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          0.44999998807907104,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r2-mine-gold-1-1",
+      "region": "wall-W",
+      "dependencyHash": "34e5b898b8ab3d0b8e8d07fc390578349e64a15c3dba6523bda66b6082316a7b",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-mine-gold-1-1/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-mine-gold-1-1.shell.wall-W.i00",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.000",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.001",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.002",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.003",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.004",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.005",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.006",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.007",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.008",
+        "uw.c.native-fusion.r2-mine-gold-1-1.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04533333331346512,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          6.754666805267334,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r2-mine-rest-2-0",
+      "region": "pillars",
+      "dependencyHash": "e4b29889bcfe5256454db0cb0563339266cd4d2cd9e4f83b7657d8e3f822f28e",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-mine-rest-2-0/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.040",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.041",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.042",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.043"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324548,
+      "sha256": "b35a855c0c3246fd59460d8b1f8c71d037181c0e52789e6df01139ac49a3bb1d",
+      "boundsRender": [
+        [
+          47.57912826538086,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r2-mine-rest-2-0",
+      "region": "wall-E",
+      "dependencyHash": "c3c6a1df5af1499ab76a97ab14e7b08431229d9ec82511cc59294e8481dfce50",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-mine-rest-2-0/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-mine-rest-2-0.shell.wall-E.i00",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.010",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.011",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.012",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.013",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.014",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.015",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.016",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.017",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.018",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "9a9dac5b49e6eb00c6f13e18880fe784040cf401a307d9e880d0d219461c1bca",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          -47.54999923706055
+        ]
+      ],
+      "scene": "r2-mine-rest-2-0",
+      "region": "wall-N",
+      "dependencyHash": "57e809adafc0699cdcb21a5b2c699298e61cca9979296f9d8069fb37cf284906",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-mine-rest-2-0/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-mine-rest-2-0.shell.wall-N.i00",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.030",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.031",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.032",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.033",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.034",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.035",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.036",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.037",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.038",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.039"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324552,
+      "sha256": "8fb598241fe6ac1c52a654c6450eb7139e5d3073831aff810a3e2f789ed3979d",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -0.4208715856075287
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r2-mine-rest-2-0",
+      "region": "wall-S",
+      "dependencyHash": "ad687700bef292f61566d5fa0828fb0326414bf8debb035d93199e6078d3f5bb",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-mine-rest-2-0/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-mine-rest-2-0.shell.wall-S.i00",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.020",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.021",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.022",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.023",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.024",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.025",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.026",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.027",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.028",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344456,
+      "sha256": "3c836777d9aa5a17443ef39b7530c86bda87f1660e5dc31dec95e5ba0a45f53b",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          0.44999998807907104,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r2-mine-rest-2-0",
+      "region": "wall-W",
+      "dependencyHash": "1404c3417461f6fe1e0fe20f7bcf59d528c1415688bbf86960165125e21f49a4",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-mine-rest-2-0/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-mine-rest-2-0.shell.wall-W.i00",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.000",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.001",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.002",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.003",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.004",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.005",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.006",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.007",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.008",
+        "uw.c.native-fusion.r2-mine-rest-2-0.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04533333331346512,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          6.754666805267334,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r3-mine-crystal-2-2-rail-reviewed",
+      "region": "pillars",
+      "dependencyHash": "ef662a273d570fe2b5197a02d9169eeef26b45b9852fda7b4af46deaea3ae9ef",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-crystal-2-2-rail-reviewed/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.040",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.041",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.042",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.043"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "ae73eb552de7a363f357758f59ffe67d5150a09d1b9fe35e2578290d2ec1b116",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-crystal-2-2-rail-reviewed",
+      "region": "wall-E",
+      "dependencyHash": "e6d438298a99d33c4397d07297aa5f641e5cf2c46ebd318c9b109cd3a2a921fa",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-crystal-2-2-rail-reviewed/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.shell.wall-E.i00",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.010",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.011",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.012",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.013",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.014",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.015",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.016",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.017",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.018",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324548,
+      "sha256": "0f968f834123a65704bc0cb15a7eaa083268b26f6515443a18c9e16c6da28425",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          -47.57912826538086
+        ]
+      ],
+      "scene": "r3-mine-crystal-2-2-rail-reviewed",
+      "region": "wall-N",
+      "dependencyHash": "591444d15e3e9e16a4893b162848941d16fc9e4b3d690a831f714e817069dadf",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-crystal-2-2-rail-reviewed/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.shell.wall-N.i00",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.030",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.031",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.032",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.033",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.034",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.035",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.036",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.037",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.038",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.039"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344448,
+      "sha256": "880a3ea40d7eab8817daa3070a67053ca19b56c3dd4b55d10c22904f6c3a1da6",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -0.44999998807907104
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r3-mine-crystal-2-2-rail-reviewed",
+      "region": "wall-S",
+      "dependencyHash": "5b9345209c052f93d52d0116a235d540e40867321be49376dbd741b70aed95a7",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-crystal-2-2-rail-reviewed/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.shell.wall-S.i00",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.020",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.021",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.022",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.023",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.024",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.025",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.026",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.027",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.028",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344456,
+      "sha256": "3c836777d9aa5a17443ef39b7530c86bda87f1660e5dc31dec95e5ba0a45f53b",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          0.44999998807907104,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-crystal-2-2-rail-reviewed",
+      "region": "wall-W",
+      "dependencyHash": "aa7a87a022b681898965245386a5e1032976f926a87ab9b040676f584097e321",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-crystal-2-2-rail-reviewed/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.shell.wall-W.i00",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.000",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.001",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.002",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.003",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.004",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.005",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.006",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.007",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.008",
+        "uw.c.native-fusion.r3-mine-crystal-2-2-rail-reviewed.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04533333331346512,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          6.754666805267334,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r3-mine-deep-stope-0-2-extended",
+      "region": "pillars",
+      "dependencyHash": "95d26ba53929a61c620c8e52607cdf8470fcff68b72441e5ed523396a48449e9",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-deep-stope-0-2-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.030",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.031",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.032",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.033"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "ae73eb552de7a363f357758f59ffe67d5150a09d1b9fe35e2578290d2ec1b116",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-deep-stope-0-2-extended",
+      "region": "wall-E",
+      "dependencyHash": "5f41268be6170e91fb55a602f9f1194197c7945b5b9f7ece5fe23102285a9071",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-deep-stope-0-2-extended/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.shell.wall-E.i00",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.000",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.001",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.002",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.003",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.004",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.005",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.006",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.007",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.008",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324548,
+      "sha256": "0f968f834123a65704bc0cb15a7eaa083268b26f6515443a18c9e16c6da28425",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          -47.57912826538086
+        ]
+      ],
+      "scene": "r3-mine-deep-stope-0-2-extended",
+      "region": "wall-N",
+      "dependencyHash": "f1f8593f040e981e82af0d69a17861cc74da30d2d9b3798f4e227a075db92f1c",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-deep-stope-0-2-extended/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.shell.wall-N.i00",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.020",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.021",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.022",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.023",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.024",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.025",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.026",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.027",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.028",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344448,
+      "sha256": "880a3ea40d7eab8817daa3070a67053ca19b56c3dd4b55d10c22904f6c3a1da6",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -0.44999998807907104
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r3-mine-deep-stope-0-2-extended",
+      "region": "wall-S",
+      "dependencyHash": "144f8fc0708ee7a0fc7121cf630532fd176fcbb5cf569a6ad7c3ab18bd652b68",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-deep-stope-0-2-extended/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.shell.wall-S.i00",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.010",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.011",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.012",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.013",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.014",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.015",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.016",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.017",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.018",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344456,
+      "sha256": "3c836777d9aa5a17443ef39b7530c86bda87f1660e5dc31dec95e5ba0a45f53b",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          0.44999998807907104,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-deep-stope-0-2-extended",
+      "region": "wall-W",
+      "dependencyHash": "9fa0256435f47caf9e90932e35324737093077452143850b1d839016177adcc6",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-deep-stope-0-2-extended/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.shell.wall-W.i00",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.046",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.047",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.048",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.049",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.050",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.051",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.052",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.053",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.054",
+        "uw.c.native-fusion.r3-mine-deep-stope-0-2-extended.native.055"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04533333331346512,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          6.754666805267334,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "region": "pillars",
+      "dependencyHash": "10c9f7328936afaf1cec362ade9915a6481bf3f2b5c5bfaa8a3e1d98b6fd0fbc",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-iron-1-0-extended-rail-reviewed/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.030",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.031",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.032",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.033"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "ae73eb552de7a363f357758f59ffe67d5150a09d1b9fe35e2578290d2ec1b116",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "region": "wall-E",
+      "dependencyHash": "c064bd02adf8c4d2fb3d92f7b6bb8a24e0ae21f4149ad7795785c4a463098a84",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-iron-1-0-extended-rail-reviewed/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.shell.wall-E.i00",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.010",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.011",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.012",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.013",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.014",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.015",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.016",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.017",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.018",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "9a9dac5b49e6eb00c6f13e18880fe784040cf401a307d9e880d0d219461c1bca",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          -47.54999923706055
+        ]
+      ],
+      "scene": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "region": "wall-N",
+      "dependencyHash": "5100cb933d2451be578831e990d472143e78280a64bfdf2b10b5ff6e5e00c0a6",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-iron-1-0-extended-rail-reviewed/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.shell.wall-N.i00",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.020",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.021",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.022",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.023",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.024",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.025",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.026",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.027",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.028",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344448,
+      "sha256": "880a3ea40d7eab8817daa3070a67053ca19b56c3dd4b55d10c22904f6c3a1da6",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -0.44999998807907104
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "region": "wall-S",
+      "dependencyHash": "94b677782929f8c98bcb38b3b8aab217878b52329382d3da8e0d99835f9ec086",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-iron-1-0-extended-rail-reviewed/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.shell.wall-S.i00",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.046",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.047",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.048",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.049",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.050",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.051",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.052",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.053",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.054",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.055"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344456,
+      "sha256": "3c836777d9aa5a17443ef39b7530c86bda87f1660e5dc31dec95e5ba0a45f53b",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          0.44999998807907104,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-iron-1-0-extended-rail-reviewed",
+      "region": "wall-W",
+      "dependencyHash": "2bda4b800657319039c2328a87c2ea2ba6997b9a30d9d8f8b0e4678b59eaba57",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-iron-1-0-extended-rail-reviewed/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.shell.wall-W.i00",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.000",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.001",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.002",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.003",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.004",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.005",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.006",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.007",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.008",
+        "uw.c.native-fusion.r3-mine-iron-1-0-extended-rail-reviewed.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04533333331346512,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          6.754666805267334,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r3-mine-repair-0-0-extended",
+      "region": "pillars",
+      "dependencyHash": "afc548568fb9f30e6033f1bfc3c4f30999b23b1ffa44063cdc0cdbfca54dbdf9",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-repair-0-0-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.030",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.031",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.032",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.033"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "ae73eb552de7a363f357758f59ffe67d5150a09d1b9fe35e2578290d2ec1b116",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-repair-0-0-extended",
+      "region": "wall-E",
+      "dependencyHash": "88a4ec7413f220f5537f33e853cdf658bb98b5e364e85ff2165356b1de411201",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-repair-0-0-extended/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.shell.wall-E.i00",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.000",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.001",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.002",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.003",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.004",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.005",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.006",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.007",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.008",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "9a9dac5b49e6eb00c6f13e18880fe784040cf401a307d9e880d0d219461c1bca",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          -47.54999923706055
+        ]
+      ],
+      "scene": "r3-mine-repair-0-0-extended",
+      "region": "wall-N",
+      "dependencyHash": "f993ea96c70fcbdc22efcd8ddc44f7698ad0134940d78d004fc1d8da9d7da72a",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-repair-0-0-extended/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.shell.wall-N.i00",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.020",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.021",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.022",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.023",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.024",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.025",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.026",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.027",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.028",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324552,
+      "sha256": "8fb598241fe6ac1c52a654c6450eb7139e5d3073831aff810a3e2f789ed3979d",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -0.4208715856075287
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r3-mine-repair-0-0-extended",
+      "region": "wall-S",
+      "dependencyHash": "483b32a924e7f70b48d5287b68e937a10f6120677375ca3ecf74f6c98787782f",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-repair-0-0-extended/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.shell.wall-S.i00",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.010",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.011",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.012",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.013",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.014",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.015",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.016",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.017",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.018",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344456,
+      "sha256": "3c836777d9aa5a17443ef39b7530c86bda87f1660e5dc31dec95e5ba0a45f53b",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          0.44999998807907104,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-repair-0-0-extended",
+      "region": "wall-W",
+      "dependencyHash": "600f2ea41d33bd3b50b2cfcde92fed348f4ddf33169eb83edcbe80c9322891fe",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-repair-0-0-extended/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.shell.wall-W.i00",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.046",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.047",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.048",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.049",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.050",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.051",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.052",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.053",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.054",
+        "uw.c.native-fusion.r3-mine-repair-0-0-extended.native.055"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04533333331346512,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          6.754666805267334,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r3-mine-sorting-2-1-rail-reviewed",
+      "region": "pillars",
+      "dependencyHash": "623944dc6a199aa766d94150c41f5e9fc6d46633d4ca3ffad98c5266249a85f5",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-sorting-2-1-rail-reviewed/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.040",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.041",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.042",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.043"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "ae73eb552de7a363f357758f59ffe67d5150a09d1b9fe35e2578290d2ec1b116",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-sorting-2-1-rail-reviewed",
+      "region": "wall-E",
+      "dependencyHash": "b1056c68b2a741aa053d8b19058a11064901a4260eccb4eb4b6a452b5655c93a",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-sorting-2-1-rail-reviewed/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.shell.wall-E.i00",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.010",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.011",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.012",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.013",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.014",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.015",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.016",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.017",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.018",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "9a9dac5b49e6eb00c6f13e18880fe784040cf401a307d9e880d0d219461c1bca",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          -47.54999923706055
+        ]
+      ],
+      "scene": "r3-mine-sorting-2-1-rail-reviewed",
+      "region": "wall-N",
+      "dependencyHash": "bd2cffc01143c94ac10aac850fd669be1dbf1bdc98866c5263b35bc887a7e35b",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-sorting-2-1-rail-reviewed/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.shell.wall-N.i00",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.030",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.031",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.032",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.033",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.034",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.035",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.036",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.037",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.038",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.039"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344448,
+      "sha256": "880a3ea40d7eab8817daa3070a67053ca19b56c3dd4b55d10c22904f6c3a1da6",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -0.44999998807907104
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r3-mine-sorting-2-1-rail-reviewed",
+      "region": "wall-S",
+      "dependencyHash": "6086f26f847225d97b1c70effce3f8d9d737296d531f4bf7779a563fdd40bc4b",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-sorting-2-1-rail-reviewed/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.shell.wall-S.i00",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.020",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.021",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.022",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.023",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.024",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.025",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.026",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.027",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.028",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344456,
+      "sha256": "3c836777d9aa5a17443ef39b7530c86bda87f1660e5dc31dec95e5ba0a45f53b",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          0.44999998807907104,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-sorting-2-1-rail-reviewed",
+      "region": "wall-W",
+      "dependencyHash": "4bcef7c886539baa51ce07640991354e7c06f782b33ab712120b002c3f1be5a6",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-sorting-2-1-rail-reviewed/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.shell.wall-W.i00",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.000",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.001",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.002",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.003",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.004",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.005",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.006",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.007",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.008",
+        "uw.c.native-fusion.r3-mine-sorting-2-1-rail-reviewed.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04533333331346512,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          6.754666805267334,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r3-mine-south-rest",
+      "region": "pillars",
+      "dependencyHash": "de0a6c6f020439113c2900053728430561e3b0e141a382c7a21ffb3109b909a2",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-south-rest/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-south-rest.native.040",
+        "uw.c.native-fusion.r3-mine-south-rest.native.041",
+        "uw.c.native-fusion.r3-mine-south-rest.native.042",
+        "uw.c.native-fusion.r3-mine-south-rest.native.043"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324548,
+      "sha256": "b35a855c0c3246fd59460d8b1f8c71d037181c0e52789e6df01139ac49a3bb1d",
+      "boundsRender": [
+        [
+          47.57912826538086,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-south-rest",
+      "region": "wall-E",
+      "dependencyHash": "151dec2179287ce2b50c4c71faadb192f48348f5f2ef2fafcb151172bc2a7d03",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-south-rest/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-south-rest.shell.wall-E.i00",
+        "uw.c.native-fusion.r3-mine-south-rest.native.010",
+        "uw.c.native-fusion.r3-mine-south-rest.native.011",
+        "uw.c.native-fusion.r3-mine-south-rest.native.012",
+        "uw.c.native-fusion.r3-mine-south-rest.native.013",
+        "uw.c.native-fusion.r3-mine-south-rest.native.014",
+        "uw.c.native-fusion.r3-mine-south-rest.native.015",
+        "uw.c.native-fusion.r3-mine-south-rest.native.016",
+        "uw.c.native-fusion.r3-mine-south-rest.native.017",
+        "uw.c.native-fusion.r3-mine-south-rest.native.018",
+        "uw.c.native-fusion.r3-mine-south-rest.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "9a9dac5b49e6eb00c6f13e18880fe784040cf401a307d9e880d0d219461c1bca",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          -47.54999923706055
+        ]
+      ],
+      "scene": "r3-mine-south-rest",
+      "region": "wall-N",
+      "dependencyHash": "bb9052b7d027301843d85e8045d1de0c6aa369da301c7bcef850dba141ce124e",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-south-rest/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-south-rest.shell.wall-N.i00",
+        "uw.c.native-fusion.r3-mine-south-rest.native.030",
+        "uw.c.native-fusion.r3-mine-south-rest.native.031",
+        "uw.c.native-fusion.r3-mine-south-rest.native.032",
+        "uw.c.native-fusion.r3-mine-south-rest.native.033",
+        "uw.c.native-fusion.r3-mine-south-rest.native.034",
+        "uw.c.native-fusion.r3-mine-south-rest.native.035",
+        "uw.c.native-fusion.r3-mine-south-rest.native.036",
+        "uw.c.native-fusion.r3-mine-south-rest.native.037",
+        "uw.c.native-fusion.r3-mine-south-rest.native.038",
+        "uw.c.native-fusion.r3-mine-south-rest.native.039"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324552,
+      "sha256": "8fb598241fe6ac1c52a654c6450eb7139e5d3073831aff810a3e2f789ed3979d",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -0.4208715856075287
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r3-mine-south-rest",
+      "region": "wall-S",
+      "dependencyHash": "6787455871228c243edc8dea72944fb079dca84e48707dd2c88b8dc07729c631",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-south-rest/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-south-rest.shell.wall-S.i00",
+        "uw.c.native-fusion.r3-mine-south-rest.native.020",
+        "uw.c.native-fusion.r3-mine-south-rest.native.021",
+        "uw.c.native-fusion.r3-mine-south-rest.native.022",
+        "uw.c.native-fusion.r3-mine-south-rest.native.023",
+        "uw.c.native-fusion.r3-mine-south-rest.native.024",
+        "uw.c.native-fusion.r3-mine-south-rest.native.025",
+        "uw.c.native-fusion.r3-mine-south-rest.native.026",
+        "uw.c.native-fusion.r3-mine-south-rest.native.027",
+        "uw.c.native-fusion.r3-mine-south-rest.native.028",
+        "uw.c.native-fusion.r3-mine-south-rest.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324560,
+      "sha256": "85d176f75ecb56f60797bb684097cf2cab1562db062d6ab076a25b012ccd5d02",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          0.4208715856075287,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-south-rest",
+      "region": "wall-W",
+      "dependencyHash": "caa60b03c726c87dee1aa7ae626835ea625dcac9e20747f79fe3a5a45125c0d4",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-south-rest/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-south-rest.shell.wall-W.i00",
+        "uw.c.native-fusion.r3-mine-south-rest.native.000",
+        "uw.c.native-fusion.r3-mine-south-rest.native.001",
+        "uw.c.native-fusion.r3-mine-south-rest.native.002",
+        "uw.c.native-fusion.r3-mine-south-rest.native.003",
+        "uw.c.native-fusion.r3-mine-south-rest.native.004",
+        "uw.c.native-fusion.r3-mine-south-rest.native.005",
+        "uw.c.native-fusion.r3-mine-south-rest.native.006",
+        "uw.c.native-fusion.r3-mine-south-rest.native.007",
+        "uw.c.native-fusion.r3-mine-south-rest.native.008",
+        "uw.c.native-fusion.r3-mine-south-rest.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04533333331346512,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          6.754666805267334,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r3-mine-warehouse-0-1-extended",
+      "region": "pillars",
+      "dependencyHash": "d2e115cf51a005f89a0573d85dc8d22092b18e2d6e1de7523747d957d777d9c2",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-warehouse-0-1-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.030",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.031",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.032",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.033"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "ae73eb552de7a363f357758f59ffe67d5150a09d1b9fe35e2578290d2ec1b116",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-warehouse-0-1-extended",
+      "region": "wall-E",
+      "dependencyHash": "5a78239c434301adea02497f687bd210cb3d581f975dc980fae5ed0a8f9dea94",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-warehouse-0-1-extended/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.shell.wall-E.i00",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.000",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.001",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.002",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.003",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.004",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.005",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.006",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.007",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.008",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "9a9dac5b49e6eb00c6f13e18880fe784040cf401a307d9e880d0d219461c1bca",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          -47.54999923706055
+        ]
+      ],
+      "scene": "r3-mine-warehouse-0-1-extended",
+      "region": "wall-N",
+      "dependencyHash": "39d023a44834964e930bb7125c6fbb846c77d3926b4705a407e09e300dcf7bbd",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-warehouse-0-1-extended/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.shell.wall-N.i00",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.020",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.021",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.022",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.023",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.024",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.025",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.026",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.027",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.028",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344448,
+      "sha256": "880a3ea40d7eab8817daa3070a67053ca19b56c3dd4b55d10c22904f6c3a1da6",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -0.44999998807907104
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r3-mine-warehouse-0-1-extended",
+      "region": "wall-S",
+      "dependencyHash": "7bf26a08afabd63d76366bcfddd02345878a90d2e3effa1c2463769bfea89989",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-warehouse-0-1-extended/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.shell.wall-S.i00",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.010",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.011",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.012",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.013",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.014",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.015",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.016",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.017",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.018",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344456,
+      "sha256": "3c836777d9aa5a17443ef39b7530c86bda87f1660e5dc31dec95e5ba0a45f53b",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          0.44999998807907104,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-warehouse-0-1-extended",
+      "region": "wall-W",
+      "dependencyHash": "4059bd7630131dc66e79278dcce83ee3c718b7a99e3402336c45820eddafdc18",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-warehouse-0-1-extended/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.shell.wall-W.i00",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.046",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.047",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.048",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.049",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.050",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.051",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.052",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.053",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.054",
+        "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.055"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04533333331346512,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          6.754666805267334,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r3-mine-west-geology",
+      "region": "pillars",
+      "dependencyHash": "0bee9bdf6736851cfe97b2530906b98e63f1bee4118ac002ba3366d5180eaf3b",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-west-geology/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-west-geology.native.040",
+        "uw.c.native-fusion.r3-mine-west-geology.native.041",
+        "uw.c.native-fusion.r3-mine-west-geology.native.042",
+        "uw.c.native-fusion.r3-mine-west-geology.native.043"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "ae73eb552de7a363f357758f59ffe67d5150a09d1b9fe35e2578290d2ec1b116",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-west-geology",
+      "region": "wall-E",
+      "dependencyHash": "c4e671d545309bb2a3e7b4a9d5128d8f3cab34bc087daa0825b6d08d0cb120f9",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-west-geology/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-west-geology.shell.wall-E.i00",
+        "uw.c.native-fusion.r3-mine-west-geology.native.010",
+        "uw.c.native-fusion.r3-mine-west-geology.native.011",
+        "uw.c.native-fusion.r3-mine-west-geology.native.012",
+        "uw.c.native-fusion.r3-mine-west-geology.native.013",
+        "uw.c.native-fusion.r3-mine-west-geology.native.014",
+        "uw.c.native-fusion.r3-mine-west-geology.native.015",
+        "uw.c.native-fusion.r3-mine-west-geology.native.016",
+        "uw.c.native-fusion.r3-mine-west-geology.native.017",
+        "uw.c.native-fusion.r3-mine-west-geology.native.018",
+        "uw.c.native-fusion.r3-mine-west-geology.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324548,
+      "sha256": "0f968f834123a65704bc0cb15a7eaa083268b26f6515443a18c9e16c6da28425",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          -47.57912826538086
+        ]
+      ],
+      "scene": "r3-mine-west-geology",
+      "region": "wall-N",
+      "dependencyHash": "898b270c53f41752eddab453db7b54ccf1d2e45666612fab91467b9affc442e7",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-west-geology/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-west-geology.shell.wall-N.i00",
+        "uw.c.native-fusion.r3-mine-west-geology.native.030",
+        "uw.c.native-fusion.r3-mine-west-geology.native.031",
+        "uw.c.native-fusion.r3-mine-west-geology.native.032",
+        "uw.c.native-fusion.r3-mine-west-geology.native.033",
+        "uw.c.native-fusion.r3-mine-west-geology.native.034",
+        "uw.c.native-fusion.r3-mine-west-geology.native.035",
+        "uw.c.native-fusion.r3-mine-west-geology.native.036",
+        "uw.c.native-fusion.r3-mine-west-geology.native.037",
+        "uw.c.native-fusion.r3-mine-west-geology.native.038",
+        "uw.c.native-fusion.r3-mine-west-geology.native.039"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344448,
+      "sha256": "880a3ea40d7eab8817daa3070a67053ca19b56c3dd4b55d10c22904f6c3a1da6",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -0.44999998807907104
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r3-mine-west-geology",
+      "region": "wall-S",
+      "dependencyHash": "f85d09c6b38e911de1241f9539214320b16654e2e0994bafc2ede883494f257f",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-west-geology/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-west-geology.shell.wall-S.i00",
+        "uw.c.native-fusion.r3-mine-west-geology.native.020",
+        "uw.c.native-fusion.r3-mine-west-geology.native.021",
+        "uw.c.native-fusion.r3-mine-west-geology.native.022",
+        "uw.c.native-fusion.r3-mine-west-geology.native.023",
+        "uw.c.native-fusion.r3-mine-west-geology.native.024",
+        "uw.c.native-fusion.r3-mine-west-geology.native.025",
+        "uw.c.native-fusion.r3-mine-west-geology.native.026",
+        "uw.c.native-fusion.r3-mine-west-geology.native.027",
+        "uw.c.native-fusion.r3-mine-west-geology.native.028",
+        "uw.c.native-fusion.r3-mine-west-geology.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324560,
+      "sha256": "85d176f75ecb56f60797bb684097cf2cab1562db062d6ab076a25b012ccd5d02",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          0.4208715856075287,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-west-geology",
+      "region": "wall-W",
+      "dependencyHash": "4ee9611300b7fd602108ea9bead0d248e537652b3f30330b64eeb22a73d827e8",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-west-geology/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-west-geology.shell.wall-W.i00",
+        "uw.c.native-fusion.r3-mine-west-geology.native.000",
+        "uw.c.native-fusion.r3-mine-west-geology.native.001",
+        "uw.c.native-fusion.r3-mine-west-geology.native.002",
+        "uw.c.native-fusion.r3-mine-west-geology.native.003",
+        "uw.c.native-fusion.r3-mine-west-geology.native.004",
+        "uw.c.native-fusion.r3-mine-west-geology.native.005",
+        "uw.c.native-fusion.r3-mine-west-geology.native.006",
+        "uw.c.native-fusion.r3-mine-west-geology.native.007",
+        "uw.c.native-fusion.r3-mine-west-geology.native.008",
+        "uw.c.native-fusion.r3-mine-west-geology.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04533333331346512,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          6.754666805267334,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r3-mine-west-sorting",
+      "region": "pillars",
+      "dependencyHash": "29a17e3e517284706edaeb9d20de3f7466d2e0584ddfbe989ef57a9c553ce714",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-west-sorting/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-west-sorting.native.040",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.041",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.042",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.043"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "ae73eb552de7a363f357758f59ffe67d5150a09d1b9fe35e2578290d2ec1b116",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-west-sorting",
+      "region": "wall-E",
+      "dependencyHash": "5801f33a9963271008a359f71da7263670eee36f16bdaddd0dbe6224fa1ceb56",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-west-sorting/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-west-sorting.shell.wall-E.i00",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.010",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.011",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.012",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.013",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.014",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.015",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.016",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.017",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.018",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "9a9dac5b49e6eb00c6f13e18880fe784040cf401a307d9e880d0d219461c1bca",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          -47.54999923706055
+        ]
+      ],
+      "scene": "r3-mine-west-sorting",
+      "region": "wall-N",
+      "dependencyHash": "2cf31de778f21f36efa54a806bf79ace702bcb7ecb55a88aeaee29883775d422",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-west-sorting/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-west-sorting.shell.wall-N.i00",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.030",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.031",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.032",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.033",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.034",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.035",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.036",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.037",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.038",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.039"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324552,
+      "sha256": "8fb598241fe6ac1c52a654c6450eb7139e5d3073831aff810a3e2f789ed3979d",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -0.4208715856075287
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r3-mine-west-sorting",
+      "region": "wall-S",
+      "dependencyHash": "4fe4913deeabffef7fbf9ed98490942fc298fb3bde7525c6a71fceae324ddf13",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-west-sorting/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-west-sorting.shell.wall-S.i00",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.020",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.021",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.022",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.023",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.024",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.025",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.026",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.027",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.028",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324560,
+      "sha256": "85d176f75ecb56f60797bb684097cf2cab1562db062d6ab076a25b012ccd5d02",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          0.4208715856075287,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-west-sorting",
+      "region": "wall-W",
+      "dependencyHash": "d4b05fdd3545ffb477db30bbc49cbded102e091fad9732d53304975c390c6f38",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-west-sorting/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-west-sorting.shell.wall-W.i00",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.000",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.001",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.002",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.003",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.004",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.005",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.006",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.007",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.008",
+        "uw.c.native-fusion.r3-mine-west-sorting.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04533333331346512,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          6.754666805267334,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r3-mine-west-warehouse",
+      "region": "pillars",
+      "dependencyHash": "e1b3f616ce96f0ae51ab042330434f32f011b9f97054ce5fb36795daecc9b281",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-west-warehouse/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.040",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.041",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.042",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.043"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "ae73eb552de7a363f357758f59ffe67d5150a09d1b9fe35e2578290d2ec1b116",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-west-warehouse",
+      "region": "wall-E",
+      "dependencyHash": "9ed6c021b8dabd3702fdba94204b224a89686ee67ca6029de7ee6b266c15189c",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-west-warehouse/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-west-warehouse.shell.wall-E.i00",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.010",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.011",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.012",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.013",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.014",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.015",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.016",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.017",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.018",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "9a9dac5b49e6eb00c6f13e18880fe784040cf401a307d9e880d0d219461c1bca",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          -47.54999923706055
+        ]
+      ],
+      "scene": "r3-mine-west-warehouse",
+      "region": "wall-N",
+      "dependencyHash": "e8aab4d7f694bdb6f2940837f8d680b86e64af8bf8bf4ee7d52e93dfa4eb0aaf",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-west-warehouse/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-west-warehouse.shell.wall-N.i00",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.030",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.031",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.032",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.033",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.034",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.035",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.036",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.037",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.038",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.039"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344448,
+      "sha256": "880a3ea40d7eab8817daa3070a67053ca19b56c3dd4b55d10c22904f6c3a1da6",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -0.44999998807907104
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r3-mine-west-warehouse",
+      "region": "wall-S",
+      "dependencyHash": "d5dd60c2a3f27adbb11844b133301170a7b0ee20d735a0a9140a3ae58bc986da",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-west-warehouse/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-west-warehouse.shell.wall-S.i00",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.020",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.021",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.022",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.023",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.024",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.025",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.026",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.027",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.028",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324560,
+      "sha256": "85d176f75ecb56f60797bb684097cf2cab1562db062d6ab076a25b012ccd5d02",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          0.4208715856075287,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-mine-west-warehouse",
+      "region": "wall-W",
+      "dependencyHash": "aaefe1ab1b30d5f73b95948e859ea9be8a5ada03767ddfc2f212512f4d5d58a1",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-mine-west-warehouse/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-mine-west-warehouse.shell.wall-W.i00",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.000",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.001",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.002",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.003",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.004",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.005",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.006",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.007",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.008",
+        "uw.c.native-fusion.r3-mine-west-warehouse.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "5f96ecf0fea0d70f0599a65e4497a93c5fee50fe5811b85fa13e7134a04301b5",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.0546666644513607,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          8.145333290100098,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r2-river-docks",
+      "region": "pillars",
+      "dependencyHash": "cde09c2ec81b452ccdbc901bfd4933fad8976dfacf3ff90791a6a7fdeb43dbeb",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-docks/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-docks.native.036",
+        "uw.c.native-fusion.r2-river-docks.native.037",
+        "uw.c.native-fusion.r2-river-docks.native.038",
+        "uw.c.native-fusion.r2-river-docks.native.039"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344392,
+      "sha256": "791867565b99407c98aa1ce78c0be5619e099ad66e50f7ef0028e79ff323d4ea",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.75,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          8.199999809265137,
+          0.0
+        ]
+      ],
+      "scene": "r2-river-docks",
+      "region": "wall-E",
+      "dependencyHash": "b1529f0214b5527c9a8e99ebd54491d89db17189c4c1505ce383a8a468bc3c77",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-docks/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-docks.shell.wall-E.i00",
+        "uw.c.native-fusion.r2-river-docks.native.010",
+        "uw.c.native-fusion.r2-river-docks.native.011",
+        "uw.c.native-fusion.r2-river-docks.native.012",
+        "uw.c.native-fusion.r2-river-docks.native.013",
+        "uw.c.native-fusion.r2-river-docks.native.014",
+        "uw.c.native-fusion.r2-river-docks.native.015",
+        "uw.c.native-fusion.r2-river-docks.native.016",
+        "uw.c.native-fusion.r2-river-docks.native.017",
+        "uw.c.native-fusion.r2-river-docks.native.018",
+        "uw.c.native-fusion.r2-river-docks.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 18,
+      "primitivesAfter": 4,
+      "triangles": 2172,
+      "bytes": 272056,
+      "sha256": "74bd555a8e1787783b9bec8ed9d45ee8f40a4d896a727b02d8c383628c87fda0",
+      "boundsRender": [
+        [
+          0.0,
+          -0.75,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          8.199999809265137,
+          -47.54999923706055
+        ]
+      ],
+      "scene": "r2-river-docks",
+      "region": "wall-N",
+      "dependencyHash": "d145e75a1835f72887f9730321c1b726cafef5429592d246d8237ddda60c8899",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-docks/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-docks.shell.wall-N.i00",
+        "uw.c.native-fusion.r2-river-docks.native.028",
+        "uw.c.native-fusion.r2-river-docks.native.029",
+        "uw.c.native-fusion.r2-river-docks.native.030",
+        "uw.c.native-fusion.r2-river-docks.native.031",
+        "uw.c.native-fusion.r2-river-docks.native.032",
+        "uw.c.native-fusion.r2-river-docks.native.033",
+        "uw.c.native-fusion.r2-river-docks.native.034",
+        "uw.c.native-fusion.r2-river-docks.native.035"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 18,
+      "primitivesAfter": 4,
+      "triangles": 2172,
+      "bytes": 272064,
+      "sha256": "65c44f8719735258b746cf5a060a6a0112d415cacd1e4b1d7eaf8def31c1302a",
+      "boundsRender": [
+        [
+          0.0,
+          -0.75,
+          -0.44999998807907104
+        ],
+        [
+          48.0,
+          8.199999809265137,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r2-river-docks",
+      "region": "wall-S",
+      "dependencyHash": "6866c6b2f163c822f4ba0f88631e2385ee1a9c753e31b98b0ae01c0d07e29b33",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-docks/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-docks.shell.wall-S.i00",
+        "uw.c.native-fusion.r2-river-docks.native.020",
+        "uw.c.native-fusion.r2-river-docks.native.021",
+        "uw.c.native-fusion.r2-river-docks.native.022",
+        "uw.c.native-fusion.r2-river-docks.native.023",
+        "uw.c.native-fusion.r2-river-docks.native.024",
+        "uw.c.native-fusion.r2-river-docks.native.025",
+        "uw.c.native-fusion.r2-river-docks.native.026",
+        "uw.c.native-fusion.r2-river-docks.native.027"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344412,
+      "sha256": "5a9c288d09d2c74f3cc9b510b148ea47614ad1abac2f7416e923a84bfb73b524",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.75,
+          -48.0
+        ],
+        [
+          0.44999998807907104,
+          8.199999809265137,
+          0.0
+        ]
+      ],
+      "scene": "r2-river-docks",
+      "region": "wall-W",
+      "dependencyHash": "af38ba6da372d416737436b02e74aa6b03db978a54d0ea281eb871d96e5e97a6",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-docks/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-docks.shell.wall-W.i00",
+        "uw.c.native-fusion.r2-river-docks.native.000",
+        "uw.c.native-fusion.r2-river-docks.native.001",
+        "uw.c.native-fusion.r2-river-docks.native.002",
+        "uw.c.native-fusion.r2-river-docks.native.003",
+        "uw.c.native-fusion.r2-river-docks.native.004",
+        "uw.c.native-fusion.r2-river-docks.native.005",
+        "uw.c.native-fusion.r2-river-docks.native.006",
+        "uw.c.native-fusion.r2-river-docks.native.007",
+        "uw.c.native-fusion.r2-river-docks.native.008",
+        "uw.c.native-fusion.r2-river-docks.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "5f96ecf0fea0d70f0599a65e4497a93c5fee50fe5811b85fa13e7134a04301b5",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.0546666644513607,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          8.145333290100098,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r2-river-downstream",
+      "region": "pillars",
+      "dependencyHash": "f6d8764e3c0b62d5b79e80f09800c5e3849fbc2c2c69edacba75afbde210aa10",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-downstream/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-downstream.native.038",
+        "uw.c.native-fusion.r2-river-downstream.native.039",
+        "uw.c.native-fusion.r2-river-downstream.native.040",
+        "uw.c.native-fusion.r2-river-downstream.native.041"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324504,
+      "sha256": "d15b97dd507927e559112cef27b1f66c127117f055a8a0d020a8c6d5176cce40",
+      "boundsRender": [
+        [
+          47.57912826538086,
+          -0.75,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          8.199999809265137,
+          0.0
+        ]
+      ],
+      "scene": "r2-river-downstream",
+      "region": "wall-E",
+      "dependencyHash": "1e2713353531af222d58460c17a67b394b191212964ea6d4ecbe6cc73fe60583",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-downstream/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-downstream.shell.wall-E.i00",
+        "uw.c.native-fusion.r2-river-downstream.native.010",
+        "uw.c.native-fusion.r2-river-downstream.native.011",
+        "uw.c.native-fusion.r2-river-downstream.native.012",
+        "uw.c.native-fusion.r2-river-downstream.native.013",
+        "uw.c.native-fusion.r2-river-downstream.native.014",
+        "uw.c.native-fusion.r2-river-downstream.native.015",
+        "uw.c.native-fusion.r2-river-downstream.native.016",
+        "uw.c.native-fusion.r2-river-downstream.native.017",
+        "uw.c.native-fusion.r2-river-downstream.native.018",
+        "uw.c.native-fusion.r2-river-downstream.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 18,
+      "primitivesAfter": 4,
+      "triangles": 2172,
+      "bytes": 272056,
+      "sha256": "74bd555a8e1787783b9bec8ed9d45ee8f40a4d896a727b02d8c383628c87fda0",
+      "boundsRender": [
+        [
+          0.0,
+          -0.75,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          8.199999809265137,
+          -47.54999923706055
+        ]
+      ],
+      "scene": "r2-river-downstream",
+      "region": "wall-N",
+      "dependencyHash": "bfe573cf9509766f649f09c80e440761e1bf0a4766738a2dce3f24f786c60cac",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-downstream/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-downstream.shell.wall-N.i00",
+        "uw.c.native-fusion.r2-river-downstream.native.030",
+        "uw.c.native-fusion.r2-river-downstream.native.031",
+        "uw.c.native-fusion.r2-river-downstream.native.032",
+        "uw.c.native-fusion.r2-river-downstream.native.033",
+        "uw.c.native-fusion.r2-river-downstream.native.034",
+        "uw.c.native-fusion.r2-river-downstream.native.035",
+        "uw.c.native-fusion.r2-river-downstream.native.036",
+        "uw.c.native-fusion.r2-river-downstream.native.037"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324512,
+      "sha256": "9121a66d1855e348517e03cdcdfeb2b44ecddc86d1a27359c65bcf46a259e5d8",
+      "boundsRender": [
+        [
+          0.0,
+          -0.75,
+          -0.4208715856075287
+        ],
+        [
+          48.0,
+          8.199999809265137,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r2-river-downstream",
+      "region": "wall-S",
+      "dependencyHash": "822b8558bf50b2649c87dd682ca83089a1d152cb4fd8bc1bf465bc5b1c76c07b",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-downstream/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-downstream.shell.wall-S.i00",
+        "uw.c.native-fusion.r2-river-downstream.native.020",
+        "uw.c.native-fusion.r2-river-downstream.native.021",
+        "uw.c.native-fusion.r2-river-downstream.native.022",
+        "uw.c.native-fusion.r2-river-downstream.native.023",
+        "uw.c.native-fusion.r2-river-downstream.native.024",
+        "uw.c.native-fusion.r2-river-downstream.native.025",
+        "uw.c.native-fusion.r2-river-downstream.native.026",
+        "uw.c.native-fusion.r2-river-downstream.native.027",
+        "uw.c.native-fusion.r2-river-downstream.native.028",
+        "uw.c.native-fusion.r2-river-downstream.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344412,
+      "sha256": "5a9c288d09d2c74f3cc9b510b148ea47614ad1abac2f7416e923a84bfb73b524",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.75,
+          -48.0
+        ],
+        [
+          0.44999998807907104,
+          8.199999809265137,
+          0.0
+        ]
+      ],
+      "scene": "r2-river-downstream",
+      "region": "wall-W",
+      "dependencyHash": "7113bc549346e97e42887cf7f26ca26bd370ed51fe6993d60a378e64e2902a8c",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-downstream/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-downstream.shell.wall-W.i00",
+        "uw.c.native-fusion.r2-river-downstream.native.000",
+        "uw.c.native-fusion.r2-river-downstream.native.001",
+        "uw.c.native-fusion.r2-river-downstream.native.002",
+        "uw.c.native-fusion.r2-river-downstream.native.003",
+        "uw.c.native-fusion.r2-river-downstream.native.004",
+        "uw.c.native-fusion.r2-river-downstream.native.005",
+        "uw.c.native-fusion.r2-river-downstream.native.006",
+        "uw.c.native-fusion.r2-river-downstream.native.007",
+        "uw.c.native-fusion.r2-river-downstream.native.008",
+        "uw.c.native-fusion.r2-river-downstream.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "5f96ecf0fea0d70f0599a65e4497a93c5fee50fe5811b85fa13e7134a04301b5",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.0546666644513607,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          8.145333290100098,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r2-river-gorge",
+      "region": "pillars",
+      "dependencyHash": "4c381cec25b4a0428e77752879e9f75c2dbda7ada34120d04fac803656cff8f7",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-gorge/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-gorge.native.036",
+        "uw.c.native-fusion.r2-river-gorge.native.037",
+        "uw.c.native-fusion.r2-river-gorge.native.038",
+        "uw.c.native-fusion.r2-river-gorge.native.039"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324504,
+      "sha256": "d15b97dd507927e559112cef27b1f66c127117f055a8a0d020a8c6d5176cce40",
+      "boundsRender": [
+        [
+          47.57912826538086,
+          -0.75,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          8.199999809265137,
+          0.0
+        ]
+      ],
+      "scene": "r2-river-gorge",
+      "region": "wall-E",
+      "dependencyHash": "fec446a7d5947da5a5bd6cc70beb14e66398c28fbdaab1f9bb72ce53956b30a8",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-gorge/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-gorge.shell.wall-E.i00",
+        "uw.c.native-fusion.r2-river-gorge.native.010",
+        "uw.c.native-fusion.r2-river-gorge.native.011",
+        "uw.c.native-fusion.r2-river-gorge.native.012",
+        "uw.c.native-fusion.r2-river-gorge.native.013",
+        "uw.c.native-fusion.r2-river-gorge.native.014",
+        "uw.c.native-fusion.r2-river-gorge.native.015",
+        "uw.c.native-fusion.r2-river-gorge.native.016",
+        "uw.c.native-fusion.r2-river-gorge.native.017",
+        "uw.c.native-fusion.r2-river-gorge.native.018",
+        "uw.c.native-fusion.r2-river-gorge.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 18,
+      "primitivesAfter": 4,
+      "triangles": 2172,
+      "bytes": 272056,
+      "sha256": "74bd555a8e1787783b9bec8ed9d45ee8f40a4d896a727b02d8c383628c87fda0",
+      "boundsRender": [
+        [
+          0.0,
+          -0.75,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          8.199999809265137,
+          -47.54999923706055
+        ]
+      ],
+      "scene": "r2-river-gorge",
+      "region": "wall-N",
+      "dependencyHash": "f9070c765fbbea62aa4a44921722e1d4ed615848610cefdf2f703230a6ef4c53",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-gorge/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-gorge.shell.wall-N.i00",
+        "uw.c.native-fusion.r2-river-gorge.native.028",
+        "uw.c.native-fusion.r2-river-gorge.native.029",
+        "uw.c.native-fusion.r2-river-gorge.native.030",
+        "uw.c.native-fusion.r2-river-gorge.native.031",
+        "uw.c.native-fusion.r2-river-gorge.native.032",
+        "uw.c.native-fusion.r2-river-gorge.native.033",
+        "uw.c.native-fusion.r2-river-gorge.native.034",
+        "uw.c.native-fusion.r2-river-gorge.native.035"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 18,
+      "primitivesAfter": 4,
+      "triangles": 2172,
+      "bytes": 272064,
+      "sha256": "65c44f8719735258b746cf5a060a6a0112d415cacd1e4b1d7eaf8def31c1302a",
+      "boundsRender": [
+        [
+          0.0,
+          -0.75,
+          -0.44999998807907104
+        ],
+        [
+          48.0,
+          8.199999809265137,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r2-river-gorge",
+      "region": "wall-S",
+      "dependencyHash": "16e74d293c9868bdea0a96d12fbc1ab76a95d4e4ecbaeb55f7d6332974758055",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-gorge/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-gorge.shell.wall-S.i00",
+        "uw.c.native-fusion.r2-river-gorge.native.020",
+        "uw.c.native-fusion.r2-river-gorge.native.021",
+        "uw.c.native-fusion.r2-river-gorge.native.022",
+        "uw.c.native-fusion.r2-river-gorge.native.023",
+        "uw.c.native-fusion.r2-river-gorge.native.024",
+        "uw.c.native-fusion.r2-river-gorge.native.025",
+        "uw.c.native-fusion.r2-river-gorge.native.026",
+        "uw.c.native-fusion.r2-river-gorge.native.027"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324516,
+      "sha256": "6500fb02c469fe28c7ad43e167c6567f159929b873ad393b3348fc8cba89f7fe",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.75,
+          -48.0
+        ],
+        [
+          0.4208715856075287,
+          8.199999809265137,
+          0.0
+        ]
+      ],
+      "scene": "r2-river-gorge",
+      "region": "wall-W",
+      "dependencyHash": "068e61077ac0144191505b8cd40dcacf1263d9089147edad3ba74a9ff9de0a54",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-gorge/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-gorge.shell.wall-W.i00",
+        "uw.c.native-fusion.r2-river-gorge.native.000",
+        "uw.c.native-fusion.r2-river-gorge.native.001",
+        "uw.c.native-fusion.r2-river-gorge.native.002",
+        "uw.c.native-fusion.r2-river-gorge.native.003",
+        "uw.c.native-fusion.r2-river-gorge.native.004",
+        "uw.c.native-fusion.r2-river-gorge.native.005",
+        "uw.c.native-fusion.r2-river-gorge.native.006",
+        "uw.c.native-fusion.r2-river-gorge.native.007",
+        "uw.c.native-fusion.r2-river-gorge.native.008",
+        "uw.c.native-fusion.r2-river-gorge.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "5f96ecf0fea0d70f0599a65e4497a93c5fee50fe5811b85fa13e7134a04301b5",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.0546666644513607,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          8.145333290100098,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r2-river-upstream-source",
+      "region": "pillars",
+      "dependencyHash": "7902b8eebdbbef0940bd6d470efc9f33fa689803c02b8beab9b3c06cd9fe5b71",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-upstream-source/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-upstream-source.native.038",
+        "uw.c.native-fusion.r2-river-upstream-source.native.039",
+        "uw.c.native-fusion.r2-river-upstream-source.native.040",
+        "uw.c.native-fusion.r2-river-upstream-source.native.041"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324504,
+      "sha256": "d15b97dd507927e559112cef27b1f66c127117f055a8a0d020a8c6d5176cce40",
+      "boundsRender": [
+        [
+          47.57912826538086,
+          -0.75,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          8.199999809265137,
+          0.0
+        ]
+      ],
+      "scene": "r2-river-upstream-source",
+      "region": "wall-E",
+      "dependencyHash": "870992e41684047086d1d2688ac4b21b83ad7a4a9e24e86e19c53943f4347ee3",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-upstream-source/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-upstream-source.shell.wall-E.i00",
+        "uw.c.native-fusion.r2-river-upstream-source.native.010",
+        "uw.c.native-fusion.r2-river-upstream-source.native.011",
+        "uw.c.native-fusion.r2-river-upstream-source.native.012",
+        "uw.c.native-fusion.r2-river-upstream-source.native.013",
+        "uw.c.native-fusion.r2-river-upstream-source.native.014",
+        "uw.c.native-fusion.r2-river-upstream-source.native.015",
+        "uw.c.native-fusion.r2-river-upstream-source.native.016",
+        "uw.c.native-fusion.r2-river-upstream-source.native.017",
+        "uw.c.native-fusion.r2-river-upstream-source.native.018",
+        "uw.c.native-fusion.r2-river-upstream-source.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324504,
+      "sha256": "c84a1e887e6a62761d11f69bdd4e5b79485864469e664823d17e0b4c17e4ffaa",
+      "boundsRender": [
+        [
+          0.0,
+          -0.75,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          8.199999809265137,
+          -47.57912826538086
+        ]
+      ],
+      "scene": "r2-river-upstream-source",
+      "region": "wall-N",
+      "dependencyHash": "05a6fb0250b16b53e0e50a55e6ec51153a424784f0f1b1b1fd9a4f81e7839956",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-upstream-source/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-upstream-source.shell.wall-N.i00",
+        "uw.c.native-fusion.r2-river-upstream-source.native.028",
+        "uw.c.native-fusion.r2-river-upstream-source.native.029",
+        "uw.c.native-fusion.r2-river-upstream-source.native.030",
+        "uw.c.native-fusion.r2-river-upstream-source.native.031",
+        "uw.c.native-fusion.r2-river-upstream-source.native.032",
+        "uw.c.native-fusion.r2-river-upstream-source.native.033",
+        "uw.c.native-fusion.r2-river-upstream-source.native.034",
+        "uw.c.native-fusion.r2-river-upstream-source.native.035",
+        "uw.c.native-fusion.r2-river-upstream-source.native.036",
+        "uw.c.native-fusion.r2-river-upstream-source.native.037"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 18,
+      "primitivesAfter": 4,
+      "triangles": 2172,
+      "bytes": 272064,
+      "sha256": "65c44f8719735258b746cf5a060a6a0112d415cacd1e4b1d7eaf8def31c1302a",
+      "boundsRender": [
+        [
+          0.0,
+          -0.75,
+          -0.44999998807907104
+        ],
+        [
+          48.0,
+          8.199999809265137,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r2-river-upstream-source",
+      "region": "wall-S",
+      "dependencyHash": "c89eb76fbf7f5848fb66b463eb6b5364e79a2a556a73b4fc8c7047b8130dae9c",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-upstream-source/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-upstream-source.shell.wall-S.i00",
+        "uw.c.native-fusion.r2-river-upstream-source.native.020",
+        "uw.c.native-fusion.r2-river-upstream-source.native.021",
+        "uw.c.native-fusion.r2-river-upstream-source.native.022",
+        "uw.c.native-fusion.r2-river-upstream-source.native.023",
+        "uw.c.native-fusion.r2-river-upstream-source.native.024",
+        "uw.c.native-fusion.r2-river-upstream-source.native.025",
+        "uw.c.native-fusion.r2-river-upstream-source.native.026",
+        "uw.c.native-fusion.r2-river-upstream-source.native.027"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324516,
+      "sha256": "6500fb02c469fe28c7ad43e167c6567f159929b873ad393b3348fc8cba89f7fe",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.75,
+          -48.0
+        ],
+        [
+          0.4208715856075287,
+          8.199999809265137,
+          0.0
+        ]
+      ],
+      "scene": "r2-river-upstream-source",
+      "region": "wall-W",
+      "dependencyHash": "b9304e05863f6293577133b719e97e436fc3c21f95c0745448fd75fbfa736309",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-river-upstream-source/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-river-upstream-source.shell.wall-W.i00",
+        "uw.c.native-fusion.r2-river-upstream-source.native.000",
+        "uw.c.native-fusion.r2-river-upstream-source.native.001",
+        "uw.c.native-fusion.r2-river-upstream-source.native.002",
+        "uw.c.native-fusion.r2-river-upstream-source.native.003",
+        "uw.c.native-fusion.r2-river-upstream-source.native.004",
+        "uw.c.native-fusion.r2-river-upstream-source.native.005",
+        "uw.c.native-fusion.r2-river-upstream-source.native.006",
+        "uw.c.native-fusion.r2-river-upstream-source.native.007",
+        "uw.c.native-fusion.r2-river-upstream-source.native.008",
+        "uw.c.native-fusion.r2-river-upstream-source.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "29172f193eedda1299fbc4404cf7c0ae32cf2a51d74638925c83849c4a7bf4b8",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04999999701976776,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          7.449999809265137,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r3-river-industrial-extended",
+      "region": "pillars",
+      "dependencyHash": "2f471aab79d8fe7510a1e050416985d97f65c5c5f7b3a487b3aa25e0605bef1a",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-industrial-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-industrial-extended.native.030",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.031",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.032",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.033"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344380,
+      "sha256": "8913e2831401e4b9afdbd6442218a4c251086dca12d06b52f26a2cb860d4d698",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.75,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          7.5,
+          0.0
+        ]
+      ],
+      "scene": "r3-river-industrial-extended",
+      "region": "wall-E",
+      "dependencyHash": "09d14b669da07f7371ad54f9cedf92d17904d6676a5598f3de0b6e01fe98e049",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-industrial-extended/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-industrial-extended.shell.wall-E.i00",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.000",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.001",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.002",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.003",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.004",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.005",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.006",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.007",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.008",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344380,
+      "sha256": "c40517863efb8222ee74df64f2d2d977d3e9760dd1678772c78d01276714516f",
+      "boundsRender": [
+        [
+          0.0,
+          -0.75,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          7.5,
+          -47.54999923706055
+        ]
+      ],
+      "scene": "r3-river-industrial-extended",
+      "region": "wall-N",
+      "dependencyHash": "500beb74798d813c3a62b71fba307c05e1dbd5b134f582c664977bd21fa6d992",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-industrial-extended/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-industrial-extended.shell.wall-N.i00",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.020",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.021",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.022",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.023",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.024",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.025",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.026",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.027",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.028",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324496,
+      "sha256": "f8952670dd2d0a20f93e9e0726627aef00f3922e41478f332ac299c8b3223f2a",
+      "boundsRender": [
+        [
+          0.0,
+          -0.75,
+          -0.4208715856075287
+        ],
+        [
+          48.0,
+          7.5,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r3-river-industrial-extended",
+      "region": "wall-S",
+      "dependencyHash": "3b2cadc8c9a6b98a1d56c1ff0fdba70f762f5190b66538e411bd3fa0c6ad4b5d",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-industrial-extended/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-industrial-extended.shell.wall-S.i00",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.010",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.011",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.012",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.013",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.014",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.015",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.016",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.017",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.018",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344400,
+      "sha256": "7ba18580ba6d2cc5092827b42cd5b727cefce9dda92ecb18e9aeb55a30983db4",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.75,
+          -48.0
+        ],
+        [
+          0.44999998807907104,
+          7.5,
+          0.0
+        ]
+      ],
+      "scene": "r3-river-industrial-extended",
+      "region": "wall-W",
+      "dependencyHash": "c4a9d1374be3e591da24eb5f7ffd99eac02de759914672305c06f72565137dad",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-industrial-extended/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-industrial-extended.shell.wall-W.i00",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.046",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.047",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.048",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.049",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.050",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.051",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.052",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.053",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.054",
+        "uw.c.native-fusion.r3-river-industrial-extended.native.055"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "29172f193eedda1299fbc4404cf7c0ae32cf2a51d74638925c83849c4a7bf4b8",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04999999701976776,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          7.449999809265137,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r3-river-repair-extended",
+      "region": "pillars",
+      "dependencyHash": "e022101417cafafb1ad53dabb78d2fc1133112139f88a860cf8d00616b1ddf99",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-repair-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-repair-extended.native.030",
+        "uw.c.native-fusion.r3-river-repair-extended.native.031",
+        "uw.c.native-fusion.r3-river-repair-extended.native.032",
+        "uw.c.native-fusion.r3-river-repair-extended.native.033"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344380,
+      "sha256": "8913e2831401e4b9afdbd6442218a4c251086dca12d06b52f26a2cb860d4d698",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.75,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          7.5,
+          0.0
+        ]
+      ],
+      "scene": "r3-river-repair-extended",
+      "region": "wall-E",
+      "dependencyHash": "ed5c6662f3c65eb35b08573a930ebb61f68666b814a3a601bd1724484799fbaa",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-repair-extended/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-repair-extended.shell.wall-E.i00",
+        "uw.c.native-fusion.r3-river-repair-extended.native.000",
+        "uw.c.native-fusion.r3-river-repair-extended.native.001",
+        "uw.c.native-fusion.r3-river-repair-extended.native.002",
+        "uw.c.native-fusion.r3-river-repair-extended.native.003",
+        "uw.c.native-fusion.r3-river-repair-extended.native.004",
+        "uw.c.native-fusion.r3-river-repair-extended.native.005",
+        "uw.c.native-fusion.r3-river-repair-extended.native.006",
+        "uw.c.native-fusion.r3-river-repair-extended.native.007",
+        "uw.c.native-fusion.r3-river-repair-extended.native.008",
+        "uw.c.native-fusion.r3-river-repair-extended.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324492,
+      "sha256": "bf34b66755090e20233584678db6bb5734d6c33a7ef36a4226b3dc4a4f93f679",
+      "boundsRender": [
+        [
+          0.0,
+          -0.75,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          7.5,
+          -47.57912826538086
+        ]
+      ],
+      "scene": "r3-river-repair-extended",
+      "region": "wall-N",
+      "dependencyHash": "9eee81f65d053369dac938e24aaf44adb86524c24632743f2533f3ac08b99026",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-repair-extended/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-repair-extended.shell.wall-N.i00",
+        "uw.c.native-fusion.r3-river-repair-extended.native.020",
+        "uw.c.native-fusion.r3-river-repair-extended.native.021",
+        "uw.c.native-fusion.r3-river-repair-extended.native.022",
+        "uw.c.native-fusion.r3-river-repair-extended.native.023",
+        "uw.c.native-fusion.r3-river-repair-extended.native.024",
+        "uw.c.native-fusion.r3-river-repair-extended.native.025",
+        "uw.c.native-fusion.r3-river-repair-extended.native.026",
+        "uw.c.native-fusion.r3-river-repair-extended.native.027",
+        "uw.c.native-fusion.r3-river-repair-extended.native.028",
+        "uw.c.native-fusion.r3-river-repair-extended.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344392,
+      "sha256": "3e175e57fe67fd4e90cf336e4ecd7609ef86abb3dd186f18c8bcce8baba76042",
+      "boundsRender": [
+        [
+          0.0,
+          -0.75,
+          -0.44999998807907104
+        ],
+        [
+          48.0,
+          7.5,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r3-river-repair-extended",
+      "region": "wall-S",
+      "dependencyHash": "b4e489661f052fcda8f4591066d627d1b09b3a01b0ca5a6c09ee4cfaf080254e",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-repair-extended/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-repair-extended.shell.wall-S.i00",
+        "uw.c.native-fusion.r3-river-repair-extended.native.010",
+        "uw.c.native-fusion.r3-river-repair-extended.native.011",
+        "uw.c.native-fusion.r3-river-repair-extended.native.012",
+        "uw.c.native-fusion.r3-river-repair-extended.native.013",
+        "uw.c.native-fusion.r3-river-repair-extended.native.014",
+        "uw.c.native-fusion.r3-river-repair-extended.native.015",
+        "uw.c.native-fusion.r3-river-repair-extended.native.016",
+        "uw.c.native-fusion.r3-river-repair-extended.native.017",
+        "uw.c.native-fusion.r3-river-repair-extended.native.018",
+        "uw.c.native-fusion.r3-river-repair-extended.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344400,
+      "sha256": "7ba18580ba6d2cc5092827b42cd5b727cefce9dda92ecb18e9aeb55a30983db4",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.75,
+          -48.0
+        ],
+        [
+          0.44999998807907104,
+          7.5,
+          0.0
+        ]
+      ],
+      "scene": "r3-river-repair-extended",
+      "region": "wall-W",
+      "dependencyHash": "c75ec8b7f2f7a60bf0bcdcc89801d40ce619c971cd0391a88126fedffd1e3ab8",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-repair-extended/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-repair-extended.shell.wall-W.i00",
+        "uw.c.native-fusion.r3-river-repair-extended.native.046",
+        "uw.c.native-fusion.r3-river-repair-extended.native.047",
+        "uw.c.native-fusion.r3-river-repair-extended.native.048",
+        "uw.c.native-fusion.r3-river-repair-extended.native.049",
+        "uw.c.native-fusion.r3-river-repair-extended.native.050",
+        "uw.c.native-fusion.r3-river-repair-extended.native.051",
+        "uw.c.native-fusion.r3-river-repair-extended.native.052",
+        "uw.c.native-fusion.r3-river-repair-extended.native.053",
+        "uw.c.native-fusion.r3-river-repair-extended.native.054",
+        "uw.c.native-fusion.r3-river-repair-extended.native.055"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "5f96ecf0fea0d70f0599a65e4497a93c5fee50fe5811b85fa13e7134a04301b5",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.0546666644513607,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          8.145333290100098,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r3-river-upstream-extended",
+      "region": "pillars",
+      "dependencyHash": "cb928c273d7ee972bac834fd40824e40aef0764d0541ec517d1483bc2976807a",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-upstream-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-upstream-extended.native.028",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.029",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.030",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.031"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344392,
+      "sha256": "791867565b99407c98aa1ce78c0be5619e099ad66e50f7ef0028e79ff323d4ea",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.75,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          8.199999809265137,
+          0.0
+        ]
+      ],
+      "scene": "r3-river-upstream-extended",
+      "region": "wall-E",
+      "dependencyHash": "8e01edf9e8c47c7cad8d153810debaa8333935c889fafa4ff225dd5e074245ab",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-upstream-extended/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-upstream-extended.shell.wall-E.i00",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.010",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.011",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.012",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.013",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.014",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.015",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.016",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.017",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.018",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 18,
+      "primitivesAfter": 4,
+      "triangles": 2172,
+      "bytes": 272056,
+      "sha256": "74bd555a8e1787783b9bec8ed9d45ee8f40a4d896a727b02d8c383628c87fda0",
+      "boundsRender": [
+        [
+          0.0,
+          -0.75,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          8.199999809265137,
+          -47.54999923706055
+        ]
+      ],
+      "scene": "r3-river-upstream-extended",
+      "region": "wall-N",
+      "dependencyHash": "a0875da278eb8289f7e5149d7b85f9c594a646160382ed17c8c57da50379c453",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-upstream-extended/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-upstream-extended.shell.wall-N.i00",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.034",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.035",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.036",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.037",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.038",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.039",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.040",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.041"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 18,
+      "primitivesAfter": 4,
+      "triangles": 2172,
+      "bytes": 272064,
+      "sha256": "65c44f8719735258b746cf5a060a6a0112d415cacd1e4b1d7eaf8def31c1302a",
+      "boundsRender": [
+        [
+          0.0,
+          -0.75,
+          -0.44999998807907104
+        ],
+        [
+          48.0,
+          8.199999809265137,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r3-river-upstream-extended",
+      "region": "wall-S",
+      "dependencyHash": "668892263616e8dc5b2abcd6f2cd4e06b887e2cc5c8b027270d618ae4a9be289",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-upstream-extended/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-upstream-extended.shell.wall-S.i00",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.020",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.021",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.022",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.023",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.024",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.025",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.026",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.027"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324516,
+      "sha256": "6500fb02c469fe28c7ad43e167c6567f159929b873ad393b3348fc8cba89f7fe",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.75,
+          -48.0
+        ],
+        [
+          0.4208715856075287,
+          8.199999809265137,
+          0.0
+        ]
+      ],
+      "scene": "r3-river-upstream-extended",
+      "region": "wall-W",
+      "dependencyHash": "b1396f9fb303fab5e3a204ae63460878d3b27a235d3d769d259f360d36c2e113",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-upstream-extended/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-upstream-extended.shell.wall-W.i00",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.000",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.001",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.002",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.003",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.004",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.005",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.006",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.007",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.008",
+        "uw.c.native-fusion.r3-river-upstream-extended.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04533333331346512,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          6.754666805267334,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r3-river-west-depot",
+      "region": "pillars",
+      "dependencyHash": "3673effda6a41fc1baa2a2108e86f9c7a9de13d7e36f80c360191b38ecd6a473",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-west-depot/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-west-depot.native.040",
+        "uw.c.native-fusion.r3-river-west-depot.native.041",
+        "uw.c.native-fusion.r3-river-west-depot.native.042",
+        "uw.c.native-fusion.r3-river-west-depot.native.043"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "ae73eb552de7a363f357758f59ffe67d5150a09d1b9fe35e2578290d2ec1b116",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-river-west-depot",
+      "region": "wall-E",
+      "dependencyHash": "a76ea6f5ee661661fb6b5558b7a57b64b9b6b5c08ae70a424b3ed58b54426cdf",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-west-depot/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-west-depot.shell.wall-E.i00",
+        "uw.c.native-fusion.r3-river-west-depot.native.010",
+        "uw.c.native-fusion.r3-river-west-depot.native.011",
+        "uw.c.native-fusion.r3-river-west-depot.native.012",
+        "uw.c.native-fusion.r3-river-west-depot.native.013",
+        "uw.c.native-fusion.r3-river-west-depot.native.014",
+        "uw.c.native-fusion.r3-river-west-depot.native.015",
+        "uw.c.native-fusion.r3-river-west-depot.native.016",
+        "uw.c.native-fusion.r3-river-west-depot.native.017",
+        "uw.c.native-fusion.r3-river-west-depot.native.018",
+        "uw.c.native-fusion.r3-river-west-depot.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "9a9dac5b49e6eb00c6f13e18880fe784040cf401a307d9e880d0d219461c1bca",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          -47.54999923706055
+        ]
+      ],
+      "scene": "r3-river-west-depot",
+      "region": "wall-N",
+      "dependencyHash": "a214cf7ae8abc31d95a5dcd95279f3b9ba30336fbd7d4c11a00168992932f0f5",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-west-depot/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-west-depot.shell.wall-N.i00",
+        "uw.c.native-fusion.r3-river-west-depot.native.030",
+        "uw.c.native-fusion.r3-river-west-depot.native.031",
+        "uw.c.native-fusion.r3-river-west-depot.native.032",
+        "uw.c.native-fusion.r3-river-west-depot.native.033",
+        "uw.c.native-fusion.r3-river-west-depot.native.034",
+        "uw.c.native-fusion.r3-river-west-depot.native.035",
+        "uw.c.native-fusion.r3-river-west-depot.native.036",
+        "uw.c.native-fusion.r3-river-west-depot.native.037",
+        "uw.c.native-fusion.r3-river-west-depot.native.038",
+        "uw.c.native-fusion.r3-river-west-depot.native.039"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324552,
+      "sha256": "8fb598241fe6ac1c52a654c6450eb7139e5d3073831aff810a3e2f789ed3979d",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -0.4208715856075287
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r3-river-west-depot",
+      "region": "wall-S",
+      "dependencyHash": "ebc055bbe1771cc90372ac126f53b3ab4101217db1154b41f36d5aa84edbb761",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-west-depot/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-west-depot.shell.wall-S.i00",
+        "uw.c.native-fusion.r3-river-west-depot.native.020",
+        "uw.c.native-fusion.r3-river-west-depot.native.021",
+        "uw.c.native-fusion.r3-river-west-depot.native.022",
+        "uw.c.native-fusion.r3-river-west-depot.native.023",
+        "uw.c.native-fusion.r3-river-west-depot.native.024",
+        "uw.c.native-fusion.r3-river-west-depot.native.025",
+        "uw.c.native-fusion.r3-river-west-depot.native.026",
+        "uw.c.native-fusion.r3-river-west-depot.native.027",
+        "uw.c.native-fusion.r3-river-west-depot.native.028",
+        "uw.c.native-fusion.r3-river-west-depot.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324560,
+      "sha256": "85d176f75ecb56f60797bb684097cf2cab1562db062d6ab076a25b012ccd5d02",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          0.4208715856075287,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-river-west-depot",
+      "region": "wall-W",
+      "dependencyHash": "bc513788cda1d687055f3c8aa231e7ac2cd854cccb61811be15b408520bf0962",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-west-depot/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-west-depot.shell.wall-W.i00",
+        "uw.c.native-fusion.r3-river-west-depot.native.000",
+        "uw.c.native-fusion.r3-river-west-depot.native.001",
+        "uw.c.native-fusion.r3-river-west-depot.native.002",
+        "uw.c.native-fusion.r3-river-west-depot.native.003",
+        "uw.c.native-fusion.r3-river-west-depot.native.004",
+        "uw.c.native-fusion.r3-river-west-depot.native.005",
+        "uw.c.native-fusion.r3-river-west-depot.native.006",
+        "uw.c.native-fusion.r3-river-west-depot.native.007",
+        "uw.c.native-fusion.r3-river-west-depot.native.008",
+        "uw.c.native-fusion.r3-river-west-depot.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 8,
+      "primitivesAfter": 2,
+      "triangles": 544,
+      "bytes": 76664,
+      "sha256": "bcf3a13d4a0a7053b08c791a3f6d3e545ecc58252e65bdfb56e6239f6d45a2ee",
+      "boundsRender": [
+        [
+          9.355999946594238,
+          -0.04533333331346512,
+          -38.61248016357422
+        ],
+        [
+          38.64400100708008,
+          6.754666805267334,
+          -9.387519836425781
+        ]
+      ],
+      "scene": "r3-river-west-workshop",
+      "region": "pillars",
+      "dependencyHash": "9fcc5d9bd553fd7633893664393e3faf41dc1dd71a0bd911ea601e99a7b8e4f7",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-west-workshop/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-west-workshop.native.040",
+        "uw.c.native-fusion.r3-river-west-workshop.native.041",
+        "uw.c.native-fusion.r3-river-west-workshop.native.042",
+        "uw.c.native-fusion.r3-river-west-workshop.native.043"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344436,
+      "sha256": "ae73eb552de7a363f357758f59ffe67d5150a09d1b9fe35e2578290d2ec1b116",
+      "boundsRender": [
+        [
+          47.54999923706055,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          48.23249816894531,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-river-west-workshop",
+      "region": "wall-E",
+      "dependencyHash": "a0d0fc4bc89cf61681f9760dc595884c01473500ffd44a41164a769f5b4127db",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-west-workshop/wall-E.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-west-workshop.shell.wall-E.i00",
+        "uw.c.native-fusion.r3-river-west-workshop.native.010",
+        "uw.c.native-fusion.r3-river-west-workshop.native.011",
+        "uw.c.native-fusion.r3-river-west-workshop.native.012",
+        "uw.c.native-fusion.r3-river-west-workshop.native.013",
+        "uw.c.native-fusion.r3-river-west-workshop.native.014",
+        "uw.c.native-fusion.r3-river-west-workshop.native.015",
+        "uw.c.native-fusion.r3-river-west-workshop.native.016",
+        "uw.c.native-fusion.r3-river-west-workshop.native.017",
+        "uw.c.native-fusion.r3-river-west-workshop.native.018",
+        "uw.c.native-fusion.r3-river-west-workshop.native.019"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324548,
+      "sha256": "0f968f834123a65704bc0cb15a7eaa083268b26f6515443a18c9e16c6da28425",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -48.23249816894531
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          -47.57912826538086
+        ]
+      ],
+      "scene": "r3-river-west-workshop",
+      "region": "wall-N",
+      "dependencyHash": "9d41f9495d30a3e2c5ed127d8e7910778dab47f86816a67b5590136dbd7e1dae",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-west-workshop/wall-N.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-west-workshop.shell.wall-N.i00",
+        "uw.c.native-fusion.r3-river-west-workshop.native.030",
+        "uw.c.native-fusion.r3-river-west-workshop.native.031",
+        "uw.c.native-fusion.r3-river-west-workshop.native.032",
+        "uw.c.native-fusion.r3-river-west-workshop.native.033",
+        "uw.c.native-fusion.r3-river-west-workshop.native.034",
+        "uw.c.native-fusion.r3-river-west-workshop.native.035",
+        "uw.c.native-fusion.r3-river-west-workshop.native.036",
+        "uw.c.native-fusion.r3-river-west-workshop.native.037",
+        "uw.c.native-fusion.r3-river-west-workshop.native.038",
+        "uw.c.native-fusion.r3-river-west-workshop.native.039"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 22,
+      "primitivesAfter": 4,
+      "triangles": 2724,
+      "bytes": 344448,
+      "sha256": "880a3ea40d7eab8817daa3070a67053ca19b56c3dd4b55d10c22904f6c3a1da6",
+      "boundsRender": [
+        [
+          0.0,
+          -0.6800000071525574,
+          -0.44999998807907104
+        ],
+        [
+          48.0,
+          6.800000190734863,
+          0.23250000178813934
+        ]
+      ],
+      "scene": "r3-river-west-workshop",
+      "region": "wall-S",
+      "dependencyHash": "baf8dca4218adae8a6b0647f39275f442f211088f5d24b99d29f3f6f278c701a",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-west-workshop/wall-S.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-west-workshop.shell.wall-S.i00",
+        "uw.c.native-fusion.r3-river-west-workshop.native.020",
+        "uw.c.native-fusion.r3-river-west-workshop.native.021",
+        "uw.c.native-fusion.r3-river-west-workshop.native.022",
+        "uw.c.native-fusion.r3-river-west-workshop.native.023",
+        "uw.c.native-fusion.r3-river-west-workshop.native.024",
+        "uw.c.native-fusion.r3-river-west-workshop.native.025",
+        "uw.c.native-fusion.r3-river-west-workshop.native.026",
+        "uw.c.native-fusion.r3-river-west-workshop.native.027",
+        "uw.c.native-fusion.r3-river-west-workshop.native.028",
+        "uw.c.native-fusion.r3-river-west-workshop.native.029"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 21,
+      "primitivesAfter": 3,
+      "triangles": 2592,
+      "bytes": 324560,
+      "sha256": "85d176f75ecb56f60797bb684097cf2cab1562db062d6ab076a25b012ccd5d02",
+      "boundsRender": [
+        [
+          -0.23250000178813934,
+          -0.6800000071525574,
+          -48.0
+        ],
+        [
+          0.4208715856075287,
+          6.800000190734863,
+          0.0
+        ]
+      ],
+      "scene": "r3-river-west-workshop",
+      "region": "wall-W",
+      "dependencyHash": "e43bf8f264869fe9b1f28812ab5127bc855093b4e183a3124df78cc67b6a59c8",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-river-west-workshop/wall-W.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-river-west-workshop.shell.wall-W.i00",
+        "uw.c.native-fusion.r3-river-west-workshop.native.000",
+        "uw.c.native-fusion.r3-river-west-workshop.native.001",
+        "uw.c.native-fusion.r3-river-west-workshop.native.002",
+        "uw.c.native-fusion.r3-river-west-workshop.native.003",
+        "uw.c.native-fusion.r3-river-west-workshop.native.004",
+        "uw.c.native-fusion.r3-river-west-workshop.native.005",
+        "uw.c.native-fusion.r3-river-west-workshop.native.006",
+        "uw.c.native-fusion.r3-river-west-workshop.native.007",
+        "uw.c.native-fusion.r3-river-west-workshop.native.008",
+        "uw.c.native-fusion.r3-river-west-workshop.native.009"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "4e9e8a8cf4b752c1b1178762611d9c8a1da7cb3c1ea2edaaaada9af1d8b6f656",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-city-civic-1-1",
+      "region": "pillars",
+      "dependencyHash": "64b6c54aac0835598998c983e1d6453f1f3eb71610416cf5f5ec401c2d829e49",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-city-civic-1-1/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-city-civic-1-1.native.000",
+        "uw.c.native-fusion.r2-city-civic-1-1.native.001",
+        "uw.c.native-fusion.r2-city-civic-1-1.native.002",
+        "uw.c.native-fusion.r2-city-civic-1-1.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "4e9e8a8cf4b752c1b1178762611d9c8a1da7cb3c1ea2edaaaada9af1d8b6f656",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-city-gate-2-0",
+      "region": "pillars",
+      "dependencyHash": "0b37b6f7fed2edba6925d6e7b70426bd3b1ca707a50751ee83e1f94ed0002859",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-city-gate-2-0/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-city-gate-2-0.native.000",
+        "uw.c.native-fusion.r2-city-gate-2-0.native.001",
+        "uw.c.native-fusion.r2-city-gate-2-0.native.002",
+        "uw.c.native-fusion.r2-city-gate-2-0.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 6,
+      "primitivesAfter": 3,
+      "triangles": 552,
+      "bytes": 88060,
+      "sha256": "609ee4fc825d56ffb9c86c0d82a1dbc105f138700f187703584600e30a5369d7",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -10.552000045776367
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-city-market-2-1",
+      "region": "pillars",
+      "dependencyHash": "2def7cc28d097ee3e253eca138ffa2328a1c4c923239cbfe5d77960400affe4e",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-city-market-2-1/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-city-market-2-1.native.000",
+        "uw.c.native-fusion.r2-city-market-2-1.native.001"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 6,
+      "primitivesAfter": 3,
+      "triangles": 552,
+      "bytes": 88060,
+      "sha256": "609ee4fc825d56ffb9c86c0d82a1dbc105f138700f187703584600e30a5369d7",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -10.552000045776367
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-city-civic-1-0-extended",
+      "region": "pillars",
+      "dependencyHash": "fef5a082e1e59aa31052bcfedaac0c135d33e1da39e01586bef65812dabb1f86",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-city-civic-1-0-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-city-civic-1-0-extended.native.000",
+        "uw.c.native-fusion.r3-city-civic-1-0-extended.native.001"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 6,
+      "primitivesAfter": 3,
+      "triangles": 552,
+      "bytes": 88060,
+      "sha256": "609ee4fc825d56ffb9c86c0d82a1dbc105f138700f187703584600e30a5369d7",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -10.552000045776367
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-city-market-0-0-extended",
+      "region": "pillars",
+      "dependencyHash": "72220aced9c1994bcc488629ade555931d7a12f7c6fd3e7bd393f233e82fc407",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-city-market-0-0-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-city-market-0-0-extended.native.000",
+        "uw.c.native-fusion.r3-city-market-0-0-extended.native.001"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 6,
+      "primitivesAfter": 3,
+      "triangles": 552,
+      "bytes": 88060,
+      "sha256": "609ee4fc825d56ffb9c86c0d82a1dbc105f138700f187703584600e30a5369d7",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -10.552000045776367
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-city-residential-0-1-extended",
+      "region": "pillars",
+      "dependencyHash": "ec5fa41453a332a851ed0c36f3b8195140c49c44062dd7dc55a04ba658629dd7",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-city-residential-0-1-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-city-residential-0-1-extended.native.000",
+        "uw.c.native-fusion.r3-city-residential-0-1-extended.native.001"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "4e9e8a8cf4b752c1b1178762611d9c8a1da7cb3c1ea2edaaaada9af1d8b6f656",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-city-south-civic",
+      "region": "pillars",
+      "dependencyHash": "e3b97c6388fe666d744b9fc8d42442a0255c904ff2cce5b9944c496679802211",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-city-south-civic/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-city-south-civic.native.000",
+        "uw.c.native-fusion.r3-city-south-civic.native.001",
+        "uw.c.native-fusion.r3-city-south-civic.native.002",
+        "uw.c.native-fusion.r3-city-south-civic.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 6,
+      "primitivesAfter": 3,
+      "triangles": 552,
+      "bytes": 88060,
+      "sha256": "609ee4fc825d56ffb9c86c0d82a1dbc105f138700f187703584600e30a5369d7",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -10.552000045776367
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-city-west-residential",
+      "region": "pillars",
+      "dependencyHash": "7249b4e101c5da94105f79fb78ffc9407022be8d3525568927d152acf6e1281d",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-city-west-residential/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-city-west-residential.native.000",
+        "uw.c.native-fusion.r3-city-west-residential.native.001"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 6,
+      "primitivesAfter": 3,
+      "triangles": 552,
+      "bytes": 88060,
+      "sha256": "609ee4fc825d56ffb9c86c0d82a1dbc105f138700f187703584600e30a5369d7",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -10.552000045776367
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-city-west-trade",
+      "region": "pillars",
+      "dependencyHash": "4f35318e6825c26959d05aa66d5f573daffd68cce51c251082d69d04ff1bb984",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-city-west-trade/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-city-west-trade.native.000",
+        "uw.c.native-fusion.r3-city-west-trade.native.001"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-palace-gate-1-0",
+      "region": "pillars",
+      "dependencyHash": "738b6e76c9d3d70ef225fee1fd85516003f2556733b70f2444f0f4c30303c37f",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-palace-gate-1-0/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-palace-gate-1-0.native.000",
+        "uw.c.native-fusion.r2-palace-gate-1-0.native.001",
+        "uw.c.native-fusion.r2-palace-gate-1-0.native.002",
+        "uw.c.native-fusion.r2-palace-gate-1-0.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-palace-guard-2-1",
+      "region": "pillars",
+      "dependencyHash": "31a9d75f0eba004235719104b23c4f6c1dd73c3bb8d566d8942ce350c7d55d56",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-palace-guard-2-1/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-palace-guard-2-1.native.000",
+        "uw.c.native-fusion.r2-palace-guard-2-1.native.001",
+        "uw.c.native-fusion.r2-palace-guard-2-1.native.002",
+        "uw.c.native-fusion.r2-palace-guard-2-1.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-palace-palace-wing-1-2",
+      "region": "pillars",
+      "dependencyHash": "fa8d8f1aa74e75acf20b3c0702c0b7fe66ba93e74908c0abed37faef4521feba",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-palace-palace-wing-1-2/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-palace-palace-wing-1-2.native.000",
+        "uw.c.native-fusion.r2-palace-palace-wing-1-2.native.001",
+        "uw.c.native-fusion.r2-palace-palace-wing-1-2.native.002",
+        "uw.c.native-fusion.r2-palace-palace-wing-1-2.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-palace-palace-wing-2-0",
+      "region": "pillars",
+      "dependencyHash": "68a86f1c8620c28b4bcce9ee833ce279a373cad2c9c7288e6e72fe114bbfb11b",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-palace-palace-wing-2-0/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-palace-palace-wing-2-0.native.000",
+        "uw.c.native-fusion.r2-palace-palace-wing-2-0.native.001",
+        "uw.c.native-fusion.r2-palace-palace-wing-2-0.native.002",
+        "uw.c.native-fusion.r2-palace-palace-wing-2-0.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-palace-rest-2-2",
+      "region": "pillars",
+      "dependencyHash": "abd81558d980edecb80970f1cf03a0b80a4e14aba2f3a0d2166a76614b4ece88",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-palace-rest-2-2/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-palace-rest-2-2.native.000",
+        "uw.c.native-fusion.r2-palace-rest-2-2.native.001",
+        "uw.c.native-fusion.r2-palace-rest-2-2.native.002",
+        "uw.c.native-fusion.r2-palace-rest-2-2.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r2-palace-ritual-1-1",
+      "region": "pillars",
+      "dependencyHash": "2f39a412b4ed653358d5916a832d167461d03ae848a506d8afa59f4a59e7d540",
+      "uri": "/models/world-v4/underground/scale-hlod/r2-palace-ritual-1-1/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r2-palace-ritual-1-1.native.000",
+        "uw.c.native-fusion.r2-palace-ritual-1-1.native.001",
+        "uw.c.native-fusion.r2-palace-ritual-1-1.native.002",
+        "uw.c.native-fusion.r2-palace-ritual-1-1.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-palace-archives-0-0-extended",
+      "region": "pillars",
+      "dependencyHash": "6e296a8f172da5921a8c31447decd335a3b72519896f5defc6035ce932dcd82d",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-palace-archives-0-0-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.000",
+        "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.001",
+        "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.002",
+        "uw.c.native-fusion.r3-palace-archives-0-0-extended.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 9,
+      "primitivesAfter": 3,
+      "triangles": 828,
+      "bytes": 129780,
+      "sha256": "7811d506a48ed1589b00f065b14310cfa0351133e1e777e8e751e5ee47b516bb",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          9.0,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-palace-sealed-ship",
+      "region": "pillars",
+      "dependencyHash": "b273104a868951a6ac1e4a1fe58c79b5f01d1906c35bdd68efb16e0cd6d07762",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-palace-sealed-ship/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-palace-sealed-ship.native.000",
+        "uw.c.native-fusion.r3-palace-sealed-ship.native.001",
+        "uw.c.native-fusion.r3-palace-sealed-ship.native.002"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-palace-ship-approach-0-2-extended",
+      "region": "pillars",
+      "dependencyHash": "5f59060743029cb557eb7b148b24d4621e855cafa2a2b142782262ee1c493283",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-palace-ship-approach-0-2-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.000",
+        "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.001",
+        "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.002",
+        "uw.c.native-fusion.r3-palace-ship-approach-0-2-extended.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-palace-treasury-0-1-extended",
+      "region": "pillars",
+      "dependencyHash": "733f4ec6aef9a309b88e23897f4a87998cebef41618dfaa273bbdae5e93d45df",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-palace-treasury-0-1-extended/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-palace-treasury-0-1-extended.native.000",
+        "uw.c.native-fusion.r3-palace-treasury-0-1-extended.native.001",
+        "uw.c.native-fusion.r3-palace-treasury-0-1-extended.native.002",
+        "uw.c.native-fusion.r3-palace-treasury-0-1-extended.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-palace-west-archives",
+      "region": "pillars",
+      "dependencyHash": "9416e064797381f293d37f87f015021eb27c5d088b044f31a14c91ba5bc6ffb7",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-palace-west-archives/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-palace-west-archives.native.000",
+        "uw.c.native-fusion.r3-palace-west-archives.native.001",
+        "uw.c.native-fusion.r3-palace-west-archives.native.002",
+        "uw.c.native-fusion.r3-palace-west-archives.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    },
+    {
+      "primitivesBefore": 12,
+      "primitivesAfter": 3,
+      "triangles": 1104,
+      "bytes": 171504,
+      "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+      "boundsRender": [
+        [
+          9.447999954223633,
+          0.0,
+          -38.551998138427734
+        ],
+        [
+          38.551998138427734,
+          8.5,
+          -9.447999954223633
+        ]
+      ],
+      "scene": "r3-palace-west-treasury",
+      "region": "pillars",
+      "dependencyHash": "575d1c75cce30a89f25f549a6e9edc5f55c46ced0ff1d6a48d6497813bded5cb",
+      "uri": "/models/world-v4/underground/scale-hlod/r3-palace-west-treasury/pillars.glb",
+      "replaces": [
+        "uw.c.native-fusion.r3-palace-west-treasury.native.000",
+        "uw.c.native-fusion.r3-palace-west-treasury.native.001",
+        "uw.c.native-fusion.r3-palace-west-treasury.native.002",
+        "uw.c.native-fusion.r3-palace-west-treasury.native.003"
+      ],
+      "candidateOnly": true,
+      "scope": "structural static batch only; no collision/state",
+      "collision": "independent sidecars unchanged"
+    }
+  ],
+  "stats": {
+    "groups": 131,
+    "before": 2265,
+    "after": 431,
+    "triangles": 263164,
+    "bytes": 33919856
+  },
+  "scope": "incremental selected R2/R3 structural batches; exact triangles, no UV2 or runtime swap"
+}

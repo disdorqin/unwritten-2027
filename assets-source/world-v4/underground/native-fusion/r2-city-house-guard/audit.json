@@ -1,0 +1,127 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 182,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 1350,
+    "byType": {
+      "support": 270,
+      "headroom": 270,
+      "sweep": 810
+    },
+    "failed": 0
+  },
+  "regions": {
+    "door-leaf": [
+      "uw.c.native-fusion.r2-city-house-guard.shell.door-leaf.i00"
+    ],
+    "facade": [
+      "uw.c.native-fusion.r2-city-house-guard.shell.facade.i00"
+    ],
+    "interior": [
+      "uw.c.native-fusion.r2-city-house-guard.shell.interior.i00",
+      "uw.c.native-fusion.r2-city-house-guard.native.000"
+    ],
+    "porch": [
+      "uw.c.native-fusion.r2-city-house-guard.shell.porch.i00"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "door-leaf",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-guard/door-leaf-lod0-132996aed9d6.glb",
+          "file": "door-leaf-lod0-132996aed9d6.glb",
+          "sha256": "132996aed9d644e71e7a1190703ca10219f4c0b8ee275c1fd390a8dfb72596c1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3192
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-guard/door-leaf-lod0-132996aed9d6.glb",
+          "file": "door-leaf-lod0-132996aed9d6.glb",
+          "sha256": "132996aed9d644e71e7a1190703ca10219f4c0b8ee275c1fd390a8dfb72596c1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3192
+        }
+      ]
+    },
+    {
+      "region": "facade",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-guard/facade-lod0-f015b83cf00b.glb",
+          "file": "facade-lod0-f015b83cf00b.glb",
+          "sha256": "f015b83cf00b0ab2be04dd668bb7a2c2e8a2e263b6c1d8d737fd0377a64f023d",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-guard/facade-lod0-f015b83cf00b.glb",
+          "file": "facade-lod0-f015b83cf00b.glb",
+          "sha256": "f015b83cf00b0ab2be04dd668bb7a2c2e8a2e263b6c1d8d737fd0377a64f023d",
+          "triangles": 132,
+          "materials": 2,
+          "bytes": 16832
+        }
+      ]
+    },
+    {
+      "region": "interior",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-guard/interior-lod0-52dffcd62ab2.glb",
+          "file": "interior-lod0-52dffcd62ab2.glb",
+          "sha256": "52dffcd62ab2ed0db838db6bd9e933e3e50c69f171b823beffe5ce4edd31de2f",
+          "triangles": 792,
+          "materials": 10,
+          "bytes": 93680
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-guard/interior-lod1-cf85fad4f12f.glb",
+          "file": "interior-lod1-cf85fad4f12f.glb",
+          "sha256": "cf85fad4f12fd2998dc25ed693c2b479258facfbaf039ce02334c33c1af5bdbe",
+          "triangles": 696,
+          "materials": 9,
+          "bytes": 83092
+        }
+      ]
+    },
+    {
+      "region": "porch",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-guard/porch-lod0-35503766e2c6.glb",
+          "file": "porch-lod0-35503766e2c6.glb",
+          "sha256": "35503766e2c6ffa6c063256ab37fa4ec704e9f82c3e86cacb29417156d2411b1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r2-city-house-guard/porch-lod0-35503766e2c6.glb",
+          "file": "porch-lod0-35503766e2c6.glb",
+          "sha256": "35503766e2c6ffa6c063256ab37fa4ec704e9f82c3e86cacb29417156d2411b1",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3268
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 1,
+  "nativeInstances": 1,
+  "nativeInstanceTriangles": 500,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

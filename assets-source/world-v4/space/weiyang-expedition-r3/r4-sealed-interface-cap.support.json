@@ -1,0 +1,150 @@
+{
+  "kind": "solid pressure bulkhead",
+  "obstacles": [
+    {
+      "centerENH": [
+        0,
+        0,
+        1.65
+      ],
+      "sizeENH": [
+        0.3,
+        4.2,
+        3.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.18,
+        0,
+        1.25
+      ],
+      "sizeENH": [
+        0.08,
+        2.7,
+        2.45
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.235,
+        -1.25,
+        1.25
+      ],
+      "sizeENH": [
+        0.07,
+        0.11,
+        2.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.25,
+        -1.65,
+        0.24
+      ],
+      "sizeENH": [
+        0.08,
+        0.16,
+        0.16
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.25,
+        -1.65,
+        1.2
+      ],
+      "sizeENH": [
+        0.08,
+        0.16,
+        0.16
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.25,
+        -1.65,
+        2.4
+      ],
+      "sizeENH": [
+        0.08,
+        0.16,
+        0.16
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.235,
+        1.25,
+        1.25
+      ],
+      "sizeENH": [
+        0.07,
+        0.11,
+        2.5
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.25,
+        1.65,
+        0.24
+      ],
+      "sizeENH": [
+        0.08,
+        0.16,
+        0.16
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.25,
+        1.65,
+        1.2
+      ],
+      "sizeENH": [
+        0.08,
+        0.16,
+        0.16
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.25,
+        1.65,
+        2.4
+      ],
+      "sizeENH": [
+        0.08,
+        0.16,
+        0.16
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.24,
+        0,
+        2.8
+      ],
+      "sizeENH": [
+        0.08,
+        1.6,
+        0.22
+      ],
+      "yawRadians": 0
+    }
+  ],
+  "openable": false,
+  "permission": "never open without separately approved replacement seam"
+}

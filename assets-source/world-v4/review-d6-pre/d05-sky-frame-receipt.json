@@ -1,0 +1,28 @@
+{
+  "schema": "uw.d.d05.sky-coordinate-receipt.v1",
+  "sourceCommit": "360d39738e566a5d97372aa299d2d9888797573c",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "spec": "d05-sky-frame-candidate.json",
+  "routes": 47,
+  "coordinateSamples": 24226,
+  "extentsENH": {
+    "min": [
+      -690,
+      -250,
+      750
+    ],
+    "max": [
+      432,
+      308,
+      796
+    ]
+  },
+  "oldRejected": 10041,
+  "overlap": 195,
+  "maxErrorMetres": 0.005000000000009663,
+  "recordBytes": 12,
+  "legacyUnchanged": true,
+  "invalidRejected": true,
+  "scope": "actual previously verified route points and segment coordinate interpolation; existing 12-byte encoder/decoder. No live domain registration, world frame switch or gameplay permission. AB owns versioned logical domain binding."
+}

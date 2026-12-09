@@ -1,0 +1,63 @@
+{
+  "uw.sky.core-link-r3.east-overpass": [
+    {
+      "uri": "/models/world-v4/sky/core-link-r3/east-overpass-lod0.glb",
+      "sha256": "54f8d299a83640c397aa78c6654e2e310740afe5e329fa79baebbcf3e4c0370f",
+      "bytes": 34448,
+      "triangles": 1476,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.6,
+          -0.12
+        ],
+        "max": [
+          52.16,
+          1.6,
+          3.12
+        ]
+      }
+    },
+    {
+      "uri": "/models/world-v4/sky/core-link-r3/east-overpass-lod1.glb",
+      "sha256": "05f9067d2c6905fb585b1049e7eb6effc472019ee966bf7773d15f0843ba16ff",
+      "bytes": 26828,
+      "triangles": 1140,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          -0.08,
+          -1.6,
+          -0.12
+        ],
+        "max": [
+          52.16,
+          1.6,
+          3.12
+        ]
+      }
+    }
+  ],
+  "uw.sky.core-link-r3.east-ring-inlay": [
+    {
+      "uri": "/models/world-v4/sky/core-link-r3/east-ring-inlay-lod0.glb",
+      "sha256": "4f1c07e45bdfbf7efab854213d26dbbca9649801442eda20768ecf82b042c101",
+      "bytes": 1024,
+      "triangles": 2,
+      "primitives": 1,
+      "bounds": {
+        "min": [
+          0.0,
+          -1.6,
+          0.012
+        ],
+        "max": [
+          7.0,
+          1.6,
+          0.012
+        ]
+      }
+    }
+  ]
+}

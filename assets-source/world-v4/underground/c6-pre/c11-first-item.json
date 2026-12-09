@@ -1,0 +1,168 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "taskId": "C11",
+  "baseRegistry": {
+    "path": "assets-source/world-v4/underground/c6-pre/registry-candidate.json",
+    "sha256": "0e0996eed7c713b7cc46a39944cac965ed976cf560bccc58be890d84c050d7c7",
+    "baseCommit": "ed9d4107d7a8d1e8da638a06188e998c8a13f4d6"
+  },
+  "baseFirstItem": {
+    "path": "assets-source/world-v4/underground/c6-pre/first-item-mine-camp.json",
+    "sha256": "0a2d1d4529cd72b5377ae8606cdc93692398d0bb0d64e4783b84e72c2f279294"
+  },
+  "caps": {
+    "path": "assets-source/world-v4/underground/c6-pre/f1-frontier-caps.json",
+    "sha256": "1ab3423b8b5652493e34a098f8e9e32f136da22cca546dc0d124863921436a15"
+  },
+  "AB": {
+    "ref": "094699806cd90d698dc66f02861c52f8a56f0cf8",
+    "sources": [
+      {
+        "path": "tools/asset-pipeline/export-legacy/compile-legacy-world.mjs",
+        "sha256": "e6fa5f9a9ee5d2e5d6be5459bff345ef16a5494f55750019d3e5c3df1d7e62de"
+      },
+      {
+        "path": "src/shared/world-v4/validate.ts",
+        "sha256": "b64cfae1845429e0517f1257ff7d2418d83d0ec71a8b8ea316afff4c312c72bc"
+      },
+      {
+        "path": "src/shared/world-v4/schema.ts",
+        "sha256": "dd6de5fc621f669dea1253b10f8eba02345c079d810d4a42ceb486d5f5f097fc"
+      },
+      {
+        "path": "src/shared/world-v4/coordinates.ts",
+        "sha256": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16"
+      },
+      {
+        "path": "src/client/engine/physics/support-resource-registry.ts",
+        "sha256": "93b6de0965061e19075256d7bce675643d7b68c292a755706ecf687459a86890"
+      },
+      {
+        "path": "src/client/engine/physics/support.ts",
+        "sha256": "ab22097b26554962ffb6d73a5d984ce3cf1808844a2e52d62ce035e4900fdbe2"
+      },
+      {
+        "path": "src/client/engine/physics/collision-sidecar.ts",
+        "sha256": "bba9be7dada7a5827a647232d10f5afe13bf2564c4aece59ab2797629453fe86"
+      },
+      {
+        "path": "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts",
+        "sha256": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3"
+      }
+    ]
+  },
+  "selection": {
+    "mode": "closed-isolated",
+    "chunkIds": [
+      "uw.c.connected.mine-m1",
+      "uw.c.connected.mine-camp-link",
+      "uw.c.connected.camp-campus-return-linked",
+      "uw.c.connected.camp-dormitory",
+      "uw.c.connected.camp-canteen",
+      "uw.c.connected.camp-tool-house",
+      "uw.c.connected.camp-infirmary",
+      "uw.c.connected.camp-return-link",
+      "uw.c.connected.r4-return-station-rear-linked"
+    ],
+    "capOwners": [
+      "uw.c.connected.mine-m1",
+      "uw.c.connected.r4-return-station-rear-linked"
+    ],
+    "excludedNeighbours": [
+      "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed",
+      "uw.c.connected.r4-mine-return-elbow"
+    ],
+    "chunkDigests": [
+      {
+        "id": "uw.c.connected.mine-m1",
+        "sha256": "cbfb23ac8884056f98349d8562b1c2c987b90c0c3a51cb3b1a51011379e09ee5"
+      },
+      {
+        "id": "uw.c.connected.mine-camp-link",
+        "sha256": "42003f5e8d523fde0187679bbf00fb30615b03a58a077e23243aba141cb9b9cc"
+      },
+      {
+        "id": "uw.c.connected.camp-campus-return-linked",
+        "sha256": "5d3286766b11fbafdddad1a0c03b2a9ca017e9b195b28e3fda7e729f68c935fd"
+      },
+      {
+        "id": "uw.c.connected.camp-dormitory",
+        "sha256": "51956510cf6e3ff086d49f07521000280e56e1819685c3be24b637a17a97c78d"
+      },
+      {
+        "id": "uw.c.connected.camp-canteen",
+        "sha256": "7c5251b58875a03f3c60f4e3ea163cb4b7451fbaf9d004e1ea0a3c3c9c245f0b"
+      },
+      {
+        "id": "uw.c.connected.camp-tool-house",
+        "sha256": "6dc9a989fb0e6fc7360e2105c1f7550f6d6db230823d8302ddda162912f1739a"
+      },
+      {
+        "id": "uw.c.connected.camp-infirmary",
+        "sha256": "69352a5f1b81f157d0b22980680a87eda9421ef0d4dfeb2099b224f2c719f0b9"
+      },
+      {
+        "id": "uw.c.connected.camp-return-link",
+        "sha256": "a0c49c733b421c85d9d2ade555b963b1e285a3c3e4b510ee1caecefe681cff0d"
+      },
+      {
+        "id": "uw.c.connected.r4-return-station-rear-linked",
+        "sha256": "06f836d7f55482c4ddc35561c839c17f537708df6c71c293f1ef52fd620f3cbd"
+      }
+    ],
+    "compiledSha256": "e87fb359ae8eb5c0fb9f2c97a656cb82bd5a194632184d66dd5ebcc3bf6023fe",
+    "deterministicReverseOrder": true,
+    "resourceCount": 167,
+    "resourceDigest": "c36a87bcb1c102f043f784e5663cf99a8ec43034cf48a6b2290c00da52045474"
+  },
+  "counts": {
+    "chunks": 9,
+    "assets": 67,
+    "instances": 322,
+    "colliders": 1027,
+    "leases": 322,
+    "released": 322,
+    "sidecarFetches": 67,
+    "visualFetches": 0,
+    "routeSamples": 2400
+  },
+  "closedFrontiers": [
+    {
+      "pack": "f1-mine-apron-cap",
+      "worldOrigin": [
+        -50.68361658635678,
+        -39.74425513503087,
+        -91
+      ],
+      "safeInteriorAnchor": [
+        -50.611471602526485,
+        -39.40177141088017,
+        -91
+      ],
+      "blocked": true,
+      "meshRays": 15
+    },
+    {
+      "pack": "f1-station-rear-cap",
+      "worldOrigin": [
+        -76.91259411183697,
+        56.47867995826097,
+        -91
+      ],
+      "safeInteriorAnchor": [
+        -76.27655290984283,
+        56.344696416861865,
+        -91
+      ],
+      "blocked": true,
+      "meshRays": 15
+    }
+  ],
+  "blockedModes": [
+    "open-side-mouth",
+    "mount-with-omitted-neighbour",
+    "real-host-without-approval"
+  ],
+  "scope": "closed candidate only; nine original chunks plus two cap asset groups; actual AB compiler and S-only lease roundtrip; old wall closed, no formal host/wire approval, no enabled authority"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.36000001430511475,
+        -0.009999999776482582,
+        -0.36000001430511475
+      ],
+      "max": [
+        0.36000001430511475,
+        2.0999999046325684,
+        0.36000001430511475
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

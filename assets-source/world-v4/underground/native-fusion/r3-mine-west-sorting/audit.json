@@ -1,0 +1,349 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 1754,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 13020,
+    "byType": {
+      "support": 2604,
+      "headroom": 2604,
+      "sweep": 7812
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ceiling": [
+      "uw.c.native-fusion.r3-mine-west-sorting.shell.ceiling.i00"
+    ],
+    "fixtures": [
+      "uw.c.native-fusion.r3-mine-west-sorting.shell.fixtures.i00",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.044",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.045",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.046",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.047",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.048",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.049",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.050",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.051",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.052",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.053",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.054",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.055"
+    ],
+    "floor": [
+      "uw.c.native-fusion.r3-mine-west-sorting.shell.floor.i00"
+    ],
+    "lamps": [
+      "uw.c.native-fusion.r3-mine-west-sorting.shell.lamps.i00"
+    ],
+    "wall-E": [
+      "uw.c.native-fusion.r3-mine-west-sorting.shell.wall-E.i00",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.010",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.011",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.012",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.013",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.014",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.015",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.016",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.017",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.018",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.019"
+    ],
+    "wall-N": [
+      "uw.c.native-fusion.r3-mine-west-sorting.shell.wall-N.i00",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.030",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.031",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.032",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.033",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.034",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.035",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.036",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.037",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.038",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.039"
+    ],
+    "wall-S": [
+      "uw.c.native-fusion.r3-mine-west-sorting.shell.wall-S.i00",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.020",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.021",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.022",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.023",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.024",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.025",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.026",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.027",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.028",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.029"
+    ],
+    "wall-W": [
+      "uw.c.native-fusion.r3-mine-west-sorting.shell.wall-W.i00",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.000",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.001",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.002",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.003",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.004",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.005",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.006",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.007",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.008",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.009"
+    ],
+    "workroom-partition": [
+      "uw.c.native-fusion.r3-mine-west-sorting.shell.workroom-partition.i00"
+    ],
+    "pillars": [
+      "uw.c.native-fusion.r3-mine-west-sorting.native.040",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.041",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.042",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.043"
+    ],
+    "track": [
+      "uw.c.native-fusion.r3-mine-west-sorting.native.056",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.057",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.058",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.059",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.060",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.061",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.062",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.063",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.064",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.065",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.066",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.067",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.068",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.069",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.070",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.071",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.072",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.073",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.074",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.075",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.076",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.077",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.078",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.079",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.080",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.081",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.082",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.083",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.084",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.085",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.086",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.087",
+      "uw.c.native-fusion.r3-mine-west-sorting.native.088"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ceiling",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/ceiling-lod0-e562aa9b2ef7.glb",
+          "file": "ceiling-lod0-e562aa9b2ef7.glb",
+          "sha256": "e562aa9b2ef70f3fdf7eec2a354885687a2adf3142713e6277dad6fe3072ce18",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/ceiling-lod0-e562aa9b2ef7.glb",
+          "file": "ceiling-lod0-e562aa9b2ef7.glb",
+          "sha256": "e562aa9b2ef70f3fdf7eec2a354885687a2adf3142713e6277dad6fe3072ce18",
+          "triangles": 192,
+          "materials": 1,
+          "bytes": 21284
+        }
+      ]
+    },
+    {
+      "region": "fixtures",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/fixtures-lod0-8085a26f7f87.glb",
+          "file": "fixtures-lod0-8085a26f7f87.glb",
+          "sha256": "8085a26f7f8701055187587e3a3ea6987c4f125a74ba6c8333e32c65ef8e550d",
+          "triangles": 120,
+          "materials": 1,
+          "bytes": 14004
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/fixtures-lod0-8085a26f7f87.glb",
+          "file": "fixtures-lod0-8085a26f7f87.glb",
+          "sha256": "8085a26f7f8701055187587e3a3ea6987c4f125a74ba6c8333e32c65ef8e550d",
+          "triangles": 120,
+          "materials": 1,
+          "bytes": 14004
+        }
+      ]
+    },
+    {
+      "region": "floor",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/floor-lod0-bde7bf9215e3.glb",
+          "file": "floor-lod0-bde7bf9215e3.glb",
+          "sha256": "bde7bf9215e35598c4221b11d004345327cd934f302879116265f1a9c930286c",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/floor-lod0-bde7bf9215e3.glb",
+          "file": "floor-lod0-bde7bf9215e3.glb",
+          "sha256": "bde7bf9215e35598c4221b11d004345327cd934f302879116265f1a9c930286c",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3284
+        }
+      ]
+    },
+    {
+      "region": "lamps",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/lamps-lod0-7e2eb699341c.glb",
+          "file": "lamps-lod0-7e2eb699341c.glb",
+          "sha256": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 11968
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/lamps-lod1-12e83a6055ca.glb",
+          "file": "lamps-lod1-12e83a6055ca.glb",
+          "sha256": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6192
+        }
+      ]
+    },
+    {
+      "region": "wall-E",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/wall-E-lod0-ad8aab9239c3.glb",
+          "file": "wall-E-lod0-ad8aab9239c3.glb",
+          "sha256": "ad8aab9239c39ae5a3222a13445ff022b932dcfaadfd72bdd0f87410ad8d54c5",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/wall-E-lod0-ad8aab9239c3.glb",
+          "file": "wall-E-lod0-ad8aab9239c3.glb",
+          "sha256": "ad8aab9239c39ae5a3222a13445ff022b932dcfaadfd72bdd0f87410ad8d54c5",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        }
+      ]
+    },
+    {
+      "region": "wall-N",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/wall-N-lod0-13d03786474c.glb",
+          "file": "wall-N-lod0-13d03786474c.glb",
+          "sha256": "13d03786474cb50b003d2abee6ba056afc7272fc7ad4f1a91e1162a3c50f45a3",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/wall-N-lod0-13d03786474c.glb",
+          "file": "wall-N-lod0-13d03786474c.glb",
+          "sha256": "13d03786474cb50b003d2abee6ba056afc7272fc7ad4f1a91e1162a3c50f45a3",
+          "triangles": 60,
+          "materials": 2,
+          "bytes": 9664
+        }
+      ]
+    },
+    {
+      "region": "wall-S",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/wall-S-lod0-9771701c76e3.glb",
+          "file": "wall-S-lod0-9771701c76e3.glb",
+          "sha256": "9771701c76e3737c34645f44b012892800fbdcdfd50ff12a3132f94f446d064f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3264
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/wall-S-lod0-9771701c76e3.glb",
+          "file": "wall-S-lod0-9771701c76e3.glb",
+          "sha256": "9771701c76e3737c34645f44b012892800fbdcdfd50ff12a3132f94f446d064f",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3264
+        }
+      ]
+    },
+    {
+      "region": "wall-W",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/wall-W-lod0-be4fc1012ca9.glb",
+          "file": "wall-W-lod0-be4fc1012ca9.glb",
+          "sha256": "be4fc1012ca9d15c048eea0384a6cdd9abdd79e10729d62654784b539eca8bc5",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/wall-W-lod0-be4fc1012ca9.glb",
+          "file": "wall-W-lod0-be4fc1012ca9.glb",
+          "sha256": "be4fc1012ca9d15c048eea0384a6cdd9abdd79e10729d62654784b539eca8bc5",
+          "triangles": 12,
+          "materials": 1,
+          "bytes": 3272
+        }
+      ]
+    },
+    {
+      "region": "workroom-partition",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/workroom-partition-lod0-0915e60ba680.glb",
+          "file": "workroom-partition-lod0-0915e60ba680.glb",
+          "sha256": "0915e60ba680d37d890ec93d4980e7f82f6f1ba6e2c6cfe9b2c8d77ce6b132d5",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6880
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/r3-mine-west-sorting/workroom-partition-lod0-0915e60ba680.glb",
+          "file": "workroom-partition-lod0-0915e60ba680.glb",
+          "sha256": "0915e60ba680d37d890ec93d4980e7f82f6f1ba6e2c6cfe9b2c8d77ce6b132d5",
+          "triangles": 48,
+          "materials": 1,
+          "bytes": 6880
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 8,
+  "nativeInstances": 89,
+  "nativeInstanceTriangles": 24604,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

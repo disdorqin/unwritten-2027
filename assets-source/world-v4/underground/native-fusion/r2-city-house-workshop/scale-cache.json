@@ -1,0 +1,20 @@
+{
+  "key": "fdfbb860926c3f9902a84aa166c1f411fd8a67230eebc77167bf7237a9bf2dcb",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r2-city-house-workshop/door-leaf-lod0-132996aed9d6.glb": "132996aed9d644e71e7a1190703ca10219f4c0b8ee275c1fd390a8dfb72596c1",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-workshop/door-leaf.collider.json": "c10897bf649714ff86e60e5a42c94987021fab0f3827d8fa228c44ce52024b9b",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-workshop/facade-lod0-f015b83cf00b.glb": "f015b83cf00b0ab2be04dd668bb7a2c2e8a2e263b6c1d8d737fd0377a64f023d",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-workshop/facade.collider.json": "14bb8dbadf7603c2964e38484c338d4951b44ac5ae199de40b5cfb36522eb179",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-workshop/interior-lod0-3b3b46a157ad.glb": "3b3b46a157ad81e87f7cd1c00622f73835f0ab7e101c654e5c8abf20233f4210",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-workshop/interior-lod1-b7af5085b54d.glb": "b7af5085b54d663d12905d5ad05fa94567d55e103aaaa7bf0255b597495eb5b7",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-workshop/interior.collider.json": "c0df592989d398314594f9ab1d4daffe8c91241c7822aab7ca2714e567381cd0",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-workshop/porch-lod0-35503766e2c6.glb": "35503766e2c6ffa6c063256ab37fa4ec704e9f82c3e86cacb29417156d2411b1",
+    "public/models/world-v4/underground/native-fusion/r2-city-house-workshop/porch.collider.json": "89c634f5d03e3b256f92866bed5fb77bdb99cf7a4ac08e86000f32bfb6051ff4",
+    "public/models/world-v4/underground/native-vki/compiled/prop_anvil_dwarf-52155a806038.glb": "52155a806038ae463cbdbcca0fb9a4e8ed8674261c999b972af5a8e34c658dd7",
+    "public/models/world-v4/underground/native-vki/compiled/prop_anvil_dwarf.collider.json": "292fe0c36937a9ff49b0ebe654458905060100aeee4470646ed87e7d24238724",
+    "public/models/world-v4/underground/native-vki/compiled/prop_forge_dwarf-fa5d202d3016.glb": "fa5d202d3016840985c4abb25e3050d4b87d605549e20900e61d7b008950974a",
+    "public/models/world-v4/underground/native-vki/compiled/prop_forge_dwarf.collider.json": "8f4614999a560d8e8602149b72bbee93366d0d546c5752e1cf7b7482d7d0ba60",
+    "public/models/world-v4/underground/native-vki/compiled/prop_mine_bench-3708633ddde9.glb": "3708633ddde939f8a0f5d913a9564bb97f1af1effc69deb9ae3b91adf8d2b93e",
+    "public/models/world-v4/underground/native-vki/compiled/prop_mine_bench.collider.json": "4fe5bce2b044e6d744b909f86e109c5c81b6872141f9317bfbf2617fed72e89c"
+  }
+}

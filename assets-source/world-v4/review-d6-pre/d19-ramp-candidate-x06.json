@@ -1,0 +1,300 @@
+{
+  "site": "candidate-x06",
+  "rows": [
+    {
+      "role": "interceptor",
+      "rootAbovePadM": 2.75,
+      "feet": [
+        {
+          "EN": [
+            -2,
+            -3.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.3354284952319695,
+          "contactRays": 25,
+          "footBottomLocalH": -2.75
+        },
+        {
+          "EN": [
+            2,
+            -3.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.3354284952319695,
+          "contactRays": 25,
+          "footBottomLocalH": -2.75
+        },
+        {
+          "EN": [
+            -1.5,
+            2.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.41999998688697815,
+          "contactRays": 25,
+          "footBottomLocalH": -2.75
+        },
+        {
+          "EN": [
+            1.5,
+            2.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.41999998688697815,
+          "contactRays": 25,
+          "footBottomLocalH": -2.75
+        }
+      ],
+      "footPadRays": 36,
+      "rampRouteCandidate": {
+        "startENH": [
+          64,
+          53.76,
+          27.87
+        ],
+        "endENH": [
+          64,
+          47.76,
+          25.12469983100892
+        ],
+        "lengthM": 6,
+        "slopeDegrees": 24.58646493744253,
+        "headRays": 183,
+        "sweepRays": 540,
+        "maxSupportAboveRampM": -0.10010788917541902,
+        "groundEndH": [
+          25.024699831008917,
+          25.022164001464844,
+          25.022383775711063
+        ],
+        "widthM": 1.1
+      },
+      "firstRejectedRamp": null,
+      "geometryNotYetBuilt": true,
+      "mountAllowed": false
+    },
+    {
+      "role": "escort",
+      "rootAbovePadM": 3.25,
+      "feet": [
+        {
+          "EN": [
+            -2,
+            -3.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.41999998688697815,
+          "contactRays": 25,
+          "footBottomLocalH": -3.25
+        },
+        {
+          "EN": [
+            2,
+            -3.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.41999998688697815,
+          "contactRays": 25,
+          "footBottomLocalH": -3.25
+        },
+        {
+          "EN": [
+            -1.5,
+            2.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.41999998688697815,
+          "contactRays": 25,
+          "footBottomLocalH": -3.25
+        },
+        {
+          "EN": [
+            1.5,
+            2.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.41999998688697815,
+          "contactRays": 25,
+          "footBottomLocalH": -3.25
+        }
+      ],
+      "footPadRays": 36,
+      "rampRouteCandidate": {
+        "startENH": [
+          64,
+          53.76,
+          28.37
+        ],
+        "endENH": [
+          64,
+          47.76,
+          25.12469983100892
+        ],
+        "lengthM": 6,
+        "slopeDegrees": 28.408218012276542,
+        "headRays": 183,
+        "sweepRays": 540,
+        "maxSupportAboveRampM": -0.10010788917541902,
+        "groundEndH": [
+          25.024699831008917,
+          25.022164001464844,
+          25.022383775711063
+        ],
+        "widthM": 1.1
+      },
+      "firstRejectedRamp": null,
+      "geometryNotYetBuilt": true,
+      "mountAllowed": false
+    },
+    {
+      "role": "expedition",
+      "rootAbovePadM": 3.75,
+      "feet": [
+        {
+          "EN": [
+            -2,
+            -3.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.41999998688697815,
+          "contactRays": 25,
+          "footBottomLocalH": -3.75
+        },
+        {
+          "EN": [
+            2,
+            -3.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.41999998688697815,
+          "contactRays": 25,
+          "footBottomLocalH": -3.75
+        },
+        {
+          "EN": [
+            -1.5,
+            2.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.41999998688697815,
+          "contactRays": 25,
+          "footBottomLocalH": -3.75
+        },
+        {
+          "EN": [
+            1.5,
+            2.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.41999998688697815,
+          "contactRays": 25,
+          "footBottomLocalH": -3.75
+        }
+      ],
+      "footPadRays": 36,
+      "rampRouteCandidate": {
+        "startENH": [
+          64,
+          53.76,
+          28.87
+        ],
+        "endENH": [
+          64,
+          47.26,
+          25.173866405487054
+        ],
+        "lengthM": 6.5,
+        "slopeDegrees": 29.62411619094379,
+        "headRays": 198,
+        "sweepRays": 585,
+        "maxSupportAboveRampM": -0.10271345138549037,
+        "groundEndH": [
+          25.073866405487053,
+          25.068339004516602,
+          25.068558778762814
+        ],
+        "widthM": 1.1
+      },
+      "firstRejectedRamp": null,
+      "geometryNotYetBuilt": true,
+      "mountAllowed": false
+    },
+    {
+      "role": "transport-engineering",
+      "rootAbovePadM": 4,
+      "feet": [
+        {
+          "EN": [
+            -2,
+            -3.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.41999998688697815,
+          "contactRays": 25,
+          "footBottomLocalH": -4
+        },
+        {
+          "EN": [
+            2,
+            -3.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.41999998688697815,
+          "contactRays": 25,
+          "footBottomLocalH": -4
+        },
+        {
+          "EN": [
+            -1.5,
+            2.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.41999998688697815,
+          "contactRays": 25,
+          "footBottomLocalH": -4
+        },
+        {
+          "EN": [
+            1.5,
+            2.5
+          ],
+          "mountMinH": -0.41999998688697815,
+          "mountMaxH": -0.41999998688697815,
+          "contactRays": 25,
+          "footBottomLocalH": -4
+        }
+      ],
+      "footPadRays": 36,
+      "rampRouteCandidate": {
+        "startENH": [
+          64,
+          53.76,
+          29.12
+        ],
+        "endENH": [
+          64,
+          46.76,
+          25.22004140853882
+        ],
+        "lengthM": 7,
+        "slopeDegrees": 29.123794846851244,
+        "headRays": 213,
+        "sweepRays": 630,
+        "maxSupportAboveRampM": -0.10271345138549748,
+        "groundEndH": [
+          25.120041408538818,
+          25.11451400756836,
+          25.11473378181458
+        ],
+        "widthM": 1.1
+      },
+      "firstRejectedRamp": null,
+      "geometryNotYetBuilt": true,
+      "mountAllowed": false
+    }
+  ],
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "actual support contact and candidate path feasibility only, no generated solid ramp or landing authority"
+}

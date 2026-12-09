@@ -1,0 +1,14 @@
+# Use only with a clean, tracked source context. No .env, caches or private keys.
+.git
+**/node_modules
+**/dist
+**/.env*
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+assets-source/*
+!assets-source/goal-world/
+!assets-source/world-v4/
+assets-source/world-v4/*
+!assets-source/world-v4/legacy/

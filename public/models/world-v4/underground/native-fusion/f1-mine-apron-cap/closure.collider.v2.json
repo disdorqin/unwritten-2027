@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-fusion.f1-mine-apron-cap.shell.closure",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0.0,
+        0.0,
+        -1.5
+      ],
+      "max": [
+        0.18,
+        4.2,
+        1.5
+      ]
+    },
+    {
+      "min": [
+        -0.03,
+        0.075,
+        0.94
+      ],
+      "max": [
+        0.21,
+        4.125,
+        1.1
+      ]
+    },
+    {
+      "min": [
+        -0.03,
+        0.075,
+        -1.1
+      ],
+      "max": [
+        0.21,
+        4.125,
+        -0.94
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

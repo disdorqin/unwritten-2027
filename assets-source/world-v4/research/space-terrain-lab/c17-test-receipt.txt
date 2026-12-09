@@ -1,0 +1,40 @@
+C17 red-gravel corner 0 edge 0.00010735741372464284 unit normal error 3.271644277713648e-8 min radial dot 0.889114884641223 patch bytes 167476
+C17 floating-garden corner 0 edge 0.00008532680145447659 unit normal error 2.981272562152526e-8 min radial dot 0.9937057401766969 patch bytes 167476
+C17 silent-signal corner 0 edge 0.00004449222693087123 unit normal error 3.2046135078900306e-8 min radial dot 0.9360384188837207 patch bytes 167476
+✔ canonical actual triangle normal and multi-edge stitch on each authored planet (117.9359ms)
+landform inertialref red-gravel contrast M 39.238736152648926 global edge M 0.02209708691207961 paired 124
+landform cosmos red-gravel contrast M 39.0458984375 global edge M 0.02209708691207961 paired 124
+landform inertialref floating-garden contrast M 13.04693603515625 global edge M 0.02209708691207961 paired 124
+landform cosmos floating-garden contrast M 13.273681640625 global edge M 0.02209708691207961 paired 124
+landform inertialref silent-signal contrast M 40.87274932861328 global edge M 0.02209708691207961 paired 124
+landform cosmos silent-signal contrast M 43.6343994140625 global edge M 0.02209708691207961 paired 124
+✔ six-face cube edges and matched authored landforms (389.7742ms)
+✔ all fixed source blobs and WASM payload remain exact, offline (112.9931ms)
+stitched edge max M red-gravel 0.00008552126669262385 0.0001355036028602173
+stitched edge max M floating-garden 0.00008382591780310338 0.00007428557613640102
+stitched edge max M silent-signal 0.00004197666499196041 0.00002178713473633962
+legacy-ground alien-red-landing 88.24602508544922 88.24602508544922
+legacy-ground alien-red-quarry 75.8570556640625 72.24725341796875
+legacy-ground alien-garden-dome 42.52898406982422 42.352787017822266
+legacy-ground alien-garden-isles 57.8808708190918 57.13731384277344
+legacy-ground alien-signal-relay 42.08064651489258 41.425689697265625
+legacy-ground alien-signal-observatory 52.33842468261719 52.13751220703125
+✔ fixed real WASM and TS produce finite deterministic tiles for three matched profiles (233.7728ms)
+✔ actual mixed-LOD edge converges to emitted coarse segment and maintains support (98.3773ms)
+✔ cache eviction, parent retention and no far/unready support (25.2143ms)
+✔ six old domains remain in exact original local triangle provider; new sphere is denied (26.1632ms)
+worker cosmos red-gravel cold roundtrip 436.45 warm roundtrip 0.36
+worker inertialref red-gravel cold roundtrip 66.47 warm roundtrip 0.31
+worker cosmos floating-garden cold roundtrip 7.73 warm roundtrip 0.42
+worker inertialref floating-garden cold roundtrip 229.62 warm roundtrip 0.33
+worker cosmos silent-signal cold roundtrip 8.05 warm roundtrip 0.36
+worker inertialref silent-signal cold roundtrip 53.12 warm roundtrip 0.5
+✔ actual separate worker returns transfer arrays and retains cache on second request (985.2459ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1955.8284

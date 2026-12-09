@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.underground.warrior-three-source-annex.annex-rock",
+  "source": "C offline independent support primitives; local render XYZ",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0,
+        0,
+        -0.2
+      ],
+      "max": [
+        40,
+        17.5,
+        0.2
+      ]
+    },
+    {
+      "min": [
+        0,
+        0,
+        -24.2
+      ],
+      "max": [
+        40,
+        17.5,
+        -23.8
+      ]
+    },
+    {
+      "min": [
+        39.8,
+        0,
+        -24
+      ],
+      "max": [
+        40.2,
+        17.5,
+        0
+      ]
+    },
+    {
+      "min": [
+        -0.2,
+        0,
+        -1.5
+      ],
+      "max": [
+        0.2,
+        17.5,
+        0
+      ]
+    },
+    {
+      "min": [
+        -0.2,
+        0,
+        -24
+      ],
+      "max": [
+        0.2,
+        17.5,
+        -5
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

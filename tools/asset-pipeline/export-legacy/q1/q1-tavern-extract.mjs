@@ -1,3 +1,4 @@
+import { frozenTavernBytes } from './q1-tavern-receipt.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -117,7 +118,9 @@ function deriveCollision(collision) {
     width: round(gapMaxX - gapMinX),
     height: round(doorHeadY - mainFloor.max[1]),
     headENH: [round((gapMinX + gapMaxX) / 2), round(225), round(doorHeadY)],
-    outwardNormalENH: [0, 0, -1],
+    // ENH axes are [east, north, height]; the front wall at THREE z=-225
+    // opens outward toward decreasing north, not along the height axis.
+    outwardNormalENH: [0, -1, 0],
     derivedFrom: 'front-wall collider gap at THREE z=-225, y 16.9..19.6',
   };
   const interior = {
@@ -197,7 +200,7 @@ const collisionPath = resolve(repoRoot, 'assets-source/world-v4/legacy', record.
 if (!existsSync(glbPath)) throw new Error(`missing glb ${glbPath}`);
 if (!existsSync(collisionPath)) throw new Error(`missing collision ${collisionPath}`);
 const glbBuffer = readFileSync(glbPath);
-const collisionBuffer = readFileSync(collisionPath);
+const collisionBuffer = frozenTavernBytes(readFileSync(collisionPath, 'utf8'));
 const vglb = readGlbJson(glbBuffer);
 const collision = JSON.parse(collisionBuffer.toString('utf8'));
 const stats = glbStats(vglb);

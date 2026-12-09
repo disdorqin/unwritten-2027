@@ -1,0 +1,24 @@
+{
+  "assetId": "uw.sky.craft.quenchtub",
+  "colliders": [
+    {
+      "max": [
+        0.4300000071525574,
+        0.4300000071525574,
+        0.9602652788162231
+      ],
+      "min": [
+        -0.4300000071525574,
+        -0.4300000071525574,
+        0.0
+      ]
+    }
+  ],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/sky/functional-islands-v1/smithy/quenchtub.json"
+}

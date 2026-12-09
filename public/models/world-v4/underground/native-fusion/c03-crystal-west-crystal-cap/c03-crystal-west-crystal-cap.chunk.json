@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.c03-crystal-west-crystal-cap",
+  "domainId": "underground/mine",
+  "bounds": {
+    "min": [
+      -0.18,
+      -1.0,
+      0.0
+    ],
+    "max": [
+      0.18,
+      1.0,
+      7.0
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.iron-brace",
+      "owner": "C",
+      "revision": "e3d97060fa433a64",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace-lod0-e3d97060fa43.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace-lod0-e3d97060fa43.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.18,
+            -0.96,
+            0.0
+          ],
+          "max": [
+            0.18,
+            0.96,
+            6.85
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.rock-bulkhead",
+      "owner": "C",
+      "revision": "038415759ee24a3a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead-lod0-038415759ee2.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead-lod0-038415759ee2.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -0.14,
+            -1.0,
+            0.0
+          ],
+          "max": [
+            0.14,
+            1.0,
+            7.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.iron-brace.i00",
+      "assetId": "uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.iron-brace",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.c03-crystal-west-crystal-cap",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.rock-bulkhead.i00",
+      "assetId": "uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.rock-bulkhead",
+      "domainId": "underground/mine",
+      "chunkId": "uw.c.native-fusion.c03-crystal-west-crystal-cap",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

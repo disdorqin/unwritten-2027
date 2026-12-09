@@ -1,0 +1,129 @@
+{
+  "id": "c-annex-house-220-door-0",
+  "sourceAsset": "uw.sky.dwelling.220.door-0",
+  "originalUri": "/models/world-v4/sky/three-source-v1/house-220/door-0.glb",
+  "originalSha256": "8f9b0c5e8b5602fb83e5ccf49907838c2c9bfd1a6f9fc8a7fc39808e79a23dd8",
+  "closedTransform": {
+    "position": [
+      77.16431029799952,
+      8.720001344852239,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0.9999999999999467,
+      -3.2668661470447447e-7
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ]
+  },
+  "openDeltaRadians": 1.5707963267948966,
+  "mounts": [
+    {
+      "height": 0.25,
+      "sourceWallContactLocalENH": [
+        -0.004003371965646203,
+        -0.030001738266276286,
+        0.25
+      ],
+      "bracketEndLocalEN": [
+        -0.0045324345848289345,
+        -0.033966595482492715
+      ],
+      "seatDepthM": 0.004,
+      "axisLocalENH": [
+        0,
+        0,
+        0.25
+      ]
+    },
+    {
+      "height": 1.05,
+      "sourceWallContactLocalENH": [
+        -0.004003371965646203,
+        -0.030001738266276286,
+        1.05
+      ],
+      "bracketEndLocalEN": [
+        -0.0045324345848289345,
+        -0.033966595482492715
+      ],
+      "seatDepthM": 0.004,
+      "axisLocalENH": [
+        0,
+        0,
+        1.05
+      ]
+    },
+    {
+      "height": 1.85,
+      "sourceWallContactLocalENH": [
+        -0.004003371965646203,
+        -0.030001738266276286,
+        1.85
+      ],
+      "bracketEndLocalEN": [
+        -0.0045324345848289345,
+        -0.033966595482492715
+      ],
+      "seatDepthM": 0.004,
+      "axisLocalENH": [
+        0,
+        0,
+        1.85
+      ]
+    }
+  ],
+  "leafSha256": "8afd5acc2dcb18b40392d0e0305b0b9cc30ff2bcd4875ffd92b72ab3c423d644",
+  "jambSha256": "1f8de7164dec85a5a72037d66e4ea38ded290fe2c0908b0ee8752d88999f1087",
+  "leafBytes": 39228,
+  "jambBytes": 11508,
+  "leafTriangles": 752,
+  "jambTriangles": 612,
+  "originalBoxHits": [],
+  "continuousBodyEnvelopeHits": [],
+  "continuousEnvelopeSagittaM": 0.000011228703036336315,
+  "sampledHingeIntersections": [],
+  "closedRayPassed": 60,
+  "openRayPassed": 60,
+  "rayCount": 60,
+  "rayFailures": [],
+  "bodyRoute": {
+    "endsENH": [
+      [
+        76.5739185354355,
+        9.370000959106205,
+        0
+      ],
+      [
+        76.5739193848207,
+        8.070000959106482,
+        0
+      ]
+    ],
+    "radius": 0.28,
+    "height": 1.7,
+    "staticBoxHits": [],
+    "openLeafEnvelopeHit": false,
+    "closedLeafEnvelopeHit": true
+  },
+  "leafCollisionLocalENH": {
+    "min": [
+      0.003000000026070919,
+      -0.06499999761581457,
+      0
+    ],
+    "max": [
+      1.1777826547622756,
+      0.06499999761581404,
+      2.190000057220459
+    ],
+    "semantic": "non-supporting closed door leaf; original envelope retained; hinge separately declared"
+  },
+  "candidateOnly": true,
+  "mountAllowed": false
+}

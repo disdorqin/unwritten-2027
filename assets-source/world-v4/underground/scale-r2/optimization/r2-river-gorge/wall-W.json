@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 21,
+  "primitivesAfter": 3,
+  "triangles": 2592,
+  "bytes": 324516,
+  "sha256": "6500fb02c469fe28c7ad43e167c6567f159929b873ad393b3348fc8cba89f7fe",
+  "boundsRender": [
+    [
+      -0.23250000178813934,
+      -0.75,
+      -48.0
+    ],
+    [
+      0.4208715856075287,
+      8.199999809265137,
+      0.0
+    ]
+  ],
+  "scene": "r2-river-gorge",
+  "region": "wall-W",
+  "dependencyHash": "068e61077ac0144191505b8cd40dcacf1263d9089147edad3ba74a9ff9de0a54",
+  "uri": "/models/world-v4/underground/scale-hlod/r2-river-gorge/wall-W.glb",
+  "replaces": [
+    "uw.c.native-fusion.r2-river-gorge.shell.wall-W.i00",
+    "uw.c.native-fusion.r2-river-gorge.native.000",
+    "uw.c.native-fusion.r2-river-gorge.native.001",
+    "uw.c.native-fusion.r2-river-gorge.native.002",
+    "uw.c.native-fusion.r2-river-gorge.native.003",
+    "uw.c.native-fusion.r2-river-gorge.native.004",
+    "uw.c.native-fusion.r2-river-gorge.native.005",
+    "uw.c.native-fusion.r2-river-gorge.native.006",
+    "uw.c.native-fusion.r2-river-gorge.native.007",
+    "uw.c.native-fusion.r2-river-gorge.native.008",
+    "uw.c.native-fusion.r2-river-gorge.native.009"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

@@ -1,0 +1,30 @@
+{
+  "primitivesBefore": 6,
+  "primitivesAfter": 3,
+  "triangles": 552,
+  "bytes": 88060,
+  "sha256": "609ee4fc825d56ffb9c86c0d82a1dbc105f138700f187703584600e30a5369d7",
+  "boundsRender": [
+    [
+      9.447999954223633,
+      0.0,
+      -10.552000045776367
+    ],
+    [
+      38.551998138427734,
+      9.0,
+      -9.447999954223633
+    ]
+  ],
+  "scene": "r2-city-market-2-1",
+  "region": "pillars",
+  "dependencyHash": "2def7cc28d097ee3e253eca138ffa2328a1c4c923239cbfe5d77960400affe4e",
+  "uri": "/models/world-v4/underground/scale-hlod/r2-city-market-2-1/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r2-city-market-2-1.native.000",
+    "uw.c.native-fusion.r2-city-market-2-1.native.001"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

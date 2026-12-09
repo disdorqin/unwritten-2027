@@ -1,0 +1,3373 @@
+{
+  "candidateOnly": true,
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "source": "vki_rooms_dwarf.py",
+  "coordinateFrame": "local ENH",
+  "parts": [
+    {
+      "region": "street",
+      "mat": "stone",
+      "c": [
+        15.0,
+        6.0,
+        -0.11
+      ],
+      "s": [
+        30,
+        12,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "west-yard",
+      "mat": "stone",
+      "c": [
+        4.0,
+        17.0,
+        -0.11
+      ],
+      "s": [
+        8,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "east-yard",
+      "mat": "stone",
+      "c": [
+        26.0,
+        17.0,
+        -0.11
+      ],
+      "s": [
+        8,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "rear",
+      "mat": "stone",
+      "c": [
+        15.0,
+        17.0,
+        -0.11
+      ],
+      "s": [
+        14,
+        10,
+        0.22
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "outer",
+      "mat": "rock",
+      "c": [
+        0,
+        11.0,
+        3.5
+      ],
+      "s": [
+        0.32,
+        22,
+        7
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "outer",
+      "mat": "rock",
+      "c": [
+        30,
+        11.0,
+        3.5
+      ],
+      "s": [
+        0.32,
+        22,
+        7
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "outer",
+      "mat": "rock",
+      "c": [
+        15.0,
+        22,
+        3.5
+      ],
+      "s": [
+        30,
+        0.32,
+        7
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "outer",
+      "mat": "rock",
+      "c": [
+        6.6,
+        0,
+        3.5
+      ],
+      "s": [
+        13.2,
+        0.32,
+        7
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "outer",
+      "mat": "rock",
+      "c": [
+        23.4,
+        0,
+        3.5
+      ],
+      "s": [
+        13.2,
+        0.32,
+        7
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "outer",
+      "mat": "rock",
+      "c": [
+        15,
+        0,
+        5.0
+      ],
+      "s": [
+        3.6,
+        0.32,
+        4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof",
+      "mat": "rock",
+      "c": [
+        1.5,
+        11.0,
+        7.2
+      ],
+      "s": [
+        3,
+        22,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof",
+      "mat": "rock",
+      "c": [
+        4.5,
+        11.0,
+        7.2
+      ],
+      "s": [
+        3,
+        22,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof",
+      "mat": "rock",
+      "c": [
+        7.5,
+        11.0,
+        7.2
+      ],
+      "s": [
+        3,
+        22,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof",
+      "mat": "rock",
+      "c": [
+        10.5,
+        11.0,
+        7.2
+      ],
+      "s": [
+        3,
+        22,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof",
+      "mat": "rock",
+      "c": [
+        13.5,
+        11.0,
+        7.2
+      ],
+      "s": [
+        3,
+        22,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof",
+      "mat": "rock",
+      "c": [
+        16.5,
+        11.0,
+        7.2
+      ],
+      "s": [
+        3,
+        22,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof",
+      "mat": "rock",
+      "c": [
+        19.5,
+        11.0,
+        7.2
+      ],
+      "s": [
+        3,
+        22,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof",
+      "mat": "rock",
+      "c": [
+        22.5,
+        11.0,
+        7.2
+      ],
+      "s": [
+        3,
+        22,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof",
+      "mat": "rock",
+      "c": [
+        25.5,
+        11.0,
+        7.2
+      ],
+      "s": [
+        3,
+        22,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "roof",
+      "mat": "rock",
+      "c": [
+        28.5,
+        11.0,
+        7.2
+      ],
+      "s": [
+        3,
+        22,
+        0.4
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        15.0,
+        18.0,
+        2.85
+      ],
+      "s": [
+        26,
+        4,
+        0.3
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        2.5,
+        16.05,
+        3.55
+      ],
+      "s": [
+        1,
+        0.2,
+        1.1
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        15.0,
+        16.05,
+        3.55
+      ],
+      "s": [
+        19.6,
+        0.2,
+        1.1
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        27.5,
+        16.05,
+        3.55
+      ],
+      "s": [
+        1,
+        0.2,
+        1.1
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        2.5,
+        19.95,
+        3.55
+      ],
+      "s": [
+        1,
+        0.2,
+        1.1
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        15.0,
+        19.95,
+        3.55
+      ],
+      "s": [
+        19.6,
+        0.2,
+        1.1
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        27.5,
+        19.95,
+        3.55
+      ],
+      "s": [
+        1,
+        0.2,
+        1.1
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        2.1,
+        18,
+        3.55
+      ],
+      "s": [
+        0.2,
+        4,
+        1.1
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        27.9,
+        18,
+        3.55
+      ],
+      "s": [
+        0.2,
+        4,
+        1.1
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        6,
+        19.95,
+        4.25
+      ],
+      "s": [
+        0.65,
+        0.34,
+        0.35
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        9,
+        19.95,
+        4.25
+      ],
+      "s": [
+        0.65,
+        0.34,
+        0.35
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        12,
+        19.95,
+        4.25
+      ],
+      "s": [
+        0.65,
+        0.34,
+        0.35
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        15,
+        19.95,
+        4.25
+      ],
+      "s": [
+        0.65,
+        0.34,
+        0.35
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        18,
+        19.95,
+        4.25
+      ],
+      "s": [
+        0.65,
+        0.34,
+        0.35
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        21,
+        19.95,
+        4.25
+      ],
+      "s": [
+        0.65,
+        0.34,
+        0.35
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "walkway",
+      "mat": "stone",
+      "c": [
+        24,
+        19.95,
+        4.25
+      ],
+      "s": [
+        0.65,
+        0.34,
+        0.35
+      ],
+      "role": "decor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        10.75,
+        0.08667
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        10.75,
+        0.66667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        10.75,
+        0.66667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        11.05,
+        0.25333
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        11.05,
+        0.83333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        11.05,
+        0.83333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        11.35,
+        0.42
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        11.35,
+        1.0
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        11.35,
+        1.0
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        11.65,
+        0.58667
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        11.65,
+        1.16667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        11.65,
+        1.16667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        11.95,
+        0.75333
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        11.95,
+        1.33333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        11.95,
+        1.33333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        12.25,
+        0.92
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        12.25,
+        1.5
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        12.25,
+        1.5
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        12.55,
+        1.08667
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        12.55,
+        1.66667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        12.55,
+        1.66667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        12.85,
+        1.25333
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        12.85,
+        1.83333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        12.85,
+        1.83333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        13.15,
+        1.42
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        13.15,
+        2.0
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        13.15,
+        2.0
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        13.45,
+        1.58667
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        13.45,
+        2.16667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        13.45,
+        2.16667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        13.75,
+        1.75333
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        13.75,
+        2.33333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        13.75,
+        2.33333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        14.05,
+        1.92
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        14.05,
+        2.5
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        14.05,
+        2.5
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        14.35,
+        2.08667
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        14.35,
+        2.66667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        14.35,
+        2.66667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        14.65,
+        2.25333
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        14.65,
+        2.83333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        14.65,
+        2.83333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        14.95,
+        2.42
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        14.95,
+        3.0
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        14.95,
+        3.0
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        15.25,
+        2.58667
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        15.25,
+        3.16667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        15.25,
+        3.16667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        15.55,
+        2.75333
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        15.55,
+        3.33333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        15.55,
+        3.33333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        4.1,
+        15.85,
+        2.92
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        3.1,
+        15.85,
+        3.5
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-4.1",
+      "mat": "stone",
+      "c": [
+        5.1,
+        15.85,
+        3.5
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        10.75,
+        0.08667
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        10.75,
+        0.66667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        10.75,
+        0.66667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        11.05,
+        0.25333
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        11.05,
+        0.83333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        11.05,
+        0.83333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        11.35,
+        0.42
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        11.35,
+        1.0
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        11.35,
+        1.0
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        11.65,
+        0.58667
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        11.65,
+        1.16667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        11.65,
+        1.16667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        11.95,
+        0.75333
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        11.95,
+        1.33333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        11.95,
+        1.33333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        12.25,
+        0.92
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        12.25,
+        1.5
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        12.25,
+        1.5
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        12.55,
+        1.08667
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        12.55,
+        1.66667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        12.55,
+        1.66667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        12.85,
+        1.25333
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        12.85,
+        1.83333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        12.85,
+        1.83333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        13.15,
+        1.42
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        13.15,
+        2.0
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        13.15,
+        2.0
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        13.45,
+        1.58667
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        13.45,
+        2.16667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        13.45,
+        2.16667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        13.75,
+        1.75333
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        13.75,
+        2.33333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        13.75,
+        2.33333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        14.05,
+        1.92
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        14.05,
+        2.5
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        14.05,
+        2.5
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        14.35,
+        2.08667
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        14.35,
+        2.66667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        14.35,
+        2.66667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        14.65,
+        2.25333
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        14.65,
+        2.83333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        14.65,
+        2.83333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        14.95,
+        2.42
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        14.95,
+        3.0
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        14.95,
+        3.0
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        15.25,
+        2.58667
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        15.25,
+        3.16667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        15.25,
+        3.16667
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        15.55,
+        2.75333
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        15.55,
+        3.33333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        15.55,
+        3.33333
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        25.9,
+        15.85,
+        2.92
+      ],
+      "s": [
+        2.1,
+        0.3,
+        0.16
+      ],
+      "role": "floor",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        24.9,
+        15.85,
+        3.5
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    },
+    {
+      "region": "stair-25.9",
+      "mat": "stone",
+      "c": [
+        26.9,
+        15.85,
+        3.5
+      ],
+      "s": [
+        0.12,
+        0.3,
+        1.0
+      ],
+      "role": "blocker",
+      "detail": false,
+      "tag": null
+    }
+  ],
+  "native": [
+    {
+      "region": "guard-tower",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        2.3,
+        20.75,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.3333333333333335
+      ],
+      "transform": {
+        "position": [
+          2.3,
+          20.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3333333333333335,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          1.7720000118017194,
+          20.22200001180172,
+          0.0
+        ],
+        [
+          2.8279999881982802,
+          21.27799998819828,
+          7.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            1.7720000118017194,
+            20.22200001180172,
+            0.0
+          ],
+          [
+            2.8279999881982802,
+            21.27799998819828,
+            7.0
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "guard-tower",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        5.8999999999999995,
+        20.75,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.3333333333333335
+      ],
+      "transform": {
+        "position": [
+          5.8999999999999995,
+          20.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3333333333333335,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          5.372000011801719,
+          20.22200001180172,
+          0.0
+        ],
+        [
+          6.42799998819828,
+          21.27799998819828,
+          7.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            5.372000011801719,
+            20.22200001180172,
+            0.0
+          ],
+          [
+            6.42799998819828,
+            21.27799998819828,
+            7.0
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "guard-tower",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        24.099999999999998,
+        20.75,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.3333333333333335
+      ],
+      "transform": {
+        "position": [
+          24.099999999999998,
+          20.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3333333333333335,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          23.572000011801716,
+          20.22200001180172,
+          0.0
+        ],
+        [
+          24.62799998819828,
+          21.27799998819828,
+          7.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            23.572000011801716,
+            20.22200001180172,
+            0.0
+          ],
+          [
+            24.62799998819828,
+            21.27799998819828,
+            7.0
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "guard-tower",
+      "sourceId": "Prop_Pillar_Dwarf_Full",
+      "assetId": "uw.c.native-vki.prop-pillar-dwarf-full",
+      "position": [
+        27.7,
+        20.75,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.1,
+        1.1,
+        2.3333333333333335
+      ],
+      "transform": {
+        "position": [
+          27.7,
+          20.75,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.1,
+          2.3333333333333335,
+          1.1
+        ]
+      },
+      "bounds": [
+        [
+          27.172000011801718,
+          20.22200001180172,
+          0.0
+        ],
+        [
+          28.22799998819828,
+          21.27799998819828,
+          7.0
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            27.172000011801718,
+            20.22200001180172,
+            0.0
+          ],
+          [
+            28.22799998819828,
+            21.27799998819828,
+            7.0
+          ]
+        ]
+      ],
+      "tag": "pillar"
+    },
+    {
+      "region": "street",
+      "sourceId": "Prop_Brazier_Dwarf",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "position": [
+        6.0,
+        5.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.2,
+        1.2,
+        1.1
+      ],
+      "transform": {
+        "position": [
+          6.0,
+          5.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      },
+      "bounds": [
+        [
+          5.652103471755981,
+          4.652103471755981,
+          0.0
+        ],
+        [
+          6.347896528244019,
+          5.347896528244019,
+          1.5619999527931214
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            5.652103471755981,
+            4.652103471755981,
+            0.0
+          ],
+          [
+            6.347896528244019,
+            5.347896528244019,
+            1.5619999527931214
+          ]
+        ]
+      ],
+      "tag": "brazier"
+    },
+    {
+      "region": "street",
+      "sourceId": "Prop_Statue_DwarfKing",
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "position": [
+        6.0,
+        1.8,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          6.0,
+          1.8,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          5.449999988079071,
+          1.1740000128746033,
+          0.0
+        ],
+        [
+          6.550000011920929,
+          2.3500000119209288,
+          2.109999895095825
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            5.449999988079071,
+            1.1740000128746033,
+            0.0
+          ],
+          [
+            6.550000011920929,
+            2.3500000119209288,
+            2.109999895095825
+          ]
+        ]
+      ],
+      "tag": "statue"
+    },
+    {
+      "region": "street",
+      "sourceId": "Prop_Brazier_Dwarf",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "position": [
+        24.0,
+        5.0,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1.2,
+        1.2,
+        1.1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          5.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.2,
+          1.1,
+          1.2
+        ]
+      },
+      "bounds": [
+        [
+          23.652103471755982,
+          4.652103471755981,
+          0.0
+        ],
+        [
+          24.347896528244018,
+          5.347896528244019,
+          1.5619999527931214
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            23.652103471755982,
+            4.652103471755981,
+            0.0
+          ],
+          [
+            24.347896528244018,
+            5.347896528244019,
+            1.5619999527931214
+          ]
+        ]
+      ],
+      "tag": "brazier"
+    },
+    {
+      "region": "street",
+      "sourceId": "Prop_Statue_DwarfKing",
+      "assetId": "uw.c.native-vki.prop-statue-dwarfking",
+      "position": [
+        24.0,
+        1.8,
+        0.0
+      ],
+      "yawDegrees": 0,
+      "scaleENH": [
+        1,
+        1,
+        1
+      ],
+      "transform": {
+        "position": [
+          24.0,
+          1.8,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "bounds": [
+        [
+          23.44999998807907,
+          1.1740000128746033,
+          0.0
+        ],
+        [
+          24.55000001192093,
+          2.3500000119209288,
+          2.109999895095825
+        ]
+      ],
+      "blockers": [
+        [
+          [
+            23.44999998807907,
+            1.1740000128746033,
+            0.0
+          ],
+          [
+            24.55000001192093,
+            2.3500000119209288,
+            2.109999895095825
+          ]
+        ]
+      ],
+      "tag": "statue"
+    }
+  ],
+  "rooms": [
+    {
+      "id": "street",
+      "bounds": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          30,
+          12,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "west-yard",
+      "bounds": [
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          8,
+          22,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "east-yard",
+      "bounds": [
+        [
+          22,
+          12,
+          0
+        ],
+        [
+          30,
+          22,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "rear",
+      "bounds": [
+        [
+          8,
+          12,
+          0
+        ],
+        [
+          22,
+          22,
+          7
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "street",
+      "b": "west-stair",
+      "point": [
+        4.1,
+        10.6,
+        0
+      ],
+      "width": 1.88,
+      "height": 3.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "street",
+      "b": "east-stair",
+      "point": [
+        25.9,
+        10.6,
+        0
+      ],
+      "width": 1.88,
+      "height": 3.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "west-stair",
+      "b": "walkway",
+      "point": [
+        4.1,
+        16,
+        3
+      ],
+      "width": 1.88,
+      "height": 3.8,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "east-stair",
+      "b": "walkway",
+      "point": [
+        25.9,
+        16,
+        3
+      ],
+      "width": 1.88,
+      "height": 3.8,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "entry": [
+      15,
+      0.75,
+      0
+    ],
+    "return": [
+      15,
+      0.75,
+      0
+    ],
+    "wall-walk": [
+      15,
+      18,
+      3
+    ],
+    "west-stair": [
+      4.1,
+      10.35,
+      0
+    ],
+    "east-stair": [
+      25.9,
+      10.35,
+      0
+    ]
+  },
+  "routes": [
+    {
+      "id": "ground-ring",
+      "points": [
+        [
+          15,
+          0.75,
+          0
+        ],
+        [
+          15,
+          9,
+          0
+        ],
+        [
+          9,
+          9,
+          0
+        ],
+        [
+          9,
+          15,
+          0
+        ],
+        [
+          21,
+          15,
+          0
+        ],
+        [
+          21,
+          9,
+          0
+        ],
+        [
+          15,
+          9,
+          0
+        ],
+        [
+          15,
+          0.75,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "upper-wall-flat",
+      "points": [
+        [
+          4.1,
+          17.6,
+          3
+        ],
+        [
+          25.9,
+          17.6,
+          3
+        ],
+        [
+          4.1,
+          17.6,
+          3
+        ]
+      ]
+    }
+  ],
+  "lamps": [
+    [
+      4.1,
+      14,
+      4.5
+    ],
+    [
+      25.9,
+      14,
+      4.5
+    ],
+    [
+      6,
+      5,
+      1.9
+    ],
+    [
+      24,
+      5,
+      1.9
+    ]
+  ],
+  "extra": {
+    "stairs": [
+      {
+        "east": 4.1,
+        "treads": [
+          [
+            4.1,
+            10.75,
+            0.16666666666666666
+          ],
+          [
+            4.1,
+            11.049999999999999,
+            0.3333333333333333
+          ],
+          [
+            4.1,
+            11.35,
+            0.5
+          ],
+          [
+            4.1,
+            11.65,
+            0.6666666666666666
+          ],
+          [
+            4.1,
+            11.95,
+            0.8333333333333334
+          ],
+          [
+            4.1,
+            12.25,
+            1.0
+          ],
+          [
+            4.1,
+            12.549999999999999,
+            1.1666666666666667
+          ],
+          [
+            4.1,
+            12.85,
+            1.3333333333333333
+          ],
+          [
+            4.1,
+            13.149999999999999,
+            1.5
+          ],
+          [
+            4.1,
+            13.45,
+            1.6666666666666667
+          ],
+          [
+            4.1,
+            13.75,
+            1.8333333333333333
+          ],
+          [
+            4.1,
+            14.049999999999999,
+            2.0
+          ],
+          [
+            4.1,
+            14.35,
+            2.1666666666666665
+          ],
+          [
+            4.1,
+            14.649999999999999,
+            2.3333333333333335
+          ],
+          [
+            4.1,
+            14.95,
+            2.5
+          ],
+          [
+            4.1,
+            15.25,
+            2.6666666666666665
+          ],
+          [
+            4.1,
+            15.55,
+            2.8333333333333335
+          ],
+          [
+            4.1,
+            15.85,
+            3.0
+          ]
+        ]
+      },
+      {
+        "east": 25.9,
+        "treads": [
+          [
+            25.9,
+            10.75,
+            0.16666666666666666
+          ],
+          [
+            25.9,
+            11.049999999999999,
+            0.3333333333333333
+          ],
+          [
+            25.9,
+            11.35,
+            0.5
+          ],
+          [
+            25.9,
+            11.65,
+            0.6666666666666666
+          ],
+          [
+            25.9,
+            11.95,
+            0.8333333333333334
+          ],
+          [
+            25.9,
+            12.25,
+            1.0
+          ],
+          [
+            25.9,
+            12.549999999999999,
+            1.1666666666666667
+          ],
+          [
+            25.9,
+            12.85,
+            1.3333333333333333
+          ],
+          [
+            25.9,
+            13.149999999999999,
+            1.5
+          ],
+          [
+            25.9,
+            13.45,
+            1.6666666666666667
+          ],
+          [
+            25.9,
+            13.75,
+            1.8333333333333333
+          ],
+          [
+            25.9,
+            14.049999999999999,
+            2.0
+          ],
+          [
+            25.9,
+            14.35,
+            2.1666666666666665
+          ],
+          [
+            25.9,
+            14.649999999999999,
+            2.3333333333333335
+          ],
+          [
+            25.9,
+            14.95,
+            2.5
+          ],
+          [
+            25.9,
+            15.25,
+            2.6666666666666665
+          ],
+          [
+            25.9,
+            15.55,
+            2.8333333333333335
+          ],
+          [
+            25.9,
+            15.85,
+            3.0
+          ]
+        ]
+      }
+    ],
+    "authority": "unplaced city outer ring, no palace gate unlock"
+  }
+}

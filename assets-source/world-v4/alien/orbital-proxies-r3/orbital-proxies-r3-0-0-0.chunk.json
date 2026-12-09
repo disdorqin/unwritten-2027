@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "orbital-proxies-r3-0-0-0",
+  "domainId": "candidate-orbital-visuals",
+  "bounds": {
+    "min": [
+      -1.0007646436952375,
+      -1.0069349717597058,
+      -1.0001382977198485
+    ],
+    "max": [
+      9.00171154051169,
+      0.9942980545153909,
+      1.000232887071668
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.orbital-proxies-r3.garden",
+      "owner": "D",
+      "revision": "c8b748a6ac056270",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "orbital-proxies-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/orbital-proxies-r3/garden-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/orbital-proxies-r3/garden-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.0015998239892445,
+            -1.005035002384486,
+            -1.0000786047733548
+          ],
+          "max": [
+            1.0019100229343683,
+            0.993265334879294,
+            1.000232887071668
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/orbital-proxies-r3/garden.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.orbital-proxies-r3.red",
+      "owner": "D",
+      "revision": "da1eaca5531b3399",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "orbital-proxies-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/orbital-proxies-r3/red-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/orbital-proxies-r3/red-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.0007646436952375,
+            -1.0069349717597058,
+            -1.0
+          ],
+          "max": [
+            1.0011233075321846,
+            0.9931849743157781,
+            1.0
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/orbital-proxies-r3/red.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.orbital-proxies-r3.silent",
+      "owner": "D",
+      "revision": "88dd65f6dd8597cf",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "orbital-proxies-r3"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/orbital-proxies-r3/silent-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/orbital-proxies-r3/silent-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -1.0013884753819335,
+            -1.0043920905443928,
+            -1.0001382977198485
+          ],
+          "max": [
+            1.00171154051169,
+            0.9942980545153909,
+            1.0
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/orbital-proxies-r3/silent.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "red",
+      "assetId": "uw.alien.orbital-proxies-r3.red",
+      "domainId": "candidate-orbital-visuals",
+      "chunkId": "orbital-proxies-r3-0-0-0",
+      "transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "garden",
+      "assetId": "uw.alien.orbital-proxies-r3.garden",
+      "domainId": "candidate-orbital-visuals",
+      "chunkId": "orbital-proxies-r3-0-0-0",
+      "transform": {
+        "position": [
+          4.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "silent",
+      "assetId": "uw.alien.orbital-proxies-r3.silent",
+      "domainId": "candidate-orbital-visuals",
+      "chunkId": "orbital-proxies-r3-0-0-0",
+      "transform": {
+        "position": [
+          8.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.sky.academy.door-right.d04-inset",
+  "source": "/models/world-v4/sky/d04-academy-leaves/door-right.glb",
+  "frame": {
+    "space": "instance-local",
+    "axes": "ENH"
+  },
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -1.122769,
+        -0.090001,
+        0
+      ],
+      "max": [
+        0,
+        0.090001,
+        4.5
+      ]
+    },
+    {
+      "min": [
+        -1.017001,
+        -0.195001,
+        1.144999
+      ],
+      "max": [
+        -0.899479,
+        -0.06,
+        1.275001
+      ]
+    }
+  ],
+  "kind": "independent-hinged-leaf",
+  "boundsENH": {
+    "min": [
+      -1.1227680444717407,
+      -0.19499999284744263,
+      0
+    ],
+    "max": [
+      0,
+      0.09000000357627869,
+      4.5
+    ]
+  },
+  "pivotENH": [
+    0,
+    0,
+    0
+  ],
+  "openYawRadians": -1.5707963267948966,
+  "requiresAuthoritativeState": true
+}

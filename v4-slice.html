@@ -2,26 +2,69 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>未写镇 4.0 · G1 纵切候选 · 正式协议（非线上入口）</title>
   <style>
     html, body { margin: 0; padding: 0; height: 100%; background: #10131a; color: #d7dce5; font-family: ui-monospace, Menlo, Consolas, monospace; overflow: hidden; }
-    #app-canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+    #app-canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; }
     #diag { position: fixed; left: 8px; top: 8px; z-index: 10; background: rgba(8,10,14,.86); border: 1px solid #2b3242; border-radius: 6px; padding: 8px 10px; font-size: 12px; line-height: 1.55; white-space: pre; pointer-events: none; max-width: 94vw; }
     #diag b { color: #7fd1ff; } .warn { color: #ffcf6b; } .err { color: #ff7b7b; } .ok { color: #8fe28f; }
     #announce { position: fixed; left: 8px; bottom: 96px; z-index: 10; font-size: 12px; line-height: 1.6; white-space: pre; color: #cfe3d2; text-shadow: 0 1px 2px #000; pointer-events: none; max-width: 70vw; }
     #touch-jump { position: fixed; right: 18px; bottom: 24px; z-index: 11; width: 72px; height: 72px; border-radius: 50%; border: 1px solid #3a4458; background: rgba(24,30,42,.75); color: #d7dce5; font-size: 14px; touch-action: none; user-select: none; }
     #scene-interact { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 12; border: 1px solid #7fd1ff; border-radius: 8px; padding: 12px 18px; background: rgba(8,10,14,.9); color: #fff; font: 600 15px system-ui, sans-serif; touch-action: manipulation; }
-    #help { position: fixed; right: 18px; top: 8px; z-index: 10; font-size: 11px; color: #8b95a7; text-align: right; pointer-events: none; }
+    #game-fullscreen { position: fixed; top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); z-index: 20; min-height: 44px; padding: 0 12px; border: 1px solid #87a3b9; border-radius: 8px; background: #181e2a; color: #fff; font: 600 13px system-ui, sans-serif; touch-action: manipulation; }
+    #game-fullscreen-status { position: fixed; top: calc(58px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); z-index: 20; width: min(230px, 80vw); padding: 8px; border-radius: 6px; background: #181e2a; color: #fff; font: 13px system-ui,sans-serif; pointer-events: none; }
+    #help { position: fixed; right: 18px; top: 58px; z-index: 10; font-size: 11px; color: #8b95a7; text-align: right; pointer-events: none; }
+    .touch-hint, #touch-stick-feedback, #touch-reticle { display: none; }
+    #touch-stick-feedback, #touch-reticle { position: fixed; pointer-events: none; z-index: 9; }
+    @media (pointer: coarse) {
+      #diag { max-width: calc(100vw - 125px); max-height: 6em; overflow: hidden; top: calc(8px + env(safe-area-inset-top, 0px)); left: calc(8px + env(safe-area-inset-left, 0px)); }
+      #touch-jump { right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+      #scene-interact { box-sizing: border-box; max-inline-size: calc(100vw - 200px); max-inline-size: calc(100vw - 200px - 2 * max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px))); min-block-size: 44px; padding-inline: 10px; overflow-wrap: anywhere; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+      #help { top: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); left: calc(8px + env(safe-area-inset-left, 0px)); right: auto; text-align: left; }
+      .desktop-hint { display: none; }
+      .touch-hint { display: inline; }
+      #touch-stick-feedback:not([hidden]), #touch-reticle:not([hidden]) { display: block; }
+      #touch-stick-feedback { top: 0; left: 0; width: 1px; height: 1px; }
+      #touch-stick-feedback::before, #touch-stick-feedback::after { content: ''; position: absolute; border-radius: 50%; transform: translate(-50%, -50%); }
+      #touch-stick-feedback::before { width: 112px; height: 112px; border: 1px solid #d7f7ff88; background: #131c2a40; }
+      #touch-stick-feedback::after { left: var(--stick-x, 0); top: var(--stick-y, 0); width: 28px; height: 28px; background: #d7f7ffb8; }
+      #touch-reticle { top: 50%; left: 50%; width: 13px; height: 13px; transform: translate(-50%, -50%); border: 2px solid #edfbff; border-radius: 50%; box-shadow: 0 0 0 1px #1c2336a6; }
+    }
+    #underground-trip { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 12; width: min(360px, 84vw); padding: 12px 16px; box-sizing: border-box; background: rgba(8,10,14,.92); border: 1px solid #87a3b9; border-radius: 8px; color: #fff; font: 500 14px system-ui, sans-serif; pointer-events: none; }
+    #underground-trip progress { width: 100%; height: 7px; accent-color: #7fd1ff; margin-top: 8px; }
+    #shaft-winch { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 12; border: 1px solid #ceaa68; border-radius: 8px; padding: 12px 18px; background: rgba(8,10,14,.9); color: #fff; font: 600 15px system-ui, sans-serif; touch-action: none; user-select: none; }
+    @media (pointer: coarse) {
+      #shaft-winch { bottom: calc(28px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; width: 74px; height: 74px; padding: 9px; border: 3px solid transparent; border-radius: 50%; background: linear-gradient(#122032,#122032) padding-box, conic-gradient(#ffe4a7 var(--hold-progress, 0%), #625337 0) border-box; }
+    }
+    #legacy-pilot-controls { position: fixed; right: 18px; bottom: 112px; z-index: 12; border: 1px solid #56637a; border-radius: 8px; padding: 8px; background: rgba(8,10,14,.9); color: #fff; font: 13px system-ui, sans-serif; }
+    #legacy-pilot-controls button { margin: 3px; padding: 8px; background: #26354a; color: #fff; border: 1px solid #8295ac; border-radius: 5px; touch-action: manipulation; }
+    @media (pointer: coarse) {
+      #legacy-pilot-controls { right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+      #legacy-pilot-controls button { min-width: 44px; min-height: 44px; }
+    }
+    #space-mission-status { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 12; max-width: 90vw; padding: 12px 18px; border: 1px solid #87a3b9; border-radius: 8px; background: rgba(8,10,14,.92); color: #fff; font: 14px/1.6 system-ui,sans-serif; white-space: pre-line; pointer-events: none; }
+    #loading-cover:not([hidden]) { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: #10131a; color: #e8edf5; font: 16px system-ui,sans-serif; touch-action: none; }
+    #loading-cover [role=status] { max-width: 80vw; text-align: center; }
   </style>
 </head>
 <body>
   <canvas id="app-canvas"></canvas>
+  <div id="touch-stick-feedback" hidden aria-hidden="true"></div>
+  <div id="touch-reticle" hidden aria-hidden="true"></div>
+  <aside id="loading-cover" hidden aria-label="场景准备"><div id="loading-cover-status" role="status">正在连接世界及加载真实资源…</div></aside>
   <div id="diag">G1 纵切候选（正式协议）启动中…</div>
   <div id="announce"></div>
   <button id="touch-jump" type="button" aria-label="跳跃">跳跃</button>
   <button id="scene-interact" type="button" aria-label="与场景对象交互" hidden></button>
-  <div id="help">WASD 移动 · 空格跳跃 · Shift 疾跑 · 按住鼠标拖动转向<br />触屏：左侧摇杆移动 · 右侧摇杆转向 · 跳跃按钮</div>
+  <aside id="underground-trip" hidden><div id="underground-trip-label" role="status" aria-live="polite"></div><progress id="underground-trip-progress" max="100" value="0" aria-label="地下运输进度"></progress></aside>
+  <button id="shaft-winch" type="button" aria-label="长按转动首井绞盘" hidden></button>
+  <div id="legacy-pilot-controls" hidden><span class="desktop-hint">W/S 俯仰 · A/D 转向</span><span class="touch-hint">左摇杆操控飞行</span><br /><button type="button" data-throttle="off"><span class="desktop-hint">1 </span>滑翔</button><button type="button" data-throttle="cruise"><span class="desktop-hint">2 </span>巡航</button><button type="button" data-throttle="full"><span class="desktop-hint">3 </span>全功率</button></div>
+  <aside id="space-mission-status" role="status" hidden></aside>
+  <button id="game-fullscreen" type="button" aria-pressed="false">全屏</button>
+  <div id="game-fullscreen-status" role="status" hidden></div>
+  <div id="help"><span class="desktop-hint">WASD 移动 · 空格跳跃 · Shift 疾跑 · 拖动转向</span><span class="touch-hint">左摇杆移动 · 右侧滑动转向</span></div>
+  <script type="module" src="/src/client/engine/player/game-fullscreen.ts"></script>
   <script type="module" src="/src/client/engine/vertical-slice-main.ts"></script>
 </body>
 </html>

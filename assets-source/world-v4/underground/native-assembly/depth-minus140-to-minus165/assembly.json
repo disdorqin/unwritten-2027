@@ -1,0 +1,1981 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "localProfile": {
+    "id": "minus140-to-minus165",
+    "length": 134.0,
+    "rise": 25.0,
+    "oldStart": -140.0,
+    "oldEnd": -165.0
+  },
+  "coordinateFrame": "local ENH; old world anchor remains surveyed, not mounted",
+  "placements": [
+    {
+      "pack": "depth-minus140-to-minus165-landing",
+      "offsetENH": [
+        0,
+        0,
+        0
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-landing-0",
+      "kind": "landing"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        2.0,
+        0.0
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-1",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        8.5,
+        -1.25
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-2",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        15.0,
+        -2.5
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-3",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        21.5,
+        -3.75
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-4",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        28.0,
+        -5.0
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-5",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        34.5,
+        -6.25
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-6",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        41.0,
+        -7.5
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-7",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        47.5,
+        -8.75
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-8",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        54.0,
+        -10.0
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-9",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        60.5,
+        -11.25
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-10",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        67.0,
+        -12.5
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-11",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        73.5,
+        -13.75
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-12",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        80.0,
+        -15.0
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-13",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        86.5,
+        -16.25
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-14",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        93.0,
+        -17.5
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-15",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        99.5,
+        -18.75
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-16",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        106.0,
+        -20.0
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-17",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        112.5,
+        -21.25
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-18",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        119.0,
+        -22.5
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-19",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-descent",
+      "offsetENH": [
+        0,
+        125.5,
+        -23.75
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-descent-20",
+      "kind": "descent"
+    },
+    {
+      "pack": "depth-minus140-to-minus165-landing",
+      "offsetENH": [
+        0,
+        132.0,
+        -25.0
+      ],
+      "chunkId": "uw.c.connected.depth-minus140-to-minus165-landing-21",
+      "kind": "landing"
+    }
+  ],
+  "chunks": [
+    {
+      "schemaVersion": 1,
+      "chunkId": "uw.c.depth.minus140-to-minus165.0",
+      "domainId": "underground/link/minus140-to-minus165",
+      "bounds": {
+        "min": [
+          -2.02,
+          0.0,
+          -5.28
+        ],
+        "max": [
+          2.02,
+          28.0,
+          3.9
+        ]
+      },
+      "assets": [
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-landing.shell.walk",
+          "owner": "C",
+          "revision": "47063cc0102a8b01",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/depth-minus140-to-minus165-landing/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-landing/walk-lod0-47063cc0102a.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-landing/walk-lod0-47063cc0102a.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                -2.02,
+                0.0,
+                -0.28
+              ],
+              "max": [
+                2.02,
+                2.0,
+                3.9
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-landing/walk.collider.json",
+            "supportRequired": true
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "owner": "C",
+          "revision": "d638a7c7327cf8b5",
+          "kind": "repeated-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_Set_Lamp",
+            "licenseId": "CC0-1.0",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native",
+            "bounds": {
+              "min": [
+                -1.5,
+                -0.12999999523162842,
+                -0.03236372396349907
+              ],
+              "max": [
+                1.5,
+                0.12999999523162842,
+                2.609999895095825
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "owner": "C",
+          "revision": "ba00bbcf85934044",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk-lod0-ba00bbcf8593.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk-lod0-ba00bbcf8593.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                -2.02,
+                0.0,
+                -1.53
+              ],
+              "max": [
+                2.02,
+                6.5,
+                3.775
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk.collider.json",
+            "supportRequired": true
+          },
+          "anchors": [],
+          "dependencies": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-landing-0.uw.c.native-fusion.depth-minus140-to-minus165-landing.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-landing.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.0",
+          "transform": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-landing-0.uw.c.native-fusion.depth-minus140-to-minus165-landing.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.0",
+          "transform": {
+            "position": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-1.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.0",
+          "transform": {
+            "position": [
+              0,
+              2.0,
+              0.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-1.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.0",
+          "transform": {
+            "position": [
+              0.0,
+              5.25,
+              -0.75
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-2.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.0",
+          "transform": {
+            "position": [
+              0,
+              8.5,
+              -1.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-2.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.0",
+          "transform": {
+            "position": [
+              0.0,
+              11.75,
+              -2.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-3.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.0",
+          "transform": {
+            "position": [
+              0,
+              15.0,
+              -2.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-3.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.0",
+          "transform": {
+            "position": [
+              0.0,
+              18.25,
+              -3.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-4.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.0",
+          "transform": {
+            "position": [
+              0,
+              21.5,
+              -3.75
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-4.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.0",
+          "transform": {
+            "position": [
+              0.0,
+              24.75,
+              -4.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "chunkId": "uw.c.depth.minus140-to-minus165.1",
+      "domainId": "underground/link/minus140-to-minus165",
+      "bounds": {
+        "min": [
+          -2.02,
+          28.0,
+          -11.53
+        ],
+        "max": [
+          2.02,
+          60.5,
+          -1.225
+        ]
+      },
+      "assets": [
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "owner": "C",
+          "revision": "ba00bbcf85934044",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk-lod0-ba00bbcf8593.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk-lod0-ba00bbcf8593.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                -2.02,
+                0.0,
+                -1.53
+              ],
+              "max": [
+                2.02,
+                6.5,
+                3.775
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk.collider.json",
+            "supportRequired": true
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "owner": "C",
+          "revision": "d638a7c7327cf8b5",
+          "kind": "repeated-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_Set_Lamp",
+            "licenseId": "CC0-1.0",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native",
+            "bounds": {
+              "min": [
+                -1.5,
+                -0.12999999523162842,
+                -0.03236372396349907
+              ],
+              "max": [
+                1.5,
+                0.12999999523162842,
+                2.609999895095825
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-5.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.1",
+          "transform": {
+            "position": [
+              0,
+              28.0,
+              -5.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-5.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.1",
+          "transform": {
+            "position": [
+              0.0,
+              31.25,
+              -5.75
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-6.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.1",
+          "transform": {
+            "position": [
+              0,
+              34.5,
+              -6.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-6.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.1",
+          "transform": {
+            "position": [
+              0.0,
+              37.75,
+              -7.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-7.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.1",
+          "transform": {
+            "position": [
+              0,
+              41.0,
+              -7.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-7.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.1",
+          "transform": {
+            "position": [
+              0.0,
+              44.25,
+              -8.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-8.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.1",
+          "transform": {
+            "position": [
+              0,
+              47.5,
+              -8.75
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-8.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.1",
+          "transform": {
+            "position": [
+              0.0,
+              50.75,
+              -9.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-9.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.1",
+          "transform": {
+            "position": [
+              0,
+              54.0,
+              -10.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-9.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.1",
+          "transform": {
+            "position": [
+              0.0,
+              57.25,
+              -10.75
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "chunkId": "uw.c.depth.minus140-to-minus165.2",
+      "domainId": "underground/link/minus140-to-minus165",
+      "bounds": {
+        "min": [
+          -2.02,
+          60.5,
+          -17.78
+        ],
+        "max": [
+          2.02,
+          93.0,
+          -7.475
+        ]
+      },
+      "assets": [
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "owner": "C",
+          "revision": "ba00bbcf85934044",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk-lod0-ba00bbcf8593.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk-lod0-ba00bbcf8593.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                -2.02,
+                0.0,
+                -1.53
+              ],
+              "max": [
+                2.02,
+                6.5,
+                3.775
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk.collider.json",
+            "supportRequired": true
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "owner": "C",
+          "revision": "d638a7c7327cf8b5",
+          "kind": "repeated-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_Set_Lamp",
+            "licenseId": "CC0-1.0",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native",
+            "bounds": {
+              "min": [
+                -1.5,
+                -0.12999999523162842,
+                -0.03236372396349907
+              ],
+              "max": [
+                1.5,
+                0.12999999523162842,
+                2.609999895095825
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-10.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.2",
+          "transform": {
+            "position": [
+              0,
+              60.5,
+              -11.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-10.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.2",
+          "transform": {
+            "position": [
+              0.0,
+              63.75,
+              -12.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-11.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.2",
+          "transform": {
+            "position": [
+              0,
+              67.0,
+              -12.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-11.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.2",
+          "transform": {
+            "position": [
+              0.0,
+              70.25,
+              -13.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-12.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.2",
+          "transform": {
+            "position": [
+              0,
+              73.5,
+              -13.75
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-12.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.2",
+          "transform": {
+            "position": [
+              0.0,
+              76.75,
+              -14.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-13.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.2",
+          "transform": {
+            "position": [
+              0,
+              80.0,
+              -15.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-13.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.2",
+          "transform": {
+            "position": [
+              0.0,
+              83.25,
+              -15.75
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-14.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.2",
+          "transform": {
+            "position": [
+              0,
+              86.5,
+              -16.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-14.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.2",
+          "transform": {
+            "position": [
+              0.0,
+              89.75,
+              -17.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "chunkId": "uw.c.depth.minus140-to-minus165.3",
+      "domainId": "underground/link/minus140-to-minus165",
+      "bounds": {
+        "min": [
+          -2.02,
+          93.0,
+          -24.03
+        ],
+        "max": [
+          2.02,
+          125.5,
+          -13.725
+        ]
+      },
+      "assets": [
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "owner": "C",
+          "revision": "ba00bbcf85934044",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk-lod0-ba00bbcf8593.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk-lod0-ba00bbcf8593.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                -2.02,
+                0.0,
+                -1.53
+              ],
+              "max": [
+                2.02,
+                6.5,
+                3.775
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk.collider.json",
+            "supportRequired": true
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "owner": "C",
+          "revision": "d638a7c7327cf8b5",
+          "kind": "repeated-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_Set_Lamp",
+            "licenseId": "CC0-1.0",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native",
+            "bounds": {
+              "min": [
+                -1.5,
+                -0.12999999523162842,
+                -0.03236372396349907
+              ],
+              "max": [
+                1.5,
+                0.12999999523162842,
+                2.609999895095825
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-15.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.3",
+          "transform": {
+            "position": [
+              0,
+              93.0,
+              -17.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-15.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.3",
+          "transform": {
+            "position": [
+              0.0,
+              96.25,
+              -18.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-16.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.3",
+          "transform": {
+            "position": [
+              0,
+              99.5,
+              -18.75
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-16.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.3",
+          "transform": {
+            "position": [
+              0.0,
+              102.75,
+              -19.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-17.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.3",
+          "transform": {
+            "position": [
+              0,
+              106.0,
+              -20.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-17.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.3",
+          "transform": {
+            "position": [
+              0.0,
+              109.25,
+              -20.75
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-18.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.3",
+          "transform": {
+            "position": [
+              0,
+              112.5,
+              -21.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-18.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.3",
+          "transform": {
+            "position": [
+              0.0,
+              115.75,
+              -22.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-19.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.3",
+          "transform": {
+            "position": [
+              0,
+              119.0,
+              -22.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-19.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.3",
+          "transform": {
+            "position": [
+              0.0,
+              122.25,
+              -23.25
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "chunkId": "uw.c.depth.minus140-to-minus165.4",
+      "domainId": "underground/link/minus140-to-minus165",
+      "bounds": {
+        "min": [
+          -2.02,
+          125.5,
+          -25.28
+        ],
+        "max": [
+          2.02,
+          134.0,
+          -19.975
+        ]
+      },
+      "assets": [
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "owner": "C",
+          "revision": "ba00bbcf85934044",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk-lod0-ba00bbcf8593.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk-lod0-ba00bbcf8593.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                -2.02,
+                0.0,
+                -1.53
+              ],
+              "max": [
+                2.02,
+                6.5,
+                3.775
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-descent/walk.collider.json",
+            "supportRequired": true
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "owner": "C",
+          "revision": "d638a7c7327cf8b5",
+          "kind": "repeated-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_Set_Lamp",
+            "licenseId": "CC0-1.0",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp-d638a7c7327c.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native",
+            "bounds": {
+              "min": [
+                -1.5,
+                -0.12999999523162842,
+                -0.03236372396349907
+              ],
+              "max": [
+                1.5,
+                0.12999999523162842,
+                2.609999895095825
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_set_lamp.collider.json",
+            "supportRequired": false
+          },
+          "anchors": [],
+          "dependencies": []
+        },
+        {
+          "schemaVersion": 1,
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-landing.shell.walk",
+          "owner": "C",
+          "revision": "47063cc0102a8b01",
+          "kind": "fixed-static",
+          "source": {
+            "path": "assets-source/world-v4/underground/native-fusion/depth-minus140-to-minus165-landing/recipe.json",
+            "licenseId": "CC0-1.0+local-original",
+            "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+          },
+          "visual": {
+            "lods": [
+              {
+                "level": 0,
+                "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-landing/walk-lod0-47063cc0102a.glb"
+              },
+              {
+                "level": 1,
+                "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-landing/walk-lod0-47063cc0102a.glb"
+              }
+            ],
+            "materialFamily": "uw-vki-native-shell",
+            "bounds": {
+              "min": [
+                -2.02,
+                0.0,
+                -0.28
+              ],
+              "max": [
+                2.02,
+                2.0,
+                3.9
+              ]
+            }
+          },
+          "collision": {
+            "uri": "/models/world-v4/underground/native-fusion/depth-minus140-to-minus165-landing/walk.collider.json",
+            "supportRequired": true
+          },
+          "anchors": [],
+          "dependencies": []
+        }
+      ],
+      "instances": [
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-20.uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-descent.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.4",
+          "transform": {
+            "position": [
+              0,
+              125.5,
+              -23.75
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-descent-20.uw.c.native-fusion.depth-minus140-to-minus165-descent.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.4",
+          "transform": {
+            "position": [
+              0.0,
+              128.75,
+              -24.5
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-landing-21.uw.c.native-fusion.depth-minus140-to-minus165-landing.shell.walk.i00",
+          "assetId": "uw.c.native-fusion.depth-minus140-to-minus165-landing.shell.walk",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.4",
+          "transform": {
+            "position": [
+              0,
+              132.0,
+              -25.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "scale": [
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "instanceId": "uw.c.connected.depth-minus140-to-minus165-landing-21.uw.c.native-fusion.depth-minus140-to-minus165-landing.native.000",
+          "assetId": "uw.c.native-vki.prop-mine-set-lamp",
+          "domainId": "underground/link/minus140-to-minus165",
+          "chunkId": "uw.c.depth.minus140-to-minus165.4",
+          "transform": {
+            "position": [
+              0.0,
+              133.0,
+              -25.0
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0,
+              1.0
+            ],
+            "scale": [
+              1.11,
+              1.3218390804597702,
+              1
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "uw.c.depth.minus140-to-minus165.0",
+      "b": "uw.c.depth.minus140-to-minus165.1",
+      "point": [
+        0,
+        28.0,
+        -5.0
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "authority": "unbound"
+    },
+    {
+      "a": "uw.c.depth.minus140-to-minus165.1",
+      "b": "uw.c.depth.minus140-to-minus165.2",
+      "point": [
+        0,
+        60.5,
+        -11.25
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "authority": "unbound"
+    },
+    {
+      "a": "uw.c.depth.minus140-to-minus165.2",
+      "b": "uw.c.depth.minus140-to-minus165.3",
+      "point": [
+        0,
+        93.0,
+        -17.5
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "authority": "unbound"
+    },
+    {
+      "a": "uw.c.depth.minus140-to-minus165.3",
+      "b": "uw.c.depth.minus140-to-minus165.4",
+      "point": [
+        0,
+        125.5,
+        -23.75
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "authority": "unbound"
+    }
+  ],
+  "world": {
+    "schemaVersion": 1,
+    "worldId": "uw.c.depth.minus140-to-minus165",
+    "domains": [
+      {
+        "domainId": "underground/link/minus140-to-minus165",
+        "legacyDomainId": "underground/link/minus140-to-minus165",
+        "chunks": [
+          "uw.c.depth.minus140-to-minus165.0",
+          "uw.c.depth.minus140-to-minus165.1",
+          "uw.c.depth.minus140-to-minus165.2",
+          "uw.c.depth.minus140-to-minus165.3",
+          "uw.c.depth.minus140-to-minus165.4"
+        ]
+      }
+    ]
+  },
+  "authority": "unbound, preserve old analytic slope and transfer permissions"
+}

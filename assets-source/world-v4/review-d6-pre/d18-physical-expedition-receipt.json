@@ -1,0 +1,79 @@
+{
+  "task": "D18/D19",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "C17Commit": "c4e5c1a457c64010522d5ff2e8efeb2a09562bec",
+  "C17Tree": "1750865548632ac679adbfe55ab39a49682f321c",
+  "model": "uw-c17-500km-survey-v1",
+  "radiusM": 500000,
+  "tickRate": 20,
+  "tests": {
+    "threePhysicalRoundtrips": "3/3",
+    "C17SurfaceBridge": "1/1 (75 native samples, 12 old anchors)",
+    "flightCombatReferenceMission": "14/14",
+    "strictTypecheck": "PASS"
+  },
+  "rows": [
+    {
+      "body": "red",
+      "site": "sphere-survey-red",
+      "height": 3314.228296558722,
+      "slopeRadians": 0.0006709766545061631,
+      "outTicks": 75755,
+      "backTicks": 52968,
+      "walkSamples": 40,
+      "queries": 5914,
+      "segmentChecks": 2725,
+      "remainingFuel": 107.7353709925023,
+      "totalTicks": 128723,
+      "simSeconds": 6436.15,
+      "successfulTrajectoryRejects": 0,
+      "negativePenetrationRejected": true
+    },
+    {
+      "body": "garden",
+      "site": "sphere-survey-garden",
+      "height": 2101.067734377226,
+      "slopeRadians": 0.005458194652956962,
+      "outTicks": 73405,
+      "backTicks": 70386,
+      "walkSamples": 40,
+      "queries": 4498,
+      "segmentChecks": 1970,
+      "remainingFuel": 106.27370519353488,
+      "totalTicks": 143791,
+      "simSeconds": 7189.55,
+      "successfulTrajectoryRejects": 0,
+      "negativePenetrationRejected": true
+    },
+    {
+      "body": "silent",
+      "site": "sphere-survey-silent",
+      "height": 1169.689105201047,
+      "slopeRadians": 0.0010002729263339425,
+      "outTicks": 101428,
+      "backTicks": 74730,
+      "walkSamples": 40,
+      "queries": 4194,
+      "segmentChecks": 1839,
+      "remainingFuel": 107.28535100991581,
+      "totalTicks": 176158,
+      "simSeconds": 8807.9,
+      "successfulTrajectoryRejects": 0,
+      "negativePenetrationRejected": true
+    }
+  ],
+  "totalTicks": 448672,
+  "totalWalkSamples": 120,
+  "totalSegmentChecks": 6534,
+  "totalSurfaceQueries": 14606,
+  "originalLegacyDomains": "unaltered; six old and six candidate existing sites remain separate; physical graph accepts only its new survey site",
+  "source": "C17 native surfaceAt, native WASM and actual emitted triangle index/vertex arrays; same D flight integrator with physical model parameters",
+  "limitations": [
+    "Point craft swept against real triangles within a bounded +Z chart; not full hull/controller/POI/water collision.",
+    "Walk 10m square per site, 40 sampled steps. Obstacle clearance is explicit offline empty-chart fixture; production clearance must come from AB.",
+    "Each test uses an isolated graph with one active survey provider; not a multi-guest or all-three simultaneous production world.",
+    "Physical scale routes take 6436–8808 simulated seconds. Final accelerated travel policy and shared clock/epoch ownership require AB; no per-ship time warp implemented.",
+    "Existing sites' geometric transitions to spherical terrain and actual land/return permissions still pending."
+  ]
+}

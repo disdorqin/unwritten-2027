@@ -1,0 +1,1087 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "category": "dynamic-closed-provider-required",
+  "sourceRegistrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "referenceAB": "053d5b81f6c99351cfb000e0696b443a1f879343",
+  "count": 20,
+  "placements": 40,
+  "visualTriangles": 4376,
+  "byKind": {
+    "independent-hinged-leaf": 2,
+    "door-or-source-record": 18
+  },
+  "bspSharedSource": null,
+  "assets": [
+    {
+      "assetId": "uw.sky.academy.door-left",
+      "kind": "independent-hinged-leaf",
+      "source": "assets-source/world-v4/sky/academy-full-v1/door-left-collision.json",
+      "sourceSha256": "edb3634d3677b5f9dc4ab0254ea8d637776d726d0bd3b11a773119dbb0aa4dff",
+      "geometry": {
+        "uri": "/models/world-v4/sky/academy-full-v1/door-left.glb",
+        "sha256": "8cf7e7efa0009c44b90f60ac3062a8d4d3db811ee5cc9828779b6a70d9813716",
+        "vertices": 114,
+        "triangles": 184,
+        "boundsLocalENH": [
+          [
+            0,
+            -0.19499999284744263,
+            0
+          ],
+          [
+            1.2330000400543213,
+            0.09000000357627869,
+            4.5
+          ]
+        ],
+        "decodedGeometrySha256": "212382de5fe049fd97d232f6f592929bf50be3906de65db8fe07219188e25743"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "pivotENH": [
+            0,
+            0,
+            0
+          ],
+          "boundsENH": {
+            "min": [
+              0,
+              -0.195,
+              0
+            ],
+            "max": [
+              1.2329999999999999,
+              0.09,
+              4.5
+            ]
+          },
+          "openYawRadians": 1.5707963267948966
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.academy.door-right",
+      "kind": "independent-hinged-leaf",
+      "source": "assets-source/world-v4/sky/academy-full-v1/door-right-collision.json",
+      "sourceSha256": "ec44a447785df32b7817ce8901942e780237aa2363e227a19ea9e1617253fb51",
+      "geometry": {
+        "uri": "/models/world-v4/sky/academy-full-v1/door-right.glb",
+        "sha256": "550d3982314be933457186783ff7a917beaac07d6f0fad80e93c6c15d004f065",
+        "vertices": 114,
+        "triangles": 184,
+        "boundsLocalENH": [
+          [
+            -1.2330000400543213,
+            -0.19499999284744263,
+            0
+          ],
+          [
+            0,
+            0.09000000357627869,
+            4.5
+          ]
+        ],
+        "decodedGeometrySha256": "c759ed4ab3198de286d91fe581b28e4632665720bca691a4aba5af0d29fa5db1"
+      },
+      "placementCount": 1,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "pivotENH": [
+            0,
+            0,
+            0
+          ],
+          "boundsENH": {
+            "min": [
+              -1.2329999999999999,
+              -0.195,
+              0
+            ],
+            "max": [
+              0,
+              0.09,
+              4.5
+            ]
+          },
+          "openYawRadians": -1.5707963267948966
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.105.door-0",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-105/door-0.json",
+      "sourceSha256": "ed98ae481391eaefdddeb90edbaa1cdf9f1fa48603c5b7d88b488dbe3b28bfcb",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-105/door-0.glb",
+        "sha256": "2845b1a02b633f1041e427d9c70aa35791453a800b09d180bda265ae6125d0ab",
+        "vertices": 420,
+        "triangles": 216,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.054999999701976776,
+            0
+          ],
+          [
+            0.9827808737754822,
+            0.054999999701976776,
+            2.0899999141693115
+          ]
+        ],
+        "decodedGeometrySha256": "bc9aa0d6d54e0e9d7654e0c7373dab10dac4d07e45a5d50f8ee48b97e4008897"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            -3.708033561706543,
+            -0.918670654296875,
+            0
+          ],
+          "hingePc": [
+            -7.145522117614746,
+            0,
+            -86.20633697509766
+          ],
+          "closedYaw": 1.9698783159255981,
+          "openYaw": 0.3990819891307016,
+          "width": 0.9857808351516724,
+          "height": 2.0899999141693115,
+          "level": 0,
+          "opening": 1
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.105.door-1",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-105/door-1.json",
+      "sourceSha256": "3b827e853c9e0d3f0bb5766d37928fae1660f94610832b83d7eaf4859d3c530a",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-105/door-1.glb",
+        "sha256": "8473c40b8f8725813ab7d8c6cede74ea00e21f5d65b32e06b930aa12306353fb",
+        "vertices": 390,
+        "triangles": 200,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.054999999701976776,
+            0
+          ],
+          [
+            0.8994913697242737,
+            0.054999999701976776,
+            2.0899999141693115
+          ]
+        ],
+        "decodedGeometrySha256": "663d0e7616a93ae220470288f21b862ed7ae50275a062dce5df9782993096dbb"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            -2.078920841217041,
+            0.956573486328125,
+            0
+          ],
+          "hingePc": [
+            -5.516409397125244,
+            0,
+            -88.08158111572266
+          ],
+          "closedYaw": -1.1717143058776855,
+          "openYaw": -2.742510632672582,
+          "width": 0.9024913907051086,
+          "height": 2.0899999141693115,
+          "level": 0,
+          "opening": 2
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.105.door-2",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-105/door-2.json",
+      "sourceSha256": "cfc121a5a330a6426ffa9a1f1881340dfea74524b934966432b60e245ea6cac1",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-105/door-2.glb",
+        "sha256": "b6cde50beb1f3e3ba5769215029b21a04a3d590093aab9eff3813536a59ae1cb",
+        "vertices": 390,
+        "triangles": 200,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.06499999761581421,
+            0
+          ],
+          [
+            0.8422814607620239,
+            0.06499999761581421,
+            2.390000104904175
+          ]
+        ],
+        "decodedGeometrySha256": "f979eff01cbe8d792566edba9678b1c43db3f539518c150e9850bae21f5106fa"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            -0.7825431823730469,
+            -0.33000946044921875,
+            0
+          ],
+          "hingePc": [
+            -4.22003173828125,
+            0,
+            -86.79499816894531
+          ],
+          "closedYaw": 0.39908191561698914,
+          "openYaw": 1.9698782424118857,
+          "width": 0.8452814817428589,
+          "height": 2.390000104904175,
+          "level": 0,
+          "opening": 3
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.105.door-3",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-105/door-3.json",
+      "sourceSha256": "33d7e3133f3f9d5e3ba3b24044a6396ce4e703b8228cbee5b116dbbc83c0e088",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-105/door-3.glb",
+        "sha256": "677fb58444a0aa97946f2266732f422ab0022de4c26087075353d86c04278c01",
+        "vertices": 390,
+        "triangles": 200,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.06499999761581421,
+            0
+          ],
+          [
+            0.8422819375991821,
+            0.06499999761581421,
+            2.390000104904175
+          ]
+        ],
+        "decodedGeometrySha256": "bcf60c817674dcbe9dc734c0427b293a976bf8c0a5f6d660dcf3a56b858eec86"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            0.7825441360473633,
+            0.33000946044921875,
+            0
+          ],
+          "hingePc": [
+            -2.65494441986084,
+            0,
+            -87.45501708984375
+          ],
+          "closedYaw": -2.7425107955932617,
+          "openYaw": -4.313307122388158,
+          "width": 0.8452819585800171,
+          "height": 2.390000104904175,
+          "level": 0,
+          "opening": 3
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.105.door-4",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-105/door-4.json",
+      "sourceSha256": "9ccdf925fcc93a84cab6e9ecbea3f3dbb793daf9e2414223f30b25a077f3abc7",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-105/door-4.glb",
+        "sha256": "2b46da6a5089cf0c9f8ebd43ea46c044152bcc3a5670034725f4f1d9359a78a5",
+        "vertices": 390,
+        "triangles": 200,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.054999999701976776,
+            0
+          ],
+          [
+            0.9199268817901611,
+            0.054999999701976776,
+            2.0899999141693115
+          ]
+        ],
+        "decodedGeometrySha256": "385caa30adba8b8892d50dbdd76866a9d13baf0a17dcd3afd2bbe2acefbc7a41"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            -4.174560070037842,
+            0.18759918212890625,
+            3
+          ],
+          "hingePc": [
+            -7.612048625946045,
+            3,
+            -87.31260681152344
+          ],
+          "closedYaw": -1.1717143058776855,
+          "openYaw": 0.399082020917211,
+          "width": 0.9229269027709961,
+          "height": 2.0899999141693115,
+          "level": 1,
+          "opening": 1
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.105.door-5",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-105/door-5.json",
+      "sourceSha256": "fe547ce1370bc23d54d2028dcdfec9aaaa10b47841da3ed403c48e5bdb6a0c62",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-105/door-5.glb",
+        "sha256": "6ca9e69d0282de9ad13e726593c71fc05c5a1a13173464520034b03a8945b3b7",
+        "vertices": 420,
+        "triangles": 216,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.054999999701976776,
+            0
+          ],
+          [
+            0.9701536297798157,
+            0.054999999701976776,
+            2.0899999141693115
+          ]
+        ],
+        "decodedGeometrySha256": "fe29d0f3637327631d16fb5e385fbd53d56940c01170ef2918285350fd6c5734"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            -1.685159683227539,
+            0.02285003662109375,
+            3
+          ],
+          "hingePc": [
+            -5.122648239135742,
+            3,
+            -87.14785766601562
+          ],
+          "closedYaw": 1.9698783159255981,
+          "openYaw": 3.5406746427204947,
+          "width": 0.9731536507606506,
+          "height": 2.0899999141693115,
+          "level": 1,
+          "opening": 2
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.106.door-0",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-106/door-0.json",
+      "sourceSha256": "c2436c9be5535ccc95f7feab6202423658e28fbeb0f7b07f6cc5250b4377dc92",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-106/door-0.glb",
+        "sha256": "ed2594fcb7ee60a1197319bdf259266c6b051b4cbf217ed809b26c7557a11fcb",
+        "vertices": 420,
+        "triangles": 216,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.054999999701976776,
+            0
+          ],
+          [
+            0.9543389678001404,
+            0.054999999701976776,
+            2.0899999141693115
+          ]
+        ],
+        "decodedGeometrySha256": "58b6b5a502df94bc12a6d98d8587dfe5fddb7b77499997bdae93f841de69325a"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            -3.92574143409729,
+            -0.9514312744140625,
+            0
+          ],
+          "hingePc": [
+            2.1922013759613037,
+            0,
+            -90.11579895019531
+          ],
+          "closedYaw": 1.9698774814605713,
+          "openYaw": 0.39908115466567473,
+          "width": 0.9573389887809753,
+          "height": 2.0899999141693115,
+          "level": 0,
+          "opening": 1
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.106.door-1",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-106/door-1.json",
+      "sourceSha256": "aa026d6f335d814329d70df3bb1e35e2b84d934fe3ba02a443cddd4f359aaa2b",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-106/door-1.glb",
+        "sha256": "fc5940531e0ac2fbe4f88a6923dfd0d8171d2c34483af4cdbe9db900e2a039e7",
+        "vertices": 390,
+        "triangles": 200,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.054999999701976776,
+            0
+          ],
+          [
+            0.8925861120223999,
+            0.054999999701976776,
+            2.0899999141693115
+          ]
+        ],
+        "decodedGeometrySha256": "5622694260e53d7f59a2ded0b8d573e56bc504f36ce364fc4488ee162d82feb1"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            -2.362764596939087,
+            1.0730743408203125,
+            0
+          ],
+          "hingePc": [
+            3.755178213119507,
+            0,
+            -92.14030456542969
+          ],
+          "closedYaw": -1.171715259552002,
+          "openYaw": -2.7425115863468985,
+          "width": 0.8955861330032349,
+          "height": 2.0899999141693115,
+          "level": 0,
+          "opening": 2
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.106.door-2",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-106/door-2.json",
+      "sourceSha256": "7c04798edde984279630f68caa6410f024b9cd7d64439b997237b2785bff0a21",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-106/door-2.glb",
+        "sha256": "33257168cedc2b8e1b9e49d3147494994e02dd37c287ed8c8047c78ffad98674",
+        "vertices": 660,
+        "triangles": 344,
+        "boundsLocalENH": [
+          [
+            0,
+            -0.06499999761581421,
+            0
+          ],
+          [
+            1.1113733053207397,
+            0.125,
+            2.190000057220459
+          ]
+        ],
+        "decodedGeometrySha256": "15bba2f2753bf9a78d5e8ba21908f04ef31f0f03ad2b2eef59c6fe5fa3bf00a4"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            0.512019157409668,
+            0.21591949462890625,
+            0
+          ],
+          "hingePc": [
+            6.629961967468262,
+            0,
+            -91.28314971923828
+          ],
+          "closedYaw": -2.7425105571746826,
+          "openYaw": -4.313306883969579,
+          "width": 1.1113733053207397,
+          "height": 2.190000057220459,
+          "level": 0,
+          "opening": 3
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.106.door-3",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-106/door-3.json",
+      "sourceSha256": "435fa4d0ec2c082aa0d6bd54151f05098d51e4726e69c27d999194c64b0ee07c",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-106/door-3.glb",
+        "sha256": "9e742e7f13938f44d6f22c79a0c14ab50bd812af4d2d0d814dae03a4add566be",
+        "vertices": 390,
+        "triangles": 200,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.054999999701976776,
+            0
+          ],
+          [
+            0.9018100500106812,
+            0.054999999701976776,
+            2.0899999141693115
+          ]
+        ],
+        "decodedGeometrySha256": "c03a3c92ecf193c45f4e119cd3a8d237d59fcb093af5e52ec2eed7cd0d41ba1b"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            -3.9409303665161133,
+            -0.9154129028320312,
+            3
+          ],
+          "hingePc": [
+            2.1770124435424805,
+            3,
+            -90.15181732177734
+          ],
+          "closedYaw": 1.9698774814605713,
+          "openYaw": 0.39908115466567473,
+          "width": 0.9048100113868713,
+          "height": 2.0899999141693115,
+          "level": 1,
+          "opening": 1
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.106.door-4",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-106/door-4.json",
+      "sourceSha256": "9708b390b2c429c1569f69baabde0ff2ad5fd2c2cde23e20eb8d2ba0978a56d0",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-106/door-4.glb",
+        "sha256": "42237a0e857047d2b5f6fe10951d5199cb5033f39d3f7ffa28b460e9cfeeaaab",
+        "vertices": 420,
+        "triangles": 216,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.054999999701976776,
+            0
+          ],
+          [
+            0.9819546341896057,
+            0.054999999701976776,
+            2.0899999141693115
+          ]
+        ],
+        "decodedGeometrySha256": "8ce44606a87befd622bd6c8d20b79a63a418b19b1c3f596249002ced8c649a04"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            -0.08296680450439453,
+            2.6162109375,
+            3
+          ],
+          "hingePc": [
+            6.034976005554199,
+            3,
+            -93.68344116210938
+          ],
+          "closedYaw": -2.7425105571746826,
+          "openYaw": -4.313306883969579,
+          "width": 0.9849547147750854,
+          "height": 2.0899999141693115,
+          "level": 1,
+          "opening": 2
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.220.door-0.d-r5-outward",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-220/door-0.json",
+      "sourceSha256": "a2f9d10b736b221e545a71b0753c5ff166f4855cccbb3467421eb110bd1b0f89",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-220/door-0.glb",
+        "sha256": "8f9b0c5e8b5602fb83e5ccf49907838c2c9bfd1a6f9fc8a7fc39808e79a23dd8",
+        "vertices": 620,
+        "triangles": 320,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.06499999761581421,
+            0
+          ],
+          [
+            1.177782654762268,
+            0.06499999761581421,
+            2.190000057220459
+          ]
+        ],
+        "decodedGeometrySha256": "99d04fdd9dccd03602ab3cc2d38955769ca578c2407b652c4ea964574cf9e5d7"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            0.4433441162109375,
+            -0.3898773193359375,
+            0
+          ],
+          "hingePc": [
+            112.88868713378906,
+            0,
+            83.89918518066406
+          ],
+          "closedYaw": 2.420273780822754,
+          "openYaw": 3.554737794619068,
+          "width": 1.180782675743103,
+          "height": 2.190000057220459,
+          "level": 0,
+          "opening": 1
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.246.door-0",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-246/door-0.json",
+      "sourceSha256": "a5fa5e11d994c8979879ce9da58f9888edff5bffecd60e56fa6d0733fd1a7ba6",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-246/door-0.glb",
+        "sha256": "7e76b897751ed198f049dfe79d3a253f5e5cde13c17c68e4be6b0d009d172ba2",
+        "vertices": 390,
+        "triangles": 200,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.054999999701976776,
+            0
+          ],
+          [
+            0.9222139716148376,
+            0.054999999701976776,
+            2.0899999141693115
+          ]
+        ],
+        "decodedGeometrySha256": "41fe5697474ff096811a38c5b65b807e6dae26f3ced9355913c5a6219e2a7b9e"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            5.945880889892578,
+            -0.8435211181640625,
+            0
+          ],
+          "hingePc": [
+            -59.9252815246582,
+            0,
+            -161.1982421875
+          ],
+          "closedYaw": -1.307030439376831,
+          "openYaw": 0.2637658874180655,
+          "width": 0.9252139925956726,
+          "height": 2.0899999141693115,
+          "level": 0,
+          "opening": 1
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.246.door-1",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-246/door-1.json",
+      "sourceSha256": "2833c90794507cf191b57c2fc930b8c8b00a1407703e6443873b3fe9f6dd1cd2",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-246/door-1.glb",
+        "sha256": "3af4804432c6c109fd5e9fc27cfa5a57abc507a40849c54aab15656372063f50",
+        "vertices": 420,
+        "triangles": 216,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.054999999701976776,
+            0
+          ],
+          [
+            0.9848237633705139,
+            0.054999999701976776,
+            2.0899999141693115
+          ]
+        ],
+        "decodedGeometrySha256": "db3463fae94ce99a2e79ac45a6553ac5dfe14c05a306de91c54ddbbad4df8c05"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            8.387763977050781,
+            0.4533233642578125,
+            0
+          ],
+          "hingePc": [
+            -57.4833984375,
+            0,
+            -162.49508666992188
+          ],
+          "closedYaw": -2.8778278827667236,
+          "openYaw": -1.307031555971827,
+          "width": 0.9878238439559937,
+          "height": 2.0899999141693115,
+          "level": 0,
+          "opening": 2
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.246.door-2",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-246/door-2.json",
+      "sourceSha256": "df9dd7ee7010f3a4f1dd9a63bf86e523c87afc99926ad0f63b9888d1e4c6fdda",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-246/door-2.glb",
+        "sha256": "25ffcd5282f91dcbf542d691491f075f83f83fda41e33882e96bde954d7c1b0c",
+        "vertices": 450,
+        "triangles": 232,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.06499999761581421,
+            0
+          ],
+          [
+            1.177442193031311,
+            0.06499999761581421,
+            2.190000057220459
+          ]
+        ],
+        "decodedGeometrySha256": "b572712b61c5c62503cb7975f62239ee83be356258805b8cf0bbcea790d046df"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            -0.15387725830078125,
+            0.5698089599609375,
+            0
+          ],
+          "hingePc": [
+            -66.02503967285156,
+            0,
+            -162.611572265625
+          ],
+          "closedYaw": -1.307031512260437,
+          "openYaw": 0.26376481453445955,
+          "width": 1.180442214012146,
+          "height": 2.190000057220459,
+          "level": 0,
+          "opening": 3
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.246.door-3",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-246/door-3.json",
+      "sourceSha256": "4202346b45a0087ec33fbb0bc9bd96b764503c9707a71f33a89be65a8f1fae42",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-246/door-3.glb",
+        "sha256": "156b3ee184e99f600221648f79fb1f3b164c919f0918bbeb1e41fd19d5f0621c",
+        "vertices": 420,
+        "triangles": 216,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.054999999701976776,
+            0
+          ],
+          [
+            0.9518663883209229,
+            0.054999999701976776,
+            2.0899999141693115
+          ]
+        ],
+        "decodedGeometrySha256": "e50e31ce8ff56f86abb667d5062a16f0775e48da5234ea5404440c8be03ac56a"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            3.7987327575683594,
+            -1.36224365234375,
+            3
+          ],
+          "hingePc": [
+            -62.07242965698242,
+            3,
+            -160.6795196533203
+          ],
+          "closedYaw": -1.307030439376831,
+          "openYaw": 0.2637658874180655,
+          "width": 0.9548664093017578,
+          "height": 2.0899999141693115,
+          "level": 1,
+          "opening": 1
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.246.door-4",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-246/door-4.json",
+      "sourceSha256": "3c40c97ea115f3752c2a0b976fa9d7947807baf3bf9a5e457f6afe581a518209",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-246/door-4.glb",
+        "sha256": "76a8f3807cf012f2daaca9e7e5519623bc65e0968652441cdf38ab4a75b77646",
+        "vertices": 390,
+        "triangles": 200,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.054999999701976776,
+            0
+          ],
+          [
+            0.9092091917991638,
+            0.054999999701976776,
+            2.0899999141693115
+          ]
+        ],
+        "decodedGeometrySha256": "19e667f03474b783e00c06df0e81ff669b5c822cc0143d3a9b3350a2b5cee145"
+      },
+      "placementCount": 2,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            5.961639404296875,
+            -0.9018707275390625,
+            3
+          ],
+          "hingePc": [
+            -59.909523010253906,
+            3,
+            -161.139892578125
+          ],
+          "closedYaw": -1.307030439376831,
+          "openYaw": 0.2637658874180655,
+          "width": 0.9122092127799988,
+          "height": 2.0899999141693115,
+          "level": 1,
+          "opening": 2
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    },
+    {
+      "assetId": "uw.sky.dwelling.25.door-0",
+      "kind": "door-or-source-record",
+      "source": "assets-source/world-v4/sky/three-source-v1/house-25/door-0.json",
+      "sourceSha256": "b55be551ad5da5abc04b7b7b616544af975ac7383dfd7b469dd03f7d40831ae4",
+      "geometry": {
+        "uri": "/models/world-v4/sky/three-source-v1/house-25/door-0.glb",
+        "sha256": "01eb5e74a75dada3d1a2bdc3aa4ee132d90cf2b4f0bc0165fa181cfb7a1de002",
+        "vertices": 420,
+        "triangles": 216,
+        "boundsLocalENH": [
+          [
+            0.003000000026077032,
+            -0.054999999701976776,
+            0
+          ],
+          [
+            0.9656539559364319,
+            0.054999999701976776,
+            2.0899999141693115
+          ]
+        ],
+        "decodedGeometrySha256": "c0d0f68ae71ac65af313f5077baf0b7126201ed83ea27024313e5bc05b84bf11"
+      },
+      "placementCount": 4,
+      "placementRef": "registry-candidate.json#/placements (assetId filter; compiledTransform once)",
+      "candidateOnly": true,
+      "mountAllowed": false,
+      "stateInput": {
+        "closedDefault": true,
+        "enabled": false,
+        "sourceSpec": {
+          "hinge": [
+            4.269805908203125,
+            3.7729771733283997,
+            0
+          ],
+          "hingePc": [
+            -83.26918029785156,
+            0,
+            -3.1054115295410156
+          ],
+          "closedYaw": -1.6359431743621826,
+          "openYaw": -0.06514684756728606,
+          "width": 0.9686540365219116,
+          "height": 2.0899999141693115,
+          "level": 0,
+          "opening": 1
+        },
+        "bindingRef": "registry-candidate.json#/dynamic; original placement and source open state evidence; no action or authorization",
+        "rule": "use actual leaf mesh and original closed placement; no open state until authoritative transition; R5 stateVariants must override historical source angle only where reviewed"
+      }
+    }
+  ],
+  "scope": "verified exact source geometry references + payload selectors; not a physical runtime acceptance. Original source assets are not copied or mutated.",
+  "range": [
+    0,
+    20
+  ],
+  "categoryTotal": 52
+}

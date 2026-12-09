@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r2-river-repair.shell.wall-W",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.18,
+        0.0,
+        -48.0
+      ],
+      "max": [
+        0.18,
+        7.5,
+        -0.0
+      ]
+    }
+  ]
+}

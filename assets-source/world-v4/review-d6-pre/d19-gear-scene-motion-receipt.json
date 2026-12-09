@@ -1,0 +1,489 @@
+{
+  "rows": [
+    {
+      "site": "candidate-x01",
+      "role": "interceptor",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "ec744fb1e856e5b26cb1e81e4653b1914eb5bb54819dd5ed9bf2318da9fb41bc",
+      "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+      "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x01",
+      "role": "escort",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "e71539de1033705c70c9fd013a61412cfa71b9230f15aff080bdc8cd88e0d079",
+      "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+      "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x01",
+      "role": "expedition",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "9324a3a4e696365ec7fb8ed757520a518a2d3b6c781ddb6aaf54effaed4a907b",
+      "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+      "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x01",
+      "role": "transport-engineering",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "9634baf235a2dfc8cf68fb932cb496136a06646f34798b742193ad85cd4d2cc6",
+      "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+      "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x02",
+      "role": "interceptor",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "ec744fb1e856e5b26cb1e81e4653b1914eb5bb54819dd5ed9bf2318da9fb41bc",
+      "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+      "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x02",
+      "role": "escort",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "e71539de1033705c70c9fd013a61412cfa71b9230f15aff080bdc8cd88e0d079",
+      "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+      "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x02",
+      "role": "expedition",
+      "rotationENH": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "9324a3a4e696365ec7fb8ed757520a518a2d3b6c781ddb6aaf54effaed4a907b",
+      "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+      "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x02",
+      "role": "transport-engineering",
+      "rotationENH": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "9634baf235a2dfc8cf68fb932cb496136a06646f34798b742193ad85cd4d2cc6",
+      "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+      "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x03",
+      "role": "interceptor",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "ec744fb1e856e5b26cb1e81e4653b1914eb5bb54819dd5ed9bf2318da9fb41bc",
+      "sourceDigest": "e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03",
+      "meshHash": "66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x03",
+      "role": "escort",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "e71539de1033705c70c9fd013a61412cfa71b9230f15aff080bdc8cd88e0d079",
+      "sourceDigest": "e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03",
+      "meshHash": "66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x03",
+      "role": "expedition",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "9324a3a4e696365ec7fb8ed757520a518a2d3b6c781ddb6aaf54effaed4a907b",
+      "sourceDigest": "e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03",
+      "meshHash": "66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x03",
+      "role": "transport-engineering",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "9634baf235a2dfc8cf68fb932cb496136a06646f34798b742193ad85cd4d2cc6",
+      "sourceDigest": "e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03",
+      "meshHash": "66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x04",
+      "role": "interceptor",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "ec744fb1e856e5b26cb1e81e4653b1914eb5bb54819dd5ed9bf2318da9fb41bc",
+      "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+      "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x04",
+      "role": "escort",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "e71539de1033705c70c9fd013a61412cfa71b9230f15aff080bdc8cd88e0d079",
+      "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+      "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x04",
+      "role": "expedition",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "9324a3a4e696365ec7fb8ed757520a518a2d3b6c781ddb6aaf54effaed4a907b",
+      "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+      "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x04",
+      "role": "transport-engineering",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "9634baf235a2dfc8cf68fb932cb496136a06646f34798b742193ad85cd4d2cc6",
+      "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+      "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x05",
+      "role": "interceptor",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "ec744fb1e856e5b26cb1e81e4653b1914eb5bb54819dd5ed9bf2318da9fb41bc",
+      "sourceDigest": "f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b",
+      "meshHash": "242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x05",
+      "role": "escort",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "e71539de1033705c70c9fd013a61412cfa71b9230f15aff080bdc8cd88e0d079",
+      "sourceDigest": "f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b",
+      "meshHash": "242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x05",
+      "role": "expedition",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "9324a3a4e696365ec7fb8ed757520a518a2d3b6c781ddb6aaf54effaed4a907b",
+      "sourceDigest": "f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b",
+      "meshHash": "242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x05",
+      "role": "transport-engineering",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "9634baf235a2dfc8cf68fb932cb496136a06646f34798b742193ad85cd4d2cc6",
+      "sourceDigest": "f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b",
+      "meshHash": "242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x06",
+      "role": "interceptor",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "ec744fb1e856e5b26cb1e81e4653b1914eb5bb54819dd5ed9bf2318da9fb41bc",
+      "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+      "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x06",
+      "role": "escort",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "e71539de1033705c70c9fd013a61412cfa71b9230f15aff080bdc8cd88e0d079",
+      "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+      "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x06",
+      "role": "expedition",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "9324a3a4e696365ec7fb8ed757520a518a2d3b6c781ddb6aaf54effaed4a907b",
+      "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+      "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e",
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "site": "candidate-x06",
+      "role": "transport-engineering",
+      "rotationENH": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "fullSweepComponents": 16,
+      "nominalPadContactTriangles": 4,
+      "nearActualTriangles": 8,
+      "otherIntersections": 0,
+      "contactIsNominalPoseOnly": true,
+      "gearSha256": "9634baf235a2dfc8cf68fb932cb496136a06646f34798b742193ad85cd4d2cc6",
+      "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+      "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e",
+      "candidateOnly": true,
+      "mountAllowed": false
+    }
+  ],
+  "totalSweptComponents": 384,
+  "totalNearActualTriangles": 192,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "actual gear continuous telescoping at exact stationary certified raised stance; source ship attachment and actual terrain/obstacle test; no animation driver, contact load or live ownership"
+}

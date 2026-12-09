@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-vki.prop-throne-dwarf",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -1.2000000476837158,
+        0.0,
+        -1.0
+      ],
+      "max": [
+        1.2000000476837158,
+        2.4200000762939453,
+        1.0
+      ]
+    }
+  ]
+}

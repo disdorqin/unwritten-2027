@@ -1,0 +1,326 @@
+{
+  "site": "candidate-x06",
+  "siteSourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+  "siteMeshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e",
+  "rows": [
+    {
+      "role": "interceptor",
+      "shipDatumAtStationENH": [
+        201.99999999999997,
+        444,
+        -6
+      ],
+      "closedMovingPlacements": 21,
+      "actualVertexCount": 688908,
+      "boundsLocalENH": [
+        [
+          -8,
+          -10.239999771118164,
+          -1.1720000505447388
+        ],
+        [
+          8,
+          7.6620001792907715,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 12.001309948814267,
+      "penetratingVerticesAtOldPointCapture": 3546,
+      "deepestBelowTerrainM": 1.1020000505447385,
+      "oldPointCaptureRejected": true,
+      "attitudeToleranceDegrees": 0.5,
+      "translationToleranceM": 0.15,
+      "rotationDisplacementM": 0.10473085425756537,
+      "expandedFootprintEN": [
+        [
+          55.745269145742434,
+          53.50526937462427
+        ],
+        [
+          72.25473085425756,
+          71.91673103354833
+        ]
+      ],
+      "maxObstacleTopH": 26,
+      "sweptHullMinH": 26.25,
+      "safeHoverRootENH": [
+        64,
+        64,
+        27.676730904802305
+      ],
+      "hoverAbovePadM": 2.606730904802305,
+      "nominalAftApronFloorGapM": 2.606730904802305,
+      "clearanceMarginM": 0.25,
+      "overlapSources": [
+        {
+          "placement": "alien/x06-silent-crater-archive:landing-pad",
+          "triangleAabbCount": 74,
+          "maxH": 26
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-0-0",
+          "triangleAabbCount": 60,
+          "maxH": 25
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-0-1",
+          "triangleAabbCount": 40,
+          "maxH": 25
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-1-0",
+          "triangleAabbCount": 60,
+          "maxH": 25
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-1-1",
+          "triangleAabbCount": 40,
+          "maxH": 25
+        }
+      ],
+      "groundBoardingCertified": false,
+      "landingGearCertified": false,
+      "mountAllowed": false
+    },
+    {
+      "role": "escort",
+      "shipDatumAtStationENH": [
+        237.99999999999997,
+        444,
+        -6
+      ],
+      "closedMovingPlacements": 21,
+      "actualVertexCount": 690492,
+      "boundsLocalENH": [
+        [
+          -10.199999809265137,
+          -11.423999786376953,
+          -1.5800000429153442
+        ],
+        [
+          10.199999809265137,
+          9.921378135681152,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 15.196638813316202,
+      "penetratingVerticesAtOldPointCapture": 4321,
+      "deepestBelowTerrainM": 1.510000042915344,
+      "oldPointCaptureRejected": true,
+      "attitudeToleranceDegrees": 0.5,
+      "translationToleranceM": 0.15,
+      "rotationDisplacementM": 0.1326152704621654,
+      "expandedFootprintEN": [
+        [
+          53.5173849202727,
+          52.29338494316088
+        ],
+        [
+          74.4826150797273,
+          74.20399340614331
+        ]
+      ],
+      "maxObstacleTopH": 26,
+      "sweptHullMinH": 26.25,
+      "safeHoverRootENH": [
+        64,
+        64,
+        28.11261531337751
+      ],
+      "hoverAbovePadM": 3.0426153133775102,
+      "nominalAftApronFloorGapM": 3.0426153133775102,
+      "clearanceMarginM": 0.25,
+      "overlapSources": [
+        {
+          "placement": "alien/x06-silent-crater-archive:landing-pad",
+          "triangleAabbCount": 84,
+          "maxH": 26
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-0-0",
+          "triangleAabbCount": 72,
+          "maxH": 25.049400329589844
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-0-1",
+          "triangleAabbCount": 72,
+          "maxH": 25.061500549316406
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-1-0",
+          "triangleAabbCount": 72,
+          "maxH": 25.032800674438477
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-1-1",
+          "triangleAabbCount": 72,
+          "maxH": 25.00429916381836
+        }
+      ],
+      "groundBoardingCertified": false,
+      "landingGearCertified": false,
+      "mountAllowed": false
+    },
+    {
+      "role": "expedition",
+      "shipDatumAtStationENH": [
+        274,
+        444,
+        -6
+      ],
+      "closedMovingPlacements": 21,
+      "actualVertexCount": 688908,
+      "boundsLocalENH": [
+        [
+          -9.199999809265137,
+          -17.328001022338867,
+          -2.192000150680542
+        ],
+        [
+          9.199999809265137,
+          12.80665111541748,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.561353198016995,
+      "penetratingVerticesAtOldPointCapture": 5131,
+      "deepestBelowTerrainM": 2.3794035482657634,
+      "oldPointCaptureRejected": true,
+      "attitudeToleranceDegrees": 0.5,
+      "translationToleranceM": 0.15,
+      "rotationDisplacementM": 0.17070446806222916,
+      "expandedFootprintEN": [
+        [
+          54.47929572267263,
+          46.3512945095989
+        ],
+        [
+          73.52070427732737,
+          77.12735558347971
+        ]
+      ],
+      "maxObstacleTopH": 26,
+      "sweptHullMinH": 26.25,
+      "safeHoverRootENH": [
+        64,
+        64,
+        28.76270461874277
+      ],
+      "hoverAbovePadM": 3.69270461874277,
+      "nominalAftApronFloorGapM": 3.69270461874277,
+      "clearanceMarginM": 0.25,
+      "overlapSources": [
+        {
+          "placement": "alien/x06-silent-crater-archive:landing-pad",
+          "triangleAabbCount": 80,
+          "maxH": 26
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-0-0",
+          "triangleAabbCount": 90,
+          "maxH": 25.76689910888672
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-0-1",
+          "triangleAabbCount": 70,
+          "maxH": 25.08810043334961
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-1-0",
+          "triangleAabbCount": 90,
+          "maxH": 25.68829917907715
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-1-1",
+          "triangleAabbCount": 70,
+          "maxH": 25.011600494384766
+        }
+      ],
+      "groundBoardingCertified": false,
+      "landingGearCertified": false,
+      "mountAllowed": false
+    },
+    {
+      "role": "transport-engineering",
+      "shipDatumAtStationENH": [
+        310,
+        444.00000000000006,
+        -6
+      ],
+      "closedMovingPlacements": 21,
+      "actualVertexCount": 690524,
+      "boundsLocalENH": [
+        [
+          -12.549999237060547,
+          -14.553999900817871,
+          -1.9880000352859497
+        ],
+        [
+          12.549999237060547,
+          9.930403709411621,
+          3.259999990463257
+        ]
+      ],
+      "boundingRadiusM": 19.08081155141668,
+      "penetratingVerticesAtOldPointCapture": 4874,
+      "deepestBelowTerrainM": 1.9529145332777986,
+      "oldPointCaptureRejected": true,
+      "attitudeToleranceDegrees": 0.5,
+      "translationToleranceM": 0.15,
+      "rotationDisplacementM": 0.16651096440559204,
+      "expandedFootprintEN": [
+        [
+          51.13348979853386,
+          49.129489134776534
+        ],
+        [
+          76.86651020146614,
+          74.24691467381722
+        ]
+      ],
+      "maxObstacleTopH": 26,
+      "sweptHullMinH": 26.25,
+      "safeHoverRootENH": [
+        64,
+        64,
+        28.55451099969154
+      ],
+      "hoverAbovePadM": 3.4845109996915404,
+      "nominalAftApronFloorGapM": 3.4845109996915404,
+      "clearanceMarginM": 0.25,
+      "overlapSources": [
+        {
+          "placement": "alien/x06-silent-crater-archive:landing-pad",
+          "triangleAabbCount": 84,
+          "maxH": 26
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-0-0",
+          "triangleAabbCount": 112,
+          "maxH": 25.951799392700195
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-0-1",
+          "triangleAabbCount": 84,
+          "maxH": 25.36720085144043
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-1-0",
+          "triangleAabbCount": 112,
+          "maxH": 25.690900802612305
+        },
+        {
+          "placement": "alien/x06-silent-crater-archive:terrain-1-1",
+          "triangleAabbCount": 84,
+          "maxH": 25.00429916381836
+        }
+      ],
+      "groundBoardingCertified": false,
+      "landingGearCertified": false,
+      "mountAllowed": false
+    }
+  ],
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "fixed attitude conservative hover, actual GLB hull negative and local obstacle upper bound; no full hull flight, ground latch or ramp"
+}

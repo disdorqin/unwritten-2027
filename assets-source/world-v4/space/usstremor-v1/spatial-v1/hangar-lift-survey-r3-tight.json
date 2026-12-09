@@ -1,0 +1,47 @@
+{
+  "sourceBspSha256": "4eaea9e60c41dadf2e4905f1888afaa863a991c47f31d75c1c994fe4a61aff09",
+  "tested": 6,
+  "candidates": [
+    {
+      "upper": [
+        64.5,
+        3.75,
+        0.0
+      ],
+      "carLow": [
+        64.5,
+        1.0,
+        -2.0
+      ],
+      "carHigh": [
+        64.5,
+        1.0,
+        0.0
+      ],
+      "distance": 2.75,
+      "carWidth": 1.2,
+      "sourcePrism": "clear sampled; actual full foot support at source upper stop"
+    },
+    {
+      "upper": [
+        82.25,
+        4.0,
+        0.0
+      ],
+      "carLow": [
+        80.5,
+        2.5,
+        -2.0
+      ],
+      "carHigh": [
+        80.5,
+        2.5,
+        0.0
+      ],
+      "distance": 2.3048861143232218,
+      "carWidth": 1.2,
+      "sourcePrism": "clear sampled; actual full foot support at source upper stop"
+    }
+  ],
+  "status": "survey only; no new platform or permission"
+}

@@ -1,0 +1,1547 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceRegistry": {
+    "path": "assets-source/world-v4/legacy/legacy-world.registry.json",
+    "sha256": "2fa8801f05c933aa06bcffd23f6a359d6eafc59121a9fbdcb2a7c79c15f9e7a4",
+    "bytes": 79575,
+    "encoding": "utf8-lf"
+  },
+  "repositoryLicense": {
+    "path": "LICENSE",
+    "sha256": "4347806d35c6ad16b24bc6dd141fc601a9f0b63cdcc7fdd4a21fccd0590dd9c5",
+    "bytes": 1085,
+    "encoding": "utf8-lf"
+  },
+  "domains": [
+    {
+      "domainId": "crater",
+      "chunkIds": [
+        "meteor-crater"
+      ]
+    },
+    {
+      "domainId": "mirror-lake",
+      "chunkIds": [
+        "ice-palace",
+        "mirror-lake-core"
+      ]
+    },
+    {
+      "domainId": "mountain",
+      "chunkIds": [
+        "front-ridge",
+        "main-summit",
+        "north-ridge"
+      ]
+    },
+    {
+      "domainId": "starport",
+      "chunkIds": [
+        "starport"
+      ]
+    },
+    {
+      "domainId": "town",
+      "chunkIds": [
+        "town-core",
+        "town-landmark",
+        "town-street"
+      ]
+    },
+    {
+      "domainId": "underground",
+      "chunkIds": [
+        "underground-crystal",
+        "underground-mine"
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "chunkId": "front-ridge",
+      "domainId": "mountain",
+      "manifest": {
+        "path": "assets-source/world-v4/legacy/front-ridge.chunk.json",
+        "sha256": "0f03305aefaccc2f6e3a2241b50ebc825a13047794c5d0bd3aba7bb0471f8c46",
+        "bytes": 1747,
+        "encoding": "utf8-lf"
+      },
+      "assetIds": [
+        "uw.mountain.front-ridge.ridge-proxy.01"
+      ],
+      "instanceIds": [
+        "uw.mountain.front-ridge.ridge-proxy.01.i01"
+      ]
+    },
+    {
+      "chunkId": "ice-palace",
+      "domainId": "mirror-lake",
+      "manifest": {
+        "path": "assets-source/world-v4/legacy/ice-palace.chunk.json",
+        "sha256": "cf1669c39ecd91eec8b0130c3ac556d06698f04a01873796e44d55f9eb7577d8",
+        "bytes": 3402,
+        "encoding": "utf8-lf"
+      },
+      "assetIds": [
+        "uw.mirror-lake.ice-palace.forecourt.01",
+        "uw.mirror-lake.ice-palace.ice-slide.01"
+      ],
+      "instanceIds": [
+        "uw.mirror-lake.ice-palace.forecourt.01.i01",
+        "uw.mirror-lake.ice-palace.ice-slide.01.i01"
+      ]
+    },
+    {
+      "chunkId": "main-summit",
+      "domainId": "mountain",
+      "manifest": {
+        "path": "assets-source/world-v4/legacy/main-summit.chunk.json",
+        "sha256": "1101228ed78d07b034e46e8abd13fa6006ca94a81835cc7ebb67c081daac882c",
+        "bytes": 3520,
+        "encoding": "utf8-lf"
+      },
+      "assetIds": [
+        "uw.mountain.main-summit.cloud-terrace-art.01",
+        "uw.mountain.main-summit.wing-rack.01"
+      ],
+      "instanceIds": [
+        "uw.mountain.main-summit.cloud-terrace-art.01.i01",
+        "uw.mountain.main-summit.wing-rack.01.i01"
+      ]
+    },
+    {
+      "chunkId": "meteor-crater",
+      "domainId": "crater",
+      "manifest": {
+        "path": "assets-source/world-v4/legacy/meteor-crater.chunk.json",
+        "sha256": "89ae031ba2a1cbc851003a3472ef427bff650ac48c64b53f5d8c87bc89d9b203",
+        "bytes": 3560,
+        "encoding": "utf8-lf"
+      },
+      "assetIds": [
+        "uw.crater.meteor-crater.floor-worklight.01",
+        "uw.crater.meteor-crater.interior-dressing.01"
+      ],
+      "instanceIds": [
+        "uw.crater.meteor-crater.floor-worklight.01.i01",
+        "uw.crater.meteor-crater.interior-dressing.01.i01"
+      ]
+    },
+    {
+      "chunkId": "mirror-lake-core",
+      "domainId": "mirror-lake",
+      "manifest": {
+        "path": "assets-source/world-v4/legacy/mirror-lake-core.chunk.json",
+        "sha256": "0f7cb2308e7240129c9aff132eff635961b804629a9ee668bd891304933e6e94",
+        "bytes": 2259,
+        "encoding": "utf8-lf"
+      },
+      "assetIds": [
+        "uw.mirror-lake.mirror-lake-core.sculpture-island.01"
+      ],
+      "instanceIds": [
+        "uw.mirror-lake.mirror-lake-core.sculpture-island.01.i01"
+      ]
+    },
+    {
+      "chunkId": "north-ridge",
+      "domainId": "mountain",
+      "manifest": {
+        "path": "assets-source/world-v4/legacy/north-ridge.chunk.json",
+        "sha256": "b9426787926e12dc2210d0dc3328ebc7b7605b84bbf7e6cdfb009fe054339eeb",
+        "bytes": 1911,
+        "encoding": "utf8-lf"
+      },
+      "assetIds": [
+        "uw.mountain.north-ridge.middle-station.01"
+      ],
+      "instanceIds": [
+        "uw.mountain.north-ridge.middle-station.01.i01"
+      ]
+    },
+    {
+      "chunkId": "starport",
+      "domainId": "starport",
+      "manifest": {
+        "path": "assets-source/world-v4/legacy/starport.chunk.json",
+        "sha256": "f0da8f4d29eb98b6146d2006322525fcf7f722d23cb84b116f95843e5eca1bc2",
+        "bytes": 3299,
+        "encoding": "utf8-lf"
+      },
+      "assetIds": [
+        "uw.starport.starport.carry-formation.01",
+        "uw.starport.starport.flight-site.01"
+      ],
+      "instanceIds": [
+        "uw.starport.starport.carry-formation.01.i01",
+        "uw.starport.starport.flight-site.01.i01"
+      ]
+    },
+    {
+      "chunkId": "town-core",
+      "domainId": "town",
+      "manifest": {
+        "path": "assets-source/world-v4/legacy/town-core.chunk.json",
+        "sha256": "49401853d7650245d49eca5b7b812f6e015785818926dccd22adbb8ffa9e62f5",
+        "bytes": 21984,
+        "encoding": "utf8-lf"
+      },
+      "assetIds": [
+        "uw.town.town-core.town-fill-b1.01",
+        "uw.town.town-core.town-fill-b3.01",
+        "uw.town.town-core.town-fill-b3x.01",
+        "uw.town.town-core.town-fill-b6.01",
+        "uw.town.town-core.town-fill-east.01",
+        "uw.town.town-core.town-fill-lake-east.01",
+        "uw.town.town-core.town-fill-north-west.01",
+        "uw.town.town-core.town-fill-north.01",
+        "uw.town.town-core.town-fill-pinewood.01",
+        "uw.town.town-core.town-fill-plum-slope.01",
+        "uw.town.town-core.town-fill-reed-marsh.01",
+        "uw.town.town-core.town-fill-rime-grove.01",
+        "uw.town.town-core.town-fill-south-gate.01",
+        "uw.town.town-core.tavern-captured.01"
+      ],
+      "instanceIds": [
+        "uw.town.town-core.town-fill-b1.01.i01",
+        "uw.town.town-core.town-fill-b3.01.i01",
+        "uw.town.town-core.town-fill-b3x.01.i01",
+        "uw.town.town-core.town-fill-b6.01.i01",
+        "uw.town.town-core.town-fill-east.01.i01",
+        "uw.town.town-core.town-fill-lake-east.01.i01",
+        "uw.town.town-core.town-fill-north-west.01.i01",
+        "uw.town.town-core.town-fill-north.01.i01",
+        "uw.town.town-core.town-fill-pinewood.01.i01",
+        "uw.town.town-core.town-fill-plum-slope.01.i01",
+        "uw.town.town-core.town-fill-reed-marsh.01.i01",
+        "uw.town.town-core.town-fill-rime-grove.01.i01",
+        "uw.town.town-core.town-fill-south-gate.01.i01",
+        "uw.town.town-core.tavern-captured.01.i01"
+      ]
+    },
+    {
+      "chunkId": "town-landmark",
+      "domainId": "town",
+      "manifest": {
+        "path": "assets-source/world-v4/legacy/town-landmark.chunk.json",
+        "sha256": "43296197b96bfb4500b25ed842925121c55d97d3941dc5bcc9b89357fde6fa96",
+        "bytes": 3500,
+        "encoding": "utf8-lf"
+      },
+      "assetIds": [
+        "uw.town.town-landmark.coaster-station.01",
+        "uw.town.town-landmark.railway-station.01"
+      ],
+      "instanceIds": [
+        "uw.town.town-landmark.coaster-station.01.i01",
+        "uw.town.town-landmark.railway-station.01.i01"
+      ]
+    },
+    {
+      "chunkId": "town-street",
+      "domainId": "town",
+      "manifest": {
+        "path": "assets-source/world-v4/legacy/town-street.chunk.json",
+        "sha256": "e89fc43bfbbdc0627c41dd3eb4cbd75abc4d0cb3ff0f0c6e3d9a12aff92a05df",
+        "bytes": 3513,
+        "encoding": "utf8-lf"
+      },
+      "assetIds": [
+        "uw.town.town-street.original-town-walk.01",
+        "uw.town.town-street.street-props.01"
+      ],
+      "instanceIds": [
+        "uw.town.town-street.original-town-walk.01.i01",
+        "uw.town.town-street.street-props.01.i01"
+      ]
+    },
+    {
+      "chunkId": "underground-crystal",
+      "domainId": "underground",
+      "manifest": {
+        "path": "assets-source/world-v4/legacy/underground-crystal.chunk.json",
+        "sha256": "8d7cdb93b41dfc3a955f2ccd366a5826c9d10ae88b9c53968edbb1d6c0dcab7b",
+        "bytes": 5333,
+        "encoding": "utf8-lf"
+      },
+      "assetIds": [
+        "uw.underground.underground-crystal.crystal-vault.01",
+        "uw.underground.underground-crystal.palace-dressing.01",
+        "uw.underground.underground-crystal.warrior-forge-dressing.01"
+      ],
+      "instanceIds": [
+        "uw.underground.underground-crystal.crystal-vault.01.i01",
+        "uw.underground.underground-crystal.palace-dressing.01.i01",
+        "uw.underground.underground-crystal.warrior-forge-dressing.01.i01"
+      ]
+    },
+    {
+      "chunkId": "underground-mine",
+      "domainId": "underground",
+      "manifest": {
+        "path": "assets-source/world-v4/legacy/underground-mine.chunk.json",
+        "sha256": "090d1faf448c4ddcecf89853589df37b8d680b8f8f04f309fd27799483e78189",
+        "bytes": 12056,
+        "encoding": "utf8-lf"
+      },
+      "assetIds": [
+        "uw.underground.underground-mine.crystal-endcaps.01",
+        "uw.underground.underground-mine.crystal-side-art.01",
+        "uw.underground.underground-mine.crystal-support.01",
+        "uw.underground.underground-mine.crystal-vestibule.01",
+        "uw.underground.underground-mine.first-mine-deep-works.01",
+        "uw.underground.underground-mine.interlayer-lift.01",
+        "uw.underground.underground-mine.return-relocation-candidate.01"
+      ],
+      "instanceIds": [
+        "uw.underground.underground-mine.crystal-endcaps.01.i01",
+        "uw.underground.underground-mine.crystal-side-art.01.i01",
+        "uw.underground.underground-mine.crystal-support.01.i01",
+        "uw.underground.underground-mine.crystal-vestibule.01.i01",
+        "uw.underground.underground-mine.first-mine-deep-works.01.i01",
+        "uw.underground.underground-mine.interlayer-lift.01.i01",
+        "uw.underground.underground-mine.return-relocation-candidate.01.i01"
+      ]
+    }
+  ],
+  "assets": {
+    "uw.mountain.front-ridge.ridge-proxy.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-front-ridge-proxy.ts",
+        "sha256": "53e9658567a91859d1b63e1fb44c8e284e9518e576edbc96ff2cd76c47d182c0",
+        "bytes": 17722,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "d9c83bdfdeb6213a",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "e8f38a577e8a0616",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.mountain.front-ridge.ridge-proxy.01.glb",
+          "sha256": "e8f38a577e8a0616f0f62dbb57300d8b9c219e6392b64b84b2de734968babb2a",
+          "bytes": 766164,
+          "encoding": "binary",
+          "meshes": 1,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.mountain.front-ridge.ridge-proxy.01"
+      },
+      "dependencies": []
+    },
+    "uw.mirror-lake.ice-palace.forecourt.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/ice-palace-forecourt.ts",
+        "sha256": "9a4ab4167dc9be0d562b5bd8ab9f1775d76d70bb4035ebc9f93832f8309f550f",
+        "bytes": 7338,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "47a295cf0e55a2ac",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "8791904ee328b94e",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.mirror-lake.ice-palace.forecourt.01.glb",
+          "sha256": "8791904ee328b94e4fb21d3f64626ba4b0c47a765fc656e3e0af6374dc09d08d",
+          "bytes": 27232,
+          "encoding": "binary",
+          "meshes": 6,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.mirror-lake.ice-palace.forecourt.01.collision.json",
+        "sha256": "1a650ebbd51ec0dc83825c8e990f8cec5666a75bd8251fe43c2d48066635e49e",
+        "bytes": 17680,
+        "encoding": "utf8-lf",
+        "floors": 1,
+        "colliders": 100
+      },
+      "dependencies": []
+    },
+    "uw.mirror-lake.ice-palace.ice-slide.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/ice-palace-slide.ts",
+        "sha256": "05e6ccefef8f5e8ef30f7aa8433c9f1bbafc901ad2474c9d6e0d6383eec7a18c",
+        "bytes": 9406,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "a29b6bf140641a4d",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "640a2647dc8391c2",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.mirror-lake.ice-palace.ice-slide.01.glb",
+          "sha256": "640a2647dc8391c2c21d1702fe231c623ffc2197fbeda68560d4ea61c522c1de",
+          "bytes": 9260,
+          "encoding": "binary",
+          "meshes": 1,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.mirror-lake.ice-palace.ice-slide.01.collision.json",
+        "sha256": "af28962951af374e2daf226c7c2daf66a8971194b4f0b9b702c26e860dd6c354",
+        "bytes": 8898,
+        "encoding": "utf8-lf",
+        "floors": 13,
+        "colliders": 36
+      },
+      "dependencies": []
+    },
+    "uw.mountain.main-summit.cloud-terrace-art.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/main-summit-cloud-terrace-art.ts",
+        "sha256": "0d83d8a2a882d74f9e15802cc2e8d2c10a7f10e7e919b5b68f39ca5ba1eab9e7",
+        "bytes": 5395,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "669220c10efc1294",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "ab94609d4cf6e5a6",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.mountain.main-summit.cloud-terrace-art.01.glb",
+          "sha256": "ab94609d4cf6e5a6c9b2957f6e8175451d073b51b9ade74b8b9a91dcf7e75a8b",
+          "bytes": 82876,
+          "encoding": "binary",
+          "meshes": 4,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.mountain.main-summit.cloud-terrace-art.01"
+      },
+      "dependencies": []
+    },
+    "uw.mountain.main-summit.wing-rack.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/main-summit-wing-rack.ts",
+        "sha256": "a89c2455aad75a058209b17bdb49433316189e8c6c458045af873ca10e6f4d60",
+        "bytes": 4332,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "13078a2ee60a20e2",
+      "registeredEncoding": null,
+      "sourceRevisionMatches": false,
+      "licenseId": "MIT",
+      "revision": "1bf67dd816ec0f3a",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.mountain.main-summit.wing-rack.01.glb",
+          "sha256": "1bf67dd816ec0f3aa1d810e58c8aa60524bb894b3427085b018b6903d8481f73",
+          "bytes": 14344,
+          "encoding": "binary",
+          "meshes": 5,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.mountain.main-summit.wing-rack.01"
+      },
+      "dependencies": []
+    },
+    "uw.crater.meteor-crater.floor-worklight.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/meteor-crater-floor-worklight-chain.ts",
+        "sha256": "e849d53632663ca717da86daed136bfcc2c1ca1eedfd5598cd4ebec1a21290fc",
+        "bytes": 10123,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "01315f5fd43a5b7e",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "80075de261851544",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.crater.meteor-crater.floor-worklight.01.glb",
+          "sha256": "80075de261851544f6429e95abcf1bb9ce5a4239a16b94c72b53ff012ea5d01f",
+          "bytes": 17896,
+          "encoding": "binary",
+          "meshes": 6,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.floor-worklight.01"
+      },
+      "dependencies": []
+    },
+    "uw.crater.meteor-crater.interior-dressing.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/meteor-crater-interior-dressing.ts",
+        "sha256": "80f5d13c5967b68693d48404425fcfe30e111a922fc0a8ba6cf397614e8716df",
+        "bytes": 10951,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "1e27fb760d44498a",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "377916c92a436a23",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.crater.meteor-crater.interior-dressing.01.glb",
+          "sha256": "377916c92a436a2309321e59733344778ee3bf9fffb72cf63175ac41dba24c1d",
+          "bytes": 250544,
+          "encoding": "binary",
+          "meshes": 6,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.interior-dressing.01"
+      },
+      "dependencies": []
+    },
+    "uw.mirror-lake.mirror-lake-core.sculpture-island.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/mirror-lake-sculpture-island.ts",
+        "sha256": "92aed4c8924969166eb8c7fd4e8de0abf5cbc5b7be40de4ceb2b809e320b067e",
+        "bytes": 10187,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "c9c51d298ef608a5",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "f8c3460f56e2cfd0",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.mirror-lake.mirror-lake-core.sculpture-island.01.glb",
+          "sha256": "f8c3460f56e2cfd0e090896c45e095054b41cd6f23d44eb2205348fa0dc48e37",
+          "bytes": 22004,
+          "encoding": "binary",
+          "meshes": 1,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.mirror-lake.mirror-lake-core.sculpture-island.01.collision.json",
+        "sha256": "dfd8007b46b582811a0e0f9564bc54b124762abda43278620c5680d37e1a0132",
+        "bytes": 34762,
+        "encoding": "utf8-lf",
+        "floors": 29,
+        "colliders": 159
+      },
+      "dependencies": []
+    },
+    "uw.mountain.north-ridge.middle-station.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/north-ridge-middle-station.ts",
+        "sha256": "e76afa81f7666c6c4bc8ce188aff4770ae7089f885effcc3c2fd7b2a8ff8e929",
+        "bytes": 7424,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "12beda93b6120ea5",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "cb5038b245d0931e",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.mountain.north-ridge.middle-station.01.glb",
+          "sha256": "cb5038b245d0931e16c18a3da4c1191a2fc75df6701088349296896182d7578f",
+          "bytes": 22500,
+          "encoding": "binary",
+          "meshes": 10,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.mountain.north-ridge.middle-station.01"
+      },
+      "dependencies": []
+    },
+    "uw.starport.starport.carry-formation.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/starport-cooperation-procession.ts",
+        "sha256": "55a8b25b42d8d00769cb292cac5e33b8c87bcf9d21cd36067a9f32297c7b763b",
+        "bytes": 5578,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "4a18f6a45e6b2b16",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "a676bf1949207ac3",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.starport.starport.carry-formation.01.glb",
+          "sha256": "a676bf1949207ac3ece17c7682045668bfb26bbaaabd9d560068660783c2842e",
+          "bytes": 7744,
+          "encoding": "binary",
+          "meshes": 2,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.starport.starport.carry-formation.01"
+      },
+      "dependencies": []
+    },
+    "uw.starport.starport.flight-site.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/starport-flight-site.ts",
+        "sha256": "ed4406b3206ea797cf03667213e98ca9f98aa465dafea4c027c0caf6ec9e8698",
+        "bytes": 8074,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "eb135bd64b3000ae",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "6e88c201787f9eba",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.starport.starport.flight-site.01.glb",
+          "sha256": "6e88c201787f9eba088a8a5324942f8652192cc2a4b24479fcfd5d78eef79c0e",
+          "bytes": 19740,
+          "encoding": "binary",
+          "meshes": 6,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.starport.starport.flight-site.01"
+      },
+      "dependencies": []
+    },
+    "uw.town.town-core.town-fill-b1.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-b1.ts",
+        "sha256": "bbe3263330ea8ed73edaab38f2d55ea0c077b257cf9ca969c89250bb3e175daf",
+        "bytes": 10923,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "3d66a83ef588e27c",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "67909865566bbd97",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-b1.01.glb",
+          "sha256": "67909865566bbd97235f12feef64c4606f952038a7a6b5b4d5908e86dfd02cb5",
+          "bytes": 310316,
+          "encoding": "binary",
+          "meshes": 15,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-b1.01.collision.json",
+        "sha256": "47f2d22523301c8c4ebea5737bebffba88f4aada6f00799009a4a20a0f86b983",
+        "bytes": 456760,
+        "encoding": "utf8-lf",
+        "floors": 4127,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.town.town-core.town-fill-b3.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-b3.ts",
+        "sha256": "e5719ede9e24d32451f265505a3ac39d0905ed0bdd1d52140b8b6622e20cf5fa",
+        "bytes": 9640,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "0f20ab2eea68ddaa",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "76bdd7d15d081235",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-b3.01.glb",
+          "sha256": "76bdd7d15d0812358cdd696906ea55f323782d50ced8fa49cc332fcafd7db751",
+          "bytes": 384580,
+          "encoding": "binary",
+          "meshes": 9,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-b3.01.collision.json",
+        "sha256": "97390555ba226671db91703c7536305ae176bb2c9aa5f8e7e54a1ac8b47cd3b8",
+        "bytes": 553312,
+        "encoding": "utf8-lf",
+        "floors": 4921,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.town.town-core.town-fill-b3x.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-b3x.ts",
+        "sha256": "cd6ef3ea64d98ae3f1aed92f9b98c002c52da720fb571f03a3b091d1f413c9f9",
+        "bytes": 6948,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "da2c3fa2fe4dd967",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "d9415d2f0c212869",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-b3x.01.glb",
+          "sha256": "d9415d2f0c212869936db3226ad8cd2554965c0aeb8ee6a0f7be62afae2b65b7",
+          "bytes": 122440,
+          "encoding": "binary",
+          "meshes": 9,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-b3x.01.collision.json",
+        "sha256": "c2d925386f593b98ecf8a6d8ceec6dfcf468deb2256d8c2820f836649a11b7f8",
+        "bytes": 562191,
+        "encoding": "utf8-lf",
+        "floors": 4866,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.town.town-core.town-fill-b6.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-b6.ts",
+        "sha256": "ba09808d43361fb39ccb495a5b6ce613791bff4ae7c5010797d9c4a05f10b14d",
+        "bytes": 8184,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "6dcea094c33a00d2",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "d2bf606ad3d76904",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-b6.01.glb",
+          "sha256": "d2bf606ad3d7690423c9b54ffe85b95b94cd2e79ddd94d02d45d98aa359a7750",
+          "bytes": 127200,
+          "encoding": "binary",
+          "meshes": 12,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-b6.01.collision.json",
+        "sha256": "52e8a814e7e81bc48d64bd0e46e2044180410b350e0cce7bb652eaac1d57fe6a",
+        "bytes": 78218,
+        "encoding": "utf8-lf",
+        "floors": 690,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.town.town-core.town-fill-east.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-east.ts",
+        "sha256": "df1c02b5186b5d9816edc9dfc5cf041c29df4835d6ab51abf833856a92767390",
+        "bytes": 9782,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "f705c0392dad734f",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "cbb026dd26dd793b",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-east.01.glb",
+          "sha256": "cbb026dd26dd793bb20459a86c815fcd1539e227c1adba07d3117f6eef59d9a2",
+          "bytes": 388176,
+          "encoding": "binary",
+          "meshes": 10,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-east.01.collision.json",
+        "sha256": "6ee5539c8cfe131ea09719e53d4663aa79b2fcc5229ad641977ffa032cbbfb4f",
+        "bytes": 610301,
+        "encoding": "utf8-lf",
+        "floors": 5334,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.town.town-core.town-fill-lake-east.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-lake-east.ts",
+        "sha256": "edc05e607ddeb785a92b5561d2a36fd4a20cb33bef3bd2b21cbf709fd3085130",
+        "bytes": 11747,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "a8b0a62281206364",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "d1f98e6d3087bfaf",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-lake-east.01.glb",
+          "sha256": "d1f98e6d3087bfaf047281e81d255b9a6cf43688f08f6de5728d5beff0be629c",
+          "bytes": 29848,
+          "encoding": "binary",
+          "meshes": 15,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-lake-east.01.collision.json",
+        "sha256": "eb8c42d4255a68765de0e5b19d9a1c1a448ab255eb7cc8085b5d69534c9e3a2f",
+        "bytes": 224704,
+        "encoding": "utf8-lf",
+        "floors": 2032,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.town.town-core.town-fill-north-west.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-north-west.ts",
+        "sha256": "5a3bb5abd25c338ec4893fb409572b1fcd45520659de263841020732bae9e6fd",
+        "bytes": 6501,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "072059b07de5ca41",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "ac1c4a9b72bc541d",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-north-west.01.glb",
+          "sha256": "ac1c4a9b72bc541d6af466b4a645a21a5ce5d63018a2bbca480443cfe8016d2c",
+          "bytes": 14104,
+          "encoding": "binary",
+          "meshes": 12,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-north-west.01.collision.json",
+        "sha256": "be2fa6b50737724b7c6c6a35ae5364017f3f8c89d48703e1a7cbccfc287f57a5",
+        "bytes": 23884,
+        "encoding": "utf8-lf",
+        "floors": 206,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.town.town-core.town-fill-north.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-north.ts",
+        "sha256": "ea3cdf60465163cdb2f7c386da68b7a93c89b307a72880becb78240749c90251",
+        "bytes": 10020,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "f6b555448d765903",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "f32cd37d477eb530",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-north.01.glb",
+          "sha256": "f32cd37d477eb53015993d10e329c990b1e8bc1456d9c58682a4705008d2dd46",
+          "bytes": 407492,
+          "encoding": "binary",
+          "meshes": 10,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-north.01.collision.json",
+        "sha256": "ea4503f8b8266135397c990a2c41fa0444644d68c5ad81292bbb282ef0e2bbf0",
+        "bytes": 758930,
+        "encoding": "utf8-lf",
+        "floors": 6362,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.town.town-core.town-fill-pinewood.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-pinewood.ts",
+        "sha256": "624e5d1fd9dd6492ac9c120a2a6c0947ec297e0f4a7dc59cb0cc9ea1c75db41b",
+        "bytes": 12560,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "0fd2f9580bad82af",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "6d93560f6d6bd399",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-pinewood.01.glb",
+          "sha256": "6d93560f6d6bd39958ab9ec163bb0ea94add32b86825a56cbdb37b9f93c8c7ab",
+          "bytes": 4178044,
+          "encoding": "binary",
+          "meshes": 24,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-pinewood.01.collision.json",
+        "sha256": "0980707d2c8e54a088fdb633046379cf1801cf476b213e649243bd58984cf0ca",
+        "bytes": 5850,
+        "encoding": "utf8-lf",
+        "floors": 1,
+        "colliders": 32
+      },
+      "dependencies": []
+    },
+    "uw.town.town-core.town-fill-plum-slope.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-plum-slope.ts",
+        "sha256": "390afcabae9254a26068199867f5d74dfded7274f176f5b23fea602629b2c9a4",
+        "bytes": 4481,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "ffffc9fcbca7cad9",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "e78f1e561e15ee5d",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-plum-slope.01.glb",
+          "sha256": "e78f1e561e15ee5d8c13d2d860f4fa7df8d6f0efe516cce1cc1c66152f2585f7",
+          "bytes": 11920,
+          "encoding": "binary",
+          "meshes": 6,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-plum-slope.01.collision.json",
+        "sha256": "17cd4fa0a4fc82215750622cd01906be4ea800740d742c5910a2d4bc6133625a",
+        "bytes": 7474,
+        "encoding": "utf8-lf",
+        "floors": 63,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.town.town-core.town-fill-reed-marsh.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-reed-marsh.ts",
+        "sha256": "2b2e7903a62e6e8bf650cd06457d492e575452884745b4d54d36681f753d4572",
+        "bytes": 3732,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "cf432724ba06847e",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "ff0c0e9efaaf1e43",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-reed-marsh.01.glb",
+          "sha256": "ff0c0e9efaaf1e437756d93e03bbd854d9fea00490943641feebc0df59022adc",
+          "bytes": 13592,
+          "encoding": "binary",
+          "meshes": 2,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-reed-marsh.01.collision.json",
+        "sha256": "86d508760991e25d63711c3a0e8b400b718e5c92d62273b7b35210ba56751048",
+        "bytes": 6212,
+        "encoding": "utf8-lf",
+        "floors": 50,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.town.town-core.town-fill-rime-grove.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-rime-grove.ts",
+        "sha256": "9a00973583da73292c807155bd8c31c093ae7f1b0393e2cb1e76562e62002172",
+        "bytes": 4336,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "e0efad223c408114",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "1aedd13b274f99f1",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-rime-grove.01.glb",
+          "sha256": "1aedd13b274f99f175c7b5282db990817118b3591fe2561952a9083ee652cdc0",
+          "bytes": 14012,
+          "encoding": "binary",
+          "meshes": 5,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-rime-grove.01.collision.json",
+        "sha256": "b0d25dc2e1703fad42c20100783af8fa7307a6879d14f9cd48603a550fb33ee4",
+        "bytes": 4184,
+        "encoding": "utf8-lf",
+        "floors": 33,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.town.town-core.town-fill-south-gate.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-fill-south-gate.ts",
+        "sha256": "f35acf4344d6aad6a3bceeec4ad9e05f285027199e7d7a1b2afc9329e5ceb1a9",
+        "bytes": 7883,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "47f63a48b0e2eeb9",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "1f60745978ee6502",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-core.town-fill-south-gate.01.glb",
+          "sha256": "1f60745978ee65025c2aa3324ff1c3191f2fedb1acbc77897a7ec697f339171e",
+          "bytes": 14072,
+          "encoding": "binary",
+          "meshes": 11,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.town-fill-south-gate.01.collision.json",
+        "sha256": "103222bc0a18b48afec3f769ed1358615152cd6cc7b8f82b901852369f0aa5a1",
+        "bytes": 13969,
+        "encoding": "utf8-lf",
+        "floors": 123,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.town.town-core.tavern-captured.01": {
+      "source": {
+        "path": "assets-source/world-v4/legacy/runtime/Scene_tavern.glb",
+        "sha256": "06da744c1e15a6b57fb5f3111190d5ad09ba8aa5138ba8d8fb78a29e6b72453a",
+        "bytes": 16371560,
+        "encoding": "binary"
+      },
+      "registeredSourceRevision": "06da744c1e15a6b57fb5f3111190d5ad09ba8aa5138ba8d8fb78a29e6b72453a",
+      "registeredEncoding": "binary",
+      "sourceRevisionMatches": true,
+      "licenseId": "project-original",
+      "revision": "43e03f5147e1ec63",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/runtime/Scene_tavern-local.glb",
+          "sha256": "43e03f5147e1ec636e50eb07cd166e241e775b2c7051623ddc83c708c614ed3b",
+          "bytes": 16371592,
+          "encoding": "binary",
+          "meshes": 96,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.tavern-captured.01.collision.json",
+        "sha256": "60f247f00f9f556cded0a98abad33a7d37014299c8f04da5eaa3d61138915f2d",
+        "bytes": 22572,
+        "encoding": "utf8-lf",
+        "floors": 30,
+        "colliders": 92
+      },
+      "dependencies": []
+    },
+    "uw.town.town-landmark.coaster-station.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/landmark-station.ts",
+        "sha256": "f85b85ba505466768850b5bd39047d00cff0328f740f4dd36f1f1b9c99986678",
+        "bytes": 18598,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "6d2d6442a3524f71",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "a4ff771d47852416",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-landmark.coaster-station.01.glb",
+          "sha256": "a4ff771d478524164eee9d6a5f7ac3546d7ef0271197cc88d6cd492d14ecf365",
+          "bytes": 16784,
+          "encoding": "binary",
+          "meshes": 3,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-landmark.coaster-station.01.collision.json",
+        "sha256": "dbdc1a787e4c2d9d5f75cbb39bd9c578ae3ff730977b12b6a0cf738452144073",
+        "bytes": 4057,
+        "encoding": "utf8-lf",
+        "floors": 35,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.town.town-landmark.railway-station.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/landmark-station.ts",
+        "sha256": "f85b85ba505466768850b5bd39047d00cff0328f740f4dd36f1f1b9c99986678",
+        "bytes": 18598,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "6d2d6442a3524f71",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "a6d610aeb0e7d9e6",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-landmark.railway-station.01.glb",
+          "sha256": "a6d610aeb0e7d9e693241f779b3d6d82d7959030939e7bdfc7a389e47c4fbdb5",
+          "bytes": 122856,
+          "encoding": "binary",
+          "meshes": 3,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-landmark.railway-station.01.collision.json",
+        "sha256": "6237c41876fd91c6e6da7786556194ee6053f45c5185f1983271fe2775ddee55",
+        "bytes": 6380,
+        "encoding": "utf8-lf",
+        "floors": 60,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.town.town-street.original-town-walk.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/mounted-original-town-walk.ts",
+        "sha256": "cd620237bb3fae0a70960d0045f93376293d0c91401e1b846c2ddd549d8620b5",
+        "bytes": 3729,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "ade32b7c6014365d",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "b2a99c68d293ea28",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-street.original-town-walk.01.glb",
+          "sha256": "b2a99c68d293ea28bf785102b3b7b0e73c888193fee8a87f5e7ab2cd877ef14d",
+          "bytes": 26885880,
+          "encoding": "binary",
+          "meshes": 210,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-street.original-town-walk.01.collision.json",
+        "sha256": "e3600531437930121d00f57277e2f9586ffb78b8e7c107269f19fb3a1fa37099",
+        "bytes": 650380,
+        "encoding": "utf8-lf",
+        "floors": 5537,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.town.town-street.street-props.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-za32-street-props.ts",
+        "sha256": "fcdca1f33dd1e019267dc12747bf4f704227c905f2ce22fe78ca5630853e99ba",
+        "bytes": 6213,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "b6780f106f1884eb",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "e49b5dd0578762f6",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.town.town-street.street-props.01.glb",
+          "sha256": "e49b5dd0578762f6d1c5e1d98bca5dac4592e4df0ab35da887ee5925bfbed8d6",
+          "bytes": 19932,
+          "encoding": "binary",
+          "meshes": 9,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.town.town-street.street-props.01.collision.json",
+        "sha256": "c8eb8eb32a2d675d6cc5f796f8795523049bb8803720fcd3b452c3bc96fdc289",
+        "bytes": 196802,
+        "encoding": "utf8-lf",
+        "floors": 1747,
+        "colliders": 0
+      },
+      "dependencies": []
+    },
+    "uw.underground.underground-crystal.crystal-vault.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/goal-a-crystal-vault.ts",
+        "sha256": "307575d66ab10506fe0d5ac1ea439ed1a2d17c01d46b66b075a2feb741d69006",
+        "bytes": 4669,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "4b528b0d4adfb42e",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "c0496a1dad0e10ec",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-crystal.crystal-vault.01.glb",
+          "sha256": "c0496a1dad0e10eca94e916910549d8ba7e229fb11520b5bc8fdb4c1ec63ef5c",
+          "bytes": 217020,
+          "encoding": "binary",
+          "meshes": 9,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.crystal-vault.01"
+      },
+      "dependencies": []
+    },
+    "uw.underground.underground-crystal.palace-dressing.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/underground-palace-dressing.ts",
+        "sha256": "3048df5c58982b5de60dd47ab313352518dcf2b09bd066d3f0f5d8b4056dd97c",
+        "bytes": 21573,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "87f347c650395549",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "8f8d58321be519a3",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-crystal.palace-dressing.01.glb",
+          "sha256": "8f8d58321be519a312b12c3b6b884e114c17e6dc3d62bf266b9051d308092a1e",
+          "bytes": 496900,
+          "encoding": "binary",
+          "meshes": 8,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.palace-dressing.01"
+      },
+      "dependencies": []
+    },
+    "uw.underground.underground-crystal.warrior-forge-dressing.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/underground-warrior-forge-dressing.ts",
+        "sha256": "b1b15e8f7466bc498734db7d3f1bbbe5ca3dda1b9642381452852b3880680fb8",
+        "bytes": 7887,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "43cf2dbd4f16537c",
+      "registeredEncoding": null,
+      "sourceRevisionMatches": false,
+      "licenseId": "MIT",
+      "revision": "e1d9bd931f9a249b",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-crystal.warrior-forge-dressing.01.glb",
+          "sha256": "e1d9bd931f9a249b1f03d70d478f07a380f684dba7553541e95c50220cf3072e",
+          "bytes": 30612,
+          "encoding": "binary",
+          "meshes": 7,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.warrior-forge-dressing.01"
+      },
+      "dependencies": []
+    },
+    "uw.underground.underground-mine.crystal-endcaps.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-endcaps.ts",
+        "sha256": "990a2449568896cee1b8d7ccd3ae711b11803babcdf737895716305ad1326910",
+        "bytes": 5332,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "a110aa3a730d6028",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "124c112131524f97",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-mine.crystal-endcaps.01.glb",
+          "sha256": "124c112131524f971e2ffbd5df08ce6c282671bac447e8b41c9c958c079e1b50",
+          "bytes": 52412,
+          "encoding": "binary",
+          "meshes": 3,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-endcaps.01"
+      },
+      "dependencies": []
+    },
+    "uw.underground.underground-mine.crystal-side-art.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-side-art.ts",
+        "sha256": "142fd421ae83f5956524591c68d559b630bf0da8199eae263deb782f58b02076",
+        "bytes": 5522,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "2aaa9884376931d7",
+      "registeredEncoding": null,
+      "sourceRevisionMatches": false,
+      "licenseId": "MIT",
+      "revision": "c58de8a8175550a5",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-mine.crystal-side-art.01.glb",
+          "sha256": "c58de8a8175550a5021732ab06bff4fe197a2a73d66080b0ab09bf081766d635",
+          "bytes": 19376,
+          "encoding": "binary",
+          "meshes": 4,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-side-art.01"
+      },
+      "dependencies": []
+    },
+    "uw.underground.underground-mine.crystal-support.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-support.ts",
+        "sha256": "42c7a587c94f3c4f06c4f1607f12780251efee53a3a803c58ed050b7cfc89de0",
+        "bytes": 10202,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "d053cf7f9004c2a2",
+      "registeredEncoding": null,
+      "sourceRevisionMatches": false,
+      "licenseId": "MIT",
+      "revision": "efb6c5d86ec49cd7",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-mine.crystal-support.01.glb",
+          "sha256": "efb6c5d86ec49cd7af607d79e30be796c87aa14087435423871df8814af51667",
+          "bytes": 96340,
+          "encoding": "binary",
+          "meshes": 3,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-support.01"
+      },
+      "dependencies": []
+    },
+    "uw.underground.underground-mine.crystal-vestibule.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-crystal-vestibule.ts",
+        "sha256": "68686953cc39ebc8464e7594119e8b608d25cf5a8d9413a50db242c9029d406c",
+        "bytes": 6245,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "34941b832e3ae86c",
+      "registeredEncoding": null,
+      "sourceRevisionMatches": false,
+      "licenseId": "MIT",
+      "revision": "f045e7dbe68b26d0",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-mine.crystal-vestibule.01.glb",
+          "sha256": "f045e7dbe68b26d04552f7525c1d7f4eadcb75df1cda8ed276e9b0cb2077cbcd",
+          "bytes": 30092,
+          "encoding": "binary",
+          "meshes": 8,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.crystal-vestibule.01"
+      },
+      "dependencies": []
+    },
+    "uw.underground.underground-mine.first-mine-deep-works.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-first-mine-deep-works.ts",
+        "sha256": "8e8570f8da89b704ff93413066cf4ea68aeea2643912b6b53de21d114c04d375",
+        "bytes": 5347,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "7dfe6309eebe0999",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "5f890ccacce7ccda",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-mine.first-mine-deep-works.01.glb",
+          "sha256": "5f890ccacce7ccdadb0b3af02302a67bb15a14aa807607d83940d2013fb3b028",
+          "bytes": 191956,
+          "encoding": "binary",
+          "meshes": 8,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.first-mine-deep-works.01"
+      },
+      "dependencies": []
+    },
+    "uw.underground.underground-mine.interlayer-lift.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-interlayer-lift.ts",
+        "sha256": "246e5a58207cf1de400ab39cf5d5dc968d80059fe5ba72bb26bb2adab8d4469f",
+        "bytes": 15131,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "7b17a36086f23523",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "163d1136681a59e1",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-mine.interlayer-lift.01.glb",
+          "sha256": "163d1136681a59e1f582ac301729ea926cf7ca28d9bc5fcb5ce4c3475a8163c1",
+          "bytes": 65824,
+          "encoding": "binary",
+          "meshes": 20,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.interlayer-lift.01"
+      },
+      "dependencies": []
+    },
+    "uw.underground.underground-mine.return-relocation-candidate.01": {
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-c-r30-return-relocation-candidate.ts",
+        "sha256": "90c2425d542bbf50f1539da63b39176298ff3a2eeda7151b9d604102e69bf8e7",
+        "bytes": 11217,
+        "encoding": "utf8-lf"
+      },
+      "registeredSourceRevision": "57f952311add3747",
+      "registeredEncoding": "utf8-crlf",
+      "sourceRevisionMatches": true,
+      "licenseId": "MIT",
+      "revision": "85637519155c8135",
+      "lods": [
+        {
+          "level": 0,
+          "path": "assets-source/world-v4/legacy/glb/uw.underground.underground-mine.return-relocation-candidate.01.glb",
+          "sha256": "85637519155c813559a9340f83b8c72e430df9ddaf1eb115b5406aa7edce16b2",
+          "bytes": 35696,
+          "encoding": "binary",
+          "meshes": 7,
+          "dependencies": []
+        }
+      ],
+      "collision": {
+        "status": "unresolved",
+        "uri": "unresolved://legacy-collision/uw.underground.underground-mine.return-relocation-candidate.01"
+      },
+      "dependencies": []
+    }
+  }
+}

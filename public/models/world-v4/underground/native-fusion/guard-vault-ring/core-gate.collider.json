@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.guard-vault-ring.shell.core-gate",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        15.6,
+        0.0,
+        -36.175
+      ],
+      "max": [
+        20.4,
+        5.2,
+        -35.825
+      ]
+    }
+  ]
+}

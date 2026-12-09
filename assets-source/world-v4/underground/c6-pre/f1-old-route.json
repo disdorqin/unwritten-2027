@@ -1,0 +1,362 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "closedGate": "closed",
+  "source": "createUndergroundMineLayout(undergroundMineSpec); exact queryPassage; actual mesh rays; fixed local pool and side wall",
+  "inbound": {
+    "points": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        35.5
+      ],
+      [
+        -1.5,
+        35.5
+      ],
+      [
+        -1.5,
+        49.5
+      ],
+      [
+        -3.5,
+        49.5
+      ],
+      [
+        -3.5,
+        72
+      ],
+      [
+        -20,
+        72
+      ],
+      [
+        -20,
+        74
+      ],
+      [
+        -99.5,
+        74
+      ],
+      [
+        -99.5,
+        72.5
+      ],
+      [
+        -99.35,
+        72.5
+      ]
+    ],
+    "visited": 18901,
+    "samples": 1396,
+    "crouch": 29,
+    "wet": 80,
+    "maxFloorError": 0.0000033149979685731523,
+    "minClear": 1.274000000000001,
+    "meshMiss": 0,
+    "world": [
+      {
+        "east": -119,
+        "north": 189,
+        "height": -91.19999999999999,
+        "local": [
+          0,
+          2
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 1.2000000000000028
+      },
+      {
+        "east": -86.2194149741481,
+        "north": 182.09469440481493,
+        "height": -91,
+        "local": [
+          0,
+          35.5
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -86.52860776199222,
+        "north": 180.62690701559768,
+        "height": -91,
+        "local": [
+          -1.5,
+          35.5
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -72.82925879596456,
+        "north": 177.741107662386,
+        "height": -91,
+        "local": [
+          -1.5,
+          49.5
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -73.24151584642337,
+        "north": 175.78405781009636,
+        "height": -91,
+        "local": [
+          -3.5,
+          49.5
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -51.22470500816462,
+        "north": 171.14616599243473,
+        "height": -91,
+        "local": [
+          -3.5,
+          72
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -54.6258256744498,
+        "north": 155.00050471104498,
+        "height": -91,
+        "local": [
+          -20,
+          72
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -52.66877582216014,
+        "north": 154.58824766058618,
+        "height": -91,
+        "local": [
+          -20,
+          74
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -69.05599357789784,
+        "north": 76.79551603207197,
+        "height": -91,
+        "local": [
+          -99.5,
+          74
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -70.52378096711509,
+        "north": 77.10470881991608,
+        "height": -91,
+        "local": [
+          -99.5,
+          72.5
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -70.49286168833068,
+        "north": 77.25148755883781,
+        "height": -91,
+        "local": [
+          -99.35,
+          72.5
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      }
+    ]
+  },
+  "returnToOriginalCamp": {
+    "points": [
+      [
+        -99.35,
+        72.5
+      ],
+      [
+        -99.5,
+        72.5
+      ],
+      [
+        -56,
+        72.5
+      ],
+      [
+        -56,
+        74
+      ],
+      [
+        1.5,
+        74
+      ],
+      [
+        1.5,
+        44.5
+      ],
+      [
+        2.5,
+        44.5
+      ],
+      [
+        2.5,
+        40
+      ]
+    ],
+    "visited": 10338,
+    "samples": 1109,
+    "crouch": 0,
+    "wet": 0,
+    "maxFloorError": 0,
+    "minClear": 3.5,
+    "meshMiss": 0,
+    "world": [
+      {
+        "east": -70.49286168833068,
+        "north": 77.25148755883781,
+        "height": -91,
+        "local": [
+          -99.35,
+          72.5
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -70.52378096711509,
+        "north": 77.10470881991608,
+        "height": -91,
+        "local": [
+          -99.5,
+          72.5
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -61.55719011963599,
+        "north": 119.67054310721632,
+        "height": -91,
+        "local": [
+          -56,
+          72.5
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -60.08940273041874,
+        "north": 119.3613503193722,
+        "height": -91,
+        "local": [
+          -56,
+          74
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -48.237012529727934,
+        "north": 175.62653357270008,
+        "height": -91,
+        "local": [
+          1.5,
+          74
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -77.1034978510005,
+        "north": 181.70732506696754,
+        "height": -91,
+        "local": [
+          1.5,
+          44.5
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -76.8973693257711,
+        "north": 182.68584999311238,
+        "height": -91,
+        "local": [
+          2.5,
+          44.5
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      },
+      {
+        "east": -81.30073149342283,
+        "north": 183.6134283566447,
+        "height": -91,
+        "local": [
+          2.5,
+          40
+        ],
+        "bodyHeight": 1.8,
+        "waterDepth": 0
+      }
+    ]
+  },
+  "returnShaftSurvey": {
+    "world": {
+      "east": -124.5,
+      "north": 177.00000000000003,
+      "height": -89.35458276044781
+    },
+    "call": {
+      "east": -123.83645353074365,
+      "north": 178.59753124637282,
+      "height": -89.3705827604478
+    },
+    "previous": {
+      "east": -106.46516008777951,
+      "north": 181.55635919895352,
+      "height": -90.19
+    },
+    "path": [
+      {
+        "east": -106.46516008777951,
+        "north": 181.55635919895352,
+        "height": -90.19
+      },
+      {
+        "east": -107.53208257165332,
+        "north": 176.49150830763224,
+        "height": -90.19
+      },
+      {
+        "east": -123.88161442431178,
+        "north": 179.9355747784345,
+        "height": -89.35458276044781
+      },
+      {
+        "east": -124.5,
+        "north": 177.00000000000003,
+        "height": -89.35458276044781
+      }
+    ],
+    "planarOffset": 18.601501547168425,
+    "routeLength": 24.905223187429165,
+    "allFeetWithinPresence": true,
+    "axisError": 2.842170943040401e-14,
+    "productionReady": false
+  },
+  "limitations": "Pool water and original crouch required. Original camp recovery is not a return-shaft departure. No live movement, old wall cut, actual lift or permission changes."
+}

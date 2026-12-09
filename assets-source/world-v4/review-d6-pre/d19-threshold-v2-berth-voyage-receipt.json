@@ -1,0 +1,224 @@
+{
+  "role": "expedition",
+  "site": "candidate-x01",
+  "sourceFiles": 247,
+  "tick": 154280,
+  "freeTicks": 149274,
+  "freeChecks": 149274,
+  "constraintTicks": 3480,
+  "alignmentTicks": 40,
+  "gearTicks": 160,
+  "rampTicks": 200,
+  "foldTicks": 120,
+  "contactTicks": 80,
+  "boardingWalkTicks": 926,
+  "maxFootDeltaM": 0.05000006551756073,
+  "maxFootStepM": 0.08288689999999832,
+  "actualFootReplaySha256": "96ef8fa21041f8056daa1c4518988c15fb1bed07e6baa8c0d59d85895834ed81",
+  "thresholdVisualSha256": "50602405e777284da2dbb6289922da803806d5c7df6673407f9214afd5cf5c91",
+  "thresholdSupportSha256": "cdfb66d437881beff2f53639f2ed7ae9d4e8bb0b638d21c48aa401cc1fd772cb",
+  "unchangedExteriorEnvelope": true,
+  "events": [
+    {
+      "kind": "original-berth",
+      "tick": 0,
+      "gearFraction": 0,
+      "rampFraction": 0,
+      "folded": true,
+      "frame": "uw-weiyang-dock",
+      "position": {
+        "x": 18,
+        "y": -6,
+        "z": -188
+      }
+    },
+    {
+      "kind": "berth-exit",
+      "tick": 1740,
+      "gearFraction": 0,
+      "rampFraction": 0,
+      "folded": true,
+      "frame": "uw-weiyang-dock",
+      "position": {
+        "x": 18,
+        "y": 428,
+        "z": -188
+      }
+    },
+    {
+      "kind": "unfolded-compressed-in-free-air",
+      "tick": 1800,
+      "gearFraction": 0,
+      "rampFraction": 0,
+      "folded": false,
+      "frame": "uw-weiyang-dock",
+      "position": {
+        "x": 18,
+        "y": 428,
+        "z": -188
+      }
+    },
+    {
+      "kind": "exact-local-alignment",
+      "tick": 85300,
+      "gearFraction": 0,
+      "rampFraction": 0,
+      "folded": false,
+      "frame": "uw-site-candidate-x01",
+      "position": {
+        "x": 0,
+        "y": 25.92,
+        "z": 0
+      }
+    },
+    {
+      "kind": "gear-deploy",
+      "tick": 85380,
+      "gearFraction": 1,
+      "rampFraction": 0,
+      "folded": false,
+      "frame": "uw-site-candidate-x01",
+      "position": {
+        "x": 0,
+        "y": 25.92,
+        "z": 0
+      }
+    },
+    {
+      "kind": "contact",
+      "tick": 85420,
+      "gearFraction": 1,
+      "rampFraction": 0,
+      "folded": false,
+      "frame": "uw-site-candidate-x01",
+      "position": {
+        "x": 0,
+        "y": 25.82,
+        "z": 0
+      }
+    },
+    {
+      "kind": "ramp-deploy",
+      "tick": 85520,
+      "gearFraction": 1,
+      "rampFraction": 1,
+      "folded": false,
+      "frame": "uw-site-candidate-x01",
+      "position": {
+        "x": 0,
+        "y": 25.82,
+        "z": 0
+      }
+    },
+    {
+      "kind": "actual-controller-ground-replay",
+      "tick": 85983,
+      "footENH": [
+        64,
+        46.76,
+        22.1007919
+      ]
+    },
+    {
+      "kind": "actual-controller-cockpit-replay",
+      "tick": 86446,
+      "footENH": [
+        64.92,
+        68.53,
+        25.904929
+      ]
+    },
+    {
+      "kind": "ramp-retract",
+      "tick": 86546,
+      "gearFraction": 1,
+      "rampFraction": 0,
+      "folded": false,
+      "frame": "uw-site-candidate-x01",
+      "position": {
+        "x": 0,
+        "y": 25.82,
+        "z": 0
+      }
+    },
+    {
+      "kind": "lift",
+      "tick": 86586,
+      "gearFraction": 1,
+      "rampFraction": 0,
+      "folded": false,
+      "frame": "uw-site-candidate-x01",
+      "position": {
+        "x": 0,
+        "y": 25.92,
+        "z": 0
+      }
+    },
+    {
+      "kind": "gear-retract",
+      "tick": 86666,
+      "gearFraction": 0,
+      "rampFraction": 0,
+      "folded": false,
+      "frame": "uw-site-candidate-x01",
+      "position": {
+        "x": 0,
+        "y": 25.92,
+        "z": 0
+      }
+    },
+    {
+      "kind": "exact-local-alignment",
+      "tick": 152480,
+      "gearFraction": 0,
+      "rampFraction": 0,
+      "folded": false,
+      "frame": "uw-weiyang-dock",
+      "position": {
+        "x": 18,
+        "y": 428,
+        "z": -188
+      }
+    },
+    {
+      "kind": "folded-in-free-air",
+      "tick": 152540,
+      "gearFraction": 0,
+      "rampFraction": 0,
+      "folded": true,
+      "frame": "uw-weiyang-dock",
+      "position": {
+        "x": 18,
+        "y": 428,
+        "z": -188
+      }
+    },
+    {
+      "kind": "berth-return",
+      "tick": 154280,
+      "gearFraction": 0,
+      "rampFraction": 0,
+      "folded": true,
+      "frame": "uw-weiyang-dock",
+      "position": {
+        "x": 18,
+        "y": -6,
+        "z": -188
+      }
+    }
+  ],
+  "remainingFuel": 111.70838126725249,
+  "actualGeometryBound": true,
+  "stationEnvelopeM": 384.03592675853446,
+  "stats": {
+    "outer": 143338,
+    "near": 5936,
+    "denied": 0
+  },
+  "sameExactBerth": true,
+  "groundWalkingLive": false,
+  "authorityFixtureOnly": true,
+  "admittedPlanetGeometryConditional": true,
+  "candidateOnly": true,
+  "mountAllowed": false
+}

@@ -1,0 +1,16 @@
+{
+  "accepted": 24,
+  "rotated": 2,
+  "denied": 554,
+  "maxPoseErrorM": 0.00007853168835888233,
+  "sourceBound": true,
+  "oldPointRouteCaptureDenied": true,
+  "phaseUnchanged": true,
+  "snapshotFixtureOnly": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "strictTypecheck": "PASS",
+  "regression": "10/10",
+  "sourceCommit": "a8cafe5ece7cb7461c6930b3dfc58bc9861a6360",
+  "scope": "Intent only; snapshot fixture tests binding; host must supply actual swept hull and gear/room/pressure evidence. No state changes or authority."
+}

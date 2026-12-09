@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 8,
+  "primitivesAfter": 2,
+  "triangles": 544,
+  "bytes": 76664,
+  "sha256": "29172f193eedda1299fbc4404cf7c0ae32cf2a51d74638925c83849c4a7bf4b8",
+  "boundsRender": [
+    [
+      9.355999946594238,
+      -0.04999999701976776,
+      -38.61248016357422
+    ],
+    [
+      38.64400100708008,
+      7.449999809265137,
+      -9.387519836425781
+    ]
+  ],
+  "scene": "r4-river-east-pump",
+  "region": "pillars",
+  "dependencyHash": "57951462e259f04949079f375f809c39f4dc1e3c918f021d402f472f509bc51f",
+  "uri": "/models/world-v4/underground/r5-hlod/r4-river-east-pump/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r4-river-east-pump.native.039",
+    "uw.c.native-fusion.r4-river-east-pump.native.040",
+    "uw.c.native-fusion.r4-river-east-pump.native.041",
+    "uw.c.native-fusion.r4-river-east-pump.native.042"
+  ],
+  "candidateOnly": true,
+  "scope": "exact static structural alternative; no UV2 or authority",
+  "collision": "independent original S remains selected"
+}

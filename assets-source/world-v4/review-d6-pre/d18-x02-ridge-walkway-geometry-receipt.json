@@ -1,0 +1,68 @@
+{
+  "site": "candidate-x02",
+  "status": "PASS_GEOMETRY",
+  "variantSha256": "0ff595a5bf6414420e51517d818d366cf0b412c79e9725063aa15c2cd991e223",
+  "visualSha256": "9f9818f63741bce1ee7f56acef7188b090553344652869130c0b53cb5f92863e",
+  "sidecarSha256": "3236204e1703edcf64ba7339178cb4c1127bf140a5788992445e9cc3e213f858",
+  "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+  "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5",
+  "ringStartENH": [
+    510.0001209261317,
+    255.99033415211633,
+    17.933757884545543
+  ],
+  "waypointsEN": [
+    [
+      382,
+      338.95
+    ],
+    [
+      382,
+      324
+    ],
+    [
+      385,
+      324
+    ],
+    [
+      385,
+      322
+    ],
+    [
+      385,
+      255.99033415211633
+    ],
+    [
+      506,
+      255.99033415211633
+    ],
+    [
+      510.0001209261317,
+      255.99033415211633
+    ]
+  ],
+  "startFootENH": [
+    382,
+    338.95,
+    31.068000003695488
+  ],
+  "endFootENH": [
+    510.0001209261317,
+    255.99033415211633,
+    17.963734331911585
+  ],
+  "lengthM": 210.95978677401533,
+  "parts": 133,
+  "visualTriangles": 1596,
+  "originalResources": 89,
+  "actualNearMeshes": 15,
+  "supportSamples": 19017,
+  "headChecks": 19017,
+  "sweepChecks": 114048,
+  "maxFootprintReliefM": 0.17254370015461973,
+  "maxStepM": 0.11324669924799835,
+  "maxDeckSlopeDegrees": 16.156613378484614,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "independent actual original GLB and new glTF finite sampled physical route; original terrain unchanged; real controller and authority separate"
+}

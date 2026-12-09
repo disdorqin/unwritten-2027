@@ -1,0 +1,21 @@
+{
+  "id": "SM_VKI_Prop_Crate",
+  "file": "SM_VKI_Prop_Crate.glb",
+  "blenderBounds": [
+    [
+      -0.375,
+      -0.375,
+      0.0
+    ],
+    [
+      0.375,
+      0.375,
+      0.7450000047683716
+    ]
+  ],
+  "triangles": 452,
+  "materialStatus": "first-pass flat PBR; original UV retained",
+  "source": "src/interior/vki_props_home.py",
+  "kind": "furniture",
+  "collision": "occupied footprint from original dwelling plan"
+}

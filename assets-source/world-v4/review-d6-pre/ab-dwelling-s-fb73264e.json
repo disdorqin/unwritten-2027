@@ -1,0 +1,224 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "fb73264e8ae0e297b3fe50337d66d9ed42459059",
+  "registrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "sourceHashes": {
+    "src/client/engine/physics/support.ts": "2fdb74132651eb45f3ae297ec6344ce91566c62b0c9ca632bdd0259c97ad4558",
+    "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3"
+  },
+  "masters": 8,
+  "placements": 20,
+  "floorGroups": 40,
+  "treadGroups": 360,
+  "triangles": 928,
+  "samples": 928,
+  "holeChecks": 20,
+  "wrongLayer": 400,
+  "wrongRoom": 400,
+  "releaseChecks": 400,
+  "maxError": 1.1368683772161603e-13,
+  "perPlacement": [
+    {
+      "id": "annex-house-105",
+      "assetId": "uw.sky.dwelling.105.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-105/support.json",
+      "sourceSha256": "e774c62899afecd812ba7a657c2e598b7154c0cf5daef5e8a073c0cc9ea4cade",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "annex-house-106",
+      "assetId": "uw.sky.dwelling.106.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-106/support.json",
+      "sourceSha256": "7ae49860361cc55aa088d45be91c243959f271b71b55234f300fcc309bb8aed9",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "annex-house-220",
+      "assetId": "uw.sky.dwelling.220.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-220/support.json",
+      "sourceSha256": "1b34ff815a061319127085b97f14690ea46d1344e38f66218a70cd639b6b5b5a",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "annex-house-246",
+      "assetId": "uw.sky.dwelling.246.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-246/support.json",
+      "sourceSha256": "654ce2aeaafc84cd26755729cfcfd0ce6b63d8a67a8abb894a01c5b9c5168f6e",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "annex-house-25",
+      "assetId": "uw.sky.dwelling.25.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-25/support.json",
+      "sourceSha256": "45d738cb6717a0708d6e7e147b7f1af6eb338eb4d759a677fc405e9a2017c673",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "annex-house-255",
+      "assetId": "uw.sky.dwelling.255.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-255/support.json",
+      "sourceSha256": "0608dd2865ca4570364b5447a84125b8b72ba7c454f160fcc60d35f67ee2595e",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "annex-house-257",
+      "assetId": "uw.sky.dwelling.257.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-257/support.json",
+      "sourceSha256": "563b72a76e3e7123c7882e193f63aa798af166faf146f9697eb1a4ad5ea2fa3d",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 50
+    },
+    {
+      "id": "annex-house-89",
+      "assetId": "uw.sky.dwelling.89.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-89/support.json",
+      "sourceSha256": "b7783856510844ab0b0dafff316fea488c60c161c3a0978c6b38886a5a124d3a",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "engineering-store-house-89",
+      "assetId": "uw.sky.dwelling.89.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-89/support.json",
+      "sourceSha256": "b7783856510844ab0b0dafff316fea488c60c161c3a0978c6b38886a5a124d3a",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "main-house-1-house-25",
+      "assetId": "uw.sky.dwelling.25.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-25/support.json",
+      "sourceSha256": "45d738cb6717a0708d6e7e147b7f1af6eb338eb4d759a677fc405e9a2017c673",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "main-house-2-house-89",
+      "assetId": "uw.sky.dwelling.89.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-89/support.json",
+      "sourceSha256": "b7783856510844ab0b0dafff316fea488c60c161c3a0978c6b38886a5a124d3a",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "main-house-3-house-105",
+      "assetId": "uw.sky.dwelling.105.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-105/support.json",
+      "sourceSha256": "e774c62899afecd812ba7a657c2e598b7154c0cf5daef5e8a073c0cc9ea4cade",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "main-house-4-house-106",
+      "assetId": "uw.sky.dwelling.106.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-106/support.json",
+      "sourceSha256": "7ae49860361cc55aa088d45be91c243959f271b71b55234f300fcc309bb8aed9",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "main-house-5-house-220",
+      "assetId": "uw.sky.dwelling.220.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-220/support.json",
+      "sourceSha256": "1b34ff815a061319127085b97f14690ea46d1344e38f66218a70cd639b6b5b5a",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "main-house-6-house-246",
+      "assetId": "uw.sky.dwelling.246.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-246/support.json",
+      "sourceSha256": "654ce2aeaafc84cd26755729cfcfd0ce6b63d8a67a8abb894a01c5b9c5168f6e",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "main-house-7-house-255",
+      "assetId": "uw.sky.dwelling.255.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-255/support.json",
+      "sourceSha256": "0608dd2865ca4570364b5447a84125b8b72ba7c454f160fcc60d35f67ee2595e",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "main-house-8-house-257",
+      "assetId": "uw.sky.dwelling.257.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-257/support.json",
+      "sourceSha256": "563b72a76e3e7123c7882e193f63aa798af166faf146f9697eb1a4ad5ea2fa3d",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 50
+    },
+    {
+      "id": "port-service-house-89",
+      "assetId": "uw.sky.dwelling.89.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-89/support.json",
+      "sourceSha256": "b7783856510844ab0b0dafff316fea488c60c161c3a0978c6b38886a5a124d3a",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "port-waiting-house-25",
+      "assetId": "uw.sky.dwelling.25.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-25/support.json",
+      "sourceSha256": "45d738cb6717a0708d6e7e147b7f1af6eb338eb4d759a677fc405e9a2017c673",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    },
+    {
+      "id": "seed-archive-house-25",
+      "assetId": "uw.sky.dwelling.25.d-r5-aligned",
+      "source": "assets-source/world-v4/review-d-r5/housing/house-25/support.json",
+      "sourceSha256": "45d738cb6717a0708d6e7e147b7f1af6eb338eb4d759a677fc405e9a2017c673",
+      "floors": 2,
+      "treads": 18,
+      "voids": 1,
+      "triangles": 46
+    }
+  ],
+  "scope": "actual D R5 analytic floor and stair polygons, constrained hole triangulation and AB provider calls; C fixed donor excluded; no real mesh wall/capsule, doorway state or controller validation"
+}

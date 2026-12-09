@@ -1,0 +1,125 @@
+{
+  "schema": "uw.d.d03.legacy-core-link.v1",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceCommit": "bc573f2833bbfc31a540a5831db208d831adaae7",
+  "sourceHashes": {
+    "assets-source/world-v4/review-d-r3/selection.json": "38b7d38503aa7b8f32c389a92c2db340d7fb473d7f786ff0f036f09d104d2013",
+    "assets-source/world-v4/review-d-r3/integrity.json": "a7cc513f94e1308f214b86c513ea29d06bc7ad538e0442176f4d1ec25683b2c3",
+    "assets-source/world-v4/sky/core-link-r3/index.json": "657f5ce2d51038130b9c4485f3caa78bedb4a4f23b475947f79e91821ac404a0",
+    "assets-source/world-v4/sky/core-link-r3/east-overpass.support.json": "1a1bbcae78f29355f5d2b6f4e0da6e57c99694e639c001ff3c38f5dd01a5fdeb",
+    "tools/voxel-tavern/town-blockout/sky-city.ts": "cebfcfd60d22c19bef2423b7f3f55d4a47ff67b6a5f847e936a80695c60e3a30",
+    "tools/voxel-tavern/town-blockout/sky-city-island.ts": "bfe5d260e9c7adda51d330e531aa637fe617204fe162816dbed8d940c6d3e1d8",
+    "public/models/world-v4/sky/core-link-r3/east-overpass-lod0.glb": "54f8d299a83640c397aa78c6654e2e310740afe5e329fa79baebbcf3e4c0370f",
+    "public/models/world-v4/sky/core-link-r3/east-overpass-lod1.glb": "05f9067d2c6905fb585b1049e7eb6effc472019ee966bf7773d15f0843ba16ff"
+  },
+  "domain": "sky",
+  "frame": "legacy ENH world datum H750; no translation of original anchors",
+  "route": {
+    "pointsENH": [
+      [
+        -14,
+        -37,
+        750
+      ],
+      [
+        24,
+        0,
+        750
+      ],
+      [
+        40,
+        0,
+        750
+      ],
+      [
+        40,
+        -5,
+        750
+      ],
+      [
+        43,
+        -5,
+        750
+      ],
+      [
+        95.08,
+        -5,
+        750
+      ],
+      [
+        101,
+        -5,
+        750
+      ]
+    ],
+    "segment": "original landing lane through old ring, east staircase, overpass, new main ring",
+    "bridgeHeightSource": "sky/core-link-r3/east-overpass.support.json (25 stepped surfaces; 0.18m rise)",
+    "horizontalLengthM": 135.0377224247045,
+    "widthProbeM": 0.56,
+    "stepSampleM": 0.14,
+    "verifiedDirections": 2
+  },
+  "actualScene": {
+    "legacy": "mountSkyCity full, procedural base geometry, no decorative cloud or texture art",
+    "legacyMeshCountIntersectingRoute": 38,
+    "selectedInstances": [
+      "main-terrain-1--1",
+      "main-terrain-1-0",
+      "east-overpass",
+      "east-ring-inlay",
+      "r5-close-ring-pavers-27",
+      "r5-close-ring-pavers-28"
+    ],
+    "lods": [
+      {
+        "lod": 0,
+        "supportSamples": 5838,
+        "headClearSamples": 5838,
+        "sweepClearRays": 17406,
+        "maxStepM": 0.18000006675720215,
+        "failed": 0
+      },
+      {
+        "lod": 1,
+        "supportSamples": 5838,
+        "headClearSamples": 5838,
+        "sweepClearRays": 17406,
+        "maxStepM": 0.18000006675720215,
+        "failed": 0
+      }
+    ],
+    "oldControllerLandingToCoreBothDirections": true,
+    "oldRailStillBlocked": true,
+    "oldPhysicalGateCount": 1
+  },
+  "provider": {
+    "V": "existing immutable GLBs and old procedural host",
+    "S": "existing old support + exact stepped bridge source + new main terrain; independent leases; overlap is same-domain, not additive duplicate old collider",
+    "P": {
+      "from": "legacy-sky-core",
+      "to": "new-main-ring",
+      "default": "disabled-until-approved",
+      "crossingENH": [
+        43,
+        -5,
+        750
+      ],
+      "exitENH": [
+        101,
+        -5,
+        750
+      ]
+    },
+    "N": {
+      "logicalDomain": "sky",
+      "binding": null,
+      "authority": null
+    }
+  },
+  "limits": [
+    "Combined source mesh geometry witness; no new formal PlayCanvas controller installation or network authority.",
+    "Does not approve every off-route foot or new aircraft approach; old departure and gate unmodified."
+  ],
+  "test": "node --import tsx tests/world-v4/sky/verify-d03-core-continuity.ts"
+}

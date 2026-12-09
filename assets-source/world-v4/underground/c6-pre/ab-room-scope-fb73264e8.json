@@ -1,0 +1,211 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "fb73264e8ae0e297b3fe50337d66d9ed42459059",
+  "comparisons": [
+    {
+      "previous": "walk-replay-75a6f8c7e-all.json",
+      "replayed": "walk-replay-fb73264e8-all.json",
+      "replayedSha256": "a32cb7128c7c8bf9040ac5e19400eea0a985dbe733215d8ddb9f6eed337039c1",
+      "sameResultIgnoringReferenceAndSourceHashes": true,
+      "sources": [
+        {
+          "path": "src/client/engine/player/walk-sim.ts",
+          "sha256": "38affe1c1c85dfb05100be94224e3547b02dbbc369586c310d04240e383fddc7"
+        },
+        {
+          "path": "src/client/engine/physics/support.ts",
+          "sha256": "2fdb74132651eb45f3ae297ec6344ce91566c62b0c9ca632bdd0259c97ad4558"
+        },
+        {
+          "path": "src/client/engine/physics/collision-sidecar.ts",
+          "sha256": "19ec2b3c282c7aa383cc588252a8e40f803f5b41c0f70f094b1b5ab3a35eed39"
+        },
+        {
+          "path": "src/shared/world-v4/coordinates.ts",
+          "sha256": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16"
+        },
+        {
+          "path": "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts",
+          "sha256": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3"
+        }
+      ],
+      "summary": {
+        "routes": 286,
+        "passed": 286,
+        "nonflatSegments": 504,
+        "nonflatReached": 504,
+        "frames": 133561
+      }
+    },
+    {
+      "previous": "support-route-probe-75a6f8c7e.json",
+      "replayed": "support-route-probe-fb73264e8.json",
+      "replayedSha256": "e64e50e2bfd3baaa564b73a4c8450aea919e02457864ebc8fb167dd248962336",
+      "sameResultIgnoringReferenceAndSourceHashes": true,
+      "sources": [],
+      "summary": [
+        {
+          "group": "mine",
+          "samples": 11661,
+          "supported": 11659,
+          "blocked": 2,
+          "unsupported": 0
+        },
+        {
+          "group": "crystal",
+          "samples": 324,
+          "supported": 324,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "group": "mine-2",
+          "samples": 13223,
+          "supported": 13223,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "group": "warrior-city",
+          "samples": 12657,
+          "supported": 12631,
+          "blocked": 26,
+          "unsupported": 0
+        },
+        {
+          "group": "palace",
+          "samples": 13642,
+          "supported": 13642,
+          "blocked": 0,
+          "unsupported": 0
+        }
+      ]
+    },
+    {
+      "previous": "ab-shared-replay-75a6f8c7e.json",
+      "replayed": "ab-shared-replay-fb73264e8.json",
+      "replayedSha256": "0f2230363081d65442e3d464e60360fee01e03502246cafc3c9d719502cb9e61",
+      "sameResultIgnoringReferenceAndSourceHashes": true,
+      "sources": [
+        {
+          "path": "tools/asset-pipeline/export-legacy/compile-legacy-world.mjs",
+          "sha256": "10cae6f15fb9e737c020873433226aef690647e82e5022562c47eff8a1815a01"
+        },
+        {
+          "path": "src/shared/world-v4/validate.ts",
+          "sha256": "80c780295df8347607b91e6c6a6f5a562bb951d50dab7b6b78967174b5372b61"
+        },
+        {
+          "path": "src/shared/world-v4/schema.ts",
+          "sha256": "7c3ac5375a32fc09e94931a60552f25a3de50276650adeb4eb6635ddd82e1874"
+        },
+        {
+          "path": "src/shared/world-v4/coordinates.ts",
+          "sha256": "f3f3459a230908550eb1574100e194751d10aebf8d7cb15f0f9c08d6ede63f16"
+        },
+        {
+          "path": "src/client/engine/physics/support-resource-registry.ts",
+          "sha256": "bae4cdd007f21dbee31bec64e993ad297d9ba3061583c1d380241a384c030101"
+        },
+        {
+          "path": "src/client/engine/physics/support.ts",
+          "sha256": "2fdb74132651eb45f3ae297ec6344ce91566c62b0c9ca632bdd0259c97ad4558"
+        },
+        {
+          "path": "src/client/engine/physics/collision-sidecar.ts",
+          "sha256": "19ec2b3c282c7aa383cc588252a8e40f803f5b41c0f70f094b1b5ab3a35eed39"
+        },
+        {
+          "path": "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts",
+          "sha256": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3"
+        }
+      ],
+      "summary": {
+        "chunks": 94,
+        "uniqueAssets": 782,
+        "instances": 3513,
+        "sharedReferences": 468,
+        "derivedRegistrySha256": "7973ae7c08f0c04dcc37e80b2428180157511aed8e13774de1b4a8f45b6cb343",
+        "cases": {
+          "sameDefinition": true,
+          "revisionConflictRejected": true,
+          "rootEscapeRejected": true,
+          "dependencyOnlyConflictRejected": false,
+          "ownerOnlyConflictRejected": false
+        },
+        "sourceManifest": "registry-candidate.json; no second registry activated",
+        "remaining": "dependency-only and owner-only conflict rejected fields are actual diagnostic results; independent manifest dependency hashes remain required"
+      }
+    }
+  ],
+  "homes": [
+    {
+      "id": "house-220",
+      "sourceSidecar": "/models/world-v4/underground/c6-pre/collision/9c40ec48a109e37294d25de1dbff147fb9ed50c58307a6d23b32610efe2b5002.json",
+      "sourceSha256": "9c40ec48a109e37294d25de1dbff147fb9ed50c58307a6d23b32610efe2b5002",
+      "floorIndices": [
+        0,
+        4
+      ],
+      "wallIndex": 0,
+      "lowerH": -165,
+      "upperH": -162,
+      "point": [
+        586.7581364290477,
+        275.8833134091235
+      ],
+      "wallPoint": [
+        586.8716388141388,
+        275.35417722456594
+      ],
+      "taggedIds": [
+        "house-220:uw.c.c6-pre.donor-support.house-220:floor:0",
+        "house-220:uw.c.c6-pre.donor-support.house-220:floor:1",
+        "house-220:uw.c.c6-pre.donor-support.house-220:block:0"
+      ],
+      "samePlacedGeometry": true,
+      "lowerAndUpperIsolated": true,
+      "wrongRoomLayerDomainRejected": true,
+      "matchedWallBlocks": true,
+      "mismatchedWallIgnored": true,
+      "invalidScopeRejected": true,
+      "released": true,
+      "legacyUnscopedStillQueryable": true
+    },
+    {
+      "id": "house-246",
+      "sourceSidecar": "/models/world-v4/underground/c6-pre/collision/f934b0311b043af09ac20091f202d3d327b64cc86a144afefc723c3c32a5a258.json",
+      "sourceSha256": "f934b0311b043af09ac20091f202d3d327b64cc86a144afefc723c3c32a5a258",
+      "floorIndices": [
+        0,
+        4
+      ],
+      "wallIndex": 0,
+      "lowerH": -165,
+      "upperH": -162,
+      "point": [
+        605.925567271623,
+        271.84068595104424
+      ],
+      "wallPoint": [
+        605.7217338538564,
+        271.3833856718349
+      ],
+      "taggedIds": [
+        "house-246:uw.c.c6-pre.donor-support.house-246:floor:0",
+        "house-246:uw.c.c6-pre.donor-support.house-246:floor:1",
+        "house-246:uw.c.c6-pre.donor-support.house-246:block:0"
+      ],
+      "samePlacedGeometry": true,
+      "lowerAndUpperIsolated": true,
+      "wrongRoomLayerDomainRejected": true,
+      "matchedWallBlocks": true,
+      "mismatchedWallIgnored": true,
+      "invalidScopeRejected": true,
+      "released": true,
+      "legacyUnscopedStillQueryable": true
+    }
+  ],
+  "scope": "Two actual stacked floor pairs and wall boxes, transient explicit diagnostic room/layer tags through real S-only parser/lease. No approved room map or authorization; legacy unscoped compatibility remains."
+}

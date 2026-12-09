@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 8,
+  "primitivesAfter": 2,
+  "triangles": 544,
+  "bytes": 76664,
+  "sha256": "29172f193eedda1299fbc4404cf7c0ae32cf2a51d74638925c83849c4a7bf4b8",
+  "boundsRender": [
+    [
+      9.355999946594238,
+      -0.04999999701976776,
+      -38.61248016357422
+    ],
+    [
+      38.64400100708008,
+      7.449999809265137,
+      -9.387519836425781
+    ]
+  ],
+  "scene": "r3-river-repair-extended",
+  "region": "pillars",
+  "dependencyHash": "e022101417cafafb1ad53dabb78d2fc1133112139f88a860cf8d00616b1ddf99",
+  "uri": "/models/world-v4/underground/scale-hlod/r3-river-repair-extended/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r3-river-repair-extended.native.030",
+    "uw.c.native-fusion.r3-river-repair-extended.native.031",
+    "uw.c.native-fusion.r3-river-repair-extended.native.032",
+    "uw.c.native-fusion.r3-river-repair-extended.native.033"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

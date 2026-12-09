@@ -1,0 +1,334 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 2676,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 19950,
+    "byType": {
+      "support": 3990,
+      "headroom": 3990,
+      "sweep": 11970
+    },
+    "failed": 0
+  },
+  "regions": {
+    "ante": [
+      "uw.c.native-fusion.guard-vault-ring.shell.ante.i00"
+    ],
+    "arena": [
+      "uw.c.native-fusion.guard-vault-ring.shell.arena.i00",
+      "uw.c.native-fusion.guard-vault-ring.native.008",
+      "uw.c.native-fusion.guard-vault-ring.native.009",
+      "uw.c.native-fusion.guard-vault-ring.native.010",
+      "uw.c.native-fusion.guard-vault-ring.native.011"
+    ],
+    "core-barrier": [
+      "uw.c.native-fusion.guard-vault-ring.shell.core-barrier.i00",
+      "uw.c.native-fusion.guard-vault-ring.native.020",
+      "uw.c.native-fusion.guard-vault-ring.native.021"
+    ],
+    "core-gate": [
+      "uw.c.native-fusion.guard-vault-ring.shell.core-gate.i00"
+    ],
+    "east-core-shell": [
+      "uw.c.native-fusion.guard-vault-ring.shell.east-core-shell.i00"
+    ],
+    "east-retreat": [
+      "uw.c.native-fusion.guard-vault-ring.shell.east-retreat.i00"
+    ],
+    "locked-core": [
+      "uw.c.native-fusion.guard-vault-ring.shell.locked-core.i00"
+    ],
+    "outer": [
+      "uw.c.native-fusion.guard-vault-ring.shell.outer.i00"
+    ],
+    "vault-front": [
+      "uw.c.native-fusion.guard-vault-ring.shell.vault-front.i00",
+      "uw.c.native-fusion.guard-vault-ring.native.012",
+      "uw.c.native-fusion.guard-vault-ring.native.013"
+    ],
+    "west-core-shell": [
+      "uw.c.native-fusion.guard-vault-ring.shell.west-core-shell.i00"
+    ],
+    "west-retreat": [
+      "uw.c.native-fusion.guard-vault-ring.shell.west-retreat.i00"
+    ],
+    "colonnade": [
+      "uw.c.native-fusion.guard-vault-ring.native.000",
+      "uw.c.native-fusion.guard-vault-ring.native.001",
+      "uw.c.native-fusion.guard-vault-ring.native.002",
+      "uw.c.native-fusion.guard-vault-ring.native.003",
+      "uw.c.native-fusion.guard-vault-ring.native.004",
+      "uw.c.native-fusion.guard-vault-ring.native.005",
+      "uw.c.native-fusion.guard-vault-ring.native.006",
+      "uw.c.native-fusion.guard-vault-ring.native.007"
+    ],
+    "retreat-dressing": [
+      "uw.c.native-fusion.guard-vault-ring.native.014",
+      "uw.c.native-fusion.guard-vault-ring.native.015",
+      "uw.c.native-fusion.guard-vault-ring.native.016",
+      "uw.c.native-fusion.guard-vault-ring.native.017",
+      "uw.c.native-fusion.guard-vault-ring.native.018",
+      "uw.c.native-fusion.guard-vault-ring.native.019"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "ante",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/ante-lod0-81fda3352dde.glb",
+          "file": "ante-lod0-81fda3352dde.glb",
+          "sha256": "81fda3352dde0bbab1c28f88e73bb87fc7f5a5d91dd532e17a689f971c1db3c5",
+          "triangles": 156,
+          "materials": 2,
+          "bytes": 19380
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/ante-lod0-81fda3352dde.glb",
+          "file": "ante-lod0-81fda3352dde.glb",
+          "sha256": "81fda3352dde0bbab1c28f88e73bb87fc7f5a5d91dd532e17a689f971c1db3c5",
+          "triangles": 156,
+          "materials": 2,
+          "bytes": 19380
+        }
+      ]
+    },
+    {
+      "region": "arena",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/arena-lod0-8e1366511bba.glb",
+          "file": "arena-lod0-8e1366511bba.glb",
+          "sha256": "8e1366511bba0dd471e61a335b16e76a02c26060ea411f7fd91feff4c471c98f",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 13372
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/arena-lod0-8e1366511bba.glb",
+          "file": "arena-lod0-8e1366511bba.glb",
+          "sha256": "8e1366511bba0dd471e61a335b16e76a02c26060ea411f7fd91feff4c471c98f",
+          "triangles": 96,
+          "materials": 2,
+          "bytes": 13372
+        }
+      ]
+    },
+    {
+      "region": "core-barrier",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/core-barrier-lod0-e8d931207b8d.glb",
+          "file": "core-barrier-lod0-e8d931207b8d.glb",
+          "sha256": "e8d931207b8d17c143f52cd96982d6d569122b191e7641565f981171b200d01d",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5672
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/core-barrier-lod0-e8d931207b8d.glb",
+          "file": "core-barrier-lod0-e8d931207b8d.glb",
+          "sha256": "e8d931207b8d17c143f52cd96982d6d569122b191e7641565f981171b200d01d",
+          "triangles": 36,
+          "materials": 1,
+          "bytes": 5672
+        }
+      ]
+    },
+    {
+      "region": "core-gate",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/core-gate-lod0-c34e0527e564.glb",
+          "file": "core-gate-lod0-c34e0527e564.glb",
+          "sha256": "c34e0527e5645ee5ff33a373534a52a96e03c24eb7d9d5d3201e46e46635852e",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 7324
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/core-gate-lod0-c34e0527e564.glb",
+          "file": "core-gate-lod0-c34e0527e564.glb",
+          "sha256": "c34e0527e5645ee5ff33a373534a52a96e03c24eb7d9d5d3201e46e46635852e",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 7324
+        }
+      ]
+    },
+    {
+      "region": "east-core-shell",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/east-core-shell-lod0-0e77b487485b.glb",
+          "file": "east-core-shell-lod0-0e77b487485b.glb",
+          "sha256": "0e77b487485b52b2a6ad8eb8721f528fa16c5247c2f4a28c34074aa222c42140",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 8568
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/east-core-shell-lod0-0e77b487485b.glb",
+          "file": "east-core-shell-lod0-0e77b487485b.glb",
+          "sha256": "0e77b487485b52b2a6ad8eb8721f528fa16c5247c2f4a28c34074aa222c42140",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 8568
+        }
+      ]
+    },
+    {
+      "region": "east-retreat",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/east-retreat-lod0-c130e6560c00.glb",
+          "file": "east-retreat-lod0-c130e6560c00.glb",
+          "sha256": "c130e6560c000ab3d1f7c6112ef9ce2f4a34bedb7f13962171f222e8600998e3",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 8568
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/east-retreat-lod0-c130e6560c00.glb",
+          "file": "east-retreat-lod0-c130e6560c00.glb",
+          "sha256": "c130e6560c000ab3d1f7c6112ef9ce2f4a34bedb7f13962171f222e8600998e3",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 8568
+        }
+      ]
+    },
+    {
+      "region": "locked-core",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/locked-core-lod0-2d8a92ff0c7a.glb",
+          "file": "locked-core-lod0-2d8a92ff0c7a.glb",
+          "sha256": "2d8a92ff0c7aaa2512fe5e512b94b5bf01fcc5ec2458d596e2e422506dadf80f",
+          "triangles": 216,
+          "materials": 5,
+          "bytes": 28248
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/locked-core-lod0-2d8a92ff0c7a.glb",
+          "file": "locked-core-lod0-2d8a92ff0c7a.glb",
+          "sha256": "2d8a92ff0c7aaa2512fe5e512b94b5bf01fcc5ec2458d596e2e422506dadf80f",
+          "triangles": 216,
+          "materials": 5,
+          "bytes": 28248
+        }
+      ]
+    },
+    {
+      "region": "outer",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/outer-lod0-2d19ea34c09e.glb",
+          "file": "outer-lod0-2d19ea34c09e.glb",
+          "sha256": "2d19ea34c09e9de85d2fa750a1d90e650e7a8f0c8afe4939e4482a7ceec340a9",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 9284
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/outer-lod0-2d19ea34c09e.glb",
+          "file": "outer-lod0-2d19ea34c09e.glb",
+          "sha256": "2d19ea34c09e9de85d2fa750a1d90e650e7a8f0c8afe4939e4482a7ceec340a9",
+          "triangles": 72,
+          "materials": 1,
+          "bytes": 9284
+        }
+      ]
+    },
+    {
+      "region": "vault-front",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/vault-front-lod0-08c7cd75337d.glb",
+          "file": "vault-front-lod0-08c7cd75337d.glb",
+          "sha256": "08c7cd75337d5e4240e48f2f8a7d63a1f7c31fa531835552bf732df3d434b152",
+          "triangles": 108,
+          "materials": 2,
+          "bytes": 14580
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/vault-front-lod0-08c7cd75337d.glb",
+          "file": "vault-front-lod0-08c7cd75337d.glb",
+          "sha256": "08c7cd75337d5e4240e48f2f8a7d63a1f7c31fa531835552bf732df3d434b152",
+          "triangles": 108,
+          "materials": 2,
+          "bytes": 14580
+        }
+      ]
+    },
+    {
+      "region": "west-core-shell",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/west-core-shell-lod0-211c2aa96208.glb",
+          "file": "west-core-shell-lod0-211c2aa96208.glb",
+          "sha256": "211c2aa96208312ea89a0045add1e9594bbd5f8848ac3bdc86826338043f32ed",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 8564
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/west-core-shell-lod0-211c2aa96208.glb",
+          "file": "west-core-shell-lod0-211c2aa96208.glb",
+          "sha256": "211c2aa96208312ea89a0045add1e9594bbd5f8848ac3bdc86826338043f32ed",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 8564
+        }
+      ]
+    },
+    {
+      "region": "west-retreat",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/west-retreat-lod0-e7d9d7babc7b.glb",
+          "file": "west-retreat-lod0-e7d9d7babc7b.glb",
+          "sha256": "e7d9d7babc7b07bcf154f80596b0a69c0e1c0cfcb671f69226f1baf72bfd4b2c",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 8564
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/guard-vault-ring/west-retreat-lod0-e7d9d7babc7b.glb",
+          "file": "west-retreat-lod0-e7d9d7babc7b.glb",
+          "sha256": "e7d9d7babc7b07bcf154f80596b0a69c0e1c0cfcb671f69226f1baf72bfd4b2c",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 8564
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 4,
+  "nativeInstances": 22,
+  "nativeInstanceTriangles": 10388,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

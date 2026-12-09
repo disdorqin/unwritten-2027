@@ -1,0 +1,18 @@
+{
+  "key": "85466ef38f0d38d6de74b888cfed05c356f90660386e5c38cfd53b269d113212",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/dry-pipe-lod0-4a129a3c4eea.glb": "4a129a3c4eeadfde159268c3005464f7043340265c85b2b6018de496779fb885",
+    "public/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/dry-pipe.collider.json": "ee7eb552e835786287b563518c49cf48d3d36d4134a15a31b97d24ec62c968e0",
+    "public/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/lantern-lod0-47b4c3841f42.glb": "47b4c3841f42573ed013addeb5e1f39ae6651d17480eee3188c270f0a5c76ffa",
+    "public/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/lantern-lod1-275709bc9cb9.glb": "275709bc9cb95ce4cfe0bbf1cedf93a4febadc74b0603f4dca5d66f0ef0f1061",
+    "public/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/lantern.collider.json": "0f958cc7d2f908a57511f2e45e79c848e7ccf6a773c46d748a15fb1ccb18135b",
+    "public/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/ribs-lod0-1a340abd3867.glb": "1a340abd3867bf33d5b134db15174786ba4fb536a7f57e2cccc29b97b133a97e",
+    "public/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/ribs.collider.json": "2c4cfd350d1758eff44b8922a52ae41e5494809a33d21ecee9647589aad62cc3",
+    "public/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/roof-lod0-454cd42e0a08.glb": "454cd42e0a08014a1000e2ea2b3f15b2949f33f8ec388965e4635f3ec692a65a",
+    "public/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/roof.collider.json": "a4488458193068bd99d1fe493be8d4a9e767ab355f8d743c9cc844f5ae4154c7",
+    "public/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/walk-lod0-712f516e6480.glb": "712f516e6480d3ea970bcedfb59ae89937bfd71a4a00c999f2fdb7d4371d1cb4",
+    "public/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/walk.collider.json": "12bf9c706fce1b63566daf38712d164975f89defea7d3bf63973cda69fab7268",
+    "public/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/wall-lod0-62ea9f70c790.glb": "62ea9f70c7908621b25eb8d3fb6dabd50385532e2d17bf67dd858bdd27f92484",
+    "public/models/world-v4/underground/native-fusion/r4-river-east-dry-gallery/wall.collider.json": "9a42b9dc1f9e0e14d2aeb946efb475114486b98f957921b9aa6a2fa8be9302e5"
+  }
+}

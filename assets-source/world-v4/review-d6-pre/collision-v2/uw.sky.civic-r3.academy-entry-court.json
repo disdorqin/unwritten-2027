@@ -1,0 +1,84 @@
+{
+  "assetId": "uw.sky.civic-r3.academy-entry-court",
+  "colliders": [
+    {
+      "max": [
+        -2.625,
+        1.4,
+        0.56
+      ],
+      "min": [
+        -3.175,
+        -1.4,
+        0.34
+      ]
+    },
+    {
+      "max": [
+        -2.69,
+        -0.77,
+        0.36
+      ],
+      "min": [
+        -3.11,
+        -1.13,
+        0.0
+      ]
+    },
+    {
+      "max": [
+        -2.69,
+        1.13,
+        0.36
+      ],
+      "min": [
+        -3.11,
+        0.77,
+        0.0
+      ]
+    },
+    {
+      "max": [
+        3.175,
+        1.4,
+        0.56
+      ],
+      "min": [
+        2.625,
+        -1.4,
+        0.34
+      ]
+    },
+    {
+      "max": [
+        3.11,
+        -0.77,
+        0.36
+      ],
+      "min": [
+        2.69,
+        -1.13,
+        0.0
+      ]
+    },
+    {
+      "max": [
+        3.11,
+        1.13,
+        0.36
+      ],
+      "min": [
+        2.69,
+        0.77,
+        0.0
+      ]
+    }
+  ],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/sky/civic-r3/academy-entry-court.support.json"
+}

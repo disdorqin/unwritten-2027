@@ -1,0 +1,392 @@
+{
+  "kind": "enclosed pressure vestibule and exterior apron",
+  "floorPolygons": [
+    [
+      [
+        0,
+        -4,
+        0
+      ],
+      [
+        10.7,
+        -4,
+        0
+      ],
+      [
+        10.7,
+        4,
+        0
+      ],
+      [
+        0,
+        4,
+        0
+      ]
+    ],
+    [
+      [
+        10.7,
+        -1.8,
+        0
+      ],
+      [
+        13,
+        -1.8,
+        0
+      ],
+      [
+        13,
+        1.8,
+        0
+      ],
+      [
+        10.7,
+        1.8,
+        0
+      ]
+    ]
+  ],
+  "obstacles": [
+    {
+      "centerENH": [
+        5.25,
+        0,
+        3.45
+      ],
+      "sizeENH": [
+        10.5,
+        8.3,
+        0.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        5.25,
+        -4.06,
+        1.65
+      ],
+      "sizeENH": [
+        10.5,
+        0.18,
+        3.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        10,
+        -3.0,
+        1.65
+      ],
+      "sizeENH": [
+        0.25,
+        2.15,
+        3.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        11.65,
+        -1.75,
+        0.55
+      ],
+      "sizeENH": [
+        1.7,
+        0.12,
+        1.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        1.5,
+        -3.94,
+        1.65
+      ],
+      "sizeENH": [
+        0.17,
+        0.1,
+        3.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        1.5,
+        -3.77,
+        2.55
+      ],
+      "sizeENH": [
+        0.9,
+        0.1,
+        0.15
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        4,
+        -3.94,
+        1.65
+      ],
+      "sizeENH": [
+        0.17,
+        0.1,
+        3.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        4,
+        -3.77,
+        2.55
+      ],
+      "sizeENH": [
+        0.9,
+        0.1,
+        0.15
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        6.5,
+        -3.94,
+        1.65
+      ],
+      "sizeENH": [
+        0.17,
+        0.1,
+        3.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        6.5,
+        -3.77,
+        2.55
+      ],
+      "sizeENH": [
+        0.9,
+        0.1,
+        0.15
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        9,
+        -3.94,
+        1.65
+      ],
+      "sizeENH": [
+        0.17,
+        0.1,
+        3.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        9,
+        -3.77,
+        2.55
+      ],
+      "sizeENH": [
+        0.9,
+        0.1,
+        0.15
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        5.25,
+        4.06,
+        1.65
+      ],
+      "sizeENH": [
+        10.5,
+        0.18,
+        3.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        10,
+        3.0,
+        1.65
+      ],
+      "sizeENH": [
+        0.25,
+        2.15,
+        3.3
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        11.65,
+        1.75,
+        0.55
+      ],
+      "sizeENH": [
+        1.7,
+        0.12,
+        1.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        1.5,
+        3.94,
+        1.65
+      ],
+      "sizeENH": [
+        0.17,
+        0.1,
+        3.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        1.5,
+        3.77,
+        2.55
+      ],
+      "sizeENH": [
+        0.9,
+        0.1,
+        0.15
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        4,
+        3.94,
+        1.65
+      ],
+      "sizeENH": [
+        0.17,
+        0.1,
+        3.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        4,
+        3.77,
+        2.55
+      ],
+      "sizeENH": [
+        0.9,
+        0.1,
+        0.15
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        6.5,
+        3.94,
+        1.65
+      ],
+      "sizeENH": [
+        0.17,
+        0.1,
+        3.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        6.5,
+        3.77,
+        2.55
+      ],
+      "sizeENH": [
+        0.9,
+        0.1,
+        0.15
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        9,
+        3.94,
+        1.65
+      ],
+      "sizeENH": [
+        0.17,
+        0.1,
+        3.1
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        9,
+        3.77,
+        2.55
+      ],
+      "sizeENH": [
+        0.9,
+        0.1,
+        0.15
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        10,
+        0,
+        3.0
+      ],
+      "sizeENH": [
+        0.25,
+        4,
+        0.6
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        0.24,
+        0,
+        2.65
+      ],
+      "sizeENH": [
+        0.26,
+        8.3,
+        0.12
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        10.34,
+        0,
+        2.65
+      ],
+      "sizeENH": [
+        0.26,
+        8.3,
+        0.12
+      ],
+      "yawRadians": 0
+    }
+  ],
+  "innerLeafPlaneE": 0.24,
+  "outerLeafPlaneE": 10.34,
+  "pressure": "candidate inner/outer interlock; never both open outside offline geometry witness"
+}

@@ -1,0 +1,200 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "fb73264e8ae0e297b3fe50337d66d9ed42459059",
+  "registrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "uniqueAssets": 20,
+  "placements": 43,
+  "blockers": 1096,
+  "sourceRotatedBoxes": 0,
+  "wrongDomains": 1096,
+  "notSupport": 1096,
+  "exactV2Checks": 1096,
+  "leaseCount": 43,
+  "fetches": 20,
+  "activeAfterRelease": 0,
+  "skipped": [],
+  "assets": {
+    "uw.sky.main-island-r2.pavilion": {
+      "kind": "open-pavilion",
+      "field": "obstacles",
+      "source": "assets-source/world-v4/sky/main-island-r2/pavilion.support.json",
+      "sourceSha256": "1a66496c4c9cca6120cfd9da9c446f9388952ef870fe71febe63809f985d875e",
+      "placements": 4,
+      "blockers": 44,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.alien.x01-red-canyon-mining.r5-red-site-detail": {
+      "kind": "actual site furnishing obstacle mesh",
+      "field": "boxes",
+      "source": "assets-source/world-v4/alien/x01-red-canyon-mining/r5-red-site-detail.support.json",
+      "sourceSha256": "ff4964abe4fe421cedc7d20689f9bef967f899325c3a84984cd13844ea518a84",
+      "placements": 4,
+      "blockers": 36,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.sky.ecology.conservatory-body": {
+      "kind": "door-or-source-record",
+      "field": "obstacles",
+      "source": "assets-source/world-v4/sky/ecology-v1/body-support.json",
+      "sourceSha256": "1f86466004b9afe2c8cc7ab87fc0c59257a1d5f0c80cfa89f020c38b62f18585",
+      "placements": 3,
+      "blockers": 627,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.sky.ecology.conservatory-glass": {
+      "kind": "door-or-source-record",
+      "field": "obstacles",
+      "source": "assets-source/world-v4/sky/ecology-v1/glass-support.json",
+      "sourceSha256": "efc501d5804c4159e261a57c747f1c2a808c771d73e339710f00720df181e5eb",
+      "placements": 3,
+      "blockers": 48,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail": {
+      "kind": "actual site furnishing obstacle mesh",
+      "field": "boxes",
+      "source": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/r5-garden-site-detail.support.json",
+      "sourceSha256": "dc726bc2a608deb2980ebefc64d20199c7124c32852497e1b6ab2824d055ead3",
+      "placements": 6,
+      "blockers": 12,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.alien.x05-silent-rift-antenna.r5-silent-site-detail": {
+      "kind": "actual site furnishing obstacle mesh",
+      "field": "boxes",
+      "source": "assets-source/world-v4/alien/x05-silent-rift-antenna/r5-silent-site-detail.support.json",
+      "sourceSha256": "a491a924fc8ab764a075ee793ee3e097db53c39a5b16159668aefe3406b42558",
+      "placements": 4,
+      "blockers": 32,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.alien.x05-silent-rift-antenna.antenna": {
+      "kind": "actual obstacle boxes and mesh-reference",
+      "field": "obstacles",
+      "source": "assets-source/world-v4/alien/x05-silent-rift-antenna/antenna.support.json",
+      "sourceSha256": "e4d0dabdc65f32cddf7611978fdd4309f467886427d93d9227ebfd06c32f6797",
+      "placements": 1,
+      "blockers": 8,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.sky.craft.canopy": {
+      "kind": "open-canopy",
+      "field": "posts",
+      "source": "assets-source/world-v4/sky/functional-islands-v1/smithy/canopy.json",
+      "sourceSha256": "cc2e7db3c81ce3dce8460f1168d3b4cae38ab3053ffa604f1da8ece1b8b66b73",
+      "placements": 4,
+      "blockers": 16,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.alien.x06-silent-crater-archive.shelter": {
+      "kind": "actual obstacle boxes and mesh-reference",
+      "field": "obstacles",
+      "source": "assets-source/world-v4/alien/x06-silent-crater-archive/shelter.support.json",
+      "sourceSha256": "6ac52b95f83d2c309ec8553af5b87f1eb9379f51afd8a51b2041824330ee5aac",
+      "placements": 1,
+      "blockers": 10,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.alien.x01-red-canyon-mining.ore": {
+      "kind": "actual obstacle boxes and mesh-reference",
+      "field": "obstacles",
+      "source": "assets-source/world-v4/alien/x01-red-canyon-mining/ore.support.json",
+      "sourceSha256": "d87d6151551e7761a67104a767e3891d85653bd8cb27bac04a59bfbb0c9830de",
+      "placements": 1,
+      "blockers": 11,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.alien.x02-red-plateau-power.power": {
+      "kind": "actual obstacle boxes and mesh-reference",
+      "field": "obstacles",
+      "source": "assets-source/world-v4/alien/x02-red-plateau-power/power.support.json",
+      "sourceSha256": "f6b6b69a2b9fb3aac0c8889c248cfe1cac50d2cda3b1471fef66fb93d4e877c8",
+      "placements": 1,
+      "blockers": 18,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.alien.x02-red-plateau-power.r4-ore-conveyor": {
+      "kind": "actual solid mining equipment",
+      "field": "boxes",
+      "source": "assets-source/world-v4/alien/x02-red-plateau-power/r4-ore-conveyor.support.json",
+      "sourceSha256": "3debf2aa5f20f7c02bda1af522a3996518609596286462f30ccc17ca438b0d30",
+      "placements": 1,
+      "blockers": 54,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.alien.x06-silent-crater-archive.r4-rim-instruments": {
+      "kind": "actual research instrument obstacles",
+      "field": "boxes",
+      "source": "assets-source/world-v4/alien/x06-silent-crater-archive/r4-rim-instruments.support.json",
+      "sourceSha256": "7faa0bf1f2469ffe0e3ca5e9162733ad1aca95e89aad872956961cc16286e7f8",
+      "placements": 1,
+      "blockers": 8,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.sky.civic-r3.r5-func-nursery": {
+      "kind": "solid furnishing on existing terrain",
+      "field": "boxes",
+      "source": "assets-source/world-v4/sky/civic-r3/r5-func-nursery.support.json",
+      "sourceSha256": "4db52fd769fe507e19ca5c73d24d8cb0a810cb85307cd17632b994ac6c1c06d2",
+      "placements": 2,
+      "blockers": 34,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.sky.civic-r3.r5-func-yard": {
+      "kind": "solid furnishing on existing terrain",
+      "field": "boxes",
+      "source": "assets-source/world-v4/sky/civic-r3/r5-func-yard.support.json",
+      "sourceSha256": "adb2479859a2b55097585806d14ac421d25613d867d00889d7e35a6ddb9ef592",
+      "placements": 2,
+      "blockers": 58,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.alien.x05-silent-rift-antenna.shelter": {
+      "kind": "actual obstacle boxes and mesh-reference",
+      "field": "obstacles",
+      "source": "assets-source/world-v4/alien/x05-silent-rift-antenna/shelter.support.json",
+      "sourceSha256": "6ac52b95f83d2c309ec8553af5b87f1eb9379f51afd8a51b2041824330ee5aac",
+      "placements": 1,
+      "blockers": 10,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.alien.x04-garden-pillar-sanctuary.shelter": {
+      "kind": "actual obstacle boxes and mesh-reference",
+      "field": "obstacles",
+      "source": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/shelter.support.json",
+      "sourceSha256": "6ac52b95f83d2c309ec8553af5b87f1eb9379f51afd8a51b2041824330ee5aac",
+      "placements": 1,
+      "blockers": 10,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.alien.x06-silent-crater-archive.antenna": {
+      "kind": "actual obstacle boxes and mesh-reference",
+      "field": "obstacles",
+      "source": "assets-source/world-v4/alien/x06-silent-crater-archive/antenna.support.json",
+      "sourceSha256": "e4d0dabdc65f32cddf7611978fdd4309f467886427d93d9227ebfd06c32f6797",
+      "placements": 1,
+      "blockers": 8,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.sky.civic-r3.repair-hangar": {
+      "kind": "real roof walls fixtures on independent terrain",
+      "field": "boxes",
+      "source": "assets-source/world-v4/sky/civic-r3/repair-hangar.support.json",
+      "sourceSha256": "670c192e381e5c3946b48b73bc7d2719d82304ce936a86ccb5fe967a1eda4471",
+      "placements": 1,
+      "blockers": 42,
+      "sourceRotatedBoxes": 0
+    },
+    "uw.alien.x02-red-plateau-power.shelter": {
+      "kind": "actual obstacle boxes and mesh-reference",
+      "field": "obstacles",
+      "source": "assets-source/world-v4/alien/x02-red-plateau-power/shelter.support.json",
+      "sourceSha256": "6ac52b95f83d2c309ec8553af5b87f1eb9379f51afd8a51b2041824330ee5aac",
+      "placements": 1,
+      "blockers": 10,
+      "sourceRotatedBoxes": 0
+    }
+  },
+  "scope": "actual authored obstacle records only; public parser, exact box footprint comparison, SupportIndex and S-only leases. Source-declared boxes remain as authored; no replacement of referenced meshes, roof/precise hull or dynamic authority. No production mount."
+}

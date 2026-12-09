@@ -1,8 +1,17 @@
 import { createReadStream } from 'node:fs';
-import { mkdir, stat, realpath } from 'node:fs/promises';
+import { mkdir, stat, realpath, readFile } from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createDP01ClosedPreparation } from '../src/server/d-p01-closed-preparation.mjs';
+import { createDP02ClosedPreparation } from '../src/server/d-p02-closed-preparation.mjs';
+import { createDP02ExactMeshPreparation } from '../src/server/d-p02-exact-mesh-preparation.mjs';
+import { exactPinnedJson,createCP01PinnedJson,createCFullPinnedJson,createOriginalPolicyPinnedJson } from '../src/server/c-p01-pinned-json.mjs';
+import { createCJoinedPinnedJson } from '../src/server/c-joined-pinned-json.mjs';
+import { createLegacyBudgetPreparation } from '../src/server/d-legacy-budget-preparation.mjs';
+import { loadFullDoorCatalogue } from '../src/server/c-full-door-catalogue.js';
 import { startPresence } from '../src/presence/start.js';
+import { staticCacheControl } from '../src/server/static-cache-policy.js';
 import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
 
 /** J-A02 local entry: the ORIGINAL formal Node Presence service (same
@@ -20,14 +29,77 @@ const assetRoot = suppliedAssets ? await realpath(suppliedAssets) : resolve(root
 const ledger = process.env.PRESENCE_GUEST_LEDGER_DIR;
 if (!ledger) throw Error('PRESENCE_GUEST_LEDGER_DIR must point at an isolated guest ledger directory.');
 await mkdir(ledger, { recursive: true });
+// Explicit isolated candidate asset intake, not a player-entry grant.
+// Only this local entry exposes the D source sidecars (the exact frozen list).
+const prepareEnabled = process.env.UW4_CANDIDATE_PREPARE === 'on';
+const preparationOnly = process.env.UW4_PREPARATION_ONLY === 'on';
+if (preparationOnly && !prepareEnabled) throw Error('Preparation-only requires explicit candidate intake.');
+const projectRoot = await realpath(fileURLToPath(new URL('../', import.meta.url)));
+// The original two town activities are now part of the ordinary candidate.
+// Closed preparation still cannot consume these original-authority assets.
+const legacyFinalEnabled=!preparationOnly||process.env.UW4_CANDIDATE_LEGACY_FINAL==='on';
+const officeEnabled=legacyFinalEnabled||process.env.UW4_CANDIDATE_OFFICE==='on';
+const mirrorFiles=new Map<string,{bytes:Buffer;mime:string}>();
+if(legacyFinalEnabled){
+ if(preparationOnly)throw Error('Mirror runtime requires original authority');
+ const pins=[
+  ['uw.mirror-lake.mirror-lake-core.sculpture-island.01',22004,'f8c3460f56e2cfd0e090896c45e095054b41cd6f23d44eb2205348fa0dc48e37','c-mirror-lake-frame-r2',17111,'ac84bc18243522d2ee18338a4d073fd5659403ae18df6ece396ff667b20fb3ca'],
+  ['uw.mirror-lake.ice-palace.forecourt.01',27232,'8791904ee328b94e4fb21d3f64626ba4b0c47a765fc656e3e0af6374dc09d08d','c-ice-palace-forecourt-r2',5531,'a207ccfd1b3b31d2bde46eb968417a571101c7bffc5608406e53d1a9c680bbb6'],
+  ['uw.mirror-lake.ice-palace.ice-slide.01',9260,'640a2647dc8391c2c21d1702fe231c623ffc2197fbeda68560d4ea61c522c1de','c-ice-palace-slide-r2',4726,'b38bee5fa48d709ef28e30d303fb326c2e70c1e720cb63c0852cfa1e2e2431fc']
+ ] as const;
+ for(const [id,vBytes,vSha,sId,sBytes,sSha] of pins)for(const [uri,name,size,sha,mime] of [
+  ['glb/'+id+'.glb',id+'.glb',vBytes,vSha,'model/gltf-binary'],
+  ['runtime/'+sId+'.collision.json',sId+'.collision.json',sBytes,sSha,'application/json']
+ ] as const){
+  const file=await realpath(resolve(assetRoot,uri));if(!file.startsWith(assetRoot+sep))throw Error('mirror source outside asset root');
+  const raw=await readFile(file),bytes=mime==='application/json'?Buffer.from(raw.toString('utf8').replace(/\r\n/g,'\n')):raw;
+  if(bytes.length!==size||createHash('sha256').update(bytes).digest('hex')!==sha)throw Error('mirror source pin mismatch '+id);
+  mirrorFiles.set('/models/world-v4/legacy/original-mirror-town-r2/'+name,{bytes,mime});
+ }
+}
+if(officeEnabled&&preparationOnly)throw Error('Office runtime requires original mounted authority');
+const modelsRoot = prepareEnabled||officeEnabled||!preparationOnly ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
+const officeFiles=new Map<string,{bytes:Buffer;mime:string}>();
+if(officeEnabled&&modelsRoot){
+ const prefix='/models/world-v4/legacy/original-town-office-r1/';
+ for(const [name,size,sha,mime] of [
+  ['envelope.json',4572,'8ae1410df10aaf702170f2c5cd85df544aab44532213995ab4075e3adbf7fbc9','application/json'],
+  ['registry.json',1660,'5e264e626b281ec530077a76991d9a97440146fc3b410d7f5d6963398cc73735','application/json'],
+  ['office.collision.json',9512,'c2973e0416e04171ed952de8f4ebde6fcaaaf3d01a1ddd5135c4865756fe306f','application/json'],
+  ['office.glb',124900,'7ce64ff026564ec672595bf1b4f9e87114d1489ea7ecab99b8046e7f3ec7c37d','model/gltf-binary'],
+ ] as const){
+  const uri=prefix+name,file=await realpath(resolve(modelsRoot,uri.slice('/models/'.length)));
+  if(!file.startsWith(modelsRoot+sep))throw Error('office source outside model root');
+  const raw=await readFile(file),bytes=mime==='application/json'?exactPinnedJson(raw,sha,size):raw;
+  if(bytes.length!==size||createHash('sha256').update(bytes).digest('hex')!==sha)throw Error('office source pin mismatch '+name);
+  officeFiles.set(uri,{bytes,mime});
+ }
+}
+const dP01 = prepareEnabled ? createDP01ClosedPreparation(projectRoot) : undefined;
+const dP02 = prepareEnabled ? createDP02ClosedPreparation(projectRoot) : undefined;
+const exactStationEnabled=process.env.UW4_CANDIDATE_STATION_EXACT==='on';
+if(exactStationEnabled&&(!prepareEnabled||!preparationOnly))throw Error('Exact station selection requires isolated preparation-only mode');
+const dP02Exact=exactStationEnabled?createDP02ExactMeshPreparation(projectRoot,ledger):undefined;
+const cP01Json = prepareEnabled&&modelsRoot ? createCP01PinnedJson(modelsRoot,true) : undefined;
+const originalPolicyJson = prepareEnabled ? createOriginalPolicyPinnedJson(assetRoot) : undefined;
+const cJoinedEnabled = process.env.UW4_CANDIDATE_JOINED==='on';
+if(cJoinedEnabled&&(!modelsRoot||!preparationOnly))throw Error('Joined aperture resources require explicit isolated preparation-only mode');
+const joinedTown=cJoinedEnabled?createLegacyBudgetPreparation(projectRoot,ledger):undefined;
+const cFullJson = modelsRoot&&(process.env.UW4_CANDIDATE_FULL==='on'||cJoinedEnabled) ? (cJoinedEnabled?createCJoinedPinnedJson(modelsRoot):createCFullPinnedJson(modelsRoot)) : undefined;
+// Verify the fixed dynamic leaf identities and their continuous occupancy
+// envelopes before exposing the full closed selection. Still no action grant.
+if(cFullJson)console.log('C full closed door catalogue: '+loadFullDoorCatalogue(cFullJson).size+' pinned swept occupancy envelopes (authority none)');
 
 const media: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg',
+  '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.gltf': 'model/gltf+json', '.wasm': 'application/wasm', '.mp3': 'audio/mpeg',
   '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.b64': 'text/plain; charset=utf-8',
 };
 const server = await startPresence((req, res) => {
+  // Error/denied routes and health/HTML must never be cached as a shell
+  // or as a missing asset across a candidate upgrade. Success overrides below.
+  res.setHeader('cache-control','no-store');
   if (!['GET', 'HEAD'].includes(req.method ?? '')) { res.writeHead(405).end(); return; }
   let pathname: string;
   try { pathname = decodeURIComponent(new URL(req.url ?? '/', 'http://127.0.0.1').pathname); } catch { res.writeHead(400).end(); return; }
@@ -36,25 +108,55 @@ const server = await startPresence((req, res) => {
     res.end(req.method === 'HEAD' ? undefined : 'v4-slice ja02 ' + process.env.JA02_TAG);
     return;
   }
+  if (pathname === '/__uw4/prepare/d-p01-sky' && dP01) {
+    res.writeHead(200, {'content-type':'application/json', 'cache-control':'no-store', 'content-length':dP01.bytes.length});
+    res.end(req.method === 'HEAD' ? undefined : dP01.bytes);
+    return;
+  }
+  if (pathname === '/__uw4/prepare/d-p02-station' && dP02) {
+    res.writeHead(200, {'content-type':'application/json','cache-control':'no-store','content-length':dP02.bytes.length});
+    res.end(req.method === 'HEAD' ? undefined : dP02.bytes);return;
+  }
+  const canonical = (pathname==='/__uw4/prepare/d-p02-station-exact'?dP02Exact?.bytes:dP02Exact?.sourceBytes.get(pathname))??(pathname==='/__uw4/prepare/legacy-town-budget'?joinedTown?.bytes:joinedTown?.sourceBytes.get(pathname))??originalPolicyJson?.get(pathname)??cFullJson?.get(pathname)??cP01Json?.get(pathname);
+  if (canonical) {
+    res.writeHead(200, {'content-type':'application/json', 'cache-control':'no-store', 'content-length':canonical.length});
+    res.end(req.method === 'HEAD' ? undefined : canonical);
+    return;
+  }
+  const townOriginal=mirrorFiles.get(pathname)??officeFiles.get(pathname);
+  if(townOriginal){res.writeHead(200,{'content-type':townOriginal.mime,'content-length':townOriginal.bytes.length,'cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:townOriginal.bytes);return;}
   const isLegacyAsset = pathname.startsWith('/vertical-slice/');
-  const routeRoot = isLegacyAsset ? assetRoot : root;
-  const routePath = isLegacyAsset ? pathname.slice('/vertical-slice/'.length) : pathname === '/' ? 'v4-slice.html' : pathname.slice(1);
-  const path = resolve(routeRoot, routePath);
+  const isModel = pathname.startsWith('/models/');
+  const isDP01Source = pathname.startsWith('/d-p01-source/');
+  const isDP02Source = pathname.startsWith('/d-p02-source/');
+  const source = dP01?.sourceFiles.get(pathname) ?? dP02?.sourceFiles.get(pathname);
+  // Only reviewed mountain assets are available on the isolated ordinary entry.
+  // This static allowlist is separate from animation, collision and original Node authority.
+  const mountainAsset=!preparationOnly&&(pathname==='/models/world-v4/legacy/original-front-cabin-r1/cabin.glb'||pathname==='/models/world-v4/legacy/original-front-fixed-frame-r1/frame.glb'||pathname==='/models/world-v4/legacy/original-rear-gate-frame-r1/gate.glb'||pathname==='/models/world-v4/legacy/original-upper-cabins-r1/cabin-0.glb'||pathname==='/models/world-v4/legacy/original-upper-cabins-r1/cabin-1.glb'||/^\/models\/world-v4\/legacy\/(?:original-front-ridge-(?:r1|connector-r2)|original-rear-(?:ground-r1|entry-northwall-r1|northwall-r2))\/[a-z0-9.-]+\.(?:json|bin|glb|png)$/.test(pathname));
+  if ((isModel && (!modelsRoot||!prepareEnabled&&!mountainAsset)) || ((isDP01Source || isDP02Source) && !source)) { res.writeHead(404).end(); return; }
+  const routeRoot = isDP01Source || isDP02Source ? projectRoot : isModel ? modelsRoot! : isLegacyAsset ? assetRoot : root;
+  const routePath = isModel ? pathname.slice('/models/'.length) : isLegacyAsset ? pathname.slice('/vertical-slice/'.length) : pathname === '/' ? 'v4-slice.html' : pathname.slice(1);
+  const path = source ?? resolve(routeRoot, routePath);
   if (!path.startsWith(routeRoot + sep)) { res.writeHead(404).end(); return; }
   void realpath(path).then(async file => {
     if (!file.startsWith(routeRoot + sep)) throw Error('outside static root');
     const info = await stat(file);
     if (!info.isFile()) throw Error('not a file');
-    res.writeHead(200, { 'content-type': media[extname(file)] ?? 'application/octet-stream', 'content-length': info.size });
+    // Shared cache policy: HTML never pins an old shell; only content-hashed
+    // build output is immutable. V/S mutable paths revalidate.
+    res.writeHead(200, { 'content-type': media[extname(file)] ?? 'application/octet-stream', 'content-length': info.size,
+      'cache-control':staticCacheControl(pathname) });
     if (req.method === 'HEAD') res.end();
     else createReadStream(file).on('error', () => res.destroy()).pipe(res);
   }).catch(() => { if (!res.headersSent) res.writeHead(404).end(); else res.destroy(); });
 }, undefined, {
   wakeFrontOnStart: process.env.PRESENCE_WAKE_FRONT_ON_START === 'on',
-  createCablePolicy: async context => {
-    const mounted = await createGoalBMountedPolicy(context);
+  // No grants or mounted policy in the explicit closed-resource diagnostic.
+  // Normal local candidate always reuses the original mounted policy.
+  ...(preparationOnly ? {} : {createCablePolicy: async (context: Parameters<typeof createGoalBMountedPolicy>[0]) => {
+    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true});
     console.log('Mounted cable geometry certification:', JSON.stringify(mounted.certification));
     return mounted;
-  },
+  }}),
 });
 console.log(`J-A02 isolated formal presence: http://127.0.0.1:${(server.address() as import('node:net').AddressInfo).port}/`);

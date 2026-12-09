@@ -1,0 +1,196 @@
+{
+  "schema": "uw.d18.facility-ring-controller.v2",
+  "sourceD": "8e20762a26b0bb46809676f8b339db8ed4bde82a",
+  "geometry": {
+    "site": "candidate-x06",
+    "status": "PASS_GEOMETRY",
+    "route": "offline-conservative-a-star",
+    "waypointsEN": [
+      [
+        392,
+        382.95
+      ],
+      [
+        392,
+        378
+      ],
+      [
+        404,
+        364
+      ],
+      [
+        509.99979273389965,
+        256.00869155674064
+      ]
+    ],
+    "lengthM": 174.71020032643358,
+    "originalFacilityExteriorAnchorEN": [
+      392,
+      382.95
+    ],
+    "ringStartENH": [
+      509.99979273389965,
+      256.00869155674064,
+      25.91830632194373
+    ],
+    "startFootENH": [
+      392,
+      382.95,
+      25.068000003695488
+    ],
+    "endFootENH": [
+      509.99979273389965,
+      256.00869155674064,
+      25.94262543439189
+    ],
+    "supportSamples": 15750,
+    "headChecks": 15750,
+    "sweepChecks": 94446,
+    "maxStepM": 0.06800000369548798,
+    "maxFootprintReliefM": 0.1780968687907567,
+    "maxChartTriangleSlopeDegrees": 20.560503891249137,
+    "nearActualMeshes": 10,
+    "allAuthoredMeshes": 150,
+    "nonTerrainMeshes": 86,
+    "resourceCount": 113,
+    "resourceHashesDigest": "94e498890e78e4ccea0b3068b1643e4a037a5a8a1c9816406db085b8d706c754",
+    "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+    "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e",
+    "sourceIndexSha256": "7b2fa167adcc0608d93546f88c642ac1e554441bc828a8ff476b4613c19b180a",
+    "gridSha256": "e417222c8bf1c2b224741e514fb31968ddbedaff0220a93a758631d1aa6403c5",
+    "expandedGridNodes": 246,
+    "edgeChecks": 1248,
+    "edgeRejects": 11,
+    "rawGridWaypoints": 62,
+    "candidateOnly": true,
+    "mountAllowed": false,
+    "scope": "independent source GLB geometry only; real controller and formal host require separate tests"
+  },
+  "controller": {
+    "site": "candidate-x06",
+    "sitePackage": "alien/x06-silent-crater-archive",
+    "AB": "b70200cb6d65540d70b9381c9a07fc1f5405dd3b",
+    "sourceHashes": {
+      "src/client/engine/physics/support.ts": "ee6d8501056832a5a82e75297a47f7c96eeafe4dfc2b33cbf07acdf7b8a87c48",
+      "src/client/engine/player/walk-sim.ts": "38affe1c1c85dfb05100be94224e3547b02dbbc369586c310d04240e383fddc7",
+      "tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index.ts": "436240f724ee51e81fec03c4661c665adc79b0d187e7db9d42f2c4ba748e55b3"
+    },
+    "frames": 4386,
+    "travelM": 1384.47470564866,
+    "legs": [
+      {
+        "name": "facility-exterior-to-ring",
+        "frames": 468,
+        "pose": {
+          "east": 509.99979273389965,
+          "north": 256.00869155674064,
+          "height": 25.940689334663432,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      {
+        "name": "ring-to-native",
+        "frames": 1725,
+        "pose": {
+          "east": 1027.5269452113778,
+          "north": 256.0122751718248,
+          "height": 35.28018893490645,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      {
+        "name": "native-to-ring",
+        "frames": 1725,
+        "pose": {
+          "east": 509.9997927338954,
+          "north": 256.00869155669983,
+          "height": 25.94068933396491,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      },
+      {
+        "name": "ring-to-facility-exterior",
+        "frames": 468,
+        "pose": {
+          "east": 392,
+          "north": 382.95,
+          "height": 25.068,
+          "yaw": 0,
+          "pitch": 0,
+          "grounded": true
+        }
+      }
+    ],
+    "owners": [
+      "chart",
+      "transition",
+      "native"
+    ],
+    "queries": 21941,
+    "misses": 10,
+    "positiveRouteMisses": 0,
+    "deniedQueries": 10,
+    "maxHorizontalErrorM": 9.998582314345007e-7,
+    "maxTerrainSlopeDegrees": 20.556944928203503,
+    "maxVerticalStepM": 0.11298965165229902,
+    "ringJoinErrorM": 0.001936099728457208,
+    "heightRangeM": [
+      22.65649459068814,
+      35.28018893490645
+    ],
+    "poseTraceSha256": "5403dd5a260cfd609ccef95562d69a9f7589300fa3279a9b3b280e790d28bb18",
+    "leaseWithdrawalDenied": true,
+    "wrongDomainDenied": true,
+    "zeroResidual": true,
+    "candidateOnly": true,
+    "mountAllowed": false,
+    "scope": "actual AB LocalWalkSim plus one C17 selected provider, source-certified exterior and ring route, no live body collider registration or host"
+  },
+  "selectedProvider": {
+    "C": "c8531bf1c1537cbef12c19dbd521e3327c1fca2d",
+    "D": "262cf899895266e726eea5d9a34136a9751b0cae",
+    "site": "candidate-x06",
+    "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+    "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e",
+    "lockSha256": "b5ddb1310936d6111265ed0f07f6e565ed1ddba6ba62499578dcb4e183e349d7",
+    "nativeMeshes": 191,
+    "padENH": [
+      64.00000000000242,
+      64.0000000000062,
+      25.000000000079268
+    ],
+    "padFacilityOffsetM": 0.06999999992073214,
+    "groundENH": [
+      64.00000000002754,
+      63.99999999999696,
+      25.000000000067843
+    ],
+    "maxGroundErrorM": 6.784262041037437e-11,
+    "routeKinds": [
+      "chart",
+      "transition",
+      "native"
+    ],
+    "segmentCount": 345,
+    "segmentSamples": 2415,
+    "maxStepM": 0.014762180222186602,
+    "maxSlopeDegrees": 7.091321938094383,
+    "revision": 3,
+    "rollbackRevision": 4,
+    "staleAndUnreadyDenied": true,
+    "oldSiteFallbackDenied": true,
+    "terrainOnly": true,
+    "hostLeaseFixture": true,
+    "candidateOnly": true,
+    "mountAllowed": false
+  },
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "liveHost": false
+}

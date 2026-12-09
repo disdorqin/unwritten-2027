@@ -1,0 +1,813 @@
+{
+  "id": "x04",
+  "candidateName": "garden-pillar-sanctuary",
+  "extentEN": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "heightRange": [
+    19.716100692749023,
+    56.2234992980957
+  ],
+  "seed": 43004,
+  "oldDomainsProtected": [
+    "alien-garden-dome",
+    "alien-garden-isles"
+  ],
+  "registry": "unregistered candidate; do not replace old six",
+  "heightGrid": {
+    "file": "height-grid.npy",
+    "sha256": "0f81f97b4b757a3a1f247b5901b99ae77d00ab8dc343f64a33cc8f41cb0e35b1",
+    "shape": [
+      257,
+      257
+    ],
+    "spacingMetres": 2,
+    "cacheKey": "0de4cc7311c89654c1e3fd4b4faf7402d5ff83a08fb7636f97620b1e559725fb",
+    "source": "D-authored deterministic provisional offline terrain; no upstream code reused"
+  },
+  "landingCandidateENH": [
+    64,
+    64,
+    28.07
+  ],
+  "returnCandidateENH": [
+    64,
+    64,
+    28.07
+  ],
+  "pois": [
+    {
+      "id": "rock-garden",
+      "kind": "shelter",
+      "positionENH": [
+        166,
+        170,
+        28
+      ],
+      "activityApproach": [
+        166,
+        170,
+        28
+      ]
+    },
+    {
+      "id": "ancient-conservatory",
+      "kind": "actual legacy conservatory geometry",
+      "positionENH": [
+        340,
+        270,
+        28
+      ],
+      "interiorRoute": [
+        [
+          340,
+          252,
+          28
+        ],
+        [
+          340,
+          270,
+          28
+        ],
+        [
+          340,
+          288,
+          28
+        ]
+      ]
+    },
+    {
+      "id": "habitat",
+      "kind": "complete-source-facility",
+      "positionENH": [
+        390,
+        386,
+        28
+      ],
+      "interiorRoute": [
+        [
+          390.0,
+          382.95,
+          28
+        ],
+        [
+          390.0,
+          393.6,
+          28
+        ]
+      ],
+      "donorProof": "space/tls-v1/interiors-v1/route-report.json",
+      "openLeafPoses": {
+        "facility-15-entry-leaf": {
+          "position": [
+            388.8,
+            384.0,
+            28.0
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "r4-raised-island",
+      "instanceId": "r5-glide-island",
+      "kind": "elevated floating garden terrace",
+      "positionENH": [
+        270,
+        286,
+        48
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "outdoor-0",
+      "pointsENH": [
+        [
+          64,
+          64,
+          28
+        ],
+        [
+          64,
+          170,
+          28
+        ],
+        [
+          166,
+          170,
+          28
+        ],
+        [
+          340,
+          170,
+          28
+        ],
+        [
+          340,
+          252,
+          28
+        ],
+        [
+          340,
+          270,
+          28
+        ],
+        [
+          340,
+          288,
+          28
+        ],
+        [
+          340,
+          345,
+          28
+        ],
+        [
+          390,
+          345,
+          28
+        ],
+        [
+          390,
+          382.95,
+          28
+        ]
+      ],
+      "return": "same physical path"
+    },
+    {
+      "id": "facility-interior",
+      "pointsENH": [
+        [
+          390.0,
+          382.95,
+          28
+        ],
+        [
+          390.0,
+          393.6,
+          28
+        ]
+      ],
+      "return": "reverse through same actual leaf"
+    },
+    {
+      "id": "r4-island-foot-return",
+      "pointsENH": [
+        [
+          270,
+          170,
+          28.0
+        ],
+        [
+          270,
+          172,
+          28.363636363636363
+        ],
+        [
+          270,
+          174,
+          28.727272727272727
+        ],
+        [
+          270,
+          176,
+          29.09090909090909
+        ],
+        [
+          270,
+          178,
+          29.454545454545453
+        ],
+        [
+          270,
+          180,
+          29.818181818181817
+        ],
+        [
+          270,
+          182,
+          30.18181818181818
+        ],
+        [
+          270,
+          184,
+          30.545454545454547
+        ],
+        [
+          270,
+          186,
+          30.90909090909091
+        ],
+        [
+          270,
+          188,
+          31.272727272727273
+        ],
+        [
+          270,
+          190,
+          31.636363636363637
+        ],
+        [
+          270,
+          192,
+          32.0
+        ],
+        [
+          270,
+          194,
+          32.36363636363636
+        ],
+        [
+          270,
+          196,
+          32.72727272727273
+        ],
+        [
+          270,
+          198,
+          33.09090909090909
+        ],
+        [
+          270,
+          200,
+          33.45454545454545
+        ],
+        [
+          270,
+          202,
+          33.81818181818182
+        ],
+        [
+          270,
+          204,
+          34.18181818181818
+        ],
+        [
+          270,
+          206,
+          34.54545454545455
+        ],
+        [
+          270,
+          208,
+          34.90909090909091
+        ],
+        [
+          270,
+          210,
+          35.27272727272727
+        ],
+        [
+          270,
+          212,
+          35.63636363636364
+        ],
+        [
+          270,
+          214,
+          36.0
+        ],
+        [
+          270,
+          216,
+          36.36363636363636
+        ],
+        [
+          270,
+          218,
+          36.72727272727273
+        ],
+        [
+          270,
+          220,
+          37.09090909090909
+        ],
+        [
+          270,
+          222,
+          37.45454545454545
+        ],
+        [
+          270,
+          224,
+          37.81818181818182
+        ],
+        [
+          270,
+          226,
+          38.18181818181818
+        ],
+        [
+          270,
+          228,
+          38.54545454545455
+        ],
+        [
+          270,
+          230,
+          38.90909090909091
+        ],
+        [
+          270,
+          232,
+          39.27272727272727
+        ],
+        [
+          270,
+          234,
+          39.63636363636364
+        ],
+        [
+          270,
+          236,
+          40.0
+        ],
+        [
+          270,
+          238,
+          40.36363636363636
+        ],
+        [
+          270,
+          240,
+          40.72727272727273
+        ],
+        [
+          270,
+          242,
+          41.09090909090909
+        ],
+        [
+          270,
+          244,
+          41.45454545454545
+        ],
+        [
+          270,
+          246,
+          41.81818181818182
+        ],
+        [
+          270,
+          248,
+          42.18181818181818
+        ],
+        [
+          270,
+          250,
+          42.54545454545455
+        ],
+        [
+          270,
+          252,
+          42.90909090909091
+        ],
+        [
+          270,
+          254,
+          43.27272727272727
+        ],
+        [
+          270,
+          256,
+          43.63636363636364
+        ],
+        [
+          270,
+          258,
+          44.0
+        ],
+        [
+          270,
+          260,
+          44.36363636363636
+        ],
+        [
+          270,
+          262,
+          44.72727272727273
+        ],
+        [
+          270,
+          264,
+          45.09090909090909
+        ],
+        [
+          270,
+          266,
+          45.45454545454545
+        ],
+        [
+          270,
+          268,
+          45.81818181818181
+        ],
+        [
+          270,
+          270,
+          46.18181818181819
+        ],
+        [
+          270,
+          272,
+          46.54545454545455
+        ],
+        [
+          270,
+          274,
+          46.90909090909091
+        ],
+        [
+          270,
+          276,
+          47.27272727272727
+        ],
+        [
+          270,
+          278,
+          47.63636363636364
+        ],
+        [
+          270,
+          280,
+          48.0
+        ],
+        [
+          270,
+          286,
+          48
+        ]
+      ],
+      "return": "reverse same full physical 110m ramp"
+    },
+    {
+      "id": "r5-glide-staging",
+      "pointsENH": [
+        [
+          270,
+          286,
+          48
+        ],
+        [
+          270,
+          283,
+          48
+        ],
+        [
+          275,
+          283,
+          48
+        ],
+        [
+          275,
+          280.4,
+          48
+        ]
+      ],
+      "return": "same ramp; geometry only; gate closed in production candidate"
+    },
+    {
+      "id": "r5-glide-touchdown-return",
+      "pointsENH": [
+        [
+          275,
+          168.4162499999963,
+          28
+        ],
+        [
+          265,
+          168.4162499999963,
+          28
+        ],
+        [
+          265,
+          170,
+          28
+        ],
+        [
+          166,
+          170,
+          28
+        ]
+      ],
+      "return": "same road, avoids ramp foot; no air travel permission"
+    }
+  ],
+  "openLeafPoses": {
+    "facility-15-entry-leaf": {
+      "position": [
+        388.8,
+        384.0,
+        28.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "r5-glide-left": {
+      "position": [
+        273.3,
+        280.15,
+        48
+      ],
+      "rotation": [
+        0,
+        0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "r5-glide-right": {
+      "position": [
+        276.7,
+        280.15,
+        48
+      ],
+      "rotation": [
+        0,
+        0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "artRockInstances": 30,
+  "artTreeInstances": 10,
+  "nearFarPolicy": "near 2m indexed grid; far 8m interior plus exact full near borders; independent same-grid support",
+  "buildSeconds": 3.894,
+  "permission": "no flight, battle, entry or reward registration",
+  "schemaVersion": 1,
+  "domainId": "candidate-x04",
+  "chunks": [
+    "x04-garden-pillar-sanctuary-0-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-0-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-0-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-0-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-0-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-0-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-0-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-0-7-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-1-7-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-2-7-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-3-7-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-4-7-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-5-7-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-6-7-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-0-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-1-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-2-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-3-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-4-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-5-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-6-0.chunk.json",
+    "x04-garden-pillar-sanctuary-7-7-0.chunk.json"
+  ],
+  "instanceCount": 137,
+  "uniqueAssets": 97,
+  "assetStats": "asset-stats.json",
+  "state": "offline candidate; no network/domain registration or runtime permission",
+  "r4GlideCandidate": {
+    "stagingENH": [
+      275,
+      280.4,
+      48
+    ],
+    "edgeENH": [
+      275,
+      280,
+      48
+    ],
+    "headingRadians": 3.141592653589793,
+    "landingSurveyENH": [
+      275,
+      168.4162499999963,
+      28
+    ],
+    "minimumDrop": 20,
+    "guardClosed": true,
+    "defaultGatePoses": {
+      "r5-glide-left": {
+        "position": [
+          273.3,
+          280.15,
+          48.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "r5-glide-right": {
+        "position": [
+          276.7,
+          280.15,
+          48.0
+        ],
+        "rotation": [
+          0,
+          1.0,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "testOpenGatePoses": {
+      "r5-glide-left": {
+        "position": [
+          273.3,
+          280.15,
+          48
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "r5-glide-right": {
+        "position": [
+          276.7,
+          280.15,
+          48
+        ],
+        "rotation": [
+          0,
+          0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "status": "new physical gated lane; only offline flight witness, no domain or launch authority",
+    "retiredAsset": "uw.alien.x04-garden-pillar-sanctuary.r4-raised-island",
+    "flightEvidence": "assets-source/world-v4/alien/x04-garden-pillar-sanctuary/r5-glide-integrator.json",
+    "farLandingBand": {
+      "tiles": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "localNMetres": [
+        36,
+        46
+      ],
+      "spacingMetres": 2,
+      "sameOriginalHeightGrid": true
+    }
+  },
+  "r5Theme": {
+    "motif": "garden",
+    "sharedAssetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+    "instanceCount": 3,
+    "oldTerrainHash": "0f81f97b4b757a3a1f247b5901b99ae77d00ab8dc343f64a33cc8f41cb0e35b1",
+    "role": "actual place-specific near detail; no new landing or activity permission"
+  }
+}

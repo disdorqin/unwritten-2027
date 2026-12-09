@@ -1,0 +1,39 @@
+{
+  "primitivesBefore": 22,
+  "primitivesAfter": 4,
+  "triangles": 2724,
+  "bytes": 344456,
+  "sha256": "3c836777d9aa5a17443ef39b7530c86bda87f1660e5dc31dec95e5ba0a45f53b",
+  "boundsRender": [
+    [
+      -0.23250000178813934,
+      -0.6800000071525574,
+      -48.0
+    ],
+    [
+      0.44999998807907104,
+      6.800000190734863,
+      0.0
+    ]
+  ],
+  "scene": "r3-mine-warehouse-0-1-extended",
+  "region": "wall-W",
+  "dependencyHash": "4059bd7630131dc66e79278dcce83ee3c718b7a99e3402336c45820eddafdc18",
+  "uri": "/models/world-v4/underground/scale-hlod/r3-mine-warehouse-0-1-extended/wall-W.glb",
+  "replaces": [
+    "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.shell.wall-W.i00",
+    "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.046",
+    "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.047",
+    "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.048",
+    "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.049",
+    "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.050",
+    "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.051",
+    "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.052",
+    "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.053",
+    "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.054",
+    "uw.c.native-fusion.r3-mine-warehouse-0-1-extended.native.055"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

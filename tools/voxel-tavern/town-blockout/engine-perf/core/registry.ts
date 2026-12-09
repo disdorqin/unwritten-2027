@@ -7,6 +7,7 @@ export class ChunkRegistry{
   if(old&&old.revision===c.revision)throw Error('Duplicate chunk revision: '+id);
   this.chunks.set(id,Object.freeze({...c}));return old;
  }
+ has(owner:string,id:string){return this.chunks.has(JSON.stringify([owner,id]));}
  remove(owner:string,id:string){return this.chunks.delete(JSON.stringify([owner,id]));}
  list():readonly ChunkDescriptor[]{return Array.from(this.chunks.values());}
 }

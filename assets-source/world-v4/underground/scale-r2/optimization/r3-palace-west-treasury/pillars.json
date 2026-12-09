@@ -1,0 +1,32 @@
+{
+  "primitivesBefore": 12,
+  "primitivesAfter": 3,
+  "triangles": 1104,
+  "bytes": 171504,
+  "sha256": "da3f5f3f8d86097113f86d527076da936408ad4894964566e5cbb30613904d75",
+  "boundsRender": [
+    [
+      9.447999954223633,
+      0.0,
+      -38.551998138427734
+    ],
+    [
+      38.551998138427734,
+      8.5,
+      -9.447999954223633
+    ]
+  ],
+  "scene": "r3-palace-west-treasury",
+  "region": "pillars",
+  "dependencyHash": "575d1c75cce30a89f25f549a6e9edc5f55c46ced0ff1d6a48d6497813bded5cb",
+  "uri": "/models/world-v4/underground/scale-hlod/r3-palace-west-treasury/pillars.glb",
+  "replaces": [
+    "uw.c.native-fusion.r3-palace-west-treasury.native.000",
+    "uw.c.native-fusion.r3-palace-west-treasury.native.001",
+    "uw.c.native-fusion.r3-palace-west-treasury.native.002",
+    "uw.c.native-fusion.r3-palace-west-treasury.native.003"
+  ],
+  "candidateOnly": true,
+  "scope": "structural static batch only; no collision/state",
+  "collision": "independent sidecars unchanged"
+}

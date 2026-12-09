@@ -1,0 +1,361 @@
+{
+  "id": "x03",
+  "candidateName": "garden-lakeside-ecology",
+  "extentEN": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "heightRange": [
+    0.5242000222206116,
+    24.499500274658203
+  ],
+  "seed": 43003,
+  "oldDomainsProtected": [
+    "alien-garden-dome",
+    "alien-garden-isles"
+  ],
+  "registry": "unregistered candidate; do not replace old six",
+  "heightGrid": {
+    "file": "height-grid.npy",
+    "sha256": "b48d1e81a098adf4d1ac73738c2007a3fc55ec300ce7405db046b44b085764be",
+    "shape": [
+      257,
+      257
+    ],
+    "spacingMetres": 2,
+    "cacheKey": "6b3501a0c5b08ee19a69acdd6ad570b35997e362b88c39c866971331bc9a6c08",
+    "source": "D-authored deterministic provisional offline terrain; no upstream code reused"
+  },
+  "landingCandidateENH": [
+    64,
+    64,
+    21.07
+  ],
+  "returnCandidateENH": [
+    64,
+    64,
+    21.07
+  ],
+  "pois": [
+    {
+      "id": "conservatory",
+      "kind": "actual legacy conservatory geometry",
+      "positionENH": [
+        380,
+        320,
+        21
+      ],
+      "interiorRoute": [
+        [
+          380,
+          302,
+          21
+        ],
+        [
+          380,
+          320,
+          21
+        ],
+        [
+          380,
+          338,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "research-station",
+      "kind": "complete-source-facility",
+      "positionENH": [
+        406,
+        398,
+        21
+      ],
+      "interiorRoute": [
+        [
+          406.0,
+          394.95,
+          21
+        ],
+        [
+          406.0,
+          400.9,
+          21
+        ],
+        [
+          406.8,
+          401.7,
+          21
+        ],
+        [
+          406.8,
+          405.6,
+          21
+        ]
+      ],
+      "donorProof": "space/tls-v1/interiors-v1/route-report.json",
+      "openLeafPoses": {
+        "facility-14-entry-leaf": {
+          "position": [
+            404.8,
+            396.0,
+            21.0
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "id": "physical-crossing",
+      "kind": "bridge or guarded wetland boardwalk",
+      "positionENH": [
+        172.0,
+        250,
+        21
+      ],
+      "endpointsENH": [
+        [
+          140,
+          250,
+          21
+        ],
+        [
+          204,
+          250,
+          21
+        ]
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "outdoor-0",
+      "pointsENH": [
+        [
+          64,
+          64,
+          21
+        ],
+        [
+          64,
+          140,
+          21
+        ],
+        [
+          140,
+          140,
+          21
+        ],
+        [
+          380,
+          140,
+          21
+        ],
+        [
+          380,
+          302,
+          21
+        ],
+        [
+          380,
+          320,
+          21
+        ],
+        [
+          380,
+          338,
+          21
+        ],
+        [
+          380,
+          366,
+          21
+        ],
+        [
+          406,
+          366,
+          21
+        ],
+        [
+          406,
+          394.95,
+          21
+        ]
+      ],
+      "return": "same physical path"
+    },
+    {
+      "id": "outdoor-1",
+      "pointsENH": [
+        [
+          140,
+          140,
+          21
+        ],
+        [
+          132,
+          140,
+          21
+        ],
+        [
+          132,
+          250,
+          21
+        ],
+        [
+          140,
+          250,
+          21
+        ],
+        [
+          204,
+          250,
+          21
+        ]
+      ],
+      "return": "same physical path"
+    },
+    {
+      "id": "facility-interior",
+      "pointsENH": [
+        [
+          406.0,
+          394.95,
+          21
+        ],
+        [
+          406.0,
+          400.9,
+          21
+        ],
+        [
+          406.8,
+          401.7,
+          21
+        ],
+        [
+          406.8,
+          405.6,
+          21
+        ]
+      ],
+      "return": "reverse through same actual leaf"
+    }
+  ],
+  "openLeafPoses": {
+    "facility-14-entry-leaf": {
+      "position": [
+        404.8,
+        396.0,
+        21.0
+      ],
+      "rotation": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "artRockInstances": 22,
+  "artTreeInstances": 18,
+  "nearFarPolicy": "near 2m indexed grid; far 8m interior plus exact full near borders; independent same-grid support",
+  "buildSeconds": 3.239,
+  "permission": "no flight, battle, entry or reward registration",
+  "schemaVersion": 1,
+  "domainId": "candidate-x03",
+  "chunks": [
+    "x03-garden-lakeside-ecology-0-0-0.chunk.json",
+    "x03-garden-lakeside-ecology-0-1-0.chunk.json",
+    "x03-garden-lakeside-ecology-0-2-0.chunk.json",
+    "x03-garden-lakeside-ecology-0-3-0.chunk.json",
+    "x03-garden-lakeside-ecology-0-4-0.chunk.json",
+    "x03-garden-lakeside-ecology-0-5-0.chunk.json",
+    "x03-garden-lakeside-ecology-0-6-0.chunk.json",
+    "x03-garden-lakeside-ecology-0-7-0.chunk.json",
+    "x03-garden-lakeside-ecology-1-0-0.chunk.json",
+    "x03-garden-lakeside-ecology-1-1-0.chunk.json",
+    "x03-garden-lakeside-ecology-1-2-0.chunk.json",
+    "x03-garden-lakeside-ecology-1-3-0.chunk.json",
+    "x03-garden-lakeside-ecology-1-4-0.chunk.json",
+    "x03-garden-lakeside-ecology-1-5-0.chunk.json",
+    "x03-garden-lakeside-ecology-1-6-0.chunk.json",
+    "x03-garden-lakeside-ecology-1-7-0.chunk.json",
+    "x03-garden-lakeside-ecology-2-0-0.chunk.json",
+    "x03-garden-lakeside-ecology-2-1-0.chunk.json",
+    "x03-garden-lakeside-ecology-2-2-0.chunk.json",
+    "x03-garden-lakeside-ecology-2-3-0.chunk.json",
+    "x03-garden-lakeside-ecology-2-4-0.chunk.json",
+    "x03-garden-lakeside-ecology-2-5-0.chunk.json",
+    "x03-garden-lakeside-ecology-2-6-0.chunk.json",
+    "x03-garden-lakeside-ecology-2-7-0.chunk.json",
+    "x03-garden-lakeside-ecology-3-0-0.chunk.json",
+    "x03-garden-lakeside-ecology-3-1-0.chunk.json",
+    "x03-garden-lakeside-ecology-3-2-0.chunk.json",
+    "x03-garden-lakeside-ecology-3-3-0.chunk.json",
+    "x03-garden-lakeside-ecology-3-4-0.chunk.json",
+    "x03-garden-lakeside-ecology-3-5-0.chunk.json",
+    "x03-garden-lakeside-ecology-3-6-0.chunk.json",
+    "x03-garden-lakeside-ecology-3-7-0.chunk.json",
+    "x03-garden-lakeside-ecology-4-0-0.chunk.json",
+    "x03-garden-lakeside-ecology-4-1-0.chunk.json",
+    "x03-garden-lakeside-ecology-4-2-0.chunk.json",
+    "x03-garden-lakeside-ecology-4-3-0.chunk.json",
+    "x03-garden-lakeside-ecology-4-4-0.chunk.json",
+    "x03-garden-lakeside-ecology-4-5-0.chunk.json",
+    "x03-garden-lakeside-ecology-4-6-0.chunk.json",
+    "x03-garden-lakeside-ecology-4-7-0.chunk.json",
+    "x03-garden-lakeside-ecology-5-0-0.chunk.json",
+    "x03-garden-lakeside-ecology-5-1-0.chunk.json",
+    "x03-garden-lakeside-ecology-5-2-0.chunk.json",
+    "x03-garden-lakeside-ecology-5-3-0.chunk.json",
+    "x03-garden-lakeside-ecology-5-4-0.chunk.json",
+    "x03-garden-lakeside-ecology-5-5-0.chunk.json",
+    "x03-garden-lakeside-ecology-5-6-0.chunk.json",
+    "x03-garden-lakeside-ecology-5-7-0.chunk.json",
+    "x03-garden-lakeside-ecology-6-0-0.chunk.json",
+    "x03-garden-lakeside-ecology-6-1-0.chunk.json",
+    "x03-garden-lakeside-ecology-6-2-0.chunk.json",
+    "x03-garden-lakeside-ecology-6-3-0.chunk.json",
+    "x03-garden-lakeside-ecology-6-4-0.chunk.json",
+    "x03-garden-lakeside-ecology-6-5-0.chunk.json",
+    "x03-garden-lakeside-ecology-6-6-0.chunk.json",
+    "x03-garden-lakeside-ecology-6-7-0.chunk.json",
+    "x03-garden-lakeside-ecology-7-0-0.chunk.json",
+    "x03-garden-lakeside-ecology-7-1-0.chunk.json",
+    "x03-garden-lakeside-ecology-7-2-0.chunk.json",
+    "x03-garden-lakeside-ecology-7-3-0.chunk.json",
+    "x03-garden-lakeside-ecology-7-4-0.chunk.json",
+    "x03-garden-lakeside-ecology-7-5-0.chunk.json",
+    "x03-garden-lakeside-ecology-7-6-0.chunk.json",
+    "x03-garden-lakeside-ecology-7-7-0.chunk.json"
+  ],
+  "instanceCount": 127,
+  "uniqueAssets": 89,
+  "assetStats": "asset-stats.json",
+  "state": "offline candidate; no network/domain registration or runtime permission",
+  "r5Theme": {
+    "motif": "garden",
+    "sharedAssetId": "uw.alien.x03-garden-lakeside-ecology.r5-garden-site-detail",
+    "instanceCount": 3,
+    "oldTerrainHash": "b48d1e81a098adf4d1ac73738c2007a3fc55ec300ce7405db046b44b085764be",
+    "role": "actual place-specific near detail; no new landing or activity permission"
+  }
+}

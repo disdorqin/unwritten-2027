@@ -1,0 +1,324 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceAB": "053d5b81f6c99351cfb000e0696b443a1f879343",
+  "sourceHashes": {
+    "tools/voxel-tavern/town-blockout/alien-world/core/index.ts": "75b0e7d4a12e3c4bb7ce53a061d6690ece57d8a57704f373bd6646fd7f97be01",
+    "tools/voxel-tavern/town-blockout/alien-world/core/goal-a-domains.ts": "9e4da69e53793117d23152a38a5205881137d478d0503795dcad22d25a1e9a70",
+    "tools/voxel-tavern/town-blockout/alien-world/core/terrain-surfaces.ts": "da58d3f59d0b60a9c50f05729a01ca7aa05df0eeea70bafbb2f6e2b29e53d699",
+    "tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-region.ts": "3ad12d23502e0177ae92779fc16c01ecc0cefe46a908c6f121d4556a70c14da1",
+    "tools/voxel-tavern/town-blockout/alien-world/geometry/goal-a-domain-host.ts": "aa4fabe9ca90aff2b58e5eedf1080c7022b8b65014868c37704f4232fc84dd46",
+    "tools/voxel-tavern/town-blockout/goal-b-floating-garden-terrain.ts": "f952b43cb71b5fc4e79f1edb23b75d8372d3eb3cf7c4459c1173a3477b0a407f",
+    "tools/voxel-tavern/town-blockout/goal-b-floating-garden-dome.ts": "424d7c2c8a4aa3a337c640c212ed908682f0df2b3389a964780454fc88f8d888",
+    "tools/voxel-tavern/town-blockout/goal-b-floating-garden-pois.ts": "5125e2e959dc9bb210415d4d27d99c03f9120860e462f255df7533741513775e",
+    "tools/voxel-tavern/town-blockout/alien-world/geometry/floating-garden-isles.ts": "05d499af47f3f80359e7bb66a948f99174c43c4314e7307443dd79f303496196",
+    "tools/voxel-tavern/town-blockout/goal-b-expedition-manifest.ts": "65015168d064b9b6a5672e9776a35b8b11fd228626df081aef10799120afe619",
+    "src/presence/world-domain-registry.ts": "6af1131f9fc48a9e39034e35cb648fb8fbf66938a8e6ced511f06720b44a4661"
+  },
+  "results": [
+    {
+      "domain": "alien-red-landing",
+      "oldEntryLocalENH": [
+        64,
+        64,
+        88.24602508544922
+      ],
+      "oldReturnLocalENH": [
+        80,
+        64,
+        88.24602508544922
+      ],
+      "actualReturnFixture": {
+        "id": "return",
+        "east": 80,
+        "north": 64,
+        "yaw": 0.7853981633974483,
+        "height": 88.24602508544922
+      },
+      "worldReturn": {
+        "east": 80,
+        "north": 64,
+        "height": 88.24602508544922
+      },
+      "wireRoundtrip": true,
+      "oldReturnBlocked": false,
+      "oldReturnTest": "candidate-return",
+      "straightStrip": {
+        "samples": 161,
+        "bad": [],
+        "maxRise": 0.012121200561523438,
+        "maxDrop": 0.010660934448253556
+      },
+      "newCandidateLandingENH": [
+        64,
+        64,
+        22.07
+      ],
+      "oldAuthorityUnchanged": true,
+      "scope": "legacy Goal-A real local region geometry and collision; returnAt candidate intent only"
+    },
+    {
+      "domain": "alien-red-quarry",
+      "oldEntryLocalENH": [
+        64,
+        64,
+        75.8570556640625
+      ],
+      "oldReturnLocalENH": [
+        80,
+        64,
+        72.24725341796875
+      ],
+      "actualReturnFixture": {
+        "id": "return",
+        "east": 80,
+        "north": 64,
+        "yaw": 0.7853981633974483,
+        "height": 72.24725341796875
+      },
+      "worldReturn": {
+        "east": 1104,
+        "north": 1088,
+        "height": 72.24725341796875
+      },
+      "wireRoundtrip": true,
+      "oldReturnBlocked": false,
+      "oldReturnTest": "candidate-return",
+      "straightStrip": {
+        "samples": 161,
+        "bad": [],
+        "maxRise": 0.0037704467773664874,
+        "maxDrop": 0.09102554321290768
+      },
+      "newCandidateLandingENH": [
+        64,
+        64,
+        31.07
+      ],
+      "oldAuthorityUnchanged": true,
+      "scope": "legacy Goal-A real local region geometry and collision; returnAt candidate intent only"
+    },
+    {
+      "domain": "alien-garden-dome",
+      "oldEntryLocalENH": [
+        64,
+        64,
+        42.52898406982422
+      ],
+      "oldReturnLocalENH": [
+        80,
+        64,
+        42.352787017822266
+      ],
+      "actualReturnFixture": {
+        "east": 80,
+        "north": 64,
+        "height": 42.352787017822266
+      },
+      "worldReturn": {
+        "east": 80,
+        "north": 64,
+        "height": 42.352787017822266
+      },
+      "wireRoundtrip": true,
+      "oldReturnBlocked": false,
+      "oldReturnTest": null,
+      "straightStrip": {
+        "samples": 161,
+        "bad": [],
+        "maxRise": 0.004647636413579903,
+        "maxDrop": 0.0053060531616324624
+      },
+      "newCandidateLandingENH": [
+        64,
+        64,
+        21.07
+      ],
+      "oldAuthorityUnchanged": true,
+      "scope": "legacy exact GA21 terrain and original POI/return fixtures; decorative groves/wetland not mounted"
+    },
+    {
+      "domain": "alien-garden-isles",
+      "oldEntryLocalENH": [
+        64,
+        64,
+        57.8808708190918
+      ],
+      "oldReturnLocalENH": [
+        80,
+        64,
+        57.13731384277344
+      ],
+      "actualReturnFixture": {
+        "east": 80,
+        "north": 64,
+        "height": 57.13731384277344
+      },
+      "worldReturn": {
+        "east": 848,
+        "north": 832,
+        "height": 57.13731384277344
+      },
+      "wireRoundtrip": true,
+      "oldReturnBlocked": false,
+      "oldReturnTest": null,
+      "straightStrip": {
+        "samples": 161,
+        "bad": [
+          {
+            "east": 78,
+            "north": 64,
+            "height": 57.34181594848633,
+            "reason": "old blocker"
+          },
+          {
+            "east": 78.1,
+            "north": 64,
+            "height": 57.331590843200686,
+            "reason": "old blocker"
+          },
+          {
+            "east": 78.2,
+            "north": 64,
+            "height": 57.32136573791504,
+            "reason": "old blocker"
+          },
+          {
+            "east": 78.3,
+            "north": 64,
+            "height": 57.311140632629396,
+            "reason": "old blocker"
+          },
+          {
+            "east": 78.4,
+            "north": 64,
+            "height": 57.30091552734375,
+            "reason": "old blocker"
+          },
+          {
+            "east": 78.5,
+            "north": 64,
+            "height": 57.290690422058105,
+            "reason": "old blocker"
+          },
+          {
+            "east": 78.6,
+            "north": 64,
+            "height": 57.280465316772464,
+            "reason": "old blocker"
+          },
+          {
+            "east": 78.7,
+            "north": 64,
+            "height": 57.270240211486815,
+            "reason": "old blocker"
+          },
+          {
+            "east": 78.8,
+            "north": 64,
+            "height": 57.26001510620117,
+            "reason": "old blocker"
+          },
+          {
+            "east": 78.9,
+            "north": 64,
+            "height": 57.249790000915525,
+            "reason": "old blocker"
+          }
+        ],
+        "maxRise": 0.00003833770752947885,
+        "maxDrop": 0.010225105285648795
+      },
+      "newCandidateLandingENH": [
+        64,
+        64,
+        28.07
+      ],
+      "oldAuthorityUnchanged": true,
+      "scope": "legacy exact GA21 terrain and original POI/return fixtures; decorative groves/wetland not mounted"
+    },
+    {
+      "domain": "alien-signal-relay",
+      "oldEntryLocalENH": [
+        64,
+        64,
+        42.08064651489258
+      ],
+      "oldReturnLocalENH": [
+        80,
+        64,
+        41.425689697265625
+      ],
+      "actualReturnFixture": {
+        "id": "return",
+        "east": 80,
+        "north": 64,
+        "yaw": 0.7853981633974483,
+        "height": 41.425689697265625
+      },
+      "worldReturn": {
+        "east": 80,
+        "north": 64,
+        "height": 41.425689697265625
+      },
+      "wireRoundtrip": true,
+      "oldReturnBlocked": false,
+      "oldReturnTest": "candidate-return",
+      "straightStrip": {
+        "samples": 161,
+        "bad": [],
+        "maxRise": 0.00544471740723651,
+        "maxDrop": 0.014014244079589844
+      },
+      "newCandidateLandingENH": [
+        64,
+        64,
+        26.07
+      ],
+      "oldAuthorityUnchanged": true,
+      "scope": "legacy Goal-A real local region geometry and collision; returnAt candidate intent only"
+    },
+    {
+      "domain": "alien-signal-observatory",
+      "oldEntryLocalENH": [
+        64,
+        64,
+        52.33842468261719
+      ],
+      "oldReturnLocalENH": [
+        80,
+        64,
+        52.13751220703125
+      ],
+      "actualReturnFixture": {
+        "id": "return",
+        "east": 80,
+        "north": 64,
+        "yaw": 0.7853981633974483,
+        "height": 52.13751220703125
+      },
+      "worldReturn": {
+        "east": 1104,
+        "north": 576,
+        "height": 52.13751220703125
+      },
+      "wireRoundtrip": true,
+      "oldReturnBlocked": false,
+      "oldReturnTest": "candidate-return",
+      "straightStrip": {
+        "samples": 161,
+        "bad": [],
+        "maxRise": 0.0024038314819421203,
+        "maxDrop": 0.007691001892091265
+      },
+      "newCandidateLandingENH": [
+        64,
+        64,
+        25.07
+      ],
+      "oldAuthorityUnchanged": true,
+      "scope": "legacy Goal-A real local region geometry and collision; returnAt candidate intent only"
+    }
+  ],
+  "scope": "preserve exact legacy domain coordinates and old support; new terrain may differ; no transfer, old world modification or authority"
+}

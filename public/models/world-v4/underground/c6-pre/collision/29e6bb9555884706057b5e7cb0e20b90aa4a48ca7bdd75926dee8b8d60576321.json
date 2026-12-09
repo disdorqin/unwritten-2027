@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "assetId": "uw.c.native-vki.prop-stalagmites",
+  "source": "VKI original geometry and independent conservative blockers; no new support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.4149988293647766,
+        -0.019999999552965164,
+        -0.38235676288604736
+      ],
+      "max": [
+        0.39574021100997925,
+        1.6299999952316284,
+        0.3092895746231079
+      ]
+    }
+  ],
+  "frame": {
+    "space": "instance-local",
+    "axes": "THREE"
+  }
+}

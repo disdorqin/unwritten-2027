@@ -1,0 +1,268 @@
+{
+  "current": "entered cell and required support",
+  "predicted": "neighbor cell dependencies",
+  "sharedBy": "assetId/revision + URI",
+  "fallback": "LOD0 when no authored distant mesh",
+  "cells": [
+    {
+      "chunkId": "weiyang-expedition-r3--1--1-0",
+      "V": [
+        "uw.space.weiyang-expedition-r3.r4-corridor-24m"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-corridor-24m.support.json"
+      ],
+      "P": [
+        "weiyang-expedition-r3--1--2-0",
+        "weiyang-expedition-r3--1--3-0",
+        "weiyang-expedition-r3--1-0--6",
+        "weiyang-expedition-r3--1-0-0",
+        "weiyang-expedition-r3-0-0--6",
+        "weiyang-expedition-r3-0-0-0",
+        "weiyang-expedition-r3-0-0-6"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 183340,
+      "farUniqueBytes": 8944
+    },
+    {
+      "chunkId": "weiyang-expedition-r3--1--2-0",
+      "V": [
+        "uw.space.weiyang-expedition-r3.r4-corridor-24m"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-corridor-24m.support.json"
+      ],
+      "P": [
+        "weiyang-expedition-r3--1--1-0",
+        "weiyang-expedition-r3--1--3-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 183340,
+      "farUniqueBytes": 8944
+    },
+    {
+      "chunkId": "weiyang-expedition-r3--1--3-0",
+      "V": [
+        "uw.space.weiyang-expedition-r3.r4-sealed-interface-cap",
+        "uw.space.weiyang-expedition-r3.r4-tremor-tail"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-tremor-tail.support.json"
+      ],
+      "P": [
+        "weiyang-expedition-r3--1--1-0",
+        "weiyang-expedition-r3--1--2-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 39988,
+      "farUniqueBytes": 11280
+    },
+    {
+      "chunkId": "weiyang-expedition-r3--1-0--6",
+      "V": [
+        "uw.space.weiyang-expedition-r3.r4-lower-approach",
+        "uw.space.weiyang-expedition-r3.r4-sealed-interface-cap",
+        "uw.space.weiyang-expedition-r3.r4-west-vestibule"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-lower-approach.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-sealed-interface-cap.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-west-vestibule.support.json"
+      ],
+      "P": [
+        "weiyang-expedition-r3--1--1-0",
+        "weiyang-expedition-r3--1-0-0",
+        "weiyang-expedition-r3-0-0--6",
+        "weiyang-expedition-r3-0-0-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 62856,
+      "farUniqueBytes": 17332
+    },
+    {
+      "chunkId": "weiyang-expedition-r3--1-0-0",
+      "V": [
+        "uw.space.weiyang-expedition-r3.r4-corridor-elbow",
+        "uw.space.weiyang-expedition-r3.r4-middle-first",
+        "uw.space.weiyang-expedition-r3.r4-west-vestibule"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-corridor-elbow.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-middle-first.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/r4-west-vestibule.support.json"
+      ],
+      "P": [
+        "weiyang-expedition-r3--1--1-0",
+        "weiyang-expedition-r3--1-0--6",
+        "weiyang-expedition-r3-0-0--6",
+        "weiyang-expedition-r3-0-0-0",
+        "weiyang-expedition-r3-0-0-6"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 29132,
+      "farUniqueBytes": 11768
+    },
+    {
+      "chunkId": "weiyang-expedition-r3-0-0--6",
+      "V": [
+        "uw.space.weiyang-expedition-r3.core-catwalk",
+        "uw.space.weiyang-expedition-r3.expedition-room"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/expedition-room.support.json"
+      ],
+      "P": [
+        "weiyang-expedition-r3--1--1-0",
+        "weiyang-expedition-r3--1-0--6",
+        "weiyang-expedition-r3--1-0-0",
+        "weiyang-expedition-r3-0-0-0",
+        "weiyang-expedition-r3-0-0-6",
+        "weiyang-expedition-r3-1--1--6",
+        "weiyang-expedition-r3-1-0--6"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 306676,
+      "farUniqueBytes": 25664
+    },
+    {
+      "chunkId": "weiyang-expedition-r3-0-0-0",
+      "V": [
+        "uw.space.weiyang-expedition-r3.comms-room",
+        "uw.space.weiyang-expedition-r3.core-catwalk"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-expedition-r3/comms-room.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json"
+      ],
+      "P": [
+        "weiyang-expedition-r3--1--1-0",
+        "weiyang-expedition-r3--1-0--6",
+        "weiyang-expedition-r3--1-0-0",
+        "weiyang-expedition-r3-0-0--6",
+        "weiyang-expedition-r3-0-0-6",
+        "weiyang-expedition-r3-1--1--6",
+        "weiyang-expedition-r3-1-0--6"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 388924,
+      "farUniqueBytes": 27824
+    },
+    {
+      "chunkId": "weiyang-expedition-r3-0-0-6",
+      "V": [
+        "uw.space.weiyang-expedition-r3.core-catwalk",
+        "uw.space.weiyang-expedition-r3.observation-glass",
+        "uw.space.weiyang-expedition-r3.observation-room"
+      ],
+      "S": [
+        "assets-source/world-v4/space/weiyang-expedition-r3/core-catwalk.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/observation-glass.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/observation-room.support.json"
+      ],
+      "P": [
+        "weiyang-expedition-r3--1--1-0",
+        "weiyang-expedition-r3--1-0-0",
+        "weiyang-expedition-r3-0-0--6",
+        "weiyang-expedition-r3-0-0-0"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 192900,
+      "farUniqueBytes": 33012
+    },
+    {
+      "chunkId": "weiyang-expedition-r3-1--1--6",
+      "V": [
+        "uw.alien.shared-r2.bulkhead",
+        "uw.alien.shared-r2.cockpit-body",
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.alien.shared-r2.corr_bay",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.space.fleet-r3.aft-dock-apron",
+        "uw.space.fleet-r3.aft-dock-bulkhead",
+        "uw.space.fleet-r3.aft-pressure-leaf",
+        "uw.space.fleet-r3.cabin-props-refit",
+        "uw.space.fleet-r3.dock-deck",
+        "uw.space.fleet-r3.expedition-hull",
+        "uw.space.fleet-r3.expedition-r4-engines",
+        "uw.space.fleet-r3.hangar-approach-spine",
+        "uw.space.fleet-r3.transport-engineering-hull",
+        "uw.space.fleet-r3.transport-engineering-r4-engines"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json",
+        "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json",
+        "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
+        "assets-source/world-v4/space/fleet-r3/expedition-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/expedition-r4-engines.support.json",
+        "assets-source/world-v4/space/fleet-r3/hangar-approach-spine.support.json",
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/transport-engineering-r4-engines.support.json"
+      ],
+      "P": [
+        "weiyang-expedition-r3-0-0--6",
+        "weiyang-expedition-r3-0-0-0",
+        "weiyang-expedition-r3-1-0--6"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 21891220,
+      "farUniqueBytes": 21246588
+    },
+    {
+      "chunkId": "weiyang-expedition-r3-1-0--6",
+      "V": [
+        "uw.alien.shared-r2.bulkhead",
+        "uw.alien.shared-r2.cockpit-body",
+        "uw.alien.shared-r2.cockpit-glazing",
+        "uw.alien.shared-r2.corr_bay",
+        "uw.alien.shared-r2.hab_bay",
+        "uw.space.fleet-r3.aft-dock-apron",
+        "uw.space.fleet-r3.aft-dock-bulkhead",
+        "uw.space.fleet-r3.aft-pressure-leaf",
+        "uw.space.fleet-r3.cabin-props-refit",
+        "uw.space.fleet-r3.dock-deck",
+        "uw.space.fleet-r3.escort-hull",
+        "uw.space.fleet-r3.escort-r4-engines",
+        "uw.space.fleet-r3.interceptor-hull",
+        "uw.space.fleet-r3.interceptor-r4-engines",
+        "uw.space.weiyang-expedition-r3.outfit-airlock-leaf",
+        "uw.space.weiyang-expedition-r3.port-connector"
+      ],
+      "S": [
+        "assets-source/world-v4/alien/shared-r2/bulkhead.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-body.support.json",
+        "assets-source/world-v4/alien/shared-r2/cockpit-glazing.support.json",
+        "assets-source/world-v4/alien/shared-r2/corr_bay.support.json",
+        "assets-source/world-v4/alien/shared-r2/hab_bay.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-apron.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-dock-bulkhead.support.json",
+        "assets-source/world-v4/space/fleet-r3/aft-pressure-leaf.support.json",
+        "assets-source/world-v4/space/fleet-r3/cabin-props-refit.support.json",
+        "assets-source/world-v4/space/fleet-r3/dock-deck.support.json",
+        "assets-source/world-v4/space/fleet-r3/escort-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/escort-r4-engines.support.json",
+        "assets-source/world-v4/space/fleet-r3/interceptor-hull.support.json",
+        "assets-source/world-v4/space/fleet-r3/interceptor-r4-engines.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/outfit-airlock-leaf.support.json",
+        "assets-source/world-v4/space/weiyang-expedition-r3/port-connector.support.json"
+      ],
+      "P": [
+        "weiyang-expedition-r3-0-0--6",
+        "weiyang-expedition-r3-0-0-0",
+        "weiyang-expedition-r3-1--1--6"
+      ],
+      "N": "unbound",
+      "nearUniqueBytes": 21953688,
+      "farUniqueBytes": 21254632
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "kind": "actual obstacle boxes and mesh-reference",
+  "obstacles": [
+    {
+      "centerENH": [
+        -5,
+        0,
+        0.7
+      ],
+      "sizeENH": [
+        3.8,
+        4.2,
+        1.4
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -5,
+        0,
+        1.55
+      ],
+      "sizeENH": [
+        3.8,
+        4.2,
+        0.32
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -5,
+        -4,
+        2.8
+      ],
+      "sizeENH": [
+        0.55,
+        0.55,
+        5.6
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -5,
+        4,
+        2.8
+      ],
+      "sizeENH": [
+        0.55,
+        0.55,
+        5.6
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        5,
+        0,
+        0.7
+      ],
+      "sizeENH": [
+        3.8,
+        4.2,
+        1.4
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        5,
+        0,
+        1.55
+      ],
+      "sizeENH": [
+        3.8,
+        4.2,
+        0.32
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        5,
+        -4,
+        2.8
+      ],
+      "sizeENH": [
+        0.55,
+        0.55,
+        5.6
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        5,
+        4,
+        2.8
+      ],
+      "sizeENH": [
+        0.55,
+        0.55,
+        5.6
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        3,
+        0,
+        4.5
+      ],
+      "sizeENH": [
+        0.45,
+        0.45,
+        1.6
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        -6,
+        3,
+        1.2
+      ],
+      "sizeENH": [
+        2.4,
+        2.0,
+        2.4
+      ],
+      "yawRadians": 0
+    },
+    {
+      "centerENH": [
+        6,
+        3,
+        1.2
+      ],
+      "sizeENH": [
+        2.4,
+        2.0,
+        2.4
+      ],
+      "yawRadians": 0
+    }
+  ],
+  "floorOwner": "terrain"
+}

@@ -1,0 +1,32 @@
+{
+  "key": "1749bee1ebb136cc09a082bc978531c72cc01ce4506f9df3ad94d0cc7d6b71d6",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/ceiling-lod0-d40dafb3e94e.glb": "d40dafb3e94e339b1106d13ebf5bbb76330857d0d838d707641f2039247c56ca",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/ceiling.collider.json": "d442657fb8b11aa344a136da6b185cf4337aeb7f408c192263387ee5978a15f6",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/floor-lod0-b8287b1ee0c4.glb": "b8287b1ee0c4e335d2129858ac980d23d96256098f5d32881a6b4e59178213e4",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/floor.collider.json": "3f884354743cbb3aebda9e7b23e43bd7915ad5d810d0b07a82e8f6e6c645afec",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/gate-arch-lod0-d3340b340fc7.glb": "d3340b340fc72b0d4196587c7b98d329a79447f522b318f33f1c51d97e2eeee0",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/gate-arch.collider.json": "30f70343158a9fec443465832707e7ddc143b56610cacb4727b6ef35363f4248",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/guard-station-lod0-212481ccc5b8.glb": "212481ccc5b86cc404bc88a14e69103fd74f795e080164084e940d869d9eb934",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/guard-station.collider.json": "c5c73c1bbfb6c0f4882c347c45b525f1c312f5c1fa58ecd2914fc3818d0ebbcc",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/lamps-lod0-7e2eb699341c.glb": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/lamps-lod1-12e83a6055ca.glb": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/lamps.collider.json": "68dd8204e78e73eb54f3502c3d7cd522b9e977e7a5190abe1604ebe64b10b2a2",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/street-border-lod0-9a6b6c800a85.glb": "9a6b6c800a850508b05b04aad32b4d25c45a61c4b32f310f06e831236b43e4aa",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/street-border.collider.json": "42d82546e4601d062a1a4830362f66a8de3498aed49903de10d625a149b417cf",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-E-lod0-52864874ca54.glb": "52864874ca549aad9b0f93923aaee16129a0d365678625b5e52b4c210a80443f",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-E.collider.json": "a964f3d8b21cc09f9e52dd902b273287392e29752f35d8c802c8e126a050b4a1",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-N-lod0-912a19dae39d.glb": "912a19dae39d1fa79035120cc388cc8732b62ef90bea33ee3f69544263955f59",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-N.collider.json": "1341b47c40565c8d6a8e2ffc86fecdae94dcc1fb0e832bb6956eebc498d5c26c",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-S-lod0-d5c0206b8992.glb": "d5c0206b899297d72bed9e02f9cd539094390bcc63c69e51c5dbd8e51309ec17",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-S.collider.json": "adb07218287c9b5961c3468de77b7864793d975ea3bcc4440f1bc404536d2b4d",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-W-lod0-a195a6c4f319.glb": "a195a6c4f319ca51ef79d57eda103ca1eb9d8cc4fbaab5491666b8aa40234e8d",
+    "public/models/world-v4/underground/native-fusion/r4-legacy-mouth-city/wall-W.collider.json": "990013fa089e43652bc83797fd650a34f73a8650f91273ad7bee96886f6fd022",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf.collider.json": "56d1473a09909fb59844d0538e9bc4f8f0e4c4ba0e1449c365e6691742b7030f",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json": "008a476b224c79973064cc08c64916b0361a65f0d647f8c19871a18bd42c1959",
+    "public/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb": "ec4ff83d95ae4eb10f758e5e61102037931d0447c0e18896b84687322e585880",
+    "public/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking.collider.json": "74766813f9cbbf7785f1ba8958ec1fe00cfa091b4df53f4b5f208ef4d333960d"
+  }
+}

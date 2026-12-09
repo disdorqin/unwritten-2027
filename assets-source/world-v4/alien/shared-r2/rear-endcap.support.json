@@ -1,0 +1,7 @@
+{
+  "kind": "actual-source-mesh-collision-reference",
+  "geometryUri": "/models/world-v4/space/tls-v1/interiors-v1/rear-endcap.glb",
+  "sourceSha256": "85b0b72d452e265d0aeb194f4c4d6e47ef345cd17cef4a157586b176d99993bd",
+  "lowSupport": null,
+  "runtime": "unbound; evaluate canonical slope and capsule"
+}

@@ -1,0 +1,16 @@
+{
+  "kind": "conservative-occupied-object",
+  "boundsENH": {
+    "min": [
+      -1.0,
+      -0.7005992531776428,
+      -0.060854800045490265
+    ],
+    "max": [
+      1.0049999952316284,
+      0.8049999475479126,
+      1.2975000143051147
+    ]
+  },
+  "source": "src/core/vk_helpers.py::coal_pile"
+}

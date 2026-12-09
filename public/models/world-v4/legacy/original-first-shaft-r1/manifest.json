@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "entryAllowed": false,
+  "authority": "none",
+  "source": {
+    "tools/voxel-tavern/town-blockout/town-c-r30-return-shaft-production.ts": "eb0240d72cb803bd05326f8370a09246bb5508ad",
+    "tools/voxel-tavern/town-blockout/town-c-r30-return-shaft-trial.ts": "359c2d71ccb036c410a7745ea5c175dca571a17d",
+    "tools/voxel-tavern/town-blockout/town-b-r30-return-headframe.ts": "6be30bf465004ac4424a36cc196ee8f99e8869d8",
+    "tools/voxel-tavern/town-blockout/town-c-r30-return-relocation-candidate.ts": "e48320a8eb5d81852f1f93dd830ffede401481a9",
+    "tools/voxel-tavern/town-blockout/underground-domain-host.ts": "86e9c4ccdf3eabdeea391150d0ed4e379c37aae9",
+    "tools/voxel-tavern/town-blockout/underground-domain-scene.ts": "dd394f4bf7eb925d86f353b8bc698212e5db0929",
+    "tools/voxel-tavern/town-blockout/mounted-presence-west-walk.ts": "515115aff6dcd17b89a96af9a2dd266264dc45e4",
+    "tools/voxel-tavern/town-blockout/mounted-presence-underground.ts": "a64275bd104c2eb6862b70824c0120a17101de50",
+    "src/shared/underground-mine-layout.ts": "222cab93cf9dcf2c4330fd4deb521a67bc177bac",
+    "src/presence/underground-return-transport.ts": "5fa3fe021d067502680bf8e82ae5f8073ce3a23e",
+    "tools/voxel-tavern/town-blockout/town-c-r30-first-shaft.ts": "3e4f883ff5bec7298df7346ad4247c540c2fd53f",
+    "tools/voxel-tavern/town-blockout/town-c-r30-lift-presentation.ts": "3508e3b4c08550cfb354526e5851cb94d454e276",
+    "src/presence/underground-first-shaft-runtime.ts": "45d0f90ceb53f9043450d9b275cba2c4df2bd25e",
+    "tools/voxel-tavern/town-blockout/town-za31-crater-winch.ts": "575fcf2943026dd8d518a6699b70797c3b6fc337"
+  },
+  "geometry": {
+    "shaft": {
+      "domainId": "west",
+      "east": -120,
+      "north": 185,
+      "height": -24.222694396972656
+    },
+    "winch": {
+      "domainId": "west",
+      "east": -121.08785699689096,
+      "north": 181.73906618028857,
+      "height": -24.222694396972656,
+      "horizontalReach": 0.7,
+      "verticalReach": 0.3
+    },
+    "pool": {
+      "domainId": "underground/mine",
+      "east": -119,
+      "north": 189,
+      "height": -90
+    },
+    "depthLine": -73,
+    "ringRadius": 2.183333333333333,
+    "approaches": [
+      {
+        "east": -117.81666666666666,
+        "north": 185,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -117.85861880445295,
+        "north": 185.42594720306855,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -117.9828630206837,
+        "north": 185.83552549399712,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -118.1846246798061,
+        "north": 186.21299500875946,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -118.45615019440937,
+        "north": 186.54384980559064,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -118.78700499124054,
+        "north": 186.81537532019388,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -119.16447450600289,
+        "north": 187.01713697931632,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -119.57405279693145,
+        "north": 187.14138119554704,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -120,
+        "north": 187.18333333333334,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -120.42594720306855,
+        "north": 187.14138119554704,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -120.83552549399711,
+        "north": 187.01713697931632,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -121.21299500875946,
+        "north": 186.81537532019388,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -121.54384980559063,
+        "north": 186.54384980559064,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -121.8153753201939,
+        "north": 186.21299500875946,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -122.0171369793163,
+        "north": 185.83552549399712,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -122.14138119554705,
+        "north": 185.42594720306855,
+        "height": -24.222694396972663,
+        "domainId": "west"
+      },
+      {
+        "east": -122.18333333333334,
+        "north": 185,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -122.14138119554705,
+        "north": 184.57405279693145,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -122.0171369793163,
+        "north": 184.16447450600288,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -121.8153753201939,
+        "north": 183.78700499124054,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -121.54384980559063,
+        "north": 183.45615019440936,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -121.21299500875946,
+        "north": 183.18462467980612,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -120.83552549399711,
+        "north": 182.98286302068368,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -120.42594720306855,
+        "north": 182.85861880445296,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -120,
+        "north": 182.81666666666666,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -119.57405279693145,
+        "north": 182.85861880445296,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -119.16447450600289,
+        "north": 182.98286302068368,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -118.78700499124054,
+        "north": 183.18462467980612,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -118.45615019440937,
+        "north": 183.45615019440936,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -118.1846246798061,
+        "north": 183.78700499124054,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -117.9828630206837,
+        "north": 184.16447450600288,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      },
+      {
+        "east": -117.85861880445295,
+        "north": 184.57405279693145,
+        "height": -24.222694396972656,
+        "domainId": "west"
+      }
+    ],
+    "roofY": -86.5,
+    "bed": {
+      "zone": "pool",
+      "floor": -91.2,
+      "clearance": 4.700000000000003,
+      "waterDepth": 1.2000000000000028,
+      "requiresCrouch": false,
+      "encounter": false
+    }
+  },
+  "assets": [
+    {
+      "id": "sealed-cover",
+      "uri": "/models/world-v4/legacy/original-first-shaft-r1/sealed-cover.glb",
+      "sha256": "11f530db81e95495ad1f1c6fa577c54897dee83b30a51b6eb379fe9d9c189000",
+      "bytes": 22372,
+      "kind": "V",
+      "meshes": 1,
+      "instances": 0,
+      "bounds": {
+        "min": [
+          -122.20740427757468,
+          182.79259572242532,
+          -24.342694395631554
+        ],
+        "max": [
+          -117.79259572242532,
+          187.20740427757468,
+          -24.222694398313763
+        ]
+      },
+      "nodes": 2,
+      "embeddedImages": 0
+    },
+    {
+      "id": "winch",
+      "uri": "/models/world-v4/legacy/original-first-shaft-r1/winch.glb",
+      "sha256": "b8799a7bdecbe2bacc61f3b61aae697379b12e4f8661b69d0f5d7a45736d2aa7",
+      "bytes": 91768,
+      "kind": "V",
+      "meshes": 9,
+      "instances": 0,
+      "bounds": {
+        "min": [
+          -123.19156276531923,
+          178.94153892864676,
+          -24.222694397121668
+        ],
+        "max": [
+          -119.0761157215532,
+          185.79519596158474,
+          -22.1897554397583
+        ]
+      },
+      "nodes": 12,
+      "embeddedImages": 6
+    },
+    {
+      "id": "first-bore-cage",
+      "uri": "/models/world-v4/legacy/original-first-shaft-r1/first-bore-cage.glb",
+      "sha256": "499dba10514175574d6a6ccc2e6dc574a7e81b4410e91f4540e142338dfdb214",
+      "bytes": 61696,
+      "kind": "V",
+      "meshes": 9,
+      "instances": 611,
+      "bounds": {
+        "min": [
+          -121.80465423315758,
+          183.2470654323697,
+          -86.54000091552734
+        ],
+        "max": [
+          -117.64913452416653,
+          190.29913818091154,
+          -21.472694396972656
+        ]
+      },
+      "nodes": 20,
+      "embeddedImages": 8
+    },
+    {
+      "id": "pool-rail-wreck",
+      "uri": "/models/world-v4/legacy/original-first-shaft-r1/pool-rail-wreck.glb",
+      "sha256": "dce60b78d362ed53df2134c5a2f3522e8c405b3f4cd30bcfa501f4a143961464",
+      "bytes": 36692,
+      "kind": "V",
+      "meshes": 5,
+      "instances": 36,
+      "bounds": {
+        "min": [
+          -121.57543542797788,
+          158.2370743155958,
+          -91.20000061392784
+        ],
+        "max": [
+          16.14774921603383,
+          196.65334159724998,
+          -89.29813378397375
+        ]
+      },
+      "nodes": 7,
+      "embeddedImages": 2
+    }
+  ],
+  "sourceClock": {
+    "uri": "/models/world-v4/legacy/original-first-shaft-r1/source-clock.json",
+    "sha256": "2965c077f188b772e94a95f20bd016cc9600484471ed93b831300295d46fd171",
+    "bytes": 247118,
+    "count": 502
+  },
+  "note": "Original first shaft cover, winch, slanted bore and cage, original mine pool water/rail/wreck. Must consume mutually exclusive original owners. Bed is original rock, water is not arbitrary walkable S. No entry or travel grant."
+}

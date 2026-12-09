@@ -1,0 +1,2098 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+  "domainId": "underground/warrior-city",
+  "bounds": {
+    "min": [
+      -2.02,
+      0.0,
+      -0.22
+    ],
+    "max": [
+      85.52,
+      12.0,
+      3.86
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.corner-masonry",
+      "owner": "C",
+      "revision": "31f229491e1f5b93",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/corner-masonry-lod0-31f229491e1f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/corner-masonry-lod0-31f229491e1f.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -2.02,
+            5.98,
+            0.0
+          ],
+          "max": [
+            85.52,
+            10.02,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/corner-masonry.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-0",
+      "owner": "C",
+      "revision": "bc28863acf9ae1d0",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-0-lod0-bc28863acf9a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-0-lod0-bc28863acf9a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -1.7,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            1.7,
+            6.3,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-0.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-1",
+      "owner": "C",
+      "revision": "729b804d32705d57",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-1-lod0-729b804d3270.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-1-lod0-729b804d3270.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -1.7,
+            6.3,
+            -0.22
+          ],
+          "max": [
+            1.7,
+            9.7,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-1.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-2",
+      "owner": "C",
+      "revision": "50b214575ec73ea6",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-2-lod0-50b214575ec7.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-2-lod0-50b214575ec7.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            1.7,
+            6.3,
+            -0.22
+          ],
+          "max": [
+            29.0,
+            9.7,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-2.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-3",
+      "owner": "C",
+      "revision": "70526a71a8d9e7a3",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-3-lod0-70526a71a8d9.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-3-lod0-70526a71a8d9.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            29.0,
+            6.3,
+            -0.22
+          ],
+          "max": [
+            57.0,
+            9.7,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-3.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-4",
+      "owner": "C",
+      "revision": "5c37fa286f2bc091",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-4-lod0-5c37fa286f2b.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-4-lod0-5c37fa286f2b.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            57.0,
+            6.3,
+            -0.22
+          ],
+          "max": [
+            81.8,
+            9.7,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-4.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-5",
+      "owner": "C",
+      "revision": "20c85c7d1b5b2bb7",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-5-lod0-20c85c7d1b5b.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-5-lod0-20c85c7d1b5b.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            81.8,
+            6.3,
+            -0.22
+          ],
+          "max": [
+            85.2,
+            9.7,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-5.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-6",
+      "owner": "C",
+      "revision": "7e41e4388ee79ac3",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-6-lod0-7e41e4388ee7.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-6-lod0-7e41e4388ee7.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            81.8,
+            9.7,
+            -0.22
+          ],
+          "max": [
+            85.2,
+            12.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/floor-6.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.lamps",
+      "owner": "C",
+      "revision": "7de278e8a9cf5974",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/lamps-lod0-7de278e8a9cf.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/lamps-lod1-b1d131f77443.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            4.86,
+            6.51,
+            2.59
+          ],
+          "max": [
+            77.14,
+            6.79,
+            3.01
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/lamps.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.ribs",
+      "owner": "C",
+      "revision": "bdd5cbe4c66fbedb",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/ribs-lod0-bdd5cbe4c66f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/ribs-lod0-bdd5cbe4c66f.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            4.86,
+            6.3,
+            0.0
+          ],
+          "max": [
+            77.14,
+            9.7,
+            3.2
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/ribs.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-0",
+      "owner": "C",
+      "revision": "374028533b5ce9fd",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-0-lod0-374028533b5c.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-0-lod0-374028533b5c.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -1.7,
+            0.0,
+            3.5
+          ],
+          "max": [
+            1.7,
+            6.3,
+            3.86
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-0.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-1",
+      "owner": "C",
+      "revision": "855c27748158c30f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-1-lod0-855c27748158.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-1-lod0-855c27748158.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -1.7,
+            6.3,
+            3.5
+          ],
+          "max": [
+            1.7,
+            9.7,
+            3.86
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-1.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-2",
+      "owner": "C",
+      "revision": "9bcba027d1f53f7a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-2-lod0-9bcba027d1f5.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-2-lod0-9bcba027d1f5.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            1.7,
+            6.3,
+            3.5
+          ],
+          "max": [
+            29.0,
+            9.7,
+            3.86
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-2.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-3",
+      "owner": "C",
+      "revision": "8375acf208da720e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-3-lod0-8375acf208da.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-3-lod0-8375acf208da.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            29.0,
+            6.3,
+            3.5
+          ],
+          "max": [
+            57.0,
+            9.7,
+            3.86
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-3.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-4",
+      "owner": "C",
+      "revision": "02eefcdcbed00a0b",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-4-lod0-02eefcdcbed0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-4-lod0-02eefcdcbed0.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            57.0,
+            6.3,
+            3.5
+          ],
+          "max": [
+            81.8,
+            9.7,
+            3.86
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-4.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-5",
+      "owner": "C",
+      "revision": "0c29a19d089f9020",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-5-lod0-0c29a19d089f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-5-lod0-0c29a19d089f.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            81.8,
+            6.3,
+            3.5
+          ],
+          "max": [
+            85.2,
+            9.7,
+            3.86
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-5.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-6",
+      "owner": "C",
+      "revision": "65f706f20674c190",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-6-lod0-65f706f20674.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-6-lod0-65f706f20674.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            81.8,
+            9.7,
+            3.5
+          ],
+          "max": [
+            85.2,
+            12.0,
+            3.86
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/roof-6.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-0-0",
+      "owner": "C",
+      "revision": "83d04e623d2b5d00",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-0-0-lod0-83d04e623d2b.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-0-0-lod0-83d04e623d2b.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -2.02,
+            0.0,
+            0.0
+          ],
+          "max": [
+            -1.7,
+            6.3,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-0-0.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-1-0",
+      "owner": "C",
+      "revision": "aad3218db4f8e209",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-1-0-lod0-aad3218db4f8.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-1-0-lod0-aad3218db4f8.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -2.02,
+            6.3,
+            0.0
+          ],
+          "max": [
+            -1.7,
+            9.7,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-1-0.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-10-0",
+      "owner": "C",
+      "revision": "d49da13dc3e4c600",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-10-0-lod0-d49da13dc3e4.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-10-0-lod0-d49da13dc3e4.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            81.8,
+            5.98,
+            0.0
+          ],
+          "max": [
+            85.2,
+            6.3,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-10-0.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-11-0",
+      "owner": "C",
+      "revision": "38f8d0dcbb102f2a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-11-0-lod0-38f8d0dcbb10.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-11-0-lod0-38f8d0dcbb10.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            57.0,
+            5.98,
+            0.0
+          ],
+          "max": [
+            81.8,
+            6.3,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-11-0.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-12-0",
+      "owner": "C",
+      "revision": "8db36094e0eb9303",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-12-0-lod0-8db36094e0eb.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-12-0-lod0-8db36094e0eb.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            29.0,
+            5.98,
+            0.0
+          ],
+          "max": [
+            57.0,
+            6.3,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-12-0.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-13-0",
+      "owner": "C",
+      "revision": "079b37cbe465045f",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-13-0-lod0-079b37cbe465.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-13-0-lod0-079b37cbe465.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            1.7,
+            5.98,
+            0.0
+          ],
+          "max": [
+            29.0,
+            6.3,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-13-0.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-14-0",
+      "owner": "C",
+      "revision": "9cd761e2b1d359d7",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-14-0-lod0-9cd761e2b1d3.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-14-0-lod0-9cd761e2b1d3.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            1.7,
+            0.0,
+            0.0
+          ],
+          "max": [
+            2.02,
+            6.3,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-14-0.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-2-0",
+      "owner": "C",
+      "revision": "a65824a0bdb6a334",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-2-0-lod0-a65824a0bdb6.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-2-0-lod0-a65824a0bdb6.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            -1.7,
+            9.7,
+            0.0
+          ],
+          "max": [
+            1.7,
+            10.02,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-2-0.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-3-0",
+      "owner": "C",
+      "revision": "a43e106ded5a2e7a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-3-0-lod0-a43e106ded5a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-3-0-lod0-a43e106ded5a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            1.7,
+            9.7,
+            0.0
+          ],
+          "max": [
+            29.0,
+            10.02,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-3-0.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-4-0",
+      "owner": "C",
+      "revision": "29cb2328c8dc5c93",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-4-0-lod0-29cb2328c8dc.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-4-0-lod0-29cb2328c8dc.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            29.0,
+            9.7,
+            0.0
+          ],
+          "max": [
+            57.0,
+            10.02,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-4-0.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-5-0",
+      "owner": "C",
+      "revision": "c009aab81b316c01",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-5-0-lod0-c009aab81b31.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-5-0-lod0-c009aab81b31.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            57.0,
+            9.7,
+            0.0
+          ],
+          "max": [
+            81.8,
+            10.02,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-5-0.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-6-0",
+      "owner": "C",
+      "revision": "e2cc44e511c3ad07",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-6-0-lod0-e2cc44e511c3.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-6-0-lod0-e2cc44e511c3.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            81.48,
+            9.7,
+            0.0
+          ],
+          "max": [
+            81.8,
+            12.0,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-6-0.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-8-0",
+      "owner": "C",
+      "revision": "6bc3114d1f78efeb",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-8-0-lod0-6bc3114d1f78.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-8-0-lod0-6bc3114d1f78.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            85.2,
+            9.7,
+            0.0
+          ],
+          "max": [
+            85.52,
+            12.0,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-8-0.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-9-0",
+      "owner": "C",
+      "revision": "f40ff5a45e517afa",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/c08-city-dogleg-r2/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-9-0-lod0-f40ff5a45e51.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-9-0-lod0-f40ff5a45e51.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            85.2,
+            6.3,
+            0.0
+          ],
+          "max": [
+            85.52,
+            9.7,
+            3.5
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/c08-city-dogleg-r2/walls-9-0.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.corner-masonry.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.corner-masonry",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-1.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-1",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-2.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-2",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-3.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-3",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-4.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-4",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-5.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-5",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-6.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.floor-6",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.lamps.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.lamps",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.ribs.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.ribs",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-1.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-1",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-2.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-2",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-3.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-3",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-4.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-4",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-5.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-5",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-6.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.roof-6",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-0-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-0-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-1-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-1-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-10-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-10-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-11-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-11-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-12-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-12-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-13-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-13-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-14-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-14-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-2-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-2-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-3-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-3-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-4-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-4-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-5-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-5-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-6-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-6-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-8-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-8-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-9-0.i00",
+      "assetId": "uw.c.native-fusion.c08-city-dogleg-r2.shell.walls-9-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.c08-city-dogleg-r2",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

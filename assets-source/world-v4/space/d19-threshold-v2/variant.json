@@ -1,0 +1,16 @@
+{
+  "schema": "uw.d19.x01.threshold-v2",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "site": "candidate-x01",
+  "role": "expedition",
+  "sourceD": "511e526df287cef78b6de053eaae7d9a28b4f611",
+  "assetId": "uw.space.d19-threshold-v2.x01-expedition",
+  "uri": "/models/world-v4/space/d19-threshold-v2/threshold-ramps.gltf",
+  "sha256": "50602405e777284da2dbb6289922da803806d5c7df6673407f9214afd5cf5c91",
+  "sidecar": "assets-source/world-v4/space/d19-threshold-v2/threshold-ramps.support.json",
+  "sidecarSha256": "cdfb66d437881beff2f53639f2ed7ae9d4e8bb0b638d21c48aa401cc1fd772cb",
+  "placement": "same expedition assembly ENH origin",
+  "originalPressureLeafAndSillPreserved": true,
+  "exclusiveCandidate": true
+}

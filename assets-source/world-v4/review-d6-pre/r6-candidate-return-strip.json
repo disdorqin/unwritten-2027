@@ -1,0 +1,177 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "registrySha256": "e4cbbc3a6c1b4cf805e57be6af94beec1ee812792894371fbb25fbf80c953a16",
+  "oldReceiptSha256": "2de5bcf1180ea1760bb6daccc952d9a68dcf9382353dc8b4a0da8052682d2a08",
+  "rows": [
+    {
+      "candidateDomain": "candidate-x01",
+      "oldDomain": "alien-red-landing",
+      "candidatePadH": 22.070000000298023,
+      "candidateAtOldReturnLocalENH": [
+        80,
+        64,
+        22
+      ],
+      "oldCanonicalReturnH": 88.24602508544922,
+      "heightDifferenceM": 66.24602508544922,
+      "supportSamples": 483,
+      "headSamples": 483,
+      "sweepRays": 2880,
+      "maxAdjacentStepM": 0.07000000029802322,
+      "maxShoulderDifferenceM": 0.0000419235229500714,
+      "nearSourcePlacements": [
+        "alien/x01-red-canyon-mining:landing-pad",
+        "alien/x01-red-canyon-mining:terrain-0-0",
+        "alien/x01-red-canyon-mining:terrain-0-1",
+        "alien/x01-red-canyon-mining:terrain-1-0",
+        "alien/x01-red-canyon-mining:terrain-1-1"
+      ],
+      "headHits": [],
+      "sweepHits": [],
+      "oldReturnReplacementAllowed": false,
+      "passGeometry": true
+    },
+    {
+      "candidateDomain": "candidate-x02",
+      "oldDomain": "alien-red-quarry",
+      "candidatePadH": 31.070000000298023,
+      "candidateAtOldReturnLocalENH": [
+        80,
+        64,
+        31
+      ],
+      "oldCanonicalReturnH": 72.24725341796875,
+      "heightDifferenceM": 41.24725341796875,
+      "supportSamples": 483,
+      "headSamples": 483,
+      "sweepRays": 2880,
+      "maxAdjacentStepM": 0.07000000029802322,
+      "maxShoulderDifferenceM": 0.0005741119384765625,
+      "nearSourcePlacements": [
+        "alien/x02-red-plateau-power:landing-pad",
+        "alien/x02-red-plateau-power:terrain-0-0",
+        "alien/x02-red-plateau-power:terrain-0-1",
+        "alien/x02-red-plateau-power:terrain-1-0",
+        "alien/x02-red-plateau-power:terrain-1-1"
+      ],
+      "headHits": [],
+      "sweepHits": [],
+      "oldReturnReplacementAllowed": false,
+      "passGeometry": true
+    },
+    {
+      "candidateDomain": "candidate-x03",
+      "oldDomain": "alien-garden-dome",
+      "candidatePadH": 21.070000000298023,
+      "candidateAtOldReturnLocalENH": [
+        80,
+        64,
+        21
+      ],
+      "oldCanonicalReturnH": 42.352787017822266,
+      "heightDifferenceM": 21.352787017822266,
+      "supportSamples": 483,
+      "headSamples": 483,
+      "sweepRays": 2880,
+      "maxAdjacentStepM": 0.07000000029802322,
+      "maxShoulderDifferenceM": 0.000013885498045596023,
+      "nearSourcePlacements": [
+        "alien/x03-garden-lakeside-ecology:landing-pad",
+        "alien/x03-garden-lakeside-ecology:terrain-0-0",
+        "alien/x03-garden-lakeside-ecology:terrain-0-1",
+        "alien/x03-garden-lakeside-ecology:terrain-1-0",
+        "alien/x03-garden-lakeside-ecology:terrain-1-1"
+      ],
+      "headHits": [],
+      "sweepHits": [],
+      "oldReturnReplacementAllowed": false,
+      "passGeometry": true
+    },
+    {
+      "candidateDomain": "candidate-x04",
+      "oldDomain": "alien-garden-isles",
+      "candidatePadH": 28.070000000298023,
+      "candidateAtOldReturnLocalENH": [
+        80,
+        64,
+        28
+      ],
+      "oldCanonicalReturnH": 57.13731384277344,
+      "heightDifferenceM": 29.137313842773438,
+      "supportSamples": 483,
+      "headSamples": 483,
+      "sweepRays": 2880,
+      "maxAdjacentStepM": 0.07000000029802322,
+      "maxShoulderDifferenceM": 0.00013992309570198813,
+      "nearSourcePlacements": [
+        "alien/x04-garden-pillar-sanctuary:landing-pad",
+        "alien/x04-garden-pillar-sanctuary:terrain-0-0",
+        "alien/x04-garden-pillar-sanctuary:terrain-0-1",
+        "alien/x04-garden-pillar-sanctuary:terrain-1-0",
+        "alien/x04-garden-pillar-sanctuary:terrain-1-1"
+      ],
+      "headHits": [],
+      "sweepHits": [],
+      "oldReturnReplacementAllowed": false,
+      "passGeometry": true
+    },
+    {
+      "candidateDomain": "candidate-x05",
+      "oldDomain": "alien-signal-relay",
+      "candidatePadH": 26.070000000298023,
+      "candidateAtOldReturnLocalENH": [
+        80,
+        64,
+        26
+      ],
+      "oldCanonicalReturnH": 41.425689697265625,
+      "heightDifferenceM": 15.425689697265625,
+      "supportSamples": 483,
+      "headSamples": 483,
+      "sweepRays": 2880,
+      "maxAdjacentStepM": 0.07000000029802322,
+      "maxShoulderDifferenceM": 0.000028038024900922665,
+      "nearSourcePlacements": [
+        "alien/x05-silent-rift-antenna:landing-pad",
+        "alien/x05-silent-rift-antenna:terrain-0-0",
+        "alien/x05-silent-rift-antenna:terrain-0-1",
+        "alien/x05-silent-rift-antenna:terrain-1-0",
+        "alien/x05-silent-rift-antenna:terrain-1-1"
+      ],
+      "headHits": [],
+      "sweepHits": [],
+      "oldReturnReplacementAllowed": false,
+      "passGeometry": true
+    },
+    {
+      "candidateDomain": "candidate-x06",
+      "oldDomain": "alien-signal-observatory",
+      "candidatePadH": 25.070000000298023,
+      "candidateAtOldReturnLocalENH": [
+        80,
+        64,
+        25
+      ],
+      "oldCanonicalReturnH": 52.13751220703125,
+      "heightDifferenceM": 27.13751220703125,
+      "supportSamples": 483,
+      "headSamples": 483,
+      "sweepRays": 2880,
+      "maxAdjacentStepM": 0.07000000029802322,
+      "maxShoulderDifferenceM": 0.000028038024900922665,
+      "nearSourcePlacements": [
+        "alien/x06-silent-crater-archive:landing-pad",
+        "alien/x06-silent-crater-archive:terrain-0-0",
+        "alien/x06-silent-crater-archive:terrain-0-1",
+        "alien/x06-silent-crater-archive:terrain-1-0",
+        "alien/x06-silent-crater-archive:terrain-1-1"
+      ],
+      "headHits": [],
+      "sweepHits": [],
+      "oldReturnReplacementAllowed": false,
+      "passGeometry": true
+    }
+  ],
+  "scope": "16m candidate-local geometry only; actual old canonical return remains separate, height differences prohibit direct replacement. No portal/authority or live movement."
+}

@@ -1,0 +1,21 @@
+{
+  "C": "94baf74866cfd10c85a2cb402e17a51e1f049487",
+  "D": "76798e63c64b17f2f971f188543473f507b629c1",
+  "selectionDigest": "36120769551bc0137ad246c64663bb5295af65ed23248e692bcae73858c8fb71",
+  "sourceFilesVerified": 73,
+  "independentReceiptSha256": "c187b7abb036b55567811ff960e04660ec22a86c734230334cc06a42ba2f8201",
+  "providerReceiptSha256": "9f9e4b94a1354b7ca5917771f8ac084ae778b1d0ae6afba4bf01d957276afb8c",
+  "AB": "de7e5ceb704d3a8ec1d0e9c845d1c37c4e89db2a",
+  "doors": 6,
+  "hinges": 18,
+  "wallChecks": 60660,
+  "furnitureChecks": 26460,
+  "closedRays": 360,
+  "openRays": 360,
+  "providerOpenClear": 318,
+  "zeroResidual": true,
+  "controllerHold": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "D checked exact C independent source receipts and matching V2 identities; no new independent C experiment claimed"
+}

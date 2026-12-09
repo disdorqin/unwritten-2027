@@ -1,0 +1,24 @@
+{
+  "assetId": "uw.sky.academy.scrollrack_120",
+  "colliders": [
+    {
+      "max": [
+        0.6119999885559082,
+        0.17000000178813934,
+        1.2999999523162842
+      ],
+      "min": [
+        -0.6119999885559082,
+        -0.1849999874830246,
+        0.0
+      ]
+    }
+  ],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/sky/academy-full-v1/scrollrack_120-occupancy.json"
+}

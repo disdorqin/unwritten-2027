@@ -1,0 +1,233 @@
+{
+  "placement": "unplaced; local coordinates only; legacy anchor reconciliation required",
+  "candidateOnly": true,
+  "compileKey": "af60937eb45913bf574ae3fdffffad0258566de59821c1c40e938131c19185ec",
+  "rooms": [
+    {
+      "id": "west-cave",
+      "bounds": [
+        [
+          0.0,
+          0.0,
+          -1.3
+        ],
+        [
+          10.5,
+          13.5,
+          5.6
+        ]
+      ]
+    },
+    {
+      "id": "confluence",
+      "bounds": [
+        [
+          10.5,
+          0.0,
+          -1.3
+        ],
+        [
+          18.0,
+          12.0,
+          5.6
+        ]
+      ]
+    },
+    {
+      "id": "east-cave",
+      "bounds": [
+        [
+          18.0,
+          0.0,
+          -1.3
+        ],
+        [
+          24.0,
+          13.5,
+          5.6
+        ]
+      ]
+    }
+  ],
+  "portals": [
+    {
+      "a": "west-cave",
+      "b": "confluence",
+      "point": [
+        10.5,
+        5.25,
+        0
+      ],
+      "width": 1.5,
+      "height": 5.6,
+      "kind": "walk",
+      "authority": "unbound"
+    },
+    {
+      "a": "confluence",
+      "b": "east-cave",
+      "point": [
+        18.0,
+        9.75,
+        0
+      ],
+      "width": 1.5,
+      "height": 5.6,
+      "kind": "walk",
+      "authority": "unbound"
+    }
+  ],
+  "anchors": {
+    "entry": [
+      0.75,
+      5.25,
+      0
+    ],
+    "return": [
+      0.75,
+      5.25,
+      0
+    ],
+    "far-bank": [
+      23.25,
+      8.25,
+      0
+    ]
+  },
+  "visualSupportSeparated": true,
+  "authority": "not mounted",
+  "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01",
+  "stats": [
+    {
+      "region": "confluence",
+      "lod0": {
+        "bytes": 127468,
+        "triangles": 1212,
+        "materials": 5,
+        "sha256": "4b988d1eae007e9e078b6ed97d5d097d33027b22e851d27375f62be76bf114eb"
+      },
+      "lod1": {
+        "bytes": 115460,
+        "triangles": 1092,
+        "materials": 5,
+        "sha256": "848431b96a8599f4d37512d467ae99d0c924ed0a021f1b139381b01a8d3c7298"
+      }
+    },
+    {
+      "region": "east-cave",
+      "lod0": {
+        "bytes": 92068,
+        "triangles": 858,
+        "materials": 5,
+        "sha256": "626bd952261be057501de6727fe80272dc6c467bc70f96813273218d56947e35"
+      },
+      "lod1": {
+        "bytes": 86056,
+        "triangles": 798,
+        "materials": 5,
+        "sha256": "7c39624b32bba0713d0ea423fd0933b3b9018a5ba19f9861f58941d702b8b145"
+      }
+    },
+    {
+      "region": "water",
+      "lod0": {
+        "bytes": 52060,
+        "triangles": 504,
+        "materials": 2,
+        "sha256": "b7ef2d1f26d4a63d4d6994aec75f8ecff07cfb3ea3370d8047884f47eba0a13f"
+      },
+      "lod1": {
+        "bytes": 39892,
+        "triangles": 384,
+        "materials": 1,
+        "sha256": "0b5d9c8963c48d5d144b6464770fb76b58639d21e1c280c7ccb9a892a10c6aa7"
+      }
+    },
+    {
+      "region": "west-cave",
+      "lod0": {
+        "bytes": 164204,
+        "triangles": 1602,
+        "materials": 3,
+        "sha256": "4b5f288847720436dfc7fbd767f18a8c939875f90830364e9089bcf70d41c7e6"
+      },
+      "lod1": {
+        "bytes": 146196,
+        "triangles": 1422,
+        "materials": 3,
+        "sha256": "b06e48358c2eb755ea94dd42aae797d28d4b9e192571b6eafe99d96aeab70598"
+      }
+    }
+  ],
+  "routeSamples": 608,
+  "textureFiles": {
+    "rock": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "stone": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "floor": {
+      "uri": "../shared/grain-770e47997d44.png",
+      "sha256": "770e47997d44271301c553d77f1966c2af35d80b118a823dce6b5958e7a240d7",
+      "bytes": 7064
+    },
+    "wood": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "beam": {
+      "uri": "../shared/grain-1978110ea960.png",
+      "sha256": "1978110ea96014cd976d42b724ca01a41b462200c6430a905be4e2725e49f402",
+      "bytes": 4409
+    },
+    "iron": {
+      "uri": "../shared/grain-b0948c7f1ecf.png",
+      "sha256": "b0948c7f1ecfa51b21a55e6f087f4e5f29edbfec2241510ee7a43158a61da916",
+      "bytes": 3488
+    },
+    "cloth": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "plaster": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "water": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    },
+    "crystal": {
+      "uri": "../shared/grain-5442c7bde78e.png",
+      "sha256": "5442c7bde78e857a172aba4f04a86f94ff5b8a0f8a005ccd622f5dcc85e4e041",
+      "bytes": 4271
+    }
+  },
+  "extra": {
+    "sourceGrid": [
+      16,
+      10
+    ],
+    "waterCells": 30,
+    "dryDeckCells": [
+      [
+        11,
+        4
+      ]
+    ],
+    "kinds": {
+      "water": "continuous-visual"
+    },
+    "permissions": "unbound; original -140 water authority preserved"
+  },
+  "lighting": "offline vertex ambient + distance-weighted lantern tint; no UV2 lightmap yet"
+}

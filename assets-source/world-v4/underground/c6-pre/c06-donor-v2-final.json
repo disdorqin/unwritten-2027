@@ -1,0 +1,270 @@
+{
+  "referenceD": "76798e63c64b17f2f971f188543473f507b629c1",
+  "geometryCommit": "be299f9859a52ff6131b6b968cbe8ff3e5b03cb1",
+  "sourceCommit": "347130b692850a2eddbf96604f6b12193d0b8faf",
+  "selectionDigest": "36120769551bc0137ad246c64663bb5295af65ed23248e692bcae73858c8fb71",
+  "sourceFilesVerified": 73,
+  "rows": [
+    {
+      "id": "c-annex-house-220-door-0",
+      "leafSha256": "8afd5acc2dcb18b40392d0e0305b0b9cc30ff2bcd4875ffd92b72ab3c423d644",
+      "jambSha256": "1f8de7164dec85a5a72037d66e4ea38ded290fe2c0908b0ee8752d88999f1087",
+      "meshTriangles": [
+        752,
+        612
+      ],
+      "fixedBoxes": 9,
+      "movingBoxes": 4,
+      "hinges": [
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.0040000081062316895,
+          "wallSeatRayErrorM": 3.469446951953614e-18
+        },
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.004000067710876465,
+          "wallSeatRayErrorM": 3.469446951953614e-18
+        },
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.003999948501586914,
+          "wallSeatRayErrorM": 3.469446951953614e-18
+        }
+      ],
+      "intervals": 180,
+      "paddingM": 0.005128846123612354,
+      "checks": {
+        "wall": 8460,
+        "furnitureWindow": 3060
+      },
+      "continuousHits": [],
+      "closedBlocked": 60,
+      "openClear": 60,
+      "rayCount": 60,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "id": "c-annex-house-246-door-0",
+      "leafSha256": "a38cafb53503e509aea759d9fb80ee51890de28b643f5b664fe497121f2af08a",
+      "jambSha256": "649f6906d7ff5d612c43c774626fa726f1b8e35b97d95fca4a0685eb935673b1",
+      "meshTriangles": [
+        632,
+        612
+      ],
+      "fixedBoxes": 9,
+      "movingBoxes": 4,
+      "hinges": [
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.0040000081062316895,
+          "wallSeatRayErrorM": 0.0
+        },
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.004000067710876465,
+          "wallSeatRayErrorM": 0.0
+        },
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.003999948501586914,
+          "wallSeatRayErrorM": 0.0
+        }
+      ],
+      "intervals": 180,
+      "paddingM": 0.004012539863060681,
+      "checks": {
+        "wall": 10440,
+        "furnitureWindow": 4680
+      },
+      "continuousHits": [],
+      "closedBlocked": 60,
+      "openClear": 60,
+      "rayCount": 60,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "id": "c-annex-house-246-door-1",
+      "leafSha256": "211a4a3cba931009b2b68efe4f564fcdec1ca2174c11336213c42b29998795d5",
+      "jambSha256": "2f1e87fa8e6003fb723ff0ea4acc2e715ba3ac396d254260ffa36a2b0fa4aa62",
+      "meshTriangles": [
+        648,
+        612
+      ],
+      "fixedBoxes": 9,
+      "movingBoxes": 4,
+      "hinges": [
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.0040000081062316895,
+          "wallSeatRayErrorM": 0.0
+        },
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.004000067710876465,
+          "wallSeatRayErrorM": 0.0
+        },
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.003999948501586914,
+          "wallSeatRayErrorM": 0.0
+        }
+      ],
+      "intervals": 180,
+      "paddingM": 0.004285807599312794,
+      "checks": {
+        "wall": 10440,
+        "furnitureWindow": 4680
+      },
+      "continuousHits": [],
+      "closedBlocked": 60,
+      "openClear": 60,
+      "rayCount": 60,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "id": "c-annex-house-246-door-2",
+      "leafSha256": "a33956b1cd1d20f8400547888565dd8be69ec8d81168156e42eec4953ee3fb8d",
+      "jambSha256": "d7fd58b15a997667b7de1e8b5d0b3862d7de02844b79a6f7f8af3aa883984815",
+      "meshTriangles": [
+        664,
+        612
+      ],
+      "fixedBoxes": 9,
+      "movingBoxes": 4,
+      "hinges": [
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.0040000081062316895,
+          "wallSeatRayErrorM": 0.0
+        },
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.004000067710876465,
+          "wallSeatRayErrorM": 6.938893903907228e-18
+        },
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.003999948501586914,
+          "wallSeatRayErrorM": 6.938893903907228e-18
+        }
+      ],
+      "intervals": 180,
+      "paddingM": 0.005127185832498393,
+      "checks": {
+        "wall": 10440,
+        "furnitureWindow": 4680
+      },
+      "continuousHits": [],
+      "closedBlocked": 60,
+      "openClear": 60,
+      "rayCount": 60,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "id": "c-annex-house-246-door-3",
+      "leafSha256": "6f75e26b41bebc94f535a54791a95ffe78b1d63196fe7fa939dcd1c2f3836cd9",
+      "jambSha256": "1c2342d07f893d642dac768db366b4214f6b9dff10c072cc5807539ce5b363e7",
+      "meshTriangles": [
+        648,
+        612
+      ],
+      "fixedBoxes": 9,
+      "movingBoxes": 4,
+      "hinges": [
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.0040000081062316895,
+          "wallSeatRayErrorM": 0.0
+        },
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.004000067710876465,
+          "wallSeatRayErrorM": 0.0
+        },
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.003999948501586914,
+          "wallSeatRayErrorM": 0.0
+        }
+      ],
+      "intervals": 180,
+      "paddingM": 0.004141883393558739,
+      "checks": {
+        "wall": 10440,
+        "furnitureWindow": 4680
+      },
+      "continuousHits": [],
+      "closedBlocked": 60,
+      "openClear": 60,
+      "rayCount": 60,
+      "candidateOnly": true,
+      "mountAllowed": false
+    },
+    {
+      "id": "c-annex-house-246-door-4",
+      "leafSha256": "84f018bae51703ec6a96c367515714b99d4208e4efbb08a36949f7eb301d0b13",
+      "jambSha256": "649f6906d7ff5d612c43c774626fa726f1b8e35b97d95fca4a0685eb935673b1",
+      "meshTriangles": [
+        632,
+        612
+      ],
+      "fixedBoxes": 9,
+      "movingBoxes": 4,
+      "hinges": [
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.0040000081062316895,
+          "wallSeatRayErrorM": 0.0
+        },
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.004000067710876465,
+          "wallSeatRayErrorM": 0.0
+        },
+        {
+          "pinRadiusM": 0.002500000006102977,
+          "boreClearanceM": 0.000638512895239265,
+          "axialGapM": 0.003999948501586914,
+          "wallSeatRayErrorM": 0.0
+        }
+      ],
+      "intervals": 180,
+      "paddingM": 0.003956119675235412,
+      "checks": {
+        "wall": 10440,
+        "furnitureWindow": 4680
+      },
+      "continuousHits": [],
+      "closedBlocked": 60,
+      "openClear": 60,
+      "rayCount": 60,
+      "candidateOnly": true,
+      "mountAllowed": false
+    }
+  ],
+  "scope": "actual fixed source meshes, complete v2 hardware bounds, bore and axial hinge clearance, bracket ray to original shell, conservative continuous sweep of individual leaf against original C walls/floors and furniture/window boxes; no simultaneous motion or production authority",
+  "candidateOnly": true,
+  "mountAllowed": false
+}

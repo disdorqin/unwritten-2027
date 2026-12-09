@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "sky-v4-bridge-residential-craft",
+  "domainId": "sky",
+  "bounds": {
+    "min": [
+      255.5,
+      59.889999866485596,
+      744.417133808136
+    ],
+    "max": [
+      320.5,
+      68.1100001335144,
+      751.2400000095367
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.sky.annex.bridge64",
+      "owner": "D",
+      "revision": "d13cf5b4b26bc8eb",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D project bridge geometry",
+        "licenseId": "Project-authored",
+        "sourceRevision": "functional-islands-v1"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/sky/functional-islands-v1/bridge-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/sky/functional-islands-v1/bridge-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -0.5,
+            -4.110000133514404,
+            -5.582866191864014
+          ],
+          "max": [
+            64.5,
+            4.110000133514404,
+            1.2400000095367432
+          ]
+        },
+        "materialFamily": "sky-storybook"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/sky/functional-islands-v1/bridge-support.json",
+        "supportRequired": true
+      },
+      "anchors": [
+        {
+          "id": "start",
+          "position": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "end",
+          "position": [
+            64,
+            0,
+            0
+          ]
+        }
+      ],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "assetId": "uw.sky.annex.bridge64",
+      "instanceId": "bridge-residential-craft",
+      "transform": {
+        "position": [
+          256.0,
+          64.0,
+          750.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "domainId": "sky",
+      "chunkId": "sky-v4-bridge-residential-craft"
+    }
+  ]
+}

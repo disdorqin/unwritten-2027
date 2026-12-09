@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.r5-city-west-trade.shell.wall-N",
+  "source": "C enclosed shell independent support",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        0.0,
+        0.0,
+        -48.18
+      ],
+      "max": [
+        48.0,
+        9.0,
+        -47.82
+      ]
+    }
+  ]
+}

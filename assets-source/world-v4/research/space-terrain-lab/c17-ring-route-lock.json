@@ -1,0 +1,594 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "referenceD": "207481cdec8ee2bff662313a7d17ad073c894cd2",
+  "referenceC": "ce5bbaa0582bb9775f828cc4fa2f643a7d1d7ff7",
+  "routeSha256": "36d31a4beda4cce7bb827db84e42671476978e79b512a2b42651aedab60316d4",
+  "sceneSha256": "c999a32c1c207326dd6ee94cf33bfb4bb45381838a9009fd5323142ff0c1ec07",
+  "rows": [
+    {
+      "site": "candidate-x01",
+      "limitDegrees": 30,
+      "steepTriangleCount": 207,
+      "steepRejected": true,
+      "route": {
+        "angleDegrees": 0,
+        "ringLengthProjectedM": 525.0748368950647,
+        "stripHalfWidthProjectedM": 0.4,
+        "ringTrianglesChecked": 33,
+        "maxRingTriangleSlopeDegrees": 9.97557474002925,
+        "maxSampleSlopeDegrees": 9.971043649767457,
+        "maxStepM": 0.035296170026157994,
+        "minRadialHeightM": 3387.792236393376,
+        "actualSampleBoundsENH": {
+          "min": [
+            510.000094291466,
+            255.7254949296078,
+            22.71626206190132
+          ],
+          "max": [
+            1039.1885285103956,
+            256.3032469232663,
+            69.13564872555128
+          ]
+        },
+        "surfaceQueries": 6366,
+        "startENH": [
+          510.00010087760893,
+          256.0055873843457,
+          22.937841073993525
+        ],
+        "endENH": [
+          1039.1884772961112,
+          256.02319695903304,
+          69.10548013197257
+        ],
+        "kinds": [
+          "chart",
+          "transition",
+          "native"
+        ],
+        "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+        "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+        "onlyTerrain": true,
+        "mountAllowed": false
+      },
+      "scene": {
+        "site": "candidate-x01",
+        "sourceDigest": "98f35352966e0b772d9856d68d3c8aa92def31b41a6fb865a78214a9b40dc947",
+        "meshHash": "5524caf5981d9b37d0f598474137a0893280bc4d9790312b95cb5d573c98c102",
+        "nonTerrainPlacements": 61,
+        "nonTerrainTriangles": 249744,
+        "conservativeBoxENH": {
+          "min": [
+            509.700094291466,
+            255.4254949296078,
+            22.53626206190132
+          ],
+          "max": [
+            1039.4885285103956,
+            256.6032469232663,
+            70.93564872555127
+          ]
+        },
+        "nonTerrainTriangleOverlap": [],
+        "aboveNominalSphereAtSamples": true
+      },
+      "chart": {
+        "gridSha256": "05b1271836bebc255a89cc0370465e417477c0c7021931a81551ba14152e9985",
+        "tileRefsSha256": "38d34eb128b5f448c59f6c29cfbece70c02395c192ff4287914e9ee9e88d058e",
+        "frame": {
+          "anchor": [
+            297012.53696450614,
+            -158341.746421208,
+            374282.7891712963
+          ],
+          "east": [
+            0.7833269096274834,
+            5.551115123125783e-17,
+            -0.6216099682706645
+          ],
+          "north": [
+            0.19553770976359697,
+            0.9492354180824409,
+            0.2464084517995701
+          ],
+          "up": [
+            0.5900541981156169,
+            -0.31456656061611776,
+            0.7435616465554705
+          ]
+        },
+        "sourceIndexSha256": "44de6988364d32429eb2e9a38510c099aa9654cc347ea2b164608aa3130280cc",
+        "npySha256": "7f78b38815efe940cec520eb490f946194e1ca89a64e71591d731951fbe57410"
+      }
+    },
+    {
+      "site": "candidate-x02",
+      "limitDegrees": 30,
+      "steepTriangleCount": 31,
+      "steepRejected": true,
+      "route": {
+        "angleDegrees": 0,
+        "ringLengthProjectedM": 516.7844779289385,
+        "stripHalfWidthProjectedM": 0.4,
+        "ringTrianglesChecked": 44,
+        "maxRingTriangleSlopeDegrees": 6.894960521148761,
+        "maxSampleSlopeDegrees": 6.8948697173323925,
+        "maxStepM": 0.027926176561303667,
+        "minRadialHeightM": 2985.3403327178094,
+        "actualSampleBoundsENH": {
+          "min": [
+            510.00011434694954,
+            255.7102443862584,
+            17.71210537547705
+          ],
+          "max": [
+            1030.8442983731275,
+            256.2793014438534,
+            41.36636033951612
+          ]
+        },
+        "surfaceQueries": 6267,
+        "startENH": [
+          510.0001209261317,
+          255.99033415211633,
+          17.933757884545543
+        ],
+        "endENH": [
+          1030.844255905956,
+          255.99849351769632,
+          39.31004842720483
+        ],
+        "kinds": [
+          "chart",
+          "transition",
+          "native"
+        ],
+        "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5",
+        "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+        "onlyTerrain": true,
+        "mountAllowed": false
+      },
+      "scene": {
+        "site": "candidate-x02",
+        "sourceDigest": "d569fbb7d3e0aeb22abf2b1b501eda3bc4438e47c76976f84ad0b15e89de9d3c",
+        "meshHash": "2aeb83be2872774760ff1d0bbef3552e82d051b018f274664b7ee0e8ed7d93c5",
+        "nonTerrainPlacements": 62,
+        "nonTerrainTriangles": 249680,
+        "conservativeBoxENH": {
+          "min": [
+            509.70011434694953,
+            255.4102443862584,
+            17.53210537547705
+          ],
+          "max": [
+            1031.1442983731274,
+            256.5793014438534,
+            43.16636033951612
+          ]
+        },
+        "nonTerrainTriangleOverlap": [],
+        "aboveNominalSphereAtSamples": true
+      },
+      "chart": {
+        "gridSha256": "ea40043d7b4ce8569779723a08014f7e9814c0ab173d994dc7edb9ff41e00976",
+        "tileRefsSha256": "c877860c531a561a9d1ad73950240a57ab1da15b7dcb0ec8ca43ece39e11a267",
+        "frame": {
+          "anchor": [
+            -197442.1422942304,
+            -316262.3873770332,
+            337595.7644254496
+          ],
+          "east": [
+            0.8632093666488737,
+            -5.551115123125783e-17,
+            0.5048461045998577
+          ],
+          "north": [
+            -0.31744370877528855,
+            0.7775727187509279,
+            0.5427800280162122
+          ],
+          "up": [
+            -0.3925545581045266,
+            -0.6287930240184685,
+            0.6712080540764312
+          ]
+        },
+        "sourceIndexSha256": "7219488fd87c22b785ab3006967d8048de77a41a3cf0793dca78eb787c213c0a",
+        "npySha256": "f3f74865d58c47eb7a2e765cebbadd6536dce516267986d64682563864c03e79"
+      }
+    },
+    {
+      "site": "candidate-x03",
+      "limitDegrees": 30,
+      "steepTriangleCount": 0,
+      "steepRejected": false,
+      "route": {
+        "angleDegrees": 0,
+        "ringLengthProjectedM": 521.9860010521622,
+        "stripHalfWidthProjectedM": 0.4,
+        "ringTrianglesChecked": 47,
+        "maxRingTriangleSlopeDegrees": 4.741302881764399,
+        "maxSampleSlopeDegrees": 7.4877406456625915,
+        "maxStepM": 0.030961098254337335,
+        "minRadialHeightM": 1761.1398036835017,
+        "actualSampleBoundsENH": {
+          "min": [
+            509.99969688580194,
+            255.7154498074865,
+            -7.532597887763814
+          ],
+          "max": [
+            1035.9529486323565,
+            256.28629099997477,
+            20.80852984560846
+          ]
+        },
+        "surfaceQueries": 6327,
+        "startENH": [
+          509.9997068482637,
+          256.0061836920162,
+          20.558437723830195
+        ],
+        "endENH": [
+          1035.9529211379054,
+          255.9954500984874,
+          -7.492696308678433
+        ],
+        "kinds": [
+          "chart",
+          "transition",
+          "native"
+        ],
+        "meshHash": "66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd",
+        "sourceDigest": "e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03",
+        "onlyTerrain": true,
+        "mountAllowed": false
+      },
+      "scene": {
+        "site": "candidate-x03",
+        "sourceDigest": "e299c5296fcad71b0de92316b0d78c4a5da18fafaf7b4933e1f437d3a6ca2b03",
+        "meshHash": "66e4f71c332ef59ecfe96416ecc1544e501796260f15fbc92e99ebfdd0afa3cd",
+        "nonTerrainPlacements": 63,
+        "nonTerrainTriangles": 535964,
+        "conservativeBoxENH": {
+          "min": [
+            509.6996968858019,
+            255.41544980748648,
+            -7.712597887763813
+          ],
+          "max": [
+            1036.2529486323565,
+            256.5862909999748,
+            22.608529845608462
+          ]
+        },
+        "nonTerrainTriangleOverlap": [],
+        "aboveNominalSphereAtSamples": true
+      },
+      "chart": {
+        "gridSha256": "83ed1a7d6c38dc22506a380805b0f0487dd2d5be39d1e7af28797f4358f3482b",
+        "tileRefsSha256": "3723cb699f8f40559305757a4075114cf3240b38560254e884a344351fd59888",
+        "frame": {
+          "anchor": [
+            296070.1367155864,
+            -157839.33900512118,
+            373095.21575339854
+          ],
+          "east": [
+            0.7833269096274834,
+            5.551115123125783e-17,
+            -0.6216099682706645
+          ],
+          "north": [
+            0.19553770976359697,
+            0.9492354180824409,
+            0.2464084517995701
+          ],
+          "up": [
+            0.5900541981156169,
+            -0.31456656061611776,
+            0.7435616465554705
+          ]
+        },
+        "sourceIndexSha256": "9616e1f4f9f3781a16712f2847e75f7d24bfc9e64cb4c5e82bfc9cf242e049cd",
+        "npySha256": "b48d1e81a098adf4d1ac73738c2007a3fc55ec300ce7405db046b44b085764be"
+      }
+    },
+    {
+      "site": "candidate-x04",
+      "limitDegrees": 30,
+      "steepTriangleCount": 0,
+      "steepRejected": false,
+      "route": {
+        "angleDegrees": 0,
+        "ringLengthProjectedM": 514.6494133452718,
+        "stripHalfWidthProjectedM": 0.4,
+        "ringTrianglesChecked": 36,
+        "maxRingTriangleSlopeDegrees": 5.300674852776566,
+        "maxSampleSlopeDegrees": 11.405627438020009,
+        "maxStepM": 0.047504988436111326,
+        "minRadialHeightM": 1845.1221344827209,
+        "actualSampleBoundsENH": {
+          "min": [
+            509.99956275945385,
+            255.7065010016102,
+            -6.515683393553047
+          ],
+          "max": [
+            1028.6148805528478,
+            256.27845679960586,
+            24.709705920283625
+          ]
+        },
+        "surfaceQueries": 6240,
+        "startENH": [
+          509.9995780781053,
+          255.99829577320008,
+          24.32482726286787
+        ],
+        "endENH": [
+          1028.6148655654179,
+          255.98650032427324,
+          -6.50795122938149
+        ],
+        "kinds": [
+          "chart",
+          "transition",
+          "native"
+        ],
+        "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a",
+        "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+        "onlyTerrain": true,
+        "mountAllowed": false
+      },
+      "scene": {
+        "site": "candidate-x04",
+        "sourceDigest": "51406f288633c7e0142f7f760ad9cb9143cceb970954915484a9ab6d1b42621e",
+        "meshHash": "7229c418dfcf6c1ffaef45b766f88c8ce9bc478a1eaebbcfa922cfeae7d8947a",
+        "nonTerrainPlacements": 73,
+        "nonTerrainTriangles": 396242,
+        "conservativeBoxENH": {
+          "min": [
+            509.69956275945384,
+            255.4065010016102,
+            -6.695683393553047
+          ],
+          "max": [
+            1028.9148805528478,
+            256.5784567996059,
+            26.509705920283626
+          ]
+        },
+        "nonTerrainTriangleOverlap": [],
+        "aboveNominalSphereAtSamples": true
+      },
+      "chart": {
+        "gridSha256": "e91a7333b122249240308ca684f81e09e1d79abbeec9a2361d73b1138d450a3c",
+        "tileRefsSha256": "e57d61b7d2e8d8da8958ea947acc24fb6b77069877692da79b6a711ae1989dc7",
+        "frame": {
+          "anchor": [
+            -197003.7696214715,
+            -315560.2029981736,
+            336846.21442642895
+          ],
+          "east": [
+            0.8632093666488737,
+            -5.551115123125783e-17,
+            0.5048461045998577
+          ],
+          "north": [
+            -0.31744370877528855,
+            0.7775727187509279,
+            0.5427800280162122
+          ],
+          "up": [
+            -0.3925545581045266,
+            -0.6287930240184685,
+            0.6712080540764312
+          ]
+        },
+        "sourceIndexSha256": "e4b4146019bbfae5bd4aabf47b491088a0750b4f2d88c90afd694ce13418747c",
+        "npySha256": "0f81f97b4b757a3a1f247b5901b99ae77d00ab8dc343f64a33cc8f41cb0e35b1"
+      }
+    },
+    {
+      "site": "candidate-x05",
+      "limitDegrees": 30,
+      "steepTriangleCount": 657,
+      "steepRejected": true,
+      "route": {
+        "angleDegrees": 0,
+        "ringLengthProjectedM": 521.2513710542628,
+        "stripHalfWidthProjectedM": 0.4,
+        "ringTrianglesChecked": 47,
+        "maxRingTriangleSlopeDegrees": 6.450413528110355,
+        "maxSampleSlopeDegrees": 7.097343398907002,
+        "maxStepM": 0.02256414876208429,
+        "minRadialHeightM": 1411.8368954398902,
+        "actualSampleBoundsENH": {
+          "min": [
+            509.99976611367714,
+            255.7221787685846,
+            26.893451367521948
+          ],
+          "max": [
+            1035.324645061406,
+            256.2911916146968,
+            50.3177947364087
+          ]
+        },
+        "surfaceQueries": 6321,
+        "startENH": [
+          509.9997886325565,
+          256.00220348169455,
+          26.918768058545965
+        ],
+        "endENH": [
+          1035.3246387482582,
+          256.01115420452214,
+          50.29348160098249
+        ],
+        "kinds": [
+          "chart",
+          "transition",
+          "native"
+        ],
+        "meshHash": "242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561",
+        "sourceDigest": "f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b",
+        "onlyTerrain": true,
+        "mountAllowed": false
+      },
+      "scene": {
+        "site": "candidate-x05",
+        "sourceDigest": "f0e2bfd15050e3ea56c18f33e5fe43c1709856cb7478ec5afbd3cfe73a81270b",
+        "meshHash": "242a62f767d0227154fba247aeffb95072a9d3c7e00581fa9cac51fe3e5ce561",
+        "nonTerrainPlacements": 60,
+        "nonTerrainTriangles": 278436,
+        "conservativeBoxENH": {
+          "min": [
+            509.69976611367713,
+            255.4221787685846,
+            26.713451367521948
+          ],
+          "max": [
+            1035.624645061406,
+            256.5911916146968,
+            52.1177947364087
+          ]
+        },
+        "nonTerrainTriangleOverlap": [],
+        "aboveNominalSphereAtSamples": true
+      },
+      "chart": {
+        "gridSha256": "41e0c6cfbc26e31e4f7298286f6f5cde0c7b4088697d87eb40d5d41564e4e236",
+        "tileRefsSha256": "4e8b46d63950aa96996e8f676d614134b7cd44707e881e7a0eafa5292d8e29c1",
+        "frame": {
+          "anchor": [
+            295844.1520827056,
+            -157718.86327773132,
+            372810.43936123373
+          ],
+          "east": [
+            0.7833269096274834,
+            5.551115123125783e-17,
+            -0.6216099682706645
+          ],
+          "north": [
+            0.19553770976359697,
+            0.9492354180824409,
+            0.2464084517995701
+          ],
+          "up": [
+            0.5900541981156169,
+            -0.31456656061611776,
+            0.7435616465554705
+          ]
+        },
+        "sourceIndexSha256": "bcfca31aaa33dce49e1cd87ef9e54d810a340962004dfb9fe20848967760fd17",
+        "npySha256": "56ada1c5551ff2dad07aa54f607ac457ce15070d33b59363e9ded9d00b5b5bdb"
+      }
+    },
+    {
+      "site": "candidate-x06",
+      "limitDegrees": 30,
+      "steepTriangleCount": 2,
+      "steepRejected": true,
+      "route": {
+        "angleDegrees": 0,
+        "ringLengthProjectedM": 513.4824116241754,
+        "stripHalfWidthProjectedM": 0.4,
+        "ringTrianglesChecked": 34,
+        "maxRingTriangleSlopeDegrees": 4.423549234647897,
+        "maxSampleSlopeDegrees": 7.09132193809428,
+        "maxStepM": 0.018112789928485,
+        "minRadialHeightM": 1267.54273787915,
+        "actualSampleBoundsENH": {
+          "min": [
+            509.9997702767571,
+            255.72863490131624,
+            25.808036004772532
+          ],
+          "max": [
+            1027.5269578125906,
+            256.29229241974423,
+            35.28042432937457
+          ]
+        },
+        "surfaceQueries": 6225,
+        "startENH": [
+          509.99979273389965,
+          256.00869155674064,
+          25.91830632194373
+        ],
+        "endENH": [
+          1027.5269452113528,
+          256.0122751717888,
+          35.27386849366525
+        ],
+        "kinds": [
+          "chart",
+          "transition",
+          "native"
+        ],
+        "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e",
+        "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+        "onlyTerrain": true,
+        "mountAllowed": false
+      },
+      "scene": {
+        "site": "candidate-x06",
+        "sourceDigest": "814b55f3bbce0cb7fb5b6bac8d06bd7b5fd367b9f6cb4a5b4379477ef8e1abcd",
+        "meshHash": "19ec9dd68db93a51ec5b7238c7ef004f543bd967fafeb222969f074173d2ec5e",
+        "nonTerrainPlacements": 86,
+        "nonTerrainTriangles": 289862,
+        "conservativeBoxENH": {
+          "min": [
+            509.6997702767571,
+            255.42863490131623,
+            25.628036004772532
+          ],
+          "max": [
+            1027.8269578125905,
+            256.59229241974424,
+            37.080424329374566
+          ]
+        },
+        "nonTerrainTriangleOverlap": [],
+        "aboveNominalSphereAtSamples": true
+      },
+      "chart": {
+        "gridSha256": "df0fa08f666839b8b602428c2baa2a1b41ea2901f54356e7b0038893ea1e5ee2",
+        "tileRefsSha256": "ef3be31b2b9b40033bfe0898ae9c4a62049aa81ee7f0cf9d669001d1ee865598",
+        "frame": {
+          "anchor": [
+            -196764.61062910836,
+            -315177.1186525087,
+            336437.2892501323
+          ],
+          "east": [
+            0.8632093666488737,
+            -5.551115123125783e-17,
+            0.5048461045998577
+          ],
+          "north": [
+            -0.31744370877528855,
+            0.7775727187509279,
+            0.5427800280162122
+          ],
+          "up": [
+            -0.3925545581045266,
+            -0.6287930240184685,
+            0.6712080540764312
+          ]
+        },
+        "sourceIndexSha256": "281c9966d0746942636d574f88a7c65ff915654941b2f75e434007f885325781",
+        "npySha256": "e417222c8bf1c2b224741e514fb31968ddbedaff0220a93a758631d1aa6403c5"
+      }
+    }
+  ],
+  "scope": "exact D certified terrain-only radial corridor plus selected static GLB clearance; no permission, water, occupant, chart-to-POI or controller acceptance",
+  "sourceRevision": "262cf899895266e726eea5d9a34136a9751b0cae"
+}

@@ -1,0 +1,236 @@
+{
+  "AB": "1616ad85f625d9c15a7daec042e72191ee562d0a",
+  "rows": [
+    {
+      "site": "candidate-x01",
+      "role": "interceptor",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x01",
+      "role": "escort",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x01",
+      "role": "expedition",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x01",
+      "role": "transport-engineering",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x02",
+      "role": "interceptor",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x02",
+      "role": "escort",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x03",
+      "role": "interceptor",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x03",
+      "role": "escort",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x03",
+      "role": "expedition",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x03",
+      "role": "transport-engineering",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x04",
+      "role": "interceptor",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x04",
+      "role": "escort",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x04",
+      "role": "expedition",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x04",
+      "role": "transport-engineering",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x05",
+      "role": "interceptor",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x05",
+      "role": "escort",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x05",
+      "role": "expedition",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x05",
+      "role": "transport-engineering",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x06",
+      "role": "interceptor",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x06",
+      "role": "escort",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x06",
+      "role": "expedition",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    },
+    {
+      "site": "candidate-x06",
+      "role": "transport-engineering",
+      "supportSamples": 297,
+      "railBlocks": 198,
+      "oneExactSurface": true,
+      "gearColliders": 16,
+      "rampColliders": 54,
+      "zeroResidual": true
+    }
+  ],
+  "supportSamples": 6534,
+  "clearSamples": 6534,
+  "railBlocks": 4356,
+  "wrongDomain": 6534,
+  "maxErrorM": 7.105427357601002e-15,
+  "fetches": 5,
+  "held": 2,
+  "zeroResidual": true,
+  "mountAllowed": false,
+  "candidateOnly": true,
+  "scope": "AB exact ramp triangles via v2 native S lease and conservative segmented rail guards; no GLB fetch, no runtime deploy or authority"
+}

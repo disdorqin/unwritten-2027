@@ -1,0 +1,37 @@
+{
+  "task": "D22",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceBattleCommit": "2f87ac1b6",
+  "tickRate": 20,
+  "tests": {
+    "strictTypecheck": "PASS",
+    "flightCombatMissionTests": "11/11",
+    "escort": {
+      "battleTicks": 609,
+      "dockFlightTicks": 5636,
+      "playerHits": 24,
+      "playerDamage": 480
+    },
+    "defense": {
+      "battleTicks": 623,
+      "dockFlightTicks": 5636,
+      "playerHits": 19,
+      "playerDamage": 369
+    },
+    "idle": {
+      "battleTicks": 657,
+      "alliedVictory": true,
+      "playerHits": 0,
+      "unlockIntent": null
+    },
+    "failure": {
+      "battleTicks": 140,
+      "shieldAbsorbedBeforeHull": true,
+      "unlockIntent": null
+    },
+    "recovery": "exact replay from trusted header and input journal, duplicate/reordered/wrong mission/invalid input rejected"
+  },
+  "authority": "offline candidate. Host must own journal, capture readback and campaign ledger; no trust in client state. No actual permission or reward changes.",
+  "balance": "provisional; allied AI can win without player, but zero real-hit contribution cannot unlock personal progression. Real playtesting and cooperative contribution policy pending."
+}

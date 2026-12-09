@@ -1,0 +1,49 @@
+{
+  "candidateOnly": true,
+  "routeSamples": 28,
+  "routeAdjustments": [],
+  "rayAudit": {
+    "rays": 210,
+    "byType": {
+      "support": 42,
+      "headroom": 42,
+      "sweep": 126
+    },
+    "failed": 0
+  },
+  "regions": {
+    "walk": [
+      "uw.c.native-fusion.depth-minus165-to-minus190-landing.shell.walk.i00",
+      "uw.c.native-fusion.depth-minus165-to-minus190-landing.native.000"
+    ]
+  },
+  "shellStats": [
+    {
+      "region": "walk",
+      "lods": [
+        {
+          "level": 0,
+          "uri": "/models/world-v4/underground/native-fusion/depth-minus165-to-minus190-landing/walk-lod0-47063cc0102a.glb",
+          "file": "walk-lod0-47063cc0102a.glb",
+          "sha256": "47063cc0102a8b01b57d1cf6c9ae85322f792f467ad9109df149747907a5c5f1",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 8584
+        },
+        {
+          "level": 1,
+          "uri": "/models/world-v4/underground/native-fusion/depth-minus165-to-minus190-landing/walk-lod0-47063cc0102a.glb",
+          "file": "walk-lod0-47063cc0102a.glb",
+          "sha256": "47063cc0102a8b01b57d1cf6c9ae85322f792f467ad9109df149747907a5c5f1",
+          "triangles": 48,
+          "materials": 2,
+          "bytes": 8584
+        }
+      ]
+    }
+  ],
+  "nativePrototypeCount": 1,
+  "nativeInstances": 1,
+  "nativeInstanceTriangles": 294,
+  "source": "actual GLB mesh import and triangle ray checks; unmounted; no GPU FPS"
+}

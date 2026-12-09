@@ -1,0 +1,24 @@
+{
+  "assetId": "uw.sky.craft.coalpile",
+  "colliders": [
+    {
+      "max": [
+        1.0049999952316284,
+        0.8049999475479126,
+        1.2975000143051147
+      ],
+      "min": [
+        -1.0,
+        -0.7005992531776428,
+        -0.060854800045490265
+      ]
+    }
+  ],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/sky/functional-islands-v1/smithy/coalpile.json"
+}

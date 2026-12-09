@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "x03-garden-lakeside-ecology-4-3-0",
+  "domainId": "candidate-x03",
+  "bounds": {
+    "min": [
+      166.0,
+      186.0,
+      0.0
+    ],
+    "max": [
+      354.0,
+      314.0,
+      10.392900466918945
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.lake-water",
+      "owner": "D",
+      "revision": "0e07963830151aab",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x03-garden-lakeside-ecology"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/lake-water-lod0.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            -94.0,
+            -64.0,
+            0.0
+          ],
+          "max": [
+            94.0,
+            64.0,
+            0.0
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/lake-water.support.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.terrain-4-3",
+      "owner": "D",
+      "revision": "e0d5f133d299061e",
+      "kind": "fixed-static",
+      "source": {
+        "path": "D authored",
+        "licenseId": "Project-authored",
+        "sourceRevision": "x03-garden-lakeside-ecology"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-3-lod0.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-3-lod1.glb"
+          }
+        ],
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            2.7116000652313232
+          ],
+          "max": [
+            64.0,
+            64.0,
+            10.392900466918945
+          ]
+        },
+        "materialFamily": "alien"
+      },
+      "collision": {
+        "uri": "assets-source/world-v4/alien/x03-garden-lakeside-ecology/terrain-4-3.support.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "terrain-4-3",
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.terrain-4-3",
+      "domainId": "candidate-x03",
+      "chunkId": "x03-garden-lakeside-ecology-4-3-0",
+      "transform": {
+        "position": [
+          256.0,
+          192.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "instanceId": "lake-water",
+      "assetId": "uw.alien.x03-garden-lakeside-ecology.lake-water",
+      "domainId": "candidate-x03",
+      "chunkId": "x03-garden-lakeside-ecology-4-3-0",
+      "transform": {
+        "position": [
+          260.0,
+          250.0,
+          9.5
+        ],
+        "rotation": [
+          0,
+          0.0,
+          0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  ]
+}

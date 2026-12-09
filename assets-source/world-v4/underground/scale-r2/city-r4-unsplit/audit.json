@@ -1,0 +1,107 @@
+{
+  "candidateOnly": true,
+  "newCells": 2,
+  "newChunks": 2,
+  "seams": [
+    {
+      "a": "r3-city-civic-1-0-extended",
+      "b": "r3-city-south-civic-extended",
+      "point": [
+        20.5,
+        -96,
+        0
+      ],
+      "samples": 54,
+      "rays": 390,
+      "failed": 0,
+      "route": [
+        [
+          20.5,
+          -94.7,
+          0
+        ],
+        [
+          20.5,
+          -97.3,
+          0
+        ],
+        [
+          20.5,
+          -94.7,
+          0
+        ]
+      ]
+    },
+    {
+      "a": "r4-city-palace-road",
+      "b": "r3-city-south-civic-extended",
+      "point": [
+        20.5,
+        -144,
+        0
+      ],
+      "samples": 56,
+      "rays": 420,
+      "failed": 0,
+      "route": [
+        [
+          20.5,
+          -145.3,
+          0
+        ],
+        [
+          20.5,
+          -142.7,
+          0
+        ],
+        [
+          20.5,
+          -145.3,
+          0
+        ]
+      ]
+    }
+  ],
+  "bounds": {
+    "min": [
+      -99.68,
+      -192.18,
+      -3.025
+    ],
+    "max": [
+      135.88176000595092,
+      70.16,
+      17.9
+    ]
+  },
+  "totalCost": {
+    "uniqueResources": 350,
+    "uniqueBytes": 11022211,
+    "instances": 388,
+    "triangleInstances": 180232,
+    "primitiveInstances": 1267
+  },
+  "cellCosts": [
+    {
+      "pack": "r3-city-south-civic-extended",
+      "uniqueResources": 29,
+      "uniqueBytes": 2564251,
+      "instances": 16,
+      "triangleInstances": 5244,
+      "primitiveInstances": 37
+    },
+    {
+      "pack": "r4-city-palace-road",
+      "uniqueResources": 35,
+      "uniqueBytes": 2828573,
+      "instances": 24,
+      "triangleInstances": 14304,
+      "primitiveInstances": 57
+    }
+  ],
+  "scope": "real local per-cell routes and actual two-mesh seams; not runtime or full-world walk",
+  "preservedR2Seams": 23,
+  "actualNewOrChangedCells": 2,
+  "newPhysicalCells": 1,
+  "selectedNativeSupportRecords": 34
+}

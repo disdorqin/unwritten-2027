@@ -1,0 +1,878 @@
+{
+  "mainBoundsEN": [
+    -530.0,
+    -250.0,
+    120.0,
+    250.0
+  ],
+  "mainAreaM2": 296977.3658982654,
+  "protectedCoreRadius": 86,
+  "portBoundsEN": [
+    -730.0,
+    -112.0,
+    -580.0,
+    40.0
+  ],
+  "portAreaM2": 21900.0,
+  "newHouses": [
+    {
+      "id": "main-house-1",
+      "master": "house-25",
+      "zone": "main",
+      "entranceENH": [
+        -435.0,
+        -50.0,
+        750.0
+      ],
+      "approachENH": [
+        -435.0,
+        -42.0,
+        750.0
+      ],
+      "inwardEN": [
+        0,
+        -1
+      ],
+      "yawRadians": -3.0764450912268533,
+      "bounds": {
+        "min": [
+          -444.25010538562134,
+          -64.06994395580111,
+          749.6999999880791
+        ],
+        "max": [
+          -429.1869806990836,
+          -48.31833128471352,
+          764.1974983215332
+        ]
+      },
+      "support": "assets-source/world-v4/review-d-r5/housing/house-25/support.json",
+      "roomSource": "house-25",
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
+    },
+    {
+      "id": "main-house-2",
+      "master": "house-89",
+      "zone": "main",
+      "entranceENH": [
+        -399.0,
+        -50.0,
+        750.0
+      ],
+      "approachENH": [
+        -399.0,
+        -42.0,
+        750.0
+      ],
+      "inwardEN": [
+        0,
+        -1
+      ],
+      "yawRadians": -1.7704592624383946,
+      "bounds": {
+        "min": [
+          -404.46042818111056,
+          -62.68701550979778,
+          749.6999999880791
+        ],
+        "max": [
+          -388.34831736476696,
+          -46.888998536010696,
+          764.596920967102
+        ]
+      },
+      "support": "assets-source/world-v4/review-d-r5/housing/house-89/support.json",
+      "roomSource": "house-89",
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
+    },
+    {
+      "id": "main-house-3",
+      "master": "house-105",
+      "zone": "main",
+      "entranceENH": [
+        -354.0,
+        -50.0,
+        750.0
+      ],
+      "approachENH": [
+        -354.0,
+        -42.0,
+        750.0
+      ],
+      "inwardEN": [
+        0,
+        -1
+      ],
+      "yawRadians": -3.5406726396279007,
+      "bounds": {
+        "min": [
+          -359.7989201925185,
+          -61.72840010520565,
+          749.6999999880791
+        ],
+        "max": [
+          -342.88358632214823,
+          -45.35356767635238,
+          763.6930723190308
+        ]
+      },
+      "support": "assets-source/world-v4/review-d-r5/housing/house-105/support.json",
+      "roomSource": "house-105",
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
+    },
+    {
+      "id": "main-house-4",
+      "master": "house-106",
+      "zone": "main",
+      "entranceENH": [
+        -318.0,
+        -50.0,
+        750.0
+      ],
+      "approachENH": [
+        -318.0,
+        -42.0,
+        750.0
+      ],
+      "inwardEN": [
+        0,
+        -1
+      ],
+      "yawRadians": -3.5406730704674683,
+      "bounds": {
+        "min": [
+          -323.6663265720814,
+          -61.97028014154319,
+          749.6999999880791
+        ],
+        "max": [
+          -306.58658397571514,
+          -45.35827668276514,
+          763.3864622116089
+        ]
+      },
+      "support": "assets-source/world-v4/review-d-r5/housing/house-106/support.json",
+      "roomSource": "house-106",
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
+    },
+    {
+      "id": "main-house-5",
+      "master": "house-220",
+      "zone": "main",
+      "entranceENH": [
+        -435.0,
+        -14.0,
+        750.0
+      ],
+      "approachENH": [
+        -435.0,
+        -22.0,
+        750.0
+      ],
+      "inwardEN": [
+        0,
+        1
+      ],
+      "yawRadians": 0.7213195261402687,
+      "bounds": {
+        "min": [
+          -444.28605323349876,
+          -18.81987824317406,
+          749.6999999880791
+        ],
+        "max": [
+          -426.86178499443207,
+          -1.3839046173433793,
+          763.9099063873291
+        ]
+      },
+      "support": "assets-source/world-v4/review-d-r5/housing/house-220/support.json",
+      "roomSource": "house-220",
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
+    },
+    {
+      "id": "main-house-6",
+      "master": "house-246",
+      "zone": "main",
+      "entranceENH": [
+        -399.0,
+        -14.0,
+        750.0
+      ],
+      "approachENH": [
+        -399.0,
+        -22.0,
+        750.0
+      ],
+      "inwardEN": [
+        0,
+        1
+      ],
+      "yawRadians": 1.3070228346851347,
+      "bounds": {
+        "min": [
+          -405.34917797681334,
+          -17.028889198101414,
+          749.6999999880791
+        ],
+        "max": [
+          -391.4554248120614,
+          -2.1386152933635003,
+          762.6739273071289
+        ]
+      },
+      "support": "assets-source/world-v4/review-d-r5/housing/house-246/support.json",
+      "roomSource": "house-246",
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
+    },
+    {
+      "id": "main-house-7",
+      "master": "house-255",
+      "zone": "main",
+      "entranceENH": [
+        -354.0,
+        -14.0,
+        750.0
+      ],
+      "approachENH": [
+        -354.0,
+        -22.0,
+        750.0
+      ],
+      "inwardEN": [
+        0,
+        1
+      ],
+      "yawRadians": 2.5531978092978305,
+      "bounds": {
+        "min": [
+          -363.6757702833545,
+          -19.81736607581353,
+          749.6999999880791
+        ],
+        "max": [
+          -342.96440840888323,
+          0.8889188794626559,
+          764.1974945068359
+        ]
+      },
+      "support": "assets-source/world-v4/review-d-r5/housing/house-255/support.json",
+      "roomSource": "house-255",
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
+    },
+    {
+      "id": "main-house-8",
+      "master": "house-257",
+      "zone": "main",
+      "entranceENH": [
+        -318.0,
+        -14.0,
+        750.0
+      ],
+      "approachENH": [
+        -318.0,
+        -22.0,
+        750.0
+      ],
+      "inwardEN": [
+        0,
+        1
+      ],
+      "yawRadians": 2.553196675457811,
+      "bounds": {
+        "min": [
+          -327.49127055498684,
+          -19.225582976138075,
+          749.6999999880791
+        ],
+        "max": [
+          -308.7526617442678,
+          -0.5829683630271134,
+          762.4436836242676
+        ]
+      },
+      "support": "assets-source/world-v4/review-d-r5/housing/house-257/support.json",
+      "roomSource": "house-257",
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
+    },
+    {
+      "id": "port-waiting",
+      "master": "house-25",
+      "zone": "port",
+      "entranceENH": [
+        -612.0,
+        -55.0,
+        750.0
+      ],
+      "approachENH": [
+        -620.0,
+        -55.0,
+        750.0
+      ],
+      "inwardEN": [
+        1,
+        0
+      ],
+      "yawRadians": -1.505648764431957,
+      "bounds": {
+        "min": [
+          -613.6816687152865,
+          -64.25010538562135,
+          749.6999999880791
+        ],
+        "max": [
+          -597.9300560441989,
+          -49.18698069908362,
+          764.1974983215332
+        ]
+      },
+      "support": "assets-source/world-v4/review-d-r5/housing/house-25/support.json",
+      "roomSource": "house-25",
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
+    },
+    {
+      "id": "port-service",
+      "master": "house-89",
+      "zone": "port",
+      "entranceENH": [
+        -612.0,
+        0.0,
+        750.0
+      ],
+      "approachENH": [
+        -620.0,
+        0.0,
+        750.0
+      ],
+      "inwardEN": [
+        1,
+        0
+      ],
+      "yawRadians": -0.19966293564349796,
+      "bounds": {
+        "min": [
+          -615.1110014639893,
+          -5.460428181110576,
+          749.6999999880791
+        ],
+        "max": [
+          -599.3129844902022,
+          10.65168263523306,
+          764.596920967102
+        ]
+      },
+      "support": "assets-source/world-v4/review-d-r5/housing/house-89/support.json",
+      "roomSource": "house-89",
+      "status": "same-source complete assembly; donor interior proof retained, new placement offline",
+      "interiorRouteStatus": "D r5 verified candidate; no runtime permission"
+    }
+  ],
+  "routes": [
+    {
+      "id": "main-ring",
+      "pointsENH": [
+        [
+          -470,
+          -170,
+          750.0
+        ],
+        [
+          -120,
+          -170,
+          750.0
+        ],
+        [
+          101,
+          -170,
+          750.0
+        ],
+        [
+          101,
+          170,
+          750.0
+        ],
+        [
+          -120,
+          170,
+          750.0
+        ],
+        [
+          -470,
+          170,
+          750.0
+        ],
+        [
+          -470,
+          -170,
+          750.0
+        ]
+      ],
+      "lengthMetres": 1822.0,
+      "supportWitness": "actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending"
+    },
+    {
+      "id": "main-to-residential",
+      "pointsENH": [
+        [
+          101,
+          32,
+          750.0
+        ],
+        [
+          120,
+          32,
+          750.0
+        ],
+        [
+          128,
+          32,
+          750.0
+        ],
+        [
+          131.6,
+          32,
+          750.0
+        ],
+        [
+          131.6,
+          64,
+          750.0
+        ],
+        [
+          192,
+          64,
+          750.0
+        ]
+      ],
+      "lengthMetres": 123.0,
+      "supportWitness": "actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending"
+    },
+    {
+      "id": "main-to-starport",
+      "pointsENH": [
+        [
+          -470,
+          -32,
+          750.0
+        ],
+        [
+          -530,
+          -32,
+          750.0
+        ],
+        [
+          -580,
+          -32,
+          750.0
+        ],
+        [
+          -625,
+          -32,
+          750.0
+        ],
+        [
+          -625,
+          -80,
+          750.0
+        ],
+        [
+          -680,
+          -80,
+          750.0
+        ],
+        [
+          -680,
+          -76,
+          750.0
+        ],
+        [
+          -690,
+          -76,
+          750.0
+        ],
+        [
+          -690,
+          -80,
+          750.0
+        ]
+      ],
+      "lengthMetres": 276.0,
+      "supportWitness": "actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending"
+    },
+    {
+      "id": "main-house-1-approach",
+      "pointsENH": [
+        [
+          -435.0,
+          -32,
+          750.0
+        ],
+        [
+          -435.0,
+          -42.0,
+          750.0
+        ],
+        [
+          -435.0,
+          -50.0,
+          750.0
+        ]
+      ],
+      "lengthMetres": 18.0,
+      "supportWitness": "actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending"
+    },
+    {
+      "id": "main-house-2-approach",
+      "pointsENH": [
+        [
+          -399.0,
+          -32,
+          750.0
+        ],
+        [
+          -399.0,
+          -42.0,
+          750.0
+        ],
+        [
+          -399.0,
+          -50.0,
+          750.0
+        ]
+      ],
+      "lengthMetres": 18.0,
+      "supportWitness": "actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending"
+    },
+    {
+      "id": "main-house-3-approach",
+      "pointsENH": [
+        [
+          -354.0,
+          -32,
+          750.0
+        ],
+        [
+          -354.0,
+          -42.0,
+          750.0
+        ],
+        [
+          -354.0,
+          -50.0,
+          750.0
+        ]
+      ],
+      "lengthMetres": 18.0,
+      "supportWitness": "actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending"
+    },
+    {
+      "id": "main-house-4-approach",
+      "pointsENH": [
+        [
+          -318.0,
+          -32,
+          750.0
+        ],
+        [
+          -318.0,
+          -42.0,
+          750.0
+        ],
+        [
+          -318.0,
+          -50.0,
+          750.0
+        ]
+      ],
+      "lengthMetres": 18.0,
+      "supportWitness": "actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending"
+    },
+    {
+      "id": "main-house-5-approach",
+      "pointsENH": [
+        [
+          -435.0,
+          -32,
+          750.0
+        ],
+        [
+          -435.0,
+          -22.0,
+          750.0
+        ],
+        [
+          -435.0,
+          -14.0,
+          750.0
+        ]
+      ],
+      "lengthMetres": 18.0,
+      "supportWitness": "actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending"
+    },
+    {
+      "id": "main-house-6-approach",
+      "pointsENH": [
+        [
+          -399.0,
+          -32,
+          750.0
+        ],
+        [
+          -399.0,
+          -22.0,
+          750.0
+        ],
+        [
+          -399.0,
+          -14.0,
+          750.0
+        ]
+      ],
+      "lengthMetres": 18.0,
+      "supportWitness": "actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending"
+    },
+    {
+      "id": "main-house-7-approach",
+      "pointsENH": [
+        [
+          -354.0,
+          -32,
+          750.0
+        ],
+        [
+          -354.0,
+          -22.0,
+          750.0
+        ],
+        [
+          -354.0,
+          -14.0,
+          750.0
+        ]
+      ],
+      "lengthMetres": 18.0,
+      "supportWitness": "actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending"
+    },
+    {
+      "id": "main-house-8-approach",
+      "pointsENH": [
+        [
+          -318.0,
+          -32,
+          750.0
+        ],
+        [
+          -318.0,
+          -22.0,
+          750.0
+        ],
+        [
+          -318.0,
+          -14.0,
+          750.0
+        ]
+      ],
+      "lengthMetres": 18.0,
+      "supportWitness": "actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending"
+    },
+    {
+      "id": "port-waiting-approach",
+      "pointsENH": [
+        [
+          -625,
+          -55.0,
+          750.0
+        ],
+        [
+          -620.0,
+          -55.0,
+          750.0
+        ],
+        [
+          -612.0,
+          -55.0,
+          750.0
+        ]
+      ],
+      "lengthMetres": 13.0,
+      "supportWitness": "actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending"
+    },
+    {
+      "id": "port-service-approach",
+      "pointsENH": [
+        [
+          -625,
+          0.0,
+          750.0
+        ],
+        [
+          -620.0,
+          0.0,
+          750.0
+        ],
+        [
+          -612.0,
+          0.0,
+          750.0
+        ]
+      ],
+      "lengthMetres": 13.0,
+      "supportWitness": "actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending"
+    },
+    {
+      "id": "star-highland-approach",
+      "pointsENH": [
+        [
+          101,
+          110,
+          750.0
+        ],
+        [
+          69,
+          110,
+          750.0
+        ],
+        [
+          69,
+          117.1,
+          750.0
+        ]
+      ],
+      "lengthMetres": 39.099999999999994,
+      "supportWitness": "actual terrain polygon + bridge exact support; donor interiors separate; full mesh controller pending"
+    }
+  ],
+  "runwayCandidateEN": [
+    -696.0,
+    -91.0,
+    -684.0,
+    -9.0
+  ],
+  "legacyAnchorPolicy": "old core untouched, original star gate sole authority; old-core flight/foot connection pending",
+  "selection": [
+    "main-island-r2",
+    "residential-island-main-link-v2 (instead of v1)",
+    "functional-islands-v1"
+  ],
+  "stateVariants": "shared geometry; original dream/ruin state mapping pending",
+  "starTerrace": "new observation terrace only, not gate",
+  "schemaVersion": 1,
+  "domainId": "sky",
+  "chunks": [
+    "main-island-r2--1--1-0.chunk.json",
+    "main-island-r2--1--2-0.chunk.json",
+    "main-island-r2--1--3-0.chunk.json",
+    "main-island-r2--1--4-0.chunk.json",
+    "main-island-r2--1-0-0.chunk.json",
+    "main-island-r2--1-1-0.chunk.json",
+    "main-island-r2--1-2-0.chunk.json",
+    "main-island-r2--1-3-0.chunk.json",
+    "main-island-r2--10--1-0.chunk.json",
+    "main-island-r2--10--2-0.chunk.json",
+    "main-island-r2--10-0-0.chunk.json",
+    "main-island-r2--11--1-0.chunk.json",
+    "main-island-r2--11--2-0.chunk.json",
+    "main-island-r2--11-0-0.chunk.json",
+    "main-island-r2--12--1-0.chunk.json",
+    "main-island-r2--12--2-0.chunk.json",
+    "main-island-r2--12-0-0.chunk.json",
+    "main-island-r2--2--1-0.chunk.json",
+    "main-island-r2--2--2-0.chunk.json",
+    "main-island-r2--2--3-0.chunk.json",
+    "main-island-r2--2--4-0.chunk.json",
+    "main-island-r2--2-0-0.chunk.json",
+    "main-island-r2--2-1-0.chunk.json",
+    "main-island-r2--2-2-0.chunk.json",
+    "main-island-r2--2-3-0.chunk.json",
+    "main-island-r2--3--1-0.chunk.json",
+    "main-island-r2--3--2-0.chunk.json",
+    "main-island-r2--3--3-0.chunk.json",
+    "main-island-r2--3--4-0.chunk.json",
+    "main-island-r2--3-0-0.chunk.json",
+    "main-island-r2--3-1-0.chunk.json",
+    "main-island-r2--3-2-0.chunk.json",
+    "main-island-r2--3-3-0.chunk.json",
+    "main-island-r2--4--1-0.chunk.json",
+    "main-island-r2--4--2-0.chunk.json",
+    "main-island-r2--4--3-0.chunk.json",
+    "main-island-r2--4--4-0.chunk.json",
+    "main-island-r2--4-0-0.chunk.json",
+    "main-island-r2--4-1-0.chunk.json",
+    "main-island-r2--4-2-0.chunk.json",
+    "main-island-r2--4-3-0.chunk.json",
+    "main-island-r2--5--1-0.chunk.json",
+    "main-island-r2--5--2-0.chunk.json",
+    "main-island-r2--5--3-0.chunk.json",
+    "main-island-r2--5--4-0.chunk.json",
+    "main-island-r2--5-0-0.chunk.json",
+    "main-island-r2--5-1-0.chunk.json",
+    "main-island-r2--5-2-0.chunk.json",
+    "main-island-r2--5-3-0.chunk.json",
+    "main-island-r2--6--1-0.chunk.json",
+    "main-island-r2--6--2-0.chunk.json",
+    "main-island-r2--6--3-0.chunk.json",
+    "main-island-r2--6--4-0.chunk.json",
+    "main-island-r2--6-0-0.chunk.json",
+    "main-island-r2--6-1-0.chunk.json",
+    "main-island-r2--6-2-0.chunk.json",
+    "main-island-r2--6-3-0.chunk.json",
+    "main-island-r2--7--1-0.chunk.json",
+    "main-island-r2--7--2-0.chunk.json",
+    "main-island-r2--7--3-0.chunk.json",
+    "main-island-r2--7--4-0.chunk.json",
+    "main-island-r2--7-0-0.chunk.json",
+    "main-island-r2--7-1-0.chunk.json",
+    "main-island-r2--7-2-0.chunk.json",
+    "main-island-r2--7-3-0.chunk.json",
+    "main-island-r2--8--1-0.chunk.json",
+    "main-island-r2--8--2-0.chunk.json",
+    "main-island-r2--8--3-0.chunk.json",
+    "main-island-r2--8--4-0.chunk.json",
+    "main-island-r2--8-0-0.chunk.json",
+    "main-island-r2--8-1-0.chunk.json",
+    "main-island-r2--8-2-0.chunk.json",
+    "main-island-r2--8-3-0.chunk.json",
+    "main-island-r2--9--1-0.chunk.json",
+    "main-island-r2--9--2-0.chunk.json",
+    "main-island-r2--9--3-0.chunk.json",
+    "main-island-r2--9--4-0.chunk.json",
+    "main-island-r2--9-0-0.chunk.json",
+    "main-island-r2--9-1-0.chunk.json",
+    "main-island-r2--9-2-0.chunk.json",
+    "main-island-r2--9-3-0.chunk.json",
+    "main-island-r2-0--1-0.chunk.json",
+    "main-island-r2-0--2-0.chunk.json",
+    "main-island-r2-0--3-0.chunk.json",
+    "main-island-r2-0--4-0.chunk.json",
+    "main-island-r2-0-0-0.chunk.json",
+    "main-island-r2-0-1-0.chunk.json",
+    "main-island-r2-0-2-0.chunk.json",
+    "main-island-r2-0-3-0.chunk.json",
+    "main-island-r2-1--1-0.chunk.json",
+    "main-island-r2-1--2-0.chunk.json",
+    "main-island-r2-1--3-0.chunk.json",
+    "main-island-r2-1--4-0.chunk.json",
+    "main-island-r2-1-0-0.chunk.json",
+    "main-island-r2-1-1-0.chunk.json",
+    "main-island-r2-1-2-0.chunk.json",
+    "main-island-r2-1-3-0.chunk.json"
+  ],
+  "instanceCount": 556,
+  "uniqueAssets": 165,
+  "assetStats": "asset-stats.json",
+  "state": "offline candidate; no network/domain registration or runtime permission",
+  "r5HousingRevision": {
+    "bodyCount": 10,
+    "selected": "D corrected body only; no duplicate donor shell",
+    "reference": "assets-source/world-v4/review-d-r5/housing/receipt.json"
+  }
+}

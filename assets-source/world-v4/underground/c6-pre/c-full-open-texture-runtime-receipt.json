@@ -1,0 +1,62 @@
+{
+  "run": "run-699904d52c17492188cae06f131a7192",
+  "result": "PASS",
+  "renderer": "ANGLE SwiftShader WebGL2",
+  "selection": "four-open-review",
+  "batchSize": 6,
+  "domains": [
+    {
+      "domain": "crystal",
+      "chunks": 1,
+      "instances": 31,
+      "colliders": 72
+    },
+    {
+      "domain": "mine",
+      "chunks": 25,
+      "instances": 1722,
+      "colliders": 2626
+    },
+    {
+      "domain": "mine-2",
+      "chunks": 14,
+      "instances": 760,
+      "colliders": 1678
+    },
+    {
+      "domain": "palace",
+      "chunks": 18,
+      "instances": 399,
+      "colliders": 1206
+    },
+    {
+      "domain": "warrior-city",
+      "chunks": 36,
+      "instances": 672,
+      "colliders": 3584
+    }
+  ],
+  "counts": {
+    "chunks": 94,
+    "instances": 3584,
+    "assets": 848,
+    "resources": 1835,
+    "colliders": 9166,
+    "visibleFrames": 94
+  },
+  "peakEncodedBytes": 7971185,
+  "peakImageBytes": 6523978,
+  "peakDecodedGpuEstimateBytes": 30898140,
+  "textureHits": 3302,
+  "verifiedResources": 4622,
+  "dependencyDenied": true,
+  "after": {
+    "containers": 0,
+    "buffers": 0,
+    "textures": 0,
+    "gpuEstimatedBytes": 0,
+    "textureReferences": 0
+  },
+  "scratchRemoved": true,
+  "scope": "Actual candidate V/S batch decode, mount, draw and retire. Four scoped old companions and routes separately verified by c-joined-underground-selection-receipt.json. Closed partition not applied to changed selection; no production permission or hardware FPS claim."
+}

@@ -1,0 +1,74 @@
+{
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "entryAllowed": false,
+  "authority": "none",
+  "source": "public/models/world-v4/sky/original-core-r1/original-core.glb",
+  "sourceSha256": "437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b",
+  "sidecarPath": "assets-source/world-v4/sky/d-p01-closed-runtime-v1/original-core-surface-review.collision.json",
+  "sidecarSha256": "b09aa4fbfbf68a62648413d3a8486471fafe79b73b27adb48377d9c6931bf7f0",
+  "frame": {
+    "space": "world",
+    "axes": "ENH"
+  },
+  "selected": [
+    {
+      "kind": "surface",
+      "sourceNode": 29,
+      "sourceMesh": 13,
+      "path": [
+        "0",
+        "sky-city-full",
+        "inverted-spring-island",
+        "annular-spring-turf"
+      ],
+      "bounds": {
+        "min": [
+          -55.773353576660156,
+          -66.20970916748047,
+          750
+        ],
+        "max": [
+          59.226646423339844,
+          55.990291595458984,
+          750
+        ]
+      },
+      "vertices": 1728,
+      "triangles": 576
+    },
+    {
+      "kind": "obstacle",
+      "sourceNode": 157,
+      "sourceMesh": 90,
+      "path": [
+        "0",
+        "sky-city-full",
+        "sky-city-observation-tower",
+        "sky-city-locked-gate",
+        "solid-door-surface"
+      ],
+      "bounds": {
+        "min": [
+          -1.3200000524520874,
+          36.599999994039536,
+          763.8000000476836
+        ],
+        "max": [
+          1.3200000524520874,
+          36.900000005960464,
+          767.1499999523162
+        ]
+      },
+      "vertices": 24,
+      "triangles": 12
+    }
+  ],
+  "hold": [
+    "original island edge capsule clearance and perimeter rails",
+    "original tree court and buildings/district solid volumes",
+    "tower polar stairs/deck and observatory support + blockers",
+    "actual source/target authority and old legal arrival/return"
+  ],
+  "scope": "exact partial source geometry only; no complete core support or entry readiness"
+}

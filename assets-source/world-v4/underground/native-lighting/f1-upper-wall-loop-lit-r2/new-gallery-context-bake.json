@@ -1,0 +1,704 @@
+{
+  "islands": 18,
+  "atlasSize": 512,
+  "cellPixels": 102.4,
+  "paddingPixels": 5.0,
+  "geometryBufferBytes": 3600,
+  "sourceSha256": "a7903adee39724ff3c1196da3507dacabb87066c6c7ea314dc478f0116e33970",
+  "uv2Sha256": "02d6715b5129384b970e09636cba27b6dcde87a0294a1a36e0251e2f860cdd5c",
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "sourceAssetId": "uw.c.native-fusion.f1-upper-wall-loop.shell.new-gallery",
+  "sourceUri": "/models/world-v4/underground/native-fusion/f1-upper-wall-loop/new-gallery-lod0-a7903adee397.glb",
+  "uv2Uri": "/models/world-v4/underground/native-lighting/f1-upper-wall-loop-lit-r2/new-gallery-uv2.glb",
+  "textureUri": "/models/world-v4/underground/native-lighting/f1-upper-wall-loop-lit-r2/new-gallery-lightmap-linear.png",
+  "textureSha256": "16f9738a4b46fe72ee445c3107204ef518078ba6995a2c89a89435919e78f355",
+  "encoding": "linear RGB8",
+  "linearScale": 8.297237396240234,
+  "texCoord": 1,
+  "coveredPixels": 27422,
+  "nonzeroIslandFraction": 0.7821457224126613,
+  "irradianceMean": 0.2829115092754364,
+  "irradianceStd": 0.5514216423034668,
+  "actualBaseMeshes": 20,
+  "retiredMeshesBeforeOnly": 1,
+  "actualOverlayMeshes": 8,
+  "targetMeshes": 1,
+  "actualOccluderMeshes": 27,
+  "baseChunk": "uw.c.connected.wall",
+  "omitOldAsset": "uw.c.native-fusion.warrior-wall-loop.shell.walkway",
+  "physicalLampPositions": [
+    {
+      "position": [
+        4.099999904632568,
+        13.649999618530273,
+        4.599999904632568
+      ],
+      "sourceAnchor": [
+        4.1,
+        14,
+        4.5
+      ],
+      "watts": 350,
+      "color": [
+        1.0,
+        0.7,
+        0.4
+      ],
+      "kind": "retained-source-lamp"
+    },
+    {
+      "position": [
+        25.899999618530273,
+        13.649999618530273,
+        4.599999904632568
+      ],
+      "sourceAnchor": [
+        25.9,
+        14,
+        4.5
+      ],
+      "watts": 350,
+      "color": [
+        1.0,
+        0.7,
+        0.4
+      ],
+      "kind": "retained-source-lamp"
+    },
+    {
+      "position": [
+        6.0,
+        4.650000095367432,
+        2.0
+      ],
+      "sourceAnchor": [
+        6,
+        5,
+        1.9
+      ],
+      "watts": 350,
+      "color": [
+        1.0,
+        0.7,
+        0.4
+      ],
+      "kind": "retained-source-lamp"
+    },
+    {
+      "position": [
+        24.0,
+        4.650000095367432,
+        2.0
+      ],
+      "sourceAnchor": [
+        24,
+        5,
+        1.9
+      ],
+      "watts": 350,
+      "color": [
+        1.0,
+        0.7,
+        0.4
+      ],
+      "kind": "retained-source-lamp"
+    },
+    {
+      "position": [
+        6.6,
+        11.5,
+        4.6
+      ],
+      "sourceAnchor": [
+        6.6,
+        11.5,
+        4.1
+      ],
+      "watts": 550,
+      "color": [
+        1.0,
+        0.75,
+        0.48
+      ],
+      "kind": "rail-mounted-brazier",
+      "instanceId": "c10-lit-r2-gallery-brazier-0"
+    },
+    {
+      "position": [
+        23.4,
+        11.5,
+        4.6
+      ],
+      "sourceAnchor": [
+        23.4,
+        11.5,
+        4.1
+      ],
+      "watts": 550,
+      "color": [
+        1.0,
+        0.75,
+        0.48
+      ],
+      "kind": "rail-mounted-brazier",
+      "instanceId": "c10-lit-r2-gallery-brazier-1"
+    },
+    {
+      "position": [
+        10.5,
+        7.6,
+        4.6
+      ],
+      "sourceAnchor": [
+        10.5,
+        7.6,
+        4.1
+      ],
+      "watts": 550,
+      "color": [
+        1.0,
+        0.75,
+        0.48
+      ],
+      "kind": "rail-mounted-brazier",
+      "instanceId": "c10-lit-r2-gallery-brazier-2"
+    },
+    {
+      "position": [
+        19.5,
+        7.6,
+        4.6
+      ],
+      "sourceAnchor": [
+        19.5,
+        7.6,
+        4.1
+      ],
+      "watts": 550,
+      "color": [
+        1.0,
+        0.75,
+        0.48
+      ],
+      "kind": "rail-mounted-brazier",
+      "instanceId": "c10-lit-r2-gallery-brazier-3"
+    }
+  ],
+  "fixturePlacements": [
+    {
+      "instanceId": "c10-lit-r2-gallery-brazier-0",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "revision": "9ed12b99531fd525",
+      "localTransform": {
+        "position": [
+          6.6,
+          11.5,
+          4.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          0.3,
+          0.3,
+          0.3
+        ]
+      },
+      "worldPosition": [
+        536.3063354492188,
+        337.6141662597656,
+        -154.89999389648438
+      ],
+      "worldRotation": [
+        0,
+        0,
+        -0.1036220870644074,
+        0.9946167418017939
+      ],
+      "rail": {
+        "region": "gallery-rails",
+        "mat": "stone",
+        "c": [
+          6.6,
+          11.75,
+          3.55
+        ],
+        "s": [
+          0.2,
+          8.5,
+          1.1
+        ],
+        "role": "blocker",
+        "detail": false,
+        "tag": null
+      },
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+      "collisionUri": "/models/world-v4/underground/c6-pre/collision/4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b.json",
+      "collisionSha256": "4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b",
+      "sourceSha256": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+      "licenseId": "CC0-1.0"
+    },
+    {
+      "instanceId": "c10-lit-r2-gallery-brazier-1",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "revision": "9ed12b99531fd525",
+      "localTransform": {
+        "position": [
+          23.4,
+          11.5,
+          4.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          0.3,
+          0.3,
+          0.3
+        ]
+      },
+      "worldPosition": [
+        552.7455444335938,
+        334.1512145996094,
+        -154.89999389648438
+      ],
+      "worldRotation": [
+        0,
+        0,
+        -0.1036220870644074,
+        0.9946167418017939
+      ],
+      "rail": {
+        "region": "gallery-rails",
+        "mat": "stone",
+        "c": [
+          23.4,
+          11.75,
+          3.55
+        ],
+        "s": [
+          0.2,
+          8.5,
+          1.1
+        ],
+        "role": "blocker",
+        "detail": false,
+        "tag": null
+      },
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+      "collisionUri": "/models/world-v4/underground/c6-pre/collision/4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b.json",
+      "collisionSha256": "4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b",
+      "sourceSha256": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+      "licenseId": "CC0-1.0"
+    },
+    {
+      "instanceId": "c10-lit-r2-gallery-brazier-2",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "revision": "9ed12b99531fd525",
+      "localTransform": {
+        "position": [
+          10.5,
+          7.6,
+          4.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          0.3,
+          0.3,
+          0.3
+        ]
+      },
+      "worldPosition": [
+        539.3186645507812,
+        332.9940185546875,
+        -154.89999389648438
+      ],
+      "worldRotation": [
+        0,
+        0,
+        -0.1036220870644074,
+        0.9946167418017939
+      ],
+      "rail": {
+        "region": "gallery-rails",
+        "mat": "stone",
+        "c": [
+          15,
+          7.6,
+          3.55
+        ],
+        "s": [
+          16.6,
+          0.2,
+          1.1
+        ],
+        "role": "blocker",
+        "detail": false,
+        "tag": null
+      },
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+      "collisionUri": "/models/world-v4/underground/c6-pre/collision/4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b.json",
+      "collisionSha256": "4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b",
+      "sourceSha256": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+      "licenseId": "CC0-1.0"
+    },
+    {
+      "instanceId": "c10-lit-r2-gallery-brazier-3",
+      "assetId": "uw.c.native-vki.prop-brazier-dwarf",
+      "revision": "9ed12b99531fd525",
+      "localTransform": {
+        "position": [
+          19.5,
+          7.6,
+          4.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          0.3,
+          0.3,
+          0.3
+        ]
+      },
+      "worldPosition": [
+        548.1254272460938,
+        331.1388854980469,
+        -154.89999389648438
+      ],
+      "worldRotation": [
+        0,
+        0,
+        -0.1036220870644074,
+        0.9946167418017939
+      ],
+      "rail": {
+        "region": "gallery-rails",
+        "mat": "stone",
+        "c": [
+          15,
+          7.6,
+          3.55
+        ],
+        "s": [
+          16.6,
+          0.2,
+          1.1
+        ],
+        "role": "blocker",
+        "detail": false,
+        "tag": null
+      },
+      "sourceUri": "/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb",
+      "collisionUri": "/models/world-v4/underground/c6-pre/collision/4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b.json",
+      "collisionSha256": "4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b",
+      "sourceSha256": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+      "licenseId": "CC0-1.0"
+    }
+  ],
+  "previewCamera": {
+    "eye": [
+      8,
+      15,
+      4.65
+    ],
+    "target": [
+      20,
+      10.5,
+      4.65
+    ]
+  },
+  "previews": [
+    {
+      "path": "assets-source/world-v4/underground/native-lighting/f1-upper-wall-loop-lit-r2/base-context-preview.png",
+      "sha256": "9d70e57eafeea5b8258548a8fa10eedb3d2b7fa26afca4b07e333da80b6b9632",
+      "bytes": 207893
+    },
+    {
+      "path": "assets-source/world-v4/underground/native-lighting/f1-upper-wall-loop-lit-r2/overlay-context-preview.png",
+      "sha256": "a19b672fe7152e77c2c44d3763ca0944290e2d9233208283c25a6210c2241404",
+      "bytes": 194696
+    }
+  ],
+  "previewImageMeanBefore": 55.83607638888889,
+  "previewImageMeanAfter": 43.47923611111111,
+  "previewMeanAbsPixelDiff": 13.636627314814815,
+  "priorOverlayPreview": "assets-source/world-v4/underground/native-lighting/f1-upper-wall-loop/overlay-context-preview.png",
+  "priorOverlaySha256": "979e4f476ef66a3d3d50a34e4dcf59c34d06e8fbc484ce37fa7a9fd6d3fb1b7a",
+  "priorMetrics": {
+    "mean": 8.71395116388889,
+    "p10": 1.0,
+    "p50": 5.8464,
+    "p90": 20.051000000000002,
+    "darkFraction": 0.7396805555555556,
+    "brightFraction": 0.0
+  },
+  "revisionMetrics": {
+    "mean": 45.5598972111111,
+    "p10": 11.702,
+    "p50": 44.4,
+    "p90": 78.8,
+    "darkFraction": 0.10427083333333333,
+    "brightFraction": 6.944444444444445e-06
+  },
+  "sourceDeps": {
+    "public/models/world-v4/underground/native-fusion/warrior-wall-loop/east-yard-lod0-3ec651f98d23.glb": {
+      "sha256": "3ec651f98d23a10da4256cd64bdf79c72c69a04f4e39813b62df87ad2ead6dd7",
+      "bytes": 3272
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfIn_BC.png": {
+      "sha256": "75b793c2b9e9318d344c4ecc40621401d2e85aae822b8fb0444c47589aa46b67",
+      "bytes": 173058
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfIn_R.png": {
+      "sha256": "9b9046b5f8dfa5453de6561a58803f89f468aaaf97bddadec7bf6cced05f31c9",
+      "bytes": 250619
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfIn_N.png": {
+      "sha256": "31492ca5bc8b7127c6777dae771f794d757be5957a62e02cb7a18fc41a3589d1",
+      "bytes": 282419
+    },
+    "public/models/world-v4/underground/native-fusion/warrior-wall-loop/outer-lod0-000458f0fa13.glb": {
+      "sha256": "000458f0fa13ac93e1a2c748619b475dbb83ce753d352c42a3f9b322c7ed52c5",
+      "bytes": 9284
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png": {
+      "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+      "bytes": 379110
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png": {
+      "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+      "bytes": 39680
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png": {
+      "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+      "bytes": 588001
+    },
+    "public/models/world-v4/underground/native-fusion/warrior-wall-loop/rear-lod0-a21564b2d439.glb": {
+      "sha256": "a21564b2d439e004aafbd293c8392866796e2eb649906d3da9e5329220cd57cd",
+      "bytes": 3268
+    },
+    "public/models/world-v4/underground/native-fusion/warrior-wall-loop/roof-lod0-e335c39e7f7b.glb": {
+      "sha256": "e335c39e7f7be6b56365bc19d2d714f347c143b538589b74dde60968f99db011",
+      "bytes": 14080
+    },
+    "public/models/world-v4/underground/native-fusion/warrior-wall-loop/stair-25.9-lod0-f5c1b8c32670.glb": {
+      "sha256": "f5c1b8c32670235255d2b3132b3777f0e1f62fdc960a26e195177e8af9b8b2a0",
+      "bytes": 66928
+    },
+    "public/models/world-v4/underground/native-fusion/warrior-wall-loop/stair-4.1-lod0-e1c3f9637659.glb": {
+      "sha256": "e1c3f9637659ed429a5ac60c7149944eb553548c3ab31af5c56b6469614a37c9",
+      "bytes": 66924
+    },
+    "public/models/world-v4/underground/native-fusion/warrior-wall-loop/street-lod0-18f32b97c0d5.glb": {
+      "sha256": "18f32b97c0d5712798c8d09eb6dd6e6ea4a9a14801b88d12bb1b5b9e6a58007d",
+      "bytes": 3268
+    },
+    "public/models/world-v4/underground/native-fusion/warrior-wall-loop/west-yard-lod0-97f77b7d6b15.glb": {
+      "sha256": "97f77b7d6b152ea3151af1e9c7868a5687c71a9ab403f1755dd340be1df5e0d4",
+      "bytes": 3268
+    },
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": {
+      "sha256": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+      "bytes": 33032
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png": {
+      "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+      "bytes": 361441
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png": {
+      "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+      "bytes": 154031
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png": {
+      "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+      "bytes": 419682
+    },
+    "public/models/world-v4/underground/native-vki/compiled/prop_brazier_dwarf-b7e909c4b9a1.glb": {
+      "sha256": "b7e909c4b9a10363a3bbce118519d1664a64997a62f9cab2a7b60a1f33446ff3",
+      "bytes": 95720
+    },
+    "public/models/world-v4/underground/native-vki/compiled/prop_statue_dwarfking-ec4ff83d95ae.glb": {
+      "sha256": "ec4ff83d95ae4eb10f758e5e61102037931d0447c0e18896b84687322e585880",
+      "bytes": 119784
+    },
+    "public/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-coping-lod0-0b996e8be11c.glb": {
+      "sha256": "0b996e8be11c8247700838d5edcb3c6207ef6a3b0a80611f20b1541b1e91c43c",
+      "bytes": 10448
+    },
+    "public/models/world-v4/underground/native-fusion/c6-detail-upper-wall/parapet-relief-lod0-f9136614f733.glb": {
+      "sha256": "f9136614f73317483da6dff7b27b8f813ba04d7599f73f59f0b3640d3f915e96",
+      "bytes": 9780
+    },
+    "public/models/world-v4/underground/native-fusion/c6-detail-upper-wall/rear-pilaster-lod0-81a601ea782c.glb": {
+      "sha256": "81a601ea782c1683437cfc769c5fbc407fb7ec7a2114afe57a09f76251c82e65",
+      "bytes": 9288
+    },
+    "public/models/world-v4/underground/native-fusion/c6-detail-upper-wall/sconce-lod0-b3d15894c7fe.glb": {
+      "sha256": "b3d15894c7fe6aff967f3aa1c3db2d901a9efd5cc0e07aaf7978c7d91d4aba8e",
+      "bytes": 9640
+    },
+    "public/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-piers-lod0-95be94812a13.glb": {
+      "sha256": "95be94812a134dffe6b5b02f2400d86e989baa2e3ac89e2ee233073612f8abab",
+      "bytes": 12708
+    },
+    "public/models/world-v4/underground/native-fusion/f1-upper-wall-loop/gallery-rails-lod0-c2fcb38accca.glb": {
+      "sha256": "c2fcb38accca5de85072f89ddb6bb2673afe556353ab969c356a4eaf7f819403",
+      "bytes": 9236
+    },
+    "public/models/world-v4/underground/native-fusion/f1-upper-wall-loop/new-gallery-lod0-a7903adee397.glb": {
+      "sha256": "a7903adee39724ff3c1196da3507dacabb87066c6c7ea314dc478f0116e33970",
+      "bytes": 5640
+    },
+    "public/models/world-v4/underground/native-fusion/f1-upper-wall-loop/walkway-lod0-2e8ad732cc98.glb": {
+      "sha256": "2e8ad732cc98de06fccea4f958c00f75070f0b1472bbe6a3eb0dee1efd0fa8dc",
+      "bytes": 23660
+    },
+    "public/models/world-v4/underground/c6-pre/collision/4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b.json": {
+      "sha256": "4755644d47df0679df352cd98741b1c59018fb1a7cc8eebf83b108ceb7f1310b",
+      "bytes": 488
+    },
+    "public/models/world-v4/underground/native-fusion/warrior-wall-loop/walkway-lod0-b74200cf51df.glb": {
+      "sha256": "b74200cf51df5b1d57e30d4ddad54a1ca5f86c3258d03ce9558223660264ec0d",
+      "bytes": 21300
+    },
+    "assets-source/world-v4/underground/native-lighting/f1-upper-wall-loop/overlay-context-preview.png": {
+      "sha256": "979e4f476ef66a3d3d50a34e4dcf59c34d06e8fbc484ce37fa7a9fd6d3fb1b7a",
+      "bytes": 149029
+    },
+    "public/models/world-v4/underground/native-fusion/f1-upper-wall-loop/f1-upper-wall-loop.f1.chunk.json": {
+      "sha256": "ff3edd377e2c90d4439b8c7a432938d979e02fb5a3b4d6eb05d14c06f73f3ac5",
+      "bytes": 7867
+    },
+    "assets-source/world-v4/underground/native-fusion/warrior-wall-loop/recipe.json": {
+      "sha256": "bd297b25f2febfe9d92d2bef1e7edeed667135d4185eddb8d3e9fc5c9e1a87fd",
+      "bytes": 55319
+    },
+    "assets-source/world-v4/underground/native-fusion/f1-upper-wall-loop/recipe.json": {
+      "sha256": "2988a632b7cbc22bb6529ca41375f791b7c1b6ffcbbf712972c07ed60ee6bf60",
+      "bytes": 10658
+    },
+    "tools/asset-pipeline/import-source/underground-c10-light-revision.py": {
+      "sha256": "72e043d2429e7c613d584f0990a431a5142edea1c5ff83f2d179ff923571672f",
+      "bytes": 11928
+    },
+    "tools/asset-pipeline/import-source/underground-native-lighting.py": {
+      "sha256": "c3b38f6c1a207fabbef93638bb8d9024de25229caba736f9aeac91430cf0fd0a",
+      "bytes": 14673
+    },
+    "public/models/world-v4/underground/native-materials/T_VK_Wood_BC.png": {
+      "sha256": "7fc9ae1d292de28926e85c3cef5954708c98372f603655594c65112f1c2e277d",
+      "bytes": 279484
+    },
+    "public/models/world-v4/underground/native-materials/T_VK_Wood_N.png": {
+      "sha256": "897eaf05ad8fde3c2e75345669f5b3153d37fec08815682e3c9dd171d44d17cb",
+      "bytes": 321174
+    },
+    "public/models/world-v4/underground/native-materials/T_VK_Wood_R.png": {
+      "sha256": "525a1f43586355686f530ab0474a9ca28b1e3b62da44f3b583e7d80d90861ffb",
+      "bytes": 98244
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Boards_NS_BC.png": {
+      "sha256": "bea0b12b3fb1d89c48308b8295c291e9064c24819e69369a73099bec46ff99cf",
+      "bytes": 383029
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Boards_NS_N.png": {
+      "sha256": "30912fde51d21e2a560dfe7c560ae2242fd05477aa87ee9279ef3154d632b301",
+      "bytes": 474807
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Boards_NS_R.png": {
+      "sha256": "0bff4f2fbd53189b37714ae9465857bb8ff2d4df119a84f48937d985ac78e1c2",
+      "bytes": 240215
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveFloor_BC.png": {
+      "sha256": "6065d6c5fd3bb73eb8ba81aa767bb566b5b49dc0f6167d6268fa5dc6cd2953a8",
+      "bytes": 300873
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveFloor_N.png": {
+      "sha256": "73806ae57aac4d3c8b253b70f4aaa584b92a414b44089e06456af352c6e0909f",
+      "bytes": 333113
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveFloor_R.png": {
+      "sha256": "191ec4ddd84a6a52d38e7744b9c0f0d1722635181499c468ca5d7db75bc100bc",
+      "bytes": 40728
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveTop_BC.png": {
+      "sha256": "d1be0103fff876115f67f799c6570f6c36e264862007b09bf2b873a1117cdb68",
+      "bytes": 424517
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveTop_N.png": {
+      "sha256": "ce11410ff273cde9b288a7182ae38928a774ad71e73d5bf63135ba465c0451c0",
+      "bytes": 664062
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_CaveTop_R.png": {
+      "sha256": "59a1354aaa70925f21a960e939809f0e7be7c4995adeda7db77c2aad97855608",
+      "bytes": 266462
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFlag_BC.png": {
+      "sha256": "2b0c5ee9a3f11f227655511b6e95fe210d30fc11453b76527be7d0c906c44135",
+      "bytes": 194920
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFlag_N.png": {
+      "sha256": "b575466ceea2987362b3c451fc20fd758d7e47dee966b2ad824119bec46cfb67",
+      "bytes": 209695
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFlag_R.png": {
+      "sha256": "62a8d0397ea2b9f20b73841660f126bd4f295d70589f3ff2b86c3f8b516d54e5",
+      "bytes": 250891
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFloor_BC.png": {
+      "sha256": "c5c30f7ab6243c8aa53fad6b5f908de0f85763bacb6f1a5c69258f22c6511a90",
+      "bytes": 391200
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFloor_N.png": {
+      "sha256": "56d54395161be78916c5ce86cd5fae11f054539c32d3d3927a998022d1cb1d2c",
+      "bytes": 29788
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_DwarfFloor_R.png": {
+      "sha256": "af4d4affad7feb9f81e6ac1527c1c2b18a4806edfb33c88e6e01cef20224c5cc",
+      "bytes": 278805
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Flagstone_BC.png": {
+      "sha256": "2cf76f4122adfa093e14e868340c1ec76833790705e0eb520a78a3f863350c7f",
+      "bytes": 215059
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Flagstone_N.png": {
+      "sha256": "d8c98f5d8187b638e33dbd8921d9862e767e9c5ede34bf0ee8547b9efe75f3a7",
+      "bytes": 248491
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_Flagstone_R.png": {
+      "sha256": "039d4d61efd6e9e9f4a7f35c8c7617d11d271300e638ef2690c8a5deda182c37",
+      "bytes": 254559
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_PlasterIn_BC.png": {
+      "sha256": "af16c1e7cc981328d125cc3a79a8d03804779701cd57a31d1e8ba1ff7b3a940e",
+      "bytes": 300421
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_PlasterIn_N.png": {
+      "sha256": "d52baa64c0d269c9d4b9fa561a013d4b0b950759d3edbaa0a732673d8e839fa8",
+      "bytes": 180029
+    },
+    "public/models/world-v4/underground/native-materials/T_VKI_PlasterIn_R.png": {
+      "sha256": "5c42611f83fe589840f7977862c5e4505d7e881f9eb2997b745499a904e3de3d",
+      "bytes": 231480
+    }
+  },
+  "sourceDepsSha256": "9b4e797790fd38405bba979560637bf79db86a0a77e186e64afb57cc852e7120",
+  "bakeEngine": "Blender 4.4.0 Cycles CPU diffuse DIRECT+INDIRECT 12 samples; same-camera before/after 8 samples",
+  "scope": "UV2 matched static LOD0 only; physical source lights and canonical rail-mounted fixtures, actual base retained occluders; no runtime bind, no gameplay unlock"
+}

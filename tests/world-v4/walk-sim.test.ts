@@ -88,6 +88,21 @@ test('J-A01 jump: 1.255 m hop with real gravity, lands back on support', () => {
   assert.ok(Math.abs(sim.pose.height - 5.6) < 1e-6);
 });
 
+test('a stalled render frame cannot tunnel through the original jump floor or snap up to an overhead floor', () => {
+  for (const upperFloor of [false, true]) {
+    const support = flatSupport(5.6);
+    if (upperFloor) support.insert({
+      id: 'overhead', canonicalId: 'pinewood:overhead', topH: 7.2, bottomH: 7.1, walkable: true,
+      footprint: { west: 200, east: 300, south: 440, north: 500 },
+    });
+    const sim = new LocalWalkSim({ east: 240, north: 470, height: 5.6 }, support);
+    sim.update(0.34, { ...NO_INPUT, jumpPressed: true });
+    assert.ok(sim.pose.height > 6.8 && !sim.pose.grounded);
+    sim.update(0.9, NO_INPUT);
+    assert.deepEqual(sim.pose, { east: 240, north: 470, height: 5.6, yaw: 0, pitch: 0, grounded: true });
+  }
+});
+
 test('J-A01 steps: 0.43 m rise walks up; tall obstacle blocks the body', () => {
   // 0.4 m step up inside the probe allowance.
   const support = flatSupport(5.6);
@@ -224,4 +239,29 @@ test('J-A01 single motion owner: teleport only via server-accepted landings', ()
   sim.teleport({ east: 10, north: 20, height: 5.5 });
   assert.ok(Math.abs(sim.pose.east - 10) < 1e-9);
   assert.equal(sim.pose.grounded, true);
+});
+
+test('centre-owned terrain uses its exact foot including jump landings; other authored steps still support the rim',()=>{
+ const solve=(centre:true|undefined,deck=false,jump=false)=>{
+  const ground=new SupportIndex();
+  for(const [id,west,east] of [['left',-2,0],['right',0,2]] as const)ground.registerSurface({
+   id,domainId:'mountain',centreFootOnly:centre,bounds:{west,east,south:-2,north:2,bottomH:3,topH:7},
+   sample:(e,n)=>e>=west&&e<east&&n>=-2&&n<=2?{heightH:5+.5*e,normal:[-.5,0,1]}:null,
+  });
+  if(deck)ground.insert({id:'edge-step',canonicalId:'step',domainId:'mountain',footprint:{west:.19,east:.31,south:-1,north:1},topH:5.04,bottomH:4.94,walkable:true});
+  const sim=new LocalWalkSim({east:-.04,north:0,height:4.98},ground);sim.setDomainId('mountain');
+  sim.update(1/60,{...NO_INPUT,forward:1});
+  if(jump){sim.update(1/60,{...NO_INPUT,jumpPressed:true});for(let i=0;i<400&&!sim.pose.grounded;i++)sim.update(1/60,NO_INPUT);assert(sim.pose.grounded);}
+  return sim.pose.height;
+ };
+ assert(Math.abs(solve(true)-4.98)<1e-7);
+ assert(Math.abs(solve(undefined)-5.115)<1e-7);
+ assert.equal(solve(true,true),5.04);
+ assert(Math.abs(solve(true,false,true)-4.98)<1e-7);
+});
+
+test('an out-of-bounds rim on centre-owned terrain does not create support in a gap',()=>{
+ const s=new SupportIndex();s.registerSurface({id:'ridge-edge',domainId:'mountain',centreFootOnly:true,
+  bounds:{west:.1,east:1,south:-1,north:1,bottomH:0,topH:5},sample:e=>e>=.1&&e<1?{heightH:5,normal:[0,0,1]}:null});
+ const sim=new LocalWalkSim({east:0,north:0,height:5},s);sim.setDomainId('mountain');assert.equal(sim.update(1/60,NO_INPUT).grounded,false);
 });

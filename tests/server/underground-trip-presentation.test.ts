@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {projectUndergroundTrip} from '../../src/presence/underground-trip-presentation';
+import type {UndergroundContext} from '../../src/presence/underground-interlayer-transport';
+const principalId='a'.repeat(32),foot={east:0,north:0,height:0,yaw:0};
+const c:UndergroundContext={principalId,domainId:'west',domainRevision:4,foot,now:50000};
+const receipt={id:3,riderId:principalId,fromDomain:'west',toDomain:'underground/mine',departedAt:40000,travelMs:25000};
+test('private original shaft receipt projects only server elapsed time, never authority',()=>{
+ const s={firstShaft:{receipt}};
+ assert.deepEqual(projectUndergroundTrip(c,s,true,null),{kind:'first-shaft',tripId:3,sourceDomain:'west',sourceRevision:4,targetDomain:'underground/mine',elapsedMs:10000,travelMs:25000});
+ assert.equal(projectUndergroundTrip(c,s,false,null),undefined);
+ assert.equal(projectUndergroundTrip(c,{firstShaft:{receipt:{...receipt,riderId:'foreign'}}},true,null),undefined);
+ assert.equal(projectUndergroundTrip(c,{firstShaft:{receipt:{...receipt,departedAt:60000}}},true,null),undefined);
+ assert.equal(projectUndergroundTrip(c,{firstShaft:{receipt:{...receipt,travelMs:1}}},true,null),undefined);
+ const arrival={kind:'first-shaft',tripId:3,targetDomain:'underground/mine',foot} as const;
+ assert.equal(projectUndergroundTrip(c,s,true,arrival),undefined);
+ assert.equal(projectUndergroundTrip({...c,now:70000},s,true,arrival)?.elapsedMs,25000);
+ assert.equal(projectUndergroundTrip({...c,now:70000},s,true,{...arrival,tripId:5}),undefined);
+});
+test('return cabin empty calls and conflicting durable owners never animate local player',()=>{
+ const r={id:1,fromDomain:'west',toDomain:'underground/mine',departedAt:40000,travelMs:25000};
+ assert.equal(projectUndergroundTrip(c,{returnShaft:{ownRide:false,ride:r}},true,null),undefined);
+ assert.equal(projectUndergroundTrip(c,{returnShaft:{ownRide:true,ride:r}},true,null)?.kind,'return-shaft');
+ assert.equal(projectUndergroundTrip(c,{returnShaft:{ownRide:true,ride:r},firstShaft:{receipt}},true,null),undefined);
+ const lift={...receipt,linkId:'mine1-mine2-lift',fromDomain:'underground/mine',toDomain:'underground/mine-2'};
+ const mine={...c,domainId:lift.fromDomain};
+ assert.equal(projectUndergroundTrip(mine,{lift:{receipt:lift}},true,null)?.kind,'lift');
+ assert.equal(projectUndergroundTrip(mine,{lift:{receipt:{...lift,linkId:'wrong'}}},true,null),undefined);
+ assert.equal(projectUndergroundTrip(mine,{lift:{receipt:{...lift,riderId:'empty'}}},true,null),undefined);
+});

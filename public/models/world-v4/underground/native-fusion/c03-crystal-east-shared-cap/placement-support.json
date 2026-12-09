@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "assetId": "uw.c.native-fusion.c03-crystal-east-shared-cap",
+  "source": "full local ENH assembly transformed to XYZ, offline only",
+  "floors": [],
+  "colliders": [
+    {
+      "min": [
+        -0.14,
+        0.0,
+        -1.7
+      ],
+      "max": [
+        0.14,
+        3.5,
+        1.7
+      ]
+    },
+    {
+      "min": [
+        -0.18,
+        0.0,
+        0.96
+      ],
+      "max": [
+        0.18,
+        3.35,
+        1.08
+      ]
+    },
+    {
+      "min": [
+        -0.18,
+        0.0,
+        -1.08
+      ],
+      "max": [
+        0.18,
+        3.35,
+        -0.96
+      ]
+    },
+    {
+      "min": [
+        -0.18,
+        0.33,
+        -1.66
+      ],
+      "max": [
+        0.18,
+        0.47,
+        1.66
+      ]
+    },
+    {
+      "min": [
+        -0.18,
+        2.73,
+        -1.66
+      ],
+      "max": [
+        0.18,
+        2.87,
+        1.66
+      ]
+    }
+  ]
+}

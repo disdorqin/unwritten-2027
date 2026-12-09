@@ -1,0 +1,270 @@
+{
+  "site": "candidate-x02",
+  "rows": [
+    {
+      "role": "expedition",
+      "site": "candidate-x02",
+      "yawRadians": 3.141592653589793,
+      "rotationENH": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "gearAsset": "uw.space.d19-landing-kit.expedition",
+      "gearSha256": "9324a3a4e696365ec7fb8ed757520a518a2d3b6c781ddb6aaf54effaed4a907b",
+      "gearPlacementENH": [
+        64,
+        64,
+        34.82
+      ],
+      "gearSupportContacts": 36,
+      "hullMinimumClearanceM": 0.30729538125722655,
+      "hullObstacleTopH": 32,
+      "hullOverlapSources": [
+        {
+          "id": "alien/x02-red-plateau-power:landing-pad",
+          "topH": 32,
+          "triangles": 80
+        },
+        {
+          "id": "alien/x02-red-plateau-power:terrain-0-0",
+          "topH": 31,
+          "triangles": 70
+        },
+        {
+          "id": "alien/x02-red-plateau-power:terrain-0-1",
+          "topH": 31,
+          "triangles": 90
+        },
+        {
+          "id": "alien/x02-red-plateau-power:terrain-1-0",
+          "topH": 31,
+          "triangles": 70
+        },
+        {
+          "id": "alien/x02-red-plateau-power:terrain-1-1",
+          "topH": 31,
+          "triangles": 90
+        }
+      ],
+      "rampCertified": true,
+      "rampAsset": "uw.space.d19-landing-kit.ramp",
+      "rampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "rampTransformENH": {
+        "position": [
+          64,
+          81.24000000000001,
+          31.1
+        ],
+        "rotation": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "scale": [
+          1,
+          7,
+          3.769999999999996
+        ]
+      },
+      "slopeDegrees": 28.305636571813874,
+      "deckSupportRays": 705,
+      "headRays": 423,
+      "bidirectionalSweepRays": 2520,
+      "minimumUndersideClearanceM": 0.0321400000000015,
+      "upperApronStepM": 0.018000003695489403,
+      "lowerStepGapM": [
+        0.10000000000000142,
+        0.10000000000000142,
+        0.10000000000000142
+      ],
+      "groundContinuationSamples": 264,
+      "groundContinuationBidirectionalSweepRays": 1566,
+      "groundContinuationWorldENH": [
+        [
+          64,
+          81.34,
+          31
+        ],
+        [
+          64,
+          90,
+          31
+        ]
+      ],
+      "supportTrianglesWorldENH": [
+        [
+          [
+            64.55,
+            81.24000000000001,
+            31.1
+          ],
+          [
+            63.45,
+            81.24000000000001,
+            31.1
+          ],
+          [
+            63.45,
+            74.24000000000001,
+            34.87
+          ]
+        ],
+        [
+          [
+            64.55,
+            81.24000000000001,
+            31.1
+          ],
+          [
+            63.45,
+            74.24000000000001,
+            34.87
+          ],
+          [
+            64.55,
+            74.24000000000001,
+            34.87
+          ]
+        ]
+      ],
+      "mountAllowed": false
+    },
+    {
+      "role": "transport-engineering",
+      "site": "candidate-x02",
+      "yawRadians": 3.141592653589793,
+      "rotationENH": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "gearAsset": "uw.space.d19-landing-kit.transport-engineering",
+      "gearSha256": "9634baf235a2dfc8cf68fb932cb496136a06646f34798b742193ad85cd4d2cc6",
+      "gearPlacementENH": [
+        64,
+        64,
+        35.07
+      ],
+      "gearSupportContacts": 36,
+      "hullMinimumClearanceM": 0.765489000308456,
+      "hullObstacleTopH": 32,
+      "hullOverlapSources": [
+        {
+          "id": "alien/x02-red-plateau-power:landing-pad",
+          "topH": 32,
+          "triangles": 84
+        },
+        {
+          "id": "alien/x02-red-plateau-power:terrain-0-0",
+          "topH": 31,
+          "triangles": 84
+        },
+        {
+          "id": "alien/x02-red-plateau-power:terrain-0-1",
+          "topH": 31,
+          "triangles": 112
+        },
+        {
+          "id": "alien/x02-red-plateau-power:terrain-1-0",
+          "topH": 31,
+          "triangles": 84
+        },
+        {
+          "id": "alien/x02-red-plateau-power:terrain-1-1",
+          "topH": 31,
+          "triangles": 112
+        }
+      ],
+      "rampCertified": true,
+      "rampAsset": "uw.space.d19-landing-kit.ramp",
+      "rampSha256": "86c53239dfd3be1f9029c77d97d8130be318dcc1b153179d623079cbea745938",
+      "rampTransformENH": {
+        "position": [
+          64,
+          81.24000000000001,
+          31.1
+        ],
+        "rotation": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "scale": [
+          1,
+          7,
+          4.019999999999996
+        ]
+      },
+      "slopeDegrees": 29.86813570318725,
+      "deckSupportRays": 705,
+      "headRays": 423,
+      "bidirectionalSweepRays": 2520,
+      "minimumUndersideClearanceM": 0.027640000000001497,
+      "upperApronStepM": 0.018000003695489403,
+      "lowerStepGapM": [
+        0.10000000000000142,
+        0.10000000000000142,
+        0.10000000000000142
+      ],
+      "groundContinuationSamples": 264,
+      "groundContinuationBidirectionalSweepRays": 1566,
+      "groundContinuationWorldENH": [
+        [
+          64,
+          81.34,
+          31
+        ],
+        [
+          64,
+          90,
+          31
+        ]
+      ],
+      "supportTrianglesWorldENH": [
+        [
+          [
+            64.55,
+            81.24000000000001,
+            31.1
+          ],
+          [
+            63.45,
+            81.24000000000001,
+            31.1
+          ],
+          [
+            63.45,
+            74.24000000000001,
+            35.12
+          ]
+        ],
+        [
+          [
+            64.55,
+            81.24000000000001,
+            31.1
+          ],
+          [
+            63.45,
+            74.24000000000001,
+            35.12
+          ],
+          [
+            64.55,
+            74.24000000000001,
+            35.12
+          ]
+        ]
+      ],
+      "mountAllowed": false
+    }
+  ],
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "alternate 180-degree ship/kit pose; same pad and geometry; no old anchor changes, no flight capture/authority"
+}

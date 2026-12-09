@@ -1,0 +1,56 @@
+{
+  "skySummitTransfer": {
+    "summit": {
+      "east": 324,
+      "north": 656.64,
+      "height": 347
+    },
+    "sky": {
+      "east": -14,
+      "north": -250,
+      "height": 796
+    }
+  },
+  "starportS1": {
+    "east": 0,
+    "north": 34.65,
+    "height": 763.8
+  },
+  "starportLocal": {
+    "east": 320,
+    "north": 304.65,
+    "height": 13.799999999999955
+  },
+  "originalDock": {
+    "east": 256,
+    "north": 295.2,
+    "height": 0,
+    "yaw": 3.141592653589793
+  },
+  "originalDockLocal": {
+    "east": 256,
+    "north": 295.2,
+    "height": 8
+  },
+  "seam": {
+    "east": 256,
+    "north": 294,
+    "height": -6,
+    "yaw": 0
+  },
+  "seamLocal": {
+    "east": 256,
+    "north": 294,
+    "height": 2
+  },
+  "steps": 6584,
+  "metres": 631.9160224710547,
+  "writes": 4,
+  "deniedBeyond": true,
+  "originalReturn": true,
+  "occupiedRideRejected": true,
+  "prematureExitRejected": true,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "scope": "actual old host and elevator with trusted fixture; no new wing mounted; boundary check is old supportsStep, not proof of new runtime frontier"
+}

@@ -1,0 +1,572 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "uw.c.native-fusion.warrior-capacity-street",
+  "domainId": "underground/warrior-city",
+  "bounds": {
+    "min": [
+      0.0,
+      -0.175,
+      -0.22
+    ],
+    "max": [
+      60.0,
+      32.175,
+      9.4
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-capacity-street.shell.ceiling",
+      "owner": "C",
+      "revision": "afaf54314a1a6f3d",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-capacity-street/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/ceiling-lod0-afaf54314a1a.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/ceiling-lod0-afaf54314a1a.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            9.0
+          ],
+          "max": [
+            60.0,
+            32.0,
+            9.4
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/ceiling.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-capacity-street.shell.outer",
+      "owner": "C",
+      "revision": "faab56af00b3796a",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-capacity-street/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/outer-lod0-faab56af00b3.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/outer-lod0-faab56af00b3.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            -0.175,
+            0.0
+          ],
+          "max": [
+            60.0,
+            32.175,
+            9.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/outer.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-capacity-street.shell.street-0",
+      "owner": "C",
+      "revision": "5ce8883fe96f2d90",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-capacity-street/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/street-0-lod0-5ce8883fe96f.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/street-0-lod0-5ce8883fe96f.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            -0.22
+          ],
+          "max": [
+            60.0,
+            16.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/street-0.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-fusion.warrior-capacity-street.shell.street-1",
+      "owner": "C",
+      "revision": "dadf55ca2aaa2bf9",
+      "kind": "fixed-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-fusion/warrior-capacity-street/recipe.json",
+        "licenseId": "CC0-1.0+local-original",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/street-1-lod0-dadf55ca2aaa.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/street-1-lod0-dadf55ca2aaa.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native-shell",
+        "bounds": {
+          "min": [
+            0.0,
+            16.0,
+            -0.22
+          ],
+          "max": [
+            60.0,
+            32.0,
+            0.0
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-fusion/warrior-capacity-street/street-1.collider.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    },
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "owner": "C",
+      "revision": "461e79100749ff66",
+      "kind": "repeated-static",
+      "source": {
+        "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Mine_LanternPole",
+        "licenseId": "CC0-1.0",
+        "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb"
+          },
+          {
+            "level": 1,
+            "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole-461e79100749.glb"
+          }
+        ],
+        "materialFamily": "uw-vki-native",
+        "bounds": {
+          "min": [
+            -0.36000001430511475,
+            -0.36000001430511475,
+            -0.009999999776482582
+          ],
+          "max": [
+            0.36000001430511475,
+            0.36000001430511475,
+            2.0999999046325684
+          ]
+        }
+      },
+      "collision": {
+        "uri": "/models/world-v4/underground/native-vki/compiled/prop_mine_lanternpole.collider.json",
+        "supportRequired": false
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.c.native-fusion.warrior-capacity-street.shell.ceiling.i00",
+      "assetId": "uw.c.native-fusion.warrior-capacity-street.shell.ceiling",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-capacity-street",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-capacity-street.shell.outer.i00",
+      "assetId": "uw.c.native-fusion.warrior-capacity-street.shell.outer",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-capacity-street",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-capacity-street.shell.street-0.i00",
+      "assetId": "uw.c.native-fusion.warrior-capacity-street.shell.street-0",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-capacity-street",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-capacity-street.shell.street-1.i00",
+      "assetId": "uw.c.native-fusion.warrior-capacity-street.shell.street-1",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-capacity-street",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-capacity-street.native.000",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-capacity-street",
+      "transform": {
+        "position": [
+          3.0,
+          8.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-capacity-street.native.001",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-capacity-street",
+      "transform": {
+        "position": [
+          17.0,
+          8.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-capacity-street.native.002",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-capacity-street",
+      "transform": {
+        "position": [
+          31.0,
+          8.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-capacity-street.native.003",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-capacity-street",
+      "transform": {
+        "position": [
+          45.0,
+          8.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-capacity-street.native.004",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-capacity-street",
+      "transform": {
+        "position": [
+          58.0,
+          8.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-capacity-street.native.005",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-capacity-street",
+      "transform": {
+        "position": [
+          3.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-capacity-street.native.006",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-capacity-street",
+      "transform": {
+        "position": [
+          17.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-capacity-street.native.007",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-capacity-street",
+      "transform": {
+        "position": [
+          31.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-capacity-street.native.008",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-capacity-street",
+      "transform": {
+        "position": [
+          45.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "instanceId": "uw.c.native-fusion.warrior-capacity-street.native.009",
+      "assetId": "uw.c.native-vki.prop-mine-lanternpole",
+      "domainId": "underground/warrior-city",
+      "chunkId": "uw.c.native-fusion.warrior-capacity-street",
+      "transform": {
+        "position": [
+          58.0,
+          24.0,
+          0.0
+        ],
+        "rotation": [
+          0,
+          0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

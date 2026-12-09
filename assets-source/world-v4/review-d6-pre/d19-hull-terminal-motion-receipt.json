@@ -1,0 +1,258 @@
+{
+  "rows": [
+    {
+      "site": "candidate-x01",
+      "role": "interceptor",
+      "ticks": 685,
+      "maxDriftM": 0.003291226336409286,
+      "minRootHeightAboveStanceM": 0.11464916312671392,
+      "conservativeHullClearanceM": 0.3932690951976987,
+      "rotationMarginM": 0.10473085425756537,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x01",
+      "role": "escort",
+      "ticks": 685,
+      "maxDriftM": 0.0032681774938519517,
+      "minRootHeightAboveStanceM": 0.11466071133017408,
+      "conservativeHullClearanceM": 0.4573846866224933,
+      "rotationMarginM": 0.1326152704621654,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x01",
+      "role": "expedition",
+      "ticks": 685,
+      "maxDriftM": 0.003301441495035974,
+      "minRootHeightAboveStanceM": 0.11461519845013513,
+      "conservativeHullClearanceM": 0.3072953812572301,
+      "rotationMarginM": 0.17070446806222916,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x01",
+      "role": "transport-engineering",
+      "ticks": 685,
+      "maxDriftM": 0.0032661641332519743,
+      "minRootHeightAboveStanceM": 0.11463498752710422,
+      "conservativeHullClearanceM": 0.4885896625399049,
+      "rotationMarginM": 0.16651096440559204,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x02",
+      "role": "interceptor",
+      "ticks": 684,
+      "maxDriftM": 0.010297380893033083,
+      "minRootHeightAboveStanceM": 0.11703810258980951,
+      "conservativeHullClearanceM": 0.39326909519769515,
+      "rotationMarginM": 0.10473085425756537,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x02",
+      "role": "escort",
+      "ticks": 684,
+      "maxDriftM": 0.010275383708433661,
+      "minRootHeightAboveStanceM": 0.11705603945631537,
+      "conservativeHullClearanceM": 0.45738468662248977,
+      "rotationMarginM": 0.1326152704621654,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x03",
+      "role": "interceptor",
+      "ticks": 684,
+      "maxDriftM": 0.004499705856958591,
+      "minRootHeightAboveStanceM": 0.11442380644603745,
+      "conservativeHullClearanceM": 0.3932690951976987,
+      "rotationMarginM": 0.10473085425756537,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x03",
+      "role": "escort",
+      "ticks": 684,
+      "maxDriftM": 0.0045238369875793,
+      "minRootHeightAboveStanceM": 0.11445018598593393,
+      "conservativeHullClearanceM": 0.4573846866224933,
+      "rotationMarginM": 0.1326152704621654,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x03",
+      "role": "expedition",
+      "ticks": 684,
+      "maxDriftM": 0.004527483171232045,
+      "minRootHeightAboveStanceM": 0.11444286103751367,
+      "conservativeHullClearanceM": 0.3072953812572301,
+      "rotationMarginM": 0.17070446806222916,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x03",
+      "role": "transport-engineering",
+      "ticks": 684,
+      "maxDriftM": 0.004467192174206812,
+      "minRootHeightAboveStanceM": 0.11444485699604812,
+      "conservativeHullClearanceM": 0.7654890003084596,
+      "rotationMarginM": 0.16651096440559204,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x04",
+      "role": "interceptor",
+      "ticks": 684,
+      "maxDriftM": 0.0032652557246635994,
+      "minRootHeightAboveStanceM": 0.11669621230246818,
+      "conservativeHullClearanceM": 0.3932690951976987,
+      "rotationMarginM": 0.10473085425756537,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x04",
+      "role": "escort",
+      "ticks": 684,
+      "maxDriftM": 0.0032310260538449195,
+      "minRootHeightAboveStanceM": 0.11671621973140489,
+      "conservativeHullClearanceM": 0.4573846866224933,
+      "rotationMarginM": 0.1326152704621654,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x04",
+      "role": "expedition",
+      "ticks": 684,
+      "maxDriftM": 0.003278270890963377,
+      "minRootHeightAboveStanceM": 0.11665955171659448,
+      "conservativeHullClearanceM": 0.3072953812572301,
+      "rotationMarginM": 0.17070446806222916,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x04",
+      "role": "transport-engineering",
+      "ticks": 684,
+      "maxDriftM": 0.0032463579659257297,
+      "minRootHeightAboveStanceM": 0.11666956919735583,
+      "conservativeHullClearanceM": 0.7654890003084596,
+      "rotationMarginM": 0.16651096440559204,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x05",
+      "role": "interceptor",
+      "ticks": 684,
+      "maxDriftM": 0.000433973225006183,
+      "minRootHeightAboveStanceM": 0.11602352284739226,
+      "conservativeHullClearanceM": 0.3932690951976987,
+      "rotationMarginM": 0.10473085425756537,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x05",
+      "role": "escort",
+      "ticks": 684,
+      "maxDriftM": 0.00045185101957674904,
+      "minRootHeightAboveStanceM": 0.11600628649339484,
+      "conservativeHullClearanceM": 0.4573846866224933,
+      "rotationMarginM": 0.1326152704621654,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x05",
+      "role": "expedition",
+      "ticks": 684,
+      "maxDriftM": 0.00044914330382403737,
+      "minRootHeightAboveStanceM": 0.1159885494932098,
+      "conservativeHullClearanceM": 0.3072953812572301,
+      "rotationMarginM": 0.17070446806222916,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x05",
+      "role": "transport-engineering",
+      "ticks": 684,
+      "maxDriftM": 0.0004527813323047421,
+      "minRootHeightAboveStanceM": 0.11609224379548522,
+      "conservativeHullClearanceM": 0.7654890003084596,
+      "rotationMarginM": 0.16651096440559204,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x06",
+      "role": "interceptor",
+      "ticks": 684,
+      "maxDriftM": 0.001816843125995994,
+      "minRootHeightAboveStanceM": 0.11534487578414243,
+      "conservativeHullClearanceM": 0.3932690951976987,
+      "rotationMarginM": 0.10473085425756537,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x06",
+      "role": "escort",
+      "ticks": 684,
+      "maxDriftM": 0.0017957695694790698,
+      "minRootHeightAboveStanceM": 0.11545705250896887,
+      "conservativeHullClearanceM": 0.4573846866224933,
+      "rotationMarginM": 0.1326152704621654,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x06",
+      "role": "expedition",
+      "ticks": 684,
+      "maxDriftM": 0.0017622185553722853,
+      "minRootHeightAboveStanceM": 0.1154095628710401,
+      "conservativeHullClearanceM": 0.3072953812572301,
+      "rotationMarginM": 0.17070446806222916,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x06",
+      "role": "transport-engineering",
+      "ticks": 684,
+      "maxDriftM": 0.0018186693282204298,
+      "minRootHeightAboveStanceM": 0.11541853130429658,
+      "conservativeHullClearanceM": 0.7654890003084596,
+      "rotationMarginM": 0.16651096440559204,
+      "yawRadians": 0
+    },
+    {
+      "site": "candidate-x02",
+      "role": "expedition",
+      "ticks": 684,
+      "maxDriftM": 0.010285243577517077,
+      "minRootHeightAboveStanceM": 0.11700854981837949,
+      "conservativeHullClearanceM": 0.30729538125723366,
+      "rotationMarginM": 0.17070446806222916,
+      "yawRadians": 3.141592653589793
+    },
+    {
+      "site": "candidate-x02",
+      "role": "transport-engineering",
+      "ticks": 684,
+      "maxDriftM": 0.01030942344374493,
+      "minRootHeightAboveStanceM": 0.11701751825164308,
+      "conservativeHullClearanceM": 0.7654890003084631,
+      "rotationMarginM": 0.16651096440559204,
+      "yawRadians": 3.141592653589793
+    }
+  ],
+  "totalTicks": 16420,
+  "checked": 16420,
+  "pointChecks": 16420,
+  "denied": 121,
+  "verifiedSourceFiles": 505,
+  "interpolation": "site-local linear + shortest-arc attitude; no independent runtime",
+  "closedHullOnly": true,
+  "gearMotionCertified": false,
+  "globalHullFlightCertified": false,
+  "candidateOnly": true,
+  "mountAllowed": false,
+  "strictTypecheck": "PASS",
+  "regression": "13/13",
+  "sourceCommit": "86f676cee012cec3a248082b6f9fd1d06cba9a72"
+}

@@ -1,0 +1,11 @@
+{
+  "assetId": "uw.alien.x02-parent-r3.whole-parent",
+  "colliders": [],
+  "floors": [],
+  "frame": {
+    "axes": "ENH",
+    "space": "instance-local"
+  },
+  "schemaVersion": 2,
+  "source": "assets-source/world-v4/alien/x02-parent-r3/whole-parent.support.json"
+}

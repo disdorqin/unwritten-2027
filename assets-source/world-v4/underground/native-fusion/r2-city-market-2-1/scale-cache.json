@@ -1,0 +1,26 @@
+{
+  "key": "64b6eb08f64a72b7d0f99e7c9b584908d845f34576b755f65ee32376b9ed728f",
+  "outputs": {
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/ceiling-lod0-fe7d05f2044d.glb": "fe7d05f2044d650e0c6434c071544f7bf2dbee6ead3262000c87fc0688b6b95c",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/ceiling.collider.json": "ed762e7e94bbb8a7c41c88686194a8617b59b88f14636a1e856fbe2451514ab6",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/floor-lod0-ef7a4e616a22.glb": "ef7a4e616a22d9104ab83d3fa9f0568ee7f7e085c5cbf3124d74193d74834ce6",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/floor.collider.json": "aea9afd754b9e63b50ef7d7a790c0490155e60f6bdce7943358b05f215017750",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/lamps-lod0-7e2eb699341c.glb": "7e2eb699341c8894d6f546f0bb5e7dff8f2b3c690bb22879b2decb4b1a03780c",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/lamps-lod1-12e83a6055ca.glb": "12e83a6055ca9e0de2795edb16a15032a98ab930235130bac546f4ecb1f71745",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/lamps.collider.json": "87aff78a1cc878b8f090c2253770de52dfb386d70bbc49a696f2abc87f8a735a",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/street-fixtures-lod0-0d60dd38f789.glb": "0d60dd38f78968117a8bb3df4fd9442fc625b1af0207ab6a26c0f8ea1cca9921",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/street-fixtures.collider.json": "1962a83b1c9d6ca99d4c8848762046ef24c4a80af2dc6e4d2e1a61f58bcff92a",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/wall-E-lod0-6c7a66f4a133.glb": "6c7a66f4a1332995d33e1230d73b9bb875c46b2972e4106dca927005c05e2124",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/wall-E.collider.json": "21aea878fd01c1a9396b4c85627347f73da9d2958fc66b338456afb36a6b8a9a",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/wall-N-lod0-0d694748b169.glb": "0d694748b169950499bcfafe80e18a421c8f589eca6db3039f2712bad6cd708d",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/wall-N.collider.json": "7698ca0fcf0a8a5ee043ca448534fd9afd8007ccc75711d4c96b00e79295f0f1",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/wall-S-lod0-0d7570ecfb09.glb": "0d7570ecfb09da541b1fac701e8bd9b3cc3b69937e66aa201f8368f94d1c9299",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/wall-S.collider.json": "706c46e22dd2e4f8886d542860f0cc8f1f397a51dd73d3d9fdb470e799d2b358",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/wall-W-lod0-337f74b159ab.glb": "337f74b159ab0e706efbd11b2d68ce579f6ec56d9f4f685047c6c8dd9df0ad01",
+    "public/models/world-v4/underground/native-fusion/r2-city-market-2-1/wall-W.collider.json": "243169646966f613f98abcd31c1b7a838947c487c974cf2232de0028eac23234",
+    "public/models/world-v4/underground/native-vki/compiled/prop_mine_bench-3708633ddde9.glb": "3708633ddde939f8a0f5d913a9564bb97f1af1effc69deb9ae3b91adf8d2b93e",
+    "public/models/world-v4/underground/native-vki/compiled/prop_mine_bench.collider.json": "4fe5bce2b044e6d744b909f86e109c5c81b6872141f9317bfbf2617fed72e89c",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full-b9fa47784328.glb": "b9fa47784328bdf0adad4b2b92b40427da379b4d44d42bfcd4cb62fe571a205a",
+    "public/models/world-v4/underground/native-vki/compiled/prop_pillar_dwarf_full.collider.json": "008a476b224c79973064cc08c64916b0361a65f0d647f8c19871a18bd42c1959"
+  }
+}
