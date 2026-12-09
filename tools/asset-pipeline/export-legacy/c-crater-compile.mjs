@@ -18,7 +18,8 @@ const get=uri=>readFileSync('public'+uri);
 // Frozen Git source text is LF, independent of Windows checkout conversion.
 const canonical=uri=>Buffer.from(get(uri).toString('utf8').replaceAll('\r\n','\n'));
 const envelopeBytes=canonical(base+'q1-crater.envelope.json');
-assert.equal(sha(envelopeBytes),'6c4e9114c7f7f362e894a498361cd6e611c3c902e28ad968262edf4c42732cb7');
+// Q1 re-exported the crater V (15 GLBs changed bytes), so the donor pin follows it.
+assert.equal(sha(envelopeBytes),'2e205406e2fd42e51459bda56c6e27eac65e2dc78087f84d035864c83ef29a93');
 const old=JSON.parse(envelopeBytes),oldRegistryBytes=canonical(old.registryUri);
 assert.equal(sha(oldRegistryBytes),old.registrySha256);
 const registry=JSON.parse(oldRegistryBytes);

@@ -5,7 +5,7 @@ import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 export const craterR1Pin=Object.freeze({
  selectionId:'c-crater-r1',
  envelopeUri:'/models/world-v4/legacy/c/crater-r1/envelope.json',
- envelopeSha256:'3150e7d89d7e2c669738ba72fef28dc65a33d792e2b418652842217fb8d73898'
+ envelopeSha256:'cf48fe1d800af69e469c4e4ffa54d955251c2506988eb6065eac0f802507b8f3'
 });
 export async function loadCraterIntake(options:Parameters<typeof loadCandidateRegistry>[1]={}){
  const selected=await loadCandidateRegistry(craterR1Pin,options);

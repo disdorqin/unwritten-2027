@@ -19,7 +19,7 @@ export async function createWestCraterStatic(root:string){
   return {bytes,mime:binary?'model/gltf-binary':p.uri.endsWith('.gltf')?'model/gltf+json':'application/json',etag:'"'+p.sha256+'"'};
  }
  const add=(p:Pin)=>{if(pins.has(p.uri))throw Error('duplicate west pin');pins.set(p.uri,p);};
- const envelope={uri:prefixes[0]+'envelope.json',sha256:'3150e7d89d7e2c669738ba72fef28dc65a33d792e2b418652842217fb8d73898'};
+ const envelope={uri:prefixes[0]+'envelope.json',sha256:'cf48fe1d800af69e469c4e4ffa54d955251c2506988eb6065eac0f802507b8f3'};
  const manifest={uri:prefixes[2]+'manifest.json',sha256:'8bab7890653f16ecd660c96e4df0a8eb0834fb018aee8a37da4a2f3826e17203'};
  const [e,m]=await Promise.all([read(envelope),read(manifest)]);
  const data=JSON.parse(e.bytes.toString()),seam=JSON.parse(m.bytes.toString());
