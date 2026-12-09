@@ -189,6 +189,7 @@ import { downloadTownCanvas } from './town-photo-download';
 import { createTownPassport } from './town-passport';
 import { openTownChronicleBook } from './town-chronicle-book';
 import { buildMascotPen } from './landmark-mascot-pen';
+import { mascotPatrolKeepClear } from './mascot-patrol-sites';
 import { busStationCatalogueStamp, createBusStationHiddenActivity } from './bus-station-hidden-activity';
 import { createZodiacProgress, postMousePosition } from './town-zodiac';
 import { createLighthouseSnakeCharm } from './town-zodiac-snake';
@@ -1545,7 +1546,8 @@ void za32StreetProps; void townFillNorth;
 const forest = addForestDensity(landscape, grid,
   (east, north, radius) => districts.keepClear(east, north, radius) ||
     streetscape.occupied(east, north, radius) || pineCamp.keepClear(east, north, radius),
-  (east, north, radius) => extensionRoadClearance(east, north, radius) || railway.keepClear(east, north, radius) || extensionStreetClearance(east, north, radius));
+  (east, north, radius) => extensionRoadClearance(east, north, radius) || railway.keepClear(east, north, radius)
+    || extensionStreetClearance(east, north, radius) || mascotPatrolKeepClear(east, north, radius));
 const snowfall = createSnowfall(scene);
 const summitSnowfall = createSnowfall(cloudRoute.scene);
 const townWeatherVisual=createSouthWeatherVisual(snowfall,particleDensityScale);

@@ -24,7 +24,7 @@
       },
       "caller": {
         "path": "tools/voxel-tavern/town-blockout/underground-domain-host.ts",
-        "sha256LF": "778e8fd9b8e73ea57fc41c3d707107fbf7221800f36c988628714b3e1ce4b328",
+        "sha256LF": "120937ca56eabf6c1ed57be97e5b87de5ad354708cab610e89b0368c93180ca7",
         "line": 467,
         "needle": "createGoalACaveDetailHost("
       },
@@ -50,8 +50,8 @@
       },
       "caller": {
         "path": "tools/voxel-tavern/town-blockout/viewer.ts",
-        "sha256LF": "d2bc9a9a6d53a1d081695220159de32936e100a4de3c16b7237f2516cda7a9f0",
-        "line": 1034,
+        "sha256LF": "6c7075b3d1d1820815b309aecd9663c46bbb3f5156b5b690f020ba9cc9e3aa88",
+        "line": 1035,
         "needle": "createA31PublicSummitRoute("
       },
       "callerScope": "original-host",
@@ -76,8 +76,8 @@
       },
       "caller": {
         "path": "tools/voxel-tavern/town-blockout/viewer.ts",
-        "sha256LF": "d2bc9a9a6d53a1d081695220159de32936e100a4de3c16b7237f2516cda7a9f0",
-        "line": 1669,
+        "sha256LF": "6c7075b3d1d1820815b309aecd9663c46bbb3f5156b5b690f020ba9cc9e3aa88",
+        "line": 1671,
         "needle": "buildTavernLandmark("
       },
       "callerScope": "original-host",
@@ -104,8 +104,8 @@
       },
       "caller": {
         "path": "tools/voxel-tavern/town-blockout/viewer.ts",
-        "sha256LF": "d2bc9a9a6d53a1d081695220159de32936e100a4de3c16b7237f2516cda7a9f0",
-        "line": 1490,
+        "sha256LF": "6c7075b3d1d1820815b309aecd9663c46bbb3f5156b5b690f020ba9cc9e3aa88",
+        "line": 1491,
         "needle": "mountProductionRidge("
       },
       "callerScope": "original-host",

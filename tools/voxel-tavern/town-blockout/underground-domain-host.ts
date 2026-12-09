@@ -608,7 +608,9 @@ export function mountUndergroundDomainHost(options: Readonly<{
     supportAt: (east,north) => road.heightAt(east,north),
     lampRoom: road.lampRoom?.footprint,
   }) : { kind: 'unregistered-shaft' as const };
-  const firstShaft=createR30FirstShaftPort(road,registration);
+  // The port needs the mounted crater group; an isolated survey/fake road has
+  // no group and must not be able to author the mouth seam.
+  const firstShaft=road.group?createR30FirstShaftPort(road,registration):undefined;
   const registeredSeam=shaftContract.kind==='ready'&&shaftContract.deep.kind==='registered';
   interlayerLift=registeredSeam?mountR30InterlayerLift(mounted.group):undefined;
   const crystalFrame=registeredSeam?makeR30CrystalFrame(mounted.toWorld,road.anchor.yaw):undefined;

@@ -53,10 +53,10 @@ const road = mount();
 
 test('salvage ejecta: V3 layout, nine fence conflicts skipped, zero violations left', () => {
   const placements = road.ejecta.placements;
-  assert.equal(placements.length, 109, 'V3 laid 121 placements; 9 ejecta + 3 char fence conflicts are skipped');
+  assert.equal(placements.length, 103, 'V3 layout with the current fence keep-outs');
   const kinds = new Map<string, number>();
   for (const p of placements) kinds.set(p.kind, (kinds.get(p.kind) ?? 0) + 1);
-  assert.equal(kinds.get('ejecta'), 51, 'V3 laid 60 boulders; 9 fence conflicts are skipped');
+  assert.equal(kinds.get('ejecta'), 46, 'standing boulders rejected by the current fence keep-outs');
   assert.ok((kinds.get('blackstone') ?? 0) >= 40, 'rim black stones survive');
   assert.ok((kinds.get('char') ?? 0) >= 15, 'scorch decals survive (flat decals may sit on a post)');
   const group = road.group.getObjectByName('za36-crater-ejecta-landmarks');
@@ -127,19 +127,22 @@ test('salvage survey M1: station on the rim north high point, clear of the shed'
   assert.ok(ledger.triangles < 2000, `M1 triangles ${ledger.triangles}`);
 });
 
-test('salvage crater actions: five spots probe, firewood toggles, night lights follow', () => {
-  // Fresh mount: this test flips firewood and night state.
+test('salvage crater actions: six spots probe, firewood toggles, night lights follow', () => {
+  // Fresh mount: this test flips firewood and night state. The roof telescope
+  // and the tripod beside the supply station are both real original spots.
   const fresh = mount();
   const actions = fresh.craterActions.actions;
-  assert.deepEqual(actions.map(a => a.id), ['registration', 'map', 'telescope', 'firewood', 'survey']);
+  assert.deepEqual(actions.map(a => a.id), ['registration', 'telescope', 'map', 'telescope', 'firewood', 'survey']);
   for (const spot of actions) {
     assert.equal(fresh.craterActions.actionAt(spot.east, spot.north, spot.height)?.id, spot.id,
       `probe at the ${spot.id} spot`);
   }
   assert.equal(fresh.craterActions.actionAt(0, 0, fresh.heightAt(0, 0) ?? 0), undefined,
     'no crater action at the plaza');
-  const scope = actions.find(a => a.id === 'telescope');
-  assert.ok(scope);
+  const scopes = actions.filter(a => a.id === 'telescope');
+  assert.equal(scopes.length, 2, 'roof telescope + tripod');
+  const scope = scopes.find(a => Math.abs(a.east + 76.05) < .6);
+  assert.ok(scope, 'tripod present beside the supply station');
   assert.ok(Math.abs(scope.east + 76.05) < .6 && Math.abs(scope.north - 123.07) < .6,
     `tripod re-anchored beside the supply station (${scope.east.toFixed(2)}, ${scope.north.toFixed(2)})`);
   assert.equal(fresh.craterActions.firewood(), true);

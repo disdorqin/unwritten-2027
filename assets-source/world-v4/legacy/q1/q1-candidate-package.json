@@ -1012,7 +1012,7 @@
   "components": {
     "currentLedger": {
       "path": "assets-source/world-v4/legacy/q1/q1-current-ledger.json",
-      "sha256": "924288c43a29b259e89ae3c0f0dca856be1f7179fca9ce60491cc072e4cee4cb",
+      "sha256": "09cf5de03a0fa552c244b3da854e847f2028dec8f8f64b50c39c44521733e6eb",
       "bytes": 55771,
       "encoding": "utf8-lf"
     },
@@ -1030,8 +1030,8 @@
     },
     "finalRoutes": {
       "path": "assets-source/world-v4/legacy/q1/q1-final-routes.json",
-      "sha256": "8664b773ad71bd97eb8d7fa91b76c29f19d3bf5fdf0005083c388584baa4641a",
-      "bytes": 28819,
+      "sha256": "faa7205f4706206dcbcf42882d845200585baf92e83940e1729dd6acdd3da7dd",
+      "bytes": 28826,
       "encoding": "utf8-lf"
     },
     "northRidgeSourceClosure": {
@@ -1072,7 +1072,7 @@
     },
     "builderAdapters": {
       "path": "assets-source/world-v4/legacy/q1/q1-builder-adapters.json",
-      "sha256": "2ba0a40408a4cbf28cebf993fe462a3216aa0daf2363c4022360b740499b3c32",
+      "sha256": "c05ac16d730cc2b2ec0d90189ec7c571cf31608efaf42b8ae70f27aa8d89866e",
       "bytes": 30048,
       "encoding": "utf8-lf"
     },
@@ -1108,7 +1108,7 @@
     },
     "activityPorts": {
       "path": "assets-source/world-v4/legacy/q1/activities/q1-native-activity-ports.json",
-      "sha256": "77b96da816d6cbb2f98d33a293bc9e7451a38ba27c1539a56a868acbca82b8ce",
+      "sha256": "1ff1aab6edc4bfe09a3add14814885d162d7c84481feb7b7ecc80b2ebf18ee36",
       "bytes": 20618,
       "encoding": "utf8-lf"
     },
@@ -1162,20 +1162,26 @@
     },
     "craterPackage": {
       "path": "assets-source/world-v4/legacy/q1/crater/q1-crater-package.json",
-      "sha256": "77e92883b62969db2388fa1d578819365fe0805d29ba9753dee6be65331a48ce",
+      "sha256": "3011f0bb68c71afedaa94e2d872d5ff1f67ecdecb11adcebed6e873b28441d33",
       "bytes": 288362,
       "encoding": "utf8-lf"
     },
     "craterEnvelope": {
       "path": "public/models/world-v4/legacy/q1/crater/q1-crater.envelope.json",
-      "sha256": "6c4e9114c7f7f362e894a498361cd6e611c3c902e28ad968262edf4c42732cb7",
+      "sha256": "2e205406e2fd42e51459bda56c6e27eac65e2dc78087f84d035864c83ef29a93",
       "bytes": 35620,
       "encoding": "utf8-lf"
     },
     "craterRegistry": {
       "path": "public/models/world-v4/legacy/q1/crater/q1-crater.registry.json",
-      "sha256": "730b17cf95a93663367743d5c588189df9da0e9e90cf3c70d401cb9337dde955",
+      "sha256": "8a9555ca7af929ab7d95d83232607fc81510246afa6c4c929d92294c00e7989d",
       "bytes": 70207,
+      "encoding": "utf8-lf"
+    },
+    "craterRailGrade": {
+      "path": "assets-source/world-v4/legacy/q1/crater/q1-crater-rail-grade.json",
+      "sha256": "d5d1f7308ccf89cc84722aabb2d3cd4574bd92f34fc077862448dc1bc25bf4c2",
+      "bytes": 3966,
       "encoding": "utf8-lf"
     },
     "rearArtPackage": {
@@ -1204,8 +1210,14 @@
     },
     "forestHouseSlope": {
       "path": "assets-source/world-v4/legacy/q1/q1-forest-house-slope.json",
-      "sha256": "f470b926f215273357e9ba22a985e417d59a43b3428e346da35444e9a2da95ba",
-      "bytes": 3784,
+      "sha256": "1ca05e29d703d93ad7131a1ebb4d6ea8d8a1de4941f7e7ae62ecd41098767485",
+      "bytes": 4208,
+      "encoding": "utf8-lf"
+    },
+    "forestHouseSites": {
+      "path": "assets-source/world-v4/legacy/q1/q1-forest-house-sites.json",
+      "sha256": "1f77a8fd4d5ddcc54378b84a389dc9e67e1452835af063a39d1680e2dc04c9b6",
+      "bytes": 2440,
       "encoding": "utf8-lf"
     }
   },
@@ -1278,6 +1290,7 @@
     }
   },
   "pending": [
+    "Q2 verify the built-in forestSlopeHouseRelocations lot against canonical S and recompile the town scope so runtime assets carry the 53rd house",
     "C compile the explicit q1-crater scope (V/S/obstacles/dynamics) and stream it",
     "D mount q1-crater at the ordinary v4-slice entry and certify crater entry/return plus the six activities",
     "Q2 measure the actual 473,066-triangle crater package, not the two legacy GLBs",

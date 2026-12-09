@@ -48,3 +48,21 @@ export const mascotWhiteoutReturnPaths: Readonly<Record<ReturnSite, readonly Mas
   oldHomeSide: oldHomeToPen,
   wishTreeNap: [...napToPlaza, ...plazaToPen.slice(1)],
 };
+
+const patrolPaths: readonly (readonly MascotPatrolPoint[])[] = [
+  ...mascotDayPatrolLegs, mascotWishTreeNapPath, ...Object.values(mascotWhiteoutReturnPaths),
+];
+
+function segmentDistance(east: number, north: number, a: MascotPatrolPoint, b: MascotPatrolPoint) {
+  const dx = b[0] - a[0], dn = b[1] - a[1];
+  const lengthSquared = dx * dx + dn * dn;
+  const t = lengthSquared > 0 ? Math.min(1, Math.max(0, ((east - a[0]) * dx + (north - a[1]) * dn) / lengthSquared)) : 0;
+  return Math.hypot(east - a[0] - t * dx, north - a[1] - t * dn);
+}
+
+/** Forest/scenery reserve: no trunk may stand in the mascot's walked corridor. */
+export function mascotPatrolKeepClear(east: number, north: number, radius: number) {
+  const margin = radius + .9;
+  return patrolPaths.some(path => path.some((point, i) =>
+    i > 0 && segmentDistance(east, north, path[i - 1], point) < margin));
+}

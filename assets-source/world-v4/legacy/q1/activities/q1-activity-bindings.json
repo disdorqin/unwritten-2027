@@ -3,7 +3,7 @@
   "generatedBy": "tools/asset-pipeline/export-legacy/q1/q1-activity-bindings.mjs",
   "line": "Q1",
   "task": "Q1-06",
-  "frozenAt": "2026-12-05T10:13:11.149Z",
+  "frozenAt": "2026-12-09T11:28:58.520Z",
   "adapter": "b-activity-port-map",
   "aFixedSHA": "54889ab30390d96bbffe83863d5be694feebf302",
   "honestyNote": "Prepared mapping only. Actual wiring requires control-room authorisation to merge A SHA into B candidate branch. No activity is claimed playable in 4.0 here.",
@@ -13,7 +13,7 @@
     "resolvedFromViewer": 12,
     "wired": 0,
     "withRevisionField": 4,
-    "withGuardSignals": 6
+    "withGuardSignals": 7
   },
   "blockedForWiring": [
     "DomainLoader accepted-domain entry for sky/weiyang/alien (real review pages captured geometry, not authority)",
@@ -35,7 +35,8 @@
         "file": "tools/voxel-tavern/town-blockout/viewer.ts",
         "sourceExists": true,
         "lines": [
-          1221
+          1221,
+          1222
         ],
         "hintLines": [
           1221
@@ -44,63 +45,63 @@
         "excerpt": [
           {
             "line": 1217,
-            "text": "}"
+            "text": "return cableController.actions({east:x,north:n,height:ground})[0];"
           },
           {
             "line": 1218,
-            "text": "function runCableAction(id:string){"
-          },
-          {
-            "line": 1219,
-            "text": "if(id==='exit'||id==='board-0'||id==='board-1'){"
-          },
-          {
-            "line": 1220,
-            "text": "const feet={east:x,north:n,height:ground};"
-          },
-          {
-            "line": 1221,
-            "text": "void cableController.requestRideAction(id,feet).then(result=>{"
-          },
-          {
-            "line": 1222,
-            "text": "if(!result.accepted){if(result.notice)announceActivity(result.notice);return;}"
-          },
-          {
-            "line": 1223,
-            "text": "cableAudio.repair(id,true,weatherAudioToggle.checked&&!document.hidden);"
-          },
-          {
-            "line": 1224,
-            "text": "if(id.startsWith('board-')){"
-          },
-          {
-            "line": 1225,
-            "text": "resetMovement();airHeight=undefined;riseSpeed=0;"
-          },
-          {
-            "line": 1226,
-            "text": "if(!cloudRoute.active())presence.setFrontCableRideDomain(scene);"
-          },
-          {
-            "line": 1227,
             "text": "}"
           },
           {
+            "line": 1219,
+            "text": "function runCableAction(id:string){"
+          },
+          {
+            "line": 1220,
+            "text": "if(id==='exit'||id==='board-0'||id==='board-1'){"
+          },
+          {
+            "line": 1221,
+            "text": "const feet={east:x,north:n,height:ground};"
+          },
+          {
+            "line": 1222,
+            "text": "void cableController.requestRideAction(id,feet).then(result=>{"
+          },
+          {
+            "line": 1223,
+            "text": "if(!result.accepted){if(result.notice)announceActivity(result.notice);return;}"
+          },
+          {
+            "line": 1224,
+            "text": "cableAudio.repair(id,true,weatherAudioToggle.checked&&!document.hidden);"
+          },
+          {
+            "line": 1225,
+            "text": "if(id.startsWith('board-')){"
+          },
+          {
+            "line": 1226,
+            "text": "resetMovement();airHeight=undefined;riseSpeed=0;"
+          },
+          {
+            "line": 1227,
+            "text": "if(!cloudRoute.active())presence.setFrontCableRideDomain(scene);"
+          },
+          {
             "line": 1228,
-            "text": "if(result.landing){"
+            "text": "}"
           },
           {
             "line": 1229,
-            "text": "x=result.landing.east;n=result.landing.north;ground=result.landing.height;"
+            "text": "if(result.landing){"
           },
           {
             "line": 1230,
-            "text": "cableFrame=undefined;airHeight=undefined;riseSpeed=0;stopTravel();"
+            "text": "x=result.landing.east;n=result.landing.north;ground=result.landing.height;"
           },
           {
             "line": 1231,
-            "text": "storeWalkView(walkCurrent);walkPrevious.copy(walkCurrent);"
+            "text": "cableFrame=undefined;airHeight=undefined;riseSpeed=0;stopTravel();"
           }
         ]
       },
@@ -130,8 +131,8 @@
         },
         "return": {
           "signals": [
-            "exit",
-            "return"
+            "return",
+            "exit"
           ],
           "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"
         },
@@ -159,9 +160,9 @@
         "sourceExists": true,
         "lines": [
           3652,
-          3214,
-          3220,
-          3222
+          3216,
+          3222,
+          3224
         ],
         "hintLines": [
           3652
@@ -170,63 +171,63 @@
         "excerpt": [
           {
             "line": 3648,
-            "text": "if(host?.kind!=='ready'||!host.returnShaft||!f||!r||undergroundTransferPending||airHeight!==undefined)return;"
+            "text": "function formalReturnShaftAction(){"
           },
           {
             "line": 3649,
-            "text": "if(r.ownRide&&r.ride){"
+            "text": "const host=undergroundDomain,f=presence.acceptedWorldDomainFoot(),r=presence.undergroundRuntime.read()?.returnShaft;"
           },
           {
             "line": 3650,
-            "text": "if(presence.serverNow()<r.ride.departedAt+r.ride.travelMs)return {label:'返程升降笼运行中',run(){}};"
+            "text": "if(host?.kind!=='ready'||!host.returnShaft||!f||!r||undergroundTransferPending||airHeight!==undefined)return;"
           },
           {
             "line": 3651,
-            "text": "return {label:'返程升降笼到站 · 下笼',run(){requestFormalUndergroundTransfer(r.ride!.toDomain);}};"
+            "text": "if(r.ownRide&&r.ride){"
           },
           {
             "line": 3652,
-            "text": "}"
+            "text": "if(presence.serverNow()<r.ride.departedAt+r.ride.travelMs)return {label:'返程升降笼运行中',run(){}};"
           },
           {
             "line": 3653,
-            "text": "if(!host.returnShaft.supportsDeparture(f)||!r.eligible)return;"
+            "text": "return {label:'返程升降笼到站 · 下笼',run(){requestFormalUndergroundTransfer(r.ride!.toDomain);}};"
           },
           {
             "line": 3654,
-            "text": "if(r.ride)return {label:'等待返程升降笼到站',run(){}};"
-          },
-          {
-            "line": 3655,
-            "text": "if(r.boardReady||r.callReady)return {label:r.boardReady?'乘坐返程升降笼':'呼叫返程升降笼',run(){presence.undergroundRuntime.send({action:'return-shaft',operation:'depart',expectedRevision:r.revision});}};"
-          },
-          {
-            "line": 3656,
             "text": "}"
           },
           {
+            "line": 3655,
+            "text": "if(!host.returnShaft.supportsDeparture(f)||!r.eligible)return;"
+          },
+          {
+            "line": 3656,
+            "text": "if(r.ride)return {label:'等待返程升降笼到站',run(){}};"
+          },
+          {
             "line": 3657,
-            "text": "function formalUndergroundAction(){"
+            "text": "if(r.boardReady||r.callReady)return {label:r.boardReady?'乘坐返程升降笼':'呼叫返程升降笼',run(){presence.undergroundRuntime.send({action:'return-shaft',operation:'depart',expectedRevision:r.revision});}};"
           },
           {
             "line": 3658,
-            "text": "const host=undergroundDomain,room=formalUndergroundRoom(),accepted=presence.acceptedWorldDomainFoot();"
+            "text": "}"
           },
           {
             "line": 3659,
-            "text": "if(host?.kind!=='ready'||!room||!accepted||accepted.domainId!==room||undergroundTransferPending||airHeight!==undefined)return;"
+            "text": "function formalUndergroundAction(){"
           },
           {
             "line": 3660,
-            "text": "if(Math.hypot(x-accepted.east,n-accepted.north,ground-accepted.height)>.6)return;"
+            "text": "const host=undergroundDomain,room=formalUndergroundRoom(),accepted=presence.acceptedWorldDomainFoot();"
           },
           {
             "line": 3661,
-            "text": "const live=presence.undergroundRuntime.read();"
+            "text": "if(host?.kind!=='ready'||!room||!accepted||accepted.domainId!==room||undergroundTransferPending||airHeight!==undefined)return;"
           },
           {
             "line": 3662,
-            "text": "if(live?.survival?.spawn)return {label:live.survival.spawn.kind==='wake'?'醒来 · 返回小镇':'恢复 · 返回篝火',run(){requestFormalUndergroundTransfer(live.survival!.spawn!.point.layer);}};"
+            "text": "if(Math.hypot(x-accepted.east,n-accepted.north,ground-accepted.height)>.6)return;"
           }
         ]
       },
@@ -249,9 +250,9 @@
             "revision"
           ],
           "stateFields": [
+            "acceptedWorldDomainFoot",
             "returnShaft",
-            "accepted",
-            "acceptedWorldDomainFoot"
+            "accepted"
           ]
         },
         "deny": {
@@ -300,19 +301,19 @@
         "excerpt": [
           {
             "line": 3759,
-            "text": "presence.undergroundRuntime.send({action:'combat',operation:'strike',targetId:id});"
+            "text": "const actor=host.encounterArt?.accepted().find(a=>a.id===id&&a.phase!=='defeated');"
           },
           {
             "line": 3760,
-            "text": "}};"
+            "text": "if(latest?.held==='pickaxe'&&f?.domainId===room&&actor&&Math.hypot(actor.at.east-f.east,actor.at.north-f.north)<=2)"
           },
           {
             "line": 3761,
-            "text": "}"
+            "text": "presence.undergroundRuntime.send({action:'combat',operation:'strike',targetId:id});"
           },
           {
             "line": 3762,
-            "text": "}"
+            "text": "}};"
           },
           {
             "line": 3763,
@@ -320,43 +321,43 @@
           },
           {
             "line": 3764,
-            "text": "if(live&&live.lift?.lowerOpeningCertified&&(room==='underground/mine'||room==='underground/mine-2')){"
-          },
-          {
-            "line": 3765,
-            "text": "const target=room==='underground/mine'?'underground/mine-2':'underground/mine';"
-          },
-          {
-            "line": 3766,
-            "text": "if(host.interlayerDeparture(target))return {label:'乘坐层间升降笼',run(){if(host.interlayerDeparture(target))presence.undergroundRuntime.send({action:'lift',operation:'depart',targetDomain:target});}};"
-          },
-          {
-            "line": 3767,
             "text": "}"
           },
           {
+            "line": 3765,
+            "text": "}"
+          },
+          {
+            "line": 3766,
+            "text": "if(live&&live.lift?.lowerOpeningCertified&&(room==='underground/mine'||room==='underground/mine-2')){"
+          },
+          {
+            "line": 3767,
+            "text": "const target=room==='underground/mine'?'underground/mine-2':'underground/mine';"
+          },
+          {
             "line": 3768,
-            "text": "const targets=[...new Set(r30DeepTransitContracts.flatMap(c=>[c.entry.domainId,c.exit.domainId,c.domainId]))];"
+            "text": "if(host.interlayerDeparture(target))return {label:'乘坐层间升降笼',run(){if(host.interlayerDeparture(target))presence.undergroundRuntime.send({action:'lift',operation:'depart',targetDomain:target});}};"
           },
           {
             "line": 3769,
-            "text": "for(const target of targets){"
+            "text": "}"
           },
           {
             "line": 3770,
-            "text": "const transfer=host.deepAssembly.resolveHandoff(accepted,target);"
+            "text": "const targets=[...new Set(r30DeepTransitContracts.flatMap(c=>[c.entry.domainId,c.exit.domainId,c.domainId]))];"
           },
           {
             "line": 3771,
-            "text": "if(!transfer||Math.hypot(x-transfer.from.east,n-transfer.from.north,ground-transfer.from.height)>.45)continue;"
+            "text": "for(const target of targets){"
           },
           {
             "line": 3772,
-            "text": "return {label:'沿已认证地下通道换区',run(){"
+            "text": "const transfer=host.deepAssembly.resolveHandoff(accepted,target);"
           },
           {
             "line": 3773,
-            "text": "const latest=presence.acceptedWorldDomainFoot();"
+            "text": "if(!transfer||Math.hypot(x-transfer.from.east,n-transfer.from.north,ground-transfer.from.height)>.45)continue;"
           }
         ]
       },
@@ -366,8 +367,8 @@
           "actionId": "lift/depart",
           "radius": 1.6,
           "payloadFields": [
-            "target",
-            "domainId"
+            "domainId",
+            "target"
           ]
         },
         "accept": {
@@ -376,9 +377,8 @@
           "revisionRequired": false,
           "revisionFields": [],
           "stateFields": [
-            "interlayerDeparture",
             "accepted",
-            "acceptedWorldDomainFoot"
+            "interlayerDeparture"
           ]
         },
         "deny": {
@@ -426,63 +426,63 @@
         "excerpt": [
           {
             "line": 3785,
-            "text": "const atWinch=port.supportsWinch(accepted),atMouth=port.supportsDeparture(accepted);"
+            "text": "if(!accepted||accepted.domainId!=='west'||Math.hypot(x-accepted.east,n-accepted.north,ground-accepted.height)>.6)return;"
           },
           {
             "line": 3786,
-            "text": "if(!atWinch&&!atMouth)return;"
+            "text": "const live=presence.undergroundRuntime.read()?.firstShaft;"
           },
           {
             "line": 3787,
-            "text": "if(!live)return {label:'井口等待正式受理',run(){announceActivity('井口尚未收到服务端开井凭证。');}};"
+            "text": "const atWinch=port.supportsWinch(accepted),atMouth=port.supportsDeparture(accepted);"
           },
           {
             "line": 3788,
-            "text": "if(live.receipt)return {label:'入梦升降笼运行中',run(){}};"
+            "text": "if(!atWinch&&!atMouth)return;"
           },
           {
             "line": 3789,
-            "text": "if(!live.coverOpen&&atWinch)return {label:'长按 E 转绞盘',run(){announceActivity('保持长按 · 由服务端确认开井');}};"
+            "text": "if(!live)return {label:'井口等待正式受理',run(){announceActivity('井口尚未收到服务端开井凭证。');}};"
           },
           {
             "line": 3790,
-            "text": "if(live.coverOpen&&(live.canFirstFall??live.firstFallPending)&&atMouth)return {label:'跃入井口',run(){"
+            "text": "if(live.receipt)return {label:'入梦升降笼运行中',run(){}};"
           },
           {
             "line": 3791,
-            "text": "const s=presence.undergroundRuntime.read()?.firstShaft,f=presence.acceptedWorldDomainFoot();"
+            "text": "if(!live.coverOpen&&atWinch)return {label:'长按 E 转绞盘',run(){announceActivity('保持长按 · 由服务端确认开井');}};"
           },
           {
             "line": 3792,
-            "text": "if(s?.coverOpen&&(s.canFirstFall??s.firstFallPending)&&f&&port.supportsDeparture(f))presence.undergroundRuntime.send({action:'first-shaft',operation:'depart',expectedRevision:s.revision});"
+            "text": "if(live.coverOpen&&(live.canFirstFall??live.firstFallPending)&&atMouth)return {label:'跃入井口',run(){"
           },
           {
             "line": 3793,
-            "text": "}};"
+            "text": "const s=presence.undergroundRuntime.read()?.firstShaft,f=presence.acceptedWorldDomainFoot();"
           },
           {
             "line": 3794,
-            "text": "return {label:'返程井尚未认证',run(){announceActivity('原返程站仍封闭，不提供无凭证升降。');}};"
+            "text": "if(s?.coverOpen&&(s.canFirstFall??s.firstFallPending)&&f&&port.supportsDeparture(f))presence.undergroundRuntime.send({action:'first-shaft',operation:'depart',expectedRevision:s.revision});"
           },
           {
             "line": 3795,
-            "text": "}"
+            "text": "}};"
           },
           {
             "line": 3796,
-            "text": "const zodiacNames=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];"
+            "text": "return {label:'返程井尚未认证',run(){announceActivity('原返程站仍封闭，不提供无凭证升降。');}};"
           },
           {
             "line": 3797,
-            "text": "function zodiacAction(){"
+            "text": "}"
           },
           {
             "line": 3798,
-            "text": "const s=presence.zodiacStars.read(),f=presence.acceptedWorldDomainFoot();if(!s||!f||airHeight!==undefined||cableController.riding())return;"
+            "text": "const zodiacNames=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];"
           },
           {
             "line": 3799,
-            "text": "const near=(p:{east:number;north:number;height:number},r:number)=>Math.abs(f.height-p.height)<.55&&Math.hypot(f.east-p.east,f.north-p.north)<r;"
+            "text": "function zodiacAction(){"
           }
         ]
       },
@@ -492,6 +492,7 @@
           "actionId": "first-shaft/depart",
           "radius": 1.5,
           "payloadFields": [
+            "domainId",
             "expectedRevision"
           ]
         },
@@ -508,9 +509,7 @@
             "firstShaft",
             "acceptedWorldDomainFoot",
             "zodiacNames",
-            "zodiacAction",
-            "zodiacStars",
-            "cableController"
+            "zodiacAction"
           ]
         },
         "deny": {
@@ -553,8 +552,8 @@
         "lines": [
           700,
           60,
-          230,
-          781
+          231,
+          701
         ],
         "hintLines": [
           700
@@ -563,63 +562,63 @@
         "excerpt": [
           {
             "line": 696,
-            "text": "elevatorPanel.hidden=true;elevatorPanel.setAttribute('aria-label','未央号电梯');"
+            "text": "const elevatorPanel=document.createElement('div');"
           },
           {
             "line": 697,
-            "text": "Object.assign(elevatorPanel.style,{position:'fixed',right:'12px',bottom:'110px',zIndex:'40',padding:'8px',background:'#182b3be8',borderRadius:'8px',color:'#fff'});"
+            "text": "elevatorPanel.hidden=true;elevatorPanel.setAttribute('aria-label','未央号电梯');"
           },
           {
             "line": 698,
-            "text": "const elevatorButtons=(['lower','middle','upper'] as const).map((deck,i)=>{"
+            "text": "Object.assign(elevatorPanel.style,{position:'fixed',right:'12px',bottom:'110px',zIndex:'40',padding:'8px',background:'#182b3be8',borderRadius:'8px',color:'#fff'});"
           },
           {
             "line": 699,
-            "text": "const button=document.createElement('button');button.type='button';button.textContent=['下层','中层','上层'][i]!;"
+            "text": "const elevatorButtons=(['lower','middle','upper'] as const).map((deck,i)=>{"
           },
           {
             "line": 700,
-            "text": "button.addEventListener('click',()=>{if(presence.currentRoom()==='weiyang-hub')presence.goalBElevator.request({action:'ride',target:deck});});"
+            "text": "const button=document.createElement('button');button.type='button';button.textContent=['下层','中层','上层'][i]!;"
           },
           {
             "line": 701,
-            "text": "elevatorPanel.append(button);return {button,deck};"
+            "text": "button.addEventListener('click',()=>{if(presence.currentRoom()==='weiyang-hub')presence.goalBElevator.request({action:'ride',target:deck});});"
           },
           {
             "line": 702,
-            "text": "});"
+            "text": "elevatorPanel.append(button);return {button,deck};"
           },
           {
             "line": 703,
-            "text": "document.body.append(elevatorPanel);"
+            "text": "});"
           },
           {
             "line": 704,
-            "text": "let elevatorPresented=false;"
+            "text": "document.body.append(elevatorPanel);"
           },
           {
             "line": 705,
-            "text": "let skyWingPresented=false;"
+            "text": "let elevatorPresented=false;"
           },
           {
             "line": 706,
-            "text": "const skyWingExit=document.createElement('button');skyWingExit.type='button';skyWingExit.textContent='结束滑翔 · 确认落地';"
+            "text": "let skyWingPresented=false;"
           },
           {
             "line": 707,
-            "text": "Object.assign(skyWingExit.style,{position:'fixed',right:'12px',bottom:'110px',zIndex:'40',padding:'8px'});"
+            "text": "const skyWingExit=document.createElement('button');skyWingExit.type='button';skyWingExit.textContent='结束滑翔 · 确认落地';"
           },
           {
             "line": 708,
-            "text": "skyWingExit.hidden=true;skyWingExit.addEventListener('click',()=>void requestWingArrival());document.body.append(skyWingExit);"
+            "text": "Object.assign(skyWingExit.style,{position:'fixed',right:'12px',bottom:'110px',zIndex:'40',padding:'8px'});"
           },
           {
             "line": 709,
-            "text": "const releaseFlightControls=()=>{flightInput.reset();presence.goalBFlight.release();presence.goalBSkyWing.release();};"
+            "text": "skyWingExit.hidden=true;skyWingExit.addEventListener('click',()=>void requestWingArrival());document.body.append(skyWingExit);"
           },
           {
             "line": 710,
-            "text": "window.addEventListener('blur',releaseFlightControls);"
+            "text": "const releaseFlightControls=()=>{flightInput.reset();presence.goalBFlight.release();presence.goalBSkyWing.release();};"
           }
         ]
       },
@@ -678,9 +677,9 @@
         "sourceExists": true,
         "lines": [
           3901,
-          420,
-          3904,
-          4724
+          421,
+          3906,
+          4726
         ],
         "hintLines": [
           3901
@@ -689,63 +688,63 @@
         "excerpt": [
           {
             "line": 3897,
-            "text": "if(presence.persistentGuestMode()){"
+            "text": "if(formalUndergroundRoom())return formalUndergroundAction();"
           },
           {
             "line": 3898,
-            "text": "const foot={east:x,north:n,height:ground};"
+            "text": "const firstShaftAction=formalFirstShaftAction();if(firstShaftAction)return firstShaftAction;"
           },
           {
             "line": 3899,
-            "text": "if(presence.currentRoom()==='weiyang-hub'){"
+            "text": "if(presence.persistentGuestMode()){"
           },
           {
             "line": 3900,
-            "text": "const car=presence.goalBElevator.snapshot();"
+            "text": "const foot={east:x,north:n,height:ground};"
           },
           {
             "line": 3901,
-            "text": "if(presence.goalBElevator.locked())return car?.actionReady&&car.complete&&car.passengerFoot?{label:'电梯停稳 · E 下车',run:()=>{presence.goalBElevator.request({action:'exit'});}}:undefined;"
+            "text": "if(presence.currentRoom()==='weiyang-hub'){"
           },
           {
             "line": 3902,
-            "text": "const near=weiyangViewerHost.elevatorApproach(foot);"
+            "text": "const car=presence.goalBElevator.snapshot();"
           },
           {
             "line": 3903,
-            "text": "if(car?.actionReady&&near&&!car.frame.occupied&&!car.frame.target){"
+            "text": "if(presence.goalBElevator.locked())return car?.actionReady&&car.complete&&car.passengerFoot?{label:'电梯停稳 · E 下车',run:()=>{presence.goalBElevator.request({action:'exit'});}}:undefined;"
           },
           {
             "line": 3904,
-            "text": "if(near.kind==='call'&&car.frame.deck!==near.deck)return {label:'E · 呼叫电梯到本层',run:()=>{presence.goalBElevator.request({action:'call',target:near.deck});}};"
+            "text": "const near=weiyangViewerHost.elevatorApproach(foot);"
           },
           {
             "line": 3905,
-            "text": "if(near.kind==='car')return {label:'电梯 · 选择目标楼层',run:()=>{elevatorPanel.hidden=false;desktopLook.release();}};"
+            "text": "if(car?.actionReady&&near&&!car.frame.occupied&&!car.frame.target){"
           },
           {
             "line": 3906,
-            "text": "}"
+            "text": "if(near.kind==='call'&&car.frame.deck!==near.deck)return {label:'E · 呼叫电梯到本层',run:()=>{presence.goalBElevator.request({action:'call',target:near.deck});}};"
           },
           {
             "line": 3907,
-            "text": "}"
+            "text": "if(near.kind==='car')return {label:'电梯 · 选择目标楼层',run:()=>{elevatorPanel.hidden=false;desktopLook.release();}};"
           },
           {
             "line": 3908,
-            "text": "if(presence.currentRoom()==='sky'&&skyCityHost.atOrbitalApproach(foot))"
+            "text": "}"
           },
           {
             "line": 3909,
-            "text": "return {label:'星台 · 请求开启太空门',run:()=>void requestOrbitalGate('weiyang-hub')};"
+            "text": "}"
           },
           {
             "line": 3910,
-            "text": "if(presence.currentRoom()==='weiyang-hub'&&weiyangHostReady&&weiyangViewerHost.atDockingApproach(foot))"
+            "text": "if(presence.currentRoom()==='sky'&&skyCityHost.atOrbitalApproach(foot))"
           },
           {
             "line": 3911,
-            "text": "return {label:'对接环 · 请求返回天空城',run:()=>void requestOrbitalGate('sky')};"
+            "text": "return {label:'星台 · 请求开启太空门',run:()=>void requestOrbitalGate('weiyang-hub')};"
           }
         ]
       },
@@ -764,6 +763,7 @@
           "revisionRequired": false,
           "revisionFields": [],
           "stateFields": [
+            "firstShaftAction",
             "goalBElevator",
             "snapshot",
             "car.frame.occupied",
@@ -811,8 +811,8 @@
         "lines": [
           3885,
           139,
-          3884,
-          3888
+          3886,
+          3890
         ],
         "hintLines": [
           3885
@@ -821,63 +821,63 @@
         "excerpt": [
           {
             "line": 3881,
-            "text": "if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open || dreamControlsLocked || dreamTripActive) return undefined;"
-          },
-          {
-            "line": 3882,
-            "text": "const wing=presence.goalBSkyWing.snapshot();"
-          },
-          {
-            "line": 3883,
-            "text": "if(presence.goalBSkyWing.locked())return wing?.arrivalDomain?{label:'雪翼停稳 · E 确认落地',run:()=>void requestWingArrival()}:undefined;"
-          },
-          {
-            "line": 3884,
-            "text": "if(presence.currentRoom()==='sky'&&wing?.launchReady)return {label:'雪翼 · 从天空城南缘滑翔返航',run:()=>{releaseFlightControls();presence.goalBSkyWing.request({action:'launch'});}};"
-          },
-          {
-            "line": 3885,
-            "text": "const flight=presence.goalBFlight.snapshot();"
-          },
-          {
-            "line": 3886,
-            "text": "if(presence.goalBFlight.locked())return flight?.awaitingSky?{label:'停稳 · 下机进入天空城',run:()=>void requestSkyDomain('sky')}:undefined;"
-          },
-          {
-            "line": 3887,
-            "text": "if(presence.persistentGuestMode()&&presence.currentRoom()==='mountain'&&flight&&!cableController.riding()&&airHeight===undefined){"
-          },
-          {
-            "line": 3888,
-            "text": "if(flight.launchReady)return {label:'登机 · 41米跑道起飞',run:()=>{releaseFlightControls();presence.goalBFlight.request({action:'launch'});}};"
-          },
-          {
-            "line": 3889,
-            "text": "const target=productionRidge?.terrace?.starport.aim({east:x,north:n,height:ground},yaw,pitch,eye);"
-          },
-          {
-            "line": 3890,
-            "text": "if(target==='ignition'&&flight.assembly&&!flight.assembly.ignited&&flight.assembly.installed.length===3)return {label:'点火 · 请求服务端校验钥匙与重叠窗口',run:()=>{presence.goalBFlight.request({action:'ignite'});}};"
-          },
-          {
-            "line": 3891,
-            "text": "if(target&&target!=='ignition'&&flight.assembly?.carried.includes(target))return {label:'安装 '+({'snow-wing':'雪翼',booster:'助推器','navigation-core':'导航芯'}[target]),run:()=>{presence.goalBFlight.request({action:'place',part:target});}};"
-          },
-          {
-            "line": 3892,
             "text": "}"
           },
           {
+            "line": 3882,
+            "text": "function currentAction() {"
+          },
+          {
+            "line": 3883,
+            "text": "if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open || dreamControlsLocked || dreamTripActive) return undefined;"
+          },
+          {
+            "line": 3884,
+            "text": "const wing=presence.goalBSkyWing.snapshot();"
+          },
+          {
+            "line": 3885,
+            "text": "if(presence.goalBSkyWing.locked())return wing?.arrivalDomain?{label:'雪翼停稳 · E 确认落地',run:()=>void requestWingArrival()}:undefined;"
+          },
+          {
+            "line": 3886,
+            "text": "if(presence.currentRoom()==='sky'&&wing?.launchReady)return {label:'雪翼 · 从天空城南缘滑翔返航',run:()=>{releaseFlightControls();presence.goalBSkyWing.request({action:'launch'});}};"
+          },
+          {
+            "line": 3887,
+            "text": "const flight=presence.goalBFlight.snapshot();"
+          },
+          {
+            "line": 3888,
+            "text": "if(presence.goalBFlight.locked())return flight?.awaitingSky?{label:'停稳 · 下机进入天空城',run:()=>void requestSkyDomain('sky')}:undefined;"
+          },
+          {
+            "line": 3889,
+            "text": "if(presence.persistentGuestMode()&&presence.currentRoom()==='mountain'&&flight&&!cableController.riding()&&airHeight===undefined){"
+          },
+          {
+            "line": 3890,
+            "text": "if(flight.launchReady)return {label:'登机 · 41米跑道起飞',run:()=>{releaseFlightControls();presence.goalBFlight.request({action:'launch'});}};"
+          },
+          {
+            "line": 3891,
+            "text": "const target=productionRidge?.terrace?.starport.aim({east:x,north:n,height:ground},yaw,pitch,eye);"
+          },
+          {
+            "line": 3892,
+            "text": "if(target==='ignition'&&flight.assembly&&!flight.assembly.ignited&&flight.assembly.installed.length===3)return {label:'点火 · 请求服务端校验钥匙与重叠窗口',run:()=>{presence.goalBFlight.request({action:'ignite'});}};"
+          },
+          {
             "line": 3893,
-            "text": "const returnAction=formalReturnShaftAction();if(returnAction)return returnAction;"
+            "text": "if(target&&target!=='ignition'&&flight.assembly?.carried.includes(target))return {label:'安装 '+({'snow-wing':'雪翼',booster:'助推器','navigation-core':'导航芯'}[target]),run:()=>{presence.goalBFlight.request({action:'place',part:target});}};"
           },
           {
             "line": 3894,
-            "text": "const starAction=zodiacAction();if(starAction)return starAction;"
+            "text": "}"
           },
           {
             "line": 3895,
-            "text": "if(formalUndergroundRoom())return formalUndergroundAction();"
+            "text": "const returnAction=formalReturnShaftAction();if(returnAction)return returnAction;"
           }
         ]
       },
@@ -902,8 +902,7 @@
             "goalBFlight",
             "cableController",
             "assembly.ignited",
-            "assembly.installed.length",
-            "zodiacAction"
+            "assembly.installed.length"
           ]
         },
         "deny": {
@@ -943,7 +942,7 @@
         "sourceExists": true,
         "lines": [
           3887,
-          3890
+          3892
         ],
         "hintLines": [
           3887
@@ -952,63 +951,63 @@
         "excerpt": [
           {
             "line": 3883,
-            "text": "if(presence.goalBSkyWing.locked())return wing?.arrivalDomain?{label:'雪翼停稳 · E 确认落地',run:()=>void requestWingArrival()}:undefined;"
+            "text": "if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open || dreamControlsLocked || dreamTripActive) return undefined;"
           },
           {
             "line": 3884,
-            "text": "if(presence.currentRoom()==='sky'&&wing?.launchReady)return {label:'雪翼 · 从天空城南缘滑翔返航',run:()=>{releaseFlightControls();presence.goalBSkyWing.request({action:'launch'});}};"
+            "text": "const wing=presence.goalBSkyWing.snapshot();"
           },
           {
             "line": 3885,
-            "text": "const flight=presence.goalBFlight.snapshot();"
+            "text": "if(presence.goalBSkyWing.locked())return wing?.arrivalDomain?{label:'雪翼停稳 · E 确认落地',run:()=>void requestWingArrival()}:undefined;"
           },
           {
             "line": 3886,
-            "text": "if(presence.goalBFlight.locked())return flight?.awaitingSky?{label:'停稳 · 下机进入天空城',run:()=>void requestSkyDomain('sky')}:undefined;"
+            "text": "if(presence.currentRoom()==='sky'&&wing?.launchReady)return {label:'雪翼 · 从天空城南缘滑翔返航',run:()=>{releaseFlightControls();presence.goalBSkyWing.request({action:'launch'});}};"
           },
           {
             "line": 3887,
-            "text": "if(presence.persistentGuestMode()&&presence.currentRoom()==='mountain'&&flight&&!cableController.riding()&&airHeight===undefined){"
+            "text": "const flight=presence.goalBFlight.snapshot();"
           },
           {
             "line": 3888,
-            "text": "if(flight.launchReady)return {label:'登机 · 41米跑道起飞',run:()=>{releaseFlightControls();presence.goalBFlight.request({action:'launch'});}};"
+            "text": "if(presence.goalBFlight.locked())return flight?.awaitingSky?{label:'停稳 · 下机进入天空城',run:()=>void requestSkyDomain('sky')}:undefined;"
           },
           {
             "line": 3889,
-            "text": "const target=productionRidge?.terrace?.starport.aim({east:x,north:n,height:ground},yaw,pitch,eye);"
+            "text": "if(presence.persistentGuestMode()&&presence.currentRoom()==='mountain'&&flight&&!cableController.riding()&&airHeight===undefined){"
           },
           {
             "line": 3890,
-            "text": "if(target==='ignition'&&flight.assembly&&!flight.assembly.ignited&&flight.assembly.installed.length===3)return {label:'点火 · 请求服务端校验钥匙与重叠窗口',run:()=>{presence.goalBFlight.request({action:'ignite'});}};"
+            "text": "if(flight.launchReady)return {label:'登机 · 41米跑道起飞',run:()=>{releaseFlightControls();presence.goalBFlight.request({action:'launch'});}};"
           },
           {
             "line": 3891,
-            "text": "if(target&&target!=='ignition'&&flight.assembly?.carried.includes(target))return {label:'安装 '+({'snow-wing':'雪翼',booster:'助推器','navigation-core':'导航芯'}[target]),run:()=>{presence.goalBFlight.request({action:'place',part:target});}};"
+            "text": "const target=productionRidge?.terrace?.starport.aim({east:x,north:n,height:ground},yaw,pitch,eye);"
           },
           {
             "line": 3892,
-            "text": "}"
+            "text": "if(target==='ignition'&&flight.assembly&&!flight.assembly.ignited&&flight.assembly.installed.length===3)return {label:'点火 · 请求服务端校验钥匙与重叠窗口',run:()=>{presence.goalBFlight.request({action:'ignite'});}};"
           },
           {
             "line": 3893,
-            "text": "const returnAction=formalReturnShaftAction();if(returnAction)return returnAction;"
+            "text": "if(target&&target!=='ignition'&&flight.assembly?.carried.includes(target))return {label:'安装 '+({'snow-wing':'雪翼',booster:'助推器','navigation-core':'导航芯'}[target]),run:()=>{presence.goalBFlight.request({action:'place',part:target});}};"
           },
           {
             "line": 3894,
-            "text": "const starAction=zodiacAction();if(starAction)return starAction;"
+            "text": "}"
           },
           {
             "line": 3895,
-            "text": "if(formalUndergroundRoom())return formalUndergroundAction();"
+            "text": "const returnAction=formalReturnShaftAction();if(returnAction)return returnAction;"
           },
           {
             "line": 3896,
-            "text": "const firstShaftAction=formalFirstShaftAction();if(firstShaftAction)return firstShaftAction;"
+            "text": "const starAction=zodiacAction();if(starAction)return starAction;"
           },
           {
             "line": 3897,
-            "text": "if(presence.persistentGuestMode()){"
+            "text": "if(formalUndergroundRoom())return formalUndergroundAction();"
           }
         ]
       },
@@ -1028,14 +1027,13 @@
           "revisionFields": [],
           "stateFields": [
             "goalBSkyWing",
+            "snapshot",
             "launchReady",
             "goalBFlight",
-            "snapshot",
             "cableController",
             "assembly.ignited",
             "assembly.installed.length",
-            "zodiacAction",
-            "firstShaftAction"
+            "zodiacAction"
           ]
         },
         "deny": {
@@ -1076,8 +1074,8 @@
         "lines": [
           3881,
           139,
-          3884,
-          3888
+          3886,
+          3890
         ],
         "hintLines": [
           3881
@@ -1086,11 +1084,11 @@
         "excerpt": [
           {
             "line": 3877,
-            "text": "}"
+            "text": "const slot=STAR_RING_SOCKETS[zodiacStarStoneIds.indexOf(stone.id)],plot=layout.plots.find(p=>p.id==='town-office');"
           },
           {
             "line": 3878,
-            "text": "}"
+            "text": "if(slot&&plot)add({east:plot.origin[0]+slot[0],height:plot.origin[2]+slot[1],north:plot.origin[1]-slot[2]},0);"
           },
           {
             "line": 3879,
@@ -1098,51 +1096,51 @@
           },
           {
             "line": 3880,
-            "text": "function currentAction() {"
+            "text": "}"
           },
           {
             "line": 3881,
-            "text": "if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open || dreamControlsLocked || dreamTripActive) return undefined;"
+            "text": "}"
           },
           {
             "line": 3882,
-            "text": "const wing=presence.goalBSkyWing.snapshot();"
+            "text": "function currentAction() {"
           },
           {
             "line": 3883,
-            "text": "if(presence.goalBSkyWing.locked())return wing?.arrivalDomain?{label:'雪翼停稳 · E 确认落地',run:()=>void requestWingArrival()}:undefined;"
+            "text": "if (houseDoorTravel || !walking || placeCard.open || museumVisit.dialog.open || dreamControlsLocked || dreamTripActive) return undefined;"
           },
           {
             "line": 3884,
-            "text": "if(presence.currentRoom()==='sky'&&wing?.launchReady)return {label:'雪翼 · 从天空城南缘滑翔返航',run:()=>{releaseFlightControls();presence.goalBSkyWing.request({action:'launch'});}};"
+            "text": "const wing=presence.goalBSkyWing.snapshot();"
           },
           {
             "line": 3885,
-            "text": "const flight=presence.goalBFlight.snapshot();"
+            "text": "if(presence.goalBSkyWing.locked())return wing?.arrivalDomain?{label:'雪翼停稳 · E 确认落地',run:()=>void requestWingArrival()}:undefined;"
           },
           {
             "line": 3886,
-            "text": "if(presence.goalBFlight.locked())return flight?.awaitingSky?{label:'停稳 · 下机进入天空城',run:()=>void requestSkyDomain('sky')}:undefined;"
+            "text": "if(presence.currentRoom()==='sky'&&wing?.launchReady)return {label:'雪翼 · 从天空城南缘滑翔返航',run:()=>{releaseFlightControls();presence.goalBSkyWing.request({action:'launch'});}};"
           },
           {
             "line": 3887,
-            "text": "if(presence.persistentGuestMode()&&presence.currentRoom()==='mountain'&&flight&&!cableController.riding()&&airHeight===undefined){"
+            "text": "const flight=presence.goalBFlight.snapshot();"
           },
           {
             "line": 3888,
-            "text": "if(flight.launchReady)return {label:'登机 · 41米跑道起飞',run:()=>{releaseFlightControls();presence.goalBFlight.request({action:'launch'});}};"
+            "text": "if(presence.goalBFlight.locked())return flight?.awaitingSky?{label:'停稳 · 下机进入天空城',run:()=>void requestSkyDomain('sky')}:undefined;"
           },
           {
             "line": 3889,
-            "text": "const target=productionRidge?.terrace?.starport.aim({east:x,north:n,height:ground},yaw,pitch,eye);"
+            "text": "if(presence.persistentGuestMode()&&presence.currentRoom()==='mountain'&&flight&&!cableController.riding()&&airHeight===undefined){"
           },
           {
             "line": 3890,
-            "text": "if(target==='ignition'&&flight.assembly&&!flight.assembly.ignited&&flight.assembly.installed.length===3)return {label:'点火 · 请求服务端校验钥匙与重叠窗口',run:()=>{presence.goalBFlight.request({action:'ignite'});}};"
+            "text": "if(flight.launchReady)return {label:'登机 · 41米跑道起飞',run:()=>{releaseFlightControls();presence.goalBFlight.request({action:'launch'});}};"
           },
           {
             "line": 3891,
-            "text": "if(target&&target!=='ignition'&&flight.assembly?.carried.includes(target))return {label:'安装 '+({'snow-wing':'雪翼',booster:'助推器','navigation-core':'导航芯'}[target]),run:()=>{presence.goalBFlight.request({action:'place',part:target});}};"
+            "text": "const target=productionRidge?.terrace?.starport.aim({east:x,north:n,height:ground},yaw,pitch,eye);"
           }
         ]
       },
@@ -1152,6 +1150,7 @@
           "actionId": "launch",
           "radius": 2,
           "payloadFields": [
+            "slot",
             "target"
           ]
         },
@@ -1161,13 +1160,12 @@
           "revisionRequired": false,
           "revisionFields": [],
           "stateFields": [
+            "zodiacStarStoneIds",
             "goalBSkyWing",
             "snapshot",
             "launchReady",
             "goalBFlight",
-            "cableController",
-            "assembly.ignited",
-            "assembly.installed.length"
+            "cableController"
           ]
         },
         "deny": {
@@ -1207,9 +1205,9 @@
         "sourceExists": true,
         "lines": [
           861,
-          544,
-          897,
-          917
+          545,
+          862,
+          898
         ],
         "hintLines": [
           861
@@ -1218,63 +1216,63 @@
         "excerpt": [
           {
             "line": 857,
-            "text": "if (skyTransferPending) return;"
+            "text": "async function requestSkyDomain(target: 'sky' | 'summit') {"
           },
           {
             "line": 858,
-            "text": "skyTransferPending = true;"
+            "text": "if (skyTransferPending) return;"
           },
           {
             "line": 859,
-            "text": "desktopLook.release();"
+            "text": "skyTransferPending = true;"
           },
           {
             "line": 860,
-            "text": "try {"
+            "text": "desktopLook.release();"
           },
           {
             "line": 861,
-            "text": "const reply = await presence.requestWorldDomainTransfer(target);"
+            "text": "try {"
           },
           {
             "line": 862,
-            "text": "if (reply.kind !== 'accepted') {"
+            "text": "const reply = await presence.requestWorldDomainTransfer(target);"
           },
           {
             "line": 863,
-            "text": "const now = performance.now();"
+            "text": "if (reply.kind !== 'accepted') {"
           },
           {
             "line": 864,
-            "text": "if (now - skyTransferHintAt > 1800) {"
+            "text": "const now = performance.now();"
           },
           {
             "line": 865,
-            "text": "skyTransferHintAt = now;"
+            "text": "if (now - skyTransferHintAt > 1800) {"
           },
           {
             "line": 866,
-            "text": "announceActivity(reply.reason === 'locked'"
+            "text": "skyTransferHintAt = now;"
           },
           {
             "line": 867,
-            "text": "? '星港转场尚未获服务端授权，当前保持原地。'"
+            "text": "announceActivity(reply.reason === 'locked'"
           },
           {
             "line": 868,
-            "text": ": '转场未受理，仍留在当前区域。');"
+            "text": "? '星港转场尚未获服务端授权，当前保持原地。'"
           },
           {
             "line": 869,
-            "text": "}"
+            "text": ": '转场未受理，仍留在当前区域。');"
           },
           {
             "line": 870,
-            "text": "return;"
+            "text": "}"
           },
           {
             "line": 871,
-            "text": "}"
+            "text": "return;"
           }
         ]
       },
@@ -1332,8 +1330,8 @@
         "lines": [
           3802,
           51,
-          386,
-          2501
+          387,
+          2503
         ],
         "hintLines": [
           3802
@@ -1342,63 +1340,63 @@
         "excerpt": [
           {
             "line": 3798,
-            "text": "const s=presence.zodiacStars.read(),f=presence.acceptedWorldDomainFoot();if(!s||!f||airHeight!==undefined||cableController.riding())return;"
+            "text": "const zodiacNames=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];"
           },
           {
             "line": 3799,
-            "text": "const near=(p:{east:number;north:number;height:number},r:number)=>Math.abs(f.height-p.height)<.55&&Math.hypot(f.east-p.east,f.north-p.north)<r;"
+            "text": "function zodiacAction(){"
           },
           {
             "line": 3800,
-            "text": "const held=s.carried[0];if(held&&s.domainId===s.ring.layer&&near(s.ring,1.2))return {label:'归环 · '+zodiacNames[zodiacStarStoneIds.indexOf(held.id)]+'石 ('+s.ringCount+'/12)',run:()=>presence.zodiacStars.send({action:'deposit',...held})};"
+            "text": "const s=presence.zodiacStars.read(),f=presence.acceptedWorldDomainFoot();if(!s||!f||airHeight!==undefined||cableController.riding())return;"
           },
           {
             "line": 3801,
-            "text": "if(held)return;"
+            "text": "const near=(p:{east:number;north:number;height:number},r:number)=>Math.abs(f.height-p.height)<.55&&Math.hypot(f.east-p.east,f.north-p.north)<r;"
           },
           {
             "line": 3802,
-            "text": "if(s.story?.canHandoff&&near(s.story.point,1.2))return {label:'小未 · 见证金铃交付羊石',run:()=>presence.zodiacStars.send({action:'handoff',id:'goat',revision:0})};"
+            "text": "const held=s.carried[0];if(held&&s.domainId===s.ring.layer&&near(s.ring,1.2))return {label:'归环 · '+zodiacNames[zodiacStarStoneIds.indexOf(held.id)]+'石 ('+s.ringCount+'/12)',run:()=>presence.zodiacStars.send({action:'deposit',...held})};"
           },
           {
             "line": 3803,
-            "text": "for(const stone of s.stones){"
+            "text": "if(held)return;"
           },
           {
             "line": 3804,
-            "text": "const site=s.sites.find(p=>p.id===stone.id);"
+            "text": "if(s.story?.canHandoff&&near(s.story.point,1.2))return {label:'小未 · 见证金铃交付羊石',run:()=>presence.zodiacStars.send({action:'handoff',id:'goat',revision:0})};"
           },
           {
             "line": 3805,
-            "text": "if(stone.phase==='dropped'&&stone.dropPosition&&near(stone.dropPosition,1.1))return {label:'拾回遗落星石',run:()=>presence.zodiacStars.send({action:'pickup',id:stone.id,revision:stone.revision})};"
+            "text": "for(const stone of s.stones){"
           },
           {
             "line": 3806,
-            "text": "if(stone.phase==='origin'&&site?.available&&site.prepareStand&&site.prepared<site.steps){"
+            "text": "const site=s.sites.find(p=>p.id===stone.id);"
           },
           {
             "line": 3807,
-            "text": "if(site.preparationKind==='guide'){"
+            "text": "if(stone.phase==='dropped'&&stone.dropPosition&&near(stone.dropPosition,1.1))return {label:'拾回遗落星石',run:()=>presence.zodiacStars.send({action:'pickup',id:stone.id,revision:stone.revision})};"
           },
           {
             "line": 3808,
-            "text": "if(near(site.prepareStand,.8))return {label:site.verb,run:()=>{presence.zodiacStars.send({action:'prepare',id:stone.id,revision:stone.revision});announceActivity('沿楼梯下到地窖，寻找旧登记簿箱。');}};"
+            "text": "if(stone.phase==='origin'&&site?.available&&site.prepareStand&&site.prepared<site.steps){"
           },
           {
             "line": 3809,
-            "text": "continue;"
+            "text": "if(site.preparationKind==='guide'){"
           },
           {
             "line": 3810,
-            "text": "}"
+            "text": "if(near(site.prepareStand,.8))return {label:site.verb,run:()=>{presence.zodiacStars.send({action:'prepare',id:stone.id,revision:stone.revision});announceActivity('沿楼梯下到地窖，寻找旧登记簿箱。');}};"
           },
           {
             "line": 3811,
-            "text": "if(site.resting)return near(site.prepareStand,1.2)?{label:'小屋休息中 · 等待晨光',run(){}}:undefined;"
+            "text": "continue;"
           },
           {
             "line": 3812,
-            "text": "if(near(site.prepareStand,.8))return {label:site.canRest?'在小屋休息至天亮':'入夜后再休息',run:()=>{if(site.canRest)presence.zodiacStars.send({action:'prepare',id:stone.id,revision:stone.revision});}};"
+            "text": "}"
           }
         ]
       },
@@ -1419,10 +1417,11 @@
             "revision"
           ],
           "stateFields": [
+            "zodiacNames",
+            "zodiacAction",
             "zodiacStars",
             "acceptedWorldDomainFoot",
             "cableController",
-            "zodiacNames",
             "zodiacStarStoneIds"
           ]
         },
@@ -1461,7 +1460,7 @@
         "sourceExists": true,
         "lines": [
           3797,
-          3800
+          3802
         ],
         "hintLines": [
           3797
@@ -1470,63 +1469,63 @@
         "excerpt": [
           {
             "line": 3793,
-            "text": "}};"
+            "text": "const s=presence.undergroundRuntime.read()?.firstShaft,f=presence.acceptedWorldDomainFoot();"
           },
           {
             "line": 3794,
-            "text": "return {label:'返程井尚未认证',run(){announceActivity('原返程站仍封闭，不提供无凭证升降。');}};"
+            "text": "if(s?.coverOpen&&(s.canFirstFall??s.firstFallPending)&&f&&port.supportsDeparture(f))presence.undergroundRuntime.send({action:'first-shaft',operation:'depart',expectedRevision:s.revision});"
           },
           {
             "line": 3795,
-            "text": "}"
+            "text": "}};"
           },
           {
             "line": 3796,
-            "text": "const zodiacNames=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];"
+            "text": "return {label:'返程井尚未认证',run(){announceActivity('原返程站仍封闭，不提供无凭证升降。');}};"
           },
           {
             "line": 3797,
-            "text": "function zodiacAction(){"
+            "text": "}"
           },
           {
             "line": 3798,
-            "text": "const s=presence.zodiacStars.read(),f=presence.acceptedWorldDomainFoot();if(!s||!f||airHeight!==undefined||cableController.riding())return;"
+            "text": "const zodiacNames=['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'];"
           },
           {
             "line": 3799,
-            "text": "const near=(p:{east:number;north:number;height:number},r:number)=>Math.abs(f.height-p.height)<.55&&Math.hypot(f.east-p.east,f.north-p.north)<r;"
+            "text": "function zodiacAction(){"
           },
           {
             "line": 3800,
-            "text": "const held=s.carried[0];if(held&&s.domainId===s.ring.layer&&near(s.ring,1.2))return {label:'归环 · '+zodiacNames[zodiacStarStoneIds.indexOf(held.id)]+'石 ('+s.ringCount+'/12)',run:()=>presence.zodiacStars.send({action:'deposit',...held})};"
+            "text": "const s=presence.zodiacStars.read(),f=presence.acceptedWorldDomainFoot();if(!s||!f||airHeight!==undefined||cableController.riding())return;"
           },
           {
             "line": 3801,
-            "text": "if(held)return;"
+            "text": "const near=(p:{east:number;north:number;height:number},r:number)=>Math.abs(f.height-p.height)<.55&&Math.hypot(f.east-p.east,f.north-p.north)<r;"
           },
           {
             "line": 3802,
-            "text": "if(s.story?.canHandoff&&near(s.story.point,1.2))return {label:'小未 · 见证金铃交付羊石',run:()=>presence.zodiacStars.send({action:'handoff',id:'goat',revision:0})};"
+            "text": "const held=s.carried[0];if(held&&s.domainId===s.ring.layer&&near(s.ring,1.2))return {label:'归环 · '+zodiacNames[zodiacStarStoneIds.indexOf(held.id)]+'石 ('+s.ringCount+'/12)',run:()=>presence.zodiacStars.send({action:'deposit',...held})};"
           },
           {
             "line": 3803,
-            "text": "for(const stone of s.stones){"
+            "text": "if(held)return;"
           },
           {
             "line": 3804,
-            "text": "const site=s.sites.find(p=>p.id===stone.id);"
+            "text": "if(s.story?.canHandoff&&near(s.story.point,1.2))return {label:'小未 · 见证金铃交付羊石',run:()=>presence.zodiacStars.send({action:'handoff',id:'goat',revision:0})};"
           },
           {
             "line": 3805,
-            "text": "if(stone.phase==='dropped'&&stone.dropPosition&&near(stone.dropPosition,1.1))return {label:'拾回遗落星石',run:()=>presence.zodiacStars.send({action:'pickup',id:stone.id,revision:stone.revision})};"
+            "text": "for(const stone of s.stones){"
           },
           {
             "line": 3806,
-            "text": "if(stone.phase==='origin'&&site?.available&&site.prepareStand&&site.prepared<site.steps){"
+            "text": "const site=s.sites.find(p=>p.id===stone.id);"
           },
           {
             "line": 3807,
-            "text": "if(site.preparationKind==='guide'){"
+            "text": "if(stone.phase==='dropped'&&stone.dropPosition&&near(stone.dropPosition,1.1))return {label:'拾回遗落星石',run:()=>presence.zodiacStars.send({action:'pickup',id:stone.id,revision:stone.revision})};"
           }
         ]
       },
@@ -1536,32 +1535,38 @@
           "actionId": "deposit",
           "radius": 1.2,
           "payloadFields": [
+            "expectedRevision",
             "domainId"
           ]
         },
         "accept": {
           "stateSource": "zodiacStars.read()",
-          "revisionField": "revision",
+          "revisionField": "expectedRevision",
           "revisionRequired": true,
           "revisionFields": [
+            "expectedRevision",
             "revision"
           ],
           "stateFields": [
+            "firstShaft",
+            "acceptedWorldDomainFoot",
             "zodiacNames",
             "zodiacAction",
             "zodiacStars",
-            "acceptedWorldDomainFoot",
             "cableController",
             "zodiacStarStoneIds"
           ]
         },
         "deny": {
           "signals": [],
-          "guardSignals": [],
+          "guardSignals": [
+            "supportsDeparture"
+          ],
           "behavior": "server refuses the state transition; client keeps the closed door and never teleports to hide a defect"
         },
         "return": {
           "signals": [
+            "depart",
             "return"
           ],
           "behavior": "restore the prior anchor and accepted revision from the snapshot; no client-side teleport"

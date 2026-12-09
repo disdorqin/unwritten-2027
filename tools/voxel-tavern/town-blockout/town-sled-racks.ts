@@ -32,7 +32,9 @@ export const townSledRackSites: readonly Site[] = [
     [za22StationApproach.east + 3.2, za22StationApproach.north - 2.1, south],
     [za22StationApproach.east - 3.1, za22StationApproach.north - 1.65, south],
   ] },
-  { id: 'mirror-lake', domain: 'town', pads: [[22, 174, 0], [24, 172, 0], [23, 169, 0], [32, 155, 0]] },
+  // The shore pads drifted onto steeper/ice ground after the 4.0 terrain
+  // merge; keep them first, then the surveyed flat bank 5 m west.
+  { id: 'mirror-lake', domain: 'town', pads: [[22, 174, 0], [24, 172, 0], [23, 169, 0], [32, 155, 0], [17, 174, 0], [17, 173, 0], [16, 174, 0]] },
   { id: 'pine-chop', domain: 'town', pads: [
     [pineFireEast - 13.5, pineFireNorth + .5, south], [pineFireEast - 13.5, pineFireNorth + 1, south],
     [pineFireEast - 14.5, pineFireNorth + .5, south],
