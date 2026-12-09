@@ -705,7 +705,10 @@ async function main(): Promise<void> {
       onEvent: event => {
         const f=event.foot as {east:number;north:number;height:number}|undefined;
         if(firstFallSettling?.bedSentAt!==undefined&&event.type==='world-domain-foot'&&event.domain===presence.currentDomain&&event.revision===firstFallSettling.revision&&f&&isFirstFallBed(presence.currentDomain,f))firstFallSettling.ack=true;
-        say(state, `event: ${String(event.kind ?? event.type ?? 'unknown')}`);
+        const detail = event as { reason?: unknown; certified?: unknown };
+        say(state, `event: ${String(event.kind ?? event.type ?? 'unknown')}` +
+          (detail.reason !== undefined ? ' / ' + String(detail.reason) : '') +
+          (detail.certified !== undefined ? ' / certified=' + String(detail.certified) : ''));
       },
       onChat: event => say(state, `${event.name}：${event.text}`),
       onRejection: event => say(state, `请求被拒（${event.kind}：${event.reason}）`),
