@@ -19,7 +19,7 @@
  * pure: no I/O, no clock, no authority.
  */
 
-import { CollisionSpatialIndex, type Footprint } from './collision-index';
+import { CollisionSpatialIndex, type Footprint } from './collision-index.js';
 
 /** One canonically-reviewed walkable surface, as the client indexes it. */
 export interface SupportFixture {
