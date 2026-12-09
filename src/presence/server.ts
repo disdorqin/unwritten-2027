@@ -16,6 +16,7 @@ import {
 } from './firework-sites.js';
 import { createPresenceEgress } from './egress.js';
 import {candidateMotionCapability,candidateNearLimit,candidateNearRadius,writeCandidateFoot,writeCandidateNear} from './candidate-motion-wire.js';
+import {planNearMotion} from './near-motion-rotation.js';
 import { shouldPublishSnapshot, type SnapshotPublication } from './snapshot-publication.js';
 import { createUndergroundWaterState, type UndergroundWaterState } from './underground-water-state.js';
 import type { AcceptedUndergroundWaterSnapshot } from '../shared/town-c-water-snapshot-port.js';
@@ -631,7 +632,7 @@ export async function createPresenceServer(options: Options = {}) {
   let lastTick = now();
   let lastNearTick=lastTick;
   const nearVersions=new WeakMap<Peer,Map<number,number>>();
-  const nearInterest=new WeakMap<Peer,{domain:string;revision:number;ids:Set<number>}>();
+  const nearInterest=new WeakMap<Peer,{domain:string;revision:number;ids:Set<number>;cursor?:number}>();
   let candidateFootFrames=0,candidateNearFrames=0,candidateNearRecords=0;
   let closing = false;
   let stop: Promise<void> | undefined;
@@ -2759,25 +2760,24 @@ export async function createPresenceServer(options: Options = {}) {
       const northScale=options.summitRoom?horizontalWireScale:scale?.north??1;
       const heightScale=options.summitRoom?verticalWireScale:scale?.height??1;
       const previous=nearVersions.get(p);if(!previous)continue;
-      const old=nearInterest.get(p),retained=old?.domain===p.worldDomain&&old.revision===p.worldRevision?old.ids:undefined;
-      const nearby:{peer:Peer;record:PresenceRecord;rank:number}[]=[];
+      const old=nearInterest.get(p),current=old?.domain===p.worldDomain&&old.revision===p.worldRevision?old:undefined,retained=current?.ids;
+      const nearby:{id:number;peer:Peer;record:PresenceRecord;rank:number}[]=[];
       for(const member of p.visible){
         const other=byId.get(member.id);if(!other||other.peer.worldDomain!==p.worldDomain)continue;
         const {peer:q,record:r}=other;
         const distance=((state.east-r.east)*eastScale/100)**2+((state.north-r.north)*northScale/100)**2;
         if(distance>candidateNearRadius**2||Math.abs(state.height-r.height)*heightScale>1000)continue;
-        nearby.push({peer:q,record:r,rank:Math.sqrt(distance)-(retained?.has(q.id)?.75:0)});
+        nearby.push({id:q.id,peer:q,record:r,rank:Math.sqrt(distance)-(retained?.has(q.id)?.75:0)});
       }
-      // Rank is invariant for this synchronous pass. Compute it once per
-      // member, not twice per sort comparison; retain the exact tie rule.
-      nearby.sort((a,b)=>a.rank-b.rank||a.peer.id-b.peer.id);
-      const selected=nearby.slice(0,candidateNearLimit);
-      nearInterest.set(p,{domain:p.worldDomain,revision:p.worldRevision,ids:new Set(selected.map(q=>q.peer.id))});
-      const changed=selected.filter(q=>previous.get(q.peer.id)!==q.peer.version);
+      // Clean near records consume no bandwidth slot. A successful ordered
+      // write advances the rotation cursor; skipped/backpressured sends don't.
+      const plan=planNearMotion(nearby.filter(q=>previous.get(q.id)!==q.peer.version),current?.cursor,candidateNearLimit);
+      const changed=plan.selected;
       if(!changed.length)continue;
       if(send(p,writeCandidateNear(changed.map(q=>q.record)))){
+        nearInterest.set(p,{domain:p.worldDomain,revision:p.worldRevision,ids:new Set(changed.slice(0,2).map(q=>q.id)),cursor:plan.nextCursor});
         candidateNearFrames++;candidateNearRecords+=changed.length;
-        for(const q of changed)previous.set(q.peer.id,q.peer.version);
+        for(const q of changed)previous.set(q.id,q.peer.version);
       }
     }
   }
