@@ -42,6 +42,7 @@ import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridg
 import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
 import {createCableSceneVisual} from './world/occupied-upper-cabin';
 import {loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing} from './world/mounted-mountain-route';
+import {loadQ1RearArt} from './world/rear-art-intake';
 import {prepareQ1FormalActivityIntent} from '../world-v4/legacy/q1/activity-adapter';
 import {createZodiacDropVisual} from './interaction/zodiac-drop-visual';
 import {createZodiacOxSite} from './interaction/zodiac-ox-site';
@@ -571,8 +572,20 @@ async function main(): Promise<void> {
       loader.indexVerifiedSelection({registry:m.registry,visualDependencies:m.pins,sourceGridSurfaces:m.surfaces});
       ownsMountainStep=m.ownsFrontAt;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'山体原始资源未就绪：'+String(e));});
+    // Do not put decorative metadata on the town startup critical path.
+    // Only the original accepted summit domain can request the four visual
+    // selections. Physical V/S and original authority must already be indexed.
+    let rearArtReady=false,rearArtBusy=false,rearArtRetryAt=0;
     function warmMountain(domain:string,p:{east:number;north:number;height:number}){
       if(normalMountain&&!mountainAbort.signal.aborted&&mountainActivation(domain,p))void tryMountainIntake(performance.now());
+      if(!normalMountain||domain!=='summit'||!ownsMountainStep||rearArtReady||rearArtBusy||mountainAbort.signal.aborted||performance.now()<rearArtRetryAt)return;
+      rearArtBusy=true;
+      void loadQ1RearArt({signal:mountainAbort.signal}).then(async selection=>{
+        mountainAbort.signal.throwIfAborted();
+        if(presence.currentDomain!=='summit')return;
+        await loader.indexVerifiedVisualAlternatives(selection,mountainAbort.signal);
+        rearArtReady=true;
+      }).catch(e=>{rearArtRetryAt=performance.now()+30_000;if(!mountainAbort.signal.aborted)say(state,'后山美术未就绪：'+String(e));}).finally(()=>{rearArtBusy=false;});
     }
     const occupiedCabin=createCableSceneVisual(host.app.root,containers,e=>say(state,'缆车车厢显示未就绪：'+String(e)));
     let cabinNight=false,cabinWasVisible=false;
