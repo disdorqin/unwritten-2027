@@ -33,7 +33,7 @@
     },
     {
       "path": "assets-source/world-v4/legacy/q1/q1-final-routes.json",
-      "sha256LF": "c7df55c6b86abbc57160230ce6b5aa1fe4228929c3d65da3c38ed923eee34a31"
+      "sha256LF": "7091e996b4185b5f34cb5b1433f0fb25a574dbd2037d1910e9d6a709ea57f58f"
     },
     {
       "path": "assets-source/world-v4/legacy/q1/q1-north-ridge-source-closure.json",
@@ -62,7 +62,7 @@
   },
   "practiceGlide": {
     "path": "assets-source/world-v4/legacy/q1/q1-practice-glide.json",
-    "sha256LF": "2dd562d70397ee52be391b887043a0d4eff079c7e79478a52e9d8e8f3f58e512"
+    "sha256LF": "10029fe5f56e81e952efda06184cf1adcac422cb179ae83782b0a840bc3c359c"
   },
   "counts": {
     "domains": 6,

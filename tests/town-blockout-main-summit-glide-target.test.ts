@@ -46,6 +46,10 @@ test('ZD-08 rejects forged, in-flight and mismatched landings, and settles exact
   assert.equal(run.snapshot(), undefined);
   const first = run.settle(receipt(20));
   assert.equal(first?.grade, 'bullseye');
+  // Replays may read the original grade only for an accepted landing of this flight.
+  for (const invalid of [{ flightId: 'flight-other' }, { accepted: false }, { phase: 'glide' as const }, { touchdown: null }]) {
+    assert.equal(run.settle({ ...receipt(20), ...invalid }), undefined);
+  }
   const retry = run.settle(receipt(500));
   assert.deepEqual(retry, first);
   assert.deepEqual(run.snapshot(), first);

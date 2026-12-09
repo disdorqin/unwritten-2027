@@ -54,9 +54,9 @@ export function createSummitGlideTargetRun(
       phase: 'lift-off' | 'flap-assist' | 'glide' | 'settling' | 'landed';
       touchdown: 'soft' | 'seated' | null;
     }>): SummitGlideTargetResult | undefined {
-      if (settled) return { ...settled };
       if (receipt.flightId !== flightId || !receipt.accepted || receipt.phase !== 'landed' ||
           (receipt.touchdown !== 'soft' && receipt.touchdown !== 'seated') || !finitePoint(receipt)) return;
+      if (settled) return { ...settled };
       const floor = groundAt(receipt.east, receipt.north);
       if (floor === undefined || !Number.isFinite(floor) || Math.abs(floor - receipt.height) > .15) return;
       const horizontalMetres = Math.hypot(receipt.east - fixed.east, receipt.north - fixed.north);
