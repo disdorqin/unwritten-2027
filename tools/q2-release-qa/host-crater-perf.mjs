@@ -68,16 +68,33 @@ try {
       await page.waitForTimeout(65);
     }
   };
-  const walkTo = async (east, north, tol = 0.28, tries = 24) => {
+  const walkTo = async (east, north, tol = 0.28, tries = 30) => {
+    let last = null, stalls = 0;
     for (let i = 0; i < tries; i++) {
       const p = (await read()).pose;
       const d = Math.hypot(east - p.east, north - p.north);
       if (d < tol) return;
+      // Detect a stall (no movement since the previous step) and sidestep instead of pushing into
+      // the same wall again. Alternates sides so it can escape either edge of a block band.
+      if (last && Math.hypot(p.east - last.east, p.north - last.north) < 0.02) {
+        stalls++;
+        if (stalls >= 2) {
+          const side = stalls % 4 < 2 ? 1 : -1;
+          // Sidestep along north (yaw 0 = +north), alternating side on repeated stalls.
+          await face(side > 0 ? 0 : Math.PI);
+          await page.keyboard.down('w'); await page.waitForTimeout(700); await page.keyboard.up('w');
+          await page.waitForTimeout(80);
+          last = (await read()).pose; stalls = 0; continue;
+        }
+      } else stalls = 0;
+      last = p;
       await face(Math.atan2(east - p.east, north - p.north));
+      await page.keyboard.down('Shift');
       await page.keyboard.down('w');
-      await page.waitForTimeout(Math.max(20, Math.min(2600, d / 7.5 * 850)));
+      await page.waitForTimeout(Math.max(20, Math.min(2600, d / 11.3 * 950)));
       await page.keyboard.up('w');
-      await page.waitForTimeout(80);
+      await page.keyboard.up('Shift');
+      await page.waitForTimeout(30);
     }
     const at = (await read()).pose;
     throw new Error('route timeout to ' + east + ',' + north + ' at ' + JSON.stringify(at));
@@ -171,6 +188,36 @@ try {
   // Descend along the crater axis in stages. draws are the signal that the view is actually full;
   // a steady sample over an empty view proves nothing about the crater.
   report.descent = [];
+  // Real crater footways, copied from tools/voxel-tavern/town-blockout/town-a-r30-west-landscape.ts.
+  // These are the authored paths to the workshops, so no external spiral data is needed.
+  const rimFootway=[[-40,159],[-60.5,142.5],[-66,139.5],[-68.5,137],[-75,137],[-75.5,137.5],[-68.5,157.5],[-67,159]];
+  const smelterFootway=[[-43,159],[-67,136],[-91,129],[-106.94,125.4],[-117,124],[-122,116],[-125,112.65],[-144,105]];
+  const coldFurnaceFootway=[[-144,105],[-151.5,112.5],[-158.5,112.5],[-171,121],[-172,125.5]];
+  report.workshops=[];
+  const walkFootway=async(name,points)=>{
+    for(const [e,n] of points){
+      try{ await walkTo(e,n,0.9,14); }
+      catch(err){ report.workshops.push({name,at:[e,n],reached:false,reason:String(err).slice(0,90)}); return false; }
+    }
+    return true;
+  };
+  // Seam to the rim footway, then the smelter, then the cold furnace: workshop depth.
+  try{ await walkTo(-9,159,1.0,18); }catch(e){ report.workshops.push({at:[-9,159],reached:false,reason:String(e).slice(0,90)}); }
+  if(await walkFootway('rim',rimFootway)){
+    report.runs.push(await sample('rim-footway',6000,false));
+  }
+  if(await walkFootway('smelter',smelterFootway)){
+    const at=await read();
+    report.workshops.push({name:'smelter',reached:true,pose:at.pose,domain:at.domain});
+    report.runs.push(await sample('smelter-steady',9000,false));
+    report.runs.push(await sample('smelter-turn',4000,true));
+  }
+  if(await walkFootway('coldFurnace',coldFurnaceFootway)){
+    const at=await read();
+    report.workshops.push({name:'coldFurnace',reached:true,pose:at.pose,domain:at.domain});
+    report.runs.push(await sample('furnace-steady',6000,false));
+  }
+  report.workshopFinal=await read();
   // Route around the -17..-19 block band: step aside, cross, step back to the axis.
   report.detour = [];
   for (const leg of [[-12, 169], [-12, 186], [-24, 186], [-30, 180]]) {
