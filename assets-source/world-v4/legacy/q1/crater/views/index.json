@@ -1,0 +1,127 @@
+{
+  "scope": "Detached render of the packaged crater GLBs and S tiles. Visual review only; not D Host acceptance, player entry or performance certification.",
+  "packageSha256": "17f5e0b35471d42c4ec7f598cd2dcdd446f90c6a5a518486c2e0a1942e3ac4d3",
+  "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "views": [
+    {
+      "file": "rim-approach.png",
+      "calls": 20,
+      "triangles": 353360,
+      "loaded": 38,
+      "meshes": 38,
+      "trianglesLoaded": 415484,
+      "night": false,
+      "position": [
+        -53.533500000000004,
+        135,
+        36.7773
+      ],
+      "target": [
+        -120,
+        185,
+        -7.2227
+      ],
+      "sha256": "8a530294d393e61e1e93c5ba60168502fe4ab9f040a9c2b4645782a6a72338c3"
+    },
+    {
+      "file": "trail-mid.png",
+      "calls": 14,
+      "triangles": 279325,
+      "loaded": 38,
+      "meshes": 38,
+      "trianglesLoaded": 415484,
+      "night": false,
+      "position": [
+        -149.1441,
+        211.8101,
+        9.3773
+      ],
+      "target": [
+        -120,
+        185,
+        -5.2227
+      ],
+      "sha256": "4f42ec5b6cbc8af65f2a529dd44758ee6d7cfe1d3b112eb9529303ec299af3ea"
+    },
+    {
+      "file": "workshop.png",
+      "calls": 14,
+      "triangles": 212887,
+      "loaded": 38,
+      "meshes": 38,
+      "trianglesLoaded": 415484,
+      "night": false,
+      "position": [
+        -146.5,
+        106.5,
+        17.7773
+      ],
+      "target": [
+        -160.5,
+        122.5,
+        11.7773
+      ],
+      "sha256": "efb2b449bbc24d0f8c29ad61b53ed1767ffbb1295edd094ee5ad30209a9739d5"
+    },
+    {
+      "file": "rail-kengkou.png",
+      "calls": 26,
+      "triangles": 346208,
+      "loaded": 38,
+      "meshes": 38,
+      "trianglesLoaded": 415484,
+      "night": false,
+      "position": [
+        -24,
+        138,
+        24
+      ],
+      "target": [
+        -70,
+        190,
+        8
+      ],
+      "sha256": "f3d6964fa6ed22febdbf2fafee71343c4060ed0b12755eb0faa16ada5eccb21e"
+    },
+    {
+      "file": "aerial.png",
+      "calls": 34,
+      "triangles": 408407,
+      "loaded": 38,
+      "meshes": 38,
+      "trianglesLoaded": 415484,
+      "night": false,
+      "position": [
+        -40,
+        30,
+        120
+      ],
+      "target": [
+        -120,
+        185,
+        -1.2226999999999997
+      ],
+      "sha256": "ff47a0d618a947f305f7a97e8295dc063449dea07cbd707e6720ced316d954d5"
+    },
+    {
+      "file": "rim-night.png",
+      "calls": 20,
+      "triangles": 353360,
+      "loaded": 38,
+      "meshes": 38,
+      "trianglesLoaded": 415484,
+      "night": true,
+      "position": [
+        -53.533500000000004,
+        135,
+        36.7773
+      ],
+      "target": [
+        -120,
+        185,
+        -7.2227
+      ],
+      "sha256": "a491df74be209b966b50857929ea2f6d9a63b0812130524230a0eded1d51dc8b"
+    }
+  ]
+}

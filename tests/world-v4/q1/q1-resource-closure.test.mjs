@@ -11,7 +11,9 @@ test('six-domain candidate reproduces every declared LOD and sidecar from actual
   assert.equal(recorded.chunks.length,12);
   const assets=Object.values(recorded.assets);
   assert.equal(assets.length,39);
-  assert.equal(assets.filter(a=>a.collision.status==='declared').length,21);
+  // 25 declared sidecars: the original 21 plus four explicit visual-only
+  // declarations that do not fabricate a floor or collider.
+  assert.equal(assets.filter(a=>a.collision.status==='declared').length,25);
   for(const asset of assets) {
     assert.match(asset.source.sha256,/^[0-9a-f]{64}$/);
     assert(asset.lods.every(l=>l.bytes>0 && l.meshes>0));

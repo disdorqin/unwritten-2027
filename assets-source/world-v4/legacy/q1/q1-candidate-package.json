@@ -77,6 +77,18 @@
       ]
     },
     {
+      "path": "assets-source/world-v4/legacy/collision/uw.mountain.front-ridge.ridge-proxy.01.visual-only.json",
+      "sha256": "3b921b5b6c0dd94bcab2a371d1ad5f524926b513362d3a95c6ab56edc8c8bdb2",
+      "bytes": 359,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.mountain.front-ridge.ridge-proxy.01"
+      ]
+    },
+    {
       "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.tavern-captured.01.collision.json",
       "sha256": "60f247f00f9f556cded0a98abad33a7d37014299c8f04da5eaa3d61138915f2d",
       "bytes": 22572,
@@ -754,9 +766,11 @@
       "bytes": 5659,
       "encoding": "utf8-lf",
       "licenseIds": [
+        "MIT",
         "project-original"
       ],
       "referencedBy": [
+        "uw.crater.meteor-crater.floor-worklight.01",
         "craterCollision"
       ]
     },
@@ -766,9 +780,11 @@
       "bytes": 2027,
       "encoding": "utf8-lf",
       "licenseIds": [
+        "MIT",
         "project-original"
       ],
       "referencedBy": [
+        "uw.underground.underground-crystal.warrior-forge-dressing.01",
         "forgeCollision"
       ]
     },
@@ -996,13 +1012,13 @@
   "components": {
     "currentLedger": {
       "path": "assets-source/world-v4/legacy/q1/q1-current-ledger.json",
-      "sha256": "1db59da2d20d006e9ae1eabae1867b0f33489ad69fad651c156b0f771d077bb4",
-      "bytes": 56012,
+      "sha256": "924288c43a29b259e89ae3c0f0dca856be1f7179fca9ce60491cc072e4cee4cb",
+      "bytes": 55771,
       "encoding": "utf8-lf"
     },
     "ridgeRoutes": {
       "path": "assets-source/world-v4/legacy/q1/q1-ridge-route-capture.json",
-      "sha256": "900b6acf23ea6229da72649038ae930b1d653b03bc72a2ea14bf5a25e82c72fe",
+      "sha256": "1a9d76adbd6285679c9313f33d1e89466972ab1a1bae1f3198c7eb927b9446c5",
       "bytes": 300756,
       "encoding": "utf8-lf"
     },
@@ -1014,8 +1030,8 @@
     },
     "finalRoutes": {
       "path": "assets-source/world-v4/legacy/q1/q1-final-routes.json",
-      "sha256": "7091e996b4185b5f34cb5b1433f0fb25a574dbd2037d1910e9d6a709ea57f58f",
-      "bytes": 28739,
+      "sha256": "8664b773ad71bd97eb8d7fa91b76c29f19d3bf5fdf0005083c388584baa4641a",
+      "bytes": 28819,
       "encoding": "utf8-lf"
     },
     "northRidgeSourceClosure": {
@@ -1050,13 +1066,13 @@
     },
     "resourceClosure": {
       "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
-      "sha256": "0323e3731778c8846002412b4ba7c03cc0cb6452658b3a0229d4271a7fc4ffbe",
-      "bytes": 55449,
+      "sha256": "65fbce569d40fd8a085f2755e75b94c42a3f2bb2590a79276470bee209abdef8",
+      "bytes": 56294,
       "encoding": "utf8-lf"
     },
     "builderAdapters": {
       "path": "assets-source/world-v4/legacy/q1/q1-builder-adapters.json",
-      "sha256": "9edf28a63f800eeaac72a671d15c1a24f562e5b246e3af6b0380b196687551de",
+      "sha256": "2ba0a40408a4cbf28cebf993fe462a3216aa0daf2363c4022360b740499b3c32",
       "bytes": 30048,
       "encoding": "utf8-lf"
     },

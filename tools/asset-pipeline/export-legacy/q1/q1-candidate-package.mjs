@@ -50,7 +50,11 @@ const north = JSON.parse(readFileSync(resolve(root, files.northRidgeSourceClosur
 const northSidecar = Buffer.from(execFileSync('git', ['show', `${north.consumerRevision}:${north.sidecarPath}`], { cwd: root, windowsHide: true }).toString('utf8').replaceAll('\r\n', '\n'));
 assert.equal(createHash('sha256').update(northSidecar).digest('hex'), north.sidecarSha256);
 const inventory = new Map();
+const externallyOwned = new Set([north.sidecarPath]);
 function register(path, licenseId, referencedBy, expectedSha) {
+  // C-owned sources stay outside the Q1 inventory; they are pinned in
+  // externallyOwnedResources instead of being claimed twice.
+  if (externallyOwned.has(path)) return;
   const record = digest(path);
   if (expectedSha) assert.equal(record.sha256, expectedSha, path + ' content changed');
   const entry = inventory.get(path) ?? { ...record, licenseIds: [], referencedBy: [] };

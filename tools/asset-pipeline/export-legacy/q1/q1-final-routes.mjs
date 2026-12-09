@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = fileURLToPath(new URL('../../../../', import.meta.url));
 const output = 'assets-source/world-v4/legacy/q1/q1-final-routes.json';
 const dir = 'tools/voxel-tavern/town-blockout/';
-const refs = { q1: 'c71d1549a', c: '30e312f2d', d: '5f3b6ed5f', directive: '212aba2d3' };
+const refs = { q1: '73c516624', c: '549bbfb82', d: '549bbfb82', directive: 'a75f6425e' };
 const read = path => readFileSync(new URL('../../../../' + path, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', windowsHide: true }).trim();
 const hash = text => createHash('sha256').update(text).digest('hex');
@@ -33,8 +33,8 @@ const evidence = {
   landingLane: [dir + 'sky-city-approach.ts', 'export const skyCityLandingLane = Object.freeze({ xMin: -16.65, xMax: -11.35, zMin: 16, zMax: 52 });'],
   southRoad: [dir + 'town-a32-south-installer.ts', 'intervalComplete:true,connected:false'],
   publicCable: [dir + 'town-a31-public-summit.ts', 'if(input.cableAuthority){'],
-  frontCable: [dir + 'mounted-presence-cable-policy.ts', "if(f)lines[1]={domain:'town'"],
-  upperCable: [dir + 'mounted-presence-cable-policy.ts', "if(upper)lines[2]={domain:'summit'"],
+  frontCable: [dir + 'mounted-presence-cable-policy.ts', "if(f)lines[1]={nearDock:p=>nearCableStops(p,frontStops),domain:'town'"],
+  upperCable: [dir + 'mounted-presence-cable-policy.ts', "if(upper)lines[2]={nearDock:p=>nearCableStops(p,upperStops),domain:'summit'"],
   cableExit: ['src/presence/mounted-cable-policy.ts', "reject('not-at-clear-dock')"],
   practiceSurvey: [dir + 'town-d2-r30-summit-facilities.ts', 'const target = launch ? surveySummitGlidePracticeTarget(launch, heightAt) : undefined;'],
   practiceMount: [dir + 'town-d2-r30-summit-facilities.ts', 'const visual = mountSummitGlideTargetVisual(group, target);'],
