@@ -25,6 +25,38 @@ test('queue prioritizes, deduplicates, respects byte limit, records overshoot an
  q.enqueue({id:'failure',priority:1,bytes:0,estimatedMs:0,run(){throw Error('fail');}});
  assert.deepEqual(q.drain({ms:2,bytes:3}).failures,['failure']);
 });
+test('queue cancellation and replacement during drain never execute stale jobs',()=>{
+ const q=new BudgetQueue({now:()=>0}),order:string[]=[];
+ const make=(id:string,priority:number,run:()=>void,cancel?:()=>void)=>({id,priority,bytes:0,estimatedMs:0,run,cancel});
+ q.enqueue(make('old',1,()=>assert.fail('cancelled job ran'),()=>order.push('cancel-old')));
+ q.enqueue(make('first',5,()=>{order.push('first');q.cancel('old');q.enqueue(make('old',1,()=>order.push('replacement')));}));
+ assert.equal(q.drain({ms:2,bytes:1}).completed,1);
+ assert.deepEqual(order,['first','cancel-old']);assert.equal(q.pending,1);
+ assert.equal(q.drain({ms:2,bytes:1}).completed,1);
+ assert.deepEqual(order,['first','cancel-old','replacement']);
+ q.enqueue(make('clear-victim',1,()=>assert.fail('cleared job ran')));
+ q.enqueue(make('clear-first',5,()=>q.clear()));
+ assert.equal(q.drain({ms:2,bytes:1}).completed,1);
+ assert.equal(q.pending,0);
+});
+test('cache fills without LRU scans while retaining exact eviction and leases',()=>{
+ const count=10000,make=(value:number)=>({value,bytes:1,dispose:()=>{}});
+ const optimized=new ResourceCache<number>(count);
+ const t=performance.now();for(let i=0;i<count;i++)assert(optimized.put(String(i),make(i)));
+ const fast=performance.now()-t;
+ // Replay the old under-capacity hot path with the same Map, order and byte work.
+ const old=new Map<string,{bytes:number;stamp:number;pins:number}>();
+ const start=performance.now();
+ for(let i=0;i<count;i++){
+  const candidates=[...old].filter(([,x])=>x.pins===0).sort((a,b)=>a[1].stamp-b[1].stamp);
+  assert(i+1-candidates.reduce((s,[,x])=>s+x.bytes,0)<=count);
+  old.set(String(i),{bytes:1,pins:0,stamp:i+1});
+ }
+ console.log('C_CACHE_FILL '+JSON.stringify({count,oldMs:performance.now()-start,newMs:fast,speedup:(performance.now()-start)/fast}));
+ const held=optimized.acquire('0')!;
+ assert(optimized.put('next',make(count)));assert.equal(optimized.acquire('1'),undefined);
+ assert.equal(held.value,0);assert.equal(optimized.bytes,count);held.release();
+});
 test('async builds deduplicate and dispose stale outputs even if worker ignores cancellation',async()=>{
  let builds=0,disposed=0;let complete!:()=>void;
  const coordinator=new BuildCoordinator({async build(){builds++;await new Promise<void>(r=>{complete=r;});return {value:1,bytes:1,dispose(){disposed++;}};}});
