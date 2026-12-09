@@ -7,6 +7,10 @@
  *   planSnapshotSends    per-frame field-level send planning with merge + anti-starvation
  *   dedupeSnapshot       lossless suppression of unchanged snapshot fields
  *   decideBackpressure   per-channel send / coalesce / shed with a bounded queue
+ *   enforceQueueBounds   global pending bounds; reliable events are never rejected
+ *   decideDegradation    explicit normal/reduced/minimal/emergency ladder with hysteresis
+ *   fairnessReport       per-actor consecutive deferral and byte debt
+ *   planRecoveryFairness bounded, round-robin debt repayment after overload
  *   decideInterpolation  adaptive, hysteretic interpolation buffer
  *   buildScheduleReport  one aggregate structure; formatScheduleReport renders it for logs
  *
@@ -104,6 +108,46 @@ export {
   type ChannelQueueStats,
   type PressureLevel,
 } from './net-backpressure';
+
+export {
+  enforceQueueBounds,
+  type DroppedPendingField,
+  type QueueAdmittedActor,
+  type QueuePendingActor,
+  type QueueBoundDecision,
+  type QueueBoundDropReason,
+  type QueueBoundsLimits,
+} from './net-queue-bounds';
+
+export {
+  decideDegradation,
+  degradationLayerBudget,
+  formatDegradationReport,
+  DEGRADATION_LEVELS,
+  type DegradationDecision,
+  type DegradationLayer,
+  type DegradationLayerBudget,
+  type DegradationLevel,
+  type DegradationOptions,
+  type DegradationPressure,
+  type DegradationState,
+} from './net-degradation';
+
+export {
+  applyRecoveryGrants,
+  fairnessReport,
+  isRotatedIn,
+  planRecoveryFairness,
+  recoveryGrantFor,
+  type FairnessActorReport,
+  type FairnessActorState,
+  type FairnessReport,
+  type RecoveryDeferral,
+  type RecoveryDeferReason,
+  type RecoveryFairnessPlan,
+  type RecoveryFairnessState,
+  type RecoveryGrant,
+} from './net-fairness';
 
 export {
   decideInterpolation,

@@ -1,0 +1,51 @@
+{
+  "name": "q2-example-town-blockout",
+  "scene": {
+    "particles": 1200,
+    "particleEmitters": 18,
+    "uploadBytesPerFrame": 900000,
+    "uploadsPerFrame": 12,
+    "cacheBytes": 20000000
+  },
+  "assets": [
+    {
+      "id": "tavern-atlas-albedo",
+      "kind": "texture",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 1400000,
+      "uploadBytesPerFrame": 524288
+    },
+    {
+      "id": "tavern-atlas-normal",
+      "kind": "texture",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 1800000,
+      "uploadBytesPerFrame": 524288
+    },
+    {
+      "id": "town-lightmap",
+      "kind": "texture",
+      "width": 4096,
+      "height": 2048,
+      "bytes": 3000000,
+      "uploadBytesPerFrame": 262144
+    },
+    {
+      "id": "tavern-walls",
+      "kind": "mesh",
+      "bytes": 850000
+    },
+    {
+      "id": "tavern-props",
+      "kind": "mesh",
+      "bytes": 420000
+    },
+    {
+      "id": "ambient-rain",
+      "kind": "audio",
+      "bytes": 900000
+    }
+  ]
+}

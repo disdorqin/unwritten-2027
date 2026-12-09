@@ -1,0 +1,456 @@
+{
+ "scope": "v4-slice formal entry, 1280x720, headless Chrome, same host process; fresh browser + HTTP cache per run; OS/driver shader caches retained",
+ "url": "http://127.0.0.1:8090/",
+ "steadyMs": "60000",
+ "hostCodeSha": "96f79691b",
+ "dCandidateSha": "f3b064c1f",
+ "cacheState": "browser cold, HTTP cache cold, OS/driver shader cache warm (not cleared)",
+ "arms": {
+  "default": {
+   "runs": 3,
+   "prewarmTerminal": [
+    {
+     "status": "failed",
+     "steps": 0,
+     "wallMs": 44.29999999888241,
+     "error": "Error: prewarm draw set changed; retry with current workset"
+    },
+    {
+     "status": "failed",
+     "steps": 0,
+     "wallMs": 41.30000000074506,
+     "error": "Error: prewarm draw set changed; retry with current workset"
+    },
+    {
+     "status": "failed",
+     "steps": 0,
+     "wallMs": 41.899999998509884,
+     "error": "Error: prewarm draw set changed; retry with current workset"
+    }
+   ],
+   "startupMs": [
+    1722,
+    1697,
+    1778
+   ],
+   "coverClearedMs": [
+    2819,
+    2727,
+    2876
+   ],
+   "firstPlayableMs": [
+    2898,
+    2813,
+    2956
+   ],
+   "coverToContentMs": [
+    77,
+    83,
+    78
+   ],
+   "steadyP95": [
+    16.899999999999636,
+    17,
+    16.900000000001455
+   ],
+   "steadyP99": [
+    17.10000000000582,
+    17.200000000004366,
+    17.19999999999891
+   ],
+   "steadyMax": [
+    18,
+    17.69999999999709,
+    17.700000000000728
+   ],
+   "turnMax": [
+    83.40000000000146,
+    83.19999999999709,
+    83.40000000000146
+   ],
+   "turnCoveredDegrees": [
+    605.4084409738379,
+    605.4084409738379,
+    605.4084409738379
+   ],
+   "medianStartupMs": 1722,
+   "medianCoverMs": 2819,
+   "medianPlayableMs": 2898,
+   "medianCoverToContentMs": 78,
+   "medianSteadyP95": 16.900000000001455,
+   "medianTurnMax": 83.40000000000146,
+   "zeroStepFailures": 3
+  },
+  "off": {
+   "runs": 3,
+   "prewarmTerminal": [
+    null,
+    null,
+    null
+   ],
+   "startupMs": [
+    1669,
+    1746,
+    1828
+   ],
+   "coverClearedMs": [
+    1692,
+    1768,
+    1849
+   ],
+   "firstPlayableMs": [
+    3244,
+    3343,
+    3440
+   ],
+   "coverToContentMs": [
+    1551,
+    1573,
+    1589
+   ],
+   "steadyP95": [
+    17,
+    17,
+    17
+   ],
+   "steadyP99": [
+    17.299999999995634,
+    17.200000000000728,
+    17.200000000004366
+   ],
+   "steadyMax": [
+    66.69999999999982,
+    17.600000000002183,
+    17.700000000000728
+   ],
+   "turnMax": [
+    83.39999999999418,
+    83.40000000000146,
+    83.30000000000291
+   ],
+   "turnCoveredDegrees": [
+    605.4084409738379,
+    605.4084409738379,
+    605.4084409738379
+   ],
+   "medianStartupMs": 1746,
+   "medianCoverMs": 1768,
+   "medianPlayableMs": 3343,
+   "medianCoverToContentMs": 1573,
+   "medianSteadyP95": 17,
+   "medianTurnMax": 83.39999999999418,
+   "zeroStepFailures": 0
+  }
+ },
+ "results": [
+  {
+   "arm": "default",
+   "run": 1,
+   "startupMs": 1722,
+   "coverClearedMs": 2819,
+   "firstPlayableMs": 2898,
+   "coverToContentMs": 77,
+   "prewarm": {
+    "status": "failed",
+    "steps": 0,
+    "wallMs": 44.29999999888241,
+    "error": "Error: prewarm draw set changed; retry with current workset"
+   },
+   "draws": 178,
+   "triangles": null,
+   "backend": "webgpu",
+   "steady": {
+    "phase": "steady-60s",
+    "frames": 3578,
+    "elapsedMs": 60001.70000000112,
+    "fps": 60.02922607932892,
+    "p50": 16.69999999999709,
+    "p95": 16.899999999999636,
+    "p99": 17.10000000000582,
+    "max": 18,
+    "over25": 0,
+    "over50": 0,
+    "over100": 0
+   },
+   "turn": {
+    "startYaw": 0,
+    "endYaw": 4.283185307179629,
+    "coveredDegrees": 605.4084409738379,
+    "drags": 2,
+    "frames": 154
+   },
+   "turnPhase": {
+    "phase": "first-360",
+    "frames": 154,
+    "elapsedMs": 2683.0999999999913,
+    "fps": 57.396295330028885,
+    "p50": 16.69999999999709,
+    "p95": 17.19999999999709,
+    "p99": 66.59999999999854,
+    "max": 83.40000000000146,
+    "over25": 2,
+    "over50": 2,
+    "over100": 0
+   },
+   "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "httpErrors": []
+  },
+  {
+   "arm": "off",
+   "run": 1,
+   "startupMs": 1669,
+   "coverClearedMs": 1692,
+   "firstPlayableMs": 3244,
+   "coverToContentMs": 1551,
+   "prewarm": null,
+   "draws": 178,
+   "triangles": null,
+   "backend": "webgpu",
+   "steady": {
+    "phase": "steady-60s",
+    "frames": 3599,
+    "elapsedMs": 60017,
+    "fps": 59.97853505053064,
+    "p50": 16.69999999999709,
+    "p95": 17,
+    "p99": 17.299999999995634,
+    "max": 66.69999999999982,
+    "over25": 1,
+    "over50": 1,
+    "over100": 0
+   },
+   "turn": {
+    "startYaw": 0,
+    "endYaw": 4.283185307179629,
+    "coveredDegrees": 605.4084409738379,
+    "drags": 2,
+    "frames": 147
+   },
+   "turnPhase": {
+    "phase": "first-360",
+    "frames": 147,
+    "elapsedMs": 2582.5000000000073,
+    "fps": 56.92158760890594,
+    "p50": 16.69999999999709,
+    "p95": 17.099999999998545,
+    "p99": 83.29999999999563,
+    "max": 83.39999999999418,
+    "over25": 2,
+    "over50": 2,
+    "over100": 0
+   },
+   "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "httpErrors": []
+  },
+  {
+   "arm": "default",
+   "run": 2,
+   "startupMs": 1697,
+   "coverClearedMs": 2727,
+   "firstPlayableMs": 2813,
+   "coverToContentMs": 83,
+   "prewarm": {
+    "status": "failed",
+    "steps": 0,
+    "wallMs": 41.30000000074506,
+    "error": "Error: prewarm draw set changed; retry with current workset"
+   },
+   "draws": 178,
+   "triangles": null,
+   "backend": "webgpu",
+   "steady": {
+    "phase": "steady-60s",
+    "frames": 3580,
+    "elapsedMs": 60008.29999999888,
+    "fps": 60.028740016869946,
+    "p50": 16.69999999999709,
+    "p95": 17,
+    "p99": 17.200000000004366,
+    "max": 17.69999999999709,
+    "over25": 0,
+    "over50": 0,
+    "over100": 0
+   },
+   "turn": {
+    "startYaw": 0,
+    "endYaw": 4.283185307179629,
+    "coveredDegrees": 605.4084409738379,
+    "drags": 2,
+    "frames": 155
+   },
+   "turnPhase": {
+    "phase": "first-360",
+    "frames": 155,
+    "elapsedMs": 2699.100000000006,
+    "fps": 57.426549590604154,
+    "p50": 16.69999999999709,
+    "p95": 17.19999999999709,
+    "p99": 66.69999999999709,
+    "max": 83.19999999999709,
+    "over25": 2,
+    "over50": 2,
+    "over100": 0
+   },
+   "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "httpErrors": []
+  },
+  {
+   "arm": "off",
+   "run": 2,
+   "startupMs": 1746,
+   "coverClearedMs": 1768,
+   "firstPlayableMs": 3343,
+   "coverToContentMs": 1573,
+   "prewarm": null,
+   "draws": 178,
+   "triangles": null,
+   "backend": "webgpu",
+   "steady": {
+    "phase": "steady-60s",
+    "frames": 3596,
+    "elapsedMs": 60001.800000000745,
+    "fps": 60.02907971548111,
+    "p50": 16.69999999999709,
+    "p95": 17,
+    "p99": 17.200000000000728,
+    "max": 17.600000000002183,
+    "over25": 0,
+    "over50": 0,
+    "over100": 0
+   },
+   "turn": {
+    "startYaw": 0,
+    "endYaw": 4.283185307179629,
+    "coveredDegrees": 605.4084409738379,
+    "drags": 2,
+    "frames": 148
+   },
+   "turnPhase": {
+    "phase": "first-360",
+    "frames": 148,
+    "elapsedMs": 2583,
+    "fps": 57.2977158343012,
+    "p50": 16.69999999999709,
+    "p95": 17.20000000001164,
+    "p99": 66.59999999999854,
+    "max": 83.40000000000146,
+    "over25": 2,
+    "over50": 2,
+    "over100": 0
+   },
+   "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "httpErrors": []
+  },
+  {
+   "arm": "default",
+   "run": 3,
+   "startupMs": 1778,
+   "coverClearedMs": 2876,
+   "firstPlayableMs": 2956,
+   "coverToContentMs": 78,
+   "prewarm": {
+    "status": "failed",
+    "steps": 0,
+    "wallMs": 41.899999998509884,
+    "error": "Error: prewarm draw set changed; retry with current workset"
+   },
+   "draws": 178,
+   "triangles": null,
+   "backend": "webgpu",
+   "steady": {
+    "phase": "steady-60s",
+    "frames": 3580,
+    "elapsedMs": 60000.40000000037,
+    "fps": 60.02904198344132,
+    "p50": 16.69999999999709,
+    "p95": 16.900000000001455,
+    "p99": 17.19999999999891,
+    "max": 17.700000000000728,
+    "over25": 0,
+    "over50": 0,
+    "over100": 0
+   },
+   "turn": {
+    "startYaw": 0,
+    "endYaw": 4.283185307179629,
+    "coveredDegrees": 605.4084409738379,
+    "drags": 2,
+    "frames": 160
+   },
+   "turnPhase": {
+    "phase": "first-360",
+    "frames": 160,
+    "elapsedMs": 2782.800000000003,
+    "fps": 57.4960471467586,
+    "p50": 16.69999999999709,
+    "p95": 16.80000000000291,
+    "p99": 66.59999999999854,
+    "max": 83.40000000000146,
+    "over25": 2,
+    "over50": 2,
+    "over100": 0
+   },
+   "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "httpErrors": []
+  },
+  {
+   "arm": "off",
+   "run": 3,
+   "startupMs": 1828,
+   "coverClearedMs": 1849,
+   "firstPlayableMs": 3440,
+   "coverToContentMs": 1589,
+   "prewarm": null,
+   "draws": 178,
+   "triangles": null,
+   "backend": "webgpu",
+   "steady": {
+    "phase": "steady-60s",
+    "frames": 3598,
+    "elapsedMs": 60009.199999999255,
+    "fps": 60.02869631953142,
+    "p50": 16.69999999999709,
+    "p95": 17,
+    "p99": 17.200000000004366,
+    "max": 17.700000000000728,
+    "over25": 0,
+    "over50": 0,
+    "over100": 0
+   },
+   "turn": {
+    "startYaw": 0,
+    "endYaw": 4.283185307179629,
+    "coveredDegrees": 605.4084409738379,
+    "drags": 2,
+    "frames": 157
+   },
+   "turnPhase": {
+    "phase": "first-360",
+    "frames": 157,
+    "elapsedMs": 2732.7999999999956,
+    "fps": 57.45023419203756,
+    "p50": 16.69999999999709,
+    "p95": 17.099999999998545,
+    "p99": 66.59999999999854,
+    "max": 83.30000000000291,
+    "over25": 2,
+    "over50": 2,
+    "over100": 0
+   },
+   "errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "httpErrors": []
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "patch": "tools/q2-release-qa/patches/covered-prewarm-tolerant-retry.patch",
+ "note": "Temporary local build only; source reverted and baseline rebuilt afterwards.",
+ "runs": [
+  {
+   "prewarm": {
+    "status": "ready",
+    "steps": 226,
+    "wallMs": 4726.5,
+    "error": null
+   },
+   "coverClearedMs": 7451,
+   "firstPlayableMs": 7456,
+   "coverToContentMs": 4,
+   "turn": {
+    "startYaw": 0,
+    "endYaw": 4.283185307179629,
+    "coveredDegrees": 605.4084409738379,
+    "drags": 2,
+    "frames": 147
+   },
+   "turnPhase": {
+    "phase": "first-360",
+    "frames": 147,
+    "elapsedMs": 2449.600000000002,
+    "fps": 60.00979751796206,
+    "p50": 16.700000000000728,
+    "p95": 17.100000000002183,
+    "p99": 17.200000000000728,
+    "max": 17.299999999999272,
+    "over25": 0,
+    "over50": 0,
+    "over100": 0
+   },
+   "steady": {
+    "phase": "steady-60s",
+    "frames": 901,
+    "elapsedMs": 15008.5,
+    "fps": 60.07868240314731,
+    "p50": 16.69999999999891,
+    "p95": 17,
+    "p99": 17.200000000000728,
+    "max": 17.400000000001455,
+    "over25": 0,
+    "over50": 0,
+    "over100": 0
+   },
+   "sampler": "webgpu"
+  },
+  {
+   "prewarm": {
+    "status": "ready",
+    "steps": 226,
+    "wallMs": 4745.4000000003725,
+    "error": null
+   },
+   "coverClearedMs": 7524,
+   "firstPlayableMs": 7530,
+   "coverToContentMs": 5,
+   "turn": {
+    "startYaw": 0,
+    "endYaw": 4.283185307179629,
+    "coveredDegrees": 605.4084409738379,
+    "drags": 2,
+    "frames": 144
+   },
+   "turnPhase": {
+    "phase": "first-360",
+    "frames": 144,
+    "elapsedMs": 2400,
+    "fps": 60,
+    "p50": 16.69999999999709,
+    "p95": 17,
+    "p99": 17.200000000000728,
+    "max": 17.299999999999272,
+    "over25": 0,
+    "over50": 0,
+    "over100": 0
+   },
+   "steady": {
+    "phase": "steady-60s",
+    "frames": 901,
+    "elapsedMs": 15005.300000000745,
+    "fps": 60.07908301048884,
+    "p50": 16.69999999999891,
+    "p95": 17.099999999998545,
+    "p99": 17.299999999999272,
+    "max": 17.700000000000728,
+    "over25": 0,
+    "over50": 0,
+    "over100": 0
+   },
+   "sampler": "webgpu"
+  }
+ ]
+}

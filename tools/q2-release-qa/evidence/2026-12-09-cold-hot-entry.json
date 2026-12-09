@@ -1,0 +1,7 @@
+{
+ "scope": "v4-slice formal entry, same browser, second load is an HTTP-cache-warm reload; OS/driver shader cache warm both",
+ "url": "http://127.0.0.1:8090/",
+ "cold": { "readyMs": 1716, "coverClearedMs": 2749, "firstPlayableMs": 2824, "prewarm": { "status": "failed", "steps": 0 } },
+ "hot": { "readyMs": 581, "coverClearedMs": 1577, "firstPlayableMs": 1633, "prewarm": { "status": "failed", "steps": 0 } },
+ "note": "Hot saves ~1.19 s to first playable. Covered startup still fails with 0 steps on both; the longer cover is not prewarm work."
+}

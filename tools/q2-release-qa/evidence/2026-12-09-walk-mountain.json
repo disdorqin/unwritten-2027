@@ -1,0 +1,519 @@
+{
+ "scope": "v4-slice formal entry, ordinary spawn, real keyboard + drag look, no teleport",
+ "url": "http://127.0.0.1:8090/",
+ "route": "mountain-gate",
+ "targets": [
+  {
+   "id": "front-ridge-registration",
+   "east": 300,
+   "north": 668,
+   "note": "world = summit anchor [300,676,0] + hiking start (0,-8)"
+  }
+ ],
+ "start": {
+  "east": 223,
+  "north": 180,
+  "height": 12,
+  "yaw": 0,
+  "pitch": 0,
+  "grounded": true,
+  "domain": "town"
+ },
+ "end": {
+  "east": 238.11453414638012,
+  "north": 325.64045819003786,
+  "height": 3.008811939536854,
+  "yaw": 0.12483392333984611,
+  "pitch": 0,
+  "grounded": true,
+  "domain": "town"
+ },
+ "blocked": true,
+ "blockedAt": {
+  "t": 25.9,
+  "east": 238.11,
+  "north": 325.64,
+  "height": 3.01,
+  "yaw": 0.125,
+  "distance": 347.91,
+  "domain": "town",
+  "grounded": true
+ },
+ "seconds": 25.9,
+ "secondsSamples": [
+  {
+   "t": 0.4,
+   "east": 223,
+   "north": 180,
+   "height": 12,
+   "yaw": 0,
+   "distance": 494.04,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 3.5,
+   "east": 224.2,
+   "north": 203.58,
+   "height": 12,
+   "yaw": 0.087,
+   "distance": 470.56,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 5,
+   "east": 225.66,
+   "north": 217.75,
+   "height": 12,
+   "yaw": 0.107,
+   "distance": 456.34,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 6.1,
+   "east": 226.51,
+   "north": 225.71,
+   "height": 12,
+   "yaw": 0.107,
+   "distance": 448.36,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 7.2,
+   "east": 227.37,
+   "north": 233.66,
+   "height": 11.52,
+   "yaw": 0.107,
+   "distance": 440.37,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 8.3,
+   "east": 228.24,
+   "north": 241.74,
+   "height": 11.45,
+   "yaw": 0.107,
+   "distance": 432.26,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 9.8,
+   "east": 229.49,
+   "north": 252.92,
+   "height": 12.6,
+   "yaw": 0.116,
+   "distance": 421.03,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 10.8,
+   "east": 230.43,
+   "north": 260.98,
+   "height": 13.69,
+   "yaw": 0.116,
+   "distance": 412.92,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 11.9,
+   "east": 231.35,
+   "north": 268.93,
+   "height": 14.41,
+   "yaw": 0.116,
+   "distance": 404.93,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 13,
+   "east": 232.29,
+   "north": 277,
+   "height": 14.52,
+   "yaw": 0.116,
+   "distance": 396.82,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 14,
+   "east": 233.21,
+   "north": 284.82,
+   "height": 14.09,
+   "yaw": 0.116,
+   "distance": 388.96,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 15.1,
+   "east": 234.15,
+   "north": 292.88,
+   "height": 13.36,
+   "yaw": 0.116,
+   "distance": 380.85,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 16.2,
+   "east": 235.09,
+   "north": 300.96,
+   "height": 13.08,
+   "yaw": 0.116,
+   "distance": 372.74,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 17.7,
+   "east": 236.42,
+   "north": 312.12,
+   "height": 10.66,
+   "yaw": 0.125,
+   "distance": 361.51,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 18.8,
+   "east": 237.41,
+   "north": 320.06,
+   "height": 5.01,
+   "yaw": 0.125,
+   "distance": 353.52,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 19.9,
+   "east": 238.11,
+   "north": 325.64,
+   "height": 3.01,
+   "yaw": 0.125,
+   "distance": 347.91,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 20.9,
+   "east": 238.11,
+   "north": 325.64,
+   "height": 3.01,
+   "yaw": 0.125,
+   "distance": 347.91,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 22,
+   "east": 238.11,
+   "north": 325.64,
+   "height": 3.01,
+   "yaw": 0.125,
+   "distance": 347.91,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 23.1,
+   "east": 238.11,
+   "north": 325.64,
+   "height": 3.01,
+   "yaw": 0.125,
+   "distance": 347.91,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 24.2,
+   "east": 238.11,
+   "north": 325.64,
+   "height": 3.01,
+   "yaw": 0.125,
+   "distance": 347.91,
+   "domain": "town",
+   "grounded": true
+  },
+  {
+   "t": 25.3,
+   "east": 238.11,
+   "north": 325.64,
+   "height": 3.01,
+   "yaw": 0.125,
+   "distance": 347.91,
+   "domain": "town",
+   "grounded": true
+  }
+ ],
+ "sampler": {
+  "draws": 156,
+  "mounted": 6,
+  "backend": "webgpu",
+  "frameMs": {
+   "p50": 16.69999999999891,
+   "p95": 17,
+   "p99": 17.299999999999272,
+   "max": 216.5999999999999
+  },
+  "q2": {
+   "capacity": 4096,
+   "frames": 1565,
+   "droppedFrames": 0,
+   "duplicateFrames": 0,
+   "phases": {
+    "active": 1414,
+    "loading": 151,
+    "hidden": 0,
+    "recovering": 0
+   },
+   "active": {
+    "frames": 1414,
+    "fps": 59.3038715278506,
+    "frameMs": {
+     "count": 1414,
+     "sumMs": 23843.299999999996,
+     "maxMs": 216.5999999999999,
+     "p50": 16.7,
+     "p95": 20,
+     "p99": 20,
+     "approximate": true,
+     "overflow": 0,
+     "over25": 3,
+     "over50": 2,
+     "over100": 1,
+     "bins": [
+      {
+       "upperMs": 8.3,
+       "count": 0
+      },
+      {
+       "upperMs": 12.5,
+       "count": 0
+      },
+      {
+       "upperMs": 16.7,
+       "count": 806
+      },
+      {
+       "upperMs": 20,
+       "count": 605
+      },
+      {
+       "upperMs": 25,
+       "count": 0
+      },
+      {
+       "upperMs": 33.4,
+       "count": 0
+      },
+      {
+       "upperMs": 50,
+       "count": 1
+      },
+      {
+       "upperMs": 100,
+       "count": 1
+      },
+      {
+       "upperMs": 250,
+       "count": 1
+      },
+      {
+       "upperMs": 1000,
+       "count": 0
+      }
+     ]
+    },
+    "cpuUpdateMs": {
+     "count": 1414,
+     "sumMs": 1416.4000000115484,
+     "maxMs": 3.700000001117587,
+     "p50": 8.3,
+     "p95": 8.3,
+     "p99": 8.3,
+     "approximate": true,
+     "overflow": 0,
+     "over25": 0,
+     "over50": 0,
+     "over100": 0,
+     "bins": [
+      {
+       "upperMs": 8.3,
+       "count": 1414
+      },
+      {
+       "upperMs": 12.5,
+       "count": 0
+      },
+      {
+       "upperMs": 16.7,
+       "count": 0
+      },
+      {
+       "upperMs": 20,
+       "count": 0
+      },
+      {
+       "upperMs": 25,
+       "count": 0
+      },
+      {
+       "upperMs": 33.4,
+       "count": 0
+      },
+      {
+       "upperMs": 50,
+       "count": 0
+      },
+      {
+       "upperMs": 100,
+       "count": 0
+      },
+      {
+       "upperMs": 250,
+       "count": 0
+      },
+      {
+       "upperMs": 1000,
+       "count": 0
+      }
+     ]
+    },
+    "cpuRenderMs": {
+     "count": 1414,
+     "sumMs": 2421.600000018254,
+     "maxMs": 31.799999998882413,
+     "p50": 8.3,
+     "p95": 8.3,
+     "p99": 8.3,
+     "approximate": true,
+     "overflow": 0,
+     "over25": 1,
+     "over50": 0,
+     "over100": 0,
+     "bins": [
+      {
+       "upperMs": 8.3,
+       "count": 1412
+      },
+      {
+       "upperMs": 12.5,
+       "count": 1
+      },
+      {
+       "upperMs": 16.7,
+       "count": 0
+      },
+      {
+       "upperMs": 20,
+       "count": 0
+      },
+      {
+       "upperMs": 25,
+       "count": 0
+      },
+      {
+       "upperMs": 33.4,
+       "count": 1
+      },
+      {
+       "upperMs": 50,
+       "count": 0
+      },
+      {
+       "upperMs": 100,
+       "count": 0
+      },
+      {
+       "upperMs": 250,
+       "count": 0
+      },
+      {
+       "upperMs": 1000,
+       "count": 0
+      }
+     ]
+    },
+    "gpuMs": null,
+    "drawsPeak": 179,
+    "trianglesPeak": null,
+    "longFrames": {
+     "over25": 3,
+     "over50": 2,
+     "over100": 1
+    }
+   },
+   "inactive": {
+    "frames": 151,
+    "frameMs": {
+     "count": 151,
+     "sumMs": 2517.900000000003,
+     "maxMs": 17.599999999999454,
+     "p50": 16.7,
+     "p95": 20,
+     "p99": 20,
+     "approximate": true,
+     "overflow": 0,
+     "over25": 0,
+     "over50": 0,
+     "over100": 0,
+     "bins": [
+      {
+       "upperMs": 8.3,
+       "count": 0
+      },
+      {
+       "upperMs": 12.5,
+       "count": 0
+      },
+      {
+       "upperMs": 16.7,
+       "count": 83
+      },
+      {
+       "upperMs": 20,
+       "count": 68
+      },
+      {
+       "upperMs": 25,
+       "count": 0
+      },
+      {
+       "upperMs": 33.4,
+       "count": 0
+      },
+      {
+       "upperMs": 50,
+       "count": 0
+      },
+      {
+       "upperMs": 100,
+       "count": 0
+      },
+      {
+       "upperMs": 250,
+       "count": 0
+      },
+      {
+       "upperMs": 1000,
+       "count": 0
+      }
+     ]
+    }
+   },
+   "gpu": {
+    "matched": 0,
+    "unmatched": 0,
+    "pending": 1565
+   }
+  }
+ },
+ "errors": []
+}

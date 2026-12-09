@@ -111,6 +111,7 @@ try {
           if (process.env.Q2_DRAIN_EACH_STEP === '1') query.set('drainEachStep','1');
           if (process.env.Q2_PREWARM_MOUNT === '1') query.set('prewarmMount','1');
           if (process.env.Q2_GATE_TRANSITION === '1') query.set('gateTransitionDraws','1');
+          if (process.env.Q2_PIPELINE_CACHE_PROBE === '1') query.set('pipelineCacheProbe','1');
           await page.goto(base + 'q2-gpu-harness.html?' + query);
           await page.waitForFunction(() => window.__Q2_HARNESS__, undefined, { timeout: 150000 });
           const envelope = await page.evaluate(() => window.__Q2_HARNESS__);
