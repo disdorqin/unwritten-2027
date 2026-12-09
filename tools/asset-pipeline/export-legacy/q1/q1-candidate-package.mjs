@@ -37,6 +37,7 @@ const files = {
   craterEnvelope: 'public/models/world-v4/legacy/q1/crater/q1-crater.envelope.json',
   craterRegistry: 'public/models/world-v4/legacy/q1/crater/q1-crater.registry.json',
   craterRailGrade: 'assets-source/world-v4/legacy/q1/crater/q1-crater-rail-grade.json',
+  craterRepin: 'assets-source/world-v4/legacy/q1/crater/q1-crater-repin.json',
   rearArtPackage: 'assets-source/world-v4/legacy/q1/rear-art/package.json',
   rearArtNearEnvelope: 'public/models/world-v4/legacy/q1/rear-art/south.envelope.json',
   rearArtFarEnvelope: 'public/models/world-v4/legacy/q1/rear-art/south.far.envelope.json',

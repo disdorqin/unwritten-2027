@@ -1184,6 +1184,12 @@
       "bytes": 3966,
       "encoding": "utf8-lf"
     },
+    "craterRepin": {
+      "path": "assets-source/world-v4/legacy/q1/crater/q1-crater-repin.json",
+      "sha256": "d8d94359fb4247188d6d3ad637b47d843ca166718fd9cc4ccdf8539ed9b88980",
+      "bytes": 5313,
+      "encoding": "utf8-lf"
+    },
     "rearArtPackage": {
       "path": "assets-source/world-v4/legacy/q1/rear-art/package.json",
       "sha256": "164e6f76f17d376dfff2f896cce30721414b58d8d8c21bbf7fd0fef26a2bbec4",
