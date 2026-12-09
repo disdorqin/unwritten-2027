@@ -284,6 +284,11 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 ### 2026-12-09 P0-REAR 前后山固定S同足联合
 - original-joint-seam.test.ts：固定前山R2 78 tile S + 后山104 mesh S各自原域，原铁路/站台/云台/山门/四战区障碍与实际原preparePublicFrontCable、certifyPublicSeam重跑。297前条带+121后重叠脚位均H347，与原rear surveyedSupport逐值同；后域N665拒绝。初始闭门、缺唯一E300/N668支撑回滚闭门、完整认证开中门但侧栏仍闭；原云台survey从324/655到300/662.5、实际控制器同足走到300/668，原enterAt拒绝callback不移位、接受fixture仅切域不传送，后至300/712再返，leaveAt负例/正例同足，原路回324/655/347。1294帧161.564449m无阻无掉落、全过程H347，撤销认证恢复实体栅栏，释放全部S=0。独立原owner+精确S测试，不是D正式Host/GPU/真实缆车搭乘/服务器认证，冻结entryAllowed=false不变。
 
+### 2026-12-09 四线并行 C1 公共 source-grid V/S 实际预算及阻挡语义
+- 按总令从原C工作树快进2f70f2258→联合候选9d11f7787（祖先检查、未跟踪文件与新增路径交集为空、无在飞Codex）；已核主干7bcb16be8/Q1 95756dfaf/Q2 cd984bba8。不另重合历史分支，不写D独占文件。D 819.42m回执34/2 canonical同拒、不是单纯网络回弹，Q1负责合法旁线/局部真实路面提案。
+- 原mountain route的source-grid://无byteLength，启用WorksetBudget会拒绝全部前山；修为共享真实已验pin（同一1403916B binary）精确key，跨town/mountain与LOD只记一次，固定原门栏inline S明确为obstacle-only（编入应用非额外S下载），严格校验chunk/domain/placement/pin并拒用纯障碍满足supportRequired。公共三角障碍同标志，SupportIndex不把其样本当脚点；报告区分解析障碍/可走面且每次staging只计一次。原物理、几何、授权未放宽。
+- 实际固定registry/DomainLoader/SupportIndex（假V decode port）同足双域、LOD2、侧栏原谓词、低1B预算及缺pin拒绝、退场全0；113/113 runtime/walk/mounted-mountain/covered-prewarm，主tsc/diff待最终重跑。编码准入账不等于真实已预读grid CPU堆或显存；GPU/完整Host另由Q2/D复验。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
 
 ### CF1｜云海台山门固定结构（4.0 候选，不开放中央门）

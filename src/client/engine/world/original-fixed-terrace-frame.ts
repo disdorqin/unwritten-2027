@@ -18,7 +18,7 @@ function fixedFrame(id:string,domainId:string,p:Pick<typeof front,'uri'|'bytes'|
     instances:[{instanceId,assetId,chunkId:id,domainId,transform:{position:p.origin as Vec3,rotation:[0,0,0,1],scale:[1,1,1]}}]};
  const surface:SupportSurfaceProvider={id:id+'.source',domainId,chunkId:id,instanceId,
     bounds:{west:bounds.min[0],east:bounds.max[0],south:bounds.min[1],north:bounds.max[1],bottomH:bounds.min[2],topH:bounds.max[2]},
-    sample:()=>null,blocksBody};
+    obstacleOnly:true,sourceResource:'inline',sample:()=>null,blocksBody};
  return {chunk,surface,pin};
 }
 

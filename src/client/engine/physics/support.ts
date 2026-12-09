@@ -26,6 +26,10 @@ export interface SurfaceSample {
 export interface SupportSurfaceProvider {
   /** Continuous source terrain whose authoritative foot is sampled at its centre, not the capsule rim. */
   centreFootOnly?: true;
+  /** Explicit body-only provider: never grants ground or walkable readiness. */
+  obstacleOnly?: true;
+  /** Source-grid providers share the exact encoded pin, or declare compiled inline S. */
+  sourceResource?: Readonly<{uri:string;sha256:string;bytes:number}> | 'inline';
   id: string;
   domainId: string;
   chunkId?: string;
@@ -235,7 +239,7 @@ export function beginTriangleObstacleProvider(def: TriangleSurfaceDefinition) {
   };
   return {step,get remaining(){return def.triangles.length-cursor},finish():SupportSurfaceProvider{
     if(cursor!==def.triangles.length||index.size===0)throw new Error('triangle obstacle index incomplete or empty');
-    return {id:def.id,domainId:def.domainId,roomId:def.roomId,layerId:def.layerId,bounds,sample:()=>null,
+    return {id:def.id,domainId:def.domainId,roomId:def.roomId,layerId:def.layerId,bounds,obstacleOnly:true,sample:()=>null,
       blocksBody(q){
         const lo=q.standH+.025,hi=q.standH+q.bodyHeight-.025;
         if(lo>hi)return false;
@@ -474,7 +478,7 @@ export class SupportIndex {
     let result: number | null | undefined;
     for (const ref of this.surfaceIndex.queryRadius(q.east,q.north,0)) {
       const s=this.surfaceIndex.value(ref.id);
-      if (!s?.walkSupport || s.domainId!==q.domainId || s.roomId || s.layerId ||
+      if (!s?.walkSupport || s.obstacleOnly || s.domainId!==q.domainId || s.roomId || s.layerId ||
         (s.polygon&&!pointInPolygon(q.east,q.north,s.polygon))) continue;
       const h=s.walkSupport(q);
       if(h===undefined)continue;
@@ -510,7 +514,7 @@ export class SupportIndex {
     }
     for (const ref of this.surfaceIndex.queryRadius(q.east, q.north, 0)) {
       const surface = this.surfaceIndex.value(ref.id);
-      if (!surface || (q.rim && surface.centreFootOnly) || (q.domainId && q.domainId !== surface.domainId)
+      if (!surface || surface.obstacleOnly || (q.rim && surface.centreFootOnly) || (q.domainId && q.domainId !== surface.domainId)
         || (q.roomId && q.roomId !== surface.roomId) || (q.layerId && q.layerId !== surface.layerId)
         || (surface.polygon && !pointInPolygon(q.east, q.north, surface.polygon))) continue;
       const sample = surface.sample(q.east, q.north);

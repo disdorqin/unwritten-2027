@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
+import {Entity,type Application} from 'playcanvas';
+import {SupportIndex} from '../../src/client/engine/physics/support';
+import {DomainLoader} from '../../src/client/engine/world/domain-loader';
+import {ChunkStreamPlanner} from '../../src/client/engine/world/streaming';
+import {loadKeyOf,type LoadKey} from '../../src/client/engine/assets/registry';
+import {LEGACY_FRONT_RIDGE_CONNECTOR_SOURCE as pin} from '../../src/client/engine/physics/legacy-front-ridge';
 import {loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing} from '../../src/client/engine/world/mounted-mountain-route';
 test('original natural walking step is shortened only on its proper crossing plane and direction',()=>{
  const from={east:300,north:667.95,height:347},to={east:300.2,north:668.15};
@@ -35,6 +41,40 @@ test('ordinary host combines pinned original V and S; two wire domains share unc
  assert.equal(rearSurface.sample(300,673),null);
  assert.equal(at('town').length,1);assert.deepEqual(at('town'),at('mountain'));
  for(const c of r.registry.chunks.filter(c=>c.chunkId.startsWith('front-r2/'))){assert.equal(c.assets![0].visual.lods.length,3);assert(r.surfaces.has(c.chunkId));for(const l of c.assets![0].visual.lods)assert(r.pins.has(l.uri));}
+});
+
+test('mounted original ridge shared binary is budgeted once across domains and LODs; inline gates are blocker-only',async()=>{
+ const r=await loadMountedMountainRoute({fetchBytes:async u=>Uint8Array.from(await readFile('public'+u.split('?')[0])).buffer});
+ const ids=['town','mountain'].map(domain=>[...r.surfaces.entries()].find(([,s])=>s.domainId===domain&&s.sample(300,650))![0]);
+ const gate='original-front-fixed-frame/side-rails',support=new SupportIndex(),leases=new Map<string,number>();
+ const containers={currentGeneration:0,async load(k:LoadKey){
+   assert(k.verifiedPins?.length);return {key:loadKeyOf(k),instantiate(name:string){return new Entity(name)}};
+ },acquire(k:LoadKey){const id=loadKeyOf(k);leases.set(id,(leases.get(id)??0)+1);return true},
+ release(k:LoadKey){const id=loadKeyOf(k),n=leases.get(id)!;assert(n>0);if(n===1)leases.delete(id);else leases.set(id,n-1);return true},
+ disposeInstance(_entry:unknown,e:Entity){e.destroy()}};
+ const create=(supportBytes:number,surfaces=r.surfaces)=>new DomainLoader({app:{root:new Entity('source-grid-test')} as unknown as Application,
+  support,planner:new ChunkStreamPlanner(),containers:containers as never,assetBaseUrl:'/',sourceGridSurfaces:surfaces,visualDependencies:r.pins,
+  worksetBudget:{visualBytes:16*1024*1024,supportBytes,predictedBytes:16*1024*1024,predictedChunks:8},yieldFrame:async()=>{}});
+ const loader=create(pin.supportBytes);loader.index(r.registry);
+ const town=await loader.mountChunk(ids[0],{requireReady:true});assert.equal(town.state,'mounted');
+ assert.equal(loader.worksetBudgetDiagnostics!.supportBytes,pin.supportBytes);
+ const mountain=await loader.mountChunk(ids[1],{requireReady:true});assert.equal(mountain.state,'mounted');
+ assert.equal(loader.worksetBudgetDiagnostics!.supportBytes,pin.supportBytes);
+ assert.equal((await loader.mountChunk(ids[1],{lod:2,requireReady:true})).state,'mounted');
+ assert.equal(loader.worksetBudgetDiagnostics!.supportBytes,pin.supportBytes);
+ const g=await loader.mountChunk(gate,{requireReady:true});assert.equal(g.state,'mounted');
+ assert.equal(g.runtime.colliders,0);assert.equal(g.runtime.blockers,1);
+ assert(support.bodyBlocked({east:296.2,north:663.25,standH:347,radius:.27,domainId:'mountain'}));
+ assert(!support.bodyBlockingSurfaces({east:300,north:663.25,standH:347,radius:.27,domainId:'mountain'}).length);
+ loader.exitDomain('town');assert.equal(loader.worksetBudgetDiagnostics!.supportBytes,pin.supportBytes);
+ loader.exitDomain('mountain');assert.equal(loader.worksetBudgetDiagnostics!.supportBytes,0);assert.equal(leases.size,0);
+ assert.equal(support.diagnostics.analyticSurfaces,0);
+ const low=create(pin.supportBytes-1);low.index(r.registry);
+ assert.notEqual((await low.mountChunk(ids[0],{requireReady:true})).state,'mounted');assert.equal(low.worksetBudgetDiagnostics!.reservations,0);
+ const malformed=new Map(r.surfaces);malformed.set(ids[0],{...malformed.get(ids[0])!,sourceResource:undefined});
+ const bad=create(pin.supportBytes,malformed);bad.index(r.registry);
+ assert.notEqual((await bad.mountChunk(ids[0],{requireReady:true})).state,'mounted');assert.equal(bad.worksetBudgetDiagnostics!.reservations,0);
+ console.log('C_SOURCE_GRID_BUDGET '+JSON.stringify({sharedBytes:pin.supportBytes,wireDomains:2,lodSwap:true,inlineBlocker:true,exit:loader.worksetBudgetDiagnostics}));
 });
 
 test('a temporary mountain intake failure retries without per-frame requests or duplicate indexing',async()=>{

@@ -163,6 +163,7 @@ interface StagedTier {
   /** Computed once at staging; dynamic blockers keep the same non-walkable topology. */
   walkableColliderCount: number;
   supportSurfaces: SupportSurfaceProvider[];
+  walkableSurfaceCount: number;
   surfaceLeases: Array<() => void>;
   instancing?: InstancingLease;
   pinnedQ2?: PinnedQ2Lease[];
@@ -495,7 +496,7 @@ export class DomainLoader {
     const staged: StagedTier = {
       chunkId, lod, roots: [], entities: [], colliders: slot.mounted?.colliders ?? [],
       walkableColliderCount: slot.mounted?.walkableColliderCount ?? 0,
-      supportSurfaces: slot.mounted?.supportSurfaces ?? [], surfaceLeases: [], loads: [], reservation,
+      supportSurfaces: slot.mounted?.supportSurfaces ?? [], walkableSurfaceCount: slot.mounted?.walkableSurfaceCount ?? 0, surfaceLeases: [], loads: [], reservation,
     };
     try {
       await this.buildTier(slot, staged, controller.signal, generation);
@@ -505,6 +506,8 @@ export class DomainLoader {
         staged.walkableColliderCount=0;
         for(const c of staged.colliders)if(c.walkable)staged.walkableColliderCount++;
       }
+      if(staged.supportSurfaces!==slot.mounted?.supportSurfaces)
+        staged.walkableSurfaceCount=staged.supportSurfaces.filter(s=>!s.obstacleOnly).length;
       if(this.deps.enableStaticInstancing&&!slot.blocked.length)
         staged.instancing=await stageStaticInstancing(this.deps.app,slot.chunk,staged.roots,controller.signal,()=>this.yieldFrame(),this.preferredReplacementMembers);
 
@@ -863,8 +866,8 @@ export class DomainLoader {
       // supportRequired=false. Floors and blockers have independent readiness.
       if(asset.collision.uri.startsWith('source-grid://')){
         const exact=this.deps.sourceGridSurfaces?.get(chunk.chunkId);
-        if(!exact||asset.collision.uri!=='source-grid://'+chunk.chunkId||exact.domainId!==chunk.domainId||exact.instanceId!==inst.instanceId)
-          slot.blocked.push(asset.assetId+': pinned source grid unavailable');
+        if(!exact||asset.collision.uri!=='source-grid://'+chunk.chunkId||exact.chunkId!==chunk.chunkId||exact.domainId!==chunk.domainId||exact.instanceId!==inst.instanceId||!this.validSourceResource(exact)||asset.collision.supportRequired&&exact.obstacleOnly)
+          slot.blocked.push(asset.assetId+': pinned source grid unavailable or not walkable');
         else staged.supportSurfaces.push(exact);
       }else if (!isUnresolvedUri(asset.collision.uri)) {
         try {
@@ -919,9 +922,21 @@ export class DomainLoader {
       if(v){const key={...v,uri:versionedResourceUrl(joinUrl(this.deps.assetBaseUrl,v.uri),v.contentHash)};
         resources.push({kind:'V',key:loadKeyOf(key),bytes:v.byteLength},...this.imageBudgetResources(key));
       }
-      if(!isUnresolvedUri(a.collision.uri))resources.push({kind:'S',key:JSON.stringify([a.assetId,a.revision,a.collision.uri,slot.chunk.sidecarBaseUrl??this.defaultSidecarBaseUrl,a.collision.sha256??null]),bytes:a.collision.byteLength});
+      if(a.collision.uri.startsWith('source-grid://')){
+        const s=this.deps.sourceGridSurfaces?.get(slot.chunk.chunkId);
+        if(!s||!this.validSourceResource(s)){resources.push({kind:'S',key:a.collision.uri,bytes:undefined});continue}
+        const pin=s.sourceResource!;
+        // Inline predicates are part of the application bundle, not an additional
+        // fetched S allocation. A shared verified binary is charged once across
+        // tiles, tiers and wire-domain aliases.
+        if(pin!=='inline')resources.push({kind:'S',key:JSON.stringify(['encoded-source-grid',pin.uri,pin.sha256]),bytes:pin.bytes});
+      }else if(!isUnresolvedUri(a.collision.uri))resources.push({kind:'S',key:JSON.stringify([a.assetId,a.revision,a.collision.uri,slot.chunk.sidecarBaseUrl??this.defaultSidecarBaseUrl,a.collision.sha256??null]),bytes:a.collision.byteLength});
     }
     return resources;
+  }
+  private validSourceResource(s:SupportSurfaceProvider):boolean{
+    const p=s.sourceResource;
+    return p==='inline'?s.obstacleOnly===true&&typeof s.blocksBody==='function':!!p&&/^\/models\/[a-zA-Z0-9_./-]+$/.test(p.uri)&&/^[a-f0-9]{64}$/.test(p.sha256)&&Number.isSafeInteger(p.bytes)&&p.bytes>0;
   }
   private imageBudgetResources(key:LoadKey):WorksetResource[]{
     return (key.verifiedPins??[]).filter(p=>p.uri.endsWith('.png')).map(p=>({kind:'V',key:JSON.stringify(['encoded-image',p.uri,p.sha256]),bytes:p.bytes}));
@@ -1387,8 +1402,8 @@ export class DomainLoader {
       structural: { assets: slot.chunk.assets.length, instances: slot.chunk.instances.length },
       runtime: {
         sceneEntities: m?.roots.length ?? 0,
-        colliders: (m?.walkableColliderCount ?? 0) + (m?.supportSurfaces.length ?? 0),
-        blockers: m ? m.colliders.length - m.walkableColliderCount : 0,
+        colliders: (m?.walkableColliderCount ?? 0) + (m?.walkableSurfaceCount ?? 0),
+        blockers: m ? m.colliders.length - m.walkableColliderCount + m.supportSurfaces.length - m.walkableSurfaceCount : 0,
         lod: m?.lod ?? -1,
       },
       blocked: [...slot.blocked],
