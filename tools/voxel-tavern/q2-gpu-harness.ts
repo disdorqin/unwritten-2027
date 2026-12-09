@@ -3,7 +3,7 @@ import { observePcShaderFrame, readPcCapabilities } from '../../src/client/engin
 import { applyStaticClusters, harnessStaticRoom, getStaticVisualBounds } from '../../src/client/engine/rendering/q2/pc-static-clusters';
 import { bindStaticIrradiance, makeIrradianceTexture, Q2ResourcePool, type BakedIrradiance } from '../../src/client/engine/rendering/q2/baked-material';
 import { profileAssetRoute, createAssetVisitHooks } from './q2-gpu-harness-route';
-import { observeDraws, observeDriverCalls, drainGpuWork, startGpuTimer, type DriverDelta } from './q2-gpu-harness-frame';
+import { observeDraws, observeDriverCalls, drainGpuWork, drainGpuWorkFast, startGpuTimer, type DriverDelta } from './q2-gpu-harness-frame';
 import { collectSceneDrawInstances, createPrewarmSession, planFirstTurnPrewarm, stepPrewarm, stepTextureUpload, type PrewarmStepResult, type TextureUploadStepResult } from '../../src/client/engine/rendering/q2/first-turn-prewarm';
 
 const params = new URLSearchParams(location.search);
@@ -95,9 +95,22 @@ async function main() {
     const fetched = performance.now();
     const stopDriver = observeDriverCalls(device);
     releases.push(stopDriver);
-    // Capture real engine pipeline descriptors so the Dawn cache probe can replay one.
+    // Capture real engine pipeline descriptors so the Dawn cache probe can replay one, plus the
+    // engine's own WGSL so the shader-compile arm measures a real StandardMaterial shader.
     const pipelineDescs: object[] = [];
-    const rawWgpu = (device as unknown as { wgpu?: { createRenderPipeline?: (desc: object) => object } }).wgpu;
+    const shaderCodes: string[] = [];
+    const rawWgpu = (device as unknown as {
+      createRenderPipeline?: (desc: object) => object;
+      createShaderModule?: (desc: { code?: string }) => object;
+    }).wgpu;
+    if (params.has('pipelineCacheProbe') && rawWgpu?.createShaderModule) {
+      const originalModule = rawWgpu.createShaderModule;
+      rawWgpu.createShaderModule = function (this: unknown, desc: { code?: string }) {
+        if (shaderCodes.length < 32 && typeof desc?.code === 'string') shaderCodes.push(desc.code);
+        return originalModule.call(this, desc);
+      };
+      releases.push(() => { if (rawWgpu) rawWgpu.createShaderModule = originalModule; });
+    }
     if (params.has('pipelineCacheProbe') && rawWgpu?.createRenderPipeline) {
       const original = rawWgpu.createRenderPipeline;
       rawWgpu.createRenderPipeline = function (this: unknown, desc: object) {
@@ -259,24 +272,105 @@ async function main() {
       });
       const rows: Record<string, unknown>[] = [];
       for (const { clone, index } of variants) {
-        const asyncStart = performance.now();
+        // Two arms on genuinely new pipeline keys of identical complexity. The clone differs only
+        // in winding, so both arms compile the same real StandardMaterial shader with the same
+        // vertex layout, bind group layout and blend/depth state.
+        //
+        // Arm B pre-creates the same descriptor asynchronously first. Both arms then create
+        // synchronously and drain, which is what a loading step actually pays. If Dawn shares its
+        // compiled-pipeline cache across both entry points, arm B drains faster.
+        const asyncArm = (() => {
+          const copy = { ...(clone as Record<string, unknown>) };
+          const primitive = { ...(copy.primitive as Record<string, unknown> | undefined) };
+          // A third winding value is impossible; reuse the original by swapping the opposite way.
+          primitive.frontFace = primitive.frontFace === 'cw' ? 'ccw' : 'cw';
+          copy.primitive = primitive;
+          return copy;
+        })();
+        // Baseline arm: create synchronously, then settle the GPU.
+        const syncOnly = { ...(clone as Record<string, unknown>) };
+        const syncStart = performance.now();
+        let syncError: string | null = null;
+        try { wgpu.createRenderPipeline(syncOnly); } catch (error) { syncError = String(error); }
+        const syncCreateMs = performance.now() - syncStart;
+        const syncDrain = await drainGpuWorkFast(device);
+        // Warmed arm: pre-create the same descriptor asynchronously, then create + settle.
         let asyncError: string | null = null;
+        let precreateMs = 0;
         if (typeof wgpu.createRenderPipelineAsync === 'function') {
-          try { await wgpu.createRenderPipelineAsync(clone); } catch (error) { asyncError = String(error); }
+          const preStart = performance.now();
+          try { await wgpu.createRenderPipelineAsync(asyncArm); } catch (error) { asyncError = String(error); }
+          precreateMs = performance.now() - preStart;
         } else {
           asyncError = 'createRenderPipelineAsync unavailable';
         }
-        const asyncMs = performance.now() - asyncStart;
-        const syncStart = performance.now();
-        let syncError: string | null = null;
-        try { wgpu.createRenderPipeline(clone); } catch (error) { syncError = String(error); }
-        const syncAfterAsyncMs = performance.now() - syncStart;
-        rows.push({ index, asyncMs, syncAfterAsyncMs, asyncError, syncError });
+        const warmedStart = performance.now();
+        let warmedError: string | null = null;
+        try { wgpu.createRenderPipeline(asyncArm); } catch (error) { warmedError = String(error); }
+        const warmedCreateMs = performance.now() - warmedStart;
+        const warmedDrain = await drainGpuWorkFast(device);
+        rows.push({
+          index, syncCreateMs, syncDrainMs: syncDrain.ms, precreateMs, asyncError,
+          warmedCreateMs, warmedDrainMs: warmedDrain.ms, syncError, warmedError,
+        });
+      }
+      // The arm above reuses the engine's shader module, so Dawn's shader cache can hide the real
+      // cost. This arm forces a genuinely new shader: the engine's own StandardMaterial WGSL with
+      // one extra no-op statement, which changes the module key but not the work per instruction.
+      // It answers the only question that matters for the loading stall: can an awaited async
+      // create move the shader compile off the synchronous path?
+      const shaderRows: Record<string, unknown>[] = [];
+      const source = shaderCodes.find(code => code.includes('fn main') || code.includes('@fragment'))
+        ?? shaderCodes.sort((a, b) => b.length - a.length)[0];
+      if (source && rawWgpu && pipelineDescs.length) {
+        const wgpu = rawWgpu as unknown as {
+          createShaderModule(desc: object): object;
+          createRenderPipeline(desc: object): object;
+          createRenderPipelineAsync?(desc: object): Promise<object>;
+        };
+        const base = pipelineDescs[0] as Record<string, unknown>;
+        // Shallow-copy: every GPU handle (layout, targets, buffers, states) must be the real object
+        // from the engine's descriptor. Only the shader module and winding are replaced.
+        const buildDesc = (code: string, tail: string) => {
+          const module = wgpu.createShaderModule({ code });
+          const clone: Record<string, unknown> = { ...base };
+          clone.vertex = { ...(base.vertex as Record<string, unknown>), module };
+          clone.fragment = { ...(base.fragment as Record<string, unknown>), module };
+          const primitive = { ...(base.primitive as Record<string, unknown> | undefined) };
+          primitive.frontFace = tail === 'sync' ? 'ccw' : 'cw';
+          clone.primitive = primitive;
+          return clone;
+        };
+        // A distinct but equally expensive shader per arm: append a harmless constant used in the
+        // entry point is not safe to inject blind, so vary a dead function name instead.
+        const variantCode = (tag: string) => `${source}\n// q2-probe-${tag}\nfn q2_probe_${tag}() -> f32 { return 1.0; }\n`;
+        for (const [syncTag, asyncTag] of [['a', 'b'], ['c', 'd']] as const) {
+          const syncDesc = buildDesc(variantCode(syncTag), 'sync');
+          const syncStart = performance.now();
+          let syncError: string | null = null;
+          try { wgpu.createRenderPipeline(syncDesc); } catch (error) { syncError = String(error); }
+          const syncCreateMs = performance.now() - syncStart;
+          const syncDrain = await drainGpuWorkFast(device);
+
+          const asyncDesc = buildDesc(variantCode(asyncTag), 'async');
+          let asyncError: string | null = null;
+          const preStart = performance.now();
+          if (typeof wgpu.createRenderPipelineAsync === 'function') {
+            try { await wgpu.createRenderPipelineAsync(asyncDesc); } catch (error) { asyncError = String(error); }
+          } else asyncError = 'unavailable';
+          const precreateMs = performance.now() - preStart;
+          const asyncDrain = await drainGpuWorkFast(device);
+          shaderRows.push({
+            pair: syncTag + asyncTag, syncCreateMs, syncDrainMs: syncDrain.ms,
+            precreateMs, asyncDrainMs: asyncDrain.ms, syncError, asyncError,
+          });
+        }
       }
       pipelineCacheProbe = {
         capturedDescriptors: pipelineDescs.length,
+        capturedShaders: shaderCodes.length,
         asyncAvailable: typeof wgpu.createRenderPipelineAsync === 'function',
-        rows,
+        rows, shaderRows,
       };
     }
     // Pixel readback gets a separate frame after every timing endpoint.

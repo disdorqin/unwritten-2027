@@ -53,6 +53,30 @@ export async function drainGpuWork(device: pc.GraphicsDevice) {
   return { backend: drain.backend, ok: result.status === 'drained', status: result.status, ms: result.waitedMs, drainedMs: result.drainedMs };
 }
 
+/**
+ * Settle the GPU without a frame boundary.
+ *
+ * `drainGpuWork` advances through rAF, so anything shorter than one frame is quantised up to about
+ * 16.7 ms and sub-frame differences cannot be seen. WebGPU's own completion promise resolves
+ * without a frame, so awaiting it directly measures sub-frame cost. WebGL2 has no non-blocking
+ * equivalent, so it falls back to the rAF drain and reports that the result is quantised.
+ */
+export async function drainGpuWorkFast(device: pc.GraphicsDevice) {
+  const raw = device as unknown as {
+    isWebGPU?: boolean;
+    wgpu?: { queue: { onSubmittedWorkDone(): Promise<void> } };
+  };
+  if (!(raw.isWebGPU && raw.wgpu)) return { ...(await drainGpuWork(device)), quantisedToFrame: true };
+  const start = performance.now();
+  let error: string | null = null;
+  try { await raw.wgpu.queue.onSubmittedWorkDone(); } catch (err) { error = String(err); }
+  const ms = performance.now() - start;
+  return {
+    backend: 'webgpu' as const, ok: error === null, status: error ? 'lost' : 'drained',
+    ms, drainedMs: ms, quantisedToFrame: false, error,
+  };
+}
+
 /** WebGL timer readback is asynchronous. Disjoint, unavailable and timed out results stay null. */
 export function startGpuTimer(device: pc.GraphicsDevice) {
   const gl = (device as unknown as {gl?: WebGL2RenderingContext}).gl;
