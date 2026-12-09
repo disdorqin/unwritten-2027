@@ -34,6 +34,7 @@ for(const pollOnly of [false,true])test('actual durable cable board/restore/exit
  const dir=await mkdtemp(join(tmpdir(),'uw-d-cable-'));let car={...start,height:20},boards=0,exits=0;
  const server=await createPresenceServer({host:'127.0.0.1',port:0,anonymousGuest:createAnonymousGuestLedger(dir,{secureCookie:false}),worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',worldDomainEndpoints:[{path:'/presence-mountain',domainId:'mountain'}],clientLedGuestMotion:true,
  mountedGuestMotion:{initialFoot:start,supportsStep:()=>true,supportsAirStep:()=>false},
+ readCableStationScene:(domain,foot)=>domain==='town'&&Math.abs(foot.east-start.east)<2?{line:1,epoch:5,cabins:([0,1] as const).map(cabin=>({cabin,east:car.east+3*cabin,north:car.north,height:car.height}))}:undefined,
  readCableDockOffer:(domain,revision,_foot,ride)=>({domain,revision,action:ride?'exit':'board',line:1,cabin:0,anchor:ride?landing:start}),
  resolveCableRidePose:()=>car,
  resolveCableRideRequest:async r=>{if(r.action==='board'){boards++;assert.equal(r.acceptedFoot.east,start.east);await delay(70);return {kind:'accepted',rideEpochMs:123};}exits++;assert.equal(r.acceptedFoot.height,car.height);return {kind:'accepted',landing};}
@@ -50,6 +51,9 @@ for(const pollOnly of [false,true])test('actual durable cable board/restore/exit
  client.connect();await until(()=>!!info);assert.equal(client.transportKind,pollOnly?'poll':'ws');sample();
  assert.equal((await client.requestCableRide('board',1,0)).kind,'unavailable');assert.equal(boards,0);
  await until(()=>client.cableDockOffer?.action==='board');assert.deepEqual(client.cableDockOffer?.anchor,start);assert.equal(boards,0);
+ await until(()=>client.cableStationScene?.cabins.length===2);
+ assert.deepEqual(client.cableStationScene?.cabins.map(c=>c.east),[start.east,start.east+3]);
+ assert.equal(client.legacyTransportLocked,false);assert(!Boolean(client.cableRideState.ride));
  permit=true;const boarding=client.requestCableRide('board',1,0);assert(client.legacyTransportLocked);assert.equal((await boarding).kind,'accepted');
  await until(()=>client.legacyTransportPresentation?.height===20);const before=uploads;
  for(let i=0;i<4;i++){sample({...start,east:250+i});await delay(150);}assert.equal(uploads,before);
@@ -73,9 +77,43 @@ test('an occupied upper cabin is V only, uses server world ENH once and leaves p
  const foot={east:286,north:686,height:347,yaw:0};
  assert(b.join('summit',3,true,ride,foot));assert.equal(b.cabinView(),undefined);
  const s={rideId:ride.rideId,domainId:'summit',domainRevision:3,version:4,foot,carView:{heading:-1.2,doorOpen:false}};
- assert(b.receiveRuntime(s));assert.deepEqual(b.cabinView(),{rideId:ride.rideId,cabin:1,...foot,...s.carView});assert.equal(b.presentation()?.yaw,0);
+ assert(b.receiveRuntime(s));assert.deepEqual(b.cabinView(),{rideId:ride.rideId,line:2,cabin:1,...foot,...s.carView});assert.equal(b.presentation()?.yaw,0);
  assert(!b.receiveRuntime({...s,carView:{heading:1,doorOpen:true}}));
  assert(b.receiveRuntime({...s,version:5,carView:{heading:1,doorOpen:true}}));assert(b.cabinView()?.doorOpen);
  assert(b.receiveRuntime({...s,version:6,carView:{heading:NaN,doorOpen:true}}));assert.equal(b.cabinView(),undefined);
  assert(b.receiveRuntime({...s,version:7}));b.disconnect();assert.equal(b.cabinView(),undefined);
+});
+
+test('two ordinary guests share empty cars across WS/POLL; old clients get no new packets and nobody gains a ride',{timeout:20000},async()=>{
+ const dir=await mkdtemp(join(tmpdir(),'uw-station-'));let visible=true,step=0,boards=0;
+ const server=await createPresenceServer({host:'127.0.0.1',port:0,anonymousGuest:createAnonymousGuestLedger(dir,{secureCookie:false}),worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',clientLedGuestMotion:true,mountedGuestMotion:{initialFoot:start,supportsStep:()=>true},
+  readCableDockOffer:()=>undefined,resolveCableRideRequest:()=>{boards++;return {kind:'rejected',reason:'closed'};},
+  readCableStationScene:(d,f)=>visible&&d==='town'&&Math.abs(f.east-start.east)<2?{line:1,epoch:4,cabins:([0,1] as const).map(cabin=>({cabin,east:step+cabin+223,north:180,height:12}))}:undefined});
+ const origin='http://127.0.0.1:'+server.address().port;const clients:FormalPresenceClient[]=[],sockets:WebSocket[]=[];
+ const packets:number[][]=[[],[],[]];let ready=0;
+ try{
+  for(const i of [0,1,2]){
+   let cookie='';const c=new FormalPresenceClient({name:'station-'+i,origin,knownDomains:new Set(['town']),visibility:()=> 'visible',...(i!==2?{allowCableRide:()=>false}:{}),
+    fetchImpl:async(input,init)=>{const h=new Headers(init?.headers);if(cookie)h.set('cookie',cookie);const r=await fetch(typeof input==='string'?new URL(input,origin):input,{...init,headers:h});const v=r.headers.get('set-cookie');if(v)cookie=v.split(';')[0]!;return r;},
+    socketFactory:url=>{if(i===1)throw Error('force POLL');const s=new WebSocket(url,{headers:{cookie}});sockets.push(s);s.on('message',(m,b)=>{if(!b&&String(m).includes('"kind":"cable-station-view"'))packets[i].push(Buffer.byteLength(String(m)));});return s as unknown as WebSocketLike;},onSelfJoin:()=>ready++});
+   clients.push(c);c.connect();
+  }
+  await until(()=>ready===3);for(const c of clients){c.sample(true,start.east,start.north,start.height,0);c.update(.6);}
+  await until(()=>clients[0].cableStationScene?.cabins[0].east===223&&clients[1].cableStationScene?.cabins[0].east===223);
+  step=1;await until(()=>clients[0].cableStationScene?.cabins[0].east===224&&clients[1].cableStationScene?.cabins[0].east===224);
+  for(const c of clients){assert(!c.legacyTransportLocked);assert(!c.cableRideState.ride);assert.equal((await c.requestCableRide('board',1,0)).kind,'unavailable');}
+  visible=false;await until(()=>!clients[0].cableStationScene&&!clients[1].cableStationScene);
+  const count=packets[0].length;await delay(800);assert.equal(packets[0].length,count);
+  assert.equal(boards,0);assert.equal(clients[2].cableStationScene,undefined);assert.deepEqual(packets[2],[]);assert.ok(count>=2&&Math.max(...packets[0])<=512);
+  console.log('STATION_VIEW',JSON.stringify({wireBytes:packets[0],unnegotiatedPackets:packets[2].length,boards}));
+ }finally{clients.forEach(c=>c.close());sockets.forEach(s=>s.terminate());await server.close();await rm(dir,{recursive:true,force:true});}
+});
+
+test('observer wire rejects swapped/duplicate cars, wrong domain, mismatched orientation and malformed coordinates',async()=>{
+ const {isCableStationScene}=await import('../../src/shared/cable-ride');
+ const cabins=([0,1] as const).map(cabin=>({cabin,east:301,north:680,height:347,carView:{heading:0,doorOpen:true}}));
+ const scene={line:2,epoch:42,cabins};
+ assert.equal(Boolean(isCableStationScene(scene,'summit')),true);assert.equal(Boolean(isCableStationScene(scene,'town')),false);
+ for(const bad of [{...scene,epoch:-1},{...scene,cabins:[cabins[1],cabins[1]]},{...scene,cabins:[{...cabins[0],height:NaN},cabins[1]]},{...scene,cabins:[{...cabins[0],carView:null},cabins[1]]}])assert(!isCableStationScene(bad,'summit'));
+ assert(!isCableStationScene({...scene,line:1},'town')); // lower original has no moving door
 });

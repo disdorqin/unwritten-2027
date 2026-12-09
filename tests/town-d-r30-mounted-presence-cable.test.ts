@@ -215,14 +215,31 @@ test('certify real mounted two-line services, use canonical clocks and support f
    for(let j=0;j<3;j++)assert.ok(authority.applyEvent(line,{kind:'tighten-cable'}));
    for(let j=0;j<4;j++){assert.ok(authority.applyEvent(line,{kind:'take-weight',index:j}));assert.ok(authority.applyEvent(line,{kind:'hang-weight',index:j}));}
    let success=false,boardingTime=0,ride:Parameters<typeof policy.resolveCableRidePose>[0]|undefined;
+   let sawEmpty=false;
    for(let t=0;t<1800;t++,now+=1000){
     const foot=service.exit(0);if(!foot)continue;
     const local=line===2?toSummitPresencePose(foot):foot;if(!local)continue;
+    const preview=policy.readCableStationScene!(domainId,local);
+    if(preview?.cabins.length===2)sawEmpty=true; // No accepted passenger yet.
     const reply=await policy.resolveCableRideRequest({...base,now,acceptedAt:now,acceptedFoot:{...local,yaw:0},action:'board'});
     if(reply.kind==='accepted'&&'rideEpochMs'in reply){ride={rideId:'1'.repeat(32),line,cabin:0,domain:domainId,domainRevision:1,boardedAt:now,rideEpochMs:reply.rideEpochMs};boardingTime=now;success=true;break;}
    }
+   assert.ok(sawEmpty,'empty car not visible to the station source on line '+line);
    assert.ok(success&&ride,'no real boarding on line '+line);
    const boarded=policy.resolveCableRidePose(ride)!;assert.ok(boarded);
+   const observerFoot=service.exit(0)!;
+   const observerWire=worldFootToPresenceLocal(defaultPresenceWorldDomains.find(d=>d.id===domainId)!,observerFoot)!;
+   const scene=policy.readCableStationScene!(domainId,observerWire);
+   assert.ok(scene,'two-cabin station projection '+line);
+   assert.equal(scene.epoch,ride.rideEpochMs);assert.equal(scene.line,line);
+   for(const c of scene.cabins){
+    const source=service.pose(c.cabin)!;
+    assert.deepEqual({east:c.east,north:c.north,height:c.height},{east:source.east,north:source.north,height:source.height});
+    assert.deepEqual(c.carView,source.carView);
+   }
+   assert.deepEqual(scene.cabins.map(c=>c.cabin),[0,1]);
+   assert.equal(policy.readCableStationScene!('west',observerWire),undefined);
+   assert.equal(policy.readCableStationScene!(domainId,{east:1,north:0,height:0}),undefined);
    if(line===2){assert.equal(boarded.yaw,0);assert.ok(Number.isFinite(boarded.carView?.heading));assert.equal(boarded.carView?.doorOpen,true);}
    else assert.equal(boarded.carView,undefined);
    assert.equal(policy.resolveCableRidePose({...ride,rideEpochMs:ride.rideEpochMs+1}),undefined);

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -44,7 +45,10 @@ export async function verifyV4Package(base, dist, sha, source) {
   return {sha,checks:3+new Set(modules).size+pins.length,scope:'isolated 4.0 entry, built modules, canonical registry and cabin asset bytes; not gameplay or deployment'};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
-  const [base,dist,sha]=process.argv.slice(2),root=fileURLToPath(new URL('../',import.meta.url));
-  const result=await verifyV4Package(base,dist,sha,p=>execFileSync('git',['show',sha+':'+p],{cwd:root}));
+  const root=fileURLToPath(new URL('../',import.meta.url));
+  // In the smoke image compare with its packaged closure. Outside it, use the independent Git tree.
+  const image=process.argv.length===3 && process.argv[2]==='--image';
+  const [base,dist,sha]=image ? ['http://127.0.0.1:'+process.env.PRESENCE_PORT,process.env.PRESENCE_LOCAL_WEB_DIR,process.env.JA02_TAG] : process.argv.slice(2);
+  const result=await verifyV4Package(base,dist,sha,p=>image ? readFileSync(resolve(root,p)) : execFileSync('git',['show',sha+':'+p],{cwd:root}));
   console.log(JSON.stringify(result));
 }

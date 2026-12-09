@@ -151,6 +151,7 @@ type Options = {
   mountedGoalBTransport?:MountedGoalBTransportFactory;
   /** Optional exact D19/D22 mounted source port. Absent in the old world. */
   mountedSpaceMission?:MountedSpaceMissionRuntime;
+  readCableStationScene?:import('./mounted-cable-policy.js').ReadCableStationScene;
   readCableDockOffer?:import('./mounted-cable-policy.js').ReadCableDockOffer;
   resolveCableRidePose?: (ride:CableRideSnapshot)=>MountedRidePose|undefined;
   authorizeMountedCableRepair?: (request:MountedRepairRequest)=>boolean;
@@ -239,6 +240,8 @@ function requestPath(url: string | undefined) {
 }
 
 type Peer = {
+  cableScene?:boolean;
+  stationView?:{next:number;seq:number;last:string;refresh:number};
   cableDockHints?:boolean;
   cableHintNext?:number;
   cableHintSent?:{value:import('../shared/cable-ride.js').CableDockOffer;time:number};
@@ -1030,7 +1033,7 @@ export async function createPresenceServer(options: Options = {}) {
         return;
       }
     }
-    let body: { name?: unknown; cableDockHints?:unknown; state?: unknown; events?: unknown; presenceFrame?:unknown; passportCredential?:unknown; resumeToken?:unknown };
+    let body: { name?: unknown; cableScene?:unknown; cableDockHints?:unknown; state?: unknown; events?: unknown; presenceFrame?:unknown; passportCredential?:unknown; resumeToken?:unknown };
     try { body = JSON.parse(await readBody(req) || '{}') as typeof body; }
     catch {
       if (route.action === 'join') connLog('poll', '-', 'attempt', 'body');
@@ -1053,7 +1056,7 @@ export async function createPresenceServer(options: Options = {}) {
       connLog('poll', '-', 'attempt', 'accepted');
       const peer = createPeer('poll', undefined, route.domainId,req);
       connLog('poll', peer.id, 'session', 'ok');
-      receiveText(peer, Buffer.from(JSON.stringify({ type: 'join', name: body.name, cableDockHints:body.cableDockHints, presenceFrame:body.presenceFrame,
+      receiveText(peer, Buffer.from(JSON.stringify({ type: 'join', name: body.name,cableScene:body.cableScene, cableDockHints:body.cableDockHints, presenceFrame:body.presenceFrame,
         passportCredential:body.passportCredential, resumeToken:body.resumeToken }), 'utf8'));
       if (!peer.name || !peers.has(peer.id)) { reply(400, { error: 'name' }); return; }
       const session = randomBytes(16).toString('hex');
@@ -2038,6 +2041,26 @@ export async function createPresenceServer(options: Options = {}) {
     peer.recordAt=now();
     return true;
   }
+  function publishCableStationScene(peer:Peer){
+    if(!peer.cableScene||!options.readCableStationScene||!peer.guestPrincipal||!peer.record)return;
+    const t=now(),s=peer.stationView??={next:0,seq:0,last:'',refresh:0};
+    if(t<s.next)return;s.next=t+350;
+    const r=peer.record;
+    let scene;
+    if(peer.recordAt!==undefined&&!pendingPresentation(peer))try{scene=options.readCableStationScene(peer.worldDomain,{east:r.east/100,north:r.north/100,height:r.height/100});}catch{/* fail closed */}
+    if(!scene&&!s.last)return;
+    const signature=scene?peer.worldRevision+':'+JSON.stringify(scene):'';
+    if(signature===s.last&&t<s.refresh)return;
+    const wire=JSON.stringify({type:'event',kind:'cable-station-view',domain:peer.worldDomain,revision:peer.worldRevision,seq:++s.seq,state:scene??null});
+    if(Buffer.byteLength(wire)>512)return;
+    if(peer.transport==='poll'){
+      const i=peer.outbox.findIndex(f=>f.t==='text'&&f.d.startsWith('{"type":"event","kind":"cable-station-view",'));
+      if(i>=0){const [old]=peer.outbox.splice(i,1);if(old?.t==='text')peer.outboxBytes-=Buffer.byteLength(old.d);}
+    }
+    if(send(peer,wire)){
+      s.last=signature;s.refresh=t+1300;
+    }
+  }
   function publishCableDockHint(peer:Peer){
     if(!peer.cableDockHints||!options.readCableDockOffer||!peer.guestPrincipal||!peer.record)return;
     const t=now();if(t<(peer.cableHintNext??0))return;peer.cableHintNext=t+350;
@@ -2435,6 +2458,7 @@ export async function createPresenceServer(options: Options = {}) {
     }
     clearTimeout(peer.joinTimer);
     peer.name = name;
+    peer.cableScene=!!options.readCableStationScene&&'cableScene' in message&&message.cableScene===true;
     peer.cableDockHints=!!options.readCableDockOffer&&'cableDockHints' in message&&message.cableDockHints===true;
     peer.candidateMotion=options.candidateMotion===true&&peer.transport==='ws'&&'candidateMotion' in message&&message.candidateMotion===candidateMotionCapability;
     const resumeToken = issueWorldResumeTicket(peer, resumed.ticket);
@@ -2758,7 +2782,7 @@ export async function createPresenceServer(options: Options = {}) {
         options.mountedZodiac.observe(contacts,connected);
       }
     }catch{/* storage failure */}
-    for(const peer of peers.values())if(peer.name){if(refreshMountedRide(peer))publishCableRuntime(peer);publishCableDockHint(peer);refreshUnderground(peer);void publishFlight(peer);try{publishZodiac(peer);}catch{/* storage failure */}}
+    for(const peer of peers.values())if(peer.name){if(refreshMountedRide(peer))publishCableRuntime(peer);publishCableDockHint(peer);publishCableStationScene(peer);refreshUnderground(peer);void publishFlight(peer);try{publishZodiac(peer);}catch{/* storage failure */}}
     const grid = new Map<string, Peer[]>();
     const cellStride = Math.ceil(eastLimit / wireCell) + 1;
     const displayed=new Map<Peer,PresenceRecord>();

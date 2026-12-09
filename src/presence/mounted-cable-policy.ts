@@ -1,4 +1,5 @@
 import {defaultPresenceWorldDomains,validatePresenceWorldDomains,presenceLocalFootToWorld,worldFootToPresenceLocal} from './world-domain-registry.js';
+import {isCableCarView} from '../shared/cable-ride.js';
 import type {CableRideSnapshot,CableRideLanding,CableRideLine,MountedRidePose,CableCarView} from '../shared/cable-ride.js';
 import type {Za36CableRepairEvent} from '../shared/za36-cable-repair.js';
 import type {PresenceCableRideResolver} from './start.js';
@@ -12,6 +13,10 @@ import type {createUndergroundFirstShaftRuntime} from './underground-first-shaft
 type Foot=Readonly<{east:number;north:number;height:number}>;
 type Cabin=0|1;
 export type ReadCableDockOffer=(domain:string,revision:number,accepted:CableRideLanding,ride:CableRideSnapshot|undefined)=>import('../shared/cable-ride.js').CableDockOffer|undefined;
+// Read-only, world-space V from the original service. The front legacy car
+// has no animated door/heading; do not invent those from boarding permission.
+type StationScene=import('../shared/cable-ride.js').CableStationScene;
+export type ReadCableStationScene=(domainId:string,acceptedWireFoot:Foot)=>StationScene|undefined;
 export type MountedLine=Readonly<{
  nearDock?:(p:Foot)=>boolean;
  domain:'town'|'summit'; certified:()=>boolean; epoch:()=>number|undefined;
@@ -33,6 +38,7 @@ export type MountedGuestMotion=Readonly<{
 }>;
 export type MountedCablePolicy=Readonly<{
  readCableDockOffer?:ReadCableDockOffer;
+ readCableStationScene?:ReadCableStationScene;
  resolveCableRideRequest:PresenceCableRideResolver;
  resolveCableRidePose:(ride:CableRideSnapshot)=>MountedRidePose|undefined;
  authorizeMountedCableRepair?:(r:MountedRepairRequest)=>boolean;
@@ -106,7 +112,22 @@ export function createMountedCablePolicy(lines:Readonly<Partial<Record<CableRide
     return {action:'board',line:n,cabin,domain:domainId,revision,anchor:{...world,yaw:0}};
   }
  };
- return {resolveCableRideRequest,resolveCableRidePose,readCableDockOffer};
+ // Observers (including empty-station observers) never call board/exit, read
+ // player records or create rides. Outside the canonical dock AOI no car is queried.
+ const readCableStationScene:ReadCableStationScene=(domainId,acceptedWireFoot)=>{
+  const domain=domains.get(domainId),world=domain&&presenceLocalFootToWorld(domain,acceptedWireFoot);
+  const n=domainId==='town'?1:domainId==='summit'?2:undefined,line=n&&lines[n];
+  if(!world||!domain||!line||!n||line.domain!==domainId||!line.nearDock?.(world)||!line.certified())return;
+  const epoch=line.epoch();if(epoch===undefined||!Number.isSafeInteger(epoch)||epoch<0)return;
+  const cabins:StationScene['cabins'][number][]=[];
+  for(const cabin of [0,1] as const){
+   const p=line.pose(cabin);
+   if(!p||!worldFootToPresenceLocal(domain,p)||(n===2&&!isCableCarView(p.carView)))return;
+   cabins.push({cabin,east:p.east,north:p.north,height:p.height,...(p.carView?{carView:{...p.carView}}:{})});
+  }
+  return {line:n,epoch,cabins};
+ };
+ return {resolveCableRideRequest,resolveCableRidePose,readCableDockOffer,readCableStationScene};
 }
 
 /** Compose policies inside the existing Presence authority; no parallel router or server. */

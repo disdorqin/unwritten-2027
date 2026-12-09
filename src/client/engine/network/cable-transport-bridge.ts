@@ -6,7 +6,7 @@ import {type CableCarView,isCableCarView,isCableRideSnapshot,isCableRideLanding,
 export function createCableTransportBridge(send:(wire:string)=>boolean,recover:()=>void,validFoot:(foot:CableRideLanding)=>boolean,timeoutMs=6000){
   const client=createCableRideClient(m=>{if(!send(JSON.stringify(m)))throw Error('transport unavailable');},timeoutMs);
   let domain='',revision=-1,epoch=0,pending=false,recovery=false;
-  let foot:CableRideLanding|undefined,version=-1,carView:Readonly<CableCarView&CableRideLanding&{rideId:string;cabin:CableRideCabin}>|undefined;
+  let foot:CableRideLanding|undefined,version=-1,carView:Readonly<CableCarView&CableRideLanding&{rideId:string;line:CableRideLine;cabin:CableRideCabin}>|undefined;
   const matches=(r:unknown)=>isCableRideSnapshot(r)&&r.domain===domain&&r.domainRevision===revision;
   function join(d:string,r:number,supported:boolean,ride:unknown,restored?:CableRideLanding){
     epoch++;client.disconnect();domain=d;revision=r;pending=false;version=-1;foot=undefined;carView=undefined;
@@ -43,7 +43,7 @@ export function createCableTransportBridge(send:(wire:string)=>boolean,recover:(
     if(!ride||s.rideId!==ride.rideId||s.domainId!==domain||s.domainRevision!==revision||
        typeof s.version!=='number'||!Number.isSafeInteger(s.version)||s.version<=version||
        !isCableRideLanding(s.foot)||!validFoot(s.foot))return false;
-    version=s.version;foot={...s.foot};carView=ride.line===2&&isCableCarView(s.carView)?Object.freeze({rideId:ride.rideId,cabin:ride.cabin,...foot,...s.carView}):undefined;return true;
+    version=s.version;foot={...s.foot};carView=ride.line===2&&isCableCarView(s.carView)?Object.freeze({rideId:ride.rideId,line:ride.line,cabin:ride.cabin,...foot,...s.carView}):ride.line===1?Object.freeze({rideId:ride.rideId,line:ride.line,cabin:ride.cabin,...foot,heading:0,doorOpen:false}):undefined;return true;
   }
   const locked=()=>pending||recovery||!!client.snapshot();
   return {join,disconnect,request,receiveResult,receiveRuntime,locked,supported:client.supported,

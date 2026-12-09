@@ -43,7 +43,7 @@ import {
 } from '../../../../tools/voxel-tavern/town-blockout/world-domain-transfer-client';
 import { MASCOT_ACTOR_ID } from '../../../../src/presence/protocol';
 import {candidateMotionCapability,candidateFootPrefix,readCandidateFoot,decodeCandidateNear,candidateNearMask} from '../../../presence/candidate-motion-wire';
-import {isCableDockOffer,type CableDockOffer} from '../../../shared/cable-ride';
+import {isCableDockOffer,type CableDockOffer,isCableStationScene,type CableStationScene} from '../../../shared/cable-ride';
 import { createCableTransportBridge } from './cable-transport-bridge';
 import {createTownEnvironmentBridge} from './town-environment-bridge';
 import {createZodiacActivityBridge,type ZodiacIntent} from './zodiac-activity-bridge';
@@ -164,6 +164,9 @@ export class FormalPresenceClient {
   private readonly guestHandshake: ReturnType<typeof createPersistentGuestHandshake>;
   private readonly transfer: ReturnType<typeof createWorldDomainTransferClient>;
   private readonly legacyTransport: ReturnType<typeof createLegacyTransportBridge>;
+  private station?:{value:CableStationScene;domain:string;revision:number;until:number};
+  private stationSeq=-1;
+  get cableStationScene(){const s=this.station;return s&&s.domain===this.domain&&s.revision===this.domainRevision&&s.until>=this.now()?s.value:undefined;}
   private dockHint?:{value:CableDockOffer;until:number};
   get cableDockOffer(){
     const h=this.dockHint;
@@ -435,7 +438,7 @@ export class FormalPresenceClient {
       if (this.socket !== ws) return;
       try {
         ws.send(JSON.stringify({
-          type: 'join', name: this.getName(), ...(this.options.allowCableRide?{cableDockHints:true}:{}),
+          type: 'join', name: this.getName(), ...(this.options.allowCableRide?{cableDockHints:true,cableScene:true}:{}),
           ...(this.options.candidateMotion?{candidateMotion:candidateMotionCapability}:{}),
           ...(this.worldResumeToken ? { resumeToken: this.worldResumeToken } : {}),
         }));
@@ -470,7 +473,7 @@ export class FormalPresenceClient {
     this.spaceMission.disconnect();
     this.legacyTransport.disconnect();
     this.undergroundMotion.disconnect();
-    this.dockHint=undefined;this.cable.disconnect();
+    this.station=undefined;this.stationSeq=-1;this.dockHint=undefined;this.cable.disconnect();
     this.transfer.disconnect();
     if (this.wsTimeout !== undefined) clearTimeout(this.wsTimeout);
     this.wsTimeout = undefined;
@@ -563,6 +566,13 @@ export class FormalPresenceClient {
     if(message.type==='event'&&message.kind==='zodiac-star-runtime'){
       if(this.haveId&&this.guestHandshake.mode()==='persistent'&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined))this.zodiac.receive(message.state);
       return;
+    }
+    if(message.type==='event'&&message.kind==='cable-station-view'){
+      if(this.haveId&&this.guestHandshake.mode()==='persistent'&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined)&&
+         message.domain===this.domain&&message.revision===this.domainRevision&&typeof message.seq==='number'&&Number.isSafeInteger(message.seq)&&message.seq>this.stationSeq){
+        this.stationSeq=message.seq;
+        this.station=isCableStationScene(message.state,this.domain)?{value:message.state,domain:this.domain,revision:this.domainRevision,until:this.now()+2200}:undefined;
+      }return;
     }
     if(message.type==='event'&&message.kind==='cable-dock-offer'){
       if(this.haveId&&this.guestHandshake.mode()==='persistent'&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined)){
@@ -714,7 +724,7 @@ export class FormalPresenceClient {
       return;
     }
     this.protectedTransportDomains = new Set(message.persistentGuest === true && Array.isArray(protectedDomains) ? protectedDomains : []);
-    this.dockHint=undefined;
+    this.station=undefined;this.stationSeq=-1;this.dockHint=undefined;
     if(!this.cable.join(this.domain,this.domainRevision,message.persistentGuest===true&&message.cableRideSupported===true,message.cableRide,this.restoredFoot)){this.recoverAuthority();return;}
     this.haveId = true;
     this.candidateMotion=this.options.candidateMotion===true&&this.receivingFrom==='ws'&&message.candidateMotion===candidateMotionCapability;
@@ -980,7 +990,7 @@ export class FormalPresenceClient {
       const response = await this.fetchImpl(this.presenceOrigin() + POLL_JOIN_URL, {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          name: this.getName(), ...(this.options.allowCableRide?{cableDockHints:true}:{}),
+          name: this.getName(), ...(this.options.allowCableRide?{cableDockHints:true,cableScene:true}:{}),
           ...(this.worldResumeToken ? { resumeToken: this.worldResumeToken } : {}),
         }),
       });

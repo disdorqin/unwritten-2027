@@ -70,3 +70,13 @@ export function isCableDockOffer(v:unknown):v is CableDockOffer {
  return object(v)&&(v.action==='board'||v.action==='exit')&&(v.line===1||v.line===2)&&(v.cabin===0||v.cabin===1)
   &&typeof v.domain==='string'&&Number.isSafeInteger(v.revision)&&isCableRideLanding(v.anchor);
 }
+
+/** Unoccupied/observed cabins. Presentation only, separate from a rider's
+ * identity, movement, offers and boarding checks. All positions are world ENH. */
+export type CableStationScene=Readonly<{line:CableRideLine;epoch:number;cabins:readonly
+ {cabin:CableRideCabin;east:number;north:number;height:number;carView?:CableCarView}[]}>;
+export function isCableStationScene(v:unknown,domain:string):v is CableStationScene{
+ if(!object(v)||!(domain==='town'&&v.line===1||domain==='summit'&&v.line===2)||!Number.isSafeInteger(v.epoch)||(v.epoch as number)<0||!Array.isArray(v.cabins)||v.cabins.length!==2)return false;
+ return v.cabins.every((p,i)=>object(p)&&p.cabin===i&&[p.east,p.north,p.height].every(n=>typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<=5000)&&
+   (v.line===1?p.carView===undefined:isCableCarView(p.carView)));
+}

@@ -40,7 +40,7 @@ import {originalSkyWireFoot} from './network/original-sky-wire-foot';
 import {originalOfficeWireFoot} from './network/original-office-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
 import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
-import {createOccupiedUpperCabin} from './world/occupied-upper-cabin';
+import {createCableSceneVisual} from './world/occupied-upper-cabin';
 import {loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing} from './world/mounted-mountain-route';
 import type {SupportSurfaceProvider} from './physics/support';
 import {prepareQ1FormalActivityIntent} from '../world-v4/legacy/q1/activity-adapter';
@@ -568,7 +568,7 @@ async function main(): Promise<void> {
     function warmMountain(domain:string,p:{east:number;north:number;height:number}){
       if(normalMountain&&!mountainAbort.signal.aborted&&mountainActivation(domain,p))void tryMountainIntake(performance.now());
     }
-    const occupiedCabin=createOccupiedUpperCabin(host.app.root,containers,e=>say(state,'缆车车厢显示未就绪：'+String(e)));
+    const occupiedCabin=createCableSceneVisual(host.app.root,containers,e=>say(state,'缆车车厢显示未就绪：'+String(e)));
     let cabinNight=false,cabinWasVisible=false;
     const hideCabin=()=>{if(document.hidden)occupiedCabin.clear();};
     document.addEventListener('visibilitychange',hideCabin);
@@ -1355,12 +1355,13 @@ async function main(): Promise<void> {
       }
       // The legacy clients interpolate accepted transport snapshots for V
       // only. Local walk simulation and Presence publication keep pose.
-      const cabin=normalMountain&&!document.hidden&&!deviceWasLost&&!recoveringAuthority&&presence.currentDomain==='summit'?presence.occupiedCableCabin:undefined;
-      if(cabin&&(!cabinWasVisible||frame%30===0)){
+      const showCabins=normalMountain&&!document.hidden&&!deviceWasLost&&!recoveringAuthority&&(presence.currentDomain==='summit'||presence.currentDomain==='town');
+      const cabin=showCabins?presence.occupiedCableCabin:undefined,station=showCabins?presence.cableStationScene:undefined;
+      if((cabin||station)&&(!cabinWasVisible||frame%30===0)){
         const env=presence.townEnvironment,phase=env&&env.dawnEpoch!==undefined?townNightWeatherAt(env.epochMs,env.dawnEpoch).phaseName:undefined;
         cabinNight=phase==='nightfall'||phase==='deep-night';
       }
-      cabinWasVisible=!!cabin;occupiedCabin.update(cabin,cabinNight);
+      cabinWasVisible=!!(cabin||station);occupiedCabin.update(cabin,station,cabinNight);
       applyWalkCamera(camera, presence.legacyTransportPresentation ?? pose, 'first');
       // Do not contaminate closed resource diagnostics or another world's look.
       if(frame%6===0){
