@@ -6,6 +6,6 @@ const server=await createServer({configFile:false,root:process.cwd(),logLevel:'e
 let b;try{
  await server.listen();b=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  const page=await b.newPage();await page.goto('http://127.0.0.1:'+server.httpServer.address().port+'/dock-smoke');
- const result=await page.evaluate(async()=>{const {run}=await import('/tests/browser/original-upper-dock-smoke.mjs');return run()});
+ const result=await page.evaluate(async()=>{const {run}=await import('/tests/browser/original-upper-dock-smoke.mjs');const {testCabins}=await import('/tests/browser/original-upper-cabin-smoke.mjs');return {docks:await run(),cabins:await testCabins()}});
  console.log(JSON.stringify(result));
 }finally{await b?.close();await server.close();}

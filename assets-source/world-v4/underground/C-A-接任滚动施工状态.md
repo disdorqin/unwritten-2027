@@ -285,3 +285,7 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 - original-joint-seam.test.ts：固定前山R2 78 tile S + 后山104 mesh S各自原域，原铁路/站台/云台/山门/四战区障碍与实际原preparePublicFrontCable、certifyPublicSeam重跑。297前条带+121后重叠脚位均H347，与原rear surveyedSupport逐值同；后域N665拒绝。初始闭门、缺唯一E300/N668支撑回滚闭门、完整认证开中门但侧栏仍闭；原云台survey从324/655到300/662.5、实际控制器同足走到300/668，原enterAt拒绝callback不移位、接受fixture仅切域不传送，后至300/712再返，leaveAt负例/正例同足，原路回324/655/347。1294帧161.564449m无阻无掉落、全过程H347，撤销认证恢复实体栅栏，释放全部S=0。独立原owner+精确S测试，不是D正式Host/GPU/真实缆车搭乘/服务器认证，冻结entryAllowed=false不变。
 
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
+
+### CF1｜云海台山门固定结构（4.0 候选，不开放中央门）
+- 基于 C `4de841fb`。提取原 `mountRidgeCloudTerrace` 的固定左右栅栏/石柱/横梁；生产绘制与导出使用同一组作者参数。19 件为一个实色网格，228 三角形、22,948 字节；12 个作者明确标注的阻挡沿用原圆形脚位判定，其余装饰不产生额外空气墙或顶面。
+- D 消费 `originalFixedTerraceFrame()` 的 chunk、surface 和 pin；仅 mountain 域随同一 V/S 区块装卸。E296.2、303.8 / N663.25 / H347 侧栏在中央门开闭时始终挡人，E300 的中央门仍由原 C2 与服务端决定。11,970 个身体边界正负例及卸载通过。原接缝 297+121 个脚位、控制器同足往返 161.56 米通过。未据此把主机跨域、A52 西区截图身份或缆车实乘标成通过。
