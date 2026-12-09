@@ -4,27 +4,33 @@ import {writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {rimPublicAccessFootway} from '../../tools/voxel-tavern/town-blockout/town-a-r30-west-landscape';
 test('original west same-foot transfer and return from ordinary entry',async({page})=>{
- test.setTimeout(240000);
+ const floor=process.env.UW4_WEST_FLOOR==='1',downOnly=process.env.UW4_WEST_FLOOR_DOWN==='1';
+ test.setTimeout(floor?245000:240000);
  const evidence:any={legs:[],http:[],errors:[]};
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
+ const save=()=>writeFile(resolve(dir,'d-west-crater-walk.json'),JSON.stringify(evidence,null,2));
  page.on('pageerror',e=>evidence.errors.push(String(e)));
  page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.http.push(r.status()+' '+r.url())});
  const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose,d=s.presence.currentDomain;return {pose:{...p},domain:d,revision:s.presence.domainRevisionValue,id:s.presence.id,status:s.presence.currentStatus,active:s.input.state.active,ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,transitionPrewarm:s.transitionPrewarm,blocked:s.sim.blockedCount,report:s.loader.report().chunks.filter((c:any)=>c.domainId==='west'||c.chunkId==='original-town-west-seam').map((c:any)=>({id:c.chunkId,state:c.state,blocked:c.blocked})),log:s.log,perf:(window as any).__uw4Perf.summary()};});
+ const readMotion=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;return {pose:{...s.sim.pose},domain:s.presence.currentDomain,blocked:s.sim.blockedCount};});
  const angle=(x:number)=>Math.atan2(Math.sin(x),Math.cos(x));
  async function face(yaw:number){
   await page.locator('#app-canvas').click({position:{x:640,y:400}});
   for(let i=0;i<12;i++){
-   const p=(await read())!.pose,d=angle(yaw-p.yaw);if(Math.abs(d)<.004)return;
+   const p=(await readMotion()).pose,d=angle(yaw-p.yaw);if(Math.abs(d)<.004)return;
    const dx=Math.max(-490,Math.min(490,Math.round(-d/.002)));
    await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(640+dx,400,{steps:4});await page.mouse.up();await page.waitForTimeout(65);
   }
  }
- async function walkTo(east:number,north:number,tolerance=.28){
+ async function walkTo(east:number,north:number,tolerance=.28,sprint=false){
   for(let i=0;i<65;i++){
-   const p=(await read())!.pose,d=Math.hypot(east-p.east,north-p.north);if(d<tolerance)return;
+   const p=(await readMotion()).pose,d=Math.hypot(east-p.east,north-p.north);if(d<tolerance)return;
    await face(Math.atan2(east-p.east,north-p.north));
-   await page.keyboard.down('w');await page.waitForTimeout(Math.max(20,Math.min(2600,d/7.5*850)));await page.keyboard.up('w');await page.waitForTimeout(80);
-   const q=await read();evidence.legs.push({target:[east,north],at:q?.pose,domain:q?.domain,blocked:q?.blocked});
+   if(sprint)await page.keyboard.down('Shift');
+   await page.keyboard.down('w');await page.waitForTimeout(Math.max(20,Math.min(2600,d/(sprint?11.3:7.5)*(sprint?950:850))));await page.keyboard.up('w');
+   if(sprint)await page.keyboard.up('Shift');
+   await page.waitForTimeout(sprint?30:80);
+   const q=await readMotion();evidence.legs.push({target:[east,north],at:q?.pose,domain:q?.domain,blocked:q?.blocked});
    if(i>4&&Math.hypot(q!.pose.east-p.east,q!.pose.north-p.north)<.001)throw Error('walk stopped '+JSON.stringify(q?.pose));
   }
   throw Error('route timeout');
@@ -40,7 +46,7 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
   await page.goto('/?name=D-West-Walk',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000}).toBe(true);
   evidence.start=await read();expect(evidence.start.domain).toBe('town');expect(evidence.start.revision).toBe(0);
-  const rim=process.env.UW4_WEST_RIM==='1',seamNorth=rim?159:180;
+  const rim=floor||process.env.UW4_WEST_RIM==='1',seamNorth=rim?159:180;
   const route=await page.evaluate(seamNorth=>{
    const s=(window as any).__uw4Slice,origin=s.sim.pose,goal={east:8,north:seamNorth};
    type P={east:number;north:number;height:number};
@@ -87,6 +93,20 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
     const path=[[-9,159],...rimPublicAccessFootway,[-71.5335,159]] as const;
     for(const [e,n] of path)await walkTo(e,n,.16);
     evidence.rim=await read();expect(evidence.rim.pose.east).toBeLessThan(-71);
+    if(floor){
+      const route=JSON.parse(process.env.UW4_WEST_FLOOR_ROUTE!),points=[...route.points,route.floor];
+      expect(route.points).toHaveLength(105);
+      for(const [i,p] of points.slice(1).entries()){
+        await walkTo(p.east,p.north,.14,true);
+        if(i%8===0){evidence.spiralProgress={index:i+1,pose:(await readMotion()).pose};await save();}
+      }
+      evidence.floor=await read();expect(evidence.floor.pose.height).toBeLessThan(-24.1);
+      expect(Math.hypot(evidence.floor.pose.east-route.floor.east,evidence.floor.pose.north-route.floor.north)).toBeLessThan(.15);
+      expect(evidence.floor.blocked).toBe(evidence.start.blocked);expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
+      await save();if(downOnly)return;
+      for(const p of points.slice(0,-1).reverse())await walkTo(p.east,p.north,.14,true);
+      evidence.rimReturn=await read();expect(evidence.rimReturn.pose.height).toBeGreaterThan(10.5);
+    }
     for(const [e,n] of path.slice(0,-1).reverse())await walkTo(e,n,.16);
     await walkTo(-9,seamNorth,.12);
   }
