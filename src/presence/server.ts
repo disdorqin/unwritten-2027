@@ -2105,6 +2105,17 @@ export async function createPresenceServer(options: Options = {}) {
       acceptedFoot:{east:p.east/100,north:p.north/100,height:p.height/100,yaw:p.yaw*Math.PI*2/65536},line,event,now:wallNow()})===true;}catch{return false;}
   }
 
+  // A cable request can await the mounted resolver. Revalidate the
+  // other original motion owners on both sides of that await, even if
+  // the last accepted pedestrian record itself did not change.
+  function cableConflicts(peer:Peer){
+    if(peer.guestAir||pendingPresentation(peer)||spaceBlocks(peer)||flightBlocks(peer)||goalBBlocked(peer))return true;
+    if(options.anonymousGuest&&options.undergroundRuntime){
+      try{const contact=authenticatedContact(peer);return !contact||options.undergroundRuntime.blocksMotion(contact);}
+      catch{return true;}
+    }
+    return false;
+  }
   async function requestCableRide(peer: Peer, value: unknown) {
     if (!isCableRideRequest(value)) return;
     const {requestId,action,line,cabin}=value,playerId=String(peer.id);
@@ -2124,6 +2135,7 @@ export async function createPresenceServer(options: Options = {}) {
         if(peers.get(peer.id)!==peer)return rejected('disconnected');
         if(!peer.record||peer.recordAt===undefined||time<peer.recordAt||time-peer.recordAt>cableRidePoseMaxAgeMs)return rejected('stale-pose');
         if(action==='board'&&ride)return rejected('already-riding');
+        if(cableConflicts(peer))return rejected('protected-transport');
         if(action==='exit'&&!ride)return rejected('not-riding');
         if(ride&&(ride.line!==line||ride.cabin!==cabin))return rejected('ride-mismatch');
         if(ride&&(ride.domain!==peer.worldDomain||ride.domainRevision!==peer.worldRevision))return rejected('domain-changed');
@@ -2141,6 +2153,7 @@ export async function createPresenceServer(options: Options = {}) {
         if(peer.record!==acceptedRecord||peer.worldDomain!==acceptedDomain||peer.worldRevision!==acceptedRevision||currentRide()!==ride) {
           return rejected('state-changed');
         }
+        if(cableConflicts(peer))return rejected('protected-transport');
         if(decision.kind==='rejected')return rejected(typeof decision.reason==='string'&&decision.reason?decision.reason:'host-rejected');
         if(action==='board'){
           if(!('rideEpochMs'in decision)||!Number.isSafeInteger(decision.rideEpochMs))return rejected('unsafe-ride-state');
