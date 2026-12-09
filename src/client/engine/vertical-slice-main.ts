@@ -845,6 +845,56 @@ async function main(): Promise<void> {
       // index for an offer that already failed original distance/source gates.
       return offer&&certifiedPortalFoot(presence.currentDomain,p)!==undefined?offer:undefined;
     };
+    // Original front-cable repair anchors (B handoff 2026-11-28). The
+    // authoritative stage/impacts come from server cable-line frames, never
+    // from these constants; they only decide proximity.
+    const cableRepairAnchors = {
+      brake: { east: 524.6, north: 326.6 },
+      cableWheel: { east: 483, north: 424.5 },
+      weightTower: { east: 436.8, north: 523.2 },
+      weightFrame: { east: 440.6, north: 517.4 },
+    } as const;
+    function cableRepairStep(): { label: string; event: Record<string, unknown> } | undefined {
+      const p = sim.pose;
+      const at = (a: { east: number; north: number }) => Math.hypot(p.east - a.east, p.north - a.north) < 3.2;
+      const s = presence.getCableLineState(1);
+      if (!s) return undefined;
+      if (s.stage === 'dormant') {
+        return at(cableRepairAnchors.brake) ? { label: 'E · 撞击唤醒缆车', event: { kind: 'wake', impact: 'snowball' } } : undefined;
+      }
+      if (s.stage !== 'one-station') return undefined;
+      const impacts = Number(s.impacts ?? 0), brake = s.brakePulled === true;
+      const aligned = s.cableAligned === true, turns = Number(s.cableTurns ?? 0);
+      const weights = Array.isArray(s.weightMounted) ? s.weightMounted as boolean[] : [];
+      const carried = typeof s.carriedWeight === 'number' ? s.carriedWeight : undefined;
+      if (impacts < 9 && (at(cableRepairAnchors.cableWheel) || at(cableRepairAnchors.brake))) {
+        return { label: `E · 除锈 ${impacts}/9`, event: { kind: 'strike-rust' } };
+      }
+      if (impacts >= 9 && !brake && at(cableRepairAnchors.brake)) {
+        return { label: 'E · 拉下手刹', event: { kind: 'pull-brake' } };
+      }
+      if (brake && !aligned && at(cableRepairAnchors.cableWheel)) {
+        return { label: 'E · 拉紧缆索', event: { kind: 'pry-cable', effort: .125 } };
+      }
+      if (aligned && turns < 3 && at(cableRepairAnchors.cableWheel)) {
+        return { label: `E · 绞紧缆索 ${turns}/3`, event: { kind: 'tighten-cable' } };
+      }
+      if (carried !== undefined && at(cableRepairAnchors.weightFrame)) {
+        return { label: 'E · 挂上配重', event: { kind: 'hang-weight', index: carried } };
+      }
+      if (carried === undefined && at(cableRepairAnchors.weightTower)) {
+        const index = weights.findIndex((mounted) => !mounted);
+        if (index >= 0) return { label: 'E · 取下配重', event: { kind: 'take-weight', index } };
+      }
+      return undefined;
+    }
+    function cableRepairAction() {
+      const step = cableRepairStep();
+      if (!step) return false;
+      if (!presence.sendCableRepair(1, step.event)) { say(state, '缆车修复请求未发送：连接未就绪。'); return false; }
+      say(state, step.label.replace('E · ', '') + '：等待服务端确认。');
+      return true;
+    }
     function eligibleCableDock(){
       const offer=presence.cableDockOffer;
       if(!offer||coverActive||disposed||document.hidden||deviceWasLost||recoveringAuthority||pendingTransferDomain||state.domainWorksets.pending)return;
@@ -858,6 +908,7 @@ async function main(): Promise<void> {
     }
     const triggerInteraction = () => {
       if (coverActive || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
+      if (cableRepairAction()) return true;
       const cable=eligibleCableDock();
       if(cable){
         void presence.requestCableRide(cable.action,cable.line,cable.cabin).then(r=>{
@@ -1401,7 +1452,8 @@ async function main(): Promise<void> {
           presence.currentDomain, portalSourceStillReady) : undefined;
         const arrival=eligibleProtectedArrival(),departure=canInteract?eligibleUndergroundDeparture():undefined;
         const cable=eligibleCableDock();
-        const label = cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? 'E · 确认受理抵达 ' + arrival.targetDomain :
+        const repairStep = cableRepairStep();
+        const label = repairStep ? repairStep.label : cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? 'E · 确认受理抵达 ' + arrival.targetDomain :
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
           portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
         paintInteraction(label,winch?.turns);

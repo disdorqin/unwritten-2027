@@ -182,6 +182,28 @@ export class FormalPresenceClient {
   private readonly environment:ReturnType<typeof createTownEnvironmentBridge>;
   private readonly zodiac:ReturnType<typeof createZodiacActivityBridge>;
   private readonly spaceMission:ReturnType<typeof createSpaceMissionBridge>;
+  // Authoritative cable-line repair frames. The server is the only writer;
+  // this client mirrors the last frame per line for the repair HUD.
+  private readonly cableLines = new Map<1 | 2, {
+    line: 1 | 2; stage: string; version: number; openedAt: number | null; wokeAt: number | null;
+    state: Record<string, unknown>;
+  }>();
+  private serverEpochMs: number | undefined;
+  private joinedAtMonotonic: number | undefined;
+
+  getCableLineState(line: 1 | 2) {
+    const frame = this.cableLines.get(line);
+    return frame ? { line: frame.line, stage: frame.stage, version: frame.version, openedAt: frame.openedAt,
+      wokeAt: frame.wokeAt, ...frame.state } as Record<string, unknown> : undefined;
+  }
+  cableServerNow() {
+    return this.serverEpochMs === undefined ? undefined
+      : this.serverEpochMs + (this.now() - (this.joinedAtMonotonic ?? this.now()));
+  }
+  sendCableRepair(line: 1 | 2, event: Readonly<Record<string, unknown>>) {
+    if (!this.active || this.disposed || !this.socketJoined) return false;
+    return this.sendEvent(JSON.stringify({ type: 'event', kind: 'cable-repair', line, event }));
+  }
 
   private status: PresenceStatus = 'idle';
   private socket: WebSocketLike | undefined;
@@ -529,6 +551,17 @@ export class FormalPresenceClient {
 
   private receiveMessage(message: Record<string, unknown>): void {
     if(this.haveId&&(this.receivingFrom==='ws'?this.socketJoined:!this.socketJoined))this.environment.receive(message);
+    if (message.type === 'cable-line' && (message.line === 1 || message.line === 2)) {
+      const state = message.state && typeof message.state === 'object' ? message.state as Record<string, unknown> : {};
+      this.cableLines.set(message.line, {
+        line: message.line, stage: typeof message.stage === 'string' ? message.stage : 'dormant',
+        version: typeof message.version === 'number' ? message.version : 0,
+        openedAt: typeof message.openedAt === 'number' ? message.openedAt : null,
+        wokeAt: typeof message.wokeAt === 'number' ? message.wokeAt : null,
+        state,
+      });
+      return;
+    }
     if (message.type === 'world-domain-transfer-result') {
       const result = this.transfer.receive(message, reply => {
         const registration = wireDomains.get(reply.domain);
@@ -682,6 +715,10 @@ export class FormalPresenceClient {
 
   private acceptSelfJoin(message: Record<string, unknown>): void {
     const id = message.id as number;
+    if (typeof message.epochMs === 'number') {
+      this.serverEpochMs = message.epochMs;
+      this.joinedAtMonotonic = this.now();
+    }
     const joinedDomain = message.worldDomain ?? (this.guestHandshake.mode() === 'persistent' ? undefined : defaultDomain);
     const registration = typeof joinedDomain === 'string' ? wireDomains.get(joinedDomain) : undefined;
     if (!validDomainId(joinedDomain) || !this.knownDomains.has(joinedDomain) || !registration) {
