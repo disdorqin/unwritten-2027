@@ -2850,8 +2850,15 @@ export async function createPresenceServer(options: Options = {}) {
         visible.push(mascot);
       }
       visible.sort((a, b) => a.id - b.id);
+      // The negotiated ordered WS delta has already published these exact
+      // record versions. Suppress a redundant full frame only when the
+      // complete membership is unchanged AND all versions were sent.
+      // A membership change, unsent/backpressured record, legacy WS or POLL
+      // retains the original full-snapshot replacement semantics.
+      const published=peer.candidateMotion?nearVersions.get(peer):undefined;
       if (visible.length === peer.visible.length &&
-          visible.every((other, i) => other.id === peer.visible[i].id && other.version === peer.visible[i].version)) continue;
+          visible.every((other, i) => other.id === peer.visible[i].id &&
+            (other.version === peer.visible[i].version || published?.get(other.id)===other.version))) continue;
       if (send(peer, writeSnapshot(visible.map(other => other.record!)))) {
         // The returning peer may have cached another pose before it moved beyond interest.
         for (const other of visible) if (other.id !== MASCOT_ACTOR_ID && !peer.visible.some(previous => previous.id === other.id)) {
