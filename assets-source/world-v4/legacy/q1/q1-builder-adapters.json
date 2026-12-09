@@ -345,8 +345,8 @@
       },
       "caller": {
         "path": "tools/voxel-tavern/town-blockout/town-d-r30-cloud-terrace.ts",
-        "sha256LF": "e079f06ae077861f28efb14162ef2b2123bcff6ac7e007edfcecc93f8628447d",
-        "line": 74,
+        "sha256LF": "d3d9dc08842caa8df911aea1b5e6a10fe0a5f9a52cbd47c6d43ec8846ab1610b",
+        "line": 75,
         "needle": "mountStarportAssemblySite("
       },
       "callerScope": "original-host",

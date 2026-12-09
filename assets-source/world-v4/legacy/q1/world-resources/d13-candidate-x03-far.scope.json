@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "selectionId": "q1-world-d13-28cff28ba25efb2d",
+  "scope": "explicit-detached-resource-preparation",
+  "candidateOnly": true,
+  "authority": "none",
+  "entryAllowed": false,
+  "openApertures": false,
+  "family": "d13",
+  "visualTier": "far",
+  "parentAlternatives": [
+    {
+      "children": [
+        "x03-garden-lakeside-ecology-0-0-0",
+        "x03-garden-lakeside-ecology-0-1-0",
+        "x03-garden-lakeside-ecology-0-2-0",
+        "x03-garden-lakeside-ecology-0-3-0",
+        "x03-garden-lakeside-ecology-0-4-0",
+        "x03-garden-lakeside-ecology-0-5-0",
+        "x03-garden-lakeside-ecology-0-6-0",
+        "x03-garden-lakeside-ecology-0-7-0",
+        "x03-garden-lakeside-ecology-1-0-0",
+        "x03-garden-lakeside-ecology-1-1-0",
+        "x03-garden-lakeside-ecology-1-2-0",
+        "x03-garden-lakeside-ecology-1-3-0",
+        "x03-garden-lakeside-ecology-1-4-0",
+        "x03-garden-lakeside-ecology-1-5-0",
+        "x03-garden-lakeside-ecology-1-6-0",
+        "x03-garden-lakeside-ecology-1-7-0",
+        "x03-garden-lakeside-ecology-2-0-0",
+        "x03-garden-lakeside-ecology-2-1-0",
+        "x03-garden-lakeside-ecology-2-2-0",
+        "x03-garden-lakeside-ecology-2-3-0",
+        "x03-garden-lakeside-ecology-2-4-0",
+        "x03-garden-lakeside-ecology-2-5-0",
+        "x03-garden-lakeside-ecology-2-6-0",
+        "x03-garden-lakeside-ecology-2-7-0",
+        "x03-garden-lakeside-ecology-3-0-0",
+        "x03-garden-lakeside-ecology-3-1-0",
+        "x03-garden-lakeside-ecology-3-2-0",
+        "x03-garden-lakeside-ecology-3-3-0",
+        "x03-garden-lakeside-ecology-3-4-0",
+        "x03-garden-lakeside-ecology-3-5-0",
+        "x03-garden-lakeside-ecology-3-6-0",
+        "x03-garden-lakeside-ecology-3-7-0",
+        "x03-garden-lakeside-ecology-4-0-0",
+        "x03-garden-lakeside-ecology-4-1-0",
+        "x03-garden-lakeside-ecology-4-2-0",
+        "x03-garden-lakeside-ecology-4-3-0",
+        "x03-garden-lakeside-ecology-4-4-0",
+        "x03-garden-lakeside-ecology-4-5-0",
+        "x03-garden-lakeside-ecology-4-6-0",
+        "x03-garden-lakeside-ecology-4-7-0",
+        "x03-garden-lakeside-ecology-5-0-0",
+        "x03-garden-lakeside-ecology-5-1-0",
+        "x03-garden-lakeside-ecology-5-2-0",
+        "x03-garden-lakeside-ecology-5-3-0",
+        "x03-garden-lakeside-ecology-5-4-0",
+        "x03-garden-lakeside-ecology-5-5-0",
+        "x03-garden-lakeside-ecology-5-6-0",
+        "x03-garden-lakeside-ecology-5-7-0",
+        "x03-garden-lakeside-ecology-6-0-0",
+        "x03-garden-lakeside-ecology-6-1-0",
+        "x03-garden-lakeside-ecology-6-2-0",
+        "x03-garden-lakeside-ecology-6-3-0",
+        "x03-garden-lakeside-ecology-6-4-0",
+        "x03-garden-lakeside-ecology-6-5-0",
+        "x03-garden-lakeside-ecology-6-6-0",
+        "x03-garden-lakeside-ecology-6-7-0",
+        "x03-garden-lakeside-ecology-7-0-0",
+        "x03-garden-lakeside-ecology-7-1-0",
+        "x03-garden-lakeside-ecology-7-2-0",
+        "x03-garden-lakeside-ecology-7-3-0",
+        "x03-garden-lakeside-ecology-7-4-0",
+        "x03-garden-lakeside-ecology-7-5-0",
+        "x03-garden-lakeside-ecology-7-6-0",
+        "x03-garden-lakeside-ecology-7-7-0"
+      ],
+      "collision": false,
+      "heightGridSha256": "b48d1e81a098adf4d1ac73738c2007a3fc55ec300ce7405db046b44b085764be",
+      "hideOnlyWhenChildrenReady": true,
+      "parent": "x03-parent-r3-0-0-0",
+      "sourceCoverage": [
+        "x03-garden-lakeside-ecology-0-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-0-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-0-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-0-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-0-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-0-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-0-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-0-7-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-1-7-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-2-7-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-3-7-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-4-7-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-5-7-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-6-7-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-0-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-1-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-2-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-3-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-4-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-5-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-6-0.chunk.json",
+        "x03-garden-lakeside-ecology-7-7-0.chunk.json"
+      ]
+    }
+  ],
+  "chunkIds": [
+    "x03-parent-r3-0-0-0"
+  ],
+  "domains": [
+    "candidate-x03"
+  ],
+  "counts": {
+    "chunks": 1,
+    "instances": 1,
+    "assets": 1,
+    "resources": 2
+  },
+  "resources": [
+    {
+      "uri": "/models/world-v4/alien/x03-parent-r3/whole-parent.glb",
+      "path": "public/models/world-v4/alien/x03-parent-r3/whole-parent.glb",
+      "kind": "V",
+      "sha256": "0c2e4e13b2975fa78070201bcbea1c9db30a9fa39e7e421770fb2fd5ed94f075",
+      "bytes": 68024,
+      "encoding": "binary"
+    },
+    {
+      "uri": "assets-source/world-v4/review-d6-pre/collision-v2/uw.alien.x03-parent-r3.whole-parent.json",
+      "path": "assets-source/world-v4/review-d6-pre/collision-v2/uw.alien.x03-parent-r3.whole-parent.json",
+      "kind": "S",
+      "sha256": "a1860bc9a3f3ff12cdf38f780b285839a2af8f31c42d713d4078577559b41511",
+      "bytes": 274,
+      "encoding": "utf8-raw",
+      "frozenSourcePin": {
+        "sha256": "b207a6da3b75e636e925c6ced393f0e5c9674a9be930623b6a0ee7cb53463bc0",
+        "bytes": 263,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    }
+  ],
+  "semanticSources": [
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-base.json",
+      "sha256LF": "dc73ed6fd7b8d15889e8bc48ee848d32d22e66353124d39e5e3ac5786438f932"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-delta.json",
+      "sha256LF": "61a993f76049632590c922a4b3ca9c27bc0ba476f9e46b7b937e3b7571a216ef"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-base.json",
+      "sha256LF": "0b7ce229881eb44cb679d2a40265e8c1dd47ee9aa8e943073869532ee70de90c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/activities-candidate.json",
+      "sha256LF": "b50dcaf739fe0a1310fa07b8920b91a05c4bbbb99b998cf7659405e06a95ae9c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-groups.json",
+      "sha256LF": "be445b9e83d5e91fbb8097bd8fceda054b62c3215e1bef6f34515fd4d37704d9"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-portals.json",
+      "sha256LF": "956cc99a46f17e280f8b94f43232449cc9baf4758a947144de64db549100104f"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-landings.json",
+      "sha256LF": "5dced843bd99a3b55f003d5579f01b09705a169bca917bef633e4b0ee104f5b8"
+    }
+  ],
+  "assetLicenses": {
+    "uw.alien.x03-parent-r3.whole-parent": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "x03-parent-r3"
+    }
+  },
+  "licenseNotices": [
+    {
+      "path": "assets-source/world-v4/sky/academy-full-v1/LICENSE-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/magic-school-v1/LICENSE-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-houses-MIT.txt",
+      "sha256LF": "3e9686e2938db822191dafbb6ee6be8c73e1eabfbe8dce06b286ce6a5aaf049c"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-parts-MIT.txt",
+      "sha256LF": "6c75f0d96dd7e5d4856d57385e41141412346908acd1d5877ff176f04483a35c"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/town-MIT.txt",
+      "sha256LF": "fd6b950ba911434aa021ac489ca45b066226be1768acdfa06879ffc4587fa123"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/vki-CC0.txt",
+      "sha256LF": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "assets-source/world-v4/space/tls-v1/LICENSE-MIT.txt",
+      "sha256LF": "1607e9149a254c619d0ceb4119ed9346e13048c28c1d437d80ff2837e40159da"
+    },
+    {
+      "path": "assets-source/world-v4/space/tls-v1/NOTICE.md",
+      "sha256LF": "daa81f4ce1cca2d789e0d4f5529dbf28c46491a6f935a6384eaeec32d5be82fa"
+    },
+    {
+      "path": "assets-source/world-v4/space/usstremor-v1/LICENSE.txt",
+      "sha256LF": "5882a3d7e941161fb6374ad549a55cd4815739dae1b5c94046c361732bf40c5d"
+    },
+    {
+      "path": "assets-source/world-v4/space/usstremor-v1/NOTICE.md",
+      "sha256LF": "c41c29467b9083a1fa1850c96ebceb35aab8df140e6359dfa0d987ea5b97e905"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/LICENSE",
+      "sha256LF": "dc0b155a805cda7d325b3a5d26d02aa0149f01badafe59e3ac08443e45ce5bfb"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/NOTICE",
+      "sha256LF": "7873ea45c9ca7798dabee25d344d08cb464a177dc3c7974aa3aafc5990d70016"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/UPSTREAM.json",
+      "sha256LF": "39a348a6d518f8b032bda7cb7a261eebd7cfd60411fedea90d7a09c22956b816"
+    }
+  ],
+  "dynamic": [],
+  "rooms": [],
+  "portals": [],
+  "stationRooms": {},
+  "stationPortals": [],
+  "entryReturnSources": [
+    {
+      "path": "assets-source/world-v4/review-d6-pre/r6-first-piece-admission.json",
+      "sha256LF": "499e488ee775f0c3d11942dc58d9137c54866baff96106a658840da66205e3fa"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/r6-old-return-receipt.json",
+      "sha256LF": "2de5bcf1180ea1760bb6daccc952d9a68dcf9382353dc8b4a0da8052682d2a08"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-interceptor.json",
+      "sha256LF": "b138c79f1022cb859cf0456f1111a9446ad47f7047d004c53bee73d7c70a19af"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-escort.json",
+      "sha256LF": "909feda8d253e200c65c46e4e2f492b7939e16237b543b4101c8cba72d42f44c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-expedition.json",
+      "sha256LF": "3e1373b87be9cb5988d4396495d9cfb3567c13ebf360dddd103f21f90f50a8f6"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-transport-engineering.json",
+      "sha256LF": "916bfaa89fdfa434f7c1ee6d404fa2c39a37dde403049dc8b09b798cfd1fe175"
+    }
+  ],
+  "remaining": [
+    "C exact S/provider acceptance for this explicit scope",
+    "D actual source lease, legal entry/return and authoritative dynamic state",
+    "same-host real traversal and retirement"
+  ],
+  "registryPath": "assets-source/world-v4/legacy/q1/world-resources/d13-candidate-x03-far.registry.json",
+  "registrySha256LF": "d4703a839c09368bc77a4d63a644f432187f57c78da1eace6610417712907659",
+  "visualDependencies": [
+    [
+      "/models/world-v4/alien/x03-parent-r3/whole-parent.glb",
+      [
+        {
+          "uri": "/models/world-v4/alien/x03-parent-r3/whole-parent.glb",
+          "sha256": "0c2e4e13b2975fa78070201bcbea1c9db30a9fa39e7e421770fb2fd5ed94f075",
+          "bytes": 68024
+        }
+      ]
+    ]
+  ]
+}

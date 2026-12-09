@@ -1,0 +1,3940 @@
+{
+  "schemaVersion": 1,
+  "selectionId": "q1-world-d13-2d7159835deba5ed",
+  "scope": "explicit-detached-resource-preparation",
+  "candidateOnly": true,
+  "authority": "none",
+  "entryAllowed": false,
+  "openApertures": false,
+  "family": "d13",
+  "visualTier": null,
+  "parentAlternatives": [],
+  "chunkIds": [
+    "weiyang-tremor-r2--1--1--1",
+    "weiyang-tremor-r2--1--1--2",
+    "weiyang-tremor-r2--1--1-0",
+    "weiyang-tremor-r2--1--1-1",
+    "weiyang-tremor-r2--1--1-2",
+    "weiyang-tremor-r2--1--2--1",
+    "weiyang-tremor-r2--1--2--2",
+    "weiyang-tremor-r2--1--2-0",
+    "weiyang-tremor-r2--1--2-1",
+    "weiyang-tremor-r2--1--2-2",
+    "weiyang-tremor-r2--1--3-0",
+    "weiyang-tremor-r2--1--3-1",
+    "weiyang-tremor-r2--1--3-2",
+    "weiyang-tremor-r2--1-0--1",
+    "weiyang-tremor-r2--1-0-0",
+    "weiyang-tremor-r2--1-0-1",
+    "weiyang-tremor-r2--1-0-2",
+    "weiyang-tremor-r2--1-1--1",
+    "weiyang-tremor-r2--1-1--2",
+    "weiyang-tremor-r2--1-1-0",
+    "weiyang-tremor-r2--1-1-1",
+    "weiyang-tremor-r2-0--1--1",
+    "weiyang-tremor-r2-0--1--2",
+    "weiyang-tremor-r2-0--1-0",
+    "weiyang-tremor-r2-0--1-1",
+    "weiyang-tremor-r2-0--2--1",
+    "weiyang-tremor-r2-0--2--2",
+    "weiyang-tremor-r2-0--2-0",
+    "weiyang-tremor-r2-0--2-1",
+    "weiyang-tremor-r2-0--2-2",
+    "weiyang-tremor-r2-0--3-2",
+    "weiyang-tremor-r2-0--3-3",
+    "weiyang-tremor-r2-0-0--1",
+    "weiyang-tremor-r2-0-0--2",
+    "weiyang-tremor-r2-0-0-0",
+    "weiyang-tremor-r2-0-1-0",
+    "weiyang-tremor-r2-1--1--1",
+    "weiyang-tremor-r2-1--1-0",
+    "weiyang-tremor-r2-1-0--1",
+    "weiyang-tremor-r2-1-0-0"
+  ],
+  "domains": [
+    "candidate-weiyang-tremor"
+  ],
+  "counts": {
+    "chunks": 40,
+    "instances": 66,
+    "assets": 66,
+    "resources": 138
+  },
+  "resources": [
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--1--1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1--1--1.glb",
+      "kind": "V",
+      "sha256": "38a60e4d346187cd93c485e16aa99e66c78ab048388a96e9842c3e3b36dd5c99",
+      "bytes": 1504768,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--1--2.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1--1--2.glb",
+      "kind": "V",
+      "sha256": "7e50538c39d1ab54b247a427baf9e6c43a6484cc9497da604ae3affa1833207b",
+      "bytes": 22340,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--1-0.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1--1-0.glb",
+      "kind": "V",
+      "sha256": "3f9926c90b655cc8c427f6c91af33800697866def67168aeb5f80c3b5ca28532",
+      "bytes": 954392,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--1-1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1--1-1.glb",
+      "kind": "V",
+      "sha256": "fb5653d774581371fd11b868e30396e41f81bbd15b27a4818a0dd085e456a2e4",
+      "bytes": 11940,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--1-2.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1--1-2.glb",
+      "kind": "V",
+      "sha256": "8bec47846e44e525a6bc490d61348b76798471bd6aab156bd998f53c3d442f4a",
+      "bytes": 1856,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--2--1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1--2--1.glb",
+      "kind": "V",
+      "sha256": "56195aca07381f4e577fa4f6d86c00bfb1a478f7173a5dd530190c1be1de2e63",
+      "bytes": 1284616,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--2--2.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1--2--2.glb",
+      "kind": "V",
+      "sha256": "293aa69d212ddf8435d1b1a3bf94b9b3e7d124a830f5d8c64e994989c775162e",
+      "bytes": 8020,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--2-0.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1--2-0.glb",
+      "kind": "V",
+      "sha256": "e4a4e5bb1540fc36481cdce48f2793d7226569048dca68644a2a0949534e5361",
+      "bytes": 1708020,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--2-1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1--2-1.glb",
+      "kind": "V",
+      "sha256": "8ac84e231572914cfd623767b35ff9e378ca9ac2c6428c78a967374b883330b3",
+      "bytes": 130696,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--2-2.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1--2-2.glb",
+      "kind": "V",
+      "sha256": "6864e6c5b348a1ba17e19a82df466d9b789fcdf8839bb7bfbe03f99f06db8389",
+      "bytes": 18472,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--3-0.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1--3-0.glb",
+      "kind": "V",
+      "sha256": "cdf82eadc79055d18bb92a5b9cf4e6a382282ab78d89177a2e908925dca7c610",
+      "bytes": 18424,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--3-1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1--3-1.glb",
+      "kind": "V",
+      "sha256": "f0a74fccd88e970ca250c2b08f8f3190fee03bf24de9ccfa84caba4429b4497c",
+      "bytes": 13152,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1--3-2.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1--3-2.glb",
+      "kind": "V",
+      "sha256": "b10c8884f7dc1e6252351ad3b72887ca248f5128226cfc167ce2516bae22d6ce",
+      "bytes": 13296,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-0--1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1-0--1.glb",
+      "kind": "V",
+      "sha256": "b313062146cc403e76292a716609ff63f8f745450fca40fbb4332e7b05863b06",
+      "bytes": 22000,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-0-0.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1-0-0.glb",
+      "kind": "V",
+      "sha256": "e4dccb735553267beffbdca454a9edded7d1e9331ba60fc8b27b7fa220682545",
+      "bytes": 364872,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-0-1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1-0-1.glb",
+      "kind": "V",
+      "sha256": "3cd156792f6a836f46dff95f3deb60262835413c15ebdba71a62e66c47e2076b",
+      "bytes": 14836,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-0-2.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1-0-2.glb",
+      "kind": "V",
+      "sha256": "d1590685798fa205cdddeb1c151582d5ba735fab23cac3b898c7d8562c3108da",
+      "bytes": 16592,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-1--1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1-1--1.glb",
+      "kind": "V",
+      "sha256": "ca23478fa3839f7ae77b4566107a258df42439311419357794cfb040e8d31baf",
+      "bytes": 48192,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-1--2.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1-1--2.glb",
+      "kind": "V",
+      "sha256": "894f2bb9dcaa96862f4b924788ce7af80efab06d8e203924dda75036c0928620",
+      "bytes": 11972,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-1-0.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1-1-0.glb",
+      "kind": "V",
+      "sha256": "c493a956819ed2e22c7efdbc49126c4de0295721c9f577f44600f867e81f7fbb",
+      "bytes": 13152,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell--1-1-1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell--1-1-1.glb",
+      "kind": "V",
+      "sha256": "129f649bb201194c0a197d04c49a68f09f7e3da38b81126fb28dcb73c4c8a5eb",
+      "bytes": 43140,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--1--1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-0--1--1.glb",
+      "kind": "V",
+      "sha256": "f126a620e2991e39a931f4ea5d4311d702a4b981b1804e1ec42359a457a2bd65",
+      "bytes": 4755576,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--1--2.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-0--1--2.glb",
+      "kind": "V",
+      "sha256": "4d7d56a0d12f9309360891492f748f4e7d67103f201bef98f414db68321691ca",
+      "bytes": 34028,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--1-0.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-0--1-0.glb",
+      "kind": "V",
+      "sha256": "7802f29b3dd76e90d7bf29f89cc54b7b7d630299dd62f46615eb30a9418893ae",
+      "bytes": 2711488,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--1-1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-0--1-1.glb",
+      "kind": "V",
+      "sha256": "7604c41d6bf38b0acc005418d47f0e2c336309cf7d85a8958687cfddd5b6e17d",
+      "bytes": 14588,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--2--1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-0--2--1.glb",
+      "kind": "V",
+      "sha256": "86d1f9d492c7ebc493298db45f28ffa75a3e538ba824fc6d9973c0e4bb1ed2f8",
+      "bytes": 761320,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--2--2.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-0--2--2.glb",
+      "kind": "V",
+      "sha256": "ccef12036d15dc13ecdbc7d887a9f4a162a004b2005763763e6455a59de53557",
+      "bytes": 1784,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--2-0.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-0--2-0.glb",
+      "kind": "V",
+      "sha256": "3c66764a1288ad306088e6fffd116f92f0b3135a588dc4938998872fe1b351ee",
+      "bytes": 1050444,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--2-1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-0--2-1.glb",
+      "kind": "V",
+      "sha256": "1b73cabb9756cb5161e03db6351a8ca98897515a65e375a8da51e463dcb73333",
+      "bytes": 21024,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--2-2.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-0--2-2.glb",
+      "kind": "V",
+      "sha256": "22e938bc3c8e75fd851906e70daee485fbbd0afc328ee4d9e4cbe8729b4aebd7",
+      "bytes": 34092,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--3-2.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-0--3-2.glb",
+      "kind": "V",
+      "sha256": "e554ab28d8eddb9f07633de7981360987e0804c1da9b3518993e2e355455c2e8",
+      "bytes": 41848,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0--3-3.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-0--3-3.glb",
+      "kind": "V",
+      "sha256": "9a2c4bb9f39c0388ab059289060441f23170132ab102eec6b8e4076fd2d6e89c",
+      "bytes": 9408,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0-0--1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-0-0--1.glb",
+      "kind": "V",
+      "sha256": "01fad118a6f1fc88d3f2c3487ef97f835aec3a42801906a1d081c91847f72961",
+      "bytes": 338388,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0-0--2.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-0-0--2.glb",
+      "kind": "V",
+      "sha256": "c2ca7a479e81622f85f705f923212eeaca9bb036eb8a17b8b83312afbc4e066c",
+      "bytes": 14376,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0-0-0.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-0-0-0.glb",
+      "kind": "V",
+      "sha256": "1c9efe6ed61f72fe69eeb91976fb7551333b60ad5bece4765023fed3152a522c",
+      "bytes": 1747020,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-0-1-0.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-0-1-0.glb",
+      "kind": "V",
+      "sha256": "e430b0041a7c74aba798c70784052a7348f94ebc475698f0d8623b7bfaa0ac86",
+      "bytes": 17144,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-1--1--1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-1--1--1.glb",
+      "kind": "V",
+      "sha256": "f0afcd81ad407d95da74ab378041b958a9508f8486b042695c33dd9c7ceef484",
+      "bytes": 1189300,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-1--1-0.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-1--1-0.glb",
+      "kind": "V",
+      "sha256": "63c0a0c5b645917967e4c4bc5f403686b0b8a6062a9d9dfdb7ba7cd866735e2a",
+      "bytes": 757304,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-1-0--1.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-1-0--1.glb",
+      "kind": "V",
+      "sha256": "fb8b73417901026c6fe6cb1e5c2e0144181036f252b48f1e0229e6f480fe2b17",
+      "bytes": 261496,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/cell-1-0-0.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/cell-1-0-0.glb",
+      "kind": "V",
+      "sha256": "9160d915c0830502653c5b5b251a87839b613239524ec51a6abe5900975bc5d5",
+      "bytes": 1441564,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/dock-plates-v1/lower.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/dock-plates-v1/lower.glb",
+      "kind": "V",
+      "sha256": "7aeba5ff88f272b3220c81b8ce4b9817ee02334038f091e04b0991570806a4de",
+      "bytes": 1216,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/dock-plates-v1/upper.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/dock-plates-v1/upper.glb",
+      "kind": "V",
+      "sha256": "af37f3eadec1cd49c615123e9d3ba3ad11811990d44b0d6f2df2976e7d804a17",
+      "bytes": 1216,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-01.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-01.glb",
+      "kind": "V",
+      "sha256": "5b41d418f9929169eae465287a469dc11784cd198398dd88a81b53067d8ba768",
+      "bytes": 3376,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-02.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-02.glb",
+      "kind": "V",
+      "sha256": "3f1e2be856d2a441224096f1fd3a49775cce98f839e2833ebc0fd8fc3cc1bf1b",
+      "bytes": 3380,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-03.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-03.glb",
+      "kind": "V",
+      "sha256": "038ff8121edcd57656f9afd0943100a7bd3e35a2a8dd2b36917d441995b9d0b9",
+      "bytes": 3392,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-04.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-04.glb",
+      "kind": "V",
+      "sha256": "9bc8833e66874f66ad0260dc73e26ad081ff37fb9b51d8f001ceb223f151d2ba",
+      "bytes": 3388,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-05.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-05.glb",
+      "kind": "V",
+      "sha256": "8d3e1bc19424b3634761910461c47f7e272daa3d2fb1f5ea770a584030016a0a",
+      "bytes": 441036,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-06.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-06.glb",
+      "kind": "V",
+      "sha256": "629d5d25ce65b8ec5b8423714b443482988fca0286d1277508749ba03f2b761d",
+      "bytes": 4012,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-07.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-07.glb",
+      "kind": "V",
+      "sha256": "5c01087c459f8d9d719632b13d7a768324d9b1a56b9506f587c0f5f2d6ea3067",
+      "bytes": 3900,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-10.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-10.glb",
+      "kind": "V",
+      "sha256": "3bb0968c4eb9f751f7485019a1aeab3a573cca177c78590ec916ca7a9ed3bd6f",
+      "bytes": 3392,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-11.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-11.glb",
+      "kind": "V",
+      "sha256": "be991e5156a7b792f95151176c850206fa72f509498cb3be62eb7ad50e119a2f",
+      "bytes": 3396,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-12.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-12.glb",
+      "kind": "V",
+      "sha256": "67b4cefdd28cac732664216840fc0c945f257fc345370935db2883badd3083c2",
+      "bytes": 3388,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-13.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-13.glb",
+      "kind": "V",
+      "sha256": "e202c079514df4065fc21a90573529017c91e4c18737838e8a81faa20aca7a3b",
+      "bytes": 3400,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-14.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-14.glb",
+      "kind": "V",
+      "sha256": "5fe3fd40926b827ddc2d8b065a5611e834db5f98149d9ae3ffa14d7ffd0aa00c",
+      "bytes": 3368,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-15.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-15.glb",
+      "kind": "V",
+      "sha256": "8b4574baf433a58ef06208357fc4adf23e1d04d53cdcceac1cd60f3f678f2976",
+      "bytes": 3364,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-16.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-16.glb",
+      "kind": "V",
+      "sha256": "1a2b01db79258909d9d33716710f42c8c9914ee3ddd9afac46acdd37fb5fd7b5",
+      "bytes": 3388,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-17.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-17.glb",
+      "kind": "V",
+      "sha256": "53ab07eb428e1d9f8edc75dbbe1536a10a22dcd1712e56363e0d7197af6478f3",
+      "bytes": 3384,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-18.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-18.glb",
+      "kind": "V",
+      "sha256": "8a5b2e369816ae0c35e4ce46e8224db3fe01b792799515ca2f221ea953f419cb",
+      "bytes": 3368,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-19.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-19.glb",
+      "kind": "V",
+      "sha256": "10bc030c4b98a954f45fdc7a81a79b17aa88bc621b99c17b46cb5e5a1c71a62b",
+      "bytes": 3364,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-20.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-20.glb",
+      "kind": "V",
+      "sha256": "817892d220f644fea581422afa6fcfa44d165abd3423662252fd74c7e607a150",
+      "bytes": 3388,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/model-21.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/model-21.glb",
+      "kind": "V",
+      "sha256": "4cd933f3d3309ba971dcffbc0ddd85eb44e84218f93645f924aa3b70abd84b3a",
+      "bytes": 3384,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/upper-adapters-r2/central-trench-bridge.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/upper-adapters-r2/central-trench-bridge.glb",
+      "kind": "V",
+      "sha256": "b0cd320063fb68dce1c832e874bd2635a32f98d043444a32522583fb7cc309f1",
+      "bytes": 1220,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/upper-adapters-r2/hangar-door-sill.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/upper-adapters-r2/hangar-door-sill.glb",
+      "kind": "V",
+      "sha256": "177c8d173f07c64b080e51b364c7c88f23807be9e6286569c3759165c4c55651",
+      "bytes": 1212,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/upper-adapters-v1/airlock-sill.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/upper-adapters-v1/airlock-sill.glb",
+      "kind": "V",
+      "sha256": "d1bc772d404937309ad2b4ca9f6b28554cd1b2d119dc66fcb26df26beeffc2ec",
+      "bytes": 1240,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/upper-adapters-v1/plant-entry-landing.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/upper-adapters-v1/plant-entry-landing.glb",
+      "kind": "V",
+      "sha256": "bcc40c3bc6b20530002e0340b9f0d92f955c95b896871e087f938181a0b73f00",
+      "bytes": 1212,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/space/usstremor-v1/upper-adapters-v1/plant-entry-ramp.glb",
+      "path": "public/models/world-v4/space/usstremor-v1/upper-adapters-v1/plant-entry-ramp.glb",
+      "kind": "V",
+      "sha256": "80a4ac80087d3ef2adc099c34a132b8fb19ef3cfb76757cdf79bca80fb0cd95f",
+      "bytes": 1228,
+      "encoding": "binary"
+    },
+    {
+      "uri": "assets-source/world-v4/space/usstremor-v1/collision.json",
+      "path": "assets-source/world-v4/space/usstremor-v1/collision.json",
+      "kind": "S",
+      "sha256": "9973335eb7927c2e2fc3e29a07c5038544641716d050a844db942f503c5d49b7",
+      "bytes": 4729257,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/usstremor-v1/spatial-v1/bsp-leaf-lookup.json",
+      "path": "assets-source/world-v4/space/usstremor-v1/spatial-v1/bsp-leaf-lookup.json",
+      "kind": "S",
+      "sha256": "fcb7e5e5fed6fc162dda3cea293b96171fd9a8b8f33a88d579d25ed7ab8ec38b",
+      "bytes": 484168,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/usstremor-v1/spatial-v1/cargo-lift-probes.json",
+      "path": "assets-source/world-v4/space/usstremor-v1/spatial-v1/cargo-lift-probes.json",
+      "kind": "S",
+      "sha256": "16bdb921b622408031cdb389b46d74fc7a56cf544bfce4bc472f42ee0c753916",
+      "bytes": 66855,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+      "path": "assets-source/world-v4/space/usstremor-v1/spatial-v1/dynamic-geometry.json",
+      "kind": "S",
+      "sha256": "c0956fe86ce1bd45e1fe200b04d474bd25f0159fe0c310e45e51af831f5a7629",
+      "bytes": 18440,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/usstremor-v1/spatial-v1/machine-deck-support.json",
+      "path": "assets-source/world-v4/space/usstremor-v1/spatial-v1/machine-deck-support.json",
+      "kind": "S",
+      "sha256": "42d9a9dcc61e08814d57ab5e064115a8af534c0b65918b7ac37de166b1281428",
+      "bytes": 149590,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/usstremor-v1/spatial-v1/support-cells.json",
+      "path": "assets-source/world-v4/space/usstremor-v1/spatial-v1/support-cells.json",
+      "kind": "S",
+      "sha256": "96d6d31dd5a89b4ca79ca89750d507f72b6fe1870cbf18f79797351d5eb677d6",
+      "bytes": 131987,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/airlock-sill.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/airlock-sill.support.json",
+      "kind": "S",
+      "sha256": "df9497b9071fe9e3d9a7fe53e620035d20ba139754c8ddf06877cc57ed9c85ef",
+      "bytes": 504,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cargo-dock-lower.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cargo-dock-lower.support.json",
+      "kind": "S",
+      "sha256": "dde285ed00771738f5fc4d5360a01411745370423e5fea82386c3274284a22d8",
+      "bytes": 672,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cargo-dock-upper.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cargo-dock-upper.support.json",
+      "kind": "S",
+      "sha256": "a43919db5b0cdce0496bd534278f32050a89c03a68029feb60c1335364e3c099",
+      "bytes": 630,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--1--1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--1--1.support.json",
+      "kind": "S",
+      "sha256": "9a12e35c379da06367f1db837d9c28a09f2340d6d5485a0c34dbf930ea6a5983",
+      "bytes": 1083,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--1--2.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--1--2.support.json",
+      "kind": "S",
+      "sha256": "2076a1e2d6c33a1a4736c9f2f5afab476db8b03aca9ebbaf08d9e6d4953bb35f",
+      "bytes": 901,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--1-0.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--1-0.support.json",
+      "kind": "S",
+      "sha256": "c2fc0c8a146e4c8ca37ab78569da47548dde58f8661bb1e7c6dc5401b81fa905",
+      "bytes": 1348,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--1-1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--1-1.support.json",
+      "kind": "S",
+      "sha256": "be3fb01e7b22331911535fd35dc36b9681fa5065f054a827d0f7457b173d26a3",
+      "bytes": 802,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--1-2.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--1-2.support.json",
+      "kind": "S",
+      "sha256": "20528216ba7821828544ebbc644c264d4b8d66fe2647d6533e1fb0e1f6bcb1b3",
+      "bytes": 711,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--2--1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--2--1.support.json",
+      "kind": "S",
+      "sha256": "9a12e35c379da06367f1db837d9c28a09f2340d6d5485a0c34dbf930ea6a5983",
+      "bytes": 1083,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--2--2.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--2--2.support.json",
+      "kind": "S",
+      "sha256": "2076a1e2d6c33a1a4736c9f2f5afab476db8b03aca9ebbaf08d9e6d4953bb35f",
+      "bytes": 901,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--2-0.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--2-0.support.json",
+      "kind": "S",
+      "sha256": "19a496575f202b83464d111beb460799cfe20248a67de20cab6a44246d64e734",
+      "bytes": 1354,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--2-1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--2-1.support.json",
+      "kind": "S",
+      "sha256": "905f5412d8d8dba08677c026cbfb3f7f61eb01bc0a3f95bf4bb6daefed31d3b8",
+      "bytes": 802,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--2-2.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--2-2.support.json",
+      "kind": "S",
+      "sha256": "24cf0184e976f73b9cc6ae6d1c6df4710bc9eb08a6335a46b1518ecefd92a640",
+      "bytes": 893,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--3-0.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--3-0.support.json",
+      "kind": "S",
+      "sha256": "1a9af57fa516222636c42af4fbed8d2f4b63bd25183011ee24817eeaed39bff2",
+      "bytes": 668,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--3-1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--3-1.support.json",
+      "kind": "S",
+      "sha256": "b63624bec5afb78af178ed2eef69f8f2bbd6cdf3c494113b20037d24d5511211",
+      "bytes": 713,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--3-2.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1--3-2.support.json",
+      "kind": "S",
+      "sha256": "24cf0184e976f73b9cc6ae6d1c6df4710bc9eb08a6335a46b1518ecefd92a640",
+      "bytes": 893,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-0--1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-0--1.support.json",
+      "kind": "S",
+      "sha256": "6e87788a9f5cdb9ab2981f7e2a015e9d8daa2428d0daeccb4ecf20562e26c1d0",
+      "bytes": 1071,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-0-0.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-0-0.support.json",
+      "kind": "S",
+      "sha256": "cdf9449e5411296c2cc9e742dc80121f045d889c9d98381701b1f86c82a3c23b",
+      "bytes": 1073,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-0-1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-0-1.support.json",
+      "kind": "S",
+      "sha256": "6f6d3dbefb04018fbfe03069cb412f41688758100baa16f194b63b0f968ec4e8",
+      "bytes": 801,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-0-2.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-0-2.support.json",
+      "kind": "S",
+      "sha256": "9747c0fcde31232ee6f0963fdc283b5f87d7d114b3bcb944c8b297ae0b8de9c9",
+      "bytes": 709,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-1--1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-1--1.support.json",
+      "kind": "S",
+      "sha256": "6e87788a9f5cdb9ab2981f7e2a015e9d8daa2428d0daeccb4ecf20562e26c1d0",
+      "bytes": 1071,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-1--2.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-1--2.support.json",
+      "kind": "S",
+      "sha256": "f2c2252297f9b8835181db27e532526942c8a5720fd04ea9dd7082d5b71f188a",
+      "bytes": 711,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-1-0.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-1-0.support.json",
+      "kind": "S",
+      "sha256": "2376e9627cafb48f6c454be6b72f0dffc362a93e7ea28f0ab781d1983e3302ed",
+      "bytes": 709,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-1-1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell--1-1-1.support.json",
+      "kind": "S",
+      "sha256": "54bc0430e5e15d73fd470e22259207641b46a4cd40e803edfbeac7297523fa31",
+      "bytes": 885,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--1--1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--1--1.support.json",
+      "kind": "S",
+      "sha256": "6ffc33c359e4ac7552ce2f1c21cd8d34341479a697139c10a0d17780b68cb0c7",
+      "bytes": 1580,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--1--2.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--1--2.support.json",
+      "kind": "S",
+      "sha256": "2076a1e2d6c33a1a4736c9f2f5afab476db8b03aca9ebbaf08d9e6d4953bb35f",
+      "bytes": 901,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--1-0.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--1-0.support.json",
+      "kind": "S",
+      "sha256": "b6e5a2ea812b467a25884779c8232fc6a47eadd48aadab53501dc0e8c1c7289c",
+      "bytes": 1617,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--1-1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--1-1.support.json",
+      "kind": "S",
+      "sha256": "d23f9f1c69d10cb2422e908155e17de9a0b8c41008553191f04f05470da5e243",
+      "bytes": 619,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--2--1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--2--1.support.json",
+      "kind": "S",
+      "sha256": "9a12e35c379da06367f1db837d9c28a09f2340d6d5485a0c34dbf930ea6a5983",
+      "bytes": 1083,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--2--2.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--2--2.support.json",
+      "kind": "S",
+      "sha256": "2076a1e2d6c33a1a4736c9f2f5afab476db8b03aca9ebbaf08d9e6d4953bb35f",
+      "bytes": 901,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--2-0.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--2-0.support.json",
+      "kind": "S",
+      "sha256": "e01f72e42f91e7ee29b5383eacdc2249dd7e8a9bf96b8106c380a0e418991f92",
+      "bytes": 1079,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--2-1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--2-1.support.json",
+      "kind": "S",
+      "sha256": "d193752314027f03d4b1fc3b402736bc7f1cd6bad9aec1a90a3555e2dd02079c",
+      "bytes": 619,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--2-2.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--2-2.support.json",
+      "kind": "S",
+      "sha256": "559f83368ab3fc182605b792a777a5118b4d55fc1d820bd70cd7aa85f1565fa1",
+      "bytes": 1075,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--3-2.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--3-2.support.json",
+      "kind": "S",
+      "sha256": "559f83368ab3fc182605b792a777a5118b4d55fc1d820bd70cd7aa85f1565fa1",
+      "bytes": 1075,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--3-3.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0--3-3.support.json",
+      "kind": "S",
+      "sha256": "90ec9c9740c5f029d61a3fded9963745f1cc7960581e9b985c2b2e31eec293e2",
+      "bytes": 619,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0-0--1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0-0--1.support.json",
+      "kind": "S",
+      "sha256": "158494938d9824288c1265358dad517e099b5cf34b52485be72cc5da98f50f2a",
+      "bytes": 1160,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0-0--2.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0-0--2.support.json",
+      "kind": "S",
+      "sha256": "48c911d7b8dd0930ba2e626defe1fa14985483a7fcc5ffb9edc0619ecba6dca4",
+      "bytes": 1075,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0-0-0.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0-0-0.support.json",
+      "kind": "S",
+      "sha256": "451ab4f926e97711dcc577aa310c8d2ba8c52f3fa3f803b5d8e1359d91bbc394",
+      "bytes": 889,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0-1-0.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-0-1-0.support.json",
+      "kind": "S",
+      "sha256": "dc40d561cba8fd273247c0a47513841d27aa995b9e43d5a58f8a27ec35b75f6b",
+      "bytes": 707,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-1--1--1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-1--1--1.support.json",
+      "kind": "S",
+      "sha256": "451ab4f926e97711dcc577aa310c8d2ba8c52f3fa3f803b5d8e1359d91bbc394",
+      "bytes": 889,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-1--1-0.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-1--1-0.support.json",
+      "kind": "S",
+      "sha256": "451ab4f926e97711dcc577aa310c8d2ba8c52f3fa3f803b5d8e1359d91bbc394",
+      "bytes": 889,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-1-0--1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-1-0--1.support.json",
+      "kind": "S",
+      "sha256": "6de47332699ce6bc4b878dd31db525533d0c7e2833a11210cdb8d5f7ebee648b",
+      "bytes": 707,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/cell-1-0-0.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/cell-1-0-0.support.json",
+      "kind": "S",
+      "sha256": "451ab4f926e97711dcc577aa310c8d2ba8c52f3fa3f803b5d8e1359d91bbc394",
+      "bytes": 889,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/central-trench-bridge.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/central-trench-bridge.support.json",
+      "kind": "S",
+      "sha256": "f65e92f0dc5c72a2abac529c2b8862edae7db2185f318da91d84ff12cac7478b",
+      "bytes": 438,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/hangar-door-sill.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/hangar-door-sill.support.json",
+      "kind": "S",
+      "sha256": "bf0cd2c8176d5fa94d8162b1ac1f79fab8ca6d9a69c9009a729fdcc5d3a8d2ab",
+      "bytes": 454,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-1.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-1.support.json",
+      "kind": "S",
+      "sha256": "20d31076103b51ec785835830237f2337d6c9a818e5fa491f6a0917cdfa4e731",
+      "bytes": 366,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-10.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-10.support.json",
+      "kind": "S",
+      "sha256": "8838927d7bebc0921b01e5dcc1113f5bb421a39a5d1da5e0fdf1d9e2c3693aeb",
+      "bytes": 366,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-11.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-11.support.json",
+      "kind": "S",
+      "sha256": "7cf9008d85ad2f02dba3aadb370c8a5ebb1f3fa1146409ad4b2b0f1849eeea99",
+      "bytes": 367,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-12.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-12.support.json",
+      "kind": "S",
+      "sha256": "11b4596fe44cfa67898a20c93ca918052e4027d440ee689c1722f6f63acff88d",
+      "bytes": 366,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-13.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-13.support.json",
+      "kind": "S",
+      "sha256": "5cccca7dbaf7effbb6133c849ffd3358c3a82e443b339fc43761bd0f51ec3ae9",
+      "bytes": 366,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-14.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-14.support.json",
+      "kind": "S",
+      "sha256": "22ce9a3ae0cbc63a51a44567e20dfb5a310a86af9c971b598df8a74657eb2ae8",
+      "bytes": 367,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-15.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-15.support.json",
+      "kind": "S",
+      "sha256": "4cde0c432597ad3e07dead7975b15262b938f23f324f89440c089719f18c9388",
+      "bytes": 366,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-16.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-16.support.json",
+      "kind": "S",
+      "sha256": "247c100803d12f5d3ed8f375a3b5ba363a51651f614c87a9765d630fed3cbf8b",
+      "bytes": 366,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-17.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-17.support.json",
+      "kind": "S",
+      "sha256": "ecfee0bc7e7bd2b06aa76a26fa166b422deadf77d26d30a0d2ce3839a9d661b8",
+      "bytes": 366,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-18.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-18.support.json",
+      "kind": "S",
+      "sha256": "c80f4423eb174167b7f263960e548f51d1cff9d3a5a384a340ef208ad9e38ada",
+      "bytes": 368,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-19.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-19.support.json",
+      "kind": "S",
+      "sha256": "645a02db75745f107edef347179d03817e211c26f881f743bfaf38439e5f109e",
+      "bytes": 368,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-2.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-2.support.json",
+      "kind": "S",
+      "sha256": "40e77fc84612ca093171bdd4dd741c28dce829b357c9a9c071f0c0d80a556563",
+      "bytes": 366,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-20.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-20.support.json",
+      "kind": "S",
+      "sha256": "6a25937119646cb430bd6feb00e8f3fc20d58d2b52a987bd700cbdae7628a20e",
+      "bytes": 366,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-21.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-21.support.json",
+      "kind": "S",
+      "sha256": "1c0a45bd5b27b3205d66b606aa60e47cea041ffdbeae6be35aa416ace22c9c8a",
+      "bytes": 366,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-3.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-3.support.json",
+      "kind": "S",
+      "sha256": "3772e4b8e0c8fd117a9eea263a8352b2002a90da780e4208dcd382cad6227039",
+      "bytes": 365,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-4.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-4.support.json",
+      "kind": "S",
+      "sha256": "63f04dec6cbd17056ffd374f966722c712dcd22c300f8aec8689f59942842e01",
+      "bytes": 365,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-5.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-5.support.json",
+      "kind": "S",
+      "sha256": "be8ce9b4d1e706c4b18d340145dc9840b4da76ac4651b5d062dd4ba89672d55d",
+      "bytes": 361,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-6.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-6.support.json",
+      "kind": "S",
+      "sha256": "c32a600e02e90e3eb77e0bd8f054eb9ea9c0a7b4689d741c1a91d466c78152cb",
+      "bytes": 371,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/model-7.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/model-7.support.json",
+      "kind": "S",
+      "sha256": "3dd1051efe48e3b3ca24e6a1eb8877ffb5176baab3e867dcd66a66457f1a69c0",
+      "bytes": 371,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/plant-entry-landing.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/plant-entry-landing.support.json",
+      "kind": "S",
+      "sha256": "124222a1b70ee433db330f401b3773cbf23392088366df701220ccf6df423e64",
+      "bytes": 468,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "assets-source/world-v4/space/weiyang-tremor-r2/plant-entry-ramp.support.json",
+      "path": "assets-source/world-v4/space/weiyang-tremor-r2/plant-entry-ramp.support.json",
+      "kind": "S",
+      "sha256": "eb9eb73a430dc4e608d5c58f260c29162ec01f2dc018e59be28d576a4a2d8b27",
+      "bytes": 467,
+      "encoding": "utf8-raw"
+    }
+  ],
+  "semanticSources": [
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-base.json",
+      "sha256LF": "dc73ed6fd7b8d15889e8bc48ee848d32d22e66353124d39e5e3ac5786438f932"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-delta.json",
+      "sha256LF": "61a993f76049632590c922a4b3ca9c27bc0ba476f9e46b7b937e3b7571a216ef"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-base.json",
+      "sha256LF": "0b7ce229881eb44cb679d2a40265e8c1dd47ee9aa8e943073869532ee70de90c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/activities-candidate.json",
+      "sha256LF": "b50dcaf739fe0a1310fa07b8920b91a05c4bbbb99b998cf7659405e06a95ae9c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-groups.json",
+      "sha256LF": "be445b9e83d5e91fbb8097bd8fceda054b62c3215e1bef6f34515fd4d37704d9"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-portals.json",
+      "sha256LF": "956cc99a46f17e280f8b94f43232449cc9baf4758a947144de64db549100104f"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d13-stable-selection-landings.json",
+      "sha256LF": "5dced843bd99a3b55f003d5579f01b09705a169bca917bef633e4b0ee104f5b8"
+    }
+  ],
+  "assetLicenses": {
+    "uw.space.weiyang-tremor-r2.airlock-sill": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-tremor-r2"
+    },
+    "uw.space.weiyang-tremor-r2.cargo-dock-lower": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-tremor-r2"
+    },
+    "uw.space.weiyang-tremor-r2.cargo-dock-upper": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-tremor-r2"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1--1--1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1--1--1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1--1--2": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1--1--2",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1--1-0": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1--1-0",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1--1-1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1--1-1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1--1-2": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1--1-2",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1--2--1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1--2--1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1--2--2": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1--2--2",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1--2-0": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1--2-0",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1--2-1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1--2-1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1--2-2": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1--2-2",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1--3-0": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1--3-0",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1--3-1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1--3-1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1--3-2": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1--3-2",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1-0--1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1-0--1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1-0-0": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1-0-0",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1-0-1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1-0-1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1-0-2": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1-0-2",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1-1--1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1-1--1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1-1--2": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1-1--2",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1-1-0": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1-1-0",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell--1-1-1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell--1-1-1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-0--1--1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-0--1--1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-0--1--2": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-0--1--2",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-0--1-0": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-0--1-0",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-0--1-1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-0--1-1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-0--2--1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-0--2--1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-0--2--2": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-0--2--2",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-0--2-0": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-0--2-0",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-0--2-1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-0--2-1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-0--2-2": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-0--2-2",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-0--3-2": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-0--3-2",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-0--3-3": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-0--3-3",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-0-0--1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-0-0--1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-0-0--2": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-0-0--2",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-0-0-0": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-0-0-0",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-0-1-0": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-0-1-0",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-1--1--1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-1--1--1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-1--1-0": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-1--1-0",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-1-0--1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-1-0--1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.cell-1-0-0": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP cell-1-0-0",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.central-trench-bridge": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-tremor-r2"
+    },
+    "uw.space.weiyang-tremor-r2.hangar-door-sill": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-tremor-r2"
+    },
+    "uw.space.weiyang-tremor-r2.model-1": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 1",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-10": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 10",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-11": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 11",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-12": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 12",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-13": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 13",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-14": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 14",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-15": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 15",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-16": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 16",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-17": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 17",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-18": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 18",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-19": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 19",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-2": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 2",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-20": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 20",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-21": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 21",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-3": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 3",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-4": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 4",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-5": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 5",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-6": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 6",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.model-7": {
+      "licenseId": "CC-BY-4.0",
+      "path": "USS Tremor BSP model 7",
+      "sourceRevision": "07d526dbb877ed04ddab2bb273c10e532a0aacf1"
+    },
+    "uw.space.weiyang-tremor-r2.plant-entry-landing": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-tremor-r2"
+    },
+    "uw.space.weiyang-tremor-r2.plant-entry-ramp": {
+      "licenseId": "Project-authored",
+      "path": "D authored",
+      "sourceRevision": "weiyang-tremor-r2"
+    }
+  },
+  "licenseNotices": [
+    {
+      "path": "assets-source/world-v4/sky/academy-full-v1/LICENSE-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/magic-school-v1/LICENSE-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-MIT.txt",
+      "sha256LF": "54b304392598586085b8be5c97edde6917ed33334007c4f54e9a33f7c811bf7f"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-houses-MIT.txt",
+      "sha256LF": "3e9686e2938db822191dafbb6ee6be8c73e1eabfbe8dce06b286ce6a5aaf049c"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/ircss-parts-MIT.txt",
+      "sha256LF": "6c75f0d96dd7e5d4856d57385e41141412346908acd1d5877ff176f04483a35c"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/town-MIT.txt",
+      "sha256LF": "fd6b950ba911434aa021ac489ca45b066226be1768acdfa06879ffc4587fa123"
+    },
+    {
+      "path": "assets-source/world-v4/sky/three-source-v1/notices/vki-CC0.txt",
+      "sha256LF": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "path": "assets-source/world-v4/space/tls-v1/LICENSE-MIT.txt",
+      "sha256LF": "1607e9149a254c619d0ceb4119ed9346e13048c28c1d437d80ff2837e40159da"
+    },
+    {
+      "path": "assets-source/world-v4/space/tls-v1/NOTICE.md",
+      "sha256LF": "daa81f4ce1cca2d789e0d4f5529dbf28c46491a6f935a6384eaeec32d5be82fa"
+    },
+    {
+      "path": "assets-source/world-v4/space/usstremor-v1/LICENSE.txt",
+      "sha256LF": "5882a3d7e941161fb6374ad549a55cd4815739dae1b5c94046c361732bf40c5d"
+    },
+    {
+      "path": "assets-source/world-v4/space/usstremor-v1/NOTICE.md",
+      "sha256LF": "c41c29467b9083a1fa1850c96ebceb35aab8df140e6359dfa0d987ea5b97e905"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/LICENSE",
+      "sha256LF": "dc0b155a805cda7d325b3a5d26d02aa0149f01badafe59e3ac08443e45ce5bfb"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/NOTICE",
+      "sha256LF": "7873ea45c9ca7798dabee25d344d08cb464a177dc3c7974aa3aafc5990d70016"
+    },
+    {
+      "path": "tools/asset-pipeline/import-source/sky-space-core/vendor/inertialref/UPSTREAM.json",
+      "sha256LF": "39a348a6d518f8b032bda7cb7a261eebd7cfd60411fedea90d7a09c22956b816"
+    }
+  ],
+  "dynamic": [
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.airlock-sill",
+      "defaultTransform": {
+        "position": [
+          425,
+          320,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "airlock-sill",
+      "originalCandidateBinding": "candidate.tremor.airlock-sill",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "airlock-sill"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.cargo-dock-lower",
+      "defaultTransform": {
+        "position": [
+          424.95,
+          266.3125,
+          -16.225
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "cargo-dock-lower",
+      "originalCandidateBinding": "candidate.tremor.cargo-dock-lower",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "cargo-dock-lower"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.cargo-dock-upper",
+      "defaultTransform": {
+        "position": [
+          420,
+          240.8,
+          -2.475
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "cargo-dock-upper",
+      "originalCandidateBinding": "candidate.tremor.cargo-dock-upper",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "cargo-dock-upper"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.hangar-door-sill",
+      "defaultTransform": {
+        "position": [
+          425,
+          320,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "hangar-door-sill",
+      "originalCandidateBinding": "candidate.tremor.hangar-door-sill",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "hangar-door-sill"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-1",
+      "defaultTransform": {
+        "position": [
+          418.125,
+          265.9375,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-1",
+      "originalCandidateBinding": "candidate.tremor.model1",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-1"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-10",
+      "defaultTransform": {
+        "position": [
+          415.84375,
+          312.125,
+          3.359375
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-10",
+      "originalCandidateBinding": "candidate.tremor.model10",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-10"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-11",
+      "defaultTransform": {
+        "position": [
+          415.84375,
+          307.875,
+          3.359375
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-11",
+      "originalCandidateBinding": "candidate.tremor.model11",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-11"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-12",
+      "defaultTransform": {
+        "position": [
+          415.578125,
+          310,
+          1.6875
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-12",
+      "originalCandidateBinding": "candidate.tremor.model12",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-12"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-13",
+      "defaultTransform": {
+        "position": [
+          415.578125,
+          310,
+          5.046875
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-13",
+      "originalCandidateBinding": "candidate.tremor.model13",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-13"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-14",
+      "defaultTransform": {
+        "position": [
+          468.0625,
+          322.5,
+          3
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-14",
+      "originalCandidateBinding": "candidate.tremor.model14",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-14"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-15",
+      "defaultTransform": {
+        "position": [
+          468.0625,
+          325.5,
+          3
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-15",
+      "originalCandidateBinding": "candidate.tremor.model15",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-15"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-16",
+      "defaultTransform": {
+        "position": [
+          468.3125,
+          324,
+          4.484375
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-16",
+      "originalCandidateBinding": "candidate.tremor.model16",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-16"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-17",
+      "defaultTransform": {
+        "position": [
+          468.3125,
+          324,
+          1.484375
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-17",
+      "originalCandidateBinding": "candidate.tremor.model17",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-17"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-18",
+      "defaultTransform": {
+        "position": [
+          502.75,
+          304.25,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-18",
+      "originalCandidateBinding": "candidate.tremor.model18",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-18"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-19",
+      "defaultTransform": {
+        "position": [
+          499.75,
+          304.25,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-19",
+      "originalCandidateBinding": "candidate.tremor.model19",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-19"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-2",
+      "defaultTransform": {
+        "position": [
+          421.375,
+          265.9375,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-2",
+      "originalCandidateBinding": "candidate.tremor.model2",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-2"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-20",
+      "defaultTransform": {
+        "position": [
+          501.25,
+          304.5,
+          2.484375
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-20",
+      "originalCandidateBinding": "candidate.tremor.model20",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-20"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-21",
+      "defaultTransform": {
+        "position": [
+          501.25,
+          304.5,
+          -0.515625
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-21",
+      "originalCandidateBinding": "candidate.tremor.model21",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-21"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-3",
+      "defaultTransform": {
+        "position": [
+          419.75,
+          265.6875,
+          2.609375
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-3",
+      "originalCandidateBinding": "candidate.tremor.model3",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-3"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-4",
+      "defaultTransform": {
+        "position": [
+          419.75,
+          265.6875,
+          -0.640625
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-4",
+      "originalCandidateBinding": "candidate.tremor.model4",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-4"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-5",
+      "defaultTransform": {
+        "position": [
+          420,
+          245.765625,
+          -3.15625
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-5",
+      "originalCandidateBinding": "candidate.tremor.model5",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-5"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-6",
+      "defaultTransform": {
+        "position": [
+          420.359375,
+          251.3125,
+          -1.015625
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-6",
+      "originalCandidateBinding": "candidate.tremor.model6",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-6"
+    },
+    {
+      "approvedBinding": null,
+      "assetId": "uw.space.weiyang-tremor-r2.model-7",
+      "defaultTransform": {
+        "position": [
+          425.609375,
+          268.03125,
+          -14.765625
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "instanceId": "model-7",
+      "originalCandidateBinding": "candidate.tremor.model7",
+      "package": "space/weiyang-tremor-r2",
+      "sourceInstanceId": "model-7"
+    }
+  ],
+  "rooms": [],
+  "portals": [],
+  "stationRooms": {},
+  "stationPortals": [
+    {
+      "approachAssemblyENH": [
+        202,
+        434.12,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "closedPoseLocal": {
+        "position": [
+          92.63000005722046,
+          54.85000002384186,
+          -6
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "from": "port-common",
+      "id": "hatch-interceptor",
+      "insideAssemblyENH": [
+        202,
+        437.6,
+        -6
+      ],
+      "insideLocalENH": [
+        93.6,
+        54,
+        -6
+      ],
+      "leafPlacementId": "port-interceptor-cabin-17",
+      "openPoseLocalOfflineOnly": {
+        "position": [
+          92.63000005722046,
+          54.85000002384186,
+          -6
+        ],
+        "rotation": [
+          0,
+          -1,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "physicalApproachLocalENH": [
+        90.11999999999999,
+        54,
+        -6
+      ],
+      "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+      "return": "reverse same surveyed route",
+      "to": "habitat-interceptor"
+    },
+    {
+      "approachAssemblyENH": [
+        238,
+        434.12,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "closedPoseLocal": {
+        "position": [
+          92.63000005722046,
+          18.850000023841858,
+          -6
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "from": "port-common",
+      "id": "hatch-escort",
+      "insideAssemblyENH": [
+        238,
+        437.6,
+        -6
+      ],
+      "insideLocalENH": [
+        93.6,
+        18,
+        -6
+      ],
+      "leafPlacementId": "port-escort-cabin-17",
+      "openPoseLocalOfflineOnly": {
+        "position": [
+          92.63000005722046,
+          18.850000023841858,
+          -6
+        ],
+        "rotation": [
+          0,
+          -1,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "physicalApproachLocalENH": [
+        90.12,
+        18,
+        -6
+      ],
+      "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+      "return": "reverse same surveyed route",
+      "to": "habitat-escort"
+    },
+    {
+      "approachAssemblyENH": [
+        274,
+        434.12,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "closedPoseLocal": {
+        "position": [
+          92.63000005722046,
+          -17.149999976158142,
+          -6
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "from": "port-common",
+      "id": "hatch-expedition",
+      "insideAssemblyENH": [
+        274,
+        437.6,
+        -6
+      ],
+      "insideLocalENH": [
+        93.6,
+        -18,
+        -6
+      ],
+      "leafPlacementId": "port-expedition-cabin-17",
+      "openPoseLocalOfflineOnly": {
+        "position": [
+          92.63000005722046,
+          -17.149999976158142,
+          -6
+        ],
+        "rotation": [
+          0,
+          -1,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "physicalApproachLocalENH": [
+        90.12,
+        -18,
+        -6
+      ],
+      "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+      "return": "reverse same surveyed route",
+      "to": "habitat-expedition"
+    },
+    {
+      "approachAssemblyENH": [
+        310,
+        434.12,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "closedPoseLocal": {
+        "position": [
+          92.63000005722046,
+          -53.14999997615814,
+          -6
+        ],
+        "rotation": [
+          0,
+          -0.7071067811865476,
+          0,
+          0.7071067811865476
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "enabled": false,
+      "from": "port-common",
+      "id": "hatch-transport-engineering",
+      "insideAssemblyENH": [
+        310,
+        437.6,
+        -6
+      ],
+      "insideLocalENH": [
+        93.60000000000001,
+        -54,
+        -6
+      ],
+      "leafPlacementId": "port-transport-engineering-cabin-17",
+      "openPoseLocalOfflineOnly": {
+        "position": [
+          92.63000005722046,
+          -53.14999997615814,
+          -6
+        ],
+        "rotation": [
+          0,
+          -1,
+          0,
+          6.123233995736766e-17
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "physicalApproachLocalENH": [
+        90.12,
+        -54,
+        -6
+      ],
+      "prewarmPolicy": "target single ship only; never recursively follow P from all visible exteriors",
+      "return": "reverse same surveyed route",
+      "to": "habitat-transport-engineering"
+    },
+    {
+      "approachAssemblyENH": [
+        251.7,
+        334,
+        -6
+      ],
+      "approachLocalENH": [
+        -10,
+        4.3,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck--6",
+      "id": "room-cargo-sorting",
+      "insideAssemblyENH": [
+        241.05,
+        334,
+        -6
+      ],
+      "insideLocalENH": [
+        -10,
+        14.95,
+        -6
+      ],
+      "leafPlacementIds": [
+        "cargo-sorting-15"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "cargo-sorting-15": {
+          "position": [
+            -11.2,
+            5.35,
+            -6
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "cargo-sorting"
+    },
+    {
+      "approachAssemblyENH": [
+        251.7,
+        354,
+        -6
+      ],
+      "approachLocalENH": [
+        10,
+        4.3,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck--6",
+      "id": "room-repair-tools",
+      "insideAssemblyENH": [
+        241.05,
+        354,
+        -6
+      ],
+      "insideLocalENH": [
+        10,
+        14.95,
+        -6
+      ],
+      "leafPlacementIds": [
+        "repair-tools-15"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "repair-tools-15": {
+          "position": [
+            8.8,
+            5.35,
+            -6
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "repair-tools"
+    },
+    {
+      "approachAssemblyENH": [
+        260.3,
+        334,
+        -6
+      ],
+      "approachLocalENH": [
+        -10,
+        -4.3,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck--6",
+      "id": "room-engine-reserve",
+      "insideAssemblyENH": [
+        270.95,
+        334,
+        -6
+      ],
+      "insideLocalENH": [
+        -10.000000000000002,
+        -14.95,
+        -6
+      ],
+      "leafPlacementIds": [
+        "engine-reserve-15"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "engine-reserve-15": {
+          "position": [
+            -8.8,
+            -5.35,
+            -6
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "engine-reserve"
+    },
+    {
+      "approachAssemblyENH": [
+        260.3,
+        354,
+        -6
+      ],
+      "approachLocalENH": [
+        10,
+        -4.3,
+        -6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck--6",
+      "id": "room-expedition-outfit",
+      "insideAssemblyENH": [
+        270.95,
+        354,
+        -6
+      ],
+      "insideLocalENH": [
+        9.999999999999998,
+        -14.95,
+        -6
+      ],
+      "leafPlacementIds": [
+        "expedition-outfit-15"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "expedition-outfit-15": {
+          "position": [
+            11.2,
+            -5.35,
+            -6
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "expedition-outfit"
+    },
+    {
+      "approachAssemblyENH": [
+        251.7,
+        334,
+        0
+      ],
+      "approachLocalENH": [
+        -10,
+        4.3,
+        0
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+0",
+      "id": "room-bunk-reserve",
+      "insideAssemblyENH": [
+        241.05,
+        334,
+        0
+      ],
+      "insideLocalENH": [
+        -10,
+        14.95,
+        0
+      ],
+      "leafPlacementIds": [
+        "bunk-reserve-15"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "bunk-reserve-15": {
+          "position": [
+            -11.2,
+            5.35,
+            0
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "bunk-reserve"
+    },
+    {
+      "approachAssemblyENH": [
+        251.7,
+        354,
+        0
+      ],
+      "approachLocalENH": [
+        10,
+        4.3,
+        0
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+0",
+      "id": "room-galley-supply",
+      "insideAssemblyENH": [
+        241.05,
+        354,
+        0
+      ],
+      "insideLocalENH": [
+        10,
+        14.95,
+        0
+      ],
+      "leafPlacementIds": [
+        "galley-supply-15"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "galley-supply-15": {
+          "position": [
+            8.8,
+            5.35,
+            0
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "galley-supply"
+    },
+    {
+      "approachAssemblyENH": [
+        260.3,
+        334,
+        0
+      ],
+      "approachLocalENH": [
+        -10,
+        -4.3,
+        0
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+0",
+      "id": "room-medical-reserve",
+      "insideAssemblyENH": [
+        270.95,
+        333.2,
+        0
+      ],
+      "insideLocalENH": [
+        -10.8,
+        -14.95,
+        0
+      ],
+      "leafPlacementIds": [
+        "medical-reserve-14"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "medical-reserve-14": {
+          "position": [
+            -8.8,
+            -5.35,
+            0
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "medical-reserve"
+    },
+    {
+      "approachAssemblyENH": [
+        260.3,
+        354,
+        0
+      ],
+      "approachLocalENH": [
+        10,
+        -4.3,
+        0
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+0",
+      "id": "room-hydro-samples",
+      "insideAssemblyENH": [
+        270.95,
+        353.2,
+        0
+      ],
+      "insideLocalENH": [
+        9.2,
+        -14.95,
+        0
+      ],
+      "leafPlacementIds": [
+        "hydro-samples-14"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "hydro-samples-14": {
+          "position": [
+            11.2,
+            -5.35,
+            0
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "hydro-samples"
+    },
+    {
+      "approachAssemblyENH": [
+        251.7,
+        334,
+        6
+      ],
+      "approachLocalENH": [
+        -10,
+        4.3,
+        6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+6",
+      "id": "room-nav-backup",
+      "insideAssemblyENH": [
+        241.05,
+        334.8,
+        6
+      ],
+      "insideLocalENH": [
+        -9.2,
+        14.95,
+        6
+      ],
+      "leafPlacementIds": [
+        "nav-backup-14"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "nav-backup-14": {
+          "position": [
+            -11.2,
+            5.35,
+            6
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "nav-backup"
+    },
+    {
+      "approachAssemblyENH": [
+        251.7,
+        354,
+        6
+      ],
+      "approachLocalENH": [
+        10,
+        4.3,
+        6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+6",
+      "id": "room-charts-archive",
+      "insideAssemblyENH": [
+        241.05,
+        354.8,
+        6
+      ],
+      "insideLocalENH": [
+        10.8,
+        14.95,
+        6
+      ],
+      "leafPlacementIds": [
+        "charts-archive-14"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "charts-archive-14": {
+          "position": [
+            8.8,
+            5.35,
+            6
+          ],
+          "rotation": [
+            0,
+            -0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "charts-archive"
+    },
+    {
+      "approachAssemblyENH": [
+        260.3,
+        334,
+        6
+      ],
+      "approachLocalENH": [
+        -10,
+        -4.3,
+        6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+6",
+      "id": "room-comms-backup",
+      "insideAssemblyENH": [
+        270.95,
+        334,
+        6
+      ],
+      "insideLocalENH": [
+        -10.000000000000002,
+        -14.95,
+        6
+      ],
+      "leafPlacementIds": [
+        "comms-backup-15"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "comms-backup-15": {
+          "position": [
+            -8.8,
+            -5.35,
+            6
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "comms-backup"
+    },
+    {
+      "approachAssemblyENH": [
+        260.3,
+        354,
+        6
+      ],
+      "approachLocalENH": [
+        10,
+        -4.3,
+        6
+      ],
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "deck-+6",
+      "id": "room-observation-lab",
+      "insideAssemblyENH": [
+        270.95,
+        353.2,
+        6
+      ],
+      "insideLocalENH": [
+        9.2,
+        -14.95,
+        6
+      ],
+      "leafPlacementIds": [
+        "observation-lab-14"
+      ],
+      "openPoseLocalOfflineOnly": {
+        "observation-lab-14": {
+          "position": [
+            11.2,
+            -5.35,
+            6
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "to": "observation-lab"
+    },
+    {
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "from": "expedition-outfit-airlock",
+      "id": "port-pressure-vestibule",
+      "interlock": {
+        "closedByDefault": true,
+        "innerPair": [
+          "outfit-airlock-left",
+          "outfit-airlock-right"
+        ],
+        "interlock": "both-open only in offline geometry witness; production pressure/authorization/occupancy and sequenced door motion must be approved separately",
+        "outerPair": [
+          "dock-outer-airlock-left",
+          "dock-outer-airlock-right"
+        ]
+      },
+      "leaves": [
+        {
+          "closedENH": [
+            65.24,
+            -0.93,
+            -6
+          ],
+          "id": "outfit-airlock-left",
+          "motion": "slide sideways into frame pocket; actuator authority unbound",
+          "openENH": [
+            65.24,
+            -3.02,
+            -6
+          ]
+        },
+        {
+          "closedENH": [
+            65.24,
+            0.93,
+            -6
+          ],
+          "id": "outfit-airlock-right",
+          "motion": "slide sideways into frame pocket; actuator authority unbound",
+          "openENH": [
+            65.24,
+            3.02,
+            -6
+          ]
+        },
+        {
+          "closedENH": [
+            75.34,
+            -0.93,
+            -6
+          ],
+          "id": "dock-outer-airlock-left",
+          "motion": "slide sideways outside outer frame; independent interlock unbound",
+          "openENH": [
+            75.34,
+            -3.02,
+            -6
+          ]
+        },
+        {
+          "closedENH": [
+            75.34,
+            0.93,
+            -6
+          ],
+          "id": "dock-outer-airlock-right",
+          "motion": "slide sideways outside outer frame; independent interlock unbound",
+          "openENH": [
+            75.34,
+            3.02,
+            -6
+          ]
+        }
+      ],
+      "to": "port-common"
+    },
+    {
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "endpoint": {
+        "id": "canonical",
+        "newCapWorldENH": [
+          256,
+          296.8,
+          -6
+        ],
+        "oldSealedWallWorldENH": [
+          256,
+          296,
+          -6
+        ],
+        "status": "sealed; old bulkhead and support untouched, replacement requires approval"
+      },
+      "id": "sealed-canonical",
+      "traversalEdge": false,
+      "variantOnly": {
+        "from": "canonical-lower-ring",
+        "to": "r4-lower-approach",
+        "closedDefault": true,
+        "atomicReplacementRequired": true,
+        "authority": null,
+        "requireOccupancyClear": true,
+        "return": "same physical route",
+        "pressureInterlock": "unbound; require authoritative pressure + swept occupancy clear before motion; no pressure simulation",
+        "openSequence": [
+          "df2-joint-left",
+          "df2-joint-right"
+        ],
+        "closeSequence": [
+          "df2-joint-right",
+          "df2-joint-left"
+        ],
+        "leafPlacementIds": [
+          "df2-joint-left",
+          "df2-joint-right"
+        ],
+        "enabled": false
+      }
+    },
+    {
+      "authority": null,
+      "closedDefault": true,
+      "enabled": false,
+      "endpoint": {
+        "id": "tremor",
+        "newCapWorldENH": [
+          393,
+          310,
+          0
+        ],
+        "originalInnerAirlockWorldENH": [
+          406.5,
+          310,
+          0
+        ],
+        "originalVisibleWestWallWorldENH": [
+          399.125,
+          310,
+          0
+        ],
+        "status": "sealed, no original brush/geometry removal; existing source airlock remains separate"
+      },
+      "id": "sealed-tremor",
+      "traversalEdge": false
+    }
+  ],
+  "entryReturnSources": [
+    {
+      "path": "assets-source/world-v4/review-d6-pre/r6-first-piece-admission.json",
+      "sha256LF": "499e488ee775f0c3d11942dc58d9137c54866baff96106a658840da66205e3fa"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/r6-old-return-receipt.json",
+      "sha256LF": "2de5bcf1180ea1760bb6daccc952d9a68dcf9382353dc8b4a0da8052682d2a08"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-interceptor.json",
+      "sha256LF": "b138c79f1022cb859cf0456f1111a9446ad47f7047d004c53bee73d7c70a19af"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-escort.json",
+      "sha256LF": "909feda8d253e200c65c46e4e2f492b7939e16237b543b4101c8cba72d42f44c"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-expedition.json",
+      "sha256LF": "3e1373b87be9cb5988d4396495d9cfb3567c13ebf360dddd103f21f90f50a8f6"
+    },
+    {
+      "path": "assets-source/world-v4/review-d6-pre/d10-stable-station-transport-engineering.json",
+      "sha256LF": "916bfaa89fdfa434f7c1ee6d404fa2c39a37dde403049dc8b09b798cfd1fe175"
+    }
+  ],
+  "remaining": [
+    "C exact S/provider acceptance for this explicit scope",
+    "D actual source lease, legal entry/return and authoritative dynamic state",
+    "same-host real traversal and retirement"
+  ],
+  "registryPath": "assets-source/world-v4/legacy/q1/world-resources/d13-candidate-weiyang-tremor.registry.json",
+  "registrySha256LF": "edab76ccfc4f2e3b9bf84e300d844dc3c24d68b1cdfe1d81f1a6f84002e16ae5",
+  "visualDependencies": [
+    [
+      "/models/world-v4/space/usstremor-v1/upper-adapters-v1/airlock-sill.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/upper-adapters-v1/airlock-sill.glb",
+          "sha256": "d1bc772d404937309ad2b4ca9f6b28554cd1b2d119dc66fcb26df26beeffc2ec",
+          "bytes": 1240
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/dock-plates-v1/lower.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/dock-plates-v1/lower.glb",
+          "sha256": "7aeba5ff88f272b3220c81b8ce4b9817ee02334038f091e04b0991570806a4de",
+          "bytes": 1216
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/dock-plates-v1/upper.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/dock-plates-v1/upper.glb",
+          "sha256": "af37f3eadec1cd49c615123e9d3ba3ad11811990d44b0d6f2df2976e7d804a17",
+          "bytes": 1216
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1--1--1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1--1--1.glb",
+          "sha256": "38a60e4d346187cd93c485e16aa99e66c78ab048388a96e9842c3e3b36dd5c99",
+          "bytes": 1504768
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1--1--2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1--1--2.glb",
+          "sha256": "7e50538c39d1ab54b247a427baf9e6c43a6484cc9497da604ae3affa1833207b",
+          "bytes": 22340
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1--1-0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1--1-0.glb",
+          "sha256": "3f9926c90b655cc8c427f6c91af33800697866def67168aeb5f80c3b5ca28532",
+          "bytes": 954392
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1--1-1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1--1-1.glb",
+          "sha256": "fb5653d774581371fd11b868e30396e41f81bbd15b27a4818a0dd085e456a2e4",
+          "bytes": 11940
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1--1-2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1--1-2.glb",
+          "sha256": "8bec47846e44e525a6bc490d61348b76798471bd6aab156bd998f53c3d442f4a",
+          "bytes": 1856
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1--2--1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1--2--1.glb",
+          "sha256": "56195aca07381f4e577fa4f6d86c00bfb1a478f7173a5dd530190c1be1de2e63",
+          "bytes": 1284616
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1--2--2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1--2--2.glb",
+          "sha256": "293aa69d212ddf8435d1b1a3bf94b9b3e7d124a830f5d8c64e994989c775162e",
+          "bytes": 8020
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1--2-0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1--2-0.glb",
+          "sha256": "e4a4e5bb1540fc36481cdce48f2793d7226569048dca68644a2a0949534e5361",
+          "bytes": 1708020
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1--2-1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1--2-1.glb",
+          "sha256": "8ac84e231572914cfd623767b35ff9e378ca9ac2c6428c78a967374b883330b3",
+          "bytes": 130696
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1--2-2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1--2-2.glb",
+          "sha256": "6864e6c5b348a1ba17e19a82df466d9b789fcdf8839bb7bfbe03f99f06db8389",
+          "bytes": 18472
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1--3-0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1--3-0.glb",
+          "sha256": "cdf82eadc79055d18bb92a5b9cf4e6a382282ab78d89177a2e908925dca7c610",
+          "bytes": 18424
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1--3-1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1--3-1.glb",
+          "sha256": "f0a74fccd88e970ca250c2b08f8f3190fee03bf24de9ccfa84caba4429b4497c",
+          "bytes": 13152
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1--3-2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1--3-2.glb",
+          "sha256": "b10c8884f7dc1e6252351ad3b72887ca248f5128226cfc167ce2516bae22d6ce",
+          "bytes": 13296
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1-0--1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1-0--1.glb",
+          "sha256": "b313062146cc403e76292a716609ff63f8f745450fca40fbb4332e7b05863b06",
+          "bytes": 22000
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1-0-0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1-0-0.glb",
+          "sha256": "e4dccb735553267beffbdca454a9edded7d1e9331ba60fc8b27b7fa220682545",
+          "bytes": 364872
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1-0-1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1-0-1.glb",
+          "sha256": "3cd156792f6a836f46dff95f3deb60262835413c15ebdba71a62e66c47e2076b",
+          "bytes": 14836
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1-0-2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1-0-2.glb",
+          "sha256": "d1590685798fa205cdddeb1c151582d5ba735fab23cac3b898c7d8562c3108da",
+          "bytes": 16592
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1-1--1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1-1--1.glb",
+          "sha256": "ca23478fa3839f7ae77b4566107a258df42439311419357794cfb040e8d31baf",
+          "bytes": 48192
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1-1--2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1-1--2.glb",
+          "sha256": "894f2bb9dcaa96862f4b924788ce7af80efab06d8e203924dda75036c0928620",
+          "bytes": 11972
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1-1-0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1-1-0.glb",
+          "sha256": "c493a956819ed2e22c7efdbc49126c4de0295721c9f577f44600f867e81f7fbb",
+          "bytes": 13152
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell--1-1-1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell--1-1-1.glb",
+          "sha256": "129f649bb201194c0a197d04c49a68f09f7e3da38b81126fb28dcb73c4c8a5eb",
+          "bytes": 43140
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-0--1--1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-0--1--1.glb",
+          "sha256": "f126a620e2991e39a931f4ea5d4311d702a4b981b1804e1ec42359a457a2bd65",
+          "bytes": 4755576
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-0--1--2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-0--1--2.glb",
+          "sha256": "4d7d56a0d12f9309360891492f748f4e7d67103f201bef98f414db68321691ca",
+          "bytes": 34028
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-0--1-0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-0--1-0.glb",
+          "sha256": "7802f29b3dd76e90d7bf29f89cc54b7b7d630299dd62f46615eb30a9418893ae",
+          "bytes": 2711488
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-0--1-1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-0--1-1.glb",
+          "sha256": "7604c41d6bf38b0acc005418d47f0e2c336309cf7d85a8958687cfddd5b6e17d",
+          "bytes": 14588
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-0--2--1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-0--2--1.glb",
+          "sha256": "86d1f9d492c7ebc493298db45f28ffa75a3e538ba824fc6d9973c0e4bb1ed2f8",
+          "bytes": 761320
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-0--2--2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-0--2--2.glb",
+          "sha256": "ccef12036d15dc13ecdbc7d887a9f4a162a004b2005763763e6455a59de53557",
+          "bytes": 1784
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-0--2-0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-0--2-0.glb",
+          "sha256": "3c66764a1288ad306088e6fffd116f92f0b3135a588dc4938998872fe1b351ee",
+          "bytes": 1050444
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-0--2-1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-0--2-1.glb",
+          "sha256": "1b73cabb9756cb5161e03db6351a8ca98897515a65e375a8da51e463dcb73333",
+          "bytes": 21024
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-0--2-2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-0--2-2.glb",
+          "sha256": "22e938bc3c8e75fd851906e70daee485fbbd0afc328ee4d9e4cbe8729b4aebd7",
+          "bytes": 34092
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-0--3-2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-0--3-2.glb",
+          "sha256": "e554ab28d8eddb9f07633de7981360987e0804c1da9b3518993e2e355455c2e8",
+          "bytes": 41848
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-0--3-3.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-0--3-3.glb",
+          "sha256": "9a2c4bb9f39c0388ab059289060441f23170132ab102eec6b8e4076fd2d6e89c",
+          "bytes": 9408
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-0-0--1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-0-0--1.glb",
+          "sha256": "01fad118a6f1fc88d3f2c3487ef97f835aec3a42801906a1d081c91847f72961",
+          "bytes": 338388
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-0-0--2.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-0-0--2.glb",
+          "sha256": "c2ca7a479e81622f85f705f923212eeaca9bb036eb8a17b8b83312afbc4e066c",
+          "bytes": 14376
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-0-0-0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-0-0-0.glb",
+          "sha256": "1c9efe6ed61f72fe69eeb91976fb7551333b60ad5bece4765023fed3152a522c",
+          "bytes": 1747020
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-0-1-0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-0-1-0.glb",
+          "sha256": "e430b0041a7c74aba798c70784052a7348f94ebc475698f0d8623b7bfaa0ac86",
+          "bytes": 17144
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-1--1--1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-1--1--1.glb",
+          "sha256": "f0afcd81ad407d95da74ab378041b958a9508f8486b042695c33dd9c7ceef484",
+          "bytes": 1189300
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-1--1-0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-1--1-0.glb",
+          "sha256": "63c0a0c5b645917967e4c4bc5f403686b0b8a6062a9d9dfdb7ba7cd866735e2a",
+          "bytes": 757304
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-1-0--1.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-1-0--1.glb",
+          "sha256": "fb8b73417901026c6fe6cb1e5c2e0144181036f252b48f1e0229e6f480fe2b17",
+          "bytes": 261496
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/cell-1-0-0.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/cell-1-0-0.glb",
+          "sha256": "9160d915c0830502653c5b5b251a87839b613239524ec51a6abe5900975bc5d5",
+          "bytes": 1441564
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/upper-adapters-r2/central-trench-bridge.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/upper-adapters-r2/central-trench-bridge.glb",
+          "sha256": "b0cd320063fb68dce1c832e874bd2635a32f98d043444a32522583fb7cc309f1",
+          "bytes": 1220
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/upper-adapters-r2/hangar-door-sill.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/upper-adapters-r2/hangar-door-sill.glb",
+          "sha256": "177c8d173f07c64b080e51b364c7c88f23807be9e6286569c3759165c4c55651",
+          "bytes": 1212
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-01.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-01.glb",
+          "sha256": "5b41d418f9929169eae465287a469dc11784cd198398dd88a81b53067d8ba768",
+          "bytes": 3376
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-10.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-10.glb",
+          "sha256": "3bb0968c4eb9f751f7485019a1aeab3a573cca177c78590ec916ca7a9ed3bd6f",
+          "bytes": 3392
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-11.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-11.glb",
+          "sha256": "be991e5156a7b792f95151176c850206fa72f509498cb3be62eb7ad50e119a2f",
+          "bytes": 3396
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-12.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-12.glb",
+          "sha256": "67b4cefdd28cac732664216840fc0c945f257fc345370935db2883badd3083c2",
+          "bytes": 3388
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-13.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-13.glb",
+          "sha256": "e202c079514df4065fc21a90573529017c91e4c18737838e8a81faa20aca7a3b",
+          "bytes": 3400
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-14.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-14.glb",
+          "sha256": "5fe3fd40926b827ddc2d8b065a5611e834db5f98149d9ae3ffa14d7ffd0aa00c",
+          "bytes": 3368
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-15.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-15.glb",
+          "sha256": "8b4574baf433a58ef06208357fc4adf23e1d04d53cdcceac1cd60f3f678f2976",
+          "bytes": 3364
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-16.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-16.glb",
+          "sha256": "1a2b01db79258909d9d33716710f42c8c9914ee3ddd9afac46acdd37fb5fd7b5",
+          "bytes": 3388
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-17.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-17.glb",
+          "sha256": "53ab07eb428e1d9f8edc75dbbe1536a10a22dcd1712e56363e0d7197af6478f3",
+          "bytes": 3384
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-18.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-18.glb",
+          "sha256": "8a5b2e369816ae0c35e4ce46e8224db3fe01b792799515ca2f221ea953f419cb",
+          "bytes": 3368
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-19.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-19.glb",
+          "sha256": "10bc030c4b98a954f45fdc7a81a79b17aa88bc621b99c17b46cb5e5a1c71a62b",
+          "bytes": 3364
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-02.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-02.glb",
+          "sha256": "3f1e2be856d2a441224096f1fd3a49775cce98f839e2833ebc0fd8fc3cc1bf1b",
+          "bytes": 3380
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-20.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-20.glb",
+          "sha256": "817892d220f644fea581422afa6fcfa44d165abd3423662252fd74c7e607a150",
+          "bytes": 3388
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-21.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-21.glb",
+          "sha256": "4cd933f3d3309ba971dcffbc0ddd85eb44e84218f93645f924aa3b70abd84b3a",
+          "bytes": 3384
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-03.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-03.glb",
+          "sha256": "038ff8121edcd57656f9afd0943100a7bd3e35a2a8dd2b36917d441995b9d0b9",
+          "bytes": 3392
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-04.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-04.glb",
+          "sha256": "9bc8833e66874f66ad0260dc73e26ad081ff37fb9b51d8f001ceb223f151d2ba",
+          "bytes": 3388
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-05.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-05.glb",
+          "sha256": "8d3e1bc19424b3634761910461c47f7e272daa3d2fb1f5ea770a584030016a0a",
+          "bytes": 441036
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-06.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-06.glb",
+          "sha256": "629d5d25ce65b8ec5b8423714b443482988fca0286d1277508749ba03f2b761d",
+          "bytes": 4012
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/model-07.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/model-07.glb",
+          "sha256": "5c01087c459f8d9d719632b13d7a768324d9b1a56b9506f587c0f5f2d6ea3067",
+          "bytes": 3900
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/upper-adapters-v1/plant-entry-landing.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/upper-adapters-v1/plant-entry-landing.glb",
+          "sha256": "bcc40c3bc6b20530002e0340b9f0d92f955c95b896871e087f938181a0b73f00",
+          "bytes": 1212
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/space/usstremor-v1/upper-adapters-v1/plant-entry-ramp.glb",
+      [
+        {
+          "uri": "/models/world-v4/space/usstremor-v1/upper-adapters-v1/plant-entry-ramp.glb",
+          "sha256": "80a4ac80087d3ef2adc099c34a132b8fb19ef3cfb76757cdf79bca80fb0cd95f",
+          "bytes": 1228
+        }
+      ]
+    ]
+  ]
+}

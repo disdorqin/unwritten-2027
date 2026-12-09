@@ -4,8 +4,8 @@
   "mountAllowed": false,
   "sourceRegistry": {
     "path": "assets-source/world-v4/legacy/legacy-world.registry.json",
-    "sha256": "2fa8801f05c933aa06bcffd23f6a359d6eafc59121a9fbdcb2a7c79c15f9e7a4",
-    "bytes": 79575,
+    "sha256": "84fd827ce43bf8e8c15aae59b244c808d3c0987a7629c5fd3af7a564fcba234a",
+    "bytes": 83076,
     "encoding": "utf8-lf"
   },
   "repositoryLicense": {
@@ -64,8 +64,8 @@
       "domainId": "mountain",
       "manifest": {
         "path": "assets-source/world-v4/legacy/front-ridge.chunk.json",
-        "sha256": "0f03305aefaccc2f6e3a2241b50ebc825a13047794c5d0bd3aba7bb0471f8c46",
-        "bytes": 1747,
+        "sha256": "a589cdc4c110f5fc8714c70ee826cda12b86627d09d1bb7f9ab0334f2294c82b",
+        "bytes": 1745,
         "encoding": "utf8-lf"
       },
       "assetIds": [
@@ -116,8 +116,8 @@
       "domainId": "crater",
       "manifest": {
         "path": "assets-source/world-v4/legacy/meteor-crater.chunk.json",
-        "sha256": "89ae031ba2a1cbc851003a3472ef427bff650ac48c64b53f5d8c87bc89d9b203",
-        "bytes": 3560,
+        "sha256": "fdacc50978defa57450fb123730484ed7a0589d502d4cbf6595df6160c2ff78c",
+        "bytes": 3559,
         "encoding": "utf8-lf"
       },
       "assetIds": [
@@ -150,8 +150,8 @@
       "domainId": "mountain",
       "manifest": {
         "path": "assets-source/world-v4/legacy/north-ridge.chunk.json",
-        "sha256": "b9426787926e12dc2210d0dc3328ebc7b7605b84bbf7e6cdfb009fe054339eeb",
-        "bytes": 1911,
+        "sha256": "3cddd92c827462494d8bb17fdc9a4683603cbe34e25970d03f713ece451fc6d1",
+        "bytes": 1906,
         "encoding": "utf8-lf"
       },
       "assetIds": [
@@ -262,8 +262,8 @@
       "domainId": "underground",
       "manifest": {
         "path": "assets-source/world-v4/legacy/underground-crystal.chunk.json",
-        "sha256": "8d7cdb93b41dfc3a955f2ccd366a5826c9d10ae88b9c53968edbb1d6c0dcab7b",
-        "bytes": 5333,
+        "sha256": "be1d85bdbf6e1e7be03662ad34c01a41726b6087988bc09a6a2c3c5a2a80fa3e",
+        "bytes": 5332,
         "encoding": "utf8-lf"
       },
       "assetIds": [
@@ -331,8 +331,13 @@
         }
       ],
       "collision": {
-        "status": "unresolved",
-        "uri": "unresolved://legacy-collision/uw.mountain.front-ridge.ridge-proxy.01"
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.mountain.front-ridge.ridge-proxy.01.visual-only.json",
+        "sha256": "3b921b5b6c0dd94bcab2a371d1ad5f524926b513362d3a95c6ab56edc8c8bdb2",
+        "bytes": 359,
+        "encoding": "utf8-lf",
+        "floors": 0,
+        "colliders": 0
       },
       "dependencies": []
     },
@@ -486,8 +491,13 @@
         }
       ],
       "collision": {
-        "status": "unresolved",
-        "uri": "unresolved://legacy-collision/uw.crater.meteor-crater.floor-worklight.01"
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json",
+        "sha256": "fc580c5c4b2a6cfa663d0dd78228058cc74061026879678c0cbab345cee3391e",
+        "bytes": 5659,
+        "encoding": "utf8-lf",
+        "floors": 0,
+        "colliders": 18
       },
       "dependencies": []
     },
@@ -557,11 +567,11 @@
     "uw.mountain.north-ridge.middle-station.01": {
       "source": {
         "path": "tools/voxel-tavern/town-blockout/north-ridge-middle-station.ts",
-        "sha256": "e76afa81f7666c6c4bc8ce188aff4770ae7089f885effcc3c2fd7b2a8ff8e929",
-        "bytes": 7424,
+        "sha256": "8a8a5643c174b012d2a9fe2b8afb1ab59354ddff6fbcd9936270485cef0e7afd",
+        "bytes": 8362,
         "encoding": "utf8-lf"
       },
-      "registeredSourceRevision": "12beda93b6120ea5",
+      "registeredSourceRevision": "62b7665eb59381cd",
       "registeredEncoding": "utf8-crlf",
       "sourceRevisionMatches": true,
       "licenseId": "MIT",
@@ -578,8 +588,13 @@
         }
       ],
       "collision": {
-        "status": "unresolved",
-        "uri": "unresolved://legacy-collision/uw.mountain.north-ridge.middle-station.01"
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/collision/uw.mountain.north-ridge.middle-station.01.collision.json",
+        "sha256": "49383b0d3e93512089f5356dd4d9d9d58f60388c59d5e917734718a8d2c73200",
+        "bytes": 9494,
+        "encoding": "utf8-lf",
+        "floors": 1,
+        "colliders": 52
       },
       "dependencies": []
     },
@@ -1335,8 +1350,13 @@
         }
       ],
       "collision": {
-        "status": "unresolved",
-        "uri": "unresolved://legacy-collision/uw.underground.underground-crystal.warrior-forge-dressing.01"
+        "status": "declared",
+        "path": "assets-source/world-v4/legacy/q1/collision/uw.underground.underground-crystal.warrior-forge-dressing.01.collision.json",
+        "sha256": "30539ce5717670194782a88407259f227bb7f07ad306aeedea05b63857b4825c",
+        "bytes": 2027,
+        "encoding": "utf8-lf",
+        "floors": 0,
+        "colliders": 2
       },
       "dependencies": []
     },
