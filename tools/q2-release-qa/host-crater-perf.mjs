@@ -16,7 +16,7 @@ const arg = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 && args[
 const port = Number(arg('port', '8403'));
 const steadyMs = Number(arg('steady-ms', '20000'));
 const targetEast = Number(arg('target-east', '8'));
-const targetNorth = Number(arg('target-north', '180'));
+const targetNorth = Number(arg('target-north', '159'));
 const rangeEast = Number(arg('range-east', '260'));
 const rangeNorth = Number(arg('range-north', '255'));
 const out = resolve(arg('out', resolve('artifacts/q2-crater-perf', new Date().toISOString().replace(/:/g, '-'))));
@@ -112,7 +112,7 @@ try {
   };
 
   // A* over the host's support index, same shape as the west-walk spec.
-  const route = await page.evaluate((TARGET_E, TARGET_N, RANGE_E, RANGE_N) => {
+  const route = await page.evaluate(({ TARGET_E, TARGET_N, RANGE_E, RANGE_N }) => {
     const s = window.__uw4Slice, origin = s.sim.pose, goal = { east: TARGET_E, north: TARGET_N };
     const dist = (a, b) => Math.hypot(a.east - b.east, a.north - b.north);
     const seg = (a, b) => {
@@ -153,7 +153,7 @@ try {
     let i = 0;
     while (i < full.length - 1) { let j = Math.min(full.length - 1, i + 8); while (j > i + 1 && !seg(full[i], full[j])) j--; outp.push(full[j]); i = j; }
     return outp;
-  }, targetEast, targetNorth, rangeEast, rangeNorth);
+  }, { TARGET_E: targetEast, TARGET_N: targetNorth, RANGE_E: rangeEast, RANGE_N: rangeNorth });
   report.route = route;
   if (!route.length) throw new Error('no walkable route to the crater seam');
 
@@ -182,6 +182,22 @@ try {
       over25: sorted.filter(v => v > 25).length, over50: sorted.filter(v => v > 50).length, over100: sorted.filter(v => v > 100).length, sampler: s };
   };
 
+  // Read-only driver attribution. Wraps the device's own entry points; never changes behaviour.
+  await page.evaluate(() => {
+    const app = window.__uw4Slice?.host?.app;
+    const dev = app?.graphicsDevice;
+    const w = window;
+    w.__q2drv = [];
+    const now = () => performance.now();
+    const wrap = (obj, key, label) => {
+      if (!obj || typeof obj[key] !== 'function') return;
+      const orig = obj[key];
+      obj[key] = function (...a) { const t = now(); try { return orig.apply(this, a); } finally { w.__q2drv.push({ k: label, t }); } };
+    };
+    for (const k of ['createShaderModule', 'createRenderPipeline', 'createRenderPipelineAsync']) wrap(dev?.wgpu, k, k);
+    for (const k of ['writeBuffer', 'writeTexture', 'copyExternalImageToTexture']) wrap(dev?.wgpu?.queue, k, k);
+    for (const k of ['bufferData', 'texImage2D', 'texSubImage2D', 'compileShader', 'linkProgram']) wrap(dev?.gl, k, k);
+  });
   report.runs.push(await sample('arrival-first-turn', 4000, true));
   report.runs.push(await sample('rim-steady', steadyMs, false));
   // Descend: walk into the crater and sample the floor.
@@ -206,7 +222,7 @@ try {
     return true;
   };
   // Seam to the rim footway, then the smelter, then the cold furnace: workshop depth.
-  try{ await walkTo(-9,159,1.0,18); }catch(e){ report.workshops.push({at:[-9,159],reached:false,reason:String(e).slice(0,90)}); }
+  try{ await walkTo(-9,159,0.5,20); }catch(e){ report.workshops.push({at:[-9,159],reached:false,reason:String(e).slice(0,90)}); }
   if(await walkFootway('rim',rimFootway)){
     report.runs.push(await sample('rim-footway',6000,false));
   }
@@ -235,6 +251,12 @@ try {
     report.descent.push({ east, reached: true, pose: at.pose, domain: at.domain, draws: s2.sampler?.draws, max: s2.max, p95: s2.p95, over25: s2.over25, over100: s2.over100 });
     report.runs.push(s2);
   }
+  report.driver = await page.evaluate(() => {
+    const d = window.__q2drv ?? [];
+    const byKind = {};
+    for (const e of d) byKind[e.k] = (byKind[e.k] ?? 0) + 1;
+    return { total: d.length, byKind, firstAt: d[0]?.t ?? null, lastAt: d.at(-1)?.t ?? null };
+  });
   report.final = await read();
   report.finalSampler = await page.evaluate(() => { try { const x = window.__uw4Perf.summary(); return { draws: x.draws, tri: x.triangles, mounted: x.world?.mounted, residency: x.residency }; } catch { return null; } });
 } catch (error) {
