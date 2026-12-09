@@ -2,8 +2,9 @@
 import {test,expect} from '@playwright/test';
 import {writeFile,mkdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {rimPublicAccessFootway} from '../../tools/voxel-tavern/town-blockout/town-a-r30-west-landscape';
 test('original west same-foot transfer and return from ordinary entry',async({page})=>{
- test.setTimeout(200000);
+ test.setTimeout(240000);
  const evidence:any={legs:[],http:[],errors:[]};
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
  page.on('pageerror',e=>evidence.errors.push(String(e)));
@@ -81,6 +82,13 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
   evidence.entered=await read();expect(evidence.entered.revision).toBe(1);
   await walkTo(-9,180);evidence.west=await read();
   expect(evidence.west.pose.east).toBeLessThan(-8);
+  if(process.env.UW4_WEST_RIM==='1'){
+    const path=[[-9,159],...rimPublicAccessFootway,[-71.5335,159]] as const;
+    for(const [e,n] of path)await walkTo(e,n,.16);
+    evidence.rim=await read();expect(evidence.rim.pose.east).toBeLessThan(-71);
+    for(const [e,n] of path.slice(0,-1).reverse())await walkTo(e,n,.16);
+    await walkTo(-9,180);
+  }
   await walkTo(-.6,180);await cross('town',Math.PI/2);
   await walkTo(8,180);evidence.returned=await read();
   expect(evidence.returned.revision).toBe(2);expect(evidence.returned.id).toBe(evidence.start.id);

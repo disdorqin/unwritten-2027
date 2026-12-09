@@ -471,10 +471,10 @@ async function main(): Promise<void> {
       streaming, shaderWarmup: null,...(coverActive?{startupPrewarm:{status:'waiting' as const,steps:0}}:{}),deviceRecovery:{phase:'ready',generation:0,expected:0,rebuilt:0,cancelledFresh:[]},
     };
     const normalWarmup=createHostWarmupOwner({
-      beginLoading:()=>sampler.beginLoading(),
+      beginLoading:()=>()=>{}, // ordinary warmup does not lock movement
       start:()=>render.warmShaders([camera],(id,run,signal)=>streaming.scheduleFrameTask({id,priority:5,bytes:0,estimatedMs:.05,signal,run})),
       cancelNative:()=>render.cancelOrdinaryWarmup(),
-      accept:result=>{state.shaderWarmup=result;sampler.reset();renderDiag(state);},
+      accept:result=>{state.shaderWarmup=result;renderDiag(state);},
       error:error=>say(state,'Shader warmup error: '+String(error)),
     });
     host.deferCleanup(normalWarmup.cancel);
@@ -1317,7 +1317,8 @@ async function main(): Promise<void> {
             ...(transportPrediction?[transportPrediction]:[])],
         });
         streamBusy = true;
-        const endStreamLoading = sampler.beginLoading();
+        // Background streaming leaves gameplay active; keep its long frames in the active evidence.
+        const endStreamLoading = ()=>{};
         void streamUpdate.then(report => {
           state.report = report;
           syncTerrainLeases(new Set(report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
@@ -1421,6 +1422,7 @@ async function main(): Promise<void> {
       // remote actor view is unchanged. Removal/transfer/reconnect changes
       // the revision too; do not leave stale avatars behind.
       if(remoteActorsRevision!==presence.remoteActorsRevision){remotes.sync(presence.remoteActors());remoteActorsRevision=presence.remoteActorsRevision;}
+      sampler.setPhase(deviceWasLost||recoveringAuthority?'recovering':coverActive||!worldGroundReady||pendingTransferDomain||state.domainWorksets.pending?'loading':'active');
       if (++frame % 30 === 0) renderDiag(state);
     };
     host.app.on('update', onUpdate);
