@@ -274,4 +274,14 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 - 原mountWestCraterRoad+真实铁路loop/branch+ar30SurfacePort.attach+createMountedPresenceWestWalk原谓词，不改任何源。E-70.5335167栅栏19个N样点，N157.5–160.5七个缺口双向通过；两侧12个均拒绝双向穿栏，保留原障碍。N159直线11个半米采样不支持；用0.5m四邻实际脚位搜索（每边双方原supportsStep扫掠均通过），E-4/N159→E-74/N159找到145点72m路线，途经N159.5/160绕行铁路障碍。4321个可达搜索点，未删碰撞/加平面。不等同原B浏览器失败已修，待D以该真实路径正式宿主验证。
 - 西区+原首井+矿井返程+下接收室+上接收点联合6/6：原首井5040阻挡检查、32 approach、原25000ms回执；矿底到返程678帧84.009m无阻、21帧自然落地；下接收室64800源样点一致、380帧47.009m往返；上接收8064阻挡点/151原脚位/双向原owner运输拒绝错人、提前结束及重复操作。均独立原源/权威fixture，不冒认D实游。ee141c6fd密集三角提交已推送。原122项状态不扩大。
 
+### 2026-12-09 CF3 Q2最终固定收件及真实公共帧入口消费
+- 正常合流Q2 4270c3295（功能7496bb341）→16bd448c4并推送；Q2全96/96本地独立复核。D 6e7f42153已含C025f0b499。Q2 AMD780M独立GLB首次新域挂载83.3/83.4→17.1/17.4ms，加载pipeline step仍82–145ms，非实际整图。C只复用Q2模块，未重写其领地。
+- 公共covered-prewarm消费stepTextureUpload，在原不渲染frameend按4纹理/估算4MiB分步，已settled跳过；纹理和draw共用原maxSteps/deadline/cover/cancel/scene守卫，原draw预算与最终真实drain保留。driver observer移src固定接口，新增各step调用类别及可选drainEachStep用于隔离积压（默认不增加每步fence等待）；不引入跨设备/场景的永久已预热缓存，不重写PlayCanvas pipeline。结构回归验证共享纹理仅一次上传、已上传跳过、texture先于draw、driver hook恢复、取消无upload及逐步drain；22/22专项、tsc/diff通过。仍需真实GPU像素与最新D入口覆盖重测。managed_temp status再次确认run-2a5b725dd8f74b44b305362536ee3ade protected_or_unreadable，未尝试新admission或删除。默认普通warmup路径不变。
+
+### 2026-12-09 P0-REAR 原主峰/南谷/西次峰连续往返
+- 新增 original-rear-hiking.test.ts，真实原D2 A/B/C2安装障碍谓词 + 固定104块精确S（不混原raster）；原34路标/4491样点主峰1120.99789m、双向证书保持。用原0.70坡度/0.25m边扫/0.27m足圈，8m离线A*提出南谷334.76357m、西坡704.36232m，末段粗网格无法直连原次峰，改0.5m局部搜索得33.65685m合法绕行至原E-550/N900/H553.46898实际地面（不手设原名义560）。三段最大坡度0.49322/0.68630/0.55294；全双向证书。原控制器不跳不传送连续35134帧4387.56128m、0 blocked/0 air、实际五点最高可用接触误差0，最大上步0.215765m<0.43，中心高度差最大0.672897m（陡坡足圈差，不等同中心抬升）。精确回E300/N668/H347，S退出0。源级实走而非正式Host/GPU/跨域授权，原障碍仍须迁移与D真实宿主复验；不改任何移动/地形源及权限。tsc/diff PASS。
+
+### 2026-12-09 P0-REAR 前后山固定S同足联合
+- original-joint-seam.test.ts：固定前山R2 78 tile S + 后山104 mesh S各自原域，原铁路/站台/云台/山门/四战区障碍与实际原preparePublicFrontCable、certifyPublicSeam重跑。297前条带+121后重叠脚位均H347，与原rear surveyedSupport逐值同；后域N665拒绝。初始闭门、缺唯一E300/N668支撑回滚闭门、完整认证开中门但侧栏仍闭；原云台survey从324/655到300/662.5、实际控制器同足走到300/668，原enterAt拒绝callback不移位、接受fixture仅切域不传送，后至300/712再返，leaveAt负例/正例同足，原路回324/655/347。1294帧161.564449m无阻无掉落、全过程H347，撤销认证恢复实体栅栏，释放全部S=0。独立原owner+精确S测试，不是D正式Host/GPU/真实缆车搭乘/服务器认证，冻结entryAllowed=false不变。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。

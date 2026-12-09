@@ -88,6 +88,21 @@ test('J-A01 jump: 1.255 m hop with real gravity, lands back on support', () => {
   assert.ok(Math.abs(sim.pose.height - 5.6) < 1e-6);
 });
 
+test('a stalled render frame cannot tunnel through the original jump floor or snap up to an overhead floor', () => {
+  for (const upperFloor of [false, true]) {
+    const support = flatSupport(5.6);
+    if (upperFloor) support.insert({
+      id: 'overhead', canonicalId: 'pinewood:overhead', topH: 7.2, bottomH: 7.1, walkable: true,
+      footprint: { west: 200, east: 300, south: 440, north: 500 },
+    });
+    const sim = new LocalWalkSim({ east: 240, north: 470, height: 5.6 }, support);
+    sim.update(0.34, { ...NO_INPUT, jumpPressed: true });
+    assert.ok(sim.pose.height > 6.8 && !sim.pose.grounded);
+    sim.update(0.9, NO_INPUT);
+    assert.deepEqual(sim.pose, { east: 240, north: 470, height: 5.6, yaw: 0, pitch: 0, grounded: true });
+  }
+});
+
 test('J-A01 steps: 0.43 m rise walks up; tall obstacle blocks the body', () => {
   // 0.4 m step up inside the probe allowance.
   const support = flatSupport(5.6);

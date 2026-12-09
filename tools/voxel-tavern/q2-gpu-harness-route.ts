@@ -31,6 +31,17 @@ export interface AssetRouteOptions {
   beginGpuTimer?: () => () => () => Promise<number | null>;
   /** Reset-and-read driver attribution. Called once before and once after every draw. */
   driverMark?: () => DriverSample;
+  /**
+   * Do not render while a visit/return is in flight, so the first draw of a newly mounted
+   * region falls inside the measured window. Off by default: the default keeps sampling
+   * through the transition so a JS stall during an operation is never hidden.
+   */
+  gateTransitionDraws?: boolean;
+  /**
+   * Frames to capture after a gated transition. The GPU backlog of a first draw surfaces one to
+   * two frames later, so a single frame after arrival cannot see it. Ignored unless gated.
+   */
+  arrivalFrames?: number;
   /** Called only on a transition error, including partially mounted visits. */
   disposeVisit?: () => Promise<void>;
 }
@@ -41,6 +52,13 @@ const nextFrame = () => new Promise<number>(resolve => requestAnimationFrame(res
 export function createAssetVisitHooks(options: {
   app: Application; home: Entity; homeAsset: Asset; destinationUrl: string; camera: Entity;
   prepare?: (entity: Entity) => Promise<() => void>;
+  /**
+   * Re-run the prewarm over the newly mounted draw set before the guest is treated as ready.
+   * Without it a freshly mounted region pays its own first-draw cost on the next turn, which is
+   * exactly the stall the resident-scene prewarm removed.
+   */
+  prewarmMount?: (render: () => void) => Promise<{ steps: number; drainMs: number | null; wallMs: number }>;
+  render?: () => void;
 }) {
   const { app, home, homeAsset, camera } = options;
   const destination = new URL(options.destinationUrl, location.href).href;
@@ -53,6 +71,8 @@ export function createAssetVisitHooks(options: {
   let guest: Asset | undefined;
   let guestEntity: Entity | undefined;
   let resetPreparation: (() => void) | undefined;
+  let mountPrewarm: { steps: number; drainMs: number | null; wallMs: number } | null = null;
+  const mountPrewarms: { steps: number; drainMs: number | null; wallMs: number }[] = [];
   function homeAnchor() {
     return home.enabled && home.parent && app.assets.get(homeAsset.id) === homeAsset && homeAsset.loaded ? homeUrl : '';
   }
@@ -77,6 +97,8 @@ export function createAssetVisitHooks(options: {
   }
   return {
     homeAnchor, disposeVisit,
+    /** Evidence from every visit's mount prewarm, in visit order. Empty when none ran. */
+    mountPrewarms,
     async visit(): Promise<Transition> {
       if (guest || !homeAnchor()) throw new Error('Home must be mounted before each visit');
       const request = performance.now();
@@ -111,9 +133,15 @@ export function createAssetVisitHooks(options: {
         camera.lookAt(p);
         home.enabled = false;
         if (!entity.parent || !asset.loaded || app.assets.get(asset.id) !== asset) throw new Error('Guest mount was not observed');
+        // The guest is mounted but not yet draw-ready. Settle it before it counts as arrived.
+        if (options.prewarmMount && options.render) {
+          mountPrewarm = await options.prewarmMount(options.render);
+          mountPrewarms.push(mountPrewarm);
+        }
         return { anchor: destination, stages: [
           { stage: 'fetch', ms: fetched - request, bytes: contents.byteLength, assetId: 'route-guest' },
           { stage: 'instantiate', ms: instantiatedMs, assetId: 'route-guest' },
+          ...(mountPrewarm ? [{ stage: 'upload' as const, ms: mountPrewarm.wallMs, assetId: 'route-guest-prewarm' }] : []),
         ] };
       } catch (error) {
         await disposeVisit();
@@ -137,7 +165,7 @@ export async function profileAssetRoute(options: AssetRouteOptions): Promise<Sce
   const memory = options.memory ?? (() => ({ gpuBytes: options.app.stats.vramTotalBytes, objects: options.app.assets.list().length }));
   const samplePhase = async (
     phase: ScenarioInput['phase'], iteration: number,
-    drive: (draw: () => Promise<void>, elapsedActiveMs: () => number) => Promise<Partial<Pick<ScenarioInput, 'trip' | 'memory' | 'stages' | 'releases'>> | void>,
+    drive: (draw: () => Promise<void>, elapsedActiveMs: () => number, rebaseline: () => Promise<void>) => Promise<Partial<Pick<ScenarioInput, 'trip' | 'memory' | 'stages' | 'releases'>> | void>,
   ) => {
     const frames: ScenarioFrame[] = [];
     const pending: { frame: number; read: () => Promise<number | null> }[] = [];
@@ -171,7 +199,7 @@ export async function profileAssetRoute(options: AssetRouteOptions): Promise<Sce
     };
     let extra;
     try {
-      extra = await drive(draw, () => active);
+      extra = await drive(draw, () => active, async () => { t = await nextFrame(); });
     } finally {
       document.removeEventListener('visibilitychange', onVisibility);
       // Read outside every captured interval and collect only matched results.
@@ -200,7 +228,7 @@ export async function profileAssetRoute(options: AssetRouteOptions): Promise<Sce
     const { visit, leave, homeAnchor } = options;
     if (!visit || !leave || !homeAnchor) throw new Error('Roundtrips require observed visit/return and home anchor hooks');
     for (let i = 1; i <= 5; i++) {
-      await samplePhase('roundtrip', i, async draw => {
+      await samplePhase('roundtrip', i, async (draw, _elapsed, rebaseline) => {
         const from = homeAnchor();
         const checkpoints: MemoryCheckpoint[] = [{ ...memory(), checkpoint: 'before' }];
         // Keep sampling while a fetch/mount/unmount is in flight. A JS stall during
@@ -212,10 +240,26 @@ export async function profileAssetRoute(options: AssetRouteOptions): Promise<Sce
           const completion = Promise.resolve().then(action).then(v => { result = v; }, e => { error = e; })
             .finally(() => { finished = true; });
           try {
-            do { await draw(); } while (!finished);
+            if (options.gateTransitionDraws) {
+              // Let the transition finish without rendering, so the guest's first draw lands in
+              // the measured window instead of being absorbed by the transition itself. This is
+              // what isolates "first use after arriving", which a continuously drawing transition
+              // cannot show.
+              while (!finished) await nextFrame();
+            } else {
+              do { await draw(); } while (!finished);
+            }
           } finally { await completion; }
+          if (options.gateTransitionDraws) {
+            // Re-baseline: without this the next frame's interval would span the whole gated
+            // transition and report fetch/mount time as a first-draw stall.
+            await rebaseline();
+          }
           if (!result) throw error ?? new Error('Transition returned no observation');
-          await draw(); // observed ready state has had a draw opportunity
+          // Observed ready state gets a draw opportunity. Under gating, capture a short burst so
+          // the first draw's GPU backlog, which lands one to two frames later, is inside the window.
+          const burst = options.gateTransitionDraws ? Math.max(1, options.arrivalFrames ?? 30) : 1;
+          for (let k = 0; k < burst; k++) await draw();
           return result;
         };
         try {

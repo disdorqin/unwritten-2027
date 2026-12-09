@@ -18,7 +18,7 @@
  * No fake sockets, no hand-filled ids, no fictional coordinates: every
  * position comes from the local walk sim and the server's own frames.
  */
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -30,6 +30,21 @@ const q1TavernAnchors = JSON.parse(await readFile(resolve('assets-source/world-v
 };
 
 type WsRoute = { close(): void };
+
+// This is a collision/input/replication test, not a frame-time benchmark.
+// Move by trusted key events until the original distance is reached, within
+// a strict limit, so a software-rendered run isn't graded on its frame rate.
+async function walkEastTo(page: Page, key: 'a' | 'd', target: number, timeout = 12000) {
+  await page.keyboard.down(key);
+  try {
+    await page.waitForFunction(({ key, target }) => {
+      const east = (window as any).__uw4Slice?.sim.pose.east;
+      return key === 'd' ? east > target : east < target;
+    }, { key, target }, { timeout, polling: 75 });
+  } finally {
+    await page.keyboard.up(key);
+  }
+}
 
 test('J-A02 two real visitors: WS join, client-led walk, remote observe, events, reconnect, poll fallback', async ({ browser }) => {
   test.setTimeout(240000);
@@ -103,9 +118,7 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
 
   // --- A walks east with REAL keyboard events; the real sidecar colliders govern. ---
   const before = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
-  await pageA.keyboard.down('d');
-  await pageA.waitForTimeout(1400); // headless first-press activation costs ~0.3s
-  await pageA.keyboard.up('d');
+  await walkEastTo(pageA, 'd', before.east + 5);
   const after = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
   const walkDiagnostic = await pageA.evaluate((start: any) => {
     const s = (window as any).__uw4Slice;
@@ -136,9 +149,7 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   await pageB.screenshot({ path: resolve(EVIDENCE, 'client-b-observes.jpg'), type: 'jpeg', quality: 85 });
 
   // Walk back over the same real support; prove continuity in both directions.
-  await pageA.keyboard.down('a');
-  await pageA.waitForTimeout(2000);
-  await pageA.keyboard.up('a');
+  await walkEastTo(pageA, 'a', before.east);
   const returned = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
   expect(returned.east).toBeLessThan(before.east);
   expect(returned.grounded).toBe(true);
@@ -155,9 +166,13 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   // --- Real touch: the jump button (trusted touch input, no keyboard). ---
   const jumpBox = await pageA.locator('#touch-jump').boundingBox();
   expect(jumpBox).not.toBeNull();
-  await pageA.touchscreen.tap(jumpBox!.x + jumpBox!.width / 2, jumpBox!.y + jumpBox!.height / 2);
+  // Capture the actual grounded height before dispatch; the tap may already
+  // advance the simulation before Playwright returns to the test process.
   const groundH = await pageA.evaluate(() => (window as any).__uw4Slice.sim.pose.height);
-  await expect.poll(() => pageA.evaluate(() => (window as any).__uw4Slice.sim.pose.height), { timeout: 4000 }).toBeGreaterThan(groundH + 0.8);
+  await Promise.all([
+    pageA.waitForFunction(h => (window as any).__uw4Slice.sim.pose.height > h + 0.8, groundH, { timeout: 4000 }),
+    pageA.touchscreen.tap(jumpBox!.x + jumpBox!.width / 2, jumpBox!.y + jumpBox!.height / 2),
+  ]);
   await expect.poll(() => pageA.evaluate(() => (window as any).__uw4Slice.sim.pose.grounded), { timeout: 6000 }).toBe(true);
 
   // --- Touch joystick movement (CDP touch drag on the canvas left half). ---
@@ -173,9 +188,7 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   await pageA.mouse.click(720, 450);
   await expect.poll(() => pageA.evaluate(() => (window as any).__uw4Slice.input.state.active)).toBe(true);
   const resumed = await pageA.evaluate(() => ({ ...((window as any).__uw4Slice.sim.pose) }));
-  await pageA.keyboard.down('d');
-  await pageA.waitForTimeout(500);
-  await pageA.keyboard.up('d');
+  await walkEastTo(pageA, 'd', resumed.east + 2);
   const resumedAfter = await pageA.evaluate(() => (window as any).__uw4Slice.sim.pose);
   expect(resumedAfter.east - resumed.east).toBeGreaterThan(2);
 
@@ -418,9 +431,7 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   const aIdAfterCut = await pageA.evaluate(() => (window as any).__uw4Slice.presence.id);
   expect(aIdAfterCut).toBe(aIdBeforeCut);
   // A still walks after recovery and B still observes (resume + rejoin).
-  await pageA.keyboard.down('d');
-  await pageA.waitForTimeout(1100);
-  await pageA.keyboard.up('d');
+  await walkEastTo(pageA, 'd', eastBeforeCut + 3);
   const eastAfterRecovery = await pageA.evaluate(() => (window as any).__uw4Slice.sim.pose.east);
   expect(eastAfterRecovery - eastBeforeCut).toBeGreaterThan(3);
   await expect.poll(() => pageB.evaluate(() => (window as any).__uw4Slice.presence.remoteActors()[0]?.east ?? -1), { timeout: 15000 }).toBeGreaterThan(eastBeforeCut + 2);
@@ -443,9 +454,7 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   }), { timeout: 45000 }).toBe(true);
   // C moves over the 2 Hz poll channel; B observes the movement.
   const cBefore = await pageC.evaluate(() => (window as any).__uw4Slice.sim.pose.east);
-  await pageC.keyboard.down('d');
-  await pageC.waitForTimeout(1600);
-  await pageC.keyboard.up('d');
+  await walkEastTo(pageC, 'd', cBefore + 3);
   const cAfter = await pageC.evaluate(() => (window as any).__uw4Slice.sim.pose.east);
   expect(cAfter - cBefore).toBeGreaterThan(3);
   await expect.poll(() => pageB.evaluate(() => (window as any).__uw4Slice.presence.remoteActors().length), { timeout: 20000 }).toBe(2);

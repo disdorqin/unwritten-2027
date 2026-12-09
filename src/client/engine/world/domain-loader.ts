@@ -103,6 +103,8 @@ export interface DomainLoaderDeps {
   support: SupportIndex;
   containers: ContainerRegistry;
   assetBaseUrl: string;
+  /** Pinned decoded front grid. Lease and retire its S atomically with its original V. */
+  sourceGridSurfaces?:ReadonlyMap<string,SupportSurfaceProvider>;
   /** Optional independent relative URI base for collision/S resources. */
   sidecarBaseUrl?: string;
   /** Fetch a sidecar by manifest URI; injected for tests / custom transports. */
@@ -859,7 +861,12 @@ export class DomainLoader {
 
       // Consume every declared sidecar, including blocker-only assets where
       // supportRequired=false. Floors and blockers have independent readiness.
-      if (!isUnresolvedUri(asset.collision.uri)) {
+      if(asset.collision.uri.startsWith('source-grid://')){
+        const exact=this.deps.sourceGridSurfaces?.get(chunk.chunkId);
+        if(!exact||asset.collision.uri!=='source-grid://'+chunk.chunkId||exact.domainId!==chunk.domainId||exact.instanceId!==inst.instanceId)
+          slot.blocked.push(asset.assetId+': pinned source grid unavailable');
+        else staged.supportSurfaces.push(exact);
+      }else if (!isUnresolvedUri(asset.collision.uri)) {
         try {
           const support = await this.resolveSupport(asset, inst.instanceId, inst.transform, {
             domainId: chunk.domainId, roomId: inst.roomId ?? chunk.roomId, layerId: inst.layerId ?? chunk.layerId,

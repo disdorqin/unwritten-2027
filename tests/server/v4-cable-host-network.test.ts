@@ -34,6 +34,7 @@ for(const pollOnly of [false,true])test('actual durable cable board/restore/exit
  const dir=await mkdtemp(join(tmpdir(),'uw-d-cable-'));let car={...start,height:20},boards=0,exits=0;
  const server=await createPresenceServer({host:'127.0.0.1',port:0,anonymousGuest:createAnonymousGuestLedger(dir,{secureCookie:false}),worldDomains:defaultPresenceWorldDomains,defaultWorldDomain:'town',worldDomainEndpoints:[{path:'/presence-mountain',domainId:'mountain'}],clientLedGuestMotion:true,
  mountedGuestMotion:{initialFoot:start,supportsStep:()=>true,supportsAirStep:()=>false},
+ readCableDockOffer:(domain,revision,_foot,ride)=>({domain,revision,action:ride?'exit':'board',line:1,cabin:0,anchor:ride?landing:start}),
  resolveCableRidePose:()=>car,
  resolveCableRideRequest:async r=>{if(r.action==='board'){boards++;assert.equal(r.acceptedFoot.east,start.east);await delay(70);return {kind:'accepted',rideEpochMs:123};}exits++;assert.equal(r.acceptedFoot.height,car.height);return {kind:'accepted',landing};}
  });
@@ -48,6 +49,7 @@ for(const pollOnly of [false,true])test('actual durable cable board/restore/exit
  try{
  client.connect();await until(()=>!!info);assert.equal(client.transportKind,pollOnly?'poll':'ws');sample();
  assert.equal((await client.requestCableRide('board',1,0)).kind,'unavailable');assert.equal(boards,0);
+ await until(()=>client.cableDockOffer?.action==='board');assert.deepEqual(client.cableDockOffer?.anchor,start);assert.equal(boards,0);
  permit=true;const boarding=client.requestCableRide('board',1,0);assert(client.legacyTransportLocked);assert.equal((await boarding).kind,'accepted');
  await until(()=>client.legacyTransportPresentation?.height===20);const before=uploads;
  for(let i=0;i<4;i++){sample({...start,east:250+i});await delay(150);}assert.equal(uploads,before);
@@ -57,6 +59,7 @@ for(const pollOnly of [false,true])test('actual durable cable board/restore/exit
  client.recoverAuthority();await until(()=>info!==prior&&!!client.cableRideState.ride);
  assert.equal(cookie,oldCookie);assert.equal(client.cableRideState.ride?.rideId,rideId);assert(client.legacyTransportLocked);
  assert.equal((await client.requestCableRide('exit',2,0)).kind,'unavailable');
+ await until(()=>client.cableDockOffer?.action==='exit');assert.deepEqual(client.cableDockOffer?.anchor,landing);
  const old=info;assert.equal((await client.requestCableRide('exit',1,0)).kind,'accepted');
  await until(()=>info!==old&&!client.legacyTransportLocked);assert.deepEqual(info?.restoredWorldFoot,landing);
  sample(landing);await until(()=>uploads>before);assert.equal(boards,1);assert.equal(exits,1);

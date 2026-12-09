@@ -73,7 +73,7 @@ export class LocalWalkSim {
   private blockedFrames = 0;
   private domainId?: string;
 
-  constructor(spawn: { east: number; north: number; height: number }, private readonly support: SupportIndex) {
+  constructor(spawn: { east: number; north: number; height: number }, private readonly support: SupportIndex,private readonly clipGroundStep?:(from:WalkPose,to:{east:number;north:number})=>{east:number;north:number}|undefined) {
     this.east = spawn.east;
     this.north = spawn.north;
     this.height = spawn.height;
@@ -100,14 +100,14 @@ export class LocalWalkSim {
   }
 
   /** 5-point ground probe with the viewer's step allowance. */
-  private surfaceAt(east: number, north: number, maxDrop = STEP_HEIGHT + 0.46): number | undefined {
+  private surfaceAt(east: number, north: number, maxDrop = STEP_HEIGHT + 0.46, probeH = this.height + STEP_HEIGHT): number | undefined {
     if(this.grounded){
       const authored=this.support.queryAuthoredWalk({east,north,standH:this.height,radius:BODY_RADIUS,maxStep:STEP_HEIGHT,domainId:this.domainId});
       if(authored!==undefined)return authored===null?undefined:authored;
     }
     let best: number | undefined;
     const probe = (e: number, n: number) => {
-      const hit = this.support.query({ east: e, north: n, heightH: this.height + STEP_HEIGHT, maxDrop, domainId: this.domainId });
+      const hit = this.support.query({ east: e, north: n, heightH: probeH, maxDrop, domainId: this.domainId });
       if (hit && (best === undefined || hit.topH > best)) best = hit.topH;
     };
     probe(east, north);
@@ -118,7 +118,7 @@ export class LocalWalkSim {
     // The circular body can touch a rotated tread between the four cardinal
     // probes. Use the exact same authored polygon contact as the blocker.
     const contact = this.support.queryWalkableContact({ east, north, radius: BODY_RADIUS,
-      heightH: this.height + STEP_HEIGHT, maxDrop, domainId: this.domainId });
+      heightH: probeH, maxDrop, domainId: this.domainId });
     if (contact && (best === undefined || contact.topH > best)) best = contact.topH;
     return best;
   }
@@ -137,8 +137,9 @@ export class LocalWalkSim {
       // Intent axes: forward along facing, right = facing rotated +90° (E,N).
       const dirE = (sin * input.forward + cos * input.right) / Math.max(1, Math.hypot(input.forward, input.right));
       const dirN = (cos * input.forward - sin * input.right) / Math.max(1, Math.hypot(input.forward, input.right));
-      const candidateE = this.east + dirE * speed * magnitude * dt;
-      const candidateN = this.north + dirN * speed * magnitude * dt;
+      let candidateE = this.east + dirE * speed * magnitude * dt;
+      let candidateN = this.north + dirN * speed * magnitude * dt;
+      if(this.grounded&&this.clipGroundStep){const clip=this.clipGroundStep(this.pose,{east:candidateE,north:candidateN});if(clip){candidateE=clip.east;candidateN=clip.north;}}
       // Viewer rule: (1) candidate must have walkable support within the
       // 0.43 m step allowance; (2) no collider AABB may intersect the body
       // capsule standing at that support height.
@@ -178,10 +179,15 @@ export class LocalWalkSim {
     this.jumpWasPressed = input.jumpPressed;
     if (!this.grounded) {
       const before = this.riseSpeed;
+      const fromH = this.height;
       this.riseSpeed -= GRAVITY * dt;
       this.height += ((before + this.riseSpeed) / 2) * dt;
-      const ground = this.surfaceAt(this.east, this.north);
-      if (this.riseSpeed <= 0 && ground !== undefined && this.height <= ground) {
+      // Descending contact must lie inside the swept interval, even if a
+      // long frame crosses the entire floor. Step-up allowance is for walking.
+      const ground = this.riseSpeed <= 0 && this.height <= fromH
+        ? this.surfaceAt(this.east, this.north, fromH - this.height, fromH)
+        : undefined;
+      if (ground !== undefined) {
         this.height = ground;
         this.riseSpeed = 0;
         this.grounded = true;

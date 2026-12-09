@@ -74,7 +74,7 @@ import {mountTownFillPlumSlope} from './town-fill-plum-slope';
 import {mountTownFillNorthWest} from './town-fill-north-west';
 import {summitAssemblyAnchor as origin} from './main-summit-assembly';
 
-type Context=Parameters<NonNullable<PresenceStartOptions['createCablePolicy']>>[0];
+type Context=Parameters<NonNullable<PresenceStartOptions['createCablePolicy']>>[0]&{candidateRearConnector?:boolean};
 type Foot=Readonly<{east:number;north:number;height:number}>;
 const domains=validatePresenceWorldDomains(defaultPresenceWorldDomains);
 const local=(p:Foot)=>({...p,east:p.east-origin.east,north:p.north-origin.north});
@@ -108,7 +108,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
  const hall=buildRailwayStation(),plot=extensionPlots.find(p=>p.id==='railway-station')!;
  hall.position.set(plot.origin[0],plot.origin[2],-plot.origin[1]);hall.name=plot.id;
  root.add(rail.group,branch.group,hall,west.group);
- const front=mountProductionRidge(root,grid,{loop:rail.route.points,branch:branch.samples,rearConnectorCandidate:false});
+ const front=mountProductionRidge(root,grid,{loop:rail.route.points,branch:branch.samples,rearConnectorCandidate:context.candidateRearConnector===true});
  const rear=createTownD2R30ProductionHost({epochMs:Math.floor(now()),includeRopeway:false,deferDetails:true});
  const sky=createMountedPresenceSky();
  let disposed=false,underground:ReturnType<typeof createMountedPresenceUnderground>;
@@ -147,8 +147,10 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const rearSupport=(p:Foot)=>{const q=local(p),h=rear.supportNearFeet(q.east,q.north,q.height,.27);return h!==undefined&&Math.abs(h-q.height)<=.08&&!rear.blocked(q.east,q.north,q.height,.27,1.8);};
   const seam=front.certifyPublicSeam((e,n)=>{const p={east:e,north:n,height:347};return rearSupport(p)?347:undefined;});
   const lines:Partial<Record<1|2,MountedLine>>={};
-  if(f)lines[1]={domain:'town',certified:()=>!disposed&&front.transportReady&&f.service.physical,epoch:()=>authority.hello(1).wokeAt??undefined,board:(p,c)=>!!f.service.board(p,c),pose:c=>f.service.ridePose({cabin:c})?.feet,exit:c=>f.service.exit({cabin:c}),supported:frontSupport};
-  if(upper)lines[2]={domain:'summit',certified:()=>!disposed&&rear.cableState().boardable&&upper.service.physical,epoch:()=>authority.hello(2).wokeAt??undefined,board:(p,c)=>!!upper.service.board(local(p),c),pose:c=>{const p=upper.service.ridePose({cabinIndex:c});return p&&world(p.feet);},exit:c=>{const p=upper.service.exit({cabinIndex:c});return p&&world(p);},supported:rearSupport};
+  const nearCableStops=(p:Foot,stops:readonly Foot[])=>stops.some(s=>Math.abs(p.height-s.height)<=2&&Math.abs(p.east-s.east)<=7&&Math.abs(p.north-s.north)<=7);
+  const frontStops=f?.service.survey.towers.filter(t=>t.station)??[],upperStops=upper?.docks.map(d=>world(d.board))??[];
+  if(f)lines[1]={nearDock:p=>nearCableStops(p,frontStops),domain:'town',certified:()=>!disposed&&front.transportReady&&f.service.physical,epoch:()=>authority.hello(1).wokeAt??undefined,board:(p,c)=>!!f.service.board(p,c),pose:c=>f.service.ridePose({cabin:c})?.feet,exit:c=>f.service.exit({cabin:c}),supported:frontSupport};
+  if(upper)lines[2]={nearDock:p=>nearCableStops(p,upperStops),domain:'summit',certified:()=>!disposed&&rear.cableState().boardable&&upper.service.physical,epoch:()=>authority.hello(2).wokeAt??undefined,board:(p,c)=>!!upper.service.board(local(p),c),pose:c=>{const p=upper.service.ridePose({cabinIndex:c});return p&&world(p.feet);},exit:c=>{const p=upper.service.exit({cabinIndex:c});return p&&world(p);},supported:rearSupport};
   const policy=createMountedCablePolicy(lines);
   // This candidate certifies outdoor pedestrian motion only. Interiors,
   // sled/train/race movement and other gameplay owners must supply their

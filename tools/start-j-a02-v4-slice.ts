@@ -55,7 +55,7 @@ if(legacyFinalEnabled){
  }
 }
 if(officeEnabled&&preparationOnly)throw Error('Office runtime requires original mounted authority');
-const modelsRoot = prepareEnabled||officeEnabled ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
+const modelsRoot = prepareEnabled||officeEnabled||!preparationOnly ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
 const dP01 = prepareEnabled ? createDP01ClosedPreparation(projectRoot) : undefined;
 const dP02 = prepareEnabled ? createDP02ClosedPreparation(projectRoot) : undefined;
 const exactStationEnabled=process.env.UW4_CANDIDATE_STATION_EXACT==='on';
@@ -108,7 +108,10 @@ const server = await startPresence((req, res) => {
   const isDP01Source = pathname.startsWith('/d-p01-source/');
   const isDP02Source = pathname.startsWith('/d-p02-source/');
   const source = dP01?.sourceFiles.get(pathname) ?? dP02?.sourceFiles.get(pathname);
-  if ((isModel && (!modelsRoot||!prepareEnabled&&(!officeEnabled||!/^\/models\/world-v4\/legacy\/original-town-office-r1\/(?:envelope\.json|registry\.json|office\.collision\.json|office\.glb)$/.test(pathname)))) || ((isDP01Source || isDP02Source) && !source)) { res.writeHead(404).end(); return; }
+  // Only reviewed mountain assets are available on the isolated ordinary entry.
+  // This static allowlist is separate from animation, collision and original Node authority.
+  const mountainAsset=!preparationOnly&&/^\/models\/world-v4\/legacy\/(?:original-front-ridge-(?:r1|connector-r2)|original-rear-(?:ground-r1|entry-northwall-r1|northwall-r2))\/[a-z0-9.-]+\.(?:json|bin|glb|png)$/.test(pathname);
+  if ((isModel && (!modelsRoot||!prepareEnabled&&!mountainAsset&&(!officeEnabled||!/^\/models\/world-v4\/legacy\/original-town-office-r1\/(?:envelope\.json|registry\.json|office\.collision\.json|office\.glb)$/.test(pathname)))) || ((isDP01Source || isDP02Source) && !source)) { res.writeHead(404).end(); return; }
   const routeRoot = isDP01Source || isDP02Source ? projectRoot : isModel ? modelsRoot! : isLegacyAsset ? assetRoot : root;
   const routePath = isModel ? pathname.slice('/models/'.length) : isLegacyAsset ? pathname.slice('/vertical-slice/'.length) : pathname === '/' ? 'v4-slice.html' : pathname.slice(1);
   const path = source ?? resolve(routeRoot, routePath);
@@ -126,7 +129,7 @@ const server = await startPresence((req, res) => {
   // No grants or mounted policy in the explicit closed-resource diagnostic.
   // Normal local candidate always reuses the original mounted policy.
   ...(preparationOnly ? {} : {createCablePolicy: async (context: Parameters<typeof createGoalBMountedPolicy>[0]) => {
-    const mounted = await createGoalBMountedPolicy(context);
+    const mounted = await createGoalBMountedPolicy({...context,candidateRearConnector:true});
     console.log('Mounted cable geometry certification:', JSON.stringify(mounted.certification));
     return mounted;
   }}),

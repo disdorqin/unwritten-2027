@@ -209,16 +209,16 @@ function buildR30RopewayRefinement(
       deck.name = `r30-dock-equipment-${station}-${index}`;
       deck.position.copy(asVector(board).lerp(asVector(approach), 0.5));
       deck.rotation.y = -rope.sample(station === 'cloud-deck' ? 0 : rope.totalMetres).heading;
-      const floor = board.height;
+      // Equipment is deck-local; its parent already carries the boarding elevation.
       const ropeX = (index === 0 ? -1 : 1) * summitCableSpec.standBackFromRope / 2;
       for (const [px, pz] of [[-2.35, -1.55], [-2.35, 1.55], [2.35, -1.55], [2.35, 1.55]] as const) {
-        box(deck, postMaterial, [0.10, 2.7, 0.10], [px, floor + 1.35, pz]);
+        box(deck, postMaterial, [0.10, 2.7, 0.10], [px, 1.35, pz]);
       }
-      box(deck, roofMaterial, [5.2, 0.10, 3.6], [0, floor + 2.75, 0]);
-      box(deck, railMaterial, [0.08, 0.05, 2.6], [ropeX, floor + 2.15, 0]);
+      box(deck, roofMaterial, [5.2, 0.10, 3.6], [0, 2.75, 0]);
+      box(deck, railMaterial, [0.08, 0.05, 2.6], [ropeX, 2.15, 0]);
       const lampX = -2.35 * Math.sign(ropeX);
-      box(deck, postMaterial, [0.09, 1.7, 0.09], [lampX, floor + 0.85, 0.9]);
-      box(deck, lampCore, [0.16, 0.16, 0.16], [lampX, floor + 1.78, 0.9]);
+      box(deck, postMaterial, [0.09, 1.7, 0.09], [lampX, 0.85, 0.9]);
+      box(deck, lampCore, [0.16, 0.16, 0.16], [lampX, 1.78, 0.9]);
       group.add(deck);
     }
   }

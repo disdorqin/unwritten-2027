@@ -11,7 +11,9 @@ import type {createUndergroundFirstShaftRuntime} from './underground-first-shaft
 
 type Foot=Readonly<{east:number;north:number;height:number}>;
 type Cabin=0|1;
+export type ReadCableDockOffer=(domain:string,revision:number,accepted:CableRideLanding,ride:CableRideSnapshot|undefined)=>import('../shared/cable-ride.js').CableDockOffer|undefined;
 export type MountedLine=Readonly<{
+ nearDock?:(p:Foot)=>boolean;
  domain:'town'|'summit'; certified:()=>boolean; epoch:()=>number|undefined;
  board:(world:Foot,cabin:Cabin)=>boolean;
  pose:(cabin:Cabin)=>Foot|undefined;
@@ -30,6 +32,7 @@ export type MountedGuestMotion=Readonly<{
  supportsAirStep?:(domainId:string,from:CableRideLanding,to:CableRideLanding,ground:CableRideLanding)=>boolean;
 }>;
 export type MountedCablePolicy=Readonly<{
+ readCableDockOffer?:ReadCableDockOffer;
  resolveCableRideRequest:PresenceCableRideResolver;
  resolveCableRidePose:(ride:CableRideSnapshot)=>CableRideLanding|undefined;
  authorizeMountedCableRepair?:(r:MountedRepairRequest)=>boolean;
@@ -88,7 +91,22 @@ export function createMountedCablePolicy(lines:Readonly<Partial<Record<CableRide
   return local?{kind:'accepted',landing:{...local,yaw:r.acceptedFoot.yaw}}:reject('not-at-clear-dock');
  };
 
- return {resolveCableRideRequest,resolveCableRidePose};
+ // Projections never change ride state or send player coordinates to the server.
+ const readCableDockOffer:ReadCableDockOffer=(domainId,revision,accepted,ride)=>{
+  const domain=domains.get(domainId),world=domain&&presenceLocalFootToWorld(domain,accepted);
+  const n=domainId==='town'?1:domainId==='summit'?2:undefined,line=n&&lines[n];
+  if(!world||!line||!n||!line.nearDock?.(world)||!line.certified())return;
+  const epoch=line.epoch();if(epoch===undefined)return;
+  if(ride){
+   if(ride.domain!==domainId||ride.domainRevision!==revision||ride.line!==n||ride.rideEpochMs!==epoch)return;
+   const car=line.pose(ride.cabin),exit=car&&distance(world,car)<=1.5&&line.exit(ride.cabin);
+   if(exit&&line.supported(exit))return {action:'exit',line:n,cabin:ride.cabin,domain:domainId,revision,anchor:{...exit,yaw:0}};
+  }else if(line.supported(world)){
+   for(const cabin of [0,1] as const)if(line.board(world,cabin)&&line.pose(cabin))
+    return {action:'board',line:n,cabin,domain:domainId,revision,anchor:{...world,yaw:0}};
+  }
+ };
+ return {resolveCableRideRequest,resolveCableRidePose,readCableDockOffer};
 }
 
 /** Compose policies inside the existing Presence authority; no parallel router or server. */

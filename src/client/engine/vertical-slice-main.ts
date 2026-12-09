@@ -38,6 +38,8 @@ import { createHostSidecarFetch } from './network/host-sidecar-fetch';
 import {originalSkyWireFoot} from './network/original-sky-wire-foot';
 import {originalOfficeWireFoot} from './network/original-office-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
+import {loadMountedMountainRoute,mountainActivation,mountainCrossing} from './world/mounted-mountain-route';
+import type {SupportSurfaceProvider} from './physics/support';
 import {prepareQ1FormalActivityIntent} from '../world-v4/legacy/q1/activity-adapter';
 import {createZodiacDropVisual} from './interaction/zodiac-drop-visual';
 import {createZodiacOxSite} from './interaction/zodiac-ox-site';
@@ -243,6 +245,10 @@ async function main(): Promise<void> {
     const fullDiagnostic=params.get('prepare')==='c-full-closed';
     const legacyFinal=params.get('runtime')==='legacy-final'&&!params.has('prepare');
     const officeSelection=(legacyFinal||params.get('runtime')==='office'&&!params.has('prepare'))?await loadOriginalTownOffice({signal:AbortSignal.timeout(20_000)}):undefined;
+    const normalMountain=!params.has('prepare');
+    const mountainAbort=new AbortController(),mountainSurfaces=new Map<string,SupportSurfaceProvider>();
+    host.deferCleanup(()=>mountainAbort.abort());
+    let mountainIntake:Promise<void>|undefined,ownsMountainStep:Awaited<ReturnType<typeof loadMountedMountainRoute>>['ownsFrontAt']|undefined;
     const activeVisualDependencies=new Map(officeSelection?.visualDependencies??[]);
     const joinedDiagnostic=params.get('prepare')==='c-joined-host';
     const joinedIntake=joinedDiagnostic?await loadJoinedHostIntake(AbortSignal.timeout(30_000)):undefined;
@@ -291,7 +297,8 @@ async function main(): Promise<void> {
       planner: new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 }),
       support,
       containers,
-      visualDependencies:officeSelection?activeVisualDependencies:joinedIntake?.selection.visualDependencies??sharedSelection?.visualDependencies,
+      sourceGridSurfaces:mountainSurfaces,
+      visualDependencies:normalMountain||officeSelection?activeVisualDependencies:joinedIntake?.selection.visualDependencies??sharedSelection?.visualDependencies,
       worksetBudget:joinedIntake?.budget,
       // C's reviewed exact-tavern pin: preserves S and falls back to original V.
       enablePinnedQ2Clusters: !params.has('prepare') && params.get('q2') !== 'off',
@@ -413,7 +420,16 @@ async function main(): Promise<void> {
     }
 
     // Client-led local motion: the sim is the single owner of the local player.
-    const sim = new LocalWalkSim(SPAWN, support);
+    let seamAttempt:ReturnType<typeof mountainCrossing>;
+    const sim = new LocalWalkSim(SPAWN, support,(from,to)=>{
+      if(!ownsMountainStep)return;
+      const cross=mountainCrossing(presence.currentDomain,from,to);
+      // A domain plane is not a new world-wide wall: the existing original
+      // mountain must actually own the cell AND elevation under this step.
+      if(!cross||!ownsMountainStep(cross.point))return;
+      seamAttempt=cross;
+      return cross?.point;
+    });
     let worldGroundReady = false;
     let groundingMode: HostGroundingMode = 'unresolved';
     let previousStreamPose = { east: sim.pose.east, north: sim.pose.north, height: sim.pose.height };
@@ -531,6 +547,18 @@ async function main(): Promise<void> {
     // chunks later, and therefore retain the live lookup. Action dispatch
     // always re-reads loader.getPortals and the exact current source gate.
     const hudPortals=createPortalHudLookup(domain=>loader.getPortals(domain),params.has('prepare')?undefined:admittedDomains);
+    // This is a known original wire domain, not a permission or a movement target.
+    // A restored summit guest must be allowed to negotiate the original room before streaming its assets.
+    if(normalMountain)admittedDomains.add('summit');
+    function warmMountain(domain:string,p:{east:number;north:number;height:number}){
+      if(!normalMountain||mountainIntake||!mountainActivation(domain,p))return;
+      mountainIntake=loadMountedMountainRoute({signal:mountainAbort.signal}).then(m=>{
+        if(mountainAbort.signal.aborted)return;
+        for(const [uri,pins] of m.pins)activeVisualDependencies.set(uri,pins);
+        for(const [id,surface] of m.surfaces)mountainSurfaces.set(id,surface);
+        loader.index(m.registry);ownsMountainStep=m.ownsFrontAt;
+      }).catch(e=>{if(!mountainAbort.signal.aborted)say(state,'山体原始资源未就绪：'+String(e));});
+    }
     const winchAnchors=firstShaftWinchAnchors(registry);
     const zodiacDrops=createZodiacDropVisual(host.app);
     host.deferCleanup(zodiacDrops.dispose);
@@ -555,6 +583,7 @@ async function main(): Promise<void> {
       name: params.get('name') ?? `小镇游客${String(Math.floor(Math.random() * 10000)).padStart(4, '0')}`,
       knownDomains: admittedDomains,
       candidateMotion:true,
+      allowCableRide:(action,line,cabin)=>{const offer=eligibleCableDock();return offer?.action===action&&offer.line===line&&offer.cabin===cabin;},
       // Only a restored, already-accepted pilot can use these controls.
       // No new launch/ride/assembly is admitted before its actual V/S route.
       allowLegacyTransport: action=>action==='controls'&&pilotControlsAllowed(),
@@ -740,8 +769,26 @@ async function main(): Promise<void> {
       // index for an offer that already failed original distance/source gates.
       return offer&&certifiedPortalFoot(presence.currentDomain,p)!==undefined?offer:undefined;
     };
+    function eligibleCableDock(){
+      const offer=presence.cableDockOffer;
+      if(!offer||coverActive||disposed||document.hidden||deviceWasLost||recoveringAuthority||pendingTransferDomain||state.domainWorksets.pending)return;
+      const ride=presence.cableRideState;
+      if(ride.pending||ride.recovery)return;
+      if(offer.action==='board'){
+        const p=sim.pose,a=offer.anchor;
+        if(presence.legacyTransportLocked||!worldGroundReady||!p.grounded||Math.hypot(p.east-a.east,p.north-a.north)>.5||Math.abs(p.height-a.height)>.15||certifiedPortalFoot(offer.domain,p)===undefined)return;
+      }else if(!ride.ride||ride.ride.line!==offer.line||ride.ride.cabin!==offer.cabin)return;
+      return certifiedPortalFoot(offer.domain,offer.anchor)!==undefined?offer:undefined;
+    }
     const triggerInteraction = () => {
       if (coverActive || disposed || document.hidden || deviceWasLost || recoveringAuthority || pendingTransferDomain || state.domainWorksets.pending) return false;
+      const cable=eligibleCableDock();
+      if(cable){
+        void presence.requestCableRide(cable.action,cable.line,cable.cabin).then(r=>{
+          if(r.kind!=='accepted')say(state,'缆车未受理：请在站台等候下一班。');
+        }).catch(e=>say(state,'缆车请求异常：'+String(e)));
+        return true;
+      }
       if(presence.legacyTransportLocked){
         const a=eligibleProtectedArrival();
         if(!a)return false;
@@ -1159,7 +1206,16 @@ async function main(): Promise<void> {
         missionPanel.hidden=label===undefined;
         if(missionPanel.textContent!==(label??''))missionPanel.textContent=label??'';
       }
+      warmMountain(presence.currentDomain,sim.pose);
+      seamAttempt=undefined;
       const pose = !coverActive && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
+      const seam=seamAttempt as ReturnType<typeof mountainCrossing>;
+      if(seam&&pose.grounded&&Math.abs(pose.north-seam.point.north)<.00001&&Math.abs(pose.east-seam.point.east)<.00001&&!presence.legacyTransportLocked){
+        // Publish the locally accepted, unmodified foot before preparing the receiving domain.
+        presence.sample(true,pose.east,pose.north,pose.height,pose.yaw);
+        const anchor={east:pose.east,north:pose.north,height:pose.height};
+        void requestPortalTransfer({portalId:'original-mountain-walk',fromDomain:presence.currentDomain,toDomain:seam.target,sourceAnchor:anchor,targetFoot:anchor,radius:.08}).catch(e=>say(state,'山路衔接未通过：'+String(e)));
+      }
       if (!coveredWarmAbort && !deviceWasLost && !recoveringAuthority && frame - lastStreamFrame >= 12 && !streamBusy && !pendingTransferDomain) {
         lastStreamFrame = frame;
         const elapsed = Math.max(Number.isFinite(dt) ? dt : 0, streamElapsedSeconds);
@@ -1238,9 +1294,10 @@ async function main(): Promise<void> {
         const portal = canInteract ? findReadyDomainPortal(hudPortals(presence.currentDomain),
           presence.currentDomain, portalSourceStillReady) : undefined;
         const arrival=eligibleProtectedArrival(),departure=canInteract?eligibleUndergroundDeparture():undefined;
-        const hide = !arrival && !departure && !portal && !zodiac && !state.nearbyInteraction;
+        const cable=eligibleCableDock();
+        const hide = !cable && !arrival && !departure && !portal && !zodiac && !state.nearbyInteraction;
         if(sceneInteract.hidden!==hide)sceneInteract.hidden=hide;
-        const label = arrival ? 'E · 确认受理抵达 ' + arrival.targetDomain :
+        const label = cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? 'E · 确认受理抵达 ' + arrival.targetDomain :
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
           portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
         if(sceneInteract.textContent!==label)sceneInteract.textContent=label;

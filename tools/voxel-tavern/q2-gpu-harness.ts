@@ -4,7 +4,7 @@ import { applyStaticClusters, harnessStaticRoom, getStaticVisualBounds } from '.
 import { bindStaticIrradiance, makeIrradianceTexture, Q2ResourcePool, type BakedIrradiance } from '../../src/client/engine/rendering/q2/baked-material';
 import { profileAssetRoute, createAssetVisitHooks } from './q2-gpu-harness-route';
 import { observeDraws, observeDriverCalls, drainGpuWork, startGpuTimer, type DriverDelta } from './q2-gpu-harness-frame';
-import { collectSceneDrawInstances, createPrewarmSession, planFirstTurnPrewarm, stepPrewarm, type PrewarmStepResult } from '../../src/client/engine/rendering/q2/first-turn-prewarm';
+import { collectSceneDrawInstances, createPrewarmSession, planFirstTurnPrewarm, stepPrewarm, stepTextureUpload, type PrewarmStepResult, type TextureUploadStepResult } from '../../src/client/engine/rendering/q2/first-turn-prewarm';
 
 const params = new URLSearchParams(location.search);
 const canvas = document.querySelector<HTMLCanvasElement>('#app-canvas')!;
@@ -140,10 +140,27 @@ async function main() {
     // below then only measures an already draw-ready scene.
     const prewarmStarted = performance.now();
     const prewarmPlan = params.has('prewarm') ? planFirstTurnPrewarm(collectSceneDrawInstances(app)) : null;
-    const prewarmSteps: Array<PrewarmStepResult & { driver: DriverDelta; frameMs: number }> = [];
+    const prewarmSteps: Array<PrewarmStepResult & { driver: DriverDelta; frameMs: number; drainMs: number | null }> = [];
+    const textureSteps: Array<TextureUploadStepResult & { driver: DriverDelta; frameMs: number; drainMs: number | null }> = [];
     if (prewarmPlan) {
       const session = createPrewarmSession(prewarmPlan);
       const maxGroups = Number(params.get('prewarmGroups') ?? 2);
+      const maxTextures = Number(params.get('prewarmTextures') ?? 4);
+      const drainEach = params.has('drainEachStep');
+      // Attribution mode: settle the GPU after every step so the frame gap of one step cannot
+      // be blamed on the previous step's backlog. It costs wall time and is not the default.
+      const settle = async () => (drainEach ? (await drainGpuWork(device)).ms : null);
+      if (params.has('prewarmTextureSteps')) {
+        let mark = await raf();
+        while (!session.texturesDone) {
+          stopDriver.mark();
+          const step = stepTextureUpload(session, { budget: { maxTextures } });
+          const driver = stopDriver.mark();
+          const next = await raf();
+          textureSteps.push({ ...step, driver, frameMs: next - mark, drainMs: await settle() });
+          mark = next;
+        }
+      }
       let mark = await raf();
       while (!session.done) {
         stopDriver.mark();
@@ -151,15 +168,16 @@ async function main() {
         const driver = stopDriver.mark();
         // The rAF interval containing this step: a long frame here would freeze the loading UI.
         const next = await raf();
-        prewarmSteps.push({ ...step, driver, frameMs: next - mark });
+        prewarmSteps.push({ ...step, driver, frameMs: next - mark, drainMs: await settle() });
         mark = next;
       }
     }
     const prewarmDrain = prewarmPlan ? await drainGpuWork(device) : null;
     const prewarm = prewarmPlan ? {
       plan: { groups: prewarmPlan.groups.length, instances: prewarmPlan.totalInstances, skipped: prewarmPlan.skipped,
-        geometryBytes: prewarmPlan.geometryBytes, textureBytes: prewarmPlan.textureBytes },
+        geometryBytes: prewarmPlan.geometryBytes, textureBytes: prewarmPlan.textureBytes, textures: prewarmPlan.textures.length },
       steps: prewarmSteps,
+      textureSteps,
       drain: prewarmDrain,
       wallMs: performance.now() - prewarmStarted,
     } : null;
@@ -173,13 +191,35 @@ async function main() {
     const drain = params.has('drain') ? await drainGpuWork(device) : null;
     const drainedAt = performance.now();
     const iteration = Number(params.get('iteration') ?? 1);
+    // Re-prewarm a newly mounted guest so "arriving in a new area" does not reproduce the stall.
+    const prewarmMount = params.has('prewarmMount') ? async (guestRender: () => void) => {
+      const started = performance.now();
+      const plan = planFirstTurnPrewarm(collectSceneDrawInstances(app));
+      const session = createPrewarmSession(plan);
+      const maxGroups = Number(params.get('prewarmGroups') ?? 2);
+      let steps = 0;
+      while (!session.texturesDone) {
+        await raf();
+        stepTextureUpload(session, { budget: { maxTextures: Number(params.get('prewarmTextures') ?? 4) } });
+      }
+      while (!session.done) {
+        await raf();
+        stepPrewarm(session, { render: guestRender, budget: { maxGroups } });
+        steps += 1;
+      }
+      const drained = await drainGpuWork(device);
+      return { steps, drainMs: drained.ms, wallMs: performance.now() - started };
+    } : undefined;
     const route = createAssetVisitHooks({ app, home: entity, homeAsset: asset, camera,
-      destinationUrl: label === 'tavern' ? '/models/tavern.glb' : '/assets-source/world-v4/legacy/runtime/Scene_tavern-local.glb' });
+      destinationUrl: label === 'tavern' ? '/models/tavern.glb' : '/assets-source/world-v4/legacy/runtime/Scene_tavern-local.glb',
+      prewarmMount, render });
     const scenarios = params.has('profile') ? await profileAssetRoute({
       app, render, pose, sessionId: crypto.randomUUID(), conditionId: [label, params.get('mode'), caps.backend, caps.renderer, '960x540-orbit'].join('/'),
       iteration, steady: iteration === 3, roundtrips: iteration === 3, ...route,
       beginGpuTimer: () => startGpuTimer(device),
       driverMark: () => stopDriver.mark(),
+      gateTransitionDraws: params.has('gateTransitionDraws'),
+      arrivalFrames: Number(params.get('arrivalFrames') ?? 30),
     }) : [];
     const driver = stopDriver();
     pose(Math.PI / 4);
@@ -212,7 +252,7 @@ async function main() {
       load: { bytes: bytes.byteLength, renderResources, renderComponents: renders.length, meshInstances: meshes.length,
         fetchMs: fetched - t0, containerParseAndDependenciesMs: parsed - fetched, instantiateMs: instantiated - parsed,
         prepareMs: prepared - instantiated, firstSubmissionWallMs: firstPresentRequested - t0, decodeOnlyMs: null },
-      warm, gpuMs, driver, warmDriver, drain, prewarm, drainedAtMs: drainedAt - t0, programs, clusterStats, lightmapReceivers: sidecar ? meshes.length : 0,
+      warm, gpuMs, driver, warmDriver, drain, prewarm, mountPrewarms: route.mountPrewarms, drainedAtMs: drainedAt - t0, programs, clusterStats, lightmapReceivers: sidecar ? meshes.length : 0,
       memory: { before, occupied, afterRelease: memory() }, screenshotDataUrl, detailScreenshotDataUrl, scenarios };
   } finally { try { releaseAll(); } finally { app.destroy(); } }
 }

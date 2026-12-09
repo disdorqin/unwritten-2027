@@ -55,3 +55,12 @@ export function isCableRideLanding(value: unknown): value is CableRideLanding {
   if (!object(value)) return false;
   return [value.east, value.north, value.height, value.yaw].every(v => typeof v === 'number' && Number.isFinite(v));
 }
+
+/** Display-only, derived from the same mounted service as the final decision.
+ * The anchor is world-space: current boarding contact, or verified exit floor. */
+export type CableDockOffer = Readonly<{action:CableRideAction;line:CableRideLine;cabin:CableRideCabin;
+ domain:string;revision:number;anchor:CableRideLanding}>;
+export function isCableDockOffer(v:unknown):v is CableDockOffer {
+ return object(v)&&(v.action==='board'||v.action==='exit')&&(v.line===1||v.line===2)&&(v.cabin===0||v.cabin===1)
+  &&typeof v.domain==='string'&&Number.isSafeInteger(v.revision)&&isCableRideLanding(v.anchor);
+}

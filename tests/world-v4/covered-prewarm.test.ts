@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {EventEmitter} from 'node:events';
-import type {Application} from 'playcanvas';
+import {Texture,type Application} from 'playcanvas';
 import {runCoveredPrewarm} from '../../src/client/engine/rendering/covered-prewarm';
 
 // Structural frame-loop regression only. Real native GPU/visual coverage is
@@ -10,7 +10,7 @@ function fixture(){
  const material=(id:number)=>({id}),mesh={primitive:[{type:4}],vertexBuffer:{numBytes:128,format:{renderingHash:7}},indexBuffer:[{numBytes:48,format:1}]};
  const instances=[{material:material(1),mesh,visible:true,cull:true},{material:material(2),mesh,visible:true,cull:false},{material:material(3),mesh,visible:false,cull:true}];
  const draws:number[][]=[];
- const queue={onSubmittedWorkDone:()=>Promise.resolve(),writeBuffer:()=>{}};
+ const queue={onSubmittedWorkDone:()=>Promise.resolve(),writeBuffer:()=>{},writeTexture:()=>{}};
  const events=new EventEmitter();
  let inFrame=false;
  const host={
@@ -42,6 +42,46 @@ test('covered Q2 bridge draws budgeted groups only inside existing frame loop an
  assert.equal(host.render,original);assert.equal(queue.writeBuffer,writeBuffer);
  assert.equal(host.autoRender,true);assert.equal(host.renderNextFrame,false);assert.equal(events.listenerCount('frameend'),0);
 });
+test('covered Q2 bridge separates texture upload and records actual driver-call sites and optional drain',async(t)=>{
+ const {host,app,instances,draws,events,queue}=fixture();
+ const raf=new Map<number,ReturnType<typeof setTimeout>>();let id=0;
+ Object.defineProperty(globalThis,'requestAnimationFrame',{configurable:true,value:(f:FrameRequestCallback)=>{const key=++id;raf.set(key,setTimeout(()=>{raf.delete(key);f(performance.now())},1));return key}});
+ Object.defineProperty(globalThis,'cancelAnimationFrame',{configurable:true,value:(key:number)=>{const timer=raf.get(key);if(timer)clearTimeout(timer);raf.delete(key)}});
+ const order:string[]=[];
+ const texture=(size:number,pending:boolean)=>{
+  const tex=Object.create(Texture.prototype) as Texture;
+  Object.defineProperties(tex,{width:{value:size},height:{value:size},mipmaps:{value:false},_needsUpload:{value:pending,writable:true},_needsMipmapsUpload:{value:false,writable:true},upload:{value:()=>{assert.equal(draws.length,0);queue.writeTexture();order.push('upload:'+size);}}});
+  return tex;
+ };
+ const big=texture(16,true),small=texture(4,false);
+ Object.assign(instances[0].material,{diffuseMap:big,normalMap:small});
+ Object.assign(instances[1].material,{diffuseMap:big});
+ const original=host.render,write=queue.writeTexture,submit=queue.onSubmittedWorkDone;
+ let fences=0;queue.onSubmittedWorkDone=()=>{fences++;return submit()};
+ const timer=setInterval(()=>host.tick(),2);
+ t.after(()=>{clearInterval(timer);for(const v of raf.values())clearTimeout(v);Reflect.deleteProperty(globalThis,'requestAnimationFrame');Reflect.deleteProperty(globalThis,'cancelAnimationFrame')});
+ const r=await runCoveredPrewarm(app,{signal:new AbortController().signal,isLoadingCovered:()=>true,budget:{maxGroups:1},textureBudget:{maxTextures:1},drainEachStep:true,timeoutMs:2000,onTextureStep:s=>order.push('texture-step:'+s.uploaded),onStep:s=>order.push('draw-step:'+s.groups)});
+ clearInterval(timer);
+ assert.deepEqual(r.textureSteps.map(s=>[s.uploaded,s.alreadyUploaded,s.driverSites.writeTextureCalls]),[[1,0,1],[0,1,0]]);
+ assert.deepEqual(r.steps.map(s=>s.driverSites.writeBufferCalls),[1,1]);
+ assert.deepEqual(order,['upload:16','texture-step:1','texture-step:0','draw-step:1','draw-step:1']);
+ assert.equal(fences,4);assert.equal(r.drain.status,'drained');
+ assert.equal(host.render,original);assert.equal(queue.writeTexture,write);assert.equal(events.listenerCount('frameend'),0);
+});
+
+test('covered texture stage cancellation does not issue upload or draw and restores original flags',async()=>{
+ const {host,app,instances,draws,events}=fixture(),abort=new AbortController();
+ const tex=Object.create(Texture.prototype) as Texture;
+ let calls=0;Object.defineProperties(tex,{width:{value:8},height:{value:8},mipmaps:{value:false},_needsUpload:{value:true},upload:{value:()=>{calls++}}});
+ Object.assign(instances[0].material,{diffuseMap:tex});
+ const p=runCoveredPrewarm(app,{signal:abort.signal,isLoadingCovered:()=>true});
+ abort.abort();host.tick();await assert.rejects(p);
+ // The cancelled cover releases the original autoRender policy; the tick
+ // after cancellation may be an ordinary render, not a prewarm draw.
+ assert.equal(calls,0);assert.equal(events.listenerCount('frameend'),0);assert.equal(host.autoRender,true);
+ assert.ok(draws.length<=1);
+});
+
 test('covered Q2 bridge cancels before render, rejects lost guard, and does not warm changed draw set',async()=>{
  for(const mode of ['abort','cover','scene'] as const){
   const {host,app,instances,draws,events}=fixture(),original=host.render,abort=new AbortController();
