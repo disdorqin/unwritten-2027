@@ -95,6 +95,17 @@ async function main() {
     const fetched = performance.now();
     const stopDriver = observeDriverCalls(device);
     releases.push(stopDriver);
+    // Capture real engine pipeline descriptors so the Dawn cache probe can replay one.
+    const pipelineDescs: object[] = [];
+    const rawWgpu = (device as unknown as { wgpu?: { createRenderPipeline?: (desc: object) => object } }).wgpu;
+    if (params.has('pipelineCacheProbe') && rawWgpu?.createRenderPipeline) {
+      const original = rawWgpu.createRenderPipeline;
+      rawWgpu.createRenderPipeline = function (this: unknown, desc: object) {
+        if (pipelineDescs.length < 64) pipelineDescs.push(desc);
+        return original.call(this, desc);
+      };
+      releases.push(() => { if (rawWgpu) rawWgpu.createRenderPipeline = original; });
+    }
     const asset = await load(app, bytes);
     releases.push(() => { try { asset.unload(); } finally { app.assets.remove(asset); } });
     const parsed = performance.now();
@@ -228,6 +239,46 @@ async function main() {
     const shader = observePcShaderFrame(device, app.frame + 1);
     try { render(); } finally { shader.finish(); }
     const programs = await shader.results();
+    // Dawn pipeline-cache probe: does pre-creating a pipeline asynchronously make the later
+    // synchronous create fast? PlayCanvas 2.24.3 never calls createRenderPipelineAsync, so the
+    // only way to remove the loading-phase stall without patching the engine is to warm Dawn's
+    // cache first. A mutated descriptor is a genuinely new pipeline of the same complexity.
+    let pipelineCacheProbe: Record<string, unknown> | null = null;
+    if (params.has('pipelineCacheProbe') && rawWgpu && pipelineDescs.length) {
+      const wgpu = rawWgpu as unknown as {
+        createRenderPipeline(desc: object): object;
+        createRenderPipelineAsync?(desc: object): Promise<object>;
+      };
+      const variants = pipelineDescs.slice(0, 3).map((desc, index) => {
+        const clone = { ...(desc as Record<string, unknown>) };
+        const primitive = { ...(clone.primitive as Record<string, unknown> | undefined) };
+        // Flip winding: a different pipeline key, identical shader and layout cost.
+        primitive.frontFace = primitive.frontFace === 'cw' ? 'ccw' : 'cw';
+        clone.primitive = primitive;
+        return { clone, index };
+      });
+      const rows: Record<string, unknown>[] = [];
+      for (const { clone, index } of variants) {
+        const asyncStart = performance.now();
+        let asyncError: string | null = null;
+        if (typeof wgpu.createRenderPipelineAsync === 'function') {
+          try { await wgpu.createRenderPipelineAsync(clone); } catch (error) { asyncError = String(error); }
+        } else {
+          asyncError = 'createRenderPipelineAsync unavailable';
+        }
+        const asyncMs = performance.now() - asyncStart;
+        const syncStart = performance.now();
+        let syncError: string | null = null;
+        try { wgpu.createRenderPipeline(clone); } catch (error) { syncError = String(error); }
+        const syncAfterAsyncMs = performance.now() - syncStart;
+        rows.push({ index, asyncMs, syncAfterAsyncMs, asyncError, syncError });
+      }
+      pipelineCacheProbe = {
+        capturedDescriptors: pipelineDescs.length,
+        asyncAvailable: typeof wgpu.createRenderPipelineAsync === 'function',
+        rows,
+      };
+    }
     // Pixel readback gets a separate frame after every timing endpoint.
     await raf();
     render();
@@ -252,7 +303,7 @@ async function main() {
       load: { bytes: bytes.byteLength, renderResources, renderComponents: renders.length, meshInstances: meshes.length,
         fetchMs: fetched - t0, containerParseAndDependenciesMs: parsed - fetched, instantiateMs: instantiated - parsed,
         prepareMs: prepared - instantiated, firstSubmissionWallMs: firstPresentRequested - t0, decodeOnlyMs: null },
-      warm, gpuMs, driver, warmDriver, drain, prewarm, mountPrewarms: route.mountPrewarms, drainedAtMs: drainedAt - t0, programs, clusterStats, lightmapReceivers: sidecar ? meshes.length : 0,
+      warm, gpuMs, driver, warmDriver, drain, prewarm, mountPrewarms: route.mountPrewarms, pipelineCacheProbe, drainedAtMs: drainedAt - t0, programs, clusterStats, lightmapReceivers: sidecar ? meshes.length : 0,
       memory: { before, occupied, afterRelease: memory() }, screenshotDataUrl, detailScreenshotDataUrl, scenarios };
   } finally { try { releaseAll(); } finally { app.destroy(); } }
 }
