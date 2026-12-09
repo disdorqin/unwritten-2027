@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   Group, InstancedMesh, MeshStandardMaterial, PointLight, NearestFilter, Vector3,
-} from 'three';
+} from './helpers/town-three-r183';
 import {
   craterFloorWorklightGeometry,mountCraterFloorWorklightChain,
 } from '../tools/voxel-tavern/town-blockout/meteor-crater-floor-worklight-chain.js';
