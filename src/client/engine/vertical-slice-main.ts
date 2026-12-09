@@ -67,6 +67,7 @@ import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findRea
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
 import {createHostWarmupOwner} from './rendering/host-warmup-owner';
+import {retryHostStartup} from './rendering/host-startup-retry';
 import {currentMobileFacts} from './rendering/mobile-quality';
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
 import { enToRender } from '../../../src/shared/world-v4/coordinates';
@@ -1315,11 +1316,11 @@ async function main(): Promise<void> {
               if(loadingCoverStatus)loadingCoverStatus.textContent='正在分批准备图形资源…';
               const end=sampler.beginLoading(),started=performance.now(),timer=setTimeout(()=>controller.abort(),30_000);
               const guard=()=>coverActive&&!!loadingCover&&!loadingCover.hidden&&!input.state.active&&!disposed&&!document.hidden&&!deviceWasLost&&!recoveringAuthority&&epoch===deviceGeneration&&revision===presence.domainRevisionValue&&domain===presence.currentDomain&&worldGroundReady&&!presence.legacyTransportLocked;
-              void render.warmCoveredFirstTurn(camera,{signal:controller.signal,isLoadingCovered:guard,onStep:()=>{
+              void retryHostStartup(timeoutMs=>render.warmCoveredFirstTurn(camera,{signal:controller.signal,isLoadingCovered:guard,timeoutMs,maxSteps:512,onStep:()=>{
                 if(state.startupPrewarm?.status!=='preparing')return;
                 state.startupPrewarm.steps++;
                 if(loadingCoverStatus)loadingCoverStatus.textContent='正在分批准备图形资源 · 已提交 '+state.startupPrewarm.steps+' 批';
-              }}).then(result=>{
+              }}),{signal:controller.signal,guard,timeoutMs:30_000}).then(result=>{
                 if(!guard()||!result.ready)throw Error('covered GPU readiness not proven');
                 state.shaderWarmup=result.finalFrame;
                 state.startupPrewarm={status:'ready',steps:result.prewarm.steps.length,wallMs:performance.now()-started,result};
