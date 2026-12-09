@@ -314,7 +314,7 @@ export function stepTextureUpload(
  */
 export function planMountedDelta(
   instances: readonly MeshInstance[],
-  alreadyPlanned: ReadonlySet<MeshInstance>,
+  alreadyPlanned: Pick<ReadonlySet<MeshInstance>, 'has'>,
   options: PrewarmPlanOptions = {},
 ): PrewarmPlan {
   return planFirstTurnPrewarm(instances.filter(instance => !alreadyPlanned.has(instance)), options);
