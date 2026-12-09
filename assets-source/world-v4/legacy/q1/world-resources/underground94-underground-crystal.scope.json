@@ -1,0 +1,1008 @@
+{
+  "schemaVersion": 1,
+  "selectionId": "q1-world-underground94-558c29e1721acb41",
+  "scope": "explicit-detached-resource-preparation",
+  "candidateOnly": true,
+  "authority": "none",
+  "entryAllowed": false,
+  "openApertures": false,
+  "family": "underground94",
+  "visualTier": null,
+  "parentAlternatives": [],
+  "chunkIds": [
+    "uw.c.connected.r4-crystal-return-linked"
+  ],
+  "domains": [
+    "underground/crystal"
+  ],
+  "counts": {
+    "chunks": 1,
+    "instances": 31,
+    "assets": 17,
+    "resources": 45
+  },
+  "resources": [
+    {
+      "uri": "/models/world-v4/underground/c6-pre/collision/0289413084769271a0b65d991d2eab25d73da9abd8b035b1881c2843dfd4e1a1.json",
+      "path": "public/models/world-v4/underground/c6-pre/collision/0289413084769271a0b65d991d2eab25d73da9abd8b035b1881c2843dfd4e1a1.json",
+      "kind": "S",
+      "sha256": "0289413084769271a0b65d991d2eab25d73da9abd8b035b1881c2843dfd4e1a1",
+      "bytes": 1195,
+      "encoding": "utf8-lf",
+      "frozenSourcePin": {
+        "sha256": "0289413084769271a0b65d991d2eab25d73da9abd8b035b1881c2843dfd4e1a1",
+        "bytes": 1195,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "/models/world-v4/underground/c6-pre/collision/0cb8f379a53736153a0941abd7541b27c7247fcdc87e53f6cdfb773c55a6d636.json",
+      "path": "public/models/world-v4/underground/c6-pre/collision/0cb8f379a53736153a0941abd7541b27c7247fcdc87e53f6cdfb773c55a6d636.json",
+      "kind": "S",
+      "sha256": "0cb8f379a53736153a0941abd7541b27c7247fcdc87e53f6cdfb773c55a6d636",
+      "bytes": 500,
+      "encoding": "utf8-lf",
+      "frozenSourcePin": {
+        "sha256": "0cb8f379a53736153a0941abd7541b27c7247fcdc87e53f6cdfb773c55a6d636",
+        "bytes": 500,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "/models/world-v4/underground/c6-pre/collision/29e6bb9555884706057b5e7cb0e20b90aa4a48ca7bdd75926dee8b8d60576321.json",
+      "path": "public/models/world-v4/underground/c6-pre/collision/29e6bb9555884706057b5e7cb0e20b90aa4a48ca7bdd75926dee8b8d60576321.json",
+      "kind": "S",
+      "sha256": "29e6bb9555884706057b5e7cb0e20b90aa4a48ca7bdd75926dee8b8d60576321",
+      "bytes": 504,
+      "encoding": "utf8-lf",
+      "frozenSourcePin": {
+        "sha256": "29e6bb9555884706057b5e7cb0e20b90aa4a48ca7bdd75926dee8b8d60576321",
+        "bytes": 504,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "/models/world-v4/underground/c6-pre/collision/3fd5f4efb3f74ec1549cc1dbf8f8107759029e4cbaf5ef95530ba28c167e9310.json",
+      "path": "public/models/world-v4/underground/c6-pre/collision/3fd5f4efb3f74ec1549cc1dbf8f8107759029e4cbaf5ef95530ba28c167e9310.json",
+      "kind": "S",
+      "sha256": "3fd5f4efb3f74ec1549cc1dbf8f8107759029e4cbaf5ef95530ba28c167e9310",
+      "bytes": 385,
+      "encoding": "utf8-lf",
+      "frozenSourcePin": {
+        "sha256": "3fd5f4efb3f74ec1549cc1dbf8f8107759029e4cbaf5ef95530ba28c167e9310",
+        "bytes": 385,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "/models/world-v4/underground/c6-pre/collision/47776ecca8ff2538cd53a75fa9cfae42525f9a01908e7ad6845c881718a83e20.json",
+      "path": "public/models/world-v4/underground/c6-pre/collision/47776ecca8ff2538cd53a75fa9cfae42525f9a01908e7ad6845c881718a83e20.json",
+      "kind": "S",
+      "sha256": "47776ecca8ff2538cd53a75fa9cfae42525f9a01908e7ad6845c881718a83e20",
+      "bytes": 1201,
+      "encoding": "utf8-lf",
+      "frozenSourcePin": {
+        "sha256": "47776ecca8ff2538cd53a75fa9cfae42525f9a01908e7ad6845c881718a83e20",
+        "bytes": 1201,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "/models/world-v4/underground/c6-pre/collision/5729c1664ed342d140ef1a355de8cea4bc0a485c10a647b440197930276230ce.json",
+      "path": "public/models/world-v4/underground/c6-pre/collision/5729c1664ed342d140ef1a355de8cea4bc0a485c10a647b440197930276230ce.json",
+      "kind": "S",
+      "sha256": "5729c1664ed342d140ef1a355de8cea4bc0a485c10a647b440197930276230ce",
+      "bytes": 253,
+      "encoding": "utf8-lf",
+      "frozenSourcePin": {
+        "sha256": "5729c1664ed342d140ef1a355de8cea4bc0a485c10a647b440197930276230ce",
+        "bytes": 253,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "/models/world-v4/underground/c6-pre/collision/60ea4e2a8307c530fc62f5f03d817319d5d31aa530df7487df63da6c35115a12.json",
+      "path": "public/models/world-v4/underground/c6-pre/collision/60ea4e2a8307c530fc62f5f03d817319d5d31aa530df7487df63da6c35115a12.json",
+      "kind": "S",
+      "sha256": "60ea4e2a8307c530fc62f5f03d817319d5d31aa530df7487df63da6c35115a12",
+      "bytes": 1186,
+      "encoding": "utf8-lf",
+      "frozenSourcePin": {
+        "sha256": "60ea4e2a8307c530fc62f5f03d817319d5d31aa530df7487df63da6c35115a12",
+        "bytes": 1186,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "/models/world-v4/underground/c6-pre/collision/6240f1aa5602e1bbbb1de4d28551333324bd847616418047feab8d6a156baa71.json",
+      "path": "public/models/world-v4/underground/c6-pre/collision/6240f1aa5602e1bbbb1de4d28551333324bd847616418047feab8d6a156baa71.json",
+      "kind": "S",
+      "sha256": "6240f1aa5602e1bbbb1de4d28551333324bd847616418047feab8d6a156baa71",
+      "bytes": 1463,
+      "encoding": "utf8-lf",
+      "frozenSourcePin": {
+        "sha256": "6240f1aa5602e1bbbb1de4d28551333324bd847616418047feab8d6a156baa71",
+        "bytes": 1463,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "/models/world-v4/underground/c6-pre/collision/628829ed28a84243afe0ce6817f8d8499c3aed29bf9b5f6be26e7ec8746135fc.json",
+      "path": "public/models/world-v4/underground/c6-pre/collision/628829ed28a84243afe0ce6817f8d8499c3aed29bf9b5f6be26e7ec8746135fc.json",
+      "kind": "S",
+      "sha256": "628829ed28a84243afe0ce6817f8d8499c3aed29bf9b5f6be26e7ec8746135fc",
+      "bytes": 386,
+      "encoding": "utf8-lf",
+      "frozenSourcePin": {
+        "sha256": "628829ed28a84243afe0ce6817f8d8499c3aed29bf9b5f6be26e7ec8746135fc",
+        "bytes": 386,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "/models/world-v4/underground/c6-pre/collision/76df333c3328b9a96591b45badb4b1005d7db6fdda9480ebe6913f3b3081df60.json",
+      "path": "public/models/world-v4/underground/c6-pre/collision/76df333c3328b9a96591b45badb4b1005d7db6fdda9480ebe6913f3b3081df60.json",
+      "kind": "S",
+      "sha256": "76df333c3328b9a96591b45badb4b1005d7db6fdda9480ebe6913f3b3081df60",
+      "bytes": 389,
+      "encoding": "utf8-lf",
+      "frozenSourcePin": {
+        "sha256": "76df333c3328b9a96591b45badb4b1005d7db6fdda9480ebe6913f3b3081df60",
+        "bytes": 389,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "/models/world-v4/underground/c6-pre/collision/9960bc8d753d10e301721a9ac3c55c0db1dd2f24116fa2814e468766361e4721.json",
+      "path": "public/models/world-v4/underground/c6-pre/collision/9960bc8d753d10e301721a9ac3c55c0db1dd2f24116fa2814e468766361e4721.json",
+      "kind": "S",
+      "sha256": "9960bc8d753d10e301721a9ac3c55c0db1dd2f24116fa2814e468766361e4721",
+      "bytes": 1808,
+      "encoding": "utf8-lf",
+      "frozenSourcePin": {
+        "sha256": "9960bc8d753d10e301721a9ac3c55c0db1dd2f24116fa2814e468766361e4721",
+        "bytes": 1808,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "/models/world-v4/underground/c6-pre/collision/a0a311587f48234581b7f01d63876c1d726215fb6da5a5fea6b177c6ecc1ed72.json",
+      "path": "public/models/world-v4/underground/c6-pre/collision/a0a311587f48234581b7f01d63876c1d726215fb6da5a5fea6b177c6ecc1ed72.json",
+      "kind": "S",
+      "sha256": "a0a311587f48234581b7f01d63876c1d726215fb6da5a5fea6b177c6ecc1ed72",
+      "bytes": 386,
+      "encoding": "utf8-lf",
+      "frozenSourcePin": {
+        "sha256": "a0a311587f48234581b7f01d63876c1d726215fb6da5a5fea6b177c6ecc1ed72",
+        "bytes": 386,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "/models/world-v4/underground/c6-pre/collision/d0a5056199b79973ecbac53a3af38b437b9836a5b10a090a989432a47fe9b91a.json",
+      "path": "public/models/world-v4/underground/c6-pre/collision/d0a5056199b79973ecbac53a3af38b437b9836a5b10a090a989432a47fe9b91a.json",
+      "kind": "S",
+      "sha256": "d0a5056199b79973ecbac53a3af38b437b9836a5b10a090a989432a47fe9b91a",
+      "bytes": 665,
+      "encoding": "utf8-lf",
+      "frozenSourcePin": {
+        "sha256": "d0a5056199b79973ecbac53a3af38b437b9836a5b10a090a989432a47fe9b91a",
+        "bytes": 665,
+        "equivalence": "identical UTF-8 after CRLF-to-LF normalization; runtime uses the independently pinned raw stream"
+      }
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/iron-brace-lod0-fd50c8c36a7e.glb",
+      "path": "public/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/iron-brace-lod0-fd50c8c36a7e.glb",
+      "kind": "V",
+      "sha256": "fd50c8c36a7e4cd0d3984ccfb370905cf868d7b20b7f27fa10289e3ff2dd64c1",
+      "bytes": 6180,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/iron-brace.collider.v2.json",
+      "path": "public/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/iron-brace.collider.v2.json",
+      "kind": "S",
+      "sha256": "18d44128ef57e4556e8b1f5e4410bf85d04b256a147ac40f80462a5e004489b3",
+      "bytes": 897,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/rock-bulkhead-lod0-182ec3dd5115.glb",
+      "path": "public/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/rock-bulkhead-lod0-182ec3dd5115.glb",
+      "kind": "V",
+      "sha256": "182ec3dd51156fd45c23fb426b5cce7ea01fa7e405f9813ebddc3b9e78c73cd0",
+      "bytes": 3228,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/rock-bulkhead.collider.v2.json",
+      "path": "public/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/rock-bulkhead.collider.v2.json",
+      "kind": "S",
+      "sha256": "07c0f35101146b9415b1081b5724b6b4c8acb01deb28c888f067d52dc5e1c04e",
+      "bytes": 430,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace-lod0-e3d97060fa43.glb",
+      "path": "public/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace-lod0-e3d97060fa43.glb",
+      "kind": "V",
+      "sha256": "e3d97060fa433a64f291a41a0aee01803a8caf05119307241460627ed6db69e8",
+      "bytes": 6180,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace.collider.v2.json",
+      "path": "public/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace.collider.v2.json",
+      "kind": "S",
+      "sha256": "b676f06417fdca61b97614f93a46f347f34de6289ca0fc33b0673c2a3867658d",
+      "bytes": 898,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead-lod0-038415759ee2.glb",
+      "path": "public/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead-lod0-038415759ee2.glb",
+      "kind": "V",
+      "sha256": "038415759ee24a3a57f18a9e17958cf5b0bb68af6dc445bba613dbdaa7004a93",
+      "bytes": 3228,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead.collider.v2.json",
+      "path": "public/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead.collider.v2.json",
+      "kind": "S",
+      "sha256": "cb55d808f6018d91d2a5f27d16f4e3c26000c135b9e6783e8ca63d10b63ea186",
+      "bytes": 431,
+      "encoding": "utf8-raw"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/bridge-lod0-42e8fda949c0.glb",
+      "path": "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/bridge-lod0-42e8fda949c0.glb",
+      "kind": "V",
+      "sha256": "42e8fda949c01ce28e060548ce1e2faad04433439683cd88367e156402d2e7f7",
+      "bytes": 6948,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/ceiling-lod0-e12a578c548c.glb",
+      "path": "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/ceiling-lod0-e12a578c548c.glb",
+      "kind": "V",
+      "sha256": "e12a578c548c3e7b47998b85f9fa144a20c80d2dcd3d64f519f81bafd2516489",
+      "bytes": 16480,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/east-lod0-7b72a3894646.glb",
+      "path": "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/east-lod0-7b72a3894646.glb",
+      "kind": "V",
+      "sha256": "7b72a38946461bb8acb51297befb3c417c1d66aa0a33fbb9af0cc7037a074265",
+      "bytes": 10104,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/east-lod1-346583319914.glb",
+      "path": "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/east-lod1-346583319914.glb",
+      "kind": "V",
+      "sha256": "346583319914af1a6591b95ef53e3dec0d0f6dd14958ae0bb5df31ace4e7c1d1",
+      "bytes": 6720,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/north-lod0-ef4ea0cace59.glb",
+      "path": "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/north-lod0-ef4ea0cace59.glb",
+      "kind": "V",
+      "sha256": "ef4ea0cace596e5706362bf2dbc92b4186ca09307741953351abb0bd0152d34d",
+      "bytes": 3284,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/pool-edge-lod0-edfbb4127aba.glb",
+      "path": "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/pool-edge-lod0-edfbb4127aba.glb",
+      "kind": "V",
+      "sha256": "edfbb4127aba66899e1bb7f2dc8906a298d9cef96033e089ee26d48f03de65ad",
+      "bytes": 15028,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/r5-rock-base-lod0-676f6058fa3e.glb",
+      "path": "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/r5-rock-base-lod0-676f6058fa3e.glb",
+      "kind": "V",
+      "sha256": "676f6058fa3e8c6dbe80aa9c42da3ceb4fb2fcd866a469694244061d1caecca8",
+      "bytes": 14040,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/rock-dressing-lod0-0a067efc9f15.glb",
+      "path": "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/rock-dressing-lod0-0a067efc9f15.glb",
+      "kind": "V",
+      "sha256": "0a067efc9f15326688e9f81fed7560ddf8dba26816e8938fb7689e97327a5f8e",
+      "bytes": 19236,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/shell-lod0-3bf95ebe30c7.glb",
+      "path": "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/shell-lod0-3bf95ebe30c7.glb",
+      "kind": "V",
+      "sha256": "3bf95ebe30c7692a4d152a7ccb6e038af2a2076e9cc9673bf8a0faeab9f0e3fe",
+      "bytes": 10480,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/south-lod0-6a2ef62e542b.glb",
+      "path": "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/south-lod0-6a2ef62e542b.glb",
+      "kind": "V",
+      "sha256": "6a2ef62e542bb5c29e3cfe2f0483d603330265f9f17fd995e4dd130411174f31",
+      "bytes": 3284,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/water-lod0-9e00b5d85359.glb",
+      "path": "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/water-lod0-9e00b5d85359.glb",
+      "kind": "V",
+      "sha256": "9e00b5d85359f8b88bca4fde632e12106c6d5f816f24b8cf02ab40d5385a3058",
+      "bytes": 2884,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/west-lod0-fa481a97b613.glb",
+      "path": "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/west-lod0-fa481a97b613.glb",
+      "kind": "V",
+      "sha256": "fa481a97b61349fa0483e0740ba3f78e55e159c49667a09c4e264287bcb7195a",
+      "bytes": 10100,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/west-lod1-73ffff42139a.glb",
+      "path": "public/models/world-v4/underground/native-fusion/r5-crystal-return-linked/west-lod1-73ffff42139a.glb",
+      "kind": "V",
+      "sha256": "73ffff42139a97c81770047374fd0b0034b2472b36235c086bb63c298c9485a1",
+      "bytes": 6720,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png",
+      "path": "public/models/world-v4/underground/native-materials/T_VK_Wood_BC.png",
+      "kind": "V",
+      "sha256": "7fc9ae1d292de28926e85c3cef5954708c98372f603655594c65112f1c2e277d",
+      "bytes": 279484,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VK_Wood_N.png",
+      "path": "public/models/world-v4/underground/native-materials/T_VK_Wood_N.png",
+      "kind": "V",
+      "sha256": "897eaf05ad8fde3c2e75345669f5b3153d37fec08815682e3c9dd171d44d17cb",
+      "bytes": 321174,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VK_Wood_R.png",
+      "path": "public/models/world-v4/underground/native-materials/T_VK_Wood_R.png",
+      "kind": "V",
+      "sha256": "525a1f43586355686f530ab0474a9ca28b1e3b62da44f3b583e7d80d90861ffb",
+      "bytes": 98244,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+      "path": "public/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+      "kind": "V",
+      "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+      "bytes": 379110,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+      "path": "public/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+      "kind": "V",
+      "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+      "bytes": 588001,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+      "path": "public/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+      "kind": "V",
+      "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+      "bytes": 39680,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+      "path": "public/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+      "kind": "V",
+      "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+      "bytes": 361441,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+      "path": "public/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+      "kind": "V",
+      "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+      "bytes": 419682,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+      "path": "public/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+      "kind": "V",
+      "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+      "bytes": 154031,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb",
+      "path": "public/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb",
+      "kind": "V",
+      "sha256": "47ed54ebe823b088c088c0a90a299a6e22b1daf0d8b00bb5c2242ccea759b1ce",
+      "bytes": 31324,
+      "encoding": "binary"
+    },
+    {
+      "uri": "/models/world-v4/underground/native-vki/compiled/prop_stalagmites-ce2e3872c16d.glb",
+      "path": "public/models/world-v4/underground/native-vki/compiled/prop_stalagmites-ce2e3872c16d.glb",
+      "kind": "V",
+      "sha256": "ce2e3872c16d9e14516551289f6449e5f5f6103420ee58e5301a754052a0c5b5",
+      "bytes": 28664,
+      "encoding": "binary"
+    }
+  ],
+  "semanticSources": [
+    {
+      "path": "public/models/world-v4/underground/runtime/c-full-closed-r2.envelope.json",
+      "sha256LF": "9a1f894376db386284c9ba7c24a411994099774fcd5151a9f32f640418bb08d8"
+    },
+    {
+      "path": "public/models/world-v4/underground/runtime/c-full-closed-r2.registry.json",
+      "sha256LF": "e10316ca4fea043773ab507e323c551c1fe22bfb9abcc6b78c1084837e731aa6"
+    }
+  ],
+  "assetLicenses": {
+    "uw.c.native-fusion.c03-crystal-east-shared-cap.shell.iron-brace": {
+      "path": "assets-source/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/recipe.json",
+      "licenseId": "CC0-1.0+local-original",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-fusion.c03-crystal-east-shared-cap.shell.rock-bulkhead": {
+      "path": "assets-source/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/recipe.json",
+      "licenseId": "CC0-1.0+local-original",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.iron-brace": {
+      "path": "assets-source/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/recipe.json",
+      "licenseId": "CC0-1.0+local-original",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-fusion.c03-crystal-west-crystal-cap.shell.rock-bulkhead": {
+      "path": "assets-source/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/recipe.json",
+      "licenseId": "CC0-1.0+local-original",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-fusion.r5-crystal-return-linked.shell.bridge": {
+      "path": "assets-source/world-v4/underground/native-fusion/r5-crystal-return-linked/recipe.json",
+      "licenseId": "CC0-1.0+local-original",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-fusion.r5-crystal-return-linked.shell.ceiling": {
+      "path": "assets-source/world-v4/underground/native-fusion/r5-crystal-return-linked/recipe.json",
+      "licenseId": "CC0-1.0+local-original",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-fusion.r5-crystal-return-linked.shell.east": {
+      "path": "assets-source/world-v4/underground/native-fusion/r5-crystal-return-linked/recipe.json",
+      "licenseId": "CC0-1.0+local-original",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-fusion.r5-crystal-return-linked.shell.north": {
+      "path": "assets-source/world-v4/underground/native-fusion/r5-crystal-return-linked/recipe.json",
+      "licenseId": "CC0-1.0+local-original",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-fusion.r5-crystal-return-linked.shell.pool-edge": {
+      "path": "assets-source/world-v4/underground/native-fusion/r5-crystal-return-linked/recipe.json",
+      "licenseId": "CC0-1.0+local-original",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-fusion.r5-crystal-return-linked.shell.r5-rock-base": {
+      "path": "assets-source/world-v4/underground/native-fusion/r5-crystal-return-linked/recipe.json",
+      "licenseId": "CC0-1.0+local-original",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-fusion.r5-crystal-return-linked.shell.rock-dressing": {
+      "path": "assets-source/world-v4/underground/native-fusion/r5-crystal-return-linked/recipe.json",
+      "licenseId": "CC0-1.0+local-original",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-fusion.r5-crystal-return-linked.shell.shell": {
+      "path": "assets-source/world-v4/underground/native-fusion/r5-crystal-return-linked/recipe.json",
+      "licenseId": "CC0-1.0+local-original",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-fusion.r5-crystal-return-linked.shell.south": {
+      "path": "assets-source/world-v4/underground/native-fusion/r5-crystal-return-linked/recipe.json",
+      "licenseId": "CC0-1.0+local-original",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-fusion.r5-crystal-return-linked.shell.water": {
+      "path": "assets-source/world-v4/underground/native-fusion/r5-crystal-return-linked/recipe.json",
+      "licenseId": "CC0-1.0+local-original",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-fusion.r5-crystal-return-linked.shell.west": {
+      "path": "assets-source/world-v4/underground/native-fusion/r5-crystal-return-linked/recipe.json",
+      "licenseId": "CC0-1.0+local-original",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-vki.prop-crystals": {
+      "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Crystals",
+      "licenseId": "CC0-1.0",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    },
+    "uw.c.native-vki.prop-stalagmites": {
+      "path": "assets-source/world-v4/underground/native-vki/index.json#SM_VKI_Prop_Stalagmites",
+      "licenseId": "CC0-1.0",
+      "sourceRevision": "80e0952f6f2b52dcf292c7fbd32fc2be85f9eb01"
+    }
+  },
+  "licenseNotices": [
+    {
+      "path": "assets-source/world-v4/underground/C-长期施工状态.md",
+      "role": "source-license-ledger; asset definitions retain exact per-asset source/recipe/CC0/MIT attribution"
+    },
+    {
+      "path": "LICENSE",
+      "sha256LF": "4347806d35c6ad16b24bc6dd141fc601a9f0b63cdcc7fdd4a21fccd0590dd9c5"
+    }
+  ],
+  "dynamic": [],
+  "rooms": [],
+  "portals": [],
+  "stationRooms": {},
+  "stationPortals": [],
+  "entryReturnSources": [],
+  "remaining": [
+    "C exact S/provider acceptance for this explicit scope",
+    "D actual source lease, legal entry/return and authoritative dynamic state",
+    "same-host real traversal and retirement"
+  ],
+  "registryPath": "assets-source/world-v4/legacy/q1/world-resources/underground94-underground-crystal.registry.json",
+  "registrySha256LF": "a99e7a79ae8e0934fd037045805b5ae5f6774349799699ab6a0db4821d3146f5",
+  "visualDependencies": [
+    [
+      "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/iron-brace-lod0-fd50c8c36a7e.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/iron-brace-lod0-fd50c8c36a7e.glb",
+          "sha256": "fd50c8c36a7e4cd0d3984ccfb370905cf868d7b20b7f27fa10289e3ff2dd64c1",
+          "bytes": 6180
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/rock-bulkhead-lod0-182ec3dd5115.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/c03-crystal-east-shared-cap/rock-bulkhead-lod0-182ec3dd5115.glb",
+          "sha256": "182ec3dd51156fd45c23fb426b5cce7ea01fa7e405f9813ebddc3b9e78c73cd0",
+          "bytes": 3228
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+          "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+          "bytes": 379110
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+          "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+          "bytes": 39680
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace-lod0-e3d97060fa43.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/iron-brace-lod0-e3d97060fa43.glb",
+          "sha256": "e3d97060fa433a64f291a41a0aee01803a8caf05119307241460627ed6db69e8",
+          "bytes": 6180
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead-lod0-038415759ee2.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/c03-crystal-west-crystal-cap/rock-bulkhead-lod0-038415759ee2.glb",
+          "sha256": "038415759ee24a3a57f18a9e17958cf5b0bb68af6dc445bba613dbdaa7004a93",
+          "bytes": 3228
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+          "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+          "bytes": 379110
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+          "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+          "bytes": 39680
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/bridge-lod0-42e8fda949c0.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/bridge-lod0-42e8fda949c0.glb",
+          "sha256": "42e8fda949c01ce28e060548ce1e2faad04433439683cd88367e156402d2e7f7",
+          "bytes": 6948
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VK_Wood_BC.png",
+          "sha256": "7fc9ae1d292de28926e85c3cef5954708c98372f603655594c65112f1c2e277d",
+          "bytes": 279484
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VK_Wood_R.png",
+          "sha256": "525a1f43586355686f530ab0474a9ca28b1e3b62da44f3b583e7d80d90861ffb",
+          "bytes": 98244
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VK_Wood_N.png",
+          "sha256": "897eaf05ad8fde3c2e75345669f5b3153d37fec08815682e3c9dd171d44d17cb",
+          "bytes": 321174
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/ceiling-lod0-e12a578c548c.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/ceiling-lod0-e12a578c548c.glb",
+          "sha256": "e12a578c548c3e7b47998b85f9fa144a20c80d2dcd3d64f519f81bafd2516489",
+          "bytes": 16480
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+          "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+          "bytes": 379110
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+          "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+          "bytes": 39680
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/east-lod0-7b72a3894646.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/east-lod0-7b72a3894646.glb",
+          "sha256": "7b72a38946461bb8acb51297befb3c417c1d66aa0a33fbb9af0cc7037a074265",
+          "bytes": 10104
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+          "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+          "bytes": 361441
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+          "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+          "bytes": 154031
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+          "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+          "bytes": 419682
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/east-lod1-346583319914.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/east-lod1-346583319914.glb",
+          "sha256": "346583319914af1a6591b95ef53e3dec0d0f6dd14958ae0bb5df31ace4e7c1d1",
+          "bytes": 6720
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+          "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+          "bytes": 361441
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+          "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+          "bytes": 154031
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+          "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+          "bytes": 419682
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/north-lod0-ef4ea0cace59.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/north-lod0-ef4ea0cace59.glb",
+          "sha256": "ef4ea0cace596e5706362bf2dbc92b4186ca09307741953351abb0bd0152d34d",
+          "bytes": 3284
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+          "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+          "bytes": 361441
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+          "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+          "bytes": 154031
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+          "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+          "bytes": 419682
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/pool-edge-lod0-edfbb4127aba.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/pool-edge-lod0-edfbb4127aba.glb",
+          "sha256": "edfbb4127aba66899e1bb7f2dc8906a298d9cef96033e089ee26d48f03de65ad",
+          "bytes": 15028
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+          "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+          "bytes": 379110
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+          "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+          "bytes": 39680
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/r5-rock-base-lod0-676f6058fa3e.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/r5-rock-base-lod0-676f6058fa3e.glb",
+          "sha256": "676f6058fa3e8c6dbe80aa9c42da3ceb4fb2fcd866a469694244061d1caecca8",
+          "bytes": 14040
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+          "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+          "bytes": 379110
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+          "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+          "bytes": 39680
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/rock-dressing-lod0-0a067efc9f15.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/rock-dressing-lod0-0a067efc9f15.glb",
+          "sha256": "0a067efc9f15326688e9f81fed7560ddf8dba26816e8938fb7689e97327a5f8e",
+          "bytes": 19236
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+          "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+          "bytes": 379110
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+          "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+          "bytes": 39680
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/shell-lod0-3bf95ebe30c7.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/shell-lod0-3bf95ebe30c7.glb",
+          "sha256": "3bf95ebe30c7692a4d152a7ccb6e038af2a2076e9cc9673bf8a0faeab9f0e3fe",
+          "bytes": 10480
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+          "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+          "bytes": 379110
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+          "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+          "bytes": 39680
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/south-lod0-6a2ef62e542b.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/south-lod0-6a2ef62e542b.glb",
+          "sha256": "6a2ef62e542bb5c29e3cfe2f0483d603330265f9f17fd995e4dd130411174f31",
+          "bytes": 3284
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+          "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+          "bytes": 361441
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+          "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+          "bytes": 154031
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+          "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+          "bytes": 419682
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/water-lod0-9e00b5d85359.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/water-lod0-9e00b5d85359.glb",
+          "sha256": "9e00b5d85359f8b88bca4fde632e12106c6d5f816f24b8cf02ab40d5385a3058",
+          "bytes": 2884
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/west-lod0-fa481a97b613.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/west-lod0-fa481a97b613.glb",
+          "sha256": "fa481a97b61349fa0483e0740ba3f78e55e159c49667a09c4e264287bcb7195a",
+          "bytes": 10100
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+          "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+          "bytes": 361441
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+          "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+          "bytes": 154031
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+          "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+          "bytes": 419682
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/west-lod1-73ffff42139a.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-fusion/r5-crystal-return-linked/west-lod1-73ffff42139a.glb",
+          "sha256": "73ffff42139a97c81770047374fd0b0034b2472b36235c086bb63c298c9485a1",
+          "bytes": 6720
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_BC.png",
+          "sha256": "c17015ee4402442e02c00c4274ca6b0dda273d8672a87688e515a63a25c1db5f",
+          "bytes": 361441
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_R.png",
+          "sha256": "87b32245409324e056dcaad571b7ebc7ce18fc169ac5b0b9dd7322991bdb05e3",
+          "bytes": 154031
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_StoneBlockIn_N.png",
+          "sha256": "1af6f98cdb083faa3b08fce31dc690ef9a93bfc371c0aacddb9dd2de112fdc3e",
+          "bytes": 419682
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-vki/compiled/prop_crystals-47ed54ebe823.glb",
+          "sha256": "47ed54ebe823b088c088c0a90a299a6e22b1daf0d8b00bb5c2242ccea759b1ce",
+          "bytes": 31324
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+          "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+          "bytes": 379110
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+          "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+          "bytes": 39680
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001
+        }
+      ]
+    ],
+    [
+      "/models/world-v4/underground/native-vki/compiled/prop_stalagmites-ce2e3872c16d.glb",
+      [
+        {
+          "uri": "/models/world-v4/underground/native-vki/compiled/prop_stalagmites-ce2e3872c16d.glb",
+          "sha256": "ce2e3872c16d9e14516551289f6449e5f5f6103420ee58e5301a754052a0c5b5",
+          "bytes": 28664
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_BC.png",
+          "sha256": "7fbbb7ea465e2c8b93cee0c9de9600543cd4453ec9e134f47f167c4fa9081c10",
+          "bytes": 379110
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_R.png",
+          "sha256": "7283c0f3977cb97890b898cc55abf0c3e4a4700bb64b4731da3fbe7bc38431c3",
+          "bytes": 39680
+        },
+        {
+          "uri": "/models/world-v4/underground/native-materials/T_VKI_CaveRock_N.png",
+          "sha256": "05c8d62c30fd0a342df2e092e28ada305bc0ed4789c305bcb9c7f055d3cabbdb",
+          "bytes": 588001
+        }
+      ]
+    ]
+  ]
+}
