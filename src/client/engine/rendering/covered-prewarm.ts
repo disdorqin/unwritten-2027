@@ -2,14 +2,18 @@
  * Only run under a real loading cover/input lock. No additional Application,
  * no direct app.render call outside the existing tick, no physics changes. */
 import type {Application} from 'playcanvas';
-import {collectSceneDrawInstances,planFirstTurnPrewarm,createPrewarmSession,stepPrewarm,type PrewarmBudget,type PrewarmStepResult} from './q2/first-turn-prewarm';
+import {collectSceneDrawInstances,planFirstTurnPrewarm,createPrewarmSession,stepPrewarm,stepTextureUpload,type PrewarmBudget,type PrewarmStepResult,type TextureUploadBudget,type TextureUploadStepResult} from './q2/first-turn-prewarm';
 import {createGpuDrain,awaitGpuDrain,type DrainableDevice} from './q2/gpu-drain';
-import {observeDriverCalls} from '../../../../tools/voxel-tavern/q2-gpu-harness-frame';
+import {observeDriverCalls,type DriverDelta} from './q2/driver-observer';
 
 export interface CoveredPrewarmOptions {
  signal:AbortSignal;
  isLoadingCovered:()=>boolean;
  budget?:PrewarmBudget;
+ textureBudget?:TextureUploadBudget;
+ /** Optional attribution: settle each submitted step before the next. */
+ drainEachStep?:boolean;
+ onTextureStep?:(step:TextureUploadStepResult)=>void;
  maxSteps?:number;
  timeoutMs?:number;
  onStep?:(step:PrewarmStepResult)=>void;
@@ -41,41 +45,69 @@ export async function runCoveredPrewarm(app:Application,options:CoveredPrewarmOp
  const deadline=performance.now()+(options.timeoutMs??20000);
  const maxSteps=options.maxSteps??120;
  const budget={maxGroups:options.budget?.maxGroups??2,maxBytes:options.budget?.maxBytes??8*1024*1024};
- if(!Number.isSafeInteger(maxSteps)||maxSteps<1||maxSteps>512||!Number.isSafeInteger(budget.maxGroups)||budget.maxGroups<1||!Number.isFinite(budget.maxBytes)||budget.maxBytes<1||!Number.isFinite(deadline))throw Error('invalid covered prewarm limits');
+ const textureBudget={maxTextures:options.textureBudget?.maxTextures??4,maxBytes:options.textureBudget?.maxBytes??4*1024*1024};
+ if(!Number.isSafeInteger(maxSteps)||maxSteps<1||maxSteps>512||!Number.isSafeInteger(budget.maxGroups)||budget.maxGroups<1||!Number.isFinite(budget.maxBytes)||budget.maxBytes<1||!Number.isSafeInteger(textureBudget.maxTextures)||textureBudget.maxTextures<1||!Number.isFinite(textureBudget.maxBytes)||textureBudget.maxBytes<1||!Number.isFinite(deadline))throw Error('invalid covered prewarm limits');
  const guard=()=>{signal.throwIfAborted();if(!isLoadingCovered()||app.graphicsDevice.contextLost||performance.now()>=deadline)throw Error('covered prewarm guard lost or timed out')};
  guard();
  const started=performance.now(),plan=planFirstTurnPrewarm(collectSceneDrawInstances(app)),session=createPrewarmSession(plan);
  const initialInstances=new Set(collectSceneDrawInstances(app));
- const steps:Array<PrewarmStepResult & {draws:number|null;frameWallMs:number;driver:ReturnType<ReturnType<typeof observeDriverCalls>>}>=[];
+ const steps:Array<PrewarmStepResult & {draws:number|null;frameWallMs:number;driver:ReturnType<ReturnType<typeof observeDriverCalls>>;driverSites:DriverDelta;stepDrainMs?:number|null}>=[];
+ const textureSteps:Array<TextureUploadStepResult & {driverSites:DriverDelta;stepDrainMs?:number|null}>=[];
+ const drainStep=async()=>{const r=await drainCoveredGpu(app,{signal,isLoadingCovered,timeoutMs:Math.max(1,deadline-performance.now())});guard();sameScene();return r.drainedMs};
  const beforeAuto=app.autoRender,beforeNext=app.renderNextFrame;
  const sameScene=()=>{const current=collectSceneDrawInstances(app);if(current.length!==initialInstances.size||current.some(i=>!initialInstances.has(i)))throw Error('prewarm draw set changed; retry with current workset')};
  app.autoRender=false;app.renderNextFrame=false;
  try{
+  // Use the existing no-render host ticks. Q2's locked-engine Texture.upload
+  // calls the real immediate backend upload; already-settled textures skip.
+  while(!session.texturesDone){
+   guard();sameScene();if(textureSteps.length+steps.length>=maxSteps)throw Error('covered prewarm step cap reached');
+   const row=await new Promise<(typeof textureSteps)[number]>((resolve,reject)=>{
+    let pending=true;
+    const cleanup=()=>{app.off('frameend',onEnd);signal.removeEventListener('abort',onAbort);clearTimeout(timer)};
+    const fail=(e:unknown)=>{if(pending){pending=false;cleanup();reject(e)}};
+    const onAbort=()=>fail(signal.reason??new DOMException('Aborted','AbortError'));
+    const onEnd=()=>{
+     if(!pending)return;
+     let stop:ReturnType<typeof observeDriverCalls>|undefined;
+     try{
+      guard();sameScene();stop=observeDriverCalls(app.graphicsDevice);
+      const result=stepTextureUpload(session,{budget:textureBudget}),driverSites=stop.mark();
+      pending=false;cleanup();resolve({...result,driverSites});
+     }catch(e){fail(e)}finally{stop?.()}
+    };
+    const timer=setTimeout(()=>fail(Error('covered texture step timed out')),Math.max(1,deadline-performance.now()));
+    signal.addEventListener('abort',onAbort,{once:true});app.on('frameend',onEnd);
+   });
+   textureSteps.push(row);options.onTextureStep?.(row);
+   if(options.drainEachStep&&row.uploaded)row.stepDrainMs=await drainStep();
+  }
   while(!session.done){
-   guard();sameScene();if(steps.length>=maxSteps)throw Error('covered prewarm step cap reached');
+   guard();sameScene();if(textureSteps.length+steps.length>=maxSteps)throw Error('covered prewarm step cap reached');
    const mark=performance.now();
    const row=await new Promise<(typeof steps)[number]>((resolve,reject)=>{
     const original=app.render,hadOwn=Object.prototype.hasOwnProperty.call(app,'render');
-    let pending=true,result:PrewarmStepResult|undefined,driver:ReturnType<ReturnType<typeof observeDriverCalls>>|undefined;
+    let pending=true,result:PrewarmStepResult|undefined,driver:ReturnType<ReturnType<typeof observeDriverCalls>>|undefined,driverSites:DriverDelta|undefined;
     const restore=()=>{if(app.render===wrapped){if(hadOwn)app.render=original;else delete (app as unknown as {render?:unknown}).render}};
     const cleanup=()=>{restore();app.off('frameend',onEnd);signal.removeEventListener('abort',onAbort);clearTimeout(timer)};
     const fail=(e:unknown)=>{if(!pending)return;pending=false;cleanup();app.renderNextFrame=false;reject(e)};
     const onAbort=()=>fail(signal.reason??new DOMException('Aborted','AbortError'));
-    const onEnd=()=>{if(!pending||!result||!driver)return;pending=false;cleanup();const d=(app.graphicsDevice as unknown as {_drawCallsPerFrame?:number})._drawCallsPerFrame;resolve({...result,draws:typeof d==='number'?d:null,frameWallMs:performance.now()-mark,driver})};
+    const onEnd=()=>{if(!pending||!result||!driver||!driverSites)return;pending=false;cleanup();const d=(app.graphicsDevice as unknown as {_drawCallsPerFrame?:number})._drawCallsPerFrame;resolve({...result,draws:typeof d==='number'?d:null,frameWallMs:performance.now()-mark,driver,driverSites})};
     const wrapped=()=>{
       restore();
       let stop:ReturnType<typeof observeDriverCalls>|undefined;
-      try{guard();sameScene();stop=observeDriverCalls(app.graphicsDevice);result=stepPrewarm(session,{render:()=>original.call(app),budget});driver=stop()}
+      try{guard();sameScene();stop=observeDriverCalls(app.graphicsDevice);result=stepPrewarm(session,{render:()=>original.call(app),budget});driverSites=stop.mark();driver=stop()}
       catch(e){stop?.();fail(e)}
     };
     const timer=setTimeout(()=>fail(new Error('covered prewarm frame timed out')),Math.max(1,deadline-performance.now()));
     signal.addEventListener('abort',onAbort,{once:true});app.on('frameend',onEnd);app.render=wrapped;app.renderNextFrame=true;
    });
    steps.push(row);options.onStep?.(row);
+   if(options.drainEachStep)row.stepDrainMs=await drainStep();
   }
   guard();sameScene();
   const completion=await drainCoveredGpu(app,{signal,isLoadingCovered,timeoutMs:Math.max(1,deadline-performance.now())});
   guard();sameScene();
-  return {groups:plan.groups.length,instances:plan.totalInstances,skipped:plan.skipped,geometryBytes:plan.geometryBytes,textureBytes:plan.textureBytes,steps,drain:completion,wallMs:performance.now()-started};
+  return {groups:plan.groups.length,instances:plan.totalInstances,skipped:plan.skipped,geometryBytes:plan.geometryBytes,textureBytes:plan.textureBytes,textureSteps,steps,drain:completion,wallMs:performance.now()-started};
  }finally{app.autoRender=beforeAuto;app.renderNextFrame=beforeNext}
 }
