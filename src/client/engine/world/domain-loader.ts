@@ -163,6 +163,7 @@ interface StagedTier {
   /** Computed once at staging; dynamic blockers keep the same non-walkable topology. */
   walkableColliderCount: number;
   supportSurfaces: SupportSurfaceProvider[];
+  walkableSurfaceCount: number;
   surfaceLeases: Array<() => void>;
   instancing?: InstancingLease;
   pinnedQ2?: PinnedQ2Lease[];
@@ -244,6 +245,8 @@ function tierToLod(tier: ResidencyPlan['tier'], maxLod: number): number {
  */
 export class DomainLoader {
   private readonly slots = new Map<string, ChunkSlot>();
+  private readonly admittedVisualPins = new Map<string,readonly VerifiedVisualPin[]>();
+  private readonly admittedSourceGrids = new Map<string,SupportSurfaceProvider>();
   private readonly partition = new WorldPartitionIndex();
   private readonly worksetBudget?:WorksetBudget;
   private lightmapTextureBytes=0;
@@ -281,6 +284,68 @@ export class DomainLoader {
     });
   }
 
+  /** Admit caller-verified resource metadata with the registry in one synchronous
+   * operation. The actual V/S loaders still verify bytes; indexing grants no
+   * mount, traversal or server authority. Keep existing legacy callers intact. */
+  indexVerifiedSelection(selection:{
+    registry:CompiledRegistry;
+    visualDependencies:ReadonlyMap<string,readonly VerifiedVisualPin[]>;
+    sourceGridSurfaces?:ReadonlyMap<string,SupportSurfaceProvider>;
+  }):void {
+    const {registry,visualDependencies,sourceGridSurfaces}=selection;
+    const safePin=(p:VerifiedVisualPin)=>/^\/models\/[a-zA-Z0-9_./-]+$/.test(p.uri)&&!p.uri.split('/').some(s=>s==='.'||s==='..')&&/^[a-f0-9]{64}$/.test(p.sha256)&&Number.isSafeInteger(p.bytes)&&p.bytes>0;
+    const signature=(pins:readonly VerifiedVisualPin[])=>stableRecord(pins.map(p=>[p.uri,p.sha256,p.bytes]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))));
+    const visual=new Map<string,readonly VerifiedVisualPin[]>(),grids=new Map<string,SupportSurfaceProvider>();
+    const assets=new Map(Object.entries(registry.sharedAssets??{}));
+    for(const c of registry.chunks)for(const a of c.assets??[]){
+      const prior=assets.get(a.assetId);
+      if(prior&&prior!==a&&stableRecord(prior)!==stableRecord(a))throw Error('conflicting selection asset '+a.assetId);
+      assets.set(a.assetId,a);
+    }
+    // A shared prototype can occur thousands of times. Validate and freeze each
+    // distinct V closure once per transaction, but check every LOD primary pin.
+    const primaryPins=new Map<string,VerifiedVisualPin>();
+    const usedGrid=new Set<string>();
+    for(const c of registry.chunks){
+      const ids=new Set(c.assetIds??c.assets?.map(a=>a.assetId)??[]),instances=new Set<string>();
+      for(const i of c.instances){
+        if(!i.instanceId||instances.has(i.instanceId)||i.chunkId!==c.chunkId||i.domainId!==c.domainId||!ids.has(i.assetId))throw Error('invalid selection placement '+i.instanceId);
+        instances.add(i.instanceId);
+        const a=assets.get(i.assetId);
+        if(!a)throw Error('missing selection asset '+i.assetId);
+        for(const lod of a.visual.lods){
+          let primary=primaryPins.get(lod.uri);
+          if(!primary){
+            const existing=this.visualPins(lod.uri),pins=visualDependencies.get(lod.uri)??existing;
+            if(!pins?.length||new Set(pins.map(p=>p.uri)).size!==pins.length||pins.some(p=>!safePin(p)))throw Error('invalid selection V closure '+lod.uri);
+            primary=pins.find(p=>p.uri===lod.uri);
+            if(!primary||primary.sha256!==lod.sha256||primary.bytes!==lod.byteLength)throw Error('invalid selection V closure '+lod.uri);
+            if(existing&&existing!==pins&&signature(existing)!==signature(pins))throw Error('conflicting selection V closure '+lod.uri);
+            primaryPins.set(lod.uri,primary);
+            visual.set(lod.uri,Object.freeze(pins.map(p=>Object.freeze({...p}))));
+          }
+          if(primary.sha256!==lod.sha256||primary.bytes!==lod.byteLength)throw Error('invalid selection V closure '+lod.uri);
+        }
+        if(a.collision.uri.startsWith('source-grid://')){
+          const existing=this.sourceGrid(c.chunkId),s=sourceGridSurfaces?.get(c.chunkId)??existing;
+          if(!s||a.collision.uri!=='source-grid://'+c.chunkId||s.chunkId!==c.chunkId||s.domainId!==c.domainId||s.instanceId!==i.instanceId||!this.validSourceResource(s)||a.collision.supportRequired&&s.obstacleOnly||existing&&existing!==s)throw Error('invalid selection source grid '+c.chunkId);
+          usedGrid.add(c.chunkId);grids.set(c.chunkId,s);
+        }else if(!isUnresolvedUri(a.collision.uri)&&(!a.collision.sha256||!/^[a-f0-9]{64}$/.test(a.collision.sha256)||!Number.isSafeInteger(a.collision.byteLength)||a.collision.byteLength!<=0)){
+          throw Error('invalid selection S pin '+a.assetId);
+        }
+      }
+    }
+    for(const uri of visualDependencies.keys())if(!primaryPins.has(uri))throw Error('unreferenced selection V '+uri);
+    for(const id of sourceGridSurfaces?.keys()??[])if(!usedGrid.has(id))throw Error('unreferenced selection source grid '+id);
+    // index() preflights every identity and bounds before changing the planner.
+    // Publish validated overlays only after it succeeds.
+    this.index(registry);
+    for(const [uri,pins] of visual)this.admittedVisualPins.set(uri,pins);
+    for(const [id,s] of grids)this.admittedSourceGrids.set(id,s);
+  }
+  private visualPins(uri:string){return this.admittedVisualPins.get(uri)??this.deps.visualDependencies?.get(uri)}
+  private sourceGrid(id:string){return this.admittedSourceGrids.get(id)??this.deps.sourceGridSurfaces?.get(id)}
+
   /** Index a compiled registry. NO network, NO scene mutation. */
   index(registry: CompiledRegistry): void {
     if (registry.schemaVersion !== 1) throw new Error(`unsupported registry schema ${registry.schemaVersion}`);
@@ -305,7 +370,7 @@ export class DomainLoader {
       seenChunkIds.add(rawChunk.chunkId);
       for (const asset of rawChunk.assets ?? []) {
         const prior = shared.get(asset.assetId);
-        if (prior && stableRecord(prior) !== stableRecord(asset)) throw new Error(`conflicting shared asset ${asset.assetId}`);
+        if (prior && prior !== asset && stableRecord(prior) !== stableRecord(asset)) throw new Error(`conflicting shared asset ${asset.assetId}`);
         shared.set(asset.assetId, asset);
       }
       const assets = rawChunk.assetIds
@@ -326,7 +391,7 @@ export class DomainLoader {
       }
       for (const asset of assets) {
         const prior = indexedAssets.get(asset.assetId);
-        if (prior && stableRecord(prior) !== stableRecord(asset)) {
+        if (prior && prior !== asset && stableRecord(prior) !== stableRecord(asset)) {
           throw new Error(`conflicting indexed asset ${asset.assetId}`);
         }
         indexedAssets.set(asset.assetId, asset);
@@ -348,7 +413,7 @@ export class DomainLoader {
     const plannerIds = new Set(this.deps.planner.list().map((chunk) => JSON.stringify([chunk.owner, chunk.id])));
     for (const chunk of additions) {
       if (!chunk.domainId || !chunk.chunkId) throw new Error('compiled chunk requires domainId/chunkId');
-      if (![...chunk.bounds.min,...chunk.bounds.max].every(Number.isFinite) || chunk.bounds.min.some((v,i)=>v>chunk.bounds.max[i]!)) throw new Error(`invalid chunk bounds ${chunk.chunkId}`);
+      if (chunk.bounds.min.length!==3||chunk.bounds.max.length!==3||![...chunk.bounds.min,...chunk.bounds.max].every(Number.isFinite) || chunk.bounds.min.some((v,i)=>v>chunk.bounds.max[i]!)) throw new Error(`invalid chunk bounds ${chunk.chunkId}`);
       // DomainLoader owns planner entries for its chunks. Detect a collision
       // before registering any part of a batch; ChunkRegistry.register is
       // intentionally strict and would otherwise throw after earlier entries
@@ -495,7 +560,7 @@ export class DomainLoader {
     const staged: StagedTier = {
       chunkId, lod, roots: [], entities: [], colliders: slot.mounted?.colliders ?? [],
       walkableColliderCount: slot.mounted?.walkableColliderCount ?? 0,
-      supportSurfaces: slot.mounted?.supportSurfaces ?? [], surfaceLeases: [], loads: [], reservation,
+      supportSurfaces: slot.mounted?.supportSurfaces ?? [], walkableSurfaceCount: slot.mounted?.walkableSurfaceCount ?? 0, surfaceLeases: [], loads: [], reservation,
     };
     try {
       await this.buildTier(slot, staged, controller.signal, generation);
@@ -505,6 +570,8 @@ export class DomainLoader {
         staged.walkableColliderCount=0;
         for(const c of staged.colliders)if(c.walkable)staged.walkableColliderCount++;
       }
+      if(staged.supportSurfaces!==slot.mounted?.supportSurfaces)
+        staged.walkableSurfaceCount=staged.supportSurfaces.filter(s=>!s.obstacleOnly).length;
       if(this.deps.enableStaticInstancing&&!slot.blocked.length)
         staged.instancing=await stageStaticInstancing(this.deps.app,slot.chunk,staged.roots,controller.signal,()=>this.yieldFrame(),this.preferredReplacementMembers);
 
@@ -701,7 +768,7 @@ export class DomainLoader {
     const textureBytes=lighting?.lightmap.decodedTextureBytes??0;
     if(textureBytes+this.lightmapTextureBytes>(this.deps.maxLightmapTextureBytes??0)&&lighting)throw Error('lightmap decoded texture budget denied');
     const resources:WorksetResource[]=[{kind:'V',key:loadKeyOf(key),bytes:group.bytes}];
-    if(this.deps.visualDependencies)resources.push(...this.imageBudgetResources(key));
+    resources.push(...this.imageBudgetResources(key));
     if(lighting)resources.push({kind:'V',key:'lightmap:'+lighting.lightmap.sha256,bytes:lighting.lightmap.bytes});
     const reservation=this.worksetBudget?.reserve(group.chunkId,resources);
     if(this.worksetBudget&&!reservation)throw Error('static replacement overlap budget denied');
@@ -862,9 +929,9 @@ export class DomainLoader {
       // Consume every declared sidecar, including blocker-only assets where
       // supportRequired=false. Floors and blockers have independent readiness.
       if(asset.collision.uri.startsWith('source-grid://')){
-        const exact=this.deps.sourceGridSurfaces?.get(chunk.chunkId);
-        if(!exact||asset.collision.uri!=='source-grid://'+chunk.chunkId||exact.domainId!==chunk.domainId||exact.instanceId!==inst.instanceId)
-          slot.blocked.push(asset.assetId+': pinned source grid unavailable');
+        const exact=this.sourceGrid(chunk.chunkId);
+        if(!exact||asset.collision.uri!=='source-grid://'+chunk.chunkId||exact.chunkId!==chunk.chunkId||exact.domainId!==chunk.domainId||exact.instanceId!==inst.instanceId||!this.validSourceResource(exact)||asset.collision.supportRequired&&exact.obstacleOnly)
+          slot.blocked.push(asset.assetId+': pinned source grid unavailable or not walkable');
         else staged.supportSurfaces.push(exact);
       }else if (!isUnresolvedUri(asset.collision.uri)) {
         try {
@@ -919,9 +986,21 @@ export class DomainLoader {
       if(v){const key={...v,uri:versionedResourceUrl(joinUrl(this.deps.assetBaseUrl,v.uri),v.contentHash)};
         resources.push({kind:'V',key:loadKeyOf(key),bytes:v.byteLength},...this.imageBudgetResources(key));
       }
-      if(!isUnresolvedUri(a.collision.uri))resources.push({kind:'S',key:JSON.stringify([a.assetId,a.revision,a.collision.uri,slot.chunk.sidecarBaseUrl??this.defaultSidecarBaseUrl,a.collision.sha256??null]),bytes:a.collision.byteLength});
+      if(a.collision.uri.startsWith('source-grid://')){
+        const s=this.sourceGrid(slot.chunk.chunkId);
+        if(!s||!this.validSourceResource(s)){resources.push({kind:'S',key:a.collision.uri,bytes:undefined});continue}
+        const pin=s.sourceResource!;
+        // Inline predicates are part of the application bundle, not an additional
+        // fetched S allocation. A shared verified binary is charged once across
+        // tiles, tiers and wire-domain aliases.
+        if(pin!=='inline')resources.push({kind:'S',key:JSON.stringify(['encoded-source-grid',pin.uri,pin.sha256]),bytes:pin.bytes});
+      }else if(!isUnresolvedUri(a.collision.uri))resources.push({kind:'S',key:JSON.stringify([a.assetId,a.revision,a.collision.uri,slot.chunk.sidecarBaseUrl??this.defaultSidecarBaseUrl,a.collision.sha256??null]),bytes:a.collision.byteLength});
     }
     return resources;
+  }
+  private validSourceResource(s:SupportSurfaceProvider):boolean{
+    const p=s.sourceResource;
+    return p==='inline'?s.obstacleOnly===true&&typeof s.blocksBody==='function':!!p&&/^\/models\/[a-zA-Z0-9_./-]+$/.test(p.uri)&&!p.uri.split('/').some(s=>s==='.'||s==='..')&&/^[a-f0-9]{64}$/.test(p.sha256)&&Number.isSafeInteger(p.bytes)&&p.bytes>0;
   }
   private imageBudgetResources(key:LoadKey):WorksetResource[]{
     return (key.verifiedPins??[]).filter(p=>p.uri.endsWith('.png')).map(p=>({kind:'V',key:JSON.stringify(['encoded-image',p.uri,p.sha256]),bytes:p.bytes}));
@@ -968,7 +1047,7 @@ export class DomainLoader {
     const exact = lods.find((l) => l.level === desired);
     const chosen = exact ?? lods.filter((l) => l.level <= desired).pop() ?? lods[0];
     if (!chosen) return undefined;
-    const pins=this.deps.visualDependencies?.get(chosen.uri);
+    const pins=this.visualPins(chosen.uri);
     if(pins&&!pins.some(p=>p.uri===chosen.uri&&p.sha256===chosen.sha256&&p.bytes===chosen.byteLength))throw Error('visual dependency primary mismatch '+chosen.uri);
     const key:LoadKey={ assetId: asset.assetId, revision: asset.revision, level: chosen.level, uri: chosen.uri,
       byteLength: chosen.byteLength, contentHash: chosen.sha256, ...(pins?{verifiedPins:pins}:{}), ...this.deps.resourceIdentity?.() };
@@ -1387,8 +1466,8 @@ export class DomainLoader {
       structural: { assets: slot.chunk.assets.length, instances: slot.chunk.instances.length },
       runtime: {
         sceneEntities: m?.roots.length ?? 0,
-        colliders: (m?.walkableColliderCount ?? 0) + (m?.supportSurfaces.length ?? 0),
-        blockers: m ? m.colliders.length - m.walkableColliderCount : 0,
+        colliders: (m?.walkableColliderCount ?? 0) + (m?.walkableSurfaceCount ?? 0),
+        blockers: m ? m.colliders.length - m.walkableColliderCount + m.supportSurfaces.length - m.walkableSurfaceCount : 0,
         lod: m?.lod ?? -1,
       },
       blocked: [...slot.blocked],

@@ -15,7 +15,10 @@ export function createOccupiedUpperCabin(world:Entity,pool:Pick<ContainerRegistr
  const clear=()=>{active?.abort();active=undefined;releaseMesh?.();releaseMesh=undefined;binding=undefined;latest=undefined;retryAt=0;};
  const update=(v:View|undefined,dark=false,changedPose=false)=>{
    if(!v){if(latest)clear();return;}
-   if(latest&&(latest.rideId!==v.rideId||latest.cabin!==v.cabin||latest.line!==v.line))clear();
+   // The station observer and rider refer to the same physical car. Only
+   // a different line/cabin requires a different model. Reuse the existing
+   // verified instance, but always present the latest accepted frame.
+   if(latest&&(latest.cabin!==v.cabin||latest.line!==v.line))clear();
    const changed=changedPose||v!==latest||dark!==night;latest=v;night=dark;
    if(binding){if(changed)binding.present(v,night);return;}
    if(active||performance.now()<retryAt)return;

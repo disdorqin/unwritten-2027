@@ -7,6 +7,7 @@ import {readFile} from 'node:fs/promises';
 import {createMountedPresenceCablePolicy} from '../../tools/voxel-tavern/town-blockout/mounted-presence-cable-policy';
 import {createCableLineAuthority} from '../../src/presence/cable-line-authority';
 import {loadOriginalFrontRidgeConnector} from '../../src/client/engine/world/original-front-ridge-connector';
+import {certifyOriginalRidgeGroundStep} from '../../src/client/engine/physics/legacy-front-ridge';
 
 test('real mounted Node policy admits the same original candidate foot both directions, rejects wrong gate and wrong height',{timeout:240000},async()=>{
  const now=()=>Date.now(),front=await loadOriginalFrontRidgeConnector({fetchBytes:async uri=>Uint8Array.from(await readFile('public'+uri.split('?')[0])).buffer});
@@ -37,6 +38,34 @@ test('real mounted Node policy admits the same original candidate foot both dire
    assert.equal(scene.mountedGuestMotion.supportsStep('town',wire,wire,0),!radiusOnly);
    assert.equal(wire.height,radiusOnly?25.95:25.82);
   }
+  // Keep the actual D failure samples, not a synthetic slope or a relaxed
+  // step limit. 34/2 is the whole run, only 20+2 coordinates were retained.
+  const trace=JSON.parse(await readFile('assets-source/world-v4/review-d6-pre/d-front-ridge-playtest-receipt.json','utf8'));
+  let checked=0,maxEndpointDrift=0;
+  const guardIndex=new SupportIndex(),releases=[...route.surfaces.values()].filter(t=>t.domainId==='town').map(t=>guardIndex.registerSurface(t));
+  for(const row of trace)for(const {from,to} of row.bad){
+    assert.equal(scene.mountedGuestMotion.supportsStep('town',from,to),false);
+    assert.equal(certifyOriginalRidgeGroundStep(front.support.sample,from,to),false);
+    assert.equal(guardIndex.allowsGroundStep('town',from,to),false);
+    assert.equal(guardIndex.allowsGroundStep('summit',from,to),true);
+    for(const p of [from,to])maxEndpointDrift=Math.max(maxEndpointDrift,Math.abs(front.support.sample(p.east,p.north)!.heightH-p.height));
+    checked++;
+  }
+  assert.equal(checked,22);
+  const start={east:507.5,north:363.5,height:front.support.sample(507.5,363.5)!.heightH};
+  const end={east:507.26,north:364.21,height:front.support.sample(507.26,364.21)!.heightH};
+  assert.equal(certifyOriginalRidgeGroundStep(front.support.sample,start,end),true);
+  assert(guardIndex.allowsGroundStep('town',start,end));
+  assert(scene.mountedGuestMotion.supportsStep('town',start,end));
+  const bad=trace[0].bad[0],a={...bad.from,height:front.support.sample(bad.from.east,bad.from.north)!.heightH},b={...bad.to,height:front.support.sample(bad.to.east,bad.to.north)!.heightH};
+  const de=b.east-a.east,dn=b.north-a.north,d=Math.hypot(de,dn),sim=new LocalWalkSim(a,guardIndex);sim.setDomainId('town');
+  const p=sim.update(d/7.5,{right:de/d,forward:dn/d,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false});
+  assert.deepEqual([p.east,p.north,p.height],[a.east,a.north,a.height]);assert.equal(sim.blockedCount,1);
+  // Real mounted provider retirement also retires the source-specific veto.
+  for(const release of releases.reverse())release();
+  assert.equal(guardIndex.diagnostics.analyticSurfaces,0);
+  assert(guardIndex.allowsGroundStep('town',bad.from,bad.to));
+  console.log('C_ORIGINAL_RIDGE_GUARD '+JSON.stringify({reported:trace.map((r:{deny:number})=>r.deny),checked,maxEndpointDrift,legalRoute:true,authority:'original Node policy'}));
   let both=0;
   for(let east=256;east<449;east++){
     const sample=front.support.sample(east,650);if(!sample)continue;const foot={east,north:650,height:sample.heightH};

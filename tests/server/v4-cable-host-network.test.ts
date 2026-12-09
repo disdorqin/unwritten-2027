@@ -71,6 +71,24 @@ for(const pollOnly of [false,true])test('actual durable cable board/restore/exit
  }finally{client.close();for(const s of sockets)s.terminate();await server.close();await rm(dir,{recursive:true,force:true});}
 });
 
+test('rejected stationary exit preserves the confirmed car without another runtime frame',async()=>{
+ const messages:any[]=[];let recovery=0;
+ const b=createCableTransportBridge(s=>{messages.push(JSON.parse(s));return true},()=>recovery++,()=>true);
+ const ride={rideId:'e'.repeat(32),line:1,cabin:0,domain:'town',domainRevision:0,boardedAt:10,rideEpochMs:5};
+ assert(b.join('town',0,true,ride,start));
+ const frame={rideId:ride.rideId,domainId:'town',domainRevision:0,version:4,foot:start};
+ assert(b.receiveRuntime(frame));
+ const before=b.cabinView();assert(before);
+ const exit=b.request('exit',1,0,true,false);
+ assert.equal(b.cabinView(),before);assert(b.locked());
+ assert(b.receiveResult({type:'cable-ride-result',requestId:messages[0].requestId,action:'exit',line:1,cabin:0,kind:'rejected',reason:'not-at-clear-dock',ride}));
+ assert.equal((await exit).kind,'rejected');assert.equal(b.cabinView(),before);assert(b.locked());assert.equal(recovery,0);
+ const accepted=b.request('exit',1,0,true,false);
+ assert(b.receiveResult({type:'cable-ride-result',requestId:messages[1].requestId,action:'exit',line:1,cabin:0,kind:'accepted',ride:null,landing}));
+ assert.equal((await accepted).kind,'accepted');assert.equal(b.cabinView(),undefined);assert.equal(recovery,1);assert(b.locked());
+ b.disconnect();assert.equal(b.cabinView(),undefined);
+});
+
 test('an occupied upper cabin is V only, uses server world ENH once and leaves passenger yaw unchanged',()=>{
  const b=createCableTransportBridge(()=>true,()=>{},()=>true);
  const ride={rideId:'f'.repeat(32),line:2,cabin:1,domain:'summit',domainRevision:3,boardedAt:20,rideEpochMs:10};

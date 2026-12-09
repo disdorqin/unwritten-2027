@@ -28,7 +28,7 @@ import { detectPcCapabilities, inventoryFromScene, PcShaderCompilePort, WebglPro
 import { createWarmupSession, planWarmup, requestWarmupCancel, stepWarmup,
   type WarmupSession } from './q2/shader-warmup';
 import {summarizeScenario, type ScenarioInput} from '../diagnostics/q2/scenario-capture';
-import {runCoveredPrewarm,drainCoveredGpu,type CoveredPrewarmOptions} from './covered-prewarm';
+import {runCoveredPrewarm,drainCoveredGpu,invalidateCoveredPrewarm,type CoveredPrewarmOptions} from './covered-prewarm';
 import {observeDriverCalls} from './q2/driver-observer';
 import type { BatchDescriptor } from '../../../../tools/voxel-tavern/town-blockout/engine-perf/rendering/batching';
 
@@ -446,21 +446,56 @@ export class RenderPipeline {
   /** Budgeted Q2 draw-readiness and actual GPU completion under the host's
    * loading/input guard. The final full frame remains the ordinary warmShaders
    * frame so per-frame native evidence is never inferred from the plan. */
-  async warmCoveredFirstTurn(camera:Entity, options:CoveredPrewarmOptions){
-    if(this.coveredPrewarmAbort||this.warmupPromise||!camera.camera||!camera.enabled||!options.isLoadingCovered())throw Error('covered first turn requires idle covered host');
-    const abort=new AbortController();
-    const fromOwner=()=>{abort.abort(options.signal.reason);this.cancelWarmup?.()};
-    options.signal.throwIfAborted();options.signal.addEventListener('abort',fromOwner,{once:true});this.coveredPrewarmAbort=abort;
+  private async withCoveredPreparation<T>(options:CoveredPrewarmOptions,run:(guarded:CoveredPrewarmOptions,remaining:()=>number)=>Promise<T>):Promise<T>{
+    if(this.coveredPrewarmAbort||this.warmupPromise||!options.isLoadingCovered())throw Error('covered preparation requires idle covered host');
+    const timeout=options.timeoutMs??20000;
+    if(!Number.isFinite(timeout)||timeout<=0)throw Error('invalid covered preparation timeout');
+    const deadline=performance.now()+timeout,abort=new AbortController();
+    const fromOwner=()=>abort.abort(options.signal.reason);
+    const cancel=()=>this.cancelWarmup?.();
+    const remaining=()=>Math.max(1,deadline-performance.now());
+    const isLoadingCovered=()=>!abort.signal.aborted&&performance.now()<deadline&&options.isLoadingCovered();
+    options.signal.throwIfAborted();
+    options.signal.addEventListener('abort',fromOwner,{once:true});
+    abort.signal.addEventListener('abort',cancel,{once:true});
+    this.coveredPrewarmAbort=abort;
+    const timer=setTimeout(()=>abort.abort(Error('covered preparation deadline exceeded')),timeout);
     try{
-      const prewarm=await runCoveredPrewarm(this.app,{...options,signal:abort.signal});
-      abort.signal.throwIfAborted();if(!options.isLoadingCovered())throw Error('loading guard lost before full frame');
+      const result=await run({...options,signal:abort.signal,isLoadingCovered},remaining);
+      abort.signal.throwIfAborted();if(!isLoadingCovered())throw Error('covered preparation guard lost');
+      return result;
+    }finally{
+      clearTimeout(timer);options.signal.removeEventListener('abort',fromOwner);abort.signal.removeEventListener('abort',cancel);
+      this.coveredFinalFrame=false;this.coveredPrewarmAbort=null;
+    }
+  }
+
+  async warmCoveredFirstTurn(camera:Entity, options:CoveredPrewarmOptions){
+    if(!camera.camera||!camera.enabled)throw Error('covered first turn requires active camera');
+    return this.withCoveredPreparation(options,async(guarded,remaining)=>{
+      const prewarm=await runCoveredPrewarm(this.app,{...guarded,mountedDelta:false,timeoutMs:remaining()});
+      guarded.signal.throwIfAborted();if(!guarded.isLoadingCovered())throw Error('loading guard lost before full frame');
       this.coveredFinalFrame=true;
-      const pending=this.warmShaders([camera]);this.coveredFinalFrame=false;
+      let pending:Promise<ShaderWarmupResult>;
+      try{pending=this.warmShaders([camera])}finally{this.coveredFinalFrame=false}
       const finalFrame=await pending;
-      abort.signal.throwIfAborted();if(!options.isLoadingCovered()||finalFrame.status!=='rendered')throw Error('covered first-turn full frame cancelled');
-      const finalDrain=await drainCoveredGpu(this.app,{...options,signal:abort.signal});
+      guarded.signal.throwIfAborted();if(!guarded.isLoadingCovered()||finalFrame.status!=='rendered')throw Error('covered first-turn full frame cancelled');
+      const finalDrain=await drainCoveredGpu(this.app,{...guarded,timeoutMs:remaining()});
       return {prewarm,finalFrame,finalDrain,ready:finalFrame.q2?.realReady===true&&finalDrain.status==='drained'};
-    }finally{options.signal.removeEventListener('abort',fromOwner);this.coveredPrewarmAbort=null}
+    });
+  }
+
+  /** Same pipeline lock and cancellation as startup, no duplicate final full
+   * draw: the receiving region's changed draw set is fenced under its cover. */
+  warmCoveredMountedDelta(options:CoveredPrewarmOptions){
+    return this.withCoveredPreparation(options,(guarded,remaining)=>runCoveredPrewarm(this.app,{...guarded,mountedDelta:true,timeoutMs:remaining()}));
+  }
+
+  /** Call before a material/pass/quality revision changes. Weak identity
+   * coverage is only valid for the same graphics settings. */
+  invalidatePrewarmCoverage():void{
+    invalidateCoveredPrewarm(this.app);
+    this.coveredPrewarmAbort?.abort(Error('render pass or quality revision changed'));
   }
 
   /** Warm the actual host's approved view set while its loading cover and input

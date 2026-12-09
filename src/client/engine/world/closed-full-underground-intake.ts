@@ -22,7 +22,7 @@ export async function loadFullClosedUnderground(signal?:AbortSignal){
 }
 export async function prepareFullClosedUnderground(loader:DomainLoader,containers:ContainerRegistry,support:SupportIndex,selection:Awaited<ReturnType<typeof loadFullClosedUnderground>>,signal:AbortSignal,onProgress?:(progress:unknown)=>void){
  const {registry,envelope,partition}=selection;
- loader.index(registry);loader.indexPartition(partition);
+ loader.indexVerifiedSelection({registry,visualDependencies:selection.visualDependencies});loader.indexPartition(partition);
  const domains:{domainId:string;chunks:number;instances:number;colliders:number;blockers:number;peakSharedTextures:number;peakSharedBytes:number;sharedHits:number;batches:number}[]=[];
  const ids=new Set(envelope.chunkIds);
  let peakEncodedVisualBytes=0,peakEncodedImageBytes=0,peakEncodedSupportBytes=0;

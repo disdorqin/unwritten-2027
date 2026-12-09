@@ -39,7 +39,7 @@ export async function loadFullClosedHlod(kind:FullHlodKind,signal?:AbortSignal){
 export async function prepareFullClosedHlod(app:Application,loader:DomainLoader,containers:ContainerRegistry,
  selection:Awaited<ReturnType<typeof loadFullClosedHlod>>,signal:AbortSignal,onProgress?:(p:unknown)=>void){
  const {registry,envelope,partition,manifest,kind,visualDependencies}=selection;
- loader.index(registry);loader.indexPartition(partition);
+ loader.indexVerifiedSelection({registry,visualDependencies});loader.indexPartition(partition);
  const ids=[...new Set(manifest.groups.map(g=>g.chunkId))];
  const results:Awaited<ReturnType<typeof prepareClosedHlod>>[]=[];
  let instances=0,colliders=0,blockers=0,peakEncodedUpperBytes=0;

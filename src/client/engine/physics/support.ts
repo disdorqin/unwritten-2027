@@ -23,9 +23,14 @@ export interface SurfaceSample {
 
 /** Exact/analytic S surface. Its sampler must be backed by a reviewed source,
  * not a visual AABB or a coarse horizontal tile approximation. */
+export type GroundStepFoot=Readonly<{east:number;north:number;height:number}>;
 export interface SupportSurfaceProvider {
   /** Continuous source terrain whose authoritative foot is sampled at its centre, not the capsule rim. */
   centreFootOnly?: true;
+  /** Explicit body-only provider: never grants ground or walkable readiness. */
+  obstacleOnly?: true;
+  /** Source-grid providers share the exact encoded pin, or declare compiled inline S. */
+  sourceResource?: Readonly<{uri:string;sha256:string;bytes:number}> | 'inline';
   id: string;
   domainId: string;
   chunkId?: string;
@@ -45,6 +50,8 @@ export interface SupportSurfaceProvider {
   sample(east: number, north: number): SurfaceSample | null;
   /** Optional reviewed source-specific grounded step selection. Undefined = outside its ownership; null = owned but no legal step. Used only for scoped grounded locomotion, never to grant a landing or authority. */
   walkSupport?(q: { east: number; north: number; standH: number; radius: number }): number | null | undefined;
+  /** Optional source-specific veto on a grounded step. Never grants S or authority. */
+  allowsGroundStep?(from:GroundStepFoot,to:GroundStepFoot):boolean | undefined;
   /** Optional exact source-backed convex-volume test, evaluated by the same
    * canonical support index for static/dynamic brush collision. */
   blocksBody?(q: { east: number; north: number; radius: number; standH: number; bodyHeight: number }): boolean;
@@ -235,7 +242,7 @@ export function beginTriangleObstacleProvider(def: TriangleSurfaceDefinition) {
   };
   return {step,get remaining(){return def.triangles.length-cursor},finish():SupportSurfaceProvider{
     if(cursor!==def.triangles.length||index.size===0)throw new Error('triangle obstacle index incomplete or empty');
-    return {id:def.id,domainId:def.domainId,roomId:def.roomId,layerId:def.layerId,bounds,sample:()=>null,
+    return {id:def.id,domainId:def.domainId,roomId:def.roomId,layerId:def.layerId,bounds,obstacleOnly:true,sample:()=>null,
       blocksBody(q){
         const lo=q.standH+.025,hi=q.standH+q.bodyHeight-.025;
         if(lo>hi)return false;
@@ -336,6 +343,7 @@ export class SupportIndex {
   private readonly traversalGates = new Map<string, TraversalGate>();
   private readonly replacementSurfaces = new Set<SupportSurfaceProvider>();
   private readonly walkableIds = new Set<string>();
+  private readonly groundStepDomains = new Map<string,number>();
 
   private replacementApplies(c: SupportCollider, east: number, north: number, domainId?: string,
     roomId?: string, layerId?: string): boolean {
@@ -446,6 +454,7 @@ export class SupportIndex {
     if (this.surfaces.has(provider.id)) throw new Error(`support surface already registered: ${provider.id}`);
     this.surfaces.set(provider.id, provider);
     if(provider.replacesSourceCanonicalIds?.length)this.replacementSurfaces.add(provider);
+    if(provider.allowsGroundStep)this.groundStepDomains.set(provider.domainId,(this.groundStepDomains.get(provider.domainId)??0)+1);
     this.surfaceIndex.insert(provider.id, {
       west: b.west, east: b.east, south: b.south, north: b.north,
     }, provider);
@@ -461,8 +470,22 @@ export class SupportIndex {
     const old=this.surfaces.get(id);
     const removed = this.surfaces.delete(id);
     if (old) this.replacementSurfaces.delete(old);
+    if(old?.allowsGroundStep){const count=(this.groundStepDomains.get(old.domainId)??1)-1;if(count)this.groundStepDomains.set(old.domainId,count);else this.groundStepDomains.delete(old.domainId);}
     if (removed) this.surfaceIndex.remove(id);
     return removed;
+  }
+
+  /** Only the selected source terrain may veto a grounded step. Other decks,
+   * authored stairs, and domains without an explicit policy keep their rules. */
+  allowsGroundStep(domainId:string|undefined,from:GroundStepFoot,to:GroundStepFoot):boolean{
+    if(!domainId||!this.groundStepDomains.has(domainId))return true;
+    for(const ref of this.surfaceIndex.queryRadius(to.east,to.north,0)){
+      const s=this.surfaceIndex.value(ref.id);
+      if(!s?.allowsGroundStep||s.obstacleOnly||s.domainId!==domainId||s.roomId||s.layerId||(s.polygon&&!pointInPolygon(to.east,to.north,s.polygon)))continue;
+      const hit=s.sample(to.east,to.north);
+      if(hit&&Math.abs(hit.heightH-to.height)<=.04&&s.allowsGroundStep(from,to)===false)return false;
+    }
+    return true;
   }
 
   /** An explicitly authored step selector takes precedence over generic five
@@ -474,7 +497,7 @@ export class SupportIndex {
     let result: number | null | undefined;
     for (const ref of this.surfaceIndex.queryRadius(q.east,q.north,0)) {
       const s=this.surfaceIndex.value(ref.id);
-      if (!s?.walkSupport || s.domainId!==q.domainId || s.roomId || s.layerId ||
+      if (!s?.walkSupport || s.obstacleOnly || s.domainId!==q.domainId || s.roomId || s.layerId ||
         (s.polygon&&!pointInPolygon(q.east,q.north,s.polygon))) continue;
       const h=s.walkSupport(q);
       if(h===undefined)continue;
@@ -510,7 +533,7 @@ export class SupportIndex {
     }
     for (const ref of this.surfaceIndex.queryRadius(q.east, q.north, 0)) {
       const surface = this.surfaceIndex.value(ref.id);
-      if (!surface || (q.rim && surface.centreFootOnly) || (q.domainId && q.domainId !== surface.domainId)
+      if (!surface || surface.obstacleOnly || (q.rim && surface.centreFootOnly) || (q.domainId && q.domainId !== surface.domainId)
         || (q.roomId && q.roomId !== surface.roomId) || (q.layerId && q.layerId !== surface.layerId)
         || (surface.polygon && !pointInPolygon(q.east, q.north, surface.polygon))) continue;
       const sample = surface.sample(q.east, q.north);

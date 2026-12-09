@@ -57,9 +57,9 @@ test('original town office: two guests, guide, cellar, mouse pickup, ring deposi
  const approach=[{east:195.9,north:230,height:12.36},guide];
  const stairs=[{east:196.3,north:233.8,height:12.36},{east:198.12,north:233.8,height:12.36},{east:198.12,north:228.9,height:9},{east:196.25,north:228.9,height:9},{east:196.25,north:232.3,height:9},stand];
  try{
-  await a.goto('/?runtime=office&name=DF1鼠石甲',{waitUntil:'domcontentloaded'});
+  await a.goto('/?name=DF1鼠石甲',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{try{const x=await read(a);return x.office==='mounted'&&x.mouse&&x.status==='connected'&&x.pose.grounded}catch{return false}},{timeout:60000}).toBe(true);
-  await b.goto('/?runtime=office&name=DF1鼠石乙',{waitUntil:'domcontentloaded'});
+  await b.goto('/?name=DF1鼠石乙',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{try{return (await read(b)).office==='mounted'&&(await read(b)).mouse}catch{return false}},{timeout:60000}).toBe(true);
   await a.bringToFront();evidence.start=await read(a);
   await expect.poll(()=>a.evaluate(()=>(window as any).__uw4Slice.loader.pinnedQ2Diagnostics.some((x:any)=>x.staticBatchGroups>0)),{timeout:60000}).toBe(true);

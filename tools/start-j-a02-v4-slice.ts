@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createDP01ClosedPreparation } from '../src/server/d-p01-closed-preparation.mjs';
 import { createDP02ClosedPreparation } from '../src/server/d-p02-closed-preparation.mjs';
 import { createDP02ExactMeshPreparation } from '../src/server/d-p02-exact-mesh-preparation.mjs';
-import { createCP01PinnedJson,createCFullPinnedJson,createOriginalPolicyPinnedJson } from '../src/server/c-p01-pinned-json.mjs';
+import { exactPinnedJson,createCP01PinnedJson,createCFullPinnedJson,createOriginalPolicyPinnedJson } from '../src/server/c-p01-pinned-json.mjs';
 import { createCJoinedPinnedJson } from '../src/server/c-joined-pinned-json.mjs';
 import { createLegacyBudgetPreparation } from '../src/server/d-legacy-budget-preparation.mjs';
 import { loadFullDoorCatalogue } from '../src/server/c-full-door-catalogue.js';
@@ -34,7 +34,9 @@ const prepareEnabled = process.env.UW4_CANDIDATE_PREPARE === 'on';
 const preparationOnly = process.env.UW4_PREPARATION_ONLY === 'on';
 if (preparationOnly && !prepareEnabled) throw Error('Preparation-only requires explicit candidate intake.');
 const projectRoot = await realpath(fileURLToPath(new URL('../', import.meta.url)));
-const legacyFinalEnabled=process.env.UW4_CANDIDATE_LEGACY_FINAL==='on';
+// The original two town activities are now part of the ordinary candidate.
+// Closed preparation still cannot consume these original-authority assets.
+const legacyFinalEnabled=!preparationOnly||process.env.UW4_CANDIDATE_LEGACY_FINAL==='on';
 const officeEnabled=legacyFinalEnabled||process.env.UW4_CANDIDATE_OFFICE==='on';
 const mirrorFiles=new Map<string,{bytes:Buffer;mime:string}>();
 if(legacyFinalEnabled){
@@ -56,6 +58,22 @@ if(legacyFinalEnabled){
 }
 if(officeEnabled&&preparationOnly)throw Error('Office runtime requires original mounted authority');
 const modelsRoot = prepareEnabled||officeEnabled||!preparationOnly ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
+const officeFiles=new Map<string,{bytes:Buffer;mime:string}>();
+if(officeEnabled&&modelsRoot){
+ const prefix='/models/world-v4/legacy/original-town-office-r1/';
+ for(const [name,size,sha,mime] of [
+  ['envelope.json',4572,'8ae1410df10aaf702170f2c5cd85df544aab44532213995ab4075e3adbf7fbc9','application/json'],
+  ['registry.json',1660,'5e264e626b281ec530077a76991d9a97440146fc3b410d7f5d6963398cc73735','application/json'],
+  ['office.collision.json',9512,'c2973e0416e04171ed952de8f4ebde6fcaaaf3d01a1ddd5135c4865756fe306f','application/json'],
+  ['office.glb',124900,'7ce64ff026564ec672595bf1b4f9e87114d1489ea7ecab99b8046e7f3ec7c37d','model/gltf-binary'],
+ ] as const){
+  const uri=prefix+name,file=await realpath(resolve(modelsRoot,uri.slice('/models/'.length)));
+  if(!file.startsWith(modelsRoot+sep))throw Error('office source outside model root');
+  const raw=await readFile(file),bytes=mime==='application/json'?exactPinnedJson(raw,sha,size):raw;
+  if(bytes.length!==size||createHash('sha256').update(bytes).digest('hex')!==sha)throw Error('office source pin mismatch '+name);
+  officeFiles.set(uri,{bytes,mime});
+ }
+}
 const dP01 = prepareEnabled ? createDP01ClosedPreparation(projectRoot) : undefined;
 const dP02 = prepareEnabled ? createDP02ClosedPreparation(projectRoot) : undefined;
 const exactStationEnabled=process.env.UW4_CANDIDATE_STATION_EXACT==='on';
@@ -101,8 +119,8 @@ const server = await startPresence((req, res) => {
     res.end(req.method === 'HEAD' ? undefined : canonical);
     return;
   }
-  const mirror=mirrorFiles.get(pathname);
-  if(mirror){res.writeHead(200,{'content-type':mirror.mime,'content-length':mirror.bytes.length,'cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:mirror.bytes);return;}
+  const townOriginal=mirrorFiles.get(pathname)??officeFiles.get(pathname);
+  if(townOriginal){res.writeHead(200,{'content-type':townOriginal.mime,'content-length':townOriginal.bytes.length,'cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:townOriginal.bytes);return;}
   const isLegacyAsset = pathname.startsWith('/vertical-slice/');
   const isModel = pathname.startsWith('/models/');
   const isDP01Source = pathname.startsWith('/d-p01-source/');
@@ -111,7 +129,7 @@ const server = await startPresence((req, res) => {
   // Only reviewed mountain assets are available on the isolated ordinary entry.
   // This static allowlist is separate from animation, collision and original Node authority.
   const mountainAsset=!preparationOnly&&(pathname==='/models/world-v4/legacy/original-front-cabin-r1/cabin.glb'||pathname==='/models/world-v4/legacy/original-front-fixed-frame-r1/frame.glb'||pathname==='/models/world-v4/legacy/original-rear-gate-frame-r1/gate.glb'||pathname==='/models/world-v4/legacy/original-upper-cabins-r1/cabin-0.glb'||pathname==='/models/world-v4/legacy/original-upper-cabins-r1/cabin-1.glb'||/^\/models\/world-v4\/legacy\/(?:original-front-ridge-(?:r1|connector-r2)|original-rear-(?:ground-r1|entry-northwall-r1|northwall-r2))\/[a-z0-9.-]+\.(?:json|bin|glb|png)$/.test(pathname));
-  if ((isModel && (!modelsRoot||!prepareEnabled&&!mountainAsset&&(!officeEnabled||!/^\/models\/world-v4\/legacy\/original-town-office-r1\/(?:envelope\.json|registry\.json|office\.collision\.json|office\.glb)$/.test(pathname)))) || ((isDP01Source || isDP02Source) && !source)) { res.writeHead(404).end(); return; }
+  if ((isModel && (!modelsRoot||!prepareEnabled&&!mountainAsset)) || ((isDP01Source || isDP02Source) && !source)) { res.writeHead(404).end(); return; }
   const routeRoot = isDP01Source || isDP02Source ? projectRoot : isModel ? modelsRoot! : isLegacyAsset ? assetRoot : root;
   const routePath = isModel ? pathname.slice('/models/'.length) : isLegacyAsset ? pathname.slice('/vertical-slice/'.length) : pathname === '/' ? 'v4-slice.html' : pathname.slice(1);
   const path = source ?? resolve(routeRoot, routePath);

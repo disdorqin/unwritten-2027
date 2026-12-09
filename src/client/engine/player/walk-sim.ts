@@ -153,7 +153,8 @@ export class LocalWalkSim {
       const blockedAtLanding = landing !== undefined && this.support.bodyBlocked({
         east: candidateE, north: candidateN, radius: BODY_RADIUS, standH: landing, supportHeight: landing, domainId: this.domainId,
       });
-      if ((!this.grounded && blockedAtCurrentHeight) || blockedAtLanding || landing === undefined) {
+      const slopeDenied=this.grounded&&surface!==undefined&&!this.support.allowsGroundStep(this.domainId,this.pose,{east:candidateE,north:candidateN,height:surface});
+      if (slopeDenied || (!this.grounded && blockedAtCurrentHeight) || blockedAtLanding || landing === undefined) {
         this.blockedFrames++;
       } else {
         this.east = candidateE;

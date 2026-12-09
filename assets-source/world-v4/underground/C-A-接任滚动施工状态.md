@@ -284,6 +284,22 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 ### 2026-12-09 P0-REAR 前后山固定S同足联合
 - original-joint-seam.test.ts：固定前山R2 78 tile S + 后山104 mesh S各自原域，原铁路/站台/云台/山门/四战区障碍与实际原preparePublicFrontCable、certifyPublicSeam重跑。297前条带+121后重叠脚位均H347，与原rear surveyedSupport逐值同；后域N665拒绝。初始闭门、缺唯一E300/N668支撑回滚闭门、完整认证开中门但侧栏仍闭；原云台survey从324/655到300/662.5、实际控制器同足走到300/668，原enterAt拒绝callback不移位、接受fixture仅切域不传送，后至300/712再返，leaveAt负例/正例同足，原路回324/655/347。1294帧161.564449m无阻无掉落、全过程H347，撤销认证恢复实体栅栏，释放全部S=0。独立原owner+精确S测试，不是D正式Host/GPU/真实缆车搭乘/服务器认证，冻结entryAllowed=false不变。
 
+### 2026-12-09 四线并行 C1 公共 source-grid V/S 实际预算及阻挡语义
+- 按总令从原C工作树快进2f70f2258→联合候选9d11f7787（祖先检查、未跟踪文件与新增路径交集为空、无在飞Codex）；已核主干7bcb16be8/Q1 95756dfaf/Q2 cd984bba8。不另重合历史分支，不写D独占文件。D 819.42m回执34/2 canonical同拒、不是单纯网络回弹，Q1负责合法旁线/局部真实路面提案。
+- 原mountain route的source-grid://无byteLength，启用WorksetBudget会拒绝全部前山；修为共享真实已验pin（同一1403916B binary）精确key，跨town/mountain与LOD只记一次，固定原门栏inline S明确为obstacle-only（编入应用非额外S下载），严格校验chunk/domain/placement/pin并拒用纯障碍满足supportRequired。公共三角障碍同标志，SupportIndex不把其样本当脚点；报告区分解析障碍/可走面且每次staging只计一次。原物理、几何、授权未放宽。
+- 实际固定registry/DomainLoader/SupportIndex（假V decode port）同足双域、LOD2、侧栏原谓词、低1B预算及缺pin拒绝、退场全0；113/113 runtime/walk/mounted-mountain/covered-prewarm，主tsc/diff待最终重跑。编码准入账不等于真实已预读grid CPU堆或显存；GPU/完整Host另由Q2/D复验。
+
+### 2026-12-09 C1 前山34/2拒绝源定位与公共地形步进否决口
+- D固定9d11f7787回执总819.42178m/单向6669帧1109网络样本，34上/2下拒绝；保存的20上/2下全部用原R2 SHA固定格重新计算及真实createMountedPresenceCablePolicy验证。20上违反原0.85定向坡度；2下真实高差-0.441/-0.439m超过原0.431m wire步上限；原端点最大偏差0.0113614m，不是S错位或网络独有回弹。未保留的14个拒绝坐标不能冒称逐项修完。
+- 公共SupportSurfaceProvider新增可选allowsGroundStep否决口，只有已实际注册的原mounted-ridge centre S采用；按域计数无policy域不做额外索引查询，原步长、跳跃、所有其它支撑和权限原样。纯certifyOriginalRidgeGroundStep对同一R2 field依照原0.20m采样/0.85上坡/0.431 wire step规则，非授权、不产生S；真实楼梯/deck高度差>0.04及原域外交还现有规则。Q1可直接消费此纯函数预检合法旁线（须再测真实原障碍/Node/10Hz wire）；D消费C实际公共口，不改server。22/22记录拒绝一致、实际LocalWalkSim首个非法步不移动、合法原路点通过、域外与退场不误阻；191个双向原N650同足点及山门真Node接口成功，20/20专项回归。原819m路径尚未换线、34/2全程尚未闭，待Q1路面或合法旁线实际交件，禁止标零拒绝。
+
+### 2026-12-09 C2 统一Q2覆盖预热生命周期
+- 消费已固定Q2 cd984bba8 weak coverage与原texture staging，不重写Q2或Host。公共RenderPipeline.warmCoveredMountedDelta(options)复用首次预热锁/abort/真实GPU fence，避免同时调用普通warmShaders覆盖帧标志；warmCoveredFirstTurn全阶段共用原timeoutMs截止（原final full frame在后台停帧可能一直不resolve），最终frame+evidence+drain都能被destroy/owner abort/timeout取消。invalidatePrewarmCoverage在material/pass/quality改变前清掉弱身份覆盖并撤销在飞准备；不自行改画质。26/26结构专项+tsc/diff通过，新增画质变化重预热、互斥、取消恢复和无host tick最终帧超时。非真实GPU耗时结论。
+- D接线：将正式transition现有runCoveredPrewarm(host.app,{...})换为render.warmCoveredMountedDelta({...同一guard/timeout/maxSteps...})；原fallback、旧V/S lease及服务器权限不动。Q2移动质量策略收到后在原pass/quality revision变更前调用render.invalidatePrewarmCoverage()；不新增第二pipeline。D拥有正常入口开关，现prewarm=covered URL限定仍未默认化，须按总令消费Q2真实同Host验收后默认启用。Q1/Q2新远端交件本次fetch仍95756dfaf/cd984bba8，未生成其重型资源或假称已收。
+
+### C3 新旧世界公共接入事务（12-09）
+`DomainLoader.indexVerifiedSelection({registry,visualDependencies,sourceGridSurfaces})` 接受已经验证的资源元数据，在全部区块身份、V闭包、S pin、源网格owner预检成功后才发布本loader的依赖覆盖；旧调用兼容。新入口不是字节核验、挂载或权限授予，实际加载仍复验。已接入现有全地下闭合准备流程。真实固定196山地区块+94地下区块（8域、899地下V闭包）同loader索引通过，场景和S为0；原山地双域实际组件挂载/LOD/退租复验通过，坏pin、错域网格、冲突旧ID、末尾错误bounds整批拒绝，重复索引无重复区块。公共130/130 PASS、锁版tsc/diff-check PASS。D接口：mountain intake成功回调将原先逐项写外部pins/surfaces再index的三步替换为`loader.indexVerifiedSelection({registry:value.registry,visualDependencies:value.pins,sourceGridSurfaces:value.surfaces})`，保留原激活与跨域授权流程；不需要改现有服务端。已确认D b9507f463消费C2公共Pipeline，设备丢失覆盖失效。Q1新交付仅原型库，落地/完整路径尚待原作者固定；Q2移动适配仍未有新提交。所有新增资源按独立pin接入，不自动开门或替换原S。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
 
 ### CF1｜云海台山门固定结构（4.0 候选，不开放中央门）

@@ -22,11 +22,14 @@ export function originalSkyWireFoot(p:Foot,support:SupportIndex):{original:boole
  for(const e of cells(local.east))for(const n of cells(local.north)){
   const w=presenceLocalFootToWorld(domain,{east:e/100,north:n/100,height:Math.round(local.height*100)/100});
   if(!w||Math.abs(w.east-p.east)>.01000001||Math.abs(w.north-p.north)>.01000001||Math.abs(w.height-p.height)>.0051)continue;
-  if(sourceOwner(support,w)!==owner)continue;
-  const floor=support.queryAuthoredWalk({east:w.east,north:w.north,standH:w.height,radius:.28,maxStep:.42,domainId:'sky'});
-  if(typeof floor!=='number'||Math.abs(floor-w.height)>.0051||support.bodyBlocked({east:w.east,north:w.north,standH:floor,supportHeight:floor,radius:.28,domainId:'sky'}))continue;
   candidates.push(w);
  }
  candidates.sort((a,b)=>Math.hypot(a.east-p.east,a.north-p.north)-Math.hypot(b.east-p.east,b.north-p.north)||a.east-b.east||a.north-b.north);
- return {original:true,foot:candidates[0]};
+ for(const w of candidates){
+  if(sourceOwner(support,w)!==owner)continue;
+  const floor=support.queryAuthoredWalk({east:w.east,north:w.north,standH:w.height,radius:.28,maxStep:.42,domainId:'sky'});
+  if(typeof floor!=='number'||Math.abs(floor-w.height)>.0051||support.bodyBlocked({east:w.east,north:w.north,standH:floor,supportHeight:floor,radius:.28,domainId:'sky'}))continue;
+  return {original:true,foot:w};
+ }
+ return {original:true,foot:undefined};
 }
