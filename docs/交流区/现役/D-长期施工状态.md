@@ -380,3 +380,6 @@ D23–27按最新执行令已获分批隔离施工权限，不再标单纯BLOCKE
 - 历史Node联合25/25：WS/POLL缆车、恢复/拒绝、正常走跑跳、垂直丢帧、西坑自然落地、虎石满载64连接115 accepted/3turns/0协议错误、20Hz D22 624ticks/512events/32hits等；几何/出发/战斗含隔离夹具，不能视作正式全域通关。最终TS 1405文件零诊断、server tsc通过。
 - 总控补令a75f6425e已合流2d2e6df63，Q2 893f5da24实际4.0 v4-slice 780M WebGPU 720p 2×20s/arm，186draws、6分片、22实体、36289colliders相同；空场等待1720→78ms，总首屏3526→2952ms，60.06FPS/P95 16.8ms、0>25ms，驱动缓存未清、不代表全图/1080p/最终SHA。D4adf808dc将已测桌面startup在普通候选入口默认启用，prewarm=off保留对照/回退，手机与跨域仍明确opt-in；公共Pipeline等17/17，浏览器回归扩为baseline/default-desktop/显式touch，尚未实跑此最新提交。禁止将遮罩提早隐藏作为优化。
 - Q1 f49990a58八个near/far envelope实际git blob逐一审计，近1078/远1059分片选择，各candidateOnly=true、authority=none、scope=indexed-review-only、entryAllowed=false。未直接挂载或改权限；C须交唯一正典V/S闭包及互斥切换预算。陨石坑Q1/C完整闭包仍待，地下、天空、未央、星球/舰船正式授权及实际通关仍未完成。本地共享managed scratch run-2a5b725dd8f74b44b305362536ee3ade inventory FileNotFoundError保护阻塞，不绕过或删除其他窗证据。请Q2用固定最新SHA复测普通入口全图/60s/首转/移动端，C/Q1按闭包交付；正式上线仍由总控审合，不自行切换。剩余40%未达到可审计完工门，状态NOT_READY。未部署、未动正式存档。
+
+## 2026-12-09 继续收尾
+详见《D-12月9日后山与真实联机收尾回执.md》。固定功能候选84a7c748a：后山1079独占装饰分片及60精确URI普通summit懒加载接线、首屏draw-set失败有界重试、近距轮转、真实64连接×60秒两轮及50ms负收益回退、晚索引域清理、普通入口默认协议协商均已提交。公共runtime92/92、联合37/37+8/8、1412文件TS零诊断；全图/100ms端到端/最新浏览器/正式域入口/发布仍HOLD。不得将Q2补丁或隔离CPU路径称全局100倍。
