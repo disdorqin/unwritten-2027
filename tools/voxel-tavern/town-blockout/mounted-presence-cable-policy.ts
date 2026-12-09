@@ -51,6 +51,7 @@ import {addScenery} from './scenery';
 import {addDistrictHousing} from './district-layout';
 import {addStreetscape} from './streetscape';
 import {addForestDensity} from './forest-density';
+import {mascotPatrolKeepClear} from './mascot-patrol-sites';
 import {buildExtensionStreets} from './extension-streets';
 import {extensionStreetClearance} from './town-extension';
 import {buildShankouNodeScenery} from './town-shankou-node-scenery';
@@ -126,7 +127,7 @@ export async function createMountedPresenceCablePolicy(context:Context){
   const bridgeWalk=createA32FrontWalkAuthority([pinewood.group],grid.heightAt,{minEast:220,maxEast:260,minNorth:465,maxNorth:475});
   const bridgeFloors=readWalkGeometry(pinewood.group).floors;
   for(const mount of [mountZa32StreetProps,mountTownFillNorth,mountTownFillEast,mountTownFillB3,mountTownFillB1,mountTownFillB6,mountTownFillB3x,mountTownFillSouthGate,mountTownFillRimeGrove,mountTownFillLakeEast,mountTownFillReedMarsh,mountTownFillPlumSlope,mountTownFillNorthWest])mount(landscape,grid.heightAt);
-  const forest=addForestDensity(landscape,grid,(e,n,r)=>districts.keepClear(e,n,r)||streets.occupied(e,n,r)||pine.keepClear(e,n,r),(e,n,r)=>extensionRoadClearance(e,n,r)||rail.keepClear(e,n,r)||extensionStreetClearance(e,n,r));
+  const forest=addForestDensity(landscape,grid,(e,n,r)=>districts.keepClear(e,n,r)||streets.occupied(e,n,r)||pine.keepClear(e,n,r),(e,n,r)=>extensionRoadClearance(e,n,r)||rail.keepClear(e,n,r)||extensionStreetClearance(e,n,r)||mascotPatrolKeepClear(e,n,r));
   root.add(buildShankouNodeScenery(grid).group);
   const extra=buildExtensionStreets(grid,(e,n,r)=>rail.keepClear(e,n,r)||front.reserveRoad(e,n,r),districts.keepClear);
   root.add(extra.group);

@@ -7,7 +7,7 @@ import { readWalkGeometry } from '../tools/voxel-tavern/town-blockout/landmark-k
 import { buildMascotPen } from '../tools/voxel-tavern/town-blockout/landmark-mascot-pen.ts';
 import { buildTavernLandmark } from '../tools/voxel-tavern/town-blockout/landmark-tavern.ts';
 import {
-  mascotDayPatrolLegs, mascotPatrolSites, mascotPenBounds, mascotWhiteoutReturnPaths, mascotWishTreeNapPath,
+  mascotDayPatrolLegs, mascotPatrolSites, mascotPatrolKeepClear, mascotPenBounds, mascotWhiteoutReturnPaths, mascotWishTreeNapPath,
   type MascotPatrolPoint,
 } from '../tools/voxel-tavern/town-blockout/mascot-patrol-sites.ts';
 import { addScenery } from '../tools/voxel-tavern/town-blockout/scenery.ts';
@@ -53,7 +53,8 @@ test('the pen is open from spawn and the full daytime and early-return walks hav
   }
   const forest = addForestDensity(world, grid,
     (x, n, r) => houses.keepClear(x, n, r) || streets.occupied(x, n, r) || pine.keepClear(x, n, r),
-    (x, n, r) => extensionRoadClearance(x, n, r) || rail.keepClear(x, n, r) || extensionStreetClearance(x, n, r));
+    (x, n, r) => extensionRoadClearance(x, n, r) || rail.keepClear(x, n, r) || extensionStreetClearance(x, n, r)
+      || mascotPatrolKeepClear(x, n, r));
   assert.ok(houses.housePortals.some(({ id }) => id === 'old-town:117:202'));
   tavern.position.set(plot.origin[0], plot.origin[2], -plot.origin[1]);
   tavern.userData.colliders.push(...buildTavernWarmShed(plot, grid.heightAt).colliders);
@@ -63,11 +64,19 @@ test('the pen is open from spawn and the full daytime and early-return walks hav
   const contained = ({ min, max }: typeof boxes[number], x: number, n: number, feet: number) =>
     feet + .025 < max[1] && feet + 1.775 > min[1] &&
     Math.hypot(Math.max(min[0] - x, x - max[0], 0), Math.max(min[2] + n, -n - max[2], 0)) < .27;
+  function why(x: number, n: number) {
+    const feet = grid.heightAt(x, n), out: string[] = [];
+    if (!canEnter(x, n)) out.push('enter');
+    if (water.at(x, n)) out.push('water');
+    if (rail.keepClear(x, n, .27)) out.push('rail');
+    if (scenery.plazaCoverBlocks(x, n, .27)) out.push('plaza');
+    for (const [name, part] of [['scenery', scenery], ['houses', houses], ['streets', streets], ['forest', forest]] as const)
+      if (part.blocked(x, n)) out.push(name);
+    if (boxes.some(box => contained(box, x, n, feet))) out.push('box');
+    return out.join(',') || 'clear';
+  }
   function clear(x: number, n: number) {
-    const feet = grid.heightAt(x, n);
-    return canEnter(x, n) && !water.at(x, n) && !rail.keepClear(x, n, .27) &&
-      !scenery.plazaCoverBlocks(x, n, .27) && [scenery, houses, streets, forest].every(part => !part.blocked(x, n)) &&
-      boxes.every(box => !contained(box, x, n, feet));
+    return why(x, n) === 'clear';
   }
   function walk(points: readonly MascotPatrolPoint[]) {
     let priorHeight = grid.heightAt(...points[0]);
@@ -79,8 +88,10 @@ test('the pen is open from spawn and the full daytime and early-return walks hav
         const x = x0 + (x1 - x0) * ratio, n = n0 + (n1 - n0) * ratio;
         const height = grid.heightAt(x, n);
         const margin = .3;
-        assert.ok(clear(x, n) && clear(x - margin, n) && clear(x + margin, n) &&
-          clear(x, n - margin) && clear(x, n + margin), `blocked at E${x.toFixed(2)} N${n.toFixed(2)}`);
+        const rings = [[0, 0], [-margin, 0], [margin, 0], [0, -margin], [0, margin]] as const;
+        assert.ok(rings.every(([dx, dn]) => clear(x + dx, n + dn)),
+          `blocked at E${x.toFixed(2)} N${n.toFixed(2)} [` +
+          rings.map(([dx, dn]) => `${dx},${dn}:${why(x + dx, n + dn)}`).join(' ') + ']');
         assert.ok(Number.isFinite(height) && Math.abs(height - priorHeight) <= .43, `unsupported at E${x} N${n}`);
         priorHeight = height;
       }
