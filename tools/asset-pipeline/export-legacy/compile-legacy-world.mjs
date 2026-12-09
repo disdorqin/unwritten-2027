@@ -1,7 +1,7 @@
 /* Deterministic candidate registry compiler. Shared immutable definitions are
  * indexed once; chunks retain their legacy inline view for old readers. */
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync, realpathSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { validateChunk } from '../../../src/shared/world-v4/validate.ts';
@@ -18,7 +18,9 @@ function confinedFile(root, relative, label) {
   }
   const path = resolve(root, relative);
   if (!path.startsWith(resolve(root) + sep) || !existsSync(path)) throw new Error(`${label}: missing/outside resource ${relative}`);
-  return path;
+  const canonicalRoot=realpathSync(root),canonicalFile=realpathSync(path);
+  if(!canonicalFile.startsWith(canonicalRoot+sep))throw new Error(`${label}: resource escapes canonical root ${relative}`);
+  return canonicalFile;
 }
 
 function resourceFile(uri, kind, options, label) {
@@ -37,6 +39,28 @@ export function buildCompiledRegistry(chunksIn, options) {
   const sharedAssets = {};
   const sharedAssetDigests = {};
   const directDigests = new Map();
+  // Optional receipt of already reviewed direct V/S bytes. The historical
+  // compiler still supports capture/review generation without pins. A final
+  // selection may not silently re-pin modified donor bytes.
+  const reviewed=options.reviewedResourcePins;
+  const usedPins=new Set();
+  const files=new Map();
+  if(reviewed&&(!options.includeCollisionIntegrity||!(reviewed instanceof Map)))throw Error('reviewed compilation requires exact collision integrity and a pin map');
+  function resourceDigest(uri,kind,label){
+    const path=resourceFile(uri,kind,options,label);
+    let result=files.get(path);
+    if(!result){
+      const bytes=readFileSync(path);
+      result={bytes:bytes.byteLength,sha256:createHash('sha256').update(bytes).digest('hex')};
+      files.set(path,result);
+    }
+    if(reviewed){
+      const pin=reviewed.get(uri);
+      if(!pin||pin.kind!==(kind==='sidecar'?'S':'V')||pin.sha256!==result.sha256||pin.bytes!==result.bytes)throw Error('reviewed resource pin mismatch '+label+' '+uri);
+      usedPins.add(uri);
+    }
+    return result;
+  }
 
   for (const raw of chunksIn) {
     const report = validateChunk(raw);
@@ -47,16 +71,17 @@ export function buildCompiledRegistry(chunksIn, options) {
       const resourceHashes = {};
       let collision = asset.collision;
       const compiledLods = asset.visual.lods.map((lod) => {
-        const path = resourceFile(lod.uri, 'visual', options, `${raw.chunkId}/${asset.assetId} LOD${lod.level}`);
-        const bytes = readFileSync(path);
-        resourceHashes[`lod:${lod.level}`] = createHash('sha256').update(bytes).digest('hex');
-        return { ...lod, byteLength: bytes.byteLength, sha256: resourceHashes[`lod:${lod.level}`] };
+        const pin=resourceDigest(lod.uri,'visual',`${raw.chunkId}/${asset.assetId} LOD${lod.level}`);
+        resourceHashes[`lod:${lod.level}`]=pin.sha256;
+        return {...lod,byteLength:pin.bytes,sha256:pin.sha256};
       });
       if (!asset.collision.uri.startsWith('unresolved://')) {
-        const path = resourceFile(asset.collision.uri, 'sidecar', options, `${raw.chunkId}/${asset.assetId} collision`);
-        const bytes = readFileSync(path);
-        resourceHashes.collision = createHash('sha256').update(bytes).digest('hex');
-        if (options.includeCollisionIntegrity) collision = { ...asset.collision, sha256: resourceHashes.collision, byteLength: bytes.byteLength };
+        const pin=resourceDigest(asset.collision.uri,'sidecar',`${raw.chunkId}/${asset.assetId} collision`);
+        resourceHashes.collision=pin.sha256;
+        if(options.includeCollisionIntegrity)collision={...asset.collision,sha256:pin.sha256,byteLength:pin.bytes};
+      }else if(reviewed){
+        // No automatic conversion of unresolved objects into decorative assets.
+        throw Error('reviewed resource selection has unresolved S '+asset.assetId);
       }
       const dependencies = [...asset.dependencies].sort();
       if (dependencies.some((dep) => typeof dep !== 'string' || !dep.trim())
@@ -115,6 +140,7 @@ export function buildCompiledRegistry(chunksIn, options) {
   }
   for (const assetId of Object.keys(sharedAssets).sort()) digestWithDependencies(assetId);
 
+  if(reviewed)for(const uri of reviewed.keys())if(!usedPins.has(uri))throw Error('unreferenced reviewed resource '+uri);
   const canonicalSharedAssets = Object.fromEntries(Object.keys(sharedAssets).sort().map((id) => [id, sharedAssets[id]]));
   const canonicalDigests = Object.fromEntries(Object.keys(sharedAssetDigests).sort().map((id) => [id, sharedAssetDigests[id]]));
   chunks.sort((a, b) => a.chunkId.localeCompare(b.chunkId));
