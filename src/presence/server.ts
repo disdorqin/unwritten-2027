@@ -1800,8 +1800,17 @@ export async function createPresenceServer(options: Options = {}) {
         const rollbackPrepared = async () => {
           try { await decision.rollback?.(); } catch { /* source remains authoritative even if cleanup fails */ }
         };
+        // Preparation can yield while a protected underground journey is
+        // acquired without changing the accepted pedestrian record. Recheck
+        // the original owner's current transfer permission before committing.
+        let undergroundStillAllows=true;
+        if(underground&&options.undergroundRuntime){
+          try{const c=undergroundContext(peer);undergroundStillAllows=!!c&&options.undergroundRuntime.allowsTransfer(c,targetDomain);}
+          catch{undergroundStillAllows=false;}
+        }
         if (peers.get(peer.id)!==peer || peer.worldDomain !== sourceDomain || peer.worldRevision !== sourceRevision ||
-            peer.record !== accepted || cableRideStore.get(String(peer.id))||!flightAllowsTransfer(peer,targetDomain)) {
+            peer.record !== accepted || peer.guestAir || pendingPresentation(peer) || !undergroundStillAllows ||
+            cableRideStore.get(String(peer.id))||!flightAllowsTransfer(peer,targetDomain)) {
           await rollbackPrepared();
           return { type: 'world-domain-transfer-result', requestId, kind: 'rejected', reason: 'conflict' };
         }
