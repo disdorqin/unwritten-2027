@@ -102,7 +102,7 @@ test('mobile presents one contextual action and the real hold progress without d
   }finally{await context.close()}
 });
 
-test('real touch sends forward on a push up, uses right drag without drift, and releases both fingers', async ({browser})=>{
+test('real touch moves forward, looks without drift, and discards the old fingers on blur', async ({browser})=>{
   const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
   try {
     const page=await context.newPage();
@@ -111,6 +111,9 @@ test('real touch sends forward on a push up, uses right drag without drift, and 
     const bundled=await build({stdin:{contents:`
       import {InputBridge} from './src/client/engine/player/input';
       const input=new InputBridge({canvas:document.getElementById('app-canvas'),stickFeedback:document.getElementById('touch-stick-feedback')});
+      const resume=()=>input.resumeFromUserGesture();
+      document.getElementById('app-canvas').addEventListener('pointerdown',resume,true);
+      window.resumeTownInput=resume;
       window.readTownInput=()=>{input.update();return input.state};
     `,resolveDir:process.cwd(),loader:'js'},bundle:true,write:false,platform:'browser'});
     await page.addScriptTag({content:bundled.outputFiles[0]!.text});
@@ -130,10 +133,88 @@ test('real touch sends forward on a push up, uses right drag without drift, and 
     expect(moved.leftStick[1]).toBeGreaterThan(.4);
     expect(moved.mouse[0],JSON.stringify(await page.evaluate(()=>(window as any).uxTrace))).toBeGreaterThan(20);
     expect((await read()).mouse[0]).toBe(0);
+    await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
+    expect((await read()).active).toBe(false);
+    // A fresh HUD press may resume while the old canvas thumbs have not lifted.
+    await page.evaluate(()=>(window as any).resumeTownInput());
+    await touch('touchMove',[{...up,y:560},{...r,x:335}]);
+    await page.waitForFunction(()=>(window as any).uxTrace.some((row:any[])=>row[0]==='pointermove'&&row[2]===335));
+    const afterBlur=await read();
+    expect(Math.hypot(...afterBlur.leftStick)).toBe(0);
+    expect(afterBlur.mouse).toEqual([0,0]);
+    await touch('touchEnd',[]);
+    // A first fresh thumb must work on the same press that resumes the canvas.
+    await page.evaluate(()=>window.dispatchEvent(new Event('blur')));
+    await touch('touchStart',[{...l,id:3}]);
+    await touch('touchMove',[{...up,id:3,y:550}]);
+    await page.waitForFunction(()=>(window as any).readTownInput().leftStick[1]>.4);
+    expect((await read()).leftStick[1]).toBeGreaterThan(.4);
     await touch('touchEnd',[]);
     await expect(page.locator('#touch-stick-feedback')).toBeHidden();
     const released=await read();
     expect(Math.hypot(...released.leftStick)).toBe(0);
     expect(released.active).toBe(true);
   }finally{await context.close()}
+});
+
+test('rotating a notched viewport keeps fullscreen, jump, actions and flight buttons inside the safe area',async({browser})=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+  try {
+    const page=await context.newPage();
+    await page.setContent(haveNoGameCode(await readFile('v4-slice.html','utf8')));
+    await page.evaluate(()=>{
+      document.getElementById('legacy-pilot-controls')!.hidden=false;
+      document.getElementById('scene-interact')!.hidden=false;
+      document.getElementById('scene-interact')!.textContent='交互';
+    });
+    const cdp=await context.newCDPSession(page);
+    for(const [width,height,left,right,top,bottom] of [[390,844,0,0,47,34],[844,390,47,47,0,21],[390,844,0,0,47,34]]){
+      await page.setViewportSize({width,height});
+      await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{left,right,top,bottom}});
+      for(const selector of ['#game-fullscreen','#touch-jump','#scene-interact','#legacy-pilot-controls button:visible']){
+        for(const el of await page.locator(selector).all()){
+          const box=(await el.boundingBox())!;
+          expect(box.x,selector).toBeGreaterThanOrEqual(left);
+          expect(box.x+box.width,selector).toBeLessThanOrEqual(width-right);
+          expect(box.y,selector).toBeGreaterThanOrEqual(top);
+          expect(box.y+box.height,selector).toBeLessThanOrEqual(height-bottom);
+          expect(box.height,selector).toBeGreaterThanOrEqual(44);
+          expect(await el.evaluate(e=>{
+            const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+          }),selector).toBe(true);
+        }
+      }
+    }
+  }finally{await context.close()}
+});
+
+test('idle pilot HUD creates no DOM mutations across 600 frames and still follows each lease change',async({page})=>{
+  await page.setContent(haveNoGameCode(await readFile('v4-slice.html','utf8')));
+  const source=await readFile('src/client/engine/player/scene-interaction-hud.ts','utf8');
+  await page.addScriptTag({type:'module',content:ts.transpileModule(source+
+    "\nwindow.makePilotHud=createPilotHud;",{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText});
+  const r=await page.evaluate(()=>{
+    const panel=document.getElementById('legacy-pilot-controls')!;
+    const buttons=[...panel.querySelectorAll<HTMLButtonElement>('button')];
+    const watch=new MutationObserver(()=>{});
+    watch.observe(panel,{attributes:true,attributeFilter:['hidden'],subtree:true});
+    // Exact prior paint, with no pilot (the normal walking state).
+    const old=()=>{panel.hidden=true;for(const btn of panel.querySelectorAll<HTMLButtonElement>('button[data-throttle]'))btn.hidden=true;};
+    old();watch.takeRecords();
+    for(let i=0;i<600;i++)old();
+    const before=watch.takeRecords().length;
+    const paint=(window as any).makePilotHud(panel);paint(undefined);watch.takeRecords();
+    for(let i=0;i<600;i++)paint(undefined);
+    const after=watch.takeRecords().length;
+    const states=[];
+    for(const mode of ['flight','sky-wing',undefined,'flight']){
+      paint(mode);
+      states.push([panel.hidden,...buttons.map(b=>b.hidden)]);
+    }
+    watch.disconnect();
+    return {before,after,states};
+  });
+  console.log('MOBILE_PILOT_HUD_IDLE',r.before,r.after);
+  expect(r.before).toBeGreaterThan(0);expect(r.after).toBe(0);
+  expect(r.states).toEqual([[false,false,false,false],[false,true,true,true],[true,true,true,true],[false,false,false,false]]);
 });

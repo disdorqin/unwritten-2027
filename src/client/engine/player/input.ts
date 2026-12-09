@@ -118,7 +118,8 @@ export class InputBridge {
     this.state.active = false;
     if (this.stickFeedback) this.stickFeedback.hidden = true;
     this.touch.leftJoystick.up();
-    this.touch.read();
+    // Dropping the axes alone leaves both live pointer IDs in DualGestureSource.
+    this.touch.detach();
     this.state.mouse = [0, 0];
     this.state.leftStick = [0, 0];
     this.state.rightStick = [0, 0];
@@ -131,8 +132,9 @@ export class InputBridge {
 
   /** Re-enable only through an explicit user gesture and with no visible panel. */
   resumeFromUserGesture(): void {
-    if (this.disposed) return;
+    if (this.disposed || this.state.active || document.hidden) return;
     if (this.panels.some((p) => p.offsetParent !== null)) return;
+    this.touch.attach(this.canvas);
     this.state.active = true;
   }
 

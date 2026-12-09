@@ -26,3 +26,18 @@ export function createSceneInteractionHud(
     }
   };
 }
+
+/** Paint the existing pilot lease; static buttons do not need rediscovery every frame. */
+export function createPilotHud(panel: HTMLElement | null) {
+  const buttons = panel?.querySelectorAll<HTMLButtonElement>('button[data-throttle]');
+  type Mode = 'flight' | 'sky-wing' | undefined;
+  let last: Mode | null = null;
+  return (mode: Mode) => {
+    if (!panel || !buttons || mode === last) return;
+    last = mode;
+    if (panel.hidden !== !mode) panel.hidden = !mode;
+    for (const button of buttons) {
+      if (button.hidden !== (mode !== 'flight')) button.hidden = mode !== 'flight';
+    }
+  };
+}

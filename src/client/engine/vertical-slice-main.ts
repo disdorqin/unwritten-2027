@@ -24,7 +24,7 @@ import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision,
 import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-terrain';
 import { ContainerRegistry } from './assets/registry';
 import { InputBridge } from './player/input';
-import { createSceneInteractionHud } from './player/scene-interaction-hud';
+import { createPilotHud, createSceneInteractionHud } from './player/scene-interaction-hud';
 import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-device-admission';
 import { createLegacyPilotInput } from './player/legacy-pilot-input';
 import { spaceMissionHud } from './player/space-mission-input';
@@ -396,8 +396,9 @@ async function main(): Promise<void> {
     // Blur/Esc releases input; an explicit user gesture on the canvas resumes
     // it (never auto: the player must click/tap back in).
     const resumeInput = () => {if(!coverActive)input.resumeFromUserGesture();};
-    canvas.addEventListener('pointerdown', resumeInput);
-    host.deferCleanup(() => canvas.removeEventListener('pointerdown', resumeInput));
+    // Capture before PlayCanvas' pointerdown so the first new thumb works immediately.
+    canvas.addEventListener('pointerdown', resumeInput, true);
+    host.deferCleanup(() => canvas.removeEventListener('pointerdown', resumeInput, true));
     const resumeFromKey = (e: KeyboardEvent) => {
       if (!coverActive && !e.repeat && !e.altKey && !e.ctrlKey && !e.metaKey && ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyE'].includes(e.code)
         && (e.target === canvas || e.target === document.body)) input.resumeFromUserGesture();
@@ -696,10 +697,11 @@ async function main(): Promise<void> {
     // The original protected transport owner overrides ordinary walk input.
     // Keep the accepted source support mounted; flight positions only guide P.
     // The existing server continues to validate every original control intent.
-    const pilotHostReady=()=>!coverActive&&!recoveringAuthority&&!deviceWasLost&&!document.hidden&&
+    const pilotHostOwner=()=>!coverActive&&!recoveringAuthority&&!deviceWasLost&&!document.hidden&&
       !pendingTransferDomain&&!state.domainWorksets.pending&&worldGroundReady&&
-      admittedDomains.has(presence.currentDomain)&&presence.legacyTransportControlOwner!==undefined;
-    const pilotControlsAllowed=()=>pilotHostReady()&&input.state.active;
+      admittedDomains.has(presence.currentDomain)?presence.legacyTransportControlOwner:undefined;
+    const paintPilot=createPilotHud(pilotPanel);
+    const pilotControlsAllowed=()=>input.state.active&&pilotHostOwner()!==undefined;
     const pilotInput=createLegacyPilotInput({owner:()=>presence.legacyTransportControlOwner,
       allowed:pilotControlsAllowed,send:i=>presence.controlLegacyTransport(i),release:()=>presence.releaseLegacyTransport()});
     const onPilotKeyDown=(e:KeyboardEvent)=>{
@@ -714,8 +716,8 @@ async function main(): Promise<void> {
       if(!coverActive&&e.isTrusted&&presence.legacyTransportControlOwner){input.resumeFromUserGesture();pilotInput.arm();}
     };
     const onThrottle=(e:MouseEvent)=>{
-      if(coverActive||!e.isTrusted||!(e.target instanceof HTMLButtonElement)||!presence.legacyTransportControlOwner)return;
-      const mode=e.target.dataset.throttle;
+      if(coverActive||!e.isTrusted||!(e.target instanceof Element)||!presence.legacyTransportControlOwner)return;
+      const mode=e.target.closest<HTMLButtonElement>('button[data-throttle]')?.dataset.throttle;
       if(mode!=='off'&&mode!=='cruise'&&mode!=='full')return;
       input.resumeFromUserGesture();pilotInput.throttle(mode);
     };
@@ -1235,13 +1237,8 @@ async function main(): Promise<void> {
         previousTransportLocked = transportLocked;
       }
       const activePilot=pilotInput.sync();
-      if(pilotPanel){
-        // A released input lease must not hide the explicit gesture control.
-        // The panel is still unavailable without a fresh accepted pilot.
-        pilotPanel.hidden=!pilotHostReady();
-        for(const button of pilotPanel.querySelectorAll<HTMLButtonElement>('button[data-throttle]'))
-          button.hidden=presence.legacyTransportControlOwner?.kind!=='flight';
-      }
+      // HUD follows live authority, not the input-armed flag, so a released pilot can tap back in.
+      paintPilot(pilotHostOwner()?.kind);
       if(activePilot)pilotInput.update(input.state.leftStick[0]??0,input.state.leftStick[1]??0);
       // A mission snapshot can lock locomotion without a mounted combat scene.
       // Never enable blind pilot input on the old ground/diagnostic camera.

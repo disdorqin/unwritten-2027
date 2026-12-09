@@ -8,6 +8,7 @@ import {createHash} from 'node:crypto';
 import {decodeGlb} from '../../tools/asset-pipeline/import-source/sky-space-core/extract-original-sky-core.mjs';
 import {buildCompiledRegistry} from '../../tools/asset-pipeline/export-legacy/compile-legacy-world.mjs';
 import {createDP02ClosedPreparation} from './d-p02-closed-preparation.mjs';
+import {exactPinnedJson} from './c-p01-pinned-json.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const base='assets-source/world-v4/space/d-p02-aperture-runtime-v1/';
 const prefix='/d-p02-exact-source/';
@@ -68,7 +69,10 @@ export function createDP02ExactMeshPreparation(root,scratchRoot){
  const omitted=new Set(historical.missingPlacements);
  for(const row of reviewed.rows){
   invariant(row.geometryUri.startsWith('/models/world-v4/space/tls-v1/')&&!row.geometryUri.includes('..'),'D-P02 unsafe geometry');
-  const visual=readPin(root,'public'+row.geometryUri,row.geometrySha256),original=JSON.parse(readPin(root,row.sidecar,row.sidecarSha256)),raw=deriveExactStationSidecar(visual,row,original);
+  const source=frozen.resourceIndex[row.sidecar];
+  invariant(source?.path===row.sidecar&&source.sha256===row.sidecarSha256&&Number.isSafeInteger(source.bytes)&&source.bytes>0,'D-P02 frozen sidecar mismatch');
+  const original=JSON.parse(exactPinnedJson(readFileSync(resolve(root,row.sidecar)),source.sha256,source.bytes));
+  const visual=readPin(root,'public'+row.geometryUri,row.geometrySha256),raw=deriveExactStationSidecar(visual,row,original);
   const b=Buffer.from(JSON.stringify(raw)),hash=sha(b),uri='generated-d-p02/'+row.assetId+'.json';
   sourceBytes.set(uri,b);
   const asset=structuredClone(frozen.assetDefinitions[row.assetId]);
