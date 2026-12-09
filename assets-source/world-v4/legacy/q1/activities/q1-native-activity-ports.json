@@ -24,7 +24,7 @@
   "sources": {
     "viewer": {
       "path": "tools/voxel-tavern/town-blockout/viewer.ts",
-      "blob": "336dd2863be02f6ce7189e27cd9bb76857069a57"
+      "blob": "b873b31ac58538acdadfebdb242018407d29c45c"
     },
     "cable": {
       "path": "tools/voxel-tavern/town-blockout/town-night-b-production-controller.ts",

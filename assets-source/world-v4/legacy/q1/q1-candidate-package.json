@@ -1012,7 +1012,7 @@
   "components": {
     "currentLedger": {
       "path": "assets-source/world-v4/legacy/q1/q1-current-ledger.json",
-      "sha256": "981f913102362b495295eab90913d76da8d700c42a8827a9ad7afccdfb4d8d6d",
+      "sha256": "09cf5de03a0fa552c244b3da854e847f2028dec8f8f64b50c39c44521733e6eb",
       "bytes": 55771,
       "encoding": "utf8-lf"
     },
@@ -1030,8 +1030,8 @@
     },
     "finalRoutes": {
       "path": "assets-source/world-v4/legacy/q1/q1-final-routes.json",
-      "sha256": "6bd1f247165e36d23ca16677482b0d5436694c85f61d85faffd51abbecbbab1a",
-      "bytes": 28820,
+      "sha256": "faa7205f4706206dcbcf42882d845200585baf92e83940e1729dd6acdd3da7dd",
+      "bytes": 28826,
       "encoding": "utf8-lf"
     },
     "northRidgeSourceClosure": {
@@ -1072,7 +1072,7 @@
     },
     "builderAdapters": {
       "path": "assets-source/world-v4/legacy/q1/q1-builder-adapters.json",
-      "sha256": "5dda94f2235cecc8f2248e67100080e5e758372ea7ab708e5a1319e0ef9054e5",
+      "sha256": "c05ac16d730cc2b2ec0d90189ec7c571cf31608efaf42b8ae70f27aa8d89866e",
       "bytes": 30048,
       "encoding": "utf8-lf"
     },
@@ -1108,7 +1108,7 @@
     },
     "activityPorts": {
       "path": "assets-source/world-v4/legacy/q1/activities/q1-native-activity-ports.json",
-      "sha256": "6f425f1e32bf04d55c3fcef841ee9b6fe365a19471f33bb9c35cb516a0908e89",
+      "sha256": "1ff1aab6edc4bfe09a3add14814885d162d7c84481feb7b7ecc80b2ebf18ee36",
       "bytes": 20618,
       "encoding": "utf8-lf"
     },
