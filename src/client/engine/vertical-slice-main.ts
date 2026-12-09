@@ -385,9 +385,12 @@ async function main(): Promise<void> {
       }
     };
     host.deferCleanup(() => syncTerrainLeases(new Set()));
-    for (const domainId of new Set(registry.chunks.map((chunk) => chunk.domainId))) {
-      host.deferCleanup(() => { loader.exitDomain(domainId); });
-    }
+    // Lazy summit/art and explicit preparation domains may not exist in the
+    // startup registry. At teardown release the actual indexed owner set.
+    host.deferCleanup(()=>{
+      mountainAbort.abort();
+      for(const domain of new Set(loader.report().chunks.map(c=>c.domainId)))loader.exitDomain(domain);
+    });
     const onPageHide = () => host.destroy();
     window.addEventListener('pagehide', onPageHide, { once: true });
     host.deferCleanup(() => window.removeEventListener('pagehide', onPageHide));
