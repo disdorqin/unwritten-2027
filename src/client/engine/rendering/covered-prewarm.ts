@@ -95,7 +95,16 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
  const scheduled=new Set<Instance>(plan.groups.flatMap(g=>g.instances));
  let absorbedGroups=0;
  const absorb=(verifyOnly=false):number=>{
-  const fresh=collectSceneDrawInstances(app).filter(i=>!scheduled.has(i));
+  const current=collectSceneDrawInstances(app);
+  // Growth is normal: chunks mount progressively. Shrinking is not — an instance leaving the
+  // draw set during the warm means it was unloaded or replaced, so continuing would warm
+  // objects that no longer exist. Keep rejecting that, exactly as before, but only for
+  // instances this run is responsible for.
+  const live=new Set(current);
+  for(const i of scheduled)if(!live.has(i))throw Error('prewarm draw set changed; retry with current workset');
+  // An instance already covered by an earlier successful warm is not new work. Without this a
+  // mounted-delta run would re-warm every resident instance instead of just the arrival.
+  const fresh=current.filter(i=>!scheduled.has(i)&&!covered.has(i));
   if(fresh.length===0)return 0;
   if(verifyOnly)return fresh.length;
   const delta=planFirstTurnPrewarm(fresh);
@@ -159,18 +168,21 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
   }
   guard();
   // Settling passes: the last mounts can arrive while the final drain runs. Up to three rounds
-  // absorb what appeared and warm it. Anything still uncovered after that is reported rather
-  // than silently claimed, and stays out of the coverage set so the next mount delta picks it up.
+  // absorb what appeared and warm it. This is topping up, not the main warm, so running out of
+  // deadline here stops the top-up and reports the remainder instead of failing the whole warm —
+  // the groups already covered are valid and the rest is picked up as a later mount delta.
+  const liveGuard=()=>!signal.aborted&&owner.covered===covered&&isLoadingCovered()&&!app.graphicsDevice.contextLost&&performance.now()<deadline;
   let uncovered=absorb(true);
-  for(let pass=0;uncovered>0&&pass<3;pass++){
+  for(let pass=0;uncovered>0&&pass<3&&liveGuard();pass++){
    absorb();
-   while(!session.texturesDone||!session.done){
-    guard();absorb();
+   while((!session.texturesDone||!session.done)&&liveGuard()){
+    absorb();
     if(textureSteps.length+steps.length>=maxSteps)break;
     await new Promise<void>(resolve=>{const done=()=>{app.off('frameend',done);resolve()};app.on('frameend',done);app.renderNextFrame=true});
    }
    uncovered=absorb(true);
   }
+  guard();
   const completion=await drainCoveredGpu(app,{signal,isLoadingCovered,timeoutMs:Math.max(1,deadline-performance.now())});
   guard();
   for(const i of plannedInstances(session.plan))covered.add(i);
