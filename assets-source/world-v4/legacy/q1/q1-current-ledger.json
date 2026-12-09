@@ -13,15 +13,15 @@
   "evidence": [
     {
       "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
-      "sha256LF": "0323e3731778c8846002412b4ba7c03cc0cb6452658b3a0229d4271a7fc4ffbe"
+      "sha256LF": "65fbce569d40fd8a085f2755e75b94c42a3f2bb2590a79276470bee209abdef8"
     },
     {
       "path": "assets-source/world-v4/legacy/q1/q1-builder-adapters.json",
-      "sha256LF": "9edf28a63f800eeaac72a671d15c1a24f562e5b246e3af6b0380b196687551de"
+      "sha256LF": "2ba0a40408a4cbf28cebf993fe462a3216aa0daf2363c4022360b740499b3c32"
     },
     {
       "path": "assets-source/world-v4/legacy/q1/q1-ridge-route-capture.json",
-      "sha256LF": "900b6acf23ea6229da72649038ae930b1d653b03bc72a2ea14bf5a25e82c72fe"
+      "sha256LF": "1a9d76adbd6285679c9313f33d1e89466972ab1a1bae1f3198c7eb927b9446c5"
     },
     {
       "path": "assets-source/world-v4/legacy/q1/q1-public-summit-route.json",
@@ -33,7 +33,7 @@
     },
     {
       "path": "assets-source/world-v4/legacy/q1/q1-final-routes.json",
-      "sha256LF": "7091e996b4185b5f34cb5b1433f0fb25a574dbd2037d1910e9d6a709ea57f58f"
+      "sha256LF": "8664b773ad71bd97eb8d7fa91b76c29f19d3bf5fdf0005083c388584baa4641a"
     },
     {
       "path": "assets-source/world-v4/legacy/q1/q1-north-ridge-source-closure.json",
@@ -695,8 +695,8 @@
         "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
         "manifest": {
           "path": "assets-source/world-v4/legacy/front-ridge.chunk.json",
-          "sha256": "0f03305aefaccc2f6e3a2241b50ebc825a13047794c5d0bd3aba7bb0471f8c46",
-          "bytes": 1747,
+          "sha256": "a589cdc4c110f5fc8714c70ee826cda12b86627d09d1bb7f9ab0334f2294c82b",
+          "bytes": 1745,
           "encoding": "utf8-lf"
         }
       },
@@ -744,9 +744,7 @@
         "cable.front.ride"
       ],
       "candidateProviders": [],
-      "unresolvedDeclaredCollision": [
-        "uw.mountain.front-ridge.ridge-proxy.01"
-      ],
+      "unresolvedDeclaredCollision": [],
       "sourceRevisionDrift": []
     },
     {
@@ -893,8 +891,8 @@
         "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
         "manifest": {
           "path": "assets-source/world-v4/legacy/meteor-crater.chunk.json",
-          "sha256": "89ae031ba2a1cbc851003a3472ef427bff650ac48c64b53f5d8c87bc89d9b203",
-          "bytes": 3560,
+          "sha256": "fdacc50978defa57450fb123730484ed7a0589d502d4cbf6595df6160c2ff78c",
+          "bytes": 3559,
           "encoding": "utf8-lf"
         }
       },
@@ -943,7 +941,6 @@
       ],
       "candidateProviders": [],
       "unresolvedDeclaredCollision": [
-        "uw.crater.meteor-crater.floor-worklight.01",
         "uw.crater.meteor-crater.interior-dressing.01"
       ],
       "sourceRevisionDrift": []
@@ -1024,8 +1021,8 @@
         "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
         "manifest": {
           "path": "assets-source/world-v4/legacy/north-ridge.chunk.json",
-          "sha256": "b9426787926e12dc2210d0dc3328ebc7b7605b84bbf7e6cdfb009fe054339eeb",
-          "bytes": 1911,
+          "sha256": "3cddd92c827462494d8bb17fdc9a4683603cbe34e25970d03f713ece451fc6d1",
+          "bytes": 1906,
           "encoding": "utf8-lf"
         }
       },
@@ -1071,9 +1068,7 @@
       ],
       "activityIds": [],
       "candidateProviders": [],
-      "unresolvedDeclaredCollision": [
-        "uw.mountain.north-ridge.middle-station.01"
-      ],
+      "unresolvedDeclaredCollision": [],
       "sourceRevisionDrift": []
     },
     {
@@ -1350,8 +1345,8 @@
         "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
         "manifest": {
           "path": "assets-source/world-v4/legacy/underground-crystal.chunk.json",
-          "sha256": "8d7cdb93b41dfc3a955f2ccd366a5826c9d10ae88b9c53968edbb1d6c0dcab7b",
-          "bytes": 5333,
+          "sha256": "be1d85bdbf6e1e7be03662ad34c01a41726b6087988bc09a6a2c3c5a2a80fa3e",
+          "bytes": 5332,
           "encoding": "utf8-lf"
         }
       },
@@ -1407,8 +1402,7 @@
       ],
       "unresolvedDeclaredCollision": [
         "uw.underground.underground-crystal.crystal-vault.01",
-        "uw.underground.underground-crystal.palace-dressing.01",
-        "uw.underground.underground-crystal.warrior-forge-dressing.01"
+        "uw.underground.underground-crystal.palace-dressing.01"
       ],
       "sourceRevisionDrift": [
         "uw.underground.underground-crystal.warrior-forge-dressing.01"
