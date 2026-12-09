@@ -1190,6 +1190,30 @@
       "bytes": 5313,
       "encoding": "utf8-lf"
     },
+    "tourRailPackage": {
+      "path": "assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json",
+      "sha256": "9aab51d2e0bb05a55507a7ef2f121d29c95f422cad9647e0f521d1e84fc2ac8e",
+      "bytes": 67679,
+      "encoding": "utf8-lf"
+    },
+    "tourRailChunk": {
+      "path": "assets-source/world-v4/legacy/q1/railway/town-rail.chunk.json",
+      "sha256": "b32ab17b2e02e7cb64988e9816dec6abae095ea9829b454c7cd9f5b149aea9bb",
+      "bytes": 1906,
+      "encoding": "utf8-lf"
+    },
+    "tourRailGlb": {
+      "path": "public/models/world-v4/legacy/q1/railway/glb/uw.town.town-rail.town-tour-railway.01.glb",
+      "sha256": "d7230985df55252940b47200159fbb03a98d8bd0ba85aea6a5e14d8d680009c2",
+      "bytes": 796072,
+      "encoding": "binary"
+    },
+    "tourRailCollision": {
+      "path": "public/models/world-v4/legacy/q1/railway/collision/uw.town.town-rail.town-tour-railway.01.collision.json",
+      "sha256": "23bb0d3327ab648556d5116109d7533488fa3a1b30f6373aba86598358e02426",
+      "bytes": 417967,
+      "encoding": "utf8-lf"
+    },
     "rearArtPackage": {
       "path": "assets-source/world-v4/legacy/q1/rear-art/package.json",
       "sha256": "164e6f76f17d376dfff2f896cce30721414b58d8d8c21bbf7fd0fef26a2bbec4",
@@ -1296,6 +1320,8 @@
     }
   },
   "pending": [
+    "Q2 mount/compile the q1 tour-rail asset and explicit floors/colliders, then hand the ride controller back to Q1",
+    "Q1 build the authoritative tour-rail board/disembark controller (route+stops already captured)",
     "Q2 verify the built-in forestSlopeHouseRelocations lot against canonical S and recompile the town scope so runtime assets carry the 53rd house",
     "C compile the explicit q1-crater scope (V/S/obstacles/dynamics) and stream it",
     "D mount q1-crater at the ordinary v4-slice entry and certify crater entry/return plus the six activities",
