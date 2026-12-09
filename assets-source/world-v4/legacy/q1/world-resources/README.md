@@ -36,6 +36,17 @@ The five underground scopes now carry the exact partition and door sources:
   `src/presence/underground-return-transport.ts`, carried by the mine scope.
 - Both source files are pinned in `semanticSources` with LF hashes.
 
+## Landings and ship room streaming
+
+- `landings` — the six original landing rows (`candidate-x01..x06`, present in
+  both near and far scopes) with old entry/return, new landing/return
+  candidate, frame and height difference; `portalAuthority:null` retained.
+- `stationStreaming` — the Weiyang room-streaming candidate: 39 groups with
+  deck, instance count, near budget bytes and `mountAllowed:false`, the four
+  ship route assemblies, the five shared interior GLB URIs (already selected
+  resources) and the original one-hop prewarm rules. Candidate data only: no
+  room admission, route activation or second authority is granted.
+
 The Node module is
 `tools/asset-pipeline/export-legacy/q1/world-resource-selection.mjs`:
 
