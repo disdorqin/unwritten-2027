@@ -253,6 +253,42 @@ export function createPrewarmSession(plan: PrewarmPlan): PrewarmSession {
 }
 
 /**
+ * Append groups that appeared after the plan was made, keeping all finished work.
+ *
+ * A streamed scene mounts chunks while the prewarm runs, so the draw set grows rather than
+ * staying the set captured at entry. Throwing on that — which is what a strict "same scene"
+ * guard does — fails the whole prewarm and warms nothing. Restarting from scratch would throw
+ * away every group already warmed. Appending covers the growth incrementally: the group list
+ * grows, `nextIndex` keeps pointing at the first unfinished group, and new textures go after
+ * the ones already uploaded so `nextTextureIndex` stays valid.
+ */
+export function extendPrewarmSession(session: PrewarmSession, extra: PrewarmPlan): PrewarmStepResult {
+  const knownTextures = new Set(session.plan.textures);
+  const addedTextures = extra.textures.filter(texture => !knownTextures.has(texture));
+  if (extra.groups.length > 0 || addedTextures.length > 0) {
+    session.plan = {
+      groups: [...session.plan.groups, ...extra.groups],
+      totalInstances: session.plan.totalInstances + extra.totalInstances,
+      skipped: [...session.plan.skipped, ...extra.skipped],
+      geometryBytes: session.plan.geometryBytes + extra.geometryBytes,
+      textureBytes: session.plan.textureBytes + extra.textureBytes,
+      textures: [...session.plan.textures, ...addedTextures],
+    };
+    if (addedTextures.length > 0) session.texturesDone = false;
+    if (extra.groups.length > 0) session.done = false;
+  }
+  return {
+    groups: extra.groups.length,
+    instances: extra.totalInstances,
+    geometryBytes: extra.geometryBytes,
+    textureBytes: extra.textureBytes,
+    renderMs: 0,
+    done: session.done,
+    remaining: session.plan.groups.length - session.nextIndex,
+  };
+}
+
+/**
  * Upload the next budgeted slice of textures without drawing anything.
  *
  * `Texture.upload()` calls the device's immediate upload path, so this moves the texture cost

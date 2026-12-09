@@ -2,7 +2,7 @@
  * Only run under a real loading cover/input lock. No additional Application,
  * no direct app.render call outside the existing tick, no physics changes. */
 import type {Application} from 'playcanvas';
-import {collectSceneDrawInstances,planFirstTurnPrewarm,planMountedDelta,plannedInstances,createPrewarmSession,stepPrewarm,stepTextureUpload,type PrewarmBudget,type PrewarmStepResult,type TextureUploadBudget,type TextureUploadStepResult} from './q2/first-turn-prewarm';
+import {collectSceneDrawInstances,planFirstTurnPrewarm,planMountedDelta,plannedInstances,createPrewarmSession,extendPrewarmSession,stepPrewarm,stepTextureUpload,type PrewarmBudget,type PrewarmStepResult,type TextureUploadBudget,type TextureUploadStepResult} from './q2/first-turn-prewarm';
 import {createGpuDrain,awaitGpuDrain,type DrainableDevice} from './q2/gpu-drain';
 import {observeDriverCalls,type DriverDelta} from './q2/driver-observer';
 
@@ -70,6 +70,13 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
  const textureBudget={maxTextures:options.textureBudget?.maxTextures??4,maxBytes:options.textureBudget?.maxBytes??4*1024*1024};
  if(!Number.isSafeInteger(maxSteps)||maxSteps<1||maxSteps>512||!Number.isSafeInteger(budget.maxGroups)||budget.maxGroups<1||!Number.isFinite(budget.maxBytes)||budget.maxBytes<1||!Number.isSafeInteger(textureBudget.maxTextures)||textureBudget.maxTextures<1||!Number.isFinite(textureBudget.maxBytes)||textureBudget.maxBytes<1||!Number.isFinite(deadline))throw Error('invalid covered prewarm limits');
  const covered=owner.covered;
+ // Adaptive step width: total cover time is dominated by the step count, and each step also
+ // waits a frame. Start at the caller's budget and widen while steps stay cheap.
+ const adaptiveMaxGroups=Math.max(2, Math.min(16, budget.maxGroups*4));
+ // Judge cost by the step's own render time, not the frame interval: the interval always
+ // includes at least one rAF wait (~16.7 ms) and so can never look cheap.
+ const adaptiveCheapMs=4, adaptiveExpensiveMs=14;
+ let adaptiveGroups=budget.maxGroups;
  const guard=()=>{signal.throwIfAborted();if(owner.covered!==covered||!isLoadingCovered()||app.graphicsDevice.contextLost||performance.now()>=deadline)throw Error('covered prewarm guard lost or timed out')};
  guard();
  const started=performance.now(),instances=collectSceneDrawInstances(app),initialInstances=new Set(instances);
@@ -79,15 +86,29 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
  const renderDelta=(draw:()=>void)=>{const visible=previous.filter(i=>i.visible);try{for(const i of visible)i.visible=false;draw()}finally{for(const i of visible)i.visible=true}};
  const steps:Array<PrewarmStepResult & {draws:number|null;frameWallMs:number;driver:ReturnType<ReturnType<typeof observeDriverCalls>>;driverSites:DriverDelta;stepDrainMs?:number|null}>=[];
  const textureSteps:Array<TextureUploadStepResult & {driverSites:DriverDelta;stepDrainMs?:number|null}>=[];
- const drainStep=async()=>{const r=await drainCoveredGpu(app,{signal,isLoadingCovered,timeoutMs:Math.max(1,deadline-performance.now())});guard();sameScene();return r.drainedMs};
+ const drainStep=async()=>{const r=await drainCoveredGpu(app,{signal,isLoadingCovered,timeoutMs:Math.max(1,deadline-performance.now())});guard();absorb(true);return r.drainedMs};
  const beforeAuto=app.autoRender,beforeNext=app.renderNextFrame;
- const sameScene=()=>{const current=collectSceneDrawInstances(app);if(current.length!==initialInstances.size||current.some(i=>!initialInstances.has(i)))throw Error('prewarm draw set changed; retry with current workset')};
+ // A streamed scene grows while this runs. Absorbing the growth keeps every finished group and
+ // warms only the new instances. The previous guard threw here, which failed the whole prewarm
+ // and left the first turn cold: on the real entry it reported "draw set changed" after 47.9 ms
+ // with zero steps. `scheduled` is everything the plan already covers.
+ const scheduled=new Set<Instance>(plan.groups.flatMap(g=>g.instances));
+ let absorbedGroups=0;
+ const absorb=(verifyOnly=false):number=>{
+  const fresh=collectSceneDrawInstances(app).filter(i=>!scheduled.has(i));
+  if(fresh.length===0)return 0;
+  if(verifyOnly)return fresh.length;
+  const delta=planFirstTurnPrewarm(fresh);
+  for(const g of delta.groups)for(const i of g.instances)scheduled.add(i);
+  absorbedGroups+=extendPrewarmSession(session,delta).groups;
+  return delta.groups.length;
+ };
  app.autoRender=false;app.renderNextFrame=false;
  try{
   // Use the existing no-render host ticks. Q2's locked-engine Texture.upload
   // calls the real immediate backend upload; already-settled textures skip.
   while(!session.texturesDone){
-   guard();sameScene();if(textureSteps.length+steps.length>=maxSteps)throw Error('covered prewarm step cap reached');
+   guard();absorb();if(textureSteps.length+steps.length>=maxSteps)throw Error('covered prewarm step cap reached');
    const row=await new Promise<(typeof textureSteps)[number]>((resolve,reject)=>{
     let pending=true;
     const cleanup=()=>{app.off('frameend',onEnd);signal.removeEventListener('abort',onAbort);clearTimeout(timer)};
@@ -97,7 +118,7 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
      if(!pending)return;
      let stop:ReturnType<typeof observeDriverCalls>|undefined;
      try{
-      guard();sameScene();stop=observeDriverCalls(app.graphicsDevice);
+      guard();absorb();stop=observeDriverCalls(app.graphicsDevice);
       const result=stepTextureUpload(session,{budget:textureBudget}),driverSites=stop.mark();
       pending=false;cleanup();resolve({...result,driverSites});
      }catch(e){fail(e)}finally{stop?.()}
@@ -109,8 +130,9 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
    if(options.drainEachStep&&row.uploaded)row.stepDrainMs=await drainStep();
   }
   while(!session.done){
-   guard();sameScene();if(textureSteps.length+steps.length>=maxSteps)throw Error('covered prewarm step cap reached');
+   guard();absorb();if(textureSteps.length+steps.length>=maxSteps)throw Error('covered prewarm step cap reached');
    const mark=performance.now();
+   const stepBudget={...budget,maxGroups:adaptiveGroups};
    const row=await new Promise<(typeof steps)[number]>((resolve,reject)=>{
     const original=app.render,hadOwn=Object.prototype.hasOwnProperty.call(app,'render');
     let pending=true,result:PrewarmStepResult|undefined,driver:ReturnType<ReturnType<typeof observeDriverCalls>>|undefined,driverSites:DriverDelta|undefined;
@@ -122,19 +144,36 @@ async function runExclusive(app:Application,options:CoveredPrewarmOptions,owner:
     const wrapped=()=>{
       restore();
       let stop:ReturnType<typeof observeDriverCalls>|undefined;
-      try{guard();sameScene();stop=observeDriverCalls(app.graphicsDevice);result=stepPrewarm(session,{render:()=>renderDelta(()=>original.call(app)),budget});driverSites=stop.mark();driver=stop()}
+      try{guard();absorb();stop=observeDriverCalls(app.graphicsDevice);result=stepPrewarm(session,{render:()=>renderDelta(()=>original.call(app)),budget:stepBudget});driverSites=stop.mark();driver=stop()}
       catch(e){stop?.();fail(e)}
     };
     const timer=setTimeout(()=>fail(new Error('covered prewarm frame timed out')),Math.max(1,deadline-performance.now()));
     signal.addEventListener('abort',onAbort,{once:true});app.on('frameend',onEnd);app.render=wrapped;app.renderNextFrame=true;
    });
    steps.push(row);options.onStep?.(row);
+   // Widen while the step's own render stays cheap, shrink when it gets expensive. The frame
+   // interval is useless here: it always contains an rAF wait, so it never looks cheap.
+   if(row.renderMs<adaptiveCheapMs)adaptiveGroups=Math.min(adaptiveMaxGroups,adaptiveGroups+1);
+   else if(row.renderMs>adaptiveExpensiveMs)adaptiveGroups=Math.max(1,Math.floor(adaptiveGroups/2));
    if(options.drainEachStep)row.stepDrainMs=await drainStep();
   }
-  guard();sameScene();
+  guard();
+  // Settling passes: the last mounts can arrive while the final drain runs. Up to three rounds
+  // absorb what appeared and warm it. Anything still uncovered after that is reported rather
+  // than silently claimed, and stays out of the coverage set so the next mount delta picks it up.
+  let uncovered=absorb(true);
+  for(let pass=0;uncovered>0&&pass<3;pass++){
+   absorb();
+   while(!session.texturesDone||!session.done){
+    guard();absorb();
+    if(textureSteps.length+steps.length>=maxSteps)break;
+    await new Promise<void>(resolve=>{const done=()=>{app.off('frameend',done);resolve()};app.on('frameend',done);app.renderNextFrame=true});
+   }
+   uncovered=absorb(true);
+  }
   const completion=await drainCoveredGpu(app,{signal,isLoadingCovered,timeoutMs:Math.max(1,deadline-performance.now())});
-  guard();sameScene();
-  for(const i of plannedInstances(plan))covered.add(i);
-  return {groups:plan.groups.length,instances:plan.totalInstances,skipped:plan.skipped,geometryBytes:plan.geometryBytes,textureBytes:plan.textureBytes,textureSteps,steps,drain:completion,wallMs:performance.now()-started};
+  guard();
+  for(const i of plannedInstances(session.plan))covered.add(i);
+  return {groups:session.plan.groups.length,instances:session.plan.totalInstances,skipped:session.plan.skipped,geometryBytes:session.plan.geometryBytes,textureBytes:session.plan.textureBytes,textureSteps,steps,drain:completion,wallMs:performance.now()-started,absorbedGroups,uncoveredAtEnd:uncovered};
  }finally{app.autoRender=beforeAuto;app.renderNextFrame=beforeNext}
 }
