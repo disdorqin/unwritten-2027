@@ -24,7 +24,7 @@
       },
       "caller": {
         "path": "tools/voxel-tavern/town-blockout/underground-domain-host.ts",
-        "sha256LF": "778e8fd9b8e73ea57fc41c3d707107fbf7221800f36c988628714b3e1ce4b328",
+        "sha256LF": "120937ca56eabf6c1ed57be97e5b87de5ad354708cab610e89b0368c93180ca7",
         "line": 467,
         "needle": "createGoalACaveDetailHost("
       },

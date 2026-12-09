@@ -102,7 +102,9 @@ export function buildZa36CraterEjecta(road: CraterGround,
     if (trail.some(point => Math.hypot(east - point.east, north - point.north) < radius + 3.2)) return;
     if (placements.some(piece => Math.hypot(east - piece.east, north - piece.north) <
       (radius + piece.footprint) * (kind === 'char' || piece.kind === 'char' ? .3 : .79))) return;
-    if (reserved.some(piece => Math.hypot(east - piece.east, north - piece.north) < radius + piece.radius)) return;
+    // Flat scorch decals may sit under a post or the old wall line; only
+    // standing boulders are rejected by the reserved keep-outs.
+    if (kind !== 'char' && reserved.some(piece => Math.hypot(east - piece.east, north - piece.north) < radius + piece.radius)) return;
     const piece = new Object3D();
     piece.position.set(east, ground + (kind === 'char' ? .04 : height * .44), -north);
     piece.rotation.set(kind === 'char' ? 0 : .08, angle, kind === 'char' ? 0 : -.12);

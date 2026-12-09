@@ -36,7 +36,7 @@
     },
     "host": {
       "path": "tools/voxel-tavern/town-blockout/underground-domain-host.ts",
-      "blob": "86e9c4ccdf3eabdeea391150d0ed4e379c37aae9"
+      "blob": "44cddf60ec543ae55075c7028baa9fcca0a078ba"
     },
     "elevator": {
       "path": "tools/voxel-tavern/town-blockout/goal-b-weiyang-elevator-authority.ts",

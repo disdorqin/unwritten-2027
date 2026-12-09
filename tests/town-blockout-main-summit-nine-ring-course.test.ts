@@ -26,7 +26,7 @@ test('ZD-08: 9 full-air gates then one genuine, accepted landing in the same F-1
   const progress = createSummitGlideRingScore(rings);
   const ending = createSummitGlideTargetRun('accepted-flight', target, groundAt);
   let previous = flight.snapshot()!;
-  let last;
+  let last, landing;
   for (let i = 0; i < 36_000; i++) {
     const next = flight.advance(1 / 60)!;
     if (next.usesBothHands) {
@@ -34,7 +34,8 @@ test('ZD-08: 9 full-air gates then one genuine, accepted landing in the same F-1
         { east: next.east, north: next.north, height: next.height + summitGlideRingBodyLift }, true);
     } else {
       assert.equal(next.phase, 'landed');
-      last = ending.settle({ ...next, flightId: 'accepted-flight', accepted: true });
+      landing = { ...next, flightId: 'accepted-flight', accepted: true };
+      last = ending.settle(landing);
       break;
     }
     previous = next;
@@ -47,8 +48,14 @@ test('ZD-08: 9 full-air gates then one genuine, accepted landing in the same F-1
   assert.equal(last?.grade, 'bullseye');
   assert.equal(last?.horizontalMetres, 0);
   assert.equal(last?.touchdown, 'soft');
-  assert.deepEqual(ending.settle({ ...previous, flightId: 'accepted-flight', accepted: false, phase: 'glide', touchdown: null }), last,
-    'A replay may only return the first genuine settlement');
+  // A non-accepted, non-landed receipt cannot read the cached settlement; a
+  // genuine retry of the same flight is the only replay that returns it.
+  assert.equal(ending.settle({ ...previous, flightId: 'accepted-flight', accepted: false, phase: 'glide', touchdown: null }), undefined,
+    'a rejected replay must not read the settlement');
+  assert.equal(ending.settle({ ...landing!, flightId: 'other-flight' }), undefined,
+    'another flight id cannot read someone else\'s settlement');
+  assert.deepEqual(ending.settle(landing!), last,
+    'a genuine retry returns the first settlement');
 });
 
 test('ZD-08: daily source changes the surveyed art without mutating neutral reference or F-1 physics', context => {

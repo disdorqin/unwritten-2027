@@ -3,7 +3,7 @@
   "generatedBy": "tools/asset-pipeline/export-legacy/q1/q1-activity-bindings.mjs",
   "line": "Q1",
   "task": "Q1-06",
-  "frozenAt": "2026-12-05T10:13:11.149Z",
+  "frozenAt": "2026-12-09T11:20:37.313Z",
   "adapter": "b-activity-port-map",
   "aFixedSHA": "54889ab30390d96bbffe83863d5be694feebf302",
   "honestyNote": "Prepared mapping only. Actual wiring requires control-room authorisation to merge A SHA into B candidate branch. No activity is claimed playable in 4.0 here.",

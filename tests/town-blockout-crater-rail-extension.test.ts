@@ -49,9 +49,16 @@ test('rail extension: the divergence meets the loop where the loop is at grade',
 });
 
 test('rail extension: profile hugs the ground and curves stay traversable', () => {
-  for (const s of ext.samples) {
+  // A-R04 deliberately raises two low-valley bridges (bounded 0.12 repair,
+  // up to 4.2 m fill). Everywhere else keeps the original 0.4–2.6 m hug band.
+  const repaired = new Set([
+    ...(ext.valleyRepair?.changed ?? []),
+    ...(ext.eastValleyRepair?.changed ?? []),
+  ]);
+  for (const [i, s] of ext.samples.entries()) {
     const clearance = s.y - s.ground;
-    assert.ok(clearance >= .4 && clearance <= 2.6,
+    const ceiling = repaired.has(i) ? 4.25 : 2.6;
+    assert.ok(clearance >= .4 && clearance <= ceiling,
       `clearance ${clearance.toFixed(2)} at (${s.east.toFixed(0)},${s.north.toFixed(0)})`);
   }
   const curve = new CatmullRomCurve3(

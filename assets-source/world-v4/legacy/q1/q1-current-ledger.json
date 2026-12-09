@@ -17,7 +17,7 @@
     },
     {
       "path": "assets-source/world-v4/legacy/q1/q1-builder-adapters.json",
-      "sha256LF": "2ba0a40408a4cbf28cebf993fe462a3216aa0daf2363c4022360b740499b3c32"
+      "sha256LF": "5dda94f2235cecc8f2248e67100080e5e758372ea7ab708e5a1319e0ef9054e5"
     },
     {
       "path": "assets-source/world-v4/legacy/q1/q1-ridge-route-capture.json",
@@ -53,7 +53,7 @@
     },
     {
       "path": "assets-source/world-v4/legacy/q1/activities/q1-native-activity-ports.json",
-      "sha256LF": "77b96da816d6cbb2f98d33a293bc9e7451a38ba27c1539a56a868acbca82b8ce"
+      "sha256LF": "6f425f1e32bf04d55c3fcef841ee9b6fe365a19471f33bb9c35cb516a0908e89"
     }
   ],
   "southSupportPatch": {
