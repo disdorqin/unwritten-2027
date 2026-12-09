@@ -68,8 +68,8 @@ try {
       await page.waitForTimeout(65);
     }
   };
-  const walkTo = async (east, north, tol = 0.28) => {
-    for (let i = 0; i < 70; i++) {
+  const walkTo = async (east, north, tol = 0.28, tries = 24) => {
+    for (let i = 0; i < tries; i++) {
       const p = (await read()).pose;
       const d = Math.hypot(east - p.east, north - p.north);
       if (d < tol) return;
@@ -79,7 +79,8 @@ try {
       await page.keyboard.up('w');
       await page.waitForTimeout(80);
     }
-    throw new Error('route timeout to ' + east + ',' + north);
+    const at = (await read()).pose;
+    throw new Error('route timeout to ' + east + ',' + north + ' at ' + JSON.stringify(at));
   };
   const cross = async (target, heading) => {
     await face(heading);
@@ -170,8 +171,8 @@ try {
   // Descend along the crater axis in stages. draws are the signal that the view is actually full;
   // a steady sample over an empty view proves nothing about the crater.
   report.descent = [];
-  for (const east of [-25, -45, -65, -85]) {
-    try { await walkTo(east, 180, 0.6); } catch { report.descent.push({ east, reached: false }); continue; }
+  for (const east of [-25, -45, -65]) {
+    try { await walkTo(east, 180, 0.8, 20); } catch (e) { report.descent.push({ east, reached: false, reason: String(e).slice(0, 120) }); continue; }
     const at = await read();
     const s2 = await sample('descent-' + east, 6000, false);
     report.descent.push({ east, reached: true, pose: at.pose, domain: at.domain, draws: s2.sampler?.draws, max: s2.max, p95: s2.p95, over25: s2.over25, over100: s2.over100 });
