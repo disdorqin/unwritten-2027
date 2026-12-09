@@ -55,6 +55,8 @@ try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   page.on('pageerror', e => report.errors.push(String(e).slice(0, 300)));
   page.on('console', m => { if (m.type() === 'error' && !/favicon/i.test(m.text())) report.errors.push(m.text().slice(0, 300)); });
+  report.httpErrors = [];
+  page.on('response', r => { if (r.status() >= 400 && report.httpErrors.length < 20) report.httpErrors.push({ status: r.status(), url: r.url() }); });
 
   const started = Date.now();
   await page.goto(target);
@@ -80,6 +82,10 @@ try {
     try { const w = window.__uw4Perf.summary().world; return w && w.mounted >= 3 && w.sceneEntities > 0; } catch { return false; }
   }, undefined, { timeout: 180000 }).catch(() => { report.errors.push('scene did not reach 3 mounted chunks'); });
   const contentSettledAt = Date.now();
+  await page.waitForFunction(() => {
+    try { return window.__uw4Slice?.sim?.pose?.grounded === true; } catch { return false; }
+  }, undefined, { timeout: 60000 }).catch(() => { report.errors.push('pose never became grounded'); });
+  const firstPlayableAt = Date.now();
 
   const summarizeSeries = async (phaseLabel, ms) => {
     const samples = await page.evaluate(async (duration) => {
@@ -109,6 +115,21 @@ try {
   report.firstMountedMs = firstMountedAt - started;
   report.contentSettledMs = contentSettledAt - started;
   report.coverToContentMs = contentSettledAt - coverClearedAt;
+  report.firstPlayableMs = firstPlayableAt - started;
+  // The host publishes its covered-prewarm terminal state. Wait for it rather than sampling
+  // mid-run, and record 0-step failures separately (they are not an optimisation).
+  await page.waitForFunction(() => {
+    try {
+      const st = window.__uw4Slice?.startupPrewarm;
+      return !st || st.status === 'ready' || st.status === 'failed';
+    } catch { return true; }
+  }, undefined, { timeout: 120000 }).catch(() => { report.errors.push('startupPrewarm did not reach a terminal state'); });
+  report.startupPrewarm = await page.evaluate(() => {
+    try {
+      const st = window.__uw4Slice?.startupPrewarm;
+      return st ? { status: st.status, steps: st.steps, wallMs: st.wallMs, error: st.error ?? null } : null;
+    } catch (e) { return { error: String(e) }; }
+  });
 
   // Host-reported sampler summary (draws, triangles, streaming, residency).
   report.samplerAfterStartup = await page.evaluate(() => {
@@ -117,12 +138,45 @@ try {
 
   report.phases.push(await summarizeSeries('steady-60s', steadyMs));
 
-  // Real camera turn through keyboard, not a debug teleport.
+  // Real first turn: drag-look through the ordinary desktop input (no pointer lock
+  // in this host, no debug teleport). Drive until the player yaw actually covers a
+  // full 360°, sample every frame of that window, and record the measured yaw.
   await page.evaluate(() => window.__uw4Perf.reset?.());
-  for (let i = 0; i < turns; i++) {
-    await page.mouse.move(640 + i * 2, 360);
-    await page.waitForTimeout(1000 / 60);
+  const turnStart = await page.evaluate(() => ({ yaw: window.__uw4Slice.sim.pose.yaw, frames: window.__q2frames.length }));
+  let yaw = turnStart.yaw, drags = 0;
+  const normalize = (v) => ((v % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+  let covered = 0, last = yaw;
+  while (covered < Math.PI * 2 - 0.02 && drags < 4) {
+    await page.mouse.move(200, 360);
+    await page.mouse.down();
+    for (let i = 1; i <= 25; i++) {
+      await page.mouse.move(200 + i * 20, 360);
+      await page.waitForTimeout(1000 / 60);
+    }
+    await page.mouse.up();
+    drags++;
+    yaw = await page.evaluate(() => window.__uw4Slice.sim.pose.yaw);
+    covered += normalize(yaw - last);
+    last = yaw;
+    await page.waitForTimeout(120);
   }
+  const turnFrames = await page.evaluate((from) => {
+    const frames = window.__q2frames.slice(from);
+    const gaps = [];
+    for (let i = 1; i < frames.length; i++) gaps.push(frames[i] - frames[i - 1]);
+    return gaps;
+  }, turnStart.frames);
+  const turnSorted = [...turnFrames].sort((a, b) => a - b);
+  const turnPct = (p) => turnSorted.length ? turnSorted[Math.min(turnSorted.length - 1, Math.ceil(turnSorted.length * p) - 1)] : null;
+  const turnSum = turnSorted.reduce((a, b) => a + b, 0);
+  report.turn = { startYaw: turnStart.yaw, endYaw: yaw, coveredDegrees: covered * 180 / Math.PI, drags, frames: turnFrames.length };
+  report.phases.push({
+    phase: 'first-360', frames: turnFrames.length, elapsedMs: turnSum,
+    fps: turnSum > 0 ? 1000 * turnFrames.length / turnSum : null,
+    p50: turnPct(0.5), p95: turnPct(0.95), p99: turnPct(0.99), max: turnSorted.at(-1) ?? null,
+    over25: turnSorted.filter(v => v > 25).length, over50: turnSorted.filter(v => v > 50).length,
+    over100: turnSorted.filter(v => v > 100).length,
+  });
   report.phases.push(await summarizeSeries('after-turn', 3000));
 
   report.samplerFinal = await page.evaluate(() => {

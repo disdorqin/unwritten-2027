@@ -1,0 +1,73 @@
+{
+ "scope": "formal v4-slice entry, real mouse turns",
+ "startupPrewarm": {
+  "status": "failed",
+  "steps": 0,
+  "wallMs": 41.19999999925494,
+  "error": "Error: prewarm draw set changed; retry with current workset"
+ },
+ "inputActive": true,
+ "runs": [
+  {
+   "label": "first-turn",
+   "frames": 269,
+   "fps": 58.69517783111499,
+   "p50": 16.799999998882413,
+   "p95": 18.90000000037253,
+   "max": 83.79999999888241,
+   "over25": 3,
+   "over50": 2,
+   "over100": 0,
+   "coveredDegrees": 291.24506458430267,
+   "rotated": true
+  },
+  {
+   "label": "turn-2",
+   "frames": 270,
+   "fps": 60.0373565774359,
+   "p50": 16.59999999962747,
+   "p95": 18.799999998882413,
+   "max": 20.300000000745058,
+   "over25": 0,
+   "over50": 0,
+   "over100": 0,
+   "coveredDegrees": 291.24506458430267,
+   "rotated": true
+  },
+  {
+   "label": "turn-3",
+   "frames": 275,
+   "fps": 59.37344819395333,
+   "p50": 16.700000001117587,
+   "p95": 18.600000001490116,
+   "max": 67.5,
+   "over25": 1,
+   "over50": 1,
+   "over100": 0,
+   "coveredDegrees": 291.24506458430267,
+   "rotated": true
+  },
+  {
+   "label": "still",
+   "frames": 192,
+   "fps": 60.001875058588595,
+   "p50": 16.699999999254942,
+   "p95": 18.699999999254942,
+   "max": 20,
+   "over25": 0,
+   "over50": 0,
+   "over100": 0,
+   "coveredDegrees": null,
+   "rotated": null
+  }
+ ],
+ "sampler": {
+  "draws": 321,
+  "mounted": 6,
+  "entities": 22,
+  "backend": "webgpu"
+ },
+ "errors": [
+  "Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

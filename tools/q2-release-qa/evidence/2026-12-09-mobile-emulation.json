@@ -1,0 +1,135 @@
+{
+ "scope": "v4-slice touch emulation (no real device)",
+ "url": "http://127.0.0.1:8090/",
+ "inputActive": true,
+ "state": {
+  "backend": "webgpu",
+  "mobileQuality": {
+   "decision": {
+    "tier": "high",
+    "status": "decided",
+    "backend": "webgpu",
+    "fallback": null,
+    "softwareRenderer": null,
+    "reason": "capacity-score",
+    "reasons": [
+     "webgpu adapter acquired",
+     "hardwareConcurrency: 16 cores -> 1",
+     "deviceMemoryGb: 16 GiB -> 1",
+     "maxTextureSize: 16384 px -> 1",
+     "coarsePointer: true -> -0.5",
+     "physicalPixels: 1316640 px -> 0.5",
+     "capacity score 3 -> high"
+    ],
+    "confidence": 1,
+    "score": 3,
+    "unknownFacts": [
+     "rendererString:not-provided",
+     "webgl2:not-provided",
+     "softwareRenderer:not-provided",
+     "softwareRenderer:not-established"
+    ]
+   },
+   "actual": {
+    "tier": "high",
+    "target": 60,
+    "scale": 1,
+    "scaleChanges": 0,
+    "pacingSwitches": 0,
+    "pairedWorkRequiredForUpgrade": true,
+    "estimateKind": "heuristic-estimate-not-os-vram"
+   }
+  },
+  "draws": 144,
+  "vramEstimatedBytes": 51082712
+ },
+ "controls": {
+  "jump": {
+   "visible": true,
+   "w": 72,
+   "h": 72,
+   "x": 300,
+   "y": 748
+  },
+  "interact": {
+   "visible": false,
+   "w": 0,
+   "h": 0,
+   "x": 0,
+   "y": 0
+  },
+  "fullscreen": {
+   "visible": true,
+   "w": 52,
+   "h": 44,
+   "x": 326,
+   "y": 8
+  }
+ },
+ "landscapeControls": {
+  "jump": {
+   "x": 754,
+   "y": 294,
+   "w": 72,
+   "h": 72
+  },
+  "fullscreen": {
+   "x": 780,
+   "y": 8,
+   "w": 52,
+   "h": 44
+  }
+ },
+ "runs": [
+  {
+   "label": "portrait-10s",
+   "frames": 601,
+   "fps": 60.0879824035193,
+   "p50": 16.699999999254942,
+   "p95": 18.5,
+   "p99": 19,
+   "max": 20.700000001117587,
+   "over25": 0,
+   "over50": 0
+  },
+  {
+   "label": "landscape-5s",
+   "frames": 301,
+   "fps": 60.02233389167171,
+   "p50": 16.699999999254942,
+   "p95": 18.90000000037253,
+   "p99": 19.299999998882413,
+   "max": 21.399999998509884,
+   "over25": 0,
+   "over50": 0
+  },
+  {
+   "label": "after-background-3s",
+   "frames": 181,
+   "fps": 60.06105654367612,
+   "p50": 16.600000001490116,
+   "p95": 18.59999999962747,
+   "p99": 19.300000000745058,
+   "max": 20.5,
+   "over25": 0,
+   "over50": 0
+  }
+ ],
+ "fullscreen": {
+  "element": true,
+  "pressed": "true"
+ },
+ "background": {
+  "simulated": true,
+  "lifecycle": "frozen->active",
+  "resumed": true
+ },
+ "jumpObserved": {
+  "jumped": true,
+  "maxHeight": 13.25475974666895,
+  "startHeight": 12,
+  "heightDelta": 1.2547597466689506
+ },
+ "errors": [],
+ "note": "Touch emulation at 390x844 with a synthetic 16-core/16GiB device profile; not a real phone and not a low-tier device."
+}
