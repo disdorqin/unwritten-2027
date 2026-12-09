@@ -8,6 +8,8 @@ import {ChunkStreamPlanner} from '../../src/client/engine/world/streaming';
 import {loadKeyOf,type LoadKey} from '../../src/client/engine/assets/registry';
 import {LEGACY_FRONT_RIDGE_CONNECTOR_SOURCE as pin} from '../../src/client/engine/physics/legacy-front-ridge';
 import {loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing} from '../../src/client/engine/world/mounted-mountain-route';
+import {loadCandidateRegistry,loadCandidateVisualDependencies} from '../../src/client/engine/world/candidate-registry';
+import {FULL_UNDERGROUND_PIN} from '../../src/client/engine/world/closed-full-underground-intake';
 test('original natural walking step is shortened only on its proper crossing plane and direction',()=>{
  const from={east:300,north:667.95,height:347},to={east:300.2,north:668.15};
  const cross=mountainCrossing('mountain',from,to)!;
@@ -55,7 +57,28 @@ test('mounted original ridge shared binary is budgeted once across domains and L
  const create=(supportBytes:number,surfaces=r.surfaces)=>new DomainLoader({app:{root:new Entity('source-grid-test')} as unknown as Application,
   support,planner:new ChunkStreamPlanner(),containers:containers as never,assetBaseUrl:'/',sourceGridSurfaces:surfaces,visualDependencies:r.pins,
   worksetBudget:{visualBytes:16*1024*1024,supportBytes,predictedBytes:16*1024*1024,predictedChunks:8},yieldFrame:async()=>{}});
- const loader=create(pin.supportBytes);loader.index(r.registry);
+ const loader=create(pin.supportBytes,new Map());
+ const selection={registry:r.registry,visualDependencies:r.pins,sourceGridSurfaces:r.surfaces};
+ loader.indexVerifiedSelection(selection);
+ loader.indexVerifiedSelection(selection);
+ const before=loader.partitionDiagnostics.chunks;
+ assert.equal(before,r.registry.chunks.length);
+ const foreign=new Map(r.pins);
+ const [uri,pins]=[...foreign][0];foreign.set(uri,[{...pins[0],sha256:'0'.repeat(64)},...pins.slice(1)]);
+ assert.throws(()=>loader.indexVerifiedSelection({...selection,visualDependencies:foreign}),/selection V closure/);
+ const wrongGrid=new Map(r.surfaces);wrongGrid.set(ids[0],{...wrongGrid.get(ids[0])!,domainId:'sky'});
+ assert.throws(()=>loader.indexVerifiedSelection({...selection,sourceGridSurfaces:wrongGrid}),/selection source grid/);
+ const badRegistry={...r.registry,chunks:r.registry.chunks.map((c,i)=>i===0?{...c,bounds:{...c.bounds,max:[...c.bounds.max.slice(0,2),c.bounds.max[2]+1] as [number,number,number]}}:c)};
+ assert.throws(()=>loader.indexVerifiedSelection({...selection,registry:badRegistry}),/conflicting indexed chunk/);
+ assert.equal(loader.partitionDiagnostics.chunks,before);
+ const empty=create(pin.supportBytes,new Map());
+ const last=r.registry.chunks.length-1;
+ const malformedBounds={...r.registry,chunks:r.registry.chunks.map((c,i)=>i===last?{...c,bounds:{min:c.bounds.max,max:[c.bounds.min[0]-1,c.bounds.min[1]-1,c.bounds.min[2]-1] as [number,number,number]}}:c)};
+ assert.throws(()=>empty.indexVerifiedSelection({...selection,registry:malformedBounds}),/invalid chunk bounds/);
+ assert.equal(empty.partitionDiagnostics.chunks,0);
+ empty.indexVerifiedSelection(selection);
+ assert.equal(empty.partitionDiagnostics.chunks,before);
+
  const town=await loader.mountChunk(ids[0],{requireReady:true});assert.equal(town.state,'mounted');
  assert.equal(loader.worksetBudgetDiagnostics!.supportBytes,pin.supportBytes);
  const mountain=await loader.mountChunk(ids[1],{requireReady:true});assert.equal(mountain.state,'mounted');
@@ -75,6 +98,22 @@ test('mounted original ridge shared binary is budgeted once across domains and L
  const bad=create(pin.supportBytes,malformed);bad.index(r.registry);
  assert.notEqual((await bad.mountChunk(ids[0],{requireReady:true})).state,'mounted');assert.equal(bad.worksetBudgetDiagnostics!.reservations,0);
  console.log('C_SOURCE_GRID_BUDGET '+JSON.stringify({sharedBytes:pin.supportBytes,wireDomains:2,lodSwap:true,inlineBlocker:true,exit:loader.worksetBudgetDiagnostics}));
+});
+
+test('same loader indexes mountain and all 94 pinned underground chunks without scene or S admission',async()=>{
+ const fetchBytes=async(uri:string)=>Uint8Array.from(await readFile('public'+uri.split('?')[0])).buffer;
+ const m=await loadMountedMountainRoute({fetchBytes});
+ const u=await loadCandidateRegistry(FULL_UNDERGROUND_PIN,{fetchBytes});
+ const v=await loadCandidateVisualDependencies({uri:'/models/world-v4/underground/runtime/c-full-closed-r2.visual-dependencies.json',sha256:'6536e32784e7a709bcef0a043ade6064c88bdb477bf22b323831bf5b76d07a91'},u.envelope,{fetchBytes});
+ const support=new SupportIndex(),planner=new ChunkStreamPlanner(),root=new Entity('multi-domain-intake');
+ const loader=new DomainLoader({app:{root} as unknown as Application,support,planner,containers:{} as never,assetBaseUrl:'/'});
+ loader.indexVerifiedSelection({registry:m.registry,visualDependencies:m.pins,sourceGridSurfaces:m.surfaces});
+ loader.indexVerifiedSelection({registry:u.registry,visualDependencies:v});
+ assert.equal(loader.partitionDiagnostics.chunks,m.registry.chunks.length+94);
+ assert.equal(loader.report().chunks.filter(c=>c.state==='indexed').length,m.registry.chunks.length+94);
+ assert.equal(support.diagnostics.analyticSurfaces,0);assert.equal(root.children.length,0);
+ assert.equal(u.envelope.entryAllowed,false);
+ console.log('C_MULTI_DOMAIN_INTAKE '+JSON.stringify({mountain:m.registry.chunks.length,underground:94,undergroundVisualClosures:v.size,domains:[...new Set(loader.report().chunks.map(c=>c.domainId))],registeredSupport:0}));
 });
 
 test('a temporary mountain intake failure retries without per-frame requests or duplicate indexing',async()=>{
