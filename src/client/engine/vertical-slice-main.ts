@@ -67,7 +67,6 @@ import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findRea
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
 import {createHostWarmupOwner} from './rendering/host-warmup-owner';
-import { runCoveredPrewarm } from './rendering/covered-prewarm';
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
 import { enToRender } from '../../../src/shared/world-v4/coordinates';
 import { initialPerfPolicy } from '../../../tools/voxel-tavern/town-blockout/engine-perf/residency';
@@ -470,7 +469,7 @@ async function main(): Promise<void> {
     host.deferCleanup(()=>clearTimeout(coverWait));
     const onDeviceLost = () => {
       if(disposed)return;
-      coveredWarmAbort?.abort();normalWarmup.cancel();
+      coveredWarmAbort?.abort();normalWarmup.cancel();render.invalidatePrewarmCoverage();
       contextLost=true;deviceWasLost=true;deviceGeneration++;occupiedCabin.clear();
       const cancelledFresh=loader.report().chunks.filter(c=>c.state==='loading'&&c.runtime.lod===-1).map(c=>c.chunkId);
       state.deviceRecovery={phase:'lost',generation:deviceGeneration,expected:0,rebuilt:0,cancelledFresh};
@@ -993,7 +992,7 @@ async function main(): Promise<void> {
         if(coverTarget){
           const started=performance.now(),revision=presence.domainRevisionValue;
           try {
-            const prepared=await runCoveredPrewarm(host.app,{signal:controller.signal,mountedDelta:true,timeoutMs:2500,maxSteps:24,
+            const prepared=await render.warmCoveredMountedDelta({signal:controller.signal,timeoutMs:2500,maxSteps:24,
               isLoadingCovered:()=>coverActive&&!!loadingCover&&!loadingCover.hidden&&!input.state.active&&!disposed
                 &&!document.hidden&&!deviceWasLost&&!recoveringAuthority&&portalAbort===controller
                 &&presence.domainRevisionValue===revision&&lease.ready()});
