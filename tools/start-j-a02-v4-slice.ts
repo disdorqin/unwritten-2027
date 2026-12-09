@@ -13,6 +13,7 @@ import { loadFullDoorCatalogue } from '../src/server/c-full-door-catalogue.js';
 import { startPresence } from '../src/presence/start.js';
 import { staticCacheControl } from '../src/server/static-cache-policy.js';
 import {createRearArtStatic} from '../src/server/rear-art-static.js';
+import {createWestCraterStatic,isWestCraterUri} from '../src/server/west-crater-static.js';
 import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
 
 /** J-A02 local entry: the ORIGINAL formal Node Presence service (same
@@ -64,6 +65,7 @@ if(legacyFinalEnabled){
 if(officeEnabled&&preparationOnly)throw Error('Office runtime requires original mounted authority');
 const modelsRoot = prepareEnabled||officeEnabled||!preparationOnly ? await realpath(resolve(projectRoot, 'public/models')) : undefined;
 const rearArt=!preparationOnly&&modelsRoot?createRearArtStatic(modelsRoot):undefined;
+const westCrater=!preparationOnly&&modelsRoot?await createWestCraterStatic(modelsRoot):undefined;
 const officeFiles=new Map<string,{bytes:Buffer;mime:string}>();
 if(officeEnabled&&modelsRoot){
  const prefix='/models/world-v4/legacy/original-town-office-r1/';
@@ -137,6 +139,15 @@ const server = await startPresence((req, res) => {
       res.writeHead(200,{...headers,'content-length':art.bytes.length});
       res.end(req.method==='HEAD'?undefined:art.bytes);return;
     }catch(error){console.error('Rear art source refused',String(error));res.writeHead(500).end();return;}
+  }
+  if(westCrater&&isWestCraterUri(pathname)){
+    void westCrater.read(pathname).then(asset=>{
+      if(!asset){res.writeHead(404).end();return;}
+      const headers={'content-type':asset.mime,'cache-control':'no-cache','etag':asset.etag};
+      if(req.headers['if-none-match']===asset.etag){res.writeHead(304,headers).end();return;}
+      res.writeHead(200,{...headers,'content-length':asset.bytes.length});
+      res.end(req.method==='HEAD'?undefined:asset.bytes);
+    }).catch(error=>{console.error('West resource refused',String(error));res.writeHead(500).end();});return;
   }
   const townOriginal=mirrorFiles.get(pathname)??officeFiles.get(pathname);
   if(townOriginal){res.writeHead(200,{'content-type':townOriginal.mime,'content-length':townOriginal.bytes.length,'cache-control':'no-store'});res.end(req.method==='HEAD'?undefined:townOriginal.bytes);return;}

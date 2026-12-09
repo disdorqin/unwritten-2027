@@ -1,0 +1,89 @@
+/** Ordinary entry, trusted input only. No seeded checkpoint or sim mutation. */
+import {test,expect} from '@playwright/test';
+import {writeFile,mkdir} from 'node:fs/promises';
+import {resolve} from 'node:path';
+test('original west same-foot transfer and return from ordinary entry',async({page})=>{
+ test.setTimeout(200000);
+ const evidence:any={legs:[],http:[],errors:[]};
+ const dir=resolve(process.env.JA02_EVIDENCE_DIR!);await mkdir(dir,{recursive:true});
+ page.on('pageerror',e=>evidence.errors.push(String(e)));
+ page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.http.push(r.status()+' '+r.url())});
+ const read=()=>page.evaluate(()=>{const s=(window as any).__uw4Slice;if(!s)return null;const p=s.sim.pose,d=s.presence.currentDomain;return {pose:{...p},domain:d,revision:s.presence.domainRevisionValue,id:s.presence.id,status:s.presence.currentStatus,active:s.input.state.active,ready:s.loader.hasTraversableChunkAt(d,p.east,p.north,p.height+.12),cover:!document.getElementById('loading-cover')!.hidden,blocked:s.sim.blockedCount,report:s.loader.report().chunks.filter((c:any)=>c.domainId==='west'||c.chunkId==='original-town-west-seam').map((c:any)=>({id:c.chunkId,state:c.state,blocked:c.blocked})),log:s.log,perf:(window as any).__uw4Perf.summary()};});
+ const angle=(x:number)=>Math.atan2(Math.sin(x),Math.cos(x));
+ async function face(yaw:number){
+  await page.locator('#app-canvas').click({position:{x:640,y:400}});
+  for(let i=0;i<12;i++){
+   const p=(await read())!.pose,d=angle(yaw-p.yaw);if(Math.abs(d)<.004)return;
+   const dx=Math.max(-490,Math.min(490,Math.round(-d/.002)));
+   await page.mouse.move(640,400);await page.mouse.down();await page.mouse.move(640+dx,400,{steps:4});await page.mouse.up();await page.waitForTimeout(65);
+  }
+ }
+ async function walkTo(east:number,north:number,tolerance=.28){
+  for(let i=0;i<65;i++){
+   const p=(await read())!.pose,d=Math.hypot(east-p.east,north-p.north);if(d<tolerance)return;
+   await face(Math.atan2(east-p.east,north-p.north));
+   await page.keyboard.down('w');await page.waitForTimeout(Math.max(20,Math.min(2600,d/7.5*850)));await page.keyboard.up('w');await page.waitForTimeout(80);
+   const q=await read();evidence.legs.push({target:[east,north],at:q?.pose,domain:q?.domain,blocked:q?.blocked});
+   if(i>4&&Math.hypot(q!.pose.east-p.east,q!.pose.north-p.north)<.001)throw Error('walk stopped '+JSON.stringify(q?.pose));
+  }
+  throw Error('route timeout');
+ }
+ async function cross(target:string,heading:number){
+  await face(heading);
+  await page.keyboard.down('w');
+  try{await expect.poll(async()=> (await read())?.domain,{timeout:16000,intervals:[100,250,500]}).toBe(target);}finally{await page.keyboard.up('w');}
+  await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&x.domain===target);},{timeout:15000}).toBe(true);
+ }
+ try{
+  await page.setViewportSize({width:1280,height:800});
+  await page.goto('/?name=D-West-Walk',{waitUntil:'domcontentloaded'});
+  await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000}).toBe(true);
+  evidence.start=await read();expect(evidence.start.domain).toBe('town');expect(evidence.start.revision).toBe(0);
+  const route=await page.evaluate(()=>{
+   const s=(window as any).__uw4Slice,origin=s.sim.pose,goal={east:8,north:180};
+   type P={east:number;north:number;height:number};
+   const dist=(a:P,b:{east:number;north:number})=>Math.hypot(a.east-b.east,a.north-b.north);
+   const seg=(a:P,b:{east:number;north:number}):P|undefined=>{
+    let h=a.height;const n=Math.max(1,Math.ceil(dist(a,b)/.35));
+    for(let i=1;i<=n;i++){const east=a.east+(b.east-a.east)*i/n,north=a.north+(b.north-a.north)*i/n;
+     const hit=s.support.query({east,north,heightH:h+.43,maxDrop:.89,domainId:'town'});
+     if(!hit||s.support.bodyBlocked({east,north,standH:hit.topH,supportHeight:hit.topH,radius:.38,domainId:'town'}))return;
+     h=hit.topH;
+    }return {...b,height:h};
+   };
+   const step=3,key=(i:number,j:number)=>i+','+j,start={i:0,j:0,p:origin as P,g:0,f:dist(origin,goal),prev:null as string|null};
+   const nodes=new Map<string,typeof start>([['0,0',start]]),open=new Set(['0,0']),closed=new Set<string>();
+   let end:string|undefined,finish:P|undefined;
+   while(open.size&&closed.size<15000){
+    let best='',cost=Infinity;for(const k of open){const q=nodes.get(k)!;if(q.f<cost){cost=q.f;best=k}}
+    const cur=nodes.get(best)!;open.delete(best);closed.add(best);
+    if(dist(cur.p,goal)<9){const p=seg(cur.p,goal);if(p){end=best;finish=p;break}}
+    for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){
+     const i=cur.i+di,j=cur.j+dj,k=key(i,j),east=origin.east+i*step,north=origin.north+j*step;
+     if(closed.has(k)||east<4||east>260||north<110||north>255)continue;
+     const g=cur.g+step*Math.hypot(di,dj);if(g>=(nodes.get(k)?.g??Infinity))continue;
+     const p=seg(cur.p,{east,north});if(!p)continue;
+     nodes.set(k,{i,j,p,g,f:g+dist(p,goal)*1.05,prev:best});open.add(k);
+    }
+   }
+   if(!end||!finish)return [];
+   const rev:P[]=[finish];for(let k:string|null=end;k!==null;k=nodes.get(k)!.prev)rev.push(nodes.get(k)!.p);
+   const full=rev.reverse(),out:P[]=[full[0]!];let i=0;
+   while(i<full.length-1){let j=Math.min(full.length-1,i+8);while(j>i+1&&!seg(full[i]!,full[j]!))j--;out.push(full[j]!);i=j}
+   return out;
+  });
+  evidence.route=route;expect(route.length,'original terrain route').toBeGreaterThan(1);
+  for(const p of route.slice(1))await walkTo(p.east,p.north,.2);
+  await expect.poll(async()=> (await read())?.report.filter((r:any)=>r.id.startsWith('original-west/')).length,{timeout:10000}).toBe(50);
+  await walkTo(.6,180);
+  evidence.before=await read();
+  await cross('west',-Math.PI/2);
+  evidence.entered=await read();expect(evidence.entered.revision).toBe(1);
+  await walkTo(-9,180);evidence.west=await read();
+  expect(evidence.west.pose.east).toBeLessThan(-8);
+  await walkTo(-.6,180);await cross('town',Math.PI/2);
+  await walkTo(8,180);evidence.returned=await read();
+  expect(evidence.returned.revision).toBe(2);expect(evidence.returned.id).toBe(evidence.start.id);
+  expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
+ }finally{evidence.final=await read().catch(()=>null);await writeFile(resolve(dir,'d-west-crater-walk.json'),JSON.stringify(evidence,null,2));console.log('D_WEST_REAL '+JSON.stringify({start:evidence.start?.pose,before:evidence.before?.pose,entered:evidence.entered?.pose,west:evidence.west?.pose,returned:evidence.returned?.pose,final:evidence.final?.pose,domain:evidence.final?.domain,blocked:evidence.final?.blocked,log:evidence.final?.log,http:evidence.http,errors:evidence.errors}));}
+});

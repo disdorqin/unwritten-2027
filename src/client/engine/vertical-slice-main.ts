@@ -42,6 +42,7 @@ import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridg
 import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
 import {createCableSceneVisual} from './world/occupied-upper-cabin';
 import {loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing} from './world/mounted-mountain-route';
+import {loadOriginalWestCraterWalk,westActivation,westCrossing} from './world/original-west-crater-walk';
 import {loadQ1RearArt} from './world/rear-art-intake';
 import {prepareQ1FormalActivityIntent} from '../world-v4/legacy/q1/activity-adapter';
 import {createZodiacDropVisual} from './interaction/zodiac-drop-visual';
@@ -263,6 +264,7 @@ async function main(): Promise<void> {
     const mountainAbort=new AbortController();
     host.deferCleanup(()=>mountainAbort.abort());
     let ownsMountainStep:Awaited<ReturnType<typeof loadMountedMountainRoute>>['ownsFrontAt']|undefined;
+    let westReady=false;
     const activeVisualDependencies=new Map(officeSelection?.visualDependencies??[]);
     const joinedDiagnostic=params.get('prepare')==='c-joined-host';
     const joinedIntake=joinedDiagnostic?await loadJoinedHostIntake(AbortSignal.timeout(30_000)):undefined;
@@ -444,6 +446,8 @@ async function main(): Promise<void> {
     // Client-led local motion: the sim is the single owner of the local player.
     let seamAttempt:ReturnType<typeof mountainCrossing>;
     const sim = new LocalWalkSim(SPAWN, support,(from,to)=>{
+      const west=westReady?westCrossing(presence.currentDomain,from,to):undefined;
+      if(west){seamAttempt=west;return west.point;}
       if(!ownsMountainStep)return;
       const cross=mountainCrossing(presence.currentDomain,from,to);
       // A domain plane is not a new world-wide wall: the existing original
@@ -571,7 +575,12 @@ async function main(): Promise<void> {
     const hudPortals=createPortalHudLookup(domain=>loader.getPortals(domain),params.has('prepare')?undefined:admittedDomains);
     // This is a known original wire domain, not a permission or a movement target.
     // A restored summit guest must be allowed to negotiate the original room before streaming its assets.
-    if(normalMountain)admittedDomains.add('summit');
+    if(normalMountain){admittedDomains.add('summit');admittedDomains.add('west');}
+    const tryWestIntake=mountainIntakeGate(()=>loadOriginalWestCraterWalk({signal:mountainAbort.signal}),m=>{
+      if(mountainAbort.signal.aborted)return;
+      loader.indexVerifiedSelection(m);
+      westReady=true;
+    },e=>{if(!mountainAbort.signal.aborted)say(state,'西部原始资源未就绪：'+String(e));});
     const tryMountainIntake=mountainIntakeGate(()=>loadMountedMountainRoute({signal:mountainAbort.signal}),m=>{
       if(mountainAbort.signal.aborted)return;
       // C's atomic registry admission keeps a failed index from leaving
@@ -1284,6 +1293,7 @@ async function main(): Promise<void> {
         if(missionPanel.textContent!==(label??''))missionPanel.textContent=label??'';
       }
       warmMountain(presence.currentDomain,sim.pose);
+      if(normalMountain&&!mountainAbort.signal.aborted&&westActivation(presence.currentDomain,sim.pose))void tryWestIntake(performance.now());
       seamAttempt=undefined;
       const pose = !coverActive && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;
       const seam=seamAttempt as ReturnType<typeof mountainCrossing>;
@@ -1291,7 +1301,7 @@ async function main(): Promise<void> {
         // Publish the locally accepted, unmodified foot before preparing the receiving domain.
         presence.sample(true,pose.east,pose.north,pose.height,pose.yaw);
         const anchor={east:pose.east,north:pose.north,height:pose.height};
-        void requestPortalTransfer({portalId:'original-mountain-walk',fromDomain:presence.currentDomain,toDomain:seam.target,sourceAnchor:anchor,targetFoot:anchor,radius:.08}).catch(e=>say(state,'山路衔接未通过：'+String(e)));
+        void requestPortalTransfer({portalId:seam.target==='west'||presence.currentDomain==='west'?'original-west-walk':'original-mountain-walk',fromDomain:presence.currentDomain,toDomain:seam.target,sourceAnchor:anchor,targetFoot:anchor,radius:.08}).catch(e=>say(state,'山路衔接未通过：'+String(e)));
       }
       if (!coveredWarmAbort && !deviceWasLost && !recoveringAuthority && frame - lastStreamFrame >= 12 && !streamBusy && !pendingTransferDomain) {
         lastStreamFrame = frame;
