@@ -278,4 +278,7 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 - 正常合流Q2 4270c3295（功能7496bb341）→16bd448c4并推送；Q2全96/96本地独立复核。D 6e7f42153已含C025f0b499。Q2 AMD780M独立GLB首次新域挂载83.3/83.4→17.1/17.4ms，加载pipeline step仍82–145ms，非实际整图。C只复用Q2模块，未重写其领地。
 - 公共covered-prewarm消费stepTextureUpload，在原不渲染frameend按4纹理/估算4MiB分步，已settled跳过；纹理和draw共用原maxSteps/deadline/cover/cancel/scene守卫，原draw预算与最终真实drain保留。driver observer移src固定接口，新增各step调用类别及可选drainEachStep用于隔离积压（默认不增加每步fence等待）；不引入跨设备/场景的永久已预热缓存，不重写PlayCanvas pipeline。结构回归验证共享纹理仅一次上传、已上传跳过、texture先于draw、driver hook恢复、取消无upload及逐步drain；22/22专项、tsc/diff通过。仍需真实GPU像素与最新D入口覆盖重测。managed_temp status再次确认run-2a5b725dd8f74b44b305362536ee3ade protected_or_unreadable，未尝试新admission或删除。默认普通warmup路径不变。
 
+### 2026-12-09 P0-REAR 原主峰/南谷/西次峰连续往返
+- 新增 original-rear-hiking.test.ts，真实原D2 A/B/C2安装障碍谓词 + 固定104块精确S（不混原raster）；原34路标/4491样点主峰1120.99789m、双向证书保持。用原0.70坡度/0.25m边扫/0.27m足圈，8m离线A*提出南谷334.76357m、西坡704.36232m，末段粗网格无法直连原次峰，改0.5m局部搜索得33.65685m合法绕行至原E-550/N900/H553.46898实际地面（不手设原名义560）。三段最大坡度0.49322/0.68630/0.55294；全双向证书。原控制器不跳不传送连续35134帧4387.56128m、0 blocked/0 air、实际五点最高可用接触误差0，最大上步0.215765m<0.43，中心高度差最大0.672897m（陡坡足圈差，不等同中心抬升）。精确回E300/N668/H347，S退出0。源级实走而非正式Host/GPU/跨域授权，原障碍仍须迁移与D真实宿主复验；不改任何移动/地形源及权限。tsc/diff PASS。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
