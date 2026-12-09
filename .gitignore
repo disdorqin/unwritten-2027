@@ -27,3 +27,4 @@ tests/world-v4/.tmp-registry/
 
 # G1 vertical-slice: read-only copy of B fixed-SHA assets (never commit)
 public/vertical-slice
+.qa-run/
