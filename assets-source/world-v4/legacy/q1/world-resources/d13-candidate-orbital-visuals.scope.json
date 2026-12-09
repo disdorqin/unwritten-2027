@@ -19,7 +19,10 @@
     "chunks": 1,
     "instances": 3,
     "assets": 3,
-    "resources": 9
+    "resources": 9,
+    "rooms": 0,
+    "portals": 0,
+    "doors": 0
   },
   "resources": [
     {
@@ -218,6 +221,7 @@
   "dynamic": [],
   "rooms": [],
   "portals": [],
+  "doors": [],
   "stationRooms": {},
   "stationPortals": [],
   "entryReturnSources": [

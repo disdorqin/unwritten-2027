@@ -19,7 +19,10 @@
     "chunks": 1,
     "instances": 31,
     "assets": 17,
-    "resources": 45
+    "resources": 45,
+    "rooms": 5,
+    "portals": 2,
+    "doors": 0
   },
   "resources": [
     {
@@ -456,6 +459,14 @@
     {
       "path": "public/models/world-v4/underground/runtime/c-full-closed-r2.registry.json",
       "sha256LF": "e10316ca4fea043773ab507e323c551c1fe22bfb9abcc6b78c1084837e731aa6"
+    },
+    {
+      "path": "public/models/world-v4/underground/runtime/c-full-closed-r2.partition-v3.json",
+      "sha256LF": "640e959017865171048ca155bfcb2212548cdb30f171c886e36c448472953e35"
+    },
+    {
+      "path": "public/models/world-v4/underground/runtime/c-full-closed-r2.door-states.json",
+      "sha256LF": "0c6ea29d0f9ea0a2c0c4bf19fc338d18ce284d92aa0a00b6fe048db7f1dc0ce9"
     }
   ],
   "assetLicenses": {
@@ -556,8 +567,327 @@
     }
   ],
   "dynamic": [],
-  "rooms": [],
-  "portals": [],
+  "rooms": [
+    {
+      "id": "uw.c.connected.r4-crystal-return-linked/west",
+      "chunkId": "uw.c.connected.r4-crystal-return-linked",
+      "domainId": "underground/crystal",
+      "layerId": "underground/crystal@-91",
+      "origin": [
+        -92.60559201666254,
+        -30.146834855557827,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940553,
+          0.9785249261448327,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940517,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        10.000000000000002,
+        17.999999999999993,
+        7
+      ],
+      "bounds": {
+        "min": [
+          -110.21904068726953,
+          -30.146834855557827,
+          -91
+        ],
+        "max": [
+          -90.54430676436849,
+          -16.651272139980207,
+          -84
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r4-crystal-return-linked/west",
+        "r5-crystal-return-linked/west"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r5-crystal-return-linked",
+        "sourceRoom": "west"
+      }
+    },
+    {
+      "id": "uw.c.connected.r4-crystal-return-linked/east",
+      "chunkId": "uw.c.connected.r4-crystal-return-linked",
+      "domainId": "underground/crystal",
+      "layerId": "underground/crystal@-91",
+      "origin": [
+        -89.71979266345086,
+        -16.44748588953017,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940414,
+          0.978524926144833,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940528,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        10,
+        17.999999999999993,
+        7
+      ],
+      "bounds": {
+        "min": [
+          -107.33324133405785,
+          -16.44748588953017,
+          -91
+        ],
+        "max": [
+          -87.65850741115682,
+          -2.951923173952549,
+          -84
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r4-crystal-return-linked/east",
+        "r5-crystal-return-linked/east"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r5-crystal-return-linked",
+        "sourceRoom": "east"
+      }
+    },
+    {
+      "id": "uw.c.connected.r4-crystal-return-linked/south",
+      "chunkId": "uw.c.connected.r4-crystal-return-linked",
+      "domainId": "underground/crystal",
+      "layerId": "underground/crystal@-91",
+      "origin": [
+        -90.54430676436849,
+        -20.3615855941095,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940633,
+          0.9785249261448324,
+          0
+        ],
+        [
+          -0.9785249261448327,
+          0.20612852522940583,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        3.9999999999999987,
+        4.999999999999994,
+        7
+      ],
+      "bounds": {
+        "min": [
+          -95.43693139509264,
+          -20.3615855941095,
+          -91
+        ],
+        "max": [
+          -89.71979266345086,
+          -15.416843263383143,
+          -84
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r4-crystal-return-linked/south",
+        "r5-crystal-return-linked/south"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r5-crystal-return-linked",
+        "sourceRoom": "south"
+      }
+    },
+    {
+      "id": "uw.c.connected.r4-crystal-return-linked/north",
+      "chunkId": "uw.c.connected.r4-crystal-return-linked",
+      "domainId": "underground/crystal",
+      "layerId": "underground/crystal@-91",
+      "origin": [
+        -103.2651308042513,
+        -17.681914766127232,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940298,
+          0.9785249261448333,
+          0
+        ],
+        [
+          -0.9785249261448331,
+          0.206128525229404,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        3.999999999999995,
+        5.00000000000002,
+        7
+      ],
+      "bounds": {
+        "min": [
+          -108.15775543497548,
+          -17.681914766127232,
+          -91
+        ],
+        "max": [
+          -102.44061670333369,
+          -12.737172435400877,
+          -84
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r4-crystal-return-linked/north",
+        "r5-crystal-return-linked/north"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r5-crystal-return-linked",
+        "sourceRoom": "north"
+      }
+    },
+    {
+      "id": "uw.c.connected.r4-crystal-return-linked/bridge",
+      "chunkId": "uw.c.connected.r4-crystal-return-linked",
+      "domainId": "underground/crystal",
+      "layerId": "underground/crystal@-91",
+      "origin": [
+        -98.37250617352714,
+        -18.712557392274256,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940298,
+          0.9785249261448333,
+          0
+        ],
+        [
+          -0.9785249261448331,
+          0.20612852522940395,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        3.999999999999995,
+        2.0000000000000053,
+        7
+      ],
+      "bounds": {
+        "min": [
+          -100.32955602581681,
+          -18.712557392274256,
+          -91
+        ],
+        "max": [
+          -97.54799207260953,
+          -14.386200637236119,
+          -84
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r4-crystal-return-linked/bridge",
+        "r5-crystal-return-linked/bridge"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r5-crystal-return-linked",
+        "sourceRoom": "bridge"
+      }
+    }
+  ],
+  "portals": [
+    {
+      "id": "mine/portal-48",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r4-crystal-return-linked",
+        "domainId": "underground/crystal"
+      },
+      "point": [
+        -97.4982166473867,
+        -29.1161922294108,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": true
+    },
+    {
+      "id": "mine/portal-49",
+      "a": {
+        "chunkId": "uw.c.connected.r4-crystal-return-linked",
+        "domainId": "underground/crystal"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r4-mine-return-west",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -92.55113204188098,
+        -5.631594001934815,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": true
+    }
+  ],
+  "doors": [],
   "stationRooms": {},
   "stationPortals": [],
   "entryReturnSources": [],

@@ -16,6 +16,26 @@ bindings, station room groups and closed portals, and entry/return source pins.
 Raw exact-provider/BSP references remain provider inputs: having their bytes
 does not certify an operative support provider or grant player admission.
 
+## Underground semantics (real C sources, not inferred)
+
+The five underground scopes now carry the exact partition and door sources:
+
+- `rooms` — 209 real rooms from `c-full-closed-r2.partition-v3.json`
+  (crystal 5, mine 52, mine-2 23, palace 43, warrior-city 86), with origin,
+  axes, size, bounds and aliases.
+- `portals` — 178 real portals, 180 rows across scopes because two crossing
+  portals are listed in both endpoint domains with `crossDomain:true`;
+  `authority:'none'`, `prefetchOnly:true`, `transferAllowed:false` retained.
+- `doors` — all **25 door source rows** from
+  `c-full-closed-r2.door-states.json` (mine 4, warrior-city 21) with open and
+  closed poses, hinge, `portalPoint`, outside/inside, source visual/collision
+  hashes and the original transform. The 25 leaves are present in the same
+  scope's resources; no door state, opening or authority is granted here.
+- `entryReturnSources` — the original underground entry
+  `{east:-119,north:189,height:-90}` and the original return authority
+  `src/presence/underground-return-transport.ts`, carried by the mine scope.
+- Both source files are pinned in `semanticSources` with LF hashes.
+
 The Node module is
 `tools/asset-pipeline/export-legacy/q1/world-resource-selection.mjs`:
 

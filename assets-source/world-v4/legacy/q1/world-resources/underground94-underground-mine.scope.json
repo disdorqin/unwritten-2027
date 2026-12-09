@@ -43,7 +43,10 @@
     "chunks": 25,
     "instances": 1716,
     "assets": 197,
-    "resources": 447
+    "resources": 447,
+    "rooms": 52,
+    "portals": 53,
+    "doors": 4
   },
   "resources": [
     {
@@ -4581,6 +4584,14 @@
     {
       "path": "public/models/world-v4/underground/runtime/c-full-closed-r2.registry.json",
       "sha256LF": "e10316ca4fea043773ab507e323c551c1fe22bfb9abcc6b78c1084837e731aa6"
+    },
+    {
+      "path": "public/models/world-v4/underground/runtime/c-full-closed-r2.partition-v3.json",
+      "sha256LF": "640e959017865171048ca155bfcb2212548cdb30f171c886e36c448472953e35"
+    },
+    {
+      "path": "public/models/world-v4/underground/runtime/c-full-closed-r2.door-states.json",
+      "sha256LF": "0c6ea29d0f9ea0a2c0c4bf19fc338d18ce284d92aa0a00b6fe048db7f1dc0ce9"
     }
   ],
   "assetLicenses": {
@@ -5581,11 +5592,4814 @@
     }
   ],
   "dynamic": [],
-  "rooms": [],
-  "portals": [],
+  "rooms": [
+    {
+      "id": "uw.c.connected.mine-m1/crystal",
+      "chunkId": "uw.c.connected.mine-m1",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -47.668108551834464,
+        -18.152145203536644,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940509,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        9,
+        6.000000000000003,
+        4.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -53.539258108703464,
+          -18.152145203536644,
+          -91
+        ],
+        "max": [
+          -45.81295182476982,
+          -8.10864971685672,
+          -86.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.mine-m1/crystal",
+        "mine-m1/crystal"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "mine-m1",
+        "sourceRoom": "crystal"
+      }
+    },
+    {
+      "id": "uw.c.connected.mine-m1/gold",
+      "chunkId": "uw.c.connected.mine-m1",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -51.99680758165197,
+        -38.70116865257813,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940509,
+          0.9785249261448328,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940525,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        15,
+        5.999999999999996,
+        4.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -57.867957138520964,
+          -38.70116865257813,
+          -91
+        ],
+        "max": [
+          -48.904879703210895,
+          -22.78652360902921,
+          -86.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.mine-m1/gold",
+        "mine-m1/gold"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "mine-m1",
+        "sourceRoom": "gold"
+      }
+    },
+    {
+      "id": "uw.c.connected.mine-m1/haul-east",
+      "chunkId": "uw.c.connected.mine-m1",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -45.66011213693229,
+        -23.173892946876606,
+        -91
+      ],
+      "axes": [
+        [
+          0.2061285252294053,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        16.5,
+        3.0000000000000013,
+        4.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -48.59568691536679,
+          -23.173892946876606,
+          -91
+        ],
+        "max": [
+          -42.2589914706471,
+          -6.409846089798649,
+          -86.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.mine-m1/haul-east",
+        "mine-m1/haul-east"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "mine-m1",
+        "sourceRoom": "haul-east"
+      }
+    },
+    {
+      "id": "uw.c.connected.mine-m1/haul-west",
+      "chunkId": "uw.c.connected.mine-m1",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -49.06123280321747,
+        -39.31955422826635,
+        -91
+      ],
+      "axes": [
+        [
+          0.2061285252294049,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        16.5,
+        3.0000000000000013,
+        4.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -51.99680758165197,
+          -39.31955422826635,
+          -91
+        ],
+        "max": [
+          -45.66011213693229,
+          -22.55550737118839,
+          -86.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.mine-m1/haul-west",
+        "mine-m1/haul-west"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "mine-m1",
+        "sourceRoom": "haul-west"
+      }
+    },
+    {
+      "id": "uw.c.connected.mine-m1/iron",
+      "chunkId": "uw.c.connected.mine-m1",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -38.55219142868687,
+        -18.53951454138404,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940517,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940525,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.999999999999996,
+        5.999999999999996,
+        4.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -44.42334098555586,
+          -18.53951454138404,
+          -91
+        ],
+        "max": [
+          -36.69703470162222,
+          -8.496019054704117,
+          -86.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.mine-m1/iron",
+        "mine-m1/iron"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "mine-m1",
+        "sourceRoom": "iron"
+      }
+    },
+    {
+      "id": "uw.c.connected.mine-m1/shaft",
+      "chunkId": "uw.c.connected.mine-m1",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -39.24875355437837,
+        -29.123219053748894,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940472,
+          0.9785249261448328,
+          0
+        ],
+        [
+          -0.9785249261448328,
+          0.2061285252294052,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        10.500000000000002,
+        7.4999999999999964,
+        4.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -46.58769050046461,
+          -29.123219053748894,
+          -91
+        ],
+        "max": [
+          -37.08440403946962,
+          -17.30274339000761,
+          -86.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.mine-m1/shaft",
+        "mine-m1/shaft"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "mine-m1",
+        "sourceRoom": "shaft"
+      }
+    },
+    {
+      "id": "uw.c.connected.mine-m1/store",
+      "chunkId": "uw.c.connected.mine-m1",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -42.880890458504375,
+        -39.08853799042553,
+        -91
+      ],
+      "axes": [
+        [
+          0.2061285252294056,
+          0.9785249261448326,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940525,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        7.499999999999998,
+        5.999999999999996,
+        4.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -48.75204001537337,
+          -39.08853799042553,
+          -91
+        ],
+        "max": [
+          -41.33492651928383,
+          -30.512829892962856,
+          -86.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.mine-m1/store",
+        "mine-m1/store"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "mine-m1",
+        "sourceRoom": "store"
+      }
+    },
+    {
+      "id": "uw.c.connected.mine-m1/entry-apron",
+      "chunkId": "uw.c.connected.mine-m1",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -49.21582919713953,
+        -40.05344792287497,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940728,
+          0.9785249261448324,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        0.7500000000000007,
+        3.0000000000000013,
+        4.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -52.15140397557403,
+          -40.05344792287497,
+          -91
+        ],
+        "max": [
+          -49.06123280321747,
+          -38.70116865257813,
+          -86.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.mine-m1/entry-apron",
+        "mine-m1/entry-apron"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "mine-m1",
+        "sourceRoom": "entry-apron"
+      }
+    },
+    {
+      "id": "uw.c.connected.mine-camp-link/passage",
+      "chunkId": "uw.c.connected.mine-camp-link",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -42.2589914706471,
+        -7.028231665486865,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940525,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        5.999999999999996,
+        3.0000000000000013,
+        4.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -45.1945662490816,
+          -7.028231665486865,
+          -91
+        ],
+        "max": [
+          -41.02222031927067,
+          -0.5386965329296567,
+          -86.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.mine-camp-link/passage",
+        "mine-camp-link/passage"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "mine-camp-link",
+        "sourceRoom": "passage"
+      }
+    },
+    {
+      "id": "uw.c.connected.camp-campus-return-linked/street",
+      "chunkId": "uw.c.connected.camp-campus-return-linked",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -37.108120614691344,
+        -1.9815962095354918,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940497,
+          0.9785249261448328,
+          0
+        ],
+        [
+          -0.9785249261448328,
+          0.20612852522940503,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        52,
+        10,
+        8
+      ],
+      "bounds": {
+        "min": [
+          -46.89336987613967,
+          -1.9815962095354918,
+          -91
+        ],
+        "max": [
+          -26.389437302762285,
+          50.962985202289865,
+          -83
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.camp-campus-return-linked/street",
+        "camp-campus-return-linked/street"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "camp-campus-return-linked",
+        "sourceRoom": "street"
+      }
+    },
+    {
+      "id": "uw.c.connected.camp-campus-return-linked/rear",
+      "chunkId": "uw.c.connected.camp-campus-return-linked",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -56.678619137588,
+        2.140974295052609,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940492,
+          0.9785249261448328,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940506,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        52,
+        6.999999999999998,
+        8
+      ],
+      "bounds": {
+        "min": [
+          -63.52829362060183,
+          2.140974295052609,
+          -91
+        ],
+        "max": [
+          -45.959935825658945,
+          54.46717013118975,
+          -83
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.camp-campus-return-linked/rear",
+        "camp-campus-return-linked/rear"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "camp-campus-return-linked",
+        "sourceRoom": "rear"
+      }
+    },
+    {
+      "id": "uw.c.connected.camp-dormitory/lower",
+      "chunkId": "uw.c.connected.camp-dormitory",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -46.274984300451464,
+        3.0152638211930585,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940533,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448328,
+          0.20612852522940503,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.000000000000002,
+        10,
+        3
+      ],
+      "bounds": {
+        "min": [
+          -56.06023356189979,
+          3.0152638211930585,
+          -91
+        ],
+        "max": [
+          -44.62595609861622,
+          12.904748482645772,
+          -88
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.camp-dormitory/lower",
+        "camp-dormitory/lower"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "camp-dormitory",
+        "sourceRoom": "lower"
+      }
+    },
+    {
+      "id": "uw.c.connected.camp-dormitory/upper",
+      "chunkId": "uw.c.connected.camp-dormitory",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-88",
+      "origin": [
+        -46.274984300451464,
+        3.0152638211930585,
+        -88
+      ],
+      "axes": [
+        [
+          0.20612852522940533,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448328,
+          0.20612852522940503,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.000000000000002,
+        10,
+        3
+      ],
+      "bounds": {
+        "min": [
+          -56.06023356189979,
+          3.0152638211930585,
+          -88
+        ],
+        "max": [
+          -44.62595609861622,
+          12.904748482645772,
+          -85
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.camp-dormitory/upper",
+        "camp-dormitory/upper"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "camp-dormitory",
+        "sourceRoom": "upper"
+      }
+    },
+    {
+      "id": "uw.c.connected.camp-dormitory/stair",
+      "chunkId": "uw.c.connected.camp-dormitory",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -47.0261822801491,
+        9.151891689599143,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940261,
+          0.9785249261448332,
+          0
+        ],
+        [
+          -0.9785249261448328,
+          0.2061285252294051,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        2.1499999999999977,
+        5.400000000000003,
+        3
+      ],
+      "bounds": {
+        "min": [
+          -52.3102168813312,
+          9.151891689599143,
+          -91
+        ],
+        "max": [
+          -46.583005950905886,
+          12.36881431704932,
+          -88
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.camp-dormitory/stair",
+        "camp-dormitory/stair"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "camp-dormitory",
+        "sourceRoom": "stair"
+      }
+    },
+    {
+      "id": "uw.c.connected.camp-canteen/interior",
+      "chunkId": "uw.c.connected.camp-canteen",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -43.8014419976986,
+        14.757562934931052,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940592,
+          0.9785249261448327,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940533,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.999999999999998,
+        8.99999999999999,
+        3.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -52.60816633300209,
+          14.757562934931052,
+          -91
+        ],
+        "max": [
+          -41.94628527063395,
+          25.41944399729919,
+          -87.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.camp-canteen/interior",
+        "camp-canteen/interior"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "camp-canteen",
+        "sourceRoom": "interior"
+      }
+    },
+    {
+      "id": "uw.c.connected.camp-tool-house/interior",
+      "chunkId": "uw.c.connected.camp-tool-house",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -41.32789969494574,
+        26.49986204866905,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940533,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940533,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.99999999999999,
+        8.99999999999999,
+        3.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -50.13462403024923,
+          26.49986204866905,
+          -91
+        ],
+        "max": [
+          -39.472742967881096,
+          37.16174311103718,
+          -87.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.camp-tool-house/interior",
+        "camp-tool-house/interior"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "camp-tool-house",
+        "sourceRoom": "interior"
+      }
+    },
+    {
+      "id": "uw.c.connected.camp-infirmary/interior",
+      "chunkId": "uw.c.connected.camp-infirmary",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -38.85435739219288,
+        38.24216116240704,
+        -91
+      ],
+      "axes": [
+        [
+          0.206128525229405,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940533,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        9.000000000000004,
+        8.99999999999999,
+        3.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -47.66108172749637,
+          38.24216116240704,
+          -91
+        ],
+        "max": [
+          -36.999200665128235,
+          48.90404222477518,
+          -87.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.camp-infirmary/interior",
+        "camp-infirmary/interior"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "camp-infirmary",
+        "sourceRoom": "interior"
+      }
+    },
+    {
+      "id": "uw.c.connected.camp-return-link/passage",
+      "chunkId": "uw.c.connected.camp-return-link",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -53.778414377250975,
+        49.868102978309025,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940495,
+          0.9785249261448328,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        3.4000000000000115,
+        6.000000000000003,
+        4.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -59.649563934119975,
+          49.868102978309025,
+          -91
+        ],
+        "max": [
+          -53.077577391470996,
+          54.4318588785779,
+          -86.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.camp-return-link/passage",
+        "camp-return-link/passage"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "camp-return-link",
+        "sourceRoom": "passage"
+      }
+    },
+    {
+      "id": "uw.c.connected.r2-mine-gold-1-1/room",
+      "chunkId": "uw.c.connected.r2-mine-gold-1-1",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -46.83276038698162,
+        -137.8958389558319,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940503,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.2061285252294051,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999998,
+        47.99999999999999,
+        6.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -93.80195684193359,
+          -137.8958389558319,
+          -91
+        ],
+        "max": [
+          -36.93859117597018,
+          -81.03247328986849,
+          -84.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r2-mine-gold-1-1/room",
+        "r2-mine-gold-1-1/room"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r2-mine-gold-1-1",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r2-mine-geology-1-2/room",
+      "chunkId": "uw.c.connected.r2-mine-geology-1-2",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -93.80195684193359,
+        -128.00166974482045,
+        -91
+      ],
+      "axes": [
+        [
+          0.2061285252294052,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940484,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999998,
+        47.99999999999999,
+        6.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -140.77115329688556,
+          -128.00166974482045,
+          -91
+        ],
+        "max": [
+          -83.90778763092214,
+          -71.13830407885705,
+          -84.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r2-mine-geology-1-2/room",
+        "r2-mine-geology-1-2/room"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r2-mine-geology-1-2",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r2-mine-rest-2-0/room",
+      "chunkId": "uw.c.connected.r2-mine-rest-2-0",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        10.030605278981795,
+        -100.82081171189137,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940517,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.2061285252294048,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.999999999999986,
+        48,
+        6.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -36.93859117597018,
+          -100.82081171189137,
+          -91
+        ],
+        "max": [
+          19.92477448999324,
+          -43.95744604592796,
+          -84.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r2-mine-rest-2-0/room",
+        "r2-mine-rest-2-0/room"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r2-mine-rest-2-0",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-repair-0-0-extended/room",
+      "chunkId": "uw.c.connected.r3-mine-repair-0-0-extended",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -9.75773314304108,
+        -194.7592046217953,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940497,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940509,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999999,
+        48,
+        6.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -56.726929597993056,
+          -194.7592046217953,
+          -91
+        ],
+        "max": [
+          0.136436067970358,
+          -137.8958389558319,
+          -84.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-repair-0-0-extended/room",
+        "r3-mine-repair-0-0-extended/room"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-repair-0-0-extended",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-warehouse-0-1-extended/room",
+      "chunkId": "uw.c.connected.r3-mine-warehouse-0-1-extended",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -56.726929597993056,
+        -184.86503541078386,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940497,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940509,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999999,
+        48,
+        6.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -103.69612605294503,
+          -184.86503541078386,
+          -91
+        ],
+        "max": [
+          -46.83276038698162,
+          -128.00166974482045,
+          -84.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-warehouse-0-1-extended/room",
+        "r3-mine-warehouse-0-1-extended/room"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-warehouse-0-1-extended",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-deep-stope-0-2-extended/room",
+      "chunkId": "uw.c.connected.r3-mine-deep-stope-0-2-extended",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -103.69612605294503,
+        -174.97086619977242,
+        -91
+      ],
+      "axes": [
+        [
+          0.2061285252294051,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940453,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999999,
+        47.99999999999999,
+        6.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -150.665322507897,
+          -174.97086619977242,
+          -91
+        ],
+        "max": [
+          -93.80195684193359,
+          -118.10750053380902,
+          -84.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-deep-stope-0-2-extended/room",
+        "r3-mine-deep-stope-0-2-extended/room"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-deep-stope-0-2-extended",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-west-sorting/room",
+      "chunkId": "uw.c.connected.r3-mine-west-sorting",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -19.651902354052524,
+        -241.72840107674728,
+        -91
+      ],
+      "axes": [
+        [
+          0.2061285252294051,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940506,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999999,
+        48.00000000000001,
+        6.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -66.62109880900451,
+          -241.72840107674728,
+          -91
+        ],
+        "max": [
+          -9.75773314304108,
+          -184.86503541078386,
+          -84.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-west-sorting/room",
+        "r3-mine-west-sorting/room"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-west-sorting",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-west-sorting/side-work-8",
+      "chunkId": "uw.c.connected.r3-mine-west-sorting",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -36.5439011863566,
+        -234.5932503811111,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940425,
+          0.9785249261448331,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.2061285252294051,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        9.000000000000002,
+        11.999999999999998,
+        3.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -48.28620030009459,
+          -234.5932503811111,
+          -91
+        ],
+        "max": [
+          -34.68874445929196,
+          -223.31298374305473,
+          -87.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-west-sorting/side-work-8",
+        "r3-mine-west-sorting/side-work-8"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-west-sorting",
+        "sourceRoom": "side-work-8"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-west-sorting/side-work-40",
+      "chunkId": "uw.c.connected.r3-mine-west-sorting",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -29.94778837901564,
+        -203.28045274447643,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940636,
+          0.9785249261448324,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.2061285252294051,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.999999999999979,
+        11.999999999999998,
+        3.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -41.690087492753634,
+          -203.28045274447643,
+          -91
+        ],
+        "max": [
+          -28.092631651950988,
+          -192.0001861064201,
+          -87.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-west-sorting/side-work-40",
+        "r3-mine-west-sorting/side-work-40"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-west-sorting",
+        "sourceRoom": "side-work-40"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-west-warehouse/room",
+      "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -66.62109880900451,
+        -231.83423186573583,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940528,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.2061285252294051,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999999,
+        47.99999999999999,
+        6.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -113.59029526395648,
+          -231.83423186573583,
+          -91
+        ],
+        "max": [
+          -56.726929597993056,
+          -174.97086619977242,
+          -84.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-west-warehouse/room",
+        "r3-mine-west-warehouse/room"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-west-warehouse",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-west-warehouse/side-work-8",
+      "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -83.51309764130858,
+        -224.69908117009965,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940425,
+          0.9785249261448331,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        9.000000000000002,
+        12.000000000000005,
+        3.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -95.25539675504658,
+          -224.69908117009965,
+          -91
+        ],
+        "max": [
+          -81.65794091424394,
+          -213.41881453204329,
+          -87.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-west-warehouse/side-work-8",
+        "r3-mine-west-warehouse/side-work-8"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-west-warehouse",
+        "sourceRoom": "side-work-8"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-west-warehouse/side-work-40",
+      "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -76.91698483396762,
+        -193.386283533465,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940636,
+          0.9785249261448324,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940525,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.999999999999979,
+        11.999999999999991,
+        3.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -88.6592839477056,
+          -193.386283533465,
+          -91
+        ],
+        "max": [
+          -75.06182810690296,
+          -182.10601689540866,
+          -87.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-west-warehouse/side-work-40",
+        "r3-mine-west-warehouse/side-work-40"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-west-warehouse",
+        "sourceRoom": "side-work-40"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-west-geology/room",
+      "chunkId": "uw.c.connected.r3-mine-west-geology",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -113.59029526395648,
+        -221.9400626547244,
+        -91
+      ],
+      "axes": [
+        [
+          0.2061285252294051,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940453,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999999,
+        47.99999999999999,
+        6.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -160.55949171890845,
+          -221.9400626547244,
+          -91
+        ],
+        "max": [
+          -103.69612605294503,
+          -165.076696988761,
+          -84.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-west-geology/room",
+        "r3-mine-west-geology/room"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-west-geology",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-west-geology/side-work-8",
+      "chunkId": "uw.c.connected.r3-mine-west-geology",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -130.48229409626055,
+        -214.8049119590882,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940425,
+          0.9785249261448331,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        9.000000000000002,
+        12.000000000000005,
+        3.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -142.22459320999855,
+          -214.8049119590882,
+          -91
+        ],
+        "max": [
+          -128.6271373691959,
+          -203.52464532103184,
+          -87.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-west-geology/side-work-8",
+        "r3-mine-west-geology/side-work-8"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-west-geology",
+        "sourceRoom": "side-work-8"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-west-geology/side-work-40",
+      "chunkId": "uw.c.connected.r3-mine-west-geology",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -123.88618128891959,
+        -183.49211432245355,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940636,
+          0.9785249261448324,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940525,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.999999999999979,
+        11.999999999999991,
+        3.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -135.62848040265757,
+          -183.49211432245355,
+          -91
+        ],
+        "max": [
+          -122.03102456185493,
+          -172.2118476843972,
+          -87.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-west-geology/side-work-40",
+        "r3-mine-west-geology/side-work-40"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-west-geology",
+        "sourceRoom": "side-work-40"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-south-rest/room",
+      "chunkId": "uw.c.connected.r3-mine-south-rest",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        47.10563252292233,
+        -157.68417737785478,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940497,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.2061285252294051,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999999,
+        47.99999999999999,
+        6.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          0.136436067970358,
+          -157.68417737785478,
+          -91
+        ],
+        "max": [
+          56.999801733933765,
+          -100.82081171189137,
+          -84.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-south-rest/room",
+        "r3-mine-south-rest/room"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-south-rest",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-south-rest/side-work-8",
+      "chunkId": "uw.c.connected.r3-mine-south-rest",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        30.21363369061826,
+        -150.5490266822186,
+        -91
+      ],
+      "axes": [
+        [
+          0.206128525229405,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        9.000000000000004,
+        12.000000000000005,
+        3.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          18.47133457688026,
+          -150.5490266822186,
+          -91
+        ],
+        "max": [
+          32.068790417682905,
+          -139.26876004416224,
+          -87.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-south-rest/side-work-8",
+        "r3-mine-south-rest/side-work-8"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-south-rest",
+        "sourceRoom": "side-work-8"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-south-rest/side-work-40",
+      "chunkId": "uw.c.connected.r3-mine-south-rest",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        36.809746497959225,
+        -119.23622904558393,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940456,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.978524926144833,
+          0.20612852522940384,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.99999999999999,
+        12.000000000000004,
+        3.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          25.067447384221225,
+          -119.23622904558393,
+          -91
+        ],
+        "max": [
+          38.66490322502386,
+          -107.95596240752758,
+          -87.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-south-rest/side-work-40",
+        "r3-mine-south-rest/side-work-40"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-south-rest",
+        "sourceRoom": "side-work-40"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed/room",
+      "chunkId": "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -36.93859117597018,
+        -90.92664250087994,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940509,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940517,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        48,
+        47.999999999999986,
+        6.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -83.90778763092214,
+          -90.92664250087994,
+          -91
+        ],
+        "max": [
+          -27.044421964958737,
+          -34.06327683491652,
+          -84.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed/room",
+        "r5-mine-sorting-2-1-rail-reviewed/room"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r5-mine-sorting-2-1-rail-reviewed",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed/room",
+      "chunkId": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -83.90778763092214,
+        -81.03247328986849,
+        -91
+      ],
+      "axes": [
+        [
+          0.2061285252294051,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999999,
+        48.00000000000002,
+        6.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -130.87698408587414,
+          -81.03247328986849,
+          -91
+        ],
+        "max": [
+          -74.0136184199107,
+          -24.16910762390508,
+          -84.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed/room",
+        "r3-mine-crystal-2-2-rail-reviewed/room"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-crystal-2-2-rail-reviewed",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-iron-1-0-extended-rail-reviewed/room",
+      "chunkId": "uw.c.connected.r3-mine-iron-1-0-extended-rail-reviewed",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        0.136436067970358,
+        -147.79000816684334,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940497,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940509,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999999,
+        48,
+        6.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -46.83276038698162,
+          -147.79000816684334,
+          -91
+        ],
+        "max": [
+          10.030605278981795,
+          -90.92664250087994,
+          -84.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-iron-1-0-extended-rail-reviewed/room",
+        "r3-mine-iron-1-0-extended-rail-reviewed/room"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r3-mine-iron-1-0-extended-rail-reviewed",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r4-return-station-rear-linked/waiting",
+      "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -61.154302168294635,
+        43.96164216882818,
+        -91
+      ],
+      "axes": [
+        [
+          0.206128525229405,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940533,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        18.000000000000007,
+        8.99999999999999,
+        5.599999999999994
+      ],
+      "bounds": {
+        "min": [
+          -69.96102650359812,
+          43.96164216882818,
+          -91
+        ],
+        "max": [
+          -57.44398871416534,
+          63.43024756649982,
+          -85.4
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r4-return-station-rear-linked/waiting",
+        "r4-return-station-rear-linked/waiting"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r4-return-station-rear-linked",
+        "sourceRoom": "waiting"
+      }
+    },
+    {
+      "id": "uw.c.connected.r4-return-station-rear-linked/west-bay",
+      "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -69.96102650359812,
+        45.81679889589282,
+        -91
+      ],
+      "axes": [
+        [
+          0.206128525229405,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        6.000000000000003,
+        9.000000000000004,
+        5.599999999999994
+      ],
+      "bounds": {
+        "min": [
+          -78.76775083890162,
+          45.81679889589282,
+          -91
+        ],
+        "max": [
+          -68.72425535222169,
+          53.54310517982647,
+          -85.4
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r4-return-station-rear-linked/west-bay",
+        "r4-return-station-rear-linked/west-bay"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r4-return-station-rear-linked",
+        "sourceRoom": "west-bay"
+      }
+    },
+    {
+      "id": "uw.c.connected.r4-return-station-rear-linked/east-bay",
+      "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -67.48748420084526,
+        57.55909800963082,
+        -91
+      ],
+      "axes": [
+        [
+          0.206128525229405,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        6.000000000000003,
+        9.000000000000004,
+        5.599999999999994
+      ],
+      "bounds": {
+        "min": [
+          -76.29420853614876,
+          57.55909800963082,
+          -91
+        ],
+        "max": [
+          -66.25071304946883,
+          65.28540429356447,
+          -85.4
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r4-return-station-rear-linked/east-bay",
+        "r4-return-station-rear-linked/east-bay"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r4-return-station-rear-linked",
+        "sourceRoom": "east-bay"
+      }
+    },
+    {
+      "id": "uw.c.connected.r4-return-station-rear-linked/rear-service",
+      "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -74.59540490909069,
+        52.924719604138254,
+        -91
+      ],
+      "axes": [
+        [
+          0.206128525229405,
+          0.9785249261448329,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        6.000000000000003,
+        3.0000000000000013,
+        5.599999999999994
+      ],
+      "bounds": {
+        "min": [
+          -77.53097968752519,
+          52.924719604138254,
+          -91
+        ],
+        "max": [
+          -73.35863375771426,
+          59.41425473669547,
+          -85.4
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r4-return-station-rear-linked/rear-service",
+        "r4-return-station-rear-linked/rear-service"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r4-return-station-rear-linked",
+        "sourceRoom": "rear-service"
+      }
+    },
+    {
+      "id": "uw.c.connected.r4-mine-return-west/walk",
+      "chunkId": "uw.c.connected.r4-mine-return-west",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -90.88763966743475,
+        -5.982012494824804,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940495,
+          0.9785249261448328,
+          0
+        ],
+        [
+          -0.9785249261448326,
+          0.20612852522940578,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        32,
+        3.3999999999999977,
+        3.5
+      ],
+      "bounds": {
+        "min": [
+          -94.21462441632718,
+          -5.982012494824804,
+          -91
+        ],
+        "max": [
+          -84.2915268600938,
+          26.031622127589824,
+          -87.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r4-mine-return-west/walk",
+        "r4-mine-return-west/walk"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r4-mine-return-west",
+        "sourceRoom": "walk"
+      }
+    },
+    {
+      "id": "uw.c.connected.r4-mine-return-east/walk",
+      "chunkId": "uw.c.connected.r4-mine-return-east",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -84.2915268600938,
+        25.330785141809844,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940503,
+          0.9785249261448328,
+          0
+        ],
+        [
+          -0.9785249261448328,
+          0.20612852522940495,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        30.299999999999997,
+        3.4000000000000115,
+        3.5
+      ],
+      "bounds": {
+        "min": [
+          -87.61851160898624,
+          25.330785141809844,
+          -91
+        ],
+        "max": [
+          -78.04583254564282,
+          55.68092738977825,
+          -87.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r4-mine-return-east/walk",
+        "r4-mine-return-east/walk"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r4-mine-return-east",
+        "sourceRoom": "walk"
+      }
+    },
+    {
+      "id": "uw.c.connected.r4-mine-return-elbow/bend",
+      "chunkId": "uw.c.connected.r4-mine-return-elbow",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -77.26301260472695,
+        54.81518758381475,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940298,
+          0.9785249261448333,
+          0
+        ],
+        [
+          -0.9785249261448329,
+          0.20612852522940467,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        3.4000000000000097,
+        4.200000000000002,
+        3.799999999999997
+      ],
+      "bounds": {
+        "min": [
+          -81.37281729453525,
+          54.81518758381475,
+          -91
+        ],
+        "max": [
+          -76.56217561894698,
+          59.00791213867069,
+          -87.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r4-mine-return-elbow/bend",
+        "r4-mine-return-elbow/bend"
+      ],
+      "source": {
+        "group": "mine",
+        "pack": "r4-mine-return-elbow",
+        "sourceRoom": "bend"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-west-warehouse/storage-8",
+      "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -83.60784649467072,
+        -224.56670800519618,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940456,
+          0.9785249261448328,
+          0
+        ],
+        [
+          -0.9785249261448327,
+          0.2061285252294061,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.780000000000001,
+        11.760000000000005,
+        3.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -95.11529962613396,
+          -224.56670800519618,
+          -91
+        ],
+        "max": [
+          -81.79803804315655,
+          -213.55118769694673,
+          -87.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-west-warehouse/storage-8"
+      ],
+      "source": {
+        "group": "closed-r2-overlay",
+        "sourceRoom": "uw.c.connected.r3-mine-west-warehouse/storage-8"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-mine-west-warehouse/storage-40",
+      "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -77.01173368732977,
+        -193.25391036856152,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940456,
+          0.9785249261448328,
+          0
+        ],
+        [
+          -0.9785249261448327,
+          0.2061285252294061,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.780000000000001,
+        11.760000000000005,
+        3.200000000000003
+      ],
+      "bounds": {
+        "min": [
+          -88.519186818793,
+          -193.25391036856152,
+          -91
+        ],
+        "max": [
+          -75.2019252358156,
+          -182.23839006031207,
+          -87.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-mine-west-warehouse/storage-40"
+      ],
+      "source": {
+        "group": "closed-r2-overlay",
+        "sourceRoom": "uw.c.connected.r3-mine-west-warehouse/storage-40"
+      }
+    },
+    {
+      "id": "uw.c.connected.camp-dormitory/porch",
+      "chunkId": "uw.c.connected.camp-dormitory",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -43.74077457751947,
+        5.342876563939781,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940503,
+          0.9785249261448328,
+          0
+        ],
+        [
+          -0.9785249261448328,
+          0.20612852522940503,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        2.4000000000000004,
+        2,
+        2.25
+      ],
+      "bounds": {
+        "min": [
+          -45.69782442980913,
+          5.342876563939781,
+          -91
+        ],
+        "max": [
+          -43.2460661169689,
+          8.10359343714619,
+          -88.75
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.camp-dormitory/porch"
+      ],
+      "source": {
+        "kind": "open-support-prefetch-zone",
+        "notEnclosedRoom": true,
+        "notClearanceClaim": true,
+        "assetId": "uw.c.native-fusion.camp-dormitory.shell.porch",
+        "instanceId": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.porch.i00",
+        "collisionUri": "/models/world-v4/underground/c6-pre/collision/492c6766edb7e47db9ce25a4487d4b2163ec3267ac946039692e7ac99eddd3fa.json",
+        "collisionSha256": "492c6766edb7e47db9ce25a4487d4b2163ec3267ac946039692e7ac99eddd3fa",
+        "visualSha256": "bee5bb5013e3f25330423d59f5172dd658439d33d3a537b4b38707651ed5282f",
+        "recipePath": "assets-source/world-v4/underground/native-fusion/camp-dormitory/recipe.json",
+        "recipeSha256": "dcd5e57c78c2e60e2a4893d3f7e7a73c06a82dc28ba3358f124e6fbdf9f6c3f1"
+      }
+    },
+    {
+      "id": "uw.c.connected.camp-canteen/porch",
+      "chunkId": "uw.c.connected.camp-canteen",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -41.226006569720724,
+        17.28088066290674,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940503,
+          0.9785249261448328,
+          0
+        ],
+        [
+          -0.9785249261448328,
+          0.20612852522940503,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        3,
+        2,
+        2.25
+      ],
+      "bounds": {
+        "min": [
+          -43.18305642201039,
+          17.28088066290674,
+          -91
+        ],
+        "max": [
+          -40.60762099403251,
+          20.628712491800048,
+          -88.75
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.camp-canteen/porch"
+      ],
+      "source": {
+        "kind": "open-support-prefetch-zone",
+        "notEnclosedRoom": true,
+        "notClearanceClaim": true,
+        "assetId": "uw.c.native-fusion.camp-canteen.shell.porch",
+        "instanceId": "uw.c.connected.camp-canteen.uw.c.native-fusion.camp-canteen.shell.porch.i00",
+        "collisionUri": "/models/world-v4/underground/c6-pre/collision/48a349a0fbb24d2062d3f7b338f8c7b045941def614936689fc036a83abfc94d.json",
+        "collisionSha256": "48a349a0fbb24d2062d3f7b338f8c7b045941def614936689fc036a83abfc94d",
+        "visualSha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0",
+        "recipePath": "assets-source/world-v4/underground/native-fusion/camp-canteen/recipe.json",
+        "recipeSha256": "9ce2bec5178c309708f9186c885f47ce36c32d19caecacfa2b343ba4269a7118"
+      }
+    },
+    {
+      "id": "uw.c.connected.camp-tool-house/porch",
+      "chunkId": "uw.c.connected.camp-tool-house",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -38.75246426696786,
+        29.02317977664474,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940503,
+          0.9785249261448328,
+          0
+        ],
+        [
+          -0.9785249261448328,
+          0.20612852522940503,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        3,
+        2,
+        2.25
+      ],
+      "bounds": {
+        "min": [
+          -40.70951411925753,
+          29.02317977664474,
+          -91
+        ],
+        "max": [
+          -38.13407869127965,
+          32.37101160553805,
+          -88.75
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.camp-tool-house/porch"
+      ],
+      "source": {
+        "kind": "open-support-prefetch-zone",
+        "notEnclosedRoom": true,
+        "notClearanceClaim": true,
+        "assetId": "uw.c.native-fusion.camp-tool-house.shell.porch",
+        "instanceId": "uw.c.connected.camp-tool-house.uw.c.native-fusion.camp-tool-house.shell.porch.i00",
+        "collisionUri": "/models/world-v4/underground/c6-pre/collision/6ca4a10a1f861144d94d373a902fc60f9605b567ae53fd0d6a49282b6d8bada0.json",
+        "collisionSha256": "6ca4a10a1f861144d94d373a902fc60f9605b567ae53fd0d6a49282b6d8bada0",
+        "visualSha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0",
+        "recipePath": "assets-source/world-v4/underground/native-fusion/camp-tool-house/recipe.json",
+        "recipeSha256": "823dc25c0bc8964540776d89824208191277ed09ae70290efe38b1a0c923fa0a"
+      }
+    },
+    {
+      "id": "uw.c.connected.camp-infirmary/porch",
+      "chunkId": "uw.c.connected.camp-infirmary",
+      "domainId": "underground/mine",
+      "layerId": "underground/mine@-91",
+      "origin": [
+        -36.278921964215,
+        40.765478890382724,
+        -91
+      ],
+      "axes": [
+        [
+          0.20612852522940503,
+          0.9785249261448328,
+          0
+        ],
+        [
+          -0.9785249261448328,
+          0.20612852522940503,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        3,
+        2,
+        2.25
+      ],
+      "bounds": {
+        "min": [
+          -38.235971816504666,
+          40.765478890382724,
+          -91
+        ],
+        "max": [
+          -35.660536388526786,
+          44.113310719276036,
+          -88.75
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.camp-infirmary/porch"
+      ],
+      "source": {
+        "kind": "open-support-prefetch-zone",
+        "notEnclosedRoom": true,
+        "notClearanceClaim": true,
+        "assetId": "uw.c.native-fusion.camp-infirmary.shell.porch",
+        "instanceId": "uw.c.connected.camp-infirmary.uw.c.native-fusion.camp-infirmary.shell.porch.i00",
+        "collisionUri": "/models/world-v4/underground/c6-pre/collision/2216847a42f2176c81a5c91a762e7fbabffcd3725f0a0924ff5ee78b5614cd9d.json",
+        "collisionSha256": "2216847a42f2176c81a5c91a762e7fbabffcd3725f0a0924ff5ee78b5614cd9d",
+        "visualSha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0",
+        "recipePath": "assets-source/world-v4/underground/native-fusion/camp-infirmary/recipe.json",
+        "recipeSha256": "49f28c9ca8e4640739a3d8635a26928725f4096b0889afb704d680b1bad17990"
+      }
+    }
+  ],
+  "portals": [
+    {
+      "id": "mine/portal-0",
+      "a": {
+        "roomId": "uw.c.connected.mine-m1/haul-west",
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "roomId": "uw.c.connected.mine-m1/haul-east",
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -47.12789952614954,
+        -22.8647001590325,
+        -91
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-1",
+      "a": {
+        "roomId": "uw.c.connected.mine-m1/haul-west",
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "roomId": "uw.c.connected.mine-m1/gold",
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -50.141650854587326,
+        -29.89444431727464,
+        -91
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-2",
+      "a": {
+        "roomId": "uw.c.connected.mine-m1/haul-east",
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "roomId": "uw.c.connected.mine-m1/crystal",
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -46.740530188302145,
+        -13.748783035884898,
+        -91
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-3",
+      "a": {
+        "roomId": "uw.c.connected.mine-m1/haul-west",
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "roomId": "uw.c.connected.mine-m1/store",
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -48.13365443968515,
+        -34.9161920606146,
+        -91
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-4",
+      "a": {
+        "roomId": "uw.c.connected.mine-m1/haul-west",
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "roomId": "uw.c.connected.mine-m1/shaft",
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -46.278497712620506,
+        -26.109467725311106,
+        -91
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-5",
+      "a": {
+        "roomId": "uw.c.connected.mine-m1/haul-east",
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "roomId": "uw.c.connected.mine-m1/iron",
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -42.87737704633532,
+        -9.963806443921364,
+        -91
+      ],
+      "width": 2.7,
+      "height": 3.35,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-6",
+      "a": {
+        "roomId": "uw.c.connected.mine-m1/entry-apron",
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "roomId": "uw.c.connected.mine-m1/haul-west",
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -50.52902019243472,
+        -39.010361440422244,
+        -91
+      ],
+      "width": 2.75,
+      "height": 4.2,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-9",
+      "a": {
+        "roomId": "uw.c.connected.camp-campus-return-linked/street",
+        "chunkId": "uw.c.connected.camp-campus-return-linked",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.camp-dormitory",
+        "domainId": "underground/mine",
+        "resolution": "source-qualified-placement"
+      },
+      "point": [
+        -44.080535302931075,
+        6.640783590451219,
+        -91
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-10",
+      "a": {
+        "roomId": "uw.c.connected.camp-campus-return-linked/street",
+        "chunkId": "uw.c.connected.camp-campus-return-linked",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.camp-canteen",
+        "domainId": "underground/mine",
+        "resolution": "source-qualified-placement"
+      },
+      "point": [
+        -41.50392873756351,
+        18.872345167261635,
+        -91
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-11",
+      "a": {
+        "roomId": "uw.c.connected.camp-campus-return-linked/street",
+        "chunkId": "uw.c.connected.camp-campus-return-linked",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.camp-tool-house",
+        "domainId": "underground/mine",
+        "resolution": "source-qualified-placement"
+      },
+      "point": [
+        -39.03038643481065,
+        30.61464428099962,
+        -91
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-12",
+      "a": {
+        "roomId": "uw.c.connected.camp-campus-return-linked/street",
+        "chunkId": "uw.c.connected.camp-campus-return-linked",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.camp-infirmary",
+        "domainId": "underground/mine",
+        "resolution": "source-qualified-placement"
+      },
+      "point": [
+        -36.55684413205779,
+        42.35694339473762,
+        -91
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-15",
+      "a": {
+        "roomId": "uw.c.connected.camp-dormitory/lower",
+        "chunkId": "uw.c.connected.camp-dormitory",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "roomId": "uw.c.connected.camp-dormitory/stair",
+        "chunkId": "uw.c.connected.camp-dormitory",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -46.84066660744264,
+        10.032564123129486,
+        -91
+      ],
+      "width": 1.55,
+      "height": 2.6,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-16",
+      "a": {
+        "roomId": "uw.c.connected.camp-dormitory/stair",
+        "chunkId": "uw.c.connected.camp-dormitory",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "roomId": "uw.c.connected.camp-dormitory/upper",
+        "chunkId": "uw.c.connected.camp-dormitory",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -52.12470120862474,
+        11.145658159368274,
+        -88
+      ],
+      "width": 1.55,
+      "height": 2.6,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-22",
+      "a": {
+        "roomId": "uw.c.connected.r4-return-station-rear-linked/waiting",
+        "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+        "domainId": "underground/mine",
+        "resolution": "source-placement-room"
+      },
+      "b": {
+        "roomId": "uw.c.connected.r4-return-station-rear-linked/west-bay",
+        "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+        "domainId": "underground/mine",
+        "resolution": "source-placement-room"
+      },
+      "point": [
+        -68.9303838774511,
+        50.709423526616995,
+        -91
+      ],
+      "width": 2.6,
+      "height": 5.6,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-23",
+      "a": {
+        "roomId": "uw.c.connected.r4-return-station-rear-linked/waiting",
+        "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+        "domainId": "underground/mine",
+        "resolution": "source-placement-room"
+      },
+      "b": {
+        "roomId": "uw.c.connected.r4-return-station-rear-linked/east-bay",
+        "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+        "domainId": "underground/mine",
+        "resolution": "source-placement-room"
+      },
+      "point": [
+        -67.28135567561586,
+        58.53762293577565,
+        -91
+      ],
+      "width": 2.6,
+      "height": 5.6,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-24",
+      "a": {
+        "roomId": "uw.c.connected.r4-return-station-rear-linked/west-bay",
+        "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+        "domainId": "underground/mine",
+        "resolution": "source-placement-room"
+      },
+      "b": {
+        "roomId": "uw.c.connected.r4-return-station-rear-linked/rear-service",
+        "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+        "domainId": "underground/mine",
+        "resolution": "source-placement-room"
+      },
+      "point": [
+        -76.16104479092242,
+        53.2545252445053,
+        -91
+      ],
+      "width": 2.6,
+      "height": 5.6,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-25",
+      "a": {
+        "roomId": "uw.c.connected.r4-return-station-rear-linked/rear-service",
+        "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+        "domainId": "underground/mine",
+        "resolution": "source-placement-room"
+      },
+      "b": {
+        "roomId": "uw.c.connected.r4-return-station-rear-linked/east-bay",
+        "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+        "domainId": "underground/mine",
+        "resolution": "source-placement-room"
+      },
+      "point": [
+        -74.92427363954599,
+        59.1256748013743,
+        -91
+      ],
+      "width": 2.6,
+      "height": 5.6,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-27",
+      "a": {
+        "roomId": "uw.c.connected.camp-campus-return-linked/rear",
+        "chunkId": "uw.c.connected.camp-campus-return-linked",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "roomId": "uw.c.connected.camp-return-link/passage",
+        "chunkId": "uw.c.connected.camp-return-link",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -53.42799588436098,
+        51.53159535275525,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-28",
+      "a": {
+        "roomId": "uw.c.connected.camp-return-link/passage",
+        "chunkId": "uw.c.connected.camp-return-link",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "roomId": "uw.c.connected.r4-return-station-rear-linked/waiting",
+        "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+        "domainId": "underground/mine",
+        "resolution": "source-placement-room"
+      },
+      "point": [
+        -59.29914544122998,
+        52.76836650413168,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-29",
+      "a": {
+        "chunkId": "uw.c.connected.r2-mine-gold-1-1",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r2-mine-geology-1-2",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -88.85487223642787,
+        -104.51707151734448,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-30",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-repair-0-0-extended",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-mine-warehouse-0-1-extended",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -51.77984499248735,
+        -161.3804371833079,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-31",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-warehouse-0-1-extended",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r2-mine-gold-1-1",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -70.3173586144576,
+        -132.94875435032617,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-32",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-warehouse-0-1-extended",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-mine-deep-stope-0-2-extended",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -98.74904144743931,
+        -151.48626797229645,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-33",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-deep-stope-0-2-extended",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r2-mine-geology-1-2",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -117.28655506940959,
+        -123.05458513931474,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-34",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-west-sorting",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-mine-repair-0-0-extended",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -33.24233137051707,
+        -189.81212001628958,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-35",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-mine-warehouse-0-1-extended",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -80.21152782546905,
+        -179.91795080527814,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-36",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-west-geology",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-mine-deep-stope-0-2-extended",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -127.18072428042102,
+        -170.02378159426672,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-37",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-west-sorting",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -61.67401420349878,
+        -208.34963363825986,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-38",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-mine-west-geology",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -108.64321065845076,
+        -198.45546442724842,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-39",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-repair-0-0-extended",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-mine-iron-1-0-extended-rail-reviewed",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -23.348162159505634,
+        -142.8429235613376,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-40",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-iron-1-0-extended-rail-reviewed",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r2-mine-rest-2-0",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -13.453992948494196,
+        -95.87372710638566,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-41",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-iron-1-0-extended-rail-reviewed",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r2-mine-gold-1-1",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -41.885675781475896,
+        -114.41124072835592,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-42",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-south-rest",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-mine-iron-1-0-extended-rail-reviewed",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        5.08352067347608,
+        -124.30540993936737,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-43",
+      "a": {
+        "chunkId": "uw.c.connected.r2-mine-gold-1-1",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -60.423189403446166,
+        -85.97955789537421,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-44",
+      "a": {
+        "chunkId": "uw.c.connected.r2-mine-geology-1-2",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -107.39238585839814,
+        -76.08538868436277,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-45",
+      "a": {
+        "chunkId": "uw.c.connected.r2-mine-rest-2-0",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -31.99150657046446,
+        -67.44204427340395,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-46",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -78.96070302541642,
+        -57.54787506239251,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-47",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-sorting-2-1-rail-reviewed",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -50.52902019243472,
+        -39.010361440422244,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-48",
+      "a": {
+        "chunkId": "uw.c.connected.r3-mine-crystal-2-2-rail-reviewed",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r4-crystal-return-linked",
+        "domainId": "underground/crystal"
+      },
+      "point": [
+        -97.4982166473867,
+        -29.1161922294108,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": true
+    },
+    {
+      "id": "mine/portal-49",
+      "a": {
+        "chunkId": "uw.c.connected.r4-crystal-return-linked",
+        "domainId": "underground/crystal"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r4-mine-return-west",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -92.55113204188098,
+        -5.631594001934815,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": true
+    },
+    {
+      "id": "mine/portal-50",
+      "a": {
+        "chunkId": "uw.c.connected.r4-mine-return-west",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r4-mine-return-east",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -85.95501923454002,
+        25.681203634699834,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-51",
+      "a": {
+        "chunkId": "uw.c.connected.r4-mine-return-east",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r4-mine-return-elbow",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -79.70932492008905,
+        55.33050889688826,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-52",
+      "a": {
+        "chunkId": "uw.c.connected.r4-return-station-rear-linked",
+        "domainId": "underground/mine"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r4-mine-return-elbow",
+        "domainId": "underground/mine"
+      },
+      "point": [
+        -76.91259411183697,
+        56.47867995826097,
+        -91
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-14",
+      "a": {
+        "roomId": "uw.c.connected.camp-dormitory/porch",
+        "chunkId": "uw.c.connected.camp-dormitory",
+        "domainId": "underground/mine",
+        "resolution": "exact-porch-support"
+      },
+      "b": {
+        "roomId": "uw.c.connected.camp-dormitory/lower",
+        "chunkId": "uw.c.connected.camp-dormitory",
+        "domainId": "underground/mine",
+        "resolution": "source-room"
+      },
+      "point": [
+        -45.45047019953384,
+        6.929363525772387,
+        -91
+      ],
+      "width": 1.4,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "sourceProof": {
+        "assetId": "uw.c.native-fusion.camp-dormitory.shell.porch",
+        "instanceId": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.porch.i00",
+        "collisionUri": "/models/world-v4/underground/c6-pre/collision/492c6766edb7e47db9ce25a4487d4b2163ec3267ac946039692e7ac99eddd3fa.json",
+        "collisionSha256": "492c6766edb7e47db9ce25a4487d4b2163ec3267ac946039692e7ac99eddd3fa",
+        "visualSha256": "bee5bb5013e3f25330423d59f5172dd658439d33d3a537b4b38707651ed5282f"
+      },
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-17",
+      "a": {
+        "roomId": "uw.c.connected.camp-canteen/porch",
+        "chunkId": "uw.c.connected.camp-canteen",
+        "domainId": "underground/mine",
+        "resolution": "exact-porch-support"
+      },
+      "b": {
+        "roomId": "uw.c.connected.camp-canteen/interior",
+        "chunkId": "uw.c.connected.camp-canteen",
+        "domainId": "underground/mine",
+        "resolution": "source-room"
+      },
+      "point": [
+        -42.87386363416628,
+        19.1609251025828,
+        -91
+      ],
+      "width": 1.5,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "sourceProof": {
+        "assetId": "uw.c.native-fusion.camp-canteen.shell.porch",
+        "instanceId": "uw.c.connected.camp-canteen.uw.c.native-fusion.camp-canteen.shell.porch.i00",
+        "collisionUri": "/models/world-v4/underground/c6-pre/collision/48a349a0fbb24d2062d3f7b338f8c7b045941def614936689fc036a83abfc94d.json",
+        "collisionSha256": "48a349a0fbb24d2062d3f7b338f8c7b045941def614936689fc036a83abfc94d",
+        "visualSha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0"
+      },
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-18",
+      "a": {
+        "roomId": "uw.c.connected.camp-tool-house/porch",
+        "chunkId": "uw.c.connected.camp-tool-house",
+        "domainId": "underground/mine",
+        "resolution": "exact-porch-support"
+      },
+      "b": {
+        "roomId": "uw.c.connected.camp-tool-house/interior",
+        "chunkId": "uw.c.connected.camp-tool-house",
+        "domainId": "underground/mine",
+        "resolution": "source-room"
+      },
+      "point": [
+        -40.400321331413416,
+        30.903224216320787,
+        -91
+      ],
+      "width": 1.5,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "sourceProof": {
+        "assetId": "uw.c.native-fusion.camp-tool-house.shell.porch",
+        "instanceId": "uw.c.connected.camp-tool-house.uw.c.native-fusion.camp-tool-house.shell.porch.i00",
+        "collisionUri": "/models/world-v4/underground/c6-pre/collision/6ca4a10a1f861144d94d373a902fc60f9605b567ae53fd0d6a49282b6d8bada0.json",
+        "collisionSha256": "6ca4a10a1f861144d94d373a902fc60f9605b567ae53fd0d6a49282b6d8bada0",
+        "visualSha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0"
+      },
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-19",
+      "a": {
+        "roomId": "uw.c.connected.camp-infirmary/porch",
+        "chunkId": "uw.c.connected.camp-infirmary",
+        "domainId": "underground/mine",
+        "resolution": "exact-porch-support"
+      },
+      "b": {
+        "roomId": "uw.c.connected.camp-infirmary/interior",
+        "chunkId": "uw.c.connected.camp-infirmary",
+        "domainId": "underground/mine",
+        "resolution": "source-room"
+      },
+      "point": [
+        -37.92677902866056,
+        42.645523330058786,
+        -91
+      ],
+      "width": 1.5,
+      "height": 2.25,
+      "kind": "dynamicDoor",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "sourceProof": {
+        "assetId": "uw.c.native-fusion.camp-infirmary.shell.porch",
+        "instanceId": "uw.c.connected.camp-infirmary.uw.c.native-fusion.camp-infirmary.shell.porch.i00",
+        "collisionUri": "/models/world-v4/underground/c6-pre/collision/2216847a42f2176c81a5c91a762e7fbabffcd3725f0a0924ff5ee78b5614cd9d.json",
+        "collisionSha256": "2216847a42f2176c81a5c91a762e7fbabffcd3725f0a0924ff5ee78b5614cd9d",
+        "visualSha256": "f9cfb0b2e2394965bfc06e5daa011add73641d131d50298f9905d804dc1befc0"
+      },
+      "crossDomain": false
+    },
+    {
+      "id": "overlay/portal-2",
+      "a": {
+        "roomId": "uw.c.connected.r3-mine-west-warehouse/room",
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "domainId": "underground/mine",
+        "resolution": "exact-source-base-room"
+      },
+      "b": {
+        "roomId": "uw.c.connected.r3-mine-west-warehouse/storage-8",
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "domainId": "underground/mine",
+        "resolution": "overlay-room"
+      },
+      "point": [
+        -89.38424719817758,
+        -223.4623100187232,
+        -91
+      ],
+      "width": 4,
+      "height": 2.7,
+      "kind": "overlay-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "sourceProof": {
+        "sourceOverlaySha256": "2f958919f0a5d9d863de07dc7f29f5a332442ac43e785d57ff097e13de06dfc5"
+      },
+      "crossDomain": false
+    },
+    {
+      "id": "overlay/portal-3",
+      "a": {
+        "roomId": "uw.c.connected.r3-mine-west-warehouse/room",
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "domainId": "underground/mine",
+        "resolution": "exact-source-base-room"
+      },
+      "b": {
+        "roomId": "uw.c.connected.r3-mine-west-warehouse/storage-8",
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "domainId": "underground/mine",
+        "resolution": "overlay-room"
+      },
+      "point": [
+        -87.52909047111294,
+        -214.6555856834197,
+        -91
+      ],
+      "width": 4,
+      "height": 2.7,
+      "kind": "overlay-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "sourceProof": {
+        "sourceOverlaySha256": "2f958919f0a5d9d863de07dc7f29f5a332442ac43e785d57ff097e13de06dfc5"
+      },
+      "crossDomain": false
+    },
+    {
+      "id": "overlay/portal-4",
+      "a": {
+        "roomId": "uw.c.connected.r3-mine-west-warehouse/room",
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "domainId": "underground/mine",
+        "resolution": "exact-source-base-room"
+      },
+      "b": {
+        "roomId": "uw.c.connected.r3-mine-west-warehouse/storage-40",
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "domainId": "underground/mine",
+        "resolution": "overlay-room"
+      },
+      "point": [
+        -82.78813439083662,
+        -192.14951238208855,
+        -91
+      ],
+      "width": 4,
+      "height": 2.7,
+      "kind": "overlay-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "sourceProof": {
+        "sourceOverlaySha256": "2f958919f0a5d9d863de07dc7f29f5a332442ac43e785d57ff097e13de06dfc5"
+      },
+      "crossDomain": false
+    },
+    {
+      "id": "overlay/portal-5",
+      "a": {
+        "roomId": "uw.c.connected.r3-mine-west-warehouse/room",
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "domainId": "underground/mine",
+        "resolution": "exact-source-base-room"
+      },
+      "b": {
+        "roomId": "uw.c.connected.r3-mine-west-warehouse/storage-40",
+        "chunkId": "uw.c.connected.r3-mine-west-warehouse",
+        "domainId": "underground/mine",
+        "resolution": "overlay-room"
+      },
+      "point": [
+        -80.93297766377196,
+        -183.34278804678505,
+        -91
+      ],
+      "width": 4,
+      "height": 2.7,
+      "kind": "overlay-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "sourceProof": {
+        "sourceOverlaySha256": "2f958919f0a5d9d863de07dc7f29f5a332442ac43e785d57ff097e13de06dfc5"
+      },
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-7",
+      "a": {
+        "roomId": "uw.c.connected.mine-m1/haul-east",
+        "chunkId": "uw.c.connected.mine-m1",
+        "domainId": "underground/mine",
+        "resolution": "exact-source-seam-room"
+      },
+      "b": {
+        "roomId": "uw.c.connected.mine-camp-link/passage",
+        "chunkId": "uw.c.connected.mine-camp-link",
+        "domainId": "underground/mine",
+        "resolution": "exact-source-seam-room"
+      },
+      "point": [
+        -43.72677885986435,
+        -6.719038877642757,
+        -91
+      ],
+      "width": 2.7,
+      "height": 3.25,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "sourceProof": {
+        "sourceAssemblySha256": "03f8c1a36d50403dcb7888b854e68311d2a37ebe1b4e25cee4d5166d9cb2f68d"
+      },
+      "crossDomain": false
+    },
+    {
+      "id": "mine/portal-8",
+      "a": {
+        "roomId": "uw.c.connected.mine-camp-link/passage",
+        "chunkId": "uw.c.connected.mine-camp-link",
+        "domainId": "underground/mine",
+        "resolution": "exact-source-seam-room"
+      },
+      "b": {
+        "roomId": "uw.c.connected.camp-campus-return-linked/street",
+        "chunkId": "uw.c.connected.camp-campus-return-linked",
+        "domainId": "underground/mine",
+        "resolution": "exact-source-seam-room"
+      },
+      "point": [
+        -42.49000770848792,
+        -0.8478893207737643,
+        -91
+      ],
+      "width": 2.7,
+      "height": 3.25,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "sourceProof": {
+        "sourceAssemblySha256": "03f8c1a36d50403dcb7888b854e68311d2a37ebe1b4e25cee4d5166d9cb2f68d"
+      },
+      "crossDomain": false
+    }
+  ],
+  "doors": [
+    {
+      "chunkId": "uw.c.connected.camp-dormitory",
+      "domainId": "underground/mine",
+      "instanceId": "uw.c.connected.camp-dormitory.uw.c.native-fusion.camp-dormitory.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.camp-dormitory.shell.door-leaf",
+      "sourceVisualSha256": "40da9acd8b2b070d973ddc45984099ec76ba2170aab1e90e8218e3f4c89fb975",
+      "collisionSha256": "a27c554838c6a548e87ff131a0c8fcdf7db9e5e9aaa23807147657ec5b78f7e3",
+      "sourceTransform": {
+        "position": [
+          -46.274984300451464,
+          3.0152638211930585,
+          -91
+        ],
+        "rotation": [
+          0,
+          0,
+          0.6300283623657728,
+          0.7765721232536631
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "proof": {
+        "pack": "camp-dormitory",
+        "assetId": "uw.c.native-fusion.camp-dormitory.shell.door-leaf",
+        "sourceUri": "/models/world-v4/underground/native-fusion/camp-dormitory/door-leaf-lod0-40da9acd8b2b.glb",
+        "sourceSha256": "40da9acd8b2b070d973ddc45984099ec76ba2170aab1e90e8218e3f4c89fb975",
+        "hinge": [
+          3.34,
+          0.06,
+          0
+        ],
+        "portal": {
+          "a": "porch",
+          "b": "lower",
+          "point": [
+            4,
+            0,
+            0
+          ],
+          "width": 1.4,
+          "height": 2.25,
+          "kind": "dynamicDoor",
+          "authority": "unbound"
+        },
+        "originalLeafBoundsENH": [
+          [
+            3.2850000858306885,
+            0.009999999776482582,
+            0
+          ],
+          [
+            3.3949999809265137,
+            1.3300000429153442,
+            2.200000047683716
+          ]
+        ],
+        "originalPose": "open",
+        "best": {
+          "shift": [
+            0.045,
+            0,
+            0
+          ],
+          "closedYaw": -1.5707963267948966,
+          "openYaw": 0,
+          "checkedAngles": 91,
+          "closedBlocked": 25,
+          "openClear": 25,
+          "staticClear": 25,
+          "rayCount": 25
+        },
+        "attempts": [
+          {
+            "shift": [
+              0.045,
+              0,
+              0
+            ],
+            "colliding": 0,
+            "open": 25,
+            "closed": 25
+          }
+        ],
+        "staticClear": 25,
+        "scope": "actual original leaf + retained static box SAT + static mesh aperture rays; sampled not continuous"
+      },
+      "poses": {
+        "closed": {
+          "position": [
+            -48.916591702956126,
+            6.9696961864046045,
+            -91
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.10362208706440718,
+            0.9946167418017939
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "open": {
+          "position": [
+            -46.26570851681614,
+            3.059297442869576,
+            -91
+          ],
+          "rotation": [
+            0,
+            0,
+            0.6300283623657728,
+            0.7765721232536631
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "worldHinge": [
+        -45.635950738118616,
+        6.3399384077070815,
+        -91
+      ],
+      "portalPoint": [
+        -45.45047019953385,
+        6.92936352577239,
+        -91
+      ],
+      "outside": [
+        -44.71657650492522,
+        6.774767131850336,
+        -91
+      ],
+      "inside": [
+        -46.18436389414247,
+        7.083959919694443,
+        -91
+      ]
+    },
+    {
+      "chunkId": "uw.c.connected.camp-canteen",
+      "domainId": "underground/mine",
+      "instanceId": "uw.c.connected.camp-canteen.uw.c.native-fusion.camp-canteen.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.camp-canteen.shell.door-leaf",
+      "sourceVisualSha256": "c0f94956b36657ff6f2d706dd87edcc297732b018474474f164c07c17179658e",
+      "collisionSha256": "a0d747324006618b35c5e8f94df61d9063bbd44e59895a3b093f7acc9d9fde8a",
+      "sourceTransform": {
+        "position": [
+          -43.8014419976986,
+          14.757562934931052,
+          -91
+        ],
+        "rotation": [
+          0,
+          0,
+          0.6300283623657728,
+          0.7765721232536631
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "proof": {
+        "pack": "camp-canteen",
+        "assetId": "uw.c.native-fusion.camp-canteen.shell.door-leaf",
+        "sourceUri": "/models/world-v4/underground/native-fusion/camp-canteen/door-leaf-lod0-c0f94956b366.glb",
+        "sourceSha256": "c0f94956b36657ff6f2d706dd87edcc297732b018474474f164c07c17179658e",
+        "hinge": [
+          3.82,
+          0,
+          0
+        ],
+        "portal": {
+          "a": "porch",
+          "b": "interior",
+          "point": [
+            4.5,
+            0,
+            0
+          ],
+          "width": 1.5,
+          "height": 2.25,
+          "kind": "dynamicDoor",
+          "authority": "unbound"
+        },
+        "originalLeafBoundsENH": [
+          [
+            3.759999990463257,
+            -0.009999999776482582,
+            0
+          ],
+          [
+            3.880000114440918,
+            1.3899999856948853,
+            2.200000047683716
+          ]
+        ],
+        "originalPose": "open",
+        "best": {
+          "shift": [
+            0,
+            0,
+            0
+          ],
+          "closedYaw": -1.5707963267948966,
+          "openYaw": 0,
+          "checkedAngles": 91,
+          "closedBlocked": 25,
+          "openClear": 25,
+          "staticClear": 25,
+          "rayCount": 25
+        },
+        "attempts": [
+          {
+            "shift": [
+              0,
+              0,
+              0
+            ],
+            "colliding": 0,
+            "open": 25,
+            "closed": 25
+          }
+        ],
+        "staticClear": 25,
+        "scope": "actual original leaf + retained static box SAT + static mesh aperture rays; sampled not continuous"
+      },
+      "poses": {
+        "closed": {
+          "position": [
+            -46.751996249195535,
+            19.28293911918064,
+            -91
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.10362208706440718,
+            0.9946167418017939
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "open": {
+          "position": [
+            -43.8014419976986,
+            14.757562934931052,
+            -91
+          ],
+          "rotation": [
+            0,
+            0,
+            0.6300283623657728,
+            0.7765721232536631
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "worldHinge": [
+        -43.014031031322276,
+        18.49552815280431,
+        -91
+      ],
+      "portalPoint": [
+        -42.873863634166284,
+        19.160925102582798,
+        -91
+      ],
+      "outside": [
+        -42.13996993955766,
+        19.006328708660746,
+        -91
+      ],
+      "inside": [
+        -43.6077573287749,
+        19.315521496504854,
+        -91
+      ]
+    },
+    {
+      "chunkId": "uw.c.connected.camp-tool-house",
+      "domainId": "underground/mine",
+      "instanceId": "uw.c.connected.camp-tool-house.uw.c.native-fusion.camp-tool-house.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.camp-tool-house.shell.door-leaf",
+      "sourceVisualSha256": "c0f94956b36657ff6f2d706dd87edcc297732b018474474f164c07c17179658e",
+      "collisionSha256": "4c1d9810eab0b72f553b4ebba026b21946fcd82b3a5f16f2a22b0f78a47d452e",
+      "sourceTransform": {
+        "position": [
+          -41.32789969494574,
+          26.49986204866905,
+          -91
+        ],
+        "rotation": [
+          0,
+          0,
+          0.6300283623657728,
+          0.7765721232536631
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "proof": {
+        "pack": "camp-tool-house",
+        "assetId": "uw.c.native-fusion.camp-tool-house.shell.door-leaf",
+        "sourceUri": "/models/world-v4/underground/native-fusion/camp-tool-house/door-leaf-lod0-c0f94956b366.glb",
+        "sourceSha256": "c0f94956b36657ff6f2d706dd87edcc297732b018474474f164c07c17179658e",
+        "hinge": [
+          3.82,
+          0,
+          0
+        ],
+        "portal": {
+          "a": "porch",
+          "b": "interior",
+          "point": [
+            4.5,
+            0,
+            0
+          ],
+          "width": 1.5,
+          "height": 2.25,
+          "kind": "dynamicDoor",
+          "authority": "unbound"
+        },
+        "originalLeafBoundsENH": [
+          [
+            3.759999990463257,
+            -0.009999999776482582,
+            0
+          ],
+          [
+            3.880000114440918,
+            1.3899999856948853,
+            2.200000047683716
+          ]
+        ],
+        "originalPose": "open",
+        "best": {
+          "shift": [
+            0,
+            0,
+            0
+          ],
+          "closedYaw": -1.5707963267948966,
+          "openYaw": 0,
+          "checkedAngles": 91,
+          "closedBlocked": 25,
+          "openClear": 25,
+          "staticClear": 25,
+          "rayCount": 25
+        },
+        "attempts": [
+          {
+            "shift": [
+              0,
+              0,
+              0
+            ],
+            "colliding": 0,
+            "open": 25,
+            "closed": 25
+          }
+        ],
+        "staticClear": 25,
+        "scope": "actual original leaf + retained static box SAT + static mesh aperture rays; sampled not continuous"
+      },
+      "poses": {
+        "closed": {
+          "position": [
+            -44.278453946442674,
+            31.02523823291864,
+            -91
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.10362208706440718,
+            0.9946167418017939
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "open": {
+          "position": [
+            -41.32789969494574,
+            26.49986204866905,
+            -91
+          ],
+          "rotation": [
+            0,
+            0,
+            0.6300283623657728,
+            0.7765721232536631
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "worldHinge": [
+        -40.540488728569414,
+        30.23782726654231,
+        -91
+      ],
+      "portalPoint": [
+        -40.40032133141342,
+        30.903224216320798,
+        -91
+      ],
+      "outside": [
+        -39.6664276368048,
+        30.748627822398745,
+        -91
+      ],
+      "inside": [
+        -41.13421502602204,
+        31.057820610242853,
+        -91
+      ]
+    },
+    {
+      "chunkId": "uw.c.connected.camp-infirmary",
+      "domainId": "underground/mine",
+      "instanceId": "uw.c.connected.camp-infirmary.uw.c.native-fusion.camp-infirmary.shell.door-leaf.i00",
+      "assetId": "uw.c.native-fusion.camp-infirmary.shell.door-leaf",
+      "sourceVisualSha256": "c0f94956b36657ff6f2d706dd87edcc297732b018474474f164c07c17179658e",
+      "collisionSha256": "9cf030e0f238ea7468e833ad3e5fcd3d978dda38e1ee861058405b878cf72aa3",
+      "sourceTransform": {
+        "position": [
+          -38.85435739219288,
+          38.24216116240704,
+          -91
+        ],
+        "rotation": [
+          0,
+          0,
+          0.6300283623657728,
+          0.7765721232536631
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "proof": {
+        "pack": "camp-infirmary",
+        "assetId": "uw.c.native-fusion.camp-infirmary.shell.door-leaf",
+        "sourceUri": "/models/world-v4/underground/native-fusion/camp-infirmary/door-leaf-lod0-c0f94956b366.glb",
+        "sourceSha256": "c0f94956b36657ff6f2d706dd87edcc297732b018474474f164c07c17179658e",
+        "hinge": [
+          3.82,
+          0,
+          0
+        ],
+        "portal": {
+          "a": "porch",
+          "b": "interior",
+          "point": [
+            4.5,
+            0,
+            0
+          ],
+          "width": 1.5,
+          "height": 2.25,
+          "kind": "dynamicDoor",
+          "authority": "unbound"
+        },
+        "originalLeafBoundsENH": [
+          [
+            3.759999990463257,
+            -0.009999999776482582,
+            0
+          ],
+          [
+            3.880000114440918,
+            1.3899999856948853,
+            2.200000047683716
+          ]
+        ],
+        "originalPose": "open",
+        "best": {
+          "shift": [
+            0,
+            0,
+            0
+          ],
+          "closedYaw": -1.5707963267948966,
+          "openYaw": 0,
+          "checkedAngles": 91,
+          "closedBlocked": 25,
+          "openClear": 25,
+          "staticClear": 25,
+          "rayCount": 25
+        },
+        "attempts": [
+          {
+            "shift": [
+              0,
+              0,
+              0
+            ],
+            "colliding": 0,
+            "open": 25,
+            "closed": 25
+          }
+        ],
+        "staticClear": 25,
+        "scope": "actual original leaf + retained static box SAT + static mesh aperture rays; sampled not continuous"
+      },
+      "poses": {
+        "closed": {
+          "position": [
+            -41.80491164368981,
+            42.767537346656624,
+            -91
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.10362208706440718,
+            0.9946167418017939
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        "open": {
+          "position": [
+            -38.85435739219288,
+            38.24216116240704,
+            -91
+          ],
+          "rotation": [
+            0,
+            0,
+            0.6300283623657728,
+            0.7765721232536631
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "worldHinge": [
+        -38.06694642581655,
+        41.980126380280296,
+        -91
+      ],
+      "portalPoint": [
+        -37.92677902866056,
+        42.645523330058786,
+        -91
+      ],
+      "outside": [
+        -37.19288533405194,
+        42.49092693613673,
+        -91
+      ],
+      "inside": [
+        -38.66067272326918,
+        42.800119723980835,
+        -91
+      ]
+    }
+  ],
   "stationRooms": {},
   "stationPortals": [],
-  "entryReturnSources": [],
+  "entryReturnSources": [
+    {
+      "kind": "original-entry",
+      "domainId": "underground/mine",
+      "position": {
+        "east": -119,
+        "north": 189,
+        "height": -90
+      },
+      "source": {
+        "path": "public/models/world-v4/underground/runtime/c-full-closed-r2.envelope.json",
+        "sha256LF": "9a1f894376db386284c9ba7c24a411994099774fcd5151a9f32f640418bb08d8"
+      }
+    },
+    {
+      "kind": "original-return-authority",
+      "domainId": "underground/mine",
+      "path": "src/presence/underground-return-transport.ts",
+      "source": {
+        "path": "src/presence/underground-return-transport.ts",
+        "sha256LF": "6857a40f5feb3687373a47883f5219aaec2efc96dfa36fc8f55780db316d589f"
+      }
+    }
+  ],
   "remaining": [
     "C exact S/provider acceptance for this explicit scope",
     "D actual source lease, legal entry/return and authoritative dynamic state",
