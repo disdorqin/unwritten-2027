@@ -25,7 +25,7 @@ test "$(docker inspect -f '{{index .Config.Labels "org.opencontainers.image.revi
 docker exec "$container" node tools/verify-v4-package.mjs --image
 ```
 
-探针核对回环 SHA、根页与已构建的 v4-slice HTML 及其入口 JS 字节、正典地面注册表和两节原缆车的内容指纹。全程只发 GET。旧镇伪绿色、错页、错包和丢资源都不能通过。也可对独立 J-A02 进程使用 `node tools/verify-v4-package.mjs http://127.0.0.1:PORT /绝对路径/dist/client 完整SHA`，从独立 Git 树核对资源。内外两种核对刻意区分。
+探针核对回环 SHA、根页与已构建的 v4-slice HTML 及其入口 JS 字节、正典地面注册表和两节原缆车的内容指纹。全程只发 GET/HEAD，不修改服务器状态。最新探针核对正常根入口及显式 v4-slice.html、内容哈希 JS、注册表、两节车厢的 HEAD 长度与 GET 字节；HTML/healthz 必须 no-store，哈希构建资产 immutable，未哈希模型及注册表 no-cache。错误路径必须 404/no-store；不匹配的条件请求须返回 200 正确字节（不声称已实现 ETag/304）。旧镇伪绿色、错页、错包、丢资源和错误缓存均不能通过。最新探针已通过本地 HTTP 夹具正反例，真实新 SHA 两代构建/容器复验仍待。也可对独立 J-A02 进程使用 `node tools/verify-v4-package.mjs http://127.0.0.1:PORT /绝对路径/dist/client 完整SHA`，从独立 Git 树核对资源。内外两种核对刻意区分。
 
 **未解决：** 实际 Docker 镜像构建/启动及回滚仍需在带引擎的隔离验收机运行上述步骤；公网代理切换、TLS 与 Secure 游客 Cookie、存档备份/恢复、真实玩家和性能是各自的发布门。本机 J-A02 入口不等同于生产的 Secure Cookie 配置；不要把隔离进程直接暴露到公网。
 
