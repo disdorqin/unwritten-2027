@@ -30,6 +30,7 @@ import { createWarmupSession, planWarmup, requestWarmupCancel, stepWarmup,
 import {summarizeScenario, type ScenarioInput} from '../diagnostics/q2/scenario-capture';
 import {runCoveredPrewarm,drainCoveredGpu,invalidateCoveredPrewarm,type CoveredPrewarmOptions} from './covered-prewarm';
 import {observeDriverCalls} from './q2/driver-observer';
+import {createMobileBudgetApplier} from './q2/mobile-budget-wiring';
 import {createMobileQuality,mobileCoveredLimits} from './mobile-quality';
 import type {MobileBudget,MobileCapabilityFactsInput} from './q2/mobile-tier';
 import type { BatchDescriptor } from '../../../../tools/voxel-tavern/town-blockout/engine-perf/rendering/batching';
