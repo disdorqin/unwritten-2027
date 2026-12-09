@@ -35,5 +35,11 @@ test('ordinary Host restores original sky guest and walks actual dorm route in b
   expect(Math.hypot(result.end.pose.east+13,result.end.pose.north+12)).toBeLessThan(.15);
   expect(result.errors).toEqual([]);expect(result.http).toEqual([]);
   result.perf=await page.evaluate(()=>(window as any).__uw4Perf.summary());
+  // Ordinary reload with the same genuine issued cookie and durable foot.
+  await page.waitForTimeout(450);
+  await page.reload({waitUntil:'domcontentloaded'});
+  await expect.poll(async()=>{const p=await read();return !!(p&&p.domain==='sky'&&p.rev===1&&p.ready&&p.owner==='mounted'&&p.pose.grounded&&!p.cover&&p.status==='connected');},{timeout:60000}).toBe(true);
+  result.restored=await read();expect(Math.hypot(result.restored.pose.east-result.end.pose.east,result.restored.pose.north-result.end.pose.north)).toBeLessThan(.15);
+  expect(result.restored.support.analyticSurfaces).toBe(6);expect(result.errors).toEqual([]);expect(result.http).toEqual([]);
  }finally{result.final=await read().catch(()=>null);await writeFile(resolve(dir,'d-sky-restored.json'),JSON.stringify(result,null,2));console.log('D_SKY_RESTORED '+JSON.stringify({start:result.start,end:result.end,final:result.final,legs:result.legs.length,errors:result.errors,http:result.http}));}
 });

@@ -378,9 +378,10 @@ async function main(): Promise<void> {
         const releases:(()=>void)[]=[];
         try{
           for(const s of originalSkySelection.extraSurfaces)releases.push(support.registerSurface(s));
-          const retire=()=>{retireSkyDecks=undefined;for(const release of releases.splice(0).reverse())release();};
-          const untrack=loader.trackScopedCompanion(originalSkyChunk,retire);
-          retireSkyDecks=()=>{untrack();retire();};
+          let untrack:()=>void=()=>{};
+          const retire=()=>{untrack();if(retireSkyDecks===retire)retireSkyDecks=undefined;for(const release of releases.splice(0).reverse())release();};
+          untrack=loader.trackScopedCompanion(originalSkyChunk,retire);
+          retireSkyDecks=retire;
         }catch(e){for(const release of releases.reverse())release();throw e;}
       }
       for (const [chunkId, release] of terrainLeases) {
