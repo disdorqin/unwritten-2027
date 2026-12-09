@@ -297,6 +297,9 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 - 消费已固定Q2 cd984bba8 weak coverage与原texture staging，不重写Q2或Host。公共RenderPipeline.warmCoveredMountedDelta(options)复用首次预热锁/abort/真实GPU fence，避免同时调用普通warmShaders覆盖帧标志；warmCoveredFirstTurn全阶段共用原timeoutMs截止（原final full frame在后台停帧可能一直不resolve），最终frame+evidence+drain都能被destroy/owner abort/timeout取消。invalidatePrewarmCoverage在material/pass/quality改变前清掉弱身份覆盖并撤销在飞准备；不自行改画质。26/26结构专项+tsc/diff通过，新增画质变化重预热、互斥、取消恢复和无host tick最终帧超时。非真实GPU耗时结论。
 - D接线：将正式transition现有runCoveredPrewarm(host.app,{...})换为render.warmCoveredMountedDelta({...同一guard/timeout/maxSteps...})；原fallback、旧V/S lease及服务器权限不动。Q2移动质量策略收到后在原pass/quality revision变更前调用render.invalidatePrewarmCoverage()；不新增第二pipeline。D拥有正常入口开关，现prewarm=covered URL限定仍未默认化，须按总令消费Q2真实同Host验收后默认启用。Q1/Q2新远端交件本次fetch仍95756dfaf/cd984bba8，未生成其重型资源或假称已收。
 
+### C3 新旧世界公共接入事务（12-09）
+`DomainLoader.indexVerifiedSelection({registry,visualDependencies,sourceGridSurfaces})` 接受已经验证的资源元数据，在全部区块身份、V闭包、S pin、源网格owner预检成功后才发布本loader的依赖覆盖；旧调用兼容。新入口不是字节核验、挂载或权限授予，实际加载仍复验。已接入现有全地下闭合准备流程。真实固定196山地区块+94地下区块（8域、899地下V闭包）同loader索引通过，场景和S为0；原山地双域实际组件挂载/LOD/退租复验通过，坏pin、错域网格、冲突旧ID、末尾错误bounds整批拒绝，重复索引无重复区块。公共130/130 PASS、锁版tsc/diff-check PASS。D接口：mountain intake成功回调将原先逐项写外部pins/surfaces再index的三步替换为`loader.indexVerifiedSelection({registry:value.registry,visualDependencies:value.pins,sourceGridSurfaces:value.surfaces})`，保留原激活与跨域授权流程；不需要改现有服务端。已确认D b9507f463消费C2公共Pipeline，设备丢失覆盖失效。Q1新交付仅原型库，落地/完整路径尚待原作者固定；Q2移动适配仍未有新提交。所有新增资源按独立pin接入，不自动开门或替换原S。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
 
 ### CF1｜云海台山门固定结构（4.0 候选，不开放中央门）
