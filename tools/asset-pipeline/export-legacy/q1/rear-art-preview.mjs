@@ -14,7 +14,8 @@ try{
  await page.route('**/*',route=>route.request().url().endsWith('/host.js')?route.fulfill({contentType:'text/javascript',body:Buffer.from(bundle.outputFiles[0].contents)}):route.request().url()==='http://q1.invalid/'?route.fulfill({contentType:'text/html',body:'<!doctype html><meta charset="utf-8">'}):route.abort());
  await page.goto('http://q1.invalid/');
  await page.evaluate(async data=>{window.q1Review=await(await import('/host.js')).prepareRearArtPreview(data);},data);
- const views=[['south',[0,1100,-1800],[0,380,750]],['north',[0,1250,3000],[0,400,850]],['west',[-2300,1100,850],[0,400,850]],['east',[2300,1100,850],[0,400,850]],['front-look',[0,470,-350],[0,600,850]],['summit',[200,900,1180],[62.5,790,975]],['west-peak',[-740,660,740],[-550,540,900]],['east-peak',[790,740,940],[590,590,1080]],['valley',[-600,450,250],[-300,420,620]]];
+ const views=[['south',[0,1100,-1800],[0,380,750]],['north',[0,1250,3000],[0,400,850]],['west',[-2300,1100,850],[0,400,850]],['east',[2300,1100,850],[0,400,850]],['front-look',[0,470,-350],[0,600,850]],['summit',[200,900,1180],[62.5,790,975]],['west-peak',[-740,660,740],[-550,540,900]],['east-peak',[790,740,940],[590,590,1080]],['valley',[-600,450,250],[-300,420,620]],
+   ['foot-south',[-260,210,-190],[-180,230,180]],['scarp-west',[-900,420,420],[-620,380,640]],['ridge-east',[980,560,620],[600,470,900]],['icefall',[420,760,1030],[180,700,1180]]];
  const close=data.placements.find(p=>p.kind==='pine'&&Math.abs(p.east)<800&&p.north>150&&p.north<450)??data.placements[0];
  if(close)views.push(['forest',[close.east+25,close.height+15,close.north-30],[close.east,close.height+4,close.north]]);
  const records=[];

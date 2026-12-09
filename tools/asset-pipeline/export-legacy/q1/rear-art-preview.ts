@@ -24,11 +24,13 @@ export async function prepareRearArtPreview(data:{placements:Placement[]}) {
   function render(position:number[],target:number[],night=false,enabled=true){
     for(const mesh of meshes)art.remove(mesh);meshes=[];
     const groups=new Map<string,{kind:string;lod:number;placements:Placement[]}>();
-    if(enabled)for(const p of data.placements){
+    if(enabled)for(const p of data.placements as (Placement&{near:boolean;far:boolean})[]){
       const distance=Math.hypot(p.east-position[0]!,p.north-position[2]!);
       if(distance>4200)continue;
+      // Same rule as the packaged scopes: individual detail inside 640m,
+      // merged grove canopy and large relief beyond it.
+      if(!(distance<640?p.near:p.far))continue;
       const lod=distance<220?0:distance<650?1:2;
-      if(lod===1&&p.lodRank>=.35||lod===2&&p.lodRank>=.12)continue;
       const cell=lod===0?64:lod===1?256:512;
       const key=p.kind+':'+lod+':'+Math.floor(p.east/cell)+':'+Math.floor(p.north/cell);
       const group=groups.get(key)??{kind:p.kind,lod,placements:[]};group.placements.push(p);groups.set(key,group);

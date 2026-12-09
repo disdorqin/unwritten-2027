@@ -67,7 +67,7 @@
     },
     {
       "path": "tools/asset-pipeline/export-legacy/q1/rear-art-geometry.ts",
-      "sha256LF": "c4101675154aacb3159b6a8216560124ac416ac80625f668df37787391c5a949"
+      "sha256LF": "939a465e729d8edb59b47b35905a6da4432fdcd1eed2aca5a5775187f1c428ae"
     }
   ],
   "assets": {
@@ -962,16 +962,259 @@
         }
       ],
       "collision": "none; visual-only original prototype, never inferred from GLB bounds"
+    },
+    "pine-cluster": {
+      "source": "tools/voxel-tavern/town-blockout/front-ridge-vegetation.ts",
+      "sourceNode": "vegetation-pines",
+      "footprintRadius": 7.994795431724244,
+      "groundOffset": 0,
+      "bounds": {
+        "min": [
+          -6.965030670166016,
+          0,
+          -5.457940101623535
+        ],
+        "max": [
+          5.771759986877441,
+          9.5142183303833,
+          6.6457438468933105
+        ]
+      },
+      "lods": [
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/pine-cluster-lod0.glb",
+          "sha256": "49fa1702e3632b3daa3fa372e3f1cba4ddf7fc58939d84917be6deff325fcb2a",
+          "bytes": 51628,
+          "vertices": 1260,
+          "triangles": 420,
+          "bounds": {
+            "min": [
+              -6.965030670166016,
+              0,
+              -5.457940101623535
+            ],
+            "max": [
+              5.771759986877441,
+              9.5142183303833,
+              6.6457438468933105
+            ]
+          },
+          "simplification": "unaltered native prototype plus ground-origin normalization"
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/pine-cluster-lod1.glb",
+          "sha256": "9dc853d1ae8b08928bdf6c6314b09f9169c3abaf7bc4c489d4267056d1802223",
+          "bytes": 10208,
+          "vertices": 175,
+          "triangles": 224,
+          "bounds": {
+            "min": [
+              -6.965030670166016,
+              0,
+              -5.457940101623535
+            ],
+            "max": [
+              5.771759986877441,
+              7.583307266235352,
+              6.6457438468933105
+            ]
+          },
+          "simplification": {}
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/pine-cluster-lod2.glb",
+          "sha256": "4cf6607fb35e99de4ac5fe3fdae379ab68f621c21e5fe17fa76638d6954b002e",
+          "bytes": 5244,
+          "vertices": 84,
+          "triangles": 84,
+          "bounds": {
+            "min": [
+              -6.965030670166016,
+              0,
+              -5.457940101623535
+            ],
+            "max": [
+              5.289037227630615,
+              6.128190994262695,
+              5.586239814758301
+            ]
+          },
+          "simplification": {}
+        }
+      ],
+      "collision": "none; visual-only original prototype, never inferred from GLB bounds"
+    },
+    "flagpine-cluster": {
+      "source": "tools/voxel-tavern/town-blockout/front-ridge-vegetation.ts",
+      "sourceNode": "vegetation-flag-pines",
+      "footprintRadius": 8.416202310045868,
+      "groundOffset": 0,
+      "bounds": {
+        "min": [
+          -4.353888511657715,
+          0,
+          -5.050782680511475
+        ],
+        "max": [
+          3.6902661323547363,
+          8.360164642333984,
+          8.416179656982422
+        ]
+      },
+      "lods": [
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/flagpine-cluster-lod0.glb",
+          "sha256": "0fe91233cbf5e20c953a3f8b3b0411781b5541d0bd04531b812ab34ded85859b",
+          "bytes": 32908,
+          "vertices": 792,
+          "triangles": 264,
+          "bounds": {
+            "min": [
+              -4.353888511657715,
+              0,
+              -5.050782680511475
+            ],
+            "max": [
+              3.6902661323547363,
+              8.360164642333984,
+              8.416179656982422
+            ]
+          },
+          "simplification": "unaltered native prototype plus ground-origin normalization"
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/flagpine-cluster-lod1.glb",
+          "sha256": "3dacaa6af57678140346bbc7666c91f8149860e4fefba2d41fa2392452218bc3",
+          "bytes": 6844,
+          "vertices": 108,
+          "triangles": 144,
+          "bounds": {
+            "min": [
+              -4.353888511657715,
+              0,
+              -5.050782680511475
+            ],
+            "max": [
+              3.6902661323547363,
+              8.360164642333984,
+              8.416179656982422
+            ]
+          },
+          "simplification": {}
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/flagpine-cluster-lod2.glb",
+          "sha256": "fde8cb3e2e226c86de9124887917dac680c0f4edca766139f49c58ceb8e95dbb",
+          "bytes": 3524,
+          "vertices": 48,
+          "triangles": 48,
+          "bounds": {
+            "min": [
+              -4.1623029708862305,
+              0,
+              -4.013100624084473
+            ],
+            "max": [
+              3.6902661323547363,
+              5.439480781555176,
+              8.416179656982422
+            ]
+          },
+          "simplification": {}
+        }
+      ],
+      "collision": "none; visual-only original prototype, never inferred from GLB bounds"
+    },
+    "shrub-cluster": {
+      "source": "tools/voxel-tavern/town-blockout/front-ridge-vegetation.ts",
+      "sourceNode": "vegetation-shrubs",
+      "footprintRadius": 5.0709975938748775,
+      "groundOffset": 0,
+      "bounds": {
+        "min": [
+          -4.517380714416504,
+          0,
+          -4.360803127288818
+        ],
+        "max": [
+          4.324491500854492,
+          2.2796120643615723,
+          4.042479038238525
+        ]
+      },
+      "lods": [
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/shrub-cluster-lod0.glb",
+          "sha256": "d99ad5b3da1119b44debc0a01e6b5098ea046c725758bd484596aa89f4f66773",
+          "bytes": 51632,
+          "vertices": 1260,
+          "triangles": 420,
+          "bounds": {
+            "min": [
+              -4.517380714416504,
+              0,
+              -4.360803127288818
+            ],
+            "max": [
+              4.324491500854492,
+              2.2796120643615723,
+              4.042479038238525
+            ]
+          },
+          "simplification": "unaltered native prototype plus ground-origin normalization"
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/shrub-cluster-lod1.glb",
+          "sha256": "71b8fe21dceec4bf925e0d661be1d2ec0ed4ef7de66c5587dae4bb6ab19e7b28",
+          "bytes": 11552,
+          "vertices": 189,
+          "triangles": 294,
+          "bounds": {
+            "min": [
+              -4.517380714416504,
+              0,
+              -4.360803127288818
+            ],
+            "max": [
+              4.324491500854492,
+              2.2796120643615723,
+              4.042479038238525
+            ]
+          },
+          "simplification": {}
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/shrub-cluster-lod2.glb",
+          "sha256": "4893dbb0af8dbeb6ce53684465f5ab2353fde130f7e844011ea7d096a8ef536d",
+          "bytes": 6848,
+          "vertices": 105,
+          "triangles": 154,
+          "bounds": {
+            "min": [
+              -4.517380714416504,
+              0,
+              -3.812471389770508
+            ],
+            "max": [
+              4.324491500854492,
+              2.2796120643615723,
+              3.8429694175720215
+            ]
+          },
+          "simplification": {}
+        }
+      ],
+      "collision": "none; visual-only original prototype, never inferred from GLB bounds"
     }
   },
   "totals": {
-    "kinds": 10,
-    "glbs": 30,
-    "bytes": 469008,
+    "kinds": 13,
+    "glbs": 39,
+    "bytes": 649396,
     "trianglesByLod": [
-      2039,
-      992,
-      732
+      3143,
+      1654,
+      1018
     ]
   }
 }

@@ -1,22 +1,22 @@
 {
   "scope": "Detached actual four-sector Three source plus Q1 decorative placements. Visual review only, not D Host acceptance or performance certification.",
-  "placementSha256": "42ec4cd3456371acd1ffb44b26d095d4e7ec074ab5434c8c6eef6db04d1f9fe4",
+  "placementSha256": "506e44481ed0e0163ed0043904ec7c05350fe4a536f405c5679d98d7a1385841",
   "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
   "views": [
     {
       "file": "south-day.png",
-      "calls": 854,
-      "triangles": 812158,
-      "artBatches": 112,
-      "artInstances": 1922,
-      "sourcePlacements": 17076,
+      "calls": 913,
+      "triangles": 1542930,
+      "artBatches": 171,
+      "artInstances": 15903,
+      "sourcePlacements": 39348,
       "source": [
         "A",
         "B",
         "C2"
       ],
       "terrainStyle": {
-        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
         "surfaceMeshes": 73,
         "surfaceVertices": 94779,
         "recoloredVertices": 94779,
@@ -43,22 +43,22 @@
         380,
         750
       ],
-      "sha256": "faf1c1ee4f39e8281d492be64b01227ee557c5efd284550f8553f555ef4a0d56"
+      "sha256": "0b71332ce49bfae003a9231c75cbac9461d3f0eb98b53e1b59c6f2f73f61f69b"
     },
     {
       "file": "north-day.png",
-      "calls": 854,
-      "triangles": 812158,
-      "artBatches": 112,
-      "artInstances": 1922,
-      "sourcePlacements": 17076,
+      "calls": 913,
+      "triangles": 1542930,
+      "artBatches": 171,
+      "artInstances": 15903,
+      "sourcePlacements": 39348,
       "source": [
         "A",
         "B",
         "C2"
       ],
       "terrainStyle": {
-        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
         "surfaceMeshes": 73,
         "surfaceVertices": 94779,
         "recoloredVertices": 94779,
@@ -85,22 +85,22 @@
         400,
         850
       ],
-      "sha256": "9a08c1ddace92f621d20ceaabb3ed76adc60ad866f2d48f2db6201e29b79369a"
+      "sha256": "ddc89db7720e2047e45eb01613a095cb0c0507564253f5204635bf5f8c4fd6eb"
     },
     {
       "file": "west-day.png",
-      "calls": 854,
-      "triangles": 812158,
-      "artBatches": 112,
-      "artInstances": 1922,
-      "sourcePlacements": 17076,
+      "calls": 913,
+      "triangles": 1542930,
+      "artBatches": 171,
+      "artInstances": 15903,
+      "sourcePlacements": 39348,
       "source": [
         "A",
         "B",
         "C2"
       ],
       "terrainStyle": {
-        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
         "surfaceMeshes": 73,
         "surfaceVertices": 94779,
         "recoloredVertices": 94779,
@@ -127,22 +127,22 @@
         400,
         850
       ],
-      "sha256": "582f1fa4e736cd4ee221273bcbd876892a4571b9016d380e8c66482ac7815029"
+      "sha256": "83e734c9b149db2c88aebfa277b5a4f8fd979a4d06baebe79f9bfbc14ce87f17"
     },
     {
       "file": "east-day.png",
-      "calls": 854,
-      "triangles": 812158,
-      "artBatches": 112,
-      "artInstances": 1922,
-      "sourcePlacements": 17076,
+      "calls": 913,
+      "triangles": 1542930,
+      "artBatches": 171,
+      "artInstances": 15903,
+      "sourcePlacements": 39348,
       "source": [
         "A",
         "B",
         "C2"
       ],
       "terrainStyle": {
-        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
         "surfaceMeshes": 73,
         "surfaceVertices": 94779,
         "recoloredVertices": 94779,
@@ -169,22 +169,22 @@
         400,
         850
       ],
-      "sha256": "23a9c3c407255b11d970ec0dfad9691bf90961289f5a9808b311b59b774113d2"
+      "sha256": "e8ff22c378e971de030cfb5e6458965c1b7967e57a42cf9159d53fb1c858bb9c"
     },
     {
       "file": "front-look-day.png",
-      "calls": 787,
-      "triangles": 703048,
-      "artBatches": 137,
-      "artInstances": 2082,
-      "sourcePlacements": 17076,
+      "calls": 870,
+      "triangles": 1456412,
+      "artBatches": 217,
+      "artInstances": 17345,
+      "sourcePlacements": 39348,
       "source": [
         "A",
         "B",
         "C2"
       ],
       "terrainStyle": {
-        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
         "surfaceMeshes": 73,
         "surfaceVertices": 94779,
         "recoloredVertices": 94779,
@@ -211,22 +211,22 @@
         600,
         850
       ],
-      "sha256": "724ea46db2460ea48f3f93413ac669e4de00ae44962a7095baa7c4a0f09b7cfe"
+      "sha256": "8aa0abc74361a133d761ecf072c388f14c4e4306084b7c9450c45aa0bbc17585"
     },
     {
       "file": "summit-day.png",
-      "calls": 694,
-      "triangles": 645587,
-      "artBatches": 389,
-      "artInstances": 3885,
-      "sourcePlacements": 17076,
+      "calls": 727,
+      "triangles": 1318168,
+      "artBatches": 480,
+      "artInstances": 19415,
+      "sourcePlacements": 39348,
       "source": [
         "A",
         "B",
         "C2"
       ],
       "terrainStyle": {
-        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
         "surfaceMeshes": 73,
         "surfaceVertices": 94779,
         "recoloredVertices": 94779,
@@ -253,22 +253,22 @@
         790,
         975
       ],
-      "sha256": "a076c27787e279158cf32b677a6392500cedf19b44f75e7375369c8a9d58f215"
+      "sha256": "ca92f36c2ccd5292e7a71f18632aa12c4957a0629aae8a917a9f8cfeb62e61d9"
     },
     {
       "file": "summit-night.png",
-      "calls": 694,
-      "triangles": 645587,
-      "artBatches": 389,
-      "artInstances": 3885,
-      "sourcePlacements": 17076,
+      "calls": 727,
+      "triangles": 1318168,
+      "artBatches": 480,
+      "artInstances": 19415,
+      "sourcePlacements": 39348,
       "source": [
         "A",
         "B",
         "C2"
       ],
       "terrainStyle": {
-        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
         "surfaceMeshes": 73,
         "surfaceVertices": 94779,
         "recoloredVertices": 94779,
@@ -295,22 +295,22 @@
         790,
         975
       ],
-      "sha256": "e700f6851fb9b09a9ef4bfff0a17f75ab5efb75108eca77d3703c5f88895b53c"
+      "sha256": "362255f96a67546448d480cbae2dbece9f772938f59a34f227d8d9a08bcbb1ac"
     },
     {
       "file": "west-peak-day.png",
-      "calls": 307,
-      "triangles": 391708,
-      "artBatches": 347,
-      "artInstances": 3292,
-      "sourcePlacements": 17076,
+      "calls": 380,
+      "triangles": 1019286,
+      "artBatches": 474,
+      "artInstances": 20612,
+      "sourcePlacements": 39348,
       "source": [
         "A",
         "B",
         "C2"
       ],
       "terrainStyle": {
-        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
         "surfaceMeshes": 73,
         "surfaceVertices": 94779,
         "recoloredVertices": 94779,
@@ -337,22 +337,22 @@
         540,
         900
       ],
-      "sha256": "655187a4a1a11b0b42ab5e5cd86d467ed82859ee1b9eac34dae32cc35c9a4bae"
+      "sha256": "77566ac38d93ce8e294f6da9cb74bd263e4c52c89442d9e9457e2a9c710b99d8"
     },
     {
       "file": "east-peak-day.png",
-      "calls": 323,
-      "triangles": 441978,
-      "artBatches": 346,
-      "artInstances": 3374,
-      "sourcePlacements": 17076,
+      "calls": 379,
+      "triangles": 1023100,
+      "artBatches": 464,
+      "artInstances": 20624,
+      "sourcePlacements": 39348,
       "source": [
         "A",
         "B",
         "C2"
       ],
       "terrainStyle": {
-        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
         "surfaceMeshes": 73,
         "surfaceVertices": 94779,
         "recoloredVertices": 94779,
@@ -379,22 +379,22 @@
         590,
         1080
       ],
-      "sha256": "f9294d6d1c0a9181b299087d365c40a0cda98bb69f63ba2be1295e8ad540dbf1"
+      "sha256": "3b4ea397c2050228de1d3e0374c603be642c4335be6986f7b7969a237941d054"
     },
     {
       "file": "valley-day.png",
-      "calls": 657,
-      "triangles": 533783,
-      "artBatches": 315,
-      "artInstances": 3057,
-      "sourcePlacements": 17076,
+      "calls": 736,
+      "triangles": 1204169,
+      "artBatches": 419,
+      "artInstances": 19667,
+      "sourcePlacements": 39348,
       "source": [
         "A",
         "B",
         "C2"
       ],
       "terrainStyle": {
-        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
         "surfaceMeshes": 73,
         "surfaceVertices": 94779,
         "recoloredVertices": 94779,
@@ -421,22 +421,190 @@
         420,
         620
       ],
-      "sha256": "5dd746d882cc5d5ac2d362c074f5c7b57b55def58d2e3efc99703f9ecc724c4c"
+      "sha256": "c85319e914a94ea6a713e9308e0a9922a08a914fe168c535afbb2dfbd379aecb"
     },
     {
-      "file": "forest-day.png",
-      "calls": 208,
-      "triangles": 319483,
-      "artBatches": 264,
-      "artInstances": 2845,
-      "sourcePlacements": 17076,
+      "file": "foot-south-day.png",
+      "calls": 807,
+      "triangles": 1407381,
+      "artBatches": 262,
+      "artInstances": 17828,
+      "sourcePlacements": 39348,
       "source": [
         "A",
         "B",
         "C2"
       ],
       "terrainStyle": {
-        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 583,
+        "triangles": 549975
+      },
+      "position": [
+        -260,
+        210,
+        -190
+      ],
+      "target": [
+        -180,
+        230,
+        180
+      ],
+      "sha256": "9ef85230c5b026c4da2a3b64a8e16827444506b1730db614de3e64205add5f3a"
+    },
+    {
+      "file": "scarp-west-day.png",
+      "calls": 753,
+      "triangles": 1327577,
+      "artBatches": 389,
+      "artInstances": 19526,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 536,
+        "triangles": 457693
+      },
+      "position": [
+        -900,
+        420,
+        420
+      ],
+      "target": [
+        -620,
+        380,
+        640
+      ],
+      "sha256": "0487b8c38f6976848892ad52ff023e8801b588c486c2bfd3886961c48f4f2833"
+    },
+    {
+      "file": "ridge-east-day.png",
+      "calls": 704,
+      "triangles": 1304969,
+      "artBatches": 391,
+      "artInstances": 20561,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 517,
+        "triangles": 458845
+      },
+      "position": [
+        980,
+        560,
+        620
+      ],
+      "target": [
+        600,
+        470,
+        900
+      ],
+      "sha256": "9a68da8e3c2b414d0623936e39e7812becdb2600f6fbf5c2337bf5a021d86064"
+    },
+    {
+      "file": "icefall-day.png",
+      "calls": 469,
+      "triangles": 946953,
+      "artBatches": 469,
+      "artInstances": 20132,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 312,
+        "triangles": 280760
+      },
+      "position": [
+        420,
+        760,
+        1030
+      ],
+      "target": [
+        180,
+        700,
+        1180
+      ],
+      "sha256": "e313fe9be94abd16a739ee54ee6f854b655f8720ede409a90e42eb1d85f5679d"
+    },
+    {
+      "file": "forest-day.png",
+      "calls": 232,
+      "triangles": 612413,
+      "artBatches": 354,
+      "artInstances": 19171,
+      "sourcePlacements": 39348,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
         "surfaceMeshes": 73,
         "surfaceVertices": 94779,
         "recoloredVertices": 94779,
@@ -454,31 +622,31 @@
         "triangles": 239189
       },
       "position": [
-        -683.079018,
-        283.364713,
-        121.42913200000001
+        -683.079,
+        283.365,
+        121.429
       ],
       "target": [
-        -708.079018,
-        272.364713,
-        151.429132
+        -708.079,
+        272.365,
+        151.429
       ],
-      "sha256": "ea814f9a0833f6dab75af7ebe0b9cededc67142b0f261a4716b78cd1c88ab03d"
+      "sha256": "f551a100a7289145051dc8e27e3c7d35247bb72024d7acb525c8e3c91fb4bec7"
     },
     {
       "file": "forest-night.png",
-      "calls": 208,
-      "triangles": 319483,
-      "artBatches": 264,
-      "artInstances": 2845,
-      "sourcePlacements": 17076,
+      "calls": 232,
+      "triangles": 612413,
+      "artBatches": 354,
+      "artInstances": 19171,
+      "sourcePlacements": 39348,
       "source": [
         "A",
         "B",
         "C2"
       ],
       "terrainStyle": {
-        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "selector": "exact original assembly/massif/{top-*,closed-perimeter} and assembly/facilities/main-summit-paint RGBA",
         "surfaceMeshes": 73,
         "surfaceVertices": 94779,
         "recoloredVertices": 94779,
@@ -496,16 +664,16 @@
         "triangles": 239189
       },
       "position": [
-        -683.079018,
-        283.364713,
-        121.42913200000001
+        -683.079,
+        283.365,
+        121.429
       ],
       "target": [
-        -708.079018,
-        272.364713,
-        151.429132
+        -708.079,
+        272.365,
+        151.429
       ],
-      "sha256": "e793d848f369bc897c7a0e6fd0116576c61a1106b4d8c95b135c110b45f9adb2"
+      "sha256": "50052cbbf52ae81d3ed0fa00864ba970dbde6baa28aaafecc25aac56db06d51f"
     }
   ]
 }
