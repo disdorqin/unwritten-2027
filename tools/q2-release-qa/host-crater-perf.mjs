@@ -72,7 +72,7 @@ try {
       await page.waitForTimeout(65);
     }
   };
-  const walkTo = async (east, north, tol = 0.28, tries = 30) => {
+  const walkTo = async (east, north, tol = 0.28, tries = 30, sprint = false) => {
     let last = null, stalls = 0;
     for (let i = 0; i < tries; i++) {
       const p = (await read()).pose;
@@ -93,12 +93,12 @@ try {
       } else stalls = 0;
       last = p;
       await face(Math.atan2(east - p.east, north - p.north));
-      await page.keyboard.down('Shift');
+      if (sprint) await page.keyboard.down('Shift');
       await page.keyboard.down('w');
-      await page.waitForTimeout(Math.max(20, Math.min(2600, d / 11.3 * 950)));
+      await page.waitForTimeout(Math.max(20, Math.min(2600, d / (sprint ? 11.3 : 7.5) * (sprint ? 950 : 850))));
       await page.keyboard.up('w');
-      await page.keyboard.up('Shift');
-      await page.waitForTimeout(30);
+      if (sprint) await page.keyboard.up('Shift');
+      await page.waitForTimeout(sprint ? 30 : 80);
     }
     const at = (await read()).pose;
     throw new Error('route timeout to ' + east + ',' + north + ' at ' + JSON.stringify(at));
@@ -200,7 +200,7 @@ try {
   report.workshops=[];
   const walkFootway=async(name,points)=>{
     for(const [e,n] of points){
-      try{ await walkTo(e,n,0.9,14); }
+      try{ await walkTo(e,n,0.5,16,false); }
       catch(err){ report.workshops.push({name,at:[e,n],reached:false,reason:String(err).slice(0,90)}); return false; }
     }
     return true;
