@@ -201,7 +201,7 @@ export class FormalPresenceClient {
       : this.serverEpochMs + (this.now() - (this.joinedAtMonotonic ?? this.now()));
   }
   sendCableRepair(line: 1 | 2, event: Readonly<Record<string, unknown>>) {
-    if (!this.active || this.disposed || !this.socketJoined) return false;
+    if (!this.active || this.disposed) return false;
     return this.sendEvent(JSON.stringify({ type: 'event', kind: 'cable-repair', line, event }));
   }
 
