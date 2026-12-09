@@ -76,9 +76,9 @@ test('DF1 original mirror island three laps, tiger stone, ring and return',async
  const steps=[{east:50,north:198.75,height:10.4},{east:50,north:199.75,height:10.8},{east:50,north:201.1,height:11.2},stand];
  const site=async()=> (await read(a)).view?.sites.find((s:any)=>s.id==='tiger');
  try{
-  await a.goto('/?runtime=legacy-final&name=镜湖甲',{waitUntil:'domcontentloaded'});
+  await a.goto('/?name=镜湖甲',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{try{const x=await read(a);return x.mirror==='mounted'&&x.mirrorDomain==='town'&&x.office==='mounted'&&x.status==='connected'&&x.pose.grounded}catch{return false}},{timeout:60000}).toBe(true);
-  await b.goto('/?runtime=legacy-final&name=镜湖乙',{waitUntil:'domcontentloaded'});
+  await b.goto('/?name=镜湖乙',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{try{return (await read(b)).status==='connected'}catch{return false}},{timeout:60000}).toBe(true);
   await a.bringToFront();evidence.start=await read(a);
   const route=await plan(entry);evidence.route=route;expect(route.length).toBeGreaterThan(1);await walk(route.slice(1),.24);

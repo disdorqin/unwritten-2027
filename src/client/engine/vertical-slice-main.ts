@@ -249,8 +249,11 @@ async function main(): Promise<void> {
     // the first decode. Legacy town resources are not in the shared pool.
     const textureDiagnostic=params.get('prepare')==='c-p01-textures';
     const fullDiagnostic=params.get('prepare')==='c-full-closed';
-    const legacyFinal=params.get('runtime')==='legacy-final'&&!params.has('prepare');
-    const officeSelection=(legacyFinal||params.get('runtime')==='office'&&!params.has('prepare'))?await loadOriginalTownOffice({signal:AbortSignal.timeout(20_000)}):undefined;
+    // The reviewed original town office and mirror island belong to the
+    // ordinary town, not to a new permission-bearing world. Keep closed
+    // preparation isolated and retain the old office-only regression route.
+    const legacyFinal=!params.has('prepare')&&params.get('runtime')!=='office';
+    const officeSelection=!params.has('prepare')?await loadOriginalTownOffice({signal:AbortSignal.timeout(20_000)}):undefined;
     const normalMountain=!params.has('prepare');
     const mountainAbort=new AbortController(),mountainSurfaces=new Map<string,SupportSurfaceProvider>();
     host.deferCleanup(()=>mountainAbort.abort());
