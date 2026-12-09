@@ -4,7 +4,7 @@
 // Usage: node tools/q2-release-qa/verify-served-assets.mjs <dist/client>
 import sirv from 'sirv';
 import { createServer } from 'node:http';
-const policy = await import(new URL('../src/server/static-cache-policy.ts', import.meta.url).href);
+const policy = await import(new URL('../../src/server/static-cache-policy.ts', import.meta.url).href);
 const root = process.argv[2];
 const serve = sirv(root, { etag: true, maxAge: 31536000, immutable: true,
   setHeaders: (res, p) => res.setHeader('Cache-Control', policy.staticCacheControl(p)) });
