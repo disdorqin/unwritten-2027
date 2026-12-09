@@ -89,6 +89,8 @@ if(exactStationEnabled&&(!prepareEnabled||!preparationOnly))throw Error('Exact s
 const dP02Exact=exactStationEnabled?createDP02ExactMeshPreparation(projectRoot,ledger):undefined;
 const cP01Json = prepareEnabled&&modelsRoot ? createCP01PinnedJson(modelsRoot,true) : undefined;
 const originalPolicyJson = prepareEnabled ? createOriginalPolicyPinnedJson(assetRoot) : undefined;
+const originalSkySupport=!preparationOnly?exactPinnedJson(await readFile(resolve(assetRoot,'runtime/c-original-sky-core-policy-r1.json')),'b284f9bb63b03c0d9c37984ea71075b1b09bfdb2cab89d7da92ae369414ab9d5',39958):undefined;
+const originalSkyUri='/models/world-v4/sky/original-core-r1/';
 const cJoinedEnabled = process.env.UW4_CANDIDATE_JOINED==='on';
 if(cJoinedEnabled&&(!modelsRoot||!preparationOnly))throw Error('Joined aperture resources require explicit isolated preparation-only mode');
 const joinedTown=cJoinedEnabled?createLegacyBudgetPreparation(projectRoot,ledger):undefined;
@@ -139,6 +141,14 @@ const server = await startPresence((req, res) => {
       res.writeHead(200,{...headers,'content-length':art.bytes.length});
       res.end(req.method==='HEAD'?undefined:art.bytes);return;
     }catch(error){console.error('Rear art source refused',String(error));res.writeHead(500).end();return;}
+  }
+  if(!preparationOnly&&pathname.startsWith(originalSkyUri)){
+    if(pathname===originalSkyUri+'support.json'&&originalSkySupport){res.writeHead(200,{'content-type':'application/json','content-length':originalSkySupport.length,'cache-control':'no-cache'}).end(req.method==='HEAD'?undefined:originalSkySupport);return;}
+    if(pathname!==originalSkyUri+'original-core.glb'||!modelsRoot){res.writeHead(404).end();return;}
+    void readFile(resolve(modelsRoot,'world-v4/sky/original-core-r1/original-core.glb')).then(bytes=>{
+      if(bytes.length!==8319756||createHash('sha256').update(bytes).digest('hex')!=='437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b')throw Error('original sky V pin');
+      res.writeHead(200,{'content-type':'model/gltf-binary','content-length':bytes.length,'cache-control':'no-cache'}).end(req.method==='HEAD'?undefined:bytes);
+    }).catch(error=>{console.error('Original sky V refused',String(error));res.writeHead(500).end();});return;
   }
   if(westCrater&&isWestCraterUri(pathname)){
     void westCrater.read(pathname).then(asset=>{

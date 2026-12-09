@@ -37,6 +37,7 @@ import {createUndergroundTripHud} from './player/underground-trip-hud';
 import { FormalPresenceClient, type RemoteActor } from './network/formal-presence';
 import { createHostSidecarFetch } from './network/host-sidecar-fetch';
 import {originalSkyWireFoot} from './network/original-sky-wire-foot';
+import {loadOriginalSkyCore,originalSkyChunk} from './world/original-sky-core-intake';
 import {originalOfficeWireFoot} from './network/original-office-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
 import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
@@ -369,7 +370,19 @@ async function main(): Promise<void> {
         south: chunk.bounds.min[1], north: chunk.bounds.max[1], bottomH: 18, topH: 350 }] as const];
     }));
     const northRidgeLeases = new Map<string, () => void>();
+    let originalSkySelection:Awaited<ReturnType<typeof loadOriginalSkyCore>>|undefined;
+    let retireSkyDecks:(()=>void)|undefined;
     const syncTerrainLeases = (mountedIds: ReadonlySet<string>) => {
+      if(!mountedIds.has(originalSkyChunk))retireSkyDecks?.();
+      else if(originalSkySelection&&!retireSkyDecks){
+        const releases:(()=>void)[]=[];
+        try{
+          for(const s of originalSkySelection.extraSurfaces)releases.push(support.registerSurface(s));
+          const retire=()=>{retireSkyDecks=undefined;for(const release of releases.splice(0).reverse())release();};
+          const untrack=loader.trackScopedCompanion(originalSkyChunk,retire);
+          retireSkyDecks=()=>{untrack();retire();};
+        }catch(e){for(const release of releases.reverse())release();throw e;}
+      }
       for (const [chunkId, release] of terrainLeases) {
         if (!mountedIds.has(chunkId)) { release(); terrainLeases.delete(chunkId); }
       }
@@ -575,7 +588,11 @@ async function main(): Promise<void> {
     const hudPortals=createPortalHudLookup(domain=>loader.getPortals(domain),params.has('prepare')?undefined:admittedDomains);
     // This is a known original wire domain, not a permission or a movement target.
     // A restored summit guest must be allowed to negotiate the original room before streaming its assets.
-    if(normalMountain){admittedDomains.add('summit');admittedDomains.add('west');}
+    if(normalMountain){admittedDomains.add('summit');admittedDomains.add('west');admittedDomains.add('sky');}
+    const trySkyIntake=mountainIntakeGate(()=>loadOriginalSkyCore({signal:mountainAbort.signal}),m=>{
+      if(mountainAbort.signal.aborted)return;
+      loader.indexVerifiedSelection(m);originalSkySelection=m;
+    },e=>{if(!mountainAbort.signal.aborted)say(state,'原天空城资源未就绪：'+String(e));});
     const tryWestIntake=mountainIntakeGate(()=>loadOriginalWestCraterWalk({signal:mountainAbort.signal}),m=>{
       if(mountainAbort.signal.aborted)return;
       loader.indexVerifiedSelection(m);
@@ -1293,6 +1310,7 @@ async function main(): Promise<void> {
         if(missionPanel.textContent!==(label??''))missionPanel.textContent=label??'';
       }
       warmMountain(presence.currentDomain,sim.pose);
+      if(normalMountain&&!mountainAbort.signal.aborted&&(presence.currentDomain==='sky'||presence.protectedArrival?.targetDomain==='sky'))void trySkyIntake(performance.now());
       if(normalMountain&&!mountainAbort.signal.aborted&&westActivation(presence.currentDomain,sim.pose))void tryWestIntake(performance.now());
       seamAttempt=undefined;
       const pose = !coverActive && worldGroundReady && !deviceWasLost && !recoveringAuthority && !transportLocked && !pendingTransferDomain && !state.domainWorksets.pending ? sim.update(dt, walk) : sim.pose;

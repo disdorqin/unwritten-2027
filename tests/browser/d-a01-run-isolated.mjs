@@ -3,7 +3,7 @@
 import { build } from 'vite';
 import { resolve, join } from 'node:path';
 import { mkdir, readFile } from 'node:fs/promises';
-import { spawn } from 'node:child_process';
+import { spawn,execFileSync } from 'node:child_process';
 import { once } from 'node:events';
 const scratch = process.env.DEVSPACE_MANAGED_TEMP;
 if (!scratch) throw Error('Run only under managed_temp');
@@ -13,6 +13,8 @@ if (version !== '2.24.3') throw Error('Unexpected PlayCanvas dependency');
 const outDir = join(scratch, 'client');
 const ledger = join(scratch, 'guest-ledger');
 await mkdir(ledger, { recursive: true });
+const skyRestored=process.argv.includes('--sky-restored');
+const skyCookie=skyRestored?execFileSync(process.execPath,['--import','tsx','tests/browser/d-sky-restored-seed.ts',ledger],{encoding:'utf8'}).trim():undefined;
 await build({configFile: false, publicDir: false,
   resolve: {alias: {playcanvas: join(pc, 'build/playcanvas/src/index.js')}},
   build: {target: 'es2022', outDir, rollupOptions: {input: resolve('v4-slice.html')}},
@@ -46,8 +48,8 @@ server.stderr.on('data',d=>process.stderr.write(d));
 try {
   for(let i=0;i<900&&!origin;i++){if(server.exitCode!==null)throw Error('candidate server exited');await new Promise(r=>setTimeout(r,100));}
   if(!origin)throw Error('candidate server did not listen');
-  const test = spawn(process.execPath,['node_modules/@playwright/test/cli.js','test',...((process.argv.includes('--west-crater-walk')||process.argv.includes('--west-crater-rim'))?['tests/browser/d-west-crater-walk.spec.ts']:process.argv.includes('--covered-prewarm')?['tests/browser/d-covered-prewarm-host.spec.ts']:mirrorRuntime?['tests/browser/d-mirror-runtime.spec.ts']:officeRuntime?['tests/browser/d-office-runtime.spec.ts']:joinedHost?['tests/browser/d-joined-underground-host.spec.ts']:coreVisual?['tests/browser/d-p01-original-core-visual.spec.ts']:both?['tests/browser/d-p01-closed-host.spec.ts','tests/browser/c-p01-single-host-intake.spec.ts']:station?['tests/browser/d-p02-closed-host.spec.ts']:fullHlod?['tests/browser/c-full-hlod-single-host.spec.ts']:full?['tests/browser/c-full-closed-single-host.spec.ts']:textures?['tests/browser/c-p01-texture-single-host.spec.ts']:meshopt?['tests/browser/c-p01-meshopt-single-host.spec.ts']:hlod?['tests/browser/c-p01-hlod-single-host.spec.ts']:prepare?['tests/browser/d-p01-closed-host.spec.ts']:process.argv.includes('--device-recovery')?['tests/browser/d-device-recovery.spec.ts']:(process.argv.includes('--zodiac-ox-play')||process.argv.includes('--zodiac-ox-recover'))?['tests/browser/d-zodiac-ox-play.spec.ts']:process.argv.includes('--zodiac-source-survey')?['tests/browser/d-zodiac-source-survey.spec.ts']:process.argv.includes('--mounted-smoke')?['tests/browser/d-a02-mounted-host-smoke.spec.ts']:['tests/browser/ja02-v4-formal-dual-client.spec.ts']),'--output',join(scratch,'playwright-output')],
-    {env:{...env,JA02_BASE_URL:origin,JA02_EVIDENCE_DIR:join(scratch,'evidence'),UW4_ZODIAC_RECOVER:process.argv.includes('--zodiac-ox-recover')?'1':'0',UW4_WEST_RIM:process.argv.includes('--west-crater-rim')?'1':'0',...(fullHlod?{UW4_FULL_HLOD_KIND:fullHlod}:{})},stdio:'inherit'});
+  const test = spawn(process.execPath,['node_modules/@playwright/test/cli.js','test',...(skyRestored?['tests/browser/d-sky-restored.spec.ts']:(process.argv.includes('--west-crater-walk')||process.argv.includes('--west-crater-rim'))?['tests/browser/d-west-crater-walk.spec.ts']:process.argv.includes('--covered-prewarm')?['tests/browser/d-covered-prewarm-host.spec.ts']:mirrorRuntime?['tests/browser/d-mirror-runtime.spec.ts']:officeRuntime?['tests/browser/d-office-runtime.spec.ts']:joinedHost?['tests/browser/d-joined-underground-host.spec.ts']:coreVisual?['tests/browser/d-p01-original-core-visual.spec.ts']:both?['tests/browser/d-p01-closed-host.spec.ts','tests/browser/c-p01-single-host-intake.spec.ts']:station?['tests/browser/d-p02-closed-host.spec.ts']:fullHlod?['tests/browser/c-full-hlod-single-host.spec.ts']:full?['tests/browser/c-full-closed-single-host.spec.ts']:textures?['tests/browser/c-p01-texture-single-host.spec.ts']:meshopt?['tests/browser/c-p01-meshopt-single-host.spec.ts']:hlod?['tests/browser/c-p01-hlod-single-host.spec.ts']:prepare?['tests/browser/d-p01-closed-host.spec.ts']:process.argv.includes('--device-recovery')?['tests/browser/d-device-recovery.spec.ts']:(process.argv.includes('--zodiac-ox-play')||process.argv.includes('--zodiac-ox-recover'))?['tests/browser/d-zodiac-ox-play.spec.ts']:process.argv.includes('--zodiac-source-survey')?['tests/browser/d-zodiac-source-survey.spec.ts']:process.argv.includes('--mounted-smoke')?['tests/browser/d-a02-mounted-host-smoke.spec.ts']:['tests/browser/ja02-v4-formal-dual-client.spec.ts']),'--output',join(scratch,'playwright-output')],
+    {env:{...env,JA02_BASE_URL:origin,JA02_EVIDENCE_DIR:join(scratch,'evidence'),UW4_ZODIAC_RECOVER:process.argv.includes('--zodiac-ox-recover')?'1':'0',UW4_WEST_RIM:process.argv.includes('--west-crater-rim')?'1':'0',...(skyCookie?{UW4_SKY_TEST_COOKIE:skyCookie}:{}),...(fullHlod?{UW4_FULL_HLOD_KIND:fullHlod}:{})},stdio:'inherit'});
   const [code]=await once(test,'exit');
   if(code!==0)process.exitCode=Number(code)||1;
 } finally {
