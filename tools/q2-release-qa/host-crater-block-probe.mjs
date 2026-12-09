@@ -73,7 +73,7 @@ try {
   const probes = await page.evaluate(({ from, domain }) => {
     const s = window.__uw4Slice, sup = s.support, out = [];
     const sim = s.sim;
-    for (let d = 0; d <= 14; d += 1) {
+    for (let d = 0; d <= 30; d += 1) {
       const east = from.east - d, north = from.north, height = from.height;
       const surface = sup.surfaceAt ? sup.surfaceAt(east, north, domain) : null;
       const hit = sup.query({ east, north, heightH: height + 0.43, maxDrop: 4.43, domainId: domain });
