@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-09",
+  "candidateOnly": true,
+  "authority": "none",
+  "sourceCommit": "01bcee477",
+  "scope": "isolated actual PlayCanvas WebGL2 crater V/S, authored western public approach E0 to rim and return, all 50 tiles LOD2 with 12 local LOD0",
+  "environment": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "lighting": "ambient + directional, no shadows",
+    "driverCache": "not cleared"
+  },
+  "hardware": {
+    "command": "UW_CRATER_SOAK_MS=60000 node --import tsx --test tests/world-v4/crater-runtime.test.mjs",
+    "elapsed": 60000.4,
+    "frames": 14376,
+    "fps": 239.59840267732145,
+    "wallFrameMs": {
+      "p50": 4.2,
+      "p95": 4.4,
+      "p99": 4.6,
+      "max": 25.2,
+      "over25": 1,
+      "over100": 0
+    },
+    "drawCalls": {
+      "p50": 19,
+      "p95": 32,
+      "p99": 34,
+      "max": 36
+    },
+    "walked": 448.53083163219407,
+    "roundTrips": 2,
+    "blocked": 0,
+    "mountMs": 2931.8,
+    "visualBytes": 22649616,
+    "supportBytes": 2524982,
+    "decodedGpuEstimatedBytes": 24616396,
+    "retainedBufferBytes": 42949936,
+    "httpResources": 114,
+    "missing": 0,
+    "exitResidency": 0
+  },
+  "physical": {
+    "scope": "actual fixed sidecar data via DomainLoader, real LocalWalkSim at 60Hz; fake visual containers; not GPU",
+    "groundSamples": 2490,
+    "missing": 0,
+    "maxErrorMetres": 0.0000321362101747269,
+    "walkedSpiralReturn": 1651.6537263094854,
+    "frames": 13312,
+    "blocked": 0,
+    "final": {
+      "east": -71.53351673578946,
+      "north": 159,
+      "height": 10.77731
+    }
+  },
+  "negativeEvidence": [
+    {
+      "scope": "initial straight E0 to rim line",
+      "walked": 43,
+      "blockedAt": {
+        "east": -43.5,
+        "north": 159,
+        "height": 10.77731
+      },
+      "resolution": "use original surveyed rimPublicAccessFootway rather than straight line; collision unchanged"
+    },
+    {
+      "scope": "additional 120-second actual GPU full spiral descent",
+      "status": "tool internal failure, no result; not certified"
+    }
+  ],
+  "limitations": [
+    "not formal host entry/return authority",
+    "not a multiplayer, physical mobile, all-domain simultaneous or production FPS measure",
+    "no paired GPU time or OS VRAM measure",
+    "dynamic original lights/rail/activities not certified by static donor V",
+    "100x whole game speedup not established"
+  ]
+}

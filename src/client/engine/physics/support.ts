@@ -125,10 +125,9 @@ export function createTriangleSurfaceProvider(def: TriangleSurfaceDefinition): S
 
 /** Same exact triangle index, incrementally prepared off-scene by the existing
  * frame-budget queue. A partial index is never published as a support provider. */
-export function beginTriangleSurfaceProvider(def: TriangleSurfaceDefinition) {
+export function beginTriangleSurfaceProvider(def: TriangleSurfaceDefinition,referenceCellSize?:number) {
   type Triangle = { id: string; footprint: Footprint; vertices: [typeof def.vertices[number], typeof def.vertices[number], typeof def.vertices[number]];
     bounds: SurfaceBounds; normal: readonly [number, number, number] };
-  const index = new CollisionSpatialIndex<Triangle>();
   const all = def.vertices;
   if (!def.id || !def.domainId || all.length < 3) throw new Error('invalid triangle surface definition');
   // One validation/bounds pass, without six full-size arrays or spread
@@ -141,6 +140,17 @@ export function beginTriangleSurfaceProvider(def: TriangleSurfaceDefinition) {
     bounds.bottomH=Math.min(bounds.bottomH,v[2]);bounds.topH=Math.max(bounds.topH,v[2]);
     return v;
   });
+  // Dense true terrain meshes made the former 16m broadphase inspect
+  // thousands of tiny triangles per player probe. Choose a density-matched
+  // grid without changing any triangle or tie ordering; long faces stay in
+  // the coarse grid so a fine index cannot explode their cell allocation.
+  const area=(bounds.east-bounds.west)*(bounds.north-bounds.south);
+  const cellSize=referenceCellSize??Math.max(.5,Math.min(16,Math.sqrt(area/Math.max(1,def.triangles.length)*2)));
+  const index=new CollisionSpatialIndex<Triangle>({cellSize});
+  const coarse=new CollisionSpatialIndex<Triangle>({cellSize:16});
+  const cellsByPoint=new Map<string,Triangle[]>();
+  const key=(e:number,n:number)=>e+','+n;
+  const cell=(v:number)=>Math.floor(v/cellSize);
   let triangleNo = 0, cursor = 0;
   const step = (maxTriangles: number) => {
     if (!Number.isSafeInteger(maxTriangles) || maxTriangles < 1) throw new RangeError('invalid triangle batch');
@@ -168,24 +178,37 @@ export function beginTriangleSurfaceProvider(def: TriangleSurfaceDefinition) {
     if (footprint.east - footprint.west < 1e-9 || footprint.north - footprint.south < 1e-9) continue;
     const t: Triangle = { id: `${def.id}:triangle:${triangleNo++}`, footprint, vertices: vs,
       bounds: { ...footprint, bottomH: Math.min(a[2], b[2], c[2]), topH: Math.max(a[2], b[2], c[2]) }, normal };
-    index.insert(t.id, footprint, t);
+    const cells=(Math.ceil((footprint.east-footprint.west)/cellSize)+1)*(Math.ceil((footprint.north-footprint.south)/cellSize)+1);
+    if(referenceCellSize!==undefined)index.insert(t.id,footprint,t);
+    else if(cells>64)coarse.insert(t.id,footprint,t);
+    else for(let e=cell(footprint.west);e<=cell(footprint.east+1e-6);e++)for(let n=cell(footprint.south);n<=cell(footprint.north+1e-6);n++){
+      const k=key(e,n),bucket=cellsByPoint.get(k);if(bucket)bucket.push(t);else cellsByPoint.set(k,[t]);
+    }
     }
     return cursor === def.triangles.length;
   };
   const sample = (east: number, north: number): SurfaceSample | null => {
     let best: SurfaceSample | null = null;
-    for (const ref of index.queryRadius(east, north, 0)) {
-      const t = index.value(ref.id)!;
+    if(!Number.isFinite(east)||!Number.isFinite(north))throw RangeError('invalid query');
+    let bestId='';
+    const consider=(t:Triangle)=>{
+      const f=t.footprint;
+      if(east<f.west||east>f.east||north<f.south||north>f.north)return;
       const [a, b, c] = t.vertices;
       const d = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
-      if (Math.abs(d) < 1e-12) continue;
+      if (Math.abs(d) < 1e-12) return;
       const u = ((b[1] - c[1]) * (east - c[0]) + (c[0] - b[0]) * (north - c[1])) / d;
       const v = ((c[1] - a[1]) * (east - c[0]) + (a[0] - c[0]) * (north - c[1])) / d;
       const w = 1 - u - v;
-      if (u < -1e-8 || v < -1e-8 || w < -1e-8) continue;
+      if (u < -1e-8 || v < -1e-8 || w < -1e-8) return;
       const heightH = u * a[2] + v * b[2] + w * c[2];
-      if (!best || heightH > best.heightH) best = { heightH, normal: t.normal };
-    }
+      // Original generic index sorted string IDs before choosing the highest
+      // surface. Preserve the exact tie winner even across two broadphases.
+      if (!best || heightH > best.heightH || heightH===best.heightH&&t.id<bestId){best={heightH,normal:t.normal};bestId=t.id;}
+    };
+    if(referenceCellSize!==undefined)for(const ref of index.queryRadius(east,north,0))consider(index.value(ref.id)!);
+    else for(const t of cellsByPoint.get(key(cell(east),cell(north)))??[])consider(t);
+    if(coarse.size)for(const ref of coarse.queryRadius(east,north,0))consider(coarse.value(ref.id)!);
     return best;
   };
   return { step, get remaining(){ return def.triangles.length-cursor; }, finish(): SupportSurfaceProvider {

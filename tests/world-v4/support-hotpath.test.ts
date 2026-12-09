@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {SupportIndex,type SupportCollider,type SupportSurfaceProvider} from '../../src/client/engine/physics/support';
+import {gunzipSync} from 'node:zlib';
+import {beginTriangleSurfaceProvider,SupportIndex,type SupportCollider,type SupportSurfaceProvider} from '../../src/client/engine/physics/support';
 import {parseCollisionSidecar,toSupportColliders} from '../../src/client/engine/physics/collision-sidecar';
 import type {CompiledRegistry} from '../../src/client/engine/world/domain-loader';
 import {LocalWalkSim,WALK_METRES_PER_SECOND} from '../../src/client/engine/player/walk-sim';
@@ -55,6 +56,27 @@ test('real original town collider counts and 42m route remain unchanged with O(1
  assert.equal(support.diagnostics.walkableColliders,0);assert.equal(support.size,0);
 });
 
+test('dense crater source triangles retain exact samples with adaptive shared physics broadphase',()=>{
+ const raw=JSON.parse(readFileSync(resolve('public/models/world-v4/legacy/c/crater-r1/0.0.collision.json'),'utf8'));
+ const s=JSON.parse(gunzipSync(Buffer.from(raw.data,'base64')).toString()).surfaces[0];
+ const def={id:'actual-crater',domainId:'crater',vertices:s.vertices,triangles:s.triangles};
+ const make=(size?:number)=>{const b=beginTriangleSurfaceProvider(def,size);b.step(def.triangles.length);return b.finish()};
+ const baseline=make(16),fast=make();
+ const points=Array.from({length:2000},(_,i)=>{const v=s.vertices[(i*7919)%s.vertices.length];return [v[0]+.013,v[1]+.027] as const});
+ for(const [e,n]of points)assert.deepEqual(fast.sample(e,n),baseline.sample(e,n));
+ const time=(p:SupportSurfaceProvider)=>{const start=performance.now();let sum=0;for(const [e,n]of points)sum+=p.sample(e,n)?.heightH??0;return {ms:performance.now()-start,sum}};
+ const a=time(baseline),b=time(fast);assert.equal(a.sum,b.sum);
+ console.log('C_CRATER_S_HOTPATH '+JSON.stringify({triangles:s.triangles.length,queries:points.length,baselineMs:a.ms,optimizedMs:b.ms,speedup:a.ms/b.ms}));
+});
+test('adaptive triangle buckets preserve boundaries, coarse faces, overlaps and tie order',()=>{
+ const vertices:Array<[number,number,number]>= [[-30,-30,2],[30,-30,2],[-30,30,2],[0,0,2],[1,0,2],[0,1,2],[0,0,3],[1,0,3],[0,1,3]];
+ const triangles:Array<[number,number,number]>= [[0,1,2],[3,4,5],[6,7,8]];
+ for(let i=0;i<400;i++){const x=-10+(i%20)*.04,y=-10+Math.floor(i/20)*.04,j=vertices.length;vertices.push([x,y,2],[x+.04,y,2],[x,y+.04,2]);triangles.push([j,j+1,j+2]);}
+ const def={id:'boundary',domainId:'town',vertices,triangles};
+ const make=(size?:number)=>{const b=beginTriangleSurfaceProvider(def,size);b.step(triangles.length);return b.finish()};
+ const a=make(16),b=make();
+ for(const [x,y]of [[-30,-30],[30,-30],[-30,30],[0,0],[.5,.5],[1,0],[0,1],[-10,-10],[-9.96,-10],[-10,-9.96],[31,0],[-.00001,.00001],[.99999,0]])assert.deepEqual(b.sample(x,y),a.sample(x,y));
+});
 test('overlapping gates reuse one exact source query without weakening closure',()=>{
  const s=new SupportIndex(),bounds={west:0,east:10,south:0,north:10,bottomH:0,topH:10};
  const floor={id:'floor',canonicalId:'floor',domainId:'town',chunkId:'chunk-1',footprint:bounds,topH:2,bottomH:1.8,walkable:true};

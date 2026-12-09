@@ -1397,6 +1397,26 @@ test('C crater compiler mounts all fifty pinned V/S tiles with original world gr
   for(let n=336;n<=544;n+=.5)compare(-12,n);
   console.log('C_CRATER_CANONICAL '+JSON.stringify({sampled,missing,maxError,surfaces:surfaces.length,boxes:boxes.length}));
   assert.equal(missing,0);assert.ok(maxError<.002,'ground mismatch '+maxError);
+  // Original surveyed continuous spiral; ordinary walking, no pose injection.
+  const {buildBR30NativeRoute}=await import('../../tools/verify-b-r30-native-route');
+  const {LocalWalkSim,WALK_METRES_PER_SECOND}=await import('../../src/client/engine/player/walk-sim');
+  const native=buildBR30NativeRoute(),down=[...native.points,native.floor],route=[...down,...down.slice(0,-1).reverse()];
+  const sim=new LocalWalkSim(route[0],d.support);sim.setDomainId('crater');
+  let walked=0,frames=0;
+  for(const t of route.slice(1)){
+    for(let j=0;j<20000;j++){
+      const p=sim.pose,dx=t.east-p.east,dn=t.north-p.north,dist=Math.hypot(dx,dn);if(dist<.005)break;
+      const m=Math.sqrt(Math.min(1,dist/(WALK_METRES_PER_SECOND/60)));
+      const q=sim.update(1/60,{right:dx/dist*m,forward:dn/dist*m,lookDx:0,lookDy:0,jumpPressed:false,sprintHeld:false});
+      walked+=Math.hypot(q.east-p.east,q.north-p.north);frames++;
+      assert.equal(sim.blockedCount,0,JSON.stringify({from:p,to:q,target:t}));
+      assert.equal(q.grounded,true);
+    }
+    assert.ok(Math.hypot(sim.pose.east-t.east,sim.pose.north-t.north)<.005);
+    assert.ok(Math.abs(sim.pose.height-t.height)<.43);
+  }
+  assert.ok(walked>1600);
+  console.log('C_CRATER_FULL_SPIRAL '+JSON.stringify({walked,frames,blocked:sim.blockedCount,final:sim.pose,authority:'none'}));
   const first=selected.registry.chunks[0];
   const root=d.loader.getSlot(first.chunkId)!.mounted!.roots[0];
   const basis=root.children.find(x=>x.name.endsWith(':visual'))??root.children[0];
