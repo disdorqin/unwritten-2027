@@ -1,5 +1,12 @@
 # C-A 接任滚动施工状态 — 2026-12-08
 
+## 12-09 Q2 手机接线与真实渲染节奏审计
+- Q2 固定 `9e720e11c` 已无损收件为 C `8695c2a97`。四模块21/21测试；公共 `mobile-quality.ts` + `RenderPipeline.installMobileQuality` 消费实际设备事实与Q2决策，比例先降、再降30；不假定未配对GPU时间为余量。真实postrender与更新tick独立，帧率/长帧新增 `PerfSummary.displayCadence`，禁止用跳过渲染的60/120次update冒称画面帧率。预热批次按移动upload预算收紧，单个不可分割资源仍允许推进且报告超额。保留物理、联机、输入、覆盖和显式渲染优先级。
+- D 接线：import {currentMobileFacts} from './rendering/mobile-quality'; 在普通入口且触屏设备、非prepare条件，已有 host.app.on('update', onUpdate) 之后、app.start() 之前调用 render.installMobileQuality(sampler,{facts:currentMobileFacts(host.device),active:()=>!disposed&&!document.hidden&&!coverActive&&!deviceWasLost&&!recoveringAuthority&&worldGroundReady&&!pendingTransferDomain&&!state.domainWorksets.pending}); Pipeline.destroy 自动释放。使用现有D手机门控，禁止高档手机误开PC-only宇宙。pairedWorkMs 仅真实frame-paired证明才供入；目前不传，30→60不可宣称已实证自动恢复。缓存/阴影/粒子/纹理/LOD预算仍须具体资源适配与实游核验，未做真机性能承诺。
+- 129/129 公共/手机/预热/采样/运行时 tests PASS，锁版 tsc/diff check PASS。120Hz模拟tick保持120次原更新、约60次实际渲染；真实设备fps未测。流送微基准本轮922.7×，真实镇36,341 S报告675.3×，非全游戏GPU。
+- Q2 `375154181` 报告陨石坑入口缺失：本地候选工具实际将 /vertical-slice/ 映射到资产源目录，不能以public/models搜索不到推断全部文件404；但冻结 meteor-crater chunk 仅worklight与旧interior-dressing两件，后者旧源码明确R30已关闭视觉重复陈设，S仍unresolved。不能用两件旧V充当完整坑体。Q1需交R30真地形/壁/工坊/铁路/原S的完整闭包及普通入口资源选件，D接唯一宿主；旧3.x路径不能代签。Q2网络/发布QA由D消费，C不动服务端/部署。Q2合成异步管线证据非StandardMaterial真实场景，不对锁版引擎做未验证monkeypatch。
+- Q1仍仅原型`c25e08b0c`，四区放置闭包未到。D `10c15523a` 已合C上一包；不重复合历史。联合发布仍HOLD。
+
 ## 12-09 公共流送待加载热路径交付
 - 基线 C `67c6f184f`，D 最新 `672c50c20` 已消费原子选件接口。Q1 `c25e08b0c` 为后山原型（30 GLB），尚无四区placement闭包；Q2 `cd984bba8` 无新增收件。
 - 公共 `ChunkStreamPlanner` 按owner索引，并增加单chunk观察接口；`DomainLoader` 跟踪真正pending的mount，异步流送等待期间只检查待加载对象，而非每帧重新观察全域。保留原scope、hysteresis、prediction、workset保护和inactive取消优先级；迟到/替换控制器不能清除当前pending。D 无须修改调用方式。

@@ -30,6 +30,8 @@ import { createWarmupSession, planWarmup, requestWarmupCancel, stepWarmup,
 import {summarizeScenario, type ScenarioInput} from '../diagnostics/q2/scenario-capture';
 import {runCoveredPrewarm,drainCoveredGpu,invalidateCoveredPrewarm,type CoveredPrewarmOptions} from './covered-prewarm';
 import {observeDriverCalls} from './q2/driver-observer';
+import {createMobileQuality,mobileCoveredLimits} from './mobile-quality';
+import type {MobileBudget,MobileCapabilityFactsInput} from './q2/mobile-tier';
 import type { BatchDescriptor } from '../../../../tools/voxel-tavern/town-blockout/engine-perf/rendering/batching';
 
 export interface RenderProfile {
@@ -45,6 +47,8 @@ export interface FrameSample {
   phase?: SamplePhase;
   /** Interval between PlayCanvas application ticks; includes time outside engine. */
   frameMs: number;
+  /** Actual postrender observed; undefined for manually injected samples. */
+  rendered?:boolean;
   /** PlayCanvas update and render CPU phases, sampled after frameend. */
   cpuUpdateMs: number;
   cpuRenderMs: number;
@@ -66,6 +70,8 @@ export interface PerfSummary {
   /** null means the browser/backend did not expose a classifiable renderer. */
   software: boolean | null;
   frames: number;
+  /** Rendered cadence, not simulation/update tick rate. Active contiguous intervals only. */
+  displayCadence:{rendered:number;skipped:number;unknown:number;intervalSamples:number;fps:number|null;p95Ms:number|null;p99Ms:number|null;maxMs:number|null};
   frameMs: { p50: number; p95: number; p99: number; max: number };
   cpuUpdateMs: { p50: number; p95: number; p99: number; max: number };
   cpuRenderMs: { p50: number; p95: number; p99: number; max: number };
@@ -287,6 +293,8 @@ export class RenderPipeline {
   private cancelWarmup: (() => void) | null = null;
   private coveredPrewarmAbort: AbortController | null = null;
   private coveredFinalFrame=false;
+  private mobileQualityCleanup?:()=>void;
+  private mobileQualityBudget?:MobileBudget;
   readonly software: boolean | null;
 
   constructor(private readonly app: Application, profile: RenderProfile) {
@@ -301,6 +309,54 @@ export class RenderPipeline {
     this.app.scene.exposure = profile.dayNight ? 1.0 : 1.0;
     // Shadows are per-light; the host adds lights and this profile only sets policy.
     this.configureDecodersHint();
+  }
+
+  /** Install after the host's own update handler and sampler, before app.start().
+   * Only the normal mobile host opts in. Covers and explicit redraws take
+   * precedence; the original simulation/network update always runs. */
+  installMobileQuality(sampler:FrameSampler,options:{
+    facts:MobileCapabilityFactsInput;active:()=>boolean;now?:()=>number;
+    pairedWorkMs?:(frame:FrameSample)=>number|null;
+  }){
+    if(this.mobileQualityCleanup)throw Error('mobile quality already installed');
+    const app=this.app,device=app.graphicsDevice,baseRatio=device.maxPixelRatio;
+    const now=options.now??(()=>performance.now());
+    const idle=()=>options.active()&&!this.warmupPromise&&!this.coveredPrewarmAbort;
+    const result=createMobileQuality(options.facts,{applyScale:scale=>{
+      const ratio=baseRatio*scale;
+      if(device.maxPixelRatio===ratio)return;
+      this.invalidatePrewarmCoverage();device.maxPixelRatio=ratio;app.updateCanvasSize();
+    }});
+    const controller=result.controller;if(!controller)return result;
+    this.mobileQualityBudget=controller.budget;
+    let skipped=false,rendered=false,tickAt:number|null=null,disposed=false;
+    const restore=()=>{if(skipped){app.autoRender=true;skipped=false;}};
+    const onUpdate=()=>{
+      restore();rendered=false;tickAt=now();
+      if(!idle()||sampler.samplingPhase!=='active'){controller.suspend(tickAt);return;}
+      controller.resume(tickAt);
+      if(app.autoRender&&!app.renderNextFrame&&!controller.shouldDraw(tickAt)){
+        app.autoRender=false;skipped=true;
+      }
+    };
+    const onPostRender=()=>{rendered=true;};
+    const onFrameEnd=()=>{
+      restore();
+      if(tickAt===null)return;
+      const phase=idle()?sampler.samplingPhase:'loading';
+      const frame=sampler.latestFrame;
+      controller.observe({rendered,frameMs:frame?.frameMs??0,t:tickAt,phase,
+        workMs:rendered&&frame?options.pairedWorkMs?.(frame):null});
+    };
+    const cleanup=()=>{
+      if(disposed)return;disposed=true;
+      restore();app.off('update',onUpdate);app.off('postrender',onPostRender);app.off('frameend',onFrameEnd);
+      controller.dispose();this.mobileQualityCleanup=undefined;this.mobileQualityBudget=undefined;
+      if(device.maxPixelRatio!==baseRatio){this.invalidatePrewarmCoverage();device.maxPixelRatio=baseRatio;app.updateCanvasSize();}
+    };
+    app.on('update',onUpdate);app.on('postrender',onPostRender);app.on('frameend',onFrameEnd);
+    this.mobileQualityCleanup=cleanup;
+    return {...result,dispose:cleanup};
   }
 
   private configureDecodersHint(): void {
@@ -461,7 +517,8 @@ export class RenderPipeline {
     this.coveredPrewarmAbort=abort;
     const timer=setTimeout(()=>abort.abort(Error('covered preparation deadline exceeded')),timeout);
     try{
-      const result=await run({...options,signal:abort.signal,isLoadingCovered},remaining);
+      const mobileLimits=this.mobileQualityBudget?mobileCoveredLimits(this.mobileQualityBudget,options):{};
+      const result=await run({...options,...mobileLimits,signal:abort.signal,isLoadingCovered},remaining);
       abort.signal.throwIfAborted();if(!isLoadingCovered())throw Error('covered preparation guard lost');
       return result;
     }finally{
@@ -532,6 +589,7 @@ export class RenderPipeline {
   }
 
   destroy(): void {
+    this.mobileQualityCleanup?.();
     this.coveredPrewarmAbort?.abort();
     this.cancelWarmup?.();
     for (const m of this.materials.values()) m.destroy();
@@ -595,6 +653,7 @@ export class FrameSampler {
       frame,
       phase,
       frameMs,
+      rendered:renderedThisTick,
       cpuUpdateMs,
       cpuRenderMs,
       // PlayCanvas GPU time resolves asynchronously and may describe an older frame.
@@ -625,6 +684,10 @@ export class FrameSampler {
     return summarizeScenario({...input,frames:this.samples.map(s=>({frame:s.frame,frameMs:s.frameMs,cpuUpdateMs:s.cpuUpdateMs,cpuRenderMs:s.cpuRenderMs,draws:s.draws,triangles:s.triangles,vramBytes:s.vramEstimatedBytes,phase:s.phase}))});
   }
 
+  get samplingPhase():SamplePhase {
+    return typeof document!=='undefined'&&document.visibilityState==='hidden'?'hidden':this.loadingActivities.size>0?'loading':this.phase;
+  }
+  get latestFrame():FrameSample|undefined{return this.samples[this.samples.length-1];}
   setPhase(phase: SamplePhase): void { this.phase = phase; }
 
   /** Mark real asynchronous host work as loading; overlapping work cannot
@@ -669,6 +732,20 @@ export class FrameSampler {
       p50: percentile(values, 0.5), p95: percentile(values, 0.95),
       p99: percentile(values, 0.99), max: values[values.length - 1] ?? 0,
     });
+    let rendered=0,skipped=0,unknown=0,elapsed=0,hasPrevious=false;
+    const intervals:number[]=[];
+    for(const s of this.samples){
+      if(s.phase!=='active'||s.rendered===undefined){if(s.phase==='active')unknown++;hasPrevious=false;elapsed=0;continue;}
+      if(s.rendered)rendered++;else skipped++;
+      if(hasPrevious)elapsed+=s.frameMs;
+      if(s.rendered){if(hasPrevious&&elapsed>0)intervals.push(elapsed);elapsed=0;hasPrevious=true;}
+    }
+    const span=intervals.reduce((a,b)=>a+b,0);
+    intervals.sort((a,b)=>a-b);
+    const displayCadence={rendered,skipped,unknown,intervalSamples:intervals.length,
+      fps:span>0?1000*intervals.length/span:null,
+      p95Ms:intervals.length?percentile(intervals,.95):null,p99Ms:intervals.length?percentile(intervals,.99):null,
+      maxMs:intervals.length?intervals[intervals.length-1]:null};
     const frameWindow = this.frameWindow.summary();
     const stageWindow = this.stageWindow.summary();
     const capabilities = detectTimingCapabilities({ device: this.app.graphicsDevice as unknown as Record<string, unknown>,
@@ -677,6 +754,7 @@ export class FrameSampler {
     return {
       backend, software,
       frames: this.samples.length,
+      displayCadence,
       frameMs: stats(frames), cpuUpdateMs: stats(updates), cpuRenderMs: stats(renders),
       cpuMs: stats(updates),
       gpuMs: gpus.length > 0 ? stats(gpus) : null,
