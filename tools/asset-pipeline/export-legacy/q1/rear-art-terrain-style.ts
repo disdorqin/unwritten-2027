@@ -1,6 +1,13 @@
 import { BufferGeometry, Color, Float32BufferAttribute, Mesh, type Object3D } from 'three';
+import { rearArtGroveAt } from './rear-art-forest-field';
 
-const colors={forest:new Color('#435b45'),woodland:new Color('#6b7758'),stone:new Color('#85897e'),shadow:new Color('#56615d'),warmStone:new Color('#9a8b70'),snow:new Color('#e5edf0'),snowShade:new Color('#b3c9d4'),ice:new Color('#91b5c6')};
+const colors={
+  // Same authored family as the accepted front ridge (town-d-r30-front-ridge.ts),
+  // remapped to the rear massif's 150-800m range.
+  moss:new Color('#59694b'),mossDeep:new Color('#3d4c38'),sandstone:new Color('#b09a7b'),
+  rust:new Color('#88624a'),shale:new Color('#78838b'),gravel:new Color('#b5a58f'),
+  frost:new Color('#c9d9e3'),snow:new Color('#e0e8ed'),ice:new Color('#8fb2c4'),
+  shadow:new Color('#4d5854'),rockDark:new Color('#5b625d')};
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
 const smooth=(a:number,b:number,v:number)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t);};
 const hash=(x:number,z:number)=>{const t=Math.sin(x*127.1+z*311.7+37.91)*43758.5453;return t-Math.floor(t);};
@@ -12,27 +19,56 @@ function noise(x:number,z:number){
 function fbm(e:number,n:number){return noise(e*.006,n*.006)*.58+noise(e*.014+31,n*.014-17)*.28+noise(e*.039-9,n*.039+21)*.14;}
 
 /** Continuous, terrain-following front-ridge palette. Inputs are actual mesh
- * positions/normals; this function never supplies a second height field. */
+ * positions/normals; this function never supplies a second height field.
+ * The forest-cover field is shared with the placement planner, so grove
+ * floors, scree aprons, snowline patches and the summit crown all agree with
+ * the decorations that actually land on them. */
 export function rearTerrainColor(east:number,north:number,height:number,nx:number,ny:number,nz:number,target=new Color()){
   if(![east,north,height,nx,ny,nz].every(Number.isFinite))throw Error('Finite source terrain vertex required');
-  const broad=fbm(east,north),fine=noise(east*.12,north*.12),slope=1-clamp(ny);
-  const aspect=clamp(.5+nx*.36-nz*.25),snowShift=(broad-.5)*220+aspect*55;
-  const forest=1-smooth(335,540,height+(broad-.5)*150);
-  const bare=smooth(.12,.5,slope);
-  target.copy(colors.stone).lerp(colors.warmStone,clamp(noise(east*.018,north*.018)*.5+aspect*.18));
-  const strata=.5+.5*Math.sin(height*.055+east*.006+north*.011+broad*8);
-  target.lerp(colors.shadow,(1-strata)*(.12+bare*.14));
-  const woodland=colors.forest.clone().lerp(colors.woodland,clamp(broad*.85+aspect*.15));
-  target.lerp(woodland,forest*(1-bare*.88));
-  // Irregular aspect-aware snow accumulation softens the former horizontal
-  // forest/ochre/black rings; exposed steep rock stays visible through snow.
-  const snow=smooth(480,735,height+snowShift)*(1-smooth(.25,.72,slope)*.72);
-  const snowTone=colors.snowShade.clone().lerp(colors.snow,clamp(.55+broad*.35+aspect*.1));
-  snowTone.lerp(colors.ice,(1-aspect)*snow*.12);
+  const broad=fbm(east,north),micro=noise(east*.12,north*.12),fine=noise(east*.34+11,north*.34-7);
+  const slope=1-clamp(ny),aspect=clamp(.5+nx*.36-nz*.25);
+  const grove=rearArtGroveAt(east,north,height);
+  const bare=smooth(.24,.62,slope),high=smooth(430,620,height);
+  const patch=smooth(.15,.85,(Math.sin(east*.013+north*.011)+Math.cos(north*.017-east*.009)+.75)/2.5);
+  // Grey-green alpine ground: shale bedrock dominates the mid band, warm
+  // sandstone only survives on the low sun-facing shoulders.
+  target.copy(colors.shale).lerp(colors.sandstone,smooth(540,360,height)*(.55+.3*patch));
+  target.lerp(colors.gravel,clamp(noise(east*.016,north*.016)*.45+aspect*.14));
+  target.lerp(colors.rust,bare*(1-high)*smooth(.55,.9,.5+.5*Math.sin(height*.11+north*.012-east*.006))*.6);
+  target.lerp(colors.shale,high*(.2+.25*bare));
+  target.lerp(colors.moss,smooth(560,400,height)*(.3+.5*patch)*(1-bare*.68));
+  // Mid-band fractured rock: dark ribs and damp seams keep the open slope
+  // from reading as one tan paint coat between the forest and the snow.
+  const fracture=smooth(.42,.78,noise(east*.028+41,north*.036-29))*(1-snowBlend(height));
+  target.lerp(colors.rockDark,fracture*(.16+bare*.22)*(1-high*.35));
+  // Closed-forest floor. Same field as the planner: much darker moss, damp
+  // soil at the edges, so every grove sits on visibly forested ground.
+  const floor=grove*(1-smooth(.36,.74,slope))*(1-smooth(470,540,height));
+  const floorTone=colors.mossDeep.clone().lerp(colors.moss,clamp(.35+micro*.45));
+  target.lerp(floorTone,floor*.9);
+  // Damp strata and water-stained gullies break the large open slopes.
+  const strata=.5+.5*Math.sin(height*.09+east*.0075+north*.0135+broad*9);
+  target.lerp(colors.shadow,(1-strata)*(.1+bare*.18)*(1-snowBlend(height)));
+  target.lerp(colors.rockDark,smooth(.62,.95,slope)*.16*(1-high*.4));
+  // Scree aprons: pale granite/ochre grit, clumped rather than scattered.
+  const scree=bare*(1-smooth(.66,.9,slope))*(.3+.7*noise(east*.045+17,north*.045-23));
+  target.lerp(colors.gravel,scree*.45);target.lerp(colors.rust,scree*micro*.18);
+  // Irregular, aspect-aware snow: noise-shifted snowline, dark rock ribs
+  // through the snowfield, blue ice in the scoured channels, wind crust.
+  const shift=(broad-.5)*80+aspect*26+(micro-.5)*20;
+  let snow=smooth(575,710,height+shift)*(1-smooth(.6,.93,slope)*.82);
+  const rib=.5+.5*Math.sin(east*.045+height*.03+north*.018+broad*7);
+  snow*=1-smooth(.72,.9,rib)*.42;
+  snow*=1-smooth(.75,.9,noise(east*.021-7,north*.031+13))*.35;
+  const snowTone=colors.frost.clone().lerp(colors.snow,clamp(.35+broad*.4+aspect*.18+fine*.1));
+  snowTone.lerp(colors.ice,smooth(.6,.88,noise(east*.033+5,north*.012-4))*snow*.34);
   target.lerp(snowTone,snow);
-  const gully=.92+noise(east*.033+north*.006,north*.024)*.13;
-  return target.multiplyScalar(gully*(.94+fine*.10));
+  // Multi-scale luminance mottle keeps the large slopes from reading as a
+  // single flat paint ring; no altitude threshold is involved.
+  const mottle=(.93+fine*.12)*(.96+micro*.08);
+  return target.multiplyScalar(mottle);
 }
+function snowBlend(height:number){return smooth(575,710,height);}
 
 const active=new WeakSet<Object3D>();
 export type RearTerrainStyleChange=Readonly<{mesh:Mesh;original:BufferGeometry;styled:BufferGeometry;kind:'surface'|'perimeter'}>;

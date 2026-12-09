@@ -1,54 +1,150 @@
 {
-  "schemaVersion": 1,
-  "sourceBaseline": "9d11f77875ae7ac18b505494cf78a3c2ceb9a5a0",
+  "schemaVersion": 2,
+  "sourceBaseline": "549bbfb82448dbc7f89fdea31d7fcb05a4656a58",
   "scope": "Four detached decorative sectors compatible with existing candidate intake; exact original S stays separately owned by C. Scope compilation does not authorize entry.",
   "sectors": [
     {
       "sector": "south",
       "selectionId": "q1-rear-art-south",
       "envelopeUri": "/models/world-v4/legacy/q1/rear-art/south.envelope.json",
-      "envelopeSha256": "9a9d3d4bcf9e3cd6fc88eaadbed1e1fb34af0798fbb7d944d7aa98ec4b7a6b09",
+      "envelopeSha256": "6748b7d5b6a7a14eae43de93277a08e1568fac29455008ce8fad1dcfa87db83a",
       "counts": {
         "chunks": 279,
-        "instances": 4023,
-        "assets": 7,
-        "resources": 28
+        "instances": 10565,
+        "assets": 8,
+        "resources": 32
+      },
+      "scopes": {
+        "near": {
+          "selectionId": "q1-rear-art-south",
+          "envelopeUri": "/models/world-v4/legacy/q1/rear-art/south.envelope.json",
+          "envelopeSha256": "6748b7d5b6a7a14eae43de93277a08e1568fac29455008ce8fad1dcfa87db83a",
+          "counts": {
+            "chunks": 279,
+            "instances": 10565,
+            "assets": 8,
+            "resources": 32
+          }
+        },
+        "far": {
+          "selectionId": "q1-rear-art-south-far",
+          "envelopeUri": "/models/world-v4/legacy/q1/rear-art/south.far.envelope.json",
+          "envelopeSha256": "5239c91fadcb8a25332c33b7f7ba7ee6c5cb33e015aad4b39d68c43d07b27283",
+          "counts": {
+            "chunks": 275,
+            "instances": 4124,
+            "assets": 10,
+            "resources": 40
+          }
+        }
       }
     },
     {
       "sector": "west",
       "selectionId": "q1-rear-art-west",
       "envelopeUri": "/models/world-v4/legacy/q1/rear-art/west.envelope.json",
-      "envelopeSha256": "7eb8f37639b3eec34e094f83f2fec00824ef46631a992f71370f120e6404bc76",
+      "envelopeSha256": "f318e2b1eb35b6a7989b927a7952e896aa7d3d8da758b40aaa06f9e3f76b6dfa",
       "counts": {
-        "chunks": 281,
-        "instances": 4525,
+        "chunks": 284,
+        "instances": 8541,
         "assets": 9,
         "resources": 36
+      },
+      "scopes": {
+        "near": {
+          "selectionId": "q1-rear-art-west",
+          "envelopeUri": "/models/world-v4/legacy/q1/rear-art/west.envelope.json",
+          "envelopeSha256": "f318e2b1eb35b6a7989b927a7952e896aa7d3d8da758b40aaa06f9e3f76b6dfa",
+          "counts": {
+            "chunks": 284,
+            "instances": 8541,
+            "assets": 9,
+            "resources": 36
+          }
+        },
+        "far": {
+          "selectionId": "q1-rear-art-west-far",
+          "envelopeUri": "/models/world-v4/legacy/q1/rear-art/west.far.envelope.json",
+          "envelopeSha256": "f138d08003b56d5e349cc3e92361019908b7a40b7cf622968292a620249e0e7a",
+          "counts": {
+            "chunks": 281,
+            "instances": 4131,
+            "assets": 11,
+            "resources": 44
+          }
+        }
       }
     },
     {
       "sector": "east",
       "selectionId": "q1-rear-art-east",
       "envelopeUri": "/models/world-v4/legacy/q1/rear-art/east.envelope.json",
-      "envelopeSha256": "16eb1a88130e43f050a13e2c590eaa73587ef443a21d6100ed9cb971b1c69faf",
+      "envelopeSha256": "af56bf4887570454c1b1651ee84a67d1132e09714e66b1e8636d968bdd3b63c3",
       "counts": {
-        "chunks": 299,
-        "instances": 4655,
+        "chunks": 300,
+        "instances": 8589,
         "assets": 9,
         "resources": 36
+      },
+      "scopes": {
+        "near": {
+          "selectionId": "q1-rear-art-east",
+          "envelopeUri": "/models/world-v4/legacy/q1/rear-art/east.envelope.json",
+          "envelopeSha256": "af56bf4887570454c1b1651ee84a67d1132e09714e66b1e8636d968bdd3b63c3",
+          "counts": {
+            "chunks": 300,
+            "instances": 8589,
+            "assets": 9,
+            "resources": 36
+          }
+        },
+        "far": {
+          "selectionId": "q1-rear-art-east-far",
+          "envelopeUri": "/models/world-v4/legacy/q1/rear-art/east.far.envelope.json",
+          "envelopeSha256": "2b8559a5b7c157539edd1a31f26155e0a5b8b301c3b0f7615e6d6666eec746fd",
+          "counts": {
+            "chunks": 293,
+            "instances": 4413,
+            "assets": 11,
+            "resources": 44
+          }
+        }
       }
     },
     {
       "sector": "central",
       "selectionId": "q1-rear-art-central",
       "envelopeUri": "/models/world-v4/legacy/q1/rear-art/central.envelope.json",
-      "envelopeSha256": "db4a9d07cd40290b607f0ba42b2087c8886de7af81fe65e3363d38f692611946",
+      "envelopeSha256": "a49ca2e731f95e24ca4567882a85b9481443c8cf91b26b23f508e5d0bb26582c",
       "counts": {
-        "chunks": 213,
-        "instances": 3873,
+        "chunks": 215,
+        "instances": 5181,
         "assets": 9,
         "resources": 36
+      },
+      "scopes": {
+        "near": {
+          "selectionId": "q1-rear-art-central",
+          "envelopeUri": "/models/world-v4/legacy/q1/rear-art/central.envelope.json",
+          "envelopeSha256": "a49ca2e731f95e24ca4567882a85b9481443c8cf91b26b23f508e5d0bb26582c",
+          "counts": {
+            "chunks": 215,
+            "instances": 5181,
+            "assets": 9,
+            "resources": 36
+          }
+        },
+        "far": {
+          "selectionId": "q1-rear-art-central-far",
+          "envelopeUri": "/models/world-v4/legacy/q1/rear-art/central.far.envelope.json",
+          "envelopeSha256": "f2580de0759bc2e450356143bbe8256eea32ccde58c8dffb53c8b295aa394f4c",
+          "counts": {
+            "chunks": 210,
+            "instances": 3235,
+            "assets": 10,
+            "resources": 40
+          }
+        }
       }
     }
   ],
@@ -59,12 +155,11 @@
       1,
       2
     ],
-    "rankThresholds": [
-      1,
-      0.35,
-      0.12
-    ],
-    "exclusive": "Exactly one decoration scope/LOD for any stable cluster; retire old scope before replacement. Canonical S is unchanged."
+    "scopes": {
+      "near": "individual detail, mesh LOD 0/1",
+      "far": "merged grove canopy plus large relief, mesh LOD 2"
+    },
+    "exclusive": "Exactly one decoration scope for any stable cluster at a time; base decorations appear in both scopes so a swap never punches a silhouette hole. Canonical S is unchanged."
   },
   "licenses": {
     "project-original": {
@@ -76,14 +171,14 @@
   "inputs": [
     {
       "path": "assets-source/world-v4/legacy/q1/rear-art/placements.json",
-      "sha256": "42ec4cd3456371acd1ffb44b26d095d4e7ec074ab5434c8c6eef6db04d1f9fe4"
+      "sha256": "fa2afdbdaee58d924ad0ee9cca284d4e83213591a2ff4e7120d4599b0f9f100f"
     },
     {
       "path": "assets-source/world-v4/legacy/q1/rear-art/prototypes.json",
-      "sha256": "74c18bef7f67f179972c3556f14c8951bbb525ebe2bfe5cff86a92e9f2908d45"
+      "sha256": "c326e94fb6a3f61ce84a85a3c743e39b7de0eb29b9ea2a372e5640037f649bbf"
     }
   ],
-  "bytes": 5094700,
+  "bytes": 12870914,
   "pending": [
     "C resource budget and actual streaming intake",
     "D original Host and all-route visual/play acceptance",

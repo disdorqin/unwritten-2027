@@ -1,4 +1,5 @@
 import { BufferGeometry, Float32BufferAttribute, Mesh, MeshLambertMaterial, type InstancedMesh } from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { MeshoptSimplifier } from 'meshoptimizer';
 import { createFrontRidgeVegetation } from '../../../voxel-tavern/town-blockout/front-ridge-vegetation';
 import { createTownD2FrontRidgeMicroRelief } from '../../../voxel-tavern/town-blockout/town-d2-front-ridge-micro-relief';
@@ -9,8 +10,31 @@ import { createMainSummitBlock, mainSummitLayout } from '../../../voxel-tavern/t
 
 await MeshoptSimplifier.ready;
 MeshoptSimplifier.useExperimentalFeatures=true;
-export const rearArtKinds = ['pine','flagpine','shrub','rock','snow','gully','scree','snow-ridge','gravel','ice-tower'] as const;
+export const rearArtKinds = ['pine','flagpine','shrub','rock','snow','gully','scree','snow-ridge','gravel','ice-tower',
+  'pine-cluster','flagpine-cluster','shrub-cluster'] as const;
 export type RearArtKind = typeof rearArtKinds[number];
+/** Authored grove clusters: several copies of the exact original prototype
+ * merged offline into one instanced asset. This is the far-field canopy
+ * silhouette; near and middle detail keep individual trees with exact
+ * per-tree ground contact. */
+const clusterSpecs: Partial<Record<RearArtKind,{base:'pine'|'flagpine'|'shrub';count:number;radius:number;phase:number;seed:number}>> = {
+  'pine-cluster':{base:'pine',count:7,radius:7.4,phase:.7,seed:0x51f3a2},
+  'flagpine-cluster':{base:'flagpine',count:6,radius:6.8,phase:2.1,seed:0x2c9e77},
+  'shrub-cluster':{base:'shrub',count:7,radius:5.2,phase:4.0,seed:0x7ab351},
+};
+function clusterRandom(seed:number){
+  let state=seed>>>0;
+  return()=>{state+=0x6d2b79f5;let v=state;v=Math.imul(v^v>>>15,v|1);v^=v+Math.imul(v^v>>>7,v|61);return((v^v>>>14)>>>0)/4294967296;};
+}
+function clusterCopies(kind:RearArtKind){
+  const spec=clusterSpecs[kind]!;const random=clusterRandom(spec.seed),copies:{x:number;z:number;yaw:number;scale:number}[]=[];
+  for(let i=0;i<spec.count;i++){
+    const t=(i+.5)/spec.count,angle=i*2.399963229728653+spec.phase;
+    const radius=spec.radius*Math.sqrt(t)*(.62+.38*random());
+    copies.push({x:Math.cos(angle)*radius,z:Math.sin(angle)*radius,yaw:random()*Math.PI*2,scale:.82+random()*.42});
+  }
+  return copies;
+}
 const vegetationSource = 'tools/voxel-tavern/town-blockout/front-ridge-vegetation.ts';
 const reliefSource = 'tools/voxel-tavern/town-blockout/town-d2-front-ridge-micro-relief.ts';
 const iceSource = 'tools/voxel-tavern/town-blockout/town-d2-main-summit-snow-ridges.ts';
@@ -120,16 +144,32 @@ function decimate(original: BufferGeometry, ratio:number):BufferGeometry {
 
 export function buildRearArtPrototype(kind:RearArtKind,lod:0|1|2=0) {
   if(!rearArtKinds.includes(kind)||![0,1,2].includes(lod))throw Error('Unknown rear art kind/LOD');
-  const original=originals().get(kind)!;
-  const geometry=lod===0?original.geometry.clone():decimate(original.geometry,lod===1?.55:.22);
+  const spec=clusterSpecs[kind];let geometry:BufferGeometry,source:string,sourceNode:string,groundOffset:number;
+  if(spec){
+    const parts=clusterCopies(kind).map(copy=>{
+      const single=buildRearArtPrototype(spec.base,lod);
+      const g=single.geometry;single.material.dispose();
+      g.rotateY(copy.yaw);g.scale(copy.scale,copy.scale,copy.scale);g.translate(copy.x,0,copy.z);
+      return g;
+    });
+    const merged=mergeGeometries(parts,false);
+    for(const part of parts)part.dispose();
+    if(!merged)throw Error('Cluster prototype merge failed '+kind);
+    merged.computeBoundingBox();merged.translate(0,-merged.boundingBox!.min.y,0);
+    geometry=merged;
+    const base=originals().get(spec.base)!;source=base.source;sourceNode=base.sourceNode;groundOffset=0;
+  }else{
+    const original=originals().get(kind)!;
+    geometry=lod===0?original.geometry.clone():decimate(original.geometry,lod===1?.55:.22);
+    source=original.source;sourceNode=original.sourceNode;groundOffset=original.groundOffset!;
+  }
   geometry.computeBoundingBox();geometry.computeBoundingSphere();
   const b=geometry.boundingBox!;
   const bounds={min:b.min.toArray(),max:b.max.toArray()};
   const material=new MeshLambertMaterial({vertexColors:true,flatShading:true});material.name='q1-rear-art-shared-vertex-color';
   const p=geometry.getAttribute('position');let footprintRadius=0;
   for(let i=0;i<p.count;i++)footprintRadius=Math.max(footprintRadius,Math.hypot(p.getX(i),p.getZ(i)));
-  return {geometry,material,bounds,footprintRadius,groundOffset:original.groundOffset!,
-    source:original.source,sourceNode:original.sourceNode,kind,lod};
+  return {geometry,material,bounds,footprintRadius,groundOffset,source,sourceNode,kind,lod};
 }
 
 export function createRearArtPrototypes() {
