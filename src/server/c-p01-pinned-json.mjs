@@ -1,5 +1,5 @@
 /** Serve only exact C-pinned JSON bytes in the isolated D candidate.
- * A CRLF checkout may be normalized only if length + SHA256 reproduce the
+ * Checkout line endings may be restored only if frozen pins reproduce the
  * original frozen bytes. Never waive a content identity or modify C files. */
 import {readFileSync,realpathSync} from 'node:fs';
 import {resolve,sep} from 'node:path';
@@ -12,6 +12,10 @@ export function exactPinnedJson(raw,expectedSha,expectedBytes){
   if(matches(raw))return raw;
   const lf=Buffer.from(raw.toString('utf8').replaceAll('\r\n','\n'));
   if(matches(lf))return lf;
+  if(expectedBytes!==undefined&&expectedBytes>lf.length){
+    const crlf=Buffer.from(lf.toString('utf8').replaceAll('\n','\r\n'));
+    if(matches(crlf))return crlf;
+  }
   throw Error('candidate JSON content pin mismatch');
 }
 /** Exact legacy policies only; no resource or player admission is implied. */

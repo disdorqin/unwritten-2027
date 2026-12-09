@@ -3,10 +3,13 @@ import {test} from 'node:test';
 import {createHash} from 'node:crypto';
 import {createCP01PinnedJson,createCFullPinnedJson,createOriginalPolicyPinnedJson,exactPinnedJson,cP01EnvelopeUri,cP01EnvelopeSha} from '../../src/server/c-p01-pinned-json.mjs';
 const sha=b=>createHash('sha256').update(b).digest('hex');
-test('exact content pin admits LF checkout recovery only when bytes reproduce the frozen SHA',()=>{
+test('exact content pin restores either checkout ending without admitting changed JSON or a wrong length',()=>{
  const original=Buffer.from('{"x":1}\n'),crlf=Buffer.from('{"x":1}\r\n');
  assert.deepEqual(exactPinnedJson(crlf,sha(original),original.length),original);
  assert.deepEqual(exactPinnedJson(crlf,sha(crlf),crlf.length),crlf);
+ assert.deepEqual(exactPinnedJson(original,sha(crlf),crlf.length),crlf);
+ assert.throws(()=>exactPinnedJson(Buffer.from('{"x":2}\n'),sha(crlf),crlf.length),/pin mismatch/);
+ assert.throws(()=>exactPinnedJson(original,sha(crlf),crlf.length+1),/pin mismatch/);
  assert.throws(()=>exactPinnedJson(Buffer.from('{"x":2}\r\n'),sha(original),original.length),/pin mismatch/);
  assert.throws(()=>exactPinnedJson(original,sha(original),999),/pin mismatch/);
 });

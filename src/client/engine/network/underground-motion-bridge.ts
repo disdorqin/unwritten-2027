@@ -61,9 +61,9 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
   const projected=owned&&!pending&&!recovering?parseUndergroundTripPresentation(raw.protectedTrip,domain,revision):undefined;
   const consistent=projected&&(!next||(next.receipt?.kind===projected.kind&&next.receipt.tripId===projected.tripId&&next.targetDomain===projected.targetDomain&&projected.elapsedMs===projected.travelMs));
   // A bad presentation packet cannot change motion ownership or the real arrival.
-  if(consistent&&(!trip||sameUndergroundTrip(trip,projected)&&projected.elapsedMs>=trip.elapsedMs)){
-   if(!trip||!sameUndergroundTrip(trip,projected))tripDisplayed=0;
-   trip=projected;tripAt=receivedAt;
+  if(consistent&&(!trip||sameUndergroundTrip(trip,projected))){
+   // Ignore a regressing sample without refreshing the last good visual lease.
+   if(!trip||projected.elapsedMs>=trip.elapsedMs){trip=projected;tripAt=receivedAt;}
   }else{trip=undefined;tripAt=-Infinity;tripDisplayed=0;}
   const observed=parseReturnCabinPresentation(raw.returnCabin,domain,revision);
   if(observed&&(!cabin||observed.revision>cabin.revision||

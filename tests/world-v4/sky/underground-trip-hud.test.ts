@@ -34,3 +34,17 @@ test('arrival remains valid even when optional presentation is malformed or olde
  assert(b.receive({domainId:'west',domainRevision:1,version:2,protectedMotion:{locked:true,arrival:a}}).accepted);
  assert.deepEqual(b.arrival(),arrival);assert.equal(b.presentation(),undefined);
 });
+test('late elapsed samples from the same return trip cannot rewind the HUD or extend its lease',()=>{
+ let now=0;
+ const b=createUndergroundMotionBridge(()=>true,()=>now);
+ b.join('underground/mine',2,true,true);
+ const update=(version:number,elapsedMs:number)=>b.receive({
+  domainId:'underground/mine',domainRevision:2,version,protectedMotion:{locked:true,arrival:null},
+  protectedTrip:{kind:'return-shaft',tripId:7,sourceDomain:'underground/mine',sourceRevision:2,targetDomain:'west',elapsedMs,travelMs:25000}
+ });
+ assert(update(1,8000).accepted);now=1000;assert.equal(b.presentation()?.elapsedMs,9000);
+ assert(update(2,7000).accepted);assert.equal(b.presentation()?.elapsedMs,9000);
+ now=1200;assert(update(3,8100).accepted);assert.equal(b.presentation()?.elapsedMs,9000);
+ now=4000;assert(update(4,7000).accepted);assert.equal(b.arrival(),undefined);assert(b.locked());
+ now=6201;assert.equal(b.presentation(),undefined);
+});
