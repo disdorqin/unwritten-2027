@@ -42,7 +42,7 @@ import {originalOfficeWireFoot} from './network/original-office-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
 import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
 import {createCableSceneVisual} from './world/occupied-upper-cabin';
-import {loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing} from './world/mounted-mountain-route';
+import {loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing,originalFrontRepairAnchors} from './world/mounted-mountain-route';
 import {loadOriginalWestCraterWalk,westActivation,westCrossing} from './world/original-west-crater-walk';
 import {loadQ1RearArt} from './world/rear-art-intake';
 import {prepareQ1FormalActivityIntent} from '../world-v4/legacy/q1/activity-adapter';
@@ -848,18 +848,14 @@ async function main(): Promise<void> {
       // index for an offer that already failed original distance/source gates.
       return offer&&certifiedPortalFoot(presence.currentDomain,p)!==undefined?offer:undefined;
     };
-    // Original front-cable repair anchors (B handoff 2026-11-28). The
-    // authoritative stage/impacts come from server cable-line frames, never
-    // from these constants; they only decide proximity.
-    const cableRepairAnchors = {
-      brake: { east: 524.6, north: 326.6 },
-      cableWheel: { east: 483, north: 424.5 },
-      weightTower: { east: 436.8, north: 523.2 },
-      weightFrame: { east: 440.6, north: 517.4 },
-    } as const;
+    // Actual installed front repair fixture anchors, surveyed from the
+    // original mounted policy (including its footprint relocation). The
+    // geometry regression checks these against the real server builder.
+    // These are UI proximity only; no authority is granted by the client.
+    const cableRepairAnchors = originalFrontRepairAnchors;
     function cableRepairStep(): { label: string; event: Record<string, unknown> } | undefined {
       const p = sim.pose;
-      const at = (a: { east: number; north: number }) => Math.hypot(p.east - a.east, p.north - a.north) < 3.2;
+      const at = (a: { east: number; north: number }) => presence.currentDomain==='town'&&p.grounded&&Math.hypot(p.east - a.east, p.north - a.north) <= 2.24;
       const s = presence.getCableLineState(1);
       if (!s) return undefined;
       if (s.stage === 'dormant') {
@@ -870,7 +866,7 @@ async function main(): Promise<void> {
       const aligned = s.cableAligned === true, turns = Number(s.cableTurns ?? 0);
       const weights = Array.isArray(s.weightMounted) ? s.weightMounted as boolean[] : [];
       const carried = typeof s.carriedWeight === 'number' ? s.carriedWeight : undefined;
-      if (impacts < 9 && (at(cableRepairAnchors.cableWheel) || at(cableRepairAnchors.brake))) {
+      if (impacts < 9 && at(cableRepairAnchors.brake)) {
         return { label: `E · 除锈 ${impacts}/9`, event: { kind: 'strike-rust' } };
       }
       if (impacts >= 9 && !brake && at(cableRepairAnchors.brake)) {
@@ -1507,6 +1503,7 @@ async function main(): Promise<void> {
     if(!params.has('prepare')&&!browserAllowsNewSpaceResources()){
       state.mobileQuality=render.installMobileQuality(sampler,{
         facts:currentMobileFacts(host.device),
+        cacheRegistry:containers,
         active:()=>pageVisible&&!coverActive&&!deviceWasLost&&!recoveringAuthority&&worldGroundReady&&!pendingTransferDomain&&!state.domainWorksets.pending&&!disposed,
         // No frame-paired GPU completion evidence yet. Do not use async
         // profiler readings or CPU-only time to falsely prove 60Hz headroom.

@@ -369,6 +369,7 @@ export class RenderPipeline {
         ...(directional?{cascades:lights.find(light=>light.type==='directional')?.numCascades??0}:{})};
     };
     const cacheRegistry=options.cacheRegistry;
+    const initialCacheLimits=cacheRegistry?.cacheLimits();
     // One port set, reused by the retry, so a re-apply does not silently drop the cache item.
     const budgetPorts={
       applyShadows,readShadows,
@@ -411,6 +412,7 @@ export class RenderPipeline {
       if(disposed)return;disposed=true;
       restore();app.off('update',onUpdate);app.off('postrender',onPostRender);app.off('frameend',onFrameEnd);
       controller.dispose();this.mobileQualityCleanup=undefined;this.mobileQualityBudget=undefined;
+      if(initialCacheLimits)cacheRegistry?.setCacheLimits(initialCacheLimits);
       if(device.maxPixelRatio!==baseRatio){this.invalidatePrewarmCoverage();device.maxPixelRatio=baseRatio;app.updateCanvasSize();}
     };
     app.on('update',onUpdate);app.on('postrender',onPostRender);app.on('frameend',onFrameEnd);

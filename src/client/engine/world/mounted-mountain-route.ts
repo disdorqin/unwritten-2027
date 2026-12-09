@@ -5,10 +5,17 @@ import {loadOriginalFrontRidgeConnector} from './original-front-ridge-connector'
 import {certifyOriginalRidgeGroundStep} from '../physics/legacy-front-ridge';
 import {originalFixedTerraceFrame,originalRearGateFrame} from './original-fixed-terrace-frame';
 import {loadOriginalRearGround} from './original-rear-ground';
+import {loadCandidateRegistry} from './candidate-registry';
+export const ORIGINAL_RAILWAY_HALL_PIN=Object.freeze({selectionId:'original-railway-hall-r1',envelopeUri:'/models/world-v4/legacy/original-railway-hall-r1/envelope.json',envelopeSha256:'5515030c98a12a7a3dcc0bba3a21bdef3801a9665f7e48470362ddb76d43ec0d'});
 import {loadOriginalRearEntry,loadOriginalRearNorthWall} from './original-rear-entry';
 import {a31GateFoot,a31GateNorth} from '../../../../tools/voxel-tavern/town-blockout/town-a31-gate-handoff';
 import {a31OutdoorMountainNorth} from '../../../../tools/voxel-tavern/town-blockout/town-a31-outdoor-presence';
 
+/** Surveyed from the installed original frontRepair.anchors, not the old proposed sites. */
+export const originalFrontRepairAnchors=Object.freeze({
+ brake:{east:525.65,north:326.6},cableWheel:{east:481.7,north:424.5},
+ weightTower:{east:437.85,north:523.2},weightFrame:{east:440.6,north:514.9},
+});
 type Foot={east:number;north:number;height:number};
 export const mountainActivation=(domain:string,p:Foot)=>domain==='summit'||domain==='mountain'||domain==='town'&&p.north>=265&&p.east>=250&&p.east<=625;
 /** Clip only a requested grounded step that crosses an original domain plane.
@@ -41,8 +48,9 @@ export function mountainIntakeGate<T>(load:()=>Promise<T>,install:(value:T)=>voi
 }
 
 export async function loadMountedMountainRoute(options:Parameters<typeof loadOriginalFrontRidgeConnector>[0]={}){
- const [front,...rear]=await Promise.all([loadOriginalFrontRidgeConnector(options),loadOriginalRearGround(options),loadOriginalRearEntry(options),loadOriginalRearNorthWall(options)] as const);
+ const [front,hall,...rear]=await Promise.all([loadOriginalFrontRidgeConnector(options),loadCandidateRegistry(ORIGINAL_RAILWAY_HALL_PIN,options),loadOriginalRearGround(options),loadOriginalRearEntry(options),loadOriginalRearNorthWall(options)] as const);
  const pins=new Map<string,readonly VerifiedVisualPin[]>(front.visualDependencies);
+ for(const p of hall.envelope.resources)if(p.kind==='V')pins.set(p.uri,[Object.freeze({...p})]);
  for(const s of rear)for(const [uri,v] of s.visualDependencies)pins.set(uri,v);
  const chunks:CompiledChunk[]=[],surfaces=new Map<string,SupportSurfaceProvider>();
  for(const t of front.manifest.tiles){
@@ -62,8 +70,8 @@ export async function loadMountedMountainRoute(options:Parameters<typeof loadOri
  for(const frame of [originalFixedTerraceFrame(),originalRearGateFrame()]){
   chunks.push(frame.chunk);surfaces.set(frame.chunk.chunkId,frame.surface);pins.set(frame.pin.uri,[frame.pin]);
  }
- const registry:CompiledRegistry={schemaVersion:1,domainId:'legacy-mountain-route',chunks:[...chunks,...rear.flatMap(s=>s.registry.chunks)],
-  sharedAssets:Object.assign({},...rear.map(s=>s.registry.sharedAssets)),sharedAssetDigests:Object.assign({},...rear.map(s=>s.registry.sharedAssetDigests))};
+ const registry:CompiledRegistry={schemaVersion:1,domainId:'legacy-mountain-route',chunks:[...chunks,...hall.registry.chunks,...rear.flatMap(s=>s.registry.chunks)],
+  sharedAssets:Object.assign({},hall.registry.sharedAssets,...rear.map(s=>s.registry.sharedAssets)),sharedAssetDigests:Object.assign({},hall.registry.sharedAssetDigests,...rear.map(s=>s.registry.sharedAssetDigests))};
  const ownsFrontAt=(p:Foot)=>{
   const hit=front.support.sample(p.east,p.north);
   return !!hit&&Math.abs(hit.heightH-p.height)<=.45;

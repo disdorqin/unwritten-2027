@@ -2,7 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {SupportIndex} from '../../src/client/engine/physics/support';
 import {LocalWalkSim} from '../../src/client/engine/player/walk-sim';
-import {loadMountedMountainRoute} from '../../src/client/engine/world/mounted-mountain-route';
+import {loadMountedMountainRoute,originalFrontRepairAnchors} from '../../src/client/engine/world/mounted-mountain-route';
+import {parseCollisionSidecar,toSupportColliders} from '../../src/client/engine/physics/collision-sidecar';
+import {readA31FrontCable} from '../../tools/voxel-tavern/town-blockout/town-a31-cable-binding';
+import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {createMountedPresenceCablePolicy} from '../../tools/voxel-tavern/town-blockout/mounted-presence-cable-policy';
 import {createCableLineAuthority} from '../../src/presence/cable-line-authority';
@@ -25,6 +28,27 @@ test('real mounted Node policy admits the same original candidate foot both dire
   // Same 10 Hz wire foot as the ordinary host. On this sloped original tile
   // the old five-point maximum was 13 cm above the server's centre support.
   const route=await loadMountedMountainRoute({fetchBytes:async u=>Uint8Array.from(await readFile('public'+u.split('?')[0])).buffer});
+  const hall=route.registry.chunks.find(c=>c.chunkId==='uw.final.legacy.railway-hall')!;
+  assert.equal(hall.domainId,'town');const i=hall.instances[0],hallAsset=route.registry.sharedAssets![i.assetId];
+  const collisionBytes=await readFile('public'+hallAsset.collision.uri),visualBytes=await readFile('public'+hallAsset.visual.lods[0].uri);
+  assert.equal(createHash('sha256').update(collisionBytes).digest('hex'),hallAsset.collision.sha256);
+  assert.equal(createHash('sha256').update(visualBytes).digest('hex'),hallAsset.visual.lods[0].sha256);
+  const hallS=toSupportColliders(parseCollisionSidecar(JSON.parse(collisionBytes.toString('utf8')),i.assetId),i.instanceId,i.transform,{domainId:'town'});
+  assert.equal(hallS.floors.length,4);assert.equal(hallS.blockers.length,31);
+  const index=new SupportIndex();for(const c of [...hallS.floors,...hallS.blockers])index.insert(c);
+  const actual=readA31FrontCable(scene.front).frontRepair!;
+  assert.deepEqual(actual.anchors,originalFrontRepairAnchors);
+  const brake={east:524.6,north:326.6,height:26.14};
+  assert.equal(index.query({east:brake.east,north:brake.north,heightH:brake.height+.2,maxDrop:.4,domainId:'town'})?.topH,brake.height);
+  assert.equal(index.bodyBlocked({east:brake.east,north:brake.north,standH:brake.height,radius:.27,domainId:'town'}),false);
+  assert.equal(scene.mountedGuestMotion.supportsStep('town',brake,brake,0),true);
+  assert.equal(scene.lines[1]?.supported(brake),true);
+  const stale={...brake,height:26};assert.equal(scene.mountedGuestMotion.supportsStep('town',stale,stale,0),false);
+  const wall={east:510,north:319.65,height:26.14};
+  assert(index.bodyBlocked({east:wall.east,north:wall.north,standH:wall.height,radius:.27,domainId:'town'}));
+  assert.equal(scene.mountedGuestMotion.supportsStep('town',wall,wall,0),false);
+  assert.equal(index.query({east:560,north:329,heightH:26.3,maxDrop:.4,domainId:'town'}),null);
+  console.log('FINAL_RAILWAY_HALL_AUTHORITY '+JSON.stringify({floors:4,blockers:31,brake,anchor:actual.anchors.brake,staleHeightRejected:true,wallRejected:true,scope:'actual builder/client S + mounted server policy; not browser ride'}));
   for(const radiusOnly of [true,false]){
    const ground=new SupportIndex();
    for(const tile of route.surfaces.values())if(tile.domainId==='town')ground.registerSurface(radiusOnly?{...tile,centreFootOnly:undefined}:tile);

@@ -48,8 +48,12 @@ test('public pipeline pacing preserves host update, explicit draws, loading and 
   const pipeline=new RenderPipeline(pc,{clusteredLighting:true,shadows:true,dayNight:false,weather:'none',backend:'webgl2'});
   const sampler=new FrameSampler(pc);
   on('update',()=>updates++);
-  const install=pipeline.installMobileQuality(sampler,{facts,active:()=>active,now:()=>now});
+  let cache={maxIdleContainers:12,maxIdleBytes:64*1024*1024};
+  const cacheRegistry={cacheLimits:()=>({...cache}),setCacheLimits:(v:Partial<typeof cache>)=>{cache={...cache,...v};}};
+  const install=pipeline.installMobileQuality(sampler,{facts,active:()=>active,now:()=>now,cacheRegistry});
   assert.equal(device.maxPixelRatio,.85);
+  assert.deepEqual(cache,{maxIdleContainers:64,maxIdleBytes:12*1024*1024});
+  assert.equal(install.budgetWiring?.items.cache.status,'verified');
   const frame=()=>{now+=1000/120;fire('update');
     if(app.autoRender||app.renderNextFrame){draws++;fire('postrender');app.renderNextFrame=false;}
     fire('frameend');};
@@ -67,6 +71,7 @@ test('public pipeline pacing preserves host update, explicit draws, loading and 
   assert.equal(draws-loadingDraws,12);endLoading();
   assert.ok(resized>=1);
   pipeline.destroy();assert.equal(device.maxPixelRatio,1);assert.equal(app.autoRender,true);
+  assert.deepEqual(cache,{maxIdleContainers:12,maxIdleBytes:64*1024*1024});
   assert.equal(listeners.get('update')?.size,1);
   sampler.destroy();
   assert.equal(listeners.get('postrender')?.size,0);assert.equal(listeners.get('frameend')?.size,0);
