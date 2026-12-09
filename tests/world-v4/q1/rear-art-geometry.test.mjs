@@ -54,7 +54,7 @@ test('three actual LODs are finite, grounded and nonempty with authored color se
   }finally{for(const p of prototypes.values()){p.lods.forEach(g=>g.dispose());p.material.dispose();}}
 });
 
-test('all 30 self-contained GLBs decode through actual GLTFLoader and match source hashes',async()=>{
+test('all 39 self-contained GLBs decode through actual GLTFLoader and match source hashes',async()=>{
   const compiled=buildRearArtPrototypePackage();assert.deepEqual(compiled.manifest,manifest);
   for(const source of manifest.sources)assert.equal(hash(Buffer.from(read(source.path).toString('utf8').replaceAll('\r\n','\n'))),source.sha256LF,source.path);
   const loader=new GLTFLoader();
@@ -66,5 +66,6 @@ test('all 30 self-contained GLBs decode through actual GLTFLoader and match sour
     assert(mesh.geometry.getAttribute('color'));assert.equal(mesh.material.roughness,1);assert.equal(mesh.material.metalness,0);
     mesh.geometry.dispose();mesh.material.dispose();
   }
-  assert.equal(Object.keys(manifest.assets).length,10);
+  assert.equal(Object.keys(manifest.assets).length,13);
+  assert(Object.keys(manifest.assets).some((id)=>id==='pine-cluster'));
 });

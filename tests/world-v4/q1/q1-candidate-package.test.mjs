@@ -14,12 +14,13 @@ test('unique resource inventory resolves every declared legacy LOD and new candi
   const resources = new Map(pack.resourceInventory.map(row => [row.path, row]));
   assert.equal(resources.size, pack.resourceInventory.length);
   const closure = json(base + 'q1-resource-closure.json');
+  const external = new Set(pack.externallyOwnedResources.map(row => row.path));
   for (const asset of Object.values(closure.assets)) {
     for (const lod of asset.lods) {
       assert(resources.has(lod.path));
       for (const dependency of lod.dependencies) assert(resources.has(dependency.path));
     }
-    if (asset.collision.path) assert(resources.has(asset.collision.path));
+    if (asset.collision.path && !external.has(asset.collision.path)) assert(resources.has(asset.collision.path));
   }
   for (const asset of Object.values(pack.visualAssets)) assert(resources.has(asset.path));
   for (const key of ['craterCollision', 'forgeCollision']) assert(resources.has(pack.components[key].path));

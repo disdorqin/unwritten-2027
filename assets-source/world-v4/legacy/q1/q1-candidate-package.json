@@ -77,6 +77,18 @@
       ]
     },
     {
+      "path": "assets-source/world-v4/legacy/collision/uw.mountain.front-ridge.ridge-proxy.01.visual-only.json",
+      "sha256": "3b921b5b6c0dd94bcab2a371d1ad5f524926b513362d3a95c6ab56edc8c8bdb2",
+      "bytes": 359,
+      "encoding": "utf8-lf",
+      "licenseIds": [
+        "MIT"
+      ],
+      "referencedBy": [
+        "uw.mountain.front-ridge.ridge-proxy.01"
+      ]
+    },
+    {
       "path": "assets-source/world-v4/legacy/collision/uw.town.town-core.tavern-captured.01.collision.json",
       "sha256": "60f247f00f9f556cded0a98abad33a7d37014299c8f04da5eaa3d61138915f2d",
       "bytes": 22572,
@@ -754,9 +766,11 @@
       "bytes": 5659,
       "encoding": "utf8-lf",
       "licenseIds": [
+        "MIT",
         "project-original"
       ],
       "referencedBy": [
+        "uw.crater.meteor-crater.floor-worklight.01",
         "craterCollision"
       ]
     },
@@ -766,9 +780,11 @@
       "bytes": 2027,
       "encoding": "utf8-lf",
       "licenseIds": [
+        "MIT",
         "project-original"
       ],
       "referencedBy": [
+        "uw.underground.underground-crystal.warrior-forge-dressing.01",
         "forgeCollision"
       ]
     },
@@ -996,13 +1012,13 @@
   "components": {
     "currentLedger": {
       "path": "assets-source/world-v4/legacy/q1/q1-current-ledger.json",
-      "sha256": "1db59da2d20d006e9ae1eabae1867b0f33489ad69fad651c156b0f771d077bb4",
-      "bytes": 56012,
+      "sha256": "924288c43a29b259e89ae3c0f0dca856be1f7179fca9ce60491cc072e4cee4cb",
+      "bytes": 55771,
       "encoding": "utf8-lf"
     },
     "ridgeRoutes": {
       "path": "assets-source/world-v4/legacy/q1/q1-ridge-route-capture.json",
-      "sha256": "900b6acf23ea6229da72649038ae930b1d653b03bc72a2ea14bf5a25e82c72fe",
+      "sha256": "1a9d76adbd6285679c9313f33d1e89466972ab1a1bae1f3198c7eb927b9446c5",
       "bytes": 300756,
       "encoding": "utf8-lf"
     },
@@ -1014,8 +1030,8 @@
     },
     "finalRoutes": {
       "path": "assets-source/world-v4/legacy/q1/q1-final-routes.json",
-      "sha256": "7091e996b4185b5f34cb5b1433f0fb25a574dbd2037d1910e9d6a709ea57f58f",
-      "bytes": 28739,
+      "sha256": "8664b773ad71bd97eb8d7fa91b76c29f19d3bf5fdf0005083c388584baa4641a",
+      "bytes": 28819,
       "encoding": "utf8-lf"
     },
     "northRidgeSourceClosure": {
@@ -1050,13 +1066,13 @@
     },
     "resourceClosure": {
       "path": "assets-source/world-v4/legacy/q1/q1-resource-closure.json",
-      "sha256": "0323e3731778c8846002412b4ba7c03cc0cb6452658b3a0229d4271a7fc4ffbe",
-      "bytes": 55449,
+      "sha256": "65fbce569d40fd8a085f2755e75b94c42a3f2bb2590a79276470bee209abdef8",
+      "bytes": 56294,
       "encoding": "utf8-lf"
     },
     "builderAdapters": {
       "path": "assets-source/world-v4/legacy/q1/q1-builder-adapters.json",
-      "sha256": "9edf28a63f800eeaac72a671d15c1a24f562e5b246e3af6b0380b196687551de",
+      "sha256": "2ba0a40408a4cbf28cebf993fe462a3216aa0daf2363c4022360b740499b3c32",
       "bytes": 30048,
       "encoding": "utf8-lf"
     },
@@ -1143,6 +1159,54 @@
       "sha256": "30539ce5717670194782a88407259f227bb7f07ad306aeedea05b63857b4825c",
       "bytes": 2027,
       "encoding": "utf8-lf"
+    },
+    "craterPackage": {
+      "path": "assets-source/world-v4/legacy/q1/crater/q1-crater-package.json",
+      "sha256": "77e92883b62969db2388fa1d578819365fe0805d29ba9753dee6be65331a48ce",
+      "bytes": 288362,
+      "encoding": "utf8-lf"
+    },
+    "craterEnvelope": {
+      "path": "public/models/world-v4/legacy/q1/crater/q1-crater.envelope.json",
+      "sha256": "6c4e9114c7f7f362e894a498361cd6e611c3c902e28ad968262edf4c42732cb7",
+      "bytes": 35620,
+      "encoding": "utf8-lf"
+    },
+    "craterRegistry": {
+      "path": "public/models/world-v4/legacy/q1/crater/q1-crater.registry.json",
+      "sha256": "730b17cf95a93663367743d5c588189df9da0e9e90cf3c70d401cb9337dde955",
+      "bytes": 70207,
+      "encoding": "utf8-lf"
+    },
+    "rearArtPackage": {
+      "path": "assets-source/world-v4/legacy/q1/rear-art/package.json",
+      "sha256": "164e6f76f17d376dfff2f896cce30721414b58d8d8c21bbf7fd0fef26a2bbec4",
+      "bytes": 6278,
+      "encoding": "utf8-lf"
+    },
+    "rearArtNearEnvelope": {
+      "path": "public/models/world-v4/legacy/q1/rear-art/south.envelope.json",
+      "sha256": "6748b7d5b6a7a14eae43de93277a08e1568fac29455008ce8fad1dcfa87db83a",
+      "bytes": 12623,
+      "encoding": "utf8-lf"
+    },
+    "rearArtFarEnvelope": {
+      "path": "public/models/world-v4/legacy/q1/rear-art/south.far.envelope.json",
+      "sha256": "5239c91fadcb8a25332c33b7f7ba7ee6c5cb33e015aad4b39d68c43d07b27283",
+      "bytes": 13907,
+      "encoding": "utf8-lf"
+    },
+    "worldResourcesIndex": {
+      "path": "assets-source/world-v4/legacy/q1/world-resources/index.json",
+      "sha256": "73c1c6f0ca92a7127b584d929ca3811c0309b8bfe949d726794f8c75d0f61a33",
+      "bytes": 11095,
+      "encoding": "utf8-lf"
+    },
+    "forestHouseSlope": {
+      "path": "assets-source/world-v4/legacy/q1/q1-forest-house-slope.json",
+      "sha256": "f470b926f215273357e9ba22a985e417d59a43b3428e346da35444e9a2da95ba",
+      "bytes": 3784,
+      "encoding": "utf8-lf"
     }
   },
   "visualAssets": {
@@ -1214,6 +1278,9 @@
     }
   },
   "pending": [
+    "C compile the explicit q1-crater scope (V/S/obstacles/dynamics) and stream it",
+    "D mount q1-crater at the ordinary v4-slice entry and certify crater entry/return plus the six activities",
+    "Q2 measure the actual 473,066-triangle crater package, not the two legacy GLBs",
     "C actual resource, collision and streaming integration",
     "D native wing handle and existing GoalB owner integration",
     "C/D south-road joints and real practice-glide touchdown/return",

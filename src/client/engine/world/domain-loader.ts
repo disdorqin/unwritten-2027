@@ -36,7 +36,7 @@ export interface CompiledAsset {
   assetId: string;
   kind: string;
   revision: string;
-  visual: { lods: Array<{ level: number; uri: string; byteLength?: number; sha256?: string }>; materialFamily: string; bounds?: Bounds };
+  visual: { lods: Array<{ level: number; uri: string; byteLength?: number; sha256?: string }>; materialFamily: string; bounds?: Bounds; basis?: 'ENH' };
   collision: { uri: string; supportRequired: boolean; sha256?: string; byteLength?: number };
   anchors?: Array<{ id: string; position: Vec3 }>;
   stateBinding?: string;
@@ -423,6 +423,9 @@ export class DomainLoader {
         indexedPortalOwners.set(portal.id, chunk.chunkId);
       }
       for (const asset of assets) {
+        // Non-standard donor geometry basis must be explicitly pinned; the
+        // ordinary glTF convention remains Y-up. S and root transforms stay ENH.
+        if(asset.visual.basis!==undefined&&(asset.visual.basis!=='ENH'||asset.visual.lods.some(l=>!l.sha256||!/^[a-f0-9]{64}$/.test(l.sha256)||!l.byteLength)))throw Error('invalid pinned visual basis '+asset.assetId);
         const prior = indexedAssets.get(asset.assetId);
         if (prior && prior !== asset && stableRecord(prior) !== stableRecord(asset)) {
           throw new Error(`conflicting indexed asset ${asset.assetId}`);
@@ -956,6 +959,7 @@ export class DomainLoader {
       if (slot.mounted||slot.visualVariants) {
         const semantic = createSemanticRoot(inst.instanceId);
         semantic.visual.addChild(visual);
+        if(asset.visual.basis==='ENH')semantic.visual.setLocalEulerAngles(-90,0,0);
         const dynamic=slot.dynamicBlockers?.get(inst.instanceId);
         this.applyTransform(semantic.root,dynamic&&dynamic.state!=='source'?dynamic.spec.poses[dynamic.state]:inst.transform);
         staged.roots.push(semantic.root);
@@ -999,6 +1003,7 @@ export class DomainLoader {
       // support-blocked asset is still visible but never walkable.
       const semantic = createSemanticRoot(inst.instanceId);
       semantic.visual.addChild(visual);
+      if(asset.visual.basis==='ENH')semantic.visual.setLocalEulerAngles(-90,0,0);
       this.applyTransform(semantic.root, inst.transform);
       staged.roots.push(semantic.root);
       staged.entities.push(semantic.root, semantic.visual, semantic.collider, semantic.effect, visual);
@@ -1168,7 +1173,27 @@ export class DomainLoader {
       b => b.toString(16).padStart(2, '0')).join('');
     signal.throwIfAborted();
     if (actual !== hash) throw new Error('S resource content hash mismatch');
-    return JSON.parse(new TextDecoder().decode(bytes));
+    const raw=JSON.parse(new TextDecoder().decode(bytes));
+    if(raw?.encoding==='gzip-json-base64-v1'){
+      // Only verified S reaches this decoder. Bound both the advertised and
+      // actual decompressed bytes; a cancellation retires the stream.
+      const max=8*1024*1024,n=raw.decodedBytes;
+      if(!Number.isSafeInteger(n)||n<=0||n>max||typeof raw.data!=='string'||raw.data.length>max*2)throw Error('invalid compressed S envelope');
+      const compressed=Uint8Array.from(atob(raw.data),c=>c.charCodeAt(0));
+      const reader=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip')).getReader();
+      const output=new Uint8Array(n);let offset=0;
+      const cancel=()=>{void reader.cancel().catch(()=>{});};
+      signal.addEventListener('abort',cancel,{once:true});
+      try{
+        while(true){signal.throwIfAborted();const r=await reader.read();signal.throwIfAborted();if(r.done)break;
+          if(offset+r.value.length>n)throw Error('compressed S length overflow');
+          output.set(r.value,offset);offset+=r.value.length;
+        }
+        if(offset!==n)throw Error('compressed S length mismatch');
+        return JSON.parse(new TextDecoder().decode(output));
+      }finally{signal.removeEventListener('abort',cancel);await reader.cancel().catch(()=>{});reader.releaseLock();}
+    }
+    return raw;
   }
 
   private pruneSidecarCache(): void {

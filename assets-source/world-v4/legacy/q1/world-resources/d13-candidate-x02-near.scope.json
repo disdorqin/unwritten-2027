@@ -221,7 +221,12 @@
     "chunks": 64,
     "instances": 126,
     "assets": 89,
-    "resources": 271
+    "resources": 271,
+    "rooms": 0,
+    "portals": 0,
+    "doors": 0,
+    "landings": 1,
+    "streamingGroups": 0
   },
   "resources": [
     {
@@ -2959,6 +2964,64 @@
   ],
   "rooms": [],
   "portals": [],
+  "doors": [],
+  "landings": [
+    {
+      "candidateDomain": "candidate-x02",
+      "frame": {
+        "id": "candidate-x02/frame-local-v1",
+        "width": 512,
+        "depth": 512,
+        "height": 49,
+        "origin": {
+          "east": 0,
+          "north": 0,
+          "height": -1
+        },
+        "scale": {
+          "east": 1,
+          "north": 1,
+          "height": 1
+        }
+      },
+      "routeAndPoiCoordinateSamples": 2656,
+      "oldDomain": "alien-red-quarry",
+      "oldOrigin": {
+        "east": 1024,
+        "north": 1024,
+        "height": 0
+      },
+      "oldEntry": [
+        64,
+        64,
+        75.8570556640625
+      ],
+      "oldReturn": [
+        80,
+        64,
+        72.24725341796875
+      ],
+      "newLanding": [
+        64,
+        64,
+        31.07
+      ],
+      "newReturnCandidate": [
+        64,
+        64,
+        31.07
+      ],
+      "newSurveyStripEnd": [
+        80,
+        64,
+        31
+      ],
+      "heightDifferenceM": 41.24725341796875,
+      "portalAuthority": null,
+      "frameGenerationAuthority": null
+    }
+  ],
+  "stationStreaming": null,
   "stationRooms": {},
   "stationPortals": [],
   "entryReturnSources": [

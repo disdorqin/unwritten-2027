@@ -36,7 +36,12 @@
     "chunks": 18,
     "instances": 392,
     "assets": 177,
-    "resources": 393
+    "resources": 393,
+    "rooms": 43,
+    "portals": 34,
+    "doors": 0,
+    "landings": 0,
+    "streamingGroups": 0
   },
   "resources": [
     {
@@ -4067,6 +4072,14 @@
     {
       "path": "public/models/world-v4/underground/runtime/c-full-closed-r2.registry.json",
       "sha256LF": "e10316ca4fea043773ab507e323c551c1fe22bfb9abcc6b78c1084837e731aa6"
+    },
+    {
+      "path": "public/models/world-v4/underground/runtime/c-full-closed-r2.partition-v3.json",
+      "sha256LF": "640e959017865171048ca155bfcb2212548cdb30f171c886e36c448472953e35"
+    },
+    {
+      "path": "public/models/world-v4/underground/runtime/c-full-closed-r2.door-states.json",
+      "sha256LF": "0c6ea29d0f9ea0a2c0c4bf19fc338d18ce284d92aa0a00b6fe048db7f1dc0ce9"
     }
   ],
   "assetLicenses": {
@@ -4967,8 +4980,3133 @@
     }
   ],
   "dynamic": [],
-  "rooms": [],
-  "portals": [],
+  "rooms": [
+    {
+      "id": "uw.c.connected.palace-processional-linked/entry",
+      "chunkId": "uw.c.connected.palace-processional-linked",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        794.6925265831981,
+        -152.67560180090703,
+        -190
+      ],
+      "axes": [
+        [
+          -0.2061285252294048,
+          -0.9785249261448329,
+          0
+        ],
+        [
+          0.9785249261448323,
+          -0.20612852522940708,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        27.999999999999993,
+        7.999999999999969,
+        7.800000000000011
+      ],
+      "bounds": {
+        "min": [
+          788.9209278767747,
+          -181.7233279347976,
+          -190
+        ],
+        "max": [
+          802.5207259923567,
+          -152.67560180090703,
+          -182.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.palace-processional-linked/entry",
+        "palace-processional-linked/entry"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "palace-processional-linked",
+        "sourceRoom": "entry"
+      }
+    },
+    {
+      "id": "uw.c.connected.palace-processional-linked/nave",
+      "chunkId": "uw.c.connected.palace-processional-linked",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        800.8716977905215,
+        -162.15282941190094,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940728,
+          -0.9785249261448324,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        12.00000000000001,
+        24.00000000000001,
+        7.800000000000011
+      ],
+      "bounds": {
+        "min": [
+          798.3981554877686,
+          -178.84221313114466,
+          -190
+        ],
+        "max": [
+          824.3562960179975,
+          -162.15282941190094,
+          -182.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.palace-processional-linked/nave",
+        "palace-processional-linked/nave"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "palace-processional-linked",
+        "sourceRoom": "nave"
+      }
+    },
+    {
+      "id": "uw.c.connected.palace-processional-linked/west-gallery",
+      "chunkId": "uw.c.connected.palace-processional-linked",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        802.5207259923567,
+        -154.32463000274228,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940298,
+          -0.9785249261448333,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        7.99999999999999,
+        24.00000000000001,
+        7.800000000000011
+      ],
+      "bounds": {
+        "min": [
+          800.8716977905215,
+          -167.09991401740666,
+          -190
+        ],
+        "max": [
+          826.0053242198327,
+          -154.32463000274228,
+          -182.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.palace-processional-linked/west-gallery",
+        "palace-processional-linked/west-gallery"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "palace-processional-linked",
+        "sourceRoom": "west-gallery"
+      }
+    },
+    {
+      "id": "uw.c.connected.palace-processional-linked/east-gallery",
+      "chunkId": "uw.c.connected.palace-processional-linked",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        798.3981554877686,
+        -173.89512852563894,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940298,
+          -0.9785249261448333,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        7.99999999999999,
+        24.00000000000001,
+        7.800000000000011
+      ],
+      "bounds": {
+        "min": [
+          796.7491272859334,
+          -186.67041254030332,
+          -190
+        ],
+        "max": [
+          821.8827537152446,
+          -173.89512852563894,
+          -182.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.palace-processional-linked/east-gallery",
+        "palace-processional-linked/east-gallery"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "palace-processional-linked",
+        "sourceRoom": "east-gallery"
+      }
+    },
+    {
+      "id": "uw.c.connected.palace-processional-linked/rear",
+      "chunkId": "uw.c.connected.palace-processional-linked",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        826.0053242198327,
+        -159.271714608248,
+        -190
+      ],
+      "axes": [
+        [
+          -0.2061285252294048,
+          -0.9785249261448329,
+          0
+        ],
+        [
+          0.9785249261448323,
+          -0.20612852522940708,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        27.999999999999993,
+        7.999999999999969,
+        7.800000000000011
+      ],
+      "bounds": {
+        "min": [
+          820.2337255134094,
+          -188.31944074213857,
+          -190
+        ],
+        "max": [
+          833.8335236289913,
+          -159.271714608248,
+          -182.2
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.palace-processional-linked/rear",
+        "palace-processional-linked/rear"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "palace-processional-linked",
+        "sourceRoom": "rear"
+      }
+    },
+    {
+      "id": "uw.c.connected.palace-guard-link/passage",
+      "chunkId": "uw.c.connected.palace-guard-link",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        833.6686208088079,
+        -161.7035627509991,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522938696,
+          -0.9785249261448367,
+          0
+        ],
+        [
+          0.9785249261448324,
+          -0.20612852522940653,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        3.399999999999998,
+        5.999999999999889,
+        4.199999999999989
+      ],
+      "bounds": {
+        "min": [
+          832.967783823028,
+          -166.26731865126797,
+          -190
+        ],
+        "max": [
+          839.5397703656768,
+          -161.7035627509991,
+          -185.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.palace-guard-link/passage",
+        "palace-guard-link/passage"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "palace-guard-link",
+        "sourceRoom": "passage"
+      }
+    },
+    {
+      "id": "uw.c.connected.guard-vault-ring/ante",
+      "chunkId": "uw.c.connected.guard-vault-ring",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        842.8996653269161,
+        -146.99037760621476,
+        -190
+      ],
+      "axes": [
+        [
+          -0.2061285252294044,
+          -0.9785249261448329,
+          0
+        ],
+        [
+          0.978524926144833,
+          -0.20612852522940422,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        35.999999999999986,
+        8.00000000000008,
+        8.199999999999989
+      ],
+      "bounds": {
+        "min": [
+          835.4790384186575,
+          -183.86630314926398,
+          -190
+        ],
+        "max": [
+          850.7278647360748,
+          -146.99037760621476,
+          -181.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.guard-vault-ring/ante",
+        "guard-vault-ring/ante"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "guard-vault-ring",
+        "sourceRoom": "ante"
+      }
+    },
+    {
+      "id": "uw.c.connected.guard-vault-ring/arena",
+      "chunkId": "uw.c.connected.guard-vault-ring",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        849.0788365342396,
+        -156.46760521720867,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940553,
+          -0.9785249261448327,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.20612852522940525,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        20.000000000000004,
+        20.99999999999995,
+        8.199999999999989
+      ],
+      "bounds": {
+        "min": [
+          844.9562660296515,
+          -180.36680276992283,
+          -190
+        ],
+        "max": [
+          869.627859983281,
+          -156.46760521720867,
+          -181.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.guard-vault-ring/arena",
+        "guard-vault-ring/arena"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "guard-vault-ring",
+        "sourceRoom": "arena"
+      }
+    },
+    {
+      "id": "uw.c.connected.guard-vault-ring/west-retreat",
+      "chunkId": "uw.c.connected.guard-vault-ring",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        850.7278647360748,
+        -148.63940580805001,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940298,
+          -0.9785249261448333,
+          0
+        ],
+        [
+          0.9785249261448326,
+          -0.2061285252294062,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        7.99999999999999,
+        27.999999999999943,
+        8.199999999999989
+      ],
+      "bounds": {
+        "min": [
+          849.0788365342396,
+          -162.23920392363203,
+          -190
+        ],
+        "max": [
+          878.1265626681301,
+          -148.63940580805001,
+          -181.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.guard-vault-ring/west-retreat",
+        "guard-vault-ring/west-retreat"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "guard-vault-ring",
+        "sourceRoom": "west-retreat"
+      }
+    },
+    {
+      "id": "uw.c.connected.guard-vault-ring/east-retreat",
+      "chunkId": "uw.c.connected.guard-vault-ring",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        844.9562660296515,
+        -176.03810374010533,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940298,
+          -0.9785249261448333,
+          0
+        ],
+        [
+          0.9785249261448326,
+          -0.2061285252294062,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        7.99999999999999,
+        27.999999999999943,
+        8.199999999999989
+      ],
+      "bounds": {
+        "min": [
+          843.3072378278163,
+          -189.63790185568735,
+          -190
+        ],
+        "max": [
+          872.3549639617067,
+          -176.03810374010533,
+          -181.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.guard-vault-ring/east-retreat",
+        "guard-vault-ring/east-retreat"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "guard-vault-ring",
+        "sourceRoom": "east-retreat"
+      }
+    },
+    {
+      "id": "uw.c.connected.guard-vault-ring/vault-front",
+      "chunkId": "uw.c.connected.guard-vault-ring",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        869.627859983281,
+        -160.79630424702617,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940553,
+          -0.9785249261448327,
+          0
+        ],
+        [
+          0.978524926144832,
+          -0.2061285252294091,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        20.000000000000004,
+        6.99999999999999,
+        8.199999999999989
+      ],
+      "bounds": {
+        "min": [
+          865.5052894786929,
+          -181.8097024465287,
+          -190
+        ],
+        "max": [
+          876.4775344662949,
+          -160.79630424702617,
+          -181.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.guard-vault-ring/vault-front",
+        "guard-vault-ring/vault-front"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "guard-vault-ring",
+        "sourceRoom": "vault-front"
+      }
+    },
+    {
+      "id": "uw.c.connected.guard-vault-ring/locked-core",
+      "chunkId": "uw.c.connected.guard-vault-ring",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        876.4775344662949,
+        -162.23920392363203,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940553,
+          -0.9785249261448327,
+          0
+        ],
+        [
+          0.9785249261448337,
+          -0.2061285252294008,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        20.000000000000004,
+        8.000000000000075,
+        8.199999999999989
+      ],
+      "bounds": {
+        "min": [
+          872.3549639617067,
+          -183.4587306483639,
+          -190
+        ],
+        "max": [
+          884.3057338754536,
+          -162.23920392363203,
+          -181.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.guard-vault-ring/locked-core",
+        "guard-vault-ring/locked-core"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "guard-vault-ring",
+        "sourceRoom": "locked-core"
+      }
+    },
+    {
+      "id": "uw.c.connected.guard-vault-ring/west-core-shell",
+      "chunkId": "uw.c.connected.guard-vault-ring",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        878.1265626681301,
+        -154.41100451447338,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940298,
+          -0.9785249261448333,
+          0
+        ],
+        [
+          0.9785249261448337,
+          -0.2061285252294008,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        7.99999999999999,
+        8.000000000000075,
+        8.199999999999989
+      ],
+      "bounds": {
+        "min": [
+          876.4775344662949,
+          -163.88823212546725,
+          -190
+        ],
+        "max": [
+          885.9547620772888,
+          -154.41100451447338,
+          -181.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.guard-vault-ring/west-core-shell",
+        "guard-vault-ring/west-core-shell"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "guard-vault-ring",
+        "sourceRoom": "west-core-shell"
+      }
+    },
+    {
+      "id": "uw.c.connected.guard-vault-ring/east-core-shell",
+      "chunkId": "uw.c.connected.guard-vault-ring",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        872.3549639617067,
+        -181.8097024465287,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940298,
+          -0.9785249261448333,
+          0
+        ],
+        [
+          0.9785249261448337,
+          -0.2061285252294008,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        7.99999999999999,
+        8.000000000000075,
+        8.199999999999989
+      ],
+      "bounds": {
+        "min": [
+          870.7059357598715,
+          -191.28693005752257,
+          -190
+        ],
+        "max": [
+          880.1831633708655,
+          -181.8097024465287,
+          -181.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.guard-vault-ring/east-core-shell",
+        "guard-vault-ring/east-core-shell"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "guard-vault-ring",
+        "sourceRoom": "east-core-shell"
+      }
+    },
+    {
+      "id": "uw.c.connected.r2-palace-gate-1-0/room",
+      "chunkId": "uw.c.connected.r2-palace-gate-1-0",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        655.8462224706362,
+        -113.20784490642434,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940506,
+          -0.9785249261448329,
+          0
+        ],
+        [
+          0.9785249261448327,
+          -0.20612852522940575,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        48.00000000000001,
+        47.999999999999915,
+        8.5
+      ],
+      "bounds": {
+        "min": [
+          645.9520532596248,
+          -170.07121057238777,
+          -190
+        ],
+        "max": [
+          702.8154189255881,
+          -113.20784490642434,
+          -181.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r2-palace-gate-1-0/room",
+        "r2-palace-gate-1-0/room"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r2-palace-gate-1-0",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r2-palace-ritual-1-1/room",
+      "chunkId": "uw.c.connected.r2-palace-ritual-1-1",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        702.8154189255881,
+        -123.1020141174358,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940284,
+          -0.9785249261448333,
+          0
+        ],
+        [
+          0.9785249261448326,
+          -0.20612852522940553,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999997,
+        48.000000000000036,
+        8.5
+      ],
+      "bounds": {
+        "min": [
+          692.9212497145768,
+          -179.96537978339924,
+          -190
+        ],
+        "max": [
+          749.7846153805401,
+          -123.1020141174358,
+          -181.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r2-palace-ritual-1-1/room",
+        "r2-palace-ritual-1-1/room"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r2-palace-ritual-1-1",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r2-palace-palace-wing-1-2/room",
+      "chunkId": "uw.c.connected.r2-palace-palace-wing-1-2",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        749.7846153805401,
+        -132.99618332844727,
+        -190
+      ],
+      "axes": [
+        [
+          -0.2061285252294051,
+          -0.9785249261448329,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999999,
+        48.00000000000002,
+        8.5
+      ],
+      "bounds": {
+        "min": [
+          739.8904461695287,
+          -189.8595489944107,
+          -190
+        ],
+        "max": [
+          796.7538118354921,
+          -132.99618332844727,
+          -181.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r2-palace-palace-wing-1-2/room",
+        "r2-palace-palace-wing-1-2/room"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r2-palace-palace-wing-1-2",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-archives-0-0-extended/room",
+      "chunkId": "uw.c.connected.r3-palace-archives-0-0-extended",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        665.7403916816477,
+        -66.23864845147236,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940506,
+          -0.9785249261448329,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.2061285252294053,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        48.00000000000001,
+        48.00000000000002,
+        8.5
+      ],
+      "bounds": {
+        "min": [
+          655.8462224706362,
+          -123.1020141174358,
+          -190
+        ],
+        "max": [
+          712.7095881365997,
+          -66.23864845147236,
+          -181.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-archives-0-0-extended/room",
+        "r3-palace-archives-0-0-extended/room"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-archives-0-0-extended",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-treasury-0-1-extended/room",
+      "chunkId": "uw.c.connected.r3-palace-treasury-0-1-extended",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        712.7095881365997,
+        -76.13281766248382,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940728,
+          -0.9785249261448321,
+          0
+        ],
+        [
+          0.9785249261448327,
+          -0.20612852522940575,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        48.00000000000004,
+        47.999999999999915,
+        8.5
+      ],
+      "bounds": {
+        "min": [
+          702.8154189255881,
+          -132.99618332844727,
+          -190
+        ],
+        "max": [
+          759.6787845915516,
+          -76.13281766248382,
+          -181.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-treasury-0-1-extended/room",
+        "r3-palace-treasury-0-1-extended/room"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-treasury-0-1-extended",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-ship-approach-0-2-extended/room",
+      "chunkId": "uw.c.connected.r3-palace-ship-approach-0-2-extended",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        759.6787845915516,
+        -86.02698687349528,
+        -190
+      ],
+      "axes": [
+        [
+          -0.206128525229405,
+          -0.9785249261448329,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.2061285252294053,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        48.00000000000002,
+        48.00000000000002,
+        8.5
+      ],
+      "bounds": {
+        "min": [
+          749.7846153805401,
+          -142.89035253945872,
+          -190
+        ],
+        "max": [
+          806.6479810465036,
+          -86.02698687349528,
+          -181.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-ship-approach-0-2-extended/room",
+        "r3-palace-ship-approach-0-2-extended/room"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-ship-approach-0-2-extended",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-west-archives/room",
+      "chunkId": "uw.c.connected.r3-palace-west-archives",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        675.6345608926591,
+        -19.26945199652039,
+        -190
+      ],
+      "axes": [
+        [
+          -0.2061285252294051,
+          -0.9785249261448329,
+          0
+        ],
+        [
+          0.9785249261448327,
+          -0.20612852522940575,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999999,
+        47.999999999999915,
+        8.5
+      ],
+      "bounds": {
+        "min": [
+          665.7403916816477,
+          -76.13281766248382,
+          -190
+        ],
+        "max": [
+          722.603757347611,
+          -19.26945199652039,
+          -181.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-west-archives/room",
+        "r3-palace-west-archives/room"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-west-archives",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-west-archives/side-work-8",
+      "chunkId": "uw.c.connected.r3-palace-west-archives",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        692.5265597249632,
+        -26.404602692156594,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522941025,
+          -0.9785249261448316,
+          0
+        ],
+        [
+          0.9785249261448323,
+          -0.2061285252294072,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        9.000000000000016,
+        11.999999999999895,
+        3.1999999999999886
+      ],
+      "bounds": {
+        "min": [
+          690.6714029978986,
+          -37.68486933021296,
+          -190
+        ],
+        "max": [
+          704.2688588387011,
+          -26.404602692156594,
+          -186.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-west-archives/side-work-8",
+        "r3-palace-west-archives/side-work-8"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-west-archives",
+        "sourceRoom": "side-work-8"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-west-archives/side-work-40",
+      "chunkId": "uw.c.connected.r3-palace-west-archives",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        685.9304469176222,
+        -57.71740032879125,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522941075,
+          -0.9785249261448316,
+          0
+        ],
+        [
+          0.9785249261448326,
+          -0.20612852522940553,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.999999999999995,
+        12.000000000000009,
+        3.1999999999999886
+      ],
+      "bounds": {
+        "min": [
+          684.0752901905576,
+          -68.9976669668476,
+          -190
+        ],
+        "max": [
+          697.6727460313602,
+          -57.71740032879125,
+          -186.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-west-archives/side-work-40",
+        "r3-palace-west-archives/side-work-40"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-west-archives",
+        "sourceRoom": "side-work-40"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-west-treasury/room",
+      "chunkId": "uw.c.connected.r3-palace-west-treasury",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        722.603757347611,
+        -29.16362120753185,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940284,
+          -0.9785249261448333,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.20612852522940522,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999997,
+        48.00000000000002,
+        8.5
+      ],
+      "bounds": {
+        "min": [
+          712.7095881365997,
+          -86.02698687349528,
+          -190
+        ],
+        "max": [
+          769.572953802563,
+          -29.16362120753185,
+          -181.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-west-treasury/room",
+        "r3-palace-west-treasury/room"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-west-treasury",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-west-treasury/side-work-8",
+      "chunkId": "uw.c.connected.r3-palace-west-treasury",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        739.4957561799151,
+        -36.29877190316805,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522941025,
+          -0.9785249261448316,
+          0
+        ],
+        [
+          0.9785249261448326,
+          -0.20612852522940553,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        9.000000000000016,
+        12.000000000000009,
+        3.1999999999999886
+      ],
+      "bounds": {
+        "min": [
+          737.6405994528504,
+          -47.57903854122442,
+          -190
+        ],
+        "max": [
+          751.2380552936531,
+          -36.29877190316805,
+          -186.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-west-treasury/side-work-8",
+        "r3-palace-west-treasury/side-work-8"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-west-treasury",
+        "sourceRoom": "side-work-8"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-west-treasury/side-work-40",
+      "chunkId": "uw.c.connected.r3-palace-west-treasury",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        732.8996433725741,
+        -67.6115695398027,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522941025,
+          -0.9785249261448316,
+          0
+        ],
+        [
+          0.9785249261448326,
+          -0.20612852522940614,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        9.000000000000016,
+        12.000000000000009,
+        3.1999999999999886
+      ],
+      "bounds": {
+        "min": [
+          731.0444866455094,
+          -78.89183617785906,
+          -190
+        ],
+        "max": [
+          744.6419424863121,
+          -67.6115695398027,
+          -186.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-west-treasury/side-work-40",
+        "r3-palace-west-treasury/side-work-40"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-west-treasury",
+        "sourceRoom": "side-work-40"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-sealed-ship/room",
+      "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        769.572953802563,
+        -39.057790418543306,
+        -190
+      ],
+      "axes": [
+        [
+          -0.2061285252294051,
+          -0.9785249261448329,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.2061285252294053,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999999,
+        48.00000000000002,
+        9
+      ],
+      "bounds": {
+        "min": [
+          759.6787845915516,
+          -95.92115608450673,
+          -190
+        ],
+        "max": [
+          816.542150257515,
+          -39.057790418543306,
+          -181
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-sealed-ship/room",
+        "r5-palace-sealed-ship/room"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r5-palace-sealed-ship",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-sealed-ship/sealed-ship-interior",
+      "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        790.9939245029657,
+        -73.2066119831668,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940542,
+          -0.9785249261448326,
+          0
+        ],
+        [
+          0.9785249261448326,
+          -0.20612852522940625,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        15.00000000000001,
+        15.999999999999934,
+        4.400000000000006
+      ],
+      "bounds": {
+        "min": [
+          787.9019966245246,
+          -91.18254227900978,
+          -190
+        ],
+        "max": [
+          806.6503233212829,
+          -73.2066119831668,
+          -185.6
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-sealed-ship/sealed-ship-interior",
+        "r5-palace-sealed-ship/sealed-ship-interior"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r5-palace-sealed-ship",
+        "sourceRoom": "sealed-ship-interior"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-palace-wing-2-0-extended/room",
+      "chunkId": "uw.c.connected.r3-palace-palace-wing-2-0-extended",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        645.9520532596248,
+        -160.17704136137633,
+        -190
+      ],
+      "axes": [
+        [
+          -0.2061285252294051,
+          -0.9785249261448329,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999999,
+        48.00000000000002,
+        8.5
+      ],
+      "bounds": {
+        "min": [
+          636.0578840486133,
+          -217.04040702733974,
+          -190
+        ],
+        "max": [
+          692.9212497145768,
+          -160.17704136137633,
+          -181.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-palace-wing-2-0-extended/room",
+        "r3-palace-palace-wing-2-0-extended/room"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-palace-wing-2-0-extended",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-guard-2-1-extended/room",
+      "chunkId": "uw.c.connected.r3-palace-guard-2-1-extended",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        692.9212497145768,
+        -170.07121057238777,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940733,
+          -0.9785249261448321,
+          0
+        ],
+        [
+          0.9785249261448327,
+          -0.20612852522940606,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        48.00000000000003,
+        47.999999999999915,
+        8.5
+      ],
+      "bounds": {
+        "min": [
+          683.0270805035652,
+          -226.9345762383512,
+          -190
+        ],
+        "max": [
+          739.8904461695287,
+          -170.07121057238777,
+          -181.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-guard-2-1-extended/room",
+        "r3-palace-guard-2-1-extended/room"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-guard-2-1-extended",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-rest-2-2-extended/room",
+      "chunkId": "uw.c.connected.r3-palace-rest-2-2-extended",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        739.8904461695287,
+        -179.96537978339924,
+        -190
+      ],
+      "axes": [
+        [
+          -0.2061285252294051,
+          -0.9785249261448329,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999999,
+        48.00000000000002,
+        8.5
+      ],
+      "bounds": {
+        "min": [
+          729.9962769585172,
+          -236.82874544936266,
+          -190
+        ],
+        "max": [
+          786.8596426244807,
+          -179.96537978339924,
+          -181.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-rest-2-2-extended/room",
+        "r3-palace-rest-2-2-extended/room"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-rest-2-2-extended",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-east-ritual/room",
+      "chunkId": "uw.c.connected.r3-palace-east-ritual",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        636.0578840486133,
+        -207.1462378163283,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940525,
+          -0.9785249261448329,
+          0
+        ],
+        [
+          0.9785249261448327,
+          -0.20612852522940547,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.999999999999964,
+        47.999999999999915,
+        8.5
+      ],
+      "bounds": {
+        "min": [
+          626.1637148376019,
+          -264.0096034822917,
+          -190
+        ],
+        "max": [
+          683.0270805035652,
+          -207.1462378163283,
+          -181.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-east-ritual/room",
+        "r5-palace-east-ritual/room"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r5-palace-east-ritual",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-east-ritual/side-work-8",
+      "chunkId": "uw.c.connected.r3-palace-east-ritual",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        652.9498828809174,
+        -214.28138851196448,
+        -190
+      ],
+      "axes": [
+        [
+          -0.2061285252293982,
+          -0.9785249261448342,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.999999999999991,
+        12.000000000000005,
+        3.1999999999999886
+      ],
+      "bounds": {
+        "min": [
+          651.0947261538528,
+          -225.56165515002084,
+          -190
+        ],
+        "max": [
+          664.6921819946554,
+          -214.28138851196448,
+          -186.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-east-ritual/side-work-8",
+        "r5-palace-east-ritual/side-work-8"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r5-palace-east-ritual",
+        "sourceRoom": "side-work-8"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-east-ritual/side-work-40",
+      "chunkId": "uw.c.connected.r3-palace-east-ritual",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        646.3537700735765,
+        -245.59418614859916,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522941155,
+          -0.9785249261448314,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.99999999999996,
+        12.000000000000005,
+        3.1999999999999886
+      ],
+      "bounds": {
+        "min": [
+          644.4986133465118,
+          -256.87445278665547,
+          -190
+        ],
+        "max": [
+          658.0960691873145,
+          -245.59418614859916,
+          -186.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-east-ritual/side-work-40",
+        "r5-palace-east-ritual/side-work-40"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r5-palace-east-ritual",
+        "sourceRoom": "side-work-40"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-east-guard/room",
+      "chunkId": "uw.c.connected.r3-palace-east-guard",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        683.0270805035652,
+        -217.04040702733974,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940284,
+          -0.9785249261448333,
+          0
+        ],
+        [
+          0.9785249261448326,
+          -0.20612852522940553,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.99999999999997,
+        48.000000000000036,
+        8.5
+      ],
+      "bounds": {
+        "min": [
+          673.1329112925539,
+          -273.90377269330315,
+          -190
+        ],
+        "max": [
+          729.9962769585172,
+          -217.04040702733974,
+          -181.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-east-guard/room",
+        "r3-palace-east-guard/room"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-east-guard",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-east-guard/side-work-8",
+      "chunkId": "uw.c.connected.r3-palace-east-guard",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        699.9190793358692,
+        -224.17555772297595,
+        -190
+      ],
+      "axes": [
+        [
+          -0.2061285252293982,
+          -0.9785249261448342,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.999999999999991,
+        12.000000000000005,
+        3.1999999999999886
+      ],
+      "bounds": {
+        "min": [
+          698.0639226088047,
+          -235.4558243610323,
+          -190
+        ],
+        "max": [
+          711.6613784496072,
+          -224.17555772297595,
+          -186.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-east-guard/side-work-8",
+        "r3-palace-east-guard/side-work-8"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-east-guard",
+        "sourceRoom": "side-work-8"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-east-guard/side-work-40",
+      "chunkId": "uw.c.connected.r3-palace-east-guard",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        693.3229665285284,
+        -255.48835535961064,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522941155,
+          -0.9785249261448314,
+          0
+        ],
+        [
+          0.9785249261448333,
+          -0.20612852522940273,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.99999999999996,
+        12,
+        3.1999999999999886
+      ],
+      "bounds": {
+        "min": [
+          691.4678098014637,
+          -266.7686219976669,
+          -190
+        ],
+        "max": [
+          705.0652656422664,
+          -255.48835535961064,
+          -186.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-east-guard/side-work-40",
+        "r3-palace-east-guard/side-work-40"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-east-guard",
+        "sourceRoom": "side-work-40"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-east-treasury/room",
+      "chunkId": "uw.c.connected.r3-palace-east-treasury",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        729.9962769585172,
+        -226.9345762383512,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940525,
+          -0.9785249261448329,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        47.999999999999964,
+        48.00000000000002,
+        8.5
+      ],
+      "bounds": {
+        "min": [
+          720.1021077475058,
+          -283.7979419043146,
+          -190
+        ],
+        "max": [
+          776.9654734134692,
+          -226.9345762383512,
+          -181.5
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-east-treasury/room",
+        "r3-palace-east-treasury/room"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-east-treasury",
+        "sourceRoom": "room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-east-treasury/side-work-8",
+      "chunkId": "uw.c.connected.r3-palace-east-treasury",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        746.8882757908212,
+        -234.0697269339874,
+        -190
+      ],
+      "axes": [
+        [
+          -0.2061285252293982,
+          -0.9785249261448342,
+          0
+        ],
+        [
+          0.9785249261448329,
+          -0.206128525229405,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.999999999999991,
+        12.000000000000005,
+        3.1999999999999886
+      ],
+      "bounds": {
+        "min": [
+          745.0331190637567,
+          -245.34999357204376,
+          -190
+        ],
+        "max": [
+          758.6305749045592,
+          -234.0697269339874,
+          -186.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-east-treasury/side-work-8",
+        "r3-palace-east-treasury/side-work-8"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-east-treasury",
+        "sourceRoom": "side-work-8"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-east-treasury/side-work-40",
+      "chunkId": "uw.c.connected.r3-palace-east-treasury",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        740.2921629834804,
+        -265.3825245706221,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522941155,
+          -0.9785249261448314,
+          0
+        ],
+        [
+          0.9785249261448324,
+          -0.20612852522940728,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        8.99999999999996,
+        12.00000000000001,
+        3.1999999999999886
+      ],
+      "bounds": {
+        "min": [
+          738.4370062564157,
+          -276.6627912086784,
+          -190
+        ],
+        "max": [
+          752.0344620972184,
+          -265.3825245706221,
+          -186.8
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-east-treasury/side-work-40",
+        "r3-palace-east-treasury/side-work-40"
+      ],
+      "source": {
+        "group": "palace",
+        "pack": "r3-palace-east-treasury",
+        "sourceRoom": "side-work-40"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-sealed-ship/control-room",
+      "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        791.1792996391853,
+        -73.49092881149662,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522940728,
+          -0.9785249261448324,
+          0
+        ],
+        [
+          0.9785249261448326,
+          -0.20612852522940628,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        14.520000000000007,
+        4.640000000000011,
+        4.150000000000006
+      ],
+      "bounds": {
+        "min": [
+          788.1863134528543,
+          -88.65554709618402,
+          -190
+        ],
+        "max": [
+          795.7196552964973,
+          -73.49092881149662,
+          -185.85
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-sealed-ship/control-room"
+      ],
+      "source": {
+        "group": "closed-r2-overlay",
+        "sourceRoom": "uw.c.connected.r3-palace-sealed-ship/control-room"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-sealed-ship/central-hall",
+      "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        795.954501278772,
+        -74.49683601461612,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522939976,
+          -0.9785249261448339,
+          0
+        ],
+        [
+          0.9785249261448334,
+          -0.20612852522940242,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        14.519999999999985,
+        5.760000000000069,
+        4.150000000000006
+      ],
+      "bounds": {
+        "min": [
+          792.9615150924411,
+          -89.89231824756047,
+          -190
+        ],
+        "max": [
+          801.5908048533663,
+          -74.49683601461612,
+          -185.85
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-sealed-ship/central-hall"
+      ],
+      "source": {
+        "group": "closed-r2-overlay",
+        "sourceRoom": "uw.c.connected.r3-palace-sealed-ship/central-hall"
+      }
+    },
+    {
+      "id": "uw.c.connected.r3-palace-sealed-ship/engineering",
+      "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+      "domainId": "underground/palace",
+      "layerId": "underground/palace@-190",
+      "origin": [
+        801.825650835641,
+        -75.73360716599255,
+        -190
+      ],
+      "axes": [
+        [
+          -0.20612852522939998,
+          -0.9785249261448339,
+          0
+        ],
+        [
+          0.9785249261448326,
+          -0.20612852522940628,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "size": [
+        14.519999999999971,
+        4.640000000000011,
+        4.150000000000006
+      ],
+      "bounds": {
+        "min": [
+          798.8326646493101,
+          -90.89822545067996,
+          -190
+        ],
+        "max": [
+          806.366006492953,
+          -75.73360716599255,
+          -185.85
+        ]
+      },
+      "aliases": [
+        "uw.c.connected.r3-palace-sealed-ship/engineering"
+      ],
+      "source": {
+        "group": "closed-r2-overlay",
+        "sourceRoom": "uw.c.connected.r3-palace-sealed-ship/engineering"
+      }
+    }
+  ],
+  "portals": [
+    {
+      "id": "palace/portal-0",
+      "a": {
+        "roomId": "uw.c.connected.palace-processional-linked/entry",
+        "chunkId": "uw.c.connected.palace-processional-linked",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "roomId": "uw.c.connected.palace-processional-linked/nave",
+        "chunkId": "uw.c.connected.palace-processional-linked",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        799.634926639145,
+        -168.02397896876994,
+        -190
+      ],
+      "width": 12,
+      "height": 7.8,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-1",
+      "a": {
+        "roomId": "uw.c.connected.palace-processional-linked/nave",
+        "chunkId": "uw.c.connected.palace-processional-linked",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "roomId": "uw.c.connected.palace-processional-linked/rear",
+        "chunkId": "uw.c.connected.palace-processional-linked",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        823.119524866621,
+        -172.97106357427566,
+        -190
+      ],
+      "width": 4,
+      "height": 2.8,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-6",
+      "a": {
+        "roomId": "uw.c.connected.guard-vault-ring/ante",
+        "chunkId": "uw.c.connected.guard-vault-ring",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "roomId": "uw.c.connected.guard-vault-ring/arena",
+        "chunkId": "uw.c.connected.guard-vault-ring",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        847.0175512819455,
+        -166.252854478657,
+        -190
+      ],
+      "width": 5,
+      "height": 8.2,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-7",
+      "a": {
+        "roomId": "uw.c.connected.guard-vault-ring/ante",
+        "chunkId": "uw.c.connected.guard-vault-ring",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "roomId": "uw.c.connected.guard-vault-ring/west-retreat",
+        "chunkId": "uw.c.connected.guard-vault-ring",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        849.9033506351573,
+        -152.55350551262936,
+        -190
+      ],
+      "width": 5,
+      "height": 8.2,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-8",
+      "a": {
+        "roomId": "uw.c.connected.guard-vault-ring/ante",
+        "chunkId": "uw.c.connected.guard-vault-ring",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "roomId": "uw.c.connected.guard-vault-ring/east-retreat",
+        "chunkId": "uw.c.connected.guard-vault-ring",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        844.1317519287338,
+        -179.95220344468467,
+        -190
+      ],
+      "width": 5,
+      "height": 8.2,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-9",
+      "a": {
+        "roomId": "uw.c.connected.guard-vault-ring/arena",
+        "chunkId": "uw.c.connected.guard-vault-ring",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "roomId": "uw.c.connected.guard-vault-ring/vault-front",
+        "chunkId": "uw.c.connected.guard-vault-ring",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        867.566574730987,
+        -170.5815535084745,
+        -190
+      ],
+      "width": 8,
+      "height": 8.2,
+      "kind": "walk",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-10",
+      "a": {
+        "roomId": "uw.c.connected.guard-vault-ring/vault-front",
+        "chunkId": "uw.c.connected.guard-vault-ring",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "roomId": "uw.c.connected.guard-vault-ring/locked-core",
+        "chunkId": "uw.c.connected.guard-vault-ring",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        874.4162492140008,
+        -172.02445318508038,
+        -190
+      ],
+      "width": 4.8,
+      "height": 5.2,
+      "kind": "dynamicDoor",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-11",
+      "a": {
+        "roomId": "uw.c.connected.palace-processional-linked/rear",
+        "chunkId": "uw.c.connected.palace-processional-linked",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "roomId": "uw.c.connected.palace-guard-link/passage",
+        "chunkId": "uw.c.connected.palace-guard-link",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        833.3182023159179,
+        -163.36705512544535,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-12",
+      "a": {
+        "roomId": "uw.c.connected.palace-guard-link/passage",
+        "chunkId": "uw.c.connected.palace-guard-link",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "roomId": "uw.c.connected.guard-vault-ring/ante",
+        "chunkId": "uw.c.connected.guard-vault-ring",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        839.1893518727868,
+        -164.60382627682176,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.5,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-13",
+      "a": {
+        "chunkId": "uw.c.connected.r2-palace-gate-1-0",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r2-palace-ritual-1-1",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        697.8683343200823,
+        -146.58661234491177,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-14",
+      "a": {
+        "chunkId": "uw.c.connected.r2-palace-ritual-1-1",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r2-palace-palace-wing-1-2",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        744.8375307750343,
+        -156.48078155592324,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-15",
+      "a": {
+        "chunkId": "uw.c.connected.r2-palace-palace-wing-1-2",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.palace-processional-linked",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        791.8067272299863,
+        -166.3749507669347,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-16",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-archives-0-0-extended",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r2-palace-gate-1-0",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        679.3308206981121,
+        -118.15492951193008,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-17",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-archives-0-0-extended",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-treasury-0-1-extended",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        707.7625035310939,
+        -99.6174158899598,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-18",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-treasury-0-1-extended",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r2-palace-ritual-1-1",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        726.3000171530641,
+        -128.04909872294152,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-19",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-treasury-0-1-extended",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-ship-approach-0-2-extended",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        754.7316999860459,
+        -109.51158510097126,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-20",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-ship-approach-0-2-extended",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r2-palace-palace-wing-1-2",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        773.2692136080161,
+        -137.943267933953,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-21",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-west-archives",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-archives-0-0-extended",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        689.2249899091237,
+        -71.1857330569781,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-22",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-west-treasury",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-treasury-0-1-extended",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        736.1941863640756,
+        -81.07990226798955,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-23",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-ship-approach-0-2-extended",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        783.1633828190276,
+        -90.97407147900101,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-24",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-west-archives",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-west-treasury",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        717.6566727421055,
+        -52.64821943500783,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-25",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-west-treasury",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        764.6258691970573,
+        -62.54238864601929,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-26",
+      "a": {
+        "chunkId": "uw.c.connected.r2-palace-gate-1-0",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-palace-wing-2-0-extended",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        669.4366514871008,
+        -165.12412596688205,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-27",
+      "a": {
+        "chunkId": "uw.c.connected.r2-palace-ritual-1-1",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-guard-2-1-extended",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        716.4058479420527,
+        -175.0182951778935,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-28",
+      "a": {
+        "chunkId": "uw.c.connected.r2-palace-palace-wing-1-2",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-rest-2-2-extended",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        763.3750443970047,
+        -184.91246438890497,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-29",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-palace-wing-2-0-extended",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-guard-2-1-extended",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        687.974165109071,
+        -193.55580879986374,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-30",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-guard-2-1-extended",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-rest-2-2-extended",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        734.9433615640229,
+        -203.4499780108752,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-31",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-palace-wing-2-0-extended",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-east-ritual",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        659.5424822760892,
+        -212.09332242183402,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-32",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-guard-2-1-extended",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-east-guard",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        706.5116787310412,
+        -221.98749163284546,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-33",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-rest-2-2-extended",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-east-treasury",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        753.4808751859932,
+        -231.88166084385693,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-34",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-east-ritual",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-east-guard",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        678.0799958980595,
+        -240.52500525481574,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "palace/portal-35",
+      "a": {
+        "chunkId": "uw.c.connected.r3-palace-east-guard",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "chunkId": "uw.c.connected.r3-palace-east-treasury",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        725.0491923530114,
+        -250.4191744658272,
+        -190
+      ],
+      "width": 3.4,
+      "height": 3.8,
+      "kind": "physical-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "overlay/portal-0",
+      "a": {
+        "roomId": "uw.c.connected.r3-palace-sealed-ship/central-hall",
+        "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "roomId": "uw.c.connected.r3-palace-sealed-ship/control-room",
+        "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        794.5467137196986,
+        -80.59766662925524,
+        -190
+      ],
+      "width": 2.6,
+      "height": 2.7,
+      "kind": "overlay-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    },
+    {
+      "id": "overlay/portal-1",
+      "a": {
+        "roomId": "uw.c.connected.r3-palace-sealed-ship/central-hall",
+        "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+        "domainId": "underground/palace"
+      },
+      "b": {
+        "roomId": "uw.c.connected.r3-palace-sealed-ship/engineering",
+        "chunkId": "uw.c.connected.r3-palace-sealed-ship",
+        "domainId": "underground/palace"
+      },
+      "point": [
+        800.4178632765676,
+        -81.83443778063167,
+        -190
+      ],
+      "width": 2.6,
+      "height": 2.7,
+      "kind": "overlay-review",
+      "authority": "none",
+      "prefetchOnly": true,
+      "transferAllowed": false,
+      "crossDomain": false
+    }
+  ],
+  "doors": [],
+  "landings": [],
+  "stationStreaming": null,
   "stationRooms": {},
   "stationPortals": [],
   "entryReturnSources": [],

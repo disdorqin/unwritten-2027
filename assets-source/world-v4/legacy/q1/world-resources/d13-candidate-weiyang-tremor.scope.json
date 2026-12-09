@@ -58,7 +58,12 @@
     "chunks": 40,
     "instances": 66,
     "assets": 66,
-    "resources": 138
+    "resources": 138,
+    "rooms": 0,
+    "portals": 0,
+    "doors": 0,
+    "landings": 0,
+    "streamingGroups": 39
   },
   "resources": [
     {
@@ -2211,6 +2216,470 @@
   ],
   "rooms": [],
   "portals": [],
+  "doors": [],
+  "landings": [],
+  "stationStreaming": {
+    "candidateOnly": true,
+    "mountAllowed": false,
+    "groupCount": 39,
+    "groups": [
+      {
+        "id": "bunk-reserve",
+        "deck": [
+          "deck-+0"
+        ],
+        "instances": 16,
+        "mountAllowed": false,
+        "nearBudgetBytes": 1668252,
+        "resourceUris": 9
+      },
+      {
+        "id": "cargo-sorting",
+        "deck": [
+          "deck--6"
+        ],
+        "instances": 16,
+        "mountAllowed": false,
+        "nearBudgetBytes": 1852832,
+        "resourceUris": 10
+      },
+      {
+        "id": "charts-archive",
+        "deck": [
+          "deck-+6"
+        ],
+        "instances": 15,
+        "mountAllowed": false,
+        "nearBudgetBytes": 2592732,
+        "resourceUris": 9
+      },
+      {
+        "id": "cockpit-escort",
+        "deck": [
+          "corridor-escort",
+          "habitat-escort",
+          "exterior-escort"
+        ],
+        "instances": 1,
+        "mountAllowed": false,
+        "nearBudgetBytes": 17197596,
+        "resourceUris": 2
+      },
+      {
+        "id": "cockpit-expedition",
+        "deck": [
+          "corridor-expedition",
+          "habitat-expedition",
+          "exterior-expedition"
+        ],
+        "instances": 1,
+        "mountAllowed": false,
+        "nearBudgetBytes": 17197596,
+        "resourceUris": 2
+      },
+      {
+        "id": "cockpit-interceptor",
+        "deck": [
+          "corridor-interceptor",
+          "habitat-interceptor",
+          "exterior-interceptor"
+        ],
+        "instances": 1,
+        "mountAllowed": false,
+        "nearBudgetBytes": 17197596,
+        "resourceUris": 2
+      },
+      {
+        "id": "cockpit-transport-engineering",
+        "deck": [
+          "corridor-transport-engineering",
+          "habitat-transport-engineering",
+          "exterior-transport-engineering"
+        ],
+        "instances": 1,
+        "mountAllowed": false,
+        "nearBudgetBytes": 17197596,
+        "resourceUris": 2
+      },
+      {
+        "id": "comms-backup",
+        "deck": [
+          "deck-+6"
+        ],
+        "instances": 16,
+        "mountAllowed": false,
+        "nearBudgetBytes": 1852832,
+        "resourceUris": 10
+      },
+      {
+        "id": "communications-briefing",
+        "deck": [
+          "deck-+0"
+        ],
+        "instances": 2,
+        "mountAllowed": false,
+        "nearBudgetBytes": 388924,
+        "resourceUris": 3
+      },
+      {
+        "id": "corridor-escort",
+        "deck": [
+          "habitat-escort",
+          "cockpit-escort",
+          "exterior-escort"
+        ],
+        "instances": 6,
+        "mountAllowed": false,
+        "nearBudgetBytes": 838184,
+        "resourceUris": 3
+      },
+      {
+        "id": "corridor-expedition",
+        "deck": [
+          "habitat-expedition",
+          "cockpit-expedition",
+          "exterior-expedition"
+        ],
+        "instances": 6,
+        "mountAllowed": false,
+        "nearBudgetBytes": 838184,
+        "resourceUris": 3
+      },
+      {
+        "id": "corridor-interceptor",
+        "deck": [
+          "habitat-interceptor",
+          "cockpit-interceptor",
+          "exterior-interceptor"
+        ],
+        "instances": 6,
+        "mountAllowed": false,
+        "nearBudgetBytes": 838184,
+        "resourceUris": 3
+      },
+      {
+        "id": "corridor-transport-engineering",
+        "deck": [
+          "habitat-transport-engineering",
+          "cockpit-transport-engineering",
+          "exterior-transport-engineering"
+        ],
+        "instances": 6,
+        "mountAllowed": false,
+        "nearBudgetBytes": 838184,
+        "resourceUris": 3
+      },
+      {
+        "id": "deck-+0",
+        "deck": [
+          "bunk-reserve",
+          "galley-supply",
+          "medical-reserve",
+          "hydro-samples",
+          "stair-0"
+        ],
+        "instances": 8,
+        "mountAllowed": false,
+        "nearBudgetBytes": 22640,
+        "resourceUris": 8
+      },
+      {
+        "id": "deck-+6",
+        "deck": [
+          "nav-backup",
+          "charts-archive",
+          "comms-backup",
+          "observation-lab",
+          "stair-0"
+        ],
+        "instances": 6,
+        "mountAllowed": false,
+        "nearBudgetBytes": 20304,
+        "resourceUris": 7
+      },
+      {
+        "id": "deck--6",
+        "deck": [
+          "cargo-sorting",
+          "repair-tools",
+          "engine-reserve",
+          "expedition-outfit",
+          "stair--6"
+        ],
+        "instances": 8,
+        "mountAllowed": false,
+        "nearBudgetBytes": 22640,
+        "resourceUris": 8
+      },
+      {
+        "id": "engine-reserve",
+        "deck": [
+          "deck--6"
+        ],
+        "instances": 16,
+        "mountAllowed": false,
+        "nearBudgetBytes": 1852832,
+        "resourceUris": 10
+      },
+      {
+        "id": "expedition-outfit",
+        "deck": [
+          "deck--6"
+        ],
+        "instances": 16,
+        "mountAllowed": false,
+        "nearBudgetBytes": 1668252,
+        "resourceUris": 9
+      },
+      {
+        "id": "expedition-outfit-airlock",
+        "deck": [
+          "deck--6",
+          "port-common"
+        ],
+        "instances": 4,
+        "mountAllowed": false,
+        "nearBudgetBytes": 308468,
+        "resourceUris": 4
+      },
+      {
+        "id": "exterior-escort",
+        "deck": [
+          "port-common"
+        ],
+        "instances": 7,
+        "mountAllowed": false,
+        "nearBudgetBytes": 660852,
+        "resourceUris": 8
+      },
+      {
+        "id": "exterior-expedition",
+        "deck": [
+          "port-common"
+        ],
+        "instances": 7,
+        "mountAllowed": false,
+        "nearBudgetBytes": 585104,
+        "resourceUris": 8
+      },
+      {
+        "id": "exterior-interceptor",
+        "deck": [
+          "port-common"
+        ],
+        "instances": 7,
+        "mountAllowed": false,
+        "nearBudgetBytes": 585112,
+        "resourceUris": 8
+      },
+      {
+        "id": "exterior-transport-engineering",
+        "deck": [
+          "port-common"
+        ],
+        "instances": 7,
+        "mountAllowed": false,
+        "nearBudgetBytes": 661940,
+        "resourceUris": 8
+      },
+      {
+        "id": "galley-supply",
+        "deck": [
+          "deck-+0"
+        ],
+        "instances": 16,
+        "mountAllowed": false,
+        "nearBudgetBytes": 1668252,
+        "resourceUris": 9
+      },
+      {
+        "id": "habitat-escort",
+        "deck": [
+          "corridor-escort",
+          "exterior-escort",
+          "cockpit-escort"
+        ],
+        "instances": 7,
+        "mountAllowed": false,
+        "nearBudgetBytes": 2833264,
+        "resourceUris": 3
+      },
+      {
+        "id": "habitat-expedition",
+        "deck": [
+          "corridor-expedition",
+          "exterior-expedition",
+          "cockpit-expedition"
+        ],
+        "instances": 7,
+        "mountAllowed": false,
+        "nearBudgetBytes": 2833264,
+        "resourceUris": 3
+      },
+      {
+        "id": "habitat-interceptor",
+        "deck": [
+          "corridor-interceptor",
+          "exterior-interceptor",
+          "cockpit-interceptor"
+        ],
+        "instances": 7,
+        "mountAllowed": false,
+        "nearBudgetBytes": 2833264,
+        "resourceUris": 3
+      },
+      {
+        "id": "habitat-transport-engineering",
+        "deck": [
+          "corridor-transport-engineering",
+          "exterior-transport-engineering",
+          "cockpit-transport-engineering"
+        ],
+        "instances": 7,
+        "mountAllowed": false,
+        "nearBudgetBytes": 2833264,
+        "resourceUris": 3
+      },
+      {
+        "id": "hydro-samples",
+        "deck": [
+          "deck-+0"
+        ],
+        "instances": 15,
+        "mountAllowed": false,
+        "nearBudgetBytes": 2592732,
+        "resourceUris": 9
+      },
+      {
+        "id": "medical-reserve",
+        "deck": [
+          "deck-+0"
+        ],
+        "instances": 15,
+        "mountAllowed": false,
+        "nearBudgetBytes": 2592732,
+        "resourceUris": 9
+      },
+      {
+        "id": "nav-backup",
+        "deck": [
+          "deck-+6"
+        ],
+        "instances": 15,
+        "mountAllowed": false,
+        "nearBudgetBytes": 2592732,
+        "resourceUris": 9
+      },
+      {
+        "id": "observation-lab",
+        "deck": [
+          "deck-+6"
+        ],
+        "instances": 15,
+        "mountAllowed": false,
+        "nearBudgetBytes": 2592732,
+        "resourceUris": 9
+      },
+      {
+        "id": "panoramic-navigation",
+        "deck": [
+          "deck-+6"
+        ],
+        "instances": 3,
+        "mountAllowed": false,
+        "nearBudgetBytes": 192900,
+        "resourceUris": 4
+      },
+      {
+        "id": "port-common",
+        "deck": [
+          "expedition-outfit-airlock",
+          "exterior-interceptor",
+          "exterior-escort",
+          "exterior-expedition",
+          "exterior-transport-engineering"
+        ],
+        "instances": 4,
+        "mountAllowed": false,
+        "nearBudgetBytes": 65884,
+        "resourceUris": 4
+      },
+      {
+        "id": "repair-tools",
+        "deck": [
+          "deck--6"
+        ],
+        "instances": 16,
+        "mountAllowed": false,
+        "nearBudgetBytes": 1852832,
+        "resourceUris": 10
+      },
+      {
+        "id": "sealed-canonical-approach",
+        "deck": [
+          "deck--6"
+        ],
+        "instances": 3,
+        "mountAllowed": false,
+        "nearBudgetBytes": 62856,
+        "resourceUris": 4
+      },
+      {
+        "id": "sealed-tremor-approach",
+        "deck": [
+          "deck-+0"
+        ],
+        "instances": 10,
+        "mountAllowed": false,
+        "nearBudgetBytes": 252460,
+        "resourceUris": 7
+      },
+      {
+        "id": "stair--6",
+        "deck": [
+          "deck--6",
+          "deck-+0"
+        ],
+        "instances": 1,
+        "mountAllowed": false,
+        "nearBudgetBytes": 17312,
+        "resourceUris": 1
+      },
+      {
+        "id": "stair-0",
+        "deck": [
+          "deck-+0",
+          "deck-+6"
+        ],
+        "instances": 1,
+        "mountAllowed": false,
+        "nearBudgetBytes": 17312,
+        "resourceUris": 1
+      }
+    ],
+    "ships": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "sharedInteriorUris": [
+      "/models/world-v4/space/tls-v1/boarding-v1/cabin-props-refit.glb",
+      "/models/world-v4/space/tls-v1/bulkhead.glb",
+      "/models/world-v4/space/tls-v1/cockpit-body.glb",
+      "/models/world-v4/space/tls-v1/corr_bay.glb",
+      "/models/world-v4/space/tls-v1/hab_bay.glb"
+    ],
+    "rules": [
+      "candidate visual working sets only; all 2529 source placements unchanged",
+      "far proxy is replacement V of original cockpit placement, not a second canonical instance or collider",
+      "one-hop P: prewarm actual target; no transitive preload of cabins",
+      "occlusion only at actual sealed door; open corridors remain visible; use shared exterior and full cockpit near glass",
+      "S ready independently of V, no LOD change removes S or grants permission",
+      "all N bindings unbound; AB room/visibility/S-only interfaces still required"
+    ],
+    "partitionedInstances": 0
+  },
   "stationRooms": {},
   "stationPortals": [
     {

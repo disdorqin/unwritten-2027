@@ -161,21 +161,49 @@ export function selectWorldResourceScope({ family, chunkIds, domainId, visualTie
   const instanceIds = new Set(chunks.flatMap(c => c.instances.map(i => i.instanceId)));
   const dynamic = family === 'd13' ? [0, 1, 2, 3].flatMap(i => json(B + 'd13-stable-selection-dynamic-' + i + '.json')).filter(r => instanceIds.has(r.instanceId)) : [];
   assert(dynamic.every(d => d.enabled === false && d.approvedBinding === null));
-  const sources = family === 'd13' ? [B + 'd13-stable-selection-base.json', B + 'd13-stable-selection-delta.json', B + 'd10-stable-station-base.json', B + 'activities-candidate.json', B + 'd10-stable-station-groups.json', B + 'd10-stable-station-portals.json', B + 'd13-stable-selection-landings.json'] : ['public/models/world-v4/underground/runtime/c-full-closed-r2.envelope.json', 'public/models/world-v4/underground/runtime/c-full-closed-r2.registry.json'];
+  // Underground room/portal/door semantics are real C sources, not inferred.
+  // They are carried per explicit scope so C can compile a real partition and
+  // D can bind the original 25 door leaves without a second authority.
+  const undergroundRuntime = 'public/models/world-v4/underground/runtime/';
+  const partitionPath = undergroundRuntime + 'c-full-closed-r2.partition-v3.json';
+  const doorPath = undergroundRuntime + 'c-full-closed-r2.door-states.json';
+  const partition = family === 'underground94' ? json(partitionPath) : null;
+  const doors = family === 'underground94' ? json(doorPath) : null;
+  const scopeDomains = [...new Set(chunks.map(c => c.domainId))];
+  const rooms = partition ? partition.rooms.filter(r => scopeDomains.includes(r.domainId)) : chunks.flatMap(c => c.rooms ?? []);
+  const portals = partition ? partition.portals
+    .filter(p => scopeDomains.includes(p.a.domainId) || scopeDomains.includes(p.b.domainId))
+    .map(p => ({ ...p, crossDomain: p.a.domainId !== p.b.domainId })) : chunks.flatMap(c => c.portals ?? []);
+  const doorRows = doors ? doors.rows.filter(r => scopeDomains.includes(r.domainId)) : [];
+  // Landing rows and the ship room-streaming candidate are surfaced as data
+  // only. They require no new resource pool: their GLBs are already selected.
+  const landings = family === 'd13' ? json(B + 'd13-stable-selection-landings.json').filter(r => scopeDomains.includes(r.candidateDomain)) : [];
+  const streamingSource = family === 'd13' && scopeDomains.some(d => d.startsWith('candidate-weiyang')) ? json(B + 'room-streaming-candidate.json') : null;
+  const stationStreaming = streamingSource ? {
+    candidateOnly: true, mountAllowed: false, groupCount: streamingSource.groupCount,
+    groups: Object.values(streamingSource.groups).map(g => ({ id: g.id, deck: g.P ?? null, instances: g.instances?.length ?? 0, mountAllowed: g.mountAllowed === true, nearBudgetBytes: g.nearBudget?.glbBytes ?? null, resourceUris: g.nearBudget?.resourceUris?.length ?? 0 })),
+    ships: Object.keys(streamingSource.ships ?? {}), sharedInteriorUris: streamingSource.sharedInteriorUris ?? [],
+    rules: streamingSource.rules ?? [], partitionedInstances: streamingSource.partitionedInstances?.length ?? 0,
+  } : null;
+  const undergroundEntryReturn = family === 'underground94' && scopeDomains.includes('underground/mine') ? [
+    { kind: 'original-entry', domainId: 'underground/mine', position: closure.originalEntry, source: sourcePin('public/models/world-v4/underground/runtime/c-full-closed-r2.envelope.json') },
+    { kind: 'original-return-authority', domainId: 'underground/mine', path: closure.originalReturnAuthority, source: sourcePin(closure.originalReturnAuthority) },
+  ] : [];
+  const sources = family === 'd13' ? [B + 'd13-stable-selection-base.json', B + 'd13-stable-selection-delta.json', B + 'd10-stable-station-base.json', B + 'activities-candidate.json', B + 'd10-stable-station-groups.json', B + 'd10-stable-station-portals.json', B + 'd13-stable-selection-landings.json'] : ['public/models/world-v4/underground/runtime/c-full-closed-r2.envelope.json', 'public/models/world-v4/underground/runtime/c-full-closed-r2.registry.json', partitionPath, doorPath];
   return { envelope: { schemaVersion: 1, selectionId: 'q1-world-' + family + '-' + digest(ids).slice(0, 16),
     scope: 'explicit-detached-resource-preparation', candidateOnly: true, authority: 'none', entryAllowed: false, openApertures: false,
     family, visualTier: visualTier ?? null, parentAlternatives: alternatives.filter(a => ids.includes(a.parent) || a.children.some(id => ids.includes(id))),
     chunkIds: chunks.map(c => c.chunkId), domains: [...new Set(chunks.map(c => c.domainId))],
-    counts: { chunks: chunks.length, instances: chunks.reduce((n, c) => n + c.instances.length, 0), assets: assets.size, resources: resources.size },
+    counts: { chunks: chunks.length, instances: chunks.reduce((n, c) => n + c.instances.length, 0), assets: assets.size, resources: resources.size, rooms: rooms.length, portals: portals.length, doors: doorRows.length, landings: landings.length, streamingGroups: stationStreaming?.groupCount ?? 0 },
     resources: [...resources.values()].sort((a, b) => a.uri.localeCompare(b.uri)), semanticSources: sources.map(sourcePin),
     assetLicenses: Object.fromEntries(Object.values(registry.sharedAssets).map(a => [a.assetId, a.source])),
     licenseNotices: family === 'd13' ? [...Object.keys(json(B + 'd13-stable-selection-base.json').licenseNotices).map(sourcePin), ...referencedNotices.values()] :
       [{ path: 'assets-source/world-v4/underground/C-长期施工状态.md', role: 'source-license-ledger; asset definitions retain exact per-asset source/recipe/CC0/MIT attribution' }, sourcePin('LICENSE')],
-    dynamic, rooms: chunks.flatMap(c => c.rooms ?? []), portals: chunks.flatMap(c => c.portals ?? []),
+    dynamic, rooms, portals, doors: doorRows, landings, stationStreaming,
     stationRooms: family === 'd13' ? Object.fromEntries(Object.entries(json(B + 'd10-stable-station-groups.json')).map(([id, group]) => [id, { ...group, instances: group.instances.filter(id => instanceIds.has(id)) }]).filter(([, group]) => group.instances.length)) : {},
     stationPortals: family === 'd13' && chunks.some(c => c.domainId.startsWith('candidate-weiyang')) ? json(B + 'd10-stable-station-portals.json') : [],
     entryReturnSources: family === 'd13' ? [sourcePin(B + 'r6-first-piece-admission.json'), sourcePin(B + 'r6-old-return-receipt.json'),
-      ...['interceptor', 'escort', 'expedition', 'transport-engineering'].map(id => sourcePin(B + 'd10-stable-station-' + id + '.json'))] : [],
+      ...['interceptor', 'escort', 'expedition', 'transport-engineering'].map(id => sourcePin(B + 'd10-stable-station-' + id + '.json'))] : undergroundEntryReturn,
     remaining: ['C exact S/provider acceptance for this explicit scope', 'D actual source lease, legal entry/return and authoritative dynamic state', 'same-host real traversal and retirement'],
   }, registry, sourceFiles, visualDependencies };
 }

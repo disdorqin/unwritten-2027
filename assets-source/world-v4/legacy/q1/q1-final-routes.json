@@ -4,10 +4,10 @@
   "mountAllowed": false,
   "scope": "Q1 source and route adapter closure at frozen C/D review baselines. Code-wired does not imply accepted production traversal.",
   "revisions": {
-    "q1": "c71d1549a3034087df9352ad4adb532ecdde3fa6",
-    "c": "30e312f2d0b49a6a96cca14ced9ba67545bcc7fb",
-    "d": "5f3b6ed5fe20eec006ae4f6e9e560e9742e121cd",
-    "directive": "212aba2d3c27d24d9bf78353dc3f85eb902804ca"
+    "q1": "73c5166248e28aa0e5f9107ebadc184b2f19be08",
+    "c": "549bbfb82448dbc7f89fdea31d7fcb05a4656a58",
+    "d": "549bbfb82448dbc7f89fdea31d7fcb05a4656a58",
+    "directive": "a75f6425e54cc35520a3f798bbde6d18b70cffe4"
   },
   "license": {
     "kind": "project-original",
@@ -53,50 +53,50 @@
     },
     "flightFactory": {
       "path": "tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts",
-      "blob": "2bc341d53def01d5371dd82806475e323178bb47",
-      "sha256LF": "f4f612c499ec7b48625e8b9e4339b0c58dcdb95d145d26d095a23404b6c91780",
-      "line": 428,
+      "blob": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9",
+      "sha256LF": "5c984e880e066b6bbb6643b24c14546b2340e0dd5bd7289e321522c2449209e7",
+      "line": 430,
       "needle": "(tx,fuelSeconds)=>createGoalBMountedFlightRuntime(aircraft,createGoalBInventoryFlightHost",
       "pinnedBlobs": {
-        "q1": "2bc341d53def01d5371dd82806475e323178bb47",
-        "c": "2bc341d53def01d5371dd82806475e323178bb47",
-        "d": "2bc341d53def01d5371dd82806475e323178bb47"
+        "q1": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9",
+        "c": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9",
+        "d": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9"
       },
       "pinnedLines": {
-        "q1": 428,
-        "c": 428,
-        "d": 428
+        "q1": 430,
+        "c": 430,
+        "d": 430
       },
       "sameSourceAtCD": true
     },
     "flightMountGuard": {
       "path": "tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts",
-      "blob": "2bc341d53def01d5371dd82806475e323178bb47",
-      "sha256LF": "f4f612c499ec7b48625e8b9e4339b0c58dcdb95d145d26d095a23404b6c91780",
-      "line": 427,
+      "blob": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9",
+      "sha256LF": "5c984e880e066b6bbb6643b24c14546b2340e0dd5bd7289e321522c2449209e7",
+      "line": 429,
       "needle": "const createFlightRuntime:MountedFlightFactory|undefined=inventory&&aircraft?.certificate.ok&&aircraft.assemblySupported?",
       "pinnedBlobs": {
-        "q1": "2bc341d53def01d5371dd82806475e323178bb47",
-        "c": "2bc341d53def01d5371dd82806475e323178bb47",
-        "d": "2bc341d53def01d5371dd82806475e323178bb47"
+        "q1": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9",
+        "c": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9",
+        "d": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9"
       },
       "pinnedLines": {
-        "q1": 427,
-        "c": 427,
-        "d": 427
+        "q1": 429,
+        "c": 429,
+        "d": 429
       },
       "sameSourceAtCD": true
     },
     "boot": {
       "path": "src/presence/start.ts",
-      "blob": "905512068521b731ff045d282b6a76501f6f75d0",
-      "sha256LF": "aa49c9b624a807e245c01868f4e5af89e5a76a0c3f74325f670d4e327dd7dd8c",
+      "blob": "c8311fe75a723a6284fb257c01c6d8581a1271b4",
+      "sha256LF": "7832643468f7819d84558697fb1562bf26e7d63baa483609a761c1d0c5037151",
       "line": 163,
       "needle": "const flightFactory=undergroundInventory&&cablePolicy?.createFlightRuntime;",
       "pinnedBlobs": {
-        "q1": "905512068521b731ff045d282b6a76501f6f75d0",
-        "c": "905512068521b731ff045d282b6a76501f6f75d0",
-        "d": "905512068521b731ff045d282b6a76501f6f75d0"
+        "q1": "c8311fe75a723a6284fb257c01c6d8581a1271b4",
+        "c": "c8311fe75a723a6284fb257c01c6d8581a1271b4",
+        "d": "c8311fe75a723a6284fb257c01c6d8581a1271b4"
       },
       "pinnedLines": {
         "q1": 163,
@@ -107,21 +107,21 @@
     },
     "server": {
       "path": "src/presence/server.ts",
-      "blob": "fab0f51ff423415f38bc320581bdd01905bf0908",
-      "sha256LF": "10dd980aaecad4c0a2b14298ee80a51ca207f746be7db66e67c36d428b591f42",
-      "line": 627,
+      "blob": "173d5f2037ee9da75e7ef3c3dfd4aec8dbae8c79",
+      "sha256LF": "7a94b4f7aba07dc77f70e83fd56bfd91940107ffc82696faeae0ffa5816dfb32",
+      "line": 649,
       "needle": "const mountedFlight=flightOptions&&flightLedger&&flightOptions.create({",
       "pinnedBlobs": {
-        "q1": "fab0f51ff423415f38bc320581bdd01905bf0908",
-        "c": "fab0f51ff423415f38bc320581bdd01905bf0908",
-        "d": "6ec53fb50f5f325a5dd3069551113302be1fb553"
+        "q1": "173d5f2037ee9da75e7ef3c3dfd4aec8dbae8c79",
+        "c": "173d5f2037ee9da75e7ef3c3dfd4aec8dbae8c79",
+        "d": "173d5f2037ee9da75e7ef3c3dfd4aec8dbae8c79"
       },
       "pinnedLines": {
-        "q1": 627,
-        "c": 627,
-        "d": 634
+        "q1": 649,
+        "c": 649,
+        "d": 649
       },
-      "sameSourceAtCD": false
+      "sameSourceAtCD": true
     },
     "flight": {
       "path": "tools/voxel-tavern/town-blockout/goal-b-mounted-flight-runtime.ts",
@@ -269,19 +269,19 @@
     },
     "skyWingLanding": {
       "path": "tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts",
-      "blob": "2bc341d53def01d5371dd82806475e323178bb47",
-      "sha256LF": "f4f612c499ec7b48625e8b9e4339b0c58dcdb95d145d26d095a23404b6c91780",
-      "line": 432,
+      "blob": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9",
+      "sha256LF": "5c984e880e066b6bbb6643b24c14546b2340e0dd5bd7289e321522c2449209e7",
+      "line": 434,
       "needle": "if(!f||f.kind==='water'||Math.abs(p.height-f.height)>.03)return;",
       "pinnedBlobs": {
-        "q1": "2bc341d53def01d5371dd82806475e323178bb47",
-        "c": "2bc341d53def01d5371dd82806475e323178bb47",
-        "d": "2bc341d53def01d5371dd82806475e323178bb47"
+        "q1": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9",
+        "c": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9",
+        "d": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9"
       },
       "pinnedLines": {
-        "q1": 432,
-        "c": 432,
-        "d": 432
+        "q1": 434,
+        "c": 434,
+        "d": 434
       },
       "sameSourceAtCD": true
     },
@@ -305,19 +305,19 @@
     },
     "assembly": {
       "path": "tools/voxel-tavern/town-blockout/town-d-r30-cloud-terrace.ts",
-      "blob": "7dd1188aa12c1159232b8e7c76fd0fe47c6c2595",
-      "sha256LF": "e079f06ae077861f28efb14162ef2b2123bcff6ac7e007edfcecc93f8628447d",
-      "line": 15,
+      "blob": "4e6bb73be8fc51d5852655fdc301a2045a99cc2f",
+      "sha256LF": "d3d9dc08842caa8df911aea1b5e6a10fe0a5f9a52cbd47c6d43ec8846ab1610b",
+      "line": 16,
       "needle": "terminal:cloudTerminal,assembly:{east:324,north:657,height:347}",
       "pinnedBlobs": {
-        "q1": "7dd1188aa12c1159232b8e7c76fd0fe47c6c2595",
-        "c": "7dd1188aa12c1159232b8e7c76fd0fe47c6c2595",
-        "d": "7dd1188aa12c1159232b8e7c76fd0fe47c6c2595"
+        "q1": "4e6bb73be8fc51d5852655fdc301a2045a99cc2f",
+        "c": "4e6bb73be8fc51d5852655fdc301a2045a99cc2f",
+        "d": "4e6bb73be8fc51d5852655fdc301a2045a99cc2f"
       },
       "pinnedLines": {
-        "q1": 15,
-        "c": 15,
-        "d": 15
+        "q1": 16,
+        "c": 16,
+        "d": 16
       },
       "sameSourceAtCD": true
     },
@@ -377,57 +377,57 @@
     },
     "frontCable": {
       "path": "tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts",
-      "blob": "2bc341d53def01d5371dd82806475e323178bb47",
-      "sha256LF": "f4f612c499ec7b48625e8b9e4339b0c58dcdb95d145d26d095a23404b6c91780",
-      "line": 150,
-      "needle": "if(f)lines[1]={domain:'town'",
+      "blob": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9",
+      "sha256LF": "5c984e880e066b6bbb6643b24c14546b2340e0dd5bd7289e321522c2449209e7",
+      "line": 152,
+      "needle": "if(f)lines[1]={nearDock:p=>nearCableStops(p,frontStops),domain:'town'",
       "pinnedBlobs": {
-        "q1": "2bc341d53def01d5371dd82806475e323178bb47",
-        "c": "2bc341d53def01d5371dd82806475e323178bb47",
-        "d": "2bc341d53def01d5371dd82806475e323178bb47"
+        "q1": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9",
+        "c": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9",
+        "d": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9"
       },
       "pinnedLines": {
-        "q1": 150,
-        "c": 150,
-        "d": 150
+        "q1": 152,
+        "c": 152,
+        "d": 152
       },
       "sameSourceAtCD": true
     },
     "upperCable": {
       "path": "tools/voxel-tavern/town-blockout/mounted-presence-cable-policy.ts",
-      "blob": "2bc341d53def01d5371dd82806475e323178bb47",
-      "sha256LF": "f4f612c499ec7b48625e8b9e4339b0c58dcdb95d145d26d095a23404b6c91780",
-      "line": 151,
-      "needle": "if(upper)lines[2]={domain:'summit'",
+      "blob": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9",
+      "sha256LF": "5c984e880e066b6bbb6643b24c14546b2340e0dd5bd7289e321522c2449209e7",
+      "line": 153,
+      "needle": "if(upper)lines[2]={nearDock:p=>nearCableStops(p,upperStops),domain:'summit'",
       "pinnedBlobs": {
-        "q1": "2bc341d53def01d5371dd82806475e323178bb47",
-        "c": "2bc341d53def01d5371dd82806475e323178bb47",
-        "d": "2bc341d53def01d5371dd82806475e323178bb47"
+        "q1": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9",
+        "c": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9",
+        "d": "9ad5536c55c6a1d4a8800f5b81c037fc229e87e9"
       },
       "pinnedLines": {
-        "q1": 151,
-        "c": 151,
-        "d": 151
+        "q1": 153,
+        "c": 153,
+        "d": 153
       },
       "sameSourceAtCD": true
     },
     "cableExit": {
       "path": "src/presence/mounted-cable-policy.ts",
-      "blob": "b9500668f59a483b75632a68c509ddaac2bff5a2",
-      "sha256LF": "ce9618e486e9ae3415491ed70bc8b152ba228725f54d86cb27a75c5333efcfd1",
-      "line": 87,
+      "blob": "dbd155b45398c7a6e8ed4c72364176ab2be9488c",
+      "sha256LF": "7e5d8f9215d33ae279936dcf445f245605a15d5ec15235086d13a3f07f7566c9",
+      "line": 97,
       "needle": "reject('not-at-clear-dock')",
       "pinnedBlobs": {
-        "q1": "b9500668f59a483b75632a68c509ddaac2bff5a2",
-        "c": "b9500668f59a483b75632a68c509ddaac2bff5a2",
-        "d": "714d86a8b1ad9dfa8008887fc529d3ec1fe58165"
+        "q1": "dbd155b45398c7a6e8ed4c72364176ab2be9488c",
+        "c": "dbd155b45398c7a6e8ed4c72364176ab2be9488c",
+        "d": "dbd155b45398c7a6e8ed4c72364176ab2be9488c"
       },
       "pinnedLines": {
-        "q1": 87,
-        "c": 87,
-        "d": 88
+        "q1": 97,
+        "c": 97,
+        "d": 97
       },
-      "sameSourceAtCD": false
+      "sameSourceAtCD": true
     },
     "practiceSurvey": {
       "path": "tools/voxel-tavern/town-blockout/town-d2-r30-summit-facilities.ts",

@@ -101,7 +101,13 @@ test('chunk collision URIs and frozen ledger remain unresolved (no authority mut
     const chunk = readJson(resolve(repoRoot, 'assets-source/world-v4/legacy', e.chunkId + '.chunk.json'));
     const asset = chunk.assets.find(a => a.assetId === e.assetId);
     assert.ok(asset, `${e.assetId}: chunk asset missing`);
-    assert.ok(String(asset.collision.uri).startsWith('unresolved://'));
+    const uri = String(asset.collision.uri);
+    const isQ1Sidecar = uri.startsWith('q1/collision/') || uri.startsWith('/vertical-slice/q1/collision/');
+    // The frozen ledger keeps the historical unresolved state. The live chunk
+    // may already point at the exact Q1-captured sidecar (D's 4.0 candidate
+    // does for the crater light chain); it must never claim support it lacks.
+    assert.ok(uri.startsWith('unresolved://') || isQ1Sidecar, e.assetId + ': unexpected collision authority');
+    if (isQ1Sidecar) assert.equal(asset.collision.supportRequired, false, e.assetId + ': captured sidecar must stay support-free');
     assert.equal(byId.get(e.assetId).collisionHasSidecar, false);
   }
 });

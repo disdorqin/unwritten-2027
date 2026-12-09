@@ -33,6 +33,14 @@ const files = {
   collisionDisposition: 'assets-source/world-v4/legacy/q1/collision/q1-collision-disposition.json',
   craterCollision: 'assets-source/world-v4/legacy/q1/collision/uw.crater.meteor-crater.floor-worklight.01.collision.json',
   forgeCollision: 'assets-source/world-v4/legacy/q1/collision/uw.underground.underground-crystal.warrior-forge-dressing.01.collision.json',
+  craterPackage: 'assets-source/world-v4/legacy/q1/crater/q1-crater-package.json',
+  craterEnvelope: 'public/models/world-v4/legacy/q1/crater/q1-crater.envelope.json',
+  craterRegistry: 'public/models/world-v4/legacy/q1/crater/q1-crater.registry.json',
+  rearArtPackage: 'assets-source/world-v4/legacy/q1/rear-art/package.json',
+  rearArtNearEnvelope: 'public/models/world-v4/legacy/q1/rear-art/south.envelope.json',
+  rearArtFarEnvelope: 'public/models/world-v4/legacy/q1/rear-art/south.far.envelope.json',
+  worldResourcesIndex: 'assets-source/world-v4/legacy/q1/world-resources/index.json',
+  forestHouseSlope: 'assets-source/world-v4/legacy/q1/q1-forest-house-slope.json',
 };
 function digest(path) {
   const bytes = readFileSync(resolve(root, path));
@@ -50,7 +58,11 @@ const north = JSON.parse(readFileSync(resolve(root, files.northRidgeSourceClosur
 const northSidecar = Buffer.from(execFileSync('git', ['show', `${north.consumerRevision}:${north.sidecarPath}`], { cwd: root, windowsHide: true }).toString('utf8').replaceAll('\r\n', '\n'));
 assert.equal(createHash('sha256').update(northSidecar).digest('hex'), north.sidecarSha256);
 const inventory = new Map();
+const externallyOwned = new Set([north.sidecarPath]);
 function register(path, licenseId, referencedBy, expectedSha) {
+  // C-owned sources stay outside the Q1 inventory; they are pinned in
+  // externallyOwnedResources instead of being claimed twice.
+  if (externallyOwned.has(path)) return;
   const record = digest(path);
   if (expectedSha) assert.equal(record.sha256, expectedSha, path + ' content changed');
   const entry = inventory.get(path) ?? { ...record, licenseIds: [], referencedBy: [] };
@@ -89,9 +101,10 @@ const candidate = {
   },
   components: Object.fromEntries(Object.entries(files).map(([key, path]) => [key, digest(path)])),
   visualAssets: Object.fromEntries(Object.entries({ ...geometry.assets, ...underground.assets, ...caveVaultTiger.assets }).map(([key, value]) => [key, digest(value.file)])),
-  pending: ['C actual resource, collision and streaming integration', 'D native wing handle and existing GoalB owner integration',
-    'C/D south-road joints and real practice-glide touchdown/return', 'D authoritative activity, cable and portal integration',
-    'C/D six-domain traversal and return acceptance'],
+  pending: ['C compile the explicit q1-crater scope (V/S/obstacles/dynamics) and stream it', 'D mount q1-crater at the ordinary v4-slice entry and certify crater entry/return plus the six activities',
+    'Q2 measure the actual 473,066-triangle crater package, not the two legacy GLBs', 'C actual resource, collision and streaming integration',
+    'D native wing handle and existing GoalB owner integration', 'C/D south-road joints and real practice-glide touchdown/return',
+    'D authoritative activity, cable and portal integration', 'C/D six-domain traversal and return acceptance'],
 };
 const output = 'assets-source/world-v4/legacy/q1/q1-candidate-package.json';
 const expected = JSON.stringify(candidate, null, 2) + '\n';

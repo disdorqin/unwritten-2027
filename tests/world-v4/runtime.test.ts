@@ -1366,6 +1366,49 @@ function makeDeps(opts: {
   return { loader, planner, support, containers, resources };
 }
 
+test('C crater compiler mounts all fifty pinned V/S tiles with original world ground and oriented boxes',async()=>{
+  const {loadCraterIntake}=await import('../../src/client/engine/world/crater-intake');
+  const {mountWestCraterRoad}=await import('../../tools/voxel-tavern/town-blockout/town-za22-crater-road');
+  const bytes=async(uri:string)=>Uint8Array.from(readFileSync(resolve('public'+uri.split('?')[0]))).buffer;
+  const selected=await loadCraterIntake({fetchBytes:bytes});
+  const d=makeDeps({fetchSidecarBytes:bytes,yieldFrame:async()=>{}});
+  d.loader.indexVerifiedSelection(selected);
+  assert.equal(d.loader.report().structural.chunks,50);
+  for(const c of selected.registry.chunks){
+    const report=await d.loader.mountChunk(c.chunkId,{lod:2,requireReady:true});
+    assert.equal(report.state,'mounted',JSON.stringify(report));
+  }
+  const tiers=selected.registry.chunks.map(c=>d.loader.getSlot(c.chunkId)!.mounted!);
+  const surfaces=tiers.flatMap(t=>t.supportSurfaces);
+  const boxes=tiers.flatMap(t=>t.colliders);
+  assert.equal(boxes.filter(b=>b.walkable).length,1882);
+  assert.equal(boxes.filter(b=>!b.walkable).length,1821);
+  assert.equal(boxes.filter(b=>b.polygon).length,1708);
+  const grid=createTerrainGrid(),road=mountWestCraterRoad(worldBounds.depth,n=>grid.groundHeightAt(0,n));
+  let sampled=0,maxError=0,missing=0;
+  const compare=(east:number,north:number)=>{
+    const expected=road.heightAt(east,north);if(expected===undefined||!road.terrainReadyAt(east,north))return;
+    const found=surfaces.map(s=>s.sample(east,north)).filter(s=>s!==null);
+    if(!found.length){missing++;return;}
+    const actual=Math.max(...found.map(s=>s!.heightH));maxError=Math.max(maxError,Math.abs(actual-expected));sampled++;
+  };
+  for(let i=0;i<1500;i++){const angle=i*2.399963229728653,r=3+(i%37)*1.45;compare(-120+Math.sin(angle)*r,185+Math.cos(angle)*r);}
+  for(let e=0;e>=-71.53;e-=.125)compare(e,159);
+  for(let n=336;n<=544;n+=.5)compare(-12,n);
+  console.log('C_CRATER_CANONICAL '+JSON.stringify({sampled,missing,maxError,surfaces:surfaces.length,boxes:boxes.length}));
+  assert.equal(missing,0);assert.ok(maxError<.002,'ground mismatch '+maxError);
+  const first=selected.registry.chunks[0];
+  const root=d.loader.getSlot(first.chunkId)!.mounted!.roots[0];
+  const basis=root.children.find(x=>x.name.endsWith(':visual'))??root.children[0];
+  assert.ok(Math.abs(basis.getLocalEulerAngles().x+90)<1e-4,'ENH glTF basis correction');
+  const oldS=d.support.size;
+  assert.equal((await d.loader.mountChunk(first.chunkId,{lod:0})).state,'mounted');
+  assert.equal(d.support.size,oldS);
+  d.loader.exitDomain('crater');
+  assert.equal(d.support.size,0);
+  assert.equal(d.support.diagnostics.analyticSurfaces,0);
+  assert.equal(d.containers.acquireCount,d.containers.releaseCount);
+});
 test('Q1 fixed four-sector art uses exclusive near/far V tiers without changing S or traversal',async()=>{
   const {loadQ1RearArt}=await import('../../src/client/engine/world/rear-art-intake');
   const bytes=async(uri:string)=>{const b=readFileSync(resolve('public'+uri.split('?')[0]));return Uint8Array.from(b).buffer;};
