@@ -171,8 +171,14 @@ try {
   // Descend along the crater axis in stages. draws are the signal that the view is actually full;
   // a steady sample over an empty view proves nothing about the crater.
   report.descent = [];
-  for (const east of [-25, -45, -65]) {
-    try { await walkTo(east, 180, 0.8, 20); } catch (e) { report.descent.push({ east, reached: false, reason: String(e).slice(0, 120) }); continue; }
+  // Route around the -17..-19 block band: step aside, cross, step back to the axis.
+  report.detour = [];
+  for (const leg of [[-12, 169], [-12, 186], [-24, 186], [-30, 180]]) {
+    try { await walkTo(leg[0], leg[1], 1.2, 20); report.detour.push({ leg, ok: true }); }
+    catch (e) { report.detour.push({ leg, ok: false, reason: String(e).slice(0, 90) }); }
+  }
+  for (const east of [-40, -55, -70]) {
+    try { await walkTo(east, 180, 1.2, 20); } catch (e) { report.descent.push({ east, reached: false, reason: String(e).slice(0, 120) }); continue; }
     const at = await read();
     const s2 = await sample('descent-' + east, 6000, false);
     report.descent.push({ east, reached: true, pose: at.pose, domain: at.domain, draws: s2.sampler?.draws, max: s2.max, p95: s2.p95, over25: s2.over25, over100: s2.over100 });
