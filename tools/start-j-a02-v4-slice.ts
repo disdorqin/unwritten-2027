@@ -11,6 +11,7 @@ import { createCJoinedPinnedJson } from '../src/server/c-joined-pinned-json.mjs'
 import { createLegacyBudgetPreparation } from '../src/server/d-legacy-budget-preparation.mjs';
 import { loadFullDoorCatalogue } from '../src/server/c-full-door-catalogue.js';
 import { startPresence } from '../src/presence/start.js';
+import { staticCacheControl } from '../src/server/static-cache-policy.js';
 import { createGoalBMountedPolicy } from './voxel-tavern/town-blockout/goal-b-mounted-policy.js';
 
 /** J-A02 local entry: the ORIGINAL formal Node Presence service (same
@@ -138,7 +139,10 @@ const server = await startPresence((req, res) => {
     if (!file.startsWith(routeRoot + sep)) throw Error('outside static root');
     const info = await stat(file);
     if (!info.isFile()) throw Error('not a file');
-    res.writeHead(200, { 'content-type': media[extname(file)] ?? 'application/octet-stream', 'content-length': info.size });
+    // Shared cache policy: HTML never pins an old shell; only content-hashed
+    // build output is immutable. V/S mutable paths revalidate.
+    res.writeHead(200, { 'content-type': media[extname(file)] ?? 'application/octet-stream', 'content-length': info.size,
+      'cache-control':staticCacheControl(pathname) });
     if (req.method === 'HEAD') res.end();
     else createReadStream(file).on('error', () => res.destroy()).pipe(res);
   }).catch(() => { if (!res.headersSent) res.writeHead(404).end(); else res.destroy(); });

@@ -15,34 +15,36 @@ export async function verifyV4Package(base, dist, sha, source) {
   const url = new URL(base);
   assert.ok(url.protocol === 'http:' && ['127.0.0.1','[::1]'].includes(url.hostname)
     && !url.username && !url.password && url.pathname === '/' && !url.search && !url.hash, 'isolated loopback origin required');
-  const request = async (path, mime, size) => {
+  const request = async (path, mime, size, cache) => {
     const r = await fetch(new URL(path, url), {redirect:'error', signal:AbortSignal.timeout(10000)});
     assert.equal(r.status, 200, path); assert.match(r.headers.get('content-type') ?? '', mime, path);
+    if(cache)assert.match(r.headers.get('cache-control')??'',cache,path+' cache policy');
     const chunks = []; let n = 0;
     for await (const c of r.body) { n += c.length; assert.ok(n <= size, path+' exceeds expected length'); chunks.push(c); }
     return Buffer.concat(chunks);
   };
-  const exact = async (path, mime, expected) => {
-    const bytes = await request(path, mime, expected.length);
+  const exact = async (path, mime, expected, cache) => {
+    const bytes = await request(path, mime, expected.length, cache);
     assert.equal(sha256(bytes), sha256(expected), path+' differs from candidate build/source');
   };
   const health = Buffer.from('v4-slice ja02 '+sha);
-  await exact('/healthz', /^text\/plain\b/i, health);
+  await exact('/healthz', /^text\/plain\b/i, health,/^no-store$/);
   const html = await readFile(resolve(dist,'v4-slice.html'));
-  await exact('/', /^text\/html\b/i, html);
+  await exact('/', /^text\/html\b/i, html,/^no-store$/);
+  await exact('/v4-slice.html', /^text\/html\b/i, html,/^no-store$/);
   const modules = [...html.toString().matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(m=>m[1]);
   assert.ok(modules.length && modules.every(p=>/^\/assets\/[a-z\d_.-]+\.js$/i.test(p)), 'expected built JS, not a Vite source tree');
-  for (const p of new Set(modules)) await exact(p, /^(?:application|text)\/(?:javascript|ecmascript)\b/i, await readFile(resolve(dist,p.slice(1))));
+  for (const p of new Set(modules)) await exact(p, /^(?:application|text)\/(?:javascript|ecmascript)\b/i, await readFile(resolve(dist,p.slice(1))),/^public, max-age=31536000, immutable$/);
   const registry = 'assets-source/world-v4/legacy/legacy-world.registry.json';
-  await exact('/vertical-slice/legacy-world.registry.json', /^application\/json\b/i, source(registry));
+  await exact('/vertical-slice/legacy-world.registry.json', /^application\/json\b/i, source(registry),/^no-cache$/);
   const pins = JSON.parse(source('src/client/engine/world/original-upper-cabin-visual-pins.json')).cabins;
   assert.ok(pins.length > 0);
   for(const pin of pins){
     assert.match(pin.uri,/^\/models\/world-v4\/legacy\/original-upper-cabins-r1\/cabin-\d+\.glb$/);
-    const bytes=await request(pin.uri,/^model\/gltf-binary\b/i,pin.bytes);
+    const bytes=await request(pin.uri,/^model\/gltf-binary\b/i,pin.bytes,/^no-cache$/);
     assert.equal(bytes.length,pin.bytes,pin.uri); assert.equal(sha256(bytes),pin.sha256,pin.uri);
   }
-  return {sha,checks:3+new Set(modules).size+pins.length,scope:'isolated 4.0 entry, built modules, canonical registry and cabin asset bytes; not gameplay or deployment'};
+  return {sha,checks:4+new Set(modules).size+pins.length,scope:'isolated 4.0 entry, built modules, canonical registry, cabin bytes and cache policy; not gameplay or deployment'};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const root=fileURLToPath(new URL('../',import.meta.url));
