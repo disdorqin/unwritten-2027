@@ -27,7 +27,7 @@ export * from './rendering/face-culling';
 export * from './rendering/occlusion';
 export * from './simulation/visual-scheduler';
 export * from './simulation/update-budget';
-export * from './physics/collision-index';
+export * from '../../../../src/shared/world-v4/collision-index';
 export * from './metrics/frame-profiler';
 export * from './metrics/comparison';
 

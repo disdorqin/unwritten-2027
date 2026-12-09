@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CollisionSpatialIndex} from '../tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index';
+import {CollisionSpatialIndex} from '../src/shared/world-v4/collision-index';
 import {BudgetedScheduler, TimeBudget, distanceInterval} from '../tools/voxel-tavern/town-blockout/engine-perf/simulation/update-budget';
 
 test('collision index: local query returns overlapping colliders only, sorted', () => {

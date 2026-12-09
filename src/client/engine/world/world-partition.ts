@@ -1,7 +1,7 @@
 /** UW-WP spatial metadata: actual compiled chunk footprints + oriented 3D
  * room volumes. Portal records are only bounded local prefetch hints, never
  * authoritative transfers or exemptions from S. Reuses the shared grid index. */
-import {CollisionSpatialIndex} from '../../../../tools/voxel-tavern/town-blockout/engine-perf/physics/collision-index';
+import {CollisionSpatialIndex} from '../../../shared/world-v4/collision-index';
 import type {CompiledChunk} from './domain-loader';
 import type {Vec3} from '../../../shared/world-v4/schema';
 type Endpoint={chunkId:string;domainId:string;roomId?:string};
