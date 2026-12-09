@@ -1196,6 +1196,12 @@
       "bytes": 67679,
       "encoding": "utf8-lf"
     },
+    "tourRailRide": {
+      "path": "src/client/engine/world/tour-rail-ride.ts",
+      "sha256": "567c1a55be18fef18dbe584adb84d91b9a9b425233645c993f499bacb3ecbf85",
+      "bytes": 5286,
+      "encoding": "utf8-lf"
+    },
     "tourRailChunk": {
       "path": "assets-source/world-v4/legacy/q1/railway/town-rail.chunk.json",
       "sha256": "b32ab17b2e02e7cb64988e9816dec6abae095ea9829b454c7cd9f5b149aea9bb",
