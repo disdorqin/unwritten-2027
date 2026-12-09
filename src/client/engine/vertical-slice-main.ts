@@ -66,6 +66,7 @@ import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findRea
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
 import {createHostWarmupOwner} from './rendering/host-warmup-owner';
+import {currentMobileFacts} from './rendering/mobile-quality';
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
 import { enToRender } from '../../../src/shared/world-v4/coordinates';
 import { initialPerfPolicy } from '../../../tools/voxel-tavern/town-blockout/engine-perf/residency';
@@ -106,6 +107,7 @@ interface SliceState {
   domainWorksets: DomainTransitionWorksets;
   streaming: StreamingResources<unknown>;
   shaderWarmup: ShaderWarmupResult | null;
+  mobileQuality?: ReturnType<RenderPipeline['installMobileQuality']>;
   startupPrewarm?: {status:'waiting'|'preparing'|'ready'|'failed';steps:number;wallMs?:number;error?:string;result?:Awaited<ReturnType<RenderPipeline['warmCoveredFirstTurn']>>};
   transitionPrewarm?: {domain:string; status:'fenced'|'fallback'; steps?:number; wallMs:number};
   deviceRecovery: {phase:'ready'|'lost'|'rebuilding'|'failed';generation:number;expected:number;rebuilt:number;cancelledFresh:string[]};
@@ -896,7 +898,7 @@ async function main(): Promise<void> {
       world: { chunks: number; mounted: number; blocked: number; failed: number; sceneEntities: number; colliders: number; blockers: number;
         chunkStates: Array<{ chunkId: string; domainId: string; state: string; lod: number; sceneEntities: number; colliders: number; blockers: number }> };
       shaderWarmup: ShaderWarmupResult | null;
-      network: FormalPresenceClient['networkDiagnostics'] }; reset: () => void } }).__uw4Perf = {
+      network: FormalPresenceClient['networkDiagnostics']; mobileQuality?:unknown }; reset: () => void } }).__uw4Perf = {
       summary: () => {
         const world = loader.report();
         return { ...sampler.summarize(host.backend, render.software),
@@ -915,7 +917,8 @@ async function main(): Promise<void> {
               domainId: chunk.domainId, state: chunk.state,
               lod: chunk.runtime.lod, sceneEntities: chunk.runtime.sceneEntities,
               colliders: chunk.runtime.colliders, blockers: chunk.runtime.blockers })) },
-          shaderWarmup: state.shaderWarmup, network: presence.networkDiagnostics };
+          shaderWarmup: state.shaderWarmup, network: presence.networkDiagnostics,
+          mobileQuality:state.mobileQuality&&{decision:state.mobileQuality.decision,actual:state.mobileQuality.controller?.diagnostics()} };
       },
       reset: () => { sampler.reset(); streaming.resetDiagnostics(); containers.resetDiagnostics(); },
     };
@@ -1389,6 +1392,17 @@ async function main(): Promise<void> {
     };
     host.app.on('update', onUpdate);
     host.deferCleanup(() => host.app.off('update', onUpdate));
+    // Mobile device admission is independent of performance tiering: the
+    // existing PC-only content gate remains in place before resource fetch.
+    // Install C/Q2's one render-only controller AFTER the ordinary update.
+    if(!params.has('prepare')&&!browserAllowsNewSpaceResources()){
+      state.mobileQuality=render.installMobileQuality(sampler,{
+        facts:currentMobileFacts(host.device),
+        active:()=>pageVisible&&!coverActive&&!deviceWasLost&&!recoveringAuthority&&worldGroundReady&&!pendingTransferDomain&&!state.domainWorksets.pending&&!disposed,
+        // No frame-paired GPU completion evidence yet. Do not use async
+        // profiler readings or CPU-only time to falsely prove 60Hz headroom.
+      });
+    }
     host.app.start();
     const preparationId = closedPreparationId(params.get('prepare'));
     if (preparationId) {
