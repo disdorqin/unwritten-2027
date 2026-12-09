@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "sourceBaseline": "9d11f77875ae7ac18b505494cf78a3c2ceb9a5a0",
+  "scope": "Four detached decorative sectors compatible with existing candidate intake; exact original S stays separately owned by C. Scope compilation does not authorize entry.",
+  "sectors": [
+    {
+      "sector": "south",
+      "selectionId": "q1-rear-art-south",
+      "envelopeUri": "/models/world-v4/legacy/q1/rear-art/south.envelope.json",
+      "envelopeSha256": "9a9d3d4bcf9e3cd6fc88eaadbed1e1fb34af0798fbb7d944d7aa98ec4b7a6b09",
+      "counts": {
+        "chunks": 279,
+        "instances": 4023,
+        "assets": 7,
+        "resources": 28
+      }
+    },
+    {
+      "sector": "west",
+      "selectionId": "q1-rear-art-west",
+      "envelopeUri": "/models/world-v4/legacy/q1/rear-art/west.envelope.json",
+      "envelopeSha256": "7eb8f37639b3eec34e094f83f2fec00824ef46631a992f71370f120e6404bc76",
+      "counts": {
+        "chunks": 281,
+        "instances": 4525,
+        "assets": 9,
+        "resources": 36
+      }
+    },
+    {
+      "sector": "east",
+      "selectionId": "q1-rear-art-east",
+      "envelopeUri": "/models/world-v4/legacy/q1/rear-art/east.envelope.json",
+      "envelopeSha256": "16eb1a88130e43f050a13e2c590eaa73587ef443a21d6100ed9cb971b1c69faf",
+      "counts": {
+        "chunks": 299,
+        "instances": 4655,
+        "assets": 9,
+        "resources": 36
+      }
+    },
+    {
+      "sector": "central",
+      "selectionId": "q1-rear-art-central",
+      "envelopeUri": "/models/world-v4/legacy/q1/rear-art/central.envelope.json",
+      "envelopeSha256": "db4a9d07cd40290b607f0ba42b2087c8886de7af81fe65e3363d38f692611946",
+      "counts": {
+        "chunks": 213,
+        "instances": 3873,
+        "assets": 9,
+        "resources": 36
+      }
+    }
+  ],
+  "controls": {
+    "clusterMetres": 64,
+    "lod": [
+      0,
+      1,
+      2
+    ],
+    "rankThresholds": [
+      1,
+      0.35,
+      0.12
+    ],
+    "exclusive": "Exactly one decoration scope/LOD for any stable cluster; retire old scope before replacement. Canonical S is unchanged."
+  },
+  "licenses": {
+    "project-original": {
+      "id": "MIT",
+      "file": "LICENSE",
+      "sha256LF": "4347806d35c6ad16b24bc6dd141fc601a9f0b63cdcc7fdd4a21fccd0590dd9c5"
+    }
+  },
+  "inputs": [
+    {
+      "path": "assets-source/world-v4/legacy/q1/rear-art/placements.json",
+      "sha256": "42ec4cd3456371acd1ffb44b26d095d4e7ec074ab5434c8c6eef6db04d1f9fe4"
+    },
+    {
+      "path": "assets-source/world-v4/legacy/q1/rear-art/prototypes.json",
+      "sha256": "74c18bef7f67f179972c3556f14c8951bbb525ebe2bfe5cff86a92e9f2908d45"
+    }
+  ],
+  "bytes": 5094700,
+  "pending": [
+    "C resource budget and actual streaming intake",
+    "D original Host and all-route visual/play acceptance",
+    "Hardware performance at the final Host"
+  ]
+}

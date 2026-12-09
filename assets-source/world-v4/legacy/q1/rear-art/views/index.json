@@ -1,0 +1,511 @@
+{
+  "scope": "Detached actual four-sector Three source plus Q1 decorative placements. Visual review only, not D Host acceptance or performance certification.",
+  "placementSha256": "42ec4cd3456371acd1ffb44b26d095d4e7ec074ab5434c8c6eef6db04d1f9fe4",
+  "renderer": "ANGLE (AMD, AMD Radeon 780M Graphics (0x00001900) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "views": [
+    {
+      "file": "south-day.png",
+      "calls": 854,
+      "triangles": 812158,
+      "artBatches": 112,
+      "artInstances": 1922,
+      "sourcePlacements": 17076,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 742,
+        "triangles": 743232
+      },
+      "position": [
+        0,
+        1100,
+        -1800
+      ],
+      "target": [
+        0,
+        380,
+        750
+      ],
+      "sha256": "faf1c1ee4f39e8281d492be64b01227ee557c5efd284550f8553f555ef4a0d56"
+    },
+    {
+      "file": "north-day.png",
+      "calls": 854,
+      "triangles": 812158,
+      "artBatches": 112,
+      "artInstances": 1922,
+      "sourcePlacements": 17076,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 742,
+        "triangles": 743232
+      },
+      "position": [
+        0,
+        1250,
+        3000
+      ],
+      "target": [
+        0,
+        400,
+        850
+      ],
+      "sha256": "9a08c1ddace92f621d20ceaabb3ed76adc60ad866f2d48f2db6201e29b79369a"
+    },
+    {
+      "file": "west-day.png",
+      "calls": 854,
+      "triangles": 812158,
+      "artBatches": 112,
+      "artInstances": 1922,
+      "sourcePlacements": 17076,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 742,
+        "triangles": 743232
+      },
+      "position": [
+        -2300,
+        1100,
+        850
+      ],
+      "target": [
+        0,
+        400,
+        850
+      ],
+      "sha256": "582f1fa4e736cd4ee221273bcbd876892a4571b9016d380e8c66482ac7815029"
+    },
+    {
+      "file": "east-day.png",
+      "calls": 854,
+      "triangles": 812158,
+      "artBatches": 112,
+      "artInstances": 1922,
+      "sourcePlacements": 17076,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 742,
+        "triangles": 743232
+      },
+      "position": [
+        2300,
+        1100,
+        850
+      ],
+      "target": [
+        0,
+        400,
+        850
+      ],
+      "sha256": "23a9c3c407255b11d970ec0dfad9691bf90961289f5a9808b311b59b774113d2"
+    },
+    {
+      "file": "front-look-day.png",
+      "calls": 787,
+      "triangles": 703048,
+      "artBatches": 137,
+      "artInstances": 2082,
+      "sourcePlacements": 17076,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 670,
+        "triangles": 612260
+      },
+      "position": [
+        0,
+        470,
+        -350
+      ],
+      "target": [
+        0,
+        600,
+        850
+      ],
+      "sha256": "724ea46db2460ea48f3f93413ac669e4de00ae44962a7095baa7c4a0f09b7cfe"
+    },
+    {
+      "file": "summit-day.png",
+      "calls": 694,
+      "triangles": 645587,
+      "artBatches": 389,
+      "artInstances": 3885,
+      "sourcePlacements": 17076,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 559,
+        "triangles": 475371
+      },
+      "position": [
+        200,
+        900,
+        1180
+      ],
+      "target": [
+        62.5,
+        790,
+        975
+      ],
+      "sha256": "a076c27787e279158cf32b677a6392500cedf19b44f75e7375369c8a9d58f215"
+    },
+    {
+      "file": "summit-night.png",
+      "calls": 694,
+      "triangles": 645587,
+      "artBatches": 389,
+      "artInstances": 3885,
+      "sourcePlacements": 17076,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": true,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 559,
+        "triangles": 475371
+      },
+      "position": [
+        200,
+        900,
+        1180
+      ],
+      "target": [
+        62.5,
+        790,
+        975
+      ],
+      "sha256": "e700f6851fb9b09a9ef4bfff0a17f75ab5efb75108eca77d3703c5f88895b53c"
+    },
+    {
+      "file": "west-peak-day.png",
+      "calls": 307,
+      "triangles": 391708,
+      "artBatches": 347,
+      "artInstances": 3292,
+      "sourcePlacements": 17076,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 185,
+        "triangles": 266514
+      },
+      "position": [
+        -740,
+        660,
+        740
+      ],
+      "target": [
+        -550,
+        540,
+        900
+      ],
+      "sha256": "655187a4a1a11b0b42ab5e5cd86d467ed82859ee1b9eac34dae32cc35c9a4bae"
+    },
+    {
+      "file": "east-peak-day.png",
+      "calls": 323,
+      "triangles": 441978,
+      "artBatches": 346,
+      "artInstances": 3374,
+      "sourcePlacements": 17076,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 205,
+        "triangles": 312286
+      },
+      "position": [
+        790,
+        740,
+        940
+      ],
+      "target": [
+        590,
+        590,
+        1080
+      ],
+      "sha256": "f9294d6d1c0a9181b299087d365c40a0cda98bb69f63ba2be1295e8ad540dbf1"
+    },
+    {
+      "file": "valley-day.png",
+      "calls": 657,
+      "triangles": 533783,
+      "artBatches": 315,
+      "artInstances": 3057,
+      "sourcePlacements": 17076,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 501,
+        "triangles": 387961
+      },
+      "position": [
+        -600,
+        450,
+        250
+      ],
+      "target": [
+        -300,
+        420,
+        620
+      ],
+      "sha256": "5dd746d882cc5d5ac2d362c074f5c7b57b55def58d2e3efc99703f9ecc724c4c"
+    },
+    {
+      "file": "forest-day.png",
+      "calls": 208,
+      "triangles": 319483,
+      "artBatches": 264,
+      "artInstances": 2845,
+      "sourcePlacements": 17076,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": false,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 117,
+        "triangles": 239189
+      },
+      "position": [
+        -683.079018,
+        283.364713,
+        121.42913200000001
+      ],
+      "target": [
+        -708.079018,
+        272.364713,
+        151.429132
+      ],
+      "sha256": "ea814f9a0833f6dab75af7ebe0b9cededc67142b0f261a4716b78cd1c88ab03d"
+    },
+    {
+      "file": "forest-night.png",
+      "calls": 208,
+      "triangles": 319483,
+      "artBatches": 264,
+      "artInstances": 2845,
+      "sourcePlacements": 17076,
+      "source": [
+        "A",
+        "B",
+        "C2"
+      ],
+      "terrainStyle": {
+        "selector": "town-d2-r30-production/town-d2-r30-assembly/town-d2-r30-massif/{top-*,closed-perimeter}",
+        "surfaceMeshes": 73,
+        "surfaceVertices": 94779,
+        "recoloredVertices": 94779,
+        "removedPerimeterTriangles": 2000,
+        "positionChanges": 0,
+        "normalChanges": 0,
+        "topIndexChanges": 0,
+        "collisionChanges": 0,
+        "scope": "visual-only source delta; omitted wall is the exact outer domain perimeter, never a playable cliff"
+      },
+      "night": true,
+      "enabled": true,
+      "baselineWithoutArt": {
+        "calls": 117,
+        "triangles": 239189
+      },
+      "position": [
+        -683.079018,
+        283.364713,
+        121.42913200000001
+      ],
+      "target": [
+        -708.079018,
+        272.364713,
+        151.429132
+      ],
+      "sha256": "e793d848f369bc897c7a0e6fd0116576c61a1106b4d8c95b135c110b45f9adb2"
+    }
+  ]
+}
