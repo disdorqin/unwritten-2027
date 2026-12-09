@@ -1,0 +1,977 @@
+{
+  "schemaVersion": 1,
+  "scope": "Q1 rear massif visual prototype library. No terrain, S, permission or gameplay changes.",
+  "frame": "prototype-local Three XYZ; foot origin (0,0,0), X=east,Y=up,Z=-north; apply placement TRS once",
+  "sharedMaterial": {
+    "id": "q1-rear-art-shared-vertex-color",
+    "vertexColors": true,
+    "metallic": 0,
+    "roughness": 1,
+    "textures": 0
+  },
+  "lodPolicy": {
+    "near": {
+      "distance": 0,
+      "ratio": 1
+    },
+    "middle": {
+      "distance": 160,
+      "targetTriangleRatio": 0.55,
+      "maxRelativeError": 0.15
+    },
+    "far": {
+      "distance": 420,
+      "targetTriangleRatio": 0.22,
+      "maxRelativeError": 0.2
+    },
+    "note": "Actual achieved triangle counts reported per prototype; replacement is visual-only and never releases S."
+  },
+  "licenses": {
+    "project-original": {
+      "id": "MIT",
+      "file": "LICENSE",
+      "sha256LF": "4347806d35c6ad16b24bc6dd141fc601a9f0b63cdcc7fdd4a21fccd0590dd9c5"
+    }
+  },
+  "sourceDependencies": {
+    "meshoptimizer": {
+      "version": "0.22.0",
+      "license": "MIT",
+      "use": "offline simplifyWithAttributes color weights .2 and Prune; no GLB decoder extension required"
+    }
+  },
+  "sources": [
+    {
+      "path": "tools/voxel-tavern/town-blockout/front-ridge-vegetation.ts",
+      "sha256LF": "2ae932dcb85cc60e9b1805ee1a30c327e5c6b6a33a3dde8f229ac8514fad6a4d"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-d2-front-ridge-micro-relief.ts",
+      "sha256LF": "0c4b25c08bc926819d585205113303718dfd5f685f30574711d2954a54b00148"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-d2-main-summit-snow-ridges.ts",
+      "sha256LF": "d520e5704ea8a9b3c410b806775eec2cdfb01560709fc76dab6cf391b5a21376"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/main-summit-block.ts",
+      "sha256LF": "326babaa01ea0e54b8816c0bf77912db161f701c291316b7007c931b36b8736d"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/main-summit-trail.ts",
+      "sha256LF": "f04c88724bead1918c0c75bddb986352a911af3907994a7705425e0218d3d128"
+    },
+    {
+      "path": "tools/voxel-tavern/town-blockout/town-d2-r30-domain.ts",
+      "sha256LF": "dd70fbccd1db9dd7475a14b12933f6b98b7749c972e246f7342493766ecfdc31"
+    },
+    {
+      "path": "tools/asset-pipeline/export-legacy/q1/rear-art-geometry.ts",
+      "sha256LF": "c4101675154aacb3159b6a8216560124ac416ac80625f668df37787391c5a949"
+    }
+  ],
+  "assets": {
+    "pine": {
+      "source": "tools/voxel-tavern/town-blockout/front-ridge-vegetation.ts",
+      "sourceNode": "vegetation-pines",
+      "footprintRadius": 1.9000000172620783,
+      "groundOffset": -4.7683716530855236e-8,
+      "bounds": {
+        "min": [
+          -1.8523629903793335,
+          0,
+          -1.7118408679962158
+        ],
+        "max": [
+          1.8523629903793335,
+          8.5,
+          1.899999976158142
+        ]
+      },
+      "lods": [
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/pine-lod0.glb",
+          "sha256": "5b4fd8b6240c7fa6c4e9035aac589a87401e0c4cd7f8ad6f43144a8cf3e460cc",
+          "bytes": 8388,
+          "vertices": 180,
+          "triangles": 60,
+          "bounds": {
+            "min": [
+              -1.8523629903793335,
+              0,
+              -1.7118408679962158
+            ],
+            "max": [
+              1.8523629903793335,
+              8.5,
+              1.899999976158142
+            ]
+          },
+          "simplification": "unaltered native prototype plus ground-origin normalization"
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/pine-lod1.glb",
+          "sha256": "3bb535ee30392bc48dea8a1078a51346e5b74db8398e3142c30cc97b6486aa11",
+          "bytes": 2480,
+          "vertices": 25,
+          "triangles": 32,
+          "bounds": {
+            "min": [
+              -1.8523629903793335,
+              2.200000047683716,
+              -1.7118408679962158
+            ],
+            "max": [
+              1.8523629903793335,
+              8.5,
+              1.899999976158142
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.55,
+            "error": 0.05471730977296829
+          }
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/pine-lod2.glb",
+          "sha256": "8e7bc1ba3e0490082301d0de6195df9c99224740fd9c2992669a851aaef2d77f",
+          "bytes": 1784,
+          "vertices": 12,
+          "triangles": 12,
+          "bounds": {
+            "min": [
+              -0.8243790864944458,
+              2.200000047683716,
+              -1.7118408679962158
+            ],
+            "max": [
+              1.8523629903793335,
+              7.199999809265137,
+              1.899999976158142
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.22,
+            "error": 0.07410366088151932
+          }
+        }
+      ],
+      "collision": "none; visual-only original prototype, never inferred from GLB bounds"
+    },
+    "flagpine": {
+      "source": "tools/voxel-tavern/town-blockout/front-ridge-vegetation.ts",
+      "sourceNode": "vegetation-flag-pines",
+      "footprintRadius": 2.370795613318545,
+      "groundOffset": 4.7683716530855236e-8,
+      "bounds": {
+        "min": [
+          -0.3490380644798279,
+          0,
+          -1.5
+        ],
+        "max": [
+          2.249037981033325,
+          6.949999809265137,
+          1.5
+        ]
+      },
+      "lods": [
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/flagpine-lod0.glb",
+          "sha256": "92aca83caa1164220ed1483875e2b69f2f799cba9bc34f012308f95dac3e2c70",
+          "bytes": 6460,
+          "vertices": 132,
+          "triangles": 44,
+          "bounds": {
+            "min": [
+              -0.3490380644798279,
+              0,
+              -1.5
+            ],
+            "max": [
+              2.249037981033325,
+              6.949999809265137,
+              1.5
+            ]
+          },
+          "simplification": "unaltered native prototype plus ground-origin normalization"
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/flagpine-lod1.glb",
+          "sha256": "87742da865ac63397d1a72d579de2e8542b358f7d72dede04811d960accb8bc2",
+          "bytes": 2104,
+          "vertices": 18,
+          "triangles": 24,
+          "bounds": {
+            "min": [
+              -0.3490380644798279,
+              0,
+              -1.5
+            ],
+            "max": [
+              2.249037981033325,
+              6.949999809265137,
+              1.5
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.55,
+            "error": 0.03532858192920685
+          }
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/flagpine-lod2.glb",
+          "sha256": "04a9398fa158eed7071b4f4f157b229c97e0bf62430bb309aa0934b0bf677675",
+          "bytes": 1564,
+          "vertices": 8,
+          "triangles": 8,
+          "bounds": {
+            "min": [
+              -0.3490380644798279,
+              3.1000001430511475,
+              -1.5
+            ],
+            "max": [
+              2.249037981033325,
+              6.949999809265137,
+              0.75
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.22,
+            "error": 0.09152979403734207
+          }
+        }
+      ],
+      "collision": "none; visual-only original prototype, never inferred from GLB bounds"
+    },
+    "shrub": {
+      "source": "tools/voxel-tavern/town-blockout/front-ridge-vegetation.ts",
+      "sourceNode": "vegetation-shrubs",
+      "footprintRadius": 1.6465672834409577,
+      "groundOffset": 0.185715913772583,
+      "bounds": {
+        "min": [
+          -1.2954555749893188,
+          0,
+          -0.935715913772583
+        ],
+        "max": [
+          1.4805206060409546,
+          1.871431827545166,
+          0.9805206656455994
+        ]
+      },
+      "lods": [
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/shrub-lod0.glb",
+          "sha256": "7f71067ef4b7c0fd16278c8f3080d5f37f6bf2f5d8a35cb62174238dd80d263f",
+          "bytes": 8404,
+          "vertices": 180,
+          "triangles": 60,
+          "bounds": {
+            "min": [
+              -1.2954555749893188,
+              0,
+              -0.935715913772583
+            ],
+            "max": [
+              1.4805206060409546,
+              1.871431827545166,
+              0.9805206656455994
+            ]
+          },
+          "simplification": "unaltered native prototype plus ground-origin normalization"
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/shrub-lod1.glb",
+          "sha256": "05245d18de8acf204f6648c8ca7fe4a57b94e59de826a1425385922b1dbbc92e",
+          "bytes": 2668,
+          "vertices": 27,
+          "triangles": 42,
+          "bounds": {
+            "min": [
+              -1.06801176071167,
+              0,
+              -0.935715913772583
+            ],
+            "max": [
+              1.4805206060409546,
+              1.871431827545166,
+              0.9805206656455994
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.55,
+            "error": 0.14711570739746094
+          }
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/shrub-lod2.glb",
+          "sha256": "09215fe60518bf72352d13b5d409019de6c2a9f1d1aaa5e226242097db4e8d63",
+          "bytes": 1992,
+          "vertices": 15,
+          "triangles": 22,
+          "bounds": {
+            "min": [
+              -1.06801176071167,
+              0,
+              -0.935715913772583
+            ],
+            "max": [
+              0.935715913772583,
+              1.871431827545166,
+              0.935715913772583
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.22,
+            "error": 0.16813218593597412
+          }
+        }
+      ],
+      "collision": "none; visual-only original prototype, never inferred from GLB bounds"
+    },
+    "rock": {
+      "source": "tools/voxel-tavern/town-blockout/front-ridge-vegetation.ts",
+      "sourceNode": "vegetation-rocks",
+      "footprintRadius": 1.9269748437572347,
+      "groundOffset": 0.5144240260124207,
+      "bounds": {
+        "min": [
+          -1.2144240140914917,
+          0,
+          -1.2144240140914917
+        ],
+        "max": [
+          1.7940465211868286,
+          2.4288480281829834,
+          1.2144240140914917
+        ]
+      },
+      "lods": [
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/rock-lod0.glb",
+          "sha256": "a2a9b3bc2a80faa1d0177a3e0a797b15eebaa8573c1cc7ebf5dcc6d640fc3dcc",
+          "bytes": 9844,
+          "vertices": 216,
+          "triangles": 72,
+          "bounds": {
+            "min": [
+              -1.2144240140914917,
+              0,
+              -1.2144240140914917
+            ],
+            "max": [
+              1.7940465211868286,
+              2.4288480281829834,
+              1.2144240140914917
+            ]
+          },
+          "simplification": "unaltered native prototype plus ground-origin normalization"
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/rock-lod1.glb",
+          "sha256": "d6ae8a80a53941dcf59e0f0d695d5810468733c337661a01a7b44ddbc8a749c3",
+          "bytes": 2480,
+          "vertices": 23,
+          "triangles": 38,
+          "bounds": {
+            "min": [
+              -1.2144240140914917,
+              0,
+              -1.2144240140914917
+            ],
+            "max": [
+              1.7940465211868286,
+              2.4288480281829834,
+              1.2144240140914917
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.55,
+            "error": 0.10254359245300293
+          }
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/rock-lod2.glb",
+          "sha256": "d048af40fe76aaafe8ad7012573b21e852682c811db45d2b9ccdd3cac25c0302",
+          "bytes": 1816,
+          "vertices": 12,
+          "triangles": 16,
+          "bounds": {
+            "min": [
+              -1.2144240140914917,
+              0,
+              -1.2144240140914917
+            ],
+            "max": [
+              1.3032987117767334,
+              2.4288480281829834,
+              1.2144240140914917
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.22,
+            "error": 0.1980447620153427
+          }
+        }
+      ],
+      "collision": "none; visual-only original prototype, never inferred from GLB bounds"
+    },
+    "snow": {
+      "source": "tools/voxel-tavern/town-blockout/front-ridge-vegetation.ts",
+      "sourceNode": "vegetation-snow-patches",
+      "footprintRadius": 4.600000069094153,
+      "groundOffset": 2.773895788799497e-16,
+      "bounds": {
+        "min": [
+          -4.3225860595703125,
+          0,
+          -4.530115604400635
+        ],
+        "max": [
+          4.599999904632568,
+          5.547791577598994e-16,
+          4.530115604400635
+        ]
+      },
+      "lods": [
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/snow-lod0.glb",
+          "sha256": "a53c0628538fa518a966e0d27a9c1c36dea22baf4d424addec4baab47472b76c",
+          "bytes": 1696,
+          "vertices": 11,
+          "triangles": 9,
+          "bounds": {
+            "min": [
+              -4.3225860595703125,
+              0,
+              -4.530115604400635
+            ],
+            "max": [
+              4.599999904632568,
+              5.547791577598994e-16,
+              4.530115604400635
+            ]
+          },
+          "simplification": "unaltered native prototype plus ground-origin normalization"
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/snow-lod1.glb",
+          "sha256": "ac33f02423458b3c3c4ee23297ff857eb3d04af0abf77bcd5b5e2672d4b278cf",
+          "bytes": 1448,
+          "vertices": 6,
+          "triangles": 4,
+          "bounds": {
+            "min": [
+              -4.3225860595703125,
+              0,
+              -4.530115604400635
+            ],
+            "max": [
+              3.5238044261932373,
+              5.547791577598994e-16,
+              4.530115604400635
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.55,
+            "error": 0.14934340119361877
+          }
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/snow-lod2.glb",
+          "sha256": "e9d516e4e88622be517fd0a82dce23d633ed328cb5237dc3a5b7afe95396e9ef",
+          "bytes": 1352,
+          "vertices": 4,
+          "triangles": 2,
+          "bounds": {
+            "min": [
+              -4.3225860595703125,
+              0,
+              -4.530115604400635
+            ],
+            "max": [
+              3.5238044261932373,
+              5.547791577598994e-16,
+              4.530115604400635
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.22,
+            "error": 0.14934343099594116
+          }
+        }
+      ],
+      "collision": "none; visual-only original prototype, never inferred from GLB bounds"
+    },
+    "gully": {
+      "source": "tools/voxel-tavern/town-blockout/town-d2-front-ridge-micro-relief.ts",
+      "sourceNode": "town-d2-micro-relief-gully",
+      "footprintRadius": 2.298372233503877,
+      "groundOffset": 0.1692316085100174,
+      "bounds": {
+        "min": [
+          -2.1621949672698975,
+          0,
+          -1.0909266471862793
+        ],
+        "max": [
+          2.28194260597229,
+          0.5939382910728455,
+          1.1104024648666382
+        ]
+      },
+      "lods": [
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/gully-lod0.glb",
+          "sha256": "8041b523d26439056e44440acd1959c7d6453d84a311e78c3b296bc1820eef1a",
+          "bytes": 63140,
+          "vertices": 1548,
+          "triangles": 516,
+          "bounds": {
+            "min": [
+              -2.1621949672698975,
+              0,
+              -1.0909266471862793
+            ],
+            "max": [
+              2.28194260597229,
+              0.5939382910728455,
+              1.1104024648666382
+            ]
+          },
+          "simplification": "unaltered native prototype plus ground-origin normalization"
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/gully-lod1.glb",
+          "sha256": "3a19a44cb033afca12988c35fc309de6931d6d4b1b65b200b4859f3c4579f3f6",
+          "bytes": 22808,
+          "vertices": 540,
+          "triangles": 180,
+          "bounds": {
+            "min": [
+              -1.758073091506958,
+              0,
+              -0.7641546726226807
+            ],
+            "max": [
+              2.28194260597229,
+              0.3784632086753845,
+              0.6438911557197571
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.55,
+            "error": 0.10687641054391861
+          }
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/gully-lod2.glb",
+          "sha256": "d335cd195c969a22970fb0a079211a9a7f8e67e869149156117d0ad9db51efbf",
+          "bytes": 22808,
+          "vertices": 540,
+          "triangles": 180,
+          "bounds": {
+            "min": [
+              -1.758073091506958,
+              0,
+              -0.7641546726226807
+            ],
+            "max": [
+              2.28194260597229,
+              0.3784632086753845,
+              0.6438911557197571
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.55,
+            "error": 0.10687641054391861,
+            "farFallback": "middle silhouette retained because far pruning removed all authored components"
+          }
+        }
+      ],
+      "collision": "none; visual-only original prototype, never inferred from GLB bounds"
+    },
+    "scree": {
+      "source": "tools/voxel-tavern/town-blockout/town-d2-front-ridge-micro-relief.ts",
+      "sourceNode": "town-d2-micro-relief-scree",
+      "footprintRadius": 2.02587380678136,
+      "groundOffset": 0.29106560349464417,
+      "bounds": {
+        "min": [
+          -1.802922248840332,
+          0,
+          -1.89641535282135
+        ],
+        "max": [
+          1.7464853525161743,
+          1.2218164205551147,
+          1.363824725151062
+        ]
+      },
+      "lods": [
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/scree-lod0.glb",
+          "sha256": "ddccd1212e87a2fedc0cda606e4cecd291e4f727930d7770ffe54894ab3e1595",
+          "bytes": 54496,
+          "vertices": 1332,
+          "triangles": 444,
+          "bounds": {
+            "min": [
+              -1.802922248840332,
+              0,
+              -1.89641535282135
+            ],
+            "max": [
+              1.7464853525161743,
+              1.2218164205551147,
+              1.363824725151062
+            ]
+          },
+          "simplification": "unaltered native prototype plus ground-origin normalization"
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/scree-lod1.glb",
+          "sha256": "0aa8d97320b21ebd3323e79b07425c0cf6979c0f0fba3fd393dc4472c549da28",
+          "bytes": 27128,
+          "vertices": 648,
+          "triangles": 216,
+          "bounds": {
+            "min": [
+              -1.802922248840332,
+              0,
+              -1.89641535282135
+            ],
+            "max": [
+              1.6013509035110474,
+              1.2218164205551147,
+              1.363824725151062
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.55,
+            "error": 0.14343103766441345
+          }
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/scree-lod2.glb",
+          "sha256": "24ce2f8acfd1ea65536c42fd2b1194de8e2eaad036d43f93cb790211e304dedd",
+          "bytes": 5544,
+          "vertices": 108,
+          "triangles": 36,
+          "bounds": {
+            "min": [
+              -0.956666111946106,
+              0.14031483232975006,
+              -0.7055208683013916
+            ],
+            "max": [
+              0.45666614174842834,
+              1.2218164205551147,
+              0.4655208885669708
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.22,
+            "error": 0.18621006608009338
+          }
+        }
+      ],
+      "collision": "none; visual-only original prototype, never inferred from GLB bounds"
+    },
+    "snow-ridge": {
+      "source": "tools/voxel-tavern/town-blockout/town-d2-front-ridge-micro-relief.ts",
+      "sourceNode": "town-d2-micro-relief-snow-ridge",
+      "footprintRadius": 2.1940179545243006,
+      "groundOffset": 0.16750746965408325,
+      "bounds": {
+        "min": [
+          -2.115837812423706,
+          0,
+          -0.7275779843330383
+        ],
+        "max": [
+          2.183454751968384,
+          0.6950149536132812,
+          0.7725902795791626
+        ]
+      },
+      "lods": [
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/snow-ridge-lod0.glb",
+          "sha256": "219e97f32dfd86df8d5e389f12f6823dd409d3b41ce2ba46581f2174b326e042",
+          "bytes": 40584,
+          "vertices": 984,
+          "triangles": 328,
+          "bounds": {
+            "min": [
+              -2.115837812423706,
+              0,
+              -0.7275779843330383
+            ],
+            "max": [
+              2.183454751968384,
+              0.6950149536132812,
+              0.7725902795791626
+            ]
+          },
+          "simplification": "unaltered native prototype plus ground-origin normalization"
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/snow-ridge-lod1.glb",
+          "sha256": "1b6ce21412ec73b4b8005c7997ca7f4f23fab1584a74c6fd61bdfdd4111aa87e",
+          "bytes": 22836,
+          "vertices": 540,
+          "triangles": 180,
+          "bounds": {
+            "min": [
+              -2.115837812423706,
+              0.01813538372516632,
+              -0.7065412402153015
+            ],
+            "max": [
+              2.183454751968384,
+              0.6886811256408691,
+              0.606689989566803
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.55,
+            "error": 0.08268789201974869
+          }
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/snow-ridge-lod2.glb",
+          "sha256": "fd8e72f739e492aa7e43a60de902df6b690478be1e8524a413abc936f1eec37a",
+          "bytes": 22836,
+          "vertices": 540,
+          "triangles": 180,
+          "bounds": {
+            "min": [
+              -2.115837812423706,
+              0.01813538372516632,
+              -0.7065412402153015
+            ],
+            "max": [
+              2.183454751968384,
+              0.6886811256408691,
+              0.606689989566803
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.22,
+            "error": 0.08268789201974869
+          }
+        }
+      ],
+      "collision": "none; visual-only original prototype, never inferred from GLB bounds"
+    },
+    "gravel": {
+      "source": "tools/voxel-tavern/town-blockout/town-d2-front-ridge-micro-relief.ts",
+      "sourceNode": "town-d2-micro-relief-gravel",
+      "footprintRadius": 1.6200106061271713,
+      "groundOffset": 0.13213960826396942,
+      "bounds": {
+        "min": [
+          -1.4451382160186768,
+          0,
+          -1.0900695323944092
+        ],
+        "max": [
+          1.575760006904602,
+          0.48780232667922974,
+          1.4758038520812988
+        ]
+      },
+      "lods": [
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/gravel-lod0.glb",
+          "sha256": "0745fdae864189c80ca7990b915c17b6f651736b0365319b0b6179c4540cabb9",
+          "bytes": 58824,
+          "vertices": 1440,
+          "triangles": 480,
+          "bounds": {
+            "min": [
+              -1.4451382160186768,
+              0,
+              -1.0900695323944092
+            ],
+            "max": [
+              1.575760006904602,
+              0.48780232667922974,
+              1.4758038520812988
+            ]
+          },
+          "simplification": "unaltered native prototype plus ground-origin normalization"
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/gravel-lod1.glb",
+          "sha256": "c0490a6b80de6d7c015ee84cc94f0982eb9e7e920e9e8cd8eb62620c54f134dd",
+          "bytes": 31452,
+          "vertices": 756,
+          "triangles": 252,
+          "bounds": {
+            "min": [
+              -0.9816351532936096,
+              0,
+              -0.3792133927345276
+            ],
+            "max": [
+              1.575760006904602,
+              0.48780232667922974,
+              1.4758038520812988
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.55,
+            "error": 0.08094529807567596
+          }
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/gravel-lod2.glb",
+          "sha256": "b914107f3d2a7fd34d22bb6917caa9adf1592a1872845a462f2d741d6b204c4e",
+          "bytes": 31452,
+          "vertices": 756,
+          "triangles": 252,
+          "bounds": {
+            "min": [
+              -0.9816351532936096,
+              0,
+              -0.3792133927345276
+            ],
+            "max": [
+              1.575760006904602,
+              0.48780232667922974,
+              1.4758038520812988
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.55,
+            "error": 0.08094529807567596,
+            "farFallback": "middle silhouette retained because far pruning removed all authored components"
+          }
+        }
+      ],
+      "collision": "none; visual-only original prototype, never inferred from GLB bounds"
+    },
+    "ice-tower": {
+      "source": "tools/voxel-tavern/town-blockout/town-d2-main-summit-snow-ridges.ts",
+      "sourceNode": "ice-tower-3",
+      "footprintRadius": 4.5009695825529805,
+      "groundOffset": -0.0799873098731041,
+      "bounds": {
+        "min": [
+          -4.030255317687988,
+          0,
+          -2.8899824619293213
+        ],
+        "max": [
+          4.136721611022949,
+          17.20001220703125,
+          3.5223710536956787
+        ]
+      },
+      "lods": [
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/ice-tower-lod0.glb",
+          "sha256": "2abfe81d3b609bafdb04c30b62774284d1fb3912ea4e84d470d7ac493e304c80",
+          "bytes": 4324,
+          "vertices": 78,
+          "triangles": 26,
+          "bounds": {
+            "min": [
+              -4.030255317687988,
+              0,
+              -2.8899824619293213
+            ],
+            "max": [
+              4.136721611022949,
+              17.20001220703125,
+              3.5223710536956787
+            ]
+          },
+          "simplification": "unaltered native prototype plus ground-origin normalization"
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/ice-tower-lod1.glb",
+          "sha256": "c05b6084f4f460fbab549fb25c4c405e6ce58f4eeebe92d891d2b32f77bd21fe",
+          "bytes": 3148,
+          "vertices": 46,
+          "triangles": 24,
+          "bounds": {
+            "min": [
+              -4.030255317687988,
+              0,
+              -2.8899824619293213
+            ],
+            "max": [
+              4.136721611022949,
+              17.20001220703125,
+              3.5223710536956787
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.55,
+            "error": 0.09468735754489899
+          }
+        },
+        {
+          "file": "public/models/world-v4/legacy/q1/rear-art/ice-tower-lod2.glb",
+          "sha256": "36e7b643178993149577a191ea28f653fc8f87938bf97e834600030b154daeeb",
+          "bytes": 3148,
+          "vertices": 46,
+          "triangles": 24,
+          "bounds": {
+            "min": [
+              -4.030255317687988,
+              0,
+              -2.8899824619293213
+            ],
+            "max": [
+              4.136721611022949,
+              17.20001220703125,
+              3.5223710536956787
+            ]
+          },
+          "simplification": {
+            "simplification": "meshoptimizer-0.22 position+source-color attribute reduction; preserve authored color seams",
+            "ratio": 0.22,
+            "error": 0.09468735754489899
+          }
+        }
+      ],
+      "collision": "none; visual-only original prototype, never inferred from GLB bounds"
+    }
+  },
+  "totals": {
+    "kinds": 10,
+    "glbs": 30,
+    "bytes": 469008,
+    "trianglesByLod": [
+      2039,
+      992,
+      732
+    ]
+  }
+}
