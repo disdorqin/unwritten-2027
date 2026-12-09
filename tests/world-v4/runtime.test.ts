@@ -1366,6 +1366,38 @@ function makeDeps(opts: {
   return { loader, planner, support, containers, resources };
 }
 
+test('Q1 fixed four-sector art uses exclusive near/far V tiers without changing S or traversal',async()=>{
+  const {loadQ1RearArt}=await import('../../src/client/engine/world/rear-art-intake');
+  const bytes=async(uri:string)=>{const b=readFileSync(resolve('public'+uri.split('?')[0]));return Uint8Array.from(b).buffer;};
+  const selected=await loadQ1RearArt({fetchBytes:bytes});
+  assert.equal(selected.registry.chunks.length,1079);
+  const totals=[...selected.variants.values()].reduce((s,v)=>[s[0]+v.near.length,s[1]+v.far.length],[0,0]);
+  assert.deepEqual(totals,[32876,15903]);
+  const d=makeDeps({fetchSidecarBytes:bytes,yieldFrame:async()=>{}});
+  await d.loader.indexVerifiedVisualAlternatives(selected);
+  assert.equal(d.support.size,0);
+  assert.equal(d.loader.partitionDiagnostics.chunks,0);
+  const c=selected.registry.chunks.find(c=>{const v=selected.variants.get(c.chunkId)!;return v.near.length>v.far.length&&v.far.length>0;})!;
+  const raw=JSON.parse(readFileSync(resolve('public/models/world-v4/legacy/q1/rear-art/'+c.chunkId.split('/')[1].split(':')[0]+'.registry.json'),'utf8')) as CompiledRegistry;
+  const authored=raw.chunks.find(x=>x.chunkId===c.chunkId)!.instances[0];
+  const corrected=c.instances.find(i=>i.instanceId===authored.instanceId)!;
+  assert.deepEqual(corrected.transform.scale,[authored.transform.scale[0],authored.transform.scale[2],authored.transform.scale[1]]);
+  const v=selected.variants.get(c.chunkId)!;
+  const p=c.instances[0].transform.position;
+  await assert.rejects(d.loader.stageWorkset([c.chunkId]),/unavailable workset/);
+  assert.equal(d.loader.getChunkStatesAt(c.domainId,p[0],p[1],p[2]).length,0);
+  assert.equal((await d.loader.mountChunk(c.chunkId,{lod:0})).runtime.sceneEntities,v.near.length);
+  assert.equal((await d.loader.mountChunk(c.chunkId,{lod:2})).runtime.sceneEntities,v.far.length);
+  assert.equal(d.containers.acquireCount-d.containers.releaseCount,v.far.length);
+  assert.equal(d.support.size,0);
+  assert.equal(d.loader.hasTraversableChunkAt(c.domainId,p[0],p[1],p[2]),false);
+  assert.equal(d.support.bodyBlocked({east:p[0],north:p[1],radius:.1,standH:p[2],domainId:c.domainId}),false);
+  d.loader.exitDomain(c.domainId);
+  assert.equal(d.containers.acquireCount,d.containers.releaseCount);
+  const corrupt=makeDeps({fetchSidecarBytes:async uri=>{const b=await bytes(uri);new Uint8Array(b)[0]^=1;return b;}});
+  await assert.rejects(corrupt.loader.indexVerifiedVisualAlternatives(selected),/hash mismatch/);
+  assert.equal(corrupt.loader.report().structural.chunks,0);
+});
 test('real legacy town S reports stay exact through mount, same-source LOD swap and exit without scanning colliders per report', async () => {
   const base=resolve('assets-source/world-v4/legacy');
   const registry=JSON.parse(readFileSync(resolve(base,'runtime/c-legacy-budget-r1.registry.json'),'utf8')) as CompiledRegistry;

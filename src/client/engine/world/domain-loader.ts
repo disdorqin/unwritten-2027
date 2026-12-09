@@ -190,7 +190,9 @@ interface DynamicBlockerRecord {
  colliders:SupportCollider[];
  poses:Record<'open'|'closed',SupportCollider[]>;
 }
+type VisualVariants = {near:CompiledInstance[];far:CompiledInstance[]};
 interface ChunkSlot {
+  visualVariants?: VisualVariants;
   chunk: CompiledChunk & { assets: CompiledAsset[] };
   state: ChunkState;
   mounted?: StagedTier;
@@ -288,11 +290,40 @@ export class DomainLoader {
   /** Admit caller-verified resource metadata with the registry in one synchronous
    * operation. The actual V/S loaders still verify bytes; indexing grants no
    * mount, traversal or server authority. Keep existing legacy callers intact. */
-  indexVerifiedSelection(selection:{
+  indexVerifiedSelection(selection:{registry:CompiledRegistry;visualDependencies:ReadonlyMap<string,readonly VerifiedVisualPin[]>;sourceGridSurfaces?:ReadonlyMap<string,SupportSurfaceProvider>}):void {
+    this.indexVerifiedInternal(selection);
+  }
+  /** Verified decorative alternatives own V only. Their empty S is checked before
+   * admission; they must never create a traversal gate or certify a player foot. */
+  async indexVerifiedVisualAlternatives(selection:{registry:CompiledRegistry;visualDependencies:ReadonlyMap<string,readonly VerifiedVisualPin[]>;variants:ReadonlyMap<string,VisualVariants>},signal:AbortSignal=new AbortController().signal):Promise<void>{
+    const registry=structuredClone(selection.registry),variants=new Map([...selection.variants].map(([id,v])=>[id,structuredClone(v)]));
+    const assets=Object.values(registry.sharedAssets??{});
+    if(!assets.length||variants.size!==registry.chunks.length)throw Error('invalid decorative selection');
+    for(const c of registry.chunks){
+      const v=variants.get(c.chunkId),union=new Map(c.instances.map(i=>[i.instanceId,i]));
+      if(!v||c.assets||c.portals?.length||c.instances.some(i=>i.stateBinding)||union.size!==c.instances.length)throw Error('invalid decorative chunk '+c.chunkId);
+      const used=new Set<string>();
+      for(const rows of [v.near,v.far]){
+        const ids=new Set<string>();
+        for(const i of rows){if(ids.has(i.instanceId)||stableRecord(union.get(i.instanceId))!==stableRecord(i))throw Error('invalid decorative variant '+i.instanceId);ids.add(i.instanceId);used.add(i.instanceId);}
+      }
+      if(used.size!==union.size)throw Error('incomplete decorative alternatives '+c.chunkId);
+    }
+    for(const a of assets){
+      signal.throwIfAborted();
+      if(!['fixed-static','repeated-static'].includes(a.kind)||a.stateBinding||a.anchors?.length||a.collision.supportRequired!==false||!/^\/models\/[a-zA-Z0-9_./-]+$/.test(a.collision.uri)||a.collision.uri.split('/').some(p=>p==='.'||p==='..'))throw Error('invalid decorative asset '+a.assetId);
+      const s=parseCollisionSidecar(await this.fetchVerifiedSidecar(a.collision,this.defaultSidecarBaseUrl,signal),a.assetId);
+      if(s.floors.length||s.colliders.length||s.surfaces?.length||s.obstacles?.length)throw Error('decorative S not empty '+a.assetId);
+    }
+    signal.throwIfAborted();
+    this.indexVerifiedInternal({registry,visualDependencies:selection.visualDependencies},variants);
+  }
+  private tierChunk(slot:ChunkSlot,lod:number){return slot.visualVariants?{...slot.chunk,instances:lod>=2?slot.visualVariants.far:slot.visualVariants.near}:slot.chunk;}
+  private indexVerifiedInternal(selection:{
     registry:CompiledRegistry;
     visualDependencies:ReadonlyMap<string,readonly VerifiedVisualPin[]>;
     sourceGridSurfaces?:ReadonlyMap<string,SupportSurfaceProvider>;
-  }):void {
+  },variants?:ReadonlyMap<string,VisualVariants>):void {
     const {registry,visualDependencies,sourceGridSurfaces}=selection;
     const safePin=(p:VerifiedVisualPin)=>/^\/models\/[a-zA-Z0-9_./-]+$/.test(p.uri)&&!p.uri.split('/').some(s=>s==='.'||s==='..')&&/^[a-f0-9]{64}$/.test(p.sha256)&&Number.isSafeInteger(p.bytes)&&p.bytes>0;
     const signature=(pins:readonly VerifiedVisualPin[])=>stableRecord(pins.map(p=>[p.uri,p.sha256,p.bytes]).sort((a,b)=>String(a[0]).localeCompare(String(b[0]))));
@@ -340,7 +371,7 @@ export class DomainLoader {
     for(const id of sourceGridSurfaces?.keys()??[])if(!usedGrid.has(id))throw Error('unreferenced selection source grid '+id);
     // index() preflights every identity and bounds before changing the planner.
     // Publish validated overlays only after it succeeds.
-    this.index(registry);
+    this.indexInternal(registry,variants);
     for(const [uri,pins] of visual)this.admittedVisualPins.set(uri,pins);
     for(const [id,s] of grids)this.admittedSourceGrids.set(id,s);
   }
@@ -348,7 +379,8 @@ export class DomainLoader {
   private sourceGrid(id:string){return this.admittedSourceGrids.get(id)??this.deps.sourceGridSurfaces?.get(id)}
 
   /** Index a compiled registry. NO network, NO scene mutation. */
-  index(registry: CompiledRegistry): void {
+  index(registry: CompiledRegistry): void {this.indexInternal(registry);}
+  private indexInternal(registry:CompiledRegistry,variants?:ReadonlyMap<string,VisualVariants>):void {
     if (registry.schemaVersion !== 1) throw new Error(`unsupported registry schema ${registry.schemaVersion}`);
     const shared = new Map(Object.entries(registry.sharedAssets ?? {}));
     const footprint = (chunk: CompiledChunk) => chunkBoundsToFootprint(chunk.bounds);
@@ -403,7 +435,7 @@ export class DomainLoader {
       }
       const existing = this.slots.get(chunk.chunkId);
       if (existing) {
-        if (stableRecord(existing.chunk) !== stableRecord(chunk)) {
+        if (stableRecord(existing.chunk) !== stableRecord(chunk)||stableRecord(existing.visualVariants)!==stableRecord(variants?.get(chunk.chunkId))) {
           throw new Error(`conflicting indexed chunk id ${chunk.chunkId}`);
         }
         continue; // exact re-index is idempotent; changed contents are not.
@@ -439,9 +471,10 @@ export class DomainLoader {
         // resolved sidecar must not pin every inactive world chunk forever.
         coverageRequired: false,
       });
-      this.partition.registerChunk(chunk);
+      const visualVariants=variants?.get(chunk.chunkId);
+      if(!visualVariants)this.partition.registerChunk(chunk);
       this.slots.set(chunk.chunkId, {
-        chunk, state: 'indexed', generation: 0, blocked: [], lastLod: -1, retryAfterMs: 0,
+        chunk,visualVariants, state: 'indexed', generation: 0, blocked: [], lastLod: -1, retryAfterMs: 0,
       });
     }
     for (const [assetId, digest] of incomingDigests) this.indexedAssetDigests.set(assetId, digest);
@@ -575,7 +608,7 @@ export class DomainLoader {
       if(staged.supportSurfaces!==slot.mounted?.supportSurfaces)
         staged.walkableSurfaceCount=staged.supportSurfaces.filter(s=>!s.obstacleOnly).length;
       if(this.deps.enableStaticInstancing&&!slot.blocked.length)
-        staged.instancing=await stageStaticInstancing(this.deps.app,slot.chunk,staged.roots,controller.signal,()=>this.yieldFrame(),this.preferredReplacementMembers);
+        staged.instancing=await stageStaticInstancing(this.deps.app,this.tierChunk(slot,lod),staged.roots,controller.signal,()=>this.yieldFrame(),this.preferredReplacementMembers);
 
       if (controller.signal.aborted || generation !== slot.generation || resourceIdentity!==stableRecord(this.deps.resourceIdentity?.()??{})) {
         throw new LoadCancelledError(`mount ${chunkId} superseded`);
@@ -620,7 +653,7 @@ export class DomainLoader {
     if (!ids.length || ids.length !== chunkIds.length) throw new Error('invalid workset');
     const slots = ids.map(id => {
       const slot = this.slots.get(id);
-      if (!slot || this.preparingChunks.has(id) || slot.inFlight || (slot.mounted && slot.state !== 'mounted'))
+      if (!slot || slot.visualVariants || this.preparingChunks.has(id) || slot.inFlight || (slot.mounted && slot.state !== 'mounted'))
         throw new Error(`unavailable workset chunk: ${id}`);
       return slot;
     });
@@ -858,7 +891,7 @@ export class DomainLoader {
 
   /** Build everything off-scene. Any failure aborts the whole tier. */
   private async buildTier(slot: ChunkSlot, staged: StagedTier, signal: AbortSignal, generation: number): Promise<void> {
-    const { chunk } = slot;
+    const chunk=this.tierChunk(slot,staged.lod);
     const byAsset = new Map(chunk.assets.map((a) => [a.assetId, a]));
     const instances = chunk.instances.filter((i) => byAsset.has(i.assetId));
     const containerCache = new Map<string, Promise<LoadedContainer>>();
@@ -920,7 +953,7 @@ export class DomainLoader {
 
       // Collision S is independent of visual V. A same-manifest LOD swap
       // reuses the old per-placement colliders and never removes/reinserts S.
-      if (slot.mounted) {
+      if (slot.mounted||slot.visualVariants) {
         const semantic = createSemanticRoot(inst.instanceId);
         semantic.visual.addChild(visual);
         const dynamic=slot.dynamicBlockers?.get(inst.instanceId);
@@ -985,7 +1018,7 @@ export class DomainLoader {
 
   private worksetResources(slot:ChunkSlot,lod:number):WorksetResource[]{
     const assets=new Map(slot.chunk.assets.map(a=>[a.assetId,a])),resources:WorksetResource[]=[];
-    for(const id of new Set(slot.chunk.instances.map(i=>i.assetId))){
+    for(const id of new Set(this.tierChunk(slot,lod).instances.map(i=>i.assetId))){
       const a=assets.get(id);if(!a)continue;
       const v=this.pickLod(a,lod);
       if(v){const key={...v,uri:versionedResourceUrl(joinUrl(this.deps.assetBaseUrl,v.uri),v.contentHash)};
@@ -1364,7 +1397,7 @@ export class DomainLoader {
     const protectedIds = new Set([...(request.protectedChunkIds ?? []), ...this.preparingChunks.keys()]);
     for (const slot of this.slots.values()) {
       const at = feet.get(slot.chunk.domainId);
-      if (activeDomains.has(slot.chunk.domainId) && at
+      if (!slot.visualVariants && activeDomains.has(slot.chunk.domainId) && at
         && (!slot.chunk.frameId || slot.chunk.frameId === at.frameId)
         && (!slot.chunk.roomId || slot.chunk.roomId === at.roomId)
         && (!slot.chunk.layerId || slot.chunk.layerId === at.layerId)
@@ -1389,7 +1422,7 @@ export class DomainLoader {
     for(const id of new Set([...currentDesired,...protectedIds]))this.slots.get(id)?.mounted?.reservation?.setPredicted(false);
     const predictedOnly=(id:string)=>!currentDesired.has(id)&&!protectedIds.has(id);
     // One transition per pump; current coverage and local room hints precede predicted work.
-    const rankPlan=(a:ResidencyPlan,b:ResidencyPlan)=>Number(!protectedIds.has(a.chunkId))-Number(!protectedIds.has(b.chunkId)) || Number(predictedOnly(a.chunkId))-Number(predictedOnly(b.chunkId)) || (spatialPriority.get(a.chunkId)??4)-(spatialPriority.get(b.chunkId)??4) || tierRank[a.tier]-tierRank[b.tier] || a.distance-b.distance;
+    const rankPlan=(a:ResidencyPlan,b:ResidencyPlan)=>Number(!protectedIds.has(a.chunkId))-Number(!protectedIds.has(b.chunkId)) || Number(predictedOnly(a.chunkId))-Number(predictedOnly(b.chunkId)) || (spatialPriority.get(a.chunkId)??4)-(spatialPriority.get(b.chunkId)??4) || tierRank[a.tier]-tierRank[b.tier] || Number(!!this.slots.get(a.chunkId)?.visualVariants)-Number(!!this.slots.get(b.chunkId)?.visualVariants) || a.distance-b.distance;
     const candidates = [...desired.values()]
       .filter((p) => p.tier !== 'unloaded' && !this.preparingChunks.has(p.chunkId))
       .filter((p) => {
@@ -1435,7 +1468,7 @@ export class DomainLoader {
   private syncTraversalGates(activeDomains: ReadonlySet<string>): void {
     const previous=new Set(this.traversalGateIds);
     for (const slot of this.slots.values()) {
-      if (!activeDomains.has(slot.chunk.domainId) || (slot.mounted && slot.state !== 'blocked')) continue;
+      if (slot.visualVariants||!activeDomains.has(slot.chunk.domainId) || (slot.mounted && slot.state !== 'blocked')) continue;
       const id = `domain-loader:${slot.chunk.chunkId}`;
       previous.delete(id);
       // Indexed chunk bounds are immutable for a slot's lifetime. Existing
