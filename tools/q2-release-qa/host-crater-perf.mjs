@@ -15,6 +15,10 @@ const args = process.argv.slice(2);
 const arg = (n, d) => { const i = args.indexOf('--' + n); return i >= 0 && args[i + 1] ? args[i + 1] : d; };
 const port = Number(arg('port', '8403'));
 const steadyMs = Number(arg('steady-ms', '20000'));
+const targetEast = Number(arg('target-east', '8'));
+const targetNorth = Number(arg('target-north', '180'));
+const rangeEast = Number(arg('range-east', '260'));
+const rangeNorth = Number(arg('range-north', '255'));
 const out = resolve(arg('out', resolve('artifacts/q2-crater-perf', new Date().toISOString().replace(/:/g, '-'))));
 mkdirSync(out, { recursive: true });
 
@@ -108,8 +112,8 @@ try {
   };
 
   // A* over the host's support index, same shape as the west-walk spec.
-  const route = await page.evaluate(() => {
-    const s = window.__uw4Slice, origin = s.sim.pose, goal = { east: 8, north: 180 };
+  const route = await page.evaluate((TARGET_E, TARGET_N, RANGE_E, RANGE_N) => {
+    const s = window.__uw4Slice, origin = s.sim.pose, goal = { east: TARGET_E, north: TARGET_N };
     const dist = (a, b) => Math.hypot(a.east - b.east, a.north - b.north);
     const seg = (a, b) => {
       let h = a.height; const n = Math.max(1, Math.ceil(dist(a, b) / 0.35));
@@ -134,7 +138,7 @@ try {
       for (const d of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]) {
         const i = cur.i + d[0], j = cur.j + d[1], k = key(i, j);
         const east = origin.east + i * step, north = origin.north + j * step;
-        if (closed.has(k) || east < 4 || east > 260 || north < 110 || north > 255) continue;
+        if (closed.has(k) || east < 4 || east > RANGE_E || north < 110 || north > RANGE_N) continue;
         const g = cur.g + step * Math.hypot(d[0], d[1]);
         const known = nodes.get(k);
         if (g >= (known ? known.g : Infinity)) continue;
@@ -149,7 +153,7 @@ try {
     let i = 0;
     while (i < full.length - 1) { let j = Math.min(full.length - 1, i + 8); while (j > i + 1 && !seg(full[i], full[j])) j--; outp.push(full[j]); i = j; }
     return outp;
-  });
+  }, targetEast, targetNorth, rangeEast, rangeNorth);
   report.route = route;
   if (!route.length) throw new Error('no walkable route to the crater seam');
 
