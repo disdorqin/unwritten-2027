@@ -318,6 +318,13 @@ export class RenderPipeline {
   installMobileQuality(sampler:FrameSampler,options:{
     facts:MobileCapabilityFactsInput;active:()=>boolean;now?:()=>number;
     pairedWorkMs?:(frame:FrameSample)=>number|null;
+    /**
+     * Optional container registry, so the tier's cache budget can actually be applied. The tier is
+     * only known after device probing, which is later than registry construction, so the limit has
+     * to move at runtime. Omit it and the cache item stays `not-wired` rather than claiming to work.
+     */
+    cacheRegistry?:{setCacheLimits(l:{maxIdleContainers?:number;maxIdleBytes?:number}):void;
+      cacheLimits():{maxIdleContainers:number;maxIdleBytes:number}};
   }){
     if(this.mobileQualityCleanup)throw Error('mobile quality already installed');
     const app=this.app,device=app.graphicsDevice,baseRatio=device.maxPixelRatio;
@@ -361,7 +368,16 @@ export class RenderPipeline {
         resolution:first?.shadowResolution??0,
         ...(directional?{cascades:lights.find(light=>light.type==='directional')?.numCascades??0}:{})};
     };
-    let shadowWiring=createMobileBudgetApplier(controller.budget,{applyShadows,readShadows}).apply();
+    const cacheRegistry=options.cacheRegistry;
+    // One port set, reused by the retry, so a re-apply does not silently drop the cache item.
+    const budgetPorts={
+      applyShadows,readShadows,
+      ...(cacheRegistry?{
+        applyCache:(t:{lruEntries:number;maxBytes:number})=>cacheRegistry.setCacheLimits({maxIdleContainers:t.lruEntries,maxIdleBytes:t.maxBytes}),
+        readCache:()=>{const l=cacheRegistry.cacheLimits();return {lruEntries:l.maxIdleContainers,maxBytes:l.maxIdleBytes}}
+      }:{})
+    };
+    let shadowWiring=createMobileBudgetApplier(controller.budget,budgetPorts).apply();
     // The host installs this before its lights exist, so the first apply walks an empty list and
     // the readback legitimately mismatches. Retry once the scene has a light, and report the new
     // result — the report must reflect what is actually in the scene, not what was attempted.
@@ -369,7 +385,7 @@ export class RenderPipeline {
     const reapplyShadows=()=>{
       if(shadowReapplied||shadowLights().length===0)return;
       shadowReapplied=true;
-      shadowWiring=createMobileBudgetApplier(controller.budget,{applyShadows,readShadows}).apply();
+      shadowWiring=createMobileBudgetApplier(controller.budget,budgetPorts).apply();
     };
     let skipped=false,rendered=false,tickAt:number|null=null,disposed=false;
     const restore=()=>{if(skipped){app.autoRender=true;skipped=false;}};

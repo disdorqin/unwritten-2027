@@ -242,6 +242,9 @@ export class ContainerRegistry {
   private decodedDenied=0;
   private observedPostDecodePeakBytes=0;
   private readonly decodedLimits?:Readonly<DecodedContainerLimits>;
+  /** Idle-cache thresholds; adjustable after construction so a device tier can set them. */
+  private maxIdleContainers: number;
+  private maxIdleBytes: number;
   private texturePool?:VerifiedTexturePool;
   /** Set a reviewed immutable closure before the first asset load. Legacy
    * callers keep the isolated decode policy, no URI-only texture sharing. */
@@ -273,8 +276,8 @@ export class ContainerRegistry {
     this.observedPostDecodePeakBytes=this.decodedResidencyDiagnostics.gpuEstimatedBytes;
   }
 
-  constructor(private readonly app: Application, private readonly maxIdleContainers = 12,
-    private readonly maxIdleBytes = 64 * 1024 * 1024,
+  constructor(private readonly app: Application, maxIdleContainers = 12,
+    maxIdleBytes = 64 * 1024 * 1024,
     private readonly scheduleAssetLoad?: AssetLoadScheduler,
     private readonly maxConcurrentAssetLoads = 4,decodedLimits?:DecodedContainerLimits) {
     if (!Number.isSafeInteger(maxIdleContainers) || maxIdleContainers < 0) throw new RangeError('maxIdleContainers');
@@ -282,6 +285,32 @@ export class ContainerRegistry {
     if (!Number.isSafeInteger(maxConcurrentAssetLoads) || maxConcurrentAssetLoads < 1) throw new RangeError('maxConcurrentAssetLoads');
     if(decodedLimits&&Object.values(decodedLimits).some(n=>!Number.isSafeInteger(n)||n<0))throw RangeError('invalid decoded resource limits');
     this.decodedLimits=decodedLimits?Object.freeze({...decodedLimits}):undefined;
+    this.maxIdleContainers=maxIdleContainers;
+    this.maxIdleBytes=maxIdleBytes;
+  }
+
+  /**
+   * Apply a device-tier cache budget after construction.
+   *
+   * The tier is only known once the host has probed the device, which happens after this registry
+   * exists, so a construction-time limit can never reflect it. Only the eviction thresholds change:
+   * lowering them evicts on the next idle pass, raising them lets the cache grow. Nothing already
+   * leased is touched, so an in-flight load cannot be pulled out from under its caller.
+   */
+  setCacheLimits(limits: {maxIdleContainers?: number; maxIdleBytes?: number}): void {
+    if (limits.maxIdleContainers !== undefined) {
+      if (!Number.isSafeInteger(limits.maxIdleContainers) || limits.maxIdleContainers < 0) throw new RangeError('maxIdleContainers');
+      this.maxIdleContainers = limits.maxIdleContainers;
+    }
+    if (limits.maxIdleBytes !== undefined) {
+      if (!Number.isSafeInteger(limits.maxIdleBytes) || limits.maxIdleBytes < 0) throw new RangeError('maxIdleBytes');
+      this.maxIdleBytes = limits.maxIdleBytes;
+    }
+  }
+
+  /** Current idle cache thresholds, so a wiring report can read back what took effect. */
+  cacheLimits(): Readonly<{maxIdleContainers: number; maxIdleBytes: number}> {
+    return {maxIdleContainers: this.maxIdleContainers, maxIdleBytes: this.maxIdleBytes};
   }
 
   private releaseAssetLoadSlot(dispatch: PendingAssetDispatch): void {
