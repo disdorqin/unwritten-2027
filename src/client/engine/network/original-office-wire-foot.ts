@@ -26,10 +26,14 @@ export function originalOfficeWireFoot(p:Foot,support:SupportIndex):{original:bo
  for(const e of cells(p.east))for(const n of cells(p.north)){
   const w={east:e/100,north:n/100,height};
   if(Math.abs(w.east-p.east)>.01000001||Math.abs(w.north-p.north)>.01000001)continue;
-  const h=floor(support,w);
-  if(!h||h.canonicalId!==hit.canonicalId||blocked(w,h.topH))continue;
   candidates.push(w);
  }
+ // Rank the same four wire cells before querying S. Once the nearest legal
+ // cell is found, farther cells cannot change the original selected foot.
  candidates.sort((a,b)=>Math.hypot(a.east-p.east,a.north-p.north)-Math.hypot(b.east-p.east,b.north-p.north)||a.east-b.east||a.north-b.north);
- return {original:true,foot:candidates[0]};
+ for(const w of candidates){
+  const h=floor(support,w);
+  if(h&&h.canonicalId===hit.canonicalId&&!blocked(w,h.topH))return {original:true,foot:w};
+ }
+ return {original:true,foot:undefined};
 }
