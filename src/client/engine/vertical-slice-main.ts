@@ -42,7 +42,6 @@ import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridg
 import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
 import {createCableSceneVisual} from './world/occupied-upper-cabin';
 import {loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing} from './world/mounted-mountain-route';
-import type {SupportSurfaceProvider} from './physics/support';
 import {prepareQ1FormalActivityIntent} from '../world-v4/legacy/q1/activity-adapter';
 import {createZodiacDropVisual} from './interaction/zodiac-drop-visual';
 import {createZodiacOxSite} from './interaction/zodiac-ox-site';
@@ -254,7 +253,7 @@ async function main(): Promise<void> {
     const legacyFinal=!params.has('prepare')&&params.get('runtime')!=='office';
     const officeSelection=!params.has('prepare')?await loadOriginalTownOffice({signal:AbortSignal.timeout(20_000)}):undefined;
     const normalMountain=!params.has('prepare');
-    const mountainAbort=new AbortController(),mountainSurfaces=new Map<string,SupportSurfaceProvider>();
+    const mountainAbort=new AbortController();
     host.deferCleanup(()=>mountainAbort.abort());
     let ownsMountainStep:Awaited<ReturnType<typeof loadMountedMountainRoute>>['ownsFrontAt']|undefined;
     const activeVisualDependencies=new Map(officeSelection?.visualDependencies??[]);
@@ -305,7 +304,6 @@ async function main(): Promise<void> {
       planner: new ChunkStreamPlanner({ ...initialPerfPolicy, near: 128, middle: 320, far: 768, hysteresis: 48 }),
       support,
       containers,
-      sourceGridSurfaces:mountainSurfaces,
       visualDependencies:normalMountain||officeSelection?activeVisualDependencies:joinedIntake?.selection.visualDependencies??sharedSelection?.visualDependencies,
       worksetBudget:joinedIntake?.budget,
       // C's reviewed exact-tavern pin: preserves S and falls back to original V.
@@ -329,7 +327,7 @@ async function main(): Promise<void> {
     if(!browserAllowsNewSpaceResources())registry.chunks=registry.chunks.filter(c=>!newSpaceDomain(c.domainId));
     if(legacyFinal){const selected=selectOriginalMirrorTown(registry);registry=selected.registry;for(const [uri,pins] of selected.visualDependencies)activeVisualDependencies.set(uri,pins);}
     loader.index(registry);
-    if(officeSelection)loader.index(officeSelection.registry);
+    if(officeSelection)loader.indexVerifiedSelection(officeSelection);
 
     // The exact canonical 1m S grid is a reproducible CPU-derived artifact.
     // Hydrate it from bounded IndexedDB before the first town chunk can mount;
@@ -563,9 +561,10 @@ async function main(): Promise<void> {
     if(normalMountain)admittedDomains.add('summit');
     const tryMountainIntake=mountainIntakeGate(()=>loadMountedMountainRoute({signal:mountainAbort.signal}),m=>{
       if(mountainAbort.signal.aborted)return;
-      for(const [uri,pins] of m.pins)activeVisualDependencies.set(uri,pins);
-      for(const [id,surface] of m.surfaces)mountainSurfaces.set(id,surface);
-      loader.index(m.registry);ownsMountainStep=m.ownsFrontAt;
+      // C's atomic registry admission keeps a failed index from leaving
+      // partial pins/source-grid providers in the sole Host's next retry.
+      loader.indexVerifiedSelection({registry:m.registry,visualDependencies:m.pins,sourceGridSurfaces:m.surfaces});
+      ownsMountainStep=m.ownsFrontAt;
     },e=>{if(!mountainAbort.signal.aborted)say(state,'山体原始资源未就绪：'+String(e));});
     function warmMountain(domain:string,p:{east:number;north:number;height:number}){
       if(normalMountain&&!mountainAbort.signal.aborted&&mountainActivation(domain,p))void tryMountainIntake(performance.now());

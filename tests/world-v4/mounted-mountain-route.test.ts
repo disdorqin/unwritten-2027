@@ -101,7 +101,12 @@ test('mounted original ridge shared binary is budgeted once across domains and L
 });
 
 test('same loader indexes mountain and all 94 pinned underground chunks without scene or S admission',async()=>{
- const fetchBytes=async(uri:string)=>Uint8Array.from(await readFile('public'+uri.split('?')[0])).buffer;
+ // Read precisely the bytes the existing isolated Node entry serves. A
+ // checkout may convert JSON line endings; the canonical helper only
+ // restores bytes that match the original frozen SHA and length.
+ const {createCFullPinnedJson}=await import('../../src/server/c-p01-pinned-json.mjs');
+ const exact=createCFullPinnedJson('public/models');
+ const fetchBytes=async(uri:string)=>{const path=uri.split('?')[0]!;return Uint8Array.from(exact.get(path)??await readFile('public'+path)).buffer;};
  const m=await loadMountedMountainRoute({fetchBytes});
  const u=await loadCandidateRegistry(FULL_UNDERGROUND_PIN,{fetchBytes});
  const v=await loadCandidateVisualDependencies({uri:'/models/world-v4/underground/runtime/c-full-closed-r2.visual-dependencies.json',sha256:'6536e32784e7a709bcef0a043ade6064c88bdb477bf22b323831bf5b76d07a91'},u.envelope,{fetchBytes});
