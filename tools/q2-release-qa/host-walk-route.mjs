@@ -17,8 +17,9 @@ mkdirSync(out, { recursive: true });
 const routes = {
   // Ordinary spawn is (223,180). Targets are the original anchors from Q1's
   // public route/entry captures; they are destinations, not teleports.
-  'west-shaft': [{ id: 'crater-west-shaft', east: -120, north: 185, note: 'original west shaft / crater approach' }],
-  'mountain-gate': [{ id: 'front-ridge-registration', east: 0, north: -8, note: 'front-ridge trail registration gate (H347 route start)' }],
+  'west-shaft': [{ id: 'crater-west-shaft', east: -120, north: 185, note: 'original west shaft (underground local H-24; surface probe)' }],
+  'west-crater-lip': [{ id: 'crater-lip', east: -71.5335, north: 159, note: 'original crater rim trail start (H10.78)' }],
+  'mountain-gate': [{ id: 'front-ridge-registration', east: 300, north: 668, note: 'world = summit anchor [300,676,0] + hiking start (0,-8)' }],
 };
 const route = routes[routeName];
 if (!route) throw Error('unknown route ' + routeName);
