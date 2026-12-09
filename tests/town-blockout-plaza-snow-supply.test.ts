@@ -55,7 +55,9 @@ test('P23 ray target is mapped to the three authored coordinates and respects ne
   assert.equal(supply.aimed(from, to, grid.heightAt, wall), undefined);
 });
 
-test('authorized supply gathers award five while ambient weather servings and the ten-ball cap remain intact', () => {
+// ZB-15/19/27 published economy: gather +1, throw -1, wall -3, cap 50.
+// The ambient weather servings stay readable but no longer set the ammo grant.
+test('authorized supply gathers one, ambient weather doses stay readable and the cap is fifty', () => {
   const cover = createTownSnowCover(grid);
   cover.setIntensity(4);
   const supply = createPlazaSnowSupply(() => 0);
@@ -65,17 +67,20 @@ test('authorized supply gathers award five while ambient weather servings and th
     assert.equal(cover.depth().servings, ambient);
     const ordinary = createAmmo();
     assert.ok(supply.gather(ordinary, cover.depth().servings));
-    assert.equal(ordinary.getState().ammo, ambient);
+    assert.equal(ordinary.getState().ammo, 1);
     for (const site of plazaSnowSupplySites) {
       const { from, to } = gatherRay(site);
       const target = supply.aimed(from, to, grid.heightAt, sweep(from, to, 0, 'local'));
       assert.equal(target, site);
       const game = createAmmo();
       assert.ok(supply.gather(game, cover.depth().servings, target));
-      assert.equal(game.getState().ammo, 5);
+      assert.equal(game.getState().ammo, 1);
       assert.ok(game.gather(3));
+      assert.equal(game.getState().ammo, 2);
       assert.ok(supply.gather(game, cover.depth().servings, target));
-      assert.equal(game.getState().ammo, 10);
+      assert.equal(game.getState().ammo, 3);
+      while (game.getState().ammo < 50) assert.ok(supply.gather(game, cover.depth().servings, target));
+      assert.equal(game.getState().ammo, 50);
       assert.equal(supply.gather(game, cover.depth().servings, target), false);
     }
     if (index < 2) cover.update(22, true);
@@ -89,15 +94,17 @@ test('a successful dig shrinks only its local pile and restores height in sixty 
   const game = createAmmo();
   assert.equal(supply.heightScale(west), 1);
   assert.ok(supply.gather(game, 3, west));
+  assert.equal(game.getState().ammo, 1);
   assert.equal(supply.heightScale(west), .65);
   assert.equal(supply.heightScale(north), 1);
   now += 1000;
   assert.ok(supply.gather(game, 3, west));
+  assert.equal(game.getState().ammo, 2);
   assert.equal(supply.heightScale(west), .65);
   now += 30_000;
-  assert.equal(supply.gather(game, 3, west), false);
-  assert.ok(Math.abs(supply.heightScale(west) - .825) < 1e-9);
-  now = 1000 + plazaSnowSupplyRefillMs - 1;
+  assert.ok(supply.gather(game, 3, west), 'gather stays available below the cap');
+  assert.equal(supply.heightScale(west), .65);
+  now = 31_000 + plazaSnowSupplyRefillMs - 1;
   assert.ok(supply.heightScale(west) < 1);
   now++;
   assert.equal(supply.heightScale(west), 1);
