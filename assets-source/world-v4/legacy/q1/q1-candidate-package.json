@@ -1012,7 +1012,7 @@
   "components": {
     "currentLedger": {
       "path": "assets-source/world-v4/legacy/q1/q1-current-ledger.json",
-      "sha256": "2f1821845a7d15b65771a41566963a67ba2ffc093f321a91510447f0d247db6f",
+      "sha256": "102f5e688eeeeec084768e42f85caf45306f0e9cd13e97e8fed9a5230c37ec72",
       "bytes": 55771,
       "encoding": "utf8-lf"
     },
@@ -1030,7 +1030,7 @@
     },
     "finalRoutes": {
       "path": "assets-source/world-v4/legacy/q1/q1-final-routes.json",
-      "sha256": "95c652d67496cbc32c8f48c7b16bf7fc7c25fe23bd3e04cadb4749ae805071cf",
+      "sha256": "e2efab5c35fdc12550d75b695141f7410cec81115ee1ad04c32a9d94f1f6bea6",
       "bytes": 28826,
       "encoding": "utf8-lf"
     },
