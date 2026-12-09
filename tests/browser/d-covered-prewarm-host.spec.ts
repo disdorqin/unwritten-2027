@@ -1,6 +1,6 @@
 /** Same actual mounted Node + sole PC host, independent fresh contexts.
- * No synthetic pose, no hidden authority mutation. The explicit prewarm flag
- * is not the default until native A/B and ordinary-input regressions pass. */
+ * No synthetic pose, no hidden authority mutation. Compare explicit baseline,
+ * ordinary desktop startup and the opt-in touch-device covered path. */
 import {test,expect,type Page} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
@@ -16,18 +16,18 @@ const read=(p:Page)=>p.evaluate(()=>{
   renderReady:s.shaderWarmup?.q2?.realReady,stats:(window as any).__uw4Perf?.summary()};
 });
 test('DF4 covered native prewarm: real loading lock, native drain, old controls and unmodified spawn',async({browser})=>{
- test.setTimeout(210000);
+ test.setTimeout(300000);
  const dir=resolve(process.env.JA02_EVIDENCE_DIR!),evidence:any={rows:[],errors:[],http:[]};await mkdir(dir,{recursive:true});
  try{
-  for(const kind of ['baseline','covered']){
+  for(const kind of ['baseline','default-desktop','covered']){
    const ctx=await browser.newContext({viewport:{width:1920,height:1080},hasTouch:kind==='covered'});
    const p=await ctx.newPage(),started=Date.now();
    p.on('pageerror',e=>evidence.errors.push(kind+' '+String(e)));
    p.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))evidence.http.push(kind+' '+r.status()+' '+r.url())});
    const row:any={kind};evidence.rows.push(row);
    try{
-    await p.goto('/?name=DF4-'+kind+(kind==='covered'?'&prewarm=covered':''),{waitUntil:'domcontentloaded'});
-    if(kind==='covered'){
+    await p.goto('/?name=DF4-'+kind+(kind==='covered'?'&prewarm=covered':kind==='baseline'?'&prewarm=off':''),{waitUntil:'domcontentloaded'});
+    if(kind!=='baseline'){
      await expect(p.locator('#loading-cover')).toBeVisible();
      await expect.poll(async()=>{const x=await read(p);return !!(x?.startup?.status==='preparing'&&x.cover&&!x.active);},{timeout:40000}).toBe(true);
      row.cover=await read(p);
@@ -40,7 +40,7 @@ test('DF4 covered native prewarm: real loading lock, native drain, old controls 
     await expect.poll(async()=>{const x=await read(p);return !!(x?.ready&&x.status==='connected'&&x.pose.grounded&&x.renderReady&&!x.cover);},{timeout:60000}).toBe(true);
     row.readyMs=Date.now()-started;row.ready=await read(p);
     expect(row.ready.autoRender).toBe(true);expect(row.ready.domain).toBe('town');expect(row.ready.revision).toBe(0);
-    if(kind==='covered'){
+    if(kind!=='baseline'){
      expect(row.ready.startup.realReady).toBe(true);expect(row.ready.startup.drain).toBe('drained');
      expect(row.ready.startup.steps).toBeGreaterThan(0);expect(row.ready.active).toBe(false);
     }

@@ -229,9 +229,12 @@ async function main(): Promise<void> {
   let disposeHost: (() => void) | undefined;
   try {
     const params = new URLSearchParams(location.search);
-    // Explicit isolated A/B only until the full-host GPU/route gates pass.
+    // Q2 measured the real desktop entry with covered startup (893f5da24).
+    // Default only this startup path in the candidate; keep mobile and portal
+    // prewarm explicitly opt-in until their own route/device evidence passes.
+    // `prewarm=off` preserves the A/B baseline and emergency candidate fallback.
     const coveredPrewarmEnabled=!!loadingCover&&params.get('prewarm')==='covered'&&!params.has('prepare');
-    let coverActive=coveredPrewarmEnabled;
+    let coverActive=coveredPrewarmEnabled||!!loadingCover&&!params.has('prepare')&&params.get('prewarm')!=='off'&&browserAllowsNewSpaceResources();
     if(loadingCover)loadingCover.hidden=!coverActive;
     let coveredWarmAbort:AbortController|undefined;
     const host = await bootstrap({ canvas,preferred:params.get('backend')==='webgl2'?'webgl2':'auto' });
