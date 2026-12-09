@@ -73,6 +73,7 @@ export class InputBridge {
   private disposed = false;
   private touchJumpHeld = false;
   private jumpLatch = 0;
+  private keyboardJumpLatch = false;
 
   constructor(options: InputBridgeOptions) {
     this.canvas = options.canvas;
@@ -100,7 +101,10 @@ export class InputBridge {
     for (let i = 0; i < KEY_COUNT; i++) {
       this.state.keys[i] = Math.max(0, Math.min(1, this.state.keys[i] + (deltas[i] ?? 0)));
     }
-    this.state.jump = this.state.keys[KEY.SPACE] ?? 0;
+    // A complete trusted Space tap can occur between two source reads.
+    // Preserve that edge once; held/repeat behaviour stays with PlayCanvas.
+    this.state.jump = this.keyboardJumpLatch ? 1 : this.state.keys[KEY.SPACE] ?? 0;
+    this.keyboardJumpLatch = false;
     // Touch jump latch: stays observable for a few frames after a tap.
     if (this.jumpLatch > 0) {
       this.jumpLatch--;
@@ -118,6 +122,10 @@ export class InputBridge {
   setTouchJump(held: boolean): void {
     this.touchJumpHeld = held;
     if (held) this.jumpLatch = 4;
+  }
+
+  queueKeyboardJump(): void {
+    if(!this.disposed&&this.state.active&&!document.hidden)this.keyboardJumpLatch=true;
   }
 
   private showLeftStick = ([x, y, puckX, puckY]: number[]) => {
@@ -146,6 +154,7 @@ export class InputBridge {
     this.state.touchJump = false;
     this.touchJumpHeld = false;
     this.jumpLatch = 0;
+    this.keyboardJumpLatch = false;
   }
 
   /** Re-enable only through an explicit user gesture and with no visible panel. */

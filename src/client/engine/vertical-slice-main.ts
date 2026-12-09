@@ -411,7 +411,10 @@ async function main(): Promise<void> {
     host.deferCleanup(() => canvas.removeEventListener('pointerdown', resumeInput, true));
     const resumeFromKey = (e: KeyboardEvent) => {
       if (!coverActive && !e.repeat && !e.altKey && !e.ctrlKey && !e.metaKey && ['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyE'].includes(e.code)
-        && (e.target === canvas || e.target === document.body)) input.resumeFromUserGesture();
+        && (e.target === canvas || e.target === document.body)) {
+        input.resumeFromUserGesture();
+        if(e.isTrusted&&e.code==='Space')input.queueKeyboardJump();
+      }
     };
     window.addEventListener('keydown', resumeFromKey);
     host.deferCleanup(() => window.removeEventListener('keydown', resumeFromKey));
