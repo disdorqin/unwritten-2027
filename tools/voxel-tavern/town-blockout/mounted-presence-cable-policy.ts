@@ -131,7 +131,11 @@ export async function createMountedPresenceCablePolicy(context:Context){
   root.add(buildShankouNodeScenery(grid).group);
   const extra=buildExtensionStreets(grid,(e,n,r)=>rail.keepClear(e,n,r)||front.reserveRoad(e,n,r),districts.keepClear);
   root.add(extra.group);
-  const walkGroups=[rail.group,branch.group,hall,extra.group,pine.group];
+  // The 4.0 front-ridge terrain/station and its static cable facilities are
+  // real walk surfaces east of the old town rectangle. Include their groups so
+  // server guest motion and the repair anchors share the client's S.
+  const walkGroups=[front.model.group,front.facilities?.group,rail.group,branch.group,hall,extra.group,pine.group]
+    .filter((group): group is Group=>!!group);
   const frontPrepared=await front.preparePublicFrontCable(port(1),walkGroups,{yieldTask:async()=>{}});
   if(process.env.PRESENCE_BOOT_TRACE==='1')console.info('mounted front',Date.now()-started);
   const frontWalk=createA32FrontWalkAuthority(walkGroups,grid.heightAt);
@@ -207,7 +211,12 @@ export async function createMountedPresenceCablePolicy(context:Context){
    if(palacePlot&&Math.abs(p.east-iceE)<palacePlot.footprint[0]/2+.27&&Math.abs(p.north-iceN)<palacePlot.footprint[1]/2+.27)return false;
    const deck=finite(p)?bridgeFloors.find(b=>p.east>=b.min[0]!&&p.east<=b.max[0]!&&-p.north>=b.min[2]!&&-p.north<=b.max[2]!):undefined;
    const bridge=!!deck&&Math.abs(p.height-deck.max[1]!)<=tolerance;
-   if(!finite(p)||p.east<0||!(bridge||canEnter(p.east,p.north)||(p.east<1&&p.north>=1&&p.north<=worldBounds.depth-1&&!isWater(p.east,p.north))))return false;
+   // The 4.0 front-ridge extends east of the legacy 448 m town layout. A foot
+   // that the certified front facility/front walk actually supports is valid
+   // even where the old `canEnter` rectangle ends; water is still refused.
+   const frontSurface=p.east>=0?bindings.frontRepair?.surfaceAt(p.east,p.north)??frontWalk.supportAt(p.east,p.north):undefined;
+   const frontOwned=frontSurface!==undefined&&Number.isFinite(frontSurface)&&!isWater(p.east,p.north);
+   if(!finite(p)||p.east<0||!(bridge||canEnter(p.east,p.north)||frontOwned||(p.east<1&&p.north>=1&&p.north<=worldBounds.depth-1&&!isWater(p.east,p.north))))return false;
    if(bridge&&bridgeWalk.blocked(p.east,p.north,p.height))return false;
    const pineRegion=p.east>=395&&p.east<=440&&p.north>=150&&p.north<=325;
    if(pineRegion&&pineWalk.blocked(p.east,p.north,p.height))return false;
@@ -459,7 +468,9 @@ export async function createMountedPresenceCablePolicy(context:Context){
    return true;
   }
   return {...policy,frontReleaseReady:lines[1]?.certified()===true,authorizeMountedCableRepair,mountedGuestMotion,createFlightRuntime,createSkyWingRuntime,zodiacGeometry,supportsIceRite,supportsSummitWingClaim:(p:Foot)=>!disposed&&!!rear.group.getObjectByName('main-summit-wing-rack')&&rearSupport(p),worldTransferPolicies:[walkingTransfer,...(underground?[underground.transfer]:[]),...(underground?.transport?[underground.transport.transfer]:[]),...(underground?.crystal?[underground.crystal.transfer]:[])],undergroundRuntime:underground?.runtime,firstShaftPolicy:underground?.firstShaftPolicy,returnShaftPolicy:underground?.returnShaftPolicy,undergroundGameplayRuntime:underground?.gameplay?.runtime,undergroundForgeRuntime:underground?.forge,undergroundVaultRuntime:underground?.vault,undergroundCombatRuntime:underground?.guardian?.runtime,undergroundMineCombatRuntime:underground?.mineCombat?.runtime,undergroundCrystalRuntime:underground?.crystal?.runtime,undergroundPumpRuntime:underground?.pumpFerry?.runtime,dispose,
-   certification:{front:!!f,frontPrepared,frontReason:front.frontCablePrepareResult,rear:!!upper,rearFailure,seam},
+   certification:{front:!!f,frontPrepared,frontReason:front.frontCablePrepareResult,
+     frontTransportReady:front.transportReady,frontPhysical:f?.service.physical===true,
+     frontReleaseReady:lines[1]?.certified()===true,rear:!!upper,rearFailure,seam},
    lines,front,rear,westWalk,underground,sky,aircraft,starport:surveyMountedStarport(front)} satisfies MountedCablePolicy&Record<string,unknown>;
  }catch(e){dispose();throw e;}
 }

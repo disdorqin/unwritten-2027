@@ -12,7 +12,7 @@ const dir = 'tools/voxel-tavern/town-blockout/';
 // (near-motion rotation, guarded full-frame suppression) on top of Q1's fixed
 // package. Repin only after reviewing that the local source equals that trunk;
 // c/d stay at the frozen review baselines where every evidence needle exists.
-const refs = { q1: '0c2116029', c: '549bbfb82', d: '549bbfb82', directive: '31edd7d55' };
+const refs = { q1: '94914b486', c: '549bbfb82', d: '549bbfb82', directive: '31edd7d55' };
 const read = path => readFileSync(new URL('../../../../' + path, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', windowsHide: true }).trim();
 const hash = text => createHash('sha256').update(text).digest('hex');

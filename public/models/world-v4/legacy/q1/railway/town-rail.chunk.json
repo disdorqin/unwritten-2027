@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "chunkId": "town-rail",
+  "domainId": "town",
+  "bounds": {
+    "min": [
+      15.312064349651337,
+      18.213022768497467,
+      2.64000004529953
+    ],
+    "max": [
+      589.608310520649,
+      451.87524777650833,
+      68.58500091731548
+    ]
+  },
+  "assets": [
+    {
+      "schemaVersion": 1,
+      "assetId": "uw.town.town-rail.town-tour-railway.01",
+      "owner": "B/legacy-migration",
+      "revision": "d7230985df552529",
+      "kind": "repeated-static",
+      "source": {
+        "path": "tools/voxel-tavern/town-blockout/town-railway-capture.ts",
+        "licenseId": "MIT",
+        "sourceRevision": "1315a403395c51e4"
+      },
+      "visual": {
+        "lods": [
+          {
+            "level": 0,
+            "uri": "glb/uw.town.town-rail.town-tour-railway.01.glb"
+          }
+        ],
+        "materialFamily": "MeshBasicMaterial+MeshLambertMaterial",
+        "bounds": {
+          "min": [
+            -287.1481230854988,
+            -216.83111250400543,
+            -32.97250043600798
+          ],
+          "max": [
+            287.1481230854988,
+            216.83111250400543,
+            32.97250043600798
+          ]
+        }
+      },
+      "collision": {
+        "uri": "collision/uw.town.town-rail.town-tour-railway.01.collision.json",
+        "supportRequired": true
+      },
+      "anchors": [],
+      "dependencies": []
+    }
+  ],
+  "instances": [
+    {
+      "instanceId": "uw.town.town-rail.town-tour-railway.01.i01",
+      "assetId": "uw.town.town-rail.town-tour-railway.01",
+      "domainId": "town",
+      "chunkId": "town-rail",
+      "transform": {
+        "position": [
+          302.46018743515015,
+          235.0441352725029,
+          35.61250048130751
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

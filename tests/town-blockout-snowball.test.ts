@@ -102,8 +102,8 @@ test('snowball carries launch and landing metadata, builds a combo, and stops be
   const sparkMesh = scene.getObjectByName('Town snowball impacts');
   assert.ok(sparkMesh && !sparkMesh.visible);
   assert.equal(game.throwBall(origin, direction), false);
+  // Published ZB-15/19/27 economy: each gather is +1, cap 50.
   for (let i = 0; i < 10; i++) assert.ok(game.gather());
-  assert.equal(game.gather(), false);
   assert.equal(game.throwBall(origin, new Vector3()), false);
   assert.equal(game.getState().ammo, 10);
 
@@ -247,7 +247,8 @@ test('snow depths cap ammo and indoor impacts keep player and NPC scores unchang
     },
   });
   const step = () => { for (let i = 0; i < 16; i++) game.update(1 / 60); };
-  assert.ok(game.gather(3) && game.gather(4) && game.gather(5));
+  // ZB-15/19/27: gather is +1 regardless of the legacy weather servings.
+  for (let i = 0; i < 10; i++) assert.ok(game.gather(3));
   assert.equal(game.getState().ammo, 10);
   assert.ok(game.throwBall(from, direction, 'local', 0));
   step();

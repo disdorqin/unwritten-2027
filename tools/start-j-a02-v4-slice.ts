@@ -186,7 +186,9 @@ const server = await startPresence((req, res) => {
     else createReadStream(file).on('error', () => res.destroy()).pipe(res);
   }).catch(() => { if (!res.headersSent) res.writeHead(404).end(); else res.destroy(); });
 }, undefined, {
-  wakeFrontOnStart: process.env.PRESENCE_WAKE_FRONT_ON_START === 'on',
+  // The original front line ships dormant; the operator release wakes it to
+  // one-station so the real repair quest can run. Explicit `off` is a rollback.
+  wakeFrontOnStart: process.env.PRESENCE_WAKE_FRONT_ON_START !== 'off',
   // No grants or mounted policy in the explicit closed-resource diagnostic.
   // Normal local candidate always reuses the original mounted policy.
   ...(preparationOnly ? {} : {createCablePolicy: async (context: Parameters<typeof createGoalBMountedPolicy>[0]) => {

@@ -1012,7 +1012,7 @@
   "components": {
     "currentLedger": {
       "path": "assets-source/world-v4/legacy/q1/q1-current-ledger.json",
-      "sha256": "09cf5de03a0fa552c244b3da854e847f2028dec8f8f64b50c39c44521733e6eb",
+      "sha256": "102f5e688eeeeec084768e42f85caf45306f0e9cd13e97e8fed9a5230c37ec72",
       "bytes": 55771,
       "encoding": "utf8-lf"
     },
@@ -1030,7 +1030,7 @@
     },
     "finalRoutes": {
       "path": "assets-source/world-v4/legacy/q1/q1-final-routes.json",
-      "sha256": "faa7205f4706206dcbcf42882d845200585baf92e83940e1729dd6acdd3da7dd",
+      "sha256": "e2efab5c35fdc12550d75b695141f7410cec81115ee1ad04c32a9d94f1f6bea6",
       "bytes": 28826,
       "encoding": "utf8-lf"
     },
@@ -1184,6 +1184,42 @@
       "bytes": 3966,
       "encoding": "utf8-lf"
     },
+    "craterRepin": {
+      "path": "assets-source/world-v4/legacy/q1/crater/q1-crater-repin.json",
+      "sha256": "d8d94359fb4247188d6d3ad637b47d843ca166718fd9cc4ccdf8539ed9b88980",
+      "bytes": 5313,
+      "encoding": "utf8-lf"
+    },
+    "tourRailPackage": {
+      "path": "assets-source/world-v4/legacy/q1/railway/q1-tour-rail.json",
+      "sha256": "9aab51d2e0bb05a55507a7ef2f121d29c95f422cad9647e0f521d1e84fc2ac8e",
+      "bytes": 67679,
+      "encoding": "utf8-lf"
+    },
+    "tourRailRide": {
+      "path": "src/client/engine/world/tour-rail-ride.ts",
+      "sha256": "567c1a55be18fef18dbe584adb84d91b9a9b425233645c993f499bacb3ecbf85",
+      "bytes": 5286,
+      "encoding": "utf8-lf"
+    },
+    "tourRailChunk": {
+      "path": "assets-source/world-v4/legacy/q1/railway/town-rail.chunk.json",
+      "sha256": "b32ab17b2e02e7cb64988e9816dec6abae095ea9829b454c7cd9f5b149aea9bb",
+      "bytes": 1906,
+      "encoding": "utf8-lf"
+    },
+    "tourRailGlb": {
+      "path": "public/models/world-v4/legacy/q1/railway/glb/uw.town.town-rail.town-tour-railway.01.glb",
+      "sha256": "d7230985df55252940b47200159fbb03a98d8bd0ba85aea6a5e14d8d680009c2",
+      "bytes": 796072,
+      "encoding": "binary"
+    },
+    "tourRailCollision": {
+      "path": "public/models/world-v4/legacy/q1/railway/collision/uw.town.town-rail.town-tour-railway.01.collision.json",
+      "sha256": "23bb0d3327ab648556d5116109d7533488fa3a1b30f6373aba86598358e02426",
+      "bytes": 417967,
+      "encoding": "utf8-lf"
+    },
     "rearArtPackage": {
       "path": "assets-source/world-v4/legacy/q1/rear-art/package.json",
       "sha256": "164e6f76f17d376dfff2f896cce30721414b58d8d8c21bbf7fd0fef26a2bbec4",
@@ -1290,6 +1326,8 @@
     }
   },
   "pending": [
+    "Q2 mount/compile the q1 tour-rail asset and explicit floors/colliders, then hand the ride controller back to Q1",
+    "Q1 build the authoritative tour-rail board/disembark controller (route+stops already captured)",
     "Q2 verify the built-in forestSlopeHouseRelocations lot against canonical S and recompile the town scope so runtime assets carry the 53rd house",
     "C compile the explicit q1-crater scope (V/S/obstacles/dynamics) and stream it",
     "D mount q1-crater at the ordinary v4-slice entry and certify crater entry/return plus the six activities",
