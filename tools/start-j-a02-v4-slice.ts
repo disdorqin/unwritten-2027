@@ -97,6 +97,9 @@ const media: Record<string, string> = {
   '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8', '.b64': 'text/plain; charset=utf-8',
 };
 const server = await startPresence((req, res) => {
+  // Error/denied routes and health/HTML must never be cached as a shell
+  // or as a missing asset across a candidate upgrade. Success overrides below.
+  res.setHeader('cache-control','no-store');
   if (!['GET', 'HEAD'].includes(req.method ?? '')) { res.writeHead(405).end(); return; }
   let pathname: string;
   try { pathname = decodeURIComponent(new URL(req.url ?? '/', 'http://127.0.0.1').pathname); } catch { res.writeHead(400).end(); return; }

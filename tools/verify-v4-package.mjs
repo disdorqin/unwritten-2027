@@ -16,7 +16,16 @@ export async function verifyV4Package(base, dist, sha, source) {
   assert.ok(url.protocol === 'http:' && ['127.0.0.1','[::1]'].includes(url.hostname)
     && !url.username && !url.password && url.pathname === '/' && !url.search && !url.hash, 'isolated loopback origin required');
   const request = async (path, mime, size, cache) => {
-    const r = await fetch(new URL(path, url), {redirect:'error', signal:AbortSignal.timeout(10000)});
+    const fetchPath=options=>fetch(new URL(path,url),{...options,redirect:'error',signal:AbortSignal.timeout(10000)});
+    const h=await fetchPath({method:'HEAD'});
+    assert.equal(h.status,200,path+' HEAD');
+    assert.match(h.headers.get('content-type')??'',mime,path+' HEAD');
+    if(cache)assert.match(h.headers.get('cache-control')??'',cache,path+' HEAD cache policy');
+    if(h.headers.has('content-length'))assert.equal(Number(h.headers.get('content-length')),size,path+' HEAD length');
+    assert.equal((await h.arrayBuffer()).byteLength,0,path+' HEAD body');
+    // A nonmatching validator must re-fetch; never accept a stale 304 from
+    // another release. This candidate does not promise an ETag implementation.
+    const r=await fetchPath({headers:{'If-None-Match':'"uw4-preflight-unmatched-release"','Cache-Control':'no-cache'}});
     assert.equal(r.status, 200, path); assert.match(r.headers.get('content-type') ?? '', mime, path);
     if(cache)assert.match(r.headers.get('cache-control')??'',cache,path+' cache policy');
     const chunks = []; let n = 0;
@@ -44,7 +53,11 @@ export async function verifyV4Package(base, dist, sha, source) {
     const bytes=await request(pin.uri,/^model\/gltf-binary\b/i,pin.bytes,/^no-cache$/);
     assert.equal(bytes.length,pin.bytes,pin.uri); assert.equal(sha256(bytes),pin.sha256,pin.uri);
   }
-  return {sha,checks:4+new Set(modules).size+pins.length,scope:'isolated 4.0 entry, built modules, canonical registry, cabin bytes and cache policy; not gameplay or deployment'};
+  const missing=await fetch(new URL('/__uw4_preflight_missing__/'+sha,url),{redirect:'error',signal:AbortSignal.timeout(10000)});
+  assert.equal(missing.status,404,'unknown static path must not be a successful SPA shell');
+  assert.equal(missing.headers.get('cache-control'),'no-store','missing static path must not be cached');
+  await missing.arrayBuffer();
+  return {sha,checks:5+new Set(modules).size+pins.length,scope:'isolated 4.0 entry, HEAD/GET, built modules, canonical registry, cabin bytes and cache policy; not gameplay or deployment'};
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const root=fileURLToPath(new URL('../',import.meta.url));
