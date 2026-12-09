@@ -4,3 +4,4 @@ export * from './stage-window';
 export * from './capabilities';
 export * from './report';
 export * from './scenario-capture';
+export * from './net-latency-budget';
