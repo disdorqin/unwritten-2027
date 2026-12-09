@@ -1,4 +1,4 @@
-import type { SupportSurfaceProvider } from './support';
+import type { GroundStepFoot,SupportSurfaceProvider } from './support';
 
 /** Frozen original source pair. A verified S grid is not permission to mount:
  * the original visual selection, all obstacles and transport/authority guards
@@ -19,6 +19,28 @@ export const LEGACY_FRONT_RIDGE_CONNECTOR_SOURCE=Object.freeze({
 });
 const WEST=0,SOUTH=270,W=641,H=531,C=W-1,R=H-1,HEADER=32;
 const HEIGHT_BYTES=W*H*4,MASK_BYTES=Math.ceil(C*R/8);
+
+/** Mirror the original mounted outdoor policy for centre-owned ridge terrain.
+ * Same .20m subdivisions, .85 uphill grade, .431m wire step bound. A real
+ * authored deck/step or an endpoint outside this grid is not ours to veto.
+ * Pure preflight for Q1 route proposals and local locomotion, not authority. */
+export function certifyOriginalRidgeGroundStep(sample:(e:number,n:number)=>{heightH:number}|null,from:GroundStepFoot,to:GroundStepFoot):boolean|undefined{
+  if(![from.east,from.north,from.height,to.east,to.north,to.height].every(Number.isFinite))return false;
+  const a=sample(from.east,from.north),b=sample(to.east,to.north);
+  if(!a||!b||Math.abs(a.heightH-from.height)>.04||Math.abs(b.heightH-to.height)>.04)return;
+  const d=Math.hypot(to.east-from.east,to.north-from.north);
+  if(d>10||Math.abs(to.height-from.height)>10)return false;
+  const count=Math.max(1,Math.ceil(d/.20));
+  let previous=from,old=a;
+  for(let i=1;i<=count;i++){
+    const t=i/count,p={east:from.east+(to.east-from.east)*t,north:from.north+(to.north-from.north)*t,height:from.height+(to.height-from.height)*t};
+    const next=sample(p.east,p.north);
+    if(!next||Math.abs(next.heightH-p.height)>(i===count?.10:.30)||Math.abs(p.height-previous.height)>.431)return false;
+    if(Math.abs(old.heightH-previous.height)<=.04&&Math.abs(next.heightH-p.height)<=.04&&d>1e-6&&next.heightH-old.heightH>.85*d/count+1e-5)return false;
+    previous=p;old=next;
+  }
+  return true;
+}
 
 /** Verify once and share the exact one-metre triangle field across cheap
  * chunk views. No per-LOD collision rebuild, no unowned cells filled in. */

@@ -289,6 +289,10 @@ D原core V SHA `437d2ba81b8d35bdca719eeaed7abf9986b79f3167daab98e4f19f870e380d9b
 - 原mountain route的source-grid://无byteLength，启用WorksetBudget会拒绝全部前山；修为共享真实已验pin（同一1403916B binary）精确key，跨town/mountain与LOD只记一次，固定原门栏inline S明确为obstacle-only（编入应用非额外S下载），严格校验chunk/domain/placement/pin并拒用纯障碍满足supportRequired。公共三角障碍同标志，SupportIndex不把其样本当脚点；报告区分解析障碍/可走面且每次staging只计一次。原物理、几何、授权未放宽。
 - 实际固定registry/DomainLoader/SupportIndex（假V decode port）同足双域、LOD2、侧栏原谓词、低1B预算及缺pin拒绝、退场全0；113/113 runtime/walk/mounted-mountain/covered-prewarm，主tsc/diff待最终重跑。编码准入账不等于真实已预读grid CPU堆或显存；GPU/完整Host另由Q2/D复验。
 
+### 2026-12-09 C1 前山34/2拒绝源定位与公共地形步进否决口
+- D固定9d11f7787回执总819.42178m/单向6669帧1109网络样本，34上/2下拒绝；保存的20上/2下全部用原R2 SHA固定格重新计算及真实createMountedPresenceCablePolicy验证。20上违反原0.85定向坡度；2下真实高差-0.441/-0.439m超过原0.431m wire步上限；原端点最大偏差0.0113614m，不是S错位或网络独有回弹。未保留的14个拒绝坐标不能冒称逐项修完。
+- 公共SupportSurfaceProvider新增可选allowsGroundStep否决口，只有已实际注册的原mounted-ridge centre S采用；按域计数无policy域不做额外索引查询，原步长、跳跃、所有其它支撑和权限原样。纯certifyOriginalRidgeGroundStep对同一R2 field依照原0.20m采样/0.85上坡/0.431 wire step规则，非授权、不产生S；真实楼梯/deck高度差>0.04及原域外交还现有规则。Q1可直接消费此纯函数预检合法旁线（须再测真实原障碍/Node/10Hz wire）；D消费C实际公共口，不改server。22/22记录拒绝一致、实际LocalWalkSim首个非法步不移动、合法原路点通过、域外与退场不误阻；191个双向原N650同足点及山门真Node接口成功，20/20专项回归。原819m路径尚未换线、34/2全程尚未闭，待Q1路面或合法旁线实际交件，禁止标零拒绝。
+
 工作树决定：PlayCanvas 2.24.3从原B锁版依赖目录做本地junction复用；根tsconfig排除独立实验室tests/world-v4/space-terrain-lab，按原独立配置测试。主工程直接tsc通过，未宣称整个实验vendor类型检查或生产构建通过。保留原C长期任务池所有未闭合事项；继承AB长期任务池所有未完成项，不将表中局部验收代替任务池收工。未修改D独占Host、Network、Presence、Node或玩法文件；未写集成/发布分支、未部署、未迁移玩家存档。
 
 ### CF1｜云海台山门固定结构（4.0 候选，不开放中央门）
