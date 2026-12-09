@@ -2,7 +2,11 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, rmSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from '@playwright/test';
-// Probe the public support index along a line so a missing seam shows up as a null top.
+// Probe the public support index along a line so a gap in that line shows up as a null top.
+//
+// NOT a reachability test. A null along one straight line means that line has no ground, not that
+// the region is unreachable — real roads detour. Use d-west-crater-walk or an A* route to judge
+// reachability; this tool only says where a straight path is interrupted.
 // Usage: node tools/q2-release-qa/host-support-probe.mjs
 const root = process.cwd(), port = 8311;
 const ledger = resolve(root, '.qa-run/lg-' + Date.now());
