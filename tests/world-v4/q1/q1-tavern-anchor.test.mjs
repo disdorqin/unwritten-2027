@@ -1,3 +1,4 @@
+import { frozenTavernBytes } from '../../../tools/asset-pipeline/export-legacy/q1/q1-tavern-receipt.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -14,8 +15,8 @@ const collisionPath = resolve(repoRoot, 'assets-source/world-v4/legacy', record.
 const glbBuffer = readFileSync(glbPath);
 const collisionBuffer = readFileSync(collisionPath);
 const collision = JSON.parse(collisionBuffer.toString('utf8'));
-const capturedCollisionBuffer = readFileSync(resolve(repoRoot,
-  'assets-source/world-v4/legacy/q1/tavern/tavern-collision-capture.json'));
+const capturedCollisionBuffer = frozenTavernBytes(readFileSync(resolve(repoRoot,
+  'assets-source/world-v4/legacy/q1/tavern/tavern-collision-capture.json'), 'utf8'));
 const capturedCollision = JSON.parse(capturedCollisionBuffer.toString('utf8'));
 
 const sha16 = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 16);
@@ -44,6 +45,8 @@ test('frozen tavern receipt pins the exact captured GLB and collision sidecar', 
   assert.equal(sha16(capturedCollisionBuffer), record.collisionSha256_16);
   assert.deepEqual(collision.floors, capturedCollision.floors);
   assert.deepEqual(collision.colliders, capturedCollision.colliders);
+  assert.deepEqual(frozenTavernBytes('a\nb\n'), frozenTavernBytes('a\r\nb\r\n'));
+  assert.notDeepEqual(frozenTavernBytes('a\nb\n'), frozenTavernBytes('a\nB\n'));
   assert.deepEqual(record.instanceOriginENH, [159, 230, 16]);
 });
 

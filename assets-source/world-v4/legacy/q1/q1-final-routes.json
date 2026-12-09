@@ -655,7 +655,7 @@
       },
       "controlledSourceReplay": {
         "file": "assets-source/world-v4/legacy/q1/q1-practice-glide.json",
-        "sha256LF": "2dd562d70397ee52be391b887043a0d4eff079c7e79478a52e9d8e8f3f58e512",
+        "sha256LF": "10029fe5f56e81e952efda06184cf1adcac422cb179ae83782b0a840bc3c359c",
         "pointer": "/controlled"
       },
       "closedUnless": [

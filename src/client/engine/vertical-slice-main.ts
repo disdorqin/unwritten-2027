@@ -38,7 +38,9 @@ import { createHostSidecarFetch } from './network/host-sidecar-fetch';
 import {originalSkyWireFoot} from './network/original-sky-wire-foot';
 import {originalOfficeWireFoot} from './network/original-office-wire-foot';
 import {findZodiacAction,sameZodiacIntent} from './network/zodiac-activity-bridge';
-import {loadMountedMountainRoute,mountainActivation,mountainCrossing} from './world/mounted-mountain-route';
+import {townNightWeatherAt} from '../../shared/town-night-weather-cycle';
+import {createOccupiedUpperCabin} from './world/occupied-upper-cabin';
+import {loadMountedMountainRoute,mountainIntakeGate,mountainActivation,mountainCrossing} from './world/mounted-mountain-route';
 import type {SupportSurfaceProvider} from './physics/support';
 import {prepareQ1FormalActivityIntent} from '../world-v4/legacy/q1/activity-adapter';
 import {createZodiacDropVisual} from './interaction/zodiac-drop-visual';
@@ -64,6 +66,7 @@ import { requestPreparedPortalTransfer, requestPreparedProtectedArrival, findRea
 import { MaterialFamilyRegistry } from './rendering/materials';
 import { RenderPipeline, FrameSampler, type PerfSummary, type ShaderWarmupResult } from './rendering/pipeline';
 import {createHostWarmupOwner} from './rendering/host-warmup-owner';
+import { runCoveredPrewarm } from './rendering/covered-prewarm';
 import { ChunkStreamPlanner, StreamingResources } from './world/streaming';
 import { enToRender } from '../../../src/shared/world-v4/coordinates';
 import { initialPerfPolicy } from '../../../tools/voxel-tavern/town-blockout/engine-perf/residency';
@@ -105,6 +108,7 @@ interface SliceState {
   streaming: StreamingResources<unknown>;
   shaderWarmup: ShaderWarmupResult | null;
   startupPrewarm?: {status:'waiting'|'preparing'|'ready'|'failed';steps:number;wallMs?:number;error?:string;result?:Awaited<ReturnType<RenderPipeline['warmCoveredFirstTurn']>>};
+  transitionPrewarm?: {domain:string; status:'fenced'|'fallback'; steps?:number; wallMs:number};
   deviceRecovery: {phase:'ready'|'lost'|'rebuilding'|'failed';generation:number;expected:number;rebuilt:number;cancelledFresh:string[]};
   /** Explicit local closed-resource preparation; never an authority grant. */
   townEnvironment?: ReturnType<ReturnType<typeof createTownEnvironmentHost>['current']>;
@@ -225,7 +229,8 @@ async function main(): Promise<void> {
   try {
     const params = new URLSearchParams(location.search);
     // Explicit isolated A/B only until the full-host GPU/route gates pass.
-    let coverActive=!!loadingCover&&params.get('prewarm')==='covered'&&!params.has('prepare');
+    const coveredPrewarmEnabled=!!loadingCover&&params.get('prewarm')==='covered'&&!params.has('prepare');
+    let coverActive=coveredPrewarmEnabled;
     if(loadingCover)loadingCover.hidden=!coverActive;
     let coveredWarmAbort:AbortController|undefined;
     const host = await bootstrap({ canvas,preferred:params.get('backend')==='webgl2'?'webgl2':'auto' });
@@ -248,7 +253,7 @@ async function main(): Promise<void> {
     const normalMountain=!params.has('prepare');
     const mountainAbort=new AbortController(),mountainSurfaces=new Map<string,SupportSurfaceProvider>();
     host.deferCleanup(()=>mountainAbort.abort());
-    let mountainIntake:Promise<void>|undefined,ownsMountainStep:Awaited<ReturnType<typeof loadMountedMountainRoute>>['ownsFrontAt']|undefined;
+    let ownsMountainStep:Awaited<ReturnType<typeof loadMountedMountainRoute>>['ownsFrontAt']|undefined;
     const activeVisualDependencies=new Map(officeSelection?.visualDependencies??[]);
     const joinedDiagnostic=params.get('prepare')==='c-joined-host';
     const joinedIntake=joinedDiagnostic?await loadJoinedHostIntake(AbortSignal.timeout(30_000)):undefined;
@@ -459,7 +464,7 @@ async function main(): Promise<void> {
     const onDeviceLost = () => {
       if(disposed)return;
       coveredWarmAbort?.abort();normalWarmup.cancel();
-      contextLost=true;deviceWasLost=true;deviceGeneration++;
+      contextLost=true;deviceWasLost=true;deviceGeneration++;occupiedCabin.clear();
       const cancelledFresh=loader.report().chunks.filter(c=>c.state==='loading'&&c.runtime.lod===-1).map(c=>c.chunkId);
       state.deviceRecovery={phase:'lost',generation:deviceGeneration,expected:0,rebuilt:0,cancelledFresh};
       loader.cancelVisualRecovery();
@@ -550,15 +555,20 @@ async function main(): Promise<void> {
     // This is a known original wire domain, not a permission or a movement target.
     // A restored summit guest must be allowed to negotiate the original room before streaming its assets.
     if(normalMountain)admittedDomains.add('summit');
+    const tryMountainIntake=mountainIntakeGate(()=>loadMountedMountainRoute({signal:mountainAbort.signal}),m=>{
+      if(mountainAbort.signal.aborted)return;
+      for(const [uri,pins] of m.pins)activeVisualDependencies.set(uri,pins);
+      for(const [id,surface] of m.surfaces)mountainSurfaces.set(id,surface);
+      loader.index(m.registry);ownsMountainStep=m.ownsFrontAt;
+    },e=>{if(!mountainAbort.signal.aborted)say(state,'山体原始资源未就绪：'+String(e));});
     function warmMountain(domain:string,p:{east:number;north:number;height:number}){
-      if(!normalMountain||mountainIntake||!mountainActivation(domain,p))return;
-      mountainIntake=loadMountedMountainRoute({signal:mountainAbort.signal}).then(m=>{
-        if(mountainAbort.signal.aborted)return;
-        for(const [uri,pins] of m.pins)activeVisualDependencies.set(uri,pins);
-        for(const [id,surface] of m.surfaces)mountainSurfaces.set(id,surface);
-        loader.index(m.registry);ownsMountainStep=m.ownsFrontAt;
-      }).catch(e=>{if(!mountainAbort.signal.aborted)say(state,'山体原始资源未就绪：'+String(e));});
+      if(normalMountain&&!mountainAbort.signal.aborted&&mountainActivation(domain,p))void tryMountainIntake(performance.now());
     }
+    const occupiedCabin=createOccupiedUpperCabin(host.app.root,containers,e=>say(state,'缆车车厢显示未就绪：'+String(e)));
+    let cabinNight=false,cabinWasVisible=false;
+    const hideCabin=()=>{if(document.hidden)occupiedCabin.clear();};
+    document.addEventListener('visibilitychange',hideCabin);
+    host.deferCleanup(()=>{document.removeEventListener('visibilitychange',hideCabin);occupiedCabin.clear();});
     const winchAnchors=firstShaftWinchAnchors(registry);
     const zodiacDrops=createZodiacDropVisual(host.app);
     host.deferCleanup(zodiacDrops.dispose);
@@ -946,6 +956,17 @@ async function main(): Promise<void> {
         && portalAbort === controller && !controller.signal.aborted && validateSource();
       const timer = setTimeout(() => controller.abort(), 20_000);
       const endLoading = sampler.beginLoading();
+      // Only the explicit A/B mode may cover an ordinary, authenticated transition.
+      // The existing preparation lease/input lock still decides if travel is legal.
+      const coverTarget=coveredPrewarmEnabled&&!!loadingCover&&!coverActive&&!kind&&targetDomain!==presence.currentDomain;
+      if(coverTarget)normalWarmup.cancel();
+      const restoreAuto=host.app.autoRender,restoreNext=host.app.renderNextFrame;
+      const restoreLabel=loadingCoverStatus?.textContent??'';
+      if(coverTarget&&loadingCover){
+        coverActive=true;coveredWarmAbort=controller;loadingCover.hidden=false;input.release();
+        host.app.autoRender=false;host.app.renderNextFrame=false;
+        if(loadingCoverStatus)loadingCoverStatus.textContent='正在准备目标区域…';
+      }
       try {
         while (streamBusy && !controller.signal.aborted) await new Promise(resolve => setTimeout(resolve, 16));
         if (!current()) return false;
@@ -957,14 +978,35 @@ async function main(): Promise<void> {
         portalLease = lease;
         state.report = loader.report();
         syncTerrainLeases(new Set(state.report.chunks.filter(chunk => chunk.state === 'mounted').map(chunk => chunk.chunkId)));
-        return current()
-          && lease.ready() && protectedTargetReady(kind,targetDomain,targetFoot,lease);
+        const stillReady=()=>current()&&lease.ready()&&protectedTargetReady(kind,targetDomain,targetFoot,lease);
+        if(!stillReady())return false;
+        if(coverTarget){
+          const started=performance.now(),revision=presence.domainRevisionValue;
+          try {
+            const prepared=await runCoveredPrewarm(host.app,{signal:controller.signal,mountedDelta:true,timeoutMs:2500,maxSteps:24,
+              isLoadingCovered:()=>coverActive&&!!loadingCover&&!loadingCover.hidden&&!input.state.active&&!disposed
+                &&!document.hidden&&!deviceWasLost&&!recoveringAuthority&&portalAbort===controller
+                &&presence.domainRevisionValue===revision&&lease.ready()});
+            state.transitionPrewarm={domain:targetDomain,status:'fenced',steps:prepared.steps.length,wallMs:prepared.wallMs};
+          }catch(error){
+            // GPU warm-up is an optimization, never a new permission gate.
+            state.transitionPrewarm={domain:targetDomain,status:'fallback',wallMs:performance.now()-started};
+            if(current())say(state,'跨区增量预热未确认，恢复原渲染：'+String(error));
+          }
+        }
+        return stillReady();
       } catch (error) {
         say(state, '目标工作集未就绪：' + String(error));
         return false;
       } finally {
         clearTimeout(timer);
         if (preparingPortal === controller) preparingPortal = undefined;
+        if(coverTarget&&coveredWarmAbort===controller){
+          coveredWarmAbort=undefined;coverActive=false;
+          if(!disposed){host.app.autoRender=restoreAuto;host.app.renderNextFrame=restoreNext;input.release();}
+          if(loadingCover)loadingCover.hidden=true;
+          if(loadingCoverStatus)loadingCoverStatus.textContent=restoreLabel;
+        }
         endLoading();
       }
     };
@@ -1314,6 +1356,12 @@ async function main(): Promise<void> {
       }
       // The legacy clients interpolate accepted transport snapshots for V
       // only. Local walk simulation and Presence publication keep pose.
+      const cabin=normalMountain&&!document.hidden&&!deviceWasLost&&!recoveringAuthority&&presence.currentDomain==='summit'?presence.occupiedCableCabin:undefined;
+      if(cabin&&(!cabinWasVisible||frame%30===0)){
+        const env=presence.townEnvironment,phase=env&&env.dawnEpoch!==undefined?townNightWeatherAt(env.epochMs,env.dawnEpoch).phaseName:undefined;
+        cabinNight=phase==='nightfall'||phase==='deep-night';
+      }
+      cabinWasVisible=!!cabin;occupiedCabin.update(cabin,cabinNight);
       applyWalkCamera(camera, presence.legacyTransportPresentation ?? pose, 'first');
       // Do not contaminate closed resource diagnostics or another world's look.
       if(frame%6===0){

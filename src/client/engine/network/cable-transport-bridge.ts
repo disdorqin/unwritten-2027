@@ -1,28 +1,28 @@
 import {createCableRideClient} from '../../../../tools/voxel-tavern/town-blockout/cable-ride-client';
-import {isCableRideSnapshot,isCableRideLanding,type CableRideAction,type CableRideLine,type CableRideCabin,type CableRideLanding} from '../../../shared/cable-ride';
+import {type CableCarView,isCableCarView,isCableRideSnapshot,isCableRideLanding,type CableRideAction,type CableRideLine,type CableRideCabin,type CableRideLanding} from '../../../shared/cable-ride';
 
 /** The old ride client correlates intent/results. Only a server-owned ride
  * and its matching runtime frame may own presentation; never the walk foot. */
 export function createCableTransportBridge(send:(wire:string)=>boolean,recover:()=>void,validFoot:(foot:CableRideLanding)=>boolean,timeoutMs=6000){
   const client=createCableRideClient(m=>{if(!send(JSON.stringify(m)))throw Error('transport unavailable');},timeoutMs);
   let domain='',revision=-1,epoch=0,pending=false,recovery=false;
-  let foot:CableRideLanding|undefined,version=-1;
+  let foot:CableRideLanding|undefined,version=-1,carView:Readonly<CableCarView&CableRideLanding&{rideId:string;cabin:CableRideCabin}>|undefined;
   const matches=(r:unknown)=>isCableRideSnapshot(r)&&r.domain===domain&&r.domainRevision===revision;
   function join(d:string,r:number,supported:boolean,ride:unknown,restored?:CableRideLanding){
-    epoch++;client.disconnect();domain=d;revision=r;pending=false;version=-1;foot=undefined;
+    epoch++;client.disconnect();domain=d;revision=r;pending=false;version=-1;foot=undefined;carView=undefined;
     recovery=ride!=null&&(!supported||!matches(ride));
     if(recovery)return false;
     client.resume(supported,ride);
     if(client.snapshot()&&restored&&validFoot(restored))foot={...restored};
     return true;
   }
-  function disconnect(){epoch++;if(pending)recovery=true;pending=false;client.disconnect();}
+  function disconnect(){carView=undefined;epoch++;if(pending)recovery=true;pending=false;client.disconnect();}
   async function request(action:CableRideAction,line:CableRideLine,cabin:CableRideCabin,allowed:boolean,sourceReady:boolean){
     const ride=client.snapshot();
     if(!allowed||!client.connected()||!client.supported()||pending||recovery||
       (action==='board'?(!!ride||!sourceReady):(action!=='exit'||!ride||ride.line!==line||ride.cabin!==cabin)))
       return {kind:'unavailable' as const,requestId:''};
-    pending=true;const e=epoch;
+    pending=true;carView=undefined;const e=epoch;
     const result=await client.request(action,line,cabin);
     if(e!==epoch)return result;
     pending=false;
@@ -38,16 +38,17 @@ export function createCableTransportBridge(send:(wire:string)=>boolean,recover:(
   }
   function receiveRuntime(value:unknown){
     if(!client.connected()||recovery||!value||typeof value!=='object')return false;
-    const s=value as {rideId?:unknown;domainId?:unknown;domainRevision?:unknown;version?:unknown;foot?:unknown};
+    const s=value as {rideId?:unknown;domainId?:unknown;domainRevision?:unknown;version?:unknown;foot?:unknown;carView?:unknown};
     const ride=client.snapshot();
     if(!ride||s.rideId!==ride.rideId||s.domainId!==domain||s.domainRevision!==revision||
        typeof s.version!=='number'||!Number.isSafeInteger(s.version)||s.version<=version||
        !isCableRideLanding(s.foot)||!validFoot(s.foot))return false;
-    version=s.version;foot={...s.foot};return true;
+    version=s.version;foot={...s.foot};carView=ride.line===2&&isCableCarView(s.carView)?Object.freeze({rideId:ride.rideId,cabin:ride.cabin,...foot,...s.carView}):undefined;return true;
   }
   const locked=()=>pending||recovery||!!client.snapshot();
   return {join,disconnect,request,receiveResult,receiveRuntime,locked,supported:client.supported,
     snapshot:()=>({ride:client.snapshot(),pending,recovery,locked:locked()}),
+    cabinView:()=>!recovery&&!pending?carView:undefined,
     presentation:()=>locked()&&foot?{...foot,pitch:0,grounded:false}:undefined,
     streamPoint:()=>client.connected()&&client.snapshot()&&foot?{domainId:domain,east:foot.east,north:foot.north,height:foot.height}:undefined};
 }

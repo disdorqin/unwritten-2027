@@ -996,7 +996,7 @@
   "components": {
     "currentLedger": {
       "path": "assets-source/world-v4/legacy/q1/q1-current-ledger.json",
-      "sha256": "70671193988bb3860ad0f5612d2573a4290fd3747973e5f9ef40c832ae6ea114",
+      "sha256": "1db59da2d20d006e9ae1eabae1867b0f33489ad69fad651c156b0f771d077bb4",
       "bytes": 56012,
       "encoding": "utf8-lf"
     },
@@ -1014,7 +1014,7 @@
     },
     "finalRoutes": {
       "path": "assets-source/world-v4/legacy/q1/q1-final-routes.json",
-      "sha256": "c7df55c6b86abbc57160230ce6b5aa1fe4228929c3d65da3c38ed923eee34a31",
+      "sha256": "7091e996b4185b5f34cb5b1433f0fb25a574dbd2037d1910e9d6a709ea57f58f",
       "bytes": 28739,
       "encoding": "utf8-lf"
     },
@@ -1038,7 +1038,7 @@
     },
     "practiceGlide": {
       "path": "assets-source/world-v4/legacy/q1/q1-practice-glide.json",
-      "sha256": "2dd562d70397ee52be391b887043a0d4eff079c7e79478a52e9d8e8f3f58e512",
+      "sha256": "10029fe5f56e81e952efda06184cf1adcac422cb179ae83782b0a840bc3c359c",
       "bytes": 121489,
       "encoding": "utf8-lf"
     },

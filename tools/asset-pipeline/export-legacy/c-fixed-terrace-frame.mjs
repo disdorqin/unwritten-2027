@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
+import {BoxGeometry,BufferAttribute,Color,Mesh,MeshStandardMaterial} from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+import {sha256} from './b-legacy-common.mjs';
+import {emitFixedTerraceFrame} from '../../voxel-tavern/town-blockout/town-fixed-terrace-frame.ts';
+import {productionCloudSeam as s} from '../../voxel-tavern/town-blockout/town-d-r30-cloud-terrace.ts';
+const dir='public/models/world-v4/legacy/original-front-fixed-frame-r1', name='frame.glb',uri='/'+dir.slice(7)+'/'+name;
+const gs=[],solids=[],lows=[],highs=[];
+emitFixedTerraceFrame(s,(e,n,y,w,d,h,color,solid)=>{
+ const g=new BoxGeometry(w,h,d).translate(e-s.east,y-s.height,s.north-n);
+ const rgb=new Color(color).toArray(),data=new Float32Array(g.getAttribute('position').count*3);
+ for(let i=0;i<data.length;i+=3)data.set(rgb,i);
+ g.setAttribute('color',new BufferAttribute(data,3));
+ gs.push(g);
+ if(solid)solids.push({e,n,y,w,d,h});
+ lows.push([e-w/2,n-d/2,y-h/2]);highs.push([e+w/2,n+d/2,y+h/2]);
+});
+const merged=mergeGeometries(gs),mat=new MeshStandardMaterial({vertexColors:true,metalness:0,roughness:1}),mesh=new Mesh(merged,mat);mesh.name='original-fixed-terrace-frame';
+const b=Buffer.from(await new GLTFExporter().parseAsync(mesh,{binary:true}));
+const bounds={min:[0,1,2].map(i=>Math.min(...lows.map(x=>x[i]))),max:[0,1,2].map(i=>Math.max(...highs.map(x=>x[i])))};
+const pin={uri,bytes:b.length,sha256:sha256(b),origin:[s.east,s.north,s.height],bounds,solids};
+const save=(path,data)=>{if(process.argv.includes('--write'))writeFileSync(path,data);else assert.deepEqual(readFileSync(path),Buffer.from(data),path)};
+if(process.argv.includes('--write'))mkdirSync(dir,{recursive:true});
+save(dir+'/'+name,b);save('src/client/engine/world/original-fixed-terrace-frame-pin.json',JSON.stringify(pin)+'\n');
+console.log(JSON.stringify({parts:gs.length,authoredBlockers:solids.length,triangles:merged.index.count/3,bytes:b.length,sha256:pin.sha256}));

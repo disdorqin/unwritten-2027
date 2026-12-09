@@ -32,7 +32,7 @@ import { createIcePalaceFragment } from './ice-palace-fragment.js';
 import type {
   Za36CableRepairEvent, Za36CableRepairLine,
 } from '../shared/za36-cable-repair.js';
-import { isCableRideLanding, isCableRideRequest, isCableRideSnapshot,
+import { isCableCarView, type CableCarView, type MountedRidePose, isCableRideLanding, isCableRideRequest, isCableRideSnapshot,
   type CableRideAction, type CableRideLanding, type CableRideLine, type CableRideSnapshot } from '../shared/cable-ride.js';
 import { createCableRideStore } from './cable-ride-store.js';
 import type {AnonymousGuestLedger,GuestCheckpoint} from './anonymous-guest-ledger.js';
@@ -152,7 +152,7 @@ type Options = {
   /** Optional exact D19/D22 mounted source port. Absent in the old world. */
   mountedSpaceMission?:MountedSpaceMissionRuntime;
   readCableDockOffer?:import('./mounted-cable-policy.js').ReadCableDockOffer;
-  resolveCableRidePose?: (ride:CableRideSnapshot)=>CableRideLanding|undefined;
+  resolveCableRidePose?: (ride:CableRideSnapshot)=>MountedRidePose|undefined;
   authorizeMountedCableRepair?: (request:MountedRepairRequest)=>boolean;
   mountedGuestMotion?:MountedGuestMotion;
   /** Opt-in relaxed locomotion for a cooperative visitor build. */
@@ -2024,11 +2024,12 @@ export async function createPresenceServer(options: Options = {}) {
     if(!options.resolveCableRidePose)return false;
     const ride=cableRideStore.get(String(peer.id));
     if(!ride)return false;
-    let foot:CableRideLanding|undefined;
+    let foot:MountedRidePose|undefined;
     try{foot=options.resolveCableRidePose(ride);}catch{/* keep the last valid foot and lock */}
     const domain=worldDomains.get(peer.worldDomain);
     if(!foot||!isCableRideLanding(foot)||!domain||ride.domain!==peer.worldDomain||ride.domainRevision!==peer.worldRevision||
         !presenceLocalFootToWorld(domain,foot)){peer.recordAt=undefined;return true;}
+    if(peer.cableDockHints&&ride.line===2&&isCableCarView(foot.carView))cableView.set(peer,foot.carView);else cableView.delete(peer);
     const old=peer.record,next:PresenceRecord={id:peer.id,east:Math.round(foot.east*100),north:Math.round(foot.north*100),height:Math.round(foot.height*100),
       yaw:Math.round(((foot.yaw%(Math.PI*2)+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*65536)&65535,seq:((old?.seq??0)+1)&65535};
     if(!old||old.east!==next.east||old.north!==next.north||old.height!==next.height||old.yaw!==next.yaw){
@@ -2056,7 +2057,8 @@ export async function createPresenceServer(options: Options = {}) {
     }
     if(send(peer,JSON.stringify({type:'event',kind:'cable-dock-offer',state:offer??null})))peer.cableHintSent=offer?{value:offer,time:t}:undefined;
   }
-  const cableRuntimeSent=new WeakMap<Peer,{rideId:string;version:number}>();
+  const cableView=new WeakMap<Peer,CableCarView>();
+  const cableRuntimeSent=new WeakMap<Peer,{rideId:string;version:number;wireVersion:number;view?:CableCarView}>();
   function publishCableRuntime(peer:Peer){
     const ride=cableRideStore.get(String(peer.id)),r=peer.record,d=worldDomains.get(peer.worldDomain);
     if(!peer.guestPrincipal||!ride||!r||!d||peer.recordAt===undefined||
@@ -2064,11 +2066,13 @@ export async function createPresenceServer(options: Options = {}) {
     const foot=presenceLocalFootToWorld(d,{east:r.east/100,north:r.north/100,height:r.height/100});
     if(!foot)return;
     const last=cableRuntimeSent.get(peer);
-    if(last?.rideId===ride.rideId&&last.version===peer.version)return;
+    const view=ride.line===2&&peer.cableDockHints?cableView.get(peer):undefined;
+    if(last?.rideId===ride.rideId&&last.version===peer.version&&last.view?.heading===view?.heading&&last.view?.doorOpen===view?.doorOpen)return;
+    const wireVersion=Math.max(peer.version,(last?.wireVersion??-1)+1);
     if(send(peer,JSON.stringify({type:'event',kind:'cable-ride-runtime',state:{
-      rideId:ride.rideId,domainId:ride.domain,domainRevision:ride.domainRevision,version:peer.version,
+      rideId:ride.rideId,domainId:ride.domain,domainRevision:ride.domainRevision,version:wireVersion,...(view?{carView:view}:{}),
       foot:{...foot,yaw:r.yaw*Math.PI*2/65536}
-    }})))cableRuntimeSent.set(peer,{rideId:ride.rideId,version:peer.version});
+    }})))cableRuntimeSent.set(peer,{rideId:ride.rideId,version:peer.version,wireVersion,view});
   }
   function acceptMountedRepair(peer:Peer,line:1|2,event:Za36CableRepairEvent){
     const time=now(),p=peer.record,principalId=peer.guestPrincipal;

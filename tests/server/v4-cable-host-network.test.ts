@@ -66,3 +66,16 @@ for(const pollOnly of [false,true])test('actual durable cable board/restore/exit
  console.log('D_CABLE_REAL '+JSON.stringify({transport:pollOnly?'poll':'ws',boards,exits,rideRestored:true,motionFrozen:true,exit:info?.restoredWorldFoot,fixture:true}));
  }finally{client.close();for(const s of sockets)s.terminate();await server.close();await rm(dir,{recursive:true,force:true});}
 });
+
+test('an occupied upper cabin is V only, uses server world ENH once and leaves passenger yaw unchanged',()=>{
+ const b=createCableTransportBridge(()=>true,()=>{},()=>true);
+ const ride={rideId:'f'.repeat(32),line:2,cabin:1,domain:'summit',domainRevision:3,boardedAt:20,rideEpochMs:10};
+ const foot={east:286,north:686,height:347,yaw:0};
+ assert(b.join('summit',3,true,ride,foot));assert.equal(b.cabinView(),undefined);
+ const s={rideId:ride.rideId,domainId:'summit',domainRevision:3,version:4,foot,carView:{heading:-1.2,doorOpen:false}};
+ assert(b.receiveRuntime(s));assert.deepEqual(b.cabinView(),{rideId:ride.rideId,cabin:1,...foot,...s.carView});assert.equal(b.presentation()?.yaw,0);
+ assert(!b.receiveRuntime({...s,carView:{heading:1,doorOpen:true}}));
+ assert(b.receiveRuntime({...s,version:5,carView:{heading:1,doorOpen:true}}));assert(b.cabinView()?.doorOpen);
+ assert(b.receiveRuntime({...s,version:6,carView:{heading:NaN,doorOpen:true}}));assert.equal(b.cabinView(),undefined);
+ assert(b.receiveRuntime({...s,version:7}));b.disconnect();assert.equal(b.cabinView(),undefined);
+});

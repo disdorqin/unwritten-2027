@@ -1,3 +1,4 @@
+import { frozenTavernBytes } from './q1-tavern-receipt.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -199,7 +200,7 @@ const collisionPath = resolve(repoRoot, 'assets-source/world-v4/legacy', record.
 if (!existsSync(glbPath)) throw new Error(`missing glb ${glbPath}`);
 if (!existsSync(collisionPath)) throw new Error(`missing collision ${collisionPath}`);
 const glbBuffer = readFileSync(glbPath);
-const collisionBuffer = readFileSync(collisionPath);
+const collisionBuffer = frozenTavernBytes(readFileSync(collisionPath, 'utf8'));
 const vglb = readGlbJson(glbBuffer);
 const collision = JSON.parse(collisionBuffer.toString('utf8'));
 const stats = glbStats(vglb);

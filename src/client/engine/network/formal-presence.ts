@@ -298,6 +298,7 @@ export class FormalPresenceClient {
   remoteActors(): readonly RemoteActor[] { return [...this.actors.values()]; }
   transferPending(): number { return this.transfer.pending(); }
   get legacyTransportState() { return this.legacyTransport.snapshot(); }
+  get occupiedCableCabin(){return this.cable.cabinView();}
   get cableRideState(){return this.cable.snapshot();}
   get legacyTransportLocked(): boolean { return this.spaceMission.locked()||this.cable.locked()||this.legacyTransport.locked()||this.undergroundMotion.locked(); }
   get spaceMissionPresentation(){return this.spaceMission.read();}

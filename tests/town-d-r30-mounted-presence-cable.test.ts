@@ -223,6 +223,8 @@ test('certify real mounted two-line services, use canonical clocks and support f
    }
    assert.ok(success&&ride,'no real boarding on line '+line);
    const boarded=policy.resolveCableRidePose(ride)!;assert.ok(boarded);
+   if(line===2){assert.equal(boarded.yaw,0);assert.ok(Number.isFinite(boarded.carView?.heading));assert.equal(boarded.carView?.doorOpen,true);}
+   else assert.equal(boarded.carView,undefined);
    assert.equal(policy.resolveCableRidePose({...ride,rideEpochMs:ride.rideEpochMs+1}),undefined);
    assert.equal((await policy.resolveCableRideRequest({...base,principalId:undefined,now,action:'board'})).kind,'rejected');
    let moved=false,exit=false;

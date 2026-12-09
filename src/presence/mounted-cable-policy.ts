@@ -1,5 +1,5 @@
 import {defaultPresenceWorldDomains,validatePresenceWorldDomains,presenceLocalFootToWorld,worldFootToPresenceLocal} from './world-domain-registry.js';
-import type {CableRideSnapshot,CableRideLanding,CableRideLine} from '../shared/cable-ride.js';
+import type {CableRideSnapshot,CableRideLanding,CableRideLine,MountedRidePose,CableCarView} from '../shared/cable-ride.js';
 import type {Za36CableRepairEvent} from '../shared/za36-cable-repair.js';
 import type {PresenceCableRideResolver} from './start.js';
 import type {MountedUndergroundRuntime} from './underground-interlayer-transport.js';
@@ -16,7 +16,7 @@ export type MountedLine=Readonly<{
  nearDock?:(p:Foot)=>boolean;
  domain:'town'|'summit'; certified:()=>boolean; epoch:()=>number|undefined;
  board:(world:Foot,cabin:Cabin)=>boolean;
- pose:(cabin:Cabin)=>Foot|undefined;
+ pose:(cabin:Cabin)=>(Foot&{carView?:CableCarView})|undefined;
  exit:(cabin:Cabin)=>Foot|undefined;
  // Every receiving foot comes from the original installed dock and is
  // checked again against the final owner, not a coordinate whitelist.
@@ -34,7 +34,7 @@ export type MountedGuestMotion=Readonly<{
 export type MountedCablePolicy=Readonly<{
  readCableDockOffer?:ReadCableDockOffer;
  resolveCableRideRequest:PresenceCableRideResolver;
- resolveCableRidePose:(ride:CableRideSnapshot)=>CableRideLanding|undefined;
+ resolveCableRidePose:(ride:CableRideSnapshot)=>MountedRidePose|undefined;
  authorizeMountedCableRepair?:(r:MountedRepairRequest)=>boolean;
  /** Actual front cable service certification, never a client-supplied wake. */
  frontReleaseReady?:boolean;
@@ -67,7 +67,7 @@ export function createMountedCablePolicy(lines:Readonly<Partial<Record<CableRide
   const line=lines[ride.line],domain=domains.get(ride.domain);
   if(!line||!domain||!line.certified()||line.domain!==ride.domain||line.epoch()!==ride.rideEpochMs)return;
   const world=line.pose(ride.cabin),local=world&&worldFootToPresenceLocal(domain,world);
-  return local?{...local,yaw:0}:undefined;
+  return local?{...local,yaw:0,...(world?.carView?{carView:world.carView}:{})}:undefined;
  }
  const resolveCableRideRequest:PresenceCableRideResolver=(r)=>{
   const line=lines[r.line],domain=domains.get(r.domainId);

@@ -21,6 +21,12 @@ export type CableRideRequest = Readonly<{
   cabin: CableRideCabin;
 }>;
 export type CableRideLanding = Readonly<{ east: number; north: number; height: number; yaw: number }>;
+// Read-only cabin presentation; never a passenger yaw, local movement or boarding grant.
+export type CableCarView = Readonly<{heading:number;doorOpen:boolean}>;
+export type MountedRidePose=CableRideLanding & {carView?:CableCarView};
+export function isCableCarView(v:unknown):v is CableCarView {
+ const c=v as CableCarView|undefined;return !!c&&Number.isFinite(c.heading)&&Math.abs(c.heading)<=2*Math.PI&&typeof c.doorOpen==='boolean';
+}
 export type CableRideResult = Readonly<{
   type: 'cable-ride-result';
   requestId: string;

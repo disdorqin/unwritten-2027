@@ -91,3 +91,22 @@ test('covered Q2 bridge cancels before render, rejects lost guard, and does not 
   await assert.rejects(p);assert.equal(draws.length,0);assert.equal(host.render,original);assert.equal(host.autoRender,true);assert.equal(events.listenerCount('frameend'),0);
  }
 });
+
+test('mounted delta skips fenced instances, retries cancellation, and invalidates after device loss',async(t)=>{
+ const {host,app,instances,draws,events}=fixture(), common={signal:new AbortController().signal,isLoadingCovered:()=>true,timeoutMs:2000};
+ Object.assign(host.graphicsDevice,{on:events.on.bind(events)});
+ Object.defineProperty(globalThis,'requestAnimationFrame',{configurable:true,value:(f:FrameRequestCallback)=>setTimeout(()=>f(performance.now()),1)});
+ Object.defineProperty(globalThis,'cancelAnimationFrame',{configurable:true,value:clearTimeout});
+ t.after(()=>{Reflect.deleteProperty(globalThis,'requestAnimationFrame');Reflect.deleteProperty(globalThis,'cancelAnimationFrame')});
+ const run=async(mountedDelta:boolean)=>{const timer=setInterval(()=>host.tick(),1);try{return await runCoveredPrewarm(app,{...common,mountedDelta})}finally{clearInterval(timer)}};
+ assert.equal((await run(false)).instances,2);
+ const guest={...instances[0],material:{id:77}};
+ host.scene.layers.layerList[0].meshInstancesSet.add(guest);instances.push(guest);
+ const ac=new AbortController(),pending=runCoveredPrewarm(app,{...common,mountedDelta:true,signal:ac.signal});
+ await assert.rejects(runCoveredPrewarm(app,common),/already running/);
+ ac.abort();await assert.rejects(pending);
+ assert.equal((await run(true)).instances,1);assert.deepEqual(draws.at(-1),[3]);
+ assert.equal((await run(true)).steps.length,0);
+ events.emit('devicelost');assert.equal((await run(true)).instances,3);
+ assert.deepEqual(instances.map(i=>i.visible),[true,true,false,true]);
+});

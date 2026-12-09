@@ -283,3 +283,17 @@ test('Q2-PREWARM a mounted delta plans only what an earlier plan did not cover',
     assert.ok(!delta.groups.some(group => group.instances.includes(a)));
   } finally { app.destroy(); }
 });
+
+test('Q2-PREWARM weak coverage distinguishes identical geometry by instance identity', () => {
+  const { device, app, root } = harness();
+  try {
+    const material = new StandardMaterial(), mesh = Mesh.fromGeometry(device, new BoxGeometry());
+    const resident = addInstance(root, app, 'resident', material, mesh);
+    const guest = addInstance(root, app, 'guest', material, mesh);
+    const covered = new WeakSet([resident]), live = collectDrawInstances(root);
+    const delta = planMountedDelta(live, covered);
+    assert.deepEqual([...plannedInstances(delta)], [guest]);
+    for (const instance of plannedInstances(delta)) covered.add(instance);
+    assert.equal(planMountedDelta(live, covered).totalInstances, 0);
+  } finally { app.destroy(); }
+});

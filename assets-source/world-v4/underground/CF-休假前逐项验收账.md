@@ -171,3 +171,5 @@
 2026-12-09 同足接缝：97aae4414主峰/南谷/次峰实走证据已推；新增固定R2前山/104后山S联合原云台、站台、门栏与四战区原障碍，前297/后121同高采样、1294帧161.564m连续原路往返，拒绝授权/缺S/撤销认证闭门、侧栏实体保留、S退出0。仅独立fixture无真实D跨域与实乘；不扩大122状态。tsc/diff PASS。
 
 C功能修复 `ee61b9ae3`：真实异步verified-input结束后，native-dispatch回同一帧队列，取消不会进入原生decode，实际run-a80ee1c50e2b43a88fd67a0af319abdf PASS（清理完毕），tsc及88/88 runtime PASS。新增阶段是verified-input wall时间（含fetch/hash/依赖）、native-dispatch CPU同步段和instantiate CPU同步段；不是独立decode/upload/GPU计时。原生异步回调仍可能长帧，正式Host尚未复跑此提交。依照owner边界将本账及固定接口交D审合；不另起第二宿主、不将局部通过当作收工候选。
+
+CF1 补件（云海台）：E300/N663.25 原门廊固定侧栏 V/S 已确定；19 件合 1 个 GLB、12 个原阻挡、11,970 身体边界回归。A53 正常实游仍需 D；A52 E−70.53 与用户截图不自动对应；A54 实乘没有因固定站台而签收。

@@ -2,6 +2,7 @@ import type {CompiledRegistry,CompiledChunk} from './domain-loader';
 import type {SupportSurfaceProvider} from '../physics/support';
 import type {VerifiedVisualPin} from '../assets/verified-texture-pool';
 import {loadOriginalFrontRidgeConnector} from './original-front-ridge-connector';
+import {originalFixedTerraceFrame,originalRearGateFrame} from './original-fixed-terrace-frame';
 import {loadOriginalRearGround} from './original-rear-ground';
 import {loadOriginalRearEntry,loadOriginalRearNorthWall} from './original-rear-entry';
 import {a31GateFoot,a31GateNorth} from '../../../../tools/voxel-tavern/town-blockout/town-a31-gate-handoff';
@@ -25,6 +26,19 @@ export function mountainCrossing(domain:string,from:Foot,to:{east:number;north:n
  return {point:p,target:front?(domain==='town'?'mountain':'town'):(domain==='summit'?'mountain':'summit')};
 }
 
+/** One in-flight intake per host. A temporary fetch failure may retry while the
+ * player is still nearby, but never on every frame or after successful indexing. */
+export function mountainIntakeGate<T>(load:()=>Promise<T>,install:(value:T)=>void,failed:(e:unknown)=>void){
+ let busy=false,installed=false,retryAt=0,delay=1000;
+ return (now:number)=>{
+  if(installed||busy||now<retryAt)return;
+  busy=true;
+  return load().then(value=>{install(value);installed=true;}).catch(e=>{
+   retryAt=performance.now()+delay;delay=Math.min(delay*2,30_000);failed(e);
+  }).finally(()=>{busy=false;});
+ };
+}
+
 export async function loadMountedMountainRoute(options:Parameters<typeof loadOriginalFrontRidgeConnector>[0]={}){
  const [front,...rear]=await Promise.all([loadOriginalFrontRidgeConnector(options),loadOriginalRearGround(options),loadOriginalRearEntry(options),loadOriginalRearNorthWall(options)] as const);
  const pins=new Map<string,readonly VerifiedVisualPin[]>(front.visualDependencies);
@@ -43,6 +57,9 @@ export async function loadMountedMountainRoute(options:Parameters<typeof loadOri
       collision:{uri:'source-grid://'+id,supportRequired:true}}],
     instances:[{instanceId,assetId,chunkId:id,domainId:domain,transform:t.transform}]});
   }
+ }
+ for(const frame of [originalFixedTerraceFrame(),originalRearGateFrame()]){
+  chunks.push(frame.chunk);surfaces.set(frame.chunk.chunkId,frame.surface);pins.set(frame.pin.uri,[frame.pin]);
  }
  const registry:CompiledRegistry={schemaVersion:1,domainId:'legacy-mountain-route',chunks:[...chunks,...rear.flatMap(s=>s.registry.chunks)],
   sharedAssets:Object.assign({},...rear.map(s=>s.registry.sharedAssets)),sharedAssetDigests:Object.assign({},...rear.map(s=>s.registry.sharedAssetDigests))};

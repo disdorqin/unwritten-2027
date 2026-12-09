@@ -1,3 +1,4 @@
+import {emitFixedTerraceFrame,terraceSolidHits} from './town-fixed-terrace-frame';
 import {BoxGeometry,Color,Group,InstancedMesh,MeshLambertMaterial,Object3D,PointLight,Mesh,PlaneGeometry,MeshBasicMaterial,CanvasTexture,SRGBColorSpace} from 'three';
 import type {FrontRidgeR30Field} from './town-d-r30-front-ridge';
 import {za22CloudSurfaceAt,za07CloudLookouts,cloudTerminal,za22CloudRunway} from './town-za22-cloud-route';
@@ -86,7 +87,7 @@ export function mountRidgeCloudTerrace(owner:Object3D,field:FrontRidgeR30Field,e
  const physicalBlocked=(e:number,n:number,y:number,r=.27)=>{
   const stampBlocked=registration.colliders.some(b=>y+1.8>b.min[1]&&y<b.max[1]&&Math.hypot(Math.max(b.min[0]-e,e-b.max[0],0),Math.max(b.min[2]+n,-n-b.max[2],0))<r);
   return stampBlocked||!!seam?.blocked(e,n,y,r)||art.blocked(e-summitAssemblyAnchor.east,n-summitAssemblyAnchor.north,y,r,1.8)||
-   starport.blocked({east:e,north:n,height:y},r,1.8)||solids.some(s=>y+1.8>s.y-s.h/2&&y<s.y+s.h/2&&Math.hypot(Math.max(0,Math.abs(e-s.e)-s.w/2),Math.max(0,Math.abs(n-s.n)-s.d/2))<r);
+   starport.blocked({east:e,north:n,height:y},r,1.8)||solids.some(s=>terraceSolidHits(s,e,n,y,r));
  };
  const blocked=(e:number,n:number,y:number,r=.27)=>physicalBlocked(e,n,y,r)||extraBlocked(e,n,y,r);
  const flat=(e:number,n:number)=>Math.abs((field.heightAt(e,n)??0)-347)<.025;
@@ -143,18 +144,7 @@ export function mountRidgeCloudTerrace(owner:Object3D,field:FrontRidgeR30Field,e
  if(closedSeam){
   const s=productionCloudSeam;
   if(auditProductionCloudSeam(field).physicalReady){
-   for(const e of [s.east-5.6,s.east-2,s.east+2,s.east+5.6]){
-    add(e,s.north,347+.55,.48,.55,1.1,'#78848c',true);
-    add(e,s.north,348.18,.26,.26,.65,'#48555b',true);
-    add(e,s.north,348.53,.48,.48,.12,'#ccd6db');
-   }
-   // Central old fixed bar is replaced by the real C2 controlled bar.
-   for(const e of [s.east-3.8,s.east+3.8]){
-    add(e,s.north,347+.62,e===s.east?3.75:3.35,.16,1.24,'#5b625f',true);
-    add(e,s.north,348.04,e===s.east?3.75:3.35,.2,.14,'#bca06b');
-   }
-   for(const e of [s.east-2,s.east+2])add(e,s.north,349.4,.45,.48,2.2,'#56636a',true);
-   add(s.east,s.north,350.55,4.5,.6,.40,'#6d5240');
+   emitFixedTerraceFrame(s,add);
    if(typeof document!=='undefined'){
     const canvas=document.createElement('canvas');canvas.width=768;canvas.height=256;const ctx=canvas.getContext('2d');
     if(ctx){ctx.fillStyle='#343e43';ctx.fillRect(0,0,768,256);ctx.strokeStyle='#c6a675';ctx.lineWidth=10;ctx.strokeRect(8,8,752,240);

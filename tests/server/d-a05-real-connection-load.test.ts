@@ -162,14 +162,18 @@ test('D-A05 real isolated mounted network 2/8/16/64, capacity and durable reconn
   assert.equal(over,503);assert.equal(server.stats().online,MAX_SESSIONS);
   const gone=guests.at(-1)!;gone.active=false;gone.client.close();
   await until(()=>server!.stats().online===63?true:undefined);
-  const a=guests[0]!,cookie=a.cookie,oldInfo=a.info;
+  const a=guests[0]!,cookie=a.cookie,oldInfo=a.info,oldId=a.client.id;
   a.client.recoverAuthority();
-  await until(()=>a.info!==oldInfo&&a.info?.worldRevision===0&&a.client.currentStatus==='connected'?true:undefined,20000);
-  assert.equal(a.cookie,cookie);assert.equal(a.info!.worldDomain,'town');assert(a.info!.restoredWorldFoot);
+  // Durable recovery can deliberately rejoin on POLL before another WS join.
+  // Success requires a fresh authoritative join, not a particular transport.
+  await until(()=>a.info!==oldInfo&&a.info?.worldRevision===0&&
+    (a.client.currentStatus==='connected'||a.client.currentStatus==='polling')?true:undefined,20000);
+  assert.equal(a.client.id,oldId);assert.equal(a.cookie,cookie);
+  assert.equal(a.info!.worldDomain,'town');assert(a.info!.restoredWorldFoot);
   await until(()=>server!.stats().online===63?true:undefined);
   assert.deepEqual(errors,[]);
   if(optimized)assert(stages.at(-1).nearFrames>0&&server.stats().candidateFootFrames>0,'candidate wire not exercised');
-  const report={stages,optimized,wire:server.stats(),requestedFullDurationMs:fullDuration,tiers,capacity65Http:over,recoveredPersistentGuest:true,afterReconnect:server.stats().online,
+  const report={stages,optimized,wire:server.stats(),requestedFullDurationMs:fullDuration,tiers,capacity65Http:over,recoveredPersistentGuest:true,recoveryTransport:a.client.transportKind,afterReconnect:server.stats().online,
     localhost:true,actualMountedPolicy:true,syntheticClients:true,realBrowsers:0,serverOnlyCpu:null,errors};
   if(evidenceDir)await writeFile(join(evidenceDir,'d-a05-real-connection-load.json'),JSON.stringify(report,null,2));
   console.log('D_A05_REAL_LOAD '+JSON.stringify(report));
