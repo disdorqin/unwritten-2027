@@ -22,7 +22,10 @@ export function createCableTransportBridge(send:(wire:string)=>boolean,recover:(
     if(!allowed||!client.connected()||!client.supported()||pending||recovery||
       (action==='board'?(!!ride||!sourceReady):(action!=='exit'||!ride||ride.line!==line||ride.cabin!==cabin)))
       return {kind:'unavailable' as const,requestId:''};
-    pending=true;carView=undefined;const e=epoch;
+    // An exit request does not retire the physical car. Keep its last
+    // accepted visual while awaiting the server. A rejected stationary exit
+    // may produce no new runtime frame because the state is unchanged.
+    pending=true;if(action==='board')carView=undefined;const e=epoch;
     const result=await client.request(action,line,cabin);
     if(e!==epoch)return result;
     pending=false;
@@ -48,7 +51,7 @@ export function createCableTransportBridge(send:(wire:string)=>boolean,recover:(
   const locked=()=>pending||recovery||!!client.snapshot();
   return {join,disconnect,request,receiveResult,receiveRuntime,locked,supported:client.supported,
     snapshot:()=>({ride:client.snapshot(),pending,recovery,locked:locked()}),
-    cabinView:()=>!recovery&&!pending?carView:undefined,
+    cabinView:()=>!recovery&&client.snapshot()&&client.connected()?carView:undefined,
     presentation:()=>locked()&&foot?{...foot,pitch:0,grounded:false}:undefined,
     streamPoint:()=>client.connected()&&client.snapshot()&&foot?{domainId:domain,east:foot.east,north:foot.north,height:foot.height}:undefined};
 }
