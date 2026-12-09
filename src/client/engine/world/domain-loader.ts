@@ -267,6 +267,7 @@ export class DomainLoader {
   private readonly worksetCompanions=new WeakMap<PreparedWorkset,Set<()=>void>>();
   private readonly scopedCompanions=new Map<string,Set<()=>void>>();
   private updateInFlight?: Promise<DomainLoadReport>;
+  private readonly pendingMounts = new Set<ChunkSlot>();
   private visualRecovery?: {controller:AbortController;promise:Promise<ChunkRuntime[]>};
 
   constructor(private readonly deps: DomainLoaderDeps) {
@@ -543,6 +544,7 @@ export class DomainLoader {
     slot.inFlight?.abort();
     const controller = new AbortController();
     slot.inFlight = controller;
+    this.pendingMounts.add(slot);
     const generation = ++slot.generation;
     const previousBlocked = slot.blocked;
     const previousState:ChunkState = slot.mounted ? (previousBlocked.length?'blocked':'mounted') : 'unloaded';
@@ -602,7 +604,10 @@ export class DomainLoader {
       return this.reportChunk(slot);
     } finally {
       externalSignal?.removeEventListener('abort', forwardAbort);
-      if (slot.inFlight === controller) slot.inFlight = undefined;
+      if (slot.inFlight === controller) {
+        slot.inFlight = undefined;
+        this.pendingMounts.delete(slot);
+      }
     }
   }
 
@@ -1305,28 +1310,28 @@ export class DomainLoader {
   }
 
   private cancelObsoleteMounts(foot: { east: number; north: number }, request: DomainStreamRequest): void {
-    const descriptors = this.deps.planner.list();
-    const active = request.activeDomains ?? new Set(descriptors.map((d) => d.owner));
-    const desiredIds = new Set<string>();
-    for (const domain of active) {
-      const at = request.domainFeet ? request.domainFeet.get(domain) : foot;
-      if (!at) continue;
-      for (const p of this.deps.planner.observe(at, new Set([domain]))) if (p.tier !== 'unloaded') desiredIds.add(p.chunkId);
-    }
-    for (const p of request.predictedFeet ?? []) {
-      if (!active.has(p.domainId)) continue;
-      for (const plan of this.deps.planner.observe(p, new Set([p.domainId]))) if (plan.tier !== 'unloaded') desiredIds.add(plan.chunkId);
-    }
-    for (const slot of this.slots.values()) {
-      if (slot.inFlight && !this.preparingChunks.has(slot.chunk.chunkId) && (!active.has(slot.chunk.domainId) || (!desiredIds.has(slot.chunk.chunkId)
-        && !request.protectedChunkIds?.has(slot.chunk.chunkId)))) slot.inFlight.abort();
+    // While an async stream tick is pending, only in-flight mounts can be
+    // cancelled. Replanning every indexed chunk on every host frame is wasteful.
+    for (const slot of this.pendingMounts) {
+      const {domainId,chunkId}=slot.chunk;
+      const controller=slot.inFlight;
+      if(!controller||controller.signal.aborted||this.preparingChunks.has(chunkId))continue;
+      if(request.activeDomains&&!request.activeDomains.has(domainId)){controller.abort();continue;}
+      if(request.protectedChunkIds?.has(chunkId))continue;
+      const wanted=(at:Parameters<ChunkStreamPlanner['observeChunk']>[2])=>{
+        const plan=this.deps.planner.observeChunk(domainId,chunkId,at);
+        return !!plan&&plan.tier!=='unloaded';
+      };
+      const at=request.domainFeet?request.domainFeet.get(domainId):foot;
+      if(at&&wanted(at))continue;
+      if(request.predictedFeet?.some(p=>p.domainId===domainId&&wanted(p)))continue;
+      controller.abort();
     }
   }
 
   private async updateStreamTick(foot: { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }, request: DomainStreamRequest): Promise<DomainLoadReport> {
     const domainEpoch=this.domainGeneration;
-    const descriptors = this.deps.planner.list();
-    const activeDomains = request.activeDomains ?? new Set(descriptors.map((d) => d.owner));
+    const activeDomains = request.activeDomains ?? this.deps.planner.owners();
     const desired = new Map<string, ResidencyPlan>();
     const feet = new Map<string, { east: number; north: number; height?: number; frameId?: string; roomId?: string; layerId?: string }>();
     for (const domain of activeDomains) {

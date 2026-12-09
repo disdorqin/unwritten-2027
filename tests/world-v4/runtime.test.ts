@@ -482,6 +482,25 @@ test('A31 residency observations do not mutate hysteresis until one merged plan 
   planner.commit('domain-a', { chunkId: 'stacked', tier: 'middle' });
   assert.equal(planner.observe({ east: 214, north: 32, height: 4 })[0]?.tier, 'middle');
 });
+test('scoped single-mount planning preserves exact tiers and avoids whole-domain work',()=>{
+  const planner=new ChunkStreamPlanner();
+  for(let i=0;i<1000;i++)planner.register({owner:'mountain',id:`chunk-${i}`,revision:'r1',west:i*64,east:i*64+64,south:0,north:64,staticGeometry:true,coverageRequired:i%5===0});
+  planner.register({owner:'sky',id:'chunk-0',revision:'r1',west:0,east:64,south:0,north:64,staticGeometry:true,coverageRequired:false,roomId:'sky-room'});
+  const owners=new Set(['mountain']);
+  const feet=[{east:10,north:20},{east:170,north:20},{east:4000,north:20}];
+  for(const foot of feet){const full=planner.observe(foot,owners);for(const p of full)assert.deepEqual(planner.observeChunk('mountain',p.chunkId,foot),p);}
+  planner.commit('mountain',{chunkId:'chunk-0',tier:'near'});
+  for(const foot of feet)assert.deepEqual(planner.observeChunk('mountain','chunk-0',foot),planner.observe(foot,owners)[0]);
+  assert.equal(planner.observeChunk('sky','chunk-0',feet[0])?.tier,'unloaded');
+  const n=1000,foot=feet[1];let checksum=0;
+  const before=performance.now();for(let i=0;i<n;i++)checksum+=planner.observe(foot,owners)[0]!.distance;
+  const baselineMs=performance.now()-before;
+  const after=performance.now();for(let i=0;i<n;i++)checksum-=planner.observeChunk('mountain','chunk-0',foot)!.distance;
+  const optimizedMs=performance.now()-after;assert.equal(checksum,0);
+  console.log('C_STREAM_PENDING_PLAN '+JSON.stringify({fixtureChunks:1000,iterations:n,baselineMs,optimizedMs,speedup:baselineMs/optimizedMs}));
+  assert.equal(planner.remove('mountain','chunk-0'),true);assert.equal(planner.observeChunk('mountain','chunk-0',foot),undefined);
+  assert.equal(planner.remove('sky','chunk-0'),true);assert.deepEqual([...planner.owners()],['mountain']);
+});
 const pinewoodSidecar = JSON.parse(readFileSync(`${B_LEGACY}/collision/uw.town.town-core.town-fill-pinewood.01.collision.json`, 'utf8'));
 
 test('A03 engine cleanup scope releases owned resources in reverse order once and survives disposer faults', () => {
@@ -1883,6 +1902,36 @@ test('K06-2 active-domain streaming pumps one chunk and gates incomplete coverag
   d.loader.exitDomain('town');
   assert.equal(d.support.bodyBlocked({ east: 240, north: 470, radius: 0.27, standH: 5.6 }), false,
     'domain exit removes its traversal gates as well as visual and S leases');
+});
+
+test('stream cancellation checks only pending mounts and preserves predicted and protected coverage', async () => {
+  const near={east:240,north:470},far={east:4e9,north:470};
+  for(const mode of ['predicted','protected','obsolete','inactive'] as const){
+    let finish!:()=>void,started!:()=>void;
+    const gate=new Promise<void>(r=>finish=r),entered=new Promise<void>(r=>started=r);
+    const d=makeDeps({fetchSidecar:async()=>{started();await gate;return pinewoodSidecar;}});
+    d.loader.index(miniRegistry({collisionUri:'collision/slow.json'}));
+    const activeDomains=new Set(['town']);
+    const first=d.loader.updateFromFoot(near,{activeDomains});
+    await entered;
+    const slot=d.loader.getSlot('town-core')!;
+    const controller=slot.inFlight!;
+    assert.ok(controller);
+    let observations=0;
+    const observe=d.planner.observeChunk.bind(d.planner);
+    d.planner.observeChunk=(...args)=>{observations++;return observe(...args);};
+    const fullObserve=d.planner.observe;
+    d.planner.observe=()=>{throw Error('obsolete-mount cancellation must not replan the world');};
+    try{
+      assert.equal(d.loader.updateFromFoot(far,{activeDomains:mode==='inactive'?new Set(['other']):activeDomains,
+        predictedFeet:mode==='predicted'?[{...near,domainId:'town'}]:[],
+        protectedChunkIds:mode==='protected'||mode==='inactive'?new Set(['town-core']):undefined}),first);
+      assert.equal(controller.signal.aborted,mode==='obsolete'||mode==='inactive');
+      assert.equal(observations,mode==='predicted'?2:mode==='obsolete'?1:0);
+    }finally{d.planner.observe=fullObserve;finish();await first;}
+    assert.equal(d.loader.getSlot('town-core')!.inFlight,undefined);
+    d.loader.exitDomain('town');assert.equal(d.support.size,0);
+  }
 });
 
 test('A11 overlapping unloaded chunk gate yields to exact S leased by a different chunk only', () => {
