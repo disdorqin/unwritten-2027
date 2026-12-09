@@ -12,8 +12,9 @@ portal or player entry is created or granted.
   pins and the full per-chunk table.
 - `public/models/world-v4/legacy/q1/crater/q1-crater.<cx>.<cy>.lod{0,1,2}.glb`
   — the complete real V, baked into **crater-anchor-local ENH**, tiled by 64 m
-  cells, texture colours baked per vertex, three LODs (415,484 triangles at
-  LOD0; 38 occupied cells).
+  cells, texture colours baked per vertex, three LODs (473,066 triangles at
+  LOD0; 50 occupied cells), including the complete crater-edge railway built by
+  `buildCraterRailExtension` (19 meshes / 57,582 triangles) and its stations.
 - `…/q1-crater.<cx>.<cy>.collision.json` — the **exact canonical walk-mesh
   triangles** (77,110) in the same local ENH frame, plus the builder's explicit
   1,648 floors and 1,372 collider boxes. No collision is inferred from a GLB
@@ -43,10 +44,11 @@ current R30 natural relief mounts no concentric interior arrays (real geology,
 S5 outcrops and the shaft installation replace them), so it must not be mounted
 over this package. Its old registry review is not changed.
 
-Railway: the original `verticalSurvey` currently reports 46 violations and
-`serviceGeometryReady=false`; this is exported as-is (the honest source state),
-not hidden. C must compile the real support/obstacle provider; D must certify
-player transport.
+Railway: the original `verticalSurvey` currently reports 46 grade violations
+(worst 0.40 vs limit 0.12) and `serviceGeometryReady=false`; the package carries
+a grouped `defectSummary` and `junctionAudit` as-is (the honest source state),
+not hidden or repaired. C must compile the real support/obstacle provider and a
+legal profile; D must certify player transport.
 
 ## Regenerate / verify
 

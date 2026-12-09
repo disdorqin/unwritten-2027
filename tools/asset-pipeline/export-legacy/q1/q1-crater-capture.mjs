@@ -131,6 +131,9 @@ const road = mountWestCraterRoad(worldBounds.depth, (n) => grid.groundHeightAt(0
 const railway = createTownRailway(grid, () => 0);
 const rail = buildCraterRailExtension(grid, road, railway.route.points);
 const workstations = mountCraterWorkstations(road.group, road, rail);
+// The rail extension is a separate world-space group; attach it so the
+// complete crater-edge railway is part of the captured V, not just its survey.
+if (!rail.group.parent) road.group.add(rail.group);
 road.group.updateMatrixWorld(true);
 
 const surfaceGroup = road.group.getObjectByName('meteor-crater-surface');
@@ -501,6 +504,22 @@ const packageManifest = {
   },
   railway: {
     corridor: craterBeltTrackCorridor,
+    defectSummary: (() => {
+      const survey = rail.verticalSurvey, runs = [];
+      let run = null;
+      for (const v of survey.violations) {
+        if (run && v.index === run.to + 1) { run.to = v.index; run.maxGrade = Math.max(run.maxGrade, v.grade); run.points++; }
+        else { run = { from: v.index, to: v.index, maxGrade: v.grade, points: 1, east: v.east, north: v.north }; runs.push(run); }
+      }
+      return {
+        gradeLimit: survey.limit, violations: survey.violations.length,
+        worstGrade: survey.violations.reduce((m, v) => Math.max(m, v.grade), 0),
+        runs: runs.map((r) => ({ fromIndex: r.from, toIndex: r.to, points: r.points, maxGrade: round(r.maxGrade, 4), east: round(r.east), north: round(r.north) })),
+        junctionConnectionMatches: rail.junctionAudit?.connectionMatches ?? null,
+        serviceGeometryReady: rail.serviceGeometryReady,
+        note: 'Original builder survey: the crater belt grade and junction are not legal yet. Q1 does not repair the rail or lower the limit; C must compile a legal profile and D must certify transport.',
+      };
+    })(),
     alignment: rail.alignment, samples: rail.samples.length, narrowSamples: rail.narrowSamples.length, sidingSamples: rail.sidingSamples.length,
     verticalSurvey: rail.verticalSurvey, junctionAudit: rail.junctionAudit, serviceGeometryReady: rail.serviceGeometryReady,
     closedHead: rail.closedHead, valleyRepair: rail.valleyRepair, eastValleyRepair: rail.eastValleyRepair,
