@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {EventEmitter} from 'node:events';
 import {Texture,type Application} from 'playcanvas';
 import {runCoveredPrewarm} from '../../src/client/engine/rendering/covered-prewarm';
+import {RenderPipeline} from '../../src/client/engine/rendering/pipeline';
 
 // Structural frame-loop regression only. Real native GPU/visual coverage is
 // separately gated in instancing-pixels.test.mjs.
@@ -14,7 +15,8 @@ function fixture(){
  const events=new EventEmitter();
  let inFrame=false;
  const host={
-  scene:{layers:{layerList:[{enabled:true,meshInstancesSet:new Set(instances)}]}},
+  scene:{layers:{layerList:[{enabled:true,meshInstancesSet:new Set(instances)}]},lighting:{shadowsEnabled:false},clusteredLightingEnabled:false,ambientLight:{},exposure:1},
+  stats:{cpuRenderTime:1,drawCallCount:1},
   graphicsDevice:{isWebGPU:true,contextLost:false,wgpu:{queue},_drawCallsPerFrame:0},
   autoRender:true,renderNextFrame:false,
   on:(name:string,f:()=>void)=>events.on(name,f),off:(name:string,f:()=>void)=>events.off(name,f),
@@ -90,6 +92,45 @@ test('covered Q2 bridge cancels before render, rejects lost guard, and does not 
   if(mode==='abort')abort.abort();else if(mode==='cover'){covered=false;host.tick()}else{host.scene.layers.layerList[0].meshInstancesSet.delete(instances[0]);host.tick()}
   await assert.rejects(p);assert.equal(draws.length,0);assert.equal(host.render,original);assert.equal(host.autoRender,true);assert.equal(events.listenerCount('frameend'),0);
  }
+});
+
+test('public Pipeline owns covered delta, ordinary warmup exclusion and quality-revision invalidation',async(t)=>{
+ const {host,app,instances,events}=fixture();
+ Object.defineProperty(globalThis,'requestAnimationFrame',{configurable:true,value:(f:FrameRequestCallback)=>setTimeout(()=>f(performance.now()),1)});
+ Object.defineProperty(globalThis,'cancelAnimationFrame',{configurable:true,value:clearTimeout});
+ const pipeline=new RenderPipeline(app,{clusteredLighting:false,shadows:false,dayNight:false,weather:'none',backend:'test'});
+ const camera={enabled:true,camera:{enabled:true}} as unknown as import('playcanvas').Entity;
+ const common={signal:new AbortController().signal,isLoadingCovered:()=>true,timeoutMs:2000};
+ const timer=setInterval(()=>host.tick(),1);
+ t.after(()=>{clearInterval(timer);pipeline.destroy();Reflect.deleteProperty(globalThis,'requestAnimationFrame');Reflect.deleteProperty(globalThis,'cancelAnimationFrame')});
+ assert.equal((await pipeline.warmCoveredMountedDelta(common)).instances,2);
+ assert.equal((await pipeline.warmCoveredMountedDelta(common)).steps.length,0);
+ pipeline.invalidatePrewarmCoverage();
+ assert.equal((await pipeline.warmCoveredMountedDelta(common)).instances,2);
+ const guest={...instances[0],material:{id:91}};
+ instances.push(guest);host.scene.layers.layerList[0].meshInstancesSet.add(guest);
+ const pending=pipeline.warmCoveredMountedDelta(common);
+ await assert.rejects(pipeline.warmCoveredMountedDelta(common),/idle covered host/);
+ assert.equal((await pipeline.warmShaders([camera])).status,'skipped');
+ pipeline.invalidatePrewarmCoverage();
+ await assert.rejects(pending,/quality revision changed/);
+ assert.equal((await pipeline.warmCoveredMountedDelta(common)).instances,3);
+ assert.equal(host.autoRender,true);assert.equal(host.renderNextFrame,false);assert.equal(events.listenerCount('frameend'),0);
+});
+
+test('covered startup deadline cancels a stalled final full frame without leaving input-cover render flags',async(t)=>{
+ const {host,app,instances,events}=fixture();
+ for(const i of instances)i.visible=false;
+ Object.defineProperty(globalThis,'requestAnimationFrame',{configurable:true,value:(f:FrameRequestCallback)=>setTimeout(()=>f(performance.now()),1)});
+ Object.defineProperty(globalThis,'cancelAnimationFrame',{configurable:true,value:clearTimeout});
+ const pipeline=new RenderPipeline(app,{clusteredLighting:false,shadows:false,dayNight:false,weather:'none',backend:'test'});
+ t.after(()=>{pipeline.destroy();Reflect.deleteProperty(globalThis,'requestAnimationFrame');Reflect.deleteProperty(globalThis,'cancelAnimationFrame')});
+ const camera={enabled:true,camera:{enabled:true}} as unknown as import('playcanvas').Entity;
+ const p=pipeline.warmCoveredFirstTurn(camera,{signal:new AbortController().signal,isLoadingCovered:()=>true,timeoutMs:150});
+ // No host ticks: an empty draw set can fence, but its final ordinary frame
+ // must not wait forever if the browser suspends frame delivery.
+ await assert.rejects(p,/deadline exceeded|timed out/);
+ assert.equal(host.autoRender,true);assert.equal(host.renderNextFrame,false);assert.equal(events.listenerCount('frameend'),0);
 });
 
 test('mounted delta skips fenced instances, retries cancellation, and invalidates after device loss',async(t)=>{
