@@ -24,6 +24,7 @@ import { createLegacyTownTerrainSupportFactory, legacyTownTerrainSourceRevision,
 import { createNorthRidgeTerrainSupportProvider } from './physics/north-ridge-terrain';
 import { ContainerRegistry } from './assets/registry';
 import { InputBridge } from './player/input';
+import { createSceneInteractionHud } from './player/scene-interaction-hud';
 import { browserAllowsNewSpaceResources, newSpaceDomain } from './player/space-device-admission';
 import { createLegacyPilotInput } from './player/legacy-pilot-input';
 import { spaceMissionHud } from './player/space-mission-input';
@@ -385,7 +386,9 @@ async function main(): Promise<void> {
     host.deferCleanup(() => window.removeEventListener('pagehide', onPageHide));
 
     // Real input (keyboard + touch; no pointer lock, no desktop takeover).
-    const input = new InputBridge({ canvas });
+    const input = new InputBridge({ canvas, stickFeedback:document.getElementById('touch-stick-feedback') });
+    const coarsePointer=matchMedia('(pointer: coarse)');
+    const paintInteraction=createSceneInteractionHud(sceneInteract,shaftWinch,document.getElementById('touch-reticle'),()=>coarsePointer.matches);
     if(coverActive)input.release();
     const closeCover=()=>{if(!coverActive)return;coverActive=false;host.app.autoRender=beforeCoverAuto;host.app.renderNextFrame=beforeCoverNext;if(loadingCover)loadingCover.hidden=true;endCoverLoading();input.release();};
     host.deferCleanup(()=>{if(coverActive){coveredWarmAbort?.abort();closeCover();}});
@@ -758,12 +761,13 @@ async function main(): Promise<void> {
     window.addEventListener('blur', releaseProtectedControls);
     window.addEventListener('keydown', onProtectedEscape);
     document.addEventListener('visibilitychange', onProtectedVisibility);
-    canvas.addEventListener('pointerleave', releaseProtectedControls);
+    const onProtectedLeave=(event:PointerEvent)=>{if(event.pointerType!=='touch')releaseProtectedControls();};
+    canvas.addEventListener('pointerleave', onProtectedLeave);
     host.deferCleanup(() => {
       window.removeEventListener('blur', releaseProtectedControls);
       window.removeEventListener('keydown', onProtectedEscape);
       document.removeEventListener('visibilitychange', onProtectedVisibility);
-      canvas.removeEventListener('pointerleave', releaseProtectedControls);
+      canvas.removeEventListener('pointerleave', onProtectedLeave);
     });
     const zodiacDropReady=(p:StarStoneLocation)=>!disposed&&!deviceWasLost&&!recoveringAuthority&&
       p.layer===presence.currentDomain&&admittedDomains.has(p.layer)&&certifiedPortalFoot(p.layer,p)!==undefined;
@@ -1328,21 +1332,18 @@ async function main(): Promise<void> {
       zodiacTiger.sync(zodiacView,legacyFinal&&loader.getSlot('mirror-lake-core')?.state==='mounted',zodiacDropReady,pose,state.townEnvironment?.phase==='nightfall'||state.townEnvironment?.phase==='deep-night',presence.townEnvironment?.epochMs??0);
       const zodiac=canInteract?eligibleZodiac():undefined;
       const winch=canInteract?eligibleWinch():undefined;
-      if(shaftWinch){const label=winch?'长按 E / 按住绞盘 · '+Math.floor(winch.turns*100/3)+'%':'';if(shaftWinch.hidden!==!winch)shaftWinch.hidden=!winch;if(shaftWinch.textContent!==label)shaftWinch.textContent=label;}
       if(!winch||!input.state.active)stopWinch();
       state.nearbyInteraction = canInteract && presence.currentDomain === 'town'
         ? findInteractable(state.activities, state.anchors, pose.east, pose.north, pose.height) : null;
-      if (sceneInteract) {
+      {
         const portal = canInteract ? findReadyDomainPortal(hudPortals(presence.currentDomain),
           presence.currentDomain, portalSourceStillReady) : undefined;
         const arrival=eligibleProtectedArrival(),departure=canInteract?eligibleUndergroundDeparture():undefined;
         const cable=eligibleCableDock();
-        const hide = !cable && !arrival && !departure && !portal && !zodiac && !state.nearbyInteraction;
-        if(sceneInteract.hidden!==hide)sceneInteract.hidden=hide;
         const label = cable?(cable.action==='exit'?'E · 到站下车':'E · 登乘'+(cable.cabin+1)+'号车厢'):arrival ? 'E · 确认受理抵达 ' + arrival.targetDomain :
           departure ? (departure.mode==='call'?'E · 呼叫升降笼':'E · 乘坐升降笼') :
           portal ? 'E · 前往 ' + portal.toDomain : zodiac ? 'E · '+zodiac.label : state.nearbyInteraction ? 'E · 与钟楼铃场互动' : '';
-        if(sceneInteract.textContent!==label)sceneInteract.textContent=label;
+        paintInteraction(label,winch?.turns);
       }
       if(tripHud&&tripLabel&&tripProgress){
         const presentation=worldGroundReady&&!deviceWasLost&&!recoveringAuthority&&!document.hidden?presence.undergroundProtectedTrip:undefined;

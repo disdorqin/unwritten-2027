@@ -10,8 +10,8 @@
  * PlayCanvas InputFrame key semantics: `key` is a per-read DELTA (+1 on the
  * keydown frame, -1 on the release frame, 0 while held), so this bridge
  * accumulates those deltas into a held-state array the walk sim can sample
- * every frame. Touch: DualGestureSource left joystick = move, right joystick
- * = look; a DOM jump button feeds `touchJump` (host wires pointer events).
+ * every frame. Touch: left joystick moves, right drag turns the camera;
+ * a DOM jump button feeds `touchJump` (host wires pointer events).
  */
 import { KeyboardMouseSource, DualGestureSource } from 'playcanvas';
 
@@ -38,6 +38,7 @@ export interface InputBridgeOptions {
   canvas: HTMLCanvasElement;
   /** Panel elements whose visibility must release input. */
   panels?: HTMLElement[];
+  stickFeedback?: HTMLElement | null;
 }
 
 export class InputBridge {
@@ -49,6 +50,7 @@ export class InputBridge {
   private readonly touch: DualGestureSource;
   private readonly canvas: HTMLCanvasElement;
   private readonly panels: HTMLElement[];
+  private readonly stickFeedback: HTMLElement | null;
   private readonly cleanups: Array<() => void> = [];
   private disposed = false;
   private touchJumpHeld = false;
@@ -57,13 +59,12 @@ export class InputBridge {
   constructor(options: InputBridgeOptions) {
     this.canvas = options.canvas;
     this.panels = options.panels ?? [];
+    this.stickFeedback = options.stickFeedback ?? null;
     // SAFETY: never request pointer lock automatically (drag-look on desktop).
     this.desktop = new KeyboardMouseSource({ pointerLock: false });
     this.touch = new DualGestureSource();
-    // Layout AFTER construction: the constructor's layout path calls read()
-    // before its joysticks exist (playcanvas 2.24.3). Left stick = move,
-    // right stick = touch look.
-    this.touch.layout = 'joystick-joystick';
+    // PlayCanvas defaults to joystick-touch (left stick, right pixel drag).
+    this.touch.on('joystick:position:left', this.showLeftStick);
     this.desktop.attach(this.canvas);
     this.touch.attach(this.canvas);
     this.installSafetyHandlers();
@@ -74,9 +75,9 @@ export class InputBridge {
     if (this.disposed || !this.state.active) return;
     const d = this.desktop.read();
     const t = this.touch.read();
-    this.state.mouse = d.mouse ?? [0, 0];
-    this.state.leftStick = t.leftInput ?? [0, 0];
-    this.state.rightStick = t.rightInput ?? [0, 0];
+    this.state.mouse = [(d.mouse?.[0] ?? 0) + (t.rightInput?.[0] ?? 0), (d.mouse?.[1] ?? 0) + (t.rightInput?.[1] ?? 0)];
+    // CSS pixels point down; world-forward expects positive Y.
+    this.state.leftStick = [t.leftInput?.[0] ?? 0, -(t.leftInput?.[1] ?? 0)];
     const deltas = d.key ?? [];
     for (let i = 0; i < KEY_COUNT; i++) {
       this.state.keys[i] = Math.max(0, Math.min(1, this.state.keys[i] + (deltas[i] ?? 0)));
@@ -101,10 +102,23 @@ export class InputBridge {
     if (held) this.jumpLatch = 4;
   }
 
+  private showLeftStick = ([x, y, puckX, puckY]: number[]) => {
+    const feedback = this.stickFeedback;
+    if (!feedback) return;
+    feedback.hidden = !this.state.active || x < 0 || y < 0;
+    if (feedback.hidden) return;
+    feedback.style.transform = `translate(${x}px,${y}px)`;
+    feedback.style.setProperty('--stick-x',`${puckX-x}px`);
+    feedback.style.setProperty('--stick-y',`${puckY-y}px`);
+  };
+
   keyHeld(code: number): number { return this.state.keys[code] ?? 0; }
 
   release(): void {
     this.state.active = false;
+    if (this.stickFeedback) this.stickFeedback.hidden = true;
+    this.touch.leftJoystick.up();
+    this.touch.read();
     this.state.mouse = [0, 0];
     this.state.leftStick = [0, 0];
     this.state.rightStick = [0, 0];
@@ -126,7 +140,7 @@ export class InputBridge {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') this.release(); };
     const onBlur = () => this.release();
     const onVisibility = () => { if (document.hidden) this.release(); };
-    const onLeave = () => this.release();
+    const onLeave = (event:PointerEvent) => {if(event.pointerType!=='touch')this.release();};
     window.addEventListener('keydown', onKey);
     window.addEventListener('blur', onBlur);
     document.addEventListener('visibilitychange', onVisibility);
@@ -143,6 +157,7 @@ export class InputBridge {
     if (this.disposed) return;
     this.release();
     this.desktop.detach();
+    this.touch.off('joystick:position:left', this.showLeftStick);
     this.touch.detach();
     for (const fn of this.cleanups) fn();
     this.cleanups.length = 0;

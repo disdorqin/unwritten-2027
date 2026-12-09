@@ -69,3 +69,71 @@ test('unsupported mobile fullscreen leaves the game playable and shows an explan
   await expect(page.locator('#game-fullscreen-status')).toContainText('可以继续在浏览器内玩');
   await expect(page.locator('#touch-jump')).toBeVisible();
 });
+
+test('mobile presents one contextual action and the real hold progress without desktop key labels',async ({browser})=>{
+  const context=await browser.newContext({viewport:{width:320,height:568},hasTouch:true,isMobile:true});
+  try {
+    const page=await context.newPage();
+    await page.setContent(haveNoGameCode(await readFile('v4-slice.html','utf8')));
+    const source=await readFile('src/client/engine/player/scene-interaction-hud.ts','utf8');
+    const js=ts.transpileModule(source+`
+      window.paintInteraction=createSceneInteractionHud(
+        document.getElementById('scene-interact'),document.getElementById('shaft-winch'),
+        document.getElementById('touch-reticle'),()=>matchMedia('(pointer: coarse)').matches);
+    `,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+    await page.addScriptTag({type:'module',content:js});
+    const update=async(label:string,turns?:number)=>page.evaluate(
+      ([l,t])=>(window as any).paintInteraction(l,t),[label,turns] as const);
+    await update('');
+    await expect(page.locator('#touch-reticle')).toBeHidden();
+    await update('E · 登乘1号车厢');
+    await expect(page.locator('#scene-interact')).toHaveText('登乘1号车厢');
+    await expect(page.locator('#touch-reticle')).toBeVisible();
+    await update('E · 登乘1号车厢',1.5);
+    await expect(page.locator('#scene-interact')).toBeHidden();
+    await expect(page.locator('#shaft-winch')).toHaveText('按住绞盘');
+    await expect(page.locator('#shaft-winch')).toHaveAttribute('aria-label',/50%/);
+    expect(await page.locator('#shaft-winch').evaluate(el=>el.style.getPropertyValue('--hold-progress'))).toBe('50%');
+    const jump=await page.locator('#touch-jump').boundingBox(),winch=await page.locator('#shaft-winch').boundingBox();
+    expect(winch!.x+winch!.width).toBeLessThan(jump!.x);
+    await update('');
+    await expect(page.locator('#shaft-winch')).toBeHidden();
+    await expect(page.locator('#touch-reticle')).toBeHidden();
+  }finally{await context.close()}
+});
+
+test('real touch sends forward on a push up, uses right drag without drift, and releases both fingers', async ({browser})=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+  try {
+    const page=await context.newPage();
+    await page.setContent(haveNoGameCode(await readFile('v4-slice.html','utf8')));
+    const {build}=await import('esbuild');
+    const bundled=await build({stdin:{contents:`
+      import {InputBridge} from './src/client/engine/player/input';
+      const input=new InputBridge({canvas:document.getElementById('app-canvas'),stickFeedback:document.getElementById('touch-stick-feedback')});
+      window.readTownInput=()=>{input.update();return input.state};
+    `,resolveDir:process.cwd(),loader:'js'},bundle:true,write:false,platform:'browser'});
+    await page.addScriptTag({content:bundled.outputFiles[0]!.text});
+    await page.evaluate(()=>{(window as any).uxTrace=[];for(const event of ['pointerdown','pointermove','pointerup','pointercancel','pointerleave'])document.addEventListener(event,e=>{const p=e as PointerEvent;(window as any).uxTrace.push([event,p.pointerId,p.clientX,p.screenX,(p.target as HTMLElement).id]);},true);});
+    const tap=await context.newCDPSession(page);
+    const touch=(type:'touchStart'|'touchMove'|'touchEnd',points:{x:number;y:number;id:number}[])=>tap.send('Input.dispatchTouchEvent',{type,touchPoints:points});
+    const read=()=>page.evaluate(()=>(window as any).readTownInput());
+    const l={x:90,y:630,id:1},up={...l,y:590},r={x:282,y:420,id:2};
+    await touch('touchStart',[l]);
+    await touch('touchMove',[up]);
+    expect((await read()).leftStick[1]).toBeGreaterThan(.4);
+    await expect(page.locator('#touch-stick-feedback')).toBeVisible();
+    await touch('touchStart',[up,r]);
+    await touch('touchMove',[up,{...r,x:324}]);
+    await page.waitForFunction(()=>(window as any).uxTrace.some((row:any[])=>row[0]==='pointermove'&&row[2]>310),{},{timeout:3500});
+    const moved=await read();
+    expect(moved.leftStick[1]).toBeGreaterThan(.4);
+    expect(moved.mouse[0],JSON.stringify(await page.evaluate(()=>(window as any).uxTrace))).toBeGreaterThan(20);
+    expect((await read()).mouse[0]).toBe(0);
+    await touch('touchEnd',[]);
+    await expect(page.locator('#touch-stick-feedback')).toBeHidden();
+    const released=await read();
+    expect(Math.hypot(...released.leftStick)).toBe(0);
+    expect(released.active).toBe(true);
+  }finally{await context.close()}
+});
