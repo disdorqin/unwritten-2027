@@ -117,26 +117,46 @@ const wallClock: Clock = { now: () => (typeof performance !== 'undefined' ? perf
 export class ChunkStreamPlanner {
   private readonly registry = new ChunkRegistry();
   private readonly tiers = new Map<string, PerfTier>();
+  // Index by owner for scoped observations and cancellation of a single mount.
+  private readonly byOwner = new Map<string, Map<string, ChunkDescriptor>>();
   readonly policy: PerfPolicy;
 
   constructor(policy: PerfPolicy = initialPerfPolicy) { this.policy = policy; }
 
-  register(chunk: ChunkDescriptor): void { this.registry.register(chunk); }
+  register(chunk: ChunkDescriptor): void {
+    this.registry.register(chunk);
+    let entries = this.byOwner.get(chunk.owner);
+    if (!entries) this.byOwner.set(chunk.owner, entries = new Map());
+    entries.set(chunk.id, Object.freeze({...chunk}));
+  }
   remove(owner: string, id: string): boolean {
     this.tiers.delete(JSON.stringify([owner, id]));
+    const entries = this.byOwner.get(owner);
+    entries?.delete(id);
+    if (entries?.size === 0) this.byOwner.delete(owner);
     return this.registry.remove(owner, id);
+  }
+  owners(): ReadonlySet<string> { return new Set(this.byOwner.keys()); }
+  observeChunk(owner: string, id: string, foot: PerfFoot): ResidencyPlan | undefined {
+    const chunk = this.byOwner.get(owner)?.get(id);
+    return chunk && this.observeDescriptor(chunk, foot);
+  }
+  private observeDescriptor(c: ChunkDescriptor, foot: PerfFoot): ResidencyPlan {
+    const previous = this.tiers.get(JSON.stringify([c.owner, c.id])) ?? 'unloaded';
+    const result = planChunk(c, foot, previous, this.policy);
+    return { chunkId: c.id, tier: result.tier, simulate: result.simulate, distance: result.distance };
   }
 
   list(): readonly ChunkDescriptor[] { return this.registry.list(); }
 
   /** Observe from the last committed state without mutating hysteresis. */
   observe(foot: PerfFoot, owners?: ReadonlySet<string>): ResidencyPlan[] {
-    return this.registry.list().filter((c) => !owners || owners.has(c.owner)).map((c) => {
-      const key = JSON.stringify([c.owner, c.id]);
-      const previous = this.tiers.get(key) ?? 'unloaded';
-      const result = planChunk(c, foot as PerfFoot, previous, this.policy);
-      return { chunkId: c.id, tier: result.tier, simulate: result.simulate, distance: result.distance };
-    });
+    // Preserve global registration order for multi-owner callers.
+    if (owners?.size === 1) {
+      const owner = owners.values().next().value!;
+      return Array.from(this.byOwner.get(owner)?.values() ?? [], c => this.observeDescriptor(c, foot));
+    }
+    return this.registry.list().filter(c => !owners || owners.has(c.owner)).map(c => this.observeDescriptor(c, foot));
   }
 
   /** Commit the merged desired state once after current/predicted observations. */

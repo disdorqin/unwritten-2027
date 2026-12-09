@@ -1,5 +1,11 @@
 # C-A 接任滚动施工状态 — 2026-12-08
 
+## 12-09 公共流送待加载热路径交付
+- 基线 C `67c6f184f`，D 最新 `672c50c20` 已消费原子选件接口。Q1 `c25e08b0c` 为后山原型（30 GLB），尚无四区placement闭包；Q2 `cd984bba8` 无新增收件。
+- 公共 `ChunkStreamPlanner` 按owner索引，并增加单chunk观察接口；`DomainLoader` 跟踪真正pending的mount，异步流送等待期间只检查待加载对象，而非每帧重新观察全域。保留原scope、hysteresis、prediction、workset保护和inactive取消优先级；迟到/替换控制器不能清除当前pending。D 无须修改调用方式。
+- `runtime/mounted-mountain-route/covered-prewarm/traversal-gate-hotpath/engine` 111/111 PASS，锁版tsc及diff check PASS。1000同域chunk、1000次单目标决策微基准：全域观察316.2259ms→0.4434ms，713.18×；合成规模测试，不是全游戏GPU/FPS实测。实际镇36,341 S报告对照1654.4515→2.1914ms（754.97×）。
+- 交D固定新增SHA时仅消费本包差分；不改Host/Node/地图坐标或发布。铁路住宅完整实游、Q1四区放置/Q2新增手机与陨石坑适配器、全新世界合法通行与真实硬件联验仍HOLD。
+
 ## 最终轮交付截点（12-08 13:48，以下新状态覆盖后文历史截点）
 - C `a2a356f4d`：16种显式开口组合真实分区；四开94块/219房室/188门户，10新增实际连接廊区域，8未解析权限边界保留；run-13fd82aa5f6b443cb21cfc9bce883f7a PASS。
 - C `10ad30746`、`8fae29bd9`：真实workset句柄生命周期，原伴随V/S在退出、取消、设备代际变更同步退休；同ID错误闭合revision、外部support/app/containers上下文及复制源对象均在reserve/I/O前拒绝。run-d135c89f13dc4fc7a959a6d6efd8f107 PASS；四处同时真实挂载2665帧/332.382369m/3348支撑采样、五次重进、零阻挡/零残留。非正式权限。
