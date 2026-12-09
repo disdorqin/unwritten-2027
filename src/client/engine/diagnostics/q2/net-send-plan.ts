@@ -38,6 +38,11 @@ import {
 } from './net-schedule-core';
 import type { InterestSet, VisibleTier } from './net-aoi';
 import type { DedupeResult } from './net-dedupe';
+import {
+  enforceQueueBounds,
+  type DroppedPendingField,
+  type QueueBoundDecision,
+} from './net-queue-bounds';
 
 export interface PendingField {
   readonly field: string;
@@ -82,6 +87,22 @@ export interface PlanOptions {
   readonly criticalFields?: readonly string[];
   /** Guard against a caller whose field set is larger than declared. Default 64. */
   readonly maxPendingFieldsPerActor?: number;
+  /**
+   * Names that carry reliable authoritative events (activity state, door open/close, pickups,
+   * quests). They are ordered first, allocated in a dedicated first pass, and never dropped by the
+   * global queue bounds.
+   */
+  readonly reliableFields?: readonly string[];
+  /** Global cap on total pending bytes (reliable charged first, droppable reduced first). */
+  readonly maxTotalPendingBytes?: number;
+  /** Global cap on actors carrying droppable pending state. */
+  readonly maxTotalPendingActors?: number;
+  /**
+   * Deterministic round-robin start for `urgent` / `mid` / `far` tie-breaking. Pass
+   * `nextRotationCursor` from the previous plan. Equal first-dirty timestamps then rotate instead
+   * of falling back to a fixed id order.
+   */
+  readonly roundRobinCursor?: ActorId | null;
 }
 
 export interface PlanContext {
@@ -92,6 +113,7 @@ export interface PlanContext {
 }
 
 export type SendReason =
+  | 'reliable-event'
   | 'urgent-overdue'
   | 'near-priority'
   | 'mid-priority'
@@ -161,6 +183,14 @@ export interface SendPlan {
   readonly urgentCount: number;
   readonly farReserveBytes: number;
   readonly urgentCapBytes: number;
+  /** Droppable fields the global queue bound removed from the carry, with explicit reasons. */
+  readonly dropped: readonly DroppedPendingField[];
+  /** Full bound decision for audit; null when no global bound is configured or nothing was pending. */
+  readonly queueBounds: QueueBoundDecision | null;
+  readonly reliableBytesPlanned: number;
+  readonly reliablePendingBytes: number;
+  /** Cursor to pass back as `options.roundRobinCursor` on the next frame. */
+  readonly nextRotationCursor: ActorId | null;
 }
 
 const DEFAULT_FAR_RESERVE_RATIO = 0.15;
@@ -263,6 +293,10 @@ function validateOptions(options: PlanOptions | undefined): {
   fieldPriority: Readonly<Record<string, number>>;
   criticalFields: ReadonlySet<string>;
   maxPendingFieldsPerActor: number;
+  reliableFields: ReadonlySet<string>;
+  maxTotalPendingBytes: number | null;
+  maxTotalPendingActors: number | null;
+  roundRobinCursor: ActorId | null;
 } {
   if (options !== undefined && !isPlainObject(options)) {
     throw new NetScheduleError('invalid-option', `options must be an object, received ${describe(options)}`);
@@ -310,15 +344,55 @@ function validateOptions(options: PlanOptions | undefined): {
       `maxPendingFieldsPerActor must be >= 1, received ${maxPendingFieldsPerActor}`,
     );
   }
-  return { farReserveRatio, urgentShareRatio, maxDeferMs, fieldPriority, criticalFields, maxPendingFieldsPerActor };
+  const reliableFields = new Set<string>();
+  if (options?.reliableFields !== undefined) {
+    if (!Array.isArray(options.reliableFields)) {
+      throw new NetScheduleError('invalid-option', 'reliableFields must be an array');
+    }
+    for (const field of options.reliableFields) {
+      reliableFields.add(requireFieldName(field, 'invalid-option', 'reliableFields entry'));
+    }
+  }
+  const maxTotalPendingBytes = options?.maxTotalPendingBytes === undefined
+    ? null
+    : requirePositive(options.maxTotalPendingBytes, 'invalid-option', 'maxTotalPendingBytes');
+  const maxTotalPendingActors = options?.maxTotalPendingActors === undefined
+    ? null
+    : requireInteger(options.maxTotalPendingActors, 'invalid-option', 'maxTotalPendingActors');
+  if (maxTotalPendingActors !== null && maxTotalPendingActors < 1) {
+    throw new NetScheduleError(
+      'invalid-option',
+      `maxTotalPendingActors must be >= 1, received ${maxTotalPendingActors}`,
+    );
+  }
+  let roundRobinCursor: ActorId | null = null;
+  if (options?.roundRobinCursor !== undefined && options.roundRobinCursor !== null) {
+    roundRobinCursor = assertActorId(options.roundRobinCursor, 'invalid-option', 'roundRobinCursor');
+  }
+  return {
+    farReserveRatio,
+    urgentShareRatio,
+    maxDeferMs,
+    fieldPriority,
+    criticalFields,
+    maxPendingFieldsPerActor,
+    reliableFields,
+    maxTotalPendingBytes,
+    maxTotalPendingActors,
+    roundRobinCursor,
+  };
 }
 
 function orderFields(
   fields: readonly PendingField[],
   fieldPriority: Readonly<Record<string, number>>,
   criticalFields: ReadonlySet<string>,
+  reliableFields: ReadonlySet<string>,
 ): PendingField[] {
-  const rank = (field: string): number => (criticalFields.has(field) ? 1e9 : 0) + (fieldPriority[field] ?? 0);
+  const rank = (field: string): number =>
+    (reliableFields.has(field) ? 1e12 : 0)
+    + (criticalFields.has(field) ? 1e9 : 0)
+    + (fieldPriority[field] ?? 0);
   return [...fields].sort((a, b) => {
     const ra = rank(a.field);
     const rb = rank(b.field);
@@ -334,9 +408,49 @@ function compareCandidates(a: Candidate, b: Candidate): number {
   return compareIds(a.id, b.id);
 }
 
-function compareUrgent(a: Candidate, b: Candidate): number {
-  if (a.oldestPendingMs !== b.oldestPendingMs) return b.oldestPendingMs - a.oldestPendingMs;
-  return compareCandidates(a, b);
+/**
+ * Rotation rank per actor inside one rotation pool.
+ *
+ * The pool is first ordered by the deterministic candidate order, then rotated to start *after*
+ * `cursor`. Equal first-dirty timestamps therefore produce a different winner every frame instead
+ * of pinning the first id forever. With `cursor === null` the base order is returned unchanged, so
+ * behaviour without an explicit cursor is identical to the previous planner.
+ */
+function rotationRanks(items: readonly Working[], cursor: ActorId | null): Map<string, number> {
+  const base = [...items].sort((a, b) => compareCandidates(a.candidate, b.candidate));
+  const ranks = new Map<string, number>();
+  if (base.length === 0) return ranks;
+  let start = 0;
+  if (cursor !== null) {
+    const cursorKey = idKey(cursor);
+    const index = base.findIndex((item) => idKey(item.candidate.id) === cursorKey);
+    if (index >= 0) start = (index + 1) % base.length;
+  }
+  for (let offset = 0; offset < base.length; offset++) {
+    const item = base[(start + offset) % base.length]!;
+    ranks.set(idKey(item.candidate.id), offset);
+  }
+  return ranks;
+}
+
+function compareRotated(a: Working, b: Working, ranks: ReadonlyMap<string, number>): number {
+  if (a.candidate.oldestPendingMs !== b.candidate.oldestPendingMs) {
+    return b.candidate.oldestPendingMs - a.candidate.oldestPendingMs;
+  }
+  const rankA = ranks.get(idKey(a.candidate.id)) ?? Number.MAX_SAFE_INTEGER;
+  const rankB = ranks.get(idKey(b.candidate.id)) ?? Number.MAX_SAFE_INTEGER;
+  if (rankA !== rankB) return rankA - rankB;
+  return compareCandidates(a.candidate, b.candidate);
+}
+
+/** One interest entry after merging its carried pending fields with this frame's dirty fields. */
+interface MergedEntry {
+  readonly id: ActorId;
+  readonly tier: VisibleTier;
+  readonly priority: number;
+  readonly distanceMetres: number;
+  readonly pending: readonly PendingField[];
+  readonly lastSentAtMs: number | null;
 }
 
 /**
@@ -403,7 +517,7 @@ export function planSnapshotSends(
     statesById.set(key, { id, pending, lastSentAtMs });
   }
 
-  const working: Working[] = [];
+  const mergedEntries: MergedEntry[] = [];
   const idle: { id: ActorId; lastSentAtMs: number | null }[] = [];
   const unplanned: ActorId[] = [];
   const oversize: OversizeField[] = [];
@@ -422,11 +536,53 @@ export function planSnapshotSends(
       resolved.maxPendingFieldsPerActor,
       `pending[${key}]`,
     );
-    if (merged.length === 0) {
-      idle.push({ id: entry.id, lastSentAtMs: state?.lastSentAtMs ?? null });
+    mergedEntries.push({
+      id: entry.id,
+      tier: entry.tier,
+      priority: entry.priority,
+      distanceMetres: entry.distanceMetres,
+      pending: merged,
+      lastSentAtMs: state?.lastSentAtMs ?? null,
+    });
+  }
+
+  // Global queue bounds run on the merged carry, before any allocation. Reliable events are never
+  // rejected; only droppable continuous state can be shed, and every shed field is reported.
+  const boundsEnabled = resolved.maxTotalPendingBytes !== null || resolved.maxTotalPendingActors !== null;
+  let queueBounds: QueueBoundDecision | null = null;
+  const boundedPending = new Map<string, readonly PendingField[]>();
+  if (boundsEnabled) {
+    const withPending = mergedEntries.filter((entry) => entry.pending.length > 0);
+    if (withPending.length > 0) {
+      queueBounds = enforceQueueBounds(
+        withPending.map((entry) => ({ id: entry.id, pending: entry.pending, priority: entry.priority })),
+        {
+          ...(resolved.maxTotalPendingBytes === null ? {} : { maxTotalPendingBytes: resolved.maxTotalPendingBytes }),
+          ...(resolved.maxTotalPendingActors === null ? {} : { maxTotalPendingActors: resolved.maxTotalPendingActors }),
+          reliableFields: [...resolved.reliableFields],
+          fieldPriority: resolved.fieldPriority,
+        },
+      );
+      for (const admitted of queueBounds.admitted) {
+        boundedPending.set(idKey(admitted.id), admitted.pending);
+      }
+    }
+  }
+
+  const working: Working[] = [];
+  let reliablePendingBytes = 0;
+
+  for (const entry of mergedEntries) {
+    const key = idKey(entry.id);
+    const pending = boundsEnabled ? boundedPending.get(key) ?? [] : entry.pending;
+    if (pending.length === 0) {
+      idle.push({ id: entry.id, lastSentAtMs: entry.lastSentAtMs });
       continue;
     }
-    const ordered = orderFields(merged, resolved.fieldPriority, resolved.criticalFields);
+    for (const field of pending) {
+      if (resolved.reliableFields.has(field.field)) reliablePendingBytes += field.bytes;
+    }
+    const ordered = orderFields(pending, resolved.fieldPriority, resolved.criticalFields, resolved.reliableFields);
     const schedulable: PendingField[] = [];
     const tooBig: PendingField[] = [];
     for (const field of ordered) {
@@ -480,16 +636,25 @@ export function planSnapshotSends(
   let nearBytesPlanned = 0;
   let midBytesPlanned = 0;
   let farBytesPlanned = 0;
+  let reliableBytesPlanned = 0;
   let urgentCount = 0;
   let touchedActors = 0;
+  let lastRotationGrant: ActorId | null = null;
 
   /**
    * Appends fields to an actor's send set. Idempotent per actor: a field that a previous phase
    * already took is never taken twice, and the phase limit applies to the actor's cumulative bytes,
    * so an actor that appears in several phases (urgent + near, near pass 1 + pass 2) can never be
    * billed or emitted twice.
+   *
+   * `eligible` restricts one phase to a subset of fields (used by the reliable-event first pass).
    */
-  const allocate = (item: Working, limitBytes: number, reason: SendReason): void => {
+  const allocate = (
+    item: Working,
+    limitBytes: number,
+    reason: SendReason,
+    eligible?: (field: PendingField) => boolean,
+  ): void => {
     const candidate = item.candidate;
     if (candidate.schedulable.length === 0) return;
     const key = idKey(candidate.id);
@@ -502,9 +667,11 @@ export function planSnapshotSends(
     let added = 0;
     for (const field of candidate.schedulable) {
       if (alreadySent.has(field.field)) continue;
+      if (eligible !== undefined && !eligible(field)) continue;
       if (used + field.bytes > limitBytes) break;
       used += field.bytes;
       item.sent.push(field);
+      if (resolved.reliableFields.has(field.field)) reliableBytesPlanned += field.bytes;
       added++;
     }
     if (added === 0) {
@@ -531,8 +698,27 @@ export function planSnapshotSends(
 
   const isComplete = (item: Working): boolean => item.sent.length === item.candidate.schedulable.length;
 
-  const urgentItems = working.filter((item) => item.candidate.urgent)
-    .sort((a, b) => compareUrgent(a.candidate, b.candidate));
+  const noteRotation = (item: Working, sentBefore: number): void => {
+    if (item.sent.length > sentBefore) lastRotationGrant = item.candidate.id;
+  };
+
+  // Reliable authoritative events come first: they are ordered first inside each actor and claim
+  // budget before any droppable state. If they cannot fit, they stay carried (never dropped) and
+  // the next frame's degradation ladder guarantees them another opportunity.
+  if (resolved.reliableFields.size > 0) {
+    const reliableItems = working
+      .filter((item) => item.candidate.schedulable.some((field) => resolved.reliableFields.has(field.field)))
+      .sort((a, b) => compareCandidates(a.candidate, b.candidate));
+    for (const item of reliableItems) {
+      const limit = budgetBytes - bytesPlanned;
+      if (limit <= 0) break;
+      allocate(item, limit, 'reliable-event', (field) => resolved.reliableFields.has(field.field));
+    }
+  }
+
+  const urgentBase = working.filter((item) => item.candidate.urgent);
+  const urgentRanks = rotationRanks(urgentBase, resolved.roundRobinCursor);
+  const urgentItems = [...urgentBase].sort((a, b) => compareRotated(a, b, urgentRanks));
   let urgentUsed = 0;
   for (const item of urgentItems) {
     const limit = Math.min(urgentCapBytes - urgentUsed, budgetBytes - bytesPlanned);
@@ -541,8 +727,10 @@ export function planSnapshotSends(
       continue;
     }
     const before = bytesPlanned;
+    const sentBefore = item.sent.length;
     allocate(item, limit, 'urgent-overdue');
     urgentUsed += bytesPlanned - before;
+    noteRotation(item, sentBefore);
   }
 
   const byTier = (tier: VisibleTier, compare: (a: Candidate, b: Candidate) => number): Working[] =>
@@ -552,9 +740,14 @@ export function planSnapshotSends(
   const nearItems = byTier('near', compareCandidates);
   // mid and far rotate by pending age, not by a fixed distance/id order: their budget is small
   // enough that a static order lets the first few actors consume every frame and starves the rest
-  // for as long as the load lasts.
-  const midItems = byTier('mid', compareUrgent);
-  const farItems = byTier('far', compareUrgent);
+  // for as long as the load lasts. When pending ages tie, the round-robin cursor decides, so equal
+  // first-dirty timestamps cannot pin one actor to the front forever.
+  const midBase = byTier('mid', compareCandidates);
+  const farBase = byTier('far', compareCandidates);
+  const midRanks = rotationRanks(midBase, resolved.roundRobinCursor);
+  const farRanks = rotationRanks(farBase, resolved.roundRobinCursor);
+  const midItems = [...midBase].sort((a, b) => compareRotated(a, b, midRanks));
+  const farItems = [...farBase].sort((a, b) => compareRotated(a, b, farRanks));
 
   let nearUsed = 0;
   for (const item of nearItems) {
@@ -575,13 +768,17 @@ export function planSnapshotSends(
     if (isComplete(item)) continue;
     const limit = Math.min(midCeilingBytes - bytesPlanned, budgetBytes - bytesPlanned);
     if (limit <= 0) break;
+    const sentBefore = item.sent.length;
     allocate(item, limit, 'mid-priority');
+    noteRotation(item, sentBefore);
   }
   for (const item of farItems) {
     if (isComplete(item)) continue;
     const limit = budgetBytes - bytesPlanned;
     if (limit <= 0) break;
+    const sentBefore = item.sent.length;
     allocate(item, limit, 'far-reserve');
+    noteRotation(item, sentBefore);
   }
 
   // Second pass: the reserve is only spent on mid/far, so anything left over is handed back to near.
@@ -679,6 +876,11 @@ export function planSnapshotSends(
     urgentCount,
     farReserveBytes,
     urgentCapBytes,
+    dropped: queueBounds?.dropped ?? [],
+    queueBounds,
+    reliableBytesPlanned,
+    reliablePendingBytes,
+    nextRotationCursor: lastRotationGrant ?? resolved.roundRobinCursor,
   };
 }
 
