@@ -40,8 +40,9 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
   await page.goto('/?name=D-West-Walk',{waitUntil:'domcontentloaded'});
   await expect.poll(async()=>{const x=await read();return !!(x?.ready&&x.pose.grounded&&!x.cover&&x.status==='connected');},{timeout:60000}).toBe(true);
   evidence.start=await read();expect(evidence.start.domain).toBe('town');expect(evidence.start.revision).toBe(0);
-  const route=await page.evaluate(()=>{
-   const s=(window as any).__uw4Slice,origin=s.sim.pose,goal={east:8,north:180};
+  const rim=process.env.UW4_WEST_RIM==='1',seamNorth=rim?159:180;
+  const route=await page.evaluate(seamNorth=>{
+   const s=(window as any).__uw4Slice,origin=s.sim.pose,goal={east:8,north:seamNorth};
    type P={east:number;north:number;height:number};
    const dist=(a:P,b:{east:number;north:number})=>Math.hypot(a.east-b.east,a.north-b.north);
    const seg=(a:P,b:{east:number;north:number}):P|undefined=>{
@@ -72,25 +73,25 @@ test('original west same-foot transfer and return from ordinary entry',async({pa
    const full=rev.reverse(),out:P[]=[full[0]!];let i=0;
    while(i<full.length-1){let j=Math.min(full.length-1,i+8);while(j>i+1&&!seg(full[i]!,full[j]!))j--;out.push(full[j]!);i=j}
    return out;
-  });
+  },seamNorth);
   evidence.route=route;expect(route.length,'original terrain route').toBeGreaterThan(1);
   for(const p of route.slice(1))await walkTo(p.east,p.north,.2);
   await expect.poll(async()=> (await read())?.report.filter((r:any)=>r.id.startsWith('original-west/')).length,{timeout:10000}).toBe(50);
-  await walkTo(.6,180);
+  await walkTo(.6,seamNorth,.12);
   evidence.before=await read();
   await cross('west',-Math.PI/2);
   evidence.entered=await read();expect(evidence.entered.revision).toBe(1);
-  await walkTo(-9,180);evidence.west=await read();
+  await walkTo(-9,seamNorth,.12);evidence.west=await read();
   expect(evidence.west.pose.east).toBeLessThan(-8);
-  if(process.env.UW4_WEST_RIM==='1'){
+  if(rim){
     const path=[[-9,159],...rimPublicAccessFootway,[-71.5335,159]] as const;
     for(const [e,n] of path)await walkTo(e,n,.16);
     evidence.rim=await read();expect(evidence.rim.pose.east).toBeLessThan(-71);
     for(const [e,n] of path.slice(0,-1).reverse())await walkTo(e,n,.16);
-    await walkTo(-9,180);
+    await walkTo(-9,seamNorth,.12);
   }
-  await walkTo(-.6,180);await cross('town',Math.PI/2);
-  await walkTo(8,180);evidence.returned=await read();
+  await walkTo(-.6,seamNorth,.12);await cross('town',Math.PI/2);
+  await walkTo(8,seamNorth);evidence.returned=await read();
   expect(evidence.returned.revision).toBe(2);expect(evidence.returned.id).toBe(evidence.start.id);
   expect(evidence.errors).toEqual([]);expect(evidence.http).toEqual([]);
  }finally{evidence.final=await read().catch(()=>null);await writeFile(resolve(dir,'d-west-crater-walk.json'),JSON.stringify(evidence,null,2));console.log('D_WEST_REAL '+JSON.stringify({start:evidence.start?.pose,before:evidence.before?.pose,entered:evidence.entered?.pose,west:evidence.west?.pose,returned:evidence.returned?.pose,final:evidence.final?.pose,domain:evidence.final?.domain,blocked:evidence.final?.blocked,log:evidence.final?.log,http:evidence.http,errors:evidence.errors}));}
