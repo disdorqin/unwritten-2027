@@ -1,0 +1,7 @@
+import {readFileSync} from 'node:fs';import assert from 'node:assert/strict';import {GraphNode,NullGraphicsDevice} from 'playcanvas';import{mountOriginalCraterTurnout}from'../../../src/client/engine/world/original-crater-turnout-display.ts';
+const raw=Uint8Array.from(readFileSync('public/models/world-v4/legacy/original-crater-workshops-r1/turnout.json')).buffer,g=new GraphNode('west'),dev=new NullGraphicsDevice();let additions=0,removals=0;
+const m=await mountOriginalCraterTurnout(raw,dev,g,{addMeshInstances(list){additions+=list.length;},removeMeshInstances(list){removals+=list.length;}});
+assert.equal(additions,8);assert.equal(g.children.length,1);assert.deepEqual(m.base.getLocalPosition().toArray(),[-37,10.777305603027344,-165.5]);assert.equal(m.sourceFootprint.min[0],-37.575);
+m.project(false);const straight=m.draws.map(x=>x.node.getLocalRotation().clone());m.project(true);const moved=m.draws.filter((x,i)=>!x.node.getLocalRotation().equals(straight[i]));assert.equal(moved.length,2);
+m.project(undefined);assert.equal(m.draws.filter((x,i)=>!x.node.getLocalRotation().equals(straight[i])).length,2);
+m.dispose();m.dispose();assert.equal(removals,8);assert.equal(g.children.length,0);const bad=raw.slice(0);new Uint8Array(bad)[1]^=1;await assert.rejects(mountOriginalCraterTurnout(bad,dev,g,{addMeshInstances(){},removeMeshInstances(){}}),/pin/);console.log({additions,moving:moved.length,removals,corrupted:'refused'});dev.destroy();
