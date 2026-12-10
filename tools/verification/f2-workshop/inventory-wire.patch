@@ -1,0 +1,34 @@
+--- a/src/presence/underground-inventory-store.ts
++++ b/src/presence/underground-inventory-store.ts
+@@ -1,2 +1,4 @@
++import type {MachineIntent} from './crater-workshop-machines.js';
++import {applyCraterMachine,readCraterMachines,applyCraterStock,readCraterStock,validCraterStock,type CraterStock,type StockIntent} from './crater-workshop-stock.js';
+ import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+ import { randomUUID } from 'node:crypto';
+@@ -18,5 +20,5 @@
+ const regrowMs=2*600_000;
+ type PumpLedger=Readonly<{snapshot:import('./underground-pump-house.js').PumpHouseSnapshot;night:number}>;
+-type State = { pump?:PumpLedger; undergroundStamina?:Record<string,{value:number;at:number}>; ferry?:import('./mounted-pump-ferry-runtime.js').FerryRow; version:1; mining:UndergroundMiningState; players:Record<string,Inventory>; forge?:BoosterForgeState; vault?:{encounterId:string}; ice?:IceState; survival?:UndergroundSurvivalSnapshot; guardianStage?:1|2|3; crystalGateOpen?:true };
++type State = { craterStock?:CraterStock; pump?:PumpLedger; undergroundStamina?:Record<string,{value:number;at:number}>; ferry?:import('./mounted-pump-ferry-runtime.js').FerryRow; version:1; mining:UndergroundMiningState; players:Record<string,Inventory>; forge?:BoosterForgeState; vault?:{encounterId:string}; ice?:IceState; survival?:UndergroundSurvivalSnapshot; guardianStage?:1|2|3; crystalGateOpen?:true };
+ const iceShard='ice-crystal-shard',stardust='stardust';
+ const emptyAssembly=():StoredAssembly=>({revision:0,installed:[],ignited:false});
+@@ -40,5 +42,5 @@
+  let state:State=existsSync(file)?JSON.parse(readFileSync(file,'utf8')) as State:empty();
+  function valid(s:State){
+-  return !!s&&s.version===1&&!!s.mining&&Array.isArray(s.mining.deposits)&&Array.isArray(s.mining.cores)&&Array.isArray(s.mining.players)&&
++  return !!s&&validCraterStock(s.craterStock)&&s.version===1&&!!s.mining&&Array.isArray(s.mining.deposits)&&Array.isArray(s.mining.cores)&&Array.isArray(s.mining.players)&&
+    (s.crystalGateOpen===undefined||s.crystalGateOpen===true)&&
+    (!s.vault||encounterId(s.vault.encounterId))&&(s.guardianStage===undefined||[1,2,3].includes(s.guardianStage))&&
+@@ -87,4 +89,12 @@
+  function iceReceiptKey(id:string,request:string){return id+'/'+request;}
+  return {
++  craterMachines(day:number,at:number){return readCraterMachines(state,day,at);},
++  transactCraterMachine(id:string,revision:number,day:number,at:number,intent:MachineIntent,guard:()=>boolean){
++   if(!guard())return false;const next=structuredClone(state);if(!applyCraterMachine(next,id,revision,day,at,intent))return false;save(next);return true;
++  },
++  craterStock(id:string){return readCraterStock(state,id);},
++  transactCraterStock(id:string,revision:number,intent:StockIntent,guard:()=>boolean){
++   if(!guard())return false;const next=structuredClone(state);if(!applyCraterStock(next,id,revision,intent))return false;save(next);return true;
++  },
+   iceWindow(now:number){const v=iceAt(now);return {conditions:{frozen:v.open&&!v.transition,showUnderIceGlow:v.open&&!v.transition},leverAvailable:!v.transition};},
+   operateIceWindow(id:string,request:string,now:number,night:boolean){
