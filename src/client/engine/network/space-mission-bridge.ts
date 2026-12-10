@@ -41,9 +41,10 @@ export function createSpaceMissionBridge(now:()=>number){
     state.outcome!=='active'&&s.outcome!==state.outcome))return false;
   version=raw.version;state=s;sequence=Math.max(sequence,s.inputSequence);receivedAt=now();owned=true;return true;
  }
- function read(){const age=now()-receivedAt;return connected&&owned&&state&&Number.isFinite(age)&&age>=0&&age<=1500?structuredClone(state):undefined;}
+ function current(){const age=now()-receivedAt;return connected&&owned&&state&&Number.isFinite(age)&&age>=0&&age<=1500?state:undefined;}
+ function read(){const s=current();return s&&structuredClone(s);}
  function send(pilot:SpaceMissionPilot|undefined,sendWire:(wire:string)=>boolean,allowed:boolean){
-  const s=read(),t=now();if(!s||s.outcome!=='active'||!Number.isFinite(t)||sequence===Number.MAX_SAFE_INTEGER||pilot&&(!allowed||t-lastControl<100))return false;
+  const s=current(),t=now();if(!s||s.outcome!=='active'||!Number.isFinite(t)||sequence===Number.MAX_SAFE_INTEGER||pilot&&(!allowed||t-lastControl<100))return false;
   const intent:SpaceMissionIntent=pilot?{action:'controls',missionId:s.missionId,sequence:sequence+1,pilot}:{action:'release',missionId:s.missionId,sequence:sequence+1};
   const verified=parseSpaceMissionIntent(intent);if(!verified)return false;
   if(!sendWire(JSON.stringify({type:'event',kind:'space-mission-action',domainRevision:revision,intent:verified})))return false;

@@ -192,15 +192,15 @@ export function assessRollback(input: RollbackInput): RollbackReport {
   };
 }
 
-/** Parse `git diff --name-status` output into `{status, path}` records. */
+/** Raw Git paths: renames are emitted as D + A so neither side can hide a migration. */
 export function parseNameStatus(text: string): ChangedPath[] {
+  if (!text) return [];
+  const fields = text.split("\0");
+  if (fields.pop() !== "" || fields.length % 2) throw Error("truncated git name-status");
   const out: ChangedPath[] = [];
-  for (const line of text.split(/\r?\n/)) {
-    if (line.trim().length === 0) continue;
-    const parts = line.split("\t");
-    if (parts.length < 2) continue;
-    const status = (parts[0] as string).trim();
-    const path = (parts[parts.length - 1] as string).replace(/\\/g, "/");
+  for (let i = 0; i < fields.length; i += 2) {
+    const status = fields[i]!, path = fields[i+1]!;
+    if (!/^[ADMTUXB]$/.test(status) || !path) throw Error("invalid git name-status");
     out.push({ status, path });
   }
   return out;

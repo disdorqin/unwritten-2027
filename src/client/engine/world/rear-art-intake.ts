@@ -20,9 +20,12 @@ export async function loadQ1RearArt(options:{signal?:AbortSignal;fetchBytes?:(ur
  const visualDependencies=new Map<string,readonly VerifiedVisualPin[]>();
  const assets=new Map<string,CompiledAsset>();
  for(const [sector,n,f] of hashes){
-  for(const [scope,sha] of [['near',n],['far',f]] as const){
+  // Fetch the two pinned tiers together, without flooding all four sectors.
+  const pair=await Promise.all(([['near',n],['far',f]] as const).map(async ([scope,sha])=>{
    const suffix=scope==='near'?'':'.far';
-   const {registry:r,envelope}=await loadCandidateRegistry({selectionId:'q1-rear-art-'+sector+(scope==='far'?'-far':''),envelopeUri:'/models/world-v4/legacy/q1/rear-art/'+sector+suffix+'.envelope.json',envelopeSha256:sha},options);
+   return {scope,...await loadCandidateRegistry({selectionId:'q1-rear-art-'+sector+(scope==='far'?'-far':''),envelopeUri:'/models/world-v4/legacy/q1/rear-art/'+sector+suffix+'.envelope.json',envelopeSha256:sha},options)};
+  }));
+  for(const {scope,registry:r,envelope} of pair){
    if(envelope.domains.length!==1||envelope.domains[0]!=='summit')throw Error('unexpected rear art domain');
    for(const [id,a] of Object.entries(r.sharedAssets!)){
     const old=assets.get(id),digest=r.sharedAssetDigests![id];

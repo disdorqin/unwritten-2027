@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {createHash} from 'node:crypto';
-import {readOriginalSnake} from '../../src/client/engine/world/original-r30-snake';
+import {readOriginalSnake,originalSnakeIds,originalSnakeSpawns} from '../../src/client/engine/world/original-r30-snake';
 import * as pins from '../../src/shared/original-workface-pins';
 const living={id:'mine1/90-D-01/1',species:'rock-snake',at:{east:12.78739738161984,north:166.9615814682855},phase:'rest',remainingHits:1};
 const snap=(actors:unknown[],held='pickaxe')=>({encounters:{actors},held});
@@ -25,4 +25,15 @@ test('the two art bytes and revised conservative sidecar exactly match their dec
  for(const p of [pins.originalSnakeVisual,pins.originalSnakePose,pins.waterlineSupport]){
   const b=readFileSync(new URL('../../public'+p.uri,import.meta.url));assert.equal(b.length,p.bytes);assert.equal(createHash('sha256').update(b).digest('hex'),p.sha256);
  }
+});
+
+test('three distinct original rock snakes retain per-slot and held-tool authority',()=>{
+ for(const id of originalSnakeIds){
+  const [east,north]=originalSnakeSpawns[id],actor={...living,id,at:{east,north}};
+  assert.equal(readOriginalSnake(snap([actor]),id)?.id,id);
+  assert.equal(readOriginalSnake(snap([actor],'empty'),id)?.pickaxe,false);
+  assert.equal(readOriginalSnake(snap([actor,actor]),id),undefined);
+  assert.equal(readOriginalSnake(snap([{...actor,at:{east:east+20,north}}]),id),undefined);
+ }
+ assert.equal(new Set(originalSnakeIds).size,3);
 });

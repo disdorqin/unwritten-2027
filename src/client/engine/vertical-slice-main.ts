@@ -1,4 +1,5 @@
-import {createOriginalSnakeArt} from './world/original-r30-snake';
+import actorFloor from './world/original-mine-actor-floor.preview.json';
+import {createOriginalSnakeArt,originalSnakeIds,type OriginalSnakeId} from './world/original-r30-snake';
 import {createOriginalWorkfaceOre,originalOreIntent,originalWaterlineSite} from './world/original-workface-ore';
 import {undergroundCampPickaxe} from '../../shared/underground-camp-pickaxe';
 import {createFittedStarportAssemblySite,type StarportAssemblyPart} from '../../shared/starport-assembly';
@@ -1005,19 +1006,29 @@ async function main(): Promise<void> {
         waterlineVisible()?originalOreIntent(presence.waterlineOreView,p,lateOreArt.shown,originalWaterlineSite):undefined;
       return offer&&certifiedPortalFoot('underground/mine',p)!==undefined?offer:undefined;
     };
-    const snakeArt=createOriginalSnakeArt(host.app.root,containers,e=>say(state,'原矿井生物未就绪：'+String(e)));
-    host.deferCleanup(snakeArt.dispose);
-    const nearbySnake=()=>{
-      const a=presence.originalSnakeView,p=sim.pose;
+    const snakeArt=new Map(originalSnakeIds.map(id=>[id,createOriginalSnakeArt(id,host.app.root,containers,e=>say(state,'原矿井生物未就绪：'+String(e)))]));
+    host.deferCleanup(()=>{for(const v of snakeArt.values())v.dispose();});
+    const nearbySnake=(id:OriginalSnakeId)=>{
+      const a=presence.originalSnakeViews.find(v=>v.id===id),p=sim.pose;
       if(!a||presence.currentDomain!=='underground/mine'||Math.hypot(a.east-p.east,a.north-p.north)>14||loader.getSlot('original-lower-return-mine-cut')?.state!=='mounted')return {};
-      const h=support.query({east:a.east,north:a.north,domainId:'underground/mine',heightH:-90.8,maxDrop:.5})?.topH;
+      const terrain=support.query({east:a.east,north:a.north,domainId:'underground/mine',heightH:-90.8,maxDrop:.5})?.topH;
+      // Only display approved original creatures on their reviewed original
+      // floor. A small snake may move somewhere a standing player cannot.
+      // This table never supplies a player support or movement decision.
+      const x=Math.round((a.east-actorFloor.x0)/actorFloor.step),z=Math.round((a.north-actorFloor.n0)/actorFloor.step);
+      const row=actorFloor.rows[z]?.find(([l,r])=>x>=l&&x<=r);
+      const h=terrain??(row?row[2]/100:undefined);
       return h===undefined?{}:{a,h};
     };
     const snakeOffer=()=>{
-      const {a,h}=nearbySnake(),p=sim.pose;
-      if(!a?.pickaxe||!a.hits||h===undefined||!p.grounded||!snakeArt.visible())return false;
-      const de=a.east-p.east,dn=a.north-p.north,d=Math.hypot(de,dn);
-      return d<=2.2&&d>=.01&&Math.abs(h-p.height)<=.37&&(de*Math.sin(p.yaw)+dn*Math.cos(p.yaw))/d>=Math.cos(.32)&&certifiedPortalFoot('underground/mine',p)!==undefined;
+      if(presence.currentDomain!=='underground/mine'||!presence.originalSnakeViews.length)return;
+      const p=sim.pose;
+      if(!p.grounded||certifiedPortalFoot('underground/mine',p)===undefined)return;
+      return originalSnakeIds.find(id=>{
+        const {a,h}=nearbySnake(id);if(!a?.pickaxe||!a.hits||h===undefined||!snakeArt.get(id)?.visible())return false;
+        const de=a.east-p.east,dn=a.north-p.north,d=Math.hypot(de,dn);
+        return d<=2.2&&d>=.01&&Math.abs(h-p.height)<=.37&&(de*Math.sin(p.yaw)+dn*Math.cos(p.yaw))/d>=Math.cos(.32);
+      });
     };
     const minePickaxeOffer=()=>{
       const site=presence.undergroundPickaxeOffer,p=sim.pose;
@@ -1043,7 +1054,7 @@ async function main(): Promise<void> {
         return true;
       }
       if(!worldGroundReady)return false;
-      if(snakeOffer()){if(!presence.requestOriginalSnake())say(state,"原矿井攻击未发送。");return true;}
+      const snake=snakeOffer();if(snake){if(!presence.requestOriginalSnake(snake))say(state,"原矿井攻击未发送。");return true;}
       const mineral=mineOreOffer();
       if(mineral){
         if(!presence.requestOriginalOre(mineral))say(state,'矿石操作未发送。');
@@ -1634,7 +1645,7 @@ async function main(): Promise<void> {
         const passport = canInteract?passportOffer():undefined;
         oreArt.update(canInteract&&workfaceVisible()?presence.originalOreView:undefined);
         lateOreArt.update(canInteract&&waterlineVisible()?presence.waterlineOreView:undefined);
-        const fauna=canInteract?nearbySnake():{};snakeArt.show(fauna.a,fauna.h);
+        for(const [id,v] of snakeArt){const fauna=canInteract?nearbySnake(id):{};v.show(fauna.a,fauna.h);}
         const creature=canInteract&&snakeOffer();
         const mineral = canInteract?mineOreOffer():undefined;
         const part = canInteract?starportPart():undefined;

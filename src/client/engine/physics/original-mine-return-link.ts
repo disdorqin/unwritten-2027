@@ -22,7 +22,7 @@ export function createOriginalMineReturnLink(data:OriginalReturnRoomPolicy,chunk
  const c=Math.cos(yaw),s=Math.sin(yaw);
  layout??=createUndergroundMineLayout(spec);
  const world=(x:number,z:number,h:number)=>room.toWorld(x,z,h);
- function lateBounds(x:number,z:number){return !!lateRegion&&x>=-13&&x<12.2&&z>76&&z<138.2;}
+ function lateBounds(x:number,z:number){return !!lateRegion&&x>=-13&&x<19.4&&z>76&&z<138.2;}
  const hasOwnership=(x:number,z:number)=>owns(x,z)||lateBounds(x,z);
  function passage(x:number,z:number,r:number,h:number){
   if(!hasOwnership(x,z)||(lateBounds(x,z)&&!lateRegion!(x,z)))return;
@@ -33,7 +33,7 @@ export function createOriginalMineReturnLink(data:OriginalReturnRoomPolicy,chunk
   }
   return p;
  }
- const corners=lateRegion?[[-13,1],[-13,138.2],[12.2,1],[12.2,138.2]]:[[-12,1],[-12,76],[10,1],[10,76]];
+ const corners=lateRegion?[[-13,1],[-13,138.2],[19.4,1],[19.4,138.2]]:[[-12,1],[-12,76],[10,1],[10,76]];
  const worldCorners=corners.map(([x,z])=>world(x,z,-91.2));
  const provider:SupportSurfaceProvider={
   id:'original-mine-return-link:'+chunkId,domainId:'underground/mine',chunkId,

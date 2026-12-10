@@ -10,7 +10,7 @@ export const workfaceOrePins=[
 ] as const;
 const waterlinePrefix='/models/world-v4/legacy/original-mine-waterline-r1/';
 export const waterlineVisual={uri:waterlinePrefix+'props.glb',bytes:255560,sha256:'9be0127b201a8ea5120e30d4f441489a93fd74a9d08961119afb942a8f96ce62',kind:'V' as const};
-export const waterlineSupport={uri:waterlinePrefix+'support.json',bytes:2872,sha256:'58cef0deb08acd27a778560ae02c3f6c232d38d68929c230c2082c7c0cd11591'};
+export const waterlineSupport={uri:waterlinePrefix+'support.json',bytes:3411,sha256:'ea08aa561549fc924815c4f26ac38af35edbc7590d182122e7307f2738974f26'};
 export const waterlineOrePins=[
  {uri:waterlinePrefix+'original-waterline-0.glb',bytes:3984,sha256:'b0e3314873bdb3434862724b9ec4a5d3a4da113367a568622b54db2b57abbd05',kind:'V'},
  {uri:waterlinePrefix+'original-waterline-1.glb',bytes:4620,sha256:'8de29a0e4d69dbab8cb3c1ffdf076984779308f746b9abfb997f1c441d9a8145',kind:'V'},
