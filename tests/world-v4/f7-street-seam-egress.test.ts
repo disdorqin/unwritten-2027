@@ -48,6 +48,21 @@ test('actual street props sampled grid stops competing with canonical 1m terrain
  assert(s.bodyBlockingColliders({domainId:'town',east,north,standH:fence.bottomH-.3,radius:.27}).some(c=>c.id===fence.id));
  release();console.log('F7_STREET_EXACT '+JSON.stringify({samples:exact,previousHeightDisagreement:differing.length,largestBeforeError:Math.max(...differing.map(r=>Math.abs(r.before!-r.height))),example:differing[0],pineBlockers:pine.blockers.length}));
 });
+test('real original pinewood narrow fenced boardwalk jump and retreat on both sides',()=>{
+ const pine=source('town-fill-pinewood.01'),s=new SupportIndex();
+ for(const c of [...pine.floors,...pine.blockers])s.insert(c);
+ const f=pine.floors[0]!,east=239.7,north=(f.footprint.south+f.footprint.north)/2;
+ for(const dir of [-1,1]){
+  const sim=new LocalWalkSim({east,north,height:f.topH},s);sim.setDomainId('town');
+  for(let i=0;i<60;i++)sim.update(1/60,{...idle,forward:dir,jumpPressed:i===0});
+  const p=sim.pose;
+  assert(p.grounded&&!sim.needsEscape&&!s.bodyBlocked({domainId:'town',east:p.east,north:p.north,standH:p.height,radius:.27}),JSON.stringify(p));
+  assert(sim.blockedCount>0);
+  for(let i=0;i<4;i++)sim.update(1/60,{...idle,forward:-dir});
+  assert((sim.pose.north-p.north)*-dir>.35&&!sim.needsEscape);
+ }
+ console.log('F7_ORIGINAL_PINE_FENCE '+JSON.stringify({realBlockers:pine.blockers.length,source:pine.assetId,originalFloor:f.footprint,bothDirections:true}));
+});
 test('airborne seam clips both directions and lands before the host may request transfer',()=>{
  for(const [domain,x,dir] of [['town',.6,-1],['west',-.6,1]] as const){
   const s=new SupportIndex();s.insert({id:'floor',canonicalId:'floor',domainId:domain,footprint:{west:-8,east:8,south:150,north:210},topH:12,bottomH:11.9,walkable:true});
