@@ -21,6 +21,8 @@
 import { test, expect, type Page } from '@playwright/test';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { candidateFootPrefix, readCandidateFoot } from '../../src/presence/candidate-motion-wire';
+import { defaultPresenceWorldDomains, presenceLocalFootToWorld } from '../../src/presence/world-domain-registry';
 
 const EVIDENCE = resolve(process.env.JA02_EVIDENCE_DIR ?? '.evidence/ja02-formal-dual-client');
 const presenceUrl = /\/presence$/;
@@ -64,6 +66,8 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   // --- A joins through a proxied WS route so we can cut it later (reconnect). ---
   const wsRoutes: WsRoute[] = [];
   const acceptedTownFeet: Array<{east:number; north:number; height:number; version:number}> = [];
+  const townWire = defaultPresenceWorldDomains.find(d=>d.id==='town')!;
+  let acceptedSelfId:number|undefined;
   await pageA.routeWebSocket(presenceUrl, ws => {
     const server = ws.connectToServer();
     ws.onMessage(frame => server.send(frame));
@@ -74,7 +78,13 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
           if (m.type === 'world-domain-foot' && m.domain === 'town' && m.revision === 0 && m.foot) {
             acceptedTownFeet.push({ ...m.foot, version: m.version });
           }
-        } catch { /* binary snapshots are forwarded unchanged */ }
+        } catch { /* non-JSON messages are forwarded unchanged */ }
+      } else if(frame[0]===candidateFootPrefix){
+        const a=readCandidateFoot(frame);
+        if(a&&a.revision===0&&a.record.id===acceptedSelfId){
+          const foot=presenceLocalFootToWorld(townWire,{east:a.record.east/100,north:a.record.north/100,height:a.record.height/100});
+          if(foot)acceptedTownFeet.push({...foot,version:a.version});
+        }
       }
       ws.send(frame);
     });
@@ -91,6 +101,7 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
   expect(aInfo.clientLed).toBe(true);
   expect(aInfo.domain).toBe('town');
   expect(aInfo.id).toBeGreaterThanOrEqual(1);
+  acceptedSelfId=aInfo.id;
 
   // --- B joins as a fully independent visitor (own cookie jar). ---
   await pageB.goto('/?name=访客乙', { waitUntil: 'domcontentloaded', timeout: 30000 });
@@ -452,6 +463,13 @@ test('J-A02 two real visitors: WS join, client-led walk, remote observe, events,
     return s.loader.hasTraversableChunkAt(s.presence.currentDomain, p.east, p.north, p.height + 6)
       && !!s.support.query({ east: p.east, north: p.north, heightH: p.height + 2, maxDrop: 6 });
   }), { timeout: 45000 }).toBe(true);
+  // Ground support alone does not imply the ordinary startup cover has
+  // finished its shader/driver warmup. Wait for playable UI, then admit
+  // one fresh trusted gesture, exactly as a real player would.
+  await expect(pageC.locator('#loading-cover')).toBeHidden({timeout:45000});
+  await pageC.bringToFront();
+  await pageC.locator('#app-canvas').click({position:{x:400,y:250}});
+  await expect.poll(()=>pageC.evaluate(()=>(window as any).__uw4Slice.input.state.active)).toBe(true);
   // C moves over the 2 Hz poll channel; B observes the movement.
   const cBefore = await pageC.evaluate(() => (window as any).__uw4Slice.sim.pose.east);
   await walkEastTo(pageC, 'd', cBefore + 3);
