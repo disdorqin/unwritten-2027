@@ -446,6 +446,13 @@ export class FormalPresenceClient {
       (!sameOriginalOreIntent(intent,this.originalOreView)&&!sameOriginalOreIntent(intent,this.waterlineOreView,originalWaterlineSite))||!this.sendPose(0,true))return false;
     return this.undergroundMotion.useOre(intent,message=>this.sendEvent(message));
   }
+  // U lane projects only fresh private snapshots. Actual interaction still
+  // needs a mounted target, accepted foot and server-authorized operation.
+  get undergroundDeepGameplay(){return this.haveId&&this.guestHandshake.mode()==='persistent'&&this.visibility()==='visible'&&!this.transfer.pending()&&!this.legacyTransportLocked?this.undergroundMotion.deepView():undefined;}
+  requestUndergroundDeepGameplay(intent:unknown):boolean{
+    if(!this.undergroundDeepGameplay||!this.publishReady||!this.sendPose(0,true))return false;
+    return this.undergroundMotion.requestDeepGameplay(intent,message=>this.sendEvent(message));
+  }
   get undergroundDepartureOffers(){return this.legacyTransportLocked?[]:this.undergroundMotion.departures();}
   requestUndergroundDeparture(offer:UndergroundDepartureOffer):boolean{
     if(!this.haveId||this.guestHandshake.mode()!=='persistent'||this.transfer.pending()||this.legacyTransportLocked||
