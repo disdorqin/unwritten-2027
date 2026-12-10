@@ -4,9 +4,10 @@ const site={east:13.628987416697143,north:158.7313611666861,height:-91},aim={eas
 const frame={east:26.310951532507644,north:158.38991400343332,height:-90.936,yaw:4.504772120660682};
 export type MineGateStage='closed'|'ajar'|'open';
 const obj=(x:unknown):x is Record<string,any>=>!!x&&typeof x==='object'&&!Array.isArray(x);
-export function readMineGate(raw:unknown):MineGateStage|undefined{
+export function readMineGate(raw:unknown,acceptedDomain:string='underground/mine'):MineGateStage|undefined{
  if(!obj(raw)||!obj(raw.crystal))return;const {stage,revision,frame:f,lightBudget}=raw.crystal;
- if(!obj(f)||f.domainId!=='underground/crystal'||lightBudget!==0||!Object.entries(frame).every(([k,n])=>Number.isFinite(f[k])&&Math.abs(f[k]-n)<.00002))return;
+ const expectedLight=acceptedDomain==='underground/mine'?0:acceptedDomain==='underground/crystal'?2:undefined;
+ if(expectedLight===undefined||!obj(f)||f.domainId!=='underground/crystal'||lightBudget!==expectedLight||!Object.entries(frame).every(([k,n])=>Number.isFinite(f[k])&&Math.abs(f[k]-n)<.00002))return;
  if((stage==='closed'&&revision===0)||(stage==='ajar'&&revision===1)||(stage==='open'&&revision===2))return stage;
 }
 export function nearMineWinch(p:{east:number;north:number;height:number;yaw:number}){
