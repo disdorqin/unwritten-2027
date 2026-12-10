@@ -105,7 +105,7 @@ export function mountSkyCityHost(scene: Object3D, site: SkyCitySite, gardenArtKi
     const approach=orbitalApproach(),supported=step(feet,feet.east,feet.north);
     return !!approach&&!!supported&&Math.hypot(feet.east-approach.east,feet.north-approach.north,feet.height-approach.height)<=1.2&&Math.abs(feet.height-supported.height)<=.025;
   }
-  return { dreamVisit(f:AircraftPoint){const m=city.footModel();return kind==='city'&&m?skyDreamVisitAt(m,site.toLocal(f)):0;},frame, attach, stageArt, artReady:()=>!!visual, update, surfaceAt, blocked: landing.blocked, disembark, step, orbitalApproach,atOrbitalApproach,tier: city.current,
+  return { dreamVisit(f:AircraftPoint){const m=city.footModel();return kind==='city'&&m?skyDreamVisitAt(m,site.toLocal(f)):0;}, dreamPresentation(active:boolean){city.footModel()?.dreamPresentation(active);}, frame, attach, stageArt, artReady:()=>!!visual, update, surfaceAt, blocked: landing.blocked, disembark, step, orbitalApproach,atOrbitalApproach,tier: city.current,
     dispose() {
       if(disposed)return;
       disposed=true;
