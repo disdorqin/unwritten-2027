@@ -10,5 +10,8 @@ test('the exact existing same-domain server receipt, not a cross-domain portal, 
  prepare=false;assert.equal((await prepareOriginalMineRecovery(a,p)).kind,'rejected');assert.deepEqual(trace.splice(0),['prepare','release']);
  prepare=true;accepted=false;assert.equal((await prepareOriginalMineRecovery(a,p)).kind,'rejected');assert.deepEqual(trace.splice(0),['prepare','server','release']);
  assert.equal((await prepareOriginalMineRecovery(a,{...p,prepare:async()=>{current=undefined;trace.push('prepare');return true;}})).kind,'rejected');assert.deepEqual(trace.splice(0),['prepare','release']);
+ for(const sourceDomain of ['underground/crystal','underground/warrior-city','underground/palace','underground/link/minus140-to-minus165','underground/link/minus165-to-minus190','underground/unknown']){
+  current={...a,sourceDomain};accepted=true;assert.equal((await prepareOriginalMineRecovery(current,p)).kind,sourceDomain==='underground/unknown'?'rejected':'accepted');assert.deepEqual(trace.splice(0),sourceDomain==='underground/unknown'?[]:['prepare','server']);
+ }
  current={...a,receipt:{kind:'lift',tripId:9}};assert.equal((await prepareOriginalMineRecovery(current,p)).kind,'rejected');assert.deepEqual(trace,[]);
 });

@@ -1,5 +1,6 @@
 import {parseGuardianIntent} from '../../../shared/vault-guardian-protocol';
 import {readDeepGameplay,deepGameplayIntent,type DeepGameplayView} from './underground-deep-gameplay';
+import {originalUndergroundRecoverySource} from '../world/original-underground-recovery-domain';
 import {parseMineGameplayIntent} from '../../../shared/underground-gameplay-protocol';
 import type { ProtectedArrival } from './legacy-transport-bridge';
 import {parseUndergroundDepartureOffer,sameUndergroundDeparture,undergroundDepartureIntent,type UndergroundDepartureOffer} from '../../../shared/underground-protected-wire';
@@ -59,7 +60,7 @@ export function createUndergroundMotionBridge(validFoot:(domain:string,foot:Prot
   // Recovery is a receipt from the authenticated underground channel, not
   // a local teleport or a generic same-domain portal. The host still has
   // to prepare the original camp S and commit through the accepted server.
-  if(!next&&motion.locked&&(domain==='underground/mine'||domain==='underground/mine-2')&&raw.protectedTrip==null&&object(raw.survival)){
+  if(!next&&motion.locked&&originalUndergroundRecoverySource(domain)&&raw.protectedTrip==null&&object(raw.survival)){
    const spawn=raw.survival.spawn;
    if(object(spawn)&&spawn.kind==='reconnect-fire'&&Number.isSafeInteger(spawn.ticket)&&Number(spawn.ticket)>0&&object(spawn.point)&&spawn.point.layer==='underground/mine'){
     const {east,north,height}=spawn.point;

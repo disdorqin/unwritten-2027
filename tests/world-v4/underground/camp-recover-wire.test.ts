@@ -41,6 +41,14 @@ test('second mine recovery projects only the original upper camp ticket, retains
  assert.equal(bad.arrival(),undefined);
 });
 
+test('all registered deep routes project the same certified camp recovery, unknown domains fail closed',()=>{
+ for(const source of ['underground/crystal','underground/warrior-city','underground/palace','underground/link/minus140-to-minus165','underground/link/minus165-to-minus190','underground/unknown']){
+  const b=createUndergroundMotionBridge(exact,()=>100);b.join(source,2,true);b.receive({...original,domainId:source});
+  assert.equal(b.arrival()?.sourceDomain,source==='underground/unknown'?undefined:source);assert(b.locked());
+  if(b.arrival())assert.equal(b.arrival()?.targetDomain,domain);
+ }
+});
+
 test('camp tool projects the active original unclaimed offer on the shared sequence, not a new authority',()=>{
  let now=100;
  const b=createUndergroundMotionBridge(exact,()=>now);b.join(domain,2,true);
